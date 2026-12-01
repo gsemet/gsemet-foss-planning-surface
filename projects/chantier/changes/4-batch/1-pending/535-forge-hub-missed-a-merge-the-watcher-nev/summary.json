@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Hub missed merges: find the cause, add a safety net and a status line",
+  "summary": "Three merges in a row never reached the journal. Test seven hypotheses for the cause, from the 0.15.1 build; the watcher asks the server for one read of the batch's PRs and prints a missed merge; status names a merged PR the journal lacks.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ab83600e912652198ffd3f46f3391f0d9ef5d8a82c66af278ec8de58dd20397e",
+    "03-change-spec.md": "0a1a5c0531088913267fb192fc4add01cc725351e23205f4c4f7aeca57067898",
+    "intake/request.md": "95f94001d77bc89f10aa78e55621e45ac348f365e6764fb9125b438678a80857"
+  },
+  "summarized": "2026-12-01T19:53:46Z"
+}

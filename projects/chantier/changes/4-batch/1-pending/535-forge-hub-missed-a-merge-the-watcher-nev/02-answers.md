@@ -32,3 +32,7 @@ Keep `prs.get` as the server's existing behaviour, with no new op and no change 
 3. How `status` sees a merge: A. As written, and Known gaps say plainly that `status` cannot name a merge the hub never read; the net of finding 2 is the cover.
 4. Fix, no behaviour: delete question 1 of the questions section and add the `prs.get` answer to the Decisions list.
 5. Bundle: B, one CR. The scope was settled (hub-Q1, A) and a split is more specs tonight. If the cause hunt (a) ends as "not found" within its time box, the net (b) and the `status` line (c) still ship and the CR says so.
+
+# Writer's settled values (2026-12-01, the Chief of Staff, confirmed for the owner)
+
+Stale bound of three cycles, 30 s wait for the net, order of the hypotheses H5, H2, H3, H4, H6 then H7, H1: kept. The line wording `watch: forge check: …` / `watch: forge check not made: <why>` is kept. Spec is final; no second critic run. It joins `after CR-520`.
