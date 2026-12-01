@@ -360,6 +360,8 @@ export function fixtureCases(root: string): Case[] {
   const entries = JSON.parse(fs.readFileSync(file, "utf8")) as Array<{ name: string; state: State; source: string }>;
   return entries.map((entry, index) => ({
     id: `fix_${String(index).padStart(2, "0")}`, group: entry.state === "error" ? "fail" as const : "drawn" as const,
+    // Several drawn sources of the fixture write an engine message on purpose.
+    writes: entry.state === "rendered",
     expect: entry.state, spec: ["FIX", `FIX: ${entry.name}`], lines: entry.source.split(/\r\n|\r|\n/u),
   }));
 }
@@ -373,7 +375,7 @@ export function chromiumTestCases(root: string): Case[] {
   new Function("module", code)(holder);
   const list = (rows: Array<[string, string[]]>, group: "fail" | "drawn", prefix: string): Case[] => rows.map(([name, lines], index) => ({
     id: `${prefix}_${String(index).padStart(2, "0")}`, group, expect: group === "fail" ? "error" : "rendered",
-    spec: ["CHT", `CHT: ${name}`], lines,
+    writes: group === "drawn", spec: ["CHT", `CHT: ${name}`], lines,
   }));
   return [...list(holder.exports.FAILED, "fail", "chtfail"), ...list(holder.exports.DRAWN, "drawn", "chtdrawn")];
 }

@@ -7,6 +7,7 @@ usage, from the scratch folder that holds `flow.py` (its copy with the roots set
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -25,6 +26,17 @@ def base_acted_batch_ends() -> None:
             f.run(w, "order", "done", o["id"], "--epoch", 1)
     f.run(w, "pause", "--epoch", 1)
     f.say(f"  record: batch status={w.batch()['status']}; {one} {w.cr(one)['status']}")
+    slug = "".join(ch if ch.isalnum() else "-" for ch in str(w.work.resolve()))
+    main = w.root / "claude-projects" / slug / "uuid-foreman.jsonl"
+    main.parent.mkdir(parents=True, exist_ok=True)
+    call = {"type": "assistant", "timestamp": f.rs.datetime.now(f.rs.timezone.utc).strftime(
+        "%Y-%m-%dT%H:%M:%S.000Z"), "message": {"id": "f0", "role": "assistant",
+        "stop_reason": "end_turn", "content": [{"type": "text"}], "model": "claude-sonnet-5-5",
+        "usage": {"input_tokens": 10, "output_tokens": 300, "cache_read_input_tokens": 0}}}
+    main.write_text(json.dumps(call) + chr(10), encoding="utf-8", newline=chr(10))
+    f.say("# prepared state: a Foreman transcript with one priced call, then the close preview")
+    f.run(w, "foreman", "transcript", "uuid-foreman", "--epoch", w.batch()["foreman_epoch"])
+    f.run(w, "close")
 
 
 def head_leaving_refusals() -> None:
