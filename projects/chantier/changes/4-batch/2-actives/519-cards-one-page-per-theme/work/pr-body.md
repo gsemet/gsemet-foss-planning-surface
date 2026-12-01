@@ -36,7 +36,7 @@ The change moves help text between files and rewires `topics.json`; no code unde
 ## Known gaps
 
 - `chantier help direct-mode-switch` prints two page headers (`topics/direct-mode-switch.md` and `topics/direct-mode-back.md`), not one: the topic also reads `direct-mode-back.md`, which is a page of its own and not a part.
-- Windows `scenario` run: not owed by this change (it is not on top of the stack).
+- None else.
 
 <details>
 <summary>Details</summary>
@@ -48,6 +48,13 @@ The change moves help text between files and rewires `topics.json`; no code unde
 - `skills/chantier/references/topics.json`: each set's readings replaced by the joined page.
 - `docs/incidents.md`, `docs/protective-rules.md`, `evals/ticket-summary/RUNBOOK.md`: every `-pN` path replaced by the joined path.
 - Tests: `test_cli_stop.py`, `test_launch_modes.py` and `test_triage_moves.py` read `topics/session-shell.md`; new `test_no_topic_page_is_cut_in_parts` in `test_help_topics.py` fails if a file under `references/` is named `-p<digits>.md` or a Markdown line matches `# … (part k of n)`.
+
+## Human decisions
+
+- One theme, one file: a help page is no longer cut in parts (« il faut mettre dans une carte un theme »); the rest of that request (progressive disclosure, removing what the model infers from the CLI's output) is left to later steps.
+- This is the second of the first three steps of the cleanup of the help pages; the later steps wait, and the version bump is not part of this change.
+- The two mentions of "part 1" in `merge-gaps` become "the gap rule above" and "what is said above for that result".
+- The 22 topics that print their own page and a neighbour's keep their readings for now; they wait for a later step.
 
 ## Impacts
 
@@ -64,6 +71,6 @@ No visual change. `help <topic>` prints one `--- references/topics/<theme>.md --
 
 ## Internal references
 
-CR-519 cards-one-page-per-theme. Work files: `work/r1.md`, `work/scratch/proof.py`, `work/scratch/proof-output.txt`.
+CR-519 cards-one-page-per-theme. Work files: `work/r1.md`, `work/r2.md`, `work/scratch/proof.py`, `work/scratch/proof-output.txt`.
 
 </details>
