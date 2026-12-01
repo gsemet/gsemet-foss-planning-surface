@@ -1,9 +1,32 @@
-Check of record, CR-526, round 3. 2026-12-01, Windows.
-Code: the CR's worktree at head 29db946 (rebased on f2035acc) with round 3's changes, not committed yet.
-Run outside any repository (no batch resolves, so CHANTIER_HOST decides the host):
-CHANTIER_HOST=<host> uv run --no-sync --project <worktree> chantier host run-watcher
+### base f2035acc: CHANTIER_HOST=t3code chantier host run-watcher
+host: t3code (this session)
+run-watcher: Run the watcher (untested)
+  Run the printed `watch --after ...` command verbatim in a background shell (no `--stream`: it exits after each event block so completion wakes the session).
+  Until reactive wake is confirmed on the active provider, also run the printed `watch --once` command at each user message.
+  This path was never tried for real here.
+exit 0
 
-$ CHANTIER_HOST=t3code chantier host run-watcher
+### base f2035acc: CHANTIER_HOST=claude chantier host run-watcher
+host: claude (this session)
+run-watcher: Run the watcher (untested)
+  `Monitor`, with no timeout, running the command the `watch: not running` or `still running` line prints, as is (it ends with `--stream`).
+  Each notification (event lines closed by `... still watching`) and the monitor's end start a turn of the idle session.
+  On the `no event for <name> in 2 h` line, start again at once as printed, nothing told.
+  Auto mode drops every `Monitor` allow rule, so the start is the classifier's call.
+  This path was never tried for real here.
+exit 0
+
+### base f2035acc: CHANTIER_HOST=copilot chantier host run-watcher
+host: copilot (this session)
+run-watcher: Run the watcher (untested)
+  The host's background shell with the command the `watch: not running` or `still running` line prints, as is (no `--stream`: it ends after each block).
+  Its end must start a turn of the idle Chief of Staff session; its output is read from the task.
+  Until then the Chief of Staff also runs the printed `watch --once` command at each user message.
+  With no background command, or an end that starts no turn, no watcher starts and one line says so: no workaround.
+  This path was never tried for real here.
+exit 0
+
+### head 051ad381: CHANTIER_HOST=t3code chantier host run-watcher
 host: t3code (this session)
 run-watcher: Run the watcher (untested)
   Use the first way below whose tool is in this session's own tool list; with none, the last.
@@ -23,12 +46,22 @@ run-watcher: Run the watcher (untested)
     This path was never tried for real here.
 exit 0
 
-$ CHANTIER_HOST=claude chantier host run-watcher
+### head 051ad381: CHANTIER_HOST=claude chantier host run-watcher
 host: claude (this session)
 run-watcher: Run the watcher (untested)
   `Monitor`, with its longest timeout (30 minutes), running the command the `watch: not running` or `still running` line prints, as is (it ends with `--stream`).
   Each notification (event lines closed by `... still watching`) and the monitor's end start a turn of the idle session.
   At the monitor's expiry, arm it again with the last `still watching` command (else the first) while a batch runs or is paused, else at the user's next message.
   Auto mode drops every `Monitor` allow rule, so the start is the classifier's call.
+  This path was never tried for real here.
+exit 0
+
+### head 051ad381: CHANTIER_HOST=copilot chantier host run-watcher
+host: copilot (this session)
+run-watcher: Run the watcher (untested)
+  The host's background shell with the command the `watch: not running` or `still running` line prints, as is (no `--stream`: it ends after each block).
+  Its end must start a turn of the idle Chief of Staff session; its output is read from the task.
+  Until then the Chief of Staff also runs the printed `watch --once` command at each user message.
+  With no background command, or an end that starts no turn, no watcher starts and one line says so: no workaround.
   This path was never tried for real here.
 exit 0
