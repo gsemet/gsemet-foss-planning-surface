@@ -1,0 +1,3 @@
+# Six site retouches (How we ship, How we test, Requirements)
+
+On the owner's word of 2026-12-01 (site-group-Q1: one CR for all six), the six P1 site items in one change request: site-how-we-ship-columns, site-how-we-ship-release-steps, site-how-we-test-table, site-requirements-cards, site-requirements-diagram-markers, site-tested-by-margin. Their intakes, evidence and answers are copied into this folder.
