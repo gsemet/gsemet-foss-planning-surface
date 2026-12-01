@@ -146,8 +146,9 @@ Each case below hides or shows the source against the rule. A hidden source was 
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` (table above)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just preflight` (static stage, Windows)
-- [ ] Review
+- [x] Local gates at 31251f7: `just preflight` (static stage, Windows) passed: 5576 unit tests (8 skipped),
+      116 security tests, 298 and 4 Python tests
+- [x] Review approved at 31251f7
 - [ ] CI green: pull request jobs and one run with the real VS Code window jobs
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
