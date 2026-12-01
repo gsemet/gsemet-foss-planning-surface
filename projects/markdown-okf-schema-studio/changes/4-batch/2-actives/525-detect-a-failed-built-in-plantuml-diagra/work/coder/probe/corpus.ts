@@ -361,6 +361,8 @@ export function themeCases(themes: readonly string[]): Case[] {
         : kind === "unsupported" ? failing(kind, [], [line]) : failing(kind, [line]);
       list.push({ id: `theme_${theme}_fail_${kind}`, group: "fail", expect: "error", kind, spec: ["THEME", `THEME-${theme}`], lines });
     }
+    // The unsupported source above has its theme line before the start line; this one has it after.
+    list.push({ id: `theme_${theme}_inside_unsupported`, group: "fail", expect: "error", kind: "unsupported", spec: ["THEME", `THEME-${theme}`], lines: failing("unsupported", [line]) });
     const good: Array<[string, string[]]> = [["uml", uml(line, "Alice -> Bob: hello")], ["json", json(line, '{"a": 1}')], ["yaml", yaml(line, "a: 1")], ["ebnf", ebnf(line, 'a = "x" ;')]];
     for (const [name, lines] of good) list.push({ id: `theme_${theme}_drawn_${name}`, group: "drawn", expect: "rendered", spec: ["THEME", `THEME-${theme}`], lines });
     // S8-10 "under any style or bundled theme": a drawn diagram writes each message under the theme,
@@ -483,7 +485,20 @@ r3("r3_pragma_interactive", uml("!pragma svginteractive true", "class A", "class
 // The control of the case above: the same diagram without the pragma line.
 r3("r3_pragma_interactive_control", uml("class A", "class B", "A -> B"));
 r3("r3_sprite_svg", uml('sprite $s <svg viewBox="0 0 10 10"><!--cr525--><rect data-cr525="1" width="10" height="10"/></svg>', "title <$s> t", "class A"));
-r3("r3_img_data", uml("title <img data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=>", "class A"));
+// The sprite above draws none of its content. This one, in one line, draws elements: its path,
+// circle and ellipse become elements of the picture, so everything around and on them is what the
+// source could try to carry into the SVG.
+const MARKS = 'data-cr525="1" class="cr525" id="cr525"';
+const SPRITE = [
+  `<svg ${MARKS} width="100" height="100" viewBox="0 0 100 100">`,
+  "<!--cr525--><?cr525 x?><title>cr525title</title><desc>cr525desc</desc><style>cr525style{}</style><script>cr525script</script>",
+  '<defs><path d="M2 2 L3 3"/></defs>',
+  `<path ${MARKS} d="M10 10 L90 10 L90 90 Z" fill="#33FF02"/><circle ${MARKS} cx="30" cy="70" r="10" fill="#FF0000"/><ellipse ${MARKS} cx="70" cy="30" rx="10" ry="5"/>`,
+  `<g ${MARKS}><path ${MARKS} d="M1 1 L9 9" stroke="#0000FF"/></g><a href="http://cr525.example" ${MARKS}><path d="M3 3 L4 4"/></a>`,
+  '<image href="cr525.png" width="5" height="5"/></svg>',
+].join("");
+r3("r3_sprite_drawn", uml(`sprite $s ${SPRITE}`, "title <$s> t", "class A"));
+r3("r3_img_data",uml("title <img data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=>", "class A"));
 r3("r3_preserve_aspect_ratio", uml('skinparam preserveAspectRatio cr525" data-cr525="1', "class A"));
 r3("r3_dimension_style", uml("skinparam svgDimensionStyle false", "class A"));
 r3("r3_qualified_name", uml('class "a\\" data-cr525=\\"1" as X', 'class "<!--cr525-->" as Y'));
