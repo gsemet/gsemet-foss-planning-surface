@@ -9,3 +9,7 @@ Destination: next batch (3-ready).
 - 2026-12-01, Chief of Staff, shown to the owner with no objection: the latest release on PyPI
   at the start of batch-11 is okf-schema **0.19.0**; the target is `okf-schema>=0.19.0`, with
   `uv.lock` at 0.19.0. The owner asked for it in batch-11.
+- 2026-12-01, Chief of Staff, rulings on the specification's open questions:
+  1. The W2 warnings (26 old, 9 new) stay in this CR. They are explained in the PR, and no
+     follow-up is filed now.
+  2. The dated entry in `requirements/tiers/log.md` stays, as for the 0.18.1 bump.
