@@ -97,7 +97,7 @@ Files under `work/coder/`:
 
 | path | content |
 | --- | --- |
-| `probe/corpus.ts` | the sources of the corpus, tagged with the row or Known issue each covers |
+| `probe/corpus.ts` | the sources of the corpus and their tags |
 | `probe/probe.ts`, `probe/run.sh` | the probe and its wrapper |
 | `out/results.json` | each case (id, group, tags, source lines) and each render (page state, what the engine drew, SHA-256 of the SVG) |
 | `out/pictures.jsonl.gz` | the 2842 SVG strings of the first run, one JSON line per `<case>@<mode>` |
@@ -384,11 +384,11 @@ exhaustive test of a route.
 
 | route of the specification | cases | what the engine wrote |
 | --- | --- | --- |
-| text escaping into `<text>` | `r3_text_markup`, `r3_text_markup_json` (a comment, a PI, `<defs>` and a `data-` attribute written as text) | the injected markup as text only |
+| text escaping into `<text>` | `r3_text_markup`, `r3_text_markup_json` (a comment, `<defs>` and a `data-` attribute written as text, in the first with a PI too) | the injected markup as text only |
 | links and tooltips | `r3_link_tooltip` | the injection as text, and no `<a>` |
 | links and tooltips | `r3_link_valid` | `<a>` elements whose `href` and `xlink:href` are the source's URLs, and whose `title` and `xlink:title` are its tooltips |
 | SVG sprite | `r3_sprite_svg` (a comment and a `data-` rectangle) | nothing of the sprite: the group of the title holds only the text " t" |
-| SVG sprite | `r3_sprite_drawn` | the sprite is drawn: before the text " t", 6 elements (`path`, `path`, `circle`, `path`, `path`, `path`) with the geometry and colours the source chooses, under the attributes `d`, `cx`, `cy`, `r`, `fill`, `stroke`, `stroke-width` only. The sprite's comment, PI, title, description, style, script, image, link and its `data-`, `class` and `id` attributes are not in the SVG |
+| SVG sprite | `r3_sprite_drawn` | the sprite is drawn: before the text " t", 6 elements, one for each shape the sprite holds, the one in its `<defs>` included (`path`, `path`, `circle`, `path` for the `ellipse`, `path`, `path`), at the source's coordinates moved and scaled, with its colours `#33FF02`, `#FF0000` and `#0000FF`, under the attributes `d`, `cx`, `cy`, `r`, `fill`, `stroke`, `stroke-width` only. The sprite's comment, PI, title, description, style, script, image, link and its `data-`, `class` and `id` attributes are not in the SVG |
 | `<img>` | `r3_img_data` | the text "[img TBD42102]", and no `<image>` element |
 | other creole tags | `r3_font_attribute` | `font-family="a' data-cr525='1"`: the source chooses an attribute value, and does not break out of it |
 | other creole tags | `r3_font_element` | `font-family="a'/"`, the rest as text |
@@ -397,7 +397,7 @@ exhaustive test of a route.
 | skinparams that write attributes | `r3_link_target`, `r3_link_target_inject` (`svgLinkTarget`) | the link has `target="_top"`; the value of the skinparam is not written |
 | skinparams that write attributes | `r3_preserve_aspect_ratio`, `r3_dimension_style` | no attribute added to the root (`xmlns`, `version`, `viewBox`, `width`, `height`) |
 | names that become `data-` values | `r3_group_name` | `data-qualified-name="p. data-cr525..1"`: the source chooses a `data-*` value |
-| names, stereotypes | `r3_group_name_comment`, `r3_qualified_name`, `r3_stereotype`, `r3_stereotype_comment` | the injected names and stereotypes in `<text>` only; `data-qualified-name` holds the aliases |
+| names, stereotypes | `r3_group_name_comment`, `r3_qualified_name`, `r3_stereotype`, `r3_stereotype_comment` | the injected names and stereotypes in `<text>` only; `data-qualified-name` holds the alias or the plain class name (`P`, `P.A`, `X`, `Y`, `A`) |
 | colours | `r3_author_colors` | `fill` values the source chooses |
 
 The wider route is drawing syntax. The five twins (`probe/corpus.ts`, "Twins"; `out/twins.txt`)

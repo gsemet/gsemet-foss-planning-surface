@@ -341,8 +341,13 @@ pin("With `--extra` there is no comparison with the record.", 'if [ "$#" -eq 0 ]
 logic("The `@start` kinds, and what each of their draws showed outside the SVG:")
 logic("To check this record against `work/coder/out/`, the probe's scripts, the engine and the worktree (its pinned "
       "statements; last line `failed checks 0`):")
-logic("| `out/results.json` | each case (id, group, tags, source lines) and each render (page state, what the engine "
-      "drew, SHA-256 of the SVG) |")
+pin("| `probe/corpus.ts` | the sources of the corpus and their tags |", all("spec" in c for c in cases.values()))
+pin("| `out/results.json` | each case (id, group, tags, source lines) and each render (page state, what the engine "
+    "drew, SHA-256 of the SVG) |",
+    all({"id", "group", "spec", "lines"} <= set(c) for c in cases.values())
+    and all({"state", "truth", "sha256"} <= set(r) for r in renders.values()))
+pin("| `out/candidates.tsv` | the candidate marks per kind, with the criterion each fails and a case |",
+    all(r["verdict"].startswith("fails R") for r in rows))
 pin(f"| `out/pictures.jsonl.gz` | the {len(pictures)} SVG strings of the first run, one JSON line per `<case>@<mode>` |",
     "first.get(key)" in probe and len(pictures) == len(renders))
 differing_samples = ["r3_font_attribute.light", "theme_blueprint_fail_banner.light"]
@@ -359,9 +364,11 @@ logic("| `out/start-kinds.txt`, `out/start-kinds-outside.json` | the start kinds
 diagram = read("src/page/modules/plantumlDiagram.ts")
 pin("It reads each SVG from the `data:` URL of the figure's image, which the page builds from the string the engine "
     "passed to `onSuccess`, whatever the page's state.",
-    "myst-plantuml-image" in probe and "data:image/svg+xml" in diagram and len(re.findall(r"showImage\(", diagram)) >= 3
+    'querySelector("img.myst-plantuml-image")' in probe and "data:image/svg+xml" in diagram
+    and "showImage(diagram, result.svg, source);" in diagram and "onSuccess: (svg: string) => void" in diagram
+    and 'isEngineErrorPicture(svg, source) ? "error" : "rendered"' in diagram
     and {renders[k]["state"] for k in renders} == {"error", "rendered"} and set(pictures) == set(renders))
-logic("- Each source runs in the light and the dark mode.")
+pin("- Each source runs in the light and the dark mode.", set(renders) == {f"{i}@{m}" for i in cases for m in modes})
 pin("In each invocation the corpus is drawn twice, the second time with the cases and the modes in reverse order (the "
     f"{len(include_ids)} include cases keep their order).",
     "[[1, cases], [2, [...cases].reverse()]]" in probe and "[...MODES].reverse()" in probe
@@ -539,20 +546,25 @@ section = record.split("### S8 rows of DIAG-032")[1].split("Row 132 names places
 table = [x for x in section.split("\n") if re.match(r"\| 1\d\d,", x)]
 check(sorted({int(x[2:5]) for x in table}) == list(range(123, 136)), "S8 rows 123 to 135 in the table")
 state_wrong = []
+places = ("json_value yaml_value title json_title note message salt creole mindmap_root wbs_root mainframe header "
+          "footer legend caption comment terminal special ebnf_comment").split()
 for text in table:
     number = int(text[2:5])
     cells = text.split("|")[2]
     row_ids = []
     for token in re.findall(r"`([^`]+)`", cells):
-        if re.match(r"(base_|s\d_|r_|fix_|theme_|inc_|k14)", token) is None or "*" in token or "<theme>" in token:
+        if (re.match(r"(base_|s\d_|r_|fix_|theme_|inc_|k14)", token) is None or "*" in token or "<theme>" in token
+                or "<place>" in token):
             continue
         row_ids += ids(token)
     if "s5_char_U0001" in cells:
         row_ids += [f"s5_char_U{n:04X}" for n in range(1, 33) if f"s5_char_U{n:04X}" in cases]
     if "<theme>" in cells:
         row_ids += [i for i in theme_ids if re.search("_fail_|_inside_" if number == 130 else "_writes_", i)]
-    if "r_hand_" in cells or number == 132:
-        row_ids = sorted(set(row_ids))
+    if "r_<place>_<kind>" in cells:
+        named = cells.split("`r_<place>_<kind>` for ")[1].split(";")[0].replace(" ", "").split(",")
+        check(named == places, "the places of row 132")
+        row_ids += [f"r_{p}_{k}" for p in named for k in kinds]
     row_ids = sorted(set(row_ids))
     tag = f"S8-{number - 122}"
     tagged = [i for i in row_ids if i in cases and not any(s == tag or s.startswith(tag + "-")
@@ -573,6 +585,7 @@ for text in table:
     if untagged:
         print("  untagged", number, untagged[:10])
 logic("| S8 row (file line) | case ids |")
+logic("`<kind>` is each of banner, unsupported, json, yaml, ebnf.")
 pin("In both modes, the cases of this table get the page state their row gives, except `s9_unsupported_title` (see its "
     "row).", not state_wrong and state("s9_unsupported_title", "rendered"))
 if state_wrong:
@@ -584,9 +597,13 @@ check(grouped(ids("s6_{U2003,U3000,UFEFF,U202F}_{json_valid,uml_valid}"), "drawn
 check(all(without_pi(svg("s9_unsupported_title", m)) == without_pi(svg("base_unsupported", m)) for m in modes)
       and "title" in source("s9_unsupported_title") and group("s9_unsupported_title") == "fail",
       "s9_unsupported_title picture")
-places = ("json_value yaml_value title json_title note message salt creole mindmap_root wbs_root mainframe header "
-          "footer legend caption comment terminal special ebnf_comment").split()
-logic("Row 132 names places, and styles or themes. The corpus does not cross each place with each of them:")
+pin("Row 132 names places, and styles or themes. The corpus does not cross each place with each of them:",
+    {i for i in cases if i.startswith(("r_hand_", "r_style_"))}
+    == {f"r_hand_{n}_{k}" for n in ("sketchy_outline", "option_handwritten", "skinparam_handwritten") for k in kinds}
+    | {f"r_hand_ebnf_{n}_{k}" for n in ("sketchy_outline", "option_handwritten", "skinparam_handwritten") for k in kinds}
+    | {f"r_style_{k}" for k in kinds} | {f"r_style_ebnf_{k}" for k in kinds}
+    and {i for i in cases if i.startswith("theme_") and "_writes_" in i} == {f"theme_{t}_writes_{k}" for t in themes
+                                                                           for k in kinds})
 pin("- the `r_<place>_<kind>` cases set no style and no theme;",
     all(not re.search(r"<style>|!theme|skinparam|!option", source(f"r_{p}_{k}")) for p in places for k in kinds))
 hand = {"sketchy_outline": "!theme sketchy-outline", "option_handwritten": "!option handwritten true",
@@ -972,9 +989,10 @@ def kept_in_text(i, *tokens):
 
 
 markup = ("r3_text_markup", "r3_text_markup_json")
-pin("| text escaping into `<text>` | `r3_text_markup`, `r3_text_markup_json` (a comment, a PI, `<defs>` and a `data-` "
-    "attribute written as text) | the injected markup as text only |",
-    all(all(x in source(i) for x in ("<!--", "<?", "<defs", "data-")) and kept_in_text(i, "cr525", "CR525")
+pin("| text escaping into `<text>` | `r3_text_markup`, `r3_text_markup_json` (a comment, `<defs>` and a `data-` "
+    "attribute written as text, in the first with a PI too) | the injected markup as text only |",
+    "<?" in source("r3_text_markup")
+    and all(all(x in source(i) for x in ("<!--", "<defs", "data-")) and kept_in_text(i, "cr525", "CR525")
         and both(i, lambda v: re.search("cr525", " ".join(re.findall(r">([^<]*)</text>", v)), re.I)) for i in markup))
 pin("| links and tooltips | `r3_link_tooltip` | the injection as text, and no `<a>` |",
     kept_in_text("r3_link_tooltip", "cr525") and both("r3_link_tooltip", lambda v: not re.search(r"<a[\s>]", v))
@@ -1011,17 +1029,33 @@ def sprite_ok(v):
     elements = re.findall(r"<(\w+)\b([^<>]*)>", inner)
     drawn_shapes = [(n, attributes(" " + a)) for n, a in elements[:-1]]
     allowed_names = {"d", "cx", "cy", "r", "fill", "stroke", "stroke-width"}
-    colours = set(re.findall(r"#[0-9A-Fa-f]{6}", source("r3_sprite_drawn")))
+    colours = {"#33FF02", "#FF0000", "#0000FF"}
+    used = {x for _, a in drawn_shapes for x in a.values() if x.startswith("#")}
+    held = re.search(r"<svg\b.*?</svg>", source("r3_sprite_drawn")).group(0)
+    # The circle (centre 30,70, radius 10) gives the scale and the offset.
+    circle = next(a for n, a in drawn_shapes if n == "circle")
+    scale = float(circle["r"]) / 10
+    offset = float(circle["cx"]) - 30 * scale
+
+    def near(got, sent):
+        return abs(float(got) - (offset + int(sent) * scale)) < 0.1
+
+    sent = [p for d in re.findall(r'<path\b[^<>]*\sd="([^"]*)"', held) for p in re.findall(r"[ML](\d+) (\d+)", d)]
+    got = [p for n, a in drawn_shapes if n == "path" for p in re.findall(r"[ML](\d+\.?\d*),(\d+\.?\d*)", a["d"])]
     return ([n for n, _ in drawn_shapes] == shape_names and elements[-1][0] == "text"
+            and re.findall(r"<(path|circle|ellipse)\b", held) == ["path", "path", "circle", "ellipse", "path", "path"]
+            and re.search(r"<defs><path\b", held) and near(circle["cy"], 70) and len(sent) > 0
+            and all(any(near(x, a) and near(y, b) for x, y in got) for a, b in sent)
+            and colours <= used <= colours | {"#000000", "#FFFFFF"} and all(c in held for c in colours)
             and re.search(r">(\xa0| |&#160;)?t</text>\s*$", inner)
             and all(set(a) <= allowed_names for _, a in drawn_shapes)
-            and {x for _, a in drawn_shapes for x in a.values() if x.startswith("#")} <= colours
             and "cr525" not in without_pi(v).lower())
 
 
-pin("| SVG sprite | `r3_sprite_drawn` | the sprite is drawn: before the text \" t\", 6 elements (`path`, `path`, "
-    "`circle`, `path`, `path`, `path`) with the geometry and colours the source chooses, under the attributes `d`, `cx`, "
-    "`cy`, `r`, `fill`, `stroke`, `stroke-width` only.", both("r3_sprite_drawn", sprite_ok))
+pin("| SVG sprite | `r3_sprite_drawn` | the sprite is drawn: before the text \" t\", 6 elements, one for each shape the "
+    "sprite holds, the one in its `<defs>` included (`path`, `path`, `circle`, `path` for the `ellipse`, `path`, "
+    "`path`), at the source's coordinates moved and scaled, with its colours `#33FF02`, `#FF0000` and `#0000FF`, under "
+    "the attributes `d`, `cx`, `cy`, `r`, `fill`, `stroke`, `stroke-width` only.", both("r3_sprite_drawn", sprite_ok))
 sprite_source = source("r3_sprite_drawn")
 pin("The sprite's comment, PI, title, description, style, script, image, link and its `data-`, `class` and `id` "
     "attributes are not in the SVG |",
@@ -1036,7 +1070,7 @@ pin("| `<img>` | `r3_img_data` | the text \"[img TBD42102]\", and no `<image>` e
 pin("| other creole tags | `r3_font_attribute` | `font-family=\"a' data-cr525='1\"`: the source chooses an attribute "
     "value, and does not break out of it |",
     both("r3_font_attribute", lambda v: any(attributes(t).get("font-family") == "a' data-cr525='1" for t in tags(v))
-         and not any("data-cr525" in attributes(t) for t in tags(v))) and "a' data-cr525='1" in source("r3_font_attribute"))
+         and not any("data-cr525" in attributes(t) for t in tags(v))) and 'a" data-cr525="1' in source("r3_font_attribute"))
 pin("| other creole tags | `r3_font_element` | `font-family=\"a'/\"`, the rest as text |",
     both("r3_font_element", lambda v: any(attributes(t).get("font-family") == "a'/" for t in tags(v))
          and "cr525" not in re.sub(r'font-family="a\'/"', "", outside_text(v)).lower()))
@@ -1078,25 +1112,25 @@ pin("| names that become `data-` values | `r3_group_name` | `data-qualified-name
 named = ("r3_group_name_comment", "r3_qualified_name", "r3_stereotype", "r3_stereotype_comment")
 
 
-def aliases_only(i):
-    declared = set(re.findall(r"\bas (\w+)", source(i)))
+def plain_names(i):
+    declared = set(re.findall(r"\bas (\w+)", source(i))) | set(re.findall(r"(?m)^class (\w+)", source(i)))
 
     def test(v):
-        without_text = outside_text(v)
         held = names_of(v)
-        return "cr525" not in without_text.lower() and bool(held) and all(
-            part in declared for value in held for part in value.split(".") if part)
+        return "cr525" not in outside_text(v).lower() and bool(held) and all(
+            part in declared for value in held for part in value.split("."))
 
     return both(i, test)
 
 
 pin("| names, stereotypes | `r3_group_name_comment`, `r3_qualified_name`, `r3_stereotype`, `r3_stereotype_comment` | "
-    "the injected names and stereotypes in `<text>` only; `data-qualified-name` holds the aliases |",
-    all(aliases_only(i) for i in named))
+    "the injected names and stereotypes in `<text>` only; `data-qualified-name` holds the alias or the plain class name "
+    "(`P`, `P.A`, `X`, `Y`, `A`) |",
+    all(plain_names(i) for i in named)
+    and all({n for i in named for n in names_of(svg(i, m))} == {"P", "P.A", "X", "Y", "A"} for m in modes))
 pin("| colours | `r3_author_colors` | `fill` values the source chooses |",
-    both("r3_author_colors", lambda v: {c.upper() for c in re.findall(r"#[0-9A-Fa-f]{6}", source("r3_author_colors"))}
-         <= {attributes(t).get("fill", "").upper() for t in tags(v)}) and re.search("#[0-9A-Fa-f]{6}",
-                                                                                      source("r3_author_colors")))
+    both("r3_author_colors", lambda v: {"#33FF02", "#FF0000"} <= {attributes(t).get("fill") for t in tags(v)})
+    and all(c in source("r3_author_colors") for c in ("#33FF02", "#FF0000")))
 route_table = record.split("## R3: what a source")[1].split("The wider route")[0]
 check(sorted(t for l in route_table.split("\n") if l.startswith("|") for t in re.findall(r"`(r3_\w+)`", l.split("|")[2]))
       == sorted(r3_ids), "the R3 table names each R3 source once")
@@ -1146,6 +1180,7 @@ pin(f"- HTML export: {repeat['exportBatches']} batches, {repeat['exportPictures'
     "preview.", repeat["exportDifferentFromPreview"] == [])
 pin(f"The {len(include_ids)} include cases are not part of the export comparison.",
     repeat["exportPictures"] == (len(cases) - len(include_ids)) * 4)
+logic("## R6: from the SVG alone")
 pin("The candidate marks are read from the SVG string alone.",
     "function readSvg(svg: string): Parsed" in probe and "parsed.set(svg, await page.evaluate(readSvg, svg))" in probe)
 pin("Where it is not empty, the content of the `plantuml-src` instruction is text taken from the source: a test that "
