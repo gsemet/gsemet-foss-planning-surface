@@ -1,210 +1,178 @@
 Head: 1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39
 
-# CR-526 verification, second pass (same head)
+# CR-526 verification, third pass (the PR description only, same head)
 
-- Base: `860e9424f0c164ab30822a7a6b07d94af8b8b5b9`. PR #560. Previous judgment: `work/verify-1.md`.
+- Base: `860e9424f0c164ab30822a7a6b07d94af8b8b5b9`. PR #560. Previous judgments: `work/verify-1.md`, `work/verify-2.md`.
 - `<wt>`: the CR worktree; `<V>`: `work/verifier/` of the CR folder; `<ws>`: the harness's made-up workspace.
-- The head and the base have not moved: the code claims 2 to 9 are carried; the posted description is judged again.
-- Result: the code does what AC1 to AC8 ask. The two sentences failed before are replaced. The description still fails on two points: one false sentence (claim 15) and proofs that name no SHA (claim 17).
+- Head and base have not moved: the code claims (13 to 20) are carried, not run again. The posted description is judged.
+- Result: the two failures of the second pass (a false sentence in Known gaps, proofs naming no SHA) are fixed. The posted description holds.
 
 ## 1. Head and PR: PASS (1ea4cd7, judged now)
 
-`git rev-parse HEAD; git status --porcelain | wc -l; git ls-remote origin <branch> refs/heads/main; gh pr view 560 --json headRefOid,baseRefName,isDraft,state,updatedAt`
+`git rev-parse HEAD; git status --short --branch; gh pr view 560 --json headRefOid,baseRefOid,isDraft,state,mergeStateStatus,updatedAt; git ls-remote origin refs/heads/main <branch ref>`
 
 ```
 1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39
-0
+## chantier/batch-11/cr-526-fix-include-in-a-plantuml-diagram-read-f      (no changed file)
+{"baseRefOid":"860e9424f0c164ab30822a7a6b07d94af8b8b5b9","headRefOid":"1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39","isDraft":true,"state":"OPEN","mergeStateStatus":"CLEAN","updatedAt":"2026-12-01T18:33:19Z"}
 1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39  refs/heads/chantier/batch-11/cr-526-fix-include-in-a-plantuml-diagram-read-f
 860e9424f0c164ab30822a7a6b07d94af8b8b5b9  refs/heads/main
-{"baseRefName":"main","headRefOid":"1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39","isDraft":true,"state":"OPEN","updatedAt":"2026-12-01T18:21:43Z"}
 ```
 
-## 2. AC1, refused on the base and drawn at the head, both cases: PASS (1ea4cd7, before state at 860e942)
+## 2. What changed in the description: (1ea4cd7, judged now)
 
-carried from 1ea4cd7: head, base and patch unchanged (claim 1).
-`fnm exec --using=24 -- node --import ./scripts/register-myst-patches.mjs <V>/harness.cjs <built tree> <empty folder> ac1-uml ac1-included`
+`gh pr view 560 --json body -q .body | diff --strip-trailing-cr - work/pr-body.md` -> only the CLI's trailing blank line: posted = `work/pr-body.md`.
 
-```
-<V>/run-base-ac1.log  state=error "... PlantUML file participants.puml could not be read."  (flow.puml)
-                      state=error "... PlantUML file roles.puml could not be read."         (review.md)
-                      == ac1-uml ac1-included: checks=6 not-ok=6   (the checks state the fixed behaviour)
-<V>/run-head-ac1.log  state=rendered texts=["Writer","Reviewer",...]   include from <ws>/docs/diagrams/flow.puml ok:true
-                      state=rendered texts=["Author","Editor",...]     include from <ws>/docs/chapters/review.md ok:true
-                      == ac1-uml ac1-included: checks=6 not-ok=0
-```
+`diff work/pr-body.verified-2.md work/pr-body.md` -> the headers of both Impacts tables (`Before (860e942)`, `After (1ea4cd7)`), the Impacts intro ("before at 860e942 and after at 1ea4cd7"), the Test plan items "New or changed tests", "Requirements" and "Changelog" (SHA added), Known gaps bullet 2 (rewritten), one trailing blank line removed. Nothing else.
 
-## 3. Real flow, host and default matrix, patch and bound: PASS (1ea4cd7)
+## 3. Form: PASS (1ea4cd7, judged now)
 
-carried from 1ea4cd7: same head. Same harness, `patch gate matrix` (`<V>/run-head-flow.log`) and `patch bound sbs` (`<V>/run-head-patch-bound-sbs.log`).
+`node <V>/pr-render.cjs <wt> <V>/pr560-body-3.json <V>/pr560-mermaid-3.png` (`<V>/pr-description-3.log`, first line the head, `EXIT=0`), and counts in `body_html` (`gh api .../pulls/560`, `application/vnd.github.full+json`):
 
 ```
-run-head-flow.log (checks=27 not-ok=1: the first `patch` scenario started with no diagram, so a reload was due; corrected, rerun below)
-  invented from refused; data-plantuml-base of raw HTML refused; outside the workspace refused;
-  after a document switch the old base refused, served again after the new render
-  builtin-trusted: drawn, served; builtin-restricted: drawn, a file above the document's folder refused
-  usejar-trusted: "The built-in PlantUML engine is not in use."; usejar-no-processes: builtin, drawn
-run-head-patch-bound-sbs.log (checks=9 not-ok=0)
-  content patch without reload, diagram drawn; base of an earlier applied render served
-  base 6 of 1030 refused, 7 and 1030 served; base 7 accepted again after the render is applied again
+mermaid blocks: 1 images in the body: 4 STALE marks: 0
+sections: Summary | Deliverables | Changes | Impacts | Blast radius | Test plan | Autonomous decisions | Known gaps | Internal references
+block 1: drawn, five messages in order            (picture opened)
+<h2 9   <table 2   <tr 8   <img 4   type="checkbox" 6   <details 0
+th: Engine and trust, Before (860e942), After (1ea4cd7), Case, Before (860e942), After (1ea4cd7)
 ```
 
-`git diff 860e9424..HEAD --stat` lists no `plantUmlRenderer.ts` (JAR code unchanged). Raw HTML (`<V>/raw-probe.cjs`, `<V>/raw-html-render.log`): `plantUmlBases` holds only the `{uml}` file.
+No fold: `.github/PULL_REQUEST_TEMPLATE.md` ranks above the chantier template and has the same flat sections.
 
-## 4. AC2, the new tests guard the fix: PASS (1ea4cd7)
+On the posted body: `grep -ciw "$USERNAME"` -> 0 (the home folder has the same name); closing keyword before `#<n>` -> 0; `STALE|UNVERIFIED` -> 0; CR, batch and role names: one line, `110:- CR-526 include-fix` under Internal references. "Part of #557" with no closing keyword is what the specification asks (lines 224-228).
 
-carried from 1ea4cd7: same head. Head tests in a detached base tree (`git checkout 1ea4cd7 -- test/`, `npm run compile`, `node ... --test` on the five changed files):
+## 4. Images: PASS (1ea4cd7, before at 860e942, judged now)
 
-```
-<V>/ac2-base-with-head-tests.log    compile EXIT=2;  tests 43 | pass 35 | fail 8
-<V>/ac2-head-src-in-base-tree.log   compile EXIT=0;  tests 43 | pass 43 | fail 0
-<V>/ac2-mutations.log (python -I <V>/mutate.py <tree>)   M1 to M9 each CAUGHT, then restored 43/43
-```
+`curl -sL -w '%{stderr}%{http_code} %{content_type}\n' <asset URL> | sha256sum` against `sha256sum <V>/evidence/*.png`; the four local files, identical bytes, opened.
 
-## 5. AC3, invented `from` refused, switch clears, dropped base refused until re-render: PASS (1ea4cd7)
+| Asset | HTTP | SHA-256 (start), downloaded = local | Local file | What it shows |
+| --- | --- | --- | --- | --- |
+| 7cf15e13 | 200 image/png | 7a5f98a852483e73 | before-uml-file.png | "participants.puml could not be read" |
+| cef23c88 | 200 image/png | 4fd8e534f535865f | after-uml-file.png | Writer and Reviewer diagram |
+| 49ae0642 | 200 image/png | 7e30a0ce18be8397 | before-included-doc.png | "roles.puml could not be read" |
+| 73f58c5f | 200 image/png | 1b37f9b98070037f | after-included-doc.png | Author and Editor diagram |
 
-carried from 1ea4cd7: same head; the tests of claim 4 pass in `<V>/head-just-check.log` lines 2054-2055 and 5267-5270, and the real flow of claim 3.
+Each sits in the cell and has the alt text of its picture. No picture shows a path, the account name or the home folder.
 
-## 6. AC4, read rules unchanged: PASS (1ea4cd7)
+## 5. SHAs of the proofs: PASS (1ea4cd7, judged now)
 
-carried from 1ea4cd7: same head and base.
+`grep -noE '860e942...|1ea4cd7...|ced2f57...'` on the posted body: lines 47, 55, 57 (both Impacts tables and the intro: 860e942 and 1ea4cd7), 72-73 (new tests), 75 (requirements), 76 (changelog), 77-78 (local gates), 80 (review), 81 (CI). Every Test plan item and both picture captions (intro and column headers) name their SHA. `<V>/evidence/before-after.md`: "Before: base 860e942... After: head 1ea4cd7...".
 
-```
-git diff 860e9424..HEAD -- src/core/render/plantUmlIncludes.ts src/core/security/ | wc -c   -> 0
-git diff --stat 860e9424..HEAD -- test/core/render/plantUmlIncludes.test.ts test/page/modules/plantumlDiagram.test.ts | wc -l   -> 0
-```
+## 6. Test plan "New or changed tests": PASS (1ea4cd7 tests on 860e942)
 
-## 7. AC5, no assertion removed or weakened: PASS (1ea4cd7)
+carried from 1ea4cd7: head and base unchanged. `<V>/ac2-base-with-head-tests.log`: first line `860e9424...`, `compile EXIT=2`, `tests 43`, `pass 35`, `fail 8`. The text now says which side is which, as run.
 
-carried from 1ea4cd7: same diff. `git diff 860e9424..HEAD -- test/ | grep -E "^-[^-]"`: seven removed lines, none an assertion, each replaced by an extended one.
+## 7. Test plan "Requirements" at 1ea4cd7: PASS
 
-## 8. AC6 requirements and AC7 docs: PASS (1ea4cd7)
-
-carried from 1ea4cd7: same head. `<V>/head-requirements.log`:
+carried from 1ea4cd7: head unchanged. `<V>/head-requirements.log`, first line `1ea4cd7b...`; the commands of the `just requirements-update` recipe (justfile lines 194-196):
 
 ```
-okfreq validate: 1231 requirements, 0 errors, 26 warnings    lint EXIT=0
-update-coverage: 0 files updated, 0 indexes updated          update EXIT=0 ; git status --porcelain: empty
-scripts/release_notes.py --check: ok                         release-notes EXIT=0
-git diff 860e9424 -- requirements/tiers/strs/ | wc -c  -> 0
+okfreq update-coverage requirements        0 files updated
+okfreq lint requirements --prose ...       0 indexes updated, 0 requirement OKF projections updated; update EXIT=0
+--- git status --porcelain after update:   (empty)
 ```
 
-DIAG-053, DIAG-068, `requirements/tiers/log.md`, `docs/user/plantuml.md` and the `## Unreleased` CHANGELOG line (PR #560, issue #557) read as the specification says.
+DIAG-053, DIAG-068 and the markers: claim 19.
 
-## 9. AC8 gates and CI: PASS (1ea4cd7)
+## 8. Test plan "Changelog" at 1ea4cd7: PASS (judged now)
 
-Local gates, carried from 1ea4cd7: same head. `work/gates/prepush-preflight.log`, first line `ced2f570a278eb3156ffa29f60b585be2b6784b8`, line 6115 `ci-static: passed`, tests 56/56, 5589 (5581 pass, 8 skipped), 116/116; `git diff ced2f570 1ea4cd7b --stat`: `CHANGELOG.md` only. `just check` at the head (`<V>/head-just-check.log`): 0 fail, `EXIT=0`; the other `ci-static` steps (`<V>/head-ci-static-rest.log`): each `EXIT=0`. `handoff`: no long gate is named in chantier.yaml.
+`git diff 860e9424..HEAD -- CHANGELOG.md`: one added bullet under `## Unreleased`, "A PlantUML diagram read from a `.puml` file, or written in a document pulled in by `{include}`, draws its `!include` files with the built-in engine ... (CR-526 include-fix, PR #560, issue #557)".
 
-CI, judged now (2026-12-01T18:29:02Z): `gh pr checks 560`; `gh run view 46705042232 --json headSha,status,conclusion,event`
+## 9. Known gaps bullet 2, first sentence: PASS (1ea4cd7)
+
+"a diagram from a `{uml}` file or an included document that only the old text holds, once the comparison shows it, has its top-level includes refused, as before this change, when no render ... named its file (for example when the preview is opened after the removal)."
+
+carried from 1ea4cd7: head unchanged; the runs are those of the earlier passes, logs read again, picture opened again.
+
+```
+<V>/run-head-sbs.log        {uml}: preview opened after the removal -> participants.puml refused; open before -> served
+<V>/run-base-sbs.log        {uml}: refused in both
+<V>/run-head-sbs-nested.log first line 1ea4cd7; note, list, quote: opened after -> "roles.puml could not be read", ok:false from <ws>/docs/chapters/review.md; open before -> ok:true, drawn
+<V>/sbs-nested-note.png     the "Last commit" side shows the included diagram with that message
+```
+
+"as before this change", also for the included document: `git show 860e9424:src/session/features/plantUml.ts` line 138 `if (message.from !== null && !preview.plantUml.issuedIds.has(message.from))` refuses; `git grep -n issuedIds 860e9424 -- src`: filled only at line 151, from an include answer (no render fills it). The nested case was not run on the base.
+
+## 10. Known gaps bullet 2, second sentence: PASS (1ea4cd7, judged now)
+
+"A removed top-level `{include}` shows no diagram in the comparison; one removed with its note, list or quote does."
+
+- Second half: claim 9, `cards: [{"kind":"removed","diagramsOfLastCommit":1,"visible":true}]` for note, list and quote.
+- First half, runs of the second pass: `run-head-sbs.log` and `run-head-sbs-nested.log` ("nested top", both orders) `cards: []`.
+- First half, more contents of the included document, run now: `python -I <V>/sbs-top.py` (writes `harness-top.cjs`, removed after the run), then `fnm exec --using=24 -- node --import ./scripts/register-myst-patches.mjs <V>/harness-top.cjs <wt> <empty folder> tops` (`<V>/run-head-sbs-top.log`, first line the head, `EXIT=0`):
+
+```
+[ok ] uml-file, in-note, in-list, in-quote, in-dropdown :: cards []
+[ok ] with-paragraph :: [{"kind":"removed","diagrams":0,"text":"An old sentence that goes too."}]
+[ok ] replaced       :: [{"kind":"added","diagrams":0,"text":"A new sentence takes the place of the chapter."}]
+[NOT] in-tabs        :: cards []
+checks=8 not-ok=1
+```
+
+The one NOT is `in-tabs`: its control counted no second diagram before the removal, so it proves nothing either way and is not counted (it also showed no card).
+Cause, read at the head: `mystRenderer.ts` `setIncludedSourceLine` flags every node of an included tree; `src/page/modules/sideBySide.ts` line 10 excludes anything under that flag; `git diff --stat 860e9424..HEAD -- src/page` is empty.
+
+## 11. Test plan "CI green" and "Local gates": PASS (1ea4cd7, judged now)
+
+`gh pr checks 560` at 2026-12-01T18:41:06Z:
 
 ```
 pass (7): checks report static static-windows viewer-graph visual visual-2
 skipping (10): acceptance gallery integration pages perf-547 release release-check stress tag-release toc-loop
-{"conclusion":"success","event":"pull_request","headSha":"1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39","status":"completed"}
 ```
 
-## 10. The posted description, form: PASS (1ea4cd7)
+`work/gates/prepush-preflight.log`: first line `ced2f570...`; `tests 56 pass 56`; `tests 5589 pass 5581 fail 0 skipped 8`; `tests 116 pass 116`; `ci-static: passed`. `git diff --stat ced2f570 1ea4cd7b`: `CHANGELOG.md | 2 +-` only. `release_notes.py --check` (the `release-notes-check` recipe) at 1ea4cd7: `release-notes EXIT=0` in `<V>/head-requirements.log`. `handoff`: no long gate is named in chantier.yaml.
 
-- `gh pr view 560 --json body -q .body | diff - work/pr-body.md` -> no difference: posted = `work/pr-body.md`.
-- `diff work/pr-body.before-r3.md work/pr-body.md`: changed = the Deliverables sentence, the Impacts pictures with their intro, the two Test plan boxes, Known gaps bullets 2 and 3. Nothing else.
-- `gh api .../pulls/560` with `application/vnd.github.full+json`, counted in `body_html`: `<h2` 9, `<table` 2, `<img` 4, `type="checkbox"` 6.
-- `node <V>/pr-render.cjs <wt> <V>/pr560-body.json <V>/pr560-mermaid.png` (`<V>/pr-description-2.log`): `mermaid blocks: 1 images in the body: 4 STALE marks: 0`, the five messages drawn in order.
-- On the posted body: `grep -ciw "$USERNAME"` -> 0 (the home folder has the same name); closing keywords before `#<n>` -> 0; CR, batch and role names: one line, `108:- CR-526` under Internal references. "Part of #557" with no closing keyword is what the specification asks (line 227).
-- Unchanged sentences, carried from 1ea4cd7: the text and the head are the same as in `work/verify-1.md` claim 10.
+## 12. The unchanged text: PASS (1ea4cd7)
 
-## 11. The four uploaded images are the ones produced here: PASS (1ea4cd7, before at 860e942)
+carried from 1ea4cd7: same head, and the diff of claim 2 touches none of it. Summary, Deliverables (`verify-2.md` claim 12: `git grep -c plantUmlBases 860e9424 -- src` -> none), Changes, the Impacts table's rows, Blast radius, Review, Autonomous decisions (`verify-1.md` claim 10), Known gaps bullets 1 (`bound`: base 6 of 1030 refused, 7 and 1030 served) and 3 (`verify-2.md` claim 16: no JAR or `setup-java` in `ci.yml` or the justfile; the real editor jobs run on pushes to `main`), Internal references. Known gaps has a bullet for each gap found; it holds no "None".
 
-`curl -L` without credentials on each `user-attachments` URL of the body (each `http=200 type=image/png`), `sha256sum` against `<V>/evidence/`; each downloaded file opened.
+# Code claims, carried
 
-| Asset | SHA-256 (start), downloaded = local | Local file | Cell in the body | What it shows |
-| --- | --- | --- | --- | --- |
-| 7cf15e13 | 7a5f98a852483e73 | before-uml-file.png | `{uml}`, Before | "participants.puml could not be read" |
-| cef23c88 | 4fd8e534f535865f | after-uml-file.png | `{uml}`, After | Writer and Reviewer diagram |
-| 49ae0642 | 7e30a0ce18be8397 | before-included-doc.png | included, Before | "roles.puml could not be read" |
-| 73f58c5f | 1b37f9b98070037f | after-included-doc.png | included, After | Author and Editor diagram |
+All carried from 1ea4cd7: head, base and patch unchanged. Commands in full in `verify-2.md` claims 2 to 9.
 
-Each alt text matches its picture. No picture shows a path, the account name or the home folder.
+## 13. AC1, refused on the base and drawn at the head, both cases: PASS (1ea4cd7, before at 860e942)
 
-## 12. Changed: the Deliverables sentence: PASS (1ea4cd7, about 860e942)
+`<V>/harness.cjs ... ac1-uml ac1-included`: `run-base-ac1.log` both `state=error ... could not be read`, `checks=6 not-ok=6`; `run-head-ac1.log` both `state=rendered`, `checks=6 not-ok=0`.
 
-"the render gave the host no list of bases, so the second step did not exist: the HTML already carried the base, but the host only accepted a `from` it had given in an earlier include answer, and the first include of such a diagram was refused."
+## 14. Real flow, host and default matrix, patch and bound: PASS (1ea4cd7)
 
-```
-git grep -c plantUmlBases 860e9424 -- src                     -> none (no list, no rememberRenderBases input)
-git show 860e9424:src/core/render/mystNormalize.ts            216: diagramProperties["data-plantuml-base"] = node.data.plantUmlBase;
-git show 860e9424:src/session/features/plantUml.ts            138: if (message.from !== null && !preview.plantUml.issuedIds.has(message.from)) {
-                                                              151:   preview.plantUml.issuedIds.remember(answer.id);
-```
+`... patch gate matrix` and `patch bound sbs`: `run-head-flow.log` invented, raw-HTML, outside-workspace and dropped `from` refused, trusted and Restricted Mode limits as specified (`checks=27 not-ok=1`, the faulty first scenario, rerun); `run-head-patch-bound-sbs.log` `checks=9 not-ok=0`. `git diff 860e9424..HEAD --stat` lists no `plantUmlRenderer.ts`.
 
-The refusal of the first include: claim 2, base.
+## 15. AC2, the new tests guard the fix: PASS (1ea4cd7)
 
-## 13. Changed: the Impacts intro and table: PASS on content, SHA missing (claim 17)
+`ac2-base-with-head-tests.log` 8 of 43 fail; `ac2-head-src-in-base-tree.log` 43 of 43 pass; `ac2-mutations.log` M1 to M9 each CAUGHT.
 
-"drawn from the real render, page and preview controller (outside a VS Code window)": `<V>/harness.cjs` runs the built `PreviewManager` with its controllers, the render worker and the page bundles in headless Chromium, with stand-in editor ports. Pictures: claim 11.
+## 16. AC3, invented `from` refused, switch clears, dropped base refused until re-render: PASS (1ea4cd7)
 
-## 14. Changed: the two Test plan boxes: PASS on content, SHA missing on the first (claim 17)
+The tests pass in `head-just-check.log` (lines 2054-2055, 5267-5270), and claim 14.
 
-- "8 of the 43 tests of the changed test files fail on the previous code": `<V>/ac2-base-with-head-tests.log` `tests 43 | pass 35 | fail 8`; `git diff --stat` lists those five test files. `git diff 860e9424..HEAD -- test/`: the five new tests and the three tests with new assertions are the eight that fail; the other changed lines are imports, a header comment, helpers of the new tests and a field added to stubs.
-- "CI green: at 1ea4cd7, 7 checks pass (...); 10 jobs are skipped on pull requests, among them the real VS Code jobs": claim 9; `integration`, `acceptance` and `stress` are among the 10.
+## 17. AC4, read rules unchanged: PASS (1ea4cd7)
 
-## 15. Changed: Known gaps, second bullet: FAIL (1ea4cd7)
+`git diff 860e9424..HEAD -- src/core/render/plantUmlIncludes.ts src/core/security/ | wc -c` -> 0; the DIAG-054 to DIAG-061 test files unchanged.
 
-First sentence (a `{uml}` diagram only the old text holds): true, carried from 1ea4cd7: same head; `<V>/run-head-sbs.log` lines 29-57 (refused when the preview opened after the removal, served when open before), `<V>/run-base-sbs.log` (refused in both).
+## 18. AC5, no assertion removed or weakened: PASS (1ea4cd7)
 
-Second sentence, "A diagram inside a removed `{include}` is not shown in the comparison.": **false** when the removed `{include}` sits inside another block removed with it. The earlier judgment tried only a top-level `{include}`.
+`git diff 860e9424..HEAD -- test/ | grep -E "^-[^-]"`: seven removed lines, none an assertion.
 
-`python -I <V>/sbs-nested.py` (writes `harness-nested.cjs`, the harness plus one scenario; the generated copy was removed after the run), then
-`fnm exec --using=24 -- node --import ./scripts/register-myst-patches.mjs <V>/harness-nested.cjs <wt> <empty folder> nested` (`<V>/run-head-sbs-nested.log`, first line the head, `EXIT=0`):
+## 19. AC6 requirements and AC7 docs: PASS (1ea4cd7)
 
-```
-== nested top (preview opened after, and open before):   cards: []
-== nested note: the preview opened after the removal
-    cards: [{"kind":"removed","diagramsOfLastCommit":1,"visible":true}]
-    figure side=base base=<ws>/docs/chapters/review.md state=error message="... PlantUML file roles.puml could not be read."
-    include exchanges: [{"path":"roles.puml","from":"<ws>/docs/chapters/review.md","ok":false,...}]
-== nested note: the preview was open before the removal
-    figure side=base base=<ws>/docs/chapters/review.md state=rendered texts=["Author","Editor",...]
-== nested list, nested quote:   the same two outcomes as note
-```
+`head-requirements.log`: `1231 requirements, 0 errors, 26 warnings`, `lint EXIT=0`; `git diff 860e9424 -- requirements/tiers/strs/ | wc -c` -> 0; DIAG-053, DIAG-068, the log entry, `docs/user/plantuml.md` and the changelog read as specified.
 
-Picture, opened (made-up text only): `<V>/sbs-nested-note.png`, the "Last commit" side of the card shows the included diagram with "PlantUML file roles.puml could not be read".
-Cause: `src/page/modules/sideBySide.ts` line 10 keeps included elements from being chosen as blocks, but line 86 copies a chosen block with all its content, so a removed note, list or quote brings its included diagram along. `src/page` is unchanged by this CR: a fault of the description, not of the code. So the bullet also omits that such an included diagram has its includes refused.
+## 20. AC8 gates: PASS (1ea4cd7)
 
-Wording that the runs above support: "... a diagram from a `{uml}` file or an included document that only the old text holds, once the comparison shows it, has its top-level includes refused, as before this change, when no render the preview applied since it last followed another document named its file (...). A removed top-level `{include}` shows no diagram in the comparison." ("as before" for the nested case rests on base `plantUml.ts` line 138; it was not run on the base.)
-
-## 16. Changed: Known gaps, third bullet: PASS (1ea4cd7)
-
-"Not run in a real VS Code window, nor with the Java engine: ..., and the real VS Code jobs run on pushes to `main`."
-
-```
-grep -ciE "setup-java|plantuml\.jar|java -jar" .github/workflows/ci.yml justfile   -> 0 and 0
-ci.yml: release-check `if: github.event_name == 'push' && github.ref == 'refs/heads/main'`;
-        integration, acceptance, stress run when `needs.release-check.result == 'success'` (or a heavy dispatch)
-gh pr checks 560: integration, acceptance, stress skipping
-```
-
-No run of this verification used a VS Code window or a JAR.
-
-## 17. Proofs that name no SHA: FAIL (1ea4cd7)
-
-`help verifier-description`: the description fails when "a proof does not name its SHA"; the chantier template, which applies where the project template is silent, asks it of "the Test plan items and the screenshot captions (before at the base's SHA, after at the head's)". `grep -nE "SHA|860e942|at (1ea4cd7|ced2f57)" work/pr-body.md` finds no base SHA anywhere, and no SHA on:
-
-- the Impacts intro, table headers and alt texts (the four pictures: before at `860e942`, after at `1ea4cd7`);
-- Test plan "New or changed tests" (the head tested and the previous code, `860e942`);
-- Test plan "Requirements" and "Changelog" (`1ea4cd7`). The earlier judgment passed over these two.
-
-"Local gates", "Review" and "CI green" name theirs.
+`head-just-check.log` 0 fail, `EXIT=0`; the other `ci-static` steps `EXIT=0` (`head-ci-static-rest.log`); CI: claim 11.
 
 ## Notes, not failing
 
-- The pictures are `user-attachments` uploads. The project's `pull-request.guidelines.md` ("Screenshots in the PR") asks for raw blobs on an `-assets` branch linked by raw URL, and for captures of the e2e or visual run; the chantier template asks for the forge's upload. The project guideline ranks higher: reported as a conflict.
-- Commit check runs also list `github-advanced-security` (success), absent from `gh pr checks`.
-- In every comparison run, a card's diagram is drawn only after the page draws diagrams again (a theme switch); `src/page` is unchanged here.
-- One command of this pass was refused and dropped, a needless redirect: "refused: a shell write to /tmp/ignore is outside the folders this agent may write in (...); the shell follows the same rule as Write and Edit". The check was then run with no file write.
-- Removed after use, all created by this pass: `work/scratch/nv2`, `nv3`, `pr-images-verify2` (harness pages hold local paths), `<V>/harness-nested.cjs`.
+- Claim 9's condition is the usual one, not the only one: the host also accepts an id it gave in an earlier include answer (`git grep -n issuedIds HEAD -- src/session`: `plantUml.ts:165` remembers `answer.id`). A removed diagram whose own file another diagram had `!include`d would be served though no render named it. Read from the code, not run; it narrows the gap and hides none.
+- The pictures are `user-attachments` uploads from a harness; the project's `pull-request.guidelines.md` ("Screenshots in the PR") asks for e2e or visual captures on an `-assets` branch. Already reported as a rule conflict; the project guideline ranks higher.
+- In the comparison runs, a card's diagram is drawn only after the page draws diagrams again (a theme switch); `src/page` is unchanged here.
+- Removed after use, created by this pass: `<V>/harness-top.cjs`, `work/scratch/nv3top` (harness pages hold local paths).
 
 ## Not run
 
 - No VS Code window and no JAR; the real editor jobs are skipped on the PR.
-- `just preflight` as one command was not run at the head (claim 9).
+- `just preflight` as one command was not run at the head (claims 11, 20).
 
-NOT VERIFIED
+VERIFIED
