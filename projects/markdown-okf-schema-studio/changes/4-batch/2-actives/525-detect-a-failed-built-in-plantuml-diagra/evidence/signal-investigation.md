@@ -52,8 +52,9 @@ it twice (`out/cr525/results`, `out/cr525/results-b`; each run draws the whole c
 compares the eleven result files with each other and with `work/coder/out/`. Expected:
 
 - `type check of the probe: exit 0`;
-- two lines `cases 1376; renders per run 2752; differ between runs 86; export pictures differing 0;
-  mismatches 14`;
+- two lines `probe into out/cr525/<folder>: exit 0 (cases 1376; renders per run 2752; differ between
+  runs 86; export pictures differing 0; mismatches 14)`, with `results` and `results-b` as
+  `<folder>`;
 - `both invocations: same <file>` and `against the record: same <file>` for `results.json`,
   `analysis.json`, `summary.txt`, `counts.json`, `coverage.json`, `mismatches.txt`, `twins.txt`,
   `outside.json`, `repeat-and-export.json`, `candidates.tsv`, `pictures.jsonl.gz`;
@@ -446,7 +447,8 @@ The bundle's text holds 20 `createElementNS`, one `createProcessingInstruction` 
 
 ## R5: stability
 
-- Between the two invocations of `run.sh` all eleven result files are byte identical.
+- Between the two invocations of the probe that `run.sh` makes, all eleven result files are byte
+  identical.
 - Within one invocation the two corpus runs differ in 86 of 2752 renders: 84
   `theme_<theme>_fail_banner` (42 themes, 2 modes), where only a text differs ("Assumed diagram
   type: class" against "sequence": the engine's answer depends on what it drew before), and
