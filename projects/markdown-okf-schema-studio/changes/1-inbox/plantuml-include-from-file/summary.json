@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Fix !include in a PlantUML diagram read from a file or an included doc",
+  "summary": "Spec written: the host accepts as include parent the PlantUML bases the applied renders of the current document wrote, in the 1024-entry issued-id set cleared on a document switch. Base origin/main 860e9424, not stacked; PR is Part of #557. Waits for spec critic.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "62ffccf3dc4be5682de1c50394831a27632b700029ff11e781cfe0526c3b58f8",
+    "03-change-spec.md": "9c2164a9e4bdd3a409c5fb61ee5d869500ea0af2d87e8020c835114f81e7e8fa",
+    "intake/request.md": "a2175323958b56b38a5a7307882ee4f546af3ec458d45a00e1ba17e074aea10c"
+  },
+  "summarized": "2026-12-01T16:52:03Z"
+}

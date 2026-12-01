@@ -3,7 +3,9 @@
 issue: https://github.com/gsemet/markdown-okf-schema-studio/issues/556
 
 Short name: `sec-scan-ci`. Repository: `gsemet/markdown-okf-schema-studio`, written against `main`
-011f0f5e. The project's rules rank above this specification: `AGENTS.md`, `.agents/constitution.md`,
+860e9424 (it differs from 011f0f5e, where the scan and the files below were read, only in
+`requirements/tiers/log.md` and one DIAG SwRS: every line cited below holds). The project's rules
+rank above this specification: `AGENTS.md`, `.agents/constitution.md`,
 `.agents/guidelines/ci.guidelines.md` (cited below as "CI rule N"), the requirements guidelines
 (`requirements/guidelines/requirements.guidelines.md`, `requirements/guidelines/project.guidelines.md`,
 "During a change"). When this text and a rule conflict, the rule wins and the conflict is reported.
@@ -18,18 +20,27 @@ wants (02-answers.md):
 
 1. Every finding of that scan fixed, the two false positives included, without weakening a test
    (sec-scan-ci-Q1).
-2. A CI scan with generic offline tools, pinned, also runnable locally through `just`: gitleaks
-   (secrets), semgrep (dynamic execution and similar rules), a manifest validation, Dependabot; HOL's
-   own scanner only if it installs and runs as an offline CLI (sec-scan-ci-Q2).
+2. A CI scan with generic offline tools, pinned, also runnable locally through `just`: detect-secrets
+   (secrets; the owner's choice in sec-scan-ci-Q7, in place of the gitleaks named in sec-scan-ci-Q2),
+   semgrep (dynamic execution and similar rules), a manifest validation, Dependabot; HOL's own scanner
+   only if it installs and runs as an offline CLI (sec-scan-ci-Q2).
 3. The scan fails on a high or critical finding and reports the rest, the rule of `just audit`
    (sec-scan-ci-Q3).
+4. `SECURITY.md` sends reports to GitHub private vulnerability reporting (sec-scan-ci-Q5) and holds the
+   "Privacy" section the Codex manifest links to; the manifest's terms URL is `LICENSE`
+   (sec-scan-ci-Q6).
 
 ## 2. Out of scope
 
 - The agentic security review at the end of the development loop (sec-scan-ci-Q4): a separate
   request in chantier, not this repository.
-- Repository settings only the owner can change: enabling GitHub private vulnerability reporting
-  and Dependabot security updates (named as owner actions in the PR body, section 6).
+- Repository settings only the owner can change: enabling GitHub private vulnerability reporting,
+  Dependabot security updates, and secret scanning with push protection (named as owner actions in
+  the PR body, section 6).
+- A scan of the git history in the job: detect-secrets reads files, not history (section 3). The job
+  scans the committed tree of the head under test on every pull request and every push to `main`;
+  history and pushes are GitHub secret scanning's part (owner action above). The history was clean on
+  011f0f5e (section 3).
 - Moving `just audit` or `just security` out of `ci-static`: they stay where they are.
 - Re-scanning on the HOL registry: the registry rescans on its own schedule; the new grade is not
   part of the proof (section 8, "What cannot be proved before the merge").
@@ -65,10 +76,38 @@ HOL's scanner is published on PyPI as `plugin-scanner` (Apache-2.0; the old name
 - "Continuous scanner CI not detected" is computed by the registry, not by the package: its rule is
   not known.
 
-gitleaks 8.30.1 (the version on this machine, from winget; latest release on 2026-12-01) on `main`
-011f0f5e: `gitleaks git` (the whole history) finds no leak; `gitleaks dir .` finds 3, all in untracked
-generated files (`.venv/.../playwright/...`, `out/bundle/plantumlPreview.js`). semgrep 1.187.0 (PyPI,
-LGPL-2.1-or-later) ships `win_amd64` and `manylinux_2_34_x86_64` wheels.
+**detect-secrets** (Yelp, PyPI, Apache-2.0): 1.5.0 is the latest (2024-05-06), one pure-Python wheel
+(`py3-none-any`), dependencies `pyyaml` and `requests`; it resolves with `semgrep==1.187.0` for
+Python 3.12 (`uv pip compile`). Run with `uvx` on this machine, on an export of `main` 860e9424
+(`git archive`):
+
+- `detect-secrets scan --all-files --no-verify <tree>` takes about 10 seconds and finds 13 strings in
+  8 files, all false positives: hex digests and commit SHAs in `guidelines.lock.json` (lines 16, 23),
+  `test/build/perf547ThreadIndex.test.ts` (24, 26, 27), `test/core/preview/commentStyles.test.ts`
+  (17), `test/site/poGallery.test.ts` (37), `test/site/reviewIndexText.test.ts` (6); three
+  "Base64 High Entropy String" in the `previous-campaigns` front matter line of
+  `.agents/skills/markdown-studio-exploratory-qa-claude/SKILL.md` (line 8); the test constant
+  `const SECRET = "PRIVATE-KEY-MATERIAL";` in `test/security/readOnlyRoot.requirements.test.ts` (16)
+  and `test/session/readOnlyImages.test.ts` (17) ("Secret Keyword").
+- Without `--no-verify`, the plugins that can check a secret against its service (Slack, Stripe and
+  others) make network calls: the scan is offline only with `--no-verify`.
+- `--all-files` is needed on an export (no `.git`, so no `git ls-files`).
+- `scan --baseline <file>` takes its plugins and filters from that baseline (27 plugins and its
+  filters are recorded in it) and rewrites the file; an entry audited `"is_secret": false` keeps that
+  field, a new finding has none. A planted `"ghp_"` followed by 36 random alphanumerics was reported
+  as "GitHub Token" and "Base64 High Entropy String", without the field.
+- The result keys are paths with the system's separator: `.agents\skills\...` on Windows,
+  `.agents/skills/...` on Linux. A baseline matched by detect-secrets' own file keys would differ
+  between the two systems.
+- `detect-secrets audit` 1.5.0 has `--report`, `--only-real`, `--only-false`, `--json`, but no
+  `--fail-on-*` option: the verdict is computed by the project (section 4.7).
+- It reads files only, never the git history. The history was checked before the owner chose it:
+  gitleaks 8.30.1 `gitleaks git` on 011f0f5e found no leak in any commit reachable from `HEAD`.
+
+semgrep 1.187.0 (PyPI, LGPL-2.1-or-later, still the latest on 2026-12-01) ships `win_amd64` and
+`manylinux_2_34_x86_64` wheels. `src/` at 860e9424 has no telemetry and no network call (`git grep`
+for `fetch(`, `telemetry`, `https.request`, `net.connect`, `XMLHttpRequest`, `WebSocket(`: none; its
+URLs are XML namespaces and a Vega schema).
 
 ## 4. What changes
 
@@ -91,17 +130,28 @@ findings of the baseline against [intake/hol-scan.md](intake/hol-scan.md).
 - **Not offline, or not installable:** it is left out of the scan and of the lock file. The Driver runs
   it once by hand at the head of the branch (`uvx --from plugin-scanner==<version> plugin-scanner
   scan ...`) to show that the HOL findings are gone, puts that output in the PR body, and the PR body
-  says the job holds gitleaks, semgrep and the manifest validation only, and that the registry's
-  "Continuous scanner CI" signal may stay. No other tool replaces it.
+  says the job holds detect-secrets, semgrep and the manifest validation only, and that the
+  registry's "Continuous scanner CI" signal may stay. No other tool replaces it.
 - If the baseline reports the interface findings on another file than `.codex-plugin/plugin.json`,
   the Driver stops and reports to the steering session before choosing a manifest (section 4.2).
 
 ### 4.2 The findings of the HOL scan
 
-1. **`SECURITY.md`** (new, root): supported versions (the latest release on the VS Code Marketplace
-   and Open VSX), how to report a vulnerability privately (section 9, sec-scan-ci-Q5), what to
-   expect after a report, and what is in scope (the extension, the writing skill and its plugin
-   manifests). English, plain, no internal ids.
+1. **`SECURITY.md`** (new, root), English, plain, no internal ids:
+   - supported versions: the latest release on the VS Code Marketplace and Open VSX;
+   - reporting (sec-scan-ci-Q5): privately through GitHub private vulnerability reporting, the
+     repository's Security tab, "Report a vulnerability"
+     (`https://github.com/gsemet/markdown-okf-schema-studio/security/advisories/new`); never a public
+     issue. No email address;
+   - what to expect after a report, and what is in scope (the extension, the writing skill and its
+     plugin manifests);
+   - a section headed "Privacy" (sec-scan-ci-Q6), the target of the Codex manifest's
+     `privacyPolicyURL`: the extension and the writing skill collect no data and send none (no
+     telemetry, no account, no network call of their own). Before writing it, the Driver repeats the
+     check of section 3 on `src/` and `skills/` at the head of the branch; if anything there sends
+     data, or if the preview fetches remote resources a document names, the Driver says so in the
+     section in plain words and reports it to the steering session, and the PR body quotes the
+     section for the owner.
 2. **`.github/dependabot.yml`** (new), version 2, three entries, weekly:
    - `npm` at `/` (`package-lock.json`); commit messages prefixed `build` without a scope
      (`.agents/guidelines/git-commit-allowed-scopes.md`: no scope for `build` or `ci`; so no
@@ -124,8 +174,11 @@ findings of the baseline against [intake/hol-scan.md](intake/hol-scan.md).
    descriptions; `developerName` "Gaetan Semet"; `category` "Productivity" (the value of the Codex
    marketplace entry); `capabilities` naming what the skill does (for example `["skills"]`, the
    Driver checks the values the Codex plugin reference allows); `websiteURL` the repository URL;
-   `privacyPolicyURL` and `termsOfServiceURL` per section 9 (sec-scan-ci-Q6); `logo` and
-   `composerIcon` `images/logo.png`; `screenshots` two or three existing files of `images/readme/`.
+   `termsOfServiceURL` `https://github.com/gsemet/markdown-okf-schema-studio/blob/main/LICENSE` (MIT)
+   and `privacyPolicyURL` the "Privacy" section of `SECURITY.md` on GitHub
+   (`https://github.com/gsemet/markdown-okf-schema-studio/blob/main/SECURITY.md#privacy`; the anchor
+   matches the heading GitHub renders) (sec-scan-ci-Q6); `logo` and `composerIcon` `images/logo.png`;
+   `screenshots` two or three existing files of `images/readme/`.
    Nothing is added to `plugin.json`: its pinned Agent Plugins 1.0.0 schema rejects unknown keys
    (`test_agent_plugins_schema_rejects_unknown_keys`, SwRS-MDOKFSTUDIO-CORE-074 S2). Nothing is added
    to `.claude-plugin/plugin.json` either.
@@ -171,11 +224,11 @@ The project's manifest validation is `test/build/test_plugin_manifests.py` (run 
   every recipe) and on Linux, with the same result (CI rule 2).
 - `just ci-security`: runs `just security-scan` and ends with `ci-security: passed` or
   `ci-security: FAILED` (CI rule 8), like `ci-static`.
-- `just dev` installs the scan tools too (the security dependency group in its `uv sync`, and the
-  pinned gitleaks); `just dev-ci security`, a new stage, installs only what `ci-security` uses: the
-  security group and the pinned gitleaks, no `npm ci` (CI rule 4: a job sets up only what its target
-  uses). `uv sync` is exact: every `uv sync` of `dev` and `dev-ci` that must keep the scan tools names
-  the security group, or the next sync removes them.
+- `just dev` installs the scan tools too (the security dependency group in its `uv sync`);
+  `just dev-ci security`, a new stage, installs only what `ci-security` uses: the security group, no
+  `npm ci` (CI rule 4: a job sets up only what its target uses). `uv sync` is exact: every `uv sync`
+  of `dev` and `dev-ci` that must keep the scan tools names the security group, or the next sync
+  removes them.
 - `just preflight` runs `just ci-security` right after `just ci-static`, before the Windows early exit,
   so it runs on Windows too (CI rule 7). `test_preflight_skips_only_the_stages_that_need_linux_or_macos_on_windows`
   is updated for it.
@@ -184,31 +237,46 @@ The project's manifest validation is `test/build/test_plugin_manifests.py` (run 
 
 ### 4.5 Tools and pins
 
-- **semgrep**: PyPI, exact version in a new dependency group of `pyproject.toml` (for example
-  `security = ["semgrep==1.187.0"]`, the latest at implementation time), locked in `uv.lock`
-  (constitution, section 5). Run with `--metrics=off`, the repository's own rules only (no registry
-  `p/...` config, no login), `SEMGREP_ENABLE_VERSION_CHECK=0`.
+Every scan tool comes from PyPI, at an exact version in a new dependency group of `pyproject.toml`,
+locked in `uv.lock` (constitution, section 5), run with `uv run --no-sync`. Nothing is downloaded
+outside the lock file and nothing found on `PATH` is used.
+
+- **detect-secrets**: `detect-secrets==1.5.0` (or the latest at implementation time) in the group,
+  for example `security = ["detect-secrets==1.5.0", "semgrep==1.187.0"]`. Always run with
+  `--no-verify` (section 3: without it, some plugins call their service).
+- **semgrep**: exact version in the same group (1.187.0, the latest at implementation time). Run with
+  `--metrics=off`, the repository's own rules only (no registry `p/...` config, no login),
+  `SEMGREP_ENABLE_VERSION_CHECK=0`.
 - **plugin-scanner**: same group, exact version, if section 4.1 says offline. If it conflicts with
-  semgrep's dependencies, two groups declared in `[tool.uv] conflicts`, each synced by `dev` and
-  `dev-ci security`.
-- **gitleaks**: not on PyPI or npm. The version is pinned in the justfile (8.30.1 or the latest at
-  implementation time) with the SHA-256 of each official release archive it uses (`linux_x64`,
-  `windows_x64`, `darwin_arm64`, `darwin_x64`), taken from the release's `checksums.txt`. A recipe
-  downloads the archive from `https://github.com/gitleaks/gitleaks/releases/download/v<ver>/` into
-  `.cache/tools/gitleaks-<ver>/` (already ignored by `/.cache/`), checks the SHA-256 and refuses on a
-  mismatch, and the scan always runs that copy, never a `gitleaks` found on `PATH` (this machine has
-  one from winget: local and CI must run the same binary). This is a tool of the toolchain, like
-  `just`, `uv` and `plantuml`; whether the constitution's section 5 allows it is open question
-  sec-scan-ci-Q7.
+  the other tools' dependencies, two groups declared in `[tool.uv] conflicts`, each synced by `dev`
+  and `dev-ci security`.
 
 ### 4.6 What the scan runs
 
-1. **gitleaks**, `gitleaks git` on the repository's history (every commit reachable from `HEAD`),
-   `--redact`, JSON and SARIF reports. The repository's `.gitleaks.toml` extends the default rules;
-   any allowance is one finding by its fingerprint (`.gitleaksignore`) with a comment saying why,
-   never a path pattern over source or tests. On `main` 011f0f5e nothing needs one (section 3).
-2. **semgrep**, `semgrep scan --config .semgrep/` on the committed tree, JSON and SARIF reports. The
-   rules live in `.semgrep/*.yml`, written for this repository, each with a severity:
+The committed tree: every tool reads an export of the tracked files of `HEAD` (`git archive HEAD`
+extracted under `out/security/tree/`, removed and rebuilt at each run), so a local run does not see
+`out/`, `.venv/`, `node_modules/` or uncommitted files and gives the CI's result (CI rule 2); the HOL
+registry also reads a clone. The summary line says the commit scanned. LFS files are pointers in the
+export; the scanner only checks that asset files exist.
+
+1. **detect-secrets**, `detect-secrets scan --all-files --no-verify` on the export, with the plugins
+   and filters of the committed `.secrets.baseline` (root): the scan runs on a copy of it under
+   `out/reports/security/` (`--baseline <copy>`), never on the committed file, so a run leaves the
+   working tree unchanged. The copy is its JSON report.
+   - `.secrets.baseline` is created on `main` by `detect-secrets scan --all-files --no-verify` on the
+     export (the default plugins and filters, none disabled), its paths written with `/`, and each
+     result audited `"is_secret": false` (the 13 false positives of section 3, rechecked at the head
+     of the branch). JSON holds no comment: the commit that adds or changes an allowed entry gives,
+     for each, the file, the line and why it is not a secret, and the PR body repeats the list.
+   - An allowance is one entry of the baseline: a path, a type and the hashed secret, audited
+     `"is_secret": false`. Never `--exclude-files`, `--exclude-lines`, `--exclude-secrets` or a
+     disabled plugin over source or tests, and no `pragma: allowlist secret` comment (one place lists
+     every allowance).
+   - The summary script (section 4.7) matches a finding to an allowance by path with `/` separators,
+     type and hashed secret, not by line number (lines move) and not by detect-secrets' own file keys
+     (they carry `\` on Windows, section 3), so Windows and Linux give the same verdict.
+2. **semgrep**, `semgrep scan --config .semgrep/` on the export, JSON and SARIF reports. The rules live
+   in `.semgrep/*.yml`, written for this repository, each with a severity:
    - `ERROR` (blocking): `eval(...)` and `new Function(...)` in JavaScript and TypeScript;
      `setTimeout` or `setInterval` with a string; `child_process` `exec`/`execSync` with a non-literal
      command; Python `eval`/`exec`, `subprocess` with `shell=True` and a non-literal command,
@@ -220,27 +288,25 @@ The project's manifest validation is `test/build/test_plugin_manifests.py` (run 
 3. **plugin-scanner** (if offline), `plugin-scanner scan <export> --fail-on-severity high`, JSON and
    SARIF reports.
 
-The committed tree: semgrep and plugin-scanner read an export of the tracked files of `HEAD`
-(`git archive HEAD` extracted under `out/security/tree/`, removed and rebuilt at each run), so a local
-run does not see `out/`, `.venv/`, `node_modules/` or uncommitted files and gives the CI's result
-(CI rule 2); the HOL registry also reads a clone. The summary line says the commit scanned. LFS files
-are pointers in the export; the scanner only checks that asset files exist.
-
 ### 4.7 Blocking rule (sec-scan-ci-Q3)
 
 High and critical block; the rest is reported, as `just audit` (`--audit-level=high`) does:
 
 | Tool | Blocks | Reported only |
 | --- | --- | --- |
-| gitleaks | every finding (a leaked secret is high by nature) | none |
+| detect-secrets | every finding not allowed by `.secrets.baseline`, and every entry audited `"is_secret": true` (detect-secrets has no severity; a found secret is high by nature) | the allowed findings (counted) |
 | semgrep | `ERROR` | `WARNING`, `INFO` |
 | plugin-scanner | `high`, `critical` | `medium`, `low`, `info` |
 
 A small script (`scripts/security_scan_summary.py`, run with `uv run --no-sync`) reads the JSON
-reports, prints one line per tool with its counts per severity and the blocking findings (file, line,
-rule), and returns the verdict; it has unit tests in `test/build/` that feed it prepared reports
-(a blocking finding, only reported findings, an empty report, a missing report = failure). Every tool
-runs even when an earlier one failed, so one run reports all (as `ci-visual` does).
+reports and the committed `.secrets.baseline`, prints one line per tool with its version and its
+counts per severity (for detect-secrets: new, allowed), and the blocking findings (file, line, rule
+or type), and returns the verdict. An allowance of the baseline that no longer matches any finding is
+printed as stale (reported, not blocking). It has unit tests in `test/build/` that feed it prepared
+reports: a blocking finding of each tool; only reported findings; an empty report; a missing report
+(= failure); a detect-secrets report with `\` paths matched by a `/` baseline entry (allowed); the
+same secret on another line (still allowed); an entry audited `true` (blocks). Every tool runs even
+when an earlier one failed, so one run reports all (as `ci-visual` does).
 
 ### 4.8 The CI job
 
@@ -249,19 +315,18 @@ then one `just ci-<name>` (CI rules 1 and 3), the job installs only what its tar
 jobs are independent (rule 5), the aggregate `checks` needs every gating job (rule 6), preflight runs
 the same targets (rule 7). Both placements satisfy rules 1, 3, 7; rule 4 decides: inside `static`, the
 plain `just dev-ci` that `static`, `static-windows`, `integration`, `acceptance`, `stress`,
-`report` and the probe jobs all call would install semgrep and gitleaks for jobs that never use them,
-or `static` and `static-windows` would need a stage of their own. A separate job installs only the
-scan tools and needs neither Node.js nor `npm ci`. It is also a job the issue asks for ("in a GitHub
-job") and that a reader of the workflow sees. So: a new job, `security`, in
+`report` and the probe jobs all call would install semgrep and detect-secrets for jobs that never use
+them, or `static` and `static-windows` would need a stage of their own. A separate job installs only
+the scan tools and needs neither Node.js nor `npm ci`. It is also a job the issue asks for ("in a
+GitHub job") and that a reader of the workflow sees. So: a new job, `security`, in
 `.github/workflows/ci.yml`:
 
 - `runs-on: ubuntu-latest`; `permissions: contents: read`; `timeout-minutes: 10` (setup about 2
   minutes, scans under 2 on this machine: about twice the healthy duration, CI rule 11; the first CI
   run's duration is checked against it, section 8).
-- Steps: `actions/checkout` pinned to the SHA the other jobs use, `fetch-depth: 0` (gitleaks reads
-  the history), no LFS; `astral-sh/setup-uv` and `extractions/setup-just` as in `static`; no
-  `setup-node`; `actions/cache` (pinned SHA, tag in a comment) of `.cache/tools`, keyed on the
-  gitleaks version; `just dev-ci security`; `just ci-security`; an `if: always()` upload of
+- Steps: `actions/checkout` pinned to the SHA the other jobs use, the default depth (the export reads
+  only `HEAD`), no LFS; `astral-sh/setup-uv` and `extractions/setup-just` as in `static`; no
+  `setup-node`; `just dev-ci security`; `just ci-security`; an `if: always()` upload of
   `out/reports/security/` as `reports-security-attempt-${{ github.run_attempt }}`.
 - Runs on every pull request and every push to `main` (it is a static check, not a heavy one).
 - `checks.needs` gains `security`.
@@ -275,11 +340,11 @@ job") and that a reader of the workflow sees. So: a new job, `security`, in
 
 **The environment of the job, and what it lacks that a local machine has:** a fresh Ubuntu 24.04
 runner (glibc 2.39, above semgrep's `manylinux_2_34`); Python 3.12 from `.python-version`, fetched by
-uv; no `.venv`, no `node_modules`, no `out/` (no build runs); no `gitleaks` on `PATH`; no semgrep
-login or token, no secret of any kind (the scan needs none); network only for the setup (PyPI through
-the uv cache, the gitleaks archive from GitHub releases unless cached); the scans themselves make no
-network call. A pull request's checkout is GitHub's merge commit, so gitleaks reads `main`'s history
-plus the branch.
+uv; no `.venv`, no `node_modules`, no `out/` (no build runs); no semgrep login or token, no secret of
+any kind (the scan needs none); network only for the setup (PyPI through the uv cache); the scans
+themselves make no network call (`--no-verify`, `--metrics=off`, plugin-scanner offline). Paths use
+`/` (the baseline's form). A pull request's checkout is GitHub's merge commit, so the export is the
+tree `main` would have after the merge.
 
 ## 5. Requirements (okfreq)
 
@@ -299,11 +364,12 @@ Touched:
 
 Not touched, and why:
 
-- The scan job, `just security-scan`, the semgrep rules, the gitleaks setup, Dependabot,
-  `SECURITY.md` and `.codexignore` describe how the repository is checked, not what the extension
-  or its packaging does; the same kind of check, `just audit` and `check-no-merge-commits`, has no
-  SwRS either. The two reworded lines are in skill scripts under `.agents/` that carry no marker and
-  produce no shipped behaviour.
+- The scan job, `just security-scan`, the semgrep rules, the detect-secrets baseline, Dependabot,
+  `SECURITY.md` and `.codexignore` describe how the repository is checked or reported to, not what
+  the extension or its packaging does; the same kind of check, `just audit` and
+  `check-no-merge-commits`, has no SwRS either. The "Privacy" section states what the code already
+  does (section 3) and adds no behaviour. The two reworded lines are in skill scripts under `.agents/`
+  that carry no marker and produce no shipped behaviour.
 
 After the change: `just requirements-update`, its generated files committed, a dated entry in
 `requirements/tiers/log.md`, and `okfreq validate --check-links --project-root .` with CI's okfreq
@@ -312,17 +378,21 @@ before the PR opens. The PR body's Tests section lists CORE-074 and CORE-075 wit
 ## 6. Commits and the pull request
 
 - Commit types per `.agents/guidelines/git-commit-message.guidelines.md`: `ci:` for the workflow and
-  the `ci-*`/`dev-ci` targets, `build:` for the scan targets, pins and `dependabot.yml`, `docs:` for
-  `SECURITY.md`, `test:` for the two reworded scripts and the new tests; the Codex manifest with its
-  SwRS change in one commit (the Driver picks its type by the guideline). No scope on `build` or `ci`.
+  the `ci-*`/`dev-ci` targets, `build:` for the scan targets, pins, `.secrets.baseline` and
+  `dependabot.yml`, `docs:` for `SECURITY.md`, `test:` for the two reworded scripts and the new tests;
+  the Codex manifest with its SwRS change in one commit (the Driver picks its type by the guideline).
+  No scope on `build` or `ci`.
 - No `feat` or `fix` is expected, so no `CHANGELOG.md` line; if a commit is one, its line follows
   `.agents/guidelines/pull-request.guidelines.md` ("CHANGELOG line", with `issue #556`).
 - The PR follows `.github/PULL_REQUEST_TEMPLATE.md`; its Summary ends with `Fixes #556`
   (pull-request guidelines, "GitHub issues"). The body lists, under "Autonomous decisions", the
   choices this specification leaves to the Driver (semgrep rule set, screenshots chosen, capabilities
-  values), and under owner actions: enable private vulnerability reporting (if sec-scan-ci-Q5 keeps
-  it) and Dependabot security updates in the repository settings, and add `security` to branch
-  protection only if the owner protects jobs by name (the `checks` aggregate already covers it).
+  values, the allowed entries of `.secrets.baseline` with their reasons), quotes the "Privacy"
+  section, and names the owner actions in the repository settings: turn on private vulnerability
+  reporting (`SECURITY.md` points to it, sec-scan-ci-Q5), Dependabot security updates, and secret
+  scanning with push protection (it covers the history and the pushes, which the job does not read);
+  and add `security` to branch protection only if the owner protects jobs by name (the `checks`
+  aggregate already covers it).
 
 ## 7. Order of work
 
@@ -337,67 +407,69 @@ before the PR opens. The PR body's Tests section lists CORE-074 and CORE-075 wit
 
 Locally, on the head under test (Windows, this machine):
 
-1. `just ci-security` prints one line per tool and `ci-security: passed`, exit 0; the reports are in
-   `out/reports/security/`.
+1. `just ci-security` prints one line per tool (with its version) and `ci-security: passed`, exit 0;
+   the reports are in `out/reports/security/`; `git status` shows no change (the committed
+   `.secrets.baseline` is not rewritten).
 2. **Red on a planted high finding**, each tool on its own, in a scratch clone or worktree of the head
    with one throwaway commit (never pushed): a JavaScript file calling `eval(` (semgrep `ERROR`, and
    plugin-scanner `DANGEROUS_DYNAMIC_EXECUTION` if present); a file holding a generated
-   credential-shaped string (for example `"ghp_"` followed by 36 random alphanumerics, not a known
-   example key, which gitleaks allowlists). Each run ends `ci-security: FAILED`, exit non-zero, and the
-   summary names the planted file and rule. A planted `WARNING`-only semgrep finding (or a `low`
-   plugin-scanner finding) leaves the verdict `passed` and is counted in the report.
-3. `plugin-scanner` (in the job, or by hand per 4.1) on the head: no `HARDCODED_SECRET`, no
+   credential-shaped string (`"ghp_"` followed by 36 random alphanumerics, detect-secrets "GitHub
+   Token"). Each run ends `ci-security: FAILED`, exit non-zero, and the summary names the planted
+   file and rule or type. A planted `WARNING`-only semgrep finding (or a `low` plugin-scanner
+   finding) leaves the verdict `passed` and is counted in the report. An allowed baseline entry moved
+   to another line by an inserted line stays allowed.
+3. **Offline:** `just ci-security` with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to
+   `http://127.0.0.1:9` and `NO_PROXY` empty gives the same verdict and counts as item 1, with no
+   network error in its output.
+4. `plugin-scanner` (in the job, or by hand per 4.1) on the head: no `HARDCODED_SECRET`, no
    `DANGEROUS_DYNAMIC_EXECUTION`, no `SECURITY_MD_MISSING`, no `DEPENDABOT_MISSING`, no
    `CODEXIGNORE_MISSING`, no `PLUGIN_JSON_INTERFACE_*`. The baseline of step 1 of section 7 shows them
    on `main`.
-4. `node --test .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs` passes with
+5. `node --test .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs` passes with
    the same number of tests before and after; `git diff` of that file changes no assertion.
-5. `just release-tests` (and so `just check`) passes, with the new manifest tests reading
+6. `just release-tests` (and so `just check`) passes, with the new manifest tests reading
    `.codex-plugin/plugin.json`, `.vscodeignore` and `scripts/version.py` from the repository as they
-   ship; each refusal test fails when its guard is removed.
-6. `just package` builds a VSIX whose file list holds none of `.codex-plugin/`, `.codexignore`,
-   `.semgrep/`, `.gitleaks.toml`, `.gitleaksignore`.
-7. The pin of gitleaks: a wrong SHA-256 makes the download refuse (a test of the recipe, or the
-   Driver's recorded run), and the scan runs `.cache/tools/gitleaks-<ver>/`, not the one on `PATH`
-   (the summary line prints the binary's path and version).
-8. `just requirements-lint` and `just preflight` pass.
+   ship; each refusal test fails when its guard is removed. The unit tests of
+   `scripts/security_scan_summary.py` (section 4.7) pass.
+7. `just package` builds a VSIX whose file list holds none of `.codex-plugin/`, `.codexignore`,
+   `.semgrep/`, `.secrets.baseline`.
+8. `SECURITY.md` names GitHub private vulnerability reporting and has a "Privacy" heading; the
+   manifest's `privacyPolicyURL` anchor and `termsOfServiceURL` point to files and a heading that
+   exist at the head.
+9. `just requirements-lint` and `just preflight` pass.
 
 In CI (the first runs prove what the local machine cannot, below):
 
-9. On the PR: the `security` job green, its report artifact present, `checks` green.
-10. **Red in CI on a planted high finding**: a throwaway branch from the PR head with one commit adding
+10. On the PR: the `security` job green, its report artifact present, `checks` green.
+11. **Red in CI on a planted high finding**: a throwaway branch from the PR head with one commit adding
     a JavaScript `eval(` call (no secret is pushed to the forge), run with `gh workflow run ci.yml
     --ref <branch>`: `security` red with the planted file named in its log and its SARIF, `checks`
     red. The branch is deleted afterwards. The run ids go in the PR body.
-11. After the merge, the `security` job green on the push to `main` (the Verifier reads that run when
+12. After the merge, the `security` job green on the push to `main` (the Verifier reads that run when
     the batch is still open, otherwise the steering session does).
 
 Host matrix: the scan target runs on two systems; one line each.
 
 | System | Where proved |
 | --- | --- |
-| Windows 11, Git for Windows bash, `just security-scan` | locally (items 1 to 8) |
-| Ubuntu 24.04 GitHub runner, `just ci-security` | first CI runs (items 9 to 11) |
+| Windows 11, Git for Windows bash, `just security-scan` | locally (items 1 to 9) |
+| Ubuntu 24.04 GitHub runner, `just ci-security` | first CI runs (items 10 to 12) |
 
-What only the job's first CI run can prove: the Linux wheels of semgrep (and plugin-scanner) install
-from the lock file on the runner; the gitleaks `linux_x64` archive downloads and its SHA-256 matches;
-the cache of `.cache/tools` restores; `fetch-depth: 0` gives gitleaks the full history on a pull
-request's merge commit; the job's duration fits `timeout-minutes: 10` with about half to spare.
+What only the job's first CI run can prove: the Linux wheels of semgrep (and plugin-scanner) and the
+detect-secrets wheel install from the lock file on the runner; the baseline written on Windows
+matches the findings of a Linux run (same allowed count, nothing new); the job's duration fits
+`timeout-minutes: 10` with about half to spare.
 
 What cannot be proved before the merge: the HOL registry's new grade and its "Continuous scanner CI"
 signal (the registry rescans on its own schedule and its detection rule is not published).
 
 ## 9. Open questions
 
-- **sec-scan-ci-Q5, how to report a vulnerability (SECURITY.md).** Default: GitHub private
-  vulnerability reporting (`https://github.com/gsemet/markdown-okf-schema-studio/security/advisories/new`),
-  which the owner turns on in the repository settings. Alternative: an email address.
-- **sec-scan-ci-Q6, the privacy and terms URLs of the Codex manifest.** The scanner wants both as
-  `https://` URLs. Default: terms → `LICENSE` on GitHub (MIT); privacy → a short "Privacy" section of
-  `SECURITY.md` on GitHub saying the extension and the skill collect and send no data (no telemetry in
-  `src/` on 011f0f5e). A privacy statement is a claim the owner makes: the owner confirms the text.
-- **sec-scan-ci-Q7, gitleaks and the constitution's section 5** ("Dependencies come from the official
-  PyPI and npm registries and are pinned by the lock files"). gitleaks is on neither. Default: it is
-  a tool of the toolchain, like `just`, `uv`, `plantuml` and `graphviz`, pinned by version and SHA-256
-  of the official release (section 4.5), and the PR reports the reading. Alternative within PyPI:
-  `detect-secrets` instead of gitleaks, which departs from sec-scan-ci-Q2's named tool.
+None. Settled by the owner on 2026-12-01 (02-answers.md, series 2):
+
+- sec-scan-ci-Q5: reports go to GitHub private vulnerability reporting (section 4.2, item 1; owner
+  action in section 6).
+- sec-scan-ci-Q6: terms → `LICENSE` on GitHub; privacy → the "Privacy" section of `SECURITY.md`
+  (section 4.2, items 1 and 4).
+- sec-scan-ci-Q7: detect-secrets from PyPI, pinned by `uv.lock`, in place of gitleaks (sections 3,
+  4.5 to 4.8, 8); the git history is left to GitHub secret scanning (section 2).

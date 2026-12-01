@@ -244,6 +244,10 @@ ki("k148e_banner", "banner", "KI148-e", uml(BAD_UML, `note over Bob : ${BANNER_M
 ki("k148e_banner_title", "banner", "KI148-e", uml(BAD_UML, `title ${BANNER_MSG}`));
 ki("k148e_json", "json", "KI148-e", json(BAD_JSON, `title ${JSON_MSG}`));
 ki("k148e_yaml", "yaml", "KI148-e", yaml(...BAD_YAML, `x: ${YAML_MSG}`));
+// EBNF: a terminal, a title and a comment after the rule that fails.
+ki("k148e_ebnf_terminal", "ebnf", "KI148-e", ebnf(BAD_EBNF, `b = "${EBNF_MSG}" ;`));
+ki("k148e_ebnf_title", "ebnf", "KI148-e", ebnf(BAD_EBNF, `title ${EBNF_MSG}`));
+ki("k148e_ebnf_comment", "ebnf", "KI148-e", ebnf(BAD_EBNF, `(* ${EBNF_MSG} *)`));
 for (const kind of KINDS) {
   // KI148-f on the @start line.
   ki(`k148f_${kind}`, kind, "KI148-f", failing(kind, [], [], ` ${MESSAGES[kind]}`));

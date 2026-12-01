@@ -1,8 +1,9 @@
 # A common diagram renderer, and Excalidraw drawn natively in the preview
 
 Short name: `diagrams-native`. Issue: https://github.com/gsemet/markdown-okf-schema-studio/issues/557
-(shared with the two sister CRs). Facts read at `origin/main` `011f0f5e`. Decisions: the owner's
-answers Q1 to Q10 in `02-answers.md` (series 1 and 2). Destination: batch-11.
+(shared with the two sister CRs). Facts read at `origin/main` `860e9424`. Decisions: the owner's
+answers Q1 to Q11 in `02-answers.md` (series 1 to 3). Revised after spec critic round 1
+(`work/critic-1.md`, 11 findings, all applied). Destination: batch-11.
 
 ## Goal
 
@@ -15,28 +16,47 @@ sent out of the page:
 - an image link `![alt](a.excalidraw)` (Q6, issue #557).
 
 Every directive form honours `:alt:`, `:width:`, `:align:`, `:caption:` (a caption like `{figure}`)
-and `:name:` (a `{ref}` / `{numref}` target). The drawing follows the preview theme (Q4). An
-exported `.excalidraw.svg` or `.excalidraw.png` stays a plain image (Q7).
+and `:label:` / `:name:` (a `{ref}` / `{numref}` target). The drawing follows the preview theme (Q4).
+An exported `.excalidraw.svg` or `.excalidraw.png` stays a plain image (Q7).
 
 The CR also builds the **common diagram renderer**: one registry of diagram kinds, one host
-pipeline (fence, directive, image link, options, file read, refusal, redraw, click) and one page
-runtime (queue, cache, theme, error display, sizing, export state). Excalidraw is its first kind.
-The two sister CRs plug into it without changing it:
+pipeline (fence, directive, image link, options, file read, refusal, redraw, click, script loading)
+and one page runtime (queue, cache, theme, error display, sizing, export state). Excalidraw is its
+first kind. The two sister CRs plug into it without changing it:
 
 - `1-inbox/drawio-rendering` adds draw.io (Q3, Q8);
 - `1-inbox/align-diagram-integration` (`diagram-align`) moves Mermaid, PlantUML, Vega-Lite and Vega
-  onto it (Q9, Q10). Its spec, already written, lists assumptions A1 to A10 about this renderer;
-  this spec meets each one (see "The interface the sister CRs plug into").
+  onto it (Q9, Q10). Its spec lists assumptions A1 to A10 about this renderer; this spec meets each
+  one (see "The interface the sister CRs plug into").
 
 ## The common renderer
 
 ### Kind registry (core)
 
 A new module, for example `src/core/render/diagramKinds.ts`, holds one descriptor per kind. It is the
-only place that lists kinds; every other list in the code (page selectors, script injection, export,
-copy, find, comments, width) reads the registry or the generic classes below.
+only place that lists kinds; every other list in the code (directive plug-in names, page selectors,
+script injection, export, copy, find, comments, width) reads the registry or the generic classes
+below.
 
 ```ts
+interface DiagramKindOption {
+  name: string;                        // "page": written `:page:` in a directive of this kind
+  values?: readonly string[];          // the allowed values; absent: any non-empty text
+}
+
+interface DiagramScriptSettings {
+  plantUmlRenderer: string;            // the settings webview.ts reads today ("builtin", …)
+}
+
+interface DiagramKindScript {
+  bundle: string;                      // "excalidrawPreview.js" under out/bundle/
+  attribute: string;                   // "data-sphinx-preview-excalidraw"
+  type: "classic" | "module";          // classic: `defer`; module: `type="module"` (Mermaid today)
+  marker?: string;                     // the HTML text that asks for the script;
+                                       // default `data-diagram-kind="<id>"`
+  loadWhen?: (settings: DiagramScriptSettings) => boolean; // default: always
+}
+
 interface DiagramKindDescriptor {
   id: string;                          // "excalidraw"; used in classes and data-diagram-kind
   label: string;                       // "Excalidraw"; used in messages and aria-label
@@ -45,14 +65,29 @@ interface DiagramKindDescriptor {
   extensions: readonly string[];       // [".excalidraw"]  (lower case, matched case-insensitively)
   plainImageSuffixes: readonly string[]; // [".excalidraw.svg", ".excalidraw.png"]
   sourceLanguage: string;              // "json"; the highlight language of the source panel
-  bundle: string;                      // "excalidrawPreview.js" under out/bundle/
-  scriptAttribute: string;             // "data-sphinx-preview-excalidraw"
+  options: readonly DiagramKindOption[]; // the kind's own directive options (Q11); Excalidraw: []
+  script?: DiagramKindScript;          // absent: the registry injects nothing (the kind's script
+                                       // is loaded by its own code)
+  ownPageModule: boolean;              // true: the kind's own page module draws it and the runtime
+                                       // skips it; Excalidraw: false
 }
 ```
 
-The descriptor holds data only. The Driver may add fields a kind needs (for example a flag "has its own
-page module" for the kinds `diagram-align` moves, A1), with a default that keeps Excalidraw's
-behaviour.
+The descriptor holds data and pure predicates only (no host API, no DOM). Every field is part of this
+CR's contract, tested by the fake kinds of AC14, so `diagram-align` moves its kinds without changing
+the descriptor:
+
+- **`script`** carries what today's three checks in `src/session/webview.ts` do by hand: Mermaid loads
+  as `type="module"` (`injectMermaidRenderer`), PlantUML only when `plantUmlRenderer === "builtin"`,
+  and each check matches an exact string (`class="myst-mermaid-figure"`, `class="myst-plantuml-figure"`,
+  `class="myst-vega-figure"`), which `marker` expresses.
+- **`ownPageModule`** (A1): a kind that keeps its page module (Mermaid's lazy chunks, PlantUML's
+  engine or JAR, Vega's live view) sets it to `true`. The runtime then never queues, draws, marks
+  `unavailable` or shows an error for that kind; its module does, as today. The host pipeline (forms,
+  options, file read, refusal, markup, click, script loading) and the sizing call below still apply.
+- **`options`** (Q11): each kind declares its extra directive options (for example `:page:` for
+  draw.io; the draw.io CR decides which and how it uses them). They parse like the shared options,
+  reach the drawer's `draw` and are part of the cache key (see "Page runtime").
 
 ### Host pipeline (core, in new modules)
 
@@ -61,8 +96,9 @@ behaviour.
    - a directive whose name is in `directives`. Its argument is an optional relative path. Its body
      is optional: the option lines at its top are options; any other text is the inline source.
      With both a path and an inline source, the inline source is drawn (the rule `{plantuml}`
-     follows today in `plantUmlFileRequest`). With neither, the figure shows the error
-     "`{excalidraw}` needs a file path or a drawing in its body.";
+     follows today in `plantUmlFileRequest`, `src/core/render/mystNormalize.ts`). With neither, the
+     figure shows the error "The {excalidraw} directive needs a diagram file path or a diagram
+     body." (the `{uml}` sentence of today with the directive's name, see the refusal table);
    - an image node whose URL ends with one of `extensions` (case-insensitive), is relative, and has
      no query or fragment, when it stands alone in its paragraph or is the picture of a `{figure}` /
      `{image}` directive. A URL ending with a suffix in `plainImageSuffixes` is never a diagram and
@@ -70,45 +106,78 @@ behaviour.
      warning diagnostic: "An Excalidraw image link is drawn only when it is alone in its paragraph."
      (decision D3).
 
-   The directives are registered with the MyST parser (`src/core/directives/registry.ts`) so their
-   options parse: `alt`, `width`, `align` (`left`, `center`, `right`), `caption`, `name`, and
-   `label` as an alias of `name` (`name` wins). An unknown option or an unknown `align` value gives a
-   warning diagnostic and is ignored. Fences take no options (as Mermaid and PlantUML today).
+   **How the directive options parse.** The MyST parser knows no diagram directive:
+   `MYST_PARSE_OPTIONS` (`src/core/render/mystEngine.ts`) registers none, and `mystParse` is called
+   at several sites (`mystEngine.ts`, `mystRenderer.ts`, `mystBlockTransforms.ts`,
+   `mystContextTags.ts`) that would all have to agree. An unknown directive comes out as a
+   `mystDirective` node whose `value` still holds its option lines, which is why `{uml}` tests them
+   with `OPTION_ONLY_BODY` (`mystNormalize.ts`). This CR keeps that: it registers nothing with the
+   parser. Instead:
+   - one pure function, for example `splitDiagramDirective(node)` in a new core module, returns the
+     path (`node.args`), the options (the `:name: value` lines at the top of `value`, the
+     `OPTION_ONLY_BODY` line pattern) and the inline source (the rest). The file read (step 2) and
+     the render pass both call it, so they agree;
+   - a new directive plug-in, for example `src/core/directives/diagram.ts`, added to
+     `MYST_DIRECTIVES` (`src/core/directives/registry.ts`) with `names` read from the registry's
+     `directives`. Its `render` pass (run after parsing, `directive.ts`) stores the split result in
+     `node.data` and its `attributes` rules let the sanitizer keep the attributes of step 4. A
+     `{figure}` / `{image}` directive is known to mystmd, so its own options parse as today.
+
+   The options: `alt`, `width`, `align` (`left`, `center`, `right`), `caption`, `label` with the
+   alias `name`, and the kind's `options`. The label rule is mystmd's (`labelDirectiveOption` in
+   `myst-directives`: the option is `label`, `name` its alias; the alias check of `myst-parser`, `dist/inlineAttributes.js`): with
+   both, `:label:` wins and a warning diagnostic says that `:name:` was ignored. An unknown option, a
+   value outside a `values` list or an unknown `align` value gives a warning diagnostic and is
+   ignored. Fences take no options (as Mermaid and PlantUML today).
 
 2. **Read the file** of a directive or image link through `context.readDiagramFile` (the
    `{include}` rules, `readBoundedText` and the resource policy), under the render's include budget,
    exactly as `resolvePlantUmlFile` does in `src/core/render/mystRenderer.ts`. The generalised
-   function, for example `resolveDiagramFiles`, records `read.path` (and `read.candidate` on a
-   refusal of a missing file inside the roots) in `dependencies`, so a file changed outside the
-   editor, or created after a "not found", redraws the document (`hostEvents.ts`,
-   `session.queue.dependsOn`). Relative paths inside a diagram file are not read by this CR
-   (Excalidraw has none; draw.io and PlantUML define their own).
+   function, for example `resolveDiagramFiles`:
+   - records `read.path` (and `read.candidate` on a refusal of a missing file inside the roots) in
+     `dependencies`, so a file changed outside the editor, or created after a "not found", redraws
+     the document (`hostEvents.ts`, `session.queue.dependsOn`);
+   - stores on the node the request and the resolved path, for example `data.diagramFile` (as
+     written) and `data.diagramFilePath` (`read.path`), and the text as the node's source;
+   - runs **before** every per-kind resolve step of the render, so a later step finds the resolved
+     path: PlantUML's includes resolve against the file (`plantUmlBase: read.path` today), chart data
+     files sit next to the chart file. A per-kind step reads `data.diagramFilePath`; this CR does not
+     move PlantUML's or the charts' steps (`diagram-align` does).
+
+   Relative paths inside a diagram file are not read by this CR (Excalidraw has none; draw.io and
+   PlantUML define their own).
 
 3. **One refusal text** per reason, with the kind's label in it. `describePlantUmlFileRefusal`
    (`src/core/render/plantUmlIncludes.ts`) becomes a shared `describeDiagramFileRefusal(label, request,
    refusal)`, and PlantUML calls it with `"PlantUML"`, so its texts do not change (sister A3, form
-   `<Kind> file X …`):
+   `<Kind> file X …`). The three other PlantUML texts of today move into the same shared module with
+   the label (or the directive name) as a parameter, so every text keeps its words (D6):
 
-   | Refusal | Text |
-   | --- | --- |
-   | absolute path, URL, other scheme | `<Label> file X must be a relative path to a local file.` |
-   | `missing-resource` | `<Label> file not found: X.` |
-   | `resource-outside-root`, `symlink-escape` | `<Label> file X is outside the folders the preview reads (the workspace, or only the document's folder in Restricted Mode).` |
-   | `too-large` | `<Label> file X is larger than the 5 MiB preview limit.` |
-   | other | `<Label> file X could not be read.` |
+   | Reason | Text | Where it comes from today |
+   | --- | --- | --- |
+   | absolute path, URL, other scheme | `<Label> file X must be a relative path to a local file.` | `describePlantUmlFileRefusal` |
+   | `missing-resource` | `<Label> file not found: X.` | `describePlantUmlFileRefusal` |
+   | `resource-outside-root`, `symlink-escape` | `<Label> file X is outside the folders the preview reads (the workspace, or only the document's folder in Restricted Mode).` | `describePlantUmlFileRefusal` |
+   | `too-large` | `<Label> file X is larger than the 5 MiB preview limit.` | `describePlantUmlFileRefusal` |
+   | other refusal | `<Label> file X could not be read.` | `describePlantUmlFileRefusal` |
+   | include budget of the render exhausted (before or after the read) | `<Label> file X was not read: the include budget of this render is exhausted.` (no diagnostic of its own: the budget diagnostic is reported once) | `resolvePlantUmlFile`, `mystRenderer.ts` |
+   | the file step did not run for a node that names a file (fallback) | `<Label> file X could not be read.` | the "plantuml diagram" rule, `mystNormalize.ts` |
+   | a directive with neither a path nor a body | `The {<name>} directive needs a diagram file path or a diagram body.` (`<name>` as written: `{uml}`, `{excalidraw}`) | the same rule, `mystNormalize.ts` |
 
-   The refusal shows in place of the figure (`div.myst-diagram-file-error > p.myst-diagram-error`,
-   the PlantUML markup with generic classes) and as a warning diagnostic, as `{uml}` does today. The
-   Driver checks the exact current PlantUML sentences and keeps them word for word.
+   The Driver checks each sentence against the base before moving it and keeps it word for word. The
+   refusal shows in place of the figure (`div.myst-diagram-file-error > p.myst-diagram-file-message`,
+   the PlantUML markup with generic classes; the source lines through `sourcePositionProperties`) and
+   as a warning diagnostic, as `{uml}` does today. `p.myst-diagram-file-message` names only this
+   refusal; the failed draw of the page runtime is `div.myst-diagram-error`, a different element.
 
 4. **Emit one figure markup** for every kind and form (sister A4). For a file `a.excalidraw` with all
-   options:
+   shared options (`:align: center`, `:width: 50%`, `:label: my-name`):
 
    ```html
-   <figure class="myst-diagram-figure myst-excalidraw-figure align-center" id="my-name" data-source-line="…">
+   <figure class="myst-diagram-figure myst-excalidraw-figure align-center" id="my-name" data-line="…" data-end-line="…">
      <a class="myst-diagram-file" href="a.excalidraw">
        <div class="myst-diagram myst-excalidraw-diagram" data-diagram-kind="excalidraw"
-            data-render-state="pending" aria-label="Excalidraw diagram" data-diagram-alt="The alt text"
+            aria-label="Excalidraw diagram" data-diagram-alt="The alt text"
             data-okf-width="50%" data-diagram-file="a.excalidraw">SCENE JSON TEXT</div>
      </a>
      <details class="myst-diagram-source myst-excalidraw-source">
@@ -118,18 +187,28 @@ behaviour.
    </figure>
    ```
 
+   - The source lines are the `data-line` / `data-end-line` (and `data-sphinx-preview-included`)
+     attributes of `sourcePositionProperties` (`src/core/render/mystNode.ts`), as every block.
+   - The host writes **no `data-render-state`**: the sanitizer does not allow it
+     (`src/core/security/html-sanitizer.ts`) and only the page sets it. A diagram without a state is
+     pending for the export (`isPending` in `exportSnapshot.ts` takes anything other than
+     `rendered`, `error` or `unavailable` as pending).
+   - A kind with `options` writes the ones the writer gave as `data-diagram-options` (a JSON object of
+     strings, sorted by name); absent when none. Excalidraw has none.
    - `:alt:` sets `data-diagram-alt`; the page copies it to the drawn image's `alt`. Without it the
      `alt` is "Excalidraw diagram" (the `aria-label`). An image link's text is its `:alt:`.
-   - `:width:` goes through `normalizeImageSize` to `data-okf-width`, and `figureSizes.ts`
-     (`applyFigureSizes`) applies it through the CSSOM, as for `{figure}`. Without a width the drawing
-     takes its natural width and never more than the column (`max-width: 100%`, height auto).
+   - `:width:` goes through `normalizeImageSize` to `data-okf-width` on the diagram `div`; the page
+     copies it to the drawn image and sizes it (see "Page runtime"), as for `{figure}`. Without a
+     width the drawing takes its natural width and never more than the column (`max-width: 100%`,
+     height auto).
    - `:align:` adds the `align-left`, `align-center` or `align-right` class of `{figure}`
      (`src/core/directives/figure.ts`).
-   - `:caption:` and `:name:`: the diagram is built as a MyST figure container (`kind: figure`, with
-     `identifier` / `label` from `:name:` and a caption node from `:caption:`) before the render's
-     "figure captions" pass, so numbering, `{ref}` and `{numref}` resolve the same way as for
-     `{figure}`. A diagram inside a `{figure}` directive takes the figure's caption and name. Without
-     caption or name the figure has no number and no `figcaption`.
+   - `:caption:` and `:label:` / `:name:`: the diagram is built as a MyST figure container (`kind:
+     figure`, with `identifier` / `label` from the label and a caption node from `:caption:`) before
+     the render's "figure captions" pass (`normalizeFigureCaptions`, `mystRenderer.ts`), so
+     numbering, `{ref}` and `{numref}` resolve the same way as for `{figure}`. A diagram inside a
+     `{figure}` directive takes the figure's caption and label. Without caption or label the figure
+     has no number and no `figcaption`.
    - The `<a class="myst-diagram-file">` is written only for a diagram read from a file (directive with
      a path, image link). It reuses the link path that exists today (`pageInput.ts`,
      `resolveNavigation` returns `{kind: "local", path}`), so a click opens the file in VS Code in
@@ -138,14 +217,20 @@ behaviour.
      A fence or a directive with a body has no link.
    - The source panel `details` is closed and hidden while the drawing is pending or drawn, and shown
      (closed) when it is in error, as CR-521 left it for Mermaid and PlantUML.
-   - The HTML sanitizer's allow-list gains the new `data-diagram-*` attributes and classes, nothing
-     more.
+   - The sanitizer keeps the new attributes through the diagram plug-in's `attributes` rules
+     (`directive.ts`; `data-*` only, each with a validator: `data-diagram-kind` a registered id,
+     `data-diagram-file` a relative path, `data-diagram-options` a JSON object of strings,
+     `data-diagram-alt` any text) and the new classes; nothing more.
 
-5. **Script injection.** `src/session/webview.ts` injects a kind's `bundle` (defer, nonce, its
-   `scriptAttribute`) only when the HTML holds `data-diagram-kind="<id>"` for that kind, read from the
-   registry (DIAG-129 gains a row). The existing Mermaid, Vega and PlantUML checks stay as they are
-   until `diagram-align` moves them. The shell key changes when the set of scripts changes, as today
-   (`contentPatch.ts`), so the first Excalidraw figure in a page reloads the shell once.
+5. **Script injection.** `src/session/webview.ts` injects, for each kind with a `script`, its
+   `bundle` with the nonce and its `attribute`, as `type="module"` or as a classic `defer` script per
+   `type`, only when the HTML holds the kind's `marker` (default `data-diagram-kind="<id>"`) and
+   `loadWhen` (default: always) accepts the settings. The loop reads the registry (DIAG-129 gains a
+   row). The existing Mermaid, Vega and PlantUML checks stay as they are until `diagram-align` moves
+   them onto descriptors (Mermaid: `type: "module"`, marker `class="myst-mermaid-figure"`; PlantUML:
+   `loadWhen: (s) => s.plantUmlRenderer === "builtin"`; Vega: classic). The shell key changes when the
+   set of scripts changes, as today (`contentPatch.ts`), so the first Excalidraw figure in a page
+   reloads the shell once.
 
 ### Page runtime (in `preview.js`, new modules)
 
@@ -154,9 +239,14 @@ A new runtime, for example `src/page/modules/diagramRuntime.ts`, generalised fro
 registers a drawer:
 
 ```ts
+interface DiagramDrawOptions {
+  dark: boolean;
+  options: Readonly<Record<string, string>>; // the kind's own options the writer gave ({} if none)
+}
+
 interface DiagramDrawer {
-  kind: string;                                                   // the descriptor id
-  draw(source: string, options: { dark: boolean }): Promise<string>; // a complete SVG document
+  kind: string;                                                  // the descriptor id
+  draw(source: string, options: DiagramDrawOptions): Promise<string>; // a complete SVG document
 }
 ```
 
@@ -165,11 +255,13 @@ The bundle registers it with a queue that works whatever the load order:
 replaces `push` with its own registration. The Driver may pick another name; the contract is "the
 bundle hands over one `draw` function and nothing else".
 
-The runtime does the rest for every kind that uses it:
+The runtime does the rest for every kind whose descriptor has `ownPageModule: false` (it skips the
+others entirely):
 
-- finds `.myst-diagram[data-diagram-kind]`, on load and on `studio:content-replaced`;
-- draws in a queue, keyed by `(kind, dark, source)`, reusing a drawn result when the key did not
-  change (the `plan` keep / reuse / render of `mermaidCache.ts`);
+- finds `.myst-diagram[data-diagram-kind]` of those kinds, on load and on `studio:content-replaced`;
+- draws in a queue, keyed by `(kind, dark, options, source)`, `options` being the
+  `data-diagram-options` text (sorted by name, so equal options give equal keys), reusing a drawn
+  result when the key did not change (the `plan` keep / reuse / render of `mermaidCache.ts`);
 - detects dark from the preview with `isDarkBackground(getComputedStyle(document.body).backgroundColor)`
   (as `plantumlPreview.ts`), and redraws on a theme change (the MutationObserver on the theme
   attributes that `mermaidPreview.ts` uses);
@@ -179,13 +271,25 @@ The runtime does the rest for every kind that uses it:
   `exportSnapshot.ts` reads);
 - on a rejected `draw`, shows one error display (sister A7):
   `div.myst-diagram-error` with "Unable to render Excalidraw diagram. Its source remains available
-  below." (the Mermaid sentence with the label), a closed `details` holding the error message, and the
-  source panel shown. If the bundle never registers (failed to load), the state is `unavailable`
-  with "The Excalidraw renderer is not available. Its source remains available below.";
-- applies `data-okf-width` through `applyFigureSizes`.
+  below." (the Mermaid sentence of `mermaidError.ts` with the label), a closed `details` holding the
+  error message, and the source panel shown. If the bundle never registers (failed to load), the state
+  is `unavailable` with "The Excalidraw renderer is not available. Its source remains available
+  below.";
+- sizes each drawing it shows, through an exported function, for example
+  `sizeDrawnDiagram(diagram)`: it copies the diagram `div`'s `data-okf-width` onto the drawn `img`,
+  then calls `applyFigureSizes`. It runs after each draw, because `contentPatch.ts` calls
+  `applyFigureSizes` once per content patch, before any drawing exists. A kind with its own page
+  module calls the same function after it draws (`diagram-align` wires it).
 
-The CSS of the generic classes goes into a new style module (for example
-`src/page/styles/diagramStyles.ts`); `contentBlockStyles.ts` has 762 lines of 800.
+`applyFigureSizes` (`src/page/modules/figureSizes.ts`) selects `img[data-okf-width]` and takes
+`image.parentElement` as the figure that floats; a drawn image sits in `figure > a > div > img`, so it
+would never float. The figure becomes `image.parentElement` when it is a `FIGURE` (today's case,
+unchanged), else `image.closest("figure.myst-diagram-figure")`. With `:align: left` or `right` the
+diagram figure takes the width, as a floating `{figure}` does.
+
+The CSS of the generic classes goes into a new style module, for example
+`src/core/preview/styles/diagramStyles.ts`, imported by `src/core/preview/previewStyles.ts` like the
+other style modules; `contentBlockStyles.ts` has 762 lines of 800.
 
 Generic classes replace kind lists where a new kind would otherwise be added by hand. Each of these
 gains `.myst-diagram-figure` / `.myst-diagram` (the existing Mermaid, Vega and PlantUML entries stay):
@@ -195,12 +299,13 @@ other place that lists `myst-mermaid-figure` and treats it the same way.
 
 ### Export
 
-The HTML export takes the live page's snapshot. An Excalidraw figure in state `rendered` is exported
-as its `img` with the data: SVG; the fonts are inside the SVG, so the file shows the same drawing with
-no network. A figure in `error` is exported as its error box; a pending one is waited for up to
-`EXPORT_DIAGRAM_WAIT_MS` (10 s), as DIAG-128 says. The export draws in the file's theme through the
-same path as Mermaid; because the runtime keys a draw on `dark`, the theme the export sets gives the
-right drawing.
+The HTML export copies the live page as it is shown (`takeExportSnapshot`,
+`src/page/modules/exportSnapshot.ts`): it does not draw again and has no theme of its own. An
+Excalidraw figure in state `rendered` is exported as its `img` with the data: SVG in the theme the
+preview showed: a dark preview exports the dark drawing (the `invert` filter is in the SVG), a light
+one the light drawing. The fonts are inside the SVG, so the file shows the same drawing with no
+network. A figure in `error` is exported as its error box; a pending one (no state, or `pending`) is
+waited for up to `EXPORT_DIAGRAM_WAIT_MS` (10 s), as DIAG-128 says, then taken as it is.
 
 ### Size limits
 
@@ -214,23 +319,27 @@ size.
 | Part | What this CR provides | What draw.io adds | What `diagram-align` adds |
 | --- | --- | --- | --- |
 | Fence | registry `fences` | `drawio` | none (its fences exist) |
-| Directive | registry `directives`, options, path or body | `{drawio}` (Q8) | `{mermaid}`, `{uml}`/`{plantuml}` options, `{vega-lite}`, `{vega}` |
+| Directive | registry `directives`; the diagram directive plug-in in `MYST_DIRECTIVES`; `splitDiagramDirective` (path, options, body) | `{drawio}` (Q8) | `{mermaid}`, `{uml}` / `{plantuml}` options, `{vega-lite}`, `{vega}` |
 | File extensions | registry `extensions`, image-link rule | `.drawio` | `.mmd`, `.puml`, `.vl.json`, `.vg.json` |
 | Plain images | `plainImageSuffixes` | `.drawio.svg`, `.drawio.png` (Q7) | none |
-| Options | `:alt: :width: :align: :caption: :name:` (+ `:label:`) markup | nothing | nothing |
-| File read, redraw | `resolveDiagramFiles`, dependencies | nothing (its own reads inside a file, if any) | its kinds' file reads, chart data next to the file |
-| Refusal | `describeDiagramFileRefusal(label, …)` | label "draw.io" | Mermaid, Chart labels; PlantUML already on it |
+| Shared options | `:alt: :width: :align: :caption:`, `:label:` with alias `:name:` (mystmd rule), markup of step 4 | nothing | nothing |
+| Kind options (Q11) | descriptor `options`; parsed with the shared ones; `data-diagram-options`; passed to `draw` as `options`; in the cache key | its own (for example `:page:`), and how `draw` uses them | its kinds' own, if any |
+| File read, redraw | `resolveDiagramFiles` (before per-kind steps), dependencies, `data.diagramFile` and `data.diagramFilePath` on the node | nothing (its own reads inside a file, if any, from `data.diagramFilePath`) | its kinds' per-kind steps read `data.diagramFilePath`: PlantUML includes (today `plantUmlBase`), chart data next to the file |
+| Refusal | `describeDiagramFileRefusal(label, …)`, the budget, fallback and empty-directive texts (table of step 3) | label "draw.io" | Mermaid, Chart labels; PlantUML already on it |
 | Click | `a.myst-diagram-file` | nothing | nothing |
-| Error | runtime error display | nothing | adopts it, or keeps its texts (A7) |
+| Error | runtime error display (`ownPageModule: false` kinds) | nothing | `ownPageModule: true` kinds keep their texts (A7) |
 | Theme | runtime `dark` | its `draw` honours `dark` | engines keep their theme code |
-| Page engine | `DiagramDrawer` + bundle injection | a `draw` in `drawioPreview.js` | keeps its page modules (A1) |
-| Export | `DIAGRAM_SELECTOR` generic class | nothing | nothing |
+| Sizing | `data-okf-width` copied to the drawn `img`; `applyFigureSizes` finds `figure.myst-diagram-figure`; `sizeDrawnDiagram` after each draw | nothing | its page modules call `sizeDrawnDiagram` after they draw |
+| Script loading | descriptor `script`: `bundle`, `attribute`, `type` (`classic` / `module`), `marker`, `loadWhen`; absent `script` = nothing injected | a classic `drawioPreview.js` | Mermaid `module` with marker `class="myst-mermaid-figure"`; PlantUML `loadWhen` builtin; Vega classic |
+| Page engine | `DiagramDrawer` registration; descriptor `ownPageModule` (runtime skips `true`) | a `draw` in `drawioPreview.js`, `ownPageModule: false` | `ownPageModule: true`, keeps its page modules (A1) |
+| Export | `DIAGRAM_SELECTOR` generic class; snapshot of the page as shown | nothing | nothing |
 
-Assumptions of `diagram-align`'s spec: A1 (registry), A2 (shared read), A3 (`<Kind> file X …`),
+Assumptions of `diagram-align`'s spec: A1 (registry, with `ownPageModule` and `script` for engines
+that keep their module), A2 (shared read, with the resolved path on the node), A3 (`<Kind> file X …`),
 A4 (markup above), A5 (image link, the sentence rule of D3), A6 (click: decision D4), A7 (error
-display), A8 (shared requirements: DIAG-017 and its table SwRS below), A9 (5 MiB and the budget),
-A10 (export by snapshot) all hold as written. The Driver writes them into the PR body as the
-contract.
+display; kinds with their own module keep theirs), A8 (shared requirements: DIAG-017 and its table
+SwRS below), A9 (5 MiB and the budget), A10 (export by snapshot) all hold as written. The Driver
+writes them into the PR body as the contract.
 
 ## Excalidraw
 
@@ -242,7 +351,17 @@ contract.
 - **React is needed** even though nothing is rendered: the package's `index.js` and its core chunk
   import `react`, `react/jsx-runtime` and `react-dom` at top level. React only loads; no component is
   mounted.
-- `@excalidraw/utils` is not suitable (it does not export `exportToSvg`; its `index.js` is 19 MB).
+- **Why not `@excalidraw/utils`.** Version 0.1.9 does export `exportScene` (SVG, theme,
+  `skipInliningFonts`) and needs no React. The obstacle is its build: one file,
+  `dist/prod/index.js`, of 19.7 MB that inlines 231 woff2 fonts (the CJK font among them). esbuild
+  cannot strip parts of a single prebuilt file, so the bundle would be about ten times the budget of
+  this CR. `@excalidraw/excalidraw` ships separate chunks and font files, which the plugin below can
+  stub or pick.
+- **Issue #557 asks to "avoid loading full editors when only rendering is required".** How far this
+  CR meets it: the editor's code (the Excalidraw package and React) is loaded, but no editor is
+  mounted and no React tree is created; only `restore` and `exportToSvg` run; and the bundle loads
+  only on a page with an Excalidraw figure. The locales, the Mermaid converter and the font
+  subsetting are not in the bundle. The PR body says so in these terms.
 - The bundle `out/bundle/excalidrawPreview.js` is built by esbuild (a new
   `excalidrawBundleOptions()` in `scripts/page-bundle.mjs`, called from `esbuild.mjs`): IIFE, minified,
   es2020, `conditions: ["production"]`, `process.env.NODE_ENV` defined as `"production"`. A small
@@ -255,6 +374,8 @@ contract.
   - `canvas-roundrect-polyfill`.
 
   The Driver lists in the PR body each module stubbed and why.
+- The Excalidraw descriptor: `script: { bundle: "excalidrawPreview.js", attribute:
+  "data-sphinx-preview-excalidraw", type: "classic" }`, `options: []`, `ownPageModule: false`.
 - Drawing (`src/page/modules/excalidrawPreview.ts`, a new marker companion
   `excalidrawBundle.markers.ts` as `plantumlBundle.markers.ts`):
   1. `JSON.parse` the source (never `eval`). The scene must be an object with an `elements` array
@@ -326,10 +447,13 @@ contract.
    edit mode, Ctrl/Cmd+click opens it and a plain click opens the block's source editor, as every
    link and mapped block today. VS Code opens `.excalidraw` with the editor the user has set for it.
 5. **D5. CJK text uses a system font** (Xiaolai is 13 MB).
-6. **D6. Refusal texts** keep the PlantUML form with the kind's label, so PlantUML's texts and
-   DIAG-068 S4 and S5 do not change.
+6. **D6. Refusal texts** keep the PlantUML form with the kind's label (or the directive's name), all
+   eight of step 3, so PlantUML's texts and DIAG-068 S4 and S5 do not change.
 7. **D7. The PR does not close #557**: "Part of #557". draw.io is in the issue's criteria; the
    draw.io CR closes it.
+8. **D8. The directives are not registered with the MyST parser**: the option lines are split from
+   the body by one shared function, as `{uml}` is read today; the label rule is mystmd's (`:label:`
+   wins over its alias `:name:`).
 
 ## Requirements
 
@@ -363,17 +487,17 @@ New SwRS, from **DIAG-130** on (the Driver takes the next free numbers at the ti
 | DIAG-132 | An Excalidraw drawing follows the preview theme and redraws on a change | 016 |
 | DIAG-133 | A broken Excalidraw scene shows the message and its source (invalid JSON, not a scene, empty, engine error, engine unavailable) | 016 |
 | DIAG-134 | A diagram directive with a path and an image link to a diagram file draw the file; the image-link rules (alone in a paragraph, in a sentence, plain-image suffixes). Table of kinds | 017 |
-| DIAG-135 | The shared options `:alt:`, `:width:`, `:align:`, `:caption:`, `:name:` (`:label:`). Table of kinds | 017 |
-| DIAG-136 | A diagram file is read under the include rules and limits, a refusal shows one text per reason, a changed or created file redraws. Table of kinds | 017 |
+| DIAG-135 | The shared options `:alt:`, `:width:` (a floating figure takes the width), `:align:`, `:caption:`, `:label:` with alias `:name:`, and the kind's own options. Table of kinds | 017 |
+| DIAG-136 | A diagram file is read under the include rules and limits, a refusal shows one text per reason (step 3 table), a changed or created file redraws. Table of kinds | 017 |
 | DIAG-137 | A click on a diagram read from a file opens the file | 017 |
 
 Changed (all `proposed`):
 
 - **SwRS DIAG-128** (export): the description names Excalidraw; S1 gains an Excalidraw drawing
-  exported as its image with its fonts inside.
+  exported as its image with its fonts inside, in the theme the preview showed.
 - **SwRS DIAG-129** (script loading): the table gains `excalidrawPreview.js` and its attribute; the
-  rule reads the registry.
-- **SwRS DIAG-068**: the refusal texts come from the shared function; texts unchanged (D6).
+  rule reads the registry (marker, script type, load condition).
+- **SwRS DIAG-068**: the refusal texts come from the shared module; texts unchanged (D6).
 - **StRS DIAG-015** stays as it is (charts and inline SVG); check only.
 - `test/shared/e2eGroups.ts`: the scope string of the `diagrams` group names Excalidraw drawings and
   diagram files.
@@ -383,7 +507,7 @@ Changed (all `proposed`):
 - `skills/writing-for-markdown-okf-schema-studio/` in the same PR, per
   `.agents/guidelines/writing-skill-maintenance.guideline.md` (self-contained, no repository path):
   - `SKILL.md` line 43 (Diagrams row): add "`excalidraw` fence, `{excalidraw} file.excalidraw`,
-    `![alt](file.excalidraw)`; options `:alt: :width: :align: :caption: :name:`". `SKILL.md` has 158
+    `![alt](file.excalidraw)`; options `:alt: :width: :align: :caption: :label:`". `SKILL.md` has 158
     lines and the check refuses more than 160: change rows in place.
   - The Images row (line 45): `.excalidraw.svg` / `.excalidraw.png` are plain images.
   - The Limits section: CJK text in Excalidraw uses a system font; an image link inside a sentence is
@@ -403,20 +527,20 @@ The Verifier works at the pushed head, with commands and their output. The base 
 
 | # | Criterion | Proof |
 | --- | --- | --- |
-| AC1 | An `excalidraw` fence, a `{excalidraw}` body and a `{excalidraw} a.excalidraw` directive give the figure markup above | unit tests in `test/core/render/` (classes, `data-diagram-kind`, source text, line mapping, the source panel, the file in `dependencies`) |
+| AC1 | An `excalidraw` fence, a `{excalidraw}` body and a `{excalidraw} a.excalidraw` directive give the figure markup above | unit tests in `test/core/render/` (classes, `data-diagram-kind`, source text, `data-line` / `data-end-line`, no `data-render-state` in the host HTML, the source panel, the file in `dependencies`, `data.diagramFilePath` on the node) |
 | AC2 | `![alt](a.excalidraw)` alone in a paragraph and in `{figure}` is drawn with the link text as alt; inside a sentence it stays a link with the diagnostic; `![x](a.excalidraw.svg)` and `.excalidraw.png` render exactly as on the base | unit tests; the plain-image cases compared with the base output |
-| AC3 | The options: alt, width (`data-okf-width` applied), align class, caption numbered, `{ref}` and `{numref}` to `:name:` resolve, `:label:` alias, unknown option warns | unit tests per option; a page test that `applyFigureSizes` sizes the drawn image |
-| AC4 | Refusals: absolute, URL, outside the roots, symlink escape, missing, over 5 MiB give the table's texts; a missing file draws once created; a changed file redraws; Restricted Mode reads only the document's folder | unit tests (table test); the existing DIAG-068 tests pass unchanged |
+| AC3 | The options: alt, width (`data-okf-width` copied to the drawn image and applied), align class, caption numbered, `{ref}` and `{numref}` to the label resolve, `:name:` as alias, `:label:` wins over `:name:` with a warning, unknown option warns; `:align: right` with `:width: 40%` makes the figure float at that width | unit tests per option; a page test that after a draw the figure with `align-right` gets `width: 40%` and a non-floating one sizes the image; the existing `{figure}` sizing tests pass unchanged |
+| AC4 | Refusals: absolute, URL, outside the roots, symlink escape, missing, over 5 MiB, include budget exhausted, empty directive give the texts of the step 3 table; a missing file draws once created; a changed file redraws; Restricted Mode reads only the document's folder; the refused-file paragraph is `p.myst-diagram-file-message` | unit tests (table test); the existing DIAG-068 tests pass unchanged |
 | AC5 | The engine draws under the real CSP with nothing fetched: no CSP violation, no request, no `Worker`, no WebAssembly | a Chromium page test like `test/page/chartCsp.test.ts`, with the built bundle and the real CSP, listening to `securitypolicyviolation`, the request log, and `Worker` / `WebAssembly` spies |
 | AC6 | The bundled font applies inside the data: SVG image | the same Chromium test draws a text element in Excalifont and in Cascadia and compares pixels with the same scene drawn with fonts removed: they differ |
 | AC7 | The theme: light and dark drawings differ by the filter; a theme switch redraws; the background is transparent | page test (the `dark` flag reaches `exportToSvg`, the cache key changes); visual scenario in the `diagrams` group, cream and dark |
-| AC8 | Errors: invalid JSON, not a scene, empty scene, an engine throw, the bundle missing each show the error display and the source panel | page tests per case; visual screenshot of one broken scene, cream and dark |
+| AC8 | Errors: invalid JSON, not a scene, empty scene, an engine throw, the bundle missing each show the error display (`div.myst-diagram-error`) and the source panel | page tests per case; visual screenshot of one broken scene, cream and dark |
 | AC9 | The script loads only with an Excalidraw figure, including from a directive or a link only | DIAG-129 tests extended |
-| AC10 | The HTML export holds the drawn SVG with its fonts and no reference outside the file | export test (as `test/integration/exportHtml.test.ts`) on a page with a fence and a file drawing: the `img` src is a data: SVG holding `@font-face` with data: URLs |
+| AC10 | The HTML export holds the drawn SVG with its fonts and no reference outside the file, in the theme the preview showed | export test (as `test/integration/exportHtml.test.ts`) on a page with a fence and a file drawing: the `img` src is a data: SVG holding `@font-face` with data: URLs; the same page exported from a dark preview holds the dark drawing (the `invert` filter in the SVG) and from a light one the drawing without it |
 | AC11 | A click on a file drawing opens the file (reading mode click; edit mode Ctrl/Cmd+click); a plain click in edit mode opens the source editor | page tests through `pageInput.ts`; a real-window scenario in the `diagrams` e2e group (heavy CI on the branch) |
 | AC12 | Bundle: size within budget and written in the PR body; no Mermaid, locales or subset chunks; the LICENSE file copied | `test/build/bundleSplit.test.ts`; `ls out/bundle/excalidraw/LICENSE` |
 | AC13 | No regression on Mermaid, PlantUML, Vega | every existing diagram test passes; `git diff origin/main..HEAD -- test/` shows no assertion removed or weakened |
-| AC14 | The registry is the only list of kinds; a new kind needs only a descriptor, a drawer and a bundle | review of the diff; a unit test that registers a fake kind (fence, directive, extension) and gets the figure, the refusal texts and the script injection with no other change |
+| AC14 | The registry is the only list of kinds; a new kind needs only a descriptor, a drawer and a bundle; every descriptor field works | review of the diff; unit and page tests with fake kinds and no other change: (a) a classic kind with a fence, a directive, an extension and one declared option (with `values`) gets the figure, the refusal texts, the script injection, and its option reaches `draw` and changes the cache key (a value outside `values` warns); (b) a `module` kind with a custom `marker` and a `loadWhen` that refuses the current settings gets no script, then gets `type="module"` when it accepts; (c) an `ownPageModule: true` kind gets the host markup and its script, and the runtime leaves it alone (no queue, no `data-render-state`, no `unavailable`, no error display) |
 | AC15 | Requirements | `just requirements-lint`, `just requirements-update` (no diff after it), `okfreq validate --check-links --project-root .`; no diff on the approved StRS DIAG-001 and DIAG-006 |
 | AC16 | Writing skill | `writingSkill.test.ts` passes; `SKILL.md` at most 160 lines |
 | AC17 | Gates | `just check` (with `check-limits`), `just preflight` (static stage on Windows), and the heavy CI (`gh workflow run ci.yml --ref <branch> -f heavy=true`) green at the head: visual, integration, acceptance |
@@ -427,14 +551,10 @@ The Verifier works at the pushed head, with commands and their output. The base 
 - **Blast radius 3**: render pipeline, page runtime, webview injection, bundling and a new dependency;
   the Inspector uses Opus. Rounds: the default limit of 3.
 - **Stack**: this CR is the base of `diagram-align` and of the draw.io CR. Commit the common renderer
-  first, as its own commit (with the fake-kind test of AC14), so the sister CRs can start on it before
+  first, as its own commit (with the fake-kind tests of AC14), so the sister CRs can start on it before
   Excalidraw is done.
-- **Proposed comment on issue #557**, for the owner to approve; the Chief of Staff posts it only after
-  approval:
-  > Excalidraw drawings now render in the preview, fully offline: an `excalidraw` fence, a
-  > `{excalidraw} file.excalidraw` directive, or an image link `![alt](file.excalidraw)`, with the
-  > options `:alt:`, `:width:`, `:align:`, `:caption:` and `:name:`. The drawing follows the preview
-  > theme and is kept as SVG in the HTML export. draw.io follows on the same renderer.
+- **Issue #557**: the comment for this CR and `diagram-align` was approved by the owner and posted on
+  2026-12-01 (`02-answers.md`). The Driver posts nothing on the issue; the PR says "Part of #557" (D7).
 
 ## Out of scope
 
@@ -444,10 +564,11 @@ The Verifier works at the pushed head, with commands and their output. The base 
 - Reading the scene inside `.excalidraw.svg` / `.excalidraw.png` (Q7: plain images).
 - Excalidraw libraries (`.excalidrawlib`), embeddables (iframes), element links, the CJK font.
 - Options on fences.
+- Registering diagram directives with the MyST parser (D8).
 
 ## Questions for the Chief of Staff
 
 None blocking. Open points the Driver settles and reports, with the stop conditions above: the
 measured bundle size, whether data: fonts apply inside the SVG image in Chromium (AC6), and each font
 licence. Bundling React (about 0.2 MB, never mounted) is a consequence of the owner's Q2 choice; the
-PR body says so.
+PR body says so, with how far the issue's "avoid loading full editors" is met.

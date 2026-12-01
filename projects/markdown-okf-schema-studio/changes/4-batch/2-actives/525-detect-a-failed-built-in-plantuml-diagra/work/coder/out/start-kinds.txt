@@ -1,0 +1,50 @@
+kind	answer of the engine to one source of the kind (light mode)
+activity	onError: java.lang.RuntimeException: Unsupported diagram type
+blockdiag	onError: java.lang.RuntimeException: Unsupported diagram type
+board	unsupported picture
+bpm	unsupported picture
+bytefield	onError: java.lang.RuntimeException: Unsupported diagram type
+c4	onError: java.lang.RuntimeException: Unsupported diagram type
+chart	drawn
+chen	unsupported picture
+chronology	unsupported picture
+component	onError: java.lang.RuntimeException: Unsupported diagram type
+crash	unsupported picture
+creole	drawn
+def	unsupported picture
+ditaa	onError: java.lang.RuntimeException: Unsupported diagram type
+dot	unsupported picture
+ebnf	drawn
+files	unsupported picture
+flow	unsupported picture
+gantt	drawn
+git	unsupported picture
+gitgraph	unsupported picture
+hcl	unsupported picture
+jcckit	onError: java.lang.RuntimeException: Unsupported diagram type
+json	drawn
+latex	unsupported picture
+math	unsupported picture
+mindmap	drawn
+network	onError: java.lang.RuntimeException: Unsupported diagram type
+nwdiag	drawn
+packetdiag	drawn
+pie	onError: java.lang.RuntimeException: Unsupported diagram type
+project	drawn
+rackdiag	onError: java.lang.RuntimeException: Unsupported diagram type
+regex	drawn
+run	onError: java.lang.RuntimeException: Unsupported diagram type
+salt	drawn
+seqdiag	onError: java.lang.RuntimeException: Unsupported diagram type
+sprites	unsupported picture
+sudoku	onError: java.lang.RuntimeException: Unsupported diagram type
+timing	onError: java.lang.RuntimeException: Unsupported diagram type
+toml	onError: java.lang.RuntimeException: Unsupported diagram type
+tree	onError: java.lang.RuntimeException: Unsupported diagram type
+uml	drawn
+wbs	drawn
+webp	onError: java.lang.RuntimeException: Unsupported diagram type
+wire	unsupported picture
+xearth	onError: java.lang.RuntimeException: Unsupported diagram type
+yaml	drawn
+zed	onError: java.lang.RuntimeException: Unsupported diagram type
