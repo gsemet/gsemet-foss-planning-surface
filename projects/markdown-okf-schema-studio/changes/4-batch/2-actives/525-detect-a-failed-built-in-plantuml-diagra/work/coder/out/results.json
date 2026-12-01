@@ -3588,6 +3588,54 @@
    ]
   },
   {
+   "id": "k148e_ebnf_comment",
+   "group": "fail",
+   "expect": "rendered",
+   "kind": "ebnf",
+   "spec": [
+    "KI148",
+    "KI148-e"
+   ],
+   "lines": [
+    "@startebnf",
+    "a = [ \"x\" ;",
+    "(* Syntax error! *)",
+    "@endebnf"
+   ]
+  },
+  {
+   "id": "k148e_ebnf_terminal",
+   "group": "fail",
+   "expect": "rendered",
+   "kind": "ebnf",
+   "spec": [
+    "KI148",
+    "KI148-e"
+   ],
+   "lines": [
+    "@startebnf",
+    "a = [ \"x\" ;",
+    "b = \"Syntax error!\" ;",
+    "@endebnf"
+   ]
+  },
+  {
+   "id": "k148e_ebnf_title",
+   "group": "fail",
+   "expect": "rendered",
+   "kind": "ebnf",
+   "spec": [
+    "KI148",
+    "KI148-e"
+   ],
+   "lines": [
+    "@startebnf",
+    "a = [ \"x\" ;",
+    "title Syntax error!",
+    "@endebnf"
+   ]
+  },
+  {
    "id": "k148e_json",
    "group": "fail",
    "expect": "rendered",
@@ -21031,6 +21079,48 @@
    "sha256": "eb668b559aef8760a83b3c4182d345e7e8878e0a373b7dd0b171a7928d7242d8",
    "message": null
   },
+  "k148e_ebnf_comment@light": {
+   "state": "error",
+   "truth": "error picture ebnf",
+   "piSource": "taken from the source",
+   "sha256": "b1b4e23510c68fdfd03b3451d5814302dadda53bbc695e2f0463ddc489de6b74",
+   "message": null
+  },
+  "k148e_ebnf_comment@dark": {
+   "state": "error",
+   "truth": "error picture ebnf",
+   "piSource": "taken from the source",
+   "sha256": "a001effb2b0d76792802f25d3e45d9c89dffc7a6a56c053ca851bc993d2cbf44",
+   "message": null
+  },
+  "k148e_ebnf_terminal@light": {
+   "state": "error",
+   "truth": "error picture ebnf",
+   "piSource": "taken from the source",
+   "sha256": "c5827ec990987ec6de75ebbf68ebfcf6984fb4fadb73d75e7931c794dd224b7c",
+   "message": null
+  },
+  "k148e_ebnf_terminal@dark": {
+   "state": "error",
+   "truth": "error picture ebnf",
+   "piSource": "taken from the source",
+   "sha256": "0825c3d655e6837b55c4b95b1099620472a68f14df5c339aabb614fe6db777d3",
+   "message": null
+  },
+  "k148e_ebnf_title@light": {
+   "state": "error",
+   "truth": "error picture ebnf",
+   "piSource": "taken from the source",
+   "sha256": "ffbb54113cb1a7c2ec8d01059e7f2b0e558fc73788f75f0f5172f42933b9f747",
+   "message": null
+  },
+  "k148e_ebnf_title@dark": {
+   "state": "error",
+   "truth": "error picture ebnf",
+   "piSource": "taken from the source",
+   "sha256": "eb631c0e511f85767ada8dbcfa790d5496f7d8ea47c8cb28799c2c99ad009d1e",
+   "message": null
+  },
   "k148e_json@light": {
    "state": "rendered",
    "truth": "error picture json",
@@ -28385,14 +28475,14 @@
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "cc2fb029a15be3d636bb42a218a6da2a25a6fff5fa80fbcb01f568b703c60267",
+   "sha256": "75c00064dd8e870dd1e2a9045ef5f4e71cd8627c88dc7ac4b1ac25337e930c64",
    "message": null
   },
   "theme_cerulean-outline_fail_banner@dark": {
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "cc2fb029a15be3d636bb42a218a6da2a25a6fff5fa80fbcb01f568b703c60267",
+   "sha256": "75c00064dd8e870dd1e2a9045ef5f4e71cd8627c88dc7ac4b1ac25337e930c64",
    "message": null
   },
   "theme_cerulean-outline_fail_ebnf@light": {
@@ -30485,14 +30575,14 @@
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "4716f16a3aaaca61d26e1d1288dec9b067ad9735297fad24ef3647d335c33442",
+   "sha256": "02d2cf9e918c7553ee5ab1be847268f0cbfb504610f74252caa84ed488c1e0f7",
    "message": null
   },
   "theme_plain_fail_banner@dark": {
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "4716f16a3aaaca61d26e1d1288dec9b067ad9735297fad24ef3647d335c33442",
+   "sha256": "02d2cf9e918c7553ee5ab1be847268f0cbfb504610f74252caa84ed488c1e0f7",
    "message": null
   },
   "theme_plain_fail_ebnf@light": {
@@ -32585,14 +32675,14 @@
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "6629ff76bc7375a8f09218e2ca9c500ebdebc04fd2923d817af43a0d713289df",
+   "sha256": "a95b0bafce65bbe9d922106f8715f09d0db79b01e1ca8391bd43b787c9c32021",
    "message": null
   },
   "theme_sunlust_fail_banner@dark": {
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "6629ff76bc7375a8f09218e2ca9c500ebdebc04fd2923d817af43a0d713289df",
+   "sha256": "a95b0bafce65bbe9d922106f8715f09d0db79b01e1ca8391bd43b787c9c32021",
    "message": null
   },
   "theme_sunlust_fail_ebnf@light": {

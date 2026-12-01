@@ -62,7 +62,7 @@ failures whose marks one twin or R3 case carries: 164 base_yaml@light <= twin_js
   comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
   defs: 10 marks; fail R1 3; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
   group structure and element order: 37 marks; fail R1 26; pass R1, fail R2 11; pass R1 and R2, written by a twin or R3 case 0; survive 0
-== ebnf: 258 failure pictures; 60 marks in every one
+== ebnf: 264 failure pictures; 60 marks in every one
 survive R1 and R2 (C-drawn): 0 []
 survive R1, R2, twins and R3 cases: 0 []
 absence marks (no failure, every drawing): 0 []
@@ -72,9 +72,9 @@ twins and R3 cases with all shared marks: 48 r3_author_colors@light, r3_author_c
 failures whose marks one drawing carries: 126 base_ebnf@light <= chtdrawn_08@light, base_ebnf@dark <= chtdrawn_08@dark, chtfail_06@light <= chtdrawn_08@light
 the same ignoring geometry: 126 base_ebnf@light <= chtdrawn_08@light, base_ebnf@dark <= chtdrawn_08@dark, chtfail_06@light <= chtdrawn_08@light
 failures whose marks one twin or R3 case carries: 126 base_ebnf@light <= twin_ebnf@light, base_ebnf@dark <= twin_ebnf@dark, chtfail_06@light <= twin_ebnf@light, chtfail_06@dark <= twin_ebnf@dark, chtfail_07@light <= twin_ebnf@light, chtfail_07@dark <= twin_ebnf@dark
-  root attributes: 77 marks; fail R1 70; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  root attributes: 81 marks; fail R1 74; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
   data-*, class, id: 21 marks; fail R1 21; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
-  other attributes and style: 630 marks; fail R1 595; pass R1, fail R2 35; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  other attributes and style: 654 marks; fail R1 619; pass R1, fail R2 35; pass R1 and R2, written by a twin or R3 case 0; survive 0
   comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
   defs: 10 marks; fail R1 3; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
-  group structure and element order: 107 marks; fail R1 98; pass R1, fail R2 9; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  group structure and element order: 109 marks; fail R1 100; pass R1, fail R2 9; pass R1 and R2, written by a twin or R3 case 0; survive 0

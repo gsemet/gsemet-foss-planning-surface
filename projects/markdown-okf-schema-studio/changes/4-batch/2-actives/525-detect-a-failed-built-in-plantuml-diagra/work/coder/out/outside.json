@@ -60,6 +60,18 @@
   "console": []
  },
  {
+  "id": "k148c_empty_log",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": [
+   "error: [Log] [From textarea (line 3) ]"
+  ]
+ },
+ {
   "id": "valid_creole",
   "group": "drawn",
   "callback": "onSuccess",

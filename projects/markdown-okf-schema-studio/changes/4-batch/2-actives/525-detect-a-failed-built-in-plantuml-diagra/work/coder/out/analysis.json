@@ -10991,7 +10991,7 @@
   ]
  },
  "ebnf": {
-  "failures": 258,
+  "failures": 264,
   "marksInEveryFailure": 60,
   "survivorsR1R2": [],
   "survivorsR1R2AndImitations": [],
@@ -13268,8 +13268,8 @@
   ],
   "groups": {
    "root attributes": {
-    "marks": 77,
-    "failR1": 70,
+    "marks": 81,
+    "failR1": 74,
     "passR1failR2": 7,
     "passR1R2writtenByImitation": 0,
     "survive": [],
@@ -13334,8 +13334,8 @@
     "passingR1": []
    },
    "other attributes and style": {
-    "marks": 630,
-    "failR1": 595,
+    "marks": 654,
+    "failR1": 619,
     "passR1failR2": 35,
     "passR1R2writtenByImitation": 0,
     "survive": [],
@@ -13669,8 +13669,8 @@
     ]
    },
    "group structure and element order": {
-    "marks": 107,
-    "failR1": 98,
+    "marks": 109,
+    "failR1": 100,
     "passR1failR2": 9,
     "passR1R2writtenByImitation": 0,
     "survive": [],
@@ -14030,6 +14030,13 @@
     "writtenByImitation": "r3_author_colors@light"
    },
    {
+    "mark": "anyval:cx=150.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
+    "writtenByImitation": null
+   },
+   {
     "mark": "anyval:cx=229.37",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -14059,6 +14066,13 @@
    },
    {
     "mark": "anyval:cy=55",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:d=M0,21 L0,46 L95.41,46 L95.41,31 L85.41,21 L0,21",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
@@ -14115,6 +14129,13 @@
    },
    {
     "mark": "anyval:d=M129.16,39 L129.16,36 L135.16,39 L129.16,42 L129.16,39",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:d=M131.14,55 L131.14,52 L137.14,55 L131.14,58 L131.14,55",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
@@ -14188,6 +14209,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": "fix_37@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:d=M85.41,21 L85.41,31 L95.41,31 L85.41,21",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
     "writtenByImitation": null
    },
    {
@@ -14933,6 +14961,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "anyval:viewBox=0 0 151 83",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "anyval:viewBox=0 0 230 118",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -15073,6 +15108,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "anyval:viewBox=0 0 96 61",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "anyval:width=104",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -15084,6 +15126,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": "inc_alarm_ebnf_first@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:width=151",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
     "writtenByImitation": null
    },
    {
@@ -15157,10 +15206,24 @@
     "writtenByImitation": "r3_group_name_comment@light"
    },
    {
+    "mark": "anyval:width=90.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
+    "writtenByImitation": null
+   },
+   {
     "mark": "anyval:width=94",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:width=96",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_05@light",
     "writtenByImitation": null
    },
    {
@@ -15175,6 +15238,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:x1=120.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
     "writtenByImitation": null
    },
    {
@@ -15252,6 +15322,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:x2=146.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
     "writtenByImitation": null
    },
    {
@@ -15672,6 +15749,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_16@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:y=38",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
     "writtenByImitation": null
    },
    {
@@ -16359,6 +16443,13 @@
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_01@light",
     "writtenByImitation": "r3_author_colors@light"
+   },
+   {
+    "mark": "bigram:g:text,path",
+    "group": "group structure and element order",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_00@light",
+    "writtenByImitation": null
    },
    {
     "mark": "bigram:g:text,rect",
@@ -17124,6 +17215,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "root@viewBox=0 0 151 83",
+    "group": "root attributes",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "root@viewBox=0 0 230 118",
     "group": "root attributes",
     "failsR1": "base_ebnf@light",
@@ -17264,6 +17362,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "root@viewBox=0 0 96 61",
+    "group": "root attributes",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "root@width",
     "group": "root attributes",
     "failsR1": null,
@@ -17282,6 +17387,13 @@
     "group": "root attributes",
     "failsR1": "base_ebnf@light",
     "failsR2": "inc_alarm_ebnf_first@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "root@width=151",
+    "group": "root attributes",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
     "writtenByImitation": null
    },
    {
@@ -17338,6 +17450,13 @@
     "group": "root attributes",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "root@width=96",
+    "group": "root attributes",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_05@light",
     "writtenByImitation": null
    },
    {
@@ -17507,6 +17626,13 @@
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_15@light",
     "writtenByImitation": "r3_text_markup_json@light"
+   },
+   {
+    "mark": "seq3:g:text,path,path",
+    "group": "group structure and element order",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_00@light",
+    "writtenByImitation": null
    },
    {
     "mark": "seq3:g:text,rect,text",
@@ -17754,6 +17880,13 @@
     "writtenByImitation": "r3_link_target@light"
    },
    {
+    "mark": "val:circle@cx=150.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:circle@cx=229.37",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -17936,6 +18069,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:line@x1=120.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:line@x1=124.68",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -18010,6 +18150,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:line@x2=146.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
     "writtenByImitation": null
    },
    {
@@ -18139,6 +18286,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:path@d=M0,21 L0,46 L95.41,46 L95.41,31 L85.41,21 L0,21",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:path@d=M0,5 L0,30 L46.3,30 L46.3,15 L36.3,5 L0,5",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -18189,6 +18343,13 @@
    },
    {
     "mark": "val:path@d=M129.16,39 L129.16,36 L135.16,39 L129.16,42 L129.16,39",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:path@d=M131.14,55 L131.14,52 L137.14,55 L131.14,58 L131.14,55",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
@@ -18262,6 +18423,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": "fix_37@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:path@d=M85.41,21 L85.41,31 L95.41,31 L85.41,21",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
     "writtenByImitation": null
    },
    {
@@ -18636,6 +18804,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:rect@width=90.14",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:rect@width=94",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -18930,6 +19105,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:svg@viewBox=0 0 151 83",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:svg@viewBox=0 0 230 118",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -19070,6 +19252,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:svg@viewBox=0 0 96 61",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:svg@width=104",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
@@ -19081,6 +19270,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": "inc_alarm_ebnf_first@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:svg@width=151",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_04@light",
     "writtenByImitation": null
    },
    {
@@ -19137,6 +19333,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:svg@width=96",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": "chtdrawn_05@light",
     "writtenByImitation": null
    },
    {
@@ -19571,6 +19774,13 @@
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
     "failsR2": "r_header_banner@light",
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:text@y=38",
+    "group": "other attributes and style",
+    "failsR1": "base_ebnf@light",
+    "failsR2": null,
     "writtenByImitation": null
    },
    {
