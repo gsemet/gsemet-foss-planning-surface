@@ -57,6 +57,18 @@ module.exports = {
       A_(n + " bad json", [c + "@startjson", BADJ, "@endjson"]),
     ]; }),
   ],
+  include2: [
+    A_("j1 ebnf wrapper include whole json", ["@startebnf", "!include wj.puml", "@endebnf"], file("wj.puml", ...wholeJ)),
+    A_("j2 yaml wrapper include whole json", ["@startyaml", "!include wj.puml", "@endyaml"], file("wj.puml", ...wholeJ)),
+    A_("j3 mindmap wrapper include whole json", ["@startmindmap", "!include wj.puml", "@endmindmap"], file("wj.puml", ...wholeJ)),
+    A_("j4 json wrapper include whole yaml", ["@startjson", "!include wy.puml", "@endjson"], file("wy.puml", "@startyaml", ...BADY, "@endyaml")),
+    A_("j5 yaml wrapper include whole ebnf", ["@startyaml", "!include we.puml", "@endyaml"], file("we.puml", "@startebnf", BADE, "@endebnf")),
+    A_("j6 json wrapper include whole ebnf", ["@startjson", "!include we.puml", "@endjson"], file("we.puml", "@startebnf", BADE, "@endebnf")),
+    A_("j7 mindmap wrapper include whole ebnf", ["@startmindmap", "!include we.puml", "@endmindmap"], file("we.puml", "@startebnf", BADE, "@endebnf")),
+    A_("j8 salt wrapper include whole json", ["@startsalt", "!include wj.puml", "@endsalt"], file("wj.puml", ...wholeJ)),
+    A_("j9 mindmap wrapper includesub json", ["@startmindmap", "!includesub subj.puml!P", "@endmindmap"], file("subj.puml", "!startsub P", ...wholeJ, "!endsub")),
+    A_("j10 math wrapper include whole json", ["@startmath", "!include wj.puml", "@endmath"], file("wj.puml", ...wholeJ)),
+  ],
   falsealarm: [
     E_("f1 joined parts banner", uml("!$a = \"[Fr\"", "!$b = \"om textarea (line 3) ]\"", "Alice -> Bob : $a$b")),
     E_("f2 joined parts json message", kind("json", "!$a = \"Your data does not\"", "!$b = \" sound like JSON data\"", "[ \"$a$b\" ]")),
