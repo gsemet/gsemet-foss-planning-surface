@@ -1,0 +1,132 @@
+[
+ {
+  "id": "base_banner",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "base_unsupported",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "base_json",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "base_yaml",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "base_ebnf",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k148c_empty_variable",
+  "group": "fail",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "valid_creole",
+  "group": "drawn",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "valid_ebnf",
+  "group": "drawn",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "valid_json",
+  "group": "drawn",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "valid_uml",
+  "group": "drawn",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "valid_yaml",
+  "group": "drawn",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "twin_ebnf",
+  "group": "twin",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "twin_banner",
+  "group": "twin",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ }
+]

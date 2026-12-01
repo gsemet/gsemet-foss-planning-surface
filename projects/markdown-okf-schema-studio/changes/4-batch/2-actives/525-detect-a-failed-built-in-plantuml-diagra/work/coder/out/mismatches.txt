@@ -1,0 +1,10 @@
+k148d_banner@light [KI148, KI148-d]: page state error, expected rendered
+k148d_banner@dark [KI148, KI148-d]: page state error, expected rendered
+k148f_banner@light [KI148, KI148-f]: page state error, expected rendered
+k148f_banner@dark [KI148, KI148-f]: page state error, expected rendered
+k148f_unsupported@light [KI148, KI148-f]: page state error, expected rendered
+k148f_unsupported@dark [KI148, KI148-f]: page state error, expected rendered
+k148k_banner@light [KI148, KI148-k]: page state error, expected rendered
+k148k_banner@dark [KI148, KI148-k]: page state error, expected rendered
+k149_joined_banner@light [KI149, KI149-joined]: page state rendered, expected error
+k149_joined_banner@dark [KI149, KI149-joined]: page state rendered, expected error
