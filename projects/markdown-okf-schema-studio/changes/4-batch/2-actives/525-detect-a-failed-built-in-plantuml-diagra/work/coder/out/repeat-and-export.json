@@ -1,5 +1,5 @@
 {
- "rendersCompared": 2264,
+ "rendersCompared": 2290,
  "differentBetweenRuns": [
   "r3_font_attribute@light",
   "r3_font_attribute@dark",
@@ -96,7 +96,7 @@
   "run1 \"Syntax Error? (Assumed diagram type: class)\" / run2 \"Syntax Error? (Assumed diagram type: sequence)\"": 84
  },
  "exportBatches": 32,
- "exportPictures": 4456,
+ "exportPictures": 4508,
  "exportDifferentFromPreview": [],
  "includeRequestsPerRunAndMode": [
   {
@@ -126,8 +126,8 @@
  ],
  "unparsableSvg": [],
  "plantumlSrcByGroup": {
-  "drawn taken from the source": 1022,
-  "fail taken from the source": 1186,
+  "drawn taken from the source": 1044,
+  "fail taken from the source": 1190,
   "fail undecodable": 4,
   "r3 taken from the source": 42,
   "twin taken from the source": 10

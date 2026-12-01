@@ -14,7 +14,7 @@ For each kind the corpus holds a **drawn** diagram whose SVG equals the SVG of a
 | unsupported | `twin_unsupported` (boxless mind map node) | all but the PI and the text of `<text>` | 18 / 18 | no drawing of C-drawn carries them all |
 | JSON | `twin_json` (creole) | **the whole SVG string but the PI** | 4 / 4 | yes: `k149_function_twice_json` |
 | YAML | `twin_yaml` (creole) | **the whole SVG string but the PI** | 4 / 4 | yes: `k149_function_twice_yaml` |
-| EBNF | `twin_ebnf` (creole) | **the whole SVG string but the PI** | 4 / 4 | yes: `chtdrawn_08`, and many more |
+| EBNF | `twin_ebnf` (creole) | **the whole SVG string but the PI** | 4 / 4 | yes: `chtdrawn_00`, and many more |
 
 A signal is a predicate over what the page may read. A signal that holds for a kind is true on
 every failure of the kind (R1), so on `base_<kind>`. It is then true on the twin, which reads the
@@ -23,7 +23,7 @@ drawing"). This covers every single mark, set of marks, alternative, negation or
 listed below or not. R1 can therefore never hold together with R2 to R6 for a whole kind:
 "signal" and "partial" are both excluded.
 
-The mark-by-mark examination below agrees: of 1921 kind and mark pairs, none is left unrefuted.
+The mark-by-mark examination below agrees: of 1935 kind and mark pairs, none is left unrefuted.
 
 ## What was read
 
@@ -49,7 +49,7 @@ it twice (`out/cr525/results`, `out/cr525/results-b`; each run draws the whole c
 compares the eleven result files with each other and with `work/coder/out/`. Expected:
 
 - `type check of the probe: exit 0`;
-- two lines `cases 1132; renders per run 2264; differ between runs 86; export pictures differing 0;
+- two lines `cases 1145; renders per run 2290; differ between runs 86; export pictures differing 0;
   mismatches 14`;
 - `both invocations: same <file>` and `against the record: same <file>` for `results.json`,
   `analysis.json`, `summary.txt`, `counts.json`, `coverage.json`, `mismatches.txt`, `twins.txt`,
@@ -79,6 +79,13 @@ python -I -B "$A/start-kinds.py" summary out/cr525/kinds out/cr525/start-kinds.t
 cmp out/cr525/start-kinds.txt "<CR>/work/coder/out/start-kinds.txt"
 ```
 
+To check this record's figures, case ids and offsets against `work/coder/out/` and the engine (last
+line `failed checks 0`):
+
+```bash
+python -I -B "<CR>/work/coder/analysis/check-record.py"
+```
+
 Files under `work/coder/`:
 
 | path | content |
@@ -86,7 +93,7 @@ Files under `work/coder/`:
 | `probe/corpus.ts` | every source of the corpus, tagged with the row or Known issue it covers |
 | `probe/probe.ts`, `probe/run.sh` | the probe and its wrapper |
 | `out/results.json` | each case (id, group, tags, source lines) and each render (page state, what the engine drew, SHA-256 of the SVG) |
-| `out/pictures.jsonl.gz` | the 2264 SVG strings, one JSON line per `<case>@<mode>` |
+| `out/pictures.jsonl.gz` | the 2290 SVG strings, one JSON line per `<case>@<mode>` |
 | `out/candidates.tsv` | every candidate mark per kind, with the criterion it fails and a case |
 | `out/analysis.json`, `out/summary.txt` | the analysis behind the table |
 | `out/coverage.json`, `out/counts.json` | tags to case ids; counts |
@@ -113,17 +120,17 @@ Files under `work/coder/`:
 
 ## Corpus
 
-1132 cases, 2264 renders per run. Counts are per mode; light and dark are the same.
+1145 cases, 2290 renders per run. Counts are per mode; light and dark are the same.
 
 | set | cases per mode |
 | --- | --- |
-| C-fail | **595**: banner 109, unsupported 93, JSON 159, YAML 102, EBNF 132 |
-| C-drawn | **511**, by start word: uml 213, ebnf 114, json 76, yaml 60, salt 11, creole 10, mindmap 10, wbs 8, yamlx 3, chart, gantt, nwdiag, packetdiag, project, regex 1 each |
+| C-fail | **597**: banner 110, unsupported 94, JSON 159, YAML 102, EBNF 132 |
+| C-drawn | **522**, by start word: uml 213 (3 of them `uml5`), ebnf 114 (3 `ebnf2`), json 76 (3 `json5`), yaml 60, salt 11 (3 `salt5`), creole 10, mindmap 10, wbs 8, yamlx 3; chart, gantt, nwdiag, packetdiag, project, regex 1 each; 11 `explain<word>` forms 1 each |
 | twins | 5 |
 | R3 sources | 21 |
 
 Each C-fail case was answered with an error picture of its kind, and each C-drawn case with a
-drawing, in both modes and both runs of the first pass checked by the probe.
+drawing, in both modes (first run; what differs in the second is listed under R5).
 
 **Sources taken from the repository.** The fixture
 `test/page/modules/plantuml-fixtures/syntax-error-pictures.json`: 77 entries (`fix_00` to
@@ -154,8 +161,8 @@ Ids: `theme_<theme>_fail_<kind>`, `theme_<theme>_drawn_{uml,json,yaml,ebnf}`,
 
 | S8 row (file line) | case ids |
 | --- | --- |
-| 123, banner, drawn plain or by hand | `base_banner`, `s1_{class_body,empty,sketchy_outline,option_handwritten,skinparam_handwritten}` |
-| 124, unsupported kind | `base_unsupported` (`@startmath`), `s2_{board,bpm,chen,chronology,crash,def,dot,files,flow,git,gitgraph,hcl,latex,sprites,wire}` |
+| 123, banner, drawn plain or by hand | `base_banner`, `s1_{class_body,empty,sketchy_outline,option_handwritten,skinparam_handwritten}`, `s1_explain_regex` |
+| 124, unsupported kind | `base_unsupported` (`@startmath`), `s2_{board,bpm,chen,chronology,crash,def,dot,files,flow,git,gitgraph,hcl,latex,sprites,wire}`, `s2_explain_math` |
 | 125, JSON or YAML that does not parse | `base_json`, `base_yaml`, `s3_{json5,jsonc,yaml5,yamlc}` |
 | 126, EBNF rule that cannot be read | `base_ebnf`, `s4_{ebnf2,ebnfx}` |
 | 127, characters before `@start` | `s5_char_U0001` to `s5_char_U0020` (U+000A and U+000D end a line), `s5_char_U00A0`, `s5_chars_mixed` |
@@ -168,7 +175,7 @@ Ids: `theme_<theme>_fail_<kind>`, `theme_<theme>_drawn_{uml,json,yaml,ebnf}`,
 | 130, what comes before the start line | `s8_<kind>_before_{comment,block_comment,theme,option,variable,skinparam,front_matter,blank,comment_blank}` |
 | 130, light, dark, any theme | every case in both modes; `theme_<theme>_fail_<kind>` |
 | 131, the message in a drawn title or a comment | `s9_{banner,json,yaml,ebnf}_title`, `s9_<kind>_comment`, `s9_<kind>_comment_before`, `k148c_empty_none_theme_comment`. The unsupported picture draws no title: `s9_unsupported_title` is a failure counted as drawn (Known issue b) |
-| 132, drawn diagram writing a message | `r_<place>_<kind>` for json_value, yaml_value, title, json_title, note, message, salt, creole, mindmap_root, wbs_root, mainframe, header, footer, legend, caption, comment, terminal, special, ebnf_comment; `r_hand_[ebnf_]{sketchy_outline,option_handwritten,skinparam_handwritten}_<kind>`; `theme_<theme>_drawn_*` |
+| 132, drawn diagram writing a message | `r_<place>_<kind>` for json_value, yaml_value, title, json_title, note, message, salt, creole, mindmap_root, wbs_root, mainframe, header, footer, legend, caption, comment, terminal, special, ebnf_comment; `r_hand_{sketchy_outline,option_handwritten,skinparam_handwritten}_<kind>`, `r_hand_ebnf_{sketchy_outline,option_handwritten,skinparam_handwritten}_<kind>`; `theme_<theme>_drawn_*` |
 | 133, message in another kind | `r_other_{uml_json,yaml_json,json_yaml,uml_ebnf,json_ebnf}` |
 | 134, suffixed start word | `r_suffix_{json5,yamlx,ebnf2,uml5,salt5}` |
 | 135, include | `inc_{uml,json,yaml,ebnf}_{first,memory,changed}` |
@@ -209,7 +216,9 @@ picture). At this commit DIAG-032 holds no sentence on a failure reached only th
 `inc_{json,yaml,ebnf}_*` cover that form through the S8 include row.
 
 One valid diagram of each kind: `valid_{chart,creole,ebnf,gantt,json,mindmap,nwdiag,packetdiag,
-project,regex,salt,uml,wbs,yaml}`, and 12 more `@startuml` diagram types `valid_uml_*`.
+project,regex,salt,uml,wbs,yaml}`, and 12 more `@startuml` diagram types `valid_uml_*`. The
+`@startexplain<word>` forms the engine draws:
+`valid_explain_{chart,ebnf,gantt,mindmap,nwdiag,packetdiag,project,regex,salt,uml,wbs}`.
 
 ## Listed cases the engine does not answer as DIAG-032 says
 
@@ -234,7 +243,7 @@ The full table is `out/candidates.tsv`: kind, family, mark, verdict (the first c
 then a case for R1 (a failure lacking the mark), R2 (a drawing carrying it) and R3 (a twin or R3
 source carrying it). Case ids below are in the light mode unless said otherwise.
 
-### Facts about all 2264 pictures
+### Facts about all 2290 pictures
 
 - Root attributes: only `xmlns`, `version`, `viewBox`, `width`, `height`, `style` (`style` on 84
   failed and 113 drawn renders). No `data-*`, `class` or `id` on any root.
@@ -252,7 +261,7 @@ source carrying it). Case ids below are in the light mode unless said otherwise.
 | root `xmlns`, `version`, `viewBox`, `width`, `height` (present) | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` |
 | root attribute values (for example `height=165`) | R1 or R2 | R1 or R2 | R1 or R2 | R1 or R2 |
 | root `style` | R1: no failure carries it | R1: no failure carries it | R1: `base_json`, `base_yaml` lack it | R1: `base_ebnf` lacks it |
-| `data-*` | R1: no failure carries one | R1: no failure carries one | R1: only some failures carry `data-source-line`; `base_<kind>` has no `data-*` | R1: `anyattr:data-source-line`, `base_ebnf` lacks it |
+| `data-*` | R1: no failure carries one | R1: no failure carries one | R1: no failure carries one | R1: only 26 renders carry one (`anyattr:data-source-line`); `base_ebnf` lacks it |
 | `class` | R1: no failure carries it | R1: no failure carries it | R1: `anyattr:class`, `val:g@class=title`, `base_<kind>` lacks them | R1: `base_ebnf` lacks it |
 | `id` | R1: no failure carries it (drawings do: `chtdrawn_00`) | same | same | same |
 | comments | none in any picture | none | none | none |
@@ -272,13 +281,13 @@ Marks as "fail R1 / pass R1, fail R2 / pass R1 and R2, fail R3". None is left.
 
 | family | banner | unsupported | JSON | YAML | EBNF |
 | --- | --- | --- | --- | --- | --- |
-| root attributes | 15 / 7 / 0 | 24 / 8 / 0 | 17 / 8 / 0 | 17 / 8 / 0 | 74 / 7 / 0 |
+| root attributes | 17 / 7 / 0 | 26 / 8 / 0 | 17 / 8 / 0 | 17 / 8 / 0 | 74 / 7 / 0 |
 | `data-*`, `class`, `id` | 0 / 0 / 0 | 0 / 0 / 0 | 5 / 0 / 0 | 5 / 0 / 0 | 21 / 0 / 0 |
-| other attributes and style | 169 / 75 / 5 | 86 / 64 / 15 | 124 / 43 / 0 | 124 / 43 / 0 | 619 / 35 / 0 |
+| other attributes and style | 173 / 76 / 4 | 92 / 64 / 15 | 124 / 43 / 0 | 124 / 43 / 0 | 619 / 35 / 0 |
 | comments and PIs | 0 / 2 / 0 | 0 / 2 / 0 | 0 / 2 / 0 | 0 / 2 / 0 | 0 / 2 / 0 |
 | `<defs>` | 0 / 8 / 0 | 0 / 8 / 0 | 3 / 7 / 0 | 3 / 7 / 0 | 3 / 7 / 0 |
 | group structure and element order | 30 / 16 / 0 | 0 / 17 / 1 | 26 / 11 / 0 | 26 / 11 / 0 | 100 / 9 / 0 |
-| **all** | 214 / 108 / 5 | 110 / 99 / 16 | 175 / 71 / 0 | 175 / 71 / 0 | 817 / 60 / 0 |
+| **all** | 220 / 109 / 4 | 118 / 99 / 16 | 175 / 71 / 0 | 175 / 71 / 0 | 817 / 60 / 0 |
 
 No absence mark exists (carried by no failure of a kind and by every drawing).
 
@@ -286,7 +295,7 @@ No absence mark exists (carried by no failure of a kind and by every drawing).
 
 | kind | marks | the source writes them in |
 | --- | --- | --- |
-| banner (5) | `anyval:stroke=#33FF02`, `anyval:y=110`, `val:text@y=110`, `val:text@y=17`, `val:text@y=78` | `twin_banner` |
+| banner (4) | `anyval:stroke=#33FF02`, `anyval:y=110`, `val:text@y=110`, `val:text@y=78` | `twin_banner` |
 | unsupported (16) | `anyval:font-family=monospaced`, `val:text@font-family=monospaced`, `anyval:x=177.52`, `val:text@x=177.52`, `count:text=15`, `anyval:y=` 86, 142, 156, 170, 184, `val:text@y=` 86, 114, 142, 156, 170, 184 | `twin_unsupported` |
 
 These are style and position marks that depend on the engine's error layout; the source reaches the
@@ -411,7 +420,7 @@ The bundle's text holds 20 `createElementNS`, one `createProcessingInstruction` 
   `r3_font_attribute` in 2 modes, where a title's `x` differs (18.22 against 16.72: the engine's
   measuring canvas keeps an earlier font). No other render differs outside the text of `<text>`. No
   candidate verdict rests on `r3_font_attribute`.
-- HTML export: 32 batches, 4456 pictures, none differs from the preview. The 18 include cases are
+- HTML export: 32 batches, 4508 pictures, none differs from the preview. The 18 include cases are
   not part of the export comparison.
 
 This matters for any future signal: the engine keeps state between renders.
@@ -439,7 +448,8 @@ Checked on `base_<kind>`, `k148c_empty_{variable,log}`, `valid_{uml,json,yaml,eb
 ## The `@start` kinds
 
 The engine's start word detection (`Foz`, offset 126481, called by `BcZ`, 126261) knows 29 words,
-pool strings 231 to 259 (`"start","bpm",...` at offset 3012264). All 29 were tried, with 20 other
+pool strings 231 to 259 (`"start","bpm",...` at offset 3012264). Its caller `Ebl` (offset 99276)
+also reads the form `@startexplain<word>`. All 29 words were tried in both forms, with 20 other
 words (`out/start-kinds.txt`).
 
 - **Drawn (14):** chart, creole, ebnf, gantt, json, mindmap, nwdiag, packetdiag, project, regex,
@@ -448,6 +458,11 @@ words (`out/start-kinds.txt`).
   git, hcl, latex, math, sprites, wire; also `gitgraph`, which begins with `git`.
 - `onError` (19 other words): activity, blockdiag, bytefield, c4, component, ditaa, jcckit, network,
   pie, rackdiag, run, seqdiag, sudoku, timing, toml, tree, webp, xearth, zed.
+- **`explain` forms drawn (11):** a listing of the source lines with a sentence each for ebnf,
+  mindmap, regex, uml; an empty picture (0 by 0, no element but `<defs/>` and one empty group) for
+  chart, gantt, nwdiag, packetdiag, project, salt, wbs. The page shows all eleven as rendered.
+- `explain` forms answered otherwise: `onError` for creole, json, yaml; the unsupported picture for
+  the other 15. A failing `@startexplainregex` answers the banner picture (`s1_explain_regex`).
 
 ## What the delivery CR must build (verdict "none")
 

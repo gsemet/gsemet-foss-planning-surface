@@ -334,3 +334,72 @@ gate or behaviour proof rerun. `<cr>` = the CR folder; `<ev>` = `<work>/verifier
 created; the trees `pass2.py` extracted are removed (`scratch left: []`).
 
 NOT VERIFIED
+
+---
+
+## Third pass: the description as posted again, at 051ad38 (its verdict ends the file)
+
+The two verdicts above are the earlier passes'. Claims 1 to 5 and the unchanged text of D2 to D5 are
+carried from 051ad38: the same head, no gate or behaviour proof rerun. Judged here: the posted body
+and the three edits.
+
+### E1: posted body, head, CI, rendering. PROVEN (051ad38)
+
+- `git rev-parse HEAD`: `051ad381e35cfb28befa8cd6fa4b84b5fd3ce231`; `git status --porcelain`: empty.
+- `gh pr view 495 --repo gsemet/chantier --json body --jq .body` (kept:
+  `<work>/verifier/pr-body-posted-pass3.md`) against `<work>/pr-body.md` (`diff`, CR and trailing
+  blank lines removed): no output, `diff exit 0`.
+- The same against `<work>/verifier/pr-body-posted-pass2.md`: three lines differ, `79c79` (Changes,
+  `HostWay`), `99c99` (Impacts), `103c103` (Test plan). Nothing else changed.
+- `gh pr view 495 ... --json headRefOid,isDraft,baseRefName,state,statusCheckRollup`: head
+  `051ad38...`, `main`, draft `true`, `OPEN`; the five checks of D1 all `SUCCESS`.
+  `git rev-parse origin/main` after a fetch: `f2035acc62817e1493614558232ac25e625118bc`.
+- `gh api repos/gsemet/chantier/pulls/495 -H "Accept: application/vnd.github.html+json"`
+  (`<ev>/pr-body-pass3.html`) against `pr-body-pass2.html`: the same counts (`h2` 10, `details` 1,
+  `table` 1, checkboxes 6, checked 6, `img` 0, `li` 31, `p` 10), the ten sections in order, the three
+  edited paragraphs render whole, no `@` mention, no `STALE`. `grep -i -E "gaeta|C:/Users"` on the
+  posted body: nothing, exit 1.
+
+### E2: Test plan, "New or changed tests". PROVEN (051ad38; base f2035ac)
+
+- `git diff f2035acc..HEAD -- skills/chantier/scripts/cli/tests tests`: 5 files. New or changed:
+  `test_host_rows.py` (ways, their refusals, the two shipped watcher rows),
+  `test_watch_stream.py` (the streaming test's two cases, the new two-host test),
+  `test_watch_foreman.py` (one assert, two cases), `test_watcher_autostart.py` (the `t3code-False`
+  case), `test_brief_bytes.py` (two ceilings).
+- Head tests on base code (`<ev>/head-tests-on-base.log`): `5 failed, 82 passed, 1 error`: the
+  streaming test `[0.0]`, `[30.0]` and `[t3code-]`, the Foreman's `[running]` and `[paused]`, and
+  `ImportError: cannot import name 'HostWay'` for the whole of `test_host_rows.py`. With head `src`
+  and base data (`head-hostrows-on-base-data.log`): `2 failed, 23 passed`, the two shipped rows.
+- Head on head (`head-tests-on-head.log`): `112 passed`. 112 - 25 (`test_host_rows.py`) = 87 =
+  5 + 82. Of the 82 passing on base, the new or changed cases are the four of
+  `pass2-guards-on-base.log` (`4 passed`): the streaming test `[claude- --stream]`,
+  `test_the_watcher_command_streams_on_claude_code_only[t3code-False]`, and the brief size test
+  `[chief-of-staff]` and `[foreman]`. These are the ones the item names: the first checks Claude
+  Code's restart commands, the second asserts no `--stream` on T3 Code's
+  `start in the background: ...;` line, the last two carry the raised limits.
+
+### E3: Impacts, the T3 Code wakes. PROVEN as what the instructions say (051ad38)
+
+- `references/hosts/t3code.json`, row `run-watcher`: "While a batch runs or is paused and your
+  heartbeat is not armed, keep one 30-minute `schedule_task` ..."; way `Monitor`: "its longest
+  timeout (30 minutes); each block (`... still watching`) wakes you", "At its expiry, while a batch
+  runs or is paused, run again the command ...".
+- `references/topics/host-heartbeat-t3code.md:11-12`: "The watcher's scheduled task (host row
+  `run-watcher`) is another task, never armed beside the heartbeat."
+- The new sentence carries the heartbeat exception that the second pass's remark asked for. Not seen
+  for real: Known gaps' **UNVERIFIED** bullet says so, unchanged.
+
+### E4: Changes, the `HostWay` parenthesis. PROVEN (051ad38)
+
+- `test_host_rows.py`: `MIN_MEANS, MAX_MEANS, MAX_LINE = 2, 4, 160`, `MIN_WAY_MEANS = 1`;
+  `test_every_way_has_a_tool_its_means_and_a_mark`, over `HOSTS = ("claude", "copilot", "t3code")`
+  (`plugin_files.py:27`), asserts `MIN_WAY_MEANS <= len(w.means) <= MAX_MEANS`; it passes at head
+  (E2) and fails on a shipped way's `means` made a string (D4's `pass2-string-means.log`).
+- The sentence no longer says the CLI enforces the count, which it does not (same log).
+
+### State left
+
+`pr-body.md` and the PR untouched. Worktree clean at 051ad38. No worktree or scratch tree created.
+
+VERIFIED

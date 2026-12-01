@@ -7392,6 +7392,20 @@
    ]
   },
   {
+   "id": "s1_explain_regex",
+   "group": "fail",
+   "expect": "error",
+   "kind": "banner",
+   "spec": [
+    "S8-1"
+   ],
+   "lines": [
+    "@startexplainregex",
+    "(((",
+    "@endexplainregex"
+   ]
+  },
+  {
    "id": "s1_option_handwritten",
    "group": "fail",
    "expect": "error",
@@ -7532,6 +7546,20 @@
     "@startdot",
     "a",
     "@enddot"
+   ]
+  },
+  {
+   "id": "s2_explain_math",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "S8-2"
+   ],
+   "lines": [
+    "@startexplainmath",
+    "a",
+    "@endexplainmath"
    ]
   },
   {
@@ -17666,6 +17694,168 @@
    "writes": false
   },
   {
+   "id": "valid_explain_chart",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainchart",
+    "h-axis [Jan, Feb]",
+    "bar \"s\" [1, 2]",
+    "@endexplainchart"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_ebnf",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainebnf",
+    "a = \"x\" ;",
+    "@endexplainebnf"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_gantt",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplaingantt",
+    "[A] lasts 2 days",
+    "@endexplaingantt"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_mindmap",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainmindmap",
+    "* root",
+    "** child",
+    "@endexplainmindmap"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_nwdiag",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainnwdiag",
+    "network n {",
+    " a;",
+    "}",
+    "@endexplainnwdiag"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_packetdiag",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainpacketdiag",
+    "0-7: a",
+    "8-15: b",
+    "@endexplainpacketdiag"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_project",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainproject",
+    "[A] lasts 2 days",
+    "@endexplainproject"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_regex",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainregex",
+    "a(b|c)*",
+    "@endexplainregex"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_salt",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainsalt",
+    "{",
+    " [OK]",
+    "}",
+    "@endexplainsalt"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_uml",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainuml",
+    "Alice -> Bob",
+    "@endexplainuml"
+   ],
+   "writes": false
+  },
+  {
+   "id": "valid_explain_wbs",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "VALID-explain"
+   ],
+   "lines": [
+    "@startexplainwbs",
+    "* root",
+    "** child",
+    "@endexplainwbs"
+   ],
+   "writes": false
+  },
+  {
    "id": "valid_gantt",
    "group": "drawn",
    "expect": "rendered",
@@ -24397,6 +24587,20 @@
    "sha256": "726d64ae37d7a71df7838260d0b07af5446e0c09f4d88b8c657ac95a76b87298",
    "message": null
   },
+  "s1_explain_regex@light": {
+   "state": "error",
+   "truth": "error picture banner",
+   "piSource": "taken from the source",
+   "sha256": "99c513af6dde5a8cd80367a94bf2f7ed87f9dd2004a2659389ed754a0e20827c",
+   "message": null
+  },
+  "s1_explain_regex@dark": {
+   "state": "error",
+   "truth": "error picture banner",
+   "piSource": "taken from the source",
+   "sha256": "99c513af6dde5a8cd80367a94bf2f7ed87f9dd2004a2659389ed754a0e20827c",
+   "message": null
+  },
   "s1_option_handwritten@light": {
    "state": "error",
    "truth": "error picture banner",
@@ -24535,6 +24739,20 @@
    "truth": "error picture unsupported",
    "piSource": "taken from the source",
    "sha256": "a629a9acfb097bcf35d09e8db4fc8ebf31409bd2c264bf0e89a6c3e96f8f6051",
+   "message": null
+  },
+  "s2_explain_math@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c6c5a9fc97712e64516d6712b2788495fc73db572d13c38c08b8a3b15aa14d37",
+   "message": null
+  },
+  "s2_explain_math@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "efb8c701fb3ad1ae37090bf2ddfda7ad4a98ec725928ca741d8699771813652a",
    "message": null
   },
   "s2_files@light": {
@@ -33551,6 +33769,160 @@
    "truth": "drawing",
    "piSource": "taken from the source",
    "sha256": "a11eb1530ae6571e5485b09c132bbde2639f76b2bbe40225777c641040f0db93",
+   "message": null
+  },
+  "valid_explain_chart@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "01c2ef5b40daa3c2412ed1817d2286cdd56f5e74b2488809539d0a55f853a98e",
+   "message": null
+  },
+  "valid_explain_chart@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "01c2ef5b40daa3c2412ed1817d2286cdd56f5e74b2488809539d0a55f853a98e",
+   "message": null
+  },
+  "valid_explain_ebnf@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "3906c8426ce49be732ecf2d4b7e9d3aaffaecec2f23e290398f42e9b82fd9e9c",
+   "message": null
+  },
+  "valid_explain_ebnf@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "3aac29aeebbfa96583f9d5d0e750a63a5b3d67cf9163bcb725fdfc88eb13f7d7",
+   "message": null
+  },
+  "valid_explain_gantt@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "f16f0157bfef8af45740cf7966e4e9e4f3f6958f0aacf2e4122188ada8f5e9fa",
+   "message": null
+  },
+  "valid_explain_gantt@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "f16f0157bfef8af45740cf7966e4e9e4f3f6958f0aacf2e4122188ada8f5e9fa",
+   "message": null
+  },
+  "valid_explain_mindmap@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "502527307e2e5e36a4be4c9a89d0e1d85228046a2c863cb742b688e41753cf7d",
+   "message": null
+  },
+  "valid_explain_mindmap@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "b47c44f7dbbadc29f3e5389eea4d071717a0dc34898bab14992dc83f5da4c3b4",
+   "message": null
+  },
+  "valid_explain_nwdiag@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "fcf287b270b71a26f3ad505d4942cd734a82a23271d068cdccfc8927b3f606c7",
+   "message": null
+  },
+  "valid_explain_nwdiag@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "fcf287b270b71a26f3ad505d4942cd734a82a23271d068cdccfc8927b3f606c7",
+   "message": null
+  },
+  "valid_explain_packetdiag@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "c87cd0a87fb74378fbaf4ebed2dd3bf0998aaca69fe47b5e76d2b1c0328b14f0",
+   "message": null
+  },
+  "valid_explain_packetdiag@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "c87cd0a87fb74378fbaf4ebed2dd3bf0998aaca69fe47b5e76d2b1c0328b14f0",
+   "message": null
+  },
+  "valid_explain_project@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "10f69593c0ef6a7a7f7868b2f7b6390dd880d06145e24e570ca4da375f76d6f2",
+   "message": null
+  },
+  "valid_explain_project@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "10f69593c0ef6a7a7f7868b2f7b6390dd880d06145e24e570ca4da375f76d6f2",
+   "message": null
+  },
+  "valid_explain_regex@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "e4b4ba0cc21a40140e9167d59e7ca6a83b65960d95ec81e4325de6ff1703b07f",
+   "message": null
+  },
+  "valid_explain_regex@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "41d074681f52aafccf0dda5d67b3cca4134f7ed60b176619ca1ee8aa46083ee4",
+   "message": null
+  },
+  "valid_explain_salt@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "38723adea246ffca3358bc431f1c3d11d150050e93e336152e944da01a745b5a",
+   "message": null
+  },
+  "valid_explain_salt@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "38723adea246ffca3358bc431f1c3d11d150050e93e336152e944da01a745b5a",
+   "message": null
+  },
+  "valid_explain_uml@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "1ce9accdeac66026bce113b8d281238a511787f344d26341250dc0ad21c2369b",
+   "message": null
+  },
+  "valid_explain_uml@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "a2654ec9d5f540a520f9201e859d230656571c1c39ad633d7bedefae6b22a167",
+   "message": null
+  },
+  "valid_explain_wbs@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "2b65886898f0d6dfa9b634267bed665353f1d3d5d073ad20fd4716a2400ed32f",
+   "message": null
+  },
+  "valid_explain_wbs@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "2b65886898f0d6dfa9b634267bed665353f1d3d5d073ad20fd4716a2400ed32f",
    "message": null
   },
   "valid_gantt@light": {

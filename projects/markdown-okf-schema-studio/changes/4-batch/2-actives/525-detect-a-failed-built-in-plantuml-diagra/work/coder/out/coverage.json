@@ -988,7 +988,8 @@
   "s1_empty",
   "s1_sketchy_outline",
   "s1_option_handwritten",
-  "s1_skinparam_handwritten"
+  "s1_skinparam_handwritten",
+  "s1_explain_regex"
  ],
  "S8-10": [
   "r_json_value_banner",
@@ -1326,7 +1327,8 @@
   "s2_hcl",
   "s2_latex",
   "s2_sprites",
-  "s2_wire"
+  "s2_wire",
+  "s2_explain_math"
  ],
  "S8-3": [
   "base_json",
@@ -2056,6 +2058,19 @@
   "base_json",
   "base_yaml",
   "base_ebnf"
+ ],
+ "VALID-explain": [
+  "valid_explain_chart",
+  "valid_explain_ebnf",
+  "valid_explain_gantt",
+  "valid_explain_mindmap",
+  "valid_explain_nwdiag",
+  "valid_explain_packetdiag",
+  "valid_explain_project",
+  "valid_explain_regex",
+  "valid_explain_salt",
+  "valid_explain_uml",
+  "valid_explain_wbs"
  ],
  "VALID-kinds": [
   "valid_chart",

@@ -15,6 +15,35 @@ def	unsupported picture
 ditaa	onError: java.lang.RuntimeException: Unsupported diagram type
 dot	unsupported picture
 ebnf	drawn
+explainboard	unsupported picture
+explainbpm	unsupported picture
+explainchart	drawn
+explainchen	unsupported picture
+explainchronology	unsupported picture
+explaincrash	unsupported picture
+explaincreole	onError: java.lang.UnsupportedOperationException: wip javaClass@1576554653
+explaindef	unsupported picture
+explaindot	unsupported picture
+explainebnf	drawn
+explainfiles	unsupported picture
+explainflow	unsupported picture
+explaingantt	drawn
+explaingit	unsupported picture
+explainhcl	unsupported picture
+explainjson	onError: java.lang.UnsupportedOperationException: wip javaClass@-525192426
+explainlatex	unsupported picture
+explainmath	unsupported picture
+explainmindmap	drawn
+explainnwdiag	drawn
+explainpacketdiag	drawn
+explainproject	drawn
+explainregex	drawn
+explainsalt	drawn
+explainsprites	unsupported picture
+explainuml	drawn
+explainwbs	drawn
+explainwire	unsupported picture
+explainyaml	onError: java.lang.UnsupportedOperationException: wip javaClass@1007047129
 files	unsupported picture
 flow	unsupported picture
 gantt	drawn
