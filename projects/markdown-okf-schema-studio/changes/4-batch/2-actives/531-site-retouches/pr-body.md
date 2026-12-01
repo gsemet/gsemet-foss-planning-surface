@@ -51,7 +51,20 @@ repeats the page and calls its level "Simulated bench". This PR retouches all si
 
 ## Impacts
 
-Before and after screenshots: to come from the verification at the pushed head.
+Before is the previous version of the site, after is this PR's head; same pages, same 1128 px window unless noted.
+
+| Page, region | Before | After |
+| --- | --- | --- |
+| How we ship, top of the page: tables and introduction | ![How we ship, top of the page: tables and introduction, before](./S1-before.png) | ![How we ship, top of the page: tables and introduction, after](./S1-after.png) |
+| How we ship, the release section | ![How we ship, the release section, before](./S2-before.png) | ![How we ship, the release section, after](./S2-after.png) |
+| How we test, the table and the figure | ![How we test, the table and the figure, before](./S3-before.png) | ![How we test, the table and the figure, after](./S3-after.png) |
+| How we test at 420 px wide: the table scrolls in its box | ![How we test at 420 px wide: the table scrolls in its box, before](./S4a-before.png) | ![How we test at 420 px wide: the table scrolls in its box, after](./S4a-after.png) |
+| Contributing, the layers table: the common style on another page | ![Contributing, the layers table: the common style on another page, before](./S4b-before.png) | ![Contributing, the layers table: the common style on another page, after](./S4b-after.png) |
+| Requirements home, how it works: the hint and the diagram | ![Requirements home, how it works: the hint and the diagram, before](./S5-before.png) | ![Requirements home, how it works: the hint and the diagram, after](./S5-after.png) |
+| Requirements home, the figures | ![Requirements home, the figures, before](./S6-before.png) | ![Requirements home, the figures, after](./S6-after.png) |
+| A requirement page, the Tested by lists | ![A requirement page, the Tested by lists, before](./S7-before.png) | ![A requirement page, the Tested by lists, after](./S7-after.png) |
+| Home page, a README picture table (it is not broken) | ![Home page, a README picture table (it is not broken), before](./S8-before.png) | ![Home page, a README picture table (it is not broken), after](./S8-after.png) |
+| Comparison page, a table with long first-column labels (they still wrap) | ![Comparison page, a table with long first-column labels (they still wrap), before](./S9-before.png) | ![Comparison page, a table with long first-column labels (they still wrap), after](./S9-after.png) |
 
 ## Blast radius
 
@@ -60,12 +73,12 @@ Grade: **1**. Site build and documentation only (`test/site`, `docs/`, `images/`
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: CORE-069, CORE-082 and CORE-086 updated, markers in code and tests, `just requirements-update` leaves no diff
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`, `just requirements-lint`, `just release-notes-check`, `just ci-viewer-graph`, `just preflight` (static stage on Windows)
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): `siteLayout.browser.test.ts` (7 tests, 5 non-guard ones fail on the previous site), `siteTheme`, `home`, `howWeTest` and `howWeShip` tests; the unit tests do not compile on the previous code, which lacks `markTables`, and 10 of 33 fail once it is stubbed (verified at add0b03)
+- [x] Requirements: CORE-069, CORE-082 and CORE-086 updated, markers in code and tests, `just requirements-update` leaves no diff, `just requirements-lint` passes (verified at add0b03)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, naming this PR
+- [x] Local gates: `just preflight` (static stage on Windows) passed at fb425d0, the commit before the changelog line; `just check`, `just ci-viewer-graph` and `just release-notes-check` pass at add0b03
+- [x] Review: inspector approved the round at fb425d0 and the changelog line at add0b03; every acceptance criterion verified at add0b03
+- [x] CI green at add0b03: checks, report, static, static-windows, viewer-graph, visual and visual-2 pass; the heavy jobs (integration, acceptance, stress) run on `main`
 
 ## Autonomous decisions
 

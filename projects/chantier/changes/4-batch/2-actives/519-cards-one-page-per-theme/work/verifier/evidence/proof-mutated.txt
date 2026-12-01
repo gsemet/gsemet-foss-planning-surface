@@ -1,0 +1,57 @@
+allow-rules-more: p1 -> topics/allow-rules-more.md OK
+batch-close: p1 -> topics/batch-close.md OK
+batch-close-stopped: p1 -> topics/batch-close-stopped.md OK
+batch-plan-cut: p1+p2 -> topics/batch-plan-cut.md OK
+batch-plan-mode: p1+p2+p3 -> topics/batch-plan-mode.md OK
+batch-plan-show: p1+p2 -> topics/batch-plan-show.md OK
+board: p1 -> topics/board.md DIFFERS (index True, file False)
+config: p1+p3 -> topics/config.md OK
+delivery-time: p1+p2 -> topics/delivery-time.md OK
+demo: p1 -> topics/demo.md OK
+direct-mode: p2 -> topics/direct-mode.md OK
+direct-mode-accept: p1+p2 -> topics/direct-mode-accept.md OK
+direct-mode-epoch: p1 -> topics/direct-mode-epoch.md OK
+direct-mode-switch: p1+p2+p3+p4 -> topics/direct-mode-switch.md OK
+first-turn: p1 -> topics/first-turn.md OK
+foreman-start: p1+p2 -> topics/foreman-start.md OK
+forge-permissions: p1+p2 -> topics/forge-permissions.md OK
+grill-backlog: p1+p2 -> topics/grill-backlog.md OK
+grill-specify: p1 -> topics/grill-specify.md OK
+main-checkout: p1+p2 -> topics/main-checkout.md OK
+merge-gaps: p1+p2 -> topics/merge-gaps.md OK
+merge-series-stack: p1+p2 -> topics/merge-series-stack.md OK
+merge-stack-ready: p1+p2 -> topics/merge-stack-ready.md OK
+merge-words: p1+p2 -> topics/merge-words.md OK
+mode-switch: p1+p2 -> topics/mode-switch.md OK
+order-verbs: p1+p2 -> topics/order-verbs.md OK
+project-rules: p1+p2 -> topics/project-rules.md OK
+refusals-to-say: p1+p2 -> topics/refusals-to-say.md OK
+refused-push-chief: p1+p2 -> topics/refused-push-chief.md OK
+refused-push-chief-more: p1 -> topics/refused-push-chief-more.md OK
+release-chief: p1+p2 -> topics/release-chief.md OK
+release-chief-after: p1+p2 -> topics/release-chief-after.md OK
+release-chief-approve: p1+p2 -> topics/release-chief-approve.md OK
+release-chief-auto: p1+p2 -> topics/release-chief-auto.md OK
+retro-route: p1+p2 -> topics/retro-route.md OK
+retro-route-chantier: p1+p2 -> topics/retro-route-chantier.md OK
+seat: p1+p2 -> topics/seat.md OK
+session-shell: p1+p2 -> topics/session-shell.md OK
+session-start-surface: p1 -> topics/session-start-surface.md OK
+stack-changes-chief: p1+p2 -> topics/stack-changes-chief.md OK
+steering-reports: p1+p2 -> topics/steering-reports.md OK
+ticket-summary: p1+p2 -> topics/ticket-summary.md OK
+ticket-summary-post: p2 -> topics/ticket-summary-post.md OK
+trials: p1+p2 -> topics/trials.md OK
+wakes: p2 -> topics/wakes.md OK
+watcher-board: p1 -> topics/watcher-board.md OK
+watcher-events: p1 -> topics/watcher-events.md OK
+watcher-lines: p2 -> topics/watcher-lines.md OK
+edits applied (section 2):
+  forge-permissions: 'A stack, a merge by the steering session, GitLab and what the user hears: part 2.' -> ''
+  main-checkout: 'The steps: part 2.' -> ''
+  merge-gaps: "apply part 1's gap rule" -> 'apply the gap rule above'
+  merge-gaps: 'say what part 1 says for that result' -> 'say what is said above for that result'
+  mode-switch: '(the others: part 2)' -> ''
+sets: 48, pages: 83
+references/ bytes: base 594665, head 590573 (-4092)
+PROOF FAILED (1 difference(s))
