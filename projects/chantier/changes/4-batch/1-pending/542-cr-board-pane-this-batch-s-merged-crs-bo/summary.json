@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Pane and status: merged CRs, counters and services of a batch",
+  "summary": "Specified: status prints the batch's figures, merged CRs, server and watcher (public link only); the pane, already showing most, says spend unknown and, maybe, counters on a folded batch. 2 questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "54d9b97e6937b1290f593d4b456cdad01a03f4f45f1c34547213a4586c0f94e4",
+    "02-answers.md": "b8512ecce92584810b620abdd6d8db16f2e6fdc3a41d71b9c0f021d7856d5a61",
+    "03-change-spec.md": "f9fdfc265d411aac6a79e78253c5b9494fce639608684499f6bc2b930ab6f65a",
+    "intake/request.md": "679c25aa2822d6ed1ea28688da2d2503faec285a54282b7880b4c5e315671869"
+  },
+  "summarized": "2026-12-01T20:40:19Z"
+}

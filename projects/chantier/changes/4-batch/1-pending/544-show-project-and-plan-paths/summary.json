@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Show the project and plan paths in the pane and on the web Home",
+  "summary": "The pane and the web Home both show the project's full path and, only in a planning surface, the plan's path (Project / Plan). On Home the Project block moves to the top. The index and the board's project line carry the paths.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "43e8a95eaa9fc2dcc220ba5eb451e16f398e49d88804d7580e61f8426ab4b6fe",
+    "02-answers.md": "e4f4cdcfa23cace4565a25859aae982093bac78b1a8ceb1bc62c01409e855e24",
+    "03-change-spec.md": "3e5feb706155f878996f5ec039fc1c65eb4ac14110814d4f285dfbdb6f7c5781",
+    "intake/request.md": "01306f6dcb1ae254a6787cd759ac462ff8afa5a864a648ba1ff829b31b4e3990"
+  },
+  "summarized": "2026-12-01T20:41:38Z"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The heavy CI finishes faster: integration and stress run in two parts",
+  "summary": "Batch-11, above CR-529 (starts from its head; places found by job, recipe or heading name), at most 3 rounds: heavy integration and stress jobs become 2-leg matrices (same names, same gates); integration splits by launch, stress shares scenarios not rounds; report merges parts by newest attempt. Three workflow/selection tests change by design. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "3eb48e8abfd364502c8950699f62963e1be37688a7142a021b8fe3855518c5a6",
+    "02-answers.md": "232c9a1a6971066dc7483ca561e47c28a7f6a073b23689503658c1e8851dcc84",
+    "03-change-spec.md": "8e7473453b44decf03f889a31fba7432ce42f1094fdf4b7cac9fe9a439af4670",
+    "intake/request.md": "94b7fdc1b2c9a7be03627ec85295be192888845a69ae0c2f4257505aa5979412"
+  },
+  "summarized": "2026-12-01T20:39:50Z"
+}
