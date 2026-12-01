@@ -106,6 +106,9 @@ behaviour.
   than once, words joined from parts), by an included file or by an escape (`<U+0021>`, `&#33;`); texts
   drawn one after the other that read those words together, such as the terminals `Syntax` and
   `error!`; or the marks `/'` and `'/` written inside strings, which are read as a comment.
+- A JSON or YAML source that does not parse counts as drawn, with its source hidden in the preview and
+  the export although it was shown before this change, when it has a `title`, uses `!theme blueprint`
+  or sets a document background in `<style>`.
 - Error pictures are recognised as `@plantuml/core` 1.2026.9 draws them; a later engine release that
   draws them otherwise needs the captured test pictures taken again and the recognition checked.
 - Some sources that look wrong (for example `a = "x" ;;` in EBNF) are drawn by the engine without an

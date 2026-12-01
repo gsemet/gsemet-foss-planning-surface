@@ -1,0 +1,9 @@
+fix(render): show the source of an EBNF grammar that fails to draw
+
+An EBNF grammar the built-in PlantUML engine cannot read keeps its source
+under the picture, whatever comes before @startebnf. A grammar that merely
+writes "Syntax error!" stays drawn, and a syntax error drawn in a
+hand-drawn style shows its source too.
+
+Assisted-by: Claude:Sonnet-5.5
+Assisted-by: Claude:Opus-5.5
