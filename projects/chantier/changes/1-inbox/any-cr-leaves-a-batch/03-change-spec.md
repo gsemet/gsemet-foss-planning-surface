@@ -28,7 +28,8 @@ its direct fixes only: in a stack the user merges what is under the release.
 Paths below are relative to `skills/chantier/scripts/cli/src/chantier/` unless they say otherwise.
 A release is **started** once it ran an attempt or left `queued`
 (`commands/orders_release.py`, `_started`). It is **finished** once released, gone (left the batch)
-or abandoned.
+or abandoned. That an abandoned release is finished for the releases after it, so that the next one
+may run, depends on open question 6(b).
 
 ## 1. Any CR can leave
 
@@ -89,6 +90,7 @@ or abandoned.
   (`rails.ENDED`, `core/waits.ENDED`, `status/words.ENDED`, and every other place that tests for an
   ended CR), and it reads `abandoned`, never merged or dropped: `status`, its `STATUS` files, the
   web board, and at close the batch's record and Completion table, with the list (`history.py`).
+  That the releases waiting for it take it as ended depends on open question 6(b).
 - Its folder moves to `4-batch/3-done`, so `close` archives it. As the last open CR, it ends the
   batch as any last CR does (`commands/endpause.py`, `end_of_batch`).
 - The CLI undoes none of the listed actions and removes nothing of its work: the end of batch
@@ -104,6 +106,11 @@ or abandoned.
 - When a release leaves (`leave_batch`), what the user had given it lapses: its unused
   `approvals`, its procedure confirmation (`order confirm`), and its grant with the grant's
   published count and budget amount. Its notes and the batch's events stay as history.
+- Leaving the batch marks the entry's earlier approval, procedure and wait notes (`approved: …`,
+  `procedure: …`, `wait: <step>: …`) as lapsed. `handoff` prints the last notes
+  (`commands/facts.py`), these among them, and `topics/release-merged.md` reads approvals from the
+  `approved:` notes: that card and the take note (`topics/release-take.md`) ignore a lapsed note,
+  so a returned release's Driver takes no lapsed approval as valid.
 - When it comes back (`commands/came_back.py`, `reopen`, for the same batch; a new entry for
   another batch), nothing of them returns: the user gives them again.
 - A former release comes back to a batch only as a release. `formerly.json` records the CR's kind
@@ -177,7 +184,8 @@ or abandoned.
   earlier ones, and that wait cannot be removed.
 - A release in another's waits is met only once it is finished, in every mode, stack and series
   included, where other CRs are met once handed back ready (`rails.waits_for`). `take` and
-  `release go` refuse until then, naming it.
+  `release go` refuse until then, naming it. Whether an abandoned release is met: open question
+  6(b).
 
 ### What the rails read
 
@@ -231,10 +239,14 @@ Each message keeps its meaning and names only the CRs that release waits for.
 - In a stack, the release PR is kept out of the user's merge by staying a draft (the owner's
   example) while its release has a grant that allows its merge (releases allowed above the count
   published):
-  - the stack driver does not turn it ready at its hand-back (`stack-driver.md`; the Release driver
-    already opens it as a draft on a base that is not the default branch). One already ready when
-    the grant is given goes back to draft (`stack --draft`). Once the grant is gone or used up, it
-    turns ready as today and the user merges it;
+  - the Release driver also opens its PR as a draft, and keeps it one, while the grant allows its
+    merge, on the default branch too: today it opens it "ready on the default branch, a draft on
+    another base" (`release-driver.md`; also `topics/handback-gate-draft.md`), so a release with
+    nothing open under it, or on a new attempt, would open ready despite the grant, and a stack
+    merge by the user would take it;
+  - the stack driver does not turn it ready at its hand-back (`stack-driver.md`). One already
+    ready when the grant is given goes back to draft (`stack --draft`). Once the grant is gone or
+    used up, it turns ready as today and the user merges it;
   - the PRs above it stay drafts by the stack's own rule (`stack --out-of-draft`, "under it is a
     draft"; `forge-stack`, "a draft under a ready PR");
   - `forge-stack` check 4, on GitHub and GitLab (`commands/forge_stack_shared.py`, `draft_checks`),
@@ -243,9 +255,10 @@ Each message keeps its meaning and names only the CRs that release waits for.
   - it reads `PR in draft`, and its line says it is held for its grant, not that it waits "its turn
     out of draft" (`stack_words.py`, `draft_waited`, `draft_clause`);
   - once the PRs under it are merged, it is restacked on the default branch (the restack already
-    owed, `status/due.py`) and passes its checks at its new head. A forge merges no draft: after
-    `release go` says `go`, the session that merges turns it ready, then merges it alone. A refused
-    or failed merge: it goes back to draft, and the session stops with the exact text. On GitHub
+    owed, `status/due.py`) and passes its checks at its new head. That a forge merges no draft, on
+    which keeping the release PR out of the user's merge relies, is unproved for GitHub and for
+    GitLab: no card or test proves it (Evidence says what is owed). After `release go` says `go`,
+    the session that merges turns it ready, then merges it alone. A refused or failed merge: it goes back to draft, and the session stops with the exact text. On GitHub
     with open PRs above, it is the lowest open PR of the native stack (`help merge-github`,
     unproved by an agent). `release go` and `order merged` read no draft state and need no change
     for this.
@@ -400,7 +413,11 @@ The same sayings outside the cards change too:
   refusal itself stays);
 - `commands/opening.py`, `_release_tag`; `add_release`'s output; the `--release`,
   `--autonomous-releases` and `--grant-fixes` help of `declare/opening.py`; `check_grant`'s message;
-- `scenario/README.md`.
+- `scenario/README.md`;
+- `AGENTS.md`: `order abandon` joins the commands that end a batch's last CR (`order merged`,
+  `handback released`, `cancel`, `order drop`), where the end of batch cleanup is said, and the
+  forge hub's "merged or cancelled" wording (the watcher's too) says abandoned as well. The cleanup
+  still removes merged CRs' worktrees and branches only (section 2).
 
 Role contracts stay in the cards; the CLI gains only the refusals, the record fields and the one
 order above.
@@ -476,8 +493,9 @@ grant and approvals (5); the close (10). All are covered, so the Chief of Staff 
   - abandon: refused for a release that never acted; the record lists the actions; `release go` is
     refused; the batch pauses and closes, the release archived and shown `abandoned` with its list;
   - lapse and return: approvals, procedure confirmation, grant, counter and amount are gone after
-    the drop and the return; a former release is refused without `--release`; its fix is ordinary
-    while it is away and its fix again when it is back;
+    the drop and the return, and the earlier approval, procedure and wait notes read as lapsed; a
+    former release is refused without `--release`; its fix is ordinary while it is away and its fix
+    again when it is back;
   - two releases: the second is accepted; the first does not wait for it; the second waits for the
     first until finished; a CR added after the first started is waited for by the second only, and
     its line says not to merge while the first runs; `order after` changes a release's waits before
@@ -505,6 +523,18 @@ grant and approvals (5); the close (10). All are covered, so the Chief of Staff 
 | parallel | two releases in turn; the second starts once the first finished and its own CRs merged |
 | series | a CR added after a release started sits above it and starts once it is handed back ready; the release is its predecessor for the start branch, base, chain check and next merge |
 | stack | two releases at their places in the chain; a release that never acted leaves to `3-ready`; a granted release stays a draft while the stack under it is merged, then merges alone |
+
+**Owed, not proved yet: a forge merges no draft** (section 6). The fake forges refuse no merge for
+a draft (`scenario/fake_gh.py` and `fake_glab.py`, `evals/kit/forge.py` and `sandbox_forge.py`),
+so neither the scenario nor a test proves it. It owes a trial on a real repository of each forge,
+with the forge's exact text kept:
+
+- GitHub: a merge of a draft PR is refused, and a native stack merge that would take a draft PR,
+  from a PR above it, is refused with nothing merged;
+- GitLab: a merge of a draft MR is refused, and merging the MRs under it leaves it unmerged.
+
+While a forge's trial is missing, the cards that rely on the draft say unproved for that forge, and
+the PR's Known gaps names it.
 
 ## Questions for the Chief of Staff
 
