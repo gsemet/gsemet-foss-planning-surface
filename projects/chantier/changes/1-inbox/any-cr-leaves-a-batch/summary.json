@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Any CR can leave a batch, and a batch can hold several releases",
-  "summary": "Any CR, release and fix included, can leave a batch to ready, backlog or trash, unless a release did an irreversible action; a batch holds several releases, one at a time, each with its own approvals and grant. Specification written, 8 questions open; for batch-32.",
+  "summary": "Any CR can leave a batch; a release that acted stays, or is abandoned on the user's word. Several releases, one at a time, each with its own grant and budget; the user merges the stack under a release. Specification written, 6 questions open; for batch-32.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "1272f3c18c7f4d63b2aadfb40e96f861131dc8b30fdce13ad6065222db205863",
-    "02-answers.md": "ec0f40722c96aec81a587671e2241cf439144e19c098e8566e2ab93f032c2539",
-    "03-change-spec.md": "f6282f828480d9dc4e91a55f01c78a91b83ec81550061c43726ee1e7f904e74a",
+    "02-answers.md": "3048165a64db3368500cc7592c297768095dc061d00769dbc886fe19dd3811a5",
+    "03-change-spec.md": "57423eddd12ddf15618fd5a12ab3171af7196031a348425b7debe360f0879fc9",
     "intake/request.md": "c2dafa33e0bc9257fd2f8ecb0e3287bff92ec5f54825c99fa7a28cdf2cce886e"
   },
-  "summarized": "2026-12-01T07:28:40Z"
+  "summarized": "2026-12-01T09:07:01Z"
 }
