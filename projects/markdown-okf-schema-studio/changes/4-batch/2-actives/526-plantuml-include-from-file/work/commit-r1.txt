@@ -1,0 +1,9 @@
+fix(render): resolve PlantUML !include next to the diagram's own file
+
+A PlantUML diagram read from a .puml file with {uml}, or written in a
+document pulled in by {include}, draws its !include files again with the
+built-in engine. The preview showed "could not be read" instead of the
+diagram. The file read limits of the workspace and of Restricted Mode do
+not change.
+
+Assisted-by: Claude:Sonnet-5.5

@@ -1,12 +1,11 @@
 {
  "banner": {
-  "failures": 218,
+  "failures": 220,
   "marksInEveryFailure": 113,
   "survivorsR1R2": [
    "anyval:stroke=#33FF02",
    "anyval:y=110",
    "val:text@y=110",
-   "val:text@y=17",
    "val:text@y=78"
   ],
   "survivorsR1R2AndImitations": [],
@@ -33,8 +32,8 @@
   ],
   "groups": {
    "root attributes": {
-    "marks": 22,
-    "failR1": 15,
+    "marks": 24,
+    "failR1": 17,
     "passR1failR2": 7,
     "passR1R2writtenByImitation": 0,
     "survive": [],
@@ -99,10 +98,10 @@
     "passingR1": []
    },
    "other attributes and style": {
-    "marks": 249,
-    "failR1": 169,
-    "passR1failR2": 75,
-    "passR1R2writtenByImitation": 5,
+    "marks": 253,
+    "failR1": 173,
+    "passR1failR2": 76,
+    "passR1R2writtenByImitation": 4,
     "survive": [],
     "passingR1": [
      {
@@ -130,7 +129,7 @@
       "mark": "anyattr:font-style",
       "group": "other attributes and style",
       "failsR1": null,
-      "failsR2": "valid_uml_creole_marks@light",
+      "failsR2": "valid_explain_ebnf@light",
       "writtenByImitation": "r3_stereotype@light"
      },
      {
@@ -270,7 +269,7 @@
       "mark": "anyval:font-style=italic",
       "group": "other attributes and style",
       "failsR1": null,
-      "failsR2": "valid_uml_creole_marks@light",
+      "failsR2": "valid_explain_ebnf@light",
       "writtenByImitation": "r3_stereotype@light"
      },
      {
@@ -438,7 +437,7 @@
       "mark": "attr:text@font-style",
       "group": "other attributes and style",
       "failsR1": null,
-      "failsR2": "valid_uml_creole_marks@light",
+      "failsR2": "valid_explain_ebnf@light",
       "writtenByImitation": "r3_stereotype@light"
      },
      {
@@ -585,7 +584,7 @@
       "mark": "val:text@font-style=italic",
       "group": "other attributes and style",
       "failsR1": null,
-      "failsR2": "valid_uml_creole_marks@light",
+      "failsR2": "valid_explain_ebnf@light",
       "writtenByImitation": "r3_stereotype@light"
      },
      {
@@ -641,7 +640,7 @@
       "mark": "val:text@y=17",
       "group": "other attributes and style",
       "failsR1": null,
-      "failsR2": null,
+      "failsR2": "valid_explain_ebnf@light",
       "writtenByImitation": "twin_banner@light"
      },
      {
@@ -903,7 +902,7 @@
     "mark": "anyattr:font-style",
     "group": "other attributes and style",
     "failsR1": null,
-    "failsR2": "valid_uml_creole_marks@light",
+    "failsR2": "valid_explain_ebnf@light",
     "writtenByImitation": "r3_stereotype@light"
    },
    {
@@ -1050,7 +1049,7 @@
     "mark": "anyval:font-style=italic",
     "group": "other attributes and style",
     "failsR1": null,
-    "failsR2": "valid_uml_creole_marks@light",
+    "failsR2": "valid_explain_ebnf@light",
     "writtenByImitation": "r3_stereotype@light"
    },
    {
@@ -1202,6 +1201,13 @@
    },
    {
     "mark": "anyval:viewBox=0 0 413 533",
+    "group": "other attributes and style",
+    "failsR1": "base_banner@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:viewBox=0 0 485 117",
     "group": "other attributes and style",
     "failsR1": "base_banner@light",
     "failsR2": null,
@@ -1378,9 +1384,16 @@
    {
     "mark": "anyval:width=413",
     "group": "other attributes and style",
-    "failsR1": "theme_sunlust_fail_banner@light",
+    "failsR1": "s1_explain_regex@light",
     "failsR2": null,
     "writtenByImitation": "twin_banner@light"
+   },
+   {
+    "mark": "anyval:width=485",
+    "group": "other attributes and style",
+    "failsR1": "base_banner@light",
+    "failsR2": null,
+    "writtenByImitation": null
    },
    {
     "mark": "anyval:width=704.86",
@@ -1813,7 +1826,7 @@
     "mark": "attr:text@font-style",
     "group": "other attributes and style",
     "failsR1": null,
-    "failsR2": "valid_uml_creole_marks@light",
+    "failsR2": "valid_explain_ebnf@light",
     "writtenByImitation": "r3_stereotype@light"
    },
    {
@@ -2335,6 +2348,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "root@viewBox=0 0 485 117",
+    "group": "root attributes",
+    "failsR1": "base_banner@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "root@viewBox=0 0 715 533",
     "group": "root attributes",
     "failsR1": "base_banner@light",
@@ -2351,9 +2371,16 @@
    {
     "mark": "root@width=413",
     "group": "root attributes",
-    "failsR1": "theme_sunlust_fail_banner@light",
+    "failsR1": "s1_explain_regex@light",
     "failsR2": null,
     "writtenByImitation": "twin_banner@light"
+   },
+   {
+    "mark": "root@width=485",
+    "group": "root attributes",
+    "failsR1": "base_banner@light",
+    "failsR2": null,
+    "writtenByImitation": null
    },
    {
     "mark": "root@width=715",
@@ -2804,6 +2831,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:svg@viewBox=0 0 485 117",
+    "group": "other attributes and style",
+    "failsR1": "base_banner@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:svg@viewBox=0 0 715 533",
     "group": "other attributes and style",
     "failsR1": "base_banner@light",
@@ -2813,9 +2847,16 @@
    {
     "mark": "val:svg@width=413",
     "group": "other attributes and style",
-    "failsR1": "theme_sunlust_fail_banner@light",
+    "failsR1": "s1_explain_regex@light",
     "failsR2": null,
     "writtenByImitation": "twin_banner@light"
+   },
+   {
+    "mark": "val:svg@width=485",
+    "group": "other attributes and style",
+    "failsR1": "base_banner@light",
+    "failsR2": null,
+    "writtenByImitation": null
    },
    {
     "mark": "val:svg@width=715",
@@ -2877,7 +2918,7 @@
     "mark": "val:text@font-style=italic",
     "group": "other attributes and style",
     "failsR1": null,
-    "failsR2": "valid_uml_creole_marks@light",
+    "failsR2": "valid_explain_ebnf@light",
     "writtenByImitation": "r3_stereotype@light"
    },
    {
@@ -2968,7 +3009,7 @@
     "mark": "val:text@y=17",
     "group": "other attributes and style",
     "failsR1": null,
-    "failsR2": null,
+    "failsR2": "valid_explain_ebnf@light",
     "writtenByImitation": "twin_banner@light"
    },
    {
@@ -3170,7 +3211,7 @@
   ]
  },
  "unsupported": {
-  "failures": 186,
+  "failures": 188,
   "marksInEveryFailure": 115,
   "survivorsR1R2": [
    "anyval:font-family=monospaced",
@@ -3358,8 +3399,8 @@
   ],
   "groups": {
    "root attributes": {
-    "marks": 32,
-    "failR1": 24,
+    "marks": 34,
+    "failR1": 26,
     "passR1failR2": 8,
     "passR1R2writtenByImitation": 0,
     "survive": [],
@@ -3431,8 +3472,8 @@
     "passingR1": []
    },
    "other attributes and style": {
-    "marks": 165,
-    "failR1": 86,
+    "marks": 171,
+    "failR1": 92,
     "passR1failR2": 64,
     "passR1R2writtenByImitation": 15,
     "survive": [],
@@ -4449,6 +4490,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "anyval:viewBox=0 0 371 192",
+    "group": "other attributes and style",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "anyval:viewBox=0 0 751 192",
     "group": "other attributes and style",
     "failsR1": "base_unsupported@light",
@@ -4527,6 +4575,13 @@
    },
    {
     "mark": "anyval:width=367",
+    "group": "other attributes and style",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:width=371",
     "group": "other attributes and style",
     "failsR1": "base_unsupported@light",
     "failsR2": null,
@@ -4653,6 +4708,13 @@
    },
    {
     "mark": "anyval:x=263.89",
+    "group": "other attributes and style",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "anyval:x=268.55",
     "group": "other attributes and style",
     "failsR1": "base_unsupported@light",
     "failsR2": null,
@@ -5170,6 +5232,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "root@viewBox=0 0 371 192",
+    "group": "root attributes",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "root@viewBox=0 0 751 192",
     "group": "root attributes",
     "failsR1": "base_unsupported@light",
@@ -5255,6 +5324,13 @@
    },
    {
     "mark": "root@width=367",
+    "group": "root attributes",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "root@width=371",
     "group": "root attributes",
     "failsR1": "base_unsupported@light",
     "failsR2": null,
@@ -5415,6 +5491,13 @@
     "writtenByImitation": null
    },
    {
+    "mark": "val:svg@viewBox=0 0 371 192",
+    "group": "other attributes and style",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
     "mark": "val:svg@viewBox=0 0 751 192",
     "group": "other attributes and style",
     "failsR1": "base_unsupported@light",
@@ -5493,6 +5576,13 @@
    },
    {
     "mark": "val:svg@width=367",
+    "group": "other attributes and style",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:svg@width=371",
     "group": "other attributes and style",
     "failsR1": "base_unsupported@light",
     "failsR2": null,
@@ -5675,6 +5765,13 @@
    },
    {
     "mark": "val:text@x=263.89",
+    "group": "other attributes and style",
+    "failsR1": "base_unsupported@light",
+    "failsR2": null,
+    "writtenByImitation": null
+   },
+   {
+    "mark": "val:text@x=268.55",
     "group": "other attributes and style",
     "failsR1": "base_unsupported@light",
     "failsR2": null,
@@ -11869,6 +11966,14 @@
    "valid_creole@dark",
    "valid_ebnf@light",
    "valid_ebnf@dark",
+   "valid_explain_ebnf@light",
+   "valid_explain_ebnf@dark",
+   "valid_explain_mindmap@light",
+   "valid_explain_mindmap@dark",
+   "valid_explain_regex@light",
+   "valid_explain_regex@dark",
+   "valid_explain_uml@light",
+   "valid_explain_uml@dark",
    "valid_gantt@light",
    "valid_gantt@dark",
    "valid_json@light",
@@ -12837,6 +12942,14 @@
    "valid_creole@dark",
    "valid_ebnf@light",
    "valid_ebnf@dark",
+   "valid_explain_ebnf@light",
+   "valid_explain_ebnf@dark",
+   "valid_explain_mindmap@light",
+   "valid_explain_mindmap@dark",
+   "valid_explain_regex@light",
+   "valid_explain_regex@dark",
+   "valid_explain_uml@light",
+   "valid_explain_uml@dark",
    "valid_gantt@light",
    "valid_gantt@dark",
    "valid_json@light",
@@ -19864,7 +19977,7 @@
     "mark": "val:text@y=79",
     "group": "other attributes and style",
     "failsR1": "base_ebnf@light",
-    "failsR2": null,
+    "failsR2": "valid_explain_mindmap@light",
     "writtenByImitation": null
    },
    {

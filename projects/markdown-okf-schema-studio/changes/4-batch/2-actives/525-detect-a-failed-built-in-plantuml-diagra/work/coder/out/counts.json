@@ -1,7 +1,7 @@
 {
  "banner failed": {
-  "light": 109,
-  "dark": 109
+  "light": 110,
+  "dark": 110
  },
  "drawn @startchart": {
   "light": 1,
@@ -14,6 +14,50 @@
  "drawn @startebnf": {
   "light": 114,
   "dark": 114
+ },
+ "drawn @startexplainchart": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainebnf": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplaingantt": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainmindmap": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainnwdiag": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainpacketdiag": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainproject": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainregex": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainsalt": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainuml": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startexplainwbs": {
+  "light": 1,
+  "dark": 1
  },
  "drawn @startgantt": {
   "light": 1,
@@ -1128,8 +1172,8 @@
   "dark": 1
  },
  "unsupported failed": {
-  "light": 93,
-  "dark": 93
+  "light": 94,
+  "dark": 94
  },
  "yaml failed": {
   "light": 102,

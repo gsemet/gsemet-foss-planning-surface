@@ -2,7 +2,7 @@ kind	family	mark	verdict	R1 lacking failure	R2 carrying drawing	R3 carrying draw
 banner	other attributes and style	anyattr:fill	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	anyattr:font-family	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	anyattr:font-size	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
-banner	other attributes and style	anyattr:font-style	fails R2	pass	valid_uml_creole_marks@light	r3_stereotype@light
+banner	other attributes and style	anyattr:font-style	fails R2	pass	valid_explain_ebnf@light	r3_stereotype@light
 banner	other attributes and style	anyattr:font-weight	fails R2	pass	chtdrawn_01@light	r3_author_colors@light
 banner	other attributes and style	anyattr:height	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	anyattr:points	fails R1	base_banner@light	chtdrawn_00@light	r3_pragma_interactive@light
@@ -23,7 +23,7 @@ banner	other attributes and style	anyval:fill=#FF0000	fails R2	pass	valid_uml_co
 banner	other attributes and style	anyval:font-family=sans-serif	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	anyval:font-size=12	fails R2	pass	chtdrawn_11@light	twin_banner@light
 banner	other attributes and style	anyval:font-size=14	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
-banner	other attributes and style	anyval:font-style=italic	fails R2	pass	valid_uml_creole_marks@light	r3_stereotype@light
+banner	other attributes and style	anyval:font-style=italic	fails R2	pass	valid_explain_ebnf@light	r3_stereotype@light
 banner	other attributes and style	anyval:font-weight=bold	fails R2	pass	chtdrawn_01@light	r3_author_colors@light
 banner	other attributes and style	anyval:height=117	fails R1	base_banner@light	k149_participant_banner@light	pass
 banner	other attributes and style	anyval:height=133	fails R1	chtfail_01@light	chtdrawn_13@light	twin_banner@light
@@ -46,6 +46,7 @@ banner	other attributes and style	anyval:viewBox=0 0 413 165	fails R1	base_banne
 banner	other attributes and style	anyval:viewBox=0 0 413 181	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:viewBox=0 0 413 197	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:viewBox=0 0 413 533	fails R1	base_banner@light	pass	pass
+banner	other attributes and style	anyval:viewBox=0 0 485 117	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:viewBox=0 0 715 533	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:width=156.81	fails R1	chtfail_22@light	pass	twin_banner@light
 banner	other attributes and style	anyval:width=183.59	fails R1	base_banner@light	pass	pass
@@ -70,7 +71,8 @@ banner	other attributes and style	anyval:width=323.67	fails R1	base_banner@light
 banner	other attributes and style	anyval:width=325.21	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:width=328.32	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:width=349.27	fails R1	base_banner@light	pass	pass
-banner	other attributes and style	anyval:width=413	fails R1	theme_sunlust_fail_banner@light	pass	twin_banner@light
+banner	other attributes and style	anyval:width=413	fails R1	s1_explain_regex@light	pass	twin_banner@light
+banner	other attributes and style	anyval:width=485	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:width=704.86	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:width=715	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:x=36.12	fails R1	base_banner@light	pass	pass
@@ -132,7 +134,7 @@ banner	other attributes and style	attr:svg@xmlns	fails R2	pass	chtdrawn_00@light
 banner	other attributes and style	attr:text@fill	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	attr:text@font-family	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	attr:text@font-size	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
-banner	other attributes and style	attr:text@font-style	fails R2	pass	valid_uml_creole_marks@light	r3_stereotype@light
+banner	other attributes and style	attr:text@font-style	fails R2	pass	valid_explain_ebnf@light	r3_stereotype@light
 banner	other attributes and style	attr:text@font-weight	fails R2	pass	chtdrawn_01@light	r3_author_colors@light
 banner	other attributes and style	attr:text@style	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	attr:text@text-decoration	fails R2	pass	valid_uml_creole_marks@light	r3_group_name_comment@light
@@ -207,9 +209,11 @@ banner	root attributes	root@viewBox=0 0 413 165	fails R1	base_banner@light	pass	
 banner	root attributes	root@viewBox=0 0 413 181	fails R1	base_banner@light	pass	pass
 banner	root attributes	root@viewBox=0 0 413 197	fails R1	base_banner@light	pass	pass
 banner	root attributes	root@viewBox=0 0 413 533	fails R1	base_banner@light	pass	pass
+banner	root attributes	root@viewBox=0 0 485 117	fails R1	base_banner@light	pass	pass
 banner	root attributes	root@viewBox=0 0 715 533	fails R1	base_banner@light	pass	pass
 banner	root attributes	root@width	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
-banner	root attributes	root@width=413	fails R1	theme_sunlust_fail_banner@light	pass	twin_banner@light
+banner	root attributes	root@width=413	fails R1	s1_explain_regex@light	pass	twin_banner@light
+banner	root attributes	root@width=485	fails R1	base_banner@light	pass	pass
 banner	root attributes	root@width=715	fails R1	base_banner@light	pass	pass
 banner	root attributes	root@xmlns	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	root attributes	root@xmlns=http://www.w3.org/2000/svg	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -274,8 +278,10 @@ banner	other attributes and style	val:svg@viewBox=0 0 413 165	fails R1	base_bann
 banner	other attributes and style	val:svg@viewBox=0 0 413 181	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:svg@viewBox=0 0 413 197	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:svg@viewBox=0 0 413 533	fails R1	base_banner@light	pass	pass
+banner	other attributes and style	val:svg@viewBox=0 0 485 117	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:svg@viewBox=0 0 715 533	fails R1	base_banner@light	pass	pass
-banner	other attributes and style	val:svg@width=413	fails R1	theme_sunlust_fail_banner@light	pass	twin_banner@light
+banner	other attributes and style	val:svg@width=413	fails R1	s1_explain_regex@light	pass	twin_banner@light
+banner	other attributes and style	val:svg@width=485	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:svg@width=715	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:svg@xmlns=http://www.w3.org/2000/svg	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	val:text@fill=#000000	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -284,7 +290,7 @@ banner	other attributes and style	val:text@fill=#FF0000	fails R2	pass	valid_uml_
 banner	other attributes and style	val:text@font-family=sans-serif	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	val:text@font-size=12	fails R2	pass	chtdrawn_11@light	twin_banner@light
 banner	other attributes and style	val:text@font-size=14	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
-banner	other attributes and style	val:text@font-style=italic	fails R2	pass	valid_uml_creole_marks@light	r3_stereotype@light
+banner	other attributes and style	val:text@font-style=italic	fails R2	pass	valid_explain_ebnf@light	r3_stereotype@light
 banner	other attributes and style	val:text@font-weight=bold	fails R2	pass	chtdrawn_01@light	r3_author_colors@light
 banner	other attributes and style	val:text@style=white-space: pre	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	val:text@text-decoration=wavy underline	fails R2	pass	valid_uml_creole_marks@light	twin_banner@light
@@ -297,7 +303,7 @@ banner	other attributes and style	val:text@y=110	fails R3	pass	pass	twin_banner@
 banner	other attributes and style	val:text@y=126	fails R1	chtfail_01@light	pass	twin_banner@light
 banner	other attributes and style	val:text@y=142	fails R1	base_banner@light	pass	twin_unsupported@light
 banner	other attributes and style	val:text@y=158	fails R1	base_banner@light	pass	pass
-banner	other attributes and style	val:text@y=17	fails R3	pass	pass	twin_banner@light
+banner	other attributes and style	val:text@y=17	fails R2	pass	valid_explain_ebnf@light	twin_banner@light
 banner	other attributes and style	val:text@y=174	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:text@y=190	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	val:text@y=206	fails R1	base_banner@light	pass	pass
@@ -359,6 +365,7 @@ unsupported	other attributes and style	anyval:viewBox=0 0 339 192	fails R1	base_
 unsupported	other attributes and style	anyval:viewBox=0 0 343 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:viewBox=0 0 352 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:viewBox=0 0 367 192	fails R1	base_unsupported@light	pass	pass
+unsupported	other attributes and style	anyval:viewBox=0 0 371 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:viewBox=0 0 751 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:width=325	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:width=327	fails R1	base_unsupported@light	r_terminal_json@light	pass
@@ -371,6 +378,7 @@ unsupported	other attributes and style	anyval:width=339	fails R1	base_unsupporte
 unsupported	other attributes and style	anyval:width=343	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:width=352	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:width=367	fails R1	base_unsupported@light	pass	pass
+unsupported	other attributes and style	anyval:width=371	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:width=751	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:x=177.52	fails R3	pass	pass	twin_unsupported@light
 unsupported	other attributes and style	anyval:x=221.9	fails R1	base_unsupported@light	pass	pass
@@ -389,6 +397,7 @@ unsupported	other attributes and style	anyval:x=236.56	fails R1	base_unsupported
 unsupported	other attributes and style	anyval:x=240.56	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:x=249.22	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:x=263.89	fails R1	base_unsupported@light	pass	pass
+unsupported	other attributes and style	anyval:x=268.55	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:x=5	fails R2	pass	chtdrawn_13@light	r3_text_markup_json@light
 unsupported	other attributes and style	anyval:x=648.37	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	anyval:xml:space=preserve	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -462,6 +471,7 @@ unsupported	root attributes	root@viewBox=0 0 339 192	fails R1	base_unsupported@l
 unsupported	root attributes	root@viewBox=0 0 343 192	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@viewBox=0 0 352 192	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@viewBox=0 0 367 192	fails R1	base_unsupported@light	pass	pass
+unsupported	root attributes	root@viewBox=0 0 371 192	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@viewBox=0 0 751 192	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@width	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	root attributes	root@width=325	fails R1	base_unsupported@light	pass	pass
@@ -475,6 +485,7 @@ unsupported	root attributes	root@width=339	fails R1	base_unsupported@light	pass	
 unsupported	root attributes	root@width=343	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@width=352	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@width=367	fails R1	base_unsupported@light	pass	pass
+unsupported	root attributes	root@width=371	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@width=751	fails R1	base_unsupported@light	pass	pass
 unsupported	root attributes	root@xmlns	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	root attributes	root@xmlns=http://www.w3.org/2000/svg	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -497,6 +508,7 @@ unsupported	other attributes and style	val:svg@viewBox=0 0 339 192	fails R1	base
 unsupported	other attributes and style	val:svg@viewBox=0 0 343 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@viewBox=0 0 352 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@viewBox=0 0 367 192	fails R1	base_unsupported@light	pass	pass
+unsupported	other attributes and style	val:svg@viewBox=0 0 371 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@viewBox=0 0 751 192	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@width=325	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@width=327	fails R1	base_unsupported@light	r_terminal_json@light	pass
@@ -509,6 +521,7 @@ unsupported	other attributes and style	val:svg@width=339	fails R1	base_unsupport
 unsupported	other attributes and style	val:svg@width=343	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@width=352	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@width=367	fails R1	base_unsupported@light	pass	pass
+unsupported	other attributes and style	val:svg@width=371	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@width=751	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:svg@xmlns=http://www.w3.org/2000/svg	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	val:text@fill=#000000	fails R1	base_unsupported@dark	chtdrawn_00@light	r3_author_colors@light
@@ -535,6 +548,7 @@ unsupported	other attributes and style	val:text@x=236.56	fails R1	base_unsupport
 unsupported	other attributes and style	val:text@x=240.56	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:text@x=249.22	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:text@x=263.89	fails R1	base_unsupported@light	pass	pass
+unsupported	other attributes and style	val:text@x=268.55	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:text@x=5	fails R2	pass	chtdrawn_15@light	r3_text_markup_json@light
 unsupported	other attributes and style	val:text@x=648.37	fails R1	base_unsupported@light	pass	pass
 unsupported	other attributes and style	val:text@xml:space=preserve	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -1917,6 +1931,6 @@ ebnf	other attributes and style	val:text@y=60	fails R1	base_ebnf@light	chtdrawn_
 ebnf	other attributes and style	val:text@y=62	fails R1	base_ebnf@light	chtdrawn_02@light	twin_banner@light
 ebnf	other attributes and style	val:text@y=66	fails R1	base_ebnf@light	chtdrawn_11@light	r3_img_data@light
 ebnf	other attributes and style	val:text@y=73	fails R1	base_ebnf@light	pass	r3_font_attribute@light
-ebnf	other attributes and style	val:text@y=79	fails R1	base_ebnf@light	pass	pass
+ebnf	other attributes and style	val:text@y=79	fails R1	base_ebnf@light	valid_explain_mindmap@light	pass
 ebnf	other attributes and style	val:text@y=9	fails R1	base_ebnf@light	k145_empty_footer@light	pass
 ebnf	other attributes and style	val:text@y=95	fails R1	base_ebnf@light	r_hand_sketchy_outline_banner@light	pass
