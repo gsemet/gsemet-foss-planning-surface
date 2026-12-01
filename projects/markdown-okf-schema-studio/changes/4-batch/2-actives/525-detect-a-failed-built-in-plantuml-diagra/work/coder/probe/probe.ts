@@ -638,8 +638,23 @@ async function main(): Promise<void> {
   write("twins.txt", `${twins.join("\n")}\n`);
   write("outside.json", outsideReport);
   const checks = exports_.flat();
+  // R5 is about a candidate's answer: the pictures that differ are also compared without the text of <text>.
+  const noText = (svg: string | null): string | null => svg === null ? null : svg.replace(/(<text\b[^>]*>)[^<]*(<\/text>)/gu, "$1$2");
+  const textsOf = (svg: string | null): string[] => [...(svg ?? "").matchAll(/<text\b[^>]*>([^<]*)<\/text>/gu)].map((match) => match[1]!.trim());
+  const textPairs: Record<string, number> = {};
+  const outsideText = differences.filter((key) => {
+    const [a, b] = [first.get(key)!, second.get(key)!];
+    const other = textsOf(b.svg);
+    textsOf(a.svg).forEach((text, index) => {
+      if (text === other[index]) return;
+      const pair = `run1 "${text}" / run2 "${other[index] ?? ""}"`;
+      textPairs[pair] = (textPairs[pair] ?? 0) + 1;
+    });
+    return noText(a.svg) !== noText(b.svg) || a.state !== b.state || a.message !== b.message;
+  });
   const r5 = {
     rendersCompared: all.length * MODES.length, differentBetweenRuns: differences,
+    differentOutsideTextContent: outsideText, differingTexts: textPairs,
     exportBatches: checks.length, exportPictures: checks.reduce((sum, check) => sum + check.pictures, 0),
     exportDifferentFromPreview: checks.flatMap((check) => check.different), includeRequestsPerRunAndMode: requests,
     unparsableSvg: unparsable, plantumlSrcByGroup: Object.fromEntries(Object.entries(sourceMarks).sort(([a], [b]) => a.localeCompare(b))),
