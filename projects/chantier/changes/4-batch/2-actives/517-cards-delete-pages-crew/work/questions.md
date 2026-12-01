@@ -68,3 +68,18 @@ a brief unless said):
   untested (the test wants the same capability list on every host).
 - Row means avoid the words the row test bans ("documented").
 - The `pr-extras` and `release-evidence` triggers lose "GitLab forms" and "the announcement thread".
+
+## State after round 1 (2026-12-01 19:35 UTC)
+
+Round 1 is built (uncommitted in the worktree, base 5776b305; work/coder/r1.md). The early Inspector
+pass is FIX-REQUIRED; round 2 does, with the answers above, in one round:
+
+- Mine, no answer needed: `docs/incidents.md:34` points to `chantier host allow-rules` (the
+  specification's `windows-powershell-args` is wrong for an incident about allow rules counted as
+  strings); one sentence in `hosts/claude-code.md`, "Allow rules": P10 counts commands, not rule
+  strings, `<n>` and `<k>` as the deleted page said, and on Windows a command is allowed only if its
+  Bash and PowerShell forms both are; the matching facts of the deleted rule page (a compound command
+  passes only if every part is allowed; no match past a leading assignment) go in the same file, not in
+  a row (no brief bytes); the `host-allow-broad` trigger loses "a rule the base set leaves out";
+  `session-shell-p1.md` title names the workers.
+- Waiting for the Chief of Staff: Q1 to Q4.

@@ -1,0 +1,133 @@
+{
+ "rendersCompared": 2842,
+ "differentBetweenRuns": [
+  "r3_font_attribute@light",
+  "r3_font_attribute@dark",
+  "theme_aws-orange_fail_banner@light",
+  "theme_aws-orange_fail_banner@dark",
+  "theme_black-knight_fail_banner@light",
+  "theme_black-knight_fail_banner@dark",
+  "theme_bluegray_fail_banner@light",
+  "theme_bluegray_fail_banner@dark",
+  "theme_blueprint_fail_banner@light",
+  "theme_blueprint_fail_banner@dark",
+  "theme_carbon-gray_fail_banner@light",
+  "theme_carbon-gray_fail_banner@dark",
+  "theme_cerulean_fail_banner@light",
+  "theme_cerulean_fail_banner@dark",
+  "theme_cerulean-outline_fail_banner@light",
+  "theme_cerulean-outline_fail_banner@dark",
+  "theme_cloudscape-design_fail_banner@light",
+  "theme_cloudscape-design_fail_banner@dark",
+  "theme_crt-amber_fail_banner@light",
+  "theme_crt-amber_fail_banner@dark",
+  "theme_crt-green_fail_banner@light",
+  "theme_crt-green_fail_banner@dark",
+  "theme_cyborg_fail_banner@light",
+  "theme_cyborg_fail_banner@dark",
+  "theme_cyborg-outline_fail_banner@light",
+  "theme_cyborg-outline_fail_banner@dark",
+  "theme_hacker_fail_banner@light",
+  "theme_hacker_fail_banner@dark",
+  "theme_lightgray_fail_banner@light",
+  "theme_lightgray_fail_banner@dark",
+  "theme_mars_fail_banner@light",
+  "theme_mars_fail_banner@dark",
+  "theme_materia_fail_banner@light",
+  "theme_materia_fail_banner@dark",
+  "theme_materia-outline_fail_banner@light",
+  "theme_materia-outline_fail_banner@dark",
+  "theme_metal_fail_banner@light",
+  "theme_metal_fail_banner@dark",
+  "theme_mimeograph_fail_banner@light",
+  "theme_mimeograph_fail_banner@dark",
+  "theme_minty_fail_banner@light",
+  "theme_minty_fail_banner@dark",
+  "theme_plain_fail_banner@light",
+  "theme_plain_fail_banner@dark",
+  "theme_reddress-darkblue_fail_banner@light",
+  "theme_reddress-darkblue_fail_banner@dark",
+  "theme_reddress-darkgreen_fail_banner@light",
+  "theme_reddress-darkgreen_fail_banner@dark",
+  "theme_reddress-darkorange_fail_banner@light",
+  "theme_reddress-darkorange_fail_banner@dark",
+  "theme_reddress-darkred_fail_banner@light",
+  "theme_reddress-darkred_fail_banner@dark",
+  "theme_reddress-lightblue_fail_banner@light",
+  "theme_reddress-lightblue_fail_banner@dark",
+  "theme_reddress-lightgreen_fail_banner@light",
+  "theme_reddress-lightgreen_fail_banner@dark",
+  "theme_reddress-lightorange_fail_banner@light",
+  "theme_reddress-lightorange_fail_banner@dark",
+  "theme_reddress-lightred_fail_banner@light",
+  "theme_reddress-lightred_fail_banner@dark",
+  "theme_sandstone_fail_banner@light",
+  "theme_sandstone_fail_banner@dark",
+  "theme_silver_fail_banner@light",
+  "theme_silver_fail_banner@dark",
+  "theme_sketchy_fail_banner@light",
+  "theme_sketchy_fail_banner@dark",
+  "theme_sketchy-outline_fail_banner@light",
+  "theme_sketchy-outline_fail_banner@dark",
+  "theme_spacelab_fail_banner@light",
+  "theme_spacelab_fail_banner@dark",
+  "theme_spacelab-white_fail_banner@light",
+  "theme_spacelab-white_fail_banner@dark",
+  "theme_sunlust_fail_banner@light",
+  "theme_sunlust_fail_banner@dark",
+  "theme_superhero_fail_banner@light",
+  "theme_superhero_fail_banner@dark",
+  "theme_superhero-outline_fail_banner@light",
+  "theme_superhero-outline_fail_banner@dark",
+  "theme_toy_fail_banner@light",
+  "theme_toy_fail_banner@dark",
+  "theme_united_fail_banner@light",
+  "theme_united_fail_banner@dark",
+  "theme_vibrant_fail_banner@light",
+  "theme_vibrant_fail_banner@dark"
+ ],
+ "differentOutsideTextContent": [
+  "r3_font_attribute@light",
+  "r3_font_attribute@dark"
+ ],
+ "differingTexts": {
+  "run1 \"Syntax Error? (Assumed diagram type: class)\" / run2 \"Syntax Error? (Assumed diagram type: sequence)\"": 82
+ },
+ "exportBatches": 40,
+ "exportPictures": 5612,
+ "exportDifferentFromPreview": [],
+ "includeRequestsPerRunAndMode": [
+  {
+   "light": [
+    6,
+    6,
+    12
+   ],
+   "dark": [
+    6,
+    6,
+    12
+   ]
+  },
+  {
+   "dark": [
+    6,
+    6,
+    12
+   ],
+   "light": [
+    6,
+    6,
+    12
+   ]
+  }
+ ],
+ "unparsableSvg": [],
+ "plantumlSrcByGroup": {
+  "drawn taken from the source": 1504,
+  "fail taken from the source": 1278,
+  "fail undecodable": 4,
+  "r3 taken from the source": 46,
+  "twin taken from the source": 10
+ }
+}
