@@ -1,12 +1,15 @@
 {
   "schema": 1,
-  "title": "A plan to speed up local and CI checks: parallel runs, heavy tests later",
-  "summary": "Plan to speed up checks: parallel runs locally and in CI; heavy tests only after the merge or on demand on a pull request; quick targeted local work while CI judges.",
+  "title": "Quick local checks, CI judges: parallel check, visual jobs on scope",
+  "summary": "Agents test what they touched and run just check once before an early push; CI judges and reviewers read it. Visual jobs run on a PR only when it changes paths they read (always on main). just check runs its steps in parallel, pytest with xdist, timed before and after.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "31dcac2abc7d9dd9710719b9645ea9ca0a7d71b9ba1fc1fa82f62d839bfae2f5",
+    "02-answers.md": "f0ea9ab0def853f18210645f07f7819dcd36efae302fc3c28050ed319147ea26",
+    "03-change-spec.md": "62dd4fbe13c9cfed94bcbf7f7cb9f69d8ff897452570aba56ca33d3713440f36",
     "intake/request.md": "b61e95ef0c026c8ca412fb118594ba0781e935c6cd705b6264f317d3b30bd5a8"
   },
-  "summarized": "2026-11-27T07:01:52Z"
+  "summarized": "2026-12-01T20:43:25Z"
 }
