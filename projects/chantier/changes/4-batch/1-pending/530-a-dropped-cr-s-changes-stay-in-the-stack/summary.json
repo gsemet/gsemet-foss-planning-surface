@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Any CR that leaves a batch leaves nothing behind in the stack",
+  "summary": "Specified: the release rail (mark, do-not-merge line, route, ship refusal) extends to any CR that leaves a batch, in every mode; started CRs naming it in after and a held or parked CR's dependents are marked too.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "084a7877e0dc5b7b3e0b62776e0fc16314065dfdcdd554afb8a6713061da74eb",
+    "02-answers.md": "623d8c6b1ed74950f151a2e33d378d42501775ed1a4e0f75d224db5efae6da42",
+    "03-change-spec.md": "cef9540a8624b3695bc9c7e684f2d6a0999f7bb38e2eb6989b9210814a6fb903",
+    "intake/request.md": "ad2859842ee06714d0fd24da847715a1082f749966a856147b207f4284779595"
+  },
+  "summarized": "2026-12-01T19:50:27Z"
+}

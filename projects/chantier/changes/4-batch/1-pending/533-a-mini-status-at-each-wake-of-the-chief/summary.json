@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A mini status at each wake of the Chief of Staff",
+  "summary": "Specified, cards only: at every wake the Chief of Staff answers with a short plain message (what needs the owner, open asks, one line per CR, spend). New topic wake-status; five card sentences fixed; goes after CR-521. Five defaults await the Chief's confirmation.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "547fa2753955dad34a8cbea1bff641b8cdc67744612d7bab7430d09fde46d481",
+    "02-answers.md": "ac896786451cbc6ef1d9080c26f16c93d8f0b98666f8d8ed5a4e60b424ede605",
+    "03-change-spec.md": "c2e8725e02dffda12f2659a35812bd472731e85398078fec67efa246c19d8659",
+    "intake/request.md": "10385c8fe2d47c3f0f8427a2cfaa56dd72d4d89f9403e8002c68220d0529abe2"
+  },
+  "summarized": "2026-12-01T19:51:53Z"
+}

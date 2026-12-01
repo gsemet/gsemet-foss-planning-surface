@@ -40,13 +40,13 @@ link the record holds and has not ended: `to_read`), and returns `None` for a `b
 cannot read, with no word anywhere.
 
 The watcher (`src/hub/watch.py`) never reads the forge or the journal file: it links to the
-server's `events` topic. It ends with `IDLE` only when `followed_batch` was `None` for the whole
-`idle_end_s()` (2 h); a batch in flight never ends it. Its end line names the batch by
-`watch_reads.open_batch` (running or paused, else `<project> (no batch)`), which reads the same
-file the same way. So the incident's end line, "no event for batch-09 in 2 h", says that at the
-end `batch.json` was readable and `batch-09` running or paused, while `followed_batch` was `None`
-for two hours: the record held no PR link a CR had not ended (see H7), which an unreadable record
-(H1) alone does not explain.
+server's `events` topic. At the head it ends with `IDLE` only when `followed_batch` was `None` for
+the whole `idle_end_s()` (2 h); a batch in flight never ends it (commit `2b812690`, "keep it up
+while a batch is in flight", changed the end the same day as the incident, so the incident's end
+line, "no event for batch-09 in 2 h", proves nothing about the build that wrote it, and nothing is
+inferred from it here: not that the record held no followable PR link, not that `batch.json` was
+readable). The incident ran an older build than the head, and the hunt (Part 1) starts from that
+build.
 
 The server already has one read of a batch's PRs on the forge that any client may ask: the
 published op `prs.get` (`src/board/api/ops.py`, `src/board/prs.py` `answer`), the board's PRs
@@ -62,32 +62,32 @@ write, `AGENTS.md`: the PRs page's read). `status` (`src/hub/lines.py`, `watch_l
 
 ### 1. The cause: hypotheses to prove or clear, each by a test
 
-The Driver does not guess a fix, and time-boxes the look. For each hypothesis below, it writes a
-test on a prepared state (the `World` of `tests/forge_world.py`, `connectors.read` replaced, as
-`tests/test_forge_hub.py` does) that fails at the head if the hypothesis is true. A hypothesis
-proven by a failing test is fixed in this CR, with that test as its guard. One whose test passes
-is cleared and stays as a regression test, parametrized with the others. One the Driver cannot
+The Driver does not guess a fix, and time-boxes the look. The incident ran the 0.15.1 build, not
+the head, so each hypothesis is first tried against the 0.15.1 behaviour: the `v0.15.1` tag, its
+record and journal formats (the Driver reads the tag's code with `git show v0.15.1:<path>` or a
+throwaway read-only checkout outside the repository, never in the main checkout), then, if the
+hypothesis holds there, whether it still holds at the head. Order: H5 first, then H2, H3, H4 and
+H6; H7 and H1 are ranked only after those (nothing about the build is inferred from the incident's
+end line, see above). For each hypothesis, the Driver writes a test on a prepared state (the
+`World` of `tests/forge_world.py`, `connectors.read` replaced, as `tests/test_forge_hub.py` does)
+that fails at the build under test if the hypothesis is true. A hypothesis proven by a failing
+test at the head is fixed in this CR, with that test as its guard; one proven only at 0.15.1 and
+already gone at the head is named in the PR as fixed since, with the commit that fixed it and its
+test kept as a regression. One whose test passes is cleared and stays as a regression test,
+parametrized with the others. One the Driver cannot
 try is named in the PR as not tried. The PR's description says which hypotheses were proven,
 cleared or not tried, and, if none was proven, "the cause of the three missed merges was not
 found". The incident's own data (another project's journal, `server.json`, `batch.json`) is not
 available (answers to the spec-writer's questions, 4): the cause comes from these tests only, and
 "not found" is an accepted result; the rest of the CR ships.
 
-- H7, a batch the record does not let anyone follow (lead one, from the end line). The hub reads
-  only the PR links the record holds for CRs that have not ended. A CR handed back, or a PR
-  opened, with no `pr` link in `batch.json` (`ship` not run, or its record lost), or a batch
-  `paused` whose every recorded link belongs to an ended CR, gives `followed_batch` `None` and the
-  watcher's `IDLE` end after 2 h, with no read, no event and no word. The Driver reads `ship`,
-  `handback` and `round` for whether a CR can reach a ready hand-back with no PR link in a batch
-  whose PRs are the merge path, and states the answer in the PR. If it can, the fix is a refusal
-  or a `next:` word in the rails that already gate the hand-back (`rails.py`), never a new tool.
-- H1, a silent unreadable batch. `batch_prs.followed_batch` swallows `OSError`, `ValueError` and
-  `ChantierError` from `read_batch_json` and answers "no batch". The hub then reads nothing for
-  the project, and the watcher's `_flight` also sees no batch. The incident's journal had an
-  `arrived@1` line "unknown to this chantier" (`status` of that session), the sign of processes of
-  different builds on one surface: a batch record written by a newer build that an older hub's
-  models refuse is the case to build the test from. (The end line's name, above, makes H1 the
-  less likely for that end; it can still have hidden the merges.)
+- H5, first: a hub of another build. The hub is the surface server, started by whichever
+  session's watcher or board started it, and keeps running that build until a version bump or a
+  restart (`AGENTS.md`). The incident's journal had an `arrived@1` line "unknown to this
+  chantier" (`status` of that session), the sign of processes of different builds on one surface.
+  Check what the 0.15.1 hub does with a batch record, journal and `merged@1` payload written by
+  another build (`Merged1`, `set_aside`: a refused event is set aside and only named in the
+  entry's `skipped:` error), and the reverse.
 - H2, one bad link poisons a project's whole read. `connectors.read` (`src/connectors/__init__.py`)
   raises `NOT_ONE_REPOSITORY` when the links are not of one repository, `connectors/run.py` raises
   when the answer holds any GraphQL `errors`, and `node()` raises "the forge does not show #n" for
@@ -104,16 +104,23 @@ available (answers to the spec-writer's questions, 4): the cause comes from thes
   `LinkFeed`) goes on believing it is subscribed; `status` then says `idle (no client subscribed)`
   with a watcher lock held, as in the incident. Also: a watcher linked to a process that is not
   the hub's (`hub/watch_confirm.py`) and a long-poll client that stops polling.
-- H5, a hub of another build. The hub is the surface server, started by whichever session's
-  watcher or board started it, and keeps running that build until a version bump or a restart
-  (`AGENTS.md`). Check what an older hub does with the current batch record, journal and
-  `merged@1` payload (`Merged1`, `set_aside`: a refused event is set aside and only named in the
-  entry's `skipped:` error).
 - H6, a duplicate key that hides a new merge. `merged@1`'s key (`hub/schemas.py`) is
   `("merged", batch, cr, bool(landed_with))` and `journal.append` skips a line "already there":
   it does not include `pr`, so a CR that comes back with a new PR in the same batch never gets a
   second line. Lower probability for CR-481, CR-482 and CR-483 (each their first PR as far as the
   report says); prove or clear it.
+- H7, ranked only after the five above: a batch the record does not let anyone follow. The hub
+  reads only the PR links the record holds for CRs that have not ended. A CR handed back, or a PR
+  opened, with no `pr` link in `batch.json` (`ship` not run, or its record lost), or a batch
+  `paused` whose every recorded link belongs to an ended CR, gives `followed_batch` `None`: no
+  read, no event and no word. The Driver reads `ship`, `handback` and `round` for whether a CR can
+  reach a ready hand-back with no PR link in a batch whose PRs are the merge path, and states the
+  answer in the PR. If it can, the fix is a refusal or a `next:` word in the rails that already
+  gate the hand-back (`rails.py`), never a new tool.
+- H1, ranked with H7: a silent unreadable batch. `batch_prs.followed_batch` swallows `OSError`,
+  `ValueError` and `ChantierError` from `read_batch_json` and answers "no batch". The hub then
+  reads nothing for the project, and the watcher's `_flight` also sees no batch. A batch record
+  written by a newer build that an older hub's models refuse is the case to build the test from.
 
 Whatever is proven, the fix meets these, so the failure is never silent again:
 

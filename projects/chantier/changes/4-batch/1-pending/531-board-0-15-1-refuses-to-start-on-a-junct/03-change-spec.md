@@ -88,8 +88,10 @@ exemption stays true.)
   abandoned release goes to `3-done` too) remove every link in the CR's folder, at any depth
   (`work/scratch/<x>/node_modules` is the case), as part of the move: after `relocate`, in the
   folder's new place, so the rename is never held by a link. A CR that already left stays as
-  today (`moving` false); the cleanup still runs on its folder, once, so a link made after the move
-  also goes at the next call. Taken for the owner: the whole CR folder, not only `work/`.
+  today (`moving` false) and its folder is not cleaned: only the call that records the move
+  removes links, so a link made after the move is never removed (the reads of section 1 already
+  keep the board up). The whole CR folder, not only `work/`, one rule: no link outlives the move
+  (the spec-critic's Q5, answered for the owner).
 - What is removed is the link itself, never its target: an `os.unlink` or `os.rmdir` of the entry
   (never `shutil.rmtree`, never a walk into the link). A junction, a directory symlink and a file
   symlink each go by the call that removes that kind of entry on Windows and on POSIX. The target
@@ -104,7 +106,11 @@ exemption stays true.)
   stores (`FolderStore`, and `SurfaceStore` through it) have it, and `tests/test_store_command_table.py`
   / `tests/test_store_reads.py` (the structure tests) stay true.
 - A removal that the OS refuses (a held junction) does not undo or block the merge record: the
-  command prints one line naming the link and the OS's error, and goes on. Taken for the owner.
+  command prints one line naming the link and the OS's error, and goes on. The line is shown on
+  all three paths that reach the move: `order merged` (`commands/driver.py`, `done_cr`), the
+  release record (`rails_release.py`, `done_cr`) and `order abandon` (`commands/orders_abandon.py`,
+  `abandoned_cr`) (the critic's Q4, answered for the owner). The functions report the failed link
+  to their caller, which prints the line; how is the Driver's.
 - `trash_cr` (dropped) and `close`'s move to `5-archives` are out of scope: the request names done.
 
 ### 5. Texts
@@ -122,7 +128,9 @@ board's file endpoint answers as `404`).
 2. The scan ignores a link that leaves the folder; writes keep their refusal (answer 1; defaults).
 3. The watcher item's link cleanup (junction half) is part of this CR (answer 1): section 4.
 4. Reads and scans skip a link that leaves the folder, silently (defaults): sections 1 and 3.
-5. The move of a CR to done removes links, the link itself, never its target (defaults): section 4.
+5. The move of a CR to done removes links, the link itself, never its target (defaults): section 4;
+   every link in the CR folder, one rule; only the recording call cleans (critic Q3, Q5); the
+   one-line report of a refused removal on all three paths (critic Q4).
 6. Tests use a symlink, and a junction on Windows where one can be made, skipped otherwise
    (defaults): see Evidence.
 7. No board restart on a branch build (defaults): the proof below starts no board, and the CR
@@ -157,24 +165,33 @@ refused):
   `test_a_reading_pass_checks_again_in_the_next_pass` the same way (`listdir("a")` on a link out
   raises `FileNotFoundError` in the next pass). `test_every_method_refuses_a_path_outside_the_root`
   stays as it is: `..`, absolute, drive and NUL keep the refusal on reads.
-- The same file: `walk` and `listdir` of a folder holding a link out (folder and file), a link
-  that stays inside, and a plain folder: the link out is absent from both lists, the link inside
-  is listed and not entered, the plain entries are unchanged; a junction to a folder holding a
-  thousand names is never walked (count the entries `walk` yields).
+- The same file: `walk` and `listdir` of a folder holding a link out to a folder, a link that
+  stays inside, a dangling link (a junction on Windows whose target was removed) and a plain
+  folder: the link out and the dangling link are absent from both lists, the link inside is listed
+  and not entered, the plain entries are unchanged; a junction to a folder holding a thousand
+  names is never walked (count the entries `walk` yields).
+- The file-symlink case is its own test, apart from the folder cases: a file symlink that leaves
+  the folder is absent from `listdir`, `walk` and `glob`, and a read of it answers absent. It is
+  skipped where the OS lets the test make no file symlink (Windows without the symlink
+  privilege: a junction is a folder link only); the folder cases above still run there through a
+  junction (`link_folder`). The file case needs a small `link_file` helper beside `link_folder`
+  in `tests/test_store_conformance.py`, with that skip.
 - The board's state: one case in the existing board test that builds a state or a fingerprint
   (`tests/test_board_prs.py` builds the context; the Driver picks the file that already holds a
   `fingerprint(` call): a surface with a link out under `4-batch/3-done/<cr>/work/scratch/b/`
-  gives a fingerprint and a state, with no error, and the same fingerprint as without the link.
-  This is the report's case, stated as a test; no board is started.
+  gives a fingerprint and a state, with no error, and the same fingerprint as without the link;
+  the same with a dangling link (a junction whose target was removed) in that place. This is the
+  report's case, stated as a test; no board is started.
 - The Griller's scan: a case in `tests/test_board_griller.py` (or the file that covers
   `griller_files`): `listing` and the cleanup, on a folder holding a link out to a folder with
   files, list none of the target's files, unlink and `rmdir` nothing in the target.
 - The move: a case in `tests/test_batch_end.py` (or the file that covers `done_cr`): a CR with
   `work/scratch/b/node_modules` linked to a folder holding a file; `order merged` moves it to
   `3-done`; the link is gone from the new folder, the target and its file are intact, a regular
-  file and folder next to the link are intact; a CR with no link moves as before; a failing
+  file and folder next to the link are intact; a CR with no link moves as before; a CR already in
+  `3-done` with a link made after the move keeps that link (the call cleans nothing); a failing
   removal (monkeypatched to raise `PermissionError`) leaves the merge recorded and prints the one
-  line.
+  line, on each of the three paths (`order merged`, the release record, `order abandon`).
 - `just check` passes on Linux, macOS and Windows; `just test` stays within its allowance. The
   change is under the CLI's `src/`, so the Driver also runs `just eval-dry-run` in the worktree
   before the first push (AGENTS.md). The long gate `scenario` is owed (a CLI change); its Windows
@@ -189,12 +206,10 @@ refused):
 
 ## Questions for the Chief of Staff
 
-Each took the default of the owner's night rules; none blocks the Driver.
+One point is still open; it took the default of the owner's night rules and does not block the
+Driver. The spec-critic's questions 3, 4 and 5 were answered by the Chief of Staff for the owner
+(02-answers.md) and are in the text above.
 
 1. A content read of a named path through a link out (`read_text` of `leaf/secret.md`) answers
    "absent" like every read, by the defaults' "reads skip". It could keep the refusal, since it
    names a path and does not scan. Taken: absent, one rule.
-2. The cleanup covers the whole CR folder, not only `work/` (the request's wording). Taken: the
-   whole folder, so no link outlives the move.
-3. A removal the OS refuses (a held junction) prints one line and does not block the merge record.
-   Taken so, so a held link never leaves a half-recorded merge.

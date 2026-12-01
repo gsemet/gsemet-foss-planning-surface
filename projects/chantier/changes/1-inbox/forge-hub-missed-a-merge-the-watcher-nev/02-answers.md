@@ -24,3 +24,11 @@ Defaults: the watcher never reads the forge itself (AGENTS.md says so): the net 
 # Answer to the spec-writer's last question (2026-12-01, the Chief of Staff, cautious default for the owner)
 
 Keep `prs.get` as the server's existing behaviour, with no new op and no change to the published API. The net adds no journal line of its own. The CR joins `after CR-520` (it edits `watcher-lines-p2.md`).
+
+# Answers to the spec-critic's five findings (2026-12-01, the Chief of Staff, the critic's recommended options, for the owner)
+
+1. Where the hunt starts: A. Build the hypothesis tests against the 0.15.1 behaviour (the `v0.15.1` tag, its record and journal) first, H5 first, then H2, H3, H4 and H6; rank H7 and H1 only after. Drop the sentence that infers a record with no followable PR link from the incident's 2 h end line (the end line proves nothing about the build: `2b812690` changed the end the same day).
+2. When the net runs: A. At the `IDLE` end, and also once at each `--stream` still-watching telling or `events.wake_every` wake, and at the Foreman's timer, only when the hub is idle (`state.live_entry(HUB).idle`) or its read of the project is stale. It still prints only and appends nothing. It is a read asked of the server (`prs.get`), never a forge call of the watcher.
+3. How `status` sees a merge: A. As written, and Known gaps say plainly that `status` cannot name a merge the hub never read; the net of finding 2 is the cover.
+4. Fix, no behaviour: delete question 1 of the questions section and add the `prs.get` answer to the Decisions list.
+5. Bundle: B, one CR. The scope was settled (hub-Q1, A) and a split is more specs tonight. If the cause hunt (a) ends as "not found" within its time box, the net (b) and the `status` line (c) still ship and the CR says so.
