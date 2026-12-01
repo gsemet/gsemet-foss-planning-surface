@@ -51,7 +51,7 @@ Grade: 1. Two requirement documents; nothing that ships or runs changes.
       `src/core/preview/styles/contentBlockStyles.markers.ts`; tests
       `test/page/modules/plantumlDiagram.test.ts`, `test/page/plantumlErrorPicture.test.ts`,
       `test/core/preview/diagReq.styles.requirements.test.ts` and
-      `test/visual/scenarioDefinitions2.ts`. `just requirements-update` regenerated nothing
+      `test/visual/scenarioDefinitions2.ts`. `just requirements-update` regenerated nothing at e9223d0
 - [x] Changelog: no user-facing change
 - [x] Local gates: `just preflight` at e9223d0 on Windows (static stage) passed: unit tests 5576
       passed, 0 failed, 8 skipped; Python tests 298 passed; requirements 1231, 0 errors.
@@ -62,6 +62,10 @@ Grade: 1. Two requirement documents; nothing that ships or runs changes.
 - [x] CI green: at e9223d0, `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report`
       and `checks` passed; the real VS Code, performance, release and site jobs were skipped, as on
       any pull request
+
+## Autonomous decisions
+
+None
 
 ## Known gaps
 
