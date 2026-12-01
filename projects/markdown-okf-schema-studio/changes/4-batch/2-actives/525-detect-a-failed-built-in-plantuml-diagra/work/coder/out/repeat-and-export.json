@@ -1,5 +1,5 @@
 {
- "rendersCompared": 2752,
+ "rendersCompared": 2842,
  "differentBetweenRuns": [
   "r3_font_attribute@light",
   "r3_font_attribute@dark",
@@ -43,8 +43,6 @@
   "theme_mimeograph_fail_banner@dark",
   "theme_minty_fail_banner@light",
   "theme_minty_fail_banner@dark",
-  "theme_mono_fail_banner@light",
-  "theme_mono_fail_banner@dark",
   "theme_plain_fail_banner@light",
   "theme_plain_fail_banner@dark",
   "theme_reddress-darkblue_fail_banner@light",
@@ -93,10 +91,10 @@
   "r3_font_attribute@dark"
  ],
  "differingTexts": {
-  "run1 \"Syntax Error? (Assumed diagram type: class)\" / run2 \"Syntax Error? (Assumed diagram type: sequence)\"": 84
+  "run1 \"Syntax Error? (Assumed diagram type: class)\" / run2 \"Syntax Error? (Assumed diagram type: sequence)\"": 82
  },
  "exportBatches": 40,
- "exportPictures": 5432,
+ "exportPictures": 5612,
  "exportDifferentFromPreview": [],
  "includeRequestsPerRunAndMode": [
   {
@@ -127,9 +125,9 @@
  "unparsableSvg": [],
  "plantumlSrcByGroup": {
   "drawn taken from the source": 1504,
-  "fail taken from the source": 1190,
+  "fail taken from the source": 1278,
   "fail undecodable": 4,
-  "r3 taken from the source": 44,
+  "r3 taken from the source": 46,
   "twin taken from the source": 10
  }
 }

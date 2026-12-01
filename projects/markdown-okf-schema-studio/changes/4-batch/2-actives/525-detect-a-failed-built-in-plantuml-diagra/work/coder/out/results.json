@@ -7540,6 +7540,21 @@
    ]
   },
   {
+   "id": "r3_sprite_drawn",
+   "group": "r3",
+   "expect": "any",
+   "spec": [
+    "R3"
+   ],
+   "lines": [
+    "@startuml",
+    "sprite $s <svg data-cr525=\"1\" class=\"cr525\" id=\"cr525\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><!--cr525--><?cr525 x?><title>cr525title</title><desc>cr525desc</desc><style>cr525style{}</style><script>cr525script</script><defs><path d=\"M2 2 L3 3\"/></defs><path data-cr525=\"1\" class=\"cr525\" id=\"cr525\" d=\"M10 10 L90 10 L90 90 Z\" fill=\"#33FF02\"/><circle data-cr525=\"1\" class=\"cr525\" id=\"cr525\" cx=\"30\" cy=\"70\" r=\"10\" fill=\"#FF0000\"/><ellipse data-cr525=\"1\" class=\"cr525\" id=\"cr525\" cx=\"70\" cy=\"30\" rx=\"10\" ry=\"5\"/><g data-cr525=\"1\" class=\"cr525\" id=\"cr525\"><path data-cr525=\"1\" class=\"cr525\" id=\"cr525\" d=\"M1 1 L9 9\" stroke=\"#0000FF\"/></g><a href=\"http://cr525.example\" data-cr525=\"1\" class=\"cr525\" id=\"cr525\"><path d=\"M3 3 L4 4\"/></a><image href=\"cr525.png\" width=\"5\" height=\"5\"/></svg>",
+    "title <$s> t",
+    "class A",
+    "@enduml"
+   ]
+  },
+  {
    "id": "r3_sprite_svg",
    "group": "r3",
    "expect": "any",
@@ -11064,6 +11079,22 @@
    ]
   },
   {
+   "id": "theme__none__inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-_none_"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme _none_",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme__none__writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -11309,6 +11340,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_amiga_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-amiga"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme amiga",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -11560,6 +11607,22 @@
    ]
   },
   {
+   "id": "theme_aws-orange_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-aws-orange"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme aws-orange",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_aws-orange_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -11805,6 +11868,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_black-knight_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-black-knight"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme black-knight",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -12056,6 +12135,22 @@
    ]
   },
   {
+   "id": "theme_bluegray_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-bluegray"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme bluegray",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_bluegray_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -12301,6 +12396,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_blueprint_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-blueprint"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme blueprint",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -12552,6 +12663,22 @@
    ]
   },
   {
+   "id": "theme_carbon-gray_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-carbon-gray"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme carbon-gray",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_carbon-gray_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -12797,6 +12924,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_cerulean_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-cerulean"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme cerulean",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -13048,6 +13191,22 @@
    ]
   },
   {
+   "id": "theme_cerulean-outline_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-cerulean-outline"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme cerulean-outline",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_cerulean-outline_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -13293,6 +13452,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_cloudscape-design_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-cloudscape-design"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme cloudscape-design",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -13544,6 +13719,22 @@
    ]
   },
   {
+   "id": "theme_crt-amber_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-crt-amber"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme crt-amber",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_crt-amber_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -13789,6 +13980,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_crt-green_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-crt-green"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme crt-green",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -14040,6 +14247,22 @@
    ]
   },
   {
+   "id": "theme_cyborg_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-cyborg"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme cyborg",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_cyborg_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -14285,6 +14508,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_cyborg-outline_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-cyborg-outline"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme cyborg-outline",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -14536,6 +14775,22 @@
    ]
   },
   {
+   "id": "theme_hacker_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-hacker"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme hacker",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_hacker_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -14781,6 +15036,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_lightgray_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-lightgray"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme lightgray",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -15032,6 +15303,22 @@
    ]
   },
   {
+   "id": "theme_mars_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-mars"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme mars",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_mars_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -15277,6 +15564,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_materia_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-materia"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme materia",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -15528,6 +15831,22 @@
    ]
   },
   {
+   "id": "theme_materia-outline_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-materia-outline"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme materia-outline",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_materia-outline_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -15773,6 +16092,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_metal_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-metal"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme metal",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -16024,6 +16359,22 @@
    ]
   },
   {
+   "id": "theme_mimeograph_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-mimeograph"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme mimeograph",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_mimeograph_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -16269,6 +16620,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_minty_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-minty"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme minty",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -16520,6 +16887,22 @@
    ]
   },
   {
+   "id": "theme_mono_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-mono"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme mono",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_mono_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -16765,6 +17148,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_plain_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-plain"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme plain",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -17016,6 +17415,22 @@
    ]
   },
   {
+   "id": "theme_reddress-darkblue_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-darkblue"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-darkblue",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_reddress-darkblue_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -17261,6 +17676,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_reddress-darkgreen_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-darkgreen"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-darkgreen",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -17512,6 +17943,22 @@
    ]
   },
   {
+   "id": "theme_reddress-darkorange_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-darkorange"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-darkorange",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_reddress-darkorange_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -17757,6 +18204,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_reddress-darkred_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-darkred"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-darkred",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -18008,6 +18471,22 @@
    ]
   },
   {
+   "id": "theme_reddress-lightblue_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-lightblue"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-lightblue",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_reddress-lightblue_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -18253,6 +18732,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_reddress-lightgreen_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-lightgreen"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-lightgreen",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -18504,6 +18999,22 @@
    ]
   },
   {
+   "id": "theme_reddress-lightorange_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-lightorange"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-lightorange",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_reddress-lightorange_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -18749,6 +19260,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_reddress-lightred_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-reddress-lightred"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme reddress-lightred",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -19000,6 +19527,22 @@
    ]
   },
   {
+   "id": "theme_sandstone_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-sandstone"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme sandstone",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_sandstone_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -19245,6 +19788,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_silver_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-silver"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme silver",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -19496,6 +20055,22 @@
    ]
   },
   {
+   "id": "theme_sketchy_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-sketchy"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme sketchy",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_sketchy_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -19741,6 +20316,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_sketchy-outline_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-sketchy-outline"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme sketchy-outline",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -19992,6 +20583,22 @@
    ]
   },
   {
+   "id": "theme_spacelab_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-spacelab"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme spacelab",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_spacelab_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -20237,6 +20844,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_spacelab-white_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-spacelab-white"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme spacelab-white",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -20488,6 +21111,22 @@
    ]
   },
   {
+   "id": "theme_sunlust_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-sunlust"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme sunlust",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_sunlust_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -20733,6 +21372,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_superhero_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-superhero"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme superhero",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -20984,6 +21639,22 @@
    ]
   },
   {
+   "id": "theme_superhero-outline_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-superhero-outline"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme superhero-outline",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_superhero-outline_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -21229,6 +21900,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_toy_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-toy"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme toy",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -21480,6 +22167,22 @@
    ]
   },
   {
+   "id": "theme_united_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-united"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme united",
+    "((((",
+    "@endmath"
+   ]
+  },
+  {
    "id": "theme_united_writes_banner",
    "group": "drawn",
    "expect": "rendered",
@@ -21725,6 +22428,22 @@
     "\t- : : :",
     "  x",
     "@endyaml"
+   ]
+  },
+  {
+   "id": "theme_vibrant_inside_unsupported",
+   "group": "fail",
+   "expect": "error",
+   "kind": "unsupported",
+   "spec": [
+    "THEME",
+    "THEME-vibrant"
+   ],
+   "lines": [
+    "@startmath",
+    "!theme vibrant",
+    "((((",
+    "@endmath"
    ]
   },
   {
@@ -28936,6 +29655,20 @@
    "sha256": "4dc96642b7d6c57c4f3e77d53b806cd0d261f83897bce48f47c6dbbf0a62c909",
    "message": null
   },
+  "r3_sprite_drawn@light": {
+   "state": "rendered",
+   "truth": "r3",
+   "piSource": "taken from the source",
+   "sha256": "1e646babe630e7b5f36ecebad12b4d7836dd23780c3a0374f82a323ea5b15dcc",
+   "message": null
+  },
+  "r3_sprite_drawn@dark": {
+   "state": "rendered",
+   "truth": "r3",
+   "piSource": "taken from the source",
+   "sha256": "b24cb6808e4f696f7cbd19f4b66a07c00595818e6250c229a241c2fe85d3e471",
+   "message": null
+  },
   "r3_sprite_svg@light": {
    "state": "rendered",
    "truth": "r3",
@@ -32086,6 +32819,20 @@
    "sha256": "fa2be86b19fb3a531c3710630ae0de1f6304df7f43c80cf83bbb6e518d5fb1eb",
    "message": null
   },
+  "theme__none__inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "48549936c1f66d1187f9233735cc76984c44b49b53e5f5d27bedf6e2351f95e4",
+   "message": null
+  },
+  "theme__none__inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "b4b40819445656363b346f50364c1cf86a0db49621172bd7d8d2f0e12c1f9e2d",
+   "message": null
+  },
   "theme__none__writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -32294,6 +33041,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "317ef95229b0f16464ea08c83262aa962b06695ab13497748acbab0b7b40fabe",
+   "message": null
+  },
+  "theme_amiga_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "d82b93a4698439c99e9780d0d9082800868809875ded806896a58797cbc18935",
+   "message": null
+  },
+  "theme_amiga_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "8f47ffeee5fa2768186eca8d88a2df3647d308b1105dbfeb3bad1bdd67e6a8bc",
    "message": null
   },
   "theme_amiga_writes_banner@light": {
@@ -32506,6 +33267,20 @@
    "sha256": "2e6f6f6262f53abc5c542db62b5f87fc5dc550e805523e1e6b5bad6fdea22fb2",
    "message": null
   },
+  "theme_aws-orange_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "aef921ebf1c2c6dc8cd24aebe891f03976ab1c4cf7f4cb49036ad0916579e37a",
+   "message": null
+  },
+  "theme_aws-orange_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "2cc7c329ba03b1eb30463dc184263ced9d231324049309e2c4a515c8a58735b8",
+   "message": null
+  },
   "theme_aws-orange_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -32714,6 +33489,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "0edf9413d179a44d1a912e3bbafec8d5c6daf32ae3e7bab8e5e51037d94f7ed8",
+   "message": null
+  },
+  "theme_black-knight_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3af4b5c9a862cf597bc86ef238e1a8ed4cc96ac0b0ca74e7bf3be4eb34b996f5",
+   "message": null
+  },
+  "theme_black-knight_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5a10b2abc60222fecf252f170eb18371097008bad44c4fc0708471ec07cd9818",
    "message": null
   },
   "theme_black-knight_writes_banner@light": {
@@ -32926,6 +33715,20 @@
    "sha256": "ce5562ae86df6de0f8673682f37cbe3332ce8db1014cf4d31bce3fedad7e6742",
    "message": null
   },
+  "theme_bluegray_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3afcdcfeed3ef6d60491a164124773f14316d24c50580ef6b976dd658e8c423c",
+   "message": null
+  },
+  "theme_bluegray_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "4db93425c3782e2e6e18dfc37e42a307930aa0ddc4a5fff0949dfa236e6a0359",
+   "message": null
+  },
   "theme_bluegray_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -33134,6 +33937,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "910db72286b865087b4dcae25c913d1b7aa0afed6acf064bdd07338d8beab630",
+   "message": null
+  },
+  "theme_blueprint_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "25fc2fffe7752e4afd1c14b3d2308124a88b78485b003a124a2ad21f1e37ef57",
+   "message": null
+  },
+  "theme_blueprint_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "66cce2fc5def4595c51e85f82b3921fec3ac7420d16d79fdbb62fc278ff75434",
    "message": null
   },
   "theme_blueprint_writes_banner@light": {
@@ -33346,6 +34163,20 @@
    "sha256": "05a956590d947057956805425277cfcb2d6e447cc20211d94e2da2c0bd5edc0f",
    "message": null
   },
+  "theme_carbon-gray_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "19712e4be0747e7f97c0f291ce9751343eb47697c243fc1c360ff228474dcbd4",
+   "message": null
+  },
+  "theme_carbon-gray_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "0ab64bad931b8d32dc55818ba09b0af8d0a02878000337ed0543ec2a32d8e92d",
+   "message": null
+  },
   "theme_carbon-gray_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -33554,6 +34385,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "ce8b31e8ba27a8599f314eee6b51e6fc45298b1ae93140dab8a295edccda88a7",
+   "message": null
+  },
+  "theme_cerulean_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3d5fd6956d3e2090bf09533ae32a5d7268276ea8655a5e0ed36436f8b009891a",
+   "message": null
+  },
+  "theme_cerulean_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "495983dc86fab4d879af11665bec61bfafa3aab6fb5268b02b667c68f09f6edd",
    "message": null
   },
   "theme_cerulean_writes_banner@light": {
@@ -33766,6 +34611,20 @@
    "sha256": "e2c9f56a1a73a3d4f74467528c62608f40cfee48915e5bac3f927e47f6126bdf",
    "message": null
   },
+  "theme_cerulean-outline_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "db3a675029a679dbca17ae0a1cbbfb15514079d9c848a3cdc0c8d023c94489e3",
+   "message": null
+  },
+  "theme_cerulean-outline_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c114efeb122554d9d6e587ada17aba2620fcceadffef0bd39e518fd3ccd31b2c",
+   "message": null
+  },
   "theme_cerulean-outline_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -33974,6 +34833,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "010272533535f27b8aa474e396113e1e6be20e2466cab2791950c2ec8a51e103",
+   "message": null
+  },
+  "theme_cloudscape-design_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "eb0b579ef5b433c91ea8fb01bb353e93184a4f69cbc744e525a0fe84cb33df2a",
+   "message": null
+  },
+  "theme_cloudscape-design_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "63eeee74c3d6d905362cfd980e86d7c44eebd1445206a452bad779270cc27ef8",
    "message": null
   },
   "theme_cloudscape-design_writes_banner@light": {
@@ -34186,6 +35059,20 @@
    "sha256": "1b56838f684f3097d89b3f7a76e16dffeccf0408f22e0ae2255525993e036f65",
    "message": null
   },
+  "theme_crt-amber_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3d43eb00aba1d59489b918ea6a07817500b4702ab21d4cef8aada0a4f9427f2c",
+   "message": null
+  },
+  "theme_crt-amber_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "aeed02a3279ca35aaa50f4f78ff123f45c4e6f0589a96d4d916092f06db2547c",
+   "message": null
+  },
   "theme_crt-amber_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -34394,6 +35281,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "65190281fd0b19238f1cc09be3c09af0f7409a4316691f8c379c1b7adf7afb4f",
+   "message": null
+  },
+  "theme_crt-green_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "972deaef21f7433215b840ca86af4f79d607941f63ca090424a692c18ca5c42d",
+   "message": null
+  },
+  "theme_crt-green_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5cba7fc62e4f4ac9623d4e4f923be61fd3d74db1bc33bd8051eeff3676f39ff4",
    "message": null
   },
   "theme_crt-green_writes_banner@light": {
@@ -34606,6 +35507,20 @@
    "sha256": "bf03f6d09f263713e4e81eaa374b6fd7c94e71c9d89e49d2d4af03e9b7c5e829",
    "message": null
   },
+  "theme_cyborg_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3fb1b5f8e3f1bb59292672445f5c9e61f62cb0c3f36f5e79c119cb63bfc64a58",
+   "message": null
+  },
+  "theme_cyborg_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "d212bb0507c0d8480b844d7091ef1ef9a6e8850453a34b4a8981ea287fbec090",
+   "message": null
+  },
   "theme_cyborg_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -34814,6 +35729,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "ccdbdf9106d9175fb44a7a574a68b0a34342738403427e396ebd113099943b61",
+   "message": null
+  },
+  "theme_cyborg-outline_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "719373364ba19e4835caa03e611c2b3c13ed04921e064f92d66229e923961011",
+   "message": null
+  },
+  "theme_cyborg-outline_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "2a897c55c3296c8af95abac4b9d1a81e6bc09df318e692f13c80bec86d24e34a",
    "message": null
   },
   "theme_cyborg-outline_writes_banner@light": {
@@ -35026,6 +35955,20 @@
    "sha256": "39293698b79ccb705149c21608330cf99d21854be5940d7d062d12c3c71ad4b9",
    "message": null
   },
+  "theme_hacker_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5a26bc14c215b8bb0a28546d69243d281468d2fb5b7d004d0c7b982dea1102a1",
+   "message": null
+  },
+  "theme_hacker_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3aa9fb554d265f6afdaac01f0c60b0e6f4be27c737b2192a9be88bc8b98819bb",
+   "message": null
+  },
   "theme_hacker_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -35234,6 +36177,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "1dd512392054c19ab96d41868c75550b86c27951aaa6bd154cd944d8df471bb3",
+   "message": null
+  },
+  "theme_lightgray_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c8e447e5791447dd21953452de39ec7829129c0b5c584b07adfaa7c5eeb5f228",
+   "message": null
+  },
+  "theme_lightgray_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "d106aa3af4dd4f0447f66ddc46ec69d8ba69a9514a19f718109487d0971791fb",
    "message": null
   },
   "theme_lightgray_writes_banner@light": {
@@ -35446,6 +36403,20 @@
    "sha256": "c05a53d9b102a6e304b0617e3d6a447a3e38781ecadb1ad867a9b259248e147d",
    "message": null
   },
+  "theme_mars_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "fe63b9dcf016b0f7463b2e7852686587302ea9d72dec9f9dbc7b9f65218947a9",
+   "message": null
+  },
+  "theme_mars_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "0d0084207c6500c6411b76447b6ce8f46e8689759a1649fa131f5e2371074c7d",
+   "message": null
+  },
   "theme_mars_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -35654,6 +36625,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "a399875800b5dc852af94480243c29ee88a74c2b4fbbf88fe6e51f12ad0181e8",
+   "message": null
+  },
+  "theme_materia_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5ff2411d22941e399f3d3560f685159fd912682167dbf177ec6d660752aab0ea",
+   "message": null
+  },
+  "theme_materia_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "b8c77f18f12cdb23cc2baedf766d10387c425a9f59e13df42544a1165ab71b35",
    "message": null
   },
   "theme_materia_writes_banner@light": {
@@ -35866,6 +36851,20 @@
    "sha256": "439b996e674989658434d1a998a3fefad46c5c3f9d4c8e0e6d015aa0702c262b",
    "message": null
   },
+  "theme_materia-outline_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "6e1789c0e46b35a6090c7450897973081e429e3e8b57d701ac4c422bb116fdd1",
+   "message": null
+  },
+  "theme_materia-outline_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "db21fa5d9623de1acc1487363a77101f9a2b8b123895e04dfcec91a445987fc8",
+   "message": null
+  },
   "theme_materia-outline_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -36074,6 +37073,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "fba4a487b819d7e88a9e4f5ae0957bd1ce2d50c1c865a2e27cf821d1bf7575a9",
+   "message": null
+  },
+  "theme_metal_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "cc3100c09f4c238cff208e37d269093f4daa0782c097e4bf62f86b933e9234f0",
+   "message": null
+  },
+  "theme_metal_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "34975d65843167f2bc93f843b7812d1f83cc4ece7688c2fe5a54056fae4ef8bb",
    "message": null
   },
   "theme_metal_writes_banner@light": {
@@ -36286,6 +37299,20 @@
    "sha256": "385ba7e66c5083184133a992cc0ea2ea8e13ca27d971e47a8ea62d77ca598e28",
    "message": null
   },
+  "theme_mimeograph_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "accda2c277be272480246114ccd235e22bdf365c9fc3914bec3e1f3c806f0fd8",
+   "message": null
+  },
+  "theme_mimeograph_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "009fc8a4b583916030c16918f99f17159bd5854f70c941a471f1b24c8f932f10",
+   "message": null
+  },
   "theme_mimeograph_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -36496,6 +37523,20 @@
    "sha256": "df2f0f44187447a81afc2d8049483145fddae9d4666809aa964fd7e6d512ff79",
    "message": null
   },
+  "theme_minty_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "52fba8af467b8a1e34a6c202786397992acb3da85396a898747090416ecf13a5",
+   "message": null
+  },
+  "theme_minty_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c853b3e103c9c63c5300193213707779b92313ea15945b8e6dd80f7975adf7c6",
+   "message": null
+  },
   "theme_minty_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -36640,14 +37681,14 @@
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "10114e1f6502c297b86f083b7377c6a23e1361276a2880cb075dee54bf7729b9",
+   "sha256": "260704c2eec69584af2eeb404cc7d45f0c683dd72a55856bf022c1984e040a31",
    "message": null
   },
   "theme_mono_fail_banner@dark": {
    "state": "error",
    "truth": "error picture banner",
    "piSource": "taken from the source",
-   "sha256": "10114e1f6502c297b86f083b7377c6a23e1361276a2880cb075dee54bf7729b9",
+   "sha256": "260704c2eec69584af2eeb404cc7d45f0c683dd72a55856bf022c1984e040a31",
    "message": null
   },
   "theme_mono_fail_ebnf@light": {
@@ -36704,6 +37745,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "1e1b97131d4a8e83b3222899584625a2115929478d91666ff29fc8e98c19692e",
+   "message": null
+  },
+  "theme_mono_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "616ca03e4365446ec012b41fa5c62b14a4bc2ce375f6614f64d7cf32d84edb98",
+   "message": null
+  },
+  "theme_mono_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c8de5dae8a52705d7892c8cd4ebc12d370832daca9077ebcc11eb68b4c9c7ad6",
    "message": null
   },
   "theme_mono_writes_banner@light": {
@@ -36916,6 +37971,20 @@
    "sha256": "b8f9e61f48188db3afdcd53bc5a27dcb82196c52172ec4e6a221dc503c0878fd",
    "message": null
   },
+  "theme_plain_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "ad0d9a446bc5a6cee8f4f62f7c18ea0f13961fb50719624f2e4bf87fc99a861d",
+   "message": null
+  },
+  "theme_plain_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "0e179bf40f15f0dbe6e92598575efe1ecc872a30a8265ce80a6bf3043c3d3645",
+   "message": null
+  },
   "theme_plain_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -37124,6 +38193,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "d5e6cea8b406eebc31d0d3498d3eb7108d7afa6031caaee81a0987353838191f",
+   "message": null
+  },
+  "theme_reddress-darkblue_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "4683f974d3885e8c2b1b4600f0b7fa210365953177181ca78aedb3467850cd99",
+   "message": null
+  },
+  "theme_reddress-darkblue_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "04be17edc475853214bf491de72d7896bb401ce906834da2f95b113bd2a2ebb9",
    "message": null
   },
   "theme_reddress-darkblue_writes_banner@light": {
@@ -37336,6 +38419,20 @@
    "sha256": "c10febdf26f6a45723dd236d20270ab62f7ce14e6b3a55d654643faa0d82ff1d",
    "message": null
   },
+  "theme_reddress-darkgreen_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "b9987390eebdaae59e9a09d5429dd6cdd4826d401b6df81c06e1f7329a7e403d",
+   "message": null
+  },
+  "theme_reddress-darkgreen_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "145dec1e3111b216a821e6602dcb7bd5411201502fafac73c7885597a74be2e1",
+   "message": null
+  },
   "theme_reddress-darkgreen_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -37544,6 +38641,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "fc55e77e5f863e61d3c1bf5223e80d55efc8859a79d5d92f9763087fe48e1d6b",
+   "message": null
+  },
+  "theme_reddress-darkorange_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "422121266f19fd093c00fe40490f11b1e8f6b130d22bb414e79b40861cfc0a9e",
+   "message": null
+  },
+  "theme_reddress-darkorange_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "262a54ac29b4de3b3ca1888042ecb7006a8efd66789bc3bee0abe4ca6b1c275d",
    "message": null
   },
   "theme_reddress-darkorange_writes_banner@light": {
@@ -37756,6 +38867,20 @@
    "sha256": "a70f2da9db06cb7f82d1ef7e4b7644ac8765f9baa01659fd2dbe9e5116cf8e27",
    "message": null
   },
+  "theme_reddress-darkred_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "acc8b715debb61b83894df6ad51badd2b49a5e15fa9528a5919997e423b0b524",
+   "message": null
+  },
+  "theme_reddress-darkred_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "935d5e75e1a6594896e51c6d1329c9d54ddbbb081bfade1d4845d95c623abd70",
+   "message": null
+  },
   "theme_reddress-darkred_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -37964,6 +39089,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "cccf0c6c491cd907154ada1bbba0068fd4f01cbb5480c74f71bd5bd28cca9623",
+   "message": null
+  },
+  "theme_reddress-lightblue_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "098c7f6cf0dea2076d25d85c2224093f004f4e6358b51cac6c7cd45632708f95",
+   "message": null
+  },
+  "theme_reddress-lightblue_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5b482a2b30886a6b54cf9d414752ce47239563b4a70b7d5c640d52d408838605",
    "message": null
   },
   "theme_reddress-lightblue_writes_banner@light": {
@@ -38176,6 +39315,20 @@
    "sha256": "06ace6ee5a991ca1a4bc06dde41d1bbc30a1ab33dacdbd0580a3206955f53fe4",
    "message": null
   },
+  "theme_reddress-lightgreen_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "bfe27b7e9345936acf24b11dbb15adb48a5e3ca3ded7636fbe026ecce690af45",
+   "message": null
+  },
+  "theme_reddress-lightgreen_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "64b68d6d14f2f7a483fc02d1501b8372c63fe63db1f39eb52d562617731ab813",
+   "message": null
+  },
   "theme_reddress-lightgreen_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -38384,6 +39537,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "99fb908569fbbdc119a939f5923157248041045f2a225906a647c8697822c5bf",
+   "message": null
+  },
+  "theme_reddress-lightorange_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "b6c2f3f4d491d96782f71f5d711510065464b4b77e6766b51b79779c112ef670",
+   "message": null
+  },
+  "theme_reddress-lightorange_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5a305a72707103e28bdc9e3992268e6b53508b2f6d6031c534f43b3e6e64b6c8",
    "message": null
   },
   "theme_reddress-lightorange_writes_banner@light": {
@@ -38596,6 +39763,20 @@
    "sha256": "a741b962a11885b8dd8daeec00fe9eddcad98c48e14583696c75889a0cd1bc68",
    "message": null
   },
+  "theme_reddress-lightred_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "7096ecc6909908a892010bfb0c5fdde2e8b9d5d1e5dc8c0f90f6df376632e2b6",
+   "message": null
+  },
+  "theme_reddress-lightred_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "82faf773c20e5ea4e48fbc7b46f3e3f05cd4e12456d81b6d2d77a7b9417558ab",
+   "message": null
+  },
   "theme_reddress-lightred_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -38804,6 +39985,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "b018cb41455979f3e3f4da5ca2710c0f468609d4106e5f1f18b7eaf93aa9bed0",
+   "message": null
+  },
+  "theme_sandstone_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "3f71f80de60a87a5bc9323c30d9962ae16190c6832643868a45ca49fdf35d38a",
+   "message": null
+  },
+  "theme_sandstone_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "a5fea93adc0a57d03bdda52624da4d5a9f8cc3afd4c3945a223aab5797d598b7",
    "message": null
   },
   "theme_sandstone_writes_banner@light": {
@@ -39016,6 +40211,20 @@
    "sha256": "13403cffdb7bc07e89dce0da859eb7c881adfea37eaf49e851588a6d7616593b",
    "message": null
   },
+  "theme_silver_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "0d71c3a778360d7b829d0bbb9d01b6071984510deecaeb318ea36414a91790b7",
+   "message": null
+  },
+  "theme_silver_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "d58e98eec898397c646fbbbfdb18f193774ce0aeb19b25cb67edf19af72ae58a",
+   "message": null
+  },
   "theme_silver_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -39224,6 +40433,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "3c7201edd2fd768074094b7fb13c0fd239f606446da01a41832f463b695e0f25",
+   "message": null
+  },
+  "theme_sketchy_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "9e42ffd5f74d4a5b7a2ddfe6b3d3f76d82752da674209e0c449810ab6825ee68",
+   "message": null
+  },
+  "theme_sketchy_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "babfba5de51e4244c5d0a0100c3e13e2d2ae2837b437d4e19ae817a49610395d",
    "message": null
   },
   "theme_sketchy_writes_banner@light": {
@@ -39436,6 +40659,20 @@
    "sha256": "45b763b4c93e23dc9ddfcf3c607c803bd0f36bcba9f57a6388c3e1b2ec51790d",
    "message": null
   },
+  "theme_sketchy-outline_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5a3604c2d5e63624f40d8c485b5b5ae2b7a190041e0c2732a294fd8e3b287d55",
+   "message": null
+  },
+  "theme_sketchy-outline_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "e689eacfd20ddce7ed55f492f8f93abd968bfda9badc27d1acf2a73aaf618089",
+   "message": null
+  },
   "theme_sketchy-outline_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -39644,6 +40881,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "c6079410d163b90679ff9a3b9c32cca1fc5f997ad43218984996285664ba76a9",
+   "message": null
+  },
+  "theme_spacelab_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "5a44c36631b9228e7d3ef0a07de7032101d80e31b6e62a90004a47fd7207fd4e",
+   "message": null
+  },
+  "theme_spacelab_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "afb0d573af1620de08d98c0f6c20d1191f97705cbd4e76a0f24515f9fd710b09",
    "message": null
   },
   "theme_spacelab_writes_banner@light": {
@@ -39856,6 +41107,20 @@
    "sha256": "677abec18386d1aa646f6d9cd9389550e41ba0d6269aae12d14d163ccaae809e",
    "message": null
   },
+  "theme_spacelab-white_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "51fe355f459e1a3a4c97bac4916ee5c5a74add082ce9ed20df9916b074802b5a",
+   "message": null
+  },
+  "theme_spacelab-white_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "9f295d0f9dd08e9f2b2328d76d899c16184d69814b385f0249abc3506ebe8318",
+   "message": null
+  },
   "theme_spacelab-white_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -40064,6 +41329,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "e63cc2cd74a6cdab50fefe22ad011d239e321aa0e26432e7ed9131838e4ed490",
+   "message": null
+  },
+  "theme_sunlust_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "f7b4cb07c0635a8076f397604533bf10abdac7863d1d8d8f69d9a2c69487aff2",
+   "message": null
+  },
+  "theme_sunlust_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "bfe2208e85970dbc4d088aff255e998b52cc20edfb3e6cd52f54c9c653388721",
    "message": null
   },
   "theme_sunlust_writes_banner@light": {
@@ -40276,6 +41555,20 @@
    "sha256": "db3ebfa8ea5348f60bc6186806311cab66aa5360fc4efd6d12ba801092296d34",
    "message": null
   },
+  "theme_superhero_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "003ddb1d20a7678cf1461e1d0e77e02a0a7197df27ce7f632a8baa79275c3b38",
+   "message": null
+  },
+  "theme_superhero_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "f4f26c246b92b2247b2f997b21ecfcf7638b04be59f39d5d8b7313ced9941e18",
+   "message": null
+  },
   "theme_superhero_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -40484,6 +41777,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "06abd1148d8f64e0f468a83ff2be9fd365717d714d69ad79a16c86b87d901641",
+   "message": null
+  },
+  "theme_superhero-outline_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "296d0add172ba7768ab8e52889a99e1d4700d3e574a9248bc066569a46790054",
+   "message": null
+  },
+  "theme_superhero-outline_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c1a4b5af801da3e4d785a88278e95436bea47bd196b1c365038ecfa4c9bb34f9",
    "message": null
   },
   "theme_superhero-outline_writes_banner@light": {
@@ -40696,6 +42003,20 @@
    "sha256": "b22b235fdf66c2cfd12c6506d76c2373b1d21a3719a511fe16ef87284687994d",
    "message": null
   },
+  "theme_toy_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c8b9107cfe0587f4451f5933a18e1ea8936db3fc115a4d66b755706b9659f32d",
+   "message": null
+  },
+  "theme_toy_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c05ddb5938d78ddb32425bdcfb74adc1da9a5e46bdc9705dfe5bd1d0a185b8f3",
+   "message": null
+  },
   "theme_toy_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -40906,6 +42227,20 @@
    "sha256": "4d3e42d72195caf943fa577ffcd22586af22e32ebd07e9495cc94cced5b5959c",
    "message": null
   },
+  "theme_united_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "879d6d04ea34c51e1c7b44165c1d20e7e8ef44dc330478595193d212114a9d23",
+   "message": null
+  },
+  "theme_united_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "e387a583ad421aacdc767b2d0abe409099b176d45d14a039039d38044b02bd6a",
+   "message": null
+  },
   "theme_united_writes_banner@light": {
    "state": "rendered",
    "truth": "drawing",
@@ -41114,6 +42449,20 @@
    "truth": "error picture yaml",
    "piSource": "taken from the source",
    "sha256": "4aea3dabe27473d6a60f0440e66591c9af0adee6e09069f7d660ac84b483d2f1",
+   "message": null
+  },
+  "theme_vibrant_inside_unsupported@light": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "e51c82fc46c5ad4afc1c574b457ba171a69f3a86b7ca01f162e1d8cdd5e3501c",
+   "message": null
+  },
+  "theme_vibrant_inside_unsupported@dark": {
+   "state": "error",
+   "truth": "error picture unsupported",
+   "piSource": "taken from the source",
+   "sha256": "c6f01830c6b8aaa755fe5258c4643efb2d43e97db0ee61a720fa11d8502423e8",
    "message": null
   },
   "theme_vibrant_writes_banner@light": {

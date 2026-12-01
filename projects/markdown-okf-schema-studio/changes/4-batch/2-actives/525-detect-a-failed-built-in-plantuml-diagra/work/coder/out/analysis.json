@@ -291,7 +291,7 @@
       "group": "other attributes and style",
       "failsR1": null,
       "failsR2": null,
-      "writtenByImitation": "twin_banner@light"
+      "writtenByImitation": "r3_sprite_drawn@light"
      },
      {
       "mark": "anyval:style=white-space: pre",
@@ -874,6 +874,14 @@
       "writtenByImitation": "r3_author_colors@light"
      }
     ]
+   },
+   "text outside <text>": {
+    "marks": 0,
+    "failR1": 0,
+    "passR1failR2": 0,
+    "passR1R2writtenByImitation": 0,
+    "survive": [],
+    "passingR1": []
    }
   },
   "candidates": [
@@ -1141,7 +1149,7 @@
     "group": "other attributes and style",
     "failsR1": null,
     "failsR2": null,
-    "writtenByImitation": "twin_banner@light"
+    "writtenByImitation": "r3_sprite_drawn@light"
    },
    {
     "mark": "anyval:style=white-space: pre",
@@ -2009,7 +2017,7 @@
     "group": "group structure and element order",
     "failsR1": "base_banner@light",
     "failsR2": "theme_carbon-gray_writes_banner@light",
-    "writtenByImitation": "r3_stereotype@light"
+    "writtenByImitation": "r3_sprite_drawn@light"
    },
    {
     "mark": "childcount:g=8",
@@ -3211,7 +3219,7 @@
   ]
  },
  "unsupported": {
-  "failures": 188,
+  "failures": 276,
   "marksInEveryFailure": 115,
   "survivorsR1R2": [
    "anyval:x=177.52",
@@ -3308,92 +3316,180 @@
    "s9_unsupported_title@dark <= twin_unsupported@dark",
    "theme__none__fail_unsupported@light <= twin_unsupported@light",
    "theme__none__fail_unsupported@dark <= twin_unsupported@dark",
+   "theme__none__inside_unsupported@light <= twin_unsupported@light",
+   "theme__none__inside_unsupported@dark <= twin_unsupported@dark",
    "theme_amiga_fail_unsupported@light <= twin_unsupported@light",
    "theme_amiga_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_amiga_inside_unsupported@light <= twin_unsupported@light",
+   "theme_amiga_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_aws-orange_fail_unsupported@light <= twin_unsupported@light",
    "theme_aws-orange_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_aws-orange_inside_unsupported@light <= twin_unsupported@light",
+   "theme_aws-orange_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_black-knight_fail_unsupported@light <= twin_unsupported@light",
    "theme_black-knight_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_black-knight_inside_unsupported@light <= twin_unsupported@light",
+   "theme_black-knight_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_bluegray_fail_unsupported@light <= twin_unsupported@light",
    "theme_bluegray_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_bluegray_inside_unsupported@light <= twin_unsupported@light",
+   "theme_bluegray_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_blueprint_fail_unsupported@light <= twin_unsupported@light",
    "theme_blueprint_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_blueprint_inside_unsupported@light <= twin_unsupported@light",
+   "theme_blueprint_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_carbon-gray_fail_unsupported@light <= twin_unsupported@light",
    "theme_carbon-gray_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_carbon-gray_inside_unsupported@light <= twin_unsupported@light",
+   "theme_carbon-gray_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_cerulean_fail_unsupported@light <= twin_unsupported@light",
    "theme_cerulean_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_cerulean_inside_unsupported@light <= twin_unsupported@light",
+   "theme_cerulean_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_cerulean-outline_fail_unsupported@light <= twin_unsupported@light",
    "theme_cerulean-outline_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_cerulean-outline_inside_unsupported@light <= twin_unsupported@light",
+   "theme_cerulean-outline_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_cloudscape-design_fail_unsupported@light <= twin_unsupported@light",
    "theme_cloudscape-design_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_cloudscape-design_inside_unsupported@light <= twin_unsupported@light",
+   "theme_cloudscape-design_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_crt-amber_fail_unsupported@light <= twin_unsupported@light",
    "theme_crt-amber_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_crt-amber_inside_unsupported@light <= twin_unsupported@light",
+   "theme_crt-amber_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_crt-green_fail_unsupported@light <= twin_unsupported@light",
    "theme_crt-green_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_crt-green_inside_unsupported@light <= twin_unsupported@light",
+   "theme_crt-green_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_cyborg_fail_unsupported@light <= twin_unsupported@light",
    "theme_cyborg_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_cyborg_inside_unsupported@light <= twin_unsupported@light",
+   "theme_cyborg_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_cyborg-outline_fail_unsupported@light <= twin_unsupported@light",
    "theme_cyborg-outline_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_cyborg-outline_inside_unsupported@light <= twin_unsupported@light",
+   "theme_cyborg-outline_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_hacker_fail_unsupported@light <= twin_unsupported@light",
    "theme_hacker_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_hacker_inside_unsupported@light <= twin_unsupported@light",
+   "theme_hacker_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_lightgray_fail_unsupported@light <= twin_unsupported@light",
    "theme_lightgray_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_lightgray_inside_unsupported@light <= twin_unsupported@light",
+   "theme_lightgray_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_mars_fail_unsupported@light <= twin_unsupported@light",
    "theme_mars_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_mars_inside_unsupported@light <= twin_unsupported@light",
+   "theme_mars_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_materia_fail_unsupported@light <= twin_unsupported@light",
    "theme_materia_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_materia_inside_unsupported@light <= twin_unsupported@light",
+   "theme_materia_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_materia-outline_fail_unsupported@light <= twin_unsupported@light",
    "theme_materia-outline_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_materia-outline_inside_unsupported@light <= twin_unsupported@light",
+   "theme_materia-outline_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_metal_fail_unsupported@light <= twin_unsupported@light",
    "theme_metal_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_metal_inside_unsupported@light <= twin_unsupported@light",
+   "theme_metal_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_mimeograph_fail_unsupported@light <= twin_unsupported@light",
    "theme_mimeograph_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_mimeograph_inside_unsupported@light <= twin_unsupported@light",
+   "theme_mimeograph_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_minty_fail_unsupported@light <= twin_unsupported@light",
    "theme_minty_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_minty_inside_unsupported@light <= twin_unsupported@light",
+   "theme_minty_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_mono_fail_unsupported@light <= twin_unsupported@light",
    "theme_mono_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_mono_inside_unsupported@light <= twin_unsupported@light",
+   "theme_mono_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_plain_fail_unsupported@light <= twin_unsupported@light",
    "theme_plain_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_plain_inside_unsupported@light <= twin_unsupported@light",
+   "theme_plain_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-darkblue_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-darkblue_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-darkblue_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-darkblue_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-darkgreen_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-darkgreen_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-darkgreen_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-darkgreen_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-darkorange_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-darkorange_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-darkorange_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-darkorange_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-darkred_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-darkred_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-darkred_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-darkred_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-lightblue_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-lightblue_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-lightblue_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-lightblue_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-lightgreen_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-lightgreen_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-lightgreen_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-lightgreen_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-lightorange_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-lightorange_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-lightorange_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-lightorange_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_reddress-lightred_fail_unsupported@light <= twin_unsupported@light",
    "theme_reddress-lightred_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_reddress-lightred_inside_unsupported@light <= twin_unsupported@light",
+   "theme_reddress-lightred_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_sandstone_fail_unsupported@light <= twin_unsupported@light",
    "theme_sandstone_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_sandstone_inside_unsupported@light <= twin_unsupported@light",
+   "theme_sandstone_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_silver_fail_unsupported@light <= twin_unsupported@light",
    "theme_silver_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_silver_inside_unsupported@light <= twin_unsupported@light",
+   "theme_silver_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_sketchy_fail_unsupported@light <= twin_unsupported@light",
    "theme_sketchy_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_sketchy_inside_unsupported@light <= twin_unsupported@light",
+   "theme_sketchy_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_sketchy-outline_fail_unsupported@light <= twin_unsupported@light",
    "theme_sketchy-outline_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_sketchy-outline_inside_unsupported@light <= twin_unsupported@light",
+   "theme_sketchy-outline_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_spacelab_fail_unsupported@light <= twin_unsupported@light",
    "theme_spacelab_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_spacelab_inside_unsupported@light <= twin_unsupported@light",
+   "theme_spacelab_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_spacelab-white_fail_unsupported@light <= twin_unsupported@light",
    "theme_spacelab-white_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_spacelab-white_inside_unsupported@light <= twin_unsupported@light",
+   "theme_spacelab-white_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_sunlust_fail_unsupported@light <= twin_unsupported@light",
    "theme_sunlust_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_sunlust_inside_unsupported@light <= twin_unsupported@light",
+   "theme_sunlust_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_superhero_fail_unsupported@light <= twin_unsupported@light",
    "theme_superhero_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_superhero_inside_unsupported@light <= twin_unsupported@light",
+   "theme_superhero_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_superhero-outline_fail_unsupported@light <= twin_unsupported@light",
    "theme_superhero-outline_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_superhero-outline_inside_unsupported@light <= twin_unsupported@light",
+   "theme_superhero-outline_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_toy_fail_unsupported@light <= twin_unsupported@light",
    "theme_toy_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_toy_inside_unsupported@light <= twin_unsupported@light",
+   "theme_toy_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_united_fail_unsupported@light <= twin_unsupported@light",
    "theme_united_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_united_inside_unsupported@light <= twin_unsupported@light",
+   "theme_united_inside_unsupported@dark <= twin_unsupported@dark",
    "theme_vibrant_fail_unsupported@light <= twin_unsupported@light",
-   "theme_vibrant_fail_unsupported@dark <= twin_unsupported@dark"
+   "theme_vibrant_fail_unsupported@dark <= twin_unsupported@dark",
+   "theme_vibrant_inside_unsupported@light <= twin_unsupported@light",
+   "theme_vibrant_inside_unsupported@dark <= twin_unsupported@dark"
   ],
   "groups": {
    "root attributes": {
@@ -4253,6 +4349,14 @@
       "writtenByImitation": "r3_author_colors@light"
      }
     ]
+   },
+   "text outside <text>": {
+    "marks": 0,
+    "failR1": 0,
+    "passR1failR2": 0,
+    "passR1R2writtenByImitation": 0,
+    "survive": [],
+    "passingR1": []
    }
   },
   "candidates": [
@@ -6897,6 +7001,14 @@
       "writtenByImitation": "r3_author_colors@light"
      }
     ]
+   },
+   "text outside <text>": {
+    "marks": 0,
+    "failR1": 0,
+    "passR1failR2": 0,
+    "passR1R2writtenByImitation": 0,
+    "survive": [],
+    "passingR1": []
    }
   },
   "candidates": [
@@ -9510,6 +9622,14 @@
       "writtenByImitation": "r3_author_colors@light"
      }
     ]
+   },
+   "text outside <text>": {
+    "marks": 0,
+    "failR1": 0,
+    "passR1failR2": 0,
+    "passR1R2writtenByImitation": 0,
+    "survive": [],
+    "passingR1": []
    }
   },
   "candidates": [
@@ -12662,6 +12782,8 @@
    "r3_preserve_aspect_ratio@dark",
    "r3_qualified_name@light",
    "r3_qualified_name@dark",
+   "r3_sprite_drawn@light",
+   "r3_sprite_drawn@dark",
    "r3_sprite_svg@light",
    "r3_sprite_svg@dark",
    "r3_stereotype@light",
@@ -14924,6 +15046,14 @@
       "writtenByImitation": "r3_author_colors@light"
      }
     ]
+   },
+   "text outside <text>": {
+    "marks": 0,
+    "failR1": 0,
+    "passR1failR2": 0,
+    "passR1R2writtenByImitation": 0,
+    "survive": [],
+    "passingR1": []
    }
   },
   "candidates": [
@@ -17592,14 +17722,14 @@
     "group": "group structure and element order",
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_00@light",
-    "writtenByImitation": null
+    "writtenByImitation": "r3_sprite_drawn@light"
    },
    {
     "mark": "bigram:g:path,text",
     "group": "group structure and element order",
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_00@light",
-    "writtenByImitation": null
+    "writtenByImitation": "r3_sprite_drawn@light"
    },
    {
     "mark": "bigram:g:rect,text",
@@ -18761,14 +18891,14 @@
     "group": "group structure and element order",
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_06@light",
-    "writtenByImitation": null
+    "writtenByImitation": "r3_sprite_drawn@light"
    },
    {
     "mark": "seq3:g:path,path,text",
     "group": "group structure and element order",
     "failsR1": "base_ebnf@light",
     "failsR2": "chtdrawn_00@light",
-    "writtenByImitation": null
+    "writtenByImitation": "r3_sprite_drawn@light"
    },
    {
     "mark": "seq3:g:path,text,text",

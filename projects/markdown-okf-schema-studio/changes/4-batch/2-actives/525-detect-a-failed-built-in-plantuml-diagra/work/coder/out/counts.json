@@ -132,8 +132,8 @@
   "dark": 1
  },
  "THEME-_none_ unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-_none_ yaml failed": {
   "light": 1,
@@ -156,8 +156,8 @@
   "dark": 1
  },
  "THEME-amiga unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-amiga yaml failed": {
   "light": 1,
@@ -180,8 +180,8 @@
   "dark": 1
  },
  "THEME-aws-orange unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-aws-orange yaml failed": {
   "light": 1,
@@ -204,8 +204,8 @@
   "dark": 1
  },
  "THEME-black-knight unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-black-knight yaml failed": {
   "light": 1,
@@ -228,8 +228,8 @@
   "dark": 1
  },
  "THEME-bluegray unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-bluegray yaml failed": {
   "light": 1,
@@ -252,8 +252,8 @@
   "dark": 1
  },
  "THEME-blueprint unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-blueprint yaml failed": {
   "light": 1,
@@ -276,8 +276,8 @@
   "dark": 1
  },
  "THEME-carbon-gray unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-carbon-gray yaml failed": {
   "light": 1,
@@ -300,8 +300,8 @@
   "dark": 1
  },
  "THEME-cerulean unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-cerulean yaml failed": {
   "light": 1,
@@ -324,8 +324,8 @@
   "dark": 1
  },
  "THEME-cerulean-outline unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-cerulean-outline yaml failed": {
   "light": 1,
@@ -348,8 +348,8 @@
   "dark": 1
  },
  "THEME-cloudscape-design unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-cloudscape-design yaml failed": {
   "light": 1,
@@ -372,8 +372,8 @@
   "dark": 1
  },
  "THEME-crt-amber unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-crt-amber yaml failed": {
   "light": 1,
@@ -396,8 +396,8 @@
   "dark": 1
  },
  "THEME-crt-green unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-crt-green yaml failed": {
   "light": 1,
@@ -420,8 +420,8 @@
   "dark": 1
  },
  "THEME-cyborg unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-cyborg yaml failed": {
   "light": 1,
@@ -444,8 +444,8 @@
   "dark": 1
  },
  "THEME-cyborg-outline unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-cyborg-outline yaml failed": {
   "light": 1,
@@ -468,8 +468,8 @@
   "dark": 1
  },
  "THEME-hacker unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-hacker yaml failed": {
   "light": 1,
@@ -492,8 +492,8 @@
   "dark": 1
  },
  "THEME-lightgray unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-lightgray yaml failed": {
   "light": 1,
@@ -516,8 +516,8 @@
   "dark": 1
  },
  "THEME-mars unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-mars yaml failed": {
   "light": 1,
@@ -540,8 +540,8 @@
   "dark": 1
  },
  "THEME-materia unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-materia yaml failed": {
   "light": 1,
@@ -564,8 +564,8 @@
   "dark": 1
  },
  "THEME-materia-outline unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-materia-outline yaml failed": {
   "light": 1,
@@ -588,8 +588,8 @@
   "dark": 1
  },
  "THEME-metal unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-metal yaml failed": {
   "light": 1,
@@ -612,8 +612,8 @@
   "dark": 1
  },
  "THEME-mimeograph unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-mimeograph yaml failed": {
   "light": 1,
@@ -636,8 +636,8 @@
   "dark": 1
  },
  "THEME-minty unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-minty yaml failed": {
   "light": 1,
@@ -660,8 +660,8 @@
   "dark": 1
  },
  "THEME-mono unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-mono yaml failed": {
   "light": 1,
@@ -684,8 +684,8 @@
   "dark": 1
  },
  "THEME-plain unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-plain yaml failed": {
   "light": 1,
@@ -708,8 +708,8 @@
   "dark": 1
  },
  "THEME-reddress-darkblue unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-darkblue yaml failed": {
   "light": 1,
@@ -732,8 +732,8 @@
   "dark": 1
  },
  "THEME-reddress-darkgreen unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-darkgreen yaml failed": {
   "light": 1,
@@ -756,8 +756,8 @@
   "dark": 1
  },
  "THEME-reddress-darkorange unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-darkorange yaml failed": {
   "light": 1,
@@ -780,8 +780,8 @@
   "dark": 1
  },
  "THEME-reddress-darkred unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-darkred yaml failed": {
   "light": 1,
@@ -804,8 +804,8 @@
   "dark": 1
  },
  "THEME-reddress-lightblue unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-lightblue yaml failed": {
   "light": 1,
@@ -828,8 +828,8 @@
   "dark": 1
  },
  "THEME-reddress-lightgreen unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-lightgreen yaml failed": {
   "light": 1,
@@ -852,8 +852,8 @@
   "dark": 1
  },
  "THEME-reddress-lightorange unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-lightorange yaml failed": {
   "light": 1,
@@ -876,8 +876,8 @@
   "dark": 1
  },
  "THEME-reddress-lightred unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-reddress-lightred yaml failed": {
   "light": 1,
@@ -900,8 +900,8 @@
   "dark": 1
  },
  "THEME-sandstone unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-sandstone yaml failed": {
   "light": 1,
@@ -924,8 +924,8 @@
   "dark": 1
  },
  "THEME-silver unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-silver yaml failed": {
   "light": 1,
@@ -948,8 +948,8 @@
   "dark": 1
  },
  "THEME-sketchy unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-sketchy yaml failed": {
   "light": 1,
@@ -972,8 +972,8 @@
   "dark": 1
  },
  "THEME-sketchy-outline unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-sketchy-outline yaml failed": {
   "light": 1,
@@ -996,8 +996,8 @@
   "dark": 1
  },
  "THEME-spacelab unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-spacelab yaml failed": {
   "light": 1,
@@ -1020,8 +1020,8 @@
   "dark": 1
  },
  "THEME-spacelab-white unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-spacelab-white yaml failed": {
   "light": 1,
@@ -1044,8 +1044,8 @@
   "dark": 1
  },
  "THEME-sunlust unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-sunlust yaml failed": {
   "light": 1,
@@ -1068,8 +1068,8 @@
   "dark": 1
  },
  "THEME-superhero unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-superhero yaml failed": {
   "light": 1,
@@ -1092,8 +1092,8 @@
   "dark": 1
  },
  "THEME-superhero-outline unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-superhero-outline yaml failed": {
   "light": 1,
@@ -1116,8 +1116,8 @@
   "dark": 1
  },
  "THEME-toy unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-toy yaml failed": {
   "light": 1,
@@ -1140,8 +1140,8 @@
   "dark": 1
  },
  "THEME-united unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-united yaml failed": {
   "light": 1,
@@ -1164,16 +1164,16 @@
   "dark": 1
  },
  "THEME-vibrant unsupported failed": {
-  "light": 1,
-  "dark": 1
+  "light": 2,
+  "dark": 2
  },
  "THEME-vibrant yaml failed": {
   "light": 1,
   "dark": 1
  },
  "unsupported failed": {
-  "light": 94,
-  "dark": 94
+  "light": 138,
+  "dark": 138
  },
  "yaml failed": {
   "light": 102,
