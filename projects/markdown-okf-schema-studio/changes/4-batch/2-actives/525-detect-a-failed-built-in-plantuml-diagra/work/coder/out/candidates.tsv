@@ -36,7 +36,7 @@ banner	other attributes and style	anyval:height=533	fails R1	base_banner@light	p
 banner	other attributes and style	anyval:points=5,27 5,27.21 14.8,26.59 24.6,27.19 34.4,27.4 44.2,26.29 54,26.92 63.81,26.57 73.61,26.62 83.41,26.93 93.21,26.31 103.01,27.55 112.81,26.37 122.61,26.8 132.41,27.43 142.21,26.91 152.01,27.07 161.81,27 161.8,27 161.87,31.2 161.89,35.4 162.01,39.6 162.04,43.8 161.81,48 161.81,48.68 152.01,48.25 142.21,48.46 132.41,48.7 122.61,47.28 112.81,48.68 103.01,47.7 93.21,48.53 83.41,47.5 73.61,47.93 63.81,48.74 54,47.95 44.2,48.11 34.4,48.34 24.6,48.42 14.8,48 5,48 5.1,48 4.81,43.8 5.09,39.6 5.18,35.4 5.15,31.2 5,27	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:points=5,27 5,27.21 15.06,26.59 25.11,27.19 35.17,27.4 45.22,26.29 55.28,26.92 65.33,26.57 75.39,26.62 85.45,26.93 95.5,26.31 105.56,27.55 115.61,26.37 125.67,26.8 135.72,27.43 145.78,26.91 155.83,27.07 165.89,26.97 175.95,27.18 186,27.24 196.06,27.59 206.11,27.67 216.17,27.68 226.22,27.25 236.28,27.46 246.34,27.7 256.39,26.28 266.45,27.68 276.5,27 276.4,27 276.68,31.2 276.34,35.4 276.48,39.6 276.75,43.8 276.5,48 276.5,47.95 266.45,48.11 256.39,48.34 246.34,48.42 236.28,48 226.22,48.29 216.17,47.43 206.11,48.28 196.06,48.55 186,48.44 175.95,48.61 165.89,47.52 155.83,47.35 145.78,47.38 135.72,47.94 125.67,47.8 115.61,48.68 105.56,47.83 95.5,47.66 85.45,48.23 75.39,47.33 65.33,47.48 55.28,48.65 45.22,48.44 35.17,48.73 25.11,47.68 15.06,48.32 5,48 5.2,48 4.84,43.8 4.97,39.6 5.04,35.4 5.22,31.2 5,27	fails R1	base_banner@light	pass	pass
 banner	other attributes and style	anyval:stroke-width=1	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
-banner	other attributes and style	anyval:stroke=#33FF02	fails R3	pass	pass	twin_banner@light
+banner	other attributes and style	anyval:stroke=#33FF02	fails R3	pass	pass	r3_sprite_drawn@light
 banner	other attributes and style	anyval:style=white-space: pre	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	other attributes and style	anyval:text-decoration=wavy underline	fails R2	pass	valid_uml_creole_marks@light	twin_banner@light
 banner	other attributes and style	anyval:version=1.1	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -160,7 +160,7 @@ banner	group structure and element order	childcount:g=11	fails R1	base_banner@li
 banner	group structure and element order	childcount:g=12	fails R1	base_banner@light	chtdrawn_06@light	pass
 banner	group structure and element order	childcount:g=32	fails R1	base_banner@light	pass	pass
 banner	group structure and element order	childcount:g=33	fails R1	base_banner@light	pass	pass
-banner	group structure and element order	childcount:g=7	fails R1	base_banner@light	theme_carbon-gray_writes_banner@light	r3_stereotype@light
+banner	group structure and element order	childcount:g=7	fails R1	base_banner@light	theme_carbon-gray_writes_banner@light	r3_sprite_drawn@light
 banner	group structure and element order	childcount:g=8	fails R1	chtfail_01@light	chtdrawn_04@light	r3_qualified_name@light
 banner	group structure and element order	childcount:svg=2	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 banner	defs	childless:defs	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
@@ -1437,8 +1437,8 @@ ebnf	group structure and element order	bigram:g:line,line	fails R1	base_ebnf@lig
 ebnf	group structure and element order	bigram:g:line,path	fails R1	base_ebnf@light	chtdrawn_04@light	pass
 ebnf	group structure and element order	bigram:g:line,rect	fails R1	base_ebnf@light	chtdrawn_15@light	r3_text_markup_json@light
 ebnf	group structure and element order	bigram:g:path,line	fails R1	base_ebnf@light	fix_12@light	r3_group_name@light
-ebnf	group structure and element order	bigram:g:path,path	fails R1	base_ebnf@light	chtdrawn_00@light	pass
-ebnf	group structure and element order	bigram:g:path,text	fails R1	base_ebnf@light	chtdrawn_00@light	pass
+ebnf	group structure and element order	bigram:g:path,path	fails R1	base_ebnf@light	chtdrawn_00@light	r3_sprite_drawn@light
+ebnf	group structure and element order	bigram:g:path,text	fails R1	base_ebnf@light	chtdrawn_00@light	r3_sprite_drawn@light
 ebnf	group structure and element order	bigram:g:rect,text	fails R1	base_ebnf@light	chtdrawn_00@light	r3_text_markup_json@light
 ebnf	group structure and element order	bigram:g:text,circle	fails R1	base_ebnf@light	chtdrawn_04@light	pass
 ebnf	group structure and element order	bigram:g:text,g	fails R1	base_ebnf@light	r_hand_skinparam_handwritten_banner@light	pass
@@ -1604,8 +1604,8 @@ ebnf	group structure and element order	seq3:g:line,rect,text	fails R1	base_ebnf@
 ebnf	group structure and element order	seq3:g:path,line,line	fails R1	base_ebnf@light	valid_regex@light	pass
 ebnf	group structure and element order	seq3:g:path,line,path	fails R1	base_ebnf@light	fix_12@light	pass
 ebnf	group structure and element order	seq3:g:path,path,line	fails R1	base_ebnf@light	fix_12@light	pass
-ebnf	group structure and element order	seq3:g:path,path,path	fails R1	base_ebnf@light	chtdrawn_06@light	pass
-ebnf	group structure and element order	seq3:g:path,path,text	fails R1	base_ebnf@light	chtdrawn_00@light	pass
+ebnf	group structure and element order	seq3:g:path,path,path	fails R1	base_ebnf@light	chtdrawn_06@light	r3_sprite_drawn@light
+ebnf	group structure and element order	seq3:g:path,path,text	fails R1	base_ebnf@light	chtdrawn_00@light	r3_sprite_drawn@light
 ebnf	group structure and element order	seq3:g:path,text,text	fails R1	base_ebnf@light	chtdrawn_05@light	pass
 ebnf	group structure and element order	seq3:g:rect,text,circle	fails R1	base_ebnf@light	chtdrawn_04@light	pass
 ebnf	group structure and element order	seq3:g:rect,text,line	fails R1	base_ebnf@light	fix_12@light	pass
