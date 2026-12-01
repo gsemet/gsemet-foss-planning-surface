@@ -73,8 +73,8 @@ The steering session is reminded of a due stack each time, after a partial merge
 - [x] Local gates at `15b8453`: `just check` pass (3025 passed, 19 skipped); `just eval-dry-run` pass (26 of 26 cases)
 - [x] Evidence: grep proof above, at `15b8453`
 - [x] Review: approved at `72e905f` (the round's diff against its base, committed as `15b8453`); the description re-inspected at `15b8453`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `15b8453`: real `status` and `next` runs on a scratch stack batch, first stack, partial merge, stack driver, all stacked, one unstacked
+- [x] CI green at `15b8453`: just check on ubuntu, macos and windows, just scenario, just eval-dry-run
 
 ## Internal references
 
