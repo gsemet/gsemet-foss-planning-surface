@@ -12,4 +12,6 @@ Short name: `cr-speed`
 
 8. cr-speed-Q7: **Keep batch-33's journal for the study** (the spec-writer's open question Q-B). A (recommended): yes. Before batch-33 closes, its `events.jsonl` timed fields are copied into this CR's folder without agent, session or transcript ids (the surface is public). The Chief of Staff does it at the batch's close; the Griller touches no batch. Not chosen: keeping every batch's journal from now on (that would be a separate CR).
 
+9. cr-speed-Q8: **The two ends of the measured time** (the spec-writer's Q-A). A (recommended): it starts at the CR's first `take` and ends at the later of its `ready` hand-back and green CI at its head. In a stack, a CR counts as ready at its own level, without waiting for the CRs below it: the study measures a CR's speed, not the stack's. Not chosen: the whole stack's readiness, or a start at the batch's opening.
+
 Destination: next batch (3-ready)
