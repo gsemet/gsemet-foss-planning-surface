@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Say `take stack` every time a stack is due, not only the first",
+  "summary": "Specified: status and next name `take stack` again when 2+ ready CRs with a PR are not stacked and no stack driver holds the stack, after a partial merge too. Two open points took the night default.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "b5a94bf4e4389be413a34b6c69b3e92f69103c6eb619ed993ee4a6f037726dc8",
+    "03-change-spec.md": "865ac675e470c08c82b6be2ea5d0d931f7a50b12d571ba65e35c4d72e518e7fd",
+    "intake/request.md": "f26943ff216dee52866f59fb482d292703f5570f3da553f11a78b0387c2b47b3"
+  },
+  "summarized": "2026-12-01T19:48:55Z"
+}

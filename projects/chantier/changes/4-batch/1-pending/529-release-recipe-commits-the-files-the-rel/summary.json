@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Release recipe stages the claims table with the release notes",
+  "summary": "just release stages evals/results/claims-vX.Y.Z.md with the notes and refuses before the bump if it is missing from the release branch, so the release commit stays main's head and just tag passes. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "13d19e36dafb2c214bb9a65ef4daad23ace02548f3f5096537494e4f52982d07",
+    "03-change-spec.md": "435709d8aca28b4f35315976bfb245228f1077d8b70758d0316367934cfaf8c6",
+    "intake/request.md": "650d9e66aed23826b30510b694a50aaa77436f4797d559455706ef43d837c48d"
+  },
+  "summarized": "2026-12-01T19:49:19Z"
+}

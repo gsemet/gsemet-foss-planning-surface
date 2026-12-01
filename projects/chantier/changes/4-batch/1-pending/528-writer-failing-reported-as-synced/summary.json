@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A failing surface writer is reported as failing, never as synced",
+  "summary": "An exception in a writer cycle leaves the entry synced. Report it blocked at once, or pending then blocked after the reads, with since, cycles and last error in sync, status and preflight; P13 red for blocked and stopped.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "b8220b211d670418b29a8314e57e42d3c4b6d12b65b60830bf2dbe6e17be371c",
+    "03-change-spec.md": "99127d5c58a1aae662aed64184a503c8bace9db6636476a350c86489f36e9207",
+    "intake/request.md": "6f39272c7a5fa1467f77864acaf7316956805adedfb6897571bb7b623929d4fb"
+  },
+  "summarized": "2026-12-01T19:49:08Z"
+}

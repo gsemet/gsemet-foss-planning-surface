@@ -27,10 +27,12 @@ docs/release-notes`, then `git commit -am "release: v$(uv run --script scripts/v
 
 - **The staging.** The `git add` line also names the release's claims table,
   `evals/results/claims-vX.Y.Z.md`, X.Y.Z being what `uv run --script scripts/version.py show`
-  prints after the bump, written with the same `$(...)` form the commit line already uses (it runs
-  in the two shells the justfile serves: `sh`, and PowerShell through `windows-shell`). The two
-  files the release names are `docs/release-notes` (the folder, images included) and that claims
-  file, both staged before the commit, which stays the one commit `release: vX.Y.Z`.
+  prints after the bump. The path is written inside double quotes, with the same `$(...)` form as
+  the commit line, `"evals/results/claims-v$(uv run --script scripts/version.py show).md"`; the spec
+  claims no more than that: the repository already runs this form in `release` and `tag`, and no
+  further proof that it behaves the same in both shells is offered. The two files the release names
+  are `docs/release-notes` (the folder, images included) and that claims file, both staged before
+  the commit, which stays the one commit `release: vX.Y.Z`.
 - **Nothing else is staged.** No `git add -A`, no `.`, no other `evals/results/` file. A file the
   release does not name stays untracked or unstaged, as today.
 - **Both states of the claims file work.** Already committed and unchanged: `git add` is a no-op
@@ -43,8 +45,10 @@ docs/release-notes`, then `git commit -am "release: v$(uv run --script scripts/v
   version `bump` would write (the existing `bump(current, part)`), writes nothing, and succeeds when
   `evals/results/claims-v<that version>.md` is a file under the repository root. Otherwise it exits 1
   and prints on stderr one line in the style of `check-tag`'s: `just release: evals/results/claims-v<version>.md
-  is missing: write it (evals/README.md, "Before a release: the claims"), then run just release
-  again`. The `release` recipe lists a new recipe before `(bump-version part)`: `release part="patch":
+  is missing from this branch's tree: write it there, committed or untracked (evals/README.md,
+  "Before a release: the claims"), then run just release again`. The check reads the working tree of
+  the checkout the recipe runs in, the release branch's, not the main checkout: a claims file that
+  exists only in another checkout does not satisfy it. The `release` recipe lists a new recipe before `(bump-version part)`: `release part="patch":
   (claims-file part) (bump-version part) check`, where `claims-file part="patch"` runs `uv run
   --script scripts/version.py check-claims {{part}}`, with a one-line comment above it like the other
   recipes. just runs the dependencies in the order written, so a refusal stops the recipe with the
@@ -57,11 +61,13 @@ docs/release-notes`, then `git commit -am "release: v$(uv run --script scripts/v
 
 - `CONTRIBUTING.md`, "Release", step 2: the sentence "It then stages `docs/release-notes/` and
   commits `release: vX.Y.Z`" also names the claims file (`evals/results/claims-vX.Y.Z.md`), says that
-  `just release` refuses at its start when that file does not exist, and that the version commit is
+  the file must exist in the release branch's tree when `just release` runs (committed, or untracked
+  there) and that `just release` refuses at its start when it does not, and that the version commit is
   the one that stays `main`'s head, which step 4's `just tag` relies on. Step 1 is unchanged.
 - `evals/README.md`, "Before a release: the claims": keep "committed with the campaigns' reports"
-  and add that `just release` stages the file if it is still untracked, and refuses before the bump
-  if it does not exist, so a claims table not yet committed is not a reason to commit it by hand.
+  and add that `just release` stages the file if it is still untracked in the release branch, and
+  refuses before the bump if it does not exist in that branch's tree (a copy in the main checkout
+  only is not enough), so a claims table not yet committed is not a reason to commit it by hand.
 - Search the cards (`skills/chantier/references/` and its `topics/`) and `docs/release-process.md`
   for any other sentence that says what `just release` stages, commits or needs; change one only
   where it became false (the batch's rule: a card sentence only where an old one becomes false). The
@@ -87,6 +93,13 @@ docs/release-notes`, then `git commit -am "release: v$(uv run --script scripts/v
 - Answers to the spec-writer's two questions (the Chief of Staff): 1, a missing claims file is refused
   before the bump with a plain message (the early refusal above); 2, releases below 0.9.1 are not
   handled (Known gaps).
+- Answer to the spec-writer's last question (the Chief of Staff, taken for the owner): the early
+  refusal stands; the `check-claims` subcommand and the `claims-file` recipe are in scope, so a
+  missing claims file never leaves a version bump in the tree.
+- Spec critic's three fixes (the Chief of Staff, 2026-12-01), applied: the claims path in double
+  quotes like the commit line, asserted by the structure test; the docs sentences and the refusal
+  message say the file must exist in the release branch's tree; the question about dropping the
+  early check is deleted.
 
 ## Out of scope
 
@@ -109,9 +122,9 @@ Each test reads the real `justfile` and `scripts/version.py` at the head under t
 
 - `tests/test_release_tag.py`, next to `test_the_tag_recipe_fast_forwards_first`, a structure test:
   the `release:` recipe's dependencies are, in order, `(claims-file part)`, `(bump-version part)`,
-  `check`; its `git add` line precedes the `git commit` line and names `docs/release-notes` and
-  `evals/results/claims-v` followed by the version command and `.md`; the recipe has no `git add -A`
-  nor `git add .`.
+  `check`; its `git add` line precedes the `git commit` line and names `docs/release-notes` and the
+  claims path in the double-quoted form `"evals/results/claims-v$(uv run --script
+  scripts/version.py show).md"`; the recipe has no `git add -A` nor `git add .`.
 - Same file, a behaviour test, parametrized: in a throwaway git repository with a tracked file
   changed as the bump does, an untracked `docs/release-notes/<folder>/release-notes.md`, an unrelated
   untracked file, and the claims file in three states (untracked, committed and edited, committed
@@ -123,7 +136,8 @@ Each test reads the real `justfile` and `scripts/version.py` at the head under t
 - Same file, a parametrized test of `check-claims` through the script's function, in a temporary
   root: the claims file present, the claims file missing, for `patch`, `minor` and `major` (the file
   named after the bumped version). Missing: exit 1, the message names the file and the evals README,
-  and no file is written. Present: exit 0.
+  and no file is written. Present: exit 0. The message says the file must exist in the release
+  branch's tree.
 - The existing `just check` stays green on Linux, macOS and Windows (AGENTS.md). A change to the
   justfile, a script of `scripts/`, the docs and tests only: no `just eval-dry-run` (the CLI's `src/`
   and the eval kit are not touched) and no long gate `scenario` (AGENTS.md: it is owed to a change of
@@ -133,8 +147,4 @@ Each test reads the real `justfile` and `scripts/version.py` at the head under t
 
 ## Questions for the Chief of Staff
 
-1. The early refusal needs the next version before the bump, so it is a new subcommand
-   (`check-claims`) of `scripts/version.py` and a new recipe (`claims-file`), beyond the justfile's
-   `release` recipe alone. The answers say "the recipe", and that a check is early; the spec takes
-   this smallest form. Confirm, or say to drop the early check and let `git add` fail at the commit
-   step after the bump (smaller, but the bump stays in the tree).
+None open.

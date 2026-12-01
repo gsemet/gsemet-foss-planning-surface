@@ -2,7 +2,9 @@
 
 One Driver, one PR, in the running batch (batch-33). Code read: `main` at `5776b305` (chantier
 0.15.1). Short forms: `src/` is `skills/chantier/scripts/cli/src/chantier/`, `tests/` is
-`skills/chantier/scripts/cli/tests/`. Issue: none.
+`skills/chantier/scripts/cli/tests/`. Issue: none. Order: this CR edits a watcher page of the cards
+(`references/topics/watcher-lines-p2.md`, Part 4), so the Chief of Staff declares it `after: CR-520`
+(answers, defaults for the night).
 
 ## Goal
 
@@ -21,7 +23,8 @@ recorded each with `order merged` by hand. Three outcomes, as the owner restated
    for it.
 
 Scope A (answer 2, hub-Q1): the cause, the safety net and the `status` line. If the cause stays
-unfound, the net and the `status` line still ship and the PR says so, in those words.
+unfound after a time-boxed look, the net and the `status` line still ship and the PR says so, in
+Known gaps, in these words: "the cause of the three missed merges was not found".
 
 ## What the code does today (read at `5776b305`)
 
@@ -30,33 +33,61 @@ The hub (`src/hub/cycle.py`, `loop.py`) cycles every 20 s only while `PushLoop.o
 holds), else it marks its `hub` entry `idle` and reads nothing. Per project, `Hub._project` asks
 the registry (`src/hub/interests.py`: `batch_prs.PROVIDER`, `waits.PROVIDER`, `issue_refs.PROVIDER`)
 for the PR links, reads them in one `connectors.read`, lets each provider judge, and appends the
-accepted events. `batch_prs.followed_batch` (`src/hub/batch_prs.py`) decides which batch is
-followed, and returns `None` for a `batch.json` it cannot read, with no word anywhere. The
-watcher (`src/hub/watch.py`) ends with `IDLE` only when `followed_batch` was `None` for the whole
-`idle_end_s()` (2 h); a batch in flight never ends it. So the incident's end line, "no event for
-batch-09 in 2 h", can only be printed while the watcher saw no batch in flight for two hours.
-`status` (`src/hub/lines.py`, `src/commands/batch_status_rows.py` `_seen_lines`) tells the hub's
-last read and the journal's lines, and reads no forge.
+accepted events. Its entry in `server.json` holds, per project, only `read_at`, `error`,
+`error_at` and `waits_unseen` (`src/hub/state.py`). `batch_prs.followed_batch`
+(`src/hub/batch_prs.py`) decides which batch is followed (running, or paused with a CR whose PR
+link the record holds and has not ended: `to_read`), and returns `None` for a `batch.json` it
+cannot read, with no word anywhere.
+
+The watcher (`src/hub/watch.py`) never reads the forge or the journal file: it links to the
+server's `events` topic. It ends with `IDLE` only when `followed_batch` was `None` for the whole
+`idle_end_s()` (2 h); a batch in flight never ends it. Its end line names the batch by
+`watch_reads.open_batch` (running or paused, else `<project> (no batch)`), which reads the same
+file the same way. So the incident's end line, "no event for batch-09 in 2 h", says that at the
+end `batch.json` was readable and `batch-09` running or paused, while `followed_batch` was `None`
+for two hours: the record held no PR link a CR had not ended (see H7), which an unreadable record
+(H1) alone does not explain.
+
+The server already has one read of a batch's PRs on the forge that any client may ask: the
+published op `prs.get` (`src/board/api/ops.py`, `src/board/prs.py` `answer`), the board's PRs
+page's own, behind the public read key as well as the private one. It reads the PRs the record
+holds for the batch in `4-batch/`, running or paused or not, once per 10 s per project and batch
+(`ForgeReads`), and answers one row per PR (`state`, `why`, `merged_at`, `merged_into`) and an
+`error`. A row whose `why` is `merged` is a PR merged on the forge that the record does not hold
+merged. On a fresh read, `answer` appends a `merged@1` line for each such row (the board's named
+write, `AGENTS.md`: the PRs page's read). `status` (`src/hub/lines.py`, `watch_lines`; `src/commands/batch_status_rows.py`
+`_seen_lines`) tells the hub's last read and the journal's lines, and reads no forge.
 
 ## What changes
 
 ### 1. The cause: hypotheses to prove or clear, each by a test
 
-The Driver does not guess a fix. For each hypothesis below, it writes a test on a prepared state
-(the `World` of `tests/forge_world.py`, `connectors.read` replaced, as `tests/test_forge_hub.py`
-does) that fails at the head if the hypothesis is true. A hypothesis proven by a failing test is
-fixed in this CR, with that test as its guard. One whose test passes is cleared and stays as a
-regression test, parametrized with the others. One the Driver cannot try is named in the PR as
-not tried. The PR's description says which hypotheses were proven, cleared or not tried, and, if
-none was proven, "the cause of the three missed merges was not found".
+The Driver does not guess a fix, and time-boxes the look. For each hypothesis below, it writes a
+test on a prepared state (the `World` of `tests/forge_world.py`, `connectors.read` replaced, as
+`tests/test_forge_hub.py` does) that fails at the head if the hypothesis is true. A hypothesis
+proven by a failing test is fixed in this CR, with that test as its guard. One whose test passes
+is cleared and stays as a regression test, parametrized with the others. One the Driver cannot
+try is named in the PR as not tried. The PR's description says which hypotheses were proven,
+cleared or not tried, and, if none was proven, "the cause of the three missed merges was not
+found". The incident's own data (another project's journal, `server.json`, `batch.json`) is not
+available (answers to the spec-writer's questions, 4): the cause comes from these tests only, and
+"not found" is an accepted result; the rest of the CR ships.
 
+- H7, a batch the record does not let anyone follow (lead one, from the end line). The hub reads
+  only the PR links the record holds for CRs that have not ended. A CR handed back, or a PR
+  opened, with no `pr` link in `batch.json` (`ship` not run, or its record lost), or a batch
+  `paused` whose every recorded link belongs to an ended CR, gives `followed_batch` `None` and the
+  watcher's `IDLE` end after 2 h, with no read, no event and no word. The Driver reads `ship`,
+  `handback` and `round` for whether a CR can reach a ready hand-back with no PR link in a batch
+  whose PRs are the merge path, and states the answer in the PR. If it can, the fix is a refusal
+  or a `next:` word in the rails that already gate the hand-back (`rails.py`), never a new tool.
 - H1, a silent unreadable batch. `batch_prs.followed_batch` swallows `OSError`, `ValueError` and
   `ChantierError` from `read_batch_json` and answers "no batch". The hub then reads nothing for
-  the project, and the watcher's `_flight` also sees no batch, so it ends on `IDLE` after 2 h:
-  both symptoms of the incident, with no error in the hub's entry or in `status`. The incident's
-  journal had an `arrived@1` line "unknown to this chantier" (`status` of that session), the sign
-  of processes of different builds on one surface: a batch record written by a newer build that
-  an older hub's models refuse is the case to build the test from.
+  the project, and the watcher's `_flight` also sees no batch. The incident's journal had an
+  `arrived@1` line "unknown to this chantier" (`status` of that session), the sign of processes of
+  different builds on one surface: a batch record written by a newer build that an older hub's
+  models refuse is the case to build the test from. (The end line's name, above, makes H1 the
+  less likely for that end; it can still have hidden the merges.)
 - H2, one bad link poisons a project's whole read. `connectors.read` (`src/connectors/__init__.py`)
   raises `NOT_ONE_REPOSITORY` when the links are not of one repository, `connectors/run.py` raises
   when the answer holds any GraphQL `errors`, and `node()` raises "the forge does not show #n" for
@@ -88,8 +119,8 @@ Whatever is proven, the fix meets these, so the failure is never silent again:
 
 - A project whose batch record cannot be read, or whose forge read fails, says so in the `hub`
   entry's `error` (the field `status` already prints as `last read failed at <t>: <text>`), not
-  as "no batch". `status` prints that clause whenever a batch in `4-batch/` exists, the project's
-  entry has an error and the batch is running or paused.
+  as "no batch". A batch record that cannot be read is reported, never read as "no batch", in
+  `status` too (answers to the spec-writer's questions, 2).
 - One project's failure, one provider's failure and one unseen PR never stop the events the
   other projects, the other providers and the other PRs of the same read can give; the one failing
   is named in the entry's `error`.
@@ -97,137 +128,172 @@ Whatever is proven, the fix meets these, so the failure is never silent again:
   ends or the link is lost.
 - No published journal type or payload changes (`merged@1` stays as published).
 
-### 2. The safety net
+### 2. The safety net: the watcher's quiet end asks the server for one read
 
-A new function in a new module `src/hub/missed.py`: `missed_merges(repo)`. It is read-only (no
-journal line, no git, no write) and reads the forge, once per call, for the batch in `4-batch/`
-when its status is `running` or `paused`, whatever `followed_batch` says:
+The watcher does not read the forge itself, and `AGENTS.md` gets no new exception (answers to the
+spec-writer's questions, 1). At its quiet end (`src/hub/watch.py`, `Watch.lines`, reason `IDLE`,
+the Chief of Staff's and the Foreman's watcher alike), before its end line, it asks the surface
+server it is linked to, once, for the batch's PRs read on the forge: the existing op `prs.get`
+(project = this project, no batch id, so the batch in `4-batch/`), with the key it holds. The
+call goes through `Board` (`src/hub/feed.py`, the one class of the watcher's reaches, which tests
+replace whole: a new method there), over HTTP, with a wait of 30 s of its own. It is the one
+ask; no retry. No op is added, no forge reader is added to the watcher, no published API changes.
 
-- It reads `batch.json` itself. An unreadable record is a finding, not "no batch": it returns the
-  text `batch record unreadable: <the error's first line>`.
-- Its PRs are the CRs' recorded PR links whose status is not ended (`core/ended.py`); one
-  `connectors.read` through the same seam, one judgment through `batch_prs.events_of`.
-- A CR whose forge row says merged (`journal.merged_events` rows) while the record does not hold
-  it merged and `journal.seen_merged` finds no `merged@1` for it and its recorded PR link, is
-  missed. It returns the same `merged@1` event dicts the hub would have written.
-- A read that fails returns the text `forge check not read: <one line>` and no event.
+What the watcher prints, and nothing else:
 
-The net is told in two places:
+- For each row of the answer whose `why` is `merged` (merged on the forge, not held merged by the
+  record), one line, before the end line: `watch: forge check at the end: <cr> <pr> merged on the
+  forge at <t> into <base>, not recorded: check the forge, then order merged <cr> --epoch <n>`
+  (`into <base>` as `schemas.merged_text` words it, the `into_cr` form included). One constant in
+  `src/hub/watch_lines.py`, as the other lines are.
+- When the check cannot be made, one line and never silence: `watch: forge check not made at the
+  end: <why>`, `<why>` being, in one line, the failing link (no live recorded server, the server
+  not answering in 30 s, a refusal with its sentence) or the answer's own `error` (the forge read
+  failed: no row of that answer is told, as the rows are then the last good read's). A batch the
+  answer does not show (none in `4-batch/`) prints nothing.
+- Nothing when the check finds nothing.
 
-- **A watcher's quiet end** (`src/hub/watch.py`, `Watch.lines`, reason `IDLE`: the Chief of
-  Staff's and the Foreman's watcher alike): before its end line, the watcher calls
-  `missed_merges` and tells each missed merge as `schemas.merged_text` tells it, with the clause
-  `; the journal has no merged line for it (read on the forge by this watcher's end check)`, and
-  a finding or a failed read as one `watch:` line. It tells nothing when it finds nothing. It does
-  not run at an `EVENTS` end, a `SEAT` end or an `END` (a refusal), nor in `--once`. The
-  module's docstring and the cards that say the watcher reads no forge say so with this one
-  exception (Part 4).
-- **`status`** (below).
+The check runs only at an `IDLE` end: not at an `EVENTS` end, a `SEAT` end or an `END` (a
+refusal), not in `--once`, not at a `--stream` telling. The net appends nothing to the journal of
+its own and records nothing in the batch (answers to the spec-writer's questions, 3): it prints.
+One consequence is the server's, as it is today and unchanged by this CR: the server's own read
+for `prs.get` leaves one `merged@1` line for a merge the record does not hold (`prs.answer`, the
+board's named write), so the watcher started again from its cursor may tell the same merge once
+more, which the steering session reads as it reads any `forge saw merged` line
+(`references/topics/wakes-forge.md`): check the forge first, then `order merged`; `not landed`
+records nothing. See the question below.
 
-The steering session reads such a line as it reads the hub's `forge saw merged` line
-(`references/topics/wakes-forge.md`): check the forge first, then `order merged <cr> --epoch <n>`;
-`not landed` records nothing.
+### 3. The `status` line: the hub's recorded reads, no forge call
 
-### 3. The `status` line
+`status` makes no forge call (answers to the spec-writer's questions, 2). It reads what the hub
+recorded of its last reads and the batch record. For that, the hub's project entry in
+`server.json` (`src/hub/state.py`, the `hub` entry's docstring and `hub_record`) gains one field,
+`merged`, replaced at each successful read of the project and cleared with the batch: one item
+`{"batch", "cr", "pr", "merged_at"}` for each PR of the followed batch that the read showed merged
+on the forge. An entry without the field reads as an empty list (an older hub writes none). No
+other file or journal type changes.
 
-`chantier status` (every form that prints the batch's lines) calls `missed_merges` once per call
-while a batch in `4-batch/` is running or paused with a CR whose PR is open in the record, and
-prints, with the lines of `_seen_lines` (`src/commands/batch_status_rows.py`):
+`status` (`src/hub/lines.py`, `hub_line`, for the batch the hub follows, as today; the lines of
+`watch_lines` that `commands/batch_status.py` and `batch_status_since.py` print) adds:
 
-- one line per missed merge: `forge saw merged: <cr> <pr> into <base> at <t>` (as
-  `schemas.merged_text` words it) and `; the journal has no merged line for it`, then the same
-  sentence for the steering session as the hub's line carries;
-- on a finding or a failed read, the one line named above, never an error exit, never a block of
-  any other line: the pattern of `ship`'s unread base (`base ? (not read from <link>: …)`).
+- one line per CR in that `merged` list whose PR is the CR's recorded link, that the record does
+  not hold merged (`ENDED`) and for which `journal.seen_merged` finds no `merged@1`:
+  `forge hub: <cr> <pr> merged on the forge at <t> in the hub's last read, the journal has no
+  merged line for it`, then the sentence for the steering session the hub's `forge saw merged`
+  line carries (check the forge, then `order merged`). The Driver reads the journal as
+  `_seen_lines` does; this adds no second read where one is already made.
+- on the hub's own line, when the batch is followed and the hub's last read of the project is
+  absent (the hub is `none running`, `idle`, or the entry has no `read_at`) or older than three
+  cycles (`3 * hub_times.cycle_s()`, 60 s at today's 20 s; a value taken for the owner), a clause,
+  in one line: `; its last read of the forge is <t> (none yet), so a merge since then is not
+  shown here`. The existing `idle (no client subscribed)` wording stays.
+- a `batch.json` that `status` cannot read is a line of its own naming the error, never "no batch"
+  (the command already holds the record `d` for the hub's lines; the Driver checks what it does
+  for an unreadable one and keeps it a reported error).
 
-`status` runs this whether the hub reports `idle`, `none running` or a recent read: the incident
-hub looked idle, and a hub that reads fine can still miss. No new field in `STATUS.json` (so the
-board pane's screenshot rule of `AGENTS.md` does not apply); the lines go where `_seen_lines`'s
-lines go today (the Driver reads `status/write.py` and says in the PR whether `STATUS.md` carries
-them).
+No new field in `STATUS.json` (so the board pane's screenshot rule of `AGENTS.md` does not
+apply); the lines go where `watch_lines`'s lines go today (the Driver reads `status/write.py` and
+says in the PR whether `STATUS.md` carries them).
 
-### 4. Documents that say what reads the forge (keep each true)
+### 4. Documents (keep each true; add a sentence only where an old one becomes false)
 
-- `AGENTS.md`: the paragraph that says each watcher "never reads the journal file or the forge",
-  and the list "The forge calls of the batch's commands" gain one sentence each for the end check
-  and `status`'s check: read-only, `missed_merges`, once per call, a failed read blocks nothing,
-  measured cost named (three missed merges in a row in batch-09 of markdown-okf-schema-studio,
-  one owner round trip each).
-- `skills/chantier/references/concepts.md` (the sentence "no forge command beyond `forge-stack`
-  and the reads of `ship`, `take`, `round` and `handoff`"), `references/topics/wakes-forge.md`
-  (the new clause), the `watcher*` topics (`watcher-events-p1.md` already says `forge saw merged` comes "also at the next `status`") and `board*` topics under `references/topics/` and
-  `docs/web-board.md` (its "The signal" and "read only when a `status` runs" bullets: the board's
-  PRs page already appends a missed `merged@1` while a page is open, and stays as it is),
-  `docs/planning-folder.md`: search them for any sentence about who reads the forge or what
-  `status` tells of it, and keep each true. No card gains a rule beyond that.
-- The module docstring of `src/hub/watch.py`.
+- `src/hub/state.py`'s module docstring: the `hub` entry's per-project fields gain `merged`.
+- `src/hub/watch.py`'s module docstring: "It reads no journal file and no forge" stays true; it
+  gains that, at its `IDLE` end, it asks the server for one `prs.get` read and prints what it
+  shows.
+- `skills/chantier/references/topics/watcher-lines-p2.md`: its sentence for the `no event for
+  <name> in 2 h` line ("start it again at once, say nothing") becomes false when a `watch: forge
+  check at the end:` or `forge check not made at the end:` line comes before it: add the one
+  sentence (act on a missed merge as on `forge saw merged`; a check not made is told to the user
+  once, in one line). `watcher-events-p2.md` line 6 stays true.
+- `AGENTS.md`: the Driver greps its sentences about who reads the forge and what the hub records;
+  "each watcher ... never reads the journal file or the forge" stays true, and so does the hub's
+  "last reads" record. An edit only where one becomes false; it says in the PR that none was
+  needed, if so.
+- `references/concepts.md`, `references/topics/wakes-forge.md`, the `board*` topics and
+  `docs/web-board.md`, `docs/planning-folder.md`: searched for a sentence about who reads the
+  forge or what `status` tells of it; edited only where it became false.
 
 ## Decisions of `02-answers.md`
 
 - Answer 1 (the owner, 2026-12-01, "On grille tout ça et on empile pour cette nuit"): grilled in
   the night's lot, restatement without objection: find why the hub missed three merges in a row
-  (cause unknown); a safety net (a watcher's 2 h quiet end, or an idle hub: the batch's open PRs
-  are checked on the forge and a missed merge is reported); `status` names a CR whose PR is merged
-  on the forge with no `merged` event. Parts 1, 2 and 3 above are that, and nothing else.
+  (cause unknown); a safety net (when a watcher ends on its 2 h quiet or the hub is idle, the open
+  PRs of the batch are checked on the forge and a missed merge is reported); `status` names a CR
+  whose PR is merged on the forge with no `merged` event. Parts 1, 2 and 3 above are that, and
+  nothing else.
 - Answer 2, hub-Q1 (2026-12-01, the owner): scope A, the cause, the safety net and the `status`
-  line; if the cause stays unfound, the net and the line still ship and the CR says so. The PR
-  description says so (Part 1). Destination: the running batch, batch-33.
+  line; if the cause stays unfound, the net and the line still ship and the CR says so (Part 1).
+  Destination: the running batch, batch-33.
+- Defaults for the night (2026-12-01, the Chief of Staff, on the owner's "Stop les questions", from
+  an advisor that read the code at 5776b305; an open point takes the default, taken for the owner):
+  the watcher never reads the forge itself, the net is one read asked of the server when the
+  watcher ends on its 2 h quiet (Part 2); `status` reads the hub's recorded last reads and makes no
+  forge call (Part 3); the cause stays unfound after a time-boxed look: ship the net and the line,
+  and say so (Part 1); a card sentence only where an old one becomes false, an `AGENTS.md` edit
+  only where a rule becomes false, tests parametrized in existing files within the 30 s allowance
+  of `just test`, a cause unfound said in Known gaps (Parts 4 and Evidence); a watcher page of the
+  cards edited: declared after CR-520 (the Order note above).
+- Answers to the spec-writer's four questions (2026-12-01, the Chief of Staff, cautious defaults
+  for the owner): (1) the watcher asks the server for one read at its quiet end, and prints one
+  line saying why when it cannot (Part 2); (2) `status` reads the hub's recorded reads and the
+  batch record, names a merged-with-no-event CR or says in one line the hub's read is absent or
+  stale, and reports an unreadable batch record (Part 3 and Part 1's last bullets); (3) the net
+  prints only (Part 2); (4) the incident's data is not available: "not found" is accepted (Part 1).
 
 ## Out of scope
 
 - The `arrived@1` "unknown to this chantier" side note: only looked at as a sign of H5; fixed here
   only if H5 proves a defect of this change's own area (the hub).
-- A new journal type, a payload change, or a change to the board's PRs page (`board/prs.py`), the
-  reading of `merged@1` by `order merged`, `chain_check`, `driver` or `facts`.
-- The net recording anything: no `merged@1` appended, no `order merged`, no message to an agent,
-  no batch record write. The steering session records, as today.
+- A new journal type, a payload change, a new op or a change to the published API, or a change to
+  the board's PRs page (`board/prs.py`), the reading of `merged@1` by `order merged`,
+  `chain_check`, `driver` or `facts`.
+- The net recording anything of its own: no `merged@1` appended by the watcher or `status`, no
+  `order merged`, no message to an agent, no batch record write. The steering session records, as
+  today.
+- A forge read in the watcher or in `status`, and an `AGENTS.md` exception for one.
+- A PR the record holds no link for: the net and the hub read only the links the record names
+  (H7 is looked at; a hand-back with no link is a rail, if the Driver finds it can happen).
 - A timer or a heartbeat that makes the hub read while no client is subscribed (the user's own
   rule of 2026-11-21 stands: the hub reads only while observed, or `--forge-always`).
 - The Foreman's watcher timer and the `events.wake_every` rule.
 
 ## Evidence
 
-- Tests, parametrized and offline (`connectors.read` replaced; no test reaches a forge, none
-  sleeps), in `tests/test_forge_hub.py` for the hub fixes (one case per hypothesis, as Part 1
-  says), and in a new `tests/test_missed_merges.py`:
-  - `missed_merges`: merged on the forge with no journal line -> one event; with a `merged@1` for
-    the CR and its PR -> none; the record already holds the CR merged -> none; a merge into
-    another CR's branch -> the `into_cr` words of `merged_text`; unreadable `batch.json` -> the
-    finding text; a failing read (`ChantierError`) -> `forge check not read: …`, no event; a batch
-    `paused` with an open PR and a `running` one with none -> as in `followed_batch`'s tests.
-  - The watcher's end: an `IDLE` end prints the missed-merge line before its end line (Chief of
-    Staff's and Foreman's); an `EVENTS` end, a `SEAT` end and `watch --once` read no forge
-    (assert `connectors.read` is not called).
-  - `status`: the line appears with the hub `idle`, `none running` and reading, once; none when
-    the journal has the line; a failed read leaves every other line and the exit code unchanged.
-  - Every existing test of `status` and of the watcher that has a PR link stays offline: the
-    Driver finds them (grep `connectors.read`, `World`) and makes the shared test fixture replace
-    the seam, with no flag or switch in the CLI to go without the read (no fallback).
+- Tests, parametrized and offline (`connectors.read` and `Board` replaced; no test reaches a
+  forge or a server, none sleeps), in the existing files (`tests/test_forge_hub.py` and
+  `tests/test_watch_events.py`, `tests/test_watch_foreman.py` with `tests/watch_fakes.py`, the
+  `status` tests that already cover the hub's lines), within `just test`'s 30 s allowance:
+  - Hub: one case per hypothesis H1 to H7, as Part 1 says; the entry's `merged` field written at a
+    read and cleared with the batch; one project's or provider's failure leaves the others' events.
+  - The watcher's end: an `IDLE` end whose `prs.get` answer has a row `why: merged` prints the
+    missed-merge line before its end line (Chief of Staff's and Foreman's); an answer with no such
+    row prints nothing; a failing call (no live server, no answer, a refusal) and an answer with an
+    `error` print the one `forge check not made at the end:` line with its reason and end with the
+    same code; an `EVENTS` end, a `SEAT` end, an `END`, `--stream` tellings and `watch --once`
+    make no call (assert the fake `Board`'s call is not made); no test makes the watcher read the
+    forge or the journal file.
+  - `status`: the merged-with-no-event line when the hub's `merged` list holds a CR the record and
+    the journal do not; none when the journal has the line, or the record holds the CR merged; the
+    absent-or-stale clause with the hub `idle`, `none running`, with no `read_at` and with a read
+    older than three cycles, none with a recent read; an unreadable `batch.json` named; no call to
+    the forge (assert `connectors.read` is not called); an entry with no `merged` field (an older
+    hub) reads as none.
+  - Every existing test of `status` and of the watcher that has a PR link stays offline.
 - `just check`, and `just eval-dry-run` (a change under the CLI's `src/`); the long gate
   `scenario` on the pipeline's ubuntu job, and locally at the PR's head (`chantier gate <cr>
-  scenario`, the Windows rule of `AGENTS.md`). The Driver reads the scenario's `status` calls: a
-  scenario run reaches no real forge, so its `status` shows the `forge check not read` clause or
-  none, and any scenario assertion on `status` output that this changes is updated, not skipped.
-- The PR names, for each of H1 to H6, proven, cleared or not tried, with the test.
+  scenario`, the Windows rule of `AGENTS.md`). The Driver reads the scenario's `status` and `watch`
+  calls: a scenario run reaches no real forge or server answer for `prs.get`, so any assertion on
+  `status` or watcher end output that this changes is updated, not skipped.
+- The PR names, for each of H1 to H7, proven, cleared or not tried, with the test; when none is
+  proven, its Known gaps say "the cause of the three missed merges was not found".
 
 ## Questions for the Chief of Staff
 
-1. The body assumes the watcher runs the end check itself, which needs the named exception in
-   `AGENTS.md` (Part 4). The alternative is that the watcher asks the surface server for one
-   immediate read of the project and prints its answer, with no forge reader added, but it then
-   fails exactly when the server link is the problem (H4, a stray or absent server). Recommended:
-   the watcher reads itself. Which?
-2. The body assumes `status` reads the forge on every call while a batch is running or paused with
-   an open PR. The alternative is to read only when the hub is `idle`, `none running` or its last
-   read is older than a minute or carries an error: one fewer forge call per `status`, but a hub
-   that reads fine and still misses (the incident, if H1 to H3 are not the cause) is not caught.
-   Recommended: every call. Which?
-3. The body prints the missed merge and records nothing in the journal. The alternative is to
-   append the `merged@1` line (source `cli`, one append function, no duplicate whatever writes it
-   later, by its key), so a Foreman's or another watcher's cursor carries it. Recommended: print
-   only. Which?
-4. Does the owner still hold the incident's data (the okf surface's `forge-journal.jsonl`, the
-   `hub` and `server` entries of its `server.json`, the batch-09 `batch.json` as it stood at the
-   merges)? If so, put a copy outside the CR's folder (it can hold paths) and name where, so the
-   Driver can read it. Without it the cause comes from the hypotheses' tests only, and "not found"
-   is the likely outcome for anything but H1 to H3.
+1. Answer 3 says the net appends nothing to the journal. The existing `prs.get` read the watcher
+   asks for does, on a fresh read, append one `merged@1` for a merge the record does not hold (the
+   board's PRs-page write, named in `AGENTS.md`, unchanged here). The spec takes it as the
+   server's, not the net's, and ships no new op. If the owner wants the net to leave no line at
+   all, the way is a new read-only op that answers the rows without that write (a published API
+   change, the protocol file and its docs). Which: keep `prs.get` (recommended), or a new
+   read-only op?
