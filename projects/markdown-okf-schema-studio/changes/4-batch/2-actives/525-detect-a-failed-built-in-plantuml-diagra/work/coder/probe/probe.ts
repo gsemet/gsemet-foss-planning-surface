@@ -575,6 +575,8 @@ async function main(): Promise<void> {
     }
   }
 
+  // R5 is about a candidate's answer: pictures are also compared without the text of <text>.
+  const noText = (svg: string | null): string | null => svg === null ? null : svg.replace(/(<text\b[^>]*>)[^<]*(<\/text>)/gu, "$1$2");
   // Twins against the picture each imitates.
   const twins: string[] = [];
   for (const entry of cases.filter((candidate) => candidate.group === "twin")) {
@@ -584,9 +586,12 @@ async function main(): Promise<void> {
       const strip = (svg: string): string => svg.replace(/<\?plantuml-src [^?]*\?>/gu, "");
       const a = parsed.get(base)!;
       const b = parsed.get(own)!;
-      const lines = [`${entry.id}@${mode} vs ${entry.twinOf}@${mode}: ${strip(own) === strip(base) ? "identical string but for the plantuml-src instruction" : "differs"}`,
+      const sameMarks = noText(strip(own)) === noText(strip(base));
+      const verdict = strip(own) === strip(base) ? "identical string but for the plantuml-src instruction"
+        : sameMarks ? "identical but for the plantuml-src instruction and the text of <text>" : "differs";
+      const lines = [`${entry.id}@${mode} vs ${entry.twinOf}@${mode}: ${verdict}`,
         `  elements ${a.elements.length} vs ${b.elements.length}; marks of the failure absent from the twin: ${a.features.filter((feature) => !b.features.includes(feature)).length}`];
-      if (strip(own) !== strip(base)) {
+      if (!sameMarks) {
         for (let at = 0; at < Math.max(a.elements.length, b.elements.length); at += 1) {
           if (a.elements[at] !== b.elements[at]) lines.push(`  element ${at}\n    failure: ${a.elements[at]}\n    twin:    ${b.elements[at]}`);
         }
@@ -638,8 +643,6 @@ async function main(): Promise<void> {
   write("twins.txt", `${twins.join("\n")}\n`);
   write("outside.json", outsideReport);
   const checks = exports_.flat();
-  // R5 is about a candidate's answer: the pictures that differ are also compared without the text of <text>.
-  const noText = (svg: string | null): string | null => svg === null ? null : svg.replace(/(<text\b[^>]*>)[^<]*(<\/text>)/gu, "$1$2");
   const textsOf = (svg: string | null): string[] => [...(svg ?? "").matchAll(/<text\b[^>]*>([^<]*)<\/text>/gu)].map((match) => match[1]!.trim());
   const textPairs: Record<string, number> = {};
   const outsideText = differences.filter((key) => {

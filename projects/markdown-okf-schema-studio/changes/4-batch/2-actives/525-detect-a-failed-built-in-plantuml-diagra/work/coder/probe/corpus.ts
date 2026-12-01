@@ -386,21 +386,19 @@ export function chromiumTestCases(root: string): Case[] {
 const hidden = (size: number, text: string): string => `<color:transparent><size:${size}><font:sans-serif>${text}</font></size></color>`;
 const PAD = hidden(12, "<U+0020>") + hidden(6, "<U+0020>");
 
+// One boxless mindmap node holding every line. The texts are shorter than the failure's (the text
+// of <text> is never a candidate); hidden text sets every position and the picture's size.
 function unsupportedTwin(): string[] {
   const text = [
-    "<b>Diagram not supported by this release of PlantUML</b>", "<U+0020>",
-    'Sorry, but the following directive ""@startmath"" is not recognized.', "<U+0020>",
-    "Possible causes:", "- Typo in the directive or incorrect syntax.",
-    "- The directive was added in a newer PlantUML release.", "<U+0020>",
-    "Suggested actions:", "- Check the directive spelling and syntax.",
-    "- Upgrade PlantUML to the latest version.",
-    "- Consult the documentation: https://plantuml.com",
+    "<b>Diagram", "<U+0020>", 'Sorry, but the following directive ""@startmath"" no.', "<U+0020>",
+    "Causes:", "- Typo.", "- Newer.", "<U+0020>", "Actions:", "- Check.", "- Upgrade.", "- Read.", "<U+0020>",
   ];
-  const body = text.map((line) => `${PAD}<size:12><font:sans-serif>${line}`);
-  body[0] = hidden(17, "<U+200B>") + body[0];
-  body[2] += `</font></size>${PAD}`;
-  body.push(`${PAD}<size:14><font:sans-serif><sup><U+0020></sup></font></size>${hidden(17, "<U+200B>")}`);
-  return ["@startcreole", ...body, "@endcreole"];
+  const body = text.map((line) => hidden(3, "-") + line);
+  body[0] = `<color:transparent><size:15><font:Courier><U+200B></font></size></color>${body[0]}`;
+  body[2] += hidden(3, "r".repeat(21));
+  body[body.length - 1] += "<color:transparent><size:8><sub><U+200B></sub></size></color>";
+  const style = ["<style>", "mindmapDiagram {", " node {", " FontName sans-serif", " FontSize 12", " }", "}", "</style>"];
+  return ["@startmindmap", "skinparam padding 1", ...style, `*_:${body[0]}`, ...body.slice(1, -1), `${body[body.length - 1]};`, "@endmindmap"];
 }
 
 const dataTwin = (word: string): string[] => ["@startcreole",
