@@ -442,7 +442,12 @@ r3("r3_img_data", uml("title <img data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0
 r3("r3_preserve_aspect_ratio", uml('skinparam preserveAspectRatio cr525" data-cr525="1', "class A"));
 r3("r3_dimension_style", uml("skinparam svgDimensionStyle false", "class A"));
 r3("r3_qualified_name", uml('class "a\\" data-cr525=\\"1" as X', 'class "<!--cr525-->" as Y'));
-r3("r3_stereotype", uml('class A <<a" data-cr525="1>>', 'rectangle "r" <<<!--cr525-->>>'));
-r3("r3_group_name", uml('package "p\\" data-cr525=\\"1" {', "class A", "}"));
+r3("r3_stereotype", uml("class A <<a' data-cr525='1>>"));
+r3("r3_stereotype_comment", uml("class A <<x<!--cr525-->y>>"));
+r3("r3_group_name", uml("package \"p' data-cr525='1\" {", "class A", "}"));
+r3("r3_group_name_comment", uml('package "<!--cr525-->" as P {', "class A", "}"));
+r3("r3_link_valid", uml("class A [[http://example.com/cr525{cr525 tip} cr525]]", "title [[http://example.com/t{cr525} label]]"));
+// Colours the author chooses: the SVG carries them as attribute values.
+r3("r3_author_colors", uml("skinparam backgroundColor #000000", "title <color:#33FF02>T</color>", "class R #33FF02", "class A #FF0000"));
 
 export const staticCases: readonly Case[] = cases;

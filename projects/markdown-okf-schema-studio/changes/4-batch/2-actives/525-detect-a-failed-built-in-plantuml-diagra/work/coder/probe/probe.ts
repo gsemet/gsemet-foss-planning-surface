@@ -518,9 +518,12 @@ async function main(): Promise<void> {
         const instruction = read.piData.find((data) => data.startsWith("plantuml-src "));
         if (instruction) {
           const decoded = decodeSource(instruction.slice("plantuml-src ".length).trim());
+          // The engine encodes lines it takes from the source (for @startuml, those inside the block,
+          // some prefixes removed): "taken from the source" means each is part of a source line.
           const given = entry.lines.join("\n");
-          const seen = (entry.file ? given : given.replace(/\u0000/gu, "�")).trim();
-          piSource = decoded === undefined ? "undecodable" : decoded.replace(/\r/gu, "").trim() === seen ? "the source" : "other";
+          const seen = (entry.file ? given.replace(/\u0000/gu, "") : given.replace(/\u0000/gu, "�")).split("\n");
+          piSource = decoded === undefined ? "undecodable"
+            : decoded.replace(/\r/gu, "").split("\n").every((line) => seen.some((own) => own.includes(line.trim()))) ? "taken from the source" : "other";
         }
         sourceMarks[`${entry.group} ${piSource}`] = (sourceMarks[`${entry.group} ${piSource}`] ?? 0) + 1;
         const features = new Set([...read.features, ...(piSource === "none" ? ["no:plantuml-src"] : [])]);
