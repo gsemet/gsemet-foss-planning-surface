@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Drivers autocompact at 400k, a 500k safety stop, both configurable",
-  "summary": "Drivers compact themselves (about 400k by default, host dependent) instead of handing back early; a 500k maximum ends a Driver whose autocompact fails. Both configurable. Owner, 2026-11-27: stays in backlog P1. Spec to rewrite; open points in 02-answers.md.",
+  "title": "Drivers autocompact at 300k; a 400k maximum ends one; both configurable",
+  "summary": "Two settings replace the 115k and 130k figures: autocompact 300k (host-dependent) and a 400k maximum that ends a Driver whose autocompact fails. Both in chantier.yaml and the board; playbook --context lists them. Spec ready, two open questions on the QA Driver.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "80e2e69560bcc1054b193a15996b09f9ec358184ba086f363c982ea6edba0b8c",
-    "02-answers.md": "e59814631d014a0bf90d04ad6f1ae58f3d157b4cdedd5235244c08f6b5176b68",
+    "01-intent.md": "e599a45fd5c6944343c3b12bcc733dd5c59f23edec2aa9f6a434743e30ecf663",
+    "02-answers.md": "c746fa4211bcd83420657822aca41abe46d17eefebdd3f8793df9b3321b75179",
+    "03-change-spec.md": "1b0a6dfac98703dad9f1bc607c85d83aec404c69ebfd2a00fce2427a9a2bf94d",
     "intake/request.md": "891d18e54f8080d7d058f1e029e8fc3053cd1b2a30ae94d9b61dc560aa0a999e"
   },
-  "summarized": "2026-11-27T13:10:13Z"
+  "summarized": "2026-12-01T23:32:48Z"
 }

@@ -37,3 +37,14 @@ point below is decided by the Chief of Staff with the cautious default, marked "
    Tests parametrized in the existing hub and event-type test files. The `AGENTS.md` hub paragraph is
    edited only where its list ("one line per merge ... and nothing else") becomes false; the
    published API's docs and the planning-folder doc list the new line.
+10. **Type name (taken for the owner).** `pr-conflicting@1`, the same four fields as `checks-red@1`,
+    as the specification proposes. A published `name@1` never changes: the owner may overturn it
+    before the Driver starts.
+11. **A conflict that clears and returns on an unchanged head (taken for the owner).** Not told
+    again: the key is the PR and its head sha, as `checks-red@1`. A Driver's rebase moves the head,
+    so the usual episode is told. This corrects point 4's "again if it clears": the key wins.
+12. **Which CRs are told (taken for the owner).** Every CR of the batch with an open PR the record
+    holds, a working one included (point 3). A rebase already asked suppresses the steering
+    session's note.
+13. **Spec critic (taken for the owner).** None: the `AGENTS.md` edit is one list made false, not a
+    rewrite.

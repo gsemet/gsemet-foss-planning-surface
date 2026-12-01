@@ -1,6 +1,6 @@
 # CR-519 verification
 
-Head: fc52f44a5e58881a849908ceff7382be6776c56d
+Head: cb81bc15dbd8a1ca9af6cf0e46552e007802d556
 
 Base: `0830cbb3dbacf3e8637998576202221e46d559df` (`git rev-parse fc52f44^` = the CR-518 branch tip);
 `git ls-remote origin refs/heads/chantier/batch-33/cr-519-...` = `fc52f44a5e58...`; `gh pr view 508`
@@ -110,5 +110,37 @@ green at fc52f44 (`gh pr checks 508`) and this verification passes.
 `just check (macos-latest) pass`, `(ubuntu-latest) pass`, `(windows-latest) pass`,
 `just eval-dry-run (ubuntu-latest) pass`, `just scenario (ubuntu-latest) pass`. Long
 gate waived for this CR (O-11, stack; validated by CR-546).
+
+## 7. Restack check at cb81bc1 (base dc8ab04, one conflict in docs/protective-rules.md)
+
+Claims 1-6 above were judged at fc52f44 and are carried or re-run below. All judged at
+cb81bc15dbd8a1ca9af6cf0e46552e007802d556 in the CR's worktree.
+
+- Proof script, rerun against the new base (`python work/scratch/proof.py <worktree> dc8ab04`,
+  exit 0, `verifier/evidence/proof-cb81bc1.txt`): 48 `OK` lines, the same five section-2 edits,
+  `sets: 48, pages: 83`, `references/ bytes: base 595254, head 591162 (-4092)`,
+  `PROOF PASSED (0 difference(s))`. Same -4092 as at fc52f44: the move changed neither side.
+- No -pN file and no part marker: `git ls-files skills/chantier/references | grep -cE -- '-p[0-9]+\.md$'`
+  -> `0` (base dc8ab04: `83`); `grep -rnE '\(part [0-9]+ of [0-9]+\)' skills/chantier/references`
+  -> no output. `topics.json`: no `-pN` reading, and every `topics/*.md` it names exists (script: `pN refs: []`,
+  `missing files: []`).
+- protective-rules homes (the conflicted file): `git show dc8ab04:docs/protective-rules.md` with
+  `s/(topics\/[a-z0-9-]+)-p[0-9]+\.md/.md/g` applied is identical to `docs/protective-rules.md`
+  at cb81bc1 (`diff` silent: `SAME_AFTER_NORMALISING`), so the CR-518 side's text (e.g. the new R2 row)
+  is kept and only the page names changed; no `-pN` name left in it; all 108 file homes it names resolve
+  under `references/`, but `02-answers.md` and `03-change-spec.md`, which are CR files named in the
+  text and equally present at dc8ab04. `docs/incidents.md` and `evals/ticket-summary/RUNBOOK.md`
+  carry no conflict marker and no `-pN` name.
+- help: `help board` -> `--- references/topics/board.md ---`; `help direct-mode-switch` ->
+  `--- references/topics/direct-mode-switch.md ---` then `--- references/topics/direct-mode-back.md ---`;
+  `help` first line `topics: 192; help <topic> prints one, ...` (same as at fc52f44).
+- No page target: `git grep -n -I -e '1,500' -e '1500 bytes' -- . ':!docs/proofs/' ':!evals/results/'`
+  -> no output (exit 1).
+- `just check` at cb81bc1, NO_COLOR unset, from the worktree: exit 0, `3078 passed, 39 skipped in 266.29s`,
+  `release-notes ... ok` (`verifier/evidence/just-check-cb81bc1.txt`); it holds
+  `test_no_topic_page_is_cut_in_parts`.
+- Long gate not run (waived, O-11, stack). Worktree clean at cb81bc1.
+
+Result: PASS.
 
 VERIFIED
