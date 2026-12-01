@@ -62,11 +62,11 @@ The store's reads are shared by the board, the CLI and the Griller, and the move
 
 - `glob` through a link that leaves the folder gives an empty list, not `FileNotFoundError`: the store already gives `[]` for `glob` of a missing folder, and one rule for "absent" is what the change asks.
 - The new link tests sit in a new test file with a small helper module, not in the existing files: adding them there pushed three test files past the repository's 400-line cap, and `just check` failed on it. The cases are the specified ones.
-- A link removed at the move is not put back if the batch's write is rolled back by a later refusal (the move itself is not undone either way).
 
 ## Known gaps
 
 - No real board was started on this branch: the start failure is proved by the fingerprint and board-state tests with a link out and a dangling link under a finished change request's `work/scratch/`, not by `chantier serve`. The board must be restarted on the merged build to confirm it starts on the junction that stopped it.
+- A link removed at the move is not put back if a later refusal rolls the batch's write back; the links stay gone.
 - Links of dropped change requests and of the archive step are not removed (only the move to done and the abandoned release are).
 - No visual change, so no screenshot.
 
