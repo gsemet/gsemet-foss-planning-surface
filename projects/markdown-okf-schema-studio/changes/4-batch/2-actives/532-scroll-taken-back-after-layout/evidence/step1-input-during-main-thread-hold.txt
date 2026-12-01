@@ -1,0 +1,14 @@
+# CR-532 step 1: which input reaches the page's main thread, and when, while it is held 400 ms
+# commands, from the CR worktree: fnm exec -- node <this folder>/wheel-hold.cjs ; fnm exec -- node <this folder>/input-hold.cjs
+
+## wheel-hold.cjs (a wheel of 100 sent when the page holds its thread; four launch configurations)
+default 156.0.8078.4 wheel resolved after 400 ms; hold-start@50 y=0 hold-end@450 y=0 wheel@459 y=100 scroll@459 y=100
+threaded 156.0.8078.4 wheel resolved after 401 ms; hold-start@47 y=0 hold-end@447 y=0 wheel@460 y=100 scroll@460 y=100
+channel chromium 156.0.8078.4 wheel resolved after 401 ms; hold-start@151 y=0 hold-end@552 y=0 wheel@570 y=100 scroll@570 y=100
+channel chromium threaded 156.0.8078.4 wheel resolved after 401 ms; hold-start@110 y=0 hold-end@510 y=0 wheel@529 y=100 scroll@529 y=100
+
+## input-hold.cjs (an animation frame callback RAF-PASS is pending while the thread is held; the input is sent at hold-start)
+wheel frame-layout@51 y=0 hold-start@51 y=0 hold-end@451 y=0 RAF-PASS@452 y=0 wheel@468 y=100 scroll@468 y=100
+PageDown frame-layout@40 y=0 hold-start@40 y=0 hold-end@441 y=0 keydown@441 y=0 scroll@441 y=525 RAF-PASS@441 y=525
+ArrowDown frame-layout@40 y=0 hold-start@40 y=0 hold-end@440 y=0 keydown@441 y=0 scroll@441 y=40 RAF-PASS@441 y=40
+Space frame-layout@48 y=0 hold-start@48 y=0 hold-end@449 y=0 keydown@449 y=0 scroll@449 y=525 RAF-PASS@449 y=525

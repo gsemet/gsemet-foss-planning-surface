@@ -1,0 +1,112 @@
+$ just check  (exit 0)
+6286 lines of output; command lines and result lines kept below, last 60 lines at the end.
+
+just --unstable --fmt
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run compile
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:min-vscode
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:boundaries
+> node scripts/check-boundaries.mjs
+check-boundaries: passed (414 modules)
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:limits
+> node scripts/check-file-sizes.mjs
+check-limits: passed (1407 files, 0 on the size baseline)
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:exports
+> node scripts/check-unused-exports.mjs
+check-exports: no unused export in 414 module(s) of src/
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:markers
+> node scripts/check-marker-companions.mjs
+check-markers: 11 companion file(s), 462 in-force SwRS marked, 12 files on the marker baseline
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:settings
+check-settings: passed (21 settings)
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run test:clip-kit
+ℹ tests 56
+ℹ pass 56
+ℹ fail 0
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run test:unit
+✔ the oldest place goes only when the cap is passed, never at exactly the cap (0.2436ms)
+✔ every id passed to the writer in a suite is registered (no literal id the registry does not know) (25.2135ms)
+✔ accepts passed integration and visual artifacts from the current campaign (1.0523ms)
+✔ rejects an artifact created with a different command even when its status passed (0.1151ms)
+ℹ tests 5589
+ℹ pass 5582
+ℹ fail 0
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run test:contracts
+ℹ tests 0
+ℹ pass 0
+ℹ fail 0
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run test:security
+ℹ tests 116
+ℹ pass 116
+ℹ fail 0
+uv run --group docs --group release --group requirements pytest test/build/test_release.py test/build/test_select_e2e_run.py test/build/test_guideline_isolation.py test/build/test_workflows.py test/build/test_plugin_manifests.py test/build/test_table_bar_flow.py test/build/test_check_main_paths.py test/build/test_no_merge_commits.py test/build/test_changelog_refs.py test/build/test_unpack_vsix.py test/build/test_visual_parts.py
+======================= 298 passed in 105.25s (0:01:45) =======================
+uv run --no-sync python scripts/release_notes.py --check
+uv run --no-sync --group requirements okfreq validate requirements --check-links --project-root .
+1231 requirements, 0 errors, 35 warnings
+uv run --no-sync --group requirements okfreq lint requirements --check --check-links --project-root .
+uv run --no-sync --group requirements okfreq update-coverage requirements --check
+uv run --no-sync --group requirements python scripts/check_main_paths.py requirements
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+--- last 60 lines ---
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'b.png "T"' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'a.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-153.md: Broken cross-link 'b.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-153.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-203.md: Broken cross-link 'name' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-203.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md: Broken cross-link 'address' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md: Broken cross-link 'address' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link '<url>' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+uv run --no-sync --group requirements okfreq lint requirements --check --check-links --project-root .
+W2 <worktree>\requirements\tiers\log.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\log.md'
+W2 <worktree>\requirements\tiers\log.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\log.md'
+W2 <worktree>\requirements\tiers\log.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\log.md'
+W2 <worktree>\requirements\tiers\swrs\block-editing\SwRS-MDOKFSTUDIO-BLOCK-069.md: Broken cross-link 'image.png' in '<worktree>\requirements\tiers\swrs\block-editing\SwRS-MDOKFSTUDIO-BLOCK-069.md'
+W2 <worktree>\requirements\tiers\swrs\gfm\SwRS-MDOKFSTUDIO-GFM-016.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\gfm\SwRS-MDOKFSTUDIO-GFM-016.md'
+W2 <worktree>\requirements\tiers\swrs\gfm\SwRS-MDOKFSTUDIO-GFM-018.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\gfm\SwRS-MDOKFSTUDIO-GFM-018.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\index.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\swrs\palette-slash\index.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\index.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\swrs\palette-slash\index.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\index.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\index.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\index.md: Broken cross-link 'name' in '<worktree>\requirements\tiers\swrs\palette-slash\index.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\index.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\index.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\index.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\index.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md: Broken cross-link 'The%20Guide.md' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md: Broken cross-link '../img/logo.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md: Broken cross-link 'plain.md' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-039.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-039.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-092.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-092.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-092.md: Broken cross-link 'pic.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-092.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-092.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-092.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'pics/cat.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'a.png "T"' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'b.png "T"' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'a.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md: Broken cross-link 'path' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-153.md: Broken cross-link 'b.png' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-153.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-203.md: Broken cross-link 'name' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-203.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md: Broken cross-link 'address' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md: Broken cross-link 'address' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-217.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link 'url' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 <worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md: Broken cross-link '<url>' in '<worktree>\requirements\tiers\swrs\palette-slash\SwRS-MDOKFSTUDIO-PALETTE-264.md'
+0 indexes would change
+0 requirement OKF projections would change
+uv run --no-sync --group requirements okfreq update-coverage requirements --check
+0 files would change
+uv run --no-sync --group requirements python scripts/check_main_paths.py requirements
+main paths: 96 StRS checked, 625 SwRS citations, all valid
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+
+> markdown-okf-schema-studio@1.13.0 check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+use case diagrams: 94 StRS checked, all parse (Mermaid 12.2.0)

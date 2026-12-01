@@ -113,10 +113,10 @@ commits and the dependency change in the lock file.
   - SwRS DIAG-133 (broken scene): `diagramRuntime.ts`, `excalidrawScene.ts` / `excalidrawScene.test.ts`, `excalidrawPage.test.ts`
   - SwRS DIAG-134 (file forms and image links): `diagramFigures.ts` / `diagramFigures.test.ts`, `excalidrawForms.test.ts`
   - SwRS DIAG-135 (options): `diagramFigures.ts`, `diagramRuntime.ts` / `excalidrawForms.test.ts`, `diagramRuntime.test.ts`
-  - SwRS DIAG-136 (read, refusals, redraw): `diagramFiles.ts`, `diagramRefusal.ts` / `excalidrawForms.test.ts`
-  - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`
+  - SwRS DIAG-136 (read, refusals, redraw): `diagramFiles.ts`, `diagramRefusal.ts` / `excalidrawForms.test.ts`, `diagramFigures.test.ts`, `diagramFiles.test.ts`
+  - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`, `diagramFileClick.test.ts`
   - changed: SwRS DIAG-128 (export), DIAG-129 (script loading), DIAG-068 (shared refusal texts)
-- [ ] Local gates: `just check` and the unit suite pass at the round's head (5695 tests); `just preflight` pending
+- [ ] Local gates: `just check` and the unit suite pass at the round's head (5698 tests); `just preflight` pending
 - [ ] Review
 - [ ] CI green
 
