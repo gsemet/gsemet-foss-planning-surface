@@ -13,3 +13,7 @@ Grill, 2026-12-01:
 4. batch-leave-Q2, may a release CR that already did an irreversible action (a tag pushed, the publication not done) leave: « B. Refusé ». As soon as one irreversible action is done, the release stays in its batch.
 5. batch-leave-Q3, the approvals given to a release CR that leaves: « A. Elles tombent ». They are asked again if it comes back to a batch.
 6. batch-leave-Q4, the fix CRs of a release CR that leaves: « A. Elles restent ». Each leaves only on the user's request.
+7. batch-leave-Q5, which CRs each release waits for when a batch holds several: « Par défaut toutes les autres, l'utilisateur peut donner d'autres instructions ».
+8. batch-leave-Q6, releases of one batch one at a time or in parallel: « A. Une à la fois ». In the order they were added.
+9. batch-leave-Q7, the grant (autonomous releases, fixes, budget): « A. Par release ». Each release CR has its own approvals and its own grant.
+10. batch-leave-Q8, the change request `many-releases-per-batch` (P1): « Corbeille si on a traiter tous les points de l’ancienne CR ». Moved to the trash only if every point of that request is handled here; its words: « Ah met un CR pour chantier: un batch peut avoir autant de release qu'il le souhaite, en P1 » (2026-11-27). Its points: several release CRs per batch; which CRs each waits for (answer 7); the cards and help topics that say one release per batch; the grant and the approvals (answers 5 and 9); how the close treats several releases.
