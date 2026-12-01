@@ -51,8 +51,8 @@ HOL's scanner is published on PyPI as `plugin-scanner` (Apache-2.0; the old name
 `codex-plugin-scanner` is now a 2.0.x compatibility alias; HOL ran 3.24.2, the latest on 2026-12-01 is
 3.61.0). Its console script is `plugin-scanner`; `plugin-scanner scan . --fail-on-severity high` and
 `--format sarif|json --output <file>` exist; network use is opt-in (`verify --online`,
-`submit --online`); Cisco analysers are an optional extra. Read in the wheels of 3.24.2 and 3.61.0
-(not run):
+`submit --online`); Cisco analysers are an optional extra. Read in the wheels of 3.24.2 and 3.61.0,
+and 3.61.0 run once (last bullets):
 
 - The interface checks (`PLUGIN_JSON_INTERFACE_*`) read only `.codex-plugin/plugin.json`
   (`checks/manifest.py`, `load_manifest`). Neither `plugin.json` (Agent Plugins 1.0.0) nor
@@ -66,29 +66,67 @@ HOL's scanner is published on PyPI as `plugin-scanner` (Apache-2.0; the old name
 - `HARDCODED_SECRET` matches `token\s*[=:]\s*["']([^\s"']{8,})` (case-insensitive):
   `const ownerToken = "owner-token";` at line 55 of
   `.agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs`.
-- `DANGEROUS_DYNAMIC_EXECUTION` matches `\beval\s*\(` or `new\s+Function\s*\(`: `page.$$eval(` at
-  line 191 of `.agents/skills/markdown-studio-exploratory-qa-claude/scripts/qa.mjs` (`$` is not a
-  word character, so `\b` holds before `eval`).
+- `DANGEROUS_DYNAMIC_EXECUTION` in 3.24.2 matches `\beval\s*\(` or `new\s+Function\s*\(`:
+  `page.$$eval(` at line 191 of `.agents/skills/markdown-studio-exploratory-qa-claude/scripts/qa.mjs`
+  (`$` is not a word character, so `\b` holds before `eval`). 3.61.0 matches a direct call only
+  (`(?<![\w$.#])eval\s*(?:\?\.)?\s*\(`, so `$$eval` and `x.eval(` no longer match) and still
+  `new\s+Function\s*\(`, as plain text (comments included) in `.py`, `.js`, `.ts`, `.jsx`, `.tsx`,
+  `.mjs`, `.cjs` files outside `node_modules`, `.git`, `dist`, `.next`, `coverage`, `__pycache__`,
+  `.venv`, `venv`.
 - `DEPENDABOT_MISSING` wants `.github/dependabot.yml` with a `github-actions` entry (otherwise
   `DEPENDABOT_GITHUB_ACTIONS_MISSING`); `CODEXIGNORE_MISSING` wants `.codexignore` at the root.
 - The scanner skips `node_modules`, `.git`, `.venv`, `dist`, `coverage`, `__pycache__`, but not
   `out/`.
 - "Continuous scanner CI not detected" is computed by the registry, not by the package: its rule is
   not known.
+- **3.61.0 run** (`plugin-scanner scan <export> --format json`, on the pointer export of 860e9424
+  described below, with the proxy variables of section 4.1 pointing to a dead port; exit 0, as no
+  `--fail-on-severity` was given): grade C, 8 high and 3 low.
+  - High, `HARDCODED_SECRET`: `vscode-ui.test.mjs` line 55 (the HOL finding), and the two
+    `const SECRET = "PRIVATE-KEY-MATERIAL";` test constants of
+    `test/security/readOnlyRoot.requirements.test.ts` (16) and `test/session/readOnlyImages.test.ts`
+    (17).
+  - High, `DANGEROUS_DYNAMIC_EXECUTION`, five files: `esbuild.mjs` (line 86, a `new Function(...)` that
+    loads the bundled page assets at build time); `src/page/modules/vegaPreview.ts` (line 4, the
+    words "no eval (see" in a comment); `test/build/test_workflows.py` (802);
+    `test/page/modules/vegaChart.test.ts` (83); `test/visual/capture_final_checks.py` (573, a
+    `new Function` in a script run in the page). `qa.mjs`'s `$$eval` is no longer reported.
+  - Low: `DEPENDABOT_MISSING` (two), `SECURITY_MD_MISSING`.
+  - No `CODEXIGNORE_MISSING` and no `PLUGIN_JSON_INTERFACE_*`: the Codex target of the marketplace is
+    skipped ("local plugin manifest not found": there is no `.codex-plugin/plugin.json`); those checks
+    run once the manifest exists.
+  - Its code-quality findings carry no line number and `\` paths on Windows; its secret findings carry
+    a line and `/` paths.
+- Suppression in 3.61.0 is coarse: a whole rule (`[rules] disabled` in `.plugin-scanner.toml`, or a
+  `--baseline` file of rule ids), or a path glob (`[scanner] ignore_paths`, `fnmatch` on the finding's
+  path as reported, which hides every rule for that file). There is no line-level comment.
 
 **detect-secrets** (Yelp, PyPI, Apache-2.0): 1.5.0 is the latest (2024-05-06), one pure-Python wheel
 (`py3-none-any`), dependencies `pyyaml` and `requests`; it resolves with `semgrep==1.187.0` for
-Python 3.12 (`uv pip compile`). Run with `uvx` on this machine, on an export of `main` 860e9424
-(`git archive`):
+Python 3.12 (`uv pip compile`). Run with `uvx` on this machine, on a pointer export of `main` 860e9424
+(`git archive` with the LFS filter off, below and section 4.6):
 
-- `detect-secrets scan --all-files --no-verify <tree>` takes about 10 seconds and finds 13 strings in
-  8 files, all false positives: hex digests and commit SHAs in `guidelines.lock.json` (lines 16, 23),
+- `git archive` runs the LFS smudge filter on this machine: Git for Windows sets `filter.lfs.smudge`,
+  `filter.lfs.process` and `filter.lfs.required=true` in its system gitconfig, and
+  `git archive 860e9424 images/logo.png` gives the PNG. With
+  `git -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false archive ...`, or with
+  `GIT_LFS_SKIP_SMUDGE=1`, it gives the pointer text (both checked). The tree has 307 LFS files. The CI
+  checkout fetches no LFS object, so an export that smudges would download them or fail there.
+- `detect-secrets scan --all-files --no-verify`, run from inside the pointer export, takes about 13
+  seconds and finds 13 strings in 8 files (recounted on the pointer export: the pointers'
+  `oid sha256:` lines add none), all false positives: hex digests and commit SHAs in `guidelines.lock.json` (lines 16, 23),
   `test/build/perf547ThreadIndex.test.ts` (24, 26, 27), `test/core/preview/commentStyles.test.ts`
   (17), `test/site/poGallery.test.ts` (37), `test/site/reviewIndexText.test.ts` (6); three
   "Base64 High Entropy String" in the `previous-campaigns` front matter line of
   `.agents/skills/markdown-studio-exploratory-qa-claude/SKILL.md` (line 8); the test constant
   `const SECRET = "PRIVATE-KEY-MATERIAL";` in `test/security/readOnlyRoot.requirements.test.ts` (16)
   and `test/session/readOnlyImages.test.ts` (17) ("Secret Keyword").
+- `scan --baseline <file>` skips as a target only the file it names, as a path from the working
+  folder. Run from inside the export with the export's own `.secrets.baseline`, it reports the same 13
+  strings and does not read the baseline as a target. Run with a copy outside the export, it also
+  scans the export's `.secrets.baseline` and reports 37: 24 more, all in that file (its hashed secrets
+  are quoted hex strings). Every run would then add the previous run's hashes: no allowance can
+  close it.
 - Without `--no-verify`, the plugins that can check a secret against its service (Slack, Stripe and
   others) make network calls: the scan is offline only with `--no-verify`.
 - `--all-files` is needed on an export (no `.git`, so no `git ls-files`).
@@ -108,6 +146,25 @@ semgrep 1.187.0 (PyPI, LGPL-2.1-or-later, still the latest on 2026-12-01) ships 
 `manylinux_2_34_x86_64` wheels. `src/` at 860e9424 has no telemetry and no network call (`git grep`
 for `fetch(`, `telemetry`, `https.request`, `net.connect`, `XMLHttpRequest`, `WebSocket(`: none; its
 URLs are XML namespaces and a Vega schema).
+
+Checked by running semgrep 1.187.0 (Python 3.12) on a probe folder holding one `eval(` file per
+folder, with a one-rule config:
+
+- With no `.semgrepignore`, semgrep applies its built-in default list: `test/`, `tests/`, `build/`,
+  `dist/`, `vendor/`, `node_modules/` and `*.min.js` were not scanned. A `.semgrepignore` replaces that
+  list: one naming only `node_modules/` let `test/`, `tests/`, `build/`, `dist/`, `vendor/` and
+  `*.min.js` be scanned.
+- It takes the project root from the enclosing git repository and reads `.gitignore` and
+  `.semgrepignore` there, not in the scanned folder. An export under a checkout's `out/` (ignored by
+  that checkout's `.gitignore`) gave zero files scanned and exit 0. With `--no-git-ignore` it scanned
+  files, but still with the default list: the export's own `.semgrepignore` was not read.
+- `--project-root .` (it needs `--semgrepignore-v2` in 1.187.0), run from inside the export, makes the
+  export the root of a project without version control: semgrep reads the export's `.semgrepignore`
+  and no `.gitignore` (a `.gitignore` in the export naming `src/` did not skip `src/`).
+- `nosemgrep: <rule-id>` on the finding's line suppresses it, also with text after the id
+  (`// nosemgrep: no-eval -- reason`) and after another comment on the line
+  (`# noqa: S307  # nosemgrep: ...`); a different rule id does not suppress it. Result paths use `\` on
+  Windows; `check_id` is the rule id prefixed by the config path in dots.
 
 ## 4. What changes
 

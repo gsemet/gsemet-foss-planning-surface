@@ -18,3 +18,7 @@ Round 1: 10 of 11 resolved; 2, 5, 6 leave gaps at the sister interface (below). 
 ## Chief of Staff, after round 3 (2026-12-01)
 
 Finding 3 as applied is confirmed: myst-parser 1.7.5 puts its own directives first and the first name wins, so `loadEngine` replaces the exported `defaultOptions.directives` with the list minus `MYSTMD_DIAGRAM_DIRECTIVES`, once at load, with a drift test.
+
+## Round 3 (2026-12-01)
+
+All round-2 findings resolved; finding 3 verified in myst-parser 1.7.5. Two new findings, applied by the Chief of Staff in the spec: (1) bodies parsed by "version admonitions" and raw `<details>` get the conversion (step 4, AC1); (2) kinds sharing a bundle get one script tag (step 5, AC14 e). Spec final.
