@@ -1,0 +1,4 @@
+[
+ { "id": "example_fail_json", "group": "fail", "kind": "json", "source": "@startjson\n{\"b\": [}\n@endjson" },
+ { "id": "example_drawn_json", "group": "drawn", "source": "@startjson\n{\"b\": [1]}\n@endjson" }
+]

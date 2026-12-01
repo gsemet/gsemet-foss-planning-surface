@@ -114,13 +114,14 @@ Python 3.12 (`uv pip compile`). Run with `uvx` on this machine, on a pointer exp
   checkout fetches no LFS object, so an export that smudges would download them or fail there.
 - `detect-secrets scan --all-files --no-verify`, run from inside the pointer export, takes about 13
   seconds and finds 13 strings in 8 files (recounted on the pointer export: the pointers'
-  `oid sha256:` lines add none), all false positives: hex digests and commit SHAs in `guidelines.lock.json` (lines 16, 23),
-  `test/build/perf547ThreadIndex.test.ts` (24, 26, 27), `test/core/preview/commentStyles.test.ts`
-  (17), `test/site/poGallery.test.ts` (37), `test/site/reviewIndexText.test.ts` (6); three
-  "Base64 High Entropy String" in the `previous-campaigns` front matter line of
+  `oid sha256:` lines add none), all false positives: hex digests and commit SHAs in
+  `guidelines.lock.json` (lines 16, 23), `test/build/perf547ThreadIndex.test.ts` (24, 26, 27),
+  `test/core/preview/commentStyles.test.ts` (17), `test/site/poGallery.test.ts` (37),
+  `test/site/reviewIndexText.test.ts` (6); three "Base64 High Entropy String" in the
+  `previous-campaigns` front matter line of
   `.agents/skills/markdown-studio-exploratory-qa-claude/SKILL.md` (line 8); the test constant
-  `const SECRET = "PRIVATE-KEY-MATERIAL";` in `test/security/readOnlyRoot.requirements.test.ts` (16)
-  and `test/session/readOnlyImages.test.ts` (17) ("Secret Keyword").
+  `const SECRET = "PRIVATE-KEY-MATERIAL";` in `test/security/readOnlyRoot.requirements.test.ts` (16) and
+  `test/session/readOnlyImages.test.ts` (17) ("Secret Keyword").
 - `scan --baseline <file>` skips as a target only the file it names, as a path from the working
   folder. Run from inside the export with the export's own `.secrets.baseline`, it reports the same 13
   strings and does not read the baseline as a target. Run with a copy outside the export, it also
@@ -173,7 +174,10 @@ folder, with a one-rule config:
 The Driver installs the pinned `plugin-scanner` (section 4.5) and runs, on `main` before any change,
 `plugin-scanner scan <export> --format json` where `<export>` is the committed tree (section 4.6),
 twice: once normally, once with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to
-`http://127.0.0.1:9` and `NO_PROXY` empty. It is an offline CLI when:
+`http://127.0.0.1:9` and `NO_PROXY` empty. The proxy variables reach only a client that honours
+them (Python `requests` and `urllib`, uv); a direct socket call would bypass them. It is the offline
+check this specification can ask for without a network sandbox, and the PR body says it is limited
+in that way. It is an offline CLI when:
 
 - it installs from the lock file (it resolves with the project's other groups, or in its own group
   declared in `[tool.uv] conflicts`), on Windows and Linux;
@@ -183,12 +187,18 @@ twice: once normally, once with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set 
 The Driver writes the result in the PR body (Test plan): the version, the two runs, and the list of
 findings of the baseline against [intake/hol-scan.md](intake/hol-scan.md).
 
-- **Offline:** it is the third tool of the scan (section 4.6), with `--fail-on-severity high`.
+Section 3 shows what to expect from 3.61.0: offline in that sense, and 8 high findings on `main`, of
+which only one is a HOL finding this specification fixes in section 4.2.
+
+- **Offline:** it is the third tool of the scan (section 4.6), with the blocking rule section 9
+  settles (sec-scan-ci-Q8); its 8 high findings on `main` are handled as section 9 says.
 - **Not offline, or not installable:** it is left out of the scan and of the lock file. The Driver runs
   it once by hand at the head of the branch (`uvx --from plugin-scanner==<version> plugin-scanner
   scan ...`) to show that the HOL findings are gone, puts that output in the PR body, and the PR body
   says the job holds detect-secrets, semgrep and the manifest validation only, and that the
-  registry's "Continuous scanner CI" signal may stay. No other tool replaces it.
+  registry's "Continuous scanner CI" signal may stay. That `uvx` run is a one-time manual check at the
+  branch head: it is never part of `just security-scan`, `just ci-security` or the lock file. No other
+  tool replaces it.
 - If the baseline reports the interface findings on another file than `.codex-plugin/plugin.json`,
   the Driver stops and reports to the steering session before choosing a manifest (section 4.2).
 
@@ -241,6 +251,9 @@ findings of the baseline against [intake/hol-scan.md](intake/hol-scan.md).
    to `.claude-plugin/plugin.json` either.
    - `scripts/version.py`: `PLUGIN_MANIFESTS` gains `.codex-plugin/plugin.json`, so the version commit
      writes six files (SwRS-MDOKFSTUDIO-CORE-075).
+   - `test/build/test_release.py` keeps its own list: its `PLUGIN_MANIFESTS` (line 18) gains
+     `.codex-plugin/plugin.json`, and its setup, which creates only `.claude-plugin/` (line 140), also
+     creates `.codex-plugin/`, so the version-commit test covers the new manifest.
    - `.vscodeignore`: adds `.codex-plugin/**`, `.codexignore`, and the scan's own configuration
      files (section 4.6), so the VSIX ships none of them.
 5. **The two false positives**, reworded so a static scanner no longer matches them, the tests unchanged
@@ -253,9 +266,12 @@ findings of the baseline against [intake/hol-scan.md](intake/hol-scan.md).
      with the same number of tests.
    - `qa.mjs` `notifications()`: `page.$$eval(selector, fn)` becomes
      `page.locator(selector).evaluateAll(fn)` (same Playwright result: the function receives every
-     matched element, an empty array when none match). No other `$$eval`, `$eval` or `eval(` is
-     left in `.agents/`, `scripts/`, `src/`, `test/` and `skills/` (the Driver greps; any other match
-     is reported and treated the same way, or justified in the PR body).
+     matched element, an empty array when none match). No other `$$eval` or `$eval` is left in
+     `.agents/` and `skills/`, where HOL looked (the Driver greps; any other match there is treated the
+     same way). `page.$$eval` in `test/page/frameReadsInChromium.test.ts` (lines 193, 239, 343) stays:
+     semgrep's AST rules do not match it and plugin-scanner 3.61.0 no longer reports member calls
+     (section 3). The deliberate `eval(`, `new Function(` and string `setTimeout` lines of the tests
+     get a `nosemgrep` comment (section 4.6, item 2).
 
 ### 4.3 The manifest validation
 
@@ -286,6 +302,11 @@ The project's manifest validation is `test/build/test_plugin_manifests.py` (run 
   `npm ci` (CI rule 4: a job sets up only what its target uses). `uv sync` is exact: every `uv sync`
   of `dev` and `dev-ci` that must keep the scan tools names the security group, or the next sync
   removes them.
+- `just update` (justfile line 114: `uv sync --upgrade --group docs --group release --group
+  requirements`) names the security group too, or `just security-scan` (`--no-sync`) fails after an
+  update. The three lines to change are in `dev` (35), `dev-ci` (52) and `update` (114).
+- `just release-tests` runs a fixed list of pytest files (justfile line 215): the test file of the
+  summary script (section 4.7) is added to it, so `just check` and `ci-static` run it.
 - `just preflight` runs `just ci-security` right after `just ci-static`, before the Windows early exit,
   so it runs on Windows too (CI rule 7). `test_preflight_skips_only_the_stages_that_need_linux_or_macos_on_windows`
   is updated for it.
@@ -303,28 +324,43 @@ outside the lock file and nothing found on `PATH` is used.
   `--no-verify` (section 3: without it, some plugins call their service).
 - **semgrep**: exact version in the same group (1.187.0, the latest at implementation time). Run with
   `--metrics=off`, the repository's own rules only (no registry `p/...` config, no login),
-  `SEMGREP_ENABLE_VERSION_CHECK=0`.
+  `SEMGREP_ENABLE_VERSION_CHECK=0`, and `--project-root . --semgrepignore-v2 --no-git-ignore`
+  (section 4.6, item 2). If a later version is pinned, the Driver repeats the probes of section 3
+  (default list, project root, `nosemgrep`) on it.
 - **plugin-scanner**: same group, exact version, if section 4.1 says offline. If it conflicts with
   the other tools' dependencies, two groups declared in `[tool.uv] conflicts`, each synced by `dev`
   and `dev-ci security`.
 
 ### 4.6 What the scan runs
 
-The committed tree: every tool reads an export of the tracked files of `HEAD` (`git archive HEAD`
-extracted under `out/security/tree/`, removed and rebuilt at each run), so a local run does not see
-`out/`, `.venv/`, `node_modules/` or uncommitted files and gives the CI's result (CI rule 2); the HOL
-registry also reads a clone. The summary line says the commit scanned. LFS files are pointers in the
-export; the scanner only checks that asset files exist.
+Paths in this section are relative to the repository root.
 
-1. **detect-secrets**, `detect-secrets scan --all-files --no-verify` on the export, with the plugins
-   and filters of the committed `.secrets.baseline` (root): the scan runs on a copy of it under
-   `out/reports/security/` (`--baseline <copy>`), never on the committed file, so a run leaves the
-   working tree unchanged. The copy is its JSON report.
-   - `.secrets.baseline` is created on `main` by `detect-secrets scan --all-files --no-verify` on the
-     export (the default plugins and filters, none disabled), its paths written with `/`, and each
-     result audited `"is_secret": false` (the 13 false positives of section 3, rechecked at the head
-     of the branch). JSON holds no comment: the commit that adds or changes an allowed entry gives,
-     for each, the file, the line and why it is not a secret, and the PR body repeats the list.
+The committed tree: every tool reads an export of the tracked files of `HEAD`, extracted under
+`out/security/tree/` (removed and rebuilt at each run) by
+
+`git -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false archive HEAD | tar -x -C out/security/tree`
+
+so a local run does not see `out/`, `.venv/`, `node_modules/` or uncommitted files and gives the CI's
+result (CI rule 2); the HOL registry also reads a clone. The `-c` options turn the LFS filter off on
+every system (section 3: Git for Windows smudges by default; the CI checkout has no LFS object), so the
+307 LFS files are pointer texts in the export, locally and in CI, and the export never downloads. The
+summary checks it: `images/logo.png` in the export starts with
+`version https://git-lfs.github.com/spec/v1`, or the scan fails. The summary line says the commit
+scanned. The scanner only checks that asset files exist, so pointers are enough.
+
+1. **detect-secrets**, run from inside the export (working folder `out/security/tree/`):
+   `detect-secrets scan --all-files --no-verify --baseline .secrets.baseline`. The baseline is the
+   export's own copy of the committed `.secrets.baseline`, so detect-secrets skips it as a target
+   (section 3: with a copy anywhere else it scans the baseline and reports its hashes, a loop no
+   allowance closes). Before the scan, the recipe copies the export's `.secrets.baseline` as exported
+   to `out/reports/security/detect-secrets-allowed.json`; detect-secrets then rewrites the export's
+   copy, and the recipe copies the result to `out/reports/security/detect-secrets.json` (its JSON
+   report). The working tree's `.secrets.baseline` is never written.
+   - `.secrets.baseline` is created on `main` by `detect-secrets scan --all-files --no-verify` run
+     from inside the export (the default plugins and filters, none disabled), its paths written with
+     `/`, and each result audited `"is_secret": false` (the 13 false positives of section 3, rechecked
+     at the head of the branch). JSON holds no comment: the commit that adds or changes an allowed
+     entry gives, for each, the file, the line and why it is not a secret, and the PR body repeats the list.
    - An allowance is one entry of the baseline: a path, a type and the hashed secret, audited
      `"is_secret": false`. Never `--exclude-files`, `--exclude-lines`, `--exclude-secrets` or a
      disabled plugin over source or tests, and no `pragma: allowlist secret` comment (one place lists
@@ -332,8 +368,17 @@ export; the scanner only checks that asset files exist.
    - The summary script (section 4.7) matches a finding to an allowance by path with `/` separators,
      type and hashed secret, not by line number (lines move) and not by detect-secrets' own file keys
      (they carry `\` on Windows, section 3), so Windows and Linux give the same verdict.
-2. **semgrep**, `semgrep scan --config .semgrep/` on the export, JSON and SARIF reports. The rules live
-   in `.semgrep/*.yml`, written for this repository, each with a severity:
+2. **semgrep**, run from inside the export (working folder `out/security/tree/`):
+   `semgrep scan --config .semgrep/ --project-root . --semgrepignore-v2 --no-git-ignore --metrics=off`,
+   JSON and SARIF reports written to `out/reports/security/`. `--project-root .` makes the export a
+   project without version control, so the checkout's `.gitignore` (which ignores `out/`) is not
+   applied and the export's own `.semgrepignore` is read (section 3); `--no-git-ignore` says the same to
+   a reader. A committed `.semgrepignore` (root) states the scope and replaces semgrep's default list
+   (which skips `test/`, `tests/`, `build/`, `dist/`, `vendor/` and `*.min.js`): every tracked file is
+   in scope, `test/` and `tests/` included; any pattern it holds (none is expected) has a comment line
+   saying why. The summary prints the number of files semgrep scanned (`paths.scanned` of the JSON
+   report) and fails when it is zero. The rules live in `.semgrep/*.yml`, written for this repository,
+   each with a severity:
    - `ERROR` (blocking): `eval(...)` and `new Function(...)` in JavaScript and TypeScript;
      `setTimeout` or `setInterval` with a string; `child_process` `exec`/`execSync` with a non-literal
      command; Python `eval`/`exec`, `subprocess` with `shell=True` and a non-literal command,
@@ -341,9 +386,22 @@ export; the scanner only checks that asset files exist.
    - `WARNING` or `INFO` (reported): rules the Driver adds where the baseline shows they add signal
      (for example `innerHTML` writes in `src/page`), only if they do not flood the report.
    An AST rule does not match `page.$$eval` or `locator.evaluateAll`. A justified exception is a
-   `// nosemgrep: <rule-id> <reason>` comment on the line.
-3. **plugin-scanner** (if offline), `plugin-scanner scan <export> --fail-on-severity high`, JSON and
-   SARIF reports.
+   `nosemgrep: <rule-id> -- <reason>` comment on the finding's line (`# nosemgrep` in Python,
+   `// nosemgrep` in TypeScript and JavaScript), the reason on the same line (section 3: semgrep
+   accepts it). Three deliberate test lines of 860e9424 match the `ERROR` rules; each gets one (Chief
+   of Staff's decision), and the PR body lists them with their reasons:
+   - `test/build/test_workflows.py:802`, `eval(...)` of a workflow condition in the test's own
+     evaluator, already `# noqa: S307`: `# noqa: S307  # nosemgrep: <rule-id> -- <reason>`.
+   - `test/page/modules/vegaChart.test.ts:83`, `new Function("return 1")` in a test that checks the
+     guard refuses it.
+   - `test/page/chartCsp.test.ts:65`, `setTimeout` with a string in a test that checks the CSP refuses
+     it.
+   Any other `ERROR` match of the Driver's first run (for example `esbuild.mjs:86` or
+   `test/visual/capture_final_checks.py:573`, which plugin-scanner reports in section 3) is fixed, or
+   gets the same comment with its reason and is added to that list in the PR body.
+3. **plugin-scanner** (if offline, section 4.1), run from inside the export: `plugin-scanner scan .`
+   with JSON and SARIF reports written to `out/reports/security/`, and the blocking rule of section 9
+   (sec-scan-ci-Q8).
 
 ### 4.7 Blocking rule (sec-scan-ci-Q3)
 
@@ -353,17 +411,21 @@ High and critical block; the rest is reported, as `just audit` (`--audit-level=h
 | --- | --- | --- |
 | detect-secrets | every finding not allowed by `.secrets.baseline`, and every entry audited `"is_secret": true` (detect-secrets has no severity; a found secret is high by nature) | the allowed findings (counted) |
 | semgrep | `ERROR` | `WARNING`, `INFO` |
-| plugin-scanner | `high`, `critical` | `medium`, `low`, `info` |
+| plugin-scanner | `high`, `critical`, as section 9 settles | `medium`, `low`, `info` |
 
 A small script (`scripts/security_scan_summary.py`, run with `uv run --no-sync`) reads the JSON
-reports and the committed `.secrets.baseline`, prints one line per tool with its version and its
-counts per severity (for detect-secrets: new, allowed), and the blocking findings (file, line, rule
-or type), and returns the verdict. An allowance of the baseline that no longer matches any finding is
-printed as stale (reported, not blocking). It has unit tests in `test/build/` that feed it prepared
-reports: a blocking finding of each tool; only reported findings; an empty report; a missing report
-(= failure); a detect-secrets report with `\` paths matched by a `/` baseline entry (allowed); the
-same secret on another line (still allowed); an entry audited `true` (blocks). Every tool runs even
-when an earlier one failed, so one run reports all (as `ci-visual` does).
+reports and `out/reports/security/detect-secrets-allowed.json` (the committed `.secrets.baseline` as
+exported, section 4.6), prints one line per tool with its version and its counts per severity (for
+detect-secrets: new, allowed; for semgrep: also the number of files scanned), and the blocking
+findings (file with `/` separators, line, rule or type), and returns the verdict. Zero files scanned
+by semgrep, or an export whose `images/logo.png` is not an LFS pointer, is a failure. An allowance of
+the baseline that no longer matches any finding is printed as stale (reported, not blocking). It has
+unit tests in `test/build/` that feed it prepared reports: a blocking finding of each tool; only
+reported findings; an empty report; a missing report (= failure); a detect-secrets report with `\`
+paths matched by a `/` baseline entry (allowed); the same secret on another line (still allowed); an
+entry audited `true` (blocks); a semgrep report with zero scanned files (failure). The test file is
+added to `just release-tests` (section 4.4). Every tool runs even when an earlier one failed, so one
+run reports all (as `ci-visual` does).
 
 ### 4.8 The CI job
 
@@ -378,9 +440,9 @@ the scan tools and needs neither Node.js nor `npm ci`. It is also a job the issu
 GitHub job") and that a reader of the workflow sees. So: a new job, `security`, in
 `.github/workflows/ci.yml`:
 
-- `runs-on: ubuntu-latest`; `permissions: contents: read`; `timeout-minutes: 10` (setup about 2
-  minutes, scans under 2 on this machine: about twice the healthy duration, CI rule 11; the first CI
-  run's duration is checked against it, section 8).
+- `runs-on: ubuntu-latest`; `permissions: contents: read`; `timeout-minutes: 15`, the value CI rule
+  11 gives the jobs it does not name (Chief of Staff's decision; setup about 2 minutes, scans under 2
+  on this machine; the first CI run's duration is checked against it, section 8).
 - Steps: `actions/checkout` pinned to the SHA the other jobs use, the default depth (the export reads
   only `HEAD`), no LFS; `astral-sh/setup-uv` and `extractions/setup-just` as in `static`; no
   `setup-node`; `just dev-ci security`; `just ci-security`; an `if: always()` upload of
@@ -399,9 +461,10 @@ GitHub job") and that a reader of the workflow sees. So: a new job, `security`, 
 runner (glibc 2.39, above semgrep's `manylinux_2_34`); Python 3.12 from `.python-version`, fetched by
 uv; no `.venv`, no `node_modules`, no `out/` (no build runs); no semgrep login or token, no secret of
 any kind (the scan needs none); network only for the setup (PyPI through the uv cache); the scans
-themselves make no network call (`--no-verify`, `--metrics=off`, plugin-scanner offline). Paths use
-`/` (the baseline's form). A pull request's checkout is GitHub's merge commit, so the export is the
-tree `main` would have after the merge.
+themselves make no network call (`--no-verify`, `--metrics=off`, plugin-scanner offline); the export
+needs no LFS object (the filter is off, section 4.6). Paths use `/` (the baseline's form). A pull
+request's checkout is GitHub's merge commit, so the export is the tree `main` would have after the
+merge.
 
 ## 5. Requirements (okfreq)
 
@@ -416,8 +479,8 @@ Touched:
   `#S2`).
 - **SwRS-MDOKFSTUDIO-CORE-075** (one version in every manifest): S1 names `.codex-plugin/plugin.json`
   among the files and says six files, not five; the drift row covers it. Tests:
-  `test/build/test_plugin_manifests.py` (`VERSIONED`) and `test/build/test_release.py` (the version
-  commit holds the six files).
+  `test/build/test_plugin_manifests.py` (`VERSIONED`) and `test/build/test_release.py` (its
+  `PLUGIN_MANIFESTS` and its setup, section 4.2 item 4: the version commit holds the six files).
 
 Not touched, and why:
 
@@ -435,17 +498,20 @@ before the PR opens. The PR body's Tests section lists CORE-074 and CORE-075 wit
 ## 6. Commits and the pull request
 
 - Commit types per `.agents/guidelines/git-commit-message.guidelines.md`: `ci:` for the workflow and
-  the `ci-*`/`dev-ci` targets, `build:` for the scan targets, pins, `.secrets.baseline` and
-  `dependabot.yml`, `docs:` for `SECURITY.md`, `test:` for the two reworded scripts and the new tests;
-  the Codex manifest with its SwRS change in one commit (the Driver picks its type by the guideline).
+  the `ci-*`/`dev-ci` targets, `build:` for the scan targets, pins, `.secrets.baseline`,
+  `.semgrepignore`, `.semgrep/` and `dependabot.yml`, `docs:` for `SECURITY.md`, `test:` for the
+  reworded `vscode-ui.test.mjs`, the `nosemgrep` comments and the new tests. `qa.mjs` is a QA script,
+  not a test: the Driver picks its commit type under the commit guideline, as for the Codex manifest
+  with its SwRS change in one commit.
   No scope on `build` or `ci`.
 - No `feat` or `fix` is expected, so no `CHANGELOG.md` line; if a commit is one, its line follows
   `.agents/guidelines/pull-request.guidelines.md` ("CHANGELOG line", with `issue #556`).
 - The PR follows `.github/PULL_REQUEST_TEMPLATE.md`; its Summary ends with `Fixes #556`
   (pull-request guidelines, "GitHub issues"). The body lists, under "Autonomous decisions", the
   choices this specification leaves to the Driver (semgrep rule set, screenshots chosen, capabilities
-  values, the allowed entries of `.secrets.baseline` with their reasons), quotes the "Privacy"
-  section, and names the owner actions in the repository settings: turn on private vulnerability
+  values, the allowed entries of `.secrets.baseline` with their reasons, the `nosemgrep` lines with
+  their reasons), says the offline proof covers only proxy-honouring clients (section 4.1), quotes
+  the "Privacy" section, and names the owner actions in the repository settings: turn on private vulnerability
   reporting (`SECURITY.md` points to it, sec-scan-ci-Q5), Dependabot security updates, and secret
   scanning with push protection (it covers the history and the pushes, which the job does not read);
   and add `security` to branch protection only if the owner protects jobs by name (the `checks`
@@ -466,10 +532,13 @@ Locally, on the head under test (Windows, this machine):
 
 1. `just ci-security` prints one line per tool (with its version) and `ci-security: passed`, exit 0;
    the reports are in `out/reports/security/`; `git status` shows no change (the committed
-   `.secrets.baseline` is not rewritten).
+   `.secrets.baseline` is not rewritten). The export's `images/logo.png` is an LFS pointer; the
+   semgrep line gives a file count above zero, and its report's scanned paths include `test/` files.
 2. **Red on a planted high finding**, each tool on its own, in a scratch clone or worktree of the head
-   with one throwaway commit (never pushed): a JavaScript file calling `eval(` (semgrep `ERROR`, and
-   plugin-scanner `DANGEROUS_DYNAMIC_EXECUTION` if present); a file holding a generated
+   with one throwaway commit (never pushed): a JavaScript file calling `eval(` under `scripts/`, a
+   folder both semgrep and plugin-scanner read (semgrep `ERROR`, and plugin-scanner
+   `DANGEROUS_DYNAMIC_EXECUTION` if present); the same call in a file under `test/` (semgrep `ERROR`:
+   the default list no longer applies); a file holding a generated
    credential-shaped string (`"ghp_"` followed by 36 random alphanumerics, detect-secrets "GitHub
    Token"). Each run ends `ci-security: FAILED`, exit non-zero, and the summary names the planted
    file and rule or type. A planted `WARNING`-only semgrep finding (or a `low` plugin-scanner
@@ -477,11 +546,16 @@ Locally, on the head under test (Windows, this machine):
    to another line by an inserted line stays allowed.
 3. **Offline:** `just ci-security` with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to
    `http://127.0.0.1:9` and `NO_PROXY` empty gives the same verdict and counts as item 1, with no
-   network error in its output.
-4. `plugin-scanner` (in the job, or by hand per 4.1) on the head: no `HARDCODED_SECRET`, no
-   `DANGEROUS_DYNAMIC_EXECUTION`, no `SECURITY_MD_MISSING`, no `DEPENDABOT_MISSING`, no
-   `CODEXIGNORE_MISSING`, no `PLUGIN_JSON_INTERFACE_*`. The baseline of step 1 of section 7 shows them
-   on `main`.
+   network error in its output. It proves only that no proxy-honouring client reaches the network
+   (section 4.1).
+4. `plugin-scanner` (in the job, or by hand per 4.1) on the head: none of the HOL findings (no
+   `HARDCODED_SECRET` in `vscode-ui.test.mjs`, no `DANGEROUS_DYNAMIC_EXECUTION` in `qa.mjs`, no
+   `SECURITY_MD_MISSING`, no `DEPENDABOT_MISSING`, no `CODEXIGNORE_MISSING`, no
+   `PLUGIN_JSON_INTERFACE_*`), and the other high findings of section 3 handled as section 9 settles.
+   The baseline of step 1 of section 7 shows the findings it reports on `main`; with 3.61.0,
+   `CODEXIGNORE_MISSING` and `PLUGIN_JSON_INTERFACE_*` are not among them (section 3: the Codex
+   target is skipped until `.codex-plugin/plugin.json` exists), so at the head the Driver shows that
+   the Codex target is scanned (not in `skippedTargets`) and reports neither.
 5. `node --test .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs` passes with
    the same number of tests before and after; `git diff` of that file changes no assertion.
 6. `just release-tests` (and so `just check`) passes, with the new manifest tests reading
@@ -489,7 +563,8 @@ Locally, on the head under test (Windows, this machine):
    ship; each refusal test fails when its guard is removed. The unit tests of
    `scripts/security_scan_summary.py` (section 4.7) pass.
 7. `just package` builds a VSIX whose file list holds none of `.codex-plugin/`, `.codexignore`,
-   `.semgrep/`, `.secrets.baseline`.
+   `.semgrep/`, `.semgrepignore`, `.secrets.baseline`, nor the plugin-scanner allowance or config
+   file if section 9 adds one.
 8. `SECURITY.md` names GitHub private vulnerability reporting and has a "Privacy" heading; the
    manifest's `privacyPolicyURL` anchor and `termsOfServiceURL` point to files and a heading that
    exist at the head.
@@ -499,7 +574,7 @@ In CI (the first runs prove what the local machine cannot, below):
 
 10. On the PR: the `security` job green, its report artifact present, `checks` green.
 11. **Red in CI on a planted high finding**: a throwaway branch from the PR head with one commit adding
-    a JavaScript `eval(` call (no secret is pushed to the forge), run with `gh workflow run ci.yml
+    a JavaScript `eval(` call under `scripts/` (no secret is pushed to the forge), run with `gh workflow run ci.yml
     --ref <branch>`: `security` red with the planted file named in its log and its SARIF, `checks`
     red. The branch is deleted afterwards. The run ids go in the PR body.
 12. After the merge, the `security` job green on the push to `main` (the Verifier reads that run when
@@ -515,14 +590,43 @@ Host matrix: the scan target runs on two systems; one line each.
 What only the job's first CI run can prove: the Linux wheels of semgrep (and plugin-scanner) and the
 detect-secrets wheel install from the lock file on the runner; the baseline written on Windows
 matches the findings of a Linux run (same allowed count, nothing new); the job's duration fits
-`timeout-minutes: 10` with about half to spare.
+`timeout-minutes: 15` with about half to spare.
 
 What cannot be proved before the merge: the HOL registry's new grade and its "Continuous scanner CI"
 signal (the registry rescans on its own schedule and its detection rule is not published).
 
 ## 9. Open questions
 
-None. Settled by the owner on 2026-12-01 (02-answers.md, series 2):
+**sec-scan-ci-Q8 (for the Chief of Staff), plugin-scanner's blocking rule.** Found in this revision
+(section 3): plugin-scanner 3.61.0 runs offline in the sense of section 4.1 and reports 8 high findings
+on `main`. Section 4.2 fixes one (`vscode-ui.test.mjs`). The other seven: two `HARDCODED_SECRET` on the
+`const SECRET = "PRIVATE-KEY-MATERIAL";` test constants; `DANGEROUS_DYNAMIC_EXECUTION` on a comment
+of `src/page/modules/vegaPreview.ts` (line 4), on `esbuild.mjs` (build-time `new Function`), and on
+three deliberate test lines (`test/build/test_workflows.py`, `test/page/modules/vegaChart.test.ts`,
+`test/visual/capture_final_checks.py`). Its suppression is per rule or per path glob, with no line
+comment, and its code-quality paths carry `\` on Windows. With `--fail-on-severity high`, the job is
+red on `main` unless they are handled. Options:
+
+- **A (recommended).** It joins the job without `--fail-on-severity`; the summary script judges its
+  JSON like detect-secrets. It blocks on `high` and `critical` except the allowances of a committed
+  file (for example `.plugin-scanner-allowed.json`: file with `/` separators, rule id, reason; one
+  place lists every allowance, the PR body repeats it; a stale allowance is reported). The comment of
+  `vegaPreview.ts` and the two `SECRET` constants are reworded so no scanner matches them, the tests
+  unchanged in effect (as `vscode-ui.test.mjs`; the two constants are also two of the 13 detect-secrets
+  allowances, which may then drop to 11). The four deliberate dynamic executions (`esbuild.mjs` and the
+  three test files) are allowed with their reasons. The allowance is per file: a new `eval(` in one of
+  those four files would pass this tool, but semgrep still blocks it at line level.
+- **B.** The same four files in `[scanner] ignore_paths` of a committed `.plugin-scanner.toml`: no
+  summary logic, but every rule is hidden for those files, and the glob is matched against `\` paths
+  on Windows and `/` paths on Linux, so both forms must be listed (CI rule 2).
+- **C.** It joins the job as reported only: it never blocks. This departs from sec-scan-ci-Q3 for
+  this tool.
+- **D.** It stays out of the job (section 4.1, second branch): a one-time manual run in the PR body,
+  and the registry's "Continuous scanner CI" signal may stay.
+
+Until it is settled, sections 4.6 to 4.8 and 8 read with option A.
+
+Settled by the owner on 2026-12-01 (02-answers.md, series 2):
 
 - sec-scan-ci-Q5: reports go to GitHub private vulnerability reporting (section 4.2, item 1; owner
   action in section 6).
