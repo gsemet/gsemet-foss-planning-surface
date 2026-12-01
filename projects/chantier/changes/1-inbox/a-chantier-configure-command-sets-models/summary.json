@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "/chantier:configure: a chat sets models and fallbacks",
+  "summary": "Specified: a thin configure skill and card interview the user in chat (models, 1-2 fallbacks), edit the project's chantier.yaml after a yes, show playbook; five-skill ripple, no CLI command; after part (a).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "be607b641dc7c5a538cb8f0b66c10ca3b34ba0eb7c0ef3f2d68512e19b4f1c12",
+    "02-answers.md": "3bf73f6455949b5656eb9bb1212b9864751ffad04991b1b3d38baf66eda8799a",
+    "03-change-spec.md": "7da000ad90048474166d9fddd2eb89c3c6ac4d255766cc7da944f1e66969c88e",
+    "intake/request.md": "5d113540aae2fb531915d1d564b03bae3d8cb0768b520ba0a7961fda1fc32525"
+  },
+  "summarized": "2026-12-01T20:35:11Z"
+}
