@@ -228,6 +228,11 @@ function readSvg(svg: string): Parsed {
     } else if (node.nodeType === Node.CDATA_SECTION_NODE) {
       features.add(`cdata-in:${parent}`);
     }
+    // A text or CDATA node outside <text> (in a <title>, for one) is a mark like the others.
+    if ((node.nodeType === Node.TEXT_NODE || node.nodeType === Node.CDATA_SECTION_NODE) && !node.parentElement?.closest("text")) {
+      features.add(`textin:${parent}`);
+      features.add(`textin:${parent}=${(node as CharacterData).data}`);
+    }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
     const tag = element.localName;
@@ -269,7 +274,7 @@ function readSvg(svg: string): Parsed {
     for (let at = 0; at + 1 < children.length; at += 1) features.add(`bigram:${tag}:${children[at]},${children[at + 1]}`);
     for (let at = 0; at + 2 < children.length; at += 1) features.add(`seq3:${tag}:${children[at]},${children[at + 1]},${children[at + 2]}`);
     if (tag === "g" || root) features.add(`childcount:${tag}=${children.length}`);
-    // The text content of <text> is never a candidate: its nodes are not read.
+    // The text content of <text> is never a candidate: its text nodes are not walked.
     if (tag !== "text") for (const child of element.childNodes) walk(child, tag, level + (tag === "g" ? 1 : 0));
     else for (const child of element.childNodes) if (child.nodeType !== Node.TEXT_NODE) walk(child, tag, level);
   };
@@ -318,8 +323,10 @@ function isGeometry(feature: string): boolean {
   return /(?<!stroke-)(?:width|height):/u.test(feature);
 }
 
-const GROUPS = ["root attributes", "data-*, class, id", "other attributes and style", "comments and processing instructions", "defs", "group structure and element order"] as const;
+const GROUPS = ["root attributes", "data-*, class, id", "other attributes and style", "comments and processing instructions", "defs", "group structure and element order", "text outside <text>"] as const;
 function groupOf(feature: string): (typeof GROUPS)[number] {
+  // First: the text a mark of this family holds can look like any other mark.
+  if (/^textin/u.test(feature)) return "text outside <text>";
   if (/^root/u.test(feature)) return "root attributes";
   if (/^(?:comment|pi|cdata)/u.test(feature)) return "comments and processing instructions";
   if (/^defs/u.test(feature) || /(?:^|[>:,])defs(?:[>@[,=]|$)/u.test(feature)) return "defs";

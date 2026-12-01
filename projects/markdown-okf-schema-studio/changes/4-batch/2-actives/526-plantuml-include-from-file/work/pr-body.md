@@ -44,16 +44,17 @@ include answer, and the first include of such a diagram was refused.
 
 A visible change, with the built-in engine:
 
-| Engine and trust | Before | After |
+| Engine and trust | Before (860e942) | After (1ea4cd7) |
 | --- | --- | --- |
 | Built-in engine (default), trusted workspace | top-level `!include` of a `{uml}` file or an included document refused | read from the folder of that file, inside the workspace |
 | Built-in engine, Restricted Mode | refused | read only in the document's folder and below |
 | Java engine (`useJar`), trusted workspace | the JAR reads the includes | unchanged |
 | Editor host that cannot run processes | always the built-in engine, refused | as the first row |
 
-The two cases, drawn from the real render, page and preview controller (outside a VS Code window):
+The two cases, drawn from the real render, page and preview controller (outside a VS Code window),
+before at 860e942 and after at 1ea4cd7:
 
-| Case | Before | After |
+| Case | Before (860e942) | After (1ea4cd7) |
 | --- | --- | --- |
 | A `{uml}` diagram file with `!include` | ![Before: the diagram file shows that participants.puml could not be read](https://github.com/user-attachments/assets/7cf15e13-bbaa-4c27-842d-ed69fee813fe) | ![After: the Writer and Reviewer diagram is drawn](https://github.com/user-attachments/assets/cef23c88-7439-44b3-979d-65c0fe7fa301) |
 | A diagram in an included document | ![Before: the included diagram shows that roles.puml could not be read](https://github.com/user-attachments/assets/49ae0642-6fd9-42ef-a50a-abe03a70d902) | ![After: the Author and Editor diagram is drawn](https://github.com/user-attachments/assets/73f58c5f-a643-4ea8-9b0a-5bfc8f4ec77a) |
@@ -68,11 +69,11 @@ the shown document named, and the read rules still apply to each file.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): 8 of the 43 tests of the changed test
-      files fail on the previous code
+- [x] New or changed tests (they fail on the previous code): at 1ea4cd7, 8 of the 43 tests of the
+      changed test files fail on the previous code (860e942)
 - [x] Requirements: SwRS DIAG-053 and DIAG-068 updated, markers in code and tests,
-      `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+      `just requirements-update`, at 1ea4cd7
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, at 1ea4cd7
 - [x] Local gates: `just preflight` on Windows (static stage) at ced2f57: pass; 5581 unit tests
       pass and 8 are skipped, 56 and 116 more tests pass. At 1ea4cd7, where only the changelog line
       changed, `just release-notes-check`: pass
@@ -95,11 +96,12 @@ the shown document named, and the read rules still apply to each file.
 
 - A render that writes more than 1024 distinct include bases keeps only the last 1024: the top-level
   includes of the first ones are refused.
-- In the side-by-side comparison with the last commit, a `{uml}` diagram that only the old text
-  holds has its top-level includes refused, as before this change, when no render the preview
-  applied since it last followed another document named its file (for example when the preview is
-  opened after the diagram was removed). A diagram inside a removed `{include}` is not shown in the
-  comparison.
+- In the side-by-side comparison with the last commit, a diagram from a `{uml}` file or an included
+  document that only the old text holds, once the comparison shows it, has its top-level includes
+  refused, as before this change, when no render the preview applied since it last followed another
+  document named its file (for example when the preview is opened after the removal). A removed
+  top-level `{include}` shows no diagram in the comparison; one removed with its note, list or quote
+  does.
 - Not run in a real VS Code window, nor with the Java engine: the proof drives the real render, page
   and preview controller outside VS Code, and the real VS Code jobs run on pushes to `main`.
 
@@ -108,4 +110,3 @@ the shown document named, and the read rules still apply to each file.
 - CR-526 `include-fix`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
