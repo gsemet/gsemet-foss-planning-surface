@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Study: where a CR's time goes from the go to ready, then levers",
+  "summary": "A study, no code, no PR: time each step from a CR's first take to ready (kept batch-33 events, STATUS steps, gate logs, forge), cost lighter gates, faster agents and the UI/board split, rank a CR program the CoS files; proof: median -30 % vs batches 32-33.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f054523100cadc8b375f3984971f4dc90b18a9e2deff0e5aa097aa5992126d77",
+    "02-answers.md": "8b0c5e2306d1d74e9286c6fa55706fc78fef2458c9027737899c391b8fdbdce4",
+    "03-change-spec.md": "bebb477b75d2daebf385b5d2958392f816e2442735bef957c1d9377d090111b4",
+    "intake/request.md": "63944e6651b2a81295a64094e1678f771c276c1555d7a95749b31a1dd6cd54a0"
+  },
+  "summarized": "2026-12-01T20:23:47Z"
+}

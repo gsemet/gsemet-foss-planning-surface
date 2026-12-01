@@ -57,6 +57,21 @@ perdre en précision sur l'implémentation" (cr-speed-Q2).
     gate.
 
   The study's first task is therefore a precise measure of each step.
+- **D8, batch-33's journal is kept for the study (Q7).** Before batch-33 closes, the Chief of
+  Staff copies the timed fields of its `events.jsonl` into this CR's folder, without agent,
+  session or transcript ids, since the planning surface is public. The Chief of Staff does it at
+  the batch's close; a Griller touches no batch. Keeping every batch's journal from now on was
+  not chosen here: it would be a separate CR.
+- **D9, the two ends of the measured time (Q8).** The measured time starts at the CR's first
+  `take` and ends at the later of its `ready` hand-back and green CI at its head. In a stack, a
+  CR counts as ready at its own level, without waiting for the CRs below it: the study measures a
+  CR's speed, not the stack's. Not chosen: the whole stack's readiness, or a start at the
+  batch's opening.
+- **D10, what the study delivers, and who files the program (Q9).** The study opens no PR and
+  so owes no gates. It leaves its results and its ranked program in its own folder and is handed
+  back from there. Once the owner validates the program, the Chief of Staff (or a Griller) files
+  each kept entry in the inbox, and each entry gets its own grill. Not chosen: a report under the
+  chantier repository's `docs/` shipped as a PR, or the study's Driver filing the entries.
 
 ## What the study does
 
@@ -76,15 +91,16 @@ idle time is not hidden inside a step. The steps are the ones Q4 names:
 - the hand-back;
 - the wait for the owner's merge.
 
-Working definitions of the two ends (to confirm: see Q-A below):
+The two ends of the measured time (D9):
 
 - **Go:** the CR's first `take` event in the batch's `events.jsonl`, the moment the Foreman
   (or the Chief of Staff in direct mode) takes the CR. In a stack, a CR that waits for the CR
   below it to be taken still starts at its own `take`. The time between the batch's `open` and
-  each `take` is reported separately.
+  each `take` is reported separately and is not part of the measured time.
 - **Ready to merge:** the later of two moments: the CR's `handback` event with result `ready`,
-  and the end of CI green at the head that hand-back names. A hand-back marked `blocked` ends a
-  step, not the CR. The time until the next take-back counts as a wait.
+  and the end of CI green at the head that hand-back names. In a stack, a CR is ready at its own
+  level, without waiting for the CRs below it. A hand-back marked `blocked` ends a step, not the
+  CR. The time until the next take-back counts as a wait.
 
 Sources, in order of precision (all read-only):
 
@@ -93,8 +109,9 @@ Sources, in order of precision (all read-only):
    phases `investigator`, `inspector` and so on), `round`, `gate` (result, command, and a run
    id that holds the start time), `handback`, `ask`, `msg`. The planning folder keeps this
    file only while the batch runs: `5-archives/batches/batch-<n>.json` does not keep it.
-   Batch-33's own CRs are not touched. Their timing must be saved before batch-33 closes:
-   see Q-B.
+   The study reads the copy of its timed fields that the Chief of Staff saves in this CR's
+   folder before batch-33 closes, without agent, session or transcript ids (D8). Batch-33's
+   own CRs and their record are not touched.
 2. **Each archived CR's `STATUS.json`, field `steps`.** It holds one dated entry per round and
    per Driver note, for example "r2 inspector approved at <sha>" or "before first push at
    <sha>: just check: pass". This is the precise source for batches 32 and earlier. It
@@ -202,12 +219,14 @@ The study ends with a list of proposed CRs. Each entry gives:
 
 The list is ordered by gain against cost. Together, the chosen entries must reach the D6 target
 of at least 30 % off the median. When they cannot, the study says so and gives the figure they
-reach. The owner validates the program. No entry is built, filed or grilled by this CR (see
-Q-C).
+reach. The owner validates the program. No entry is built, filed or grilled by this CR: once
+the owner validates the program, the Chief of Staff (or a Griller) files each kept entry in the
+inbox, where each gets its own grill (D10).
 
 ## Where the work goes
 
-Everything goes in this CR's folder (`concepts.md`, "A CR's folder holds its work"):
+Everything goes in this CR's folder (`concepts.md`, "A CR's folder holds its work"). The study
+opens no PR and owes no gates; it is handed back from this folder (D10).
 
 - `experiments/01-measure.py`: the script that builds the timeline from the sources in section 1,
   read-only. It runs again on a later batch for the D6 proof. It is not a CLI command: `AGENTS.md`
@@ -228,8 +247,12 @@ the content of a prompt. Rows name CRs, PR numbers, roles, times and shas only.
 - Building any lever: the gates, the models, the cards, or the split (D5).
 - Fewer closing steps, and smaller CRs (D2, not chosen).
 - The grill and specification time before the batch (D1).
-- Any change to batch-33's CRs or to their record.
-- Any change to the chantier repository's code, cards, CI or `AGENTS.md`.
+- Any change to batch-33's CRs or to their record. The copy of batch-33's timed events (D8)
+  is the Chief of Staff's, at the batch's close.
+- Keeping every batch's journal after its close (D8: a separate CR).
+- Any change to the chantier repository's code, cards, CI, `docs/` or `AGENTS.md`, and any PR
+  (D10).
+- Filing the program's entries by the study's Driver (D10).
 
 ## Evidence
 
@@ -246,22 +269,5 @@ the content of a prompt. Rows name CRs, PR numbers, roles, times and shas only.
   named `main` sha, kept in `work/gates/`.
 - `experiments/04-program.md` ranks the proposed CRs as in section 7 and states whether they
   reach the 30 % target.
-- A search of the CR's folder for session-id and transcript-id patterns, and for the home
-  folder path, finds nothing.
-
-## Questions for the Chief of Staff
-
-- **Q-A, the two ends.** Are the go (the CR's first `take`) and ready to merge (the later of the
-  `ready` hand-back and green CI at its head) the right working definitions? In a stack, should
-  "ready" instead wait for the CRs below it?
-- **Q-B, batch-33's events (urgent).** This study runs in the next batch, after batch-33 closes.
-  By then batch-33's `events.jsonl`, the only source with step starts and the Inspector's and
-  Verifier's times, will be gone. Does the Chief of Staff save, before batch-33 closes, a copy of
-  that file's timed fields into this CR's folder, without the `agent` ids? Or does the study rely
-  on the archived `STATUS.json` `steps` only? A lasting fix (keep the events of a closed batch)
-  would be a lever outside this CR.
-- **Q-C, the program's form.** Once the owner validates the program, does the Driver file each
-  entry as an inbox item (`1-inbox/`), or does the Chief of Staff do it?
-- **Q-D, the PR.** This CR changes no file in the chantier repository. Does it ship a PR at all
-  (and so owe no `just check` and no long gate under `AGENTS.md`)? Or is it run outside the
-  batch's PR path, with its result handed back from the CR's folder only?
+- A search of the CR's folder, the copy of batch-33's events included, for session-id,
+  transcript-id and agent-id patterns, and for the home folder path, finds nothing.
