@@ -60,10 +60,10 @@ Agents that ask `chantier help` see 192 names instead of 202 and read one theme 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_every_topic_holds_a_text_of_its_own` and the extended pointer test; run against the base's cards they report the ten names and the old pointers.
-- [x] Local gates at `f3b6652`: `just check`: pass (2995 passed, 19 skipped)
-- [x] Evidence at `f3b6652` (verified): `chantier help` first line `topics: 202` before, `topics: 192` after; `chantier help <removed name>` answers `no topic <name>`; `help refused-push` and `help stack` print only the pages above.
-- [x] Review: approved at `f3b6652`
-- [x] Verified at `f3b6652`
+- [x] Local gates at `0830cbb` (carried from `f3b6652`: clean rebase, identical patch): `just check`: pass (2995 passed, 19 skipped); after the rebase `test_help_topics.py`, `test_card_homes.py`, `test_brief_bytes.py`: 57 passed
+- [x] Evidence at `0830cbb` (verified): `chantier help` first line `topics: 202` before, `topics: 192` after; `chantier help <removed name>` answers `no topic <name>`; `help refused-push` and `help stack` print only the pages above.
+- [x] Review: approved at `0830cbb` (carried from `f3b6652`)
+- [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
 ## Internal references
