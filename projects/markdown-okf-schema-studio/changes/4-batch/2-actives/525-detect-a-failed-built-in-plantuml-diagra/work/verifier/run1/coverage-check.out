@@ -1,0 +1,29 @@
+cases: 1421 | themes in results: 44 | engine: {'version': '1.2026.9', 'sha256': '21c049ce47d087eff61ae0836f9c62a2b0c0d2528a5f16c2247057544228fae7'} | commit: e9223d00f41b53b715ccad61ad6372981fde107f
+per group/kind (per mode): {('drawn', '-'): 752, ('fail', 'banner'): 110, ('fail', 'ebnf'): 132, ('fail', 'json'): 159, ('fail', 'unsupported'): 138, ('fail', 'yaml'): 102, ('r3', '-'): 23, ('twin', '-'): 5}
+row 123 banner forms: 6/6 present 
+row 124 unsupported words: 16/16 present 
+row 125: 6/6 present 
+row 126: 3/3 present 
+row 127 chars U+0001..U+0020 (U+000A, U+000D end a line): 31/31 present 
+row 127 comment: 3/3 present 
+row 127 start words: 8/8 present 
+row 127 not start: 13/13 present 
+row 128: 24/24 present 
+row 129: 2/2 present 
+row 130 more than message: 85/85 present 
+row 131: 15/15 present 
+row 132 places present: ['caption', 'comment', 'creole', 'ebnf_comment', 'footer', 'header', 'json_title', 'json_value', 'legend', 'mainframe', 'message', 'mindmap_root', 'note', 'salt', 'special', 'terminal', 'title', 'wbs_root', 'yaml_value'] | spec places missing from corpus: []
+row 132 hand and style: 20/20 present 
+row 133: 5/5 present 
+row 134: 5/5 present 
+row 135 include: 12/12 present 
+KI148 a..k: 64/64 present 
+KI149: 37/37 present 
+KI145 empty @startuml drawn: 16/16 present 
+KI150, KI144: 3/3 present 
+valid per kind: 14/14 present 
+fixture entries: 77 | chtfail: 48 | chtdrawn: 26
+fixture fail/drawn: Counter({'fail': 49, 'drawn': 28})
+themes: 44
+cases per theme (min,max): 16 16 | themes with cases: 44
+theme case kinds: {'fail_json': 44, 'writes_json': 44, 'drawn_yaml': 44, 'drawn_ebnf': 44, 'writes_banner': 44, 'writes_ebnf': 44, 'fail_ebnf': 44, 'fail_banner': 44, 'fail_unsupported': 44, 'writes_yaml': 44, 'fail_yaml': 44, 'inside_unsupported': 44, 'drawn_json': 44, 'writes_unsupported': 44, 'empty': 44, 'drawn_uml': 44}

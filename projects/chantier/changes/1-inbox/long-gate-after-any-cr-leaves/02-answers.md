@@ -7,3 +7,9 @@ Grilled in the night's lot, restatement without objection: run the local long ga
 Coverage: A (recommended), one run at main's head that also covers CR-515, which no local Windows long gate ever covered. It supersedes `run-the-long-gate-on-main-after-v0-15-1`.
 
 Destination: running batch batch-33.
+
+# Answer, defaults for the night (2026-12-01)
+
+Chief of Staff's cautious defaults for the specification, on the owner's word « Stop les questions » (2026-12-01), from an advisor (Fable) that read the code at 5776b305; an open point takes the default, noted in the spec as taken for the owner. General rules for the batch's stack: a card sentence only where an old one becomes false; an AGENTS.md edit only where a rule becomes false; tests parametrized in existing files (the 30 s allowance of `just test`); a cause that stays unfound after a time-boxed look is said in Known gaps, and the rest ships.
+
+Defaults: green: record the run's output in the CR's folder, no PR, and the CR leaves CR-524's waits. Red: fix here, and the fix joins the stack like the others. It supersedes `run-the-long-gate-on-main-after-v0-15-1`. It starts first, with no `after`, as the early warning for the stack's top gate.

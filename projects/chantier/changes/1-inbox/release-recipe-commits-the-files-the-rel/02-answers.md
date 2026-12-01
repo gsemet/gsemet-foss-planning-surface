@@ -7,3 +7,14 @@ Grilled in the night's lot, restatement without objection: `just release` leaves
 Who: A (recommended), the recipe. `just release` adds the files the release names itself; the version commit stays main's head and `just tag` passes.
 
 Destination: running batch batch-33.
+
+# Answer, defaults for the night (2026-12-01)
+
+Chief of Staff's cautious defaults for the specification, on the owner's word « Stop les questions » (2026-12-01), from an advisor (Fable) that read the code at 5776b305; an open point takes the default, noted in the spec as taken for the owner. General rules for the batch's stack: a card sentence only where an old one becomes false; an AGENTS.md edit only where a rule becomes false; tests parametrized in existing files (the 30 s allowance of `just test`); a cause that stays unfound after a time-boxed look is said in Known gaps, and the rest ships.
+
+Defaults: the recipe only. `just release` stages `docs/release-notes` and the version's claims file by name, never `git add -A`; no Release driver card change. The recipe refuses before the version bump when the claims file is missing (an early check, no fallback). Releases below 0.9.1 had no claims file: noted as a known gap, not handled. CR-524 waits for this CR whatever happens; if it blocks, the Release driver commits the claims file before `just release` (the request's own alternative).
+
+# Answers to the spec-writer's two questions (2026-12-01, the Chief of Staff, cautious defaults for the owner)
+
+1. A missing claims file: the recipe refuses before the version bump (an early check, no fallback), with a plain message.
+2. Releases below 0.9.1 (no claims file): not handled; Known gaps.

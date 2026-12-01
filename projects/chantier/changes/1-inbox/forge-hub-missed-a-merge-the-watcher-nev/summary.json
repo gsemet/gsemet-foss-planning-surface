@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Hub missed merges: find the cause, add a safety net and a status line",
+  "summary": "Three merges in a row never reached the journal. Find why (hypotheses H1-H6, each proven or cleared by a test), add a read-only end-of-watcher and status check of the batch's open PRs on the forge, and name a merged PR the journal lacks.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "54e2be38432c8fb6421df6d930b6a4e691931bf3716922a1fb9a069b91ab469b",
+    "03-change-spec.md": "e08b318caf0549dac34eaf3397f1b164bb38e96330530f45022d3768d6e8e252",
+    "intake/request.md": "95f94001d77bc89f10aa78e55621e45ac348f365e6764fb9125b438678a80857"
+  },
+  "summarized": "2026-12-01T19:44:34Z"
+}

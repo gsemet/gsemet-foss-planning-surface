@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Any CR that leaves a batch leaves nothing behind in the stack",
+  "summary": "Specified: the release rail (mark, do-not-merge line, route, ship refusal) extends to any CR dropped from a stack or series. Three open points took the night's default.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "084a7877e0dc5b7b3e0b62776e0fc16314065dfdcdd554afb8a6713061da74eb",
+    "02-answers.md": "826823d21a16688add8c54d395f1b907be011369d878138d36a4b9a432a6de11",
+    "03-change-spec.md": "0caf7b6797f778d4961bf020f30548d4de2ceb725da9d031bde58f5d9f8af004",
+    "intake/request.md": "ad2859842ee06714d0fd24da847715a1082f749966a856147b207f4284779595"
+  },
+  "summarized": "2026-12-01T19:44:47Z"
+}
