@@ -12,3 +12,5 @@ Source: issue https://github.com/gsemet/markdown-okf-schema-studio/issues/557. R
 4. diagrams-native-Q4, dark theme: "A. Suit l'aperçu". The diagram follows the preview's theme, as Mermaid and PlantUML do.
 
 Proposed, no question: image links to the files (`![x](a.excalidraw)`) are in (the issue's criteria); 2-backlog/P4/drawio-block stays as the editing follow-up, linked; the writing skill is updated in the same PR.
+
+Destination: running batch batch-11.
