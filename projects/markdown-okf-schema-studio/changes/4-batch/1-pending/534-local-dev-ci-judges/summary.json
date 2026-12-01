@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Quick local checks, CI judges: parallel check, visual jobs on scope",
+  "summary": "just check runs its independent steps in parallel, one log per step, pytest-xdist. On a pull request the visual jobs run only when it changes a path they read; the required checks job passes when they skip. The process guideline becomes Local work, CI judges. Stacked on CR-529 and CR-530.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "31dcac2abc7d9dd9710719b9645ea9ca0a7d71b9ba1fc1fa82f62d839bfae2f5",
+    "02-answers.md": "52df6f9b5340a51313b08e47789b8599a22653ea48e4aeb3a369c3b5bb66f7f4",
+    "03-change-spec.md": "8e9715115d04793b20326f86b0d7e03dd4b3dc0ee4c88c556ef5311d43ab5ee3",
+    "intake/request.md": "b61e95ef0c026c8ca412fb118594ba0781e935c6cd705b6264f317d3b30bd5a8"
+  },
+  "summarized": "2026-12-01T21:43:04Z"
+}

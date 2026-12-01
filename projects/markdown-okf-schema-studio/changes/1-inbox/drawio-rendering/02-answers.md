@@ -25,3 +25,8 @@ Short name: `drawio`
     mechanism, with the reason "unedited third-party files checked by sha256".
   - The closing comment for #557 is proposed in the PR. The Chief of Staff gets the owner's
     approval before anything is posted, and the Driver posts nothing.
+- 2026-12-01, Chief of Staff, ruling on critic-1 finding 1 (theme): a file set to
+  `adaptiveColors="none"` keeps the author's colours exactly. In a dark preview it is drawn on a
+  light panel, the page's light background colour with the same padding as the figure, so its black
+  lines stay readable; the HTML export does the same. `auto` and `simple` follow the viewer's own
+  dark variants. Step 0 chooses the route with a pixel check on `auto`, `simple` and `none` files.
