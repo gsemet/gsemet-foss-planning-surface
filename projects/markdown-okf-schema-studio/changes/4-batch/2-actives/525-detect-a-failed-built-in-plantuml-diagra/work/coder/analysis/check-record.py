@@ -281,9 +281,9 @@ pin(f"The mark-by-mark examination below agrees: of {len(rows)} kind and mark pa
 # ---- What was read ------------------------------------------------------------------------------
 
 version = json.loads(read("node_modules/@plantuml/core/package.json"))["version"]
-pin(f"- Engine: `@plantuml/core` **{version}**, `node_modules/@plantuml/core/plantuml.js`, "
-    f"{len(bundle):,}".replace(",", " ") + f" bytes, sha256 `{hashlib.sha256(bundle).hexdigest()}`.",
-    version == "1.2026.9")
+size = f"{len(bundle):,}".replace(",", " ")
+pin(f"- Engine: `@plantuml/core` **{version}**, `node_modules/@plantuml/core/plantuml.js`, {size} bytes, sha256 "
+    f"`{hashlib.sha256(bundle).hexdigest()}`.", version == "1.2026.9")
 head, main_commit, merged = "e9223d00f41b53b715ccad61ad6372981fde107f", "011f0f5e", "860e9424"
 added = git("diff", "--name-only", main_commit, head)[1].split("\n")
 pin(f"- Commit of the worktree: **`{head}`**, the head that was read of CR-524's branch "
@@ -1127,10 +1127,9 @@ pin(f"- {len(banners)} `theme_<theme>_fail_banner` ({len(banner_themes)} themes,
     "2 modes), where one text differs: \"(Assumed diagram type: class)\" in the first run, \"sequence\" in the second;",
     banner_themes == [t for t in themes if t not in ("_none_", "amiga", "mono")]
     and len(banners) == 2 * len(banner_themes)
-    and repeat["differingTexts"] == [{**repeat["differingTexts"][0]}]
-    and "Assumed diagram type: class" in json.dumps(repeat["differingTexts"])
-    and "Assumed diagram type: sequence" in json.dumps(repeat["differingTexts"])
-    and str(len(banners)) in json.dumps(repeat["differingTexts"]))
+    and list(repeat["differingTexts"].values()) == [len(banners)]
+    and all(re.fullmatch(r'run1 ".*\(Assumed diagram type: class\)" / run2 ".*\(Assumed diagram type: sequence\)"', x)
+            for x in repeat["differingTexts"]))
 runs = [read(out / "svg" / f"r3_font_attribute.light.run{n}.svg") for n in (1, 2)]
 changed = [(a, b) for a, b in zip(tags(runs[0]), tags(runs[1])) if a != b]
 pin("- `r3_font_attribute` in 2 modes, which differs outside the text of `<text>`: in the light mode, the `x` of its "
