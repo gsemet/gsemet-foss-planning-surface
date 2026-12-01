@@ -46,15 +46,19 @@ Grade: 1. Two requirement documents; nothing that ships or runs changes.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): none, no behaviour change
-- [ ] Requirements: SwRS-MDOKFSTUDIO-DIAG-032 corrected, status unchanged (proposed); no marker moved
+- [x] Requirements: SwRS-MDOKFSTUDIO-DIAG-032 corrected, status unchanged (proposed); no marker moved
       or added. Its markers: source `src/page/modules/plantumlDiagram.ts` and
       `src/core/preview/styles/contentBlockStyles.markers.ts`; tests
       `test/page/modules/plantumlDiagram.test.ts`, `test/page/plantumlErrorPicture.test.ts`,
       `test/core/preview/diagReq.styles.requirements.test.ts` and
       `test/visual/scenarioDefinitions2.ts`. `just requirements-update` regenerated nothing
 - [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just preflight` at e9223d0 on Windows (static stage) passed: unit tests 5576
+      passed, 0 failed, 8 skipped; Python tests 298 passed; requirements 1231, 0 errors.
+      `okfreq validate --check-links --project-root .` and `okfreq update-coverage requirements --check`
+      passed (0 errors, no file to change)
+- [x] Review: independent review passed at e9223d0 (reviewed as the working tree on 011f0f5, then
+      committed unchanged)
 - [ ] CI green
 
 ## Known gaps
