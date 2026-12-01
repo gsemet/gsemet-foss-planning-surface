@@ -404,6 +404,18 @@ The CSS of the generic classes goes into a new style module, for example
 `src/core/preview/styles/diagramStyles.ts`, imported by `src/core/preview/previewStyles.ts` like the
 other style modules; `contentBlockStyles.ts` has 762 lines of 800.
 
+`diagramStyles.ts` also shows the source panel on error for both the inline and the file forms (in
+the file form the `details` is a sibling of `a.myst-diagram-file`, not of the diagram `div`, so a
+sibling selector alone misses it):
+
+```css
+#sphinx-myst-preview-content .myst-diagram:is([data-render-state="error"], [data-render-state="unavailable"]) ~ details.myst-diagram-source,
+#sphinx-myst-preview-content a.myst-diagram-file:has(> .myst-diagram:is([data-render-state="error"], [data-render-state="unavailable"])) ~ details.myst-diagram-source { display: block; }
+```
+
+The visual scenario checks the panel's computed display for an Excalidraw and a draw.io file that
+fail (added by the Chief of Staff after round 3, to match diagram-align's finding 5).
+
 Generic classes replace kind lists where a new kind would otherwise be added by hand. Each of these
 gains `.myst-diagram-figure` / `.myst-diagram` (the existing Mermaid, Vega and PlantUML entries stay):
 `exportSnapshot.ts` `DIAGRAM_SELECTOR`, `rawCopyKinds.ts`, `codeCopy.ts`, `commentCompose.ts`,
