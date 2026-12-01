@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "title": "On T3 Code, the watcher streams through Monitor and a task keeps it",
-  "summary": "Specified for batch-32. On T3 Code, Monitor streams the watcher, re-armed every 30 min only while a batch runs or is paused, as now on Claude Code; others keep the background command, not restarted with no batch. One 30-min task at a time keeps the watcher. No question open.",
+  "summary": "Specified for batch-32. On T3 Code, Monitor streams the watcher, re-run at each expiry only while a batch runs or is paused, as now on Claude Code; others keep the background command; the host row wins over the 2-h line. One 30-min task keeps the watcher. Lands before the 3-ready stack.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "5e4ff892da630fc6c96c42527633da1fefaa48708ba50c57e920867ee13dd299",
     "02-answers.md": "c9f5fae1cd57bff74531dd566bdedc66e0893731989836b27363988f877a69fb",
-    "03-change-spec.md": "dae079e4b3a003a376c6b9ae52128a08b4f88ed4b27ccbbb160014c71c5701f5",
+    "03-change-spec.md": "dd26188397364f593970e48c84ab908229f33819c973b295c11e1f864857cad4",
     "intake/request.md": "0bd99b73218fd45a5a19d4533e883eeb77c30cd37d140681ee7a1d0c95781201",
-    "intake/trial-result.md": "137e9fc0ad9b54cf26fba14523df6bdae88d0d6607875cbe248a7b253bdce57e"
+    "intake/trial-result.md": "fc6214ab1bf669fecf72b2294ec00c629bc7760aa5f6aeb412a93bae7f08d177"
   },
-  "summarized": "2026-12-01T13:45:02Z"
+  "summarized": "2026-12-01T13:48:26Z"
 }
