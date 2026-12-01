@@ -1,0 +1,44 @@
+# CR-532 step 1: the clamp case, 10 runs on the base (0e7bcf5f, no change in src/): it passes
+# command per run: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern='clamp' out/test/page/readerScrollInChromium.test.js
+
+## run 1
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1498.2113ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1399.106ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 3
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1417.003ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 4
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1393.9895ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 5
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1392.1441ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 6
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1413.5393ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 7
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1391.5069ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 8
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1389.3192ms)
+ℹ pass 1
+ℹ fail 0
+
+## run 9
