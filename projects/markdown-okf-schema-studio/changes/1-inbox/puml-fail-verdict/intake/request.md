@@ -1,0 +1,3 @@
+# Record the PlantUML fail-signal verdict in DIAG-032
+
+Delivery follow-up of CR-525 (investigation, verdict none: the PlantUML engine 1.2026.9 puts no mark in its SVG that separates an error picture from a drawn diagram; evidence in 2-backlog/P3/525-detect-a-failed-built-in-plantuml-diagra/evidence/signal-investigation.md). Record the verdict in SwRS DIAG-032 (Known issue: recognition by the words of the error picture stays). Fix the gaps CR-525's Driver left: the record's in-short text says plantuml-src holds source text where it holds its encoding; DIAG-032 line 148 is wider than the engine for 7 cases; run-to-run output differs in 84 of 2842 renders (say it or explain it).

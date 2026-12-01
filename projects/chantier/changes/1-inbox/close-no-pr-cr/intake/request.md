@@ -1,0 +1,3 @@
+# Close a CR that opens no PR by its spec
+
+An investigation CR (markdown-okf-schema-studio CR-525, batch-11) finished and verified, but by its spec opens no PR. handback ready refuses without a PR link, and no order moves a CR to done without a merge, so the Chief of Staff had to drop it to the backlog (P3) to close it. Add a close path for a no-PR CR: a ready handback with its verdict file instead of a link, and an order that moves it to done with the user's word.
