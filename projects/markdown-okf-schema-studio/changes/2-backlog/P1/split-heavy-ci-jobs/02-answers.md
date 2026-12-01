@@ -46,3 +46,9 @@ contributing guides, the `ci-stress` signature in two documents, a "What CR-519 
 the unproved matrix-result claim now to be proved), 0 asked.
 
 Destination: backlog P1 (item 7; replaces the running batch).
+
+8. Rulings of the Chief of Staff on the revised specification's open points (2026-12-01, batch-11):
+   - Rounds: batch-11's own limit applies (`max_rounds` 3). The 6-round limit of item 3 was the
+     batch-09 night instruction and does not carry over.
+   - Stack order: this CR goes above CR-529 (`security-scan-ci-job`) and writes the `AGENTS.md`
+     CI-jobs bullet on CR-529's wording.
