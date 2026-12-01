@@ -8,9 +8,10 @@ probe scripts in `verifier/probes/`. In a probe log, `$ chantier ...` is the rea
 named (its `src` on `PYTHONPATH`) on a scratch git project with a bare origin and fake forges.
 `[00b7fed]` and `[b600ec4]` are the SHA a claim was judged at.
 
-Two passes at this head. The first (sections 0 to 11): no claim failed, one disclosed departure
+Three passes at this head. The first (sections 0 to 11): no claim failed, one disclosed departure
 from the specification's wording (claim 9). The description pass on the body as posted
-(section 12): one claim of the body failed (12.2), so the verdict is the last line's.
+(section 12): one claim of the body failed (12.2). The second description pass, on the edited
+body (section 13): no claim failed. The verdict is the last line's.
 
 ## 0. The head
 
@@ -505,4 +506,149 @@ not hold is 12.2.
 - Human decisions, first bullet: "to the backlog or the trash" does not name `3-ready` (A11.1; the
   table does).
 
-NOT VERIFIED
+Description pass's verdict, on the body then posted: NOT VERIFIED.
+
+## 13. The second description pass: the edited body as posted
+
+All [00b7fed] unless marked. Long gate not run (waived, O-40). New in `verifier/evidence/`:
+`desc2-posted-body.md`, `desc2-base.log`, `desc2-head.log`. Probe: `verifier/probes/desc2.py`, run
+as `desc.py` was (12), from a scratch folder removed afterwards.
+
+### 13.1 What was read
+
+```text
+$ git rev-parse HEAD                     -> 00b7fed76807dfdb783de51d3117b06684d6625c
+$ git status --porcelain | wc -l         -> 0
+$ gh pr view 494 --repo gsemet/chantier --json headRefOid,baseRefName,baseRefOid,isDraft,state,title,mergeable,updatedAt
+head 00b7fed76807..., base main (b600ec4f...), isDraft true, OPEN, MERGEABLE,
+title "feat!: let any change request leave a batch, and hold several releases"
+$ gh pr view 494 --repo gsemet/chantier --json body -q .body > desc2-posted-body.md
+$ python -I body.py desc2-posted-body.md work/pr-body.md
+posted body equals work/pr-body.md: True
+sections: the ten of 12.1 | mermaid blocks: 2 | images: 0 | STALE: 0 | <details>/</details>: 1 1
+ticked boxes: 6 | unticked: 0
+autonomous: 12 | known gaps: 12 | human: 15
+lines with UNVERIFIED: 2
+user name or home folder in the body: False
+(read again before the verdict: same head, updatedAt 2026-12-01T16:11:35Z, `cmp`: same body)
+```
+
+### 13.2 What changed since the body of section 12
+
+`git diff --no-index --word-diff=plain desc-posted-body.md desc2-posted-body.md`, every change:
+
+- Summary: adds "unless it was thrown in the trash," (13.3).
+- Known gaps, scorecard bullet: now "the row, which the runbooks cite, names a check that does not
+  exist" (13.5).
+- Human decisions, bullet 1: adds "the ready list, "; bullet 2: adds ", even if the action then
+  failed; a fix's merge does not count"; bullet 5: adds "While it is out, each fix is an ordinary
+  change that the user merges, and it is that release's fix again if the release comes back."; the
+  budget bullet: adds ", and the batch's budget still stops everything"; a new bullet on a series
+  start; the stack-parts bullet: adds "; the user stays free to give other priorities" (13.4).
+
+Nothing else differs. Every other statement is the one section 12 judged: its proofs in 12.3 to
+12.8 are carried from 00b7fed: statement and head unchanged.
+
+### 13.3 Summary, "unless it was thrown in the trash, a release that acted and could not finish kept its batch from closing" (12.2): holds
+
+[b600ec4] `python desc2.py base base_acted_stays_open base_merged_release_stays_open`
+(`desc2-base.log`). A release that acted (`release go` answered `go: tag v1.0.0`), then handed back
+blocked "publication failed":
+
+```text
+$ chantier order drop CR-102 --note ready  (P1, P4 the same)
+  exit 2 "CR-102 is a release CR: it leaves the batch only to the trash (--note trash)"
+$ chantier cancel CR-102 --epoch 1
+  exit 2 "cancel CR-102: no destination recorded; ..."
+$ chantier close
+  exit 2 "cannot close batch-01: CR-102 is blocked (publication failed): ... Nothing was deleted."
+```
+
+A release whose release PR is merged and whose procedure is not finished:
+
+```text
+$ chantier order merged CR-102
+  exit 0 "merged CR-102: the procedure goes on with a new Release driver"; status=queued
+$ chantier order drop CR-102 --note ready
+  exit 2, the same refusal
+$ chantier close
+  exit 2 "cannot close batch-01, something still runs: CR-102 is queued, not merged or cancelled."
+```
+
+The trash route that the new clause excepts is the one 12.2 ran (drop, cancel, `close` offered).
+
+### 13.4 The edited Human decisions against `02-answers.md` (15 bullets)
+
+| Edited clause | Answer | Behaviour |
+|---|---|---|
+| leave "to the ready list, the backlog or the trash" | A11.1: `3-ready`, the backlog or the trash | 2.3 |
+| "even if the action then failed" | A17.1, the same words | 2.4: refused after a blocked hand-back |
+| "a fix's merge does not count" | A17.1: "A fix CR's merge does not count" | 13.5, second case |
+| a fix is ordinary and merged by the user while its release is out; its fix again on return | A17.6 | 13.5, first case |
+| "the batch's budget still stops everything" | A17.8, the same words | below |
+| in a series, a change above a release starts when it is handed back ready, "stated to the user with the answers, not asked" | after A17: "Shown with them, as the Chief of Staff's statement", the same rule | the series test below |
+| "the user stays free to give other priorities" | A13, the same rule in French; specification 8: "by the means that exist (...). No command is added for it" | a decision; no new command to show |
+
+Budget: `rails_release.py:76` (a release's `go`) and `:117` (a fix's) answer `budget` when
+`over_budget(batch)`, whatever the release's own amount;
+`test_a_spent_batch_budget_stops_every_release` (batch $1, release amount $100, spent $2: `take`
+refused). "Everything" is the answer's word for the batch's budget rail, whose `over_budget` and
+`check_budget` (`rails.py`) are the same text at b600ec4 and the head: no Driver starts, no new round, no release `go`; the gate, the verdict, the ship,
+the notes and the hand-back stay open (`rails.py:247-251`, read).
+
+Series:
+`test_in_a_series_a_cr_above_a_release_starts_once_it_is_handed_back_ready` (`take` refused while
+the release works, accepted once it is ready with its PR). Both tests are in files this change adds
+(`git diff --name-status b600ec4f..HEAD`: `A`), so in `tests-head.log`'s `367 passed` (carried from
+00b7fed: same head, not rerun).
+
+The 15 bullets record answers, or the statement shown with them (A22.1 for the unchanged first half
+of the budget bullet); none contradicts an answer or is invented. The clauses 12.9 listed as left
+out are in.
+
+### 13.5 The head side of the two statements on fixes
+
+`python desc2.py head head_left_release_fix head_fix_merge_not_counted` (`desc2-head.log`),
+exit 0. First case, a release with the fixes granted leaves, its fix stays:
+
+```text
+$ chantier order drop CR-102 --note ready                 exit 0 "lapsed: grant: ... fixes=on ..."
+(the fix taken, shipped, handed back ready)
+$ chantier release go CR-103 --note merge <pr>            exit 2 "no grant for: merge <pr>; the
+                                                          user merges it"
+$ chantier order add --release --note <its folder>        exit 0
+$ chantier order grant CR-102 --note fixes=on budget=5    exit 0
+$ chantier release go CR-103 --note merge <pr>            exit 0 "go: merge <pr> (the user granted
+                                                          the release's fixes)"; fix_for=CR-102
+```
+
+Second case, the fix merges under the grant, then the release leaves:
+
+```text
+$ chantier release go CR-103 --note merge <pr>            exit 0 "go: merge <pr> ..."
+$ chantier order merged CR-103                            exit 0; CR-102 release_actions=None
+$ chantier order drop CR-102 --note ready                 exit 0 "dropped CR-102 to 3-ready: ..."
+```
+
+Known gaps, scorecard bullet: `git grep needs_word` at HEAD and at `b600ec4f` finds
+`evals/SCORECARD.md:44` only (row C18: a release that shares its batch is taken only on
+`order confirm`; it names `rails.needs_word`), none in the CLI source;
+`evals/claude-planted/RUNBOOK.md:103` and `evals/full/RUNBOOK.md:109` cite C18 at both SHAs. The
+bullet now says that: holds.
+
+### 13.6 CI and the Test plan
+
+```text
+$ gh pr checks 494 --repo gsemet/chantier                 exit 0
+just check (macos-latest) pass; just check (ubuntu-latest) pass; just check (windows-latest) pass;
+just eval-dry-run (ubuntu-latest) pass; just scenario (ubuntu-latest) pass   (run 46673341930)
+$ gh api repos/gsemet/chantier/commits/00b7fed76807dfdb783de51d3117b06684d6625c/check-runs
+total 5, all completed success, head 00b7fed
+```
+
+"CI green at 00b7fed" holds. "Verified at 00b7fed", which section 12 cancelled, holds again with
+this pass's verdict. The other four boxes: 12.7, carried.
+
+No claim of the posted body failed in this pass.
+
+VERIFIED

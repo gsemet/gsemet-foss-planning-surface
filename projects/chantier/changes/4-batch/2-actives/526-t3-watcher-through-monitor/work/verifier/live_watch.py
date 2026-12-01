@@ -52,7 +52,7 @@ def run_tree(label: str, tree: Path) -> None:
     subprocess.run(["git", "init", "-q", str(proj)], check=True)
     (proj / ".agents" / "changes").mkdir(parents=True)
     (proj / "AGENTS.md").write_text("# scratch\n", encoding="utf-8")
-    (proj / "chantier.yaml").write_text("events:\n  wake_every: 1s\n", encoding="utf-8")
+    (proj / "chantier.yaml").write_text("events:\n  wake_every: 20s\n", encoding="utf-8")
 
     def env(host: str, session: str | None) -> dict[str, str]:
         e = {
@@ -107,7 +107,7 @@ def run_tree(label: str, tree: Path) -> None:
         )
         subprocess.run([str(py), "-c", code], cwd=proj, env=env(host, None), check=True)
 
-    def watch(host: str, session: str, args: list[str], event: bool, stop_after: int = 60) -> None:
+    def watch(host: str, session: str, args: list[str], event: bool, stop_after: int = 90) -> None:
         p = subprocess.Popen(
             [str(py), "-m", "chantier", "watch", *args],
             cwd=proj,
@@ -154,13 +154,13 @@ def run_tree(label: str, tree: Path) -> None:
     for host in HOSTS:
         session = f"verify526-{label}-{host}"
         say(f"\n-- host {host}")
-        show(host, session, "status", keep="watch:")
+        show(host, session, "next", keep="watch:")
         for flags in (["--stream"], []):
-            watch(host, session, ["--after", "0", *flags], event=False, stop_after=40)
+            watch(host, session, ["--after", "0", *flags], event=False, stop_after=60)
         seat = proj / ".agents" / "changes" / "seat.json"
         seat.write_text("{ not json", encoding="utf-8")
         for flags in (["--stream"], []):
-            watch(host, session, ["--after", "0", *flags], event=False, stop_after=40)
+            watch(host, session, ["--after", "0", *flags], event=False, stop_after=60)
         seat.unlink()
         assert not server_json.exists() or "server" not in json.loads(server_json.read_text(encoding="utf-8")), "a board was started"
     say("server.json holds no server entry after section A: no board was started")
@@ -192,7 +192,7 @@ def run_tree(label: str, tree: Path) -> None:
             session = f"verify526-{label}-{host}"
             say(f"\n-- host {host}")
             show(host, session, "seat", "take", session, "--env", "verify", keep="watch:")
-            show(host, session, "status", keep="watch:")
+            show(host, session, "next", keep="watch:")
 
             def last() -> str:
                 j = proj / ".agents" / "changes" / "forge-journal.jsonl"
@@ -227,7 +227,9 @@ def live_board() -> str:
 
 
 say("before: " + live_board())
+ONLY = sys.argv[5]
 for label, tree in (("head", head), ("base", base)):
-    run_tree(label, tree)
+    if label == ONLY:
+        run_tree(label, tree)
 say("\nafter: " + live_board())
-(out / "watch-lines-base-head.log").write_text("\n".join(LOG) + "\n", encoding="utf-8", newline="\n")
+(out / f"watch-lines-{ONLY}.log").write_text("\n".join(LOG) + "\n", encoding="utf-8", newline="\n")
