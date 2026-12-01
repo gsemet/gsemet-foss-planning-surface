@@ -69,12 +69,12 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: <!-- filled -->
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_writer_failing.py` (new), `test_writer_lines.py`, `test_writer_commands.py`
+- [x] Local gates at `2b67758`: `just check` pass (2992 passed, 19 skipped), `just eval-dry-run` pass (26 of 26)
+- [ ] Evidence: before at `5776b30`, after at `2b67758` — to be captured by the verifier
+- [x] Review: approved at `5776b30` (carried over the commit as `2b67758`; the diff is the reviewed one)
+- [ ] Verified at `2b67758` — pending
+- [ ] CI green at `2b67758` — pending
 
 ## Internal references
 

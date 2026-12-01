@@ -46,11 +46,11 @@ No visual change. A developer or a maintainer running `just scenario` from a T3 
 ## Test plan
 
 - [x] No behaviour change in the product: the fix is in the scenario's own setup
-- [ ] Local gates at `<sha7>`: `just check` pass; `just scenario --unit parallel` under a T3 Code session
-- [ ] Evidence: before at `5776b30` (red long gate, `parallel` 310/312), after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `0ba8328`: `just check` pass (2970 passed, 19 skipped); `just scenario --unit parallel` under a T3 Code session: 311/311 checks, on the identical uncommitted diff
+- [x] Evidence: before at `5776b30` (red long gate, `parallel` 310/312), after at `0ba8328` (`parallel` 311/311)
+- [x] Review: approved at `5776b30` on the uncommitted diff, committed unchanged as `0ba8328`
+- [ ] Verified at `0ba8328`
+- [ ] CI green at `0ba8328`
 
 ## Internal references
 

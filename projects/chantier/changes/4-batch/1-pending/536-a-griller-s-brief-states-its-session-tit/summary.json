@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A Griller's brief states its session title and its start steps",
+  "summary": "Specified, awaiting the Chief of Staff's answers. brief griller prints the session title by the rule and lists the start steps (seat, title, subject); a parametrized test checks it. Open: byte figure, cloud code, 6-char reading.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "3aa7e6b31aeed0f47a6f22cefa8ea9116477966754d28883206f660c1375ad13",
+    "02-answers.md": "8f0ceaeedba6cd30681427aaaa2df9381792396db7199b706f7e8be10e470367",
+    "03-change-spec.md": "07cf082ff3d51aad5080f816d385cb8676259e48aa6a6d519f77aae652ba34ed",
+    "intake/request.md": "350a340dc72e4d3afde437e65e71aaa19a55597e12bf6a2b7b13825259642aff"
+  },
+  "summarized": "2026-12-01T20:21:18Z"
+}
