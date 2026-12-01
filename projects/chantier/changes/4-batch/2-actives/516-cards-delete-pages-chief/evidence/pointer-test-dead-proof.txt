@@ -1,0 +1,21 @@
+base files read: 336 | new topics: 224 | dead pointers found: 20
+skills/chantier/references/chief-of-staff.md:5: help refused-forge-chain
+skills/chantier/references/chief-of-staff.md:41: help options
+skills/chantier/references/chief-of-staff.md:41: help compacting
+skills/chantier/references/chief-of-staff.md:41: help asks
+skills/chantier/references/chief-of-staff.md:41: help cost
+skills/chantier/references/chief-of-staff.md:41: help pr-template-own
+skills/chantier/references/foreman.md:15: help ready-asks
+skills/chantier/references/griller-skill.md:29: help griller-cost
+skills/chantier/references/status-layout.md:90: help compacting
+skills/chantier/references/sync-checkout.md:13: help sync-offer
+skills/chantier/references/topics/ask-lines.md:15: help ready-asks
+skills/chantier/references/topics/board-p2.md:3: help board-lines
+skills/chantier/references/topics/cost.md:3: help griller-cost
+skills/chantier/references/topics/direct-mode-accept-p2.md:3: help retro-lines
+skills/chantier/references/topics/foreman-start-p2.md:3: help foreman-start-more
+skills/chantier/references/topics/forge-permissions-p2.md:6: help forge-permissions-gitlab
+skills/chantier/references/topics/grill-series.md:9: help grill-example
+skills/chantier/references/topics/main-checkout-p1.md:3: help options
+skills/chantier/references/topics/orders.md:8: help orders-queue
+skills/chantier/references/topics/retro.md:6: help retro-lines
