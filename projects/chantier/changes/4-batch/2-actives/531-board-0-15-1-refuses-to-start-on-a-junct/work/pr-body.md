@@ -94,10 +94,10 @@ The board and every command that reads the planning folder keep working when a l
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>` (the tests are the evidence)
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests: link cases for both stores, the board's state and fingerprint, the Griller's scan and the move to done (symlinks and `mklink /J` junctions on Windows)
+- [x] Local gates at `7006ebb`: `just check` pass (3025 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
+- [x] Evidence: the tests above at `7006ebb`; no before/after screenshot, no visual change
+- [x] Review: approved at `7006ebb` (carried from the reviewed uncommitted worktree at base `5776b30`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
