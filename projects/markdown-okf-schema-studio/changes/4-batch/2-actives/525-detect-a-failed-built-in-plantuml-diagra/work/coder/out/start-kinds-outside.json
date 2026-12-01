@@ -1,0 +1,695 @@
+[
+ {
+  "id": "k_activity",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_blockdiag",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_board",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_bpm",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_bytefield",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_c4",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_chart",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_chen",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_chronology",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_component",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_crash",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_creole",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_def",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_ditaa",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_dot",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_ebnf",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainboard",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainbpm",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainchart",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainchen",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainchronology",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explaincrash",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explaincreole",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explaindef",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explaindot",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainebnf",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainfiles",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainflow",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explaingantt",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explaingit",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainhcl",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainjson",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainlatex",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainmath",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainmindmap",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainnwdiag",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainpacketdiag",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainproject",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainregex",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainsalt",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainsprites",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainuml",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainwbs",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_explainwire",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_explainyaml",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_files",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_flow",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_gantt",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_git",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_gitgraph",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_hcl",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_jcckit",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_json",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_latex",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_math",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_mindmap",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_network",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_nwdiag",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_packetdiag",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_pie",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_project",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_rackdiag",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_regex",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_run",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_salt",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_seqdiag",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_sprites",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_sudoku",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_timing",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_toml",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_tree",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_uml",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_wbs",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_webp",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_wire",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_xearth",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ },
+ {
+  "id": "k_yaml",
+  "mode": "light",
+  "callback": "onSuccess",
+  "newGlobals": [
+   "_measureCanvas",
+   "_measureCtx"
+  ],
+  "console": []
+ },
+ {
+  "id": "k_zed",
+  "mode": "light",
+  "callback": "onError",
+  "newGlobals": [],
+  "console": []
+ }
+]

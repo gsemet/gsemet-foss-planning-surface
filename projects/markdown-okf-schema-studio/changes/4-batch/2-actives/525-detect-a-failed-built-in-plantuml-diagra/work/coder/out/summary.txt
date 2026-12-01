@@ -35,7 +35,7 @@ survive R1 and R2 (C-drawn): 0 []
 survive R1, R2, twins and R3 cases: 0 []
 absence marks (no failure, every drawing): 0 []
 drawings with all shared marks: 8 k149_function_twice_json@light, k149_function_twice_json@dark, k149_function_twice_yaml@light, k149_function_twice_yaml@dark
-drawings with all shared non-geometry marks: 54 chtdrawn_01@light, chtdrawn_01@dark, k149_escape_entity_banner@light, k149_escape_entity_banner@dark
+drawings with all shared non-geometry marks: 120 chtdrawn_01@light, chtdrawn_01@dark, k149_escape_entity_banner@light, k149_escape_entity_banner@dark
 twins and R3 cases with all shared marks: 4 twin_json@light, twin_json@dark, twin_yaml@light, twin_yaml@dark
 failures whose marks one drawing carries: 6 chtfail_27@light <= k149_function_twice_json@light, chtfail_27@dark <= k149_function_twice_json@dark, fix_45@light <= k149_function_twice_json@light
 the same ignoring geometry: 22 chtfail_23@light <= k149_function_twice_json@light, chtfail_23@dark <= k149_function_twice_json@dark, chtfail_26@light <= k149_function_twice_json@light
@@ -51,7 +51,7 @@ survive R1 and R2 (C-drawn): 0 []
 survive R1, R2, twins and R3 cases: 0 []
 absence marks (no failure, every drawing): 0 []
 drawings with all shared marks: 8 k149_function_twice_json@light, k149_function_twice_json@dark, k149_function_twice_yaml@light, k149_function_twice_yaml@dark
-drawings with all shared non-geometry marks: 54 chtdrawn_01@light, chtdrawn_01@dark, k149_escape_entity_banner@light, k149_escape_entity_banner@dark
+drawings with all shared non-geometry marks: 120 chtdrawn_01@light, chtdrawn_01@dark, k149_escape_entity_banner@light, k149_escape_entity_banner@dark
 twins and R3 cases with all shared marks: 4 twin_json@light, twin_json@dark, twin_yaml@light, twin_yaml@dark
 failures whose marks one drawing carries: 2 s9_yaml_title@light <= k149_function_twice_yaml@light, s9_yaml_title@dark <= k149_function_twice_yaml@dark
 the same ignoring geometry: 10 chtfail_28@light <= k149_function_twice_json@light, chtfail_28@dark <= k149_function_twice_json@dark, fix_46@light <= k149_function_twice_json@light
@@ -66,9 +66,9 @@ failures whose marks one twin or R3 case carries: 164 base_yaml@light <= twin_js
 survive R1 and R2 (C-drawn): 0 []
 survive R1, R2, twins and R3 cases: 0 []
 absence marks (no failure, every drawing): 0 []
-drawings with all shared marks: 924 chtdrawn_00@light, chtdrawn_00@dark, chtdrawn_01@light, chtdrawn_01@dark
-drawings with all shared non-geometry marks: 924 chtdrawn_00@light, chtdrawn_00@dark, chtdrawn_01@light, chtdrawn_01@dark
-twins and R3 cases with all shared marks: 48 r3_author_colors@light, r3_author_colors@dark, r3_back_attribute@light, r3_back_attribute@dark
+drawings with all shared marks: 1364 chtdrawn_00@light, chtdrawn_00@dark, chtdrawn_01@light, chtdrawn_01@dark
+drawings with all shared non-geometry marks: 1364 chtdrawn_00@light, chtdrawn_00@dark, chtdrawn_01@light, chtdrawn_01@dark
+twins and R3 cases with all shared marks: 50 r3_author_colors@light, r3_author_colors@dark, r3_back_attribute@light, r3_back_attribute@dark
 failures whose marks one drawing carries: 126 base_ebnf@light <= chtdrawn_08@light, base_ebnf@dark <= chtdrawn_08@dark, chtfail_06@light <= chtdrawn_08@light
 the same ignoring geometry: 126 base_ebnf@light <= chtdrawn_08@light, base_ebnf@dark <= chtdrawn_08@dark, chtfail_06@light <= chtdrawn_08@light
 failures whose marks one twin or R3 case carries: 126 base_ebnf@light <= twin_ebnf@light, base_ebnf@dark <= twin_ebnf@dark, chtfail_06@light <= twin_ebnf@light, chtfail_06@dark <= twin_ebnf@dark, chtfail_07@light <= twin_ebnf@light, chtfail_07@dark <= twin_ebnf@dark
