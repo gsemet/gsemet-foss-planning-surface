@@ -1,0 +1,18 @@
+diff --git a/requirements/tiers/log.md b/requirements/tiers/log.md
+index 79d223ef..c1f5abe9 100644
+--- a/requirements/tiers/log.md
++++ b/requirements/tiers/log.md
+@@ -2,6 +2,13 @@
+ 
+ ## 2026-12-01
+ 
++### okf-schema 0.19.0 for the requirement checks (CR-533)
++
++Reason: CR-533, the owner asked for the latest okf-schema release at the start of batch-11. No requirement changes.
++
++- Bumped okf-schema to 0.19.0 (`pyproject.toml` `>=0.19.0`, `uv.lock` 0.19.0). No requirement, schema or `config.yml` change; the packaged okfreq skills and `okfreq init` output are unchanged, so `.agents/skills/okfreq*` and `requirements/guidelines/requirements.guidelines.md` are not refreshed.
++- 0.19.0 also checks the links of `index.md` and `log.md` (W2): 9 new warnings, all link examples in inline code (`log.md`; the `palette-slash/index.md` summaries of PALETTE-004, -092, -203, -264), like the existing W2 on SwRS bodies. No target runs `--strict`; nothing fails.
++
+ ### The host serves the includes of a diagram from the base its render wrote (CR-526)
+ 
+ Reason: CR-526, issue 557, a bug: the gate of an include request refused the include bases SwRS-MDOKFSTUDIO-DIAG-068 S8 writes, so a `!include` of a `{uml}` file diagram or of a diagram in an included document showed `could not be read`. Both requirements are `proposed`; no approved requirement changes.
