@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Move the requirements tooling to okf-schema 0.19.0",
+  "summary": "Specified on main 0e7bcf5f, critic notes applied: okf-schema>=0.19.0, uv.lock 0.19.0 via just dev (extra lock diff: stop and report). okfreq gates exit 0; 9 new W2 (inline-code link examples) stay per ruling; reports, trace, skills unchanged; one log entry with a Reason line.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "fd01062c593934106c745e89ec68f9b077d7fad6c4e202a1475d64e29910b76a",
+    "02-answers.md": "75463a77ca47891be415a49c2796bcf0232a7f2fa3ef2c26ecad8094e1fa7bfb",
+    "03-change-spec.md": "0dcbc004ef93e7a85863650e1ff3cc08d10bdcffd20855e84c85d1e5ba239f84",
+    "intake/request.md": "9960092bf76a4525591267369370f616824cc05e18fc21154f82a05c1ae8fd68"
+  },
+  "summarized": "2026-12-01T21:38:58Z"
+}
