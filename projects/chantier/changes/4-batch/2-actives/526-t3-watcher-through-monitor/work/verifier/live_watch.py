@@ -220,7 +220,7 @@ def run_tree(label: str, tree: Path) -> None:
 
 
 def live_board() -> str:
-    f = Path("C:/Users/gaeta/Projets/gsemet-foss-planning-surface/.git/chantier/server.json")
+    f = (Path.home() / "Projets/gsemet-foss-planning-surface/.git/chantier/server.json")
     d = json.loads(f.read_text(encoding="utf-8"))
     s = d.get("server") or {}
     return f"the machine's live board (read only): PID {s.get('pid')}, version {s.get('version')}, port {s.get('port')}"
