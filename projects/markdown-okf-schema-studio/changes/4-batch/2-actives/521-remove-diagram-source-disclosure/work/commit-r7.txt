@@ -1,0 +1,8 @@
+fix(render): show the source when a suffixed PlantUML block fails
+
+A JSON, YAML or EBNF diagram that fails to draw now keeps its source under
+the picture when its start word carries a suffix or capital letters, such as
+@startjson5, @startyaml_x or @startEBNF123.
+
+Assisted-by: Claude:Sonnet-5.5
+Assisted-by: Claude:Opus-5.5
