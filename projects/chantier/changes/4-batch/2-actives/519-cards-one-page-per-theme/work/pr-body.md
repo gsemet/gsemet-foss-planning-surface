@@ -16,6 +16,20 @@ The 83 page parts in 48 sets become 48 files, one per theme. The table shows wha
 
 Each joined file starts with the first part's heading minus its ` (part k of n)` marker, then each part's text in order, one blank line between parts. `topics.json` replaces the readings of a set by the one joined page, at the place of the set's first part; no topic is added or removed (192 before and after, `help`'s first line is unchanged). The page-size target of 1,500 bytes is written and checked nowhere in the tracked files outside the history folders (`docs/proofs/`, `evals/results/`), so no line was removed.
 
+The proof script's closing lines, at `fc52f44` against the base `0830cbb` (48 `<theme>: p1+p2 -> topics/<theme>.md OK` lines above them):
+
+```text
+edits applied (section 2):
+  forge-permissions: 'A stack, a merge by the steering session, GitLab and what the user hears: part 2.' -> ''
+  main-checkout: 'The steps: part 2.' -> ''
+  merge-gaps: "apply part 1's gap rule" -> 'apply the gap rule above'
+  merge-gaps: 'say what part 1 says for that result' -> 'say what is said above for that result'
+  mode-switch: '(the others: part 2)' -> ''
+sets: 48, pages: 83
+references/ bytes: base 594665, head 590573 (-4092)
+PROOF PASSED (0 difference(s))
+```
+
 The choices:
 
 - The join is scripted and proved by a script that rebuilds each expected file from the base's parts (`git show`) and compares it byte for byte with the file at the head; the script is not committed.
@@ -36,7 +50,6 @@ The change moves help text between files and rewires `topics.json`; no code unde
 ## Known gaps
 
 - `chantier help direct-mode-switch` prints two page headers (`topics/direct-mode-switch.md` and `topics/direct-mode-back.md`), not one: the topic also reads `direct-mode-back.md`, which is a page of its own and not a part.
-- None else.
 
 <details>
 <summary>Details</summary>
@@ -64,10 +77,10 @@ No visual change. `help <topic>` prints one `--- references/topics/<theme>.md --
 
 - [x] New or changed tests (`test_no_topic_page_is_cut_in_parts` fails at the base, passes at the head `fc52f44`)
 - [x] Local gates at `fc52f44`: `just check` passes (2996 passed, 19 skipped)
-- [ ] Evidence: before at `0830cbb`, after at `fc52f44` (the proof script's output, rerun by the verifier)
+- [x] Evidence: before at `0830cbb`, after at `fc52f44` (the proof script's output, rerun by the verifier)
 - [x] Review: approved at `fc52f44`
-- [ ] Verified at `fc52f44`
-- [ ] CI green at `fc52f44`
+- [x] Verified at `fc52f44`
+- [x] CI green at `fc52f44` (`just check` on Linux, macOS and Windows, `just scenario`, `just eval-dry-run`)
 
 ## Internal references
 

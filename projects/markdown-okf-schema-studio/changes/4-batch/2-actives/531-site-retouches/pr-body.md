@@ -76,8 +76,8 @@ Grade: **1**. Site build and documentation only (`test/site`, `docs/`, `images/`
 - [x] New or changed tests (they fail on the previous code): `siteLayout.browser.test.ts` (7 tests, 5 non-guard ones fail on the previous site), `siteTheme`, `home`, `howWeTest` and `howWeShip` tests; the unit tests do not compile on the previous code, which lacks `markTables`, and 10 of 33 fail once it is stubbed (verified at add0b03)
 - [x] Requirements: CORE-069, CORE-082 and CORE-086 updated, markers in code and tests, `just requirements-update` leaves no diff, `just requirements-lint` passes (verified at add0b03)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, naming this PR
-- [x] Local gates: `just preflight` (static stage on Windows) passed at fb425d0, the commit before the changelog line; `just check`, `just ci-viewer-graph` and `just release-notes-check` pass at add0b03
-- [x] Review: inspector approved the round at fb425d0 and the changelog line at add0b03; every acceptance criterion verified at add0b03
+- [x] Local gates: `just check` and `just ci-viewer-graph` pass at add0b03; `just preflight` (static stage on Windows) passed at fb425d0, the commit before the changelog line, and was not run again at add0b03 (see Known gaps)
+- [x] Review: the round at fb425d0 and the changelog line at add0b03 are approved; every acceptance criterion is verified at add0b03
 - [x] CI green at add0b03: checks, report, static, static-windows, viewer-graph, visual and visual-2 pass; the heavy jobs (integration, acceptance, stress) run on `main`
 
 ## Autonomous decisions
@@ -93,7 +93,8 @@ Grade: **1**. Site build and documentation only (`test/site`, `docs/`, `images/`
 
 ## Known gaps
 
-- None known.
+- `just preflight` was not run again at add0b03; that commit changes only the changelog line, and CI `static` and `static-windows` pass at that head.
+- The heavy jobs (integration, acceptance, stress) do not run on a pull request; they run on `main`.
 
 ## Internal references
 
