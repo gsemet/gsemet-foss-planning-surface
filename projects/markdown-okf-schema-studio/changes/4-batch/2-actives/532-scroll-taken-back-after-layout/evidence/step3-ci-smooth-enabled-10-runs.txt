@@ -1,0 +1,94 @@
+# CR-532 round 3: reader + clamp file, 10 runs, Chromium started with --enable-smooth-scrolling (the CI's Linux behaviour, forced)
+# head: dc1b9e57 + the uncommitted round 3 change (test/page/chromiumPage.ts launch(t, args), BROWSER_ARGS in the test)
+# The built file out/test/page/readerScrollInChromium.test.js is edited by sed for the flag (a build artefact, rebuilt by compile); the source holds --disable-smooth-scrolling
+# command per run: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec out/test/page/readerScrollInChromium.test.js
+
+## run 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1956.5141ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (737.9501ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1956.5141ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(29ms) layout@200+1pending(263ms) hold-start@200+1pending(264ms) hold-end@200+1pending(664ms) key@200+1pending(664ms) settle-run@200(668ms) scroll@164(669ms) scroll@170(680ms) scroll@202(696ms) scroll@261(713ms) scroll@346(729ms) scroll@445(746ms) scroll@541(762ms) scroll@617(780ms) scroll@667(796ms) scroll@688(812ms) scroll@689(830ms)
+
+## run 2
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1995.0826ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (747.3135ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1995.0826ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(44ms) layout@200+1pending(278ms) hold-start@200+1pending(278ms) hold-end@200+1pending(678ms) key@200+1pending(679ms) settle-run@200(683ms) scroll@164(685ms) scroll@169(694ms) scroll@199(710ms) scroll@258(727ms) scroll@341(744ms) scroll@440(761ms) scroll@536(778ms) scroll@614(795ms) scroll@665(810ms) scroll@687(827ms) scroll@689(844ms)
+
+## run 3
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1896.4942ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (763.4808ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1896.4942ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(30ms) layout@200+1pending(264ms) hold-start@200+1pending(265ms) hold-end@200+1pending(665ms) key@200+1pending(666ms) settle-run@200(669ms) scroll@164(671ms) scroll@169(680ms) scroll@198(697ms) scroll@255(714ms) scroll@338(730ms) scroll@436(746ms) scroll@533(763ms) scroll@611(780ms) scroll@663(797ms) scroll@687(814ms) scroll@689(829ms)
+
+## run 4
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1909.3789ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (750.803ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1909.3789ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(28ms) layout@200+1pending(263ms) hold-start@200+1pending(263ms) hold-end@200+1pending(663ms) key@200+1pending(664ms) settle-run@200(667ms) scroll@164(669ms) scroll@170(679ms) scroll@201(696ms) scroll@260(712ms) scroll@345(730ms) scroll@444(745ms) scroll@540(763ms) scroll@616(779ms) scroll@666(796ms) scroll@688(813ms) scroll@689(829ms)
+
+## run 5
+✖ a key scroll made after a height change and before its settling pass is kept and reported (5518.5449ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (2653.0145ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (5518.5449ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(62ms) layout@200+1pending(329ms) hold-start@200+1pending(329ms) hold-end@200+1pending(729ms) key@200+1pending(730ms) settle-run@200(735ms) scroll@164(738ms) scroll@168(745ms) scroll@195(761ms) scroll@250(778ms) scroll@332(794ms) scroll@430(811ms) scroll@527(828ms) scroll@607(845ms) scroll@661(861ms) scroll@686(878ms) scroll@689(894ms)
+
+## run 6
+✖ a key scroll made after a height change and before its settling pass is kept and reported (3518.0504ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (736.4962ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (3518.0504ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(28ms) layout@200+1pending(262ms) hold-start@200+1pending(262ms) hold-end@200+1pending(662ms) key@200+1pending(663ms) settle-run@200(666ms) scroll@164(668ms) scroll@170(678ms) scroll@202(695ms) scroll@263(713ms) scroll@348(729ms) scroll@447(745ms) scroll@542(762ms) scroll@618(779ms) scroll@667(795ms) scroll@688(812ms) scroll@689(828ms)
+
+## run 7
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1972.9645ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (732.6196ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1972.9645ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(29ms) layout@200+1pending(263ms) hold-start@200+1pending(263ms) hold-end@200+1pending(663ms) key@200+1pending(664ms) settle-run@200(667ms) scroll@164(669ms) scroll@170(679ms) scroll@202(696ms) scroll@263(712ms) scroll@348(729ms) scroll@447(746ms) scroll@542(762ms) scroll@618(780ms) scroll@667(796ms) scroll@688(813ms) scroll@689(829ms)
+
+## run 8
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2706.1368ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1017.7089ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2706.1368ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(69ms) layout@200+1pending(320ms) hold-start@200+1pending(320ms) hold-end@200+1pending(720ms) key@200+1pending(721ms) settle-run@200(726ms) scroll@164(730ms) scroll@168(735ms) scroll@195(753ms) scroll@250(770ms) scroll@332(785ms) scroll@430(803ms) scroll@527(819ms) scroll@607(836ms) scroll@661(853ms) scroll@686(869ms) scroll@689(886ms)
+
+## run 9
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2007.2165ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (749.8248ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2007.2165ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(44ms) layout@200+1pending(278ms) hold-start@200+1pending(278ms) hold-end@200+1pending(678ms) key@200+1pending(679ms) settle-run@200(682ms) scroll@164(684ms) scroll@169(695ms) scroll@200(711ms) scroll@259(727ms) scroll@344(744ms) scroll@442(761ms) scroll@538(777ms) scroll@615(794ms) scroll@666(811ms) scroll@688(828ms) scroll@689(844ms)
+
+## run 10
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1980.6518ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (833.1335ms)
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1980.6518ms)
+  AssertionError [ERR_ASSERTION]: a settling pass was pending when the scroll arrived: settle-run@0(0ms) scroll@200(44ms) layout@200+1pending(277ms) hold-start@200+1pending(278ms) hold-end@200+1pending(678ms) key@200+1pending(679ms) settle-run@200(684ms) scroll@164(687ms) scroll@168(694ms) scroll@195(710ms) scroll@251(727ms) scroll@332(744ms) scroll@430(760ms) scroll@527(778ms) scroll@607(794ms) scroll@661(811ms) scroll@686(827ms) scroll@689(843ms)

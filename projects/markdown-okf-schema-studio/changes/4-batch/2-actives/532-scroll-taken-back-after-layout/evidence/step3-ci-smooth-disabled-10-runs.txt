@@ -1,0 +1,41 @@
+# CR-532 round 3: reader + clamp file, 10 runs, Chromium started with --disable-smooth-scrolling (the change, as compiled from the source)
+# head: dc1b9e57 + the uncommitted round 3 change
+# command per run: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec out/test/page/readerScrollInChromium.test.js
+
+## run 1
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2227.9128ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (733.4649ms)
+ℹ pass 2
+ℹ fail 0
+
+## run 2
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2184.058ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (730.313ms)
+ℹ pass 2
+ℹ fail 0
+
+## run 3
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2210.8605ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (750.0864ms)
+ℹ pass 2
+ℹ fail 0
+
+## run 4
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2227.7692ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (778.6885ms)
+ℹ pass 2
+ℹ fail 0
+
+## run 5
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2213.7338ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (781.155ms)
+ℹ pass 2
+ℹ fail 0
+
+## run 6
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2221.0821ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (736.6678ms)
+ℹ pass 2
+ℹ fail 0
+
+## run 7
