@@ -82,10 +82,10 @@ An agent that ran `chantier help <name>` for a deleted page now gets `no topic <
 
 - [x] New or changed tests (they fail on the previous code): `test_host_rows.py` counts 53 rows; the others follow moved needles
 - [x] Local gates at `f0af479`: `just check` pass, `just eval-dry-run` pass
-- [ ] Evidence: before at `5776b30`, after at `f0af479`: `help` lists no removed topic; `host allow-rules|auto-mode|windows-powershell-args` print on each host
+- [x] Evidence: before at `5776b30`, after at `f0af479`: `help` lists no removed topic; `host allow-rules|auto-mode|windows-powershell-args` print on each host
 - [x] Review: approved at `f0af479` (rounds 2 and 3 at `aae1a3c`, then the rebase's conflict resolution and two test edits reviewed, committed as `f0af479`)
-- [ ] Verified at `f0af479`
-- [ ] CI green at `f0af479`
+- [x] Verified at `f0af479`
+- [x] CI green at `f0af479`
 
 ## Internal references
 
