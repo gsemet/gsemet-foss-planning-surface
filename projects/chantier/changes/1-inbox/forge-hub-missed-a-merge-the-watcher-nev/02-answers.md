@@ -20,3 +20,7 @@ Defaults: the watcher never reads the forge itself (AGENTS.md says so): the net 
 2. `status` makes no forge call. It reads what the hub recorded of its last reads and the batch record, and names a CR whose PR the hub's last read shows merged with no `merged` event, or says in one line that the hub's read is absent or stale. A batch record that cannot be read is reported, never read as "no batch".
 3. The net prints only; it appends nothing to the journal and records nothing in the batch.
 4. The incident's data (another project's journal, `server.json`, `batch.json`) is not available: the cause comes from the hypothesis tests; "not found" is an accepted result and the rest ships.
+
+# Answer to the spec-writer's last question (2026-12-01, the Chief of Staff, cautious default for the owner)
+
+Keep `prs.get` as the server's existing behaviour, with no new op and no change to the published API. The net adds no journal line of its own. The CR joins `after CR-520` (it edits `watcher-lines-p2.md`).

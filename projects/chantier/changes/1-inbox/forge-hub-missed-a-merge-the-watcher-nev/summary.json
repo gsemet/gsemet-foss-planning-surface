@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Hub missed merges: find the cause, add a safety net and a status line",
-  "summary": "Three merges in a row never reached the journal. Find why (hypotheses H1-H6, each proven or cleared by a test), add a read-only end-of-watcher and status check of the batch's open PRs on the forge, and name a merged PR the journal lacks.",
+  "summary": "Three merges in a row never reached the journal. Test seven hypotheses for the cause; at its 2 h quiet end the watcher asks the server for one read of the batch's PRs and prints a missed merge; status names a merged PR the journal lacks, from the hub's recorded reads.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "54e2be38432c8fb6421df6d930b6a4e691931bf3716922a1fb9a069b91ab469b",
-    "03-change-spec.md": "e08b318caf0549dac34eaf3397f1b164bb38e96330530f45022d3768d6e8e252",
+    "02-answers.md": "82edb44c8d194912cb2008cd52f1b938d7c26ed84427e7b864f2370fcdaf910c",
+    "03-change-spec.md": "2ca033516adf2c19296910689d7091a8b20a3e466d64750dfea45a1d6f64efb9",
     "intake/request.md": "95f94001d77bc89f10aa78e55621e45ac348f365e6764fb9125b438678a80857"
   },
-  "summarized": "2026-12-01T19:44:34Z"
+  "summarized": "2026-12-01T19:48:17Z"
 }
