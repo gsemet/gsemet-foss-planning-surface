@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Windows long gate after any-cr-leaves-a-batch",
+  "summary": "Follow-up of two waivers (2026-12-01): run the local long gate on Windows on a head of main holding any-cr-leaves-a-batch and t3-watcher-through-monitor; fix any failure here.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e81ef5baee5db4611e465cf3590f5fd8d3f2dd9a09a20402290e5ac4116c3f3a",
+    "intake/request.md": "1eaead103261cf8bca56fff6af53214eb48b836f6fbdb6254c5886705cfa1d50"
+  },
+  "summarized": "2026-12-01T17:30:34Z"
+}

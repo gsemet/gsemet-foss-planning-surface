@@ -171,5 +171,55 @@ print("differ between runs", len(different), "theme banner",
       "other", [k for k in different if not re.match(r"theme_.*_fail_banner@", k)])
 print({k: (v if not isinstance(v, (list, dict)) else str(v)[:300]) for k, v in repeat.items()
        if k != "differentBetweenRuns"})
+# The record's figures against the computed ones.
+flat = re.sub(r"\s+", " ", record)
+shown = collections.Counter()
+for key, render in renders.items():
+    if key.endswith("@light"):
+        case = cases[key.rsplit("@", 1)[0]]
+        shown[case["group"], render["truth"].replace("error picture ", "")] += 1
+failed = ", ".join(f"{name} {shown['fail', kind]}" for name, kind in
+                   zip(("banner", "unsupported", "JSON", "YAML", "EBNF"), kinds))
+total_fail = sum(n for (group, _), n in shown.items() if group == "fail")
+drawn_count = shown["drawn", "drawing"]
+check(f"| C-fail | **{total_fail}**: {failed} |" in flat, f"C-fail row: {total_fail} {failed}")
+check(f"| C-drawn | **{drawn_count}**," in flat, f"C-drawn row: {drawn_count}")
+check(f"{len(cases)} cases, {len(renders)} renders per run" in flat, "case and render counts")
+check(f"cases {len(cases)}; renders per run {len(renders)}" in flat, "expected run line")
+check(f"of {len(rows)} kind and mark pairs" in flat, "pair count")
+totals_row = "| **all** | " + " | ".join(
+    " / ".join(str(sum(1 for r in rows if r["kind"] == k and r["verdict"] == v))
+               for v in ("fails R1", "fails R2", "fails R3")) for k in kinds) + " |"
+check(totals_row in record, f"totals row: {totals_row}")
+for family, label in (("root attributes", "root attributes"), ("data-*, class, id", "`data-*`, `class`, `id`"),
+                      ("other attributes and style", "other attributes and style"),
+                      ("comments and processing instructions", "comments and PIs"), ("defs", "`<defs>`"),
+                      ("group structure and element order", "group structure and element order")):
+    family_row = f"| {label} | " + " | ".join(
+        " / ".join(str(total[k, family, v]) for v in ("fails R1", "fails R2", "fails R3")) for k in kinds) + " |"
+    check(family_row in record, f"family row: {family_row}")
+survivors = {k: sum(1 for r in rows if r["kind"] == k and r["verdict"] == "fails R3") for k in kinds}
+check(f"| banner ({survivors['banner']}) |" in record and f"| unsupported ({survivors['unsupported']}) |" in record,
+      f"survivors {survivors}")
+check(f"{repeat['exportPictures']} pictures" in flat, "export picture count")
+check(f"differ in {len(different)} of {len(renders)} renders" in flat, "differences between runs")
+check(f"on {facts['fail', 'root style']} failed and {facts['drawn', 'root style']} drawn renders" in flat,
+      "root style counts")
+empty = sorted(i for i in cases if i.startswith("valid_explain_") and not re.search(
+    r"<(text|rect|path|line|ellipse|polygon|image)\b", pictures[f"{i}@light"]))
+check(empty == [f"valid_explain_{w}" for w in "chart gantt nwdiag packetdiag project salt wbs".split()],
+      f"empty explain pictures: {empty}")
+check(all(renders[f"{i}@{m}"]["state"] == "rendered" for i in cases if i.startswith("valid_explain_")
+          for m in ("light", "dark")), "explain forms shown as rendered")
+mismatched = {k for k, r in renders.items()
+              if cases[k.rsplit("@", 1)[0]].get("expect") not in (None, "any", r["state"])}
+listed = {line.split(" ", 1)[0] for line in (out / "mismatches.txt").read_text(encoding="utf-8").splitlines() if line}
+check(mismatched == listed, f"mismatches.txt differs: {sorted(mismatched ^ listed)}")
+named_in_table = set()
+for line in record.split("## Listed cases the engine does not answer")[1].split("## ")[0].splitlines():
+    for text in re.findall(r"`(k148[^`]+)`", line.split("|")[1] if line.startswith("|") else ""):
+        named_in_table.update(expand(text))
+check(named_in_table == {k.rsplit("@", 1)[0] for k in mismatched}, f"mismatch table names {sorted(named_in_table)}")
+print("state other than expected:", len(mismatched), "renders of", len(named_in_table), "cases")
 print("quotes checked", quotes, "; failed checks", len(failures))
 sys.exit(1 if failures else 0)
