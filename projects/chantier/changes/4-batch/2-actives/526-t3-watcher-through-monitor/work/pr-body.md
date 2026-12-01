@@ -39,7 +39,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 
 ## Autonomous decisions
 
-- The two reworded lines of Claude Code's row are shorter than first drafted, to stay inside the size budgets of the role briefs; the proof file keeps the fuller wording of the expiry rule.
+- The size limits of two role briefs (the instructions a session receives at its start) are raised by 100 bytes each, 24400 to 24500 for the Chief of Staff and 22600 to 22700 for the Foreman, so that Claude Code's row keeps the specified wording of its two changed lines; the second says "at the monitor's expiry", so a watcher ended because another session took over is not armed again.
 - Other instructions contradicted the new rows and now defer to them. The start rules that said "no flag added" or "as is" (the skill of the Chief of Staff, the session the user talks to; the card for switching to direct mode; the card for starting a Foreman, the session that runs a batch, and the Foreman's wake card) now allow the flag the host row's way names. The restart rules after a watcher's end say the host row wins at an expiry or with no batch running or paused, and that a watcher ended because another session took over is never started again.
 - The "then start again" lines of a streaming watcher (seat, key and refusal ends) carry `--stream` too, so every restart command it prints can be run as is.
 - A `ways` entry that is not a list is refused like an unreadable way.
@@ -61,7 +61,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 - `references/hosts/t3code.json`, row `run-watcher`: the choice of the way, the scheduled task, and the two ways. `references/hosts/claude-code.json`, same row: first and third lines.
 - `hub/autostart.py` and `hub/watch.py`: a watcher run with `--stream` prints `--stream` in its restart commands; the first start line keeps its host's form.
 - Cards: the watcher start rules (the cards for starting and waking a Foreman included), the restart rules at an expiry or an end and the 2-hour line (the host row wins), T3 Code's heartbeat, the batch close and the pause (delete your own watcher task).
-- `README.md`, `docs/proofs/t3code.md`, `docs/proofs/claude-code.md`, and tests.
+- `README.md`, `docs/proofs/t3code.md`, `docs/proofs/claude-code.md`, and tests, the two raised brief size limits included.
 
 ## Human decisions
 
@@ -82,14 +82,14 @@ A T3 Code session with `Monitor` is woken by each event without restarting the w
 ## Test plan
 
 - [ ] New or changed tests: host row ways and their refusals, the shipped T3 Code and Claude Code rows, the printed restart commands of a streaming and a plain watcher
-- [x] Local gates at `18eb1e0` (Windows): `just check` (2875 passed, 19 skipped), `just eval-dry-run` (26 of 26 cases)
-- [ ] Evidence: `chantier host run-watcher` for T3 Code and Claude Code, before at `b600ec4`, after at `18eb1e0`
-- [x] Review: approved at `18eb1e0`
-- [ ] Verified at `18eb1e0`
-- [ ] CI green at `18eb1e0`
+- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [ ] Evidence: `chantier host run-watcher` for T3 Code and Claude Code, before at `f2035ac`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
 
 ## Internal references
 
-CR-526 t3-watcher-through-monitor. Work files: `work/coder/r1.md`, `work/coder/r2.md`, `evidence/host-run-watcher.txt`.
+CR-526 t3-watcher-through-monitor. Work files: `work/coder/r1.md`, `work/coder/r2.md`, `work/coder/r3.md`, `work/conflicts.md`, `evidence/host-run-watcher.txt`.
 
 </details>
