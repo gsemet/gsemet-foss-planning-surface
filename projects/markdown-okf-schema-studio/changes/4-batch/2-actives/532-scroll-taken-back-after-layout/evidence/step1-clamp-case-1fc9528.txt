@@ -1,0 +1,5 @@
+# the clamp case on 1fc9528, once
+# command: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern='clamp' out/test/page/readerScrollInChromium.test.js
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1383.5311ms)
+ℹ pass 1
+ℹ fail 0
