@@ -54,3 +54,13 @@ order: after CR-536 (it edits AGENTS.md, floor.md, the config page and the cards
 7. No shared CLI write path; the command edits the project's file after the user's yes, the page writes by its existing configuration op.
 
 A spec-critic checks this spec (it rewrites floor 3), then the Chief of Staff applies its fixes and joins it `after CR-536`.
+
+# Answers to the spec-critic's findings (2026-12-01, the Chief of Staff, the critic's recommended options, for the owner)
+
+1. The `fallback` list is read live at each agent start, not frozen at `open`; running agents are untouched (answer 2 of the writer's questions stands). The "frozen with the batch" and "applies at the next batch" wording is removed for this key. The section of open questions is dropped: all seven are settled in this file.
+2. Answer 4 is added: on a limit refusal of the user's own session (Chief of Staff), the Chief of Staff says the exact refusal and names the list's first entry, one sentence (in section 3 and in its card edits).
+3. The Foreman: on a limit that ends the Foreman's turn, the Chief of Staff restarts the Foreman on the list's next model and tells the user afterwards (answers 2 and 6 of the owner: every role). The three `start-foreman` host rows carry the model by the host's means; a host whose start cannot take a model keeps the old report and says so in Known gaps (marked untested).
+4. Names: every `-pN` card or topic name the spec quotes is read again at the base, where CR-518 and CR-519 have joined pages into one page per theme, and replaced by its theme page. The CR stays `after CR-536`, whose real reason is that CR-536 sits after CR-521 and so after the page rewrites.
+5. One line in the spec: after this rule rewrite, CR-537's wording on "no fallback" is read again; its "unknown with its cause" still holds.
+6. A stop with no readable limit text stays a plain `host failure` with the old report; this is stated in section 3.
+7. Bundle: three CRs, the critic's recommendation. THIS CR keeps part (a): the `hosts.<host>.fallback` key, its check, the `fallback:` print, the switch rule in the cards, the host rows (Foreman restart included), the rewrite of floor 3, `AGENTS.md`, `CONTRIBUTING.md`, `docs/agents-and-models.md`, row A10 and `concepts.md`. Part (b), the `/chantier:configure` skill and card with their five-skill ripple, and part (c), the web Configuration page, become two CRs filed from this one, each `after` this CR. The copy of the first specification, before the split, is `work/spec-v1-before-split.md` (for the writers of (b) and (c)).
