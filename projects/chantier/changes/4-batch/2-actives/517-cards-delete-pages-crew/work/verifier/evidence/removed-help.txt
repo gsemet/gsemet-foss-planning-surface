@@ -1,0 +1,38 @@
+checkpoints rc=1 error: no topic checkpoints; help lists them all
+cr-proof rc=1 error: no topic cr-proof; did you mean help cr-prompt?; help lists them all
+host-allow-extra rc=1 error: no topic host-allow-extra; did you mean help host-allow-broad or help host-allow-a
+host-allow-not-add rc=1 error: no topic host-allow-not-add; did you mean help host-allow-add or help host-allow-b
+host-allow-rules rc=1 error: no topic host-allow-rules; did you mean help allow-rules or help host-allow-add-li
+host-auto-mode rc=1 error: no topic host-auto-mode; did you mean help host-auto-fix or help host-allow-broad 
+host-auto-mode-steering rc=1 error: no topic host-auto-mode-steering; help lists them all
+host-auto-mode-trials rc=1 error: no topic host-auto-mode-trials; did you mean help host-auto-fix?; help lists them 
+host-configuration rc=1 error: no topic host-configuration; help lists them all
+host-for-you rc=1 error: no topic host-for-you; help lists them all
+host-for-you-sessions rc=1 error: no topic host-for-you-sessions; did you mean help host-sessions?; help lists them 
+host-foreman-worktree rc=1 error: no topic host-foreman-worktree; did you mean help host-remote?; help lists them al
+host-reuse-foreman rc=1 error: no topic host-reuse-foreman; did you mean help host-refused?; help lists them all
+host-sessions-more rc=1 error: no topic host-sessions-more; did you mean help host-sessions?; help lists them all
+host-surfaces rc=1 error: no topic host-surfaces; did you mean help host-refused or help host-subagent-signs
+host-write-guard rc=1 error: no topic host-write-guard; did you mean help host-refused or help host-turn-end?; 
+host-write-guard-shell rc=1 error: no topic host-write-guard-shell; help lists them all
+matrix rc=1 error: no topic matrix; help lists them all
+merge-stack-gitlab rc=1 error: no topic merge-stack-gitlab; did you mean help merge-stack-ready or help merge-git
+pr-gitlab rc=1 error: no topic pr-gitlab; help lists them all
+verifier-images rc=1 error: no topic verifier-images; did you mean help pr-images or help verifier-scratch or 
+worker-shell rc=1 error: no topic worker-shell; did you mean help cr-workers?; help lists them all
+asks rc=1 error: no topic asks; did you mean help wakes?; help lists them all
+board-lines rc=1 error: no topic board-lines; did you mean help ask-lines or help watcher-lines or help bo
+compacting rc=1 error: no topic compacting; did you mean help host-compact?; help lists them all
+cost rc=1 error: no topic cost; help lists them all
+foreman-start-more rc=1 error: no topic foreman-start-more; did you mean help foreman-start?; help lists them all
+forge-permissions-gitlab rc=1 error: no topic forge-permissions-gitlab; did you mean help forge-permissions-say or help
+grill-example rc=1 error: no topic grill-example; did you mean help grill-restate or help grill-series?; hel
+griller-cost rc=1 error: no topic griller-cost; did you mean help griller-worktree or help grill-series or 
+options rc=1 error: no topic options; did you mean help grill-options?; help lists them all
+orders-queue rc=1 error: no topic orders-queue; did you mean help orders?; help lists them all
+pr-template-own rc=1 error: no topic pr-template-own; help lists them all
+qa-order rc=1 error: no topic qa-order; did you mean help orders?; help lists them all
+ready-asks rc=1 error: no topic ready-asks; help lists them all
+refused-forge-chain rc=1 error: no topic refused-forge-chain; did you mean help refused-rebase-chief or help refus
+retro-lines rc=1 error: no topic retro-lines; did you mean help watcher-lines or help retro-route?; help l
+sync-offer rc=1 error: no topic sync-offer; help lists them all

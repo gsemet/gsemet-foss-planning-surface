@@ -1,0 +1,7 @@
+host: claude (this session)
+start-foreman: Start the Foreman's session (untested)
+  `mcp__ccd_session__start_session` with `initiation: "user_asked"`, `title: "<title>"`, `context: "fresh"`, no `cwd`, no `preset`, `use_worktree: false`.
+  `model: "claude-sonnet-5-5"`, `effort: "medium"`, the user's permission mode; leave the session linked.
+  A stopped last Foreman may be reused at epoch 1: first tell the user its old context has a cost, and recommend `/compact` (never `/clear`).
+  Never tell the user that a message wakes a closed session.
+  This path was never tried for real here.

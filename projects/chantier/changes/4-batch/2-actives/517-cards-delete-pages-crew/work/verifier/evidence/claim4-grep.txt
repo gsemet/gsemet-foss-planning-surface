@@ -1,0 +1,1 @@
+[stack-run] skills/chantier/references/topics/stack-deliver.md:4:At the time, the stack on the forge is what the user gets: if it is not complete and no ask was sent for it, send the `stack-ready-to-merge â€¦ to come: â€

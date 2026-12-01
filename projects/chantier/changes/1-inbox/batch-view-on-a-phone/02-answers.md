@@ -49,3 +49,22 @@ compact card (A), not today's card unchanged (C).
 Answer A: only the open waits are drawn, between CRs that are not finished (In progress and Coming
 bands); no arrow leaves a finished CR. A tap on a CR still lights all its waits, the met ones
 included. Not every arrow turned downward (B), not no arrow at all (C).
+
+# batch-phone-Q7: the Batch page's default tab on a phone (the owner, 2026-12-01)
+
+Answer A: on a phone the Graph is the default tab; the last tab chosen on the device is still kept
+as today, and the other tabs (Kanban, Gantt, Time cards) stay. Not Kanban unchanged (B).
+
+# batch-phone-Q8: what changes on desktop (the owner, 2026-12-01)
+
+Answer B: the vertical graph in state bands replaces the horizontal graph by dependency levels on
+desktop too: one graph at every width. Not a phone-only change (A). What else of the phone answers
+holds on desktop: batch-phone-Q9.
+
+# batch-phone-Q9: which phone answers hold on desktop too (the owner, 2026-12-01)
+
+Answer A: the graph is the same at every width: the state bands (Q3), the one scroll to the In
+progress band on opening (Q4) and the open waits only as arrows (Q6) hold on desktop too. The page
+layout stays phone-only: on desktop the four tiles, the PR column on the right, the full card
+(folder chip, footer with rounds, PR and cost) and Kanban as the default tab stay as today. Not
+everything everywhere (B), not the bands alone with every arrow and no scroll (C).

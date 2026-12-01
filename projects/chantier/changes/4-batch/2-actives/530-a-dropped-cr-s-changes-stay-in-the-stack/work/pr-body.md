@@ -49,7 +49,7 @@ behaviour; the record's key (`release`) is unchanged, so nothing needs migrating
 
 ## Known gaps
 
-- `just test` took 299 s on a machine shared with other sessions, far above its 30 s allowance; the focused files run in about 8 to 41 s. To measure again on a quiet machine.
+- `just test` took 299 s on a machine shared with other sessions and 143 s at the rebased head, above its 30 s allowance; the focused files run in about 8 to 41 s, the two new git-heavy `ship` tests about 10 s each. To measure again on a quiet machine.
 - The working-request test is parametrized over the kind of request only (stack, ready), not over mode and destination; those are covered by the first test.
 - The five card sentences were edited against the base of this branch; the batch's other card changes are not in it, so they are re-read at the rebased head.
 - **UNVERIFIED:** the long gate (`scenario`) is waived for this request and was not run; the scenario drops requests in about ten places, and a drop of a shipped request with a started request above it now adds lines.
@@ -80,10 +80,10 @@ Users see `do not merge: carries <cr>'s changes` and a route after dropping an o
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (the dropped-request cases fail on the previous code): `test_release_carries.py`, `test_release_rail.py`, `test_hold_live.py`, `test_park_back.py`, `test_order_drop_to.py`
+- [x] Local gates at `a85f463`: `just check` (3019 passed, 19 skipped), `just eval-dry-run` (26 of 26 cases as expected)
+- [ ] Evidence: before at `6c7d03f`, after at `a85f463` (to be shown by the verifier)
+- [x] Review: approved at `a85f463` (carried from `2b67758`: the same diff, committed and rebased clean)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
