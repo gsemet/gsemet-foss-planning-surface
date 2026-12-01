@@ -30,3 +30,8 @@ batch-11 ("les six retouches du site dans le batch en cours"). The parts' intake
    - How we ship columns: the site's common table style changes on every page. Tables take the
      full width, headers are aligned left, and short labels in the first column no longer wrap.
    - Tested by margin: the list gets the same inner margin as the GIVEN / WHEN / THEN columns.
+7. Rulings of the Chief of Staff on the specification's open points (2026-12-01):
+   - "What the release taught us" stays as it is, except its opening words: "The same afternoon"
+     pointed at the removed timeline and becomes "After release 1.6.1". The sense does not change.
+   - The figure may show the owner's two steps as five boxes (the actions they name), grouped so
+     that the two steps are visible. The list below it keeps the owner's two items.

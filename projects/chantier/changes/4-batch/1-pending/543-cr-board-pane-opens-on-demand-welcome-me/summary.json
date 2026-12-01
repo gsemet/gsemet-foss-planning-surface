@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Board pane opens on /chantier-board only; welcome lists entry points",
+  "summary": "Specified: a skill load no longer opens the CR board pane, only /chantier-board does; the first-turn welcome of the router, Chief of Staff and Griller ends with the entry points (pane command, chantier live address, chantier webui), no key written.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "bcc6ef01913fe5db49e77f3c29e9ad78b8c1e8ef985b67d195f2ebd0bc0326ef",
+    "02-answers.md": "6e5ea2c2f12d31c50a830ad869761ea623a86955e82199d67b59f2c99a2b66a1",
+    "03-change-spec.md": "0612c4484d5a15a67be01dfe38af31f0917550599a204b74467ec695741b1635",
+    "intake/request.md": "c5d639c6cc4c6d19741507ec509b8b0e3e8a1aa8a38d73047f305acdb75efb60"
+  },
+  "summarized": "2026-12-01T20:40:18Z"
+}

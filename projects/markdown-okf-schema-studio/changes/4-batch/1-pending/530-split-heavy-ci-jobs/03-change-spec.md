@@ -19,12 +19,19 @@ Each of `integration` and `stress` becomes two parts that run side by side, each
 less. The same tests run the same number of times, the same gates hold, and `just ci-integration`,
 `just ci-stress` and `just preflight` still run everything on one machine.
 
-Written against `main` 0e7bcf5f (2026-12-01); every path, line and job below was read there.
+Written against `main` 0e7bcf5f (2026-12-01); every path, line and job below was read there, and
+the line numbers are those of `main` 0e7bcf5f. The base is CR-529's head (its branch
+`chantier/batch-11/cr-529-fix-the-hol-scan-findings-and-add-a-secu` at 3aa38348 or later), where
+those lines have moved (in `ci.yml` the `security` job comes before `integration`, about +26 lines;
+the `justfile` gains about 70 lines before `ci-integration`; `AGENTS.md`, `CONTRIBUTING.md` and
+`docs/how-we-test.md` shift too). So the Coder finds each place by its job, recipe, function or
+heading name; a line number is only a hint.
 
-Place: batch-11 (stack mode). Independent of the other batch-11 CRs (CR-527, CR-528), which touch
-neither the workflow nor the `ci-*` targets. The only overlap is CR-529 `security-scan-ci-job`
-(2-actives), named in "Overlap with CR-529" below; the edits stay in separate jobs and separate
-lines, so whichever lands second rebases trivially. Rounds: see open point 1.
+Place: batch-11 (stack mode), above CR-529 `security-scan-ci-job` (02-answers.md item 8).
+Independent of the other batch-11 CRs (CR-527, CR-528), which touch neither the workflow nor the
+`ci-*` targets. The only overlap is CR-529, named in "Overlap with CR-529" below; the edits stay in
+separate jobs and separate lines, and this CR writes on CR-529's wording where they meet. At most 3
+rounds (batch-11 `max_rounds`, item 8).
 
 ## Design in one line
 
@@ -59,7 +66,7 @@ setup about 22 s before it): compile and bundle about 18 s, `scroll-sync-suite` 
     (`--trusted-only`, `--untrusted-only`, `--scroll-only`, `--reload-only`,
     `--reverse-migration-only`) or with `--acceptance-only`.
 - The launch list of a run comes from one pure function, for example `integrationLaunches(suites, part)`
-  beside `trustedLaunches` in `test/shared/trustedParts.ts` (line 146). `main` follows that list, so
+  beside `trustedLaunches` in `test/shared/trustedParts.ts` (line 83). `main` follows that list, so
   a unit test can show that parts 1 and 2 together are exactly the full run. `TRUSTED_PART_STEPS`
   does not change.
 - `integration-manifest.json` gains `part: "1" | "2"` when a part runs. Its name and place do not
@@ -88,7 +95,7 @@ setup about 22 s before it): compile and bundle about 18 s, `scroll-sync-suite` 
 Share the scenarios between the shards, not the rounds (answers, item 2). Every scenario keeps all
 its rounds in one VS Code window.
 
-- `hostStressPlan` (line 265) reads `STUDIO_STRESS_SHARD` (`""`, `1` or `2`; any other value throws,
+- `hostStressPlan` (line 116) reads `STUDIO_STRESS_SHARD` (`""`, `1` or `2`; any other value throws,
   naming the variable); its `environment` type gains that key. With a shard set, the trusted plan
   (the default or the one `STUDIO_STRESS_SCENARIOS` narrows, on-demand names included) keeps the
   scenarios at positions 0, 2, 4 and so on for shard 1, and 1, 3, 5 and so on for shard 2, in plan
@@ -207,8 +214,11 @@ name `e2e-integration` among the stages of the merged reports artifact: they nam
     `report` keeps the newest attempt of each part (`scripts/merge-integration-parts.mjs`).
 
   Rule 14 (line 123) does not change.
-- `AGENTS.md`, "Main targets", the CI jobs bullet (lines 87 to 93): `just ci-integration [PART]`
-  (jobs `integration (1)` and `integration (2)`) and `just ci-stress [REPEAT] [SHARD]`.
+- `AGENTS.md`, "Main targets", the CI jobs bullet (lines 87 to 93 on `main`; lines 90 to 98 on
+  CR-529's head, which reworded it): `just ci-integration [PART]` (jobs `integration (1)` and
+  `integration (2)`) and `just ci-stress [REPEAT] [SHARD]`, written on CR-529's wording (it keeps
+  "`just ci-security` (job `security`, which runs `just security-scan`)" and "A pull request runs
+  only the simulated jobs and `security`;").
 - `CONTRIBUTING.md` changes wherever it describes the two jobs or their targets (lines 294, 316, 341,
   562 and 756 at least).
 - `docs/how-we-test.md` (rule 16) changes wherever it describes how the two jobs run: the table rows
@@ -224,30 +234,31 @@ name `e2e-integration` among the stages of the merged reports artifact: they nam
 ## Overlap with CR-529 (`security-scan-ci-job`, batch-11, 2-actives)
 
 CR-529 adds a `security` job and a `ci-security` target. Its specification (section 4.4 and 4.8)
-touches some of the same files; the edits stay apart:
+touches some of the same files. This CR sits above it (item 8), so it is written on CR-529's
+wording wherever both touch the same text:
 
 | File | CR-529 | This CR | Rebase |
 | --- | --- | --- | --- |
 | `.github/workflows/ci.yml` | a new job `security`; `checks.needs` gains `security` | `integration`, `stress`, `report`, the `heavy` input | separate jobs: trivial. This CR never touches `checks` |
 | `justfile` | `ci-security`, `dev-ci security`, `release-tests` list, `preflight` runs `just ci-security` after `ci-static` | `ci-integration`, `ci-stress`, `ci-report` | separate recipes: trivial. This CR never touches `preflight` |
 | `test/build/test_workflows.py` | a new test of the `security` job, a test of the uv groups, an update of the preflight-on-Windows test | new tests of the matrices, the downloads and the two targets | separate tests; both append: trivial |
-| `AGENTS.md` | the CI jobs bullet of "Main targets" names `just security-scan` and the `security` job | the same bullet names `[PART]` and `[REPEAT] [SHARD]` | same bullet (lines 87 to 93): the second to land keeps both words |
-| `CONTRIBUTING.md` | `just security-scan`, the `security` job, the nested environments | the integration and stress passages, line 670 | separate passages |
+| `AGENTS.md` | the CI jobs bullet of "Main targets" names `just ci-security`, the `security` job and `just security-scan` | the same bullet names `[PART]` and `[REPEAT] [SHARD]` | same bullet: this CR edits CR-529's wording and keeps it |
+| `CONTRIBUTING.md` | `just ci-security` and the `security` job, among others in the paragraph that lists the CI targets (a line just above the one naming `just ci-integration`, 311 and 314 on CR-529's head), the nested environments | the integration and stress passages, the target list paragraph, the `--jq` command (line 670 on `main`) | same paragraph, adjacent lines: this CR edits on CR-529's wording; the other passages are separate |
 | `docs/how-we-test.md` | the Security row (line 50) and the jobs it draws | the Real VS Code integration and Stress rows (54, 56) and their sections | separate rows |
 
-Neither CR depends on the other: in the stack, either order works.
+Stack order: this CR goes above CR-529 (item 8). Its branch starts from CR-529's head.
 
 ## Decisions (`02-answers.md`)
 
 1. A CR of its own (item 1). It left batch-09 for the backlog P1 (items 6 and 7); its place is read
-   again against `main` when taken: it now enters batch-11 with no stack dependency (above). The
+   again against `main` when taken: it now enters batch-11, above CR-529 (item 8). The
    invariants are the same tests, the same repetitions, the same gates and the same local targets.
    This specification chooses how the work is shared.
 2. Keep the change small: split what the two jobs already do, and reuse the targets and the report
    merge (`ci-visual PART`, `select-acceptance-attempts.mjs`, `merge_parts.py`). Share the stress
    scenarios between the shards, never their rounds. The heavy run that proves the change runs on
    this CR's own branch (item 2).
-3. At most 6 rounds (item 3; see open point 1).
+3. At most 3 rounds (batch-11 `max_rounds`, item 8).
 
 ## Out of scope
 
@@ -297,6 +308,22 @@ Before the push, on the head under test (`just check`):
   `test_pages_reuses_the_reports_of_the_release_run_when_its_heavy_jobs_are_green`): that is the
   proof that the gate expressions did not change. `test/build/test_select_e2e_run.py` covers the
   part jobs and artifacts, and a run made before this change.
+
+  Three existing tests change by design, with the same intent: the integration download moves to
+  the per-artifact-folder form that the acceptance assertions already use, and each part keeps its
+  newest attempt. Their edits are not a weakening:
+  - `test_a_consumed_artifact_is_announced_by_its_job` (`test/build/test_workflows.py`, line 1163 on
+    `main`): for a matrix job it reads the matrix key of that job (`matrix.part` for `integration`,
+    not only `matrix.group`), and it checks the part artifacts `e2e-integration-1` and
+    `e2e-integration-2` where it checked `"e2e-integration" in REQUIRED_ARTIFACTS`;
+  - `test_report_merges_each_stage_from_the_attempt_that_produced_it` (same file, line 1212 on
+    `main`): the integration download is asserted in the acceptance form (a pattern with `*`, path
+    `out/ci-artifacts/integration/`, no `merge-multiple`), and its re-run cases become per part
+    (`e2e-integration-<part>-attempt-<n>`, the newest attempt of each part kept);
+  - the fixtures `GOOD_JOBS` (line 20) and `ATTEMPT_1` (line 252) of
+    `test/build/test_select_e2e_run.py`: they gain the leg jobs and the part artifacts, and the
+    cases with the bare `integration`, `stress` and `e2e-integration` names stay, as the run made
+    before this change.
 - `just requirements-lint`, and `just preflight` (on Windows, its static stage).
 
 After the push: one heavy dispatch on this CR's branch,
@@ -348,7 +375,7 @@ this CR lands meets these points; this CR does not wait for them.
   - its `perf` download step beside the integration pattern download in `report`;
   - its rule 13 sentence on the report downloads, added to the wording this CR leaves.
 
-## Settled questions (`02-answers.md`, items 4 and 5)
+## Settled questions (`02-answers.md`, items 4, 5 and 8)
 
 - The visual jobs stay out of this CR; a heavy run of about 13 to 14 min is accepted. With the split,
   the longest jobs of the runs of `main` above would be `visual`, `visual-2` and `static-windows`
@@ -356,12 +383,7 @@ this CR lands meets these points; this CR does not wait for them.
 - If a part measures clearly above 11 min, it is the Coder's call from the measured run (move a suite
   to the other part, or add a third part), with the same tests, repetitions, gates and local targets,
   and the choice written in the PR.
-
-## Open points (not settled here; for the Chief of Staff)
-
-1. Rounds: `02-answers.md` item 3 carries the batch-09 night instruction "at most 6 rounds"; the
-   batch-11 setting is `max_rounds: 3` (`4-batch/batch.json`). This specification does not choose;
-   the Chief of Staff says which limit binds in batch-11.
-2. Stack order with CR-529: either order rebases trivially (table above). If the Foreman wants the
-   smallest conflict, this CR goes above CR-529, so that its `AGENTS.md` bullet edit is written once
-   on CR-529's wording.
+- Rounds: batch-11's own limit applies, at most 3 rounds (`max_rounds` 3). The 6-round limit of
+  item 3 was the batch-09 night instruction and does not carry over (item 8).
+- Stack order: this CR goes above CR-529 (`security-scan-ci-job`), starts from CR-529's head and
+  writes the `AGENTS.md` CI-jobs bullet on CR-529's wording (item 8).
