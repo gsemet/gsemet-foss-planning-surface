@@ -153,3 +153,17 @@ Rulings by the Chief of Staff on the points Answer 10 left open (the owner's nig
   Agent count: nine others at 200000, `board-griller.md` with none. `test_cli_runs.py` line 119
   joins the acceptance list. W2 warns only when a Driver uses the plugin's agent file. The CR-538
   row says: S3 records at `take`, CR-538 reads live.
+
+# Answer 14, rulings of the Chief of Staff of chantier on the writer's two open questions (2026-12-02)
+
+(Taken for the owner, who said "Stop les questions" for specs and asked for the CR tonight; the owner may overrule them at the review.)
+
+- QA end line: the proposal stands. A QA Driver past the maximum ends with
+  `qa blocked context <folder>: <where it stopped>`, with its row in `routing.md` and `ask-lines.md`;
+  the Foreman reads it as a relaunch of the QA order. Reason: `qa done` would report a stop as an end.
+- QA byte figure: `qa-driver.md`'s `BRIEF_BYTES` may rise by at most 300 bytes if the Driver cannot
+  make room without dropping a rule; the PR says so (as CR-517 did for its ceilings).
+- The two additions the writer named (the `routing.md` / `ask-lines.md` edit, the one clause in
+  CR-540's configure skill) are accepted.
+- Order: after CR-529, CR-532, CR-533, CR-534, CR-535, CR-541 (critic 1, ruling B3) and CR-547
+  (it edits `AGENTS.md`'s hub paragraph and `routing.md` too).
