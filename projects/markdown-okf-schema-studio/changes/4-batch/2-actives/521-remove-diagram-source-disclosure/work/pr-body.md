@@ -73,7 +73,36 @@ A short name such as "SwRS DIAG-001" stands for `SwRS-MDOKFSTUDIO-DIAG-001`. Tes
 - A failed chart now shows "Chart source", closed, under its message in the preview.
 - In edit mode, the click on the words "Diagram source" is available on a failed figure only.
 
-Before and after screenshots: provisional, to be added.
+Before (on `main`) and after (this branch at 31251f7).
+
+Preview. Before: "Diagram source" under the drawn and the failed Mermaid diagram, no "Chart source" under
+the charts. After: nothing under drawn figures; a closed source section under the failed diagram and the
+failed chart.
+
+| Before | After |
+| --- | --- |
+| ![Before, preview](https://github.com/user-attachments/assets/846ff825-02c0-49b9-9a9b-49f72726b5b1) | ![After, preview](https://github.com/user-attachments/assets/6fd4ff83-8258-4f0a-b83a-9967531782c5) |
+
+HTML export from the dark theme. Before: a source section under each of the four figures. After: a source
+section under the two failed figures only.
+
+| Before | After |
+| --- | --- |
+| ![Before, HTML export, dark](https://github.com/user-attachments/assets/7e05404a-c1c5-4847-bd4e-2da57ed2183b) | ![After, HTML export, dark](https://github.com/user-attachments/assets/6d294b5f-6fa1-42ba-bc09-5ba9269e37d5) |
+
+PlantUML preview. Before: "Diagram source" under a drawn diagram and under `@startjson5` data that does not
+parse. After: the source section only under the `@startjson5` failure.
+
+| Before | After |
+| --- | --- |
+| ![Before, PlantUML preview](https://github.com/user-attachments/assets/2e9dc1da-a875-498b-9c58-69ac39d67330) | ![After, PlantUML preview](https://github.com/user-attachments/assets/34113e00-d441-4bfc-8a98-e42b7b6d2a32) |
+
+PlantUML HTML export. Before: "Diagram source" under both figures. After: the source section only under the
+failed one.
+
+| Before | After |
+| --- | --- |
+| ![Before, PlantUML export](https://github.com/user-attachments/assets/0e969ddf-59c6-4912-8952-105b0a304ac1) | ![After, PlantUML export](https://github.com/user-attachments/assets/df69f693-5619-423b-b794-09c094a2629d) |
 
 ## Blast radius
 
@@ -100,17 +129,13 @@ behaviour.
 
 Each case below hides or shows the source against the rule. A hidden source was shown before this change.
 
-- A failing JSON, YAML or EBNF diagram counts as drawn, source hidden, when that kind is reached only
-  through `!include` (the diagram's own first `@start` line is another one).
 - The start line is read as `@plantuml/core` 1.2026.9 was seen to read it: the first line that begins
   with `@start` in lower case, after control characters, spaces or no-break spaces, inside a `/' '/`
   comment of several lines too. The kind word is matched by its start, in any case. Start lines made by
-  the preprocessor or by an include, and other characters before `@start`, were not probed; a form the
-  engine reads otherwise would be a miss or a false alarm. The broad probe of every style and theme used
-  plain start words; suffixed ones were probed on targeted cases only.
-- A failing JSON, YAML or EBNF diagram counts as drawn, source hidden, when its start line is preceded on
-  that line by a blank the page trims before drawing but the engine does not skip (for example an
-  ideographic space at the very start of the block). Read in code, not run.
+  the preprocessor were not probed, nor were characters before `@start` other than control characters,
+  spaces, no-break spaces, U+2003, U+3000, U+200B, U+FEFF, U+0085, U+2028 and U+202F; a form the engine
+  reads otherwise would be a miss or a false alarm. The broad probe of every style and theme used plain
+  start words; suffixed ones were probed on targeted cases only.
 - A commented-out `@startuml` ... `@enduml` block placed before bad JSON, YAML or EBNF data makes the
   engine draw an empty picture with no error message: it counts as drawn, source hidden.
 - A failed diagram counts as drawn, source hidden, when its source also writes the engine's message where
@@ -140,15 +165,22 @@ Each case below hides or shows the source against the rule. A hidden source was 
   stand-in engine, which replays pictures captured from the real one, runs there.
 - On an error picture the built-in engine gives no hint about the JAR engine, as before this change, which
   `StRS-MDOKFSTUDIO-DIAG-006` does not describe.
+- The proposed requirement `SwRS-MDOKFSTUDIO-DIAG-032` is wrong in two places, still to be corrected. It
+  says a JSON, YAML or EBNF diagram reached only through an include counts as drawn when it fails, but in
+  27 include forms run on the built page, each one that drew an engine error message ended failed. It also
+  says that U+2003, U+3000, U+FEFF or U+202F before `@start` at the very start of a block makes the engine
+  draw its error banner, but the page trims them there and the diagram draws, or fails with its own
+  message.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): at 31251f7 all 84 tests of the six files
+      pass; 8 of them fail with the previous source code
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` (table above)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at 31251f7: `just preflight` (static stage, Windows) passed: 5576 unit tests (8 skipped),
       116 security tests, 298 and 4 Python tests
 - [x] Review approved at 31251f7
-- [ ] CI green: pull request jobs and one run with the real VS Code window jobs
+- [x] CI green at 31251f7: pull request jobs and one run with the real VS Code window jobs
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
