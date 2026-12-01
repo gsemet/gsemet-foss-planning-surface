@@ -22,8 +22,10 @@ const text = [
   `Inline <span data-plantuml-base="${base}">raw span</span> text.`,
   "",
 ].join("\n");
+const user = require("node:os").userInfo().username;
 const scrub = (s) => String(s)
-  .split(ws.replace(/\\/g, "\\\\")).join("<ws>").split(ws).join("<ws>").split(ws.replace(/\\/g, "/")).join("<ws>");
+  .split(ws.replace(/\\/g, "\\\\")).join("<ws>").split(ws).join("<ws>").split(ws.replace(/\\/g, "/")).join("<ws>")
+  .split(user).join("<user>");
 renderPreviewDocument({
   files: createNodeFileSystem(), document: { uri: { scheme: "file", fsPath: doc }, languageId: "markdown", getText: () => text },
   workspaceRoot: ws, requestId: 1, isWorkspaceTrusted: () => true, plantUmlEngine: "builtin",
