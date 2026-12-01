@@ -251,7 +251,7 @@ add("x17 own startjson, data from a nested include", ["@startjson", "!include x-
 add("x18 own startjson5, data from include_once", ["@startjson5", "!include_once x-dj.puml", "@endjson"], file("x-dj.puml", BADJ));
 add("x19 own startjson, data from includesub", ["@startjson", "!includesub x-ds.puml!P", "@endjson"], file("x-ds.puml", "!startsub P", BADJ, "!endsub"));
 add("x20 own startuml, include of a file with block id, !P", ["@startuml", "!include x-id.puml!P", "@enduml"], file("x-id.puml", "@startuml(id=P)", ...wholeJ, "@enduml"));
-add("x21 no start line, include of a file with block id, !P", ["!include x-id.puml!P"], file("x-id.puml", "@startjson(id=P)", BADJ, "@endjson"));
+add("x21 no start line, include of a file with block id, !P", ["!include x-id2.puml!P"], file("x-id2.puml", "@startjson(id=P)", BADJ, "@endjson"));
 add("x22 include with head only, data and end from the block", ["!include x-hj.puml", BADJ], file("x-hj.puml", "@startjson"));
 add("x23 startjson head from include, then startuml block", ["!include x-hj.puml", BADJ, "@endjson", "@startuml", "@enduml"], file("x-hj.puml", "@startjson"));
 add("x24 own startuml head from include, data json", ["!include x-hu.puml", BADJ, "@endjson"], file("x-hu.puml", "@startuml"));

@@ -1,0 +1,10 @@
+Accepted. The plan:
+
+- Fix what the HOL scan reports: add `SECURITY.md`, Dependabot updates and `.codexignore`, and complete the plugin manifest's interface fields.
+- The two high findings are false positives (a test fixture string and Playwright's `$$eval`); they are reworded so a static scanner no longer flags them, with the tests unchanged in effect.
+- A CI scan with offline tools, pinned: gitleaks for secrets, semgrep for dynamic execution, a manifest check, also runnable locally through `just`. HOL's own scanner is added if it runs as an offline CLI.
+- The scan fails the build on a high or critical finding and reports the rest, like the existing `npm audit` check.
+
+Left out: an agentic security review at the end of the development loop; it is tracked in the development tooling, not in this repository.
+
+No date yet; the pull request will be linked here.
