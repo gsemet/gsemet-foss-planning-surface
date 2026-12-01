@@ -37,5 +37,24 @@ Spec critic's questions, 2026-12-01:
 14. batch-leave-Q12, may a grant merge a release PR that has open PRs above it in the same stack: « B. Oui ». As asked: the grant merges the release PR and what is under it, and the protective rule is reworded.
 15. batch-leave-Q13, the web board draws every release on top: « A. Maintenant ». Corrected in this change request.
 
+Second series, 2026-12-01:
+
+16. batch-leave-Q14, a release that did an irreversible action and can never finish blocks the close of its batch, hence any new batch of the project; is there a way out: « A. Abandon ». As asked: on the user's explicit word it is declared abandoned; it stays in the batch with the actions already done listed, and the batch can close.
+17. batch-leave-Q15, the Chief of Staff's answers to the specification's eight open questions: « A. Oui, les 8 ». As shown:
+    1. Irreversible action: a release `go` that was answered (the merge included), the release PR recorded merged, or the publication declared, even if the action then failed. A fix CR's merge does not count.
+    2. They lapse with the release: unused approvals, the procedure confirmation, the grant and its counter.
+    3. A CR added after a release started, with no later release: accepted; the next release added takes it.
+    4. While the earlier release runs, that CR's ready line says not to merge; a merge the user made is still recorded.
+    5. What a release waits for is changed with `order after`, while it has not started.
+    6. A fix CR whose release left becomes an ordinary CR, merged by the user; it is that release's fix again if the release comes back.
+    7. A former release CR comes back to a batch only as a release.
+    8. Each release has its own budget amount (it and its fixes); the batch's budget still stops everything.
+    Shown with them, as the Chief of Staff's statement: in a series batch, a CR placed above a release starts when that release is handed back ready.
+18. batch-leave-Q16, confirmation of answer 14 (a grant merging the release PR and what is under it): « Ah, je vois. Dans ce cas le Grant ne couvre que la CR de release et de ses fix directe. Donc il faut dire à l’utilisateur que la stack doit être mergee par lui même. Il peut merger toute la stack sauf la cr de release (par exemple si elle est en draft) et le driver pourra merger la release tout seul s’il est autorisé ». Chief of Staff's reading:
+    - This replaces answer 14's « and what is under it »: a grant covers only the release CR and its direct fix CRs. It never merges another CR's PR, so the protective rule that no grant lets a session merge other change requests' PRs stays.
+    - The user is told that they merge the stack under the release themselves: all of it except the release (for example because the release PR is a draft, which the owner gave as an example).
+    - Then the release driver merges the release PR alone, if the grant allows it.
+    - Kept from answer 14: open PRs above the release do not stop the grant from merging it.
+
 Spec critic: yes: it changes the rails of irreversible release actions and the batch's frame (Chief of Staff's judgment, 2026-12-01).
 Destination: running batch batch-32.
