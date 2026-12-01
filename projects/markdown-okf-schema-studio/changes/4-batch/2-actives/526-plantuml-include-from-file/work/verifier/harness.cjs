@@ -453,12 +453,13 @@ const scenarios = {
   // The side-by-side comparison with the last commit, whose text still has the {include}.
   async sbs(browser) {
     const cases = [
-      { key: "include", what: "{include}", files: includedCase, doc: "docs/handbook.md", after: "# Handbook\n\nThe review step was dropped.\n", from: "docs/chapters/review.md", asked: "roles.puml" },
-      { key: "uml", what: "{uml}", files: umlFileCase, doc: "docs/release-flow.md", after: "# Release flow\n\nThe diagram was dropped.\n", from: "docs/diagrams/flow.puml", asked: "participants.puml" },
+      { key: "include", what: "{include}", files: includedCase, doc: "docs/handbook.md", after: "# Handbook\n\nThe review step is written in a chapter of its own.\n", from: "docs/chapters/review.md", asked: "roles.puml" },
+      { key: "uml", what: "{uml}", files: umlFileCase, doc: "docs/release-flow.md", after: "# Release flow\n\nThe diagram comes from a file that includes its participants.\n", from: "docs/diagrams/flow.puml", asked: "participants.puml" },
     ];
+    const kept = "\n## Kept\n\n```plantuml\n@startuml\nBob -> Alice : hello\n@enduml\n```\n";
     for (const c of cases) for (const seen of [false, true]) {
-      const before = c.files[c.doc];
-      const after = c.after;
+      const before = c.files[c.doc] + kept;
+      const after = c.after + kept;
       say(`== sbs: ${seen ? `the preview was open before the ${c.what} was removed` : `the preview opened after the ${c.what} was removed`}`);
       const files = { ...c.files, [c.doc]: seen ? before : after };
       const p = await open(browser, `sbs-${c.key}-${seen ? "seen" : "unseen"}`, files, c.doc, { headText: before });
@@ -469,7 +470,7 @@ const scenarios = {
           await p.edit(p.document, after);
           await p.render();
         }
-        say("    figures before the comparison: " + (await p.figures()).length);
+        say("    figures before the comparison: " + (await p.figures()).length + "; engine script on the page: " + await p.page.evaluate(() => [...window.document.scripts].some((x) => x.src.endsWith("plantumlPreview.js"))));
         const mark = p.inbound.length;
         await p.page.evaluate(() => window.document.querySelector("[data-sphinx-preview-sbs-toggle]").click());
         await p.page.waitForFunction(() => window.document.querySelector("[data-okf-sbs-card]"), undefined, { timeout: 30_000 })
@@ -480,6 +481,13 @@ const scenarios = {
           lastCommit: card.querySelector("[data-okf-sbs-side='base']")?.textContent.replace(/\s+/g, " ").trim().slice(0, 90),
           diagramsOfLastCommit: card.querySelectorAll("[data-okf-sbs-side='base'] .myst-plantuml-diagram").length,
         })))));
+        const sent = p.outbound.filter((m) => m.type === "previewBaselineDiff").pop();
+        say("    last-commit text the host sent: " + JSON.stringify(sent && await p.page.evaluate(({ html, hunks }) => {
+          const template = window.document.createElement("template");
+          template.innerHTML = html;
+          return { hunks, diagrams: [...template.content.querySelectorAll(".myst-plantuml-diagram")].map((d) => ({
+            hasBase: d.hasAttribute("data-plantuml-base"), inIncludedContent: Boolean(d.closest("[data-sphinx-preview-included]")) })) };
+        }, { html: sent.html, hunks: sent.hunks }), (key, value) => value));
         say("    right after the comparison is shown:");
         p.showFigures(await p.figures());
         say("    include exchanges so far: " + JSON.stringify(p.exchanges(mark)));
