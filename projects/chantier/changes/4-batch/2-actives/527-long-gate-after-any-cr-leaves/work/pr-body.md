@@ -49,8 +49,8 @@ No visual change. A developer or a maintainer running `just scenario` from a T3 
 - [x] Local gates at `0ba8328`: `just check` pass (2970 passed, 19 skipped); `just scenario --unit parallel` under a T3 Code session: 311/311 checks, on the identical uncommitted diff
 - [x] Evidence: before at `5776b30` (red long gate, `parallel` 310/312), after at `0ba8328` (`parallel` 311/311)
 - [x] Review: approved at `5776b30` on the uncommitted diff, committed unchanged as `0ba8328`
-- [ ] Verified at `0ba8328`
-- [ ] CI green at `0ba8328`
+- [x] Verified at `0ba8328`
+- [x] CI green at `0ba8328` (`gh pr checks 497`: just check on ubuntu, macos and windows, just scenario and just eval-dry-run on ubuntu, all pass)
 
 ## Internal references
 
