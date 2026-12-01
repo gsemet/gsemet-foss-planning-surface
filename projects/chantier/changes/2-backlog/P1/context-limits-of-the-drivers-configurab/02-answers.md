@@ -129,3 +129,27 @@ Rulings by the Chief of Staff on the points Answer 10 left open (the owner's nig
 - A changed setting applies from the next `take` of a Driver (context-limits-Q8).
 - The context is measured at the start of a round, at a worker's reply and before the closing, not at every command (the specification states the exact points and which commands print the `context:` line).
 - Not measured, to say in the specification as a known gap: whether the agents' model and host accept a 300,000 or 400,000 window.
+
+# Answer 13, rulings of the Chief of Staff on critic 1 (2026-12-02)
+
+(`work/critic-1.md`; the owner may overrule them at the review.)
+
+- B1, autocompact with no effect: option (a). The setting ships. Its limit is stated wherever the
+  field appears (the `playbook --context` list, the board's Limits tab, the CR-540 configure
+  question, the PR body): on Claude Code it acts only through the user's own Driver agent file
+  and the `does not compact` rule; the plugin's four Driver files carry the shipped 300,000. The
+  S4 line prints the value the Driver really compacts at, not the setting, when they differ.
+  The gap goes in Known gaps.
+- B2, QA Driver: option (a). The maximum applies to the QA Driver; the line is printed by
+  `lease O-k renew`. S6 is rewritten on the true fact (`agents set O-k` records the agent).
+- B3, the chain: `order after <cr> CR-529, CR-532, CR-533, CR-534, CR-535, CR-541`. CR-542 is
+  dropped as redundant. The overlap table adds CR-543 to CR-546 (AGENTS.md; CR-543 also
+  `topics.json`) and CR-530 in the merged list.
+- Non-blocking 4 to 12: all taken. S5 keeps the release Driver's measuring points (its `phase`
+  before each step keeps the line). The risk text no longer claims the maximum ends a Driver at
+  400,000 if the model's window is smaller: it says "or the window, whichever comes first". The
+  compaction re-read is a known gap. The `git grep` acceptance excludes `docs/release-notes/`
+  and `evals/results/`. The release-driver line 13 rewrite keeps the three dropped rules.
+  Agent count: nine others at 200000, `board-griller.md` with none. `test_cli_runs.py` line 119
+  joins the acceptance list. W2 warns only when a Driver uses the plugin's agent file. The CR-538
+  row says: S3 records at `take`, CR-538 reads live.
