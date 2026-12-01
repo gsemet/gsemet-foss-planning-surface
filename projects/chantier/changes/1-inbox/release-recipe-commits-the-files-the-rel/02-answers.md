@@ -18,3 +18,14 @@ Defaults: the recipe only. `just release` stages `docs/release-notes` and the ve
 
 1. A missing claims file: the recipe refuses before the version bump (an early check, no fallback), with a plain message.
 2. Releases below 0.9.1 (no claims file): not handled; Known gaps.
+
+# Answer to the spec-writer's last question (2026-12-01, the Chief of Staff, cautious default for the owner)
+
+The early refusal stands: the `check-claims` subcommand and the `claims-file` recipe are in scope, so a missing claims file never leaves a version bump in the tree.
+
+# Spec critic: three fixes to apply, no question (2026-12-01, the Chief of Staff)
+
+Fixes the writer applies, once:
+- Write the claims path inside double quotes like the commit line (`"evals/results/claims-v$(...).md"`), and have the structure test assert that form; do not claim it runs in both shells unless the repository proves it.
+- The `evals/README.md` and `CONTRIBUTING.md` sentences, and the refusal message, say the claims file must exist in the release branch's tree (committed, or untracked there) when `just release` runs, not only in the main checkout.
+- Delete the question that offers to drop the early check (the last answer settles it) and add that answer to the decisions list.

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Release recipe stages the claims table with the release notes",
-  "summary": "Specified: just release also stages evals/results/claims-vX.Y.Z.md, so the release commit stays main's head and just tag passes; recipe, docs and a test of the real justfile. Two questions for the Chief of Staff.",
+  "summary": "Specified: just release stages evals/results/claims-vX.Y.Z.md with the notes and refuses before the bump if it is missing, so the release commit stays main's head and just tag passes. One question for the Chief of Staff.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "e6f0e2e3b32ebcbcbcf5668b6e6144b461900cdb61a30ac73e61b0da66d593b6",
-    "03-change-spec.md": "92a5fa81fec54454ce12c3c5653803f26543df2002c690841d87f46317c97184",
+    "02-answers.md": "83d6421d60baa7e6e2325b4717aa25bfdd23680c41abb560c22bc1b59db21b9b",
+    "03-change-spec.md": "5f9fe58b7a7430bab832820bb2d54fe85ee1eb45f2efdfae54ec54764e30b98b",
     "intake/request.md": "650d9e66aed23826b30510b694a50aaa77436f4797d559455706ef43d837c48d"
   },
-  "summarized": "2026-12-01T19:41:46Z"
+  "summarized": "2026-12-01T19:46:08Z"
 }
