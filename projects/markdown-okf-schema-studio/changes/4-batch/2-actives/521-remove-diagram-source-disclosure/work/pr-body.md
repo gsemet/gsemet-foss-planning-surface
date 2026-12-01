@@ -87,9 +87,10 @@ behaviour.
   the picture shows as before and the source stays under it, closed.
 - Such a picture is known by its words, not by its layout: the figure failed when the texts of the
   picture, joined and with spaces ignored, write one of the engine's messages more often than the source
-  does outside its PlantUML comments. The JSON, YAML and EBNF messages count only when the word after the
-  source's first `@start` line begins with that kind, in any case, as the engine reads it (`@startjson5`
-  is JSON). A drawn diagram that writes these words therefore stays drawn (exceptions in Known gaps).
+  does outside its PlantUML comments. The JSON, YAML and EBNF messages count only when the word written
+  right after `@start`, on the source's first start line, begins with that kind, in any case, as the
+  engine reads it (`@startjson5` is JSON). A drawn diagram that writes these words therefore stays drawn
+  (exceptions in Known gaps).
 - The hidden or shown choice is a style sheet rule on the render state, so the export decides the same
   way as the preview.
 - The find bar does not search again by itself when a render state changes after a search: a figure
@@ -107,6 +108,11 @@ Each case below hides or shows the source against the rule. A hidden source was 
   the preprocessor or by an include, and other characters before `@start`, were not probed; a form the
   engine reads otherwise would be a miss or a false alarm. The broad probe of every style and theme used
   plain start words; suffixed ones were probed on targeted cases only.
+- A failing JSON, YAML or EBNF diagram counts as drawn, source hidden, when its start line is preceded on
+  that line by a blank the page trims before drawing but the engine does not skip (for example an
+  ideographic space at the very start of the block). Read in code, not run.
+- A commented-out `@startuml` ... `@enduml` block placed before bad JSON, YAML or EBNF data makes the
+  engine draw an empty picture with no error message: it counts as drawn, source hidden.
 - A failed diagram counts as drawn, source hidden, when its source also writes the engine's message where
   the error picture does not draw it: in a legend, header or footer of a JSON or YAML diagram; in the
   title or a legend of an unsupported diagram kind; in a title, legend or other text of an empty
