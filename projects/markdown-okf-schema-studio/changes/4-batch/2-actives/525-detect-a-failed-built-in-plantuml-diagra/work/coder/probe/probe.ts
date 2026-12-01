@@ -483,7 +483,7 @@ async function main(): Promise<void> {
     for (const svg of new Set([...first.values()].map((render) => render.svg).filter((svg): svg is string => svg !== null))) {
       parsed.set(svg, await page.evaluate(readSvg, svg));
     }
-    const picked = new Set(["base_banner", "base_unsupported", "base_json", "base_yaml", "base_ebnf", "k148c_empty_variable", "valid_uml", "valid_json", "valid_yaml", "valid_ebnf", "valid_creole", "twin_banner", "twin_ebnf"]);
+    const picked = new Set(["base_banner", "base_unsupported", "base_json", "base_yaml", "base_ebnf", "k148c_empty_variable", "k148c_empty_log", "valid_uml", "valid_json", "valid_yaml", "valid_ebnf", "valid_creole", "twin_banner", "twin_ebnf"]);
     outsideReport = await outside(cases.filter((entry) => picked.has(entry.id)), browser);
   } finally {
     await browser.close();
