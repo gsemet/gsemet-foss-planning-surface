@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "An agentic security review at the end of the development loop",
+  "summary": "Filed 2026-12-01 on the owner's word, relayed from markdown-okf-schema-studio (issue #556). A security skill run on a CR's diff, for what static tools cannot judge. Not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "eb99f42b66a8840965a87e6a5b9458f714460010d9ad0561bc8c1a7195a11967",
+    "intake/request.md": "43963f7a62528857d757f285dfc5f5f338ff008d326568090f49f85ec475b28f"
+  },
+  "summarized": "2026-12-01T15:35:59Z"
+}

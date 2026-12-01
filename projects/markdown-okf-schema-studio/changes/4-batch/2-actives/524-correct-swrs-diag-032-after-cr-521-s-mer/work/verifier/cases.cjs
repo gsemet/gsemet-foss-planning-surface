@@ -258,4 +258,14 @@ add("x24 own startuml head from include, data json", ["!include x-hu.puml", BADJ
 add("x25 missing include inside startjson", ["@startjson", "!include absent.puml", "@endjson"], {});
 
 // The case definitions of the 27 forms share file names: one content each (the harness checks it).
-module.exports = { neg, chars, trim, nul, kind, inc27, more };
+// Controls for the two include forms that end rendered: the same block with a failing include, a good one and none.
+const goodJ = ["@startjson", '{ "a": 1 }', "@endjson"];
+const files2 = { ...file("ctl-bad.puml", ...wholeJ), ...file("ctl-good.puml", ...goodJ) };
+const ctl = [
+  ["i2 shape, failing include after @enduml", ["@startuml", "@enduml", "!include ctl-bad.puml"]],
+  ["i2 shape, good include after @enduml", ["@startuml", "@enduml", "!include ctl-good.puml"]],
+  ["i2 shape, no include", ["@startuml", "@enduml"]],
+  ["j2 shape, failing whole JSON file inside @startyaml", ["@startyaml", "!include ctl-bad.puml", "@endyaml"]],
+  ["j2 shape, good whole JSON file inside @startyaml", ["@startyaml", "!include ctl-good.puml", "@endyaml"]],
+].map(([name, lines]) => ({ name, lines, files: files2, show: true, img: true }));
+module.exports = { neg, chars, trim, nul, kind, inc27, more, ctl };

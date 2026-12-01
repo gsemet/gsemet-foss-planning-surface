@@ -275,6 +275,7 @@ async function exportFile(page, name) {
           consistent ? "" : "INCONSISTENT", lost.length ? "LOST " + lost.join(",") : "", present.length ? "PRESENT " + present.join(",") : "",
           "|", c.name, "| held[" + show.join(" ") + "]",
           hex(trimmedHead).join(" ") === hex(head).join(" ") ? "" : "trim[" + hex(trimmedHead).slice(-8).join(" ") + "]",
+          c.img ? "img=" + (p.src ? require("node:crypto").createHash("sha256").update(p.src).digest("hex").slice(0, 12) + " chars=" + p.src.length : "none") : "",
           c.show ? "| says: " + (p.says || p.message || "").slice(0, 150) : (ok ? "" : "| says: " + (p.says || p.message || "").slice(0, 150))].filter(Boolean).join(" "));
         return { id: c.id, name: c.name, form: c.form ?? "plantuml", want, ok, state: p.state, msg, preview: p.display, export: e.display, held: hex(head), trimmed: hex(trimmedHead), says: scrub((p.says || p.message || "").slice(0, 300)) };
       });
