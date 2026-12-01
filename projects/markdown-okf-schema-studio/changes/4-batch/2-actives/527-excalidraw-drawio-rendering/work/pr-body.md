@@ -117,8 +117,9 @@ commits and the dependency change in the lock file.
   - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`, `diagramFileClick.test.ts`
   - changed: SwRS DIAG-128 (export), DIAG-129 (script loading), DIAG-068 (shared refusal texts)
 - [x] Local gates at d5c211c: `just check` and `just preflight` (static stage on Windows) pass, 5698 unit tests
+- [x] Verified at d5c211c (acceptance table AC1 to AC16, `work/verify.md`).
 - [x] Review: inspector approved round 4 at 08518b9c plus the round (committed as d5c211c); minors left in Known gaps
-- [ ] CI green
+- [x] CI green at d5c211c: `gh pr checks 561` (checks, static, static-windows, visual, visual-2, viewer-graph, report) and the heavy run 46762232666 (integration, acceptance, stress, gallery) pass
 
 ## Autonomous decisions
 
@@ -136,9 +137,7 @@ commits and the dependency change in the lock file.
 
 ## Known gaps
 
-- The click on a drawing is proven in headless Chromium with the real runtime, not in a real VS Code window.
-- Four visual scenarios of the `diagrams` group (PlantUML ones) fail on a Windows machine without Java; to
-  be confirmed green on Linux CI.
+- The click on a drawing is proven in headless Chromium with the real runtime; no real VS Code window scenario of the `diagrams` group ran in the heavy CI (its acceptance shard was `trust-security` only).
 - Minors left by the last review: the SwRS DIAG-133 verification note names the cream broken-scene scenario but
   not its new dark twin; the platform patches of `excalidrawPlatform.ts` stay installed across the awaited build
   (not only the synchronous export); the SwRS DIAG-131 method line names `bundleSplit` and not the `builtPackage`
