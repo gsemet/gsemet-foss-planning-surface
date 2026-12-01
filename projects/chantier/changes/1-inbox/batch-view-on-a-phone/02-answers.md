@@ -43,3 +43,9 @@ Answer B: today's card, lightened: the folder chip (`1-pending`, `2-actives`, `3
 band already says) and the footer (rounds, PR, cost) are removed on a phone; the rest stays (number,
 state badge, title, step line), about three lines. A tap opens the CR as today. Not the two-line
 compact card (A), not today's card unchanged (C).
+
+# batch-phone-Q6: which arrows the vertical graph draws on a phone (the owner, 2026-12-01)
+
+Answer A: only the open waits are drawn, between CRs that are not finished (In progress and Coming
+bands); no arrow leaves a finished CR. A tap on a CR still lights all its waits, the met ones
+included. Not every arrow turned downward (B), not no arrow at all (C).
