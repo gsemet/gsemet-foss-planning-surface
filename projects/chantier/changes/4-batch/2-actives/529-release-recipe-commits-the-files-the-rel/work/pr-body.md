@@ -92,12 +92,12 @@ its claims table in the branch is refused at its start with a plain message. No 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`: tests of the real `justfile` and script, see above
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_release_tag.py`
+- [x] Local gates at `007cfe7`: `just check` pass (3002 passed, 19 skipped; release notes ok)
+- [ ] Evidence: after at `007cfe7`: tests of the real `justfile` and script, see above
+- [x] Review: approved at `007cfe7` (carried from `2b67758`)
+- [ ] Verified at `007cfe7`
+- [ ] CI green at `007cfe7`
 
 ## Internal references
 
