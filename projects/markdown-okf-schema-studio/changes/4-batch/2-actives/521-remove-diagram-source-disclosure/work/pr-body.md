@@ -99,6 +99,8 @@ Each case below hides or shows the source against the rule. A hidden source was 
 
 - A failing JSON, YAML or EBNF diagram counts as drawn, source hidden, when that kind is reached only
   through `!include` (the diagram's own first `@start` line is another one).
+- A failing diagram that starts with a suffixed start word the engine still reads as its kind
+  (`@startjson5`, `@startjsonc`, `@startebnf2`, `@startebnfx`) counts as drawn, source hidden.
 - A failed diagram counts as drawn, source hidden, when its source also writes the engine's message where
   the error picture does not draw it: in a legend, header or footer of a JSON or YAML diagram; in the
   title or a legend of an unsupported diagram kind; in a title, legend or other text of an empty
