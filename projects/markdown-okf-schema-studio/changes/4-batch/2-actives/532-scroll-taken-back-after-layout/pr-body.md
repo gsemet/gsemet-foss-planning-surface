@@ -43,6 +43,9 @@ of the Chromium test). The measurements are in the change's evidence, `step2-rul
 - `test/page/readerScrollInChromium.test.ts`: a reproducing test in Chromium (reader case with
   PageDown in the one-frame window, clamp case with no input) and `test/page/chromiumPage.ts`, the
   helpers it shares with `frameReadsInChromium.test.ts`; joins `test:breakout`.
+- The Chromium cases start with `--disable-smooth-scrolling`: on Linux a key scroll is animated, so its
+  first scroll event comes after the settling pass and the one-frame window is missed (the first CI run
+  of this change showed it). With it off, a key scroll is one step on every platform.
 - `test/page/runtimeScroll.test.ts`: unit tests of the mark (wheel kept and reported, the mark ends,
   keys on a button or summary do not mark, a block editor open) and a marker moved to the right
   scenario.
@@ -66,7 +69,7 @@ A plain `git revert` restores the previous behaviour.
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at dc1b9e5 (unit 5596 tests, 0 fail; requirements-lint, release-tests 298); `just check-no-merge-commits`
+- [ ] Local gates:
 - [ ] Review
 - [ ] CI green
 
@@ -78,10 +81,26 @@ A plain `git revert` restores the previous behaviour.
 - The press on the scroll bar is seen only where the scroll bar is shown.
 - Whether rule (b) would cut a smooth wheel or touch scroll is not measured.
 - A scroll the page makes itself (find bar, block selection, focus) in the frame of a height change is
-  still taken back, as before; see the inbox text below.
+  still taken back, as before. Text of the follow-up item to file:
+  - Title: a scroll the page makes itself in the frame of a height change is taken back (find bar's
+    next match).
+  - Seen: in Chromium, with the query "Paragraph 14" (11 matches), the page at 200, a paragraph above
+    the reading line hidden (36 px lost) and Enter pressed in the next frame, the match's
+    `scrollIntoView` moves the page to 4834, then the settling pass counts it as caused by the layout
+    and goes back to the anchor: the page rests at 164 and the match is out of the window, where the
+    same Enter with no height change rests at 4871 with the match in the window. The same applies by
+    reading to the other scrolls the page makes without announcing them (block selection, structural
+    navigation, edit mode, `scrollBy` of a label rename, focus scrolls); only the find bar was run. It
+    needs a height change in the frame just before the action, so it is rare, and it has not been seen
+    in a real VS Code window.
+  - Reproduce: build the preview of a 150-paragraph document, open the find bar, type the query,
+    scroll to 200, hide the last paragraph above the window in an animation frame callback, hold the
+    main thread 400 ms from a zero-delay timer after that frame, and press Enter while it is held.
+  - To decide: whether the pass should keep a scroll the page made on purpose (announce it as
+    `programmaticScroll` does, or share one helper for the `scrollIntoView` and `scrollBy` callers).
 
 ## Internal references
 
 - CR-532, batch-11. Evidence: `evidence/` of the CR folder (`step1-*`, `step2-rule-choice.md`,
   `step3-*`).
-- Inbox item to file for the page's own scrolls: `evidence/inbox-item-page-own-scrolls.md`.
+- Inbox item to file for the page's own scrolls: `evidence/inbox-item-page-own-scrolls.md` (its text is in Known gaps).
