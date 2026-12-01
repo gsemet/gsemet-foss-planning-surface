@@ -53,26 +53,39 @@ Taken in this specification on the Chief of Staff's order (critic-1 finding 5 of
 4. **Which renders' bases are accepted.** The host accepts as `from` a base written by **any render of
    the current document that the preview applied since it last followed another document** (or since
    it opened), not only the latest render. Reason: the host already answers a page several renders
-   behind on the same document (SwRS DIAG-051; `test/session/diagReq.plantuml.requirements.test.ts`,
-   "a page behind by several renders is still answered"), and the ids the host issues already live
-   that long. Accepting only the latest render's bases would refuse the includes of a page one render
-   behind, which DIAG-051 answers.
+   behind on the same document (SwRS TRUST-065: its "document" gate passes `previewPlantUmlInclude`
+   "even one render behind", and its scenario table answers "previewPlantUmlInclude addressed to the
+   current document from a page one render behind"; `test/session/diagReq.plantuml.requirements.test.ts:27`,
+   `@tests_req SwRS-MDOKFSTUDIO-TRUST-065#S3` and `#S4`, asserts "a page behind by several renders is
+   still answered"), and the ids the host issues already live that long. Accepting only the latest
+   render's bases would refuse the includes of a page one render behind, which TRUST-065 answers.
+   The Chief of Staff kept this rule (2026-12-01).
 5. **The bases share the 1024-entry bound of the issued ids.** They are remembered in the same
    `issuedIds` set (`PlantUmlIncludeWatch`, `src/core/render/plantUmlIncludes.ts:125-149`, limit 1024,
    least recently remembered dropped first) and cleared with it on a document switch
    (`src/session/previewManager.ts:628`). DIAG-053 S8 row 3 then applies to them: a base dropped from
    the 1024 remembered ids is refused as an unissued id. Every applied render remembers all its bases
    again, so the bases of the page the preview shows are the most recent entries; one is dropped only
-   when more than 1024 other ids were remembered after that render (more than 1024 distinct bases in
-   one render, which the include budget of 2000 expansions allows in theory, or more than 1024 include
-   answers between two renders). The next render brings it back. Reason: one bound and one clear for
-   every `from` the host accepts; no second set to bound and clear.
+   when more than 1024 other ids were remembered after that render. Two cases:
+   - more than 1024 include answers between two renders: the next render brings the dropped base back;
+   - more than 1024 distinct bases in one render (the include budget of 2000 expansions allows it):
+     `PlantUmlIncludeWatch.remember` (`src/core/render/plantUmlIncludes.ts:130-136`) drops that render's
+     first bases while it remembers its last ones, again on every render, so those first bases stay
+     refused. This is a known limit, written as a Known issue of DIAG-053 (see "Requirements"); the
+     bound is not raised.
+
+   Reason: one bound and one clear for every `from` the host accepts; no second set to bound and clear.
+   The Chief of Staff kept this rule (2026-12-01).
 6. **The bases come from the render, not from the HTML.** The render collects the base values it
    writes and hands them over as data; the host never reads `data-plantuml-base` back from the HTML.
    So a raw-HTML `data-plantuml-base` written in a document gives no accepted `from`.
-7. **The bases are remembered before the page can ask.** The host remembers them when it applies the
-   render, before it posts the HTML or the content patch, so the page's first include request finds
-   them.
+7. **The bases are remembered before the page can ask, and only for a render that is shown.** The
+   host remembers them after the last `isShowable` check of `showPreview`
+   (`src/session/features/rendering.ts:274`, the one after the awaits of `previewLocalResourceRoots` and
+   `buildPreviewWebviewHtml`) and before it posts the HTML or the content patch, so the page's first
+   include request finds them. Not after the first check (`rendering.ts:201`): a document switch during
+   those awaits clears `issuedIds` (`src/session/previewManager.ts:628`), and bases remembered before it
+   would survive into the next document.
 
 ## What changes
 
@@ -98,9 +111,9 @@ Taken in this specification on the Chief of Staff's order (critic-1 finding 5 of
   `preview.plantUml.issuedIds`. The gate at line 138 and its refusal text do not change. The
   `PlantUmlState.issuedIds` comment says it holds the ids the host gave and the bases of the renders of
   this document.
-- `src/session/features/rendering.ts`, `showPreview`: calls it for the render it applies, after
-  `isShowable` and before `postContentPatch` or `assignWebviewHtml` (decision 7). A render that is not
-  shown (`isShowable` false) adds nothing.
+- `src/session/features/rendering.ts`, `showPreview`: calls it for the render it applies, after the
+  second `isShowable` check (line 274, after the last await) and before `postContentPatch` or
+  `assignWebviewHtml` (decision 7). A render that fails either check adds nothing.
 - `src/session/previewManager.ts:628`: unchanged; the document switch clears the bases with the ids.
 - The read rules do not change: `resolvePlantUmlInclude` still applies the resource policy to the
   included file; the base only chooses the folder a relative name resolves in. A `from` that is neither
@@ -129,7 +142,8 @@ DIAG-006 (approved, a parent of DIAG-053) and StRS DIAG-009 are not touched.
 - **SwRS DIAG-053 S3**, the WHEN line: "or the request names a `from` that is neither an id the host
   gave in an answer of this document nor an include base written by a render of this document that the
   preview applied, since the preview last followed another document". The THEN line: "a `from` of null
-  (the document itself), a `from` the host issued and a render's include base are served as before".
+  (the document itself) and a `from` the host issued are served as before, and a render's include base
+  is served".
   The scenario title may stay.
 - **SwRS DIAG-053 S8**: the table speaks of "the issued ids and render bases".
   - Row 3 becomes: "An include whose parent id or render base was dropped from the 1024 remembered ids |
@@ -138,10 +152,12 @@ DIAG-006 (approved, a parent of DIAG-053) and StRS DIAG-009 are not touched.
   - A new row: "A render applied again after its base was dropped | the base is remembered again and its
     includes are served".
   - Add a Verification note per new test (below).
+- **SwRS DIAG-053, Known issues**: add "A render that writes more than 1024 distinct include bases
+  keeps only its last 1024: the first ones are dropped again on every render, and their top-level
+  includes are refused as unissued ids."
 - **SwRS DIAG-068 S8**: add a sentence under the scenario: "The host serves the top-level `!include`
-  lines of such a diagram from that base (SwRS-MDOKFSTUDIO-DIAG-053 S3)", and add a row "{uml} file in
-  the previewed document | data-plantuml-base equal to its own file", which `plantUmlFile.test.ts:73`
-  already asserts. Add the session test to its Verification notes.
+  lines of such a diagram from that base (SwRS-MDOKFSTUDIO-DIAG-053 S3)". No new row: a `{uml}` file
+  of the previewed document is already S1. Add the session test to its Verification notes.
 - Markers: `@implements_req SwRS-MDOKFSTUDIO-DIAG-053` on the new controller method, on the call in
   `rendering.ts` and on the collection in `mystRenderer.ts`; `@tests_req ...DIAG-053#S3`, `#S8` and
   `...DIAG-068#S8` on the new tests.
@@ -170,9 +186,12 @@ DIAG-006 (approved, a parent of DIAG-053) and StRS DIAG-009 are not touched.
      again makes it served (S8 row 3 and the new row);
    - the switch: the existing test "the include watch is emptied when the preview follows another
      document" also asserts that `issuedIds` is empty, a remembered base included.
-4. The apply path: a test fails if `showPreview` stops remembering the bases, or remembers them after
-   it posts the HTML. Either drive `RenderingController.updatePreview` with a mocked manager and check
-   the order of the two calls, or an equivalent the coder names in the round report.
+4. The apply path: a test fails if `showPreview` stops remembering the bases, remembers them after
+   it posts the HTML, or remembers them before its second `isShowable` check. Either drive
+   `RenderingController.updatePreview` with a mocked manager and check the order of the two calls, or
+   an equivalent the coder names in the round report. A case switches the preview to another document
+   while `showPreview` awaits (`previewLocalResourceRoots` or `buildPreviewWebviewHtml`): after it,
+   `issuedIds` holds none of that render's bases.
 5. Optional: if `test/page/modules/plantumlDiagram.test.ts` can run the page's include path with the
    real controller behind its host function, a figure with a `{uml}` base ends `rendered`.
 
@@ -192,7 +211,7 @@ The Verifier works at the pushed head. The before state comes from a detached wo
 | # | Criterion | Proof |
 | --- | --- | --- |
 | AC1 | On the base, a `{uml}` file with a local `!include`, and a `plantuml` fence with one in a document pulled in by `{include}`, end in `PlantUML file ... could not be read.`; at the head both are drawn | a run of a harness like CR-524's (`.../524-correct-swrs-diag-032-after-cr-521-s-mer/work/verifier/harness.cjs`: the real render, page and controller, built bundles) on both cases, at the base and at the head: `data-render-state="error"` with that message, then `data-render-state="rendered"`; the log of both runs |
-| AC2 | The new tests guard the fix | tests 1, 3 and 4 pass at the head; copied into the base worktree they fail; the Verifier shows both runs |
+| AC2 | The new tests guard the fix (test 4 with its switch-during-await case) | tests 1, 3 and 4 pass at the head; copied into the base worktree they fail; the Verifier shows both runs |
 | AC3 | An invented `from` is still refused; a document switch clears the bases; a base dropped from the 1024 ids is refused until a render brings it back | test 3 (control, switch and bound cases) |
 | AC4 | The read rules are unchanged | `git diff 860e9424..HEAD -- src/core/render/plantUmlIncludes.ts src/core/security/` is empty apart from comments; the DIAG-054 to DIAG-061 tests pass unchanged |
 | AC5 | No regression | every existing test passes; `git diff 860e9424..HEAD -- test/` removes or weakens no assertion |
@@ -212,8 +231,14 @@ The Verifier works at the pushed head. The before state comes from a detached wo
 ## Process notes
 
 - No visual scenario: the visual stub serves any `from`, so it cannot show this bug. No early heavy CI.
-- The change touches a security gate (`7886cda0`): the Inspector checks that no `from` other than an
-  issued id or a render's base is accepted, and that the bases come from the render's data, not the HTML.
+- The change touches a security gate (`7886cda0`): the Inspector runs on Opus (Chief of Staff,
+  2026-12-01) and checks that no `from` other than an issued id or a render's base is accepted, that the
+  bases come from the render's data, not the HTML, and that they are remembered only after the last
+  `isShowable` check.
+- This CR lands before `1-inbox/excalidraw-drawio-rendering`, which moves the `{uml}` read into
+  `resolveDiagramFiles` and replaces `plantUmlBase` with `data.diagramFilePath`. There, `plantUmlBases`
+  must stay filled from the new place; this CR's test 1 guards it. The Chief of Staff carries this note
+  to that CR.
 - `../align-diagram-integration/03-change-spec.md` loses its "Bug fix" section, its DIAG-053 S3 /
   DIAG-068 S8 lines on the fix and its fix CHANGELOG line; that edit belongs to that CR's spec writer.
 
@@ -225,8 +250,5 @@ The Verifier works at the pushed head. The before state comes from a detached wo
 
 ## Questions for the Chief of Staff
 
-1. Decisions 4 and 5 settle critic-1 finding 5 by keeping the bases as long as the issued ids (any
-   applied render of the current document, same 1024 bound). If you want the narrower rule (the bases
-   of the latest applied render and the one before), say so: S3, S8 and test 3 change with it, and a
-   page more than one render behind loses its includes.
-2. The Inspector model for a change of a security gate: Opus is proposed; your call.
+None. Settled on 2026-12-01: decisions 4 and 5 stay as written (the bases live as long as the issued
+ids); the Inspector uses Opus.
