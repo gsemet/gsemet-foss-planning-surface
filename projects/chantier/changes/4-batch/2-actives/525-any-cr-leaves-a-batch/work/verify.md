@@ -8,7 +8,9 @@ probe scripts in `verifier/probes/`. In a probe log, `$ chantier ...` is the rea
 named (its `src` on `PYTHONPATH`) on a scratch git project with a bare origin and fake forges.
 `[00b7fed]` and `[b600ec4]` are the SHA a claim was judged at.
 
-No claim failed. One disclosed departure from the specification's wording (claim 9).
+Two passes at this head. The first (sections 0 to 11): no claim failed, one disclosed departure
+from the specification's wording (claim 9). The description pass on the body as posted
+(section 12): one claim of the body failed (12.2), so the verdict is the last line's.
 
 ## 0. The head
 
@@ -284,7 +286,9 @@ P5/A5/D5/D6, P6/D7, B10, B12.
 abandoned"; the web client's `DESIGN.md` has "Releases and their order"; `types/index.d.ts`
 changes a comment only; `hooks/` is unchanged and its count of statuses lists any key.
 
-## 8. The PR description (evidence plan, item 6)
+## 8. The PR description (evidence plan, item 6), before the body was rewritten
+
+Judged the earlier body; section 12 judges the posted one.
 
 [00b7fed] `gh pr view 494 --repo gsemet/chantier --json body -q .body`, compared with
 `work/pr-body.md`: `forge body equals work/pr-body.md: True | images: 0 | STALE: 0 | UNVERIFIED
@@ -299,7 +303,8 @@ lines: [68, 69]`. Title and base as the diff.
 - Known gaps hold a bullet for both `**UNVERIFIED:**` claims and for the pane screenshot. The
   Windows scenario bullet matches `windows-units-coder.log` (release 217/217, stack 292/292, gitlab
   48/48, the Coder's runs on the tree before the commit, not rerun). The scorecard bullet:
-  `grep -rn needs_word <cli src>` gives 0 lines at head, and `git grep needs_word b600ec4f` 0.
+  `grep -rn needs_word <cli src>` gives 0 lines at head; in the CLI's source at b600ec4f also 0
+  (corrected in the second pass: at both SHAs the scorecard's row C18 names it, 12.6).
 - Test plan: the gate counts match claim 1; "Review: approved at `00b7fed`" matches the `handoff`
   note (approved on the tree at base b600ec4, committed as 00b7fed). The other boxes are unticked.
 - No image; no user name or home path; the only role name outside Internal references is the
@@ -333,4 +338,171 @@ Known gaps.
 - The long gate and the whole scenario (waived; CI's Ubuntu job passed at the head).
 - The `just test` time budget of `AGENTS.md`.
 
-VERIFIED
+First pass's verdict, before the body was posted: VERIFIED.
+
+## 12. The description pass: the body as posted (`help closing`, step 2)
+
+All [00b7fed]. The body was rewritten and posted after the first pass. Long gate not run (waived,
+O-40). New in `verifier/evidence/`: `desc-posted-body.md`, `desc-body.log`, `desc-base.log`,
+`desc-head.log`. Probes: `verifier/probes/body.py`, and `desc.py`, run from an empty scratch folder
+that holds `flow.py` with its roots set and, for the base side, `base/` = `git archive b600ec4f`.
+
+### 12.1 What was read
+
+```text
+$ git rev-parse HEAD                     -> 00b7fed76807dfdb783de51d3117b06684d6625c
+$ git status --porcelain | wc -l         -> 0
+$ gh pr view 494 --repo gsemet/chantier --json headRefOid,baseRefName,isDraft,state,title
+head 00b7fed76807..., base main, isDraft true, OPEN,
+title "feat!: let any change request leave a batch, and hold several releases"
+$ gh pr view 494 --repo gsemet/chantier --json body -q .body > desc-posted-body.md
+$ python body.py desc-posted-body.md work/pr-body.md
+posted body equals work/pr-body.md: True
+sections: Summary, Deliverables, Blast radius, Autonomous decisions, Known gaps, Changes, Human
+decisions, Impacts, Test plan, Internal references
+mermaid blocks: 2 | images: 0 | STALE: 0 | <details>/</details>: 1 1
+ticked boxes: 6 | unticked: 0
+autonomous: 12 | known gaps: 12 | human: 14
+lines with UNVERIFIED: 2
+user name or home folder in the body: False
+$ gh pr checks 494 --repo gsemet/chantier
+just check (macos-latest) pass; just check (ubuntu-latest) pass; just check (windows-latest) pass;
+just eval-dry-run (ubuntu-latest) pass; just scenario (ubuntu-latest) pass
+```
+
+### 12.2 FAILED: Summary, "a release that acted and could not finish kept its batch from closing"
+
+The body states it as a fact about the earlier code. At b600ec4, `python desc.py base
+base_acted_batch_ends` (`desc-base.log`): the release acts (an approval, then `release go` answered
+`go: tag v1.0.0`), then:
+
+```text
+$ chantier order drop CR-102 --note trash              -> exit 0
+$ chantier cancel CR-102 --epoch 1                     -> exit 0 "cancelled CR-102; ... every CR is
+                                                          merged or cancelled, not paused: ..."
+$ chantier order done O-2 | O-3 --epoch 1              -> exit 0
+$ chantier pause --epoch 1                             -> exit 0 "paused batch-01: cost to date below"
+$ chantier foreman transcript uuid-foreman --epoch 1   -> exit 0 (prepared: one priced call)
+$ chantier close                                       -> exit 0, the preview: "close batch-01 deletes
+  its files ... 1 CRs move from 3-done to 5-archives: CR-101 ... CR-102 (dropped) worktree ...
+  ask the user, then `chantier close --yes`"           (`--yes` not run)
+```
+
+Code at b600ec4: `commands/orders_drop.py:37-46` refuses a release's drop only when it is merged,
+already dropped, or the destination is not the trash; `commands/release.py:133-141` `cancel` refuses
+only a merged CR or one with no recorded destination. So such a release did not have to keep its
+batch from closing: the trash took it out and the batch's close was offered. The same sentence names
+that trash route one clause earlier. The failed clause repeats the specification's "Today" line (`A
+release that acted and cannot finish keeps its batch from closing`; the same section says the drop
+to the trash accepts it). It holds only for a release the user does not throw away, which the clause
+does not say. A narrowing the log supports: "and unless it was thrown in the trash, a release that
+acted and could not finish kept its batch from closing."
+
+### 12.3 The rest of the Summary, Deliverables, Blast radius
+
+| Statement of the body | Proof (section) |
+|---|---|
+| one release per batch; a release left only to the trash, even after a tag | 2.1, 2.3, 2.4 (base) |
+| any CR leaves on the user's word; several releases, one at a time | 2.3, 4.3, `test_releases_several` (6) |
+| an acted release stays until released or declared abandoned | 2.4, 2.5 |
+| table rows 1 to 7 | 2.1; 2.2 and `test_releases_several`; 2.3; 2.4; 2.5; 2.6; 2.7 and 4.1 |
+| place of each release in a stack or series, flowchart | `test_release_order`, 7 passed (6) |
+| grant: the release and its direct fixes; stack PR stays draft | 4.4, `test_release_grant`, `test_release_forge` (6) |
+| mark, route, refusal and clearing, sequence diagram | 3.2 to 3.5 |
+| old records read and written back | 5.1, 5.3 |
+| Blast radius, grade 3; an older build | 5.3, 5.5 |
+
+No other statement of these three sections is contradicted.
+
+### 12.4 Autonomous decisions (12)
+
+| Bullet | Proof |
+|---|---|
+| `abandoned` is a status | 2.5, record `status=abandoned` |
+| place from the waits, ended releases included | `test_release_order` (6) |
+| old grant moved at its first change | 5.3 |
+| the filed-from note records the kind | 4.2 |
+| held for its grant in a stack only | 4.4 |
+| `approve`, `grant`, `confirm`, `--fix-for` refuse a leaving release | below |
+| `order after` keeps ended entries, refuses removing an earlier one | 4.5, `test_order_after`, `test_releases_several` |
+| back without its branch: no mark | `test_the_mark_stays_on_a_cr_that_leaves_and_comes_back[stack-trash-branch-gone]` (8) |
+| cleared bottom up, a departure | 3.4, 9 |
+| board sorts by the sent place; French "retirée" | `test_board_graph_arrows` (6); below |
+| terminal view: no new code, no ended change listed | below |
+| marked breaking | the title (12.1); 2.4, 2.7 |
+
+```text
+$ python desc.py head head_leaving_refusals      (desc-head.log; the release is working, its drop
+                                                  recorded)
+order approve | grant | confirm CR-102           -> exit 1 "... names a release CR of batch-01 that
+                                                    has not ended (open: none)"; batch.json unchanged
+order add --fix-for CR-102 --note <item>         -> exit 1, the same; batch.json unchanged
+$ git grep -n dropped b600ec4f -- .../js/i18n/fr-history.js
+'history.kind.dropped': 'abandonnée'
+$ grep -n -E "dropped|abandon" .../js/i18n/fr-history.js          (head)
+'history.kind.dropped': 'retirée',   'history.kind.abandoned': 'abandonnée'
+$ git diff --name-only b600ec4f..HEAD | grep -c clients/tui       -> 0
+clients/tui: boxes.py `tasks` lists working and blocked rows; model.py `agents` working rows and
+`review` to_review rows; the flow box lists events: no list of ended CRs
+```
+
+### 12.5 Human decisions (14) against `02-answers.md`
+
+In the body's order, the answers each bullet records: 1 (A1, A3); 2 (A4, A16, A17.1); 3 (A21.1-5);
+4 (A21.6); 5 (A5, A6, A17.2, A17.7); 6 (A7, A8, A17.5, A11.7, A22.2); 7 (A22.5, A23); 8 (A17.4,
+A22.3, A22.4); 9 (A9, A17.8, A22.1); 10 (A18, A19); 11 (A13, A20); 12 (A12, A24); 13 (A15); 14 (A2,
+A26). Each shaping decision is there; none contradicts an answer or is invented. Clauses left out
+are listed in 12.9.
+
+### 12.6 Known gaps (12)
+
+| Gap | True by |
+|---|---|
+| no pane screenshot | 0 images in the body (12.1) |
+| GitHub draft merge unverified; GitLab the same | the fakes refuse no draft merge: `scenario/fake_gh.py` and `fake_glab.py` refuse a merge only on `merge_refused`, `evals/kit/forge.py` `merge` only when not open or not green, `evals/kit/sandbox_forge.py` `merge` only when not open or on another head |
+| whole scenario not run on Windows; follow-up | `windows-units-coder.log` (release, stack, gitlab); `1-inbox/long-gate-after-any-cr-leaves` exists, in intake |
+| a rewritten release commit is unseen | `release_rail.py` `_holds`: same SHA or same patch (`git cherry`) only; read, not run |
+| the narrower case that still loses a mark | `release_rail.py` `cleared_marks`: the nearest head under it without the mark excuses; read, not run |
+| a returned release excuses none of its commits | `stacks.under_without` takes the marked releases out of what is under; read, not run |
+| only a release's changes are held back | specification "Out of scope"; `1-inbox/a-dropped-cr-s-changes-stay-in-the-stack` exists |
+| scorecard row and two runbooks, a check that does not exist | `git grep needs_word`: `evals/SCORECARD.md:44` only, at both SHAs, 0 in the CLI source; both runbooks cite C18; `take` with no `order confirm` exits 0 in `test_a_release_runs_once_the_one_before_it_has_finished` (see 12.9) |
+| `docs/release-process.md`, "Which batch" | lines 153-154; `git diff b600ec4f..HEAD` on it is empty |
+| `retro draft` without its number | `foreman.md:31` bare (b600ec4: `retro draft --epoch <n>`); `core/batch.py:249` refuses a steering command with no `--epoch` |
+| "carry", one docstring | `carries.py:101`; `orders_release.py:34` "waiting for every other" |
+
+None left out: sections 9 to 11 above, `work/coder/r1.md` "PR known gaps" and "Found,
+pre-existing", `r2.md` "Open" and the `handoff` closing note's UNVERIFIED line each have their
+bullet or decision. The review's six findings are `done` in `r2.md`; no other review note is in
+`work/`. The `just test` time budget (11) was not measured; it is no gap of the change.
+
+### 12.7 Test plan (6 boxes ticked, 0 unticked)
+
+| Box | Proof |
+|---|---|
+| tests at 00b7fed and on b600ec4 | `tests-head.log` `367 passed`; `tests-base.log` `87 failed, 180 passed, 8 errors`; each of the 9 new files fails (6) |
+| local gates, Windows | gate logs: `2958 passed, 19 skipped`; `26 of 26 cases`; `119 pass`, `0 fail` (1) |
+| before and after evidence | sections 2 and 5; `evidence/before-after-release.txt` (the Coder's) |
+| Review at 00b7fed | `handoff`: `r2 inspector approved at b600ec4f..., committed as 00b7fed76807...` |
+| Verified at 00b7fed | the first pass's verdict. This pass's NOT VERIFIED cancels it until a later pass says VERIFIED |
+| CI green | the five checks of 12.1 |
+
+### 12.8 The rest, and the template's audit list
+
+Sections in order and filled, one fold, no image, no `STALE`, the generator line the host requires
+(12.1). Changes and Impacts agree with the diff (the pane's new word: 7.3). Grade 3 fits. Internal
+references only in their section; "Driver" and "Foreman" elsewhere are product terms, glossed. No
+`issue:` line, so no Issues References. The body matches `work/pr-body.md`. The one claim that does
+not hold is 12.2.
+
+### 12.9 To fix in the same edit if wished (not counted as failures)
+
+- Known gaps, scorecard bullet: only the scorecard row names the missing `rails.needs_word`; the
+  two runbooks cite that row (C18). "and name a check" reads as if all three named it.
+- Human decisions leave out clauses of answers: a fix of a release that left is its fix again if the
+  release returns (A17.6); the user stays free to give priorities for the per-part long gate (A13);
+  the batch's budget still stops everything (A17.8); an action counts even if it then failed, and a
+  fix CR's merge does not (A17.1); the statement shown with A17 on a series start.
+- Human decisions, first bullet: "to the backlog or the trash" does not name `3-ready` (A11.1; the
+  table does).
+
+NOT VERIFIED

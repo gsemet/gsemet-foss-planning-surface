@@ -417,6 +417,24 @@ const bannerTwin = ["@startmindmap", ...bannerStyle,
   "<color:#33FF02><b><w>this is not plantuml ((( ###", "<color:#FF0000><b> Syntax Error? (Assumed diagram type: sequence); <<c>>",
   "@endmindmap"];
 
+// A second banner imitation, aimed at the marks all banner pictures share rather than at one picture:
+// texts at the same abscissas and baselines (x 5 and 6; y 17, 42, 78, 94 and 110), with the same
+// attributes, and a table drawn in the banner's green for the stroke attributes. Hidden text sets
+// the positions (a space and an "i" at size 12 take exactly 6 pixels).
+const shifted = (size: number, text: string): string => hidden(size, "<U+200B>") + text;
+const SIX = hidden(12, "<U+0020>") + hidden(12, "i");
+const row = (color: string, text: string, marks = "<b>", size = 14): string => `<color:${color}><size:${size}><font:sans-serif>${marks}${text}`;
+const bannerMarksTwin = ["@startcreole",
+  shifted(18, PAD + row("#33FF02", "PlantUML version", "<b><i>", 12)),
+  shifted(22, SIX + row("#000000", "[From textarea (line 3) ]")),
+  hidden(18, "<U+200B>"),
+  PAD + row("#33FF02", "@startuml"),
+  PAD + row("#33FF02", "Alice -> Bob: hello"),
+  PAD + row("#33FF02", "this is not plantuml", "<b><w>"),
+  "<#transparent,#33FF02>| x |",
+  PAD + row("#FF0000", "Syntax Error?"),
+  "@endcreole"];
+
 function twin(id: string, twinOf: string, lines: string[]): void {
   add({ id, group: "twin", expect: "any", writes: true, spec: ["TWIN"], lines, twinOf });
 }
@@ -425,6 +443,7 @@ twin("twin_json", "base_json", dataTwin("JSON"));
 twin("twin_yaml", "base_yaml", dataTwin("YAML"));
 twin("twin_unsupported", "base_unsupported", unsupportedTwin());
 twin("twin_banner", "base_banner", bannerTwin);
+twin("twin_banner_marks", "base_banner", bannerMarksTwin);
 
 // ---- R3: drawn sources that try to put a mark into the SVG ------------------------------------
 
