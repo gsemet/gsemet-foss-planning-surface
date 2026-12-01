@@ -1,0 +1,14 @@
+add   : git add docs/release-notes "evals/results/claims-v9.9.9.md"
+commit: git commit -am "release: v9.9.9"
+== untracked
+subject: release: v9.9.9 | commits: 2
+files   : A	docs/release-notes/2026-12-01-v9.9.9/release-notes.md; A	evals/results/claims-v9.9.9.md; M	tracked.txt; 
+status  : ?? unrelated.txt
+== edited
+subject: release: v9.9.9 | commits: 2
+files   : A	docs/release-notes/2026-12-01-v9.9.9/release-notes.md; M	evals/results/claims-v9.9.9.md; M	tracked.txt; 
+status  : ?? unrelated.txt
+== unchanged
+subject: release: v9.9.9 | commits: 2
+files   : A	docs/release-notes/2026-12-01-v9.9.9/release-notes.md; M	tracked.txt; 
+status  : ?? unrelated.txt

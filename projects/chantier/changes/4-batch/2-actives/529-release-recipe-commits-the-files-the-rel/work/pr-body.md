@@ -56,9 +56,9 @@ the previous recipe. `just tag`, `check-tag`, `ff-main` and the release-notes ch
 - Releases below 0.9.1 have no claims file (`FIRST_CLAIMS_VERSION` in `scripts/release_notes.py`). The
   recipe now always names one and refuses without it, so it would refuse a release prepared again below
   0.9.1. Not handled: no one prepares one.
-- `just release` itself was not run end to end (it bumps the version); the tests run its real `git add` and
+- `just release` itself was not run end to end, since it bumps the version. The tests run its real `git add` and
   `git commit` lines in a throwaway repository, and `check-claims` through its function.
-- **UNVERIFIED:** `just tag` passing after the next release with no hand-made tag; that proof comes with the
+- **UNVERIFIED:** `just tag` passing after the next release with no hand-made tag. That proof comes with the
   next release, not from this PR.
 
 <details>
@@ -94,10 +94,10 @@ its claims table in the branch is refused at its start with a plain message. No 
 
 - [x] New or changed tests (they fail on the previous code): `test_release_tag.py`
 - [x] Local gates at `007cfe7`: `just check` pass (3002 passed, 19 skipped; release notes ok)
-- [ ] Evidence: after at `007cfe7`: tests of the real `justfile` and script, see above
+- [x] Evidence: after at `007cfe7`: tests of the real `justfile` and script, see above
 - [x] Review: approved at `007cfe7` (carried from `2b67758`)
-- [ ] Verified at `007cfe7`
-- [ ] CI green at `007cfe7`
+- [x] Verified at `007cfe7`
+- [x] CI green at `007cfe7`: `gh pr checks 501` lists five checks, all pass
 
 ## Internal references
 
