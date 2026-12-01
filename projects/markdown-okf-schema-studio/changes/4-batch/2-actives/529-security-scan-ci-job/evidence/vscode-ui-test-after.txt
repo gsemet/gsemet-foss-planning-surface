@@ -1,0 +1,16 @@
+✔ records a failed spawn and deletes the owned instance without a process (52.8368ms)
+✔ classifies ps command errors separately from definite process absence (0.1275ms)
+✔ blocks escalation when the leader identity becomes unverifiable (0.7425ms)
+✔ does not signal or delete a reused PID (0.1324ms)
+✔ confirms definite leader and group absence without signaling (0.1057ms)
+✔ cleans a forced pre-spawn setup failure but preserves uncertain spawn state (21.5418ms)
+✔ cleans a fresh instance when ownership persistence fails before startup (10.3585ms)
+✔ campaign verification catches broken links in a tester report (12.323ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.2888
