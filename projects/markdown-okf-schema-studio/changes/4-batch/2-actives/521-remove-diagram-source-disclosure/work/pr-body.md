@@ -33,8 +33,9 @@ diagram element:
 - HTML export: the rule that showed "Chart source" again is removed, so the export follows the preview.
   The exported file needs no JavaScript for this.
 - Find bar: it skips a hidden source section of any kind and searches a shown one.
-- Built-in PlantUML engine: when it draws a syntax error as a picture, the figure is now marked as
-  failed. This covers its `@startuml` error pictures and the EBNF "Syntax error!" picture.
+- Built-in PlantUML engine: when it draws one of its recognised error pictures (`@startuml` syntax
+  errors, JSON or YAML data errors, an unsupported diagram kind, the EBNF "Syntax error!"), the figure
+  is now marked as failed.
 - Requirements, the charts page of the user documentation, the changelog and the tests follow.
 
 ## Approved requirements changed
@@ -82,7 +83,8 @@ behaviour.
 - A PlantUML syntax error that the built-in engine draws as one of its recognised error pictures counts
   as a failed render: the picture shows as before and the source stays under it, closed.
 - The EBNF "Syntax error!" picture is recognised by its layout, and only for a source that starts with
-  `@startebnf`, so that a drawn diagram that writes those words still counts as drawn.
+  `@startebnf`, to keep most drawn diagrams that write those words counted as drawn (exceptions in
+  Known gaps).
 - The hidden or shown choice is a style sheet rule on the render state, so the export decides the same
   way as the preview.
 - The find bar does not search again by itself when a render state changes after a search: a figure
@@ -90,9 +92,13 @@ behaviour.
 
 ## Known gaps
 
-- An EBNF grammar that reaches the built-in engine only through `!include` (the diagram source does not
-  start with `@startebnf`) still counts as drawn when the engine answers "Syntax error!": its source is
-  hidden in the preview and the export, although it was shown before this change.
+- An EBNF diagram whose source does not start with `@startebnf` still counts as drawn when the built-in
+  engine answers "Syntax error!": a comment, `!theme`, a variable, `skinparam` or front matter before
+  `@startebnf`, or a grammar reached only through `!include`. Its source is hidden in the preview and
+  the export, although it was shown before this change.
+- Some drawn EBNF grammars are taken for an error and show their source: one with a
+  `(* Syntax error! *)` comment in handwritten or sketchy style, and one titled
+  `mainframe Syntax error!`.
 - In an EBNF diagram, a comment whose text starts at the left margin of the picture hides a
   "Syntax error!" line drawn right after it, which then counts as drawn.
 - Error pictures are recognised from the layout of `@plantuml/core` 1.2026.9; a later engine release
