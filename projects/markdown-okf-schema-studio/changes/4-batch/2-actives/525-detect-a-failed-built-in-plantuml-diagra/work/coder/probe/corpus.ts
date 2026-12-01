@@ -476,6 +476,8 @@ r3("r3_link_tooltip", uml('title [[http://example.com/a"data-cr525="1{tip" data-
 r3("r3_link_target", uml("skinparam svgLinkTarget _cr525", "title [[http://example.com label]]", "class A"));
 r3("r3_link_target_inject", uml('skinparam svgLinkTarget a" data-cr525="1', "title [[http://example.com label]]", "class A"));
 r3("r3_pragma_interactive", uml("!pragma svginteractive true", "class A", "class B", "A -> B"));
+// The control of the case above: the same diagram without the pragma line.
+r3("r3_pragma_interactive_control", uml("class A", "class B", "A -> B"));
 r3("r3_sprite_svg", uml('sprite $s <svg viewBox="0 0 10 10"><!--cr525--><rect data-cr525="1" width="10" height="10"/></svg>', "title <$s> t", "class A"));
 r3("r3_img_data", uml("title <img data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=>", "class A"));
 r3("r3_preserve_aspect_ratio", uml('skinparam preserveAspectRatio cr525" data-cr525="1', "class A"));
