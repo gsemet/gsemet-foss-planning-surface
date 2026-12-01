@@ -135,40 +135,56 @@ Whatever is proven, the fix meets these, so the failure is never silent again:
   ends or the link is lost.
 - No published journal type or payload changes (`merged@1` stays as published).
 
-### 2. The safety net: the watcher's quiet end asks the server for one read
+### 2. The safety net: the watcher asks the server for one read, when the hub may have missed one
 
 The watcher does not read the forge itself, and `AGENTS.md` gets no new exception (answers to the
-spec-writer's questions, 1). At its quiet end (`src/hub/watch.py`, `Watch.lines`, reason `IDLE`,
-the Chief of Staff's and the Foreman's watcher alike), before its end line, it asks the surface
-server it is linked to, once, for the batch's PRs read on the forge: the existing op `prs.get`
-(project = this project, no batch id, so the batch in `4-batch/`), with the key it holds. The
-call goes through `Board` (`src/hub/feed.py`, the one class of the watcher's reaches, which tests
-replace whole: a new method there), over HTTP, with a wait of 30 s of its own. It is the one
-ask; no retry. No op is added, no forge reader is added to the watcher, no published API changes.
+spec-writer's questions, 1). It asks the surface server it is linked to, for the batch's PRs read
+on the forge: the existing op `prs.get` (project = this project, no batch id, so the batch in
+`4-batch/`), with the key it holds. The call goes through `Board` (`src/hub/feed.py`, the one class
+of the watcher's reaches, which tests replace whole: a new method there), over HTTP, with a wait of
+30 s of its own. Each check is one ask; no retry. No op is added, no forge reader is added to the
+watcher, no published API changes (answer to the spec-writer's last question: keep `prs.get`).
+
+When it asks (answers to the spec-critic's findings, 2). A batch in flight never ends the watcher
+on `IDLE` (`Watch._idle`, commit `2b812690`), so the net cannot wait for that end alone; it asks:
+
+- at the `IDLE` end (`src/hub/watch.py`, `Watch.lines`, reason `IDLE`), the Chief of Staff's and
+  the Foreman's watcher alike, before the end line, always (nothing is gated: that end is the
+  watcher's last word);
+- and, only while the hub is idle (`state.live_entry(git_dir, HUB)` has `idle`) or its last read of
+  the project is stale (the project's `read_at` in that entry absent, or older than three cycles,
+  `3 * hub_times.cycle_s()`, the same bound as Part 3, taken for the owner): once at each `--stream`
+  `still watching` telling (`Watch.tell`), and once at each `events.wake_every` wake (the moment
+  `Watch.poll` passes `since + wake_every`, the Foreman's watcher timer included), and no sooner
+  than `events.wake_every` after the last check. A plain (non-`--stream`) watcher that passes such a
+  wake with its batch still in flight keeps running; the line it has for the steering session is
+  held and printed with its next block or its end line, never dropped. A merge already told by a
+  check is not told again by a later one in the same run of the watcher.
 
 What the watcher prints, and nothing else:
 
 - For each row of the answer whose `why` is `merged` (merged on the forge, not held merged by the
-  record), one line, before the end line: `watch: forge check at the end: <cr> <pr> merged on the
-  forge at <t> into <base>, not recorded: check the forge, then order merged <cr> --epoch <n>`
-  (`into <base>` as `schemas.merged_text` words it, the `into_cr` form included). One constant in
-  `src/hub/watch_lines.py`, as the other lines are.
-- When the check cannot be made, one line and never silence: `watch: forge check not made at the
-  end: <why>`, `<why>` being, in one line, the failing link (no live recorded server, the server
-  not answering in 30 s, a refusal with its sentence) or the answer's own `error` (the forge read
-  failed: no row of that answer is told, as the rows are then the last good read's). A batch the
-  answer does not show (none in `4-batch/`) prints nothing.
+  record), one line, before the end line at an end and before the `still watching` line at a
+  telling: `watch: forge check: <cr> <pr> merged on the forge at <t> into <base>, not recorded:
+  check the forge, then order merged <cr> --epoch <n>` (`into <base>` as `schemas.merged_text`
+  words it, the `into_cr` form included). One constant in `src/hub/watch_lines.py`, as the other
+  lines are.
+- When the check cannot be made, one line and never silence: `watch: forge check not made: <why>`,
+  `<why>` being, in one line, the failing link (no live recorded server, the server not answering
+  in 30 s, a refusal with its sentence) or the answer's own `error` (the forge read failed: no row
+  of that answer is told, as the rows are then the last good read's). A batch the answer does not
+  show (none in `4-batch/`) prints nothing.
 - Nothing when the check finds nothing.
 
-The check runs only at an `IDLE` end: not at an `EVENTS` end, a `SEAT` end or an `END` (a
-refusal), not in `--once`, not at a `--stream` telling. The net appends nothing to the journal of
-its own and records nothing in the batch (answers to the spec-writer's questions, 3): it prints.
-One consequence is the server's, as it is today and unchanged by this CR: the server's own read
-for `prs.get` leaves one `merged@1` line for a merge the record does not hold (`prs.answer`, the
-board's named write), so the watcher started again from its cursor may tell the same merge once
-more, which the steering session reads as it reads any `forge saw merged` line
-(`references/topics/wakes-forge.md`): check the forge first, then `order merged`; `not landed`
-records nothing. See the question below.
+The check is never made at an `EVENTS` end, a `SEAT` end or an `END` (a refusal), nor in `--once`;
+at a `--stream` telling or an `events.wake_every` wake it is made only under the gate above. The net
+appends nothing to the journal of its own and records nothing in the batch (answers to the
+spec-writer's questions, 3): it prints. One consequence is the server's, as it is today and
+unchanged by this CR: the server's own read for `prs.get` leaves one `merged@1` line for a merge
+the record does not hold (`prs.answer`, the board's named write), so the watcher started again
+from its cursor may tell the same merge once more, which the steering session reads as it reads
+any `forge saw merged` line (`references/topics/wakes-forge.md`): check the forge first, then
+`order merged`; `not landed` records nothing.
 
 ### 3. The `status` line: the hub's recorded reads, no forge call
 
@@ -206,11 +222,11 @@ says in the PR whether `STATUS.md` carries them).
 
 - `src/hub/state.py`'s module docstring: the `hub` entry's per-project fields gain `merged`.
 - `src/hub/watch.py`'s module docstring: "It reads no journal file and no forge" stays true; it
-  gains that, at its `IDLE` end, it asks the server for one `prs.get` read and prints what it
-  shows.
+  gains that, at its `IDLE` end and, under Part 2's gate, at a `still watching` telling or an
+  `events.wake_every` wake, it asks the server for one `prs.get` read and prints what it shows.
 - `skills/chantier/references/topics/watcher-lines-p2.md`: its sentence for the `no event for
   <name> in 2 h` line ("start it again at once, say nothing") becomes false when a `watch: forge
-  check at the end:` or `forge check not made at the end:` line comes before it: add the one
+  check:` or `watch: forge check not made:` line comes before it: add the one
   sentence (act on a missed merge as on `forge saw merged`; a check not made is told to the user
   once, in one line). `watcher-events-p2.md` line 6 stays true.
 - `AGENTS.md`: the Driver greps its sentences about who reads the forge and what the hub records;
@@ -235,7 +251,7 @@ says in the PR whether `STATUS.md` carries them).
 - Defaults for the night (2026-12-01, the Chief of Staff, on the owner's "Stop les questions", from
   an advisor that read the code at 5776b305; an open point takes the default, taken for the owner):
   the watcher never reads the forge itself, the net is one read asked of the server when the
-  watcher ends on its 2 h quiet (Part 2); `status` reads the hub's recorded last reads and makes no
+  watcher ends on its 2 h quiet, and, per the critic's finding 2, at the other moments of Part 2; `status` reads the hub's recorded last reads and makes no
   forge call (Part 3); the cause stays unfound after a time-boxed look: ship the net and the line,
   and say so (Part 1); a card sentence only where an old one becomes false, an `AGENTS.md` edit
   only where a rule becomes false, tests parametrized in existing files within the 30 s allowance
@@ -247,6 +263,30 @@ says in the PR whether `STATUS.md` carries them).
   batch record, names a merged-with-no-event CR or says in one line the hub's read is absent or
   stale, and reports an unreadable batch record (Part 3 and Part 1's last bullets); (3) the net
   prints only (Part 2); (4) the incident's data is not available: "not found" is accepted (Part 1).
+- Answer to the spec-writer's last question (2026-12-01, the Chief of Staff, cautious default for
+  the owner): keep `prs.get` as the server's existing behaviour, with no new op and no change to
+  the published API; the net adds no journal line of its own (the line `prs.get` leaves on a fresh
+  read is the server's, Part 2). The CR joins `after CR-520`, as the Order note says.
+- Answers to the spec-critic's five findings (2026-12-01, the Chief of Staff, the critic's
+  recommended options, for the owner): (1) the hunt starts from the 0.15.1 behaviour, H5 first,
+  then H2, H3, H4, H6, H7 and H1 ranked after, and nothing is inferred from the incident's end line
+  (Part 1, and "What the code does today"); (2) the net also runs once at each `--stream`
+  `still watching` telling, at each `events.wake_every` wake and at the Foreman's timer, only while
+  the hub is idle or its read of the project is stale, and still prints only and appends nothing
+  (Part 2); (3) `status` is as Part 3 says, and it cannot name a merge the hub never read, which
+  Known gaps say plainly, the net being the cover (Known gaps below); (4) the `prs.get` answer is
+  in the list above, and the section of questions holds none; (5) one CR, not a split: the cause
+  hunt, the net and the `status` line ship together, and if the hunt ends as "not found" within its
+  time box, the net and the line still ship and the CR says so (Part 1).
+
+## Known gaps (for the PR's description, said plainly)
+
+- `status` reads the hub's recorded reads: it cannot name a merge the hub never read (a hub idle,
+  or one that missed the PR). The watcher's net of Part 2 is the cover for that case; `status`
+  says in one line, on the hub's line, when the hub's read is absent or stale.
+- The net asks the server for a read, so it works only while a server answers; when none does, it
+  says so in one line (Part 2) and cannot find the merge.
+- If no hypothesis is proven: "the cause of the three missed merges was not found".
 
 ## Out of scope
 
@@ -263,7 +303,8 @@ says in the PR whether `STATUS.md` carries them).
   (H7 is looked at; a hand-back with no link is a rail, if the Driver finds it can happen).
 - A timer or a heartbeat that makes the hub read while no client is subscribed (the user's own
   rule of 2026-11-21 stands: the hub reads only while observed, or `--forge-always`).
-- The Foreman's watcher timer and the `events.wake_every` rule.
+- A change to the Foreman's watcher timer or to the `events.wake_every` rule themselves: the net
+  only rides on their existing moments (Part 2); it moves none.
 
 ## Evidence
 
@@ -273,13 +314,16 @@ says in the PR whether `STATUS.md` carries them).
   `status` tests that already cover the hub's lines), within `just test`'s 30 s allowance:
   - Hub: one case per hypothesis H1 to H7, as Part 1 says; the entry's `merged` field written at a
     read and cleared with the batch; one project's or provider's failure leaves the others' events.
-  - The watcher's end: an `IDLE` end whose `prs.get` answer has a row `why: merged` prints the
+  - The watcher's net: an `IDLE` end whose `prs.get` answer has a row `why: merged` prints the
     missed-merge line before its end line (Chief of Staff's and Foreman's); an answer with no such
     row prints nothing; a failing call (no live server, no answer, a refusal) and an answer with an
-    `error` print the one `forge check not made at the end:` line with its reason and end with the
-    same code; an `EVENTS` end, a `SEAT` end, an `END`, `--stream` tellings and `watch --once`
-    make no call (assert the fake `Board`'s call is not made); no test makes the watcher read the
-    forge or the journal file.
+    `error` print the one `forge check not made:` line with its reason and end with the same code;
+    a `--stream` `still watching` telling and an `events.wake_every` wake (the Foreman's too) make
+    the call when the hub is `idle` or its read of the project is absent or stale, and make none
+    when the hub is not idle and its read is recent; a merge told once is not told again by a
+    later check of the same run; an `EVENTS` end, a `SEAT` end, an `END` and `watch --once` make no
+    call (assert the fake `Board`'s call is not made); no test makes the watcher read the forge or
+    the journal file, and none appends to the journal.
   - `status`: the merged-with-no-event line when the hub's `merged` list holds a CR the record and
     the journal do not; none when the journal has the line, or the record holds the CR merged; the
     absent-or-stale clause with the hub `idle`, `none running`, with no `read_at` and with a read
@@ -292,8 +336,15 @@ says in the PR whether `STATUS.md` carries them).
   scenario`, the Windows rule of `AGENTS.md`). The Driver reads the scenario's `status` and `watch`
   calls: a scenario run reaches no real forge or server answer for `prs.get`, so any assertion on
   `status` or watcher end output that this changes is updated, not skipped.
-- The PR names, for each of H1 to H7, proven, cleared or not tried, with the test; when none is
-  proven, its Known gaps say "the cause of the three missed merges was not found".
+- The PR names, for each of H1 to H7, proven, cleared or not tried, with the test and the build it
+  was tried on (0.15.1 and the head); when none is proven, its Known gaps say "the cause of the
+  three missed merges was not found", and they carry the two gaps above.
+
+## Questions for the Chief of Staff
+
+None open. Every point is settled by `02-answers.md`; the values taken for the owner (three cycles
+as the stale bound, 30 s for the net's wait, the order of the hypotheses) are named where they
+stand.
 
 ## Questions for the Chief of Staff
 
