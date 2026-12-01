@@ -1,0 +1,26 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________________ test_no_topic_page_is_cut_in_parts ______________________
+
+    def test_no_topic_page_is_cut_in_parts() -> None:
+        """One theme, one file: no `-pN` page and no `(part k of n)` heading (CR-519)."""
+        parts = sorted(
+            p.relative_to(REFERENCES).as_posix()
+            for p in REFERENCES.rglob("*.md")
+            if re.search(r"-p\d+\.md$", p.name)
+        )
+        marker = re.compile(r"^# .* \(part \d+ of \d+\)$")
+        marked = [
+            f"{p.relative_to(REFERENCES).as_posix()}:{n}: {line}"
+            for p in sorted(REFERENCES.rglob("*.md"))
+            for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+            if marker.match(line)
+        ]
+>       assert not parts and not marked, [*parts, *marked]
+E       AssertionError: ['topics/allow-rules-more-p1.md', 'topics/batch-close-p1.md', 'topics/batch-close-stopped-p1.md', 'topics/batch-plan-cut-p1.md', 'topics/batch-plan-cut-p2.md', 'topics/batch-plan-mode-p1.md', ...]
+E       assert (not ['topics/allow-rules-more-p1.md', 'topics/batch-close-p1.md', 'topics/batch-close-stopped-p1.md', 'topics/batch-plan-cut-p1.md', 'topics/batch-plan-cut-p2.md', 'topics/batch-plan-mode-p1.md', ...])
+
+skills\chantier\scripts\cli\tests\test_help_topics.py:83: AssertionError
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_help_topics.py::test_no_topic_page_is_cut_in_parts
+1 failed in 2.17s

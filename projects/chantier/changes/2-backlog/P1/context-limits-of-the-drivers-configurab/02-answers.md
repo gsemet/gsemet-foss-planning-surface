@@ -108,3 +108,24 @@ What it asks:
 Not reconciled with Answer 10 (autocompact around 400,000, maximum context 500,000): the owner's 400,000 here is the hand-back threshold, Answer 10's 400,000 is the autocompact. The Chief of Staff of chantier asks the owner at the grill whether these are one pair of limits or three. Until then, no figure is settled beyond "configurable, 300,000 and 400,000 by default, measured less often".
 
 Priority: stays P1. Raised by the markdown-okf-schema-studio batch-11, where a Driver's closing is cut short by the 115,000 line; that batch keeps today's figures (no setting exists).
+
+# Answer 12, context-limits-Q11 (2026-12-02, the owner, in chat, to the markdown-okf-schema-studio Chief of Staff)
+
+Asked: Answer 11 read "300K and 400K" as the closing hand-off and the hand-back. The owner's reply settles it.
+
+Answer, verbatim: "Et bien tu met cette CR à 300 et 400 K au lieu de 400 et 500 mais tu le met dans le batch en cours."
+
+What it asks:
+
+- This CR keeps Answer 10's two settings, with new defaults: the autocompact around **300,000** tokens (was 400,000) and the maximum context **400,000** (was 500,000). Both configurable.
+- It goes into the running batch (chantier's batch-33), not the next one. This replaces the destination of Answers 10 and 11.
+- Answer 11's reading (300,000 and 400,000 as the closing hand-off and the hand-back) is withdrawn: the closing hand-off at 115,000 and the hand-back at 130,000 disappear as figures; the two settings replace them. The "measure less often" of Answer 11 stands.
+
+Rulings by the Chief of Staff on the points Answer 10 left open (the owner's night autonomy, the owner may change them at the review):
+
+- The closing hand-off at 115,000 is removed. A Driver closes in the same session; at the autocompact value on a host that cannot autocompact, it hands back `blocked context` at a safe point (a note written first), as today.
+- Past the maximum, the Driver ends itself by the same hand-back, at its next `context:` line. No process is stopped by the steering session (floor).
+- The release and QA Drivers use the same two settings (context-limits-Q7).
+- A changed setting applies from the next `take` of a Driver (context-limits-Q8).
+- The context is measured at the start of a round, at a worker's reply and before the closing, not at every command (the specification states the exact points and which commands print the `context:` line).
+- Not measured, to say in the specification as a known gap: whether the agents' model and host accept a 300,000 or 400,000 window.

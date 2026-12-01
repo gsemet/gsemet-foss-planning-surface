@@ -30,13 +30,17 @@ longest animation, with room for the frame of the change and a late pass).
 
 ## Reason
 
-Neither rule does both things the spec wants (the reader's position kept and the content not moved under
-the reader): (a) keeps the position the reader asked for and posts it, at the price of one jump of h
-(36 px here, the height that was lost above the window) of the content; (b) keeps the content still but
-asks the page to make a scroll of its own and to report it by hand, and puts the reader somewhere other
-than the browser (and the host) believe. The spec says to keep (a) if neither rule does both. (a) is
-also one line of the existing pass (the scroll event already counts, the anchor is read from the new
-position), and it needs no page-made scroll, which would be a scroll to take back the next time.
+On what was measured, (b) is the better rule: its content shift is 0.4 px against 36 px for (a), and it did
+not cut a smooth key scroll (in Chromium a scroll made by the page shifts a running key animation instead of
+cancelling it). Its costs are that the page makes a scroll of its own, reports it by hand, and rests where the
+browser and the host do not believe it is. (a) keeps the browser's position, shifts the content once by the
+height `h` that was lost above the window (36 px here), and needs one line of the existing pass.
+
+What decides is a case that could not be measured: a smooth wheel, touch or scroll-bar scroll cannot be
+produced in headless Chromium (a CDP wheel is never animated, the scroll bar is hidden), so (b) cannot be
+shown not to cut it. The specification's tie-break (keep (a), which makes no scroll of its own) is applied
+on that unmeasured case. This is a judgment, not a measured tie, and the maintainer may reverse it: the
+hand-over paragraph below says how.
 
 ## What was not measured
 
