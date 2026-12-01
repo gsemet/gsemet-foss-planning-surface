@@ -1,0 +1,9 @@
+fix(render): find a PlantUML error picture by the words it writes
+
+A JSON or YAML source that does not parse now keeps its source under the
+picture when a title, a theme or a background surrounds the message. A drawn
+diagram that writes an engine message, such as a salt text or a mind map
+root, stays drawn.
+
+Assisted-by: Claude:Sonnet-5.5
+Assisted-by: Claude:Opus-5.5
