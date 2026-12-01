@@ -200,6 +200,10 @@ for (const kind of KINDS) {
     drawn(`r_hand_${name}_${kind}`, ["S8-10", "S8-10-handwritten"], uml(line, `title ${MESSAGES[kind]}`, "class A"), "rendered", true);
     drawn(`r_hand_ebnf_${name}_${kind}`, ["S8-10", "S8-10-handwritten"], ebnf(line, `(* ${MESSAGES[kind]} *)`, 'a = "x" ;'), "rendered", true);
   }
+  // "Under any style": the same two places under a <style> block.
+  const style = ["<style>", "root {", " FontName monospaced", " FontColor #C00000", " BackGroundColor #FFFFEE", "}", "</style>"];
+  drawn(`r_style_${kind}`, ["S8-10", "S8-10-style"], uml(...style, `title ${MESSAGES[kind]}`, "class A"), "rendered", true);
+  drawn(`r_style_ebnf_${kind}`, ["S8-10", "S8-10-style"], ebnf(...style, `(* ${MESSAGES[kind]} *)`, 'a = "x" ;'), "rendered", true);
 }
 // S8-11: a message of another kind.
 drawn("r_other_uml_json", ["S8-11"], uml(`title ${JSON_MSG}`, "class A"), "rendered", true);
