@@ -9,7 +9,8 @@ image link `![alt](a.excalidraw)`. The drawing follows the preview theme and sha
 To get there this pull request adds one common diagram renderer (a registry of diagram kinds, one
 host pipeline, one page runtime), so that the next kinds (draw.io, then Mermaid, PlantUML and Vega)
 plug in with a descriptor, a drawer and a bundle and behave the same way. Excalidraw is its first
-kind. The first commit is the common renderer alone, the second is Excalidraw.
+kind. The first commit is the common renderer alone, the second is Excalidraw, the third proves the broken-scene
+source display and fixes the examples.
 
 Part of #557
 
@@ -89,13 +90,18 @@ a page that holds an Excalidraw figure. The Mermaid converter, the 55 locales an
 An Excalidraw drawing now shows in the preview in the three forms, light and dark, and in the HTML
 export. Mermaid, PlantUML and Vega keep their own rendering; the PlantUML file read now goes through the
 shared bounded read and its refusal texts through the shared module (the words are unchanged). The first
-Excalidraw figure of a page loads one extra script (reloads the shell once). Before/after screenshots
-(cream and dark, a broken scene) from the visual scenarios follow from the verification.
+Excalidraw figure of a page loads one extra script (reloads the shell once). The feature is new, so there is no before: the
+screenshots below show a scene drawn and a broken scene, in the cream and dark preview themes.
+
+| Scene | Cream | Dark |
+| --- | --- | --- |
+| A drawn scene | ![Excalidraw scene, cream theme](./v23-excalidraw-cream-900.png) | ![Excalidraw scene, dark theme](./v24-excalidraw-dark-900.png) |
+| A broken scene | ![Broken Excalidraw scene, cream theme](./v25-excalidraw-broken-cream-900.png) | ![Broken Excalidraw scene, dark theme](./v26-excalidraw-broken-dark-900.png) |
 
 ## Blast radius
 
 Grade: 3. Render pipeline, page runtime, script injection, bundling and a new dependency (React and
-Excalidraw, bundled and loaded only on a page with an Excalidraw figure). Rollback: revert the two
+Excalidraw, bundled and loaded only on a page with an Excalidraw figure). Rollback: revert the three
 commits and the dependency change in the lock file.
 
 ## Test plan
@@ -117,8 +123,8 @@ commits and the dependency change in the lock file.
   - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`, `diagramFileClick.test.ts`
   - changed: SwRS DIAG-128 (export), DIAG-129 (script loading), DIAG-068 (shared refusal texts)
 - [x] Local gates at d5c211c: `just check` and `just preflight` (static stage on Windows) pass, 5698 unit tests
-- [x] Verified at d5c211c (acceptance table AC1 to AC16, `work/verify.md`).
-- [x] Review: inspector approved round 4 at 08518b9c plus the round (committed as d5c211c); minors left in Known gaps
+- [x] Verified at d5c211c against the change's acceptance criteria (a real-window click scenario aside, see Known gaps).
+- [x] Review: approved at d5c211c; minors left in Known gaps
 - [x] CI green at d5c211c: `gh pr checks 561` (checks, static, static-windows, visual, visual-2, viewer-graph, report) and the heavy run 46762232666 (integration, acceptance, stress, gallery) pass
 
 ## Autonomous decisions
@@ -142,6 +148,7 @@ commits and the dependency change in the lock file.
   not its new dark twin; the platform patches of `excalidrawPlatform.ts` stay installed across the awaited build
   (not only the synchronous export); the SwRS DIAG-131 method line names `bundleSplit` and not the `builtPackage`
   test; `scripts/excalidraw-licenses.txt` lacks transitive packages (roughjs, jotai, pako, radix,
-  browser-fs-access); `hrefOf` does not escape the href of an image-path link.
+  browser-fs-access); `hrefOf` does not escape the href of an image-path link; a formatting slip at
+  `test/core/render/writingSkill.test.ts:50`; a marker comment at column 0 in `src/page/modules/diagramRuntime.ts`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
