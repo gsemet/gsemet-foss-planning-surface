@@ -5,3 +5,7 @@
    start of the next batch, at least 0.19.0. The owner chose, verbatim: "A. Dernière version (reco.)".
 
 Destination: next batch (3-ready).
+
+- 2026-12-01, Chief of Staff, shown to the owner with no objection: the latest release on PyPI
+  at the start of batch-11 is okf-schema **0.19.0**; the target is `okf-schema>=0.19.0`, with
+  `uv.lock` at 0.19.0. The owner asked for it in batch-11.

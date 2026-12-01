@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The web Configuration page shows and edits the fallback list",
+  "summary": "Specified: the Models tab gets an editable ordered fallback list per host, written by config.put; applies from the next agent start; no context input yet; after part (a).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e053b8dbcbc0ef8a7a1db2365c1d3b82d5da8475c1d35f08c8a1e3b240aa4aa9",
+    "02-answers.md": "3bf73f6455949b5656eb9bb1212b9864751ffad04991b1b3d38baf66eda8799a",
+    "03-change-spec.md": "c27337fb58b99c818aa2a64e6fe6c1dbf13e27186fc2b83dfcfa299531df8682",
+    "intake/request.md": "d475aa32a5377afd1aa3497a9b221a58365ed03aa351792ea39ae51523c6e867"
+  },
+  "summarized": "2026-12-01T20:34:47Z"
+}

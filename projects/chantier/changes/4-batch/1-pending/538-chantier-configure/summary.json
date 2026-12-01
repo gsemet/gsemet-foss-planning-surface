@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A limit switches a role to the user's own fallback model list",
+  "summary": "Specified, part (a) of configure: key hosts.<host>.fallback (1+ models, read live), printed by playbook; on a limit refusal the parent restarts the role on the next listed model, user told after; floor 3 rewritten. Skill and web page split into two CRs.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "06007aafcad94abc800bfc1ba0c9bd819dc069bd4be5de0504a209a2776e5b29",
+    "02-answers.md": "18e3bb09a7ae260ad36b8fd97914cfc7c4f0188c176234cc2139cd07baaa35c1",
+    "03-change-spec.md": "c43168485d11e99edcbde6d12bbe32eb0181e6fcce6645d2af33653eea40fd0d",
+    "intake/request.md": "65a76d1c1b8f587cd2deccc07c06247c219e828e5fa4e63c389ec9341c46be7c"
+  },
+  "summarized": "2026-12-01T20:33:55Z"
+}
