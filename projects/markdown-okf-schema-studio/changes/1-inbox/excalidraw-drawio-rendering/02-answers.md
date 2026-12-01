@@ -25,3 +25,9 @@ Found at grill (main 011f0f5e): Mermaid has only its fence; PlantUML has its fen
 8. diagrams-native-Q8, draw.io directive name: "A. {drawio}".
 9. diagrams-native-Q9, aligning Mermaid and PlantUML: "A. CR sœur". A sister CR, 1-inbox/align-diagram-integration, built on this CR's common renderer, also in batch-11.
 10. diagrams-native-Q10, Vega: first "Pourquoi tu penses que Vega ne doit pas être aligné ?", then "A. Oui, aligné". In the sister CR: `{vega-lite} chart.vl.json`, `{vega} chart.vg.json`, image links on those two extensions (a plain `.json` stays a link), the same options and behaviours; the preview keeps the hover tooltips, the HTML export the static SVG.
+
+Issue comment on #557 (one comment for diagrams-native and diagram-align): approved by the owner ("Yes, post it", 2026-12-01) and posted the same day.
+
+## Series 3 (2026-12-01): from the spec critic
+
+11. diagrams-native-Q11, options per kind: "A. Yes, per kind". Each kind's descriptor declares its extra options (for example `:page:` for draw.io); they reach `draw` and are part of the cache key; the draw.io CR decides how to use them.
