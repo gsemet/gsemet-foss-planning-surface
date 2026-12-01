@@ -12,3 +12,9 @@ Source: issue https://github.com/gsemet/markdown-okf-schema-studio/issues/556; s
 4. sec-scan-ci-Q4, agentic review: "A. Demande chantier". A separate request in chantier (the Verifier runs a security skill); out of this CR.
 
 Destination: running batch batch-11.
+
+## Series 2 (2026-12-01)
+
+5. sec-scan-ci-Q5, reporting: "A. GitHub private report". SECURITY.md points to GitHub private vulnerability reporting; the owner turns it on in the repository settings (owner action in the PR body).
+6. sec-scan-ci-Q6, manifest URLs: "A. LICENSE + SECURITY.md". terms → LICENSE on GitHub; privacy → a "Privacy" section of SECURITY.md saying the extension and the skill collect and send no data.
+7. sec-scan-ci-Q7, secret scanner: "B. detect-secrets (PyPI)". detect-secrets from PyPI, pinned by uv.lock, replaces gitleaks (constitution section 5 holds; departs from Q2's named tool by the owner's choice).

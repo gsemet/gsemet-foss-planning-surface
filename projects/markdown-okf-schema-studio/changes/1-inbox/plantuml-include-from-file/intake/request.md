@@ -1,0 +1,3 @@
+# Fix !include inside a PlantUML diagram read from a file
+
+An !include inside a diagram read by {uml} a.puml, or inside a document pulled in by {include}, is always refused on main: the host's issuedIds gate (7886cda0) refuses the data-plantuml-base the render writes. Found by the diagram-align spec writer; split out by the owner (diagram-align-Q1 A, 2026-12-01). Details: 1-inbox/align-diagram-integration/03-change-spec.md, section Bug fix.
