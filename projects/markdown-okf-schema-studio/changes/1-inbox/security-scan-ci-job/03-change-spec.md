@@ -595,9 +595,9 @@ matches the findings of a Linux run (same allowed count, nothing new); the job's
 What cannot be proved before the merge: the HOL registry's new grade and its "Continuous scanner CI"
 signal (the registry rescans on its own schedule and its detection rule is not published).
 
-## 9. Open questions
+## 9. Settled questions
 
-**sec-scan-ci-Q8 (for the Chief of Staff), plugin-scanner's blocking rule.** Found in this revision
+**sec-scan-ci-Q8, plugin-scanner's blocking rule: settled A by the owner on 2026-12-01 (02-answers.md, series 3).** Found in this revision
 (section 3): plugin-scanner 3.61.0 runs offline in the sense of section 4.1 and reports 8 high findings
 on `main`. Section 4.2 fixes one (`vscode-ui.test.mjs`). The other seven: two `HARDCODED_SECRET` on the
 `const SECRET = "PRIVATE-KEY-MATERIAL";` test constants; `DANGEROUS_DYNAMIC_EXECUTION` on a comment
@@ -624,7 +624,7 @@ red on `main` unless they are handled. Options:
 - **D.** It stays out of the job (section 4.1, second branch): a one-time manual run in the PR body,
   and the registry's "Continuous scanner CI" signal may stay.
 
-Until it is settled, sections 4.6 to 4.8 and 8 read with option A.
+Sections 4.6 to 4.8 and 8 apply option A. No question is open.
 
 Settled by the owner on 2026-12-01 (02-answers.md, series 2):
 

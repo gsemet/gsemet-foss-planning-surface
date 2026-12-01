@@ -236,3 +236,101 @@ Worktree clean at 051ad38 (`git status --porcelain`: empty). `<base>` removed (`
 by its PID (24004). No process naming this CR folder or `verify526` runs.
 
 VERIFIED
+
+---
+
+## Second pass: the posted description alone, at 051ad38 (its verdict ends the file)
+
+The verdict above is the first judgment's. Claims 1 to 5 are carried from 051ad38: the same head, no
+gate or behaviour proof rerun. `<cr>` = the CR folder; `<ev>` = `<work>/verifier/evidence`.
+
+### D1: posted body, head, CI, rendering. PROVEN (051ad38)
+
+- `gh pr view 495 --repo gsemet/chantier --json body` against `<work>/pr-body.md` (`diff`, CR and
+  trailing blank lines removed): identical. Kept: `<work>/verifier/pr-body-posted-pass2.md`.
+- `gh pr view 495 ... --json headRefOid,isDraft,baseRefName,statusCheckRollup`:
+  `051ad381e35cfb28befa8cd6fa4b84b5fd3ce231`, `main`, draft `true`; `just check (ubuntu-latest)`,
+  `(macos-latest)`, `(windows-latest)`, `just scenario (ubuntu-latest)`,
+  `just eval-dry-run (ubuntu-latest)`: all `SUCCESS`. `git rev-parse origin/main` after a fetch:
+  `f2035acc62817e1493614558232ac25e625118bc`.
+- `gh api repos/gsemet/chantier/pulls/495 -H "Accept: application/vnd.github.html+json"`
+  (`<ev>/pr-body-pass2.html`): the ten `h2` sections in the template's order, one `details`, one
+  table, 6 checkboxes all checked, the mermaid block recognised, no image, no `@`. No internal
+  reference or role as the doer before `## Internal references`; the work files it names exist.
+
+### D2: Summary, Deliverables, Blast radius, Impacts, Changes. PROVEN but for the remarks below (051ad38)
+
+- Summary, narrowed to "The instructions now have ...": the rows of claim 1; its "before" half:
+  `intake/request.md` and the base row.
+- Claude Code block: lines 1 and 3 of `<cr>/evidence/host-run-watcher.txt`, shortened as said.
+  `sha256sum` of it and of `<ev>/host-run-watcher-base-head.txt`: both `2b9ccedc...`; it names
+  `base f2035acc` and `head 051ad381`.
+- Restart command block: `<ev>/watch-lines-base.log:74` (t3code, `--stream` run, base)
+  `... still watching (if this watcher stops, start again: ... watch --after 1)`; at head (claim 2)
+  `... watch --after 1 --stream`.
+- Table, ways snippet, mermaid names (`HostRow.ways`, `Watch.stream`, `watch_command(streaming)`),
+  Blast radius, Impacts, Changes: `git diff origin/main...HEAD` (23 files: `src/`, cards, host data,
+  docs, tests). `hub/watch.py` and `autostart.py` change the printed command and docstrings only.
+
+### D3: Autonomous and Human decisions. PROVEN (051ad38)
+
+- `work/coder/r1.md` to `r3.md` and spec section 5: the two figures (diff of `test_brief_bytes.py`),
+  "at the monitor's expiry" for "at the monitor's end", the deferring cards, `--stream` on the "then
+  start again" lines, the non-list `ways`, the two changed expectations.
+- `02-answers.md` Q1 to Q10, Q15, Q16: the nine bullets match; "the Foreman deletes its own at its
+  final report" is the specification's Goal, approved by answer 17.
+
+### D4: Known gaps. PROVEN (051ad38)
+
+- UNVERIFIED and probe bullets: `docs/proofs/t3code.md` `## run-watcher` (probe, Windows, Claude
+  provider; task seen at 55 minutes; `delete_scheduled_task` not run).
+- Two instructions: `git grep -n "watch: not running" HEAD -- skills agents com.github.copilot
+  ':!skills/chantier/scripts'`: the two that start at once with no host-row deferral and for any
+  command are `topics/watcher-lines-p2.md:5` and `skills/chief-of-staff/SKILL.md:23`.
+- String `means` (new bullet): `PY -I <work>/verifier/pass2.py <head> <cr>/work/scratch <ev>`
+  (`pass2-string-means.log`). Way 2 set to `"do it"` prints `d`, `o`, ` `, `i`, `t`, exit 0; a
+  row's own `means` as a string does the same at base and head; with a shipped way's `means` a
+  string, `test_every_way_has_a_tool_its_means_and_a_mark[t3code]` fails: `assert 9 <= 4`.
+- Long gate: `gate: waived (O-44, cr)`, answer 18; CI scenario `SUCCESS` (D1).
+
+### D5: Test plan. ONE CLAIM FAILED (051ad38)
+
+- **FAILED**: "New or changed tests (they fail on the previous code, at `051ad38`)". Some pass on
+  the previous code. Same `pass2.py` run (`pass2-guards-on-base.log`), base `f2035acc` code
+  (`chantier.__file__` under `<scratch>/b2`) with the head's test files, exit 0:
+
+  ```text
+  PASSED test_watch_stream.py::test_a_streaming_watcher_keeps_stream_in_its_commands_on_any_host[claude- --stream]
+  PASSED test_watcher_autostart.py::test_the_watcher_command_streams_on_claude_code_only[t3code-False]
+  PASSED test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[chief-of-staff]
+  PASSED test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[foreman]
+  4 passed in 3.57s
+  ```
+
+  Claim 4 above already names the first two as guards of unchanged behaviour. To narrow, for
+  example: "the tests of the new behaviour fail on the previous code (`f2035ac`); the guards of
+  unchanged behaviour (Claude Code's restart commands, T3 Code's first start line) and the two
+  raised brief size limits pass there".
+- Local gates: `work/gates/just-check-051ad38.log` and `eval-dry-run-051ad38.log`, first lines the
+  head's SHA; `2970 passed, 19 skipped`; `dry run: 26 of 26 cases as expected`.
+- Evidence: D2, and claim 2 (`watch-lines-base.log` and `-head.log` name their SHAs).
+- Review: `$CHANTIER log CR-526`: `r3 approved at 29db946451d2..., committed as 051ad381e35c...`.
+- Verified: the first pass's verdict, recorded at 051ad38. CI green: D1.
+
+### Remarks, not counted as failures (to fix in the same edit if wished)
+
+- Impacts, "a T3 Code session is also woken every 30 minutes by the scheduled task or the `Monitor`
+  expiry": not so for a session with an armed heartbeat and no `Monitor` (it has no watcher's task;
+  its heartbeat runs at 15 minutes by default, `topics/host-heartbeat-t3code.md`). The Deliverables
+  table and Human decisions give the heartbeat exception.
+- Changes, "means of 1 to 4 lines": the tests hold that count; the CLI prints a way of 0 or of 5
+  lines, exit 0 (`pass2-string-means.log`).
+- Outside the description: the follow-up `1-inbox/long-gate-after-any-cr-leaves` names only
+  `any-cr-leaves-a-batch`, though answer 18 puts this change's Windows run off to it too.
+
+### State left
+
+`pr-body.md` and the PR untouched. Worktree at 051ad38, `git status --porcelain` empty. No worktree
+created; the trees `pass2.py` extracted are removed (`scratch left: []`).
+
+NOT VERIFIED
