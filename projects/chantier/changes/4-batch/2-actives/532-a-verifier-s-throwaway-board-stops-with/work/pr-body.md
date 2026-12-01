@@ -66,7 +66,7 @@ Verifiers that start a throwaway board stop it before they end; a board that can
 - [x] Evidence: before at `2f1b7e8` (the topic said nothing of a started board), after at `07d3463`: the Verifier's real run on Windows, rename refused (`WinError 5`) while the board ran, `server.stop` answered 200, the `server` entry went, the address stopped answering, the rename then worked
 - [x] Review: approved at `07d3463` (carried from `24251d7`)
 - [x] Verified at `07d3463`
-- [ ] CI green at `07d3463`
+- [x] CI green at `07d3463`
 
 ## Internal references
 
