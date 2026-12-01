@@ -38,7 +38,9 @@ Grade: 1. One help topic of the cards and one structure test; nothing under the 
 
 ## Known gaps
 
-- **UNVERIFIED:** the real run on Windows (rename of the scratch folder refused while the board runs, `server.stop` with the key, the entry gone and the address silent, the rename then succeeding) is the Verifier's, at the pushed head.
+- The topic says the board's `server` entry is in "the scratch repository's `chantier/server.json`"; the file is in the repository's git folder, `<scratch>/.git/chantier/server.json`, so a reader who looks at `<scratch>/chantier/` finds nothing there. The wording follows the specification; naming the git folder would close it.
+- The 409 case of the stop (a client's command running) was not triggered in the real run; the 401 (wrong key) and 403 (read-only key) refusals were, and left the entry in place, as the topic's refusal route expects.
+- The shell topic tells a worker to run no background task, while starting a board needs one; where a Verifier may start it is left to the shell topics.
 - Why the board of the original incident outlived its Verifier beyond the card's silence is not investigated here; nothing in the code starts a board for a Verifier.
 
 <details>
@@ -61,9 +63,9 @@ Verifiers that start a throwaway board stop it before they end; a board that can
 
 - [x] New or changed tests (they fail on the previous code), at `07d3463` (carried from `24251d7`): the topic names `server.stop`, `--stop-idle` and `X-Chantier-Board-Key`, and the shipped source holds each
 - [x] Local gates at `07d3463` (carried from `24251d7`): `just check` passes (2996 passed, 19 skipped)
-- [ ] Evidence: before at `2f1b7e8`, after at `07d3463`: pending the real run (see Known gaps)
+- [x] Evidence: before at `2f1b7e8` (the topic said nothing of a started board), after at `07d3463`: the Verifier's real run on Windows, rename refused (`WinError 5`) while the board ran, `server.stop` answered 200, the `server` entry went, the address stopped answering, the rename then worked
 - [x] Review: approved at `07d3463` (carried from `24251d7`)
-- [ ] Verified at `07d3463`
+- [x] Verified at `07d3463`
 - [ ] CI green at `07d3463`
 
 ## Internal references

@@ -1,0 +1,17 @@
+# CR-532 the same unit tests with the fix
+# command: fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern='a wheel before the pass|a reader input that ended|each input that scrolls|a key on a summary then|a wheel while a block editor|pending layout-induced|viewport resize fired before' out/test/page/runtimeScroll.test.js
+✔ a pending layout-induced scroll does not replace the reading anchor (452.6102ms)
+✔ a wheel before the pass that settles a height change keeps the reader's scroll and reports it (3.6115ms)
+✔ a reader input that ended before the height change leaves the anchor to be re-applied (4.0352ms)
+✔ each input that scrolls the page marks the reader, and the keys used where they are pressed do not (78.3428ms)
+✔ a key on a summary then a height change and a clamp is the layout's: the anchor stays (3.7041ms)
+✔ a wheel while a block editor is open: the edited element follows the reader's scroll (14.3836ms)
+✔ a viewport resize fired before the scroll it accompanies does not pull the page back (6.7795ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 884.5451

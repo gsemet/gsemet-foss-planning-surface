@@ -116,8 +116,8 @@ commits and the dependency change in the lock file.
   - SwRS DIAG-136 (read, refusals, redraw): `diagramFiles.ts`, `diagramRefusal.ts` / `excalidrawForms.test.ts`, `diagramFigures.test.ts`, `diagramFiles.test.ts`
   - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`, `diagramFileClick.test.ts`
   - changed: SwRS DIAG-128 (export), DIAG-129 (script loading), DIAG-068 (shared refusal texts)
-- [ ] Local gates: `just check` and the unit suite pass at the round's head (5698 tests); `just preflight` pending
-- [ ] Review
+- [x] Local gates at d5c211c: `just check` and `just preflight` (static stage on Windows) pass, 5698 unit tests
+- [x] Review: inspector approved round 4 at 08518b9c plus the round (committed as d5c211c); minors left in Known gaps
 - [ ] CI green
 
 ## Autonomous decisions
@@ -139,5 +139,10 @@ commits and the dependency change in the lock file.
 - The click on a drawing is proven in headless Chromium with the real runtime, not in a real VS Code window.
 - Four visual scenarios of the `diagrams` group (PlantUML ones) fail on a Windows machine without Java; to
   be confirmed green on Linux CI.
+- Minors left by the last review: the SwRS DIAG-133 verification note names the cream broken-scene scenario but
+  not its new dark twin; the platform patches of `excalidrawPlatform.ts` stay installed across the awaited build
+  (not only the synchronous export); the SwRS DIAG-131 method line names `bundleSplit` and not the `builtPackage`
+  test; `scripts/excalidraw-licenses.txt` lacks transitive packages (roughjs, jotai, pako, radix,
+  browser-fs-access); `hrefOf` does not escape the href of an image-path link.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
