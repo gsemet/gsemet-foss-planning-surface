@@ -17,4 +17,4 @@
 
 ## Related, not merged
 
-- `1-inbox/a-batch-s-host-cannot-change-claude-desk`: a batch recorded on `claude` and resumed on T3 Code probably misses the spend of Drivers started in their own threads.
+- `1-inbox/a-batch-s-host-cannot-change-claude-desk`: a batch recorded on `claude` and resumed on T3 Code does not count the spend of Drivers started in their own threads (confirmed on another project's batch, 2026-12-01, `intake/trial-result.md` there).
