@@ -19,3 +19,11 @@ A batch opened on host `claude` (Claude Desktop) lost its Foreman with that sess
 - chantier's own batch-32, recorded on `claude` and resumed on T3 Code, also has a Foreman watcher that does not work.
 
 Point 3 was not run here.
+
+## Also (2026-12-01, from that project's batch-11 retro)
+
+Added on the owner's word (chantier's retro point 1 of that batch).
+
+- The Drivers' model is not read back: the model of CR-521's round 5 coder is not recorded.
+- With the Drivers' and their workers' spend not counted, CR-521 stayed at $23.34 from round 4 to round 9, so the batch's $60 budget bounded nothing; their context was not measured either.
+- Asked by the retro: support the host the Foreman really runs on, **or refuse the Foreman start with the reason**.
