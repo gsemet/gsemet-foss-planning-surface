@@ -1,5 +1,5 @@
-Check of record, CR-526, round 2. 2026-12-01, Windows.
-Code: the CR's worktree at base b600ec4f with the changes of rounds 1 and 2, not committed yet.
+Check of record, CR-526, round 3. 2026-12-01, Windows.
+Code: the CR's worktree at head 29db946 (rebased on f2035acc) with round 3's changes, not committed yet.
 Run outside any repository (no batch resolves, so CHANTIER_HOST decides the host):
 CHANTIER_HOST=<host> uv run --no-sync --project <worktree> chantier host run-watcher
 
@@ -26,9 +26,9 @@ exit 0
 $ CHANTIER_HOST=claude chantier host run-watcher
 host: claude (this session)
 run-watcher: Run the watcher (untested)
-  `Monitor`, its longest timeout (30 minutes), runs the `watch: not running` or `still running` command as is (it ends in `--stream`).
+  `Monitor`, with its longest timeout (30 minutes), running the command the `watch: not running` or `still running` line prints, as is (it ends with `--stream`).
   Each notification (event lines closed by `... still watching`) and the monitor's end start a turn of the idle session.
-  At expiry, re-arm with the last `still watching` command (else the first) while a batch runs or is paused, else at the next user message.
+  At the monitor's expiry, arm it again with the last `still watching` command (else the first) while a batch runs or is paused, else at the user's next message.
   Auto mode drops every `Monitor` allow rule, so the start is the classifier's call.
   This path was never tried for real here.
 exit 0
