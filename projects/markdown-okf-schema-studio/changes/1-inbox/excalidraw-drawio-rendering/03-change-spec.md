@@ -1,0 +1,453 @@
+# A common diagram renderer, and Excalidraw drawn natively in the preview
+
+Short name: `diagrams-native`. Issue: https://github.com/gsemet/markdown-okf-schema-studio/issues/557
+(shared with the two sister CRs). Facts read at `origin/main` `011f0f5e`. Decisions: the owner's
+answers Q1 to Q10 in `02-answers.md` (series 1 and 2). Destination: batch-11.
+
+## Goal
+
+A writer draws an Excalidraw scene in the preview in three ways, with nothing fetched and nothing
+sent out of the page:
+
+- an `excalidraw` fence holding the scene JSON (Q5);
+- a `{excalidraw} a.excalidraw` directive naming a file, or a `{excalidraw}` directive with the
+  JSON in its body (Q6);
+- an image link `![alt](a.excalidraw)` (Q6, issue #557).
+
+Every directive form honours `:alt:`, `:width:`, `:align:`, `:caption:` (a caption like `{figure}`)
+and `:name:` (a `{ref}` / `{numref}` target). The drawing follows the preview theme (Q4). An
+exported `.excalidraw.svg` or `.excalidraw.png` stays a plain image (Q7).
+
+The CR also builds the **common diagram renderer**: one registry of diagram kinds, one host
+pipeline (fence, directive, image link, options, file read, refusal, redraw, click) and one page
+runtime (queue, cache, theme, error display, sizing, export state). Excalidraw is its first kind.
+The two sister CRs plug into it without changing it:
+
+- `1-inbox/drawio-rendering` adds draw.io (Q3, Q8);
+- `1-inbox/align-diagram-integration` (`diagram-align`) moves Mermaid, PlantUML, Vega-Lite and Vega
+  onto it (Q9, Q10). Its spec, already written, lists assumptions A1 to A10 about this renderer;
+  this spec meets each one (see "The interface the sister CRs plug into").
+
+## The common renderer
+
+### Kind registry (core)
+
+A new module, for example `src/core/render/diagramKinds.ts`, holds one descriptor per kind. It is the
+only place that lists kinds; every other list in the code (page selectors, script injection, export,
+copy, find, comments, width) reads the registry or the generic classes below.
+
+```ts
+interface DiagramKindDescriptor {
+  id: string;                          // "excalidraw"; used in classes and data-diagram-kind
+  label: string;                       // "Excalidraw"; used in messages and aria-label
+  fences: readonly string[];           // ["excalidraw"]
+  directives: readonly string[];       // ["excalidraw"]
+  extensions: readonly string[];       // [".excalidraw"]  (lower case, matched case-insensitively)
+  plainImageSuffixes: readonly string[]; // [".excalidraw.svg", ".excalidraw.png"]
+  sourceLanguage: string;              // "json"; the highlight language of the source panel
+  bundle: string;                      // "excalidrawPreview.js" under out/bundle/
+  scriptAttribute: string;             // "data-sphinx-preview-excalidraw"
+}
+```
+
+The descriptor holds data only. The Driver may add fields a kind needs (for example a flag "has its own
+page module" for the kinds `diagram-align` moves, A1), with a default that keeps Excalidraw's
+behaviour.
+
+### Host pipeline (core, in new modules)
+
+1. **Recognise** the three forms, for every registered kind:
+   - a code node whose language is in `fences`;
+   - a directive whose name is in `directives`. Its argument is an optional relative path. Its body
+     is optional: the option lines at its top are options; any other text is the inline source.
+     With both a path and an inline source, the inline source is drawn (the rule `{plantuml}`
+     follows today in `plantUmlFileRequest`). With neither, the figure shows the error
+     "`{excalidraw}` needs a file path or a drawing in its body.";
+   - an image node whose URL ends with one of `extensions` (case-insensitive), is relative, and has
+     no query or fragment, when it stands alone in its paragraph or is the picture of a `{figure}` /
+     `{image}` directive. A URL ending with a suffix in `plainImageSuffixes` is never a diagram and
+     stays a plain image (Q7). An image node inside a sentence stays a link to the file and gets a
+     warning diagnostic: "An Excalidraw image link is drawn only when it is alone in its paragraph."
+     (decision D3).
+
+   The directives are registered with the MyST parser (`src/core/directives/registry.ts`) so their
+   options parse: `alt`, `width`, `align` (`left`, `center`, `right`), `caption`, `name`, and
+   `label` as an alias of `name` (`name` wins). An unknown option or an unknown `align` value gives a
+   warning diagnostic and is ignored. Fences take no options (as Mermaid and PlantUML today).
+
+2. **Read the file** of a directive or image link through `context.readDiagramFile` (the
+   `{include}` rules, `readBoundedText` and the resource policy), under the render's include budget,
+   exactly as `resolvePlantUmlFile` does in `src/core/render/mystRenderer.ts`. The generalised
+   function, for example `resolveDiagramFiles`, records `read.path` (and `read.candidate` on a
+   refusal of a missing file inside the roots) in `dependencies`, so a file changed outside the
+   editor, or created after a "not found", redraws the document (`hostEvents.ts`,
+   `session.queue.dependsOn`). Relative paths inside a diagram file are not read by this CR
+   (Excalidraw has none; draw.io and PlantUML define their own).
+
+3. **One refusal text** per reason, with the kind's label in it. `describePlantUmlFileRefusal`
+   (`src/core/render/plantUmlIncludes.ts`) becomes a shared `describeDiagramFileRefusal(label, request,
+   refusal)`, and PlantUML calls it with `"PlantUML"`, so its texts do not change (sister A3, form
+   `<Kind> file X …`):
+
+   | Refusal | Text |
+   | --- | --- |
+   | absolute path, URL, other scheme | `<Label> file X must be a relative path to a local file.` |
+   | `missing-resource` | `<Label> file not found: X.` |
+   | `resource-outside-root`, `symlink-escape` | `<Label> file X is outside the folders the preview reads (the workspace, or only the document's folder in Restricted Mode).` |
+   | `too-large` | `<Label> file X is larger than the 5 MiB preview limit.` |
+   | other | `<Label> file X could not be read.` |
+
+   The refusal shows in place of the figure (`div.myst-diagram-file-error > p.myst-diagram-error`,
+   the PlantUML markup with generic classes) and as a warning diagnostic, as `{uml}` does today. The
+   Driver checks the exact current PlantUML sentences and keeps them word for word.
+
+4. **Emit one figure markup** for every kind and form (sister A4). For a file `a.excalidraw` with all
+   options:
+
+   ```html
+   <figure class="myst-diagram-figure myst-excalidraw-figure align-center" id="my-name" data-source-line="…">
+     <a class="myst-diagram-file" href="a.excalidraw">
+       <div class="myst-diagram myst-excalidraw-diagram" data-diagram-kind="excalidraw"
+            data-render-state="pending" aria-label="Excalidraw diagram" data-diagram-alt="The alt text"
+            data-okf-width="50%" data-diagram-file="a.excalidraw">SCENE JSON TEXT</div>
+     </a>
+     <details class="myst-diagram-source myst-excalidraw-source">
+       <summary>Diagram source</summary><pre><code class="language-json">SCENE JSON TEXT</code></pre>
+     </details>
+     <figcaption>Figure 1: The caption</figcaption>
+   </figure>
+   ```
+
+   - `:alt:` sets `data-diagram-alt`; the page copies it to the drawn image's `alt`. Without it the
+     `alt` is "Excalidraw diagram" (the `aria-label`). An image link's text is its `:alt:`.
+   - `:width:` goes through `normalizeImageSize` to `data-okf-width`, and `figureSizes.ts`
+     (`applyFigureSizes`) applies it through the CSSOM, as for `{figure}`. Without a width the drawing
+     takes its natural width and never more than the column (`max-width: 100%`, height auto).
+   - `:align:` adds the `align-left`, `align-center` or `align-right` class of `{figure}`
+     (`src/core/directives/figure.ts`).
+   - `:caption:` and `:name:`: the diagram is built as a MyST figure container (`kind: figure`, with
+     `identifier` / `label` from `:name:` and a caption node from `:caption:`) before the render's
+     "figure captions" pass, so numbering, `{ref}` and `{numref}` resolve the same way as for
+     `{figure}`. A diagram inside a `{figure}` directive takes the figure's caption and name. Without
+     caption or name the figure has no number and no `figcaption`.
+   - The `<a class="myst-diagram-file">` is written only for a diagram read from a file (directive with
+     a path, image link). It reuses the link path that exists today (`pageInput.ts`,
+     `resolveNavigation` returns `{kind: "local", path}`), so a click opens the file in VS Code in
+     reading mode, and Ctrl/Cmd+click opens it in edit mode, while a plain click in edit mode opens the
+     source editor of the block as for every mapped block (DIAG-127, CR 217). This is decision D4.
+     A fence or a directive with a body has no link.
+   - The source panel `details` is closed and hidden while the drawing is pending or drawn, and shown
+     (closed) when it is in error, as CR-521 left it for Mermaid and PlantUML.
+   - The HTML sanitizer's allow-list gains the new `data-diagram-*` attributes and classes, nothing
+     more.
+
+5. **Script injection.** `src/session/webview.ts` injects a kind's `bundle` (defer, nonce, its
+   `scriptAttribute`) only when the HTML holds `data-diagram-kind="<id>"` for that kind, read from the
+   registry (DIAG-129 gains a row). The existing Mermaid, Vega and PlantUML checks stay as they are
+   until `diagram-align` moves them. The shell key changes when the set of scripts changes, as today
+   (`contentPatch.ts`), so the first Excalidraw figure in a page reloads the shell once.
+
+### Page runtime (in `preview.js`, new modules)
+
+A new runtime, for example `src/page/modules/diagramRuntime.ts`, generalised from
+`mermaidPreview.ts` and `mermaidCache.ts`. It runs in the main page script; a kind's bundle only
+registers a drawer:
+
+```ts
+interface DiagramDrawer {
+  kind: string;                                                   // the descriptor id
+  draw(source: string, options: { dark: boolean }): Promise<string>; // a complete SVG document
+}
+```
+
+The bundle registers it with a queue that works whatever the load order:
+`(globalThis.studioDiagramDrawers ??= []).push(drawer)`; the runtime drains that queue on start and
+replaces `push` with its own registration. The Driver may pick another name; the contract is "the
+bundle hands over one `draw` function and nothing else".
+
+The runtime does the rest for every kind that uses it:
+
+- finds `.myst-diagram[data-diagram-kind]`, on load and on `studio:content-replaced`;
+- draws in a queue, keyed by `(kind, dark, source)`, reusing a drawn result when the key did not
+  change (the `plan` keep / reuse / render of `mermaidCache.ts`);
+- detects dark from the preview with `isDarkBackground(getComputedStyle(document.body).backgroundColor)`
+  (as `plantumlPreview.ts`), and redraws on a theme change (the MutationObserver on the theme
+  attributes that `mermaidPreview.ts` uses);
+- shows the result as `<img class="myst-diagram-image" src="data:image/svg+xml;…" alt="…">` in the
+  diagram `div`, as Mermaid does, so the drawing never runs as part of the page DOM;
+- sets `data-render-state` to `pending`, `rendered`, `error` or `unavailable` (the states
+  `exportSnapshot.ts` reads);
+- on a rejected `draw`, shows one error display (sister A7):
+  `div.myst-diagram-error` with "Unable to render Excalidraw diagram. Its source remains available
+  below." (the Mermaid sentence with the label), a closed `details` holding the error message, and the
+  source panel shown. If the bundle never registers (failed to load), the state is `unavailable`
+  with "The Excalidraw renderer is not available. Its source remains available below.";
+- applies `data-okf-width` through `applyFigureSizes`.
+
+The CSS of the generic classes goes into a new style module (for example
+`src/page/styles/diagramStyles.ts`); `contentBlockStyles.ts` has 762 lines of 800.
+
+Generic classes replace kind lists where a new kind would otherwise be added by hand. Each of these
+gains `.myst-diagram-figure` / `.myst-diagram` (the existing Mermaid, Vega and PlantUML entries stay):
+`exportSnapshot.ts` `DIAGRAM_SELECTOR`, `rawCopyKinds.ts`, `codeCopy.ts`, `commentCompose.ts`,
+`commentPlan.ts`, `widthMode.ts`, `findIndex.ts` `SKIPPED_SELECTOR`. The Driver searches for any
+other place that lists `myst-mermaid-figure` and treats it the same way.
+
+### Export
+
+The HTML export takes the live page's snapshot. An Excalidraw figure in state `rendered` is exported
+as its `img` with the data: SVG; the fonts are inside the SVG, so the file shows the same drawing with
+no network. A figure in `error` is exported as its error box; a pending one is waited for up to
+`EXPORT_DIAGRAM_WAIT_MS` (10 s), as DIAG-128 says. The export draws in the file's theme through the
+same path as Mermaid; because the runtime keys a draw on `dark`, the theme the export sets gives the
+right drawing.
+
+### Size limits
+
+The same as every diagram file and include: a file is at most 5 MiB (`MAX_INCLUDED_FILE_BYTES`), under
+the render's include budget (2000 expansions, 10 MiB), and the page text limit (20 MiB) bounds a
+fence. No limit specific to Excalidraw. An embedded picture in a scene (`files`) counts in the file's
+size.
+
+### The interface the sister CRs plug into
+
+| Part | What this CR provides | What draw.io adds | What `diagram-align` adds |
+| --- | --- | --- | --- |
+| Fence | registry `fences` | `drawio` | none (its fences exist) |
+| Directive | registry `directives`, options, path or body | `{drawio}` (Q8) | `{mermaid}`, `{uml}`/`{plantuml}` options, `{vega-lite}`, `{vega}` |
+| File extensions | registry `extensions`, image-link rule | `.drawio` | `.mmd`, `.puml`, `.vl.json`, `.vg.json` |
+| Plain images | `plainImageSuffixes` | `.drawio.svg`, `.drawio.png` (Q7) | none |
+| Options | `:alt: :width: :align: :caption: :name:` (+ `:label:`) markup | nothing | nothing |
+| File read, redraw | `resolveDiagramFiles`, dependencies | nothing (its own reads inside a file, if any) | its kinds' file reads, chart data next to the file |
+| Refusal | `describeDiagramFileRefusal(label, …)` | label "draw.io" | Mermaid, Chart labels; PlantUML already on it |
+| Click | `a.myst-diagram-file` | nothing | nothing |
+| Error | runtime error display | nothing | adopts it, or keeps its texts (A7) |
+| Theme | runtime `dark` | its `draw` honours `dark` | engines keep their theme code |
+| Page engine | `DiagramDrawer` + bundle injection | a `draw` in `drawioPreview.js` | keeps its page modules (A1) |
+| Export | `DIAGRAM_SELECTOR` generic class | nothing | nothing |
+
+Assumptions of `diagram-align`'s spec: A1 (registry), A2 (shared read), A3 (`<Kind> file X …`),
+A4 (markup above), A5 (image link, the sentence rule of D3), A6 (click: decision D4), A7 (error
+display), A8 (shared requirements: DIAG-017 and its table SwRS below), A9 (5 MiB and the budget),
+A10 (export by snapshot) all hold as written. The Driver writes them into the PR body as the
+contract.
+
+## Excalidraw
+
+### Engine and bundle
+
+- Package: `@excalidraw/excalidraw` 0.18.1 (2026-04-20), MIT, the latest. Peer dependencies `react`
+  and `react-dom` (17, 18 or 19). Add the three, pinned exactly, as `devDependencies` (they are
+  bundled), with React 19; the lock file is updated; the security audit of `just check` passes.
+- **React is needed** even though nothing is rendered: the package's `index.js` and its core chunk
+  import `react`, `react/jsx-runtime` and `react-dom` at top level. React only loads; no component is
+  mounted.
+- `@excalidraw/utils` is not suitable (it does not export `exportToSvg`; its `index.js` is 19 MB).
+- The bundle `out/bundle/excalidrawPreview.js` is built by esbuild (a new
+  `excalidrawBundleOptions()` in `scripts/page-bundle.mjs`, called from `esbuild.mjs`): IIFE, minified,
+  es2020, `conditions: ["production"]`, `process.env.NODE_ENV` defined as `"production"`. A small
+  esbuild plugin replaces with empty modules what the export never needs and what the CSP refuses:
+  - `@excalidraw/mermaid-to-excalidraw` (it would pull in Mermaid);
+  - the 55 locale files (about 1.7 MB);
+  - the font subsetting chunks (`subset-worker.chunk`, `subset-shared.chunk`, the emscripten
+    harfbuzz/woff2 WASM chunk of about 1.8 MB): they need `new Worker` and WebAssembly, which the CSP
+    forbids (`worker-src 'none'`, no `wasm-unsafe-eval`);
+  - `canvas-roundrect-polyfill`.
+
+  The Driver lists in the PR body each module stubbed and why.
+- Drawing (`src/page/modules/excalidrawPreview.ts`, a new marker companion
+  `excalidrawBundle.markers.ts` as `plantumlBundle.markers.ts`):
+  1. `JSON.parse` the source (never `eval`). The scene must be an object with an `elements` array
+     and `type` either `"excalidraw"` or absent. Otherwise reject with "Not an Excalidraw scene: …".
+  2. Pass it through the package's `restore` (or `restoreElements` / `restoreAppState`) so older
+     scene versions draw.
+  3. Keep only `files` entries whose `dataURL` is a `data:image/(png|jpeg|gif|webp|svg+xml)` URL;
+     drop the others.
+  4. No visible element: reject with "The Excalidraw drawing is empty."
+  5. `exportToSvg({ elements, appState: { ...appState, exportBackground: false,
+     exportWithDarkMode: dark, exportEmbedScene: false }, files, renderEmbeddables: false,
+     skipInliningFonts: true })`. `skipInliningFonts` stops the fetch of fonts (from esm.sh or
+     `EXCALIDRAW_ASSET_PATH`) and the WASM subsetting; the call then leaves an empty
+     `<style class="style-fonts">`. With `exportWithDarkMode` the package sets the filter
+     `invert(93%) hue-rotate(180deg)`, the dark look of excalidraw.com: this is how the drawing
+     follows the theme. The background is transparent, so the page background shows.
+  6. Fill the `style-fonts` element with `@font-face` rules whose `src` is
+     `data:font/woff2;base64,…` for each family the scene's text elements use (by `fontFamily`), and
+     serialise the SVG with `XMLSerializer`.
+- **Fonts, bundled offline.** The woff2 files of `dist/prod/fonts` are bundled as base64 through an
+  esbuild loader, for: Excalifont (7 files, 84 KB), Virgil (56 KB), Cascadia (68 KB), Liberation Sans
+  (72 KB), Nunito (5 files, 72 KB), Lilita One (16 KB), Comic Shanns (4 files, 44 KB): about 410 KB of
+  files, about 550 KB in base64. Not bundled: Xiaolai (the CJK font, 209 files, 13 MB) and Assistant
+  (the editor's UI font). CJK text then falls back to the system font of the viewer (a stated limit,
+  in the docs and the skill). Only the families a scene uses go into its SVG, so a drawing with one
+  family carries about 60 to 120 KB of font.
+- **Size.** Estimate: about 1.2 to 1.4 MB of code (Excalidraw core and React) plus about 0.55 MB of
+  fonts: about 2 MB for `excalidrawPreview.js`, loaded only on a page with an Excalidraw figure. For
+  comparison: `plantumlPreview.js` 3.44 MB, `vegaPreview.js` 0.89 MB, the Mermaid chunks 5.2 MB. The
+  VSIX grows by about the same 2 MB (`out/bundle/**` is packaged). The Driver measures it and writes
+  the figure in the PR body. `test/build/bundleSplit.test.ts` gains a budget for the new bundle at the
+  measured size plus 10 %, and an assertion that the metafile holds no input from `mermaid`, the
+  locales or the subset chunks.
+- **Licences.** `out/bundle/excalidraw/LICENSE` (copied by `esbuild.mjs`, as for PlantUML) holds:
+  Excalidraw MIT (the package tarball has no LICENSE file; the text comes from the upstream repository),
+  React and React DOM MIT, and the font licences: OFL-1.1 for Excalifont, Virgil, Cascadia Code,
+  Liberation Sans, Nunito and Lilita One; MIT for Comic Shanns. The Driver confirms each one upstream
+  and records the sources in the PR body. If a font's licence does not allow embedding in a
+  distributed extension, that font is dropped (its family falls back) and the PR body says so.
+- **`just check-limits`.** Line counts only: every new file stays under 800 lines (`src`) or 1500
+  (`test`), with no `@ts-ignore` or `@ts-nocheck`, and the baseline
+  (`scripts/file-size-baseline.json`) does not grow. `mystNormalize.ts` (609), `mystRenderer.ts`
+  (624), `contentBlockStyles.ts` (762) and `webview.ts` (364) get at most the few lines that call the
+  new modules. `check-limits` has no bundle or VSIX budget: the bundle budget is the
+  `bundleSplit.test.ts` one above.
+
+### Stop and report to the Chief of Staff (before going on)
+
+- the bundle is over 3 MB;
+- any CSP violation, any network request, a `Worker` or a WebAssembly instantiation occurs while a
+  scene draws;
+- the fonts in the data: SVG do not apply inside the `img` in Chromium (the pixel test below fails),
+  and no way within the CSP makes them apply;
+- the package cannot draw without mounting React, or needs a DOM the page does not have;
+- a licence does not allow distributing the bundle.
+
+## Decisions taken without the owner (to list under "Autonomous decisions" in the PR body)
+
+1. **D1. The directive takes a path or a body.** `{excalidraw}` with the JSON in its body works, so
+   the options apply to a drawing written in the page. Both given: the body wins, as `{plantuml}`.
+   Same rule as `diagram-align` decision 1.
+2. **D2. The draw is an image.** The drawing is a data: SVG in an `img`, as Mermaid, so nothing in the
+   scene runs in the page; text in it cannot be selected. Links set on Excalidraw elements are not
+   clickable.
+3. **D3. An image link inside a sentence stays a link**, with a warning diagnostic; only an image link
+   alone in its paragraph, or in `{figure}` / `{image}`, is drawn. A full drawing inside a line of text
+   would break the line.
+4. **D4. The click.** A drawing from a file is a link to the file: reading mode, a click opens it;
+   edit mode, Ctrl/Cmd+click opens it and a plain click opens the block's source editor, as every
+   link and mapped block today. VS Code opens `.excalidraw` with the editor the user has set for it.
+5. **D5. CJK text uses a system font** (Xiaolai is 13 MB).
+6. **D6. Refusal texts** keep the PlantUML form with the kind's label, so PlantUML's texts and
+   DIAG-068 S4 and S5 do not change.
+7. **D7. The PR does not close #557**: "Part of #557". draw.io is in the issue's criteria; the
+   draw.io CR closes it.
+
+## Requirements
+
+Rules: `requirements/guidelines/requirements.guidelines.md`, the okfreq baseline it links to, and
+`requirements/guidelines/project.guidelines.md` ("During a change"). New requirements are `proposed`
+(`okfreq new … --lifecycle proposed`, run as `uv run --no-sync --group requirements okfreq`). Markers
+at the code point and on each test, at most 3 IDs per block, a `*.markers.ts` companion where the code
+point cannot carry them. Then `just requirements-update` and a dated entry in
+`requirements/tiers/log.md`.
+
+**No approved requirement changes.** StRS DIAG-001 and DIAG-006 are `approved`: no new SwRS derives
+from them and their text is not touched. If the Driver finds an approved requirement that must change,
+it stops and reports it.
+
+New StRS (scope `diagrams`):
+
+- **StRS-MDOKFSTUDIO-DIAG-016** "A writer reads an Excalidraw drawing in the page". Main paths: S1 a
+  fence, S2 a file (directive or image link), S3 a broken scene shows the message and the source.
+  Constraints: nothing fetched or executed, fonts bundled, the theme followed. Depends on DIAG-129.
+- **StRS-MDOKFSTUDIO-DIAG-017** "A writer shows a diagram kept in its own file". The shared model: a
+  directive or an image link, the options, a refused or missing file, a changed file, a click, the
+  export. Its SwRS hold a table of kinds; this CR has the Excalidraw row, `diagram-align` and draw.io add
+  rows (sister A8).
+
+New SwRS, from **DIAG-130** on (the Driver takes the next free numbers at the time):
+
+| ID | Title (short) | Derives from |
+| --- | --- | --- |
+| DIAG-130 | An `excalidraw` fence or a `{excalidraw}` body is drawn as a figure | 016 |
+| DIAG-131 | The Excalidraw engine draws with bundled fonts, no request, no worker, no WebAssembly | 016 |
+| DIAG-132 | An Excalidraw drawing follows the preview theme and redraws on a change | 016 |
+| DIAG-133 | A broken Excalidraw scene shows the message and its source (invalid JSON, not a scene, empty, engine error, engine unavailable) | 016 |
+| DIAG-134 | A diagram directive with a path and an image link to a diagram file draw the file; the image-link rules (alone in a paragraph, in a sentence, plain-image suffixes). Table of kinds | 017 |
+| DIAG-135 | The shared options `:alt:`, `:width:`, `:align:`, `:caption:`, `:name:` (`:label:`). Table of kinds | 017 |
+| DIAG-136 | A diagram file is read under the include rules and limits, a refusal shows one text per reason, a changed or created file redraws. Table of kinds | 017 |
+| DIAG-137 | A click on a diagram read from a file opens the file | 017 |
+
+Changed (all `proposed`):
+
+- **SwRS DIAG-128** (export): the description names Excalidraw; S1 gains an Excalidraw drawing
+  exported as its image with its fonts inside.
+- **SwRS DIAG-129** (script loading): the table gains `excalidrawPreview.js` and its attribute; the
+  rule reads the registry.
+- **SwRS DIAG-068**: the refusal texts come from the shared function; texts unchanged (D6).
+- **StRS DIAG-015** stays as it is (charts and inline SVG); check only.
+- `test/shared/e2eGroups.ts`: the scope string of the `diagrams` group names Excalidraw drawings and
+  diagram files.
+
+## Documentation and skill
+
+- `skills/writing-for-markdown-okf-schema-studio/` in the same PR, per
+  `.agents/guidelines/writing-skill-maintenance.guideline.md` (self-contained, no repository path):
+  - `SKILL.md` line 43 (Diagrams row): add "`excalidraw` fence, `{excalidraw} file.excalidraw`,
+    `![alt](file.excalidraw)`; options `:alt: :width: :align: :caption: :name:`". `SKILL.md` has 158
+    lines and the check refuses more than 160: change rows in place.
+  - The Images row (line 45): `.excalidraw.svg` / `.excalidraw.png` are plain images.
+  - The Limits section: CJK text in Excalidraw uses a system font; an image link inside a sentence is
+    not drawn.
+  - `references/examples.md`: one fence example (a small scene) and the directive with options.
+  - `test/core/render/writingSkill.test.ts`: add `excalidraw` to `FAMILIES` (CORE-073); every example
+    renders without a diagnostic. An example that names a file needs the test to provide the file, or
+    only the table names the file form.
+- `docs/user/`: a new `excalidraw.md` (the three forms, the options, the theme, the limits, the CSP:
+  nothing fetched) linked from `docs/user/README.md`.
+- `CHANGELOG.md` "Unreleased": a `feat` line.
+- `.agents/glossary/common.md`: "diagram kind", "diagram file", "diagram drawer".
+
+## Acceptance criteria and how the Verifier proves them
+
+The Verifier works at the pushed head, with commands and their output. The base is `origin/main`.
+
+| # | Criterion | Proof |
+| --- | --- | --- |
+| AC1 | An `excalidraw` fence, a `{excalidraw}` body and a `{excalidraw} a.excalidraw` directive give the figure markup above | unit tests in `test/core/render/` (classes, `data-diagram-kind`, source text, line mapping, the source panel, the file in `dependencies`) |
+| AC2 | `![alt](a.excalidraw)` alone in a paragraph and in `{figure}` is drawn with the link text as alt; inside a sentence it stays a link with the diagnostic; `![x](a.excalidraw.svg)` and `.excalidraw.png` render exactly as on the base | unit tests; the plain-image cases compared with the base output |
+| AC3 | The options: alt, width (`data-okf-width` applied), align class, caption numbered, `{ref}` and `{numref}` to `:name:` resolve, `:label:` alias, unknown option warns | unit tests per option; a page test that `applyFigureSizes` sizes the drawn image |
+| AC4 | Refusals: absolute, URL, outside the roots, symlink escape, missing, over 5 MiB give the table's texts; a missing file draws once created; a changed file redraws; Restricted Mode reads only the document's folder | unit tests (table test); the existing DIAG-068 tests pass unchanged |
+| AC5 | The engine draws under the real CSP with nothing fetched: no CSP violation, no request, no `Worker`, no WebAssembly | a Chromium page test like `test/page/chartCsp.test.ts`, with the built bundle and the real CSP, listening to `securitypolicyviolation`, the request log, and `Worker` / `WebAssembly` spies |
+| AC6 | The bundled font applies inside the data: SVG image | the same Chromium test draws a text element in Excalifont and in Cascadia and compares pixels with the same scene drawn with fonts removed: they differ |
+| AC7 | The theme: light and dark drawings differ by the filter; a theme switch redraws; the background is transparent | page test (the `dark` flag reaches `exportToSvg`, the cache key changes); visual scenario in the `diagrams` group, cream and dark |
+| AC8 | Errors: invalid JSON, not a scene, empty scene, an engine throw, the bundle missing each show the error display and the source panel | page tests per case; visual screenshot of one broken scene, cream and dark |
+| AC9 | The script loads only with an Excalidraw figure, including from a directive or a link only | DIAG-129 tests extended |
+| AC10 | The HTML export holds the drawn SVG with its fonts and no reference outside the file | export test (as `test/integration/exportHtml.test.ts`) on a page with a fence and a file drawing: the `img` src is a data: SVG holding `@font-face` with data: URLs |
+| AC11 | A click on a file drawing opens the file (reading mode click; edit mode Ctrl/Cmd+click); a plain click in edit mode opens the source editor | page tests through `pageInput.ts`; a real-window scenario in the `diagrams` e2e group (heavy CI on the branch) |
+| AC12 | Bundle: size within budget and written in the PR body; no Mermaid, locales or subset chunks; the LICENSE file copied | `test/build/bundleSplit.test.ts`; `ls out/bundle/excalidraw/LICENSE` |
+| AC13 | No regression on Mermaid, PlantUML, Vega | every existing diagram test passes; `git diff origin/main..HEAD -- test/` shows no assertion removed or weakened |
+| AC14 | The registry is the only list of kinds; a new kind needs only a descriptor, a drawer and a bundle | review of the diff; a unit test that registers a fake kind (fence, directive, extension) and gets the figure, the refusal texts and the script injection with no other change |
+| AC15 | Requirements | `just requirements-lint`, `just requirements-update` (no diff after it), `okfreq validate --check-links --project-root .`; no diff on the approved StRS DIAG-001 and DIAG-006 |
+| AC16 | Writing skill | `writingSkill.test.ts` passes; `SKILL.md` at most 160 lines |
+| AC17 | Gates | `just check` (with `check-limits`), `just preflight` (static stage on Windows), and the heavy CI (`gh workflow run ci.yml --ref <branch> -f heavy=true`) green at the head: visual, integration, acceptance |
+
+## Process notes
+
+- **Early heavy CI applies**: new visual and real-window scenarios.
+- **Blast radius 3**: render pipeline, page runtime, webview injection, bundling and a new dependency;
+  the Inspector uses Opus. Rounds: the default limit of 3.
+- **Stack**: this CR is the base of `diagram-align` and of the draw.io CR. Commit the common renderer
+  first, as its own commit (with the fake-kind test of AC14), so the sister CRs can start on it before
+  Excalidraw is done.
+- **Proposed comment on issue #557**, for the owner to approve; the Chief of Staff posts it only after
+  approval:
+  > Excalidraw drawings now render in the preview, fully offline: an `excalidraw` fence, a
+  > `{excalidraw} file.excalidraw` directive, or an image link `![alt](file.excalidraw)`, with the
+  > options `:alt:`, `:width:`, `:align:`, `:caption:` and `:name:`. The drawing follows the preview
+  > theme and is kept as SVG in the HTML export. draw.io follows on the same renderer.
+
+## Out of scope
+
+- draw.io (`1-inbox/drawio-rendering`); Mermaid, PlantUML, Vega on the renderer
+  (`1-inbox/align-diagram-integration`).
+- Editing, collaboration, the cloud (issue #557); the editing follow-up is 2-backlog/P4/drawio-block.
+- Reading the scene inside `.excalidraw.svg` / `.excalidraw.png` (Q7: plain images).
+- Excalidraw libraries (`.excalidrawlib`), embeddables (iframes), element links, the CJK font.
+- Options on fences.
+
+## Questions for the Chief of Staff
+
+None blocking. Open points the Driver settles and reports, with the stop conditions above: the
+measured bundle size, whether data: fonts apply inside the SVG image in Chromium (AC6), and each font
+licence. Bundling React (about 0.2 MB, never mounted) is a consequence of the owner's Q2 choice; the
+PR body says so.
