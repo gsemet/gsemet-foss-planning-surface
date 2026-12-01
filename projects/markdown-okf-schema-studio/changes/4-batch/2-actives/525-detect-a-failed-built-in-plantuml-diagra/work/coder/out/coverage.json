@@ -1,0 +1,2084 @@
+{
+ "CHT": [
+  "chtfail_00",
+  "chtfail_01",
+  "chtfail_02",
+  "chtfail_03",
+  "chtfail_04",
+  "chtfail_05",
+  "chtfail_06",
+  "chtfail_07",
+  "chtfail_08",
+  "chtfail_09",
+  "chtfail_10",
+  "chtfail_11",
+  "chtfail_12",
+  "chtfail_13",
+  "chtfail_14",
+  "chtfail_15",
+  "chtfail_16",
+  "chtfail_17",
+  "chtfail_18",
+  "chtfail_19",
+  "chtfail_20",
+  "chtfail_21",
+  "chtfail_22",
+  "chtfail_23",
+  "chtfail_24",
+  "chtfail_25",
+  "chtfail_26",
+  "chtfail_27",
+  "chtfail_28",
+  "chtfail_29",
+  "chtfail_30",
+  "chtfail_31",
+  "chtfail_32",
+  "chtfail_33",
+  "chtfail_34",
+  "chtfail_35",
+  "chtfail_36",
+  "chtfail_37",
+  "chtfail_38",
+  "chtfail_39",
+  "chtfail_40",
+  "chtfail_41",
+  "chtfail_42",
+  "chtfail_43",
+  "chtfail_44",
+  "chtfail_45",
+  "chtfail_46",
+  "chtfail_47",
+  "chtdrawn_00",
+  "chtdrawn_01",
+  "chtdrawn_02",
+  "chtdrawn_03",
+  "chtdrawn_04",
+  "chtdrawn_05",
+  "chtdrawn_06",
+  "chtdrawn_07",
+  "chtdrawn_08",
+  "chtdrawn_09",
+  "chtdrawn_10",
+  "chtdrawn_11",
+  "chtdrawn_12",
+  "chtdrawn_13",
+  "chtdrawn_14",
+  "chtdrawn_15",
+  "chtdrawn_16",
+  "chtdrawn_17",
+  "chtdrawn_18",
+  "chtdrawn_19",
+  "chtdrawn_20",
+  "chtdrawn_21",
+  "chtdrawn_22",
+  "chtdrawn_23",
+  "chtdrawn_24",
+  "chtdrawn_25"
+ ],
+ "CHT: !option handwritten before @startebnf": [
+  "chtfail_18"
+ ],
+ "CHT: !theme before @startebnf": [
+  "chtfail_14"
+ ],
+ "CHT: a !$ variable before @startebnf": [
+  "chtfail_15"
+ ],
+ "CHT: a ' comment before @startebnf": [
+  "chtfail_12"
+ ],
+ "CHT: a /' '/ comment before @startebnf": [
+  "chtfail_13"
+ ],
+ "CHT: a boxless mind map root that is the JSON message": [
+  "chtdrawn_18"
+ ],
+ "CHT: a boxless mind map root that says Syntax error!": [
+  "chtdrawn_09"
+ ],
+ "CHT: a boxless WBS root that is the banner": [
+  "chtdrawn_19"
+ ],
+ "CHT: a broken class body": [
+  "chtfail_01"
+ ],
+ "CHT: a comment that says Syntax error! before @startebnf": [
+  "chtfail_19"
+ ],
+ "CHT: a creole text that is the unsupported message": [
+  "chtdrawn_20"
+ ],
+ "CHT: a creole text that says Syntax error!": [
+  "chtdrawn_08"
+ ],
+ "CHT: a diagram kind the engine does not support": [
+  "chtfail_04"
+ ],
+ "CHT: a diagram kind the engine does not support, under !theme blueprint with a title": [
+  "chtfail_32"
+ ],
+ "CHT: a diagram with nothing in it": [
+  "chtfail_05"
+ ],
+ "CHT: a drawn EBNF rule, then one that fails": [
+  "chtfail_09"
+ ],
+ "CHT: a JSON title that is the JSON message": [
+  "chtdrawn_16"
+ ],
+ "CHT: a JSON value that is the JSON message": [
+  "chtdrawn_15"
+ ],
+ "CHT: a JSON value that is the JSON message, after @startjson5": [
+  "chtdrawn_21"
+ ],
+ "CHT: a line that is not PlantUML": [
+  "chtfail_00"
+ ],
+ "CHT: a line that is not PlantUML under sketchy-outline": [
+  "chtfail_22"
+ ],
+ "CHT: a line that is not PlantUML, with a style document background and a title": [
+  "chtfail_31"
+ ],
+ "CHT: a message and a note that say the words": [
+  "chtdrawn_00"
+ ],
+ "CHT: a salt text that is the JSON message": [
+  "chtdrawn_17"
+ ],
+ "CHT: a salt text that is the JSON message, after @startsalt5": [
+  "chtdrawn_25"
+ ],
+ "CHT: a sequence after @startuml5": [
+  "chtdrawn_24"
+ ],
+ "CHT: a title that is the JSON message": [
+  "chtdrawn_02"
+ ],
+ "CHT: a title that is the unsupported message": [
+  "chtdrawn_03"
+ ],
+ "CHT: a title that says Syntax Error?": [
+  "chtdrawn_01"
+ ],
+ "CHT: a YAML title that is the YAML message, after @startyamlx": [
+  "chtdrawn_22"
+ ],
+ "CHT: an EBNF comment that says Syntax error!": [
+  "chtdrawn_05"
+ ],
+ "CHT: an EBNF comment that says Syntax error! under !option handwritten": [
+  "chtdrawn_10"
+ ],
+ "CHT: an EBNF comment that says Syntax error! under !theme sketchy-outline": [
+  "chtdrawn_11"
+ ],
+ "CHT: an EBNF comment that says Syntax error! under sketchy-outline, then a rule that fails": [
+  "chtfail_21"
+ ],
+ "CHT: an EBNF comment that says Syntax error! under skinparam handwritten": [
+  "chtdrawn_12"
+ ],
+ "CHT: an EBNF comment whose second line says Syntax error!": [
+  "chtdrawn_06"
+ ],
+ "CHT: an EBNF grammar with a title, a comment and a rule that fails": [
+  "chtfail_11"
+ ],
+ "CHT: an EBNF mainframe that says Syntax error!": [
+  "chtdrawn_13"
+ ],
+ "CHT: an EBNF rule ending in a bar": [
+  "chtfail_07"
+ ],
+ "CHT: an EBNF rule that fails, after @startEBNF123 under !theme blueprint": [
+  "chtfail_45"
+ ],
+ "CHT: an EBNF rule that fails, after @startebnf2": [
+  "chtfail_43"
+ ],
+ "CHT: an EBNF rule that fails, after @startebnfx": [
+  "chtfail_44"
+ ],
+ "CHT: an EBNF rule that fails, then a drawn one": [
+  "chtfail_10"
+ ],
+ "CHT: an EBNF rule with an unclosed bracket": [
+  "chtfail_06"
+ ],
+ "CHT: an EBNF rule with two words in a row": [
+  "chtfail_08"
+ ],
+ "CHT: an EBNF special sequence that says Syntax error!": [
+  "chtdrawn_14"
+ ],
+ "CHT: an EBNF terminal that says Syntax error!": [
+  "chtdrawn_04"
+ ],
+ "CHT: an EBNF terminal that says Syntax error!, after @startebnf2": [
+  "chtdrawn_23"
+ ],
+ "CHT: an EBNF title and a legend that say Syntax error!": [
+  "chtdrawn_07"
+ ],
+ "CHT: an EBNF title that says Syntax error!, then a rule that fails": [
+  "chtfail_20"
+ ],
+ "CHT: JSON that does not parse": [
+  "chtfail_02"
+ ],
+ "CHT: JSON that does not parse, after @startjson_x with a title": [
+  "chtfail_37"
+ ],
+ "CHT: JSON that does not parse, after @startjson5": [
+  "chtfail_33"
+ ],
+ "CHT: JSON that does not parse, after @startjson5 inside a /' '/ comment of several lines": [
+  "chtfail_46"
+ ],
+ "CHT: JSON that does not parse, after @startJSON5, with no end line": [
+  "chtfail_35"
+ ],
+ "CHT: JSON that does not parse, after @startjsonc": [
+  "chtfail_34"
+ ],
+ "CHT: JSON that does not parse, after @startjsonyaml": [
+  "chtfail_36"
+ ],
+ "CHT: JSON that does not parse, after a no-break space and @startjson": [
+  "chtfail_39"
+ ],
+ "CHT: JSON that does not parse, after a tab and @startjson5": [
+  "chtfail_38"
+ ],
+ "CHT: JSON that does not parse, under !theme blueprint": [
+  "chtfail_24"
+ ],
+ "CHT: JSON that does not parse, with !theme blueprint before @startjson, a title, a header and a legend": [
+  "chtfail_26"
+ ],
+ "CHT: JSON that does not parse, with a style document background": [
+  "chtfail_25"
+ ],
+ "CHT: JSON that does not parse, with a title": [
+  "chtfail_23"
+ ],
+ "CHT: JSON that does not parse, with a title that says its message": [
+  "chtfail_27"
+ ],
+ "CHT: skinparam before @startebnf": [
+  "chtfail_16"
+ ],
+ "CHT: YAML front matter before @startebnf": [
+  "chtfail_17"
+ ],
+ "CHT: YAML that does not parse": [
+  "chtfail_03"
+ ],
+ "CHT: YAML that does not parse, after @startyaml_x": [
+  "chtfail_42"
+ ],
+ "CHT: YAML that does not parse, after @startyaml5": [
+  "chtfail_40"
+ ],
+ "CHT: YAML that does not parse, after @startyamlc under !theme blueprint": [
+  "chtfail_41"
+ ],
+ "CHT: YAML that does not parse, after @startyamlx inside a /' '/ comment of several lines": [
+  "chtfail_47"
+ ],
+ "CHT: YAML that does not parse, under !theme blueprint": [
+  "chtfail_29"
+ ],
+ "CHT: YAML that does not parse, with a style document background": [
+  "chtfail_30"
+ ],
+ "CHT: YAML that does not parse, with a title": [
+  "chtfail_28"
+ ],
+ "FIX": [
+  "fix_00",
+  "fix_01",
+  "fix_02",
+  "fix_03",
+  "fix_04",
+  "fix_05",
+  "fix_06",
+  "fix_07",
+  "fix_08",
+  "fix_09",
+  "fix_10",
+  "fix_11",
+  "fix_12",
+  "fix_13",
+  "fix_14",
+  "fix_15",
+  "fix_16",
+  "fix_17",
+  "fix_18",
+  "fix_19",
+  "fix_20",
+  "fix_21",
+  "fix_22",
+  "fix_23",
+  "fix_24",
+  "fix_25",
+  "fix_26",
+  "fix_27",
+  "fix_28",
+  "fix_29",
+  "fix_30",
+  "fix_31",
+  "fix_32",
+  "fix_33",
+  "fix_34",
+  "fix_35",
+  "fix_36",
+  "fix_37",
+  "fix_38",
+  "fix_39",
+  "fix_40",
+  "fix_41",
+  "fix_42",
+  "fix_43",
+  "fix_44",
+  "fix_45",
+  "fix_46",
+  "fix_47",
+  "fix_48",
+  "fix_49",
+  "fix_50",
+  "fix_51",
+  "fix_52",
+  "fix_53",
+  "fix_54",
+  "fix_55",
+  "fix_56",
+  "fix_57",
+  "fix_58",
+  "fix_59",
+  "fix_60",
+  "fix_61",
+  "fix_62",
+  "fix_63",
+  "fix_64",
+  "fix_65",
+  "fix_66",
+  "fix_67",
+  "fix_68",
+  "fix_69",
+  "fix_70",
+  "fix_71",
+  "fix_72",
+  "fix_73",
+  "fix_74",
+  "fix_75",
+  "fix_76"
+ ],
+ "FIX: !option handwritten before @startebnf, then a rule that fails": [
+  "fix_26"
+ ],
+ "FIX: !theme before @startebnf, then a rule that fails": [
+  "fix_21"
+ ],
+ "FIX: a !$ variable before @startebnf, then a rule that fails": [
+  "fix_22"
+ ],
+ "FIX: a ' comment before @startebnf, then a rule that fails": [
+  "fix_19"
+ ],
+ "FIX: a /' '/ comment before @startebnf, then a rule that fails": [
+  "fix_20"
+ ],
+ "FIX: a boxless mind map root that is the JSON message": [
+  "fix_54"
+ ],
+ "FIX: a boxless mind map root that says Syntax error!": [
+  "fix_10"
+ ],
+ "FIX: a boxless WBS root that is the banner": [
+  "fix_55"
+ ],
+ "FIX: a comment before @startebnf and a terminal that says Syntax error!": [
+  "fix_39"
+ ],
+ "FIX: a comment that says Syntax error! before @startebnf, then a rule that fails": [
+  "fix_27"
+ ],
+ "FIX: a creole text that is the unsupported message": [
+  "fix_56"
+ ],
+ "FIX: a creole text that says Syntax error! (the same picture as an EBNF error)": [
+  "fix_09"
+ ],
+ "FIX: a diagram kind the engine does not support, under !theme blueprint with a title": [
+  "fix_50"
+ ],
+ "FIX: a drawn EBNF rule, then one that fails": [
+  "fix_02"
+ ],
+ "FIX: a JSON title that is the JSON message": [
+  "fix_52"
+ ],
+ "FIX: a JSON value that is the JSON message": [
+  "fix_51"
+ ],
+ "FIX: a JSON value that is the JSON message, after @startjson5": [
+  "fix_72"
+ ],
+ "FIX: a line that is not PlantUML, with a style document background and a title": [
+  "fix_49"
+ ],
+ "FIX: a plain EBNF title that says Syntax error!": [
+  "fix_16"
+ ],
+ "FIX: a PlantUML line that is not PlantUML under sketchy-outline": [
+  "fix_32"
+ ],
+ "FIX: a salt text that is the JSON message": [
+  "fix_53"
+ ],
+ "FIX: a salt text that is the JSON message, after @startsalt5": [
+  "fix_76"
+ ],
+ "FIX: a sequence after @startuml5": [
+  "fix_75"
+ ],
+ "FIX: a YAML title that is the YAML message, after @startyamlx": [
+  "fix_73"
+ ],
+ "FIX: an EBNF caption that says Syntax error!": [
+  "fix_18"
+ ],
+ "FIX: an EBNF choice whose first terminal says Syntax error!": [
+  "fix_12"
+ ],
+ "FIX: an EBNF comment that says Syntax error!": [
+  "fix_13"
+ ],
+ "FIX: an EBNF comment that says Syntax error! under !option handwritten": [
+  "fix_33"
+ ],
+ "FIX: an EBNF comment that says Syntax error! under !theme sketchy-outline": [
+  "fix_34"
+ ],
+ "FIX: an EBNF comment that says Syntax error! under sketchy-outline, then a rule that fails": [
+  "fix_29"
+ ],
+ "FIX: an EBNF comment that says Syntax error! under skinparam handwritten": [
+  "fix_35"
+ ],
+ "FIX: an EBNF comment that says Syntax error! wrapped by MaximumWidth, then a rule that fails": [
+  "fix_31"
+ ],
+ "FIX: an EBNF comment that says Syntax error! wrapped by sunlust": [
+  "fix_37"
+ ],
+ "FIX: an EBNF comment that says Syntax error! wrapped by sunlust, then a rule that fails": [
+  "fix_30"
+ ],
+ "FIX: an EBNF comment whose second line says Syntax error!": [
+  "fix_14"
+ ],
+ "FIX: an EBNF comment without its box, in the rule font size": [
+  "fix_15"
+ ],
+ "FIX: an EBNF comment, then a rule that fails": [
+  "fix_06"
+ ],
+ "FIX: an EBNF grammar with a title and no rule": [
+  "fix_08"
+ ],
+ "FIX: an EBNF legend that says Syntax error!": [
+  "fix_17"
+ ],
+ "FIX: an EBNF mainframe that says Syntax error!": [
+  "fix_36"
+ ],
+ "FIX: an EBNF rule that fails, after @startEBNF123 under !theme blueprint": [
+  "fix_69"
+ ],
+ "FIX: an EBNF rule that fails, after @startebnf2": [
+  "fix_67"
+ ],
+ "FIX: an EBNF rule that fails, after @startebnfx": [
+  "fix_68"
+ ],
+ "FIX: an EBNF rule that fails, then a drawn one": [
+  "fix_03"
+ ],
+ "FIX: an EBNF rule that fails, with a caption": [
+  "fix_07"
+ ],
+ "FIX: an EBNF rule with an unclosed bracket": [
+  "fix_00"
+ ],
+ "FIX: an EBNF rule with two words in a row, after its name": [
+  "fix_01"
+ ],
+ "FIX: an EBNF special sequence that says Syntax error!": [
+  "fix_38"
+ ],
+ "FIX: an EBNF terminal that says Syntax error!": [
+  "fix_11"
+ ],
+ "FIX: an EBNF terminal that says Syntax error!, after @startebnf2": [
+  "fix_74"
+ ],
+ "FIX: an EBNF title that says Syntax error!, then a rule that fails": [
+  "fix_28"
+ ],
+ "FIX: an EBNF title, then a rule that fails": [
+  "fix_05"
+ ],
+ "FIX: blank lines before @startebnf, then a rule that fails": [
+  "fix_25"
+ ],
+ "FIX: JSON that does not parse, after @startjson_x with a title": [
+  "fix_61"
+ ],
+ "FIX: JSON that does not parse, after @startjson5": [
+  "fix_57"
+ ],
+ "FIX: JSON that does not parse, after @startjson5 inside a /' '/ comment of several lines": [
+  "fix_70"
+ ],
+ "FIX: JSON that does not parse, after @startJSON5, with no end line": [
+  "fix_59"
+ ],
+ "FIX: JSON that does not parse, after @startjsonc": [
+  "fix_58"
+ ],
+ "FIX: JSON that does not parse, after @startjsonyaml": [
+  "fix_60"
+ ],
+ "FIX: JSON that does not parse, after a no-break space and @startjson": [
+  "fix_63"
+ ],
+ "FIX: JSON that does not parse, after a tab and @startjson5": [
+  "fix_62"
+ ],
+ "FIX: JSON that does not parse, under !theme blueprint": [
+  "fix_41"
+ ],
+ "FIX: JSON that does not parse, with !theme blueprint before @startjson, a title, a header and a legend": [
+  "fix_44"
+ ],
+ "FIX: JSON that does not parse, with a style document background": [
+  "fix_42"
+ ],
+ "FIX: JSON that does not parse, with a title": [
+  "fix_40"
+ ],
+ "FIX: JSON that does not parse, with a title that says its message": [
+  "fix_45"
+ ],
+ "FIX: JSON that does not parse, with skinparam backgroundColor": [
+  "fix_43"
+ ],
+ "FIX: skinparam before @startebnf, then a rule that fails": [
+  "fix_23"
+ ],
+ "FIX: two EBNF rules that fail": [
+  "fix_04"
+ ],
+ "FIX: YAML front matter before @startebnf, then a rule that fails": [
+  "fix_24"
+ ],
+ "FIX: YAML that does not parse, after @startyaml_x": [
+  "fix_66"
+ ],
+ "FIX: YAML that does not parse, after @startyaml5": [
+  "fix_64"
+ ],
+ "FIX: YAML that does not parse, after @startyamlc under !theme blueprint": [
+  "fix_65"
+ ],
+ "FIX: YAML that does not parse, after @startyamlx inside a /' '/ comment of several lines": [
+  "fix_71"
+ ],
+ "FIX: YAML that does not parse, under !theme blueprint": [
+  "fix_47"
+ ],
+ "FIX: YAML that does not parse, with a style document background": [
+  "fix_48"
+ ],
+ "FIX: YAML that does not parse, with a title": [
+  "fix_46"
+ ],
+ "INCLUDE": [
+  "inc_uml_first",
+  "inc_uml_memory",
+  "inc_uml_changed",
+  "inc_json_first",
+  "inc_json_memory",
+  "inc_json_changed",
+  "inc_yaml_first",
+  "inc_yaml_memory",
+  "inc_yaml_changed",
+  "inc_ebnf_first",
+  "inc_ebnf_memory",
+  "inc_ebnf_changed"
+ ],
+ "KI144-yaml-open": [
+  "k144_yaml_flow_open",
+  "k144_yaml_flow_map_open"
+ ],
+ "KI145": [
+  "k148c_empty_none_theme_comment",
+  "k145_empty_skinparam",
+  "k145_empty_style",
+  "k145_empty_scale",
+  "k145_empty_theme_plain",
+  "k145_empty_title",
+  "k145_empty_header",
+  "k145_empty_footer",
+  "k145_empty_caption",
+  "k145_empty_legend",
+  "k145_empty_mainframe",
+  "k145_empty_pragma",
+  "k148c_empty_title_drawn",
+  "k148c_empty_none_theme_title",
+  "k148c_empty_legend_drawn",
+  "k148c_empty_none_theme_legend",
+  "k148c_empty_header_drawn",
+  "k148c_empty_none_theme_header",
+  "k148c_empty_footer_drawn",
+  "k148c_empty_none_theme_footer",
+  "k148c_empty_caption_drawn",
+  "k148c_empty_none_theme_caption",
+  "k148c_empty_mainframe_drawn",
+  "k148c_empty_none_theme_mainframe",
+  "theme__none__empty",
+  "theme_amiga_empty",
+  "theme_aws-orange_empty",
+  "theme_black-knight_empty",
+  "theme_bluegray_empty",
+  "theme_blueprint_empty",
+  "theme_carbon-gray_empty",
+  "theme_cerulean_empty",
+  "theme_cerulean-outline_empty",
+  "theme_cloudscape-design_empty",
+  "theme_crt-amber_empty",
+  "theme_crt-green_empty",
+  "theme_cyborg_empty",
+  "theme_cyborg-outline_empty",
+  "theme_hacker_empty",
+  "theme_lightgray_empty",
+  "theme_mars_empty",
+  "theme_materia_empty",
+  "theme_materia-outline_empty",
+  "theme_metal_empty",
+  "theme_mimeograph_empty",
+  "theme_minty_empty",
+  "theme_mono_empty",
+  "theme_plain_empty",
+  "theme_reddress-darkblue_empty",
+  "theme_reddress-darkgreen_empty",
+  "theme_reddress-darkorange_empty",
+  "theme_reddress-darkred_empty",
+  "theme_reddress-lightblue_empty",
+  "theme_reddress-lightgreen_empty",
+  "theme_reddress-lightorange_empty",
+  "theme_reddress-lightred_empty",
+  "theme_sandstone_empty",
+  "theme_silver_empty",
+  "theme_sketchy_empty",
+  "theme_sketchy-outline_empty",
+  "theme_spacelab_empty",
+  "theme_spacelab-white_empty",
+  "theme_sunlust_empty",
+  "theme_superhero_empty",
+  "theme_superhero-outline_empty",
+  "theme_toy_empty",
+  "theme_united_empty",
+  "theme_vibrant_empty"
+ ],
+ "KI148": [
+  "k148a_json_legend",
+  "k148a_json_header",
+  "k148a_json_footer",
+  "k148a_yaml_legend",
+  "k148a_yaml_header",
+  "k148a_yaml_footer",
+  "k148b_unsupported_legend",
+  "k148c_empty_variable",
+  "k148c_empty_log",
+  "k148c_empty_if",
+  "k148c_empty_procedure",
+  "k148d_json",
+  "k148d_yaml",
+  "k148d_ebnf",
+  "k148d_banner",
+  "k148d_unsupported",
+  "k148e_banner",
+  "k148e_banner_title",
+  "k148e_json",
+  "k148e_yaml",
+  "k148f_banner",
+  "k148g_banner_plain",
+  "k148g_banner_variable",
+  "k148h_banner",
+  "k148i_banner_variable",
+  "k148i_banner_function",
+  "k148j_banner",
+  "k148k_banner",
+  "k148f_unsupported",
+  "k148g_unsupported_plain",
+  "k148g_unsupported_variable",
+  "k148h_unsupported",
+  "k148i_unsupported_variable",
+  "k148i_unsupported_function",
+  "k148j_unsupported",
+  "k148k_unsupported",
+  "k148f_json",
+  "k148g_json_plain",
+  "k148g_json_variable",
+  "k148h_json",
+  "k148i_json_variable",
+  "k148i_json_function",
+  "k148j_json",
+  "k148k_json",
+  "k148f_yaml",
+  "k148g_yaml_plain",
+  "k148g_yaml_variable",
+  "k148h_yaml",
+  "k148i_yaml_variable",
+  "k148i_yaml_function",
+  "k148j_yaml",
+  "k148k_yaml",
+  "k148f_ebnf",
+  "k148g_ebnf_plain",
+  "k148g_ebnf_variable",
+  "k148h_ebnf",
+  "k148i_ebnf_variable",
+  "k148i_ebnf_function",
+  "k148j_ebnf",
+  "k148k_ebnf"
+ ],
+ "KI148-a": [
+  "k148a_json_legend",
+  "k148a_json_header",
+  "k148a_json_footer",
+  "k148a_yaml_legend",
+  "k148a_yaml_header",
+  "k148a_yaml_footer"
+ ],
+ "KI148-b": [
+  "s9_unsupported_title",
+  "k148b_unsupported_legend"
+ ],
+ "KI148-c": [
+  "k148c_empty_variable",
+  "k148c_empty_log",
+  "k148c_empty_if",
+  "k148c_empty_procedure",
+  "k148c_empty_title_drawn",
+  "k148c_empty_none_theme_title",
+  "k148c_empty_legend_drawn",
+  "k148c_empty_none_theme_legend",
+  "k148c_empty_header_drawn",
+  "k148c_empty_none_theme_header",
+  "k148c_empty_footer_drawn",
+  "k148c_empty_none_theme_footer",
+  "k148c_empty_caption_drawn",
+  "k148c_empty_none_theme_caption",
+  "k148c_empty_mainframe_drawn",
+  "k148c_empty_none_theme_mainframe"
+ ],
+ "KI148-d": [
+  "k148d_json",
+  "k148d_yaml",
+  "k148d_ebnf",
+  "k148d_banner",
+  "k148d_unsupported"
+ ],
+ "KI148-e": [
+  "k148e_banner",
+  "k148e_banner_title",
+  "k148e_json",
+  "k148e_yaml"
+ ],
+ "KI148-f": [
+  "k148f_banner",
+  "k148f_unsupported",
+  "k148f_json",
+  "k148f_yaml",
+  "k148f_ebnf"
+ ],
+ "KI148-g": [
+  "k148g_banner_plain",
+  "k148g_banner_variable",
+  "k148g_unsupported_plain",
+  "k148g_unsupported_variable",
+  "k148g_json_plain",
+  "k148g_json_variable",
+  "k148g_yaml_plain",
+  "k148g_yaml_variable",
+  "k148g_ebnf_plain",
+  "k148g_ebnf_variable"
+ ],
+ "KI148-h": [
+  "k148h_banner",
+  "k148h_unsupported",
+  "k148h_json",
+  "k148h_yaml",
+  "k148h_ebnf"
+ ],
+ "KI148-i": [
+  "k148i_banner_variable",
+  "k148i_banner_function",
+  "k148i_unsupported_variable",
+  "k148i_unsupported_function",
+  "k148i_json_variable",
+  "k148i_json_function",
+  "k148i_yaml_variable",
+  "k148i_yaml_function",
+  "k148i_ebnf_variable",
+  "k148i_ebnf_function"
+ ],
+ "KI148-j": [
+  "k148j_banner",
+  "k148j_unsupported",
+  "k148j_json",
+  "k148j_yaml",
+  "k148j_ebnf"
+ ],
+ "KI148-k": [
+  "k148k_banner",
+  "k148k_unsupported",
+  "k148k_json",
+  "k148k_yaml",
+  "k148k_ebnf"
+ ],
+ "KI149": [
+  "k149_participant_banner",
+  "k149_participant_unsupported",
+  "k149_variable_twice_banner",
+  "k149_function_twice_banner",
+  "k149_joined_banner",
+  "k149_variable_twice_unsupported",
+  "k149_function_twice_unsupported",
+  "k149_joined_unsupported",
+  "k149_variable_twice_json",
+  "k149_function_twice_json",
+  "k149_joined_json",
+  "k149_variable_twice_yaml",
+  "k149_function_twice_yaml",
+  "k149_joined_yaml",
+  "k149_variable_twice_ebnf",
+  "k149_function_twice_ebnf",
+  "k149_joined_ebnf",
+  "k149_escape_u_banner",
+  "k149_escape_entity_banner",
+  "k149_escape_u_unsupported",
+  "k149_escape_entity_unsupported",
+  "k149_escape_u_json",
+  "k149_escape_entity_json",
+  "k149_escape_u_yaml",
+  "k149_escape_entity_yaml",
+  "k149_escape_u_ebnf",
+  "k149_escape_entity_ebnf",
+  "k149_terminals_ebnf",
+  "k149_split_json",
+  "k149_split_yaml",
+  "k149_strings_ebnf",
+  "k149_strings_json",
+  "k149_strings_uml",
+  "inc_alarm_uml_first",
+  "inc_alarm_uml_memory",
+  "inc_alarm_uml_changed",
+  "inc_alarm_ebnf_first",
+  "inc_alarm_ebnf_memory",
+  "inc_alarm_ebnf_changed"
+ ],
+ "KI149-comment-marks": [
+  "k149_strings_ebnf",
+  "k149_strings_json",
+  "k149_strings_uml"
+ ],
+ "KI149-escape": [
+  "k149_escape_u_banner",
+  "k149_escape_entity_banner",
+  "k149_escape_u_unsupported",
+  "k149_escape_entity_unsupported",
+  "k149_escape_u_json",
+  "k149_escape_entity_json",
+  "k149_escape_u_yaml",
+  "k149_escape_entity_yaml",
+  "k149_escape_u_ebnf",
+  "k149_escape_entity_ebnf"
+ ],
+ "KI149-function": [
+  "k149_function_twice_banner",
+  "k149_function_twice_unsupported",
+  "k149_function_twice_json",
+  "k149_function_twice_yaml",
+  "k149_function_twice_ebnf"
+ ],
+ "KI149-include": [
+  "inc_alarm_uml_first",
+  "inc_alarm_uml_memory",
+  "inc_alarm_uml_changed",
+  "inc_alarm_ebnf_first",
+  "inc_alarm_ebnf_memory",
+  "inc_alarm_ebnf_changed"
+ ],
+ "KI149-joined": [
+  "k149_joined_banner",
+  "k149_joined_unsupported",
+  "k149_joined_json",
+  "k149_joined_yaml",
+  "k149_joined_ebnf"
+ ],
+ "KI149-participant": [
+  "k149_participant_banner",
+  "k149_participant_unsupported"
+ ],
+ "KI149-split": [
+  "k149_split_json",
+  "k149_split_yaml"
+ ],
+ "KI149-terminals": [
+  "k149_terminals_ebnf"
+ ],
+ "KI149-variable": [
+  "k149_variable_twice_banner",
+  "k149_variable_twice_unsupported",
+  "k149_variable_twice_json",
+  "k149_variable_twice_yaml",
+  "k149_variable_twice_ebnf"
+ ],
+ "KI150": [
+  "k150_double_semicolon"
+ ],
+ "R3": [
+  "r3_font_attribute",
+  "r3_font_element",
+  "r3_color_attribute",
+  "r3_back_attribute",
+  "r3_text_markup",
+  "r3_text_markup_json",
+  "r3_link_tooltip",
+  "r3_link_target",
+  "r3_link_target_inject",
+  "r3_pragma_interactive",
+  "r3_sprite_svg",
+  "r3_img_data",
+  "r3_preserve_aspect_ratio",
+  "r3_dimension_style",
+  "r3_qualified_name",
+  "r3_stereotype",
+  "r3_stereotype_comment",
+  "r3_group_name",
+  "r3_group_name_comment",
+  "r3_link_valid",
+  "r3_author_colors"
+ ],
+ "S8-1": [
+  "base_banner",
+  "s1_class_body",
+  "s1_empty",
+  "s1_sketchy_outline",
+  "s1_option_handwritten",
+  "s1_skinparam_handwritten"
+ ],
+ "S8-10": [
+  "r_json_value_banner",
+  "r_yaml_value_banner",
+  "r_title_banner",
+  "r_json_title_banner",
+  "r_note_banner",
+  "r_message_banner",
+  "r_salt_banner",
+  "r_creole_banner",
+  "r_mindmap_root_banner",
+  "r_wbs_root_banner",
+  "r_mainframe_banner",
+  "r_header_banner",
+  "r_footer_banner",
+  "r_legend_banner",
+  "r_caption_banner",
+  "r_comment_banner",
+  "r_terminal_banner",
+  "r_special_banner",
+  "r_ebnf_comment_banner",
+  "r_hand_sketchy_outline_banner",
+  "r_hand_ebnf_sketchy_outline_banner",
+  "r_hand_option_handwritten_banner",
+  "r_hand_ebnf_option_handwritten_banner",
+  "r_hand_skinparam_handwritten_banner",
+  "r_hand_ebnf_skinparam_handwritten_banner",
+  "r_json_value_unsupported",
+  "r_yaml_value_unsupported",
+  "r_title_unsupported",
+  "r_json_title_unsupported",
+  "r_note_unsupported",
+  "r_message_unsupported",
+  "r_salt_unsupported",
+  "r_creole_unsupported",
+  "r_mindmap_root_unsupported",
+  "r_wbs_root_unsupported",
+  "r_mainframe_unsupported",
+  "r_header_unsupported",
+  "r_footer_unsupported",
+  "r_legend_unsupported",
+  "r_caption_unsupported",
+  "r_comment_unsupported",
+  "r_terminal_unsupported",
+  "r_special_unsupported",
+  "r_ebnf_comment_unsupported",
+  "r_hand_sketchy_outline_unsupported",
+  "r_hand_ebnf_sketchy_outline_unsupported",
+  "r_hand_option_handwritten_unsupported",
+  "r_hand_ebnf_option_handwritten_unsupported",
+  "r_hand_skinparam_handwritten_unsupported",
+  "r_hand_ebnf_skinparam_handwritten_unsupported",
+  "r_json_value_json",
+  "r_yaml_value_json",
+  "r_title_json",
+  "r_json_title_json",
+  "r_note_json",
+  "r_message_json",
+  "r_salt_json",
+  "r_creole_json",
+  "r_mindmap_root_json",
+  "r_wbs_root_json",
+  "r_mainframe_json",
+  "r_header_json",
+  "r_footer_json",
+  "r_legend_json",
+  "r_caption_json",
+  "r_comment_json",
+  "r_terminal_json",
+  "r_special_json",
+  "r_ebnf_comment_json",
+  "r_hand_sketchy_outline_json",
+  "r_hand_ebnf_sketchy_outline_json",
+  "r_hand_option_handwritten_json",
+  "r_hand_ebnf_option_handwritten_json",
+  "r_hand_skinparam_handwritten_json",
+  "r_hand_ebnf_skinparam_handwritten_json",
+  "r_json_value_yaml",
+  "r_yaml_value_yaml",
+  "r_title_yaml",
+  "r_json_title_yaml",
+  "r_note_yaml",
+  "r_message_yaml",
+  "r_salt_yaml",
+  "r_creole_yaml",
+  "r_mindmap_root_yaml",
+  "r_wbs_root_yaml",
+  "r_mainframe_yaml",
+  "r_header_yaml",
+  "r_footer_yaml",
+  "r_legend_yaml",
+  "r_caption_yaml",
+  "r_comment_yaml",
+  "r_terminal_yaml",
+  "r_special_yaml",
+  "r_ebnf_comment_yaml",
+  "r_hand_sketchy_outline_yaml",
+  "r_hand_ebnf_sketchy_outline_yaml",
+  "r_hand_option_handwritten_yaml",
+  "r_hand_ebnf_option_handwritten_yaml",
+  "r_hand_skinparam_handwritten_yaml",
+  "r_hand_ebnf_skinparam_handwritten_yaml",
+  "r_json_value_ebnf",
+  "r_yaml_value_ebnf",
+  "r_title_ebnf",
+  "r_json_title_ebnf",
+  "r_note_ebnf",
+  "r_message_ebnf",
+  "r_salt_ebnf",
+  "r_creole_ebnf",
+  "r_mindmap_root_ebnf",
+  "r_wbs_root_ebnf",
+  "r_mainframe_ebnf",
+  "r_header_ebnf",
+  "r_footer_ebnf",
+  "r_legend_ebnf",
+  "r_caption_ebnf",
+  "r_comment_ebnf",
+  "r_terminal_ebnf",
+  "r_special_ebnf",
+  "r_ebnf_comment_ebnf",
+  "r_hand_sketchy_outline_ebnf",
+  "r_hand_ebnf_sketchy_outline_ebnf",
+  "r_hand_option_handwritten_ebnf",
+  "r_hand_ebnf_option_handwritten_ebnf",
+  "r_hand_skinparam_handwritten_ebnf",
+  "r_hand_ebnf_skinparam_handwritten_ebnf"
+ ],
+ "S8-10-caption": [
+  "r_caption_banner",
+  "r_caption_unsupported",
+  "r_caption_json",
+  "r_caption_yaml",
+  "r_caption_ebnf"
+ ],
+ "S8-10-comment": [
+  "r_comment_banner",
+  "r_comment_unsupported",
+  "r_comment_json",
+  "r_comment_yaml",
+  "r_comment_ebnf"
+ ],
+ "S8-10-creole": [
+  "r_creole_banner",
+  "r_creole_unsupported",
+  "r_creole_json",
+  "r_creole_yaml",
+  "r_creole_ebnf"
+ ],
+ "S8-10-ebnf_comment": [
+  "r_ebnf_comment_banner",
+  "r_ebnf_comment_unsupported",
+  "r_ebnf_comment_json",
+  "r_ebnf_comment_yaml",
+  "r_ebnf_comment_ebnf"
+ ],
+ "S8-10-footer": [
+  "r_footer_banner",
+  "r_footer_unsupported",
+  "r_footer_json",
+  "r_footer_yaml",
+  "r_footer_ebnf"
+ ],
+ "S8-10-handwritten": [
+  "r_hand_sketchy_outline_banner",
+  "r_hand_ebnf_sketchy_outline_banner",
+  "r_hand_option_handwritten_banner",
+  "r_hand_ebnf_option_handwritten_banner",
+  "r_hand_skinparam_handwritten_banner",
+  "r_hand_ebnf_skinparam_handwritten_banner",
+  "r_hand_sketchy_outline_unsupported",
+  "r_hand_ebnf_sketchy_outline_unsupported",
+  "r_hand_option_handwritten_unsupported",
+  "r_hand_ebnf_option_handwritten_unsupported",
+  "r_hand_skinparam_handwritten_unsupported",
+  "r_hand_ebnf_skinparam_handwritten_unsupported",
+  "r_hand_sketchy_outline_json",
+  "r_hand_ebnf_sketchy_outline_json",
+  "r_hand_option_handwritten_json",
+  "r_hand_ebnf_option_handwritten_json",
+  "r_hand_skinparam_handwritten_json",
+  "r_hand_ebnf_skinparam_handwritten_json",
+  "r_hand_sketchy_outline_yaml",
+  "r_hand_ebnf_sketchy_outline_yaml",
+  "r_hand_option_handwritten_yaml",
+  "r_hand_ebnf_option_handwritten_yaml",
+  "r_hand_skinparam_handwritten_yaml",
+  "r_hand_ebnf_skinparam_handwritten_yaml",
+  "r_hand_sketchy_outline_ebnf",
+  "r_hand_ebnf_sketchy_outline_ebnf",
+  "r_hand_option_handwritten_ebnf",
+  "r_hand_ebnf_option_handwritten_ebnf",
+  "r_hand_skinparam_handwritten_ebnf",
+  "r_hand_ebnf_skinparam_handwritten_ebnf"
+ ],
+ "S8-10-header": [
+  "r_header_banner",
+  "r_header_unsupported",
+  "r_header_json",
+  "r_header_yaml",
+  "r_header_ebnf"
+ ],
+ "S8-10-json_title": [
+  "r_json_title_banner",
+  "r_json_title_unsupported",
+  "r_json_title_json",
+  "r_json_title_yaml",
+  "r_json_title_ebnf"
+ ],
+ "S8-10-json_value": [
+  "r_json_value_banner",
+  "r_json_value_unsupported",
+  "r_json_value_json",
+  "r_json_value_yaml",
+  "r_json_value_ebnf"
+ ],
+ "S8-10-legend": [
+  "r_legend_banner",
+  "r_legend_unsupported",
+  "r_legend_json",
+  "r_legend_yaml",
+  "r_legend_ebnf"
+ ],
+ "S8-10-mainframe": [
+  "r_mainframe_banner",
+  "r_mainframe_unsupported",
+  "r_mainframe_json",
+  "r_mainframe_yaml",
+  "r_mainframe_ebnf"
+ ],
+ "S8-10-message": [
+  "r_message_banner",
+  "r_message_unsupported",
+  "r_message_json",
+  "r_message_yaml",
+  "r_message_ebnf"
+ ],
+ "S8-10-mindmap_root": [
+  "r_mindmap_root_banner",
+  "r_mindmap_root_unsupported",
+  "r_mindmap_root_json",
+  "r_mindmap_root_yaml",
+  "r_mindmap_root_ebnf"
+ ],
+ "S8-10-note": [
+  "r_note_banner",
+  "r_note_unsupported",
+  "r_note_json",
+  "r_note_yaml",
+  "r_note_ebnf"
+ ],
+ "S8-10-salt": [
+  "r_salt_banner",
+  "r_salt_unsupported",
+  "r_salt_json",
+  "r_salt_yaml",
+  "r_salt_ebnf"
+ ],
+ "S8-10-special": [
+  "r_special_banner",
+  "r_special_unsupported",
+  "r_special_json",
+  "r_special_yaml",
+  "r_special_ebnf"
+ ],
+ "S8-10-terminal": [
+  "r_terminal_banner",
+  "r_terminal_unsupported",
+  "r_terminal_json",
+  "r_terminal_yaml",
+  "r_terminal_ebnf"
+ ],
+ "S8-10-title": [
+  "r_title_banner",
+  "r_title_unsupported",
+  "r_title_json",
+  "r_title_yaml",
+  "r_title_ebnf"
+ ],
+ "S8-10-wbs_root": [
+  "r_wbs_root_banner",
+  "r_wbs_root_unsupported",
+  "r_wbs_root_json",
+  "r_wbs_root_yaml",
+  "r_wbs_root_ebnf"
+ ],
+ "S8-10-yaml_value": [
+  "r_yaml_value_banner",
+  "r_yaml_value_unsupported",
+  "r_yaml_value_json",
+  "r_yaml_value_yaml",
+  "r_yaml_value_ebnf"
+ ],
+ "S8-11": [
+  "r_other_uml_json",
+  "r_other_yaml_json",
+  "r_other_json_yaml",
+  "r_other_uml_ebnf",
+  "r_other_json_ebnf"
+ ],
+ "S8-12": [
+  "r_suffix_json5",
+  "r_suffix_yamlx",
+  "r_suffix_ebnf2",
+  "r_suffix_uml5",
+  "r_suffix_salt5"
+ ],
+ "S8-13": [
+  "inc_uml_first",
+  "inc_uml_memory",
+  "inc_uml_changed",
+  "inc_json_first",
+  "inc_json_memory",
+  "inc_json_changed",
+  "inc_yaml_first",
+  "inc_yaml_memory",
+  "inc_yaml_changed",
+  "inc_ebnf_first",
+  "inc_ebnf_memory",
+  "inc_ebnf_changed"
+ ],
+ "S8-2": [
+  "base_unsupported",
+  "s2_board",
+  "s2_bpm",
+  "s2_chen",
+  "s2_chronology",
+  "s2_crash",
+  "s2_def",
+  "s2_dot",
+  "s2_files",
+  "s2_flow",
+  "s2_git",
+  "s2_gitgraph",
+  "s2_hcl",
+  "s2_latex",
+  "s2_sprites",
+  "s2_wire"
+ ],
+ "S8-3": [
+  "base_json",
+  "base_yaml",
+  "s3_json5",
+  "s3_jsonc",
+  "s3_yaml5",
+  "s3_yamlc"
+ ],
+ "S8-4": [
+  "base_ebnf",
+  "s4_ebnf2",
+  "s4_ebnfx"
+ ],
+ "S8-5": [
+  "s5_char_U0001",
+  "s5_char_U0002",
+  "s5_char_U0003",
+  "s5_char_U0004",
+  "s5_char_U0005",
+  "s5_char_U0006",
+  "s5_char_U0007",
+  "s5_char_U0008",
+  "s5_char_U0009",
+  "s5_char_U000B",
+  "s5_char_U000C",
+  "s5_char_U000E",
+  "s5_char_U000F",
+  "s5_char_U0010",
+  "s5_char_U0011",
+  "s5_char_U0012",
+  "s5_char_U0013",
+  "s5_char_U0014",
+  "s5_char_U0015",
+  "s5_char_U0016",
+  "s5_char_U0017",
+  "s5_char_U0018",
+  "s5_char_U0019",
+  "s5_char_U001A",
+  "s5_char_U001B",
+  "s5_char_U001C",
+  "s5_char_U001D",
+  "s5_char_U001E",
+  "s5_char_U001F",
+  "s5_char_U0020",
+  "s5_char_U00A0",
+  "s5_chars_mixed",
+  "s5_word_JSON5_end",
+  "s5_word_JSON5_noend",
+  "s5_word_json_x_end",
+  "s5_word_json_x_noend",
+  "s5_word_jsonyaml_end",
+  "s5_word_jsonyaml_noend",
+  "s5_word_EBNF123_end",
+  "s5_word_EBNF123_noend",
+  "s5_comment_json",
+  "s5_comment_yaml",
+  "s5_comment_ebnf",
+  "s5_neg_backslash",
+  "s5_neg_upper",
+  "s5_neg_space",
+  "s5_neg_U200B_start",
+  "s5_neg_U200B_comment",
+  "s5_neg_U0085_start",
+  "s5_neg_U0085_comment",
+  "s5_neg_U0000_start",
+  "s5_neg_U0000_comment",
+  "s5_neg_U2003_comment",
+  "s5_neg_U3000_comment",
+  "s5_neg_UFEFF_comment",
+  "s5_neg_U202F_comment"
+ ],
+ "S8-5-chars": [
+  "s5_char_U0001",
+  "s5_char_U0002",
+  "s5_char_U0003",
+  "s5_char_U0004",
+  "s5_char_U0005",
+  "s5_char_U0006",
+  "s5_char_U0007",
+  "s5_char_U0008",
+  "s5_char_U0009",
+  "s5_char_U000B",
+  "s5_char_U000C",
+  "s5_char_U000E",
+  "s5_char_U000F",
+  "s5_char_U0010",
+  "s5_char_U0011",
+  "s5_char_U0012",
+  "s5_char_U0013",
+  "s5_char_U0014",
+  "s5_char_U0015",
+  "s5_char_U0016",
+  "s5_char_U0017",
+  "s5_char_U0018",
+  "s5_char_U0019",
+  "s5_char_U001A",
+  "s5_char_U001B",
+  "s5_char_U001C",
+  "s5_char_U001D",
+  "s5_char_U001E",
+  "s5_char_U001F",
+  "s5_char_U0020",
+  "s5_char_U00A0",
+  "s5_chars_mixed"
+ ],
+ "S8-5-comment": [
+  "s5_comment_json",
+  "s5_comment_yaml",
+  "s5_comment_ebnf"
+ ],
+ "S8-5-negative": [
+  "s5_neg_backslash",
+  "s5_neg_upper",
+  "s5_neg_space",
+  "s5_neg_U200B_start",
+  "s5_neg_U200B_comment",
+  "s5_neg_U0085_start",
+  "s5_neg_U0085_comment",
+  "s5_neg_U0000_start",
+  "s5_neg_U0000_comment",
+  "s5_neg_U2003_comment",
+  "s5_neg_U3000_comment",
+  "s5_neg_UFEFF_comment",
+  "s5_neg_U202F_comment"
+ ],
+ "S8-5-suffix": [
+  "s5_word_JSON5_end",
+  "s5_word_JSON5_noend",
+  "s5_word_json_x_end",
+  "s5_word_json_x_noend",
+  "s5_word_jsonyaml_end",
+  "s5_word_jsonyaml_noend",
+  "s5_word_EBNF123_end",
+  "s5_word_EBNF123_noend"
+ ],
+ "S8-6": [
+  "s6_U2003_json_valid",
+  "s6_U2003_uml_valid",
+  "s6_U2003_json",
+  "s6_U2003_yaml",
+  "s6_U2003_ebnf",
+  "s6_U2003_json_spaces",
+  "s6_U3000_json_valid",
+  "s6_U3000_uml_valid",
+  "s6_U3000_json",
+  "s6_U3000_yaml",
+  "s6_U3000_ebnf",
+  "s6_U3000_json_spaces",
+  "s6_UFEFF_json_valid",
+  "s6_UFEFF_uml_valid",
+  "s6_UFEFF_json",
+  "s6_UFEFF_yaml",
+  "s6_UFEFF_ebnf",
+  "s6_UFEFF_json_spaces",
+  "s6_U202F_json_valid",
+  "s6_U202F_uml_valid",
+  "s6_U202F_json",
+  "s6_U202F_yaml",
+  "s6_U202F_ebnf",
+  "s6_U202F_json_spaces"
+ ],
+ "S8-7": [
+  "s7_puml_start",
+  "s7_puml_comment"
+ ],
+ "S8-8": [
+  "s8_banner_title",
+  "s8_banner_blueprint",
+  "s8_banner_style_background",
+  "s8_banner_skinparam_background",
+  "s8_banner_sketchy_shapes",
+  "s8_banner_header",
+  "s8_banner_legend",
+  "s8_banner_title_header_legend_blueprint",
+  "s8_banner_before_comment",
+  "s8_banner_before_block_comment",
+  "s8_banner_before_theme",
+  "s8_banner_before_option",
+  "s8_banner_before_variable",
+  "s8_banner_before_skinparam",
+  "s8_banner_before_front_matter",
+  "s8_banner_before_blank",
+  "s8_banner_before_comment_blank",
+  "s8_unsupported_title",
+  "s8_unsupported_blueprint",
+  "s8_unsupported_style_background",
+  "s8_unsupported_skinparam_background",
+  "s8_unsupported_sketchy_shapes",
+  "s8_unsupported_header",
+  "s8_unsupported_legend",
+  "s8_unsupported_title_header_legend_blueprint",
+  "s8_unsupported_before_comment",
+  "s8_unsupported_before_block_comment",
+  "s8_unsupported_before_theme",
+  "s8_unsupported_before_option",
+  "s8_unsupported_before_variable",
+  "s8_unsupported_before_skinparam",
+  "s8_unsupported_before_front_matter",
+  "s8_unsupported_before_blank",
+  "s8_unsupported_before_comment_blank",
+  "s8_json_title",
+  "s8_json_blueprint",
+  "s8_json_style_background",
+  "s8_json_skinparam_background",
+  "s8_json_sketchy_shapes",
+  "s8_json_header",
+  "s8_json_legend",
+  "s8_json_title_header_legend_blueprint",
+  "s8_json_before_comment",
+  "s8_json_before_block_comment",
+  "s8_json_before_theme",
+  "s8_json_before_option",
+  "s8_json_before_variable",
+  "s8_json_before_skinparam",
+  "s8_json_before_front_matter",
+  "s8_json_before_blank",
+  "s8_json_before_comment_blank",
+  "s8_yaml_title",
+  "s8_yaml_blueprint",
+  "s8_yaml_style_background",
+  "s8_yaml_skinparam_background",
+  "s8_yaml_sketchy_shapes",
+  "s8_yaml_header",
+  "s8_yaml_legend",
+  "s8_yaml_title_header_legend_blueprint",
+  "s8_yaml_before_comment",
+  "s8_yaml_before_block_comment",
+  "s8_yaml_before_theme",
+  "s8_yaml_before_option",
+  "s8_yaml_before_variable",
+  "s8_yaml_before_skinparam",
+  "s8_yaml_before_front_matter",
+  "s8_yaml_before_blank",
+  "s8_yaml_before_comment_blank",
+  "s8_ebnf_title",
+  "s8_ebnf_blueprint",
+  "s8_ebnf_style_background",
+  "s8_ebnf_skinparam_background",
+  "s8_ebnf_sketchy_shapes",
+  "s8_ebnf_header",
+  "s8_ebnf_legend",
+  "s8_ebnf_title_header_legend_blueprint",
+  "s8_ebnf_before_comment",
+  "s8_ebnf_before_block_comment",
+  "s8_ebnf_before_theme",
+  "s8_ebnf_before_option",
+  "s8_ebnf_before_variable",
+  "s8_ebnf_before_skinparam",
+  "s8_ebnf_before_front_matter",
+  "s8_ebnf_before_blank",
+  "s8_ebnf_before_comment_blank"
+ ],
+ "S8-8-before": [
+  "s8_banner_before_comment",
+  "s8_banner_before_block_comment",
+  "s8_banner_before_theme",
+  "s8_banner_before_option",
+  "s8_banner_before_variable",
+  "s8_banner_before_skinparam",
+  "s8_banner_before_front_matter",
+  "s8_banner_before_blank",
+  "s8_banner_before_comment_blank",
+  "s8_unsupported_before_comment",
+  "s8_unsupported_before_block_comment",
+  "s8_unsupported_before_theme",
+  "s8_unsupported_before_option",
+  "s8_unsupported_before_variable",
+  "s8_unsupported_before_skinparam",
+  "s8_unsupported_before_front_matter",
+  "s8_unsupported_before_blank",
+  "s8_unsupported_before_comment_blank",
+  "s8_json_before_comment",
+  "s8_json_before_block_comment",
+  "s8_json_before_theme",
+  "s8_json_before_option",
+  "s8_json_before_variable",
+  "s8_json_before_skinparam",
+  "s8_json_before_front_matter",
+  "s8_json_before_blank",
+  "s8_json_before_comment_blank",
+  "s8_yaml_before_comment",
+  "s8_yaml_before_block_comment",
+  "s8_yaml_before_theme",
+  "s8_yaml_before_option",
+  "s8_yaml_before_variable",
+  "s8_yaml_before_skinparam",
+  "s8_yaml_before_front_matter",
+  "s8_yaml_before_blank",
+  "s8_yaml_before_comment_blank",
+  "s8_ebnf_before_comment",
+  "s8_ebnf_before_block_comment",
+  "s8_ebnf_before_theme",
+  "s8_ebnf_before_option",
+  "s8_ebnf_before_variable",
+  "s8_ebnf_before_skinparam",
+  "s8_ebnf_before_front_matter",
+  "s8_ebnf_before_blank",
+  "s8_ebnf_before_comment_blank"
+ ],
+ "S8-9": [
+  "s9_banner_title",
+  "s9_json_title",
+  "s9_yaml_title",
+  "s9_ebnf_title",
+  "s9_unsupported_title",
+  "s9_banner_comment",
+  "s9_banner_comment_before",
+  "s9_unsupported_comment",
+  "s9_unsupported_comment_before",
+  "s9_json_comment",
+  "s9_json_comment_before",
+  "s9_yaml_comment",
+  "s9_yaml_comment_before",
+  "s9_ebnf_comment",
+  "s9_ebnf_comment_before",
+  "k148c_empty_none_theme_comment"
+ ],
+ "THEME": [
+  "theme__none__fail_banner",
+  "theme__none__fail_unsupported",
+  "theme__none__fail_json",
+  "theme__none__fail_yaml",
+  "theme__none__fail_ebnf",
+  "theme__none__drawn_uml",
+  "theme__none__drawn_json",
+  "theme__none__drawn_yaml",
+  "theme__none__drawn_ebnf",
+  "theme_amiga_fail_banner",
+  "theme_amiga_fail_unsupported",
+  "theme_amiga_fail_json",
+  "theme_amiga_fail_yaml",
+  "theme_amiga_fail_ebnf",
+  "theme_amiga_drawn_uml",
+  "theme_amiga_drawn_json",
+  "theme_amiga_drawn_yaml",
+  "theme_amiga_drawn_ebnf",
+  "theme_aws-orange_fail_banner",
+  "theme_aws-orange_fail_unsupported",
+  "theme_aws-orange_fail_json",
+  "theme_aws-orange_fail_yaml",
+  "theme_aws-orange_fail_ebnf",
+  "theme_aws-orange_drawn_uml",
+  "theme_aws-orange_drawn_json",
+  "theme_aws-orange_drawn_yaml",
+  "theme_aws-orange_drawn_ebnf",
+  "theme_black-knight_fail_banner",
+  "theme_black-knight_fail_unsupported",
+  "theme_black-knight_fail_json",
+  "theme_black-knight_fail_yaml",
+  "theme_black-knight_fail_ebnf",
+  "theme_black-knight_drawn_uml",
+  "theme_black-knight_drawn_json",
+  "theme_black-knight_drawn_yaml",
+  "theme_black-knight_drawn_ebnf",
+  "theme_bluegray_fail_banner",
+  "theme_bluegray_fail_unsupported",
+  "theme_bluegray_fail_json",
+  "theme_bluegray_fail_yaml",
+  "theme_bluegray_fail_ebnf",
+  "theme_bluegray_drawn_uml",
+  "theme_bluegray_drawn_json",
+  "theme_bluegray_drawn_yaml",
+  "theme_bluegray_drawn_ebnf",
+  "theme_blueprint_fail_banner",
+  "theme_blueprint_fail_unsupported",
+  "theme_blueprint_fail_json",
+  "theme_blueprint_fail_yaml",
+  "theme_blueprint_fail_ebnf",
+  "theme_blueprint_drawn_uml",
+  "theme_blueprint_drawn_json",
+  "theme_blueprint_drawn_yaml",
+  "theme_blueprint_drawn_ebnf",
+  "theme_carbon-gray_fail_banner",
+  "theme_carbon-gray_fail_unsupported",
+  "theme_carbon-gray_fail_json",
+  "theme_carbon-gray_fail_yaml",
+  "theme_carbon-gray_fail_ebnf",
+  "theme_carbon-gray_drawn_uml",
+  "theme_carbon-gray_drawn_json",
+  "theme_carbon-gray_drawn_yaml",
+  "theme_carbon-gray_drawn_ebnf",
+  "theme_cerulean_fail_banner",
+  "theme_cerulean_fail_unsupported",
+  "theme_cerulean_fail_json",
+  "theme_cerulean_fail_yaml",
+  "theme_cerulean_fail_ebnf",
+  "theme_cerulean_drawn_uml",
+  "theme_cerulean_drawn_json",
+  "theme_cerulean_drawn_yaml",
+  "theme_cerulean_drawn_ebnf",
+  "theme_cerulean-outline_fail_banner",
+  "theme_cerulean-outline_fail_unsupported",
+  "theme_cerulean-outline_fail_json",
+  "theme_cerulean-outline_fail_yaml",
+  "theme_cerulean-outline_fail_ebnf",
+  "theme_cerulean-outline_drawn_uml",
+  "theme_cerulean-outline_drawn_json",
+  "theme_cerulean-outline_drawn_yaml",
+  "theme_cerulean-outline_drawn_ebnf",
+  "theme_cloudscape-design_fail_banner",
+  "theme_cloudscape-design_fail_unsupported",
+  "theme_cloudscape-design_fail_json",
+  "theme_cloudscape-design_fail_yaml",
+  "theme_cloudscape-design_fail_ebnf",
+  "theme_cloudscape-design_drawn_uml",
+  "theme_cloudscape-design_drawn_json",
+  "theme_cloudscape-design_drawn_yaml",
+  "theme_cloudscape-design_drawn_ebnf",
+  "theme_crt-amber_fail_banner",
+  "theme_crt-amber_fail_unsupported",
+  "theme_crt-amber_fail_json",
+  "theme_crt-amber_fail_yaml",
+  "theme_crt-amber_fail_ebnf",
+  "theme_crt-amber_drawn_uml",
+  "theme_crt-amber_drawn_json",
+  "theme_crt-amber_drawn_yaml",
+  "theme_crt-amber_drawn_ebnf",
+  "theme_crt-green_fail_banner",
+  "theme_crt-green_fail_unsupported",
+  "theme_crt-green_fail_json",
+  "theme_crt-green_fail_yaml",
+  "theme_crt-green_fail_ebnf",
+  "theme_crt-green_drawn_uml",
+  "theme_crt-green_drawn_json",
+  "theme_crt-green_drawn_yaml",
+  "theme_crt-green_drawn_ebnf",
+  "theme_cyborg_fail_banner",
+  "theme_cyborg_fail_unsupported",
+  "theme_cyborg_fail_json",
+  "theme_cyborg_fail_yaml",
+  "theme_cyborg_fail_ebnf",
+  "theme_cyborg_drawn_uml",
+  "theme_cyborg_drawn_json",
+  "theme_cyborg_drawn_yaml",
+  "theme_cyborg_drawn_ebnf",
+  "theme_cyborg-outline_fail_banner",
+  "theme_cyborg-outline_fail_unsupported",
+  "theme_cyborg-outline_fail_json",
+  "theme_cyborg-outline_fail_yaml",
+  "theme_cyborg-outline_fail_ebnf",
+  "theme_cyborg-outline_drawn_uml",
+  "theme_cyborg-outline_drawn_json",
+  "theme_cyborg-outline_drawn_yaml",
+  "theme_cyborg-outline_drawn_ebnf",
+  "theme_hacker_fail_banner",
+  "theme_hacker_fail_unsupported",
+  "theme_hacker_fail_json",
+  "theme_hacker_fail_yaml",
+  "theme_hacker_fail_ebnf",
+  "theme_hacker_drawn_uml",
+  "theme_hacker_drawn_json",
+  "theme_hacker_drawn_yaml",
+  "theme_hacker_drawn_ebnf",
+  "theme_lightgray_fail_banner",
+  "theme_lightgray_fail_unsupported",
+  "theme_lightgray_fail_json",
+  "theme_lightgray_fail_yaml",
+  "theme_lightgray_fail_ebnf",
+  "theme_lightgray_drawn_uml",
+  "theme_lightgray_drawn_json",
+  "theme_lightgray_drawn_yaml",
+  "theme_lightgray_drawn_ebnf",
+  "theme_mars_fail_banner",
+  "theme_mars_fail_unsupported",
+  "theme_mars_fail_json",
+  "theme_mars_fail_yaml",
+  "theme_mars_fail_ebnf",
+  "theme_mars_drawn_uml",
+  "theme_mars_drawn_json",
+  "theme_mars_drawn_yaml",
+  "theme_mars_drawn_ebnf",
+  "theme_materia_fail_banner",
+  "theme_materia_fail_unsupported",
+  "theme_materia_fail_json",
+  "theme_materia_fail_yaml",
+  "theme_materia_fail_ebnf",
+  "theme_materia_drawn_uml",
+  "theme_materia_drawn_json",
+  "theme_materia_drawn_yaml",
+  "theme_materia_drawn_ebnf",
+  "theme_materia-outline_fail_banner",
+  "theme_materia-outline_fail_unsupported",
+  "theme_materia-outline_fail_json",
+  "theme_materia-outline_fail_yaml",
+  "theme_materia-outline_fail_ebnf",
+  "theme_materia-outline_drawn_uml",
+  "theme_materia-outline_drawn_json",
+  "theme_materia-outline_drawn_yaml",
+  "theme_materia-outline_drawn_ebnf",
+  "theme_metal_fail_banner",
+  "theme_metal_fail_unsupported",
+  "theme_metal_fail_json",
+  "theme_metal_fail_yaml",
+  "theme_metal_fail_ebnf",
+  "theme_metal_drawn_uml",
+  "theme_metal_drawn_json",
+  "theme_metal_drawn_yaml",
+  "theme_metal_drawn_ebnf",
+  "theme_mimeograph_fail_banner",
+  "theme_mimeograph_fail_unsupported",
+  "theme_mimeograph_fail_json",
+  "theme_mimeograph_fail_yaml",
+  "theme_mimeograph_fail_ebnf",
+  "theme_mimeograph_drawn_uml",
+  "theme_mimeograph_drawn_json",
+  "theme_mimeograph_drawn_yaml",
+  "theme_mimeograph_drawn_ebnf",
+  "theme_minty_fail_banner",
+  "theme_minty_fail_unsupported",
+  "theme_minty_fail_json",
+  "theme_minty_fail_yaml",
+  "theme_minty_fail_ebnf",
+  "theme_minty_drawn_uml",
+  "theme_minty_drawn_json",
+  "theme_minty_drawn_yaml",
+  "theme_minty_drawn_ebnf",
+  "theme_mono_fail_banner",
+  "theme_mono_fail_unsupported",
+  "theme_mono_fail_json",
+  "theme_mono_fail_yaml",
+  "theme_mono_fail_ebnf",
+  "theme_mono_drawn_uml",
+  "theme_mono_drawn_json",
+  "theme_mono_drawn_yaml",
+  "theme_mono_drawn_ebnf",
+  "theme_plain_fail_banner",
+  "theme_plain_fail_unsupported",
+  "theme_plain_fail_json",
+  "theme_plain_fail_yaml",
+  "theme_plain_fail_ebnf",
+  "theme_plain_drawn_uml",
+  "theme_plain_drawn_json",
+  "theme_plain_drawn_yaml",
+  "theme_plain_drawn_ebnf",
+  "theme_reddress-darkblue_fail_banner",
+  "theme_reddress-darkblue_fail_unsupported",
+  "theme_reddress-darkblue_fail_json",
+  "theme_reddress-darkblue_fail_yaml",
+  "theme_reddress-darkblue_fail_ebnf",
+  "theme_reddress-darkblue_drawn_uml",
+  "theme_reddress-darkblue_drawn_json",
+  "theme_reddress-darkblue_drawn_yaml",
+  "theme_reddress-darkblue_drawn_ebnf",
+  "theme_reddress-darkgreen_fail_banner",
+  "theme_reddress-darkgreen_fail_unsupported",
+  "theme_reddress-darkgreen_fail_json",
+  "theme_reddress-darkgreen_fail_yaml",
+  "theme_reddress-darkgreen_fail_ebnf",
+  "theme_reddress-darkgreen_drawn_uml",
+  "theme_reddress-darkgreen_drawn_json",
+  "theme_reddress-darkgreen_drawn_yaml",
+  "theme_reddress-darkgreen_drawn_ebnf",
+  "theme_reddress-darkorange_fail_banner",
+  "theme_reddress-darkorange_fail_unsupported",
+  "theme_reddress-darkorange_fail_json",
+  "theme_reddress-darkorange_fail_yaml",
+  "theme_reddress-darkorange_fail_ebnf",
+  "theme_reddress-darkorange_drawn_uml",
+  "theme_reddress-darkorange_drawn_json",
+  "theme_reddress-darkorange_drawn_yaml",
+  "theme_reddress-darkorange_drawn_ebnf",
+  "theme_reddress-darkred_fail_banner",
+  "theme_reddress-darkred_fail_unsupported",
+  "theme_reddress-darkred_fail_json",
+  "theme_reddress-darkred_fail_yaml",
+  "theme_reddress-darkred_fail_ebnf",
+  "theme_reddress-darkred_drawn_uml",
+  "theme_reddress-darkred_drawn_json",
+  "theme_reddress-darkred_drawn_yaml",
+  "theme_reddress-darkred_drawn_ebnf",
+  "theme_reddress-lightblue_fail_banner",
+  "theme_reddress-lightblue_fail_unsupported",
+  "theme_reddress-lightblue_fail_json",
+  "theme_reddress-lightblue_fail_yaml",
+  "theme_reddress-lightblue_fail_ebnf",
+  "theme_reddress-lightblue_drawn_uml",
+  "theme_reddress-lightblue_drawn_json",
+  "theme_reddress-lightblue_drawn_yaml",
+  "theme_reddress-lightblue_drawn_ebnf",
+  "theme_reddress-lightgreen_fail_banner",
+  "theme_reddress-lightgreen_fail_unsupported",
+  "theme_reddress-lightgreen_fail_json",
+  "theme_reddress-lightgreen_fail_yaml",
+  "theme_reddress-lightgreen_fail_ebnf",
+  "theme_reddress-lightgreen_drawn_uml",
+  "theme_reddress-lightgreen_drawn_json",
+  "theme_reddress-lightgreen_drawn_yaml",
+  "theme_reddress-lightgreen_drawn_ebnf",
+  "theme_reddress-lightorange_fail_banner",
+  "theme_reddress-lightorange_fail_unsupported",
+  "theme_reddress-lightorange_fail_json",
+  "theme_reddress-lightorange_fail_yaml",
+  "theme_reddress-lightorange_fail_ebnf",
+  "theme_reddress-lightorange_drawn_uml",
+  "theme_reddress-lightorange_drawn_json",
+  "theme_reddress-lightorange_drawn_yaml",
+  "theme_reddress-lightorange_drawn_ebnf",
+  "theme_reddress-lightred_fail_banner",
+  "theme_reddress-lightred_fail_unsupported",
+  "theme_reddress-lightred_fail_json",
+  "theme_reddress-lightred_fail_yaml",
+  "theme_reddress-lightred_fail_ebnf",
+  "theme_reddress-lightred_drawn_uml",
+  "theme_reddress-lightred_drawn_json",
+  "theme_reddress-lightred_drawn_yaml",
+  "theme_reddress-lightred_drawn_ebnf",
+  "theme_sandstone_fail_banner",
+  "theme_sandstone_fail_unsupported",
+  "theme_sandstone_fail_json",
+  "theme_sandstone_fail_yaml",
+  "theme_sandstone_fail_ebnf",
+  "theme_sandstone_drawn_uml",
+  "theme_sandstone_drawn_json",
+  "theme_sandstone_drawn_yaml",
+  "theme_sandstone_drawn_ebnf",
+  "theme_silver_fail_banner",
+  "theme_silver_fail_unsupported",
+  "theme_silver_fail_json",
+  "theme_silver_fail_yaml",
+  "theme_silver_fail_ebnf",
+  "theme_silver_drawn_uml",
+  "theme_silver_drawn_json",
+  "theme_silver_drawn_yaml",
+  "theme_silver_drawn_ebnf",
+  "theme_sketchy_fail_banner",
+  "theme_sketchy_fail_unsupported",
+  "theme_sketchy_fail_json",
+  "theme_sketchy_fail_yaml",
+  "theme_sketchy_fail_ebnf",
+  "theme_sketchy_drawn_uml",
+  "theme_sketchy_drawn_json",
+  "theme_sketchy_drawn_yaml",
+  "theme_sketchy_drawn_ebnf",
+  "theme_sketchy-outline_fail_banner",
+  "theme_sketchy-outline_fail_unsupported",
+  "theme_sketchy-outline_fail_json",
+  "theme_sketchy-outline_fail_yaml",
+  "theme_sketchy-outline_fail_ebnf",
+  "theme_sketchy-outline_drawn_uml",
+  "theme_sketchy-outline_drawn_json",
+  "theme_sketchy-outline_drawn_yaml",
+  "theme_sketchy-outline_drawn_ebnf",
+  "theme_spacelab_fail_banner",
+  "theme_spacelab_fail_unsupported",
+  "theme_spacelab_fail_json",
+  "theme_spacelab_fail_yaml",
+  "theme_spacelab_fail_ebnf",
+  "theme_spacelab_drawn_uml",
+  "theme_spacelab_drawn_json",
+  "theme_spacelab_drawn_yaml",
+  "theme_spacelab_drawn_ebnf",
+  "theme_spacelab-white_fail_banner",
+  "theme_spacelab-white_fail_unsupported",
+  "theme_spacelab-white_fail_json",
+  "theme_spacelab-white_fail_yaml",
+  "theme_spacelab-white_fail_ebnf",
+  "theme_spacelab-white_drawn_uml",
+  "theme_spacelab-white_drawn_json",
+  "theme_spacelab-white_drawn_yaml",
+  "theme_spacelab-white_drawn_ebnf",
+  "theme_sunlust_fail_banner",
+  "theme_sunlust_fail_unsupported",
+  "theme_sunlust_fail_json",
+  "theme_sunlust_fail_yaml",
+  "theme_sunlust_fail_ebnf",
+  "theme_sunlust_drawn_uml",
+  "theme_sunlust_drawn_json",
+  "theme_sunlust_drawn_yaml",
+  "theme_sunlust_drawn_ebnf",
+  "theme_superhero_fail_banner",
+  "theme_superhero_fail_unsupported",
+  "theme_superhero_fail_json",
+  "theme_superhero_fail_yaml",
+  "theme_superhero_fail_ebnf",
+  "theme_superhero_drawn_uml",
+  "theme_superhero_drawn_json",
+  "theme_superhero_drawn_yaml",
+  "theme_superhero_drawn_ebnf",
+  "theme_superhero-outline_fail_banner",
+  "theme_superhero-outline_fail_unsupported",
+  "theme_superhero-outline_fail_json",
+  "theme_superhero-outline_fail_yaml",
+  "theme_superhero-outline_fail_ebnf",
+  "theme_superhero-outline_drawn_uml",
+  "theme_superhero-outline_drawn_json",
+  "theme_superhero-outline_drawn_yaml",
+  "theme_superhero-outline_drawn_ebnf",
+  "theme_toy_fail_banner",
+  "theme_toy_fail_unsupported",
+  "theme_toy_fail_json",
+  "theme_toy_fail_yaml",
+  "theme_toy_fail_ebnf",
+  "theme_toy_drawn_uml",
+  "theme_toy_drawn_json",
+  "theme_toy_drawn_yaml",
+  "theme_toy_drawn_ebnf",
+  "theme_united_fail_banner",
+  "theme_united_fail_unsupported",
+  "theme_united_fail_json",
+  "theme_united_fail_yaml",
+  "theme_united_fail_ebnf",
+  "theme_united_drawn_uml",
+  "theme_united_drawn_json",
+  "theme_united_drawn_yaml",
+  "theme_united_drawn_ebnf",
+  "theme_vibrant_fail_banner",
+  "theme_vibrant_fail_unsupported",
+  "theme_vibrant_fail_json",
+  "theme_vibrant_fail_yaml",
+  "theme_vibrant_fail_ebnf",
+  "theme_vibrant_drawn_uml",
+  "theme_vibrant_drawn_json",
+  "theme_vibrant_drawn_yaml",
+  "theme_vibrant_drawn_ebnf"
+ ],
+ "TWIN": [
+  "twin_ebnf",
+  "twin_json",
+  "twin_yaml",
+  "twin_unsupported",
+  "twin_banner"
+ ],
+ "TWIN-BASE": [
+  "base_banner",
+  "base_unsupported",
+  "base_json",
+  "base_yaml",
+  "base_ebnf"
+ ],
+ "VALID-kinds": [
+  "valid_chart",
+  "valid_creole",
+  "valid_ebnf",
+  "valid_gantt",
+  "valid_json",
+  "valid_mindmap",
+  "valid_nwdiag",
+  "valid_packetdiag",
+  "valid_project",
+  "valid_regex",
+  "valid_salt",
+  "valid_uml",
+  "valid_wbs",
+  "valid_yaml"
+ ],
+ "VALID-uml-types": [
+  "valid_uml_class",
+  "valid_uml_usecase",
+  "valid_uml_component",
+  "valid_uml_state",
+  "valid_uml_activity",
+  "valid_uml_object",
+  "valid_uml_deployment",
+  "valid_uml_sequence_rich",
+  "valid_uml_link",
+  "valid_uml_handwritten",
+  "valid_uml_creole_marks",
+  "valid_uml_colored"
+ ]
+}

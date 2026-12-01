@@ -1,0 +1,1138 @@
+{
+ "banner failed": {
+  "light": 109,
+  "dark": 109
+ },
+ "drawn @startchart": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startcreole": {
+  "light": 10,
+  "dark": 10
+ },
+ "drawn @startebnf": {
+  "light": 114,
+  "dark": 114
+ },
+ "drawn @startgantt": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startjson": {
+  "light": 76,
+  "dark": 76
+ },
+ "drawn @startmindmap": {
+  "light": 10,
+  "dark": 10
+ },
+ "drawn @startnwdiag": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startpacketdiag": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startproject": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startregex": {
+  "light": 1,
+  "dark": 1
+ },
+ "drawn @startsalt": {
+  "light": 11,
+  "dark": 11
+ },
+ "drawn @startuml": {
+  "light": 213,
+  "dark": 213
+ },
+ "drawn @startwbs": {
+  "light": 8,
+  "dark": 8
+ },
+ "drawn @startyaml": {
+  "light": 60,
+  "dark": 60
+ },
+ "drawn @startyamlx": {
+  "light": 3,
+  "dark": 3
+ },
+ "ebnf failed": {
+  "light": 129,
+  "dark": 129
+ },
+ "json failed": {
+  "light": 159,
+  "dark": 159
+ },
+ "THEME-_none_ banner failed": {
+  "light": 2,
+  "dark": 2
+ },
+ "THEME-_none_ drawn": {
+  "light": 4,
+  "dark": 4
+ },
+ "THEME-_none_ ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-_none_ json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-_none_ unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-_none_ yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-amiga banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-amiga drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-amiga ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-amiga json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-amiga unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-amiga yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-aws-orange banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-aws-orange drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-aws-orange ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-aws-orange json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-aws-orange unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-aws-orange yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-black-knight banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-black-knight drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-black-knight ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-black-knight json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-black-knight unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-black-knight yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-bluegray banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-bluegray drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-bluegray ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-bluegray json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-bluegray unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-bluegray yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-blueprint banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-blueprint drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-blueprint ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-blueprint json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-blueprint unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-blueprint yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-carbon-gray banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-carbon-gray drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-carbon-gray ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-carbon-gray json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-carbon-gray unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-carbon-gray yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-cerulean ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean-outline banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean-outline drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-cerulean-outline ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean-outline json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean-outline unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cerulean-outline yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cloudscape-design banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cloudscape-design drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-cloudscape-design ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cloudscape-design json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cloudscape-design unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cloudscape-design yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-amber banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-amber drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-crt-amber ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-amber json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-amber unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-amber yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-green banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-green drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-crt-green ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-green json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-green unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-crt-green yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-cyborg ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg-outline banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg-outline drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-cyborg-outline ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg-outline json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg-outline unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-cyborg-outline yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-hacker banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-hacker drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-hacker ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-hacker json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-hacker unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-hacker yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-lightgray banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-lightgray drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-lightgray ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-lightgray json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-lightgray unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-lightgray yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mars banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mars drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-mars ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mars json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mars unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mars yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-materia ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia-outline banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia-outline drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-materia-outline ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia-outline json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia-outline unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-materia-outline yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-metal banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-metal drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-metal ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-metal json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-metal unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-metal yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mimeograph banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mimeograph drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-mimeograph ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mimeograph json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mimeograph unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mimeograph yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-minty banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-minty drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-minty ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-minty json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-minty unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-minty yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mono banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mono drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-mono ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mono json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mono unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-mono yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-plain banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-plain drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-plain ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-plain json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-plain unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-plain yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkblue banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkblue drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-darkblue ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkblue json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkblue unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkblue yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkgreen banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkgreen drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-darkgreen ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkgreen json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkgreen unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkgreen yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkorange banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkorange drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-darkorange ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkorange json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkorange unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkorange yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkred banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkred drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-darkred ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkred json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkred unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-darkred yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightblue banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightblue drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-lightblue ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightblue json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightblue unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightblue yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightgreen banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightgreen drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-lightgreen ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightgreen json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightgreen unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightgreen yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightorange banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightorange drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-lightorange ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightorange json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightorange unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightorange yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightred banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightred drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-reddress-lightred ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightred json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightred unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-reddress-lightred yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sandstone banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sandstone drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-sandstone ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sandstone json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sandstone unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sandstone yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-silver banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-silver drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-silver ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-silver json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-silver unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-silver yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-sketchy ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy-outline banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy-outline drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-sketchy-outline ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy-outline json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy-outline unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sketchy-outline yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-spacelab ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab-white banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab-white drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-spacelab-white ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab-white json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab-white unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-spacelab-white yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sunlust banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sunlust drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-sunlust ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sunlust json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sunlust unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-sunlust yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-superhero ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero-outline banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero-outline drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-superhero-outline ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero-outline json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero-outline unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-superhero-outline yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-toy banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-toy drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-toy ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-toy json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-toy unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-toy yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-united banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-united drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-united ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-united json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-united unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-united yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-vibrant banner failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-vibrant drawn": {
+  "light": 5,
+  "dark": 5
+ },
+ "THEME-vibrant ebnf failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-vibrant json failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-vibrant unsupported failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "THEME-vibrant yaml failed": {
+  "light": 1,
+  "dark": 1
+ },
+ "unsupported failed": {
+  "light": 93,
+  "dark": 93
+ },
+ "yaml failed": {
+  "light": 102,
+  "dark": 102
+ }
+}
