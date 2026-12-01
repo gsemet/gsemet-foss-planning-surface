@@ -1,0 +1,113 @@
+<h2 dir="auto">Summary</h2>
+<p dir="auto">The requirement that says when a failed PlantUML figure shows its source<br>
+(SwRS-MDOKFSTUDIO-DIAG-032, still proposed) does not match the page merged in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6645667203" data-permission-text="Title is private" data-url="https://github.com/gsemet/markdown-okf-schema-studio/issues/553" data-hovercard-type="pull_request" data-hovercard-url="/gsemet/markdown-okf-schema-studio/pull/553/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/pull/553">#553</a> in two of its<br>
+statements: which characters before <code class="notranslate">@start</code> give the engine's error banner (four kinds of space and<br>
+the U+0000 character were described wrongly), and that a failed JSON, YAML or EBNF diagram reached<br>
+only through an include counts as drawn. This corrects the requirement documents; no code, test or<br>
+behaviour changes.</p>
+<h2 dir="auto">Deliverables</h2>
+<p dir="auto">What the requirement says, before and after. "Banner" is the error picture the PlantUML engine draws<br>
+for a source it cannot read; <code class="notranslate">error</code> is the state of a figure that failed.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Case, before <code class="notranslate">@start</code></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Characters skipped to find the start line</td>
+<td>U+0000 to U+0020 and no-break spaces</td>
+<td>U+0001 to U+0020 and no-break spaces</td>
+</tr>
+<tr>
+<td>U+2003, U+3000, U+FEFF or U+202F at the very start of the block</td>
+<td>banner</td>
+<td>trimmed off by the page: a valid diagram is drawn; JSON, YAML or EBNF that does not parse ends in <code class="notranslate">error</code>, source shown, under its own message</td>
+</tr>
+<tr>
+<td>The same four characters under a comment</td>
+<td>banner</td>
+<td>banner</td>
+</tr>
+<tr>
+<td>U+200B or U+0085, at the start of the block or under a comment</td>
+<td>banner</td>
+<td>banner</td>
+</tr>
+<tr>
+<td>U+0000 typed in a fenced block</td>
+<td>a start line is found</td>
+<td>Markdown turns it into U+FFFD: banner</td>
+</tr>
+<tr>
+<td>U+0000 in a <code class="notranslate">.puml</code> file</td>
+<td>a start line is found</td>
+<td>the page does not hold the character: JSON that does not parse ends in <code class="notranslate">error</code>, source shown, under its own message</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Known issue on the diagram kind</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A failed JSON, YAML or EBNF diagram reached only through an include</td>
+<td>counts as drawn</td>
+<td>statement removed</td>
+</tr>
+<tr>
+<td>Start-line forms the row was checked against</td>
+<td>"the start-line forms the verification lists"</td>
+<td>"the start-line forms it names"</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li><code class="notranslate">requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-032.md</code>: the scenario row on the start<br>
+line is corrected, two scenario rows are added (the four trimmed characters; U+0000 in a <code class="notranslate">.puml</code><br>
+file), and the known issue on the diagram kind is shortened.</li>
+<li><code class="notranslate">requirements/tiers/log.md</code>: a 2026-12-01 entry records the corrections; earlier entries are kept.</li>
+</ul>
+<h2 dir="auto">Impacts</h2>
+<p dir="auto">No visual change: requirement documents only; the extension behaves as before.</p>
+<h2 dir="auto">Blast radius</h2>
+<ul dir="auto">
+<li><strong>1</strong>: local and isolated; a plain <code class="notranslate">git revert</code> restores the previous behaviour.</li>
+</ul>
+<p dir="auto">Grade: 1. Two requirement documents; nothing that ships or runs changes.</p>
+<h2 dir="auto">Test plan</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> New or changed tests (they fail on the previous code): none, no behaviour change</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Requirements: SwRS-MDOKFSTUDIO-DIAG-032 corrected, status unchanged (proposed); no marker moved<br>
+or added. Its markers: source <code class="notranslate">src/page/modules/plantumlDiagram.ts</code> and<br>
+<code class="notranslate">src/core/preview/styles/contentBlockStyles.markers.ts</code>; tests<br>
+<code class="notranslate">test/page/modules/plantumlDiagram.test.ts</code>, <code class="notranslate">test/page/plantumlErrorPicture.test.ts</code>,<br>
+<code class="notranslate">test/core/preview/diagReq.styles.requirements.test.ts</code> and<br>
+<code class="notranslate">test/visual/scenarioDefinitions2.ts</code>. <code class="notranslate">just requirements-update</code> regenerated nothing</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Changelog: no user-facing change</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Local gates: <code class="notranslate">just preflight</code> at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/e9223d00f41b53b715ccad61ad6372981fde107f/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/e9223d00f41b53b715ccad61ad6372981fde107f"><tt>e9223d0</tt></a> on Windows (static stage) passed: unit tests 5576<br>
+passed, 0 failed, 8 skipped; Python tests 298 passed; requirements 1231, 0 errors.<br>
+<code class="notranslate">okfreq validate --check-links --project-root .</code> and <code class="notranslate">okfreq update-coverage requirements --check</code><br>
+passed (0 errors, no file to change)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Review: independent review passed at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/e9223d00f41b53b715ccad61ad6372981fde107f/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/e9223d00f41b53b715ccad61ad6372981fde107f"><tt>e9223d0</tt></a> (reviewed as the working tree on <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/011f0f5e5e3aa9209214e4da637013e15b5a064c/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/011f0f5e5e3aa9209214e4da637013e15b5a064c"><tt>011f0f5</tt></a>, then<br>
+committed unchanged)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> CI green: at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/gsemet/markdown-okf-schema-studio/commit/e9223d00f41b53b715ccad61ad6372981fde107f/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/commit/e9223d00f41b53b715ccad61ad6372981fde107f"><tt>e9223d0</tt></a>, <code class="notranslate">static</code>, <code class="notranslate">static-windows</code>, <code class="notranslate">visual</code>, <code class="notranslate">visual-2</code>, <code class="notranslate">viewer-graph</code>, <code class="notranslate">report</code><br>
+and <code class="notranslate">checks</code> passed; the real VS Code, performance, release and site jobs were skipped, as on<br>
+any pull request</li>
+</ul>
+<h2 dir="auto">Known gaps</h2>
+<ul dir="auto">
+<li>No automated test holds the cases of the two new scenario rows (U+2003, U+3000, U+FEFF or U+202F<br>
+at the very start of a block; U+0000 in a <code class="notranslate">.puml</code> file). This change edits requirement documents<br>
+only and adds no test.</li>
+</ul>
+<p dir="auto">🤖 Generated with <a href="https://claude.com/claude-code" rel="nofollow">Claude Code</a></p>

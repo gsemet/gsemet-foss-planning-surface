@@ -1,6 +1,6 @@
 ## Summary
 
-A batch could hold only one release, and a release could leave its batch only to the trash, even after it had pushed a tag, which then left the batch with nothing to show for it; a release that acted and could not finish kept its batch from closing. Any change request can now leave a batch on the user's word, a batch can hold several releases that run one at a time, and a release that did something irreversible stays until it is released or declared abandoned.
+A batch could hold only one release, and a release could leave its batch only to the trash, even after it had pushed a tag, which then left the batch with nothing to show for it; a release that acted and could not finish kept its batch from closing. Any change request (CR) can now leave a batch on the user's word, a batch can hold several releases that run one at a time, and a release that did something irreversible stays until it is released or declared abandoned.
 
 ## Deliverables
 
@@ -45,7 +45,7 @@ Records written by earlier versions keep working: the single batch-level grant i
 
 ## Blast radius
 
-Grade: 3. It changes the batch record, the rails of irreversible release actions and the stack and series order, and every running batch reads the new code as soon as it is installed. A revert restores the old rules, but a record already holding several releases or an abandoned one would not fit them; a board server still running an older build should be restarted, since it does not know the new status.
+Grade: 3. It changes the batch record, the rails of irreversible release actions and the stack and series order, and every running batch reads the new code as soon as it is installed. A revert restores the old rules, but a record already holding several releases or an abandoned one would not fit them, and an earlier build no longer sees a grant once it has been changed; a board server still running an older build should be restarted, since it does not know the new status.
 
 ## Autonomous decisions
 
@@ -73,6 +73,9 @@ Grade: 3. It changes the batch record, the rails of irreversible release actions
 - A release that comes back to the batch and sits under a marked change that it no longer waits for excuses none of its commits: `ship` refuses them, saying it left, while the chain check asks for its head, until its PR merges.
 - Only a release's changes are held back this way: another change request that leaves a batch while others are stacked on it still leaves its commits in them. That is a separate change.
 - An evaluation scorecard row and two runbooks say a release is not taken before its procedure is confirmed, and name a check that does not exist; this was already so and is left as it is.
+- `docs/release-process.md`, "Which batch", still says the version PR is on top of a stack and stays there when a change is inserted; this is no longer so for a change added after the release started.
+- The role card of the Foreman (the agent session that steers a batch) now names `retro draft` without its `--epoch` number; run bare, the command is refused with the full form.
+- Cosmetic: for a single marked change a CLI line reads "carry" instead of "carries", and one internal docstring still says a release waits for every other change.
 
 <details>
 <summary>Details</summary>
@@ -113,17 +116,17 @@ Users of a batch see new refusals and new lines about releases; the web board dr
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests at `00b7fed`: they pass; run on the source of `b600ec4`, each of the nine new test files fails (87 failed and 8 errors in the changed files), the cases that pass there expecting what the earlier code already did
 - [x] Local gates at `00b7fed`, on Windows: `just check` passes (2958 passed, 19 skipped), `just eval-dry-run` passes (26 of 26 cases), `just mod` passes (119 pass, 0 fail)
-- [ ] Evidence: before and after
+- [x] Evidence: before at `b600ec4`, after at `00b7fed`, with the real CLI on scratch projects and on a copy of a running batch's records
 - [x] Review: approved at `00b7fed`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `00b7fed`
+- [x] CI green at `00b7fed`: `just check` (Linux, macOS, Windows), `just eval-dry-run` (Linux), `just scenario` (Linux)
 
 ## Internal references
 
 - CR-525 any-cr-leaves-a-batch
-- Work files: `work/coder/r1.md`, `work/investigator/investigation.md`, `evidence/before-after-release.txt`.
+- Work files: `work/coder/r1.md`, `work/coder/r2.md`, `work/investigator/investigation.md`, `work/verify.md`, `work/verifier/evidence/` (not uploaded: logs), `evidence/before-after-release.txt`.
 - Follow-up for the local long gate: `long-gate-after-any-cr-leaves`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
