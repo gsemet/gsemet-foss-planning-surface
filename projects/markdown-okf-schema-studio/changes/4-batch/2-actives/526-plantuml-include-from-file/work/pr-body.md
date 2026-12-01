@@ -65,8 +65,9 @@ the shown document named, and the read rules still apply to each file.
       `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just preflight` on Windows (static stage) at ced2f57: pass; 5581 unit tests
-      pass and 8 are skipped, 56 and 116 more tests pass
-- [x] Review: approved, committed as ced2f570a278eb3156ffa29f60b585be2b6784b8
+      pass and 8 are skipped, 56 and 116 more tests pass. At 1ea4cd7, where only the changelog line
+      changed, `just release-notes-check`: pass
+- [x] Review: approved, committed as 1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39
 - [ ] CI green
 
 ## Autonomous decisions
