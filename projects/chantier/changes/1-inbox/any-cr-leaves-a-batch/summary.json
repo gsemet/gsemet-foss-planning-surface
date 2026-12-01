@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Any CR can leave a batch, and a batch can hold several releases",
-  "summary": "Any CR can leave a batch; a release that acted stays, or is abandoned on the user's word. Several releases, one at a time, each with its own grant and budget; the user merges the stack under a release. Specification written, 6 questions open; for batch-32.",
+  "summary": "Any CR can leave a batch; a release that acted stays, or is abandoned on the user's word and its changes leave the CRs above. Several releases, one at a time, each with its own grant and budget; the user merges the stack under a release. Specification written, 2 questions open; for batch-32.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "1272f3c18c7f4d63b2aadfb40e96f861131dc8b30fdce13ad6065222db205863",
-    "02-answers.md": "3048165a64db3368500cc7592c297768095dc061d00769dbc886fe19dd3811a5",
-    "03-change-spec.md": "a4863f8fb7ec612ce730168adb37fe9fa5321cc44c2d01357683318cb9206c34",
+    "02-answers.md": "de027adaa77e0837ac4db7919366ab4bad68ebcad8ed84e5a83552e624789e17",
+    "03-change-spec.md": "f14b948b65b98e284df925f4c45408a48142f4eab61c1ac7a161c37b892cbe30",
     "intake/request.md": "c2dafa33e0bc9257fd2f8ecb0e3287bff92ec5f54825c99fa7a28cdf2cce886e"
   },
-  "summarized": "2026-12-01T09:16:27Z"
+  "summarized": "2026-12-01T09:38:24Z"
 }

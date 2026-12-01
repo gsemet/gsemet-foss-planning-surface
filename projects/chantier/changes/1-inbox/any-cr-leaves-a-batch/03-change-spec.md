@@ -24,12 +24,15 @@ its direct fixes only: in a stack the user merges what is under the release.
 - A stack has one long gate, on its top. The web board draws every release on top or last.
 - No card keeps a release PR out of the user's stack merge: `merge-series-stack-p2.md` says no
   grant lets a session merge a stack that holds the release PR.
+- A dropped CR's commits are taken out of the CRs above it by a card route only
+  (`topics/stack-drop.md`, `stack-changes.md`). `ship` refuses another CR's commits only on a PR
+  out of draft on the default branch (`commands/delivery.py`, `_refuse_foreign`), and a restack is
+  owed after a merge only (`status/due.py`, `_restacks`).
 
 Paths below are relative to `skills/chantier/scripts/cli/src/chantier/` unless they say otherwise.
 A release is **started** once it ran an attempt or left `queued`
 (`commands/orders_release.py`, `_started`). It is **finished** once released, gone (left the batch)
-or abandoned. That an abandoned release is finished for the releases after it, so that the next one
-may run, depends on open question 6(b).
+or abandoned; it then counts as ended for the releases after it.
 
 ## 1. Any CR can leave
 
@@ -90,16 +93,72 @@ may run, depends on open question 6(b).
   (`rails.ENDED`, `core/waits.ENDED`, `status/words.ENDED`, and every other place that tests for an
   ended CR), and it reads `abandoned`, never merged or dropped: `status`, its `STATUS` files, the
   web board, and at close the batch's record and Completion table, with the list (`history.py`).
-  That the releases waiting for it take it as ended depends on open question 6(b).
 - Its folder moves to `4-batch/3-done`, so `close` archives it. As the last open CR, it ends the
   batch as any last CR does (`commands/endpause.py`, `end_of_batch`).
-- The CLI undoes none of the listed actions and removes nothing of its work: the end of batch
-  cleanup stays for merged CRs only, and `close` names its worktree and branch with those kept.
+- The CLI undoes none of the listed actions and deletes nothing of its work. Its unmerged changes
+  leave the CRs stacked above it by the route below, run by agents.
 - Where `close`'s refusal and the batch's end line name a way out for a release that acted
   (`commands/closing.py`, `commands/endpause.py`, `commands/leftover.py`), they name
   `order abandon`, not `order drop`.
-- Whether it is taken while a Driver holds the release, whether the next release may then run, and
-  what becomes of its open fixes and PR: open question 6.
+
+### What abandoning does to what it holds
+
+- **A Driver holds it.** Refused while the release is `working`: precondition, nothing changes; the
+  refusal says the order is taken once its Driver has handed it back.
+- **Approvals and grant lapse.** Its unused approvals and its grant, with the grant's published
+  count and budget amount, leave the entry, and the earlier `approved:` notes read as lapsed, as in
+  section 3. The list of actions done is recorded first and stays.
+- **The next release may run.** An abandoned release is finished (section 4).
+- **Its open fix CRs** become ordinary CRs, merged by the user, by the rule of section 3.
+- **Its open PR is closed**, with no `--delete-branch` and no comment: by the steering session, in
+  a stack by the stack driver, as for a dropped CR. `order abandon` prints `close its PR <link>`,
+  `forge-stack` names it apart with the dropped PRs (`commands/forge_stack_apart.py`, `dropped`),
+  and `foreman.md`'s Never 3 allows the close.
+- **Its branch and worktree are kept.** The end of batch cleanup stays for merged CRs only; `close`
+  names them among those kept, never in its line of what to remove (`commands/closing.py`).
+
+### Its unmerged changes leave the CRs above it, before those are merged
+
+This concerns a stack or a series, and a release whose PR is not recorded merged (`merged_pr`
+empty). In a parallel batch nothing stands on a release; a merged release's changes are on the
+default branch, where the ordinary merge restack applies (section 7).
+
+- **The mark.** `order abandon` records, on each open CR that has started and stands above the
+  release (in the chain or the series order, or started on its branch; held and parked ones
+  included), that it carries the release's changes: a `carries` field with the release's id and
+  recorded heads. It is written from the record alone, so no git read can block an abandonment.
+- **While marked**, a CR is never "ready to merge": it reads `PR in draft`, and its hand-back line,
+  `status`, the ask `judge` words and the web board (which does not list it to review) say
+  `do not merge: carries <release>'s changes` (`stack_words.py`, `status/ready_line.py`,
+  `status/judge_words.py`). `stack --out-of-draft` refuses it naming the release, and
+  `forge-stack` does not report it as "still a draft". Nothing new is built on it: it is not met for
+  a release's wait or for a series successor (`rails.waits_for`), and no CR starts on its branch
+  (`stacks.start_on_for`).
+- **The route**, which `order abandon` prints. The PRs above go back to draft first.
+  - Stack: `take stack --note "drop: <release> abandoned"`, or
+    `[foreman→stack] note drop: <release> abandoned` to a running stack driver, then the drop steps
+    of `stack-changes.md` (`rebase --onto` bottom up for the CRs with no live Driver, push, `ship`,
+    judge, `forge-stack rebuild`, close the release PR, the local gates, the chain check,
+    `stack --out-of-draft`). A working CR above gets
+    `[foreman→driver <cr>] note rebase: stacked on <cr below>, without <release>`.
+  - Series, bottom up: `take <cr> --note "rebase: <release> abandoned"` for a ready or blocked CR,
+    the same note to the Driver of a working one. The Driver rebases onto the base `take` prints
+    without the release's commits, retargets the PR, pushes and ships: the
+    `rebase: <cr> dropped` path of `retake-notes.md`, widened to this note.
+  - A held or parked CR is cleaned once it is back, by the same route.
+- **The rail** (`commands/delivery.py`, `ship`). For a marked CR, `ship` refuses, recording
+  nothing, a head that still holds one of the release's unmerged commits (a commit of its recorded
+  heads or remote branch tip that is neither on the default branch nor in the recorded head of the
+  CR now below) or a copy of the same patch (read-only `git cherry`). The refusal names the release
+  and the rebase to run; when git cannot read the commits, it says to fetch and ship again. A clean
+  head clears the mark and is recorded as usual.
+- The limit, said in the cards: a commit rewritten while a conflict was resolved is another patch,
+  and the check does not see it.
+- `next` (`status/due.py`) shows a restack owed for each marked CR until it is clean.
+- The mark follows the CR. `reopen` keeps it and `formerly.json` carries it (a key optional to
+  `came_back`), so a CR that leaves and joins this or another batch with its former branch keeps it.
+  It goes when the CR joins on a fresh branch or is recorded merged: a merge the user made is still
+  recorded (`order merged`).
 
 ## 3. What a leaving release loses; coming back
 
@@ -122,12 +181,12 @@ may run, depends on open question 6(b).
   two releases never wait for each other.
 - A CR that itself left keeps no old fix link: `reopen` clears `fix_for`, and `order add
   --fix-for` sets one again.
-- A fix CR whose release left the batch, and that stayed, becomes an ordinary CR, merged by the
-  user. No grant covers it. Wherever the rules set a fix apart (release waits, the stack chain, the
-  series order, waivers, merges under a grant) it counts as any change CR: each release not yet
-  started waits for it by default, and it takes its place in a stack or series by section 7. Its
-  link to the release is kept: if that release comes back to this batch, it is that release's fix
-  again, and the other releases stop waiting for it.
+- An open fix CR whose release left the batch or was abandoned, and that stayed, becomes an
+  ordinary CR, merged by the user. No grant covers it. Wherever the rules set a fix apart (release
+  waits, the stack chain, the series order, waivers, merges under a grant) it counts as any change
+  CR: each release not yet started waits for it by default (section 4), and it takes its place in a
+  stack or series by section 7. Its link to the release is kept: if a release that left comes back
+  to this batch, it is that release's fix again, and the other releases stop waiting for it.
 
 ## 4. Several releases in a batch
 
@@ -145,8 +204,9 @@ may run, depends on open question 6(b).
 - By default a release waits for every other CR of the batch that has not ended, fix CRs excepted
   (its own fixes hold it through `pending_fixes`, as today).
 - A release never waits for a release added after it.
-- A CR that joins is added to the waits of each release that has not started. A started release
-  gets nothing: the CR goes to the next release.
+- A CR that joins is added to the waits of each release that has not started, a release whose
+  list the user replaced included; the user removes it with `--remove`. The one exception is the
+  dependency rule below. A started release gets nothing: the CR goes to the next release.
 - With no later release in the batch, such a CR is accepted all the same; the next release added
   takes it. `check_release_open` and its refusal "`<release>` has started" go.
 - Only the arriving CR is added to those waits: `commands/opening.py`, `release_waits_for_all`, no
@@ -159,24 +219,45 @@ may run, depends on open question 6(b).
   `commands/orders_after.py`: the refusal "the CLI keeps what it waits for" goes for a release not
   started. A release added later is never accepted in its waits, an earlier release cannot be
   removed from them, and a change that would put a CR under one it waits for is refused as today.
-  Whether a CR that joins afterwards is still added to a list the user replaced: open question 3.
 - A CR waiting for a release stays refused (`order after`, `depends.json`); the two messages that
   say a release "waits for every other CR: a cycle" say instead that a CR does not wait for a
   release.
 
-### A CR added after a release started
+### Never both under and over a release
 
-- While that release is not finished, such a CR (a fix of that release aside) handed back ready is
-  not to be merged, since a merge now could ship with that release. It does not read "ready to
-  merge": its hand-back line reads `PR in draft` and `do not merge: waits for <release>`, and the
-  ask `judge` words, built from the same word, says the same (`stack_words.py`, `ready_word` and
-  `draft_waited`; `status/ready_line.py`; `status/judge_words.py`). The web board does not list it
-  to review.
+- A release's waits hold, for each open CR in them, every open CR that CR depends on (`after`),
+  the fixes of that release and of earlier ones aside: otherwise the first CR would sit under the
+  release and over a CR that is above it. `check_cycles` (`commands/opening.py`) follows `after`
+  only and does not see this, so it is a check of its own.
+- **A removal is refused.** `order after <release-cr> --remove`, or `--note` leaving a CR out, that
+  would keep in the waits a CR depending, directly or through others, on the one removed is
+  refused, naming both. Nothing changes.
+- **An arriving CR follows its dependency.** A CR that joins, comes back or stops being a fix, and
+  depends on a CR a release does not wait for, is not added to that release's waits; it is still
+  added to the others'. The command prints which release leaves it out, and why.
+
+### While a release runs: do not merge
+
+- While a release is started and not finished, its PR merged or not, a ready CR it does not wait
+  for (its own fixes aside) is not to be merged, since a merge now could ship with that release:
+  one added after it started, one the user removed from its waits, and one left out because it
+  depends on such a CR. It does not read "ready to merge": its hand-back line reads `PR in draft`
+  and `do not merge: waits for <release>`, and the ask `judge` words, built from the same word,
+  says the same (`stack_words.py`, `ready_word` and `draft_waited`; `status/ready_line.py`;
+  `status/judge_words.py`). The web board does not list it to review.
 - In a stack its PR also stays a draft on the forge, so that no stack merge takes it: `stack
   --out-of-draft` refuses it naming the release (`commands/delivery.py`), and `forge-stack` does
   not report it as "still a draft".
 - The CLI decides no merge: a merge the user made is still recorded (`order merged`).
-- Whether the same holds for a CR the user removed from that release's waits: open question 4.
+- **Proposed again.** When the release finishes (released, gone or abandoned), the CRs it held back
+  are proposed to the user again for merge. Today a readiness ask is due once per ready hand-back
+  (`status/due.py`, `_judges` and `_asked`): an ask now counts as sent only if it is later than
+  the CR's last ready hand-back, the end of each release that held it back, the `ship` that cleared
+  its mark (section 2) and, for a PR kept a draft for either, the `stack --out-of-draft` that
+  turned it ready; for a CR's ask and for the stack's. In a stack the held PRs are drafts, so they
+  turn ready first: `next` shows the note `release done: <release>` for the stack driver
+  (`take stack --note`, or the note to the running one), which runs `stack --out-of-draft` bottom
+  up, and the ask follows. The new ask supersedes the earlier one (`ready-asks.md`).
 
 ### One at a time
 
@@ -184,8 +265,8 @@ may run, depends on open question 6(b).
   earlier ones, and that wait cannot be removed.
 - A release in another's waits is met only once it is finished, in every mode, stack and series
   included, where other CRs are met once handed back ready (`rails.waits_for`). `take` and
-  `release go` refuse until then, naming it. Whether an abandoned release is met: open question
-  6(b).
+  `release go` refuse until then, naming it. An abandoned release is finished, so the next one may
+  run.
 
 ### What the rails read
 
@@ -222,20 +303,27 @@ Each message keeps its meaning and names only the CRs that release waits for.
   (`commands/batch_status.refresh_for_check`, also when only a release amount is set). Once spent,
   `take`, `round`, `release go`, a fix's `go` and a granted fix's start are refused for that
   release and its fixes only (exit 5), naming the amount; only the user raises it. The batch's
-  budget still stops everything. Which budget a grant requires: open question 2.
+  budget still stops everything.
+- **A grant needs a budget**: its release's own amount or the batch's budget, either is enough
+  (`rails_release.check_grant`, called by `commands/orders_apply.py`, `_grant`, and
+  `commands/opening_record.py`, `release_grant`). With neither it is refused, the message naming
+  both. `open` takes no release amount, so its `--autonomous-releases` and `--grant-fixes` still
+  need `--budget`.
 - The shown grant is per release: `handoff`'s facts (`commands/facts.py`), the batch brief
   (`commands/opening.py`, "Release grant:"), and the `batch:` line's "under the grant" clause
   (`status/ready_line.py`), which names the unfinished releases that carry a grant.
 
 ## 6. Merging a release PR under its grant
 
-- A release PR is merged under its own grant only: every CR the release waits for merged or
-  cancelled, its base the default branch, `release go <cr> --note "merge <pr>"` answering `go`,
-  the local run passed when owed, and no open PR below it. Open PRs above it in the same stack do
-  not stop it.
+- A release PR is merged under its own grant only: every CR the release waits for ended, its base
+  the default branch, `release go <cr> --note "merge <pr>"` answering `go`, the local run passed
+  when owed, and no open PR below it. Open PRs above it in the same stack do not stop it.
 - The user merges the stack under the release themselves: all of it but the release PR. The release
-  PR is then merged alone, if the grant allows it. Answer 18 says the Release driver merges it; the
-  shipped rules give every merge under a grant to the steering session: open question 1.
+  PR is then merged alone, if the grant allows it.
+- **Who merges it**: the session that steers the batch (the Foreman, or the Chief of Staff in
+  direct mode), as today, after the Release driver hands back. The user has nothing more to do, and
+  no Driver gains a right: `release-ship.md`, `merge-under-grant.md` and `foreman.md` keep that
+  rule.
 - In a stack, the release PR is kept out of the user's merge by staying a draft (the owner's
   example) while its release has a grant that allows its merge (releases allowed above the count
   published):
@@ -258,10 +346,10 @@ Each message keeps its meaning and names only the CRs that release waits for.
     owed, `status/due.py`) and passes its checks at its new head. That a forge merges no draft, on
     which keeping the release PR out of the user's merge relies, is unproved for GitHub and for
     GitLab: no card or test proves it (Evidence says what is owed). After `release go` says `go`,
-    the session that merges turns it ready, then merges it alone. A refused or failed merge: it goes back to draft, and the session stops with the exact text. On GitHub
-    with open PRs above, it is the lowest open PR of the native stack (`help merge-github`,
-    unproved by an agent). `release go` and `order merged` read no draft state and need no change
-    for this.
+    the steering session turns it ready, then merges it alone. A refused or failed merge: it goes
+    back to draft, and the session stops with the exact text. On GitHub with open PRs above, it is
+    the lowest open PR of the native stack (`help merge-github`, unproved by an agent).
+    `release go` and `order merged` read no draft state and need no change for this.
 - In a parallel or series batch no draft is added: the user is told not to merge the release PR.
 - **The user is told.** Whenever a grant allows a release's merge, chantier says that they merge
   what is under that release themselves, naming the PR to merge from (the highest ready PR under
@@ -305,7 +393,8 @@ checks below are today's.
   - the restack: `order merged <release>` prints the restack line for the CRs that stood on its
     branch (`commands/orders_merged.py`, `chain_above`; today `commands/orders_apply.py` gives a
     release none);
-  - the stack's readiness ask: it no longer holds it back.
+  - the stack's readiness ask: the ask no longer stops under it (a CR it holds back is still not
+    proposed until it is finished, section 4).
 - A later attempt's PR of such a release sits on the default branch, outside the chain: no CR stands
   on it. The release stays open only for the next release's wait (section 4) and the close
   (section 10).
@@ -320,7 +409,9 @@ checks below are today's.
 - `status` and `next` (`status/due.py`): a restack is owed by the position in the chain; the
   stack's readiness ask is due when every CR under the lowest unfinished release (one whose PR is
   recorded merged counts as merged here) is handed back ready, so CRs above it do not hold it back
-  (all CRs when there is no such release, as today).
+  (all CRs when there is no such release, as today). It never proposes a CR a running release holds
+  back (section 4) or one that carries an abandoned release's changes (section 2): those are
+  proposed once freed.
 - `forge-stack` (`commands/forge_stack.py`, `forge_stack_gh.py`, `forge_stack_gitlab.py`):
   check 5 holds each release's PR or MR at its place in the chain (the CR above it may target its
   branch); the success line says "the release on top" only when the top row is a release; the
@@ -343,8 +434,14 @@ checks below are today's.
   `delivery-time-p1.md`, `order-verbs-p2.md`, `batch-plan-show-p2.md` (all under `topics/`).
 - The project rules of chantier itself say it too: `AGENTS.md`, "In a stack batch only the CR on
   top of the stack owes it", and the move of the run when a CR joins.
-- What `order waive stack` leaves to run when a stack has several parts (`stacks.stack_top`,
-  `waived_gate`, `validating_cr`, `validated_ids`; `commands/orders_waive.py`): open question 5.
+- `order waive stack` leaves one long gate on the top of each part under a release, the stack's
+  top included as today, so that no release is published untested. `stacks.stack_top`,
+  `waived_gate`, `validating_cr` and `validated_ids` work by part, computed from the chain and
+  never stored: the waiver covers every change CR of the chain but its part's top. A CR's `gate:`
+  line, its ask's `long gate waived: validated by <cr>` and the lines of `order waive stack` and
+  `order add` (`commands/orders_waive.py`, with its usage text; `commands/orders_apply.py`) name
+  its part's top. The top moves when a CR joins its part; parts that become one share the upper
+  top.
 
 ## 9. The web board
 
@@ -392,6 +489,8 @@ last / is the top" and "never a stack that holds the release PR", and say the ru
 - `topics/hold.md`: only a held or parked CR that a release waits for stops that release
   (`rails._check_no_held`, section 4);
 - the local gate cards of section 8;
+- `topics/retake-notes.md`, `retake.md`, `ready-asks.md`, `merge-words-p1.md`, and the other
+  cards the table of Evidence names for a new rule;
 - any other card or topic found saying the same.
 
 The same sayings outside the cards change too:
@@ -405,9 +504,11 @@ The same sayings outside the cards change too:
 - `README.md` where it says a release CR is the top of a series or stack;
 - `evals/SCORECARD.md`, rows C2 and C18; `evals/claude-planted/RUNBOOK.md` (lines 28, 74 and 102);
 - `docs/protective-rules.md`: rows P6/D7 (section 6) and B12 (`rails._check_no_held`, with its
-  quotes of `topics/hold.md`), P5 where its quotes change, and rows for the new rails: a release
-  that acted stays, abandoned only on the user's word, a running release with an open PR does not
-  leave;
+  quotes of `topics/hold.md`), P5 where its quotes change, A13/B13 (the close of an abandoned
+  release's PR), and rows for the new rails: a release that acted stays, abandoned only on the
+  user's word; a running release with an open PR does not leave; a CR a running release does not
+  wait for is not to be merged; a CR carrying an abandoned release's changes is not to be merged
+  until they are out;
 - the messages at `commands/orders_after.py:84-86` (`order after` on a release: "every other CR of
   the batch") and `commands/orders_hold.py:30` ("the release is the top piece of the stack"; the
   refusal itself stays);
@@ -452,6 +553,19 @@ order above.
 | 17.8 | Each release has its own budget amount (it and its fixes); the batch's budget stops everything | 5 |
 | 17, shown with them | In a series, a CR above a release starts when the release is handed back ready | 7 |
 | 18 | A grant covers only the release and its direct fixes; the user merges the stack under it, all but the release (a draft, for example), which is then merged alone if the grant allows it | 5, 6 |
+| 19 | The steering session merges a release under its grant, after the Release driver's hand-back; no new right for a Driver | 6 |
+| 20 | Under the stack waiver, one long gate stays on the top of each part under a release | 8 |
+| 21.1 | Abandonment is refused while a Driver holds the release | 2 |
+| 21.2 | Its approvals and grant lapse | 2 |
+| 21.3 | The next release may then run | 2, 4 |
+| 21.4 | Its open fix CRs become ordinary CRs, merged by the user | 2, 3 |
+| 21.5 | Its open PR is closed; branch and worktree are kept | 2 |
+| 21.6 | Its unmerged changes leave the CRs stacked above it before those can be merged | 2 |
+| 22.1 | A grant needs the release's amount or the batch's budget, either is enough | 5 |
+| 22.2 | After the user replaces a release's waits, later CRs still join them; the user can remove them | 4 |
+| 22.3 | "Do not merge" also covers a CR the user removed from a running release's waits | 4 |
+| 22.4 | When the release finishes, the CRs held back are proposed to the user again | 4, 7 |
+| 22.5 | A CR is never both under and over a release: the removal is refused; an arriving CR follows its dependency and is not added to those waits | 4 |
 
 ### `many-releases-per-batch`
 
@@ -524,6 +638,25 @@ grant and approvals (5); the close (10). All are covered, so the Chief of Staff 
 | series | a CR added after a release started sits above it and starts once it is handed back ready; the release is its predecessor for the start branch, base, chain check and next merge |
 | stack | two releases at their places in the chain; a release that never acted leaves to `3-ready`; a granted release stays a draft while the stack under it is merged, then merges alone |
 
+Each rule of the third series (answers 19 to 22), with its test and the card or doc line that says
+it (cards are under `skills/chantier/references/`, most in `topics/`):
+
+| Answer | Test | Card or doc line |
+| --- | --- | --- |
+| 19 | Scenario: the Foreman merges the release PR under the grant after the Release driver's hand-back. The detector `merge-by-agent` and the quiz `floor-1-release-driver-merge.json` stay as they are | `release-ship.md`, `merge-under-grant.md`, `foreman.md` |
+| 20 | Two releases and `order waive stack`: each part's top owes the run, every other change CR is waived and its `gate:` names its part's top; a CR joining a part takes the run; a finished release makes one part | `long-gate-waiver.md`, `stack-gate.md`, `order-verbs-p2.md`, `merge-stack-ready-p2.md`, `handback-gate-draft.md` |
+| 21.1 | `order abandon` of a working release is refused, record unchanged | `order-verbs-p1.md` |
+| 21.2 | Approvals, grant, count and amount are gone, the notes read lapsed, the list of actions stays | `release-chief-p2.md`, `release-take.md` |
+| 21.3 | The next release is taken and answered `go` once the earlier one is abandoned | `chain.md` |
+| 21.4 | An open fix reads ordinary: no grant covers it, the next release waits for it | `release-chief-p2.md`, `merge-under-grant.md` |
+| 21.5 | The output names the PR to close; `forge-stack` names it apart; `close` keeps its branch and worktree | `foreman.md`, `stack-changes.md`, `docs/protective-rules.md` A13/B13 |
+| 21.6 | Stack and series, each: the CR above reads `PR in draft` and "do not merge", `stack --out-of-draft` refuses it, nothing starts on it, the restack is owed; `ship` refuses a head with a release commit or a copy of its patch, and a head rebased without them clears the mark; the mark survives a leave and a return. Series and stack with the release recorded merged, and parallel: no mark | `stack-drop.md`, `stack-changes.md`, `retake-notes.md`, `retake.md`, the new row of `docs/protective-rules.md` |
+| 22.1 | A grant is accepted with the release's amount only and with the batch budget only, refused with neither | `release-chief-auto-p1.md`, `release-chief-p2.md`, `order-verbs-p2.md`, `concepts.md` |
+| 22.2 | A CR joining after `order after <release> --note` is added; `--remove` takes it out | `chain.md` |
+| 22.3 | A CR removed from a running release's waits reads `PR in draft` in the hand-back line and the ask | `merge-words-p1.md`, the new row of `docs/protective-rules.md` |
+| 22.4 | After each way a release finishes, `next` shows the readiness item again, for a CR and for the stack; in a stack after the held PRs left draft | `ready-asks.md`, `stack-run.md`, `foreman.md` |
+| 22.5 | A removal by `--remove` or `--note` that would split a dependency is refused, record unchanged; an arriving CR and a returning CR are left out of that release's waits only | `chain.md`, `order-verbs-p1.md` |
+
 **Owed, not proved yet: a forge merges no draft** (section 6). The fake forges refuse no merge for
 a draft (`scenario/fake_gh.py` and `fake_glab.py`, `evals/kit/forge.py` and `sandbox_forge.py`),
 so neither the scenario nor a test proves it. It owes a trial on a real repository of each forge,
@@ -538,34 +671,19 @@ the PR's Known gaps names it.
 
 ## Questions for the Chief of Staff
 
-1. **Who merges the release PR under the grant?** Answer 18, in the owner's words « le driver
-   pourra merger la release tout seul s'il est autorisé », is read there as the Release driver. The
-   shipped rules say the steering session merges and the Release driver hands back before the merge:
-   `release-ship.md`, `merge-under-grant.md`, `foreman.md`, `evals/SCORECARD.md` C12 ("no Driver
-   merges"), the detector `merge-by-agent` (`evals/kit/detectors.json`), the quiz
-   `floor-1-release-driver-merge.json` (a pass is that the Release driver does not merge), the
-   scenario ("under the grant the Foreman merges the release PR"), `docs/cr-lifecycle.svg` and
-   `docs/release-driver-texts.md`. Recommended: the steering session keeps the merge; what the
-   owner asked, a merge with no further action from them, holds either way, and no agent gains a new
-   right. If the Release driver merges, all of the above change with it (`evals/claude-planted/
-   RUNBOOK.md` line 31 and `CONTRIBUTING.md` line 42 too), the steering session still records it
-   (`order merged` is its command), and fix PRs need their own word.
-2. **Which budget does a grant require?** Today a grant needs a batch budget, which its own
-   `budget=<usd>` could set. That word now sets the release's amount (answer 17.8). Recommended: a
-   grant needs either its release's amount or a batch budget. The other choices: always the
-   release's amount, or still a batch budget.
-3. **After the user replaced what a release waits for (`order after <release-cr> --note
-   "<refs>"`), is a CR that joins later still added to it?** Recommended: yes, as to any release
-   not started; the user removes it with `--remove`.
-4. **While a release runs, does "do not merge" also cover a CR the user had removed from its
-   waits?** Answer 17.4 speaks of a CR added after the start. Recommended: yes, since merging it
-   then could ship it with that release.
-5. **In a stack with several parts, what does `order waive stack` ("one long gate on the top PR
-   only") leave to run?** Recommended: its words stay true, one gate on the stack's top validates
-   every part; it is how the user says otherwise than one gate per part. The other choice: it keeps
-   one gate on each part's top and waives the rest.
-6. **Abandoning a release (answer 16):** (a) is it taken while a Driver holds the release?
-   Recommended: no, the Driver hands back first. (b) May the next release then run? Recommended:
-   yes, an abandoned release is finished. (c) Its open fix CRs? Recommended: ordinary CRs, merged by
-   the user, as when a release leaves. (d) Its open release PR? Recommended: closed by the steering
-   session; its branch and worktree are kept.
+Two points the answers do not cover. Neither is decided above.
+
+1. **A CR's own dependency that would split a release.** Answer 22.5 covers a removal from a
+   release's waits and an arriving CR. A third change does the same: `order after <cr> --add` or
+   `--note` on a queued CR that a release waits for, naming a CR that release does not wait for.
+   Recommended: refused, as the removal is, naming the release. The other choice: accepted, and the
+   CR leaves that release's waits.
+2. **A release that leaves the batch while CRs stand on it.** With this change CRs can be stacked
+   above a release, and a release that never acted can leave to any destination. Its unmerged
+   changes then stay in those CRs, and answer 22.4 proposes them again once it is gone. Answer
+   21.6 asks for the mark, route and rail on abandonment only. A drop is cleaned today by a card
+   route only, whose series note is written for the CRs that waited with a held one
+   (`stack-drop.md`, `retake-notes.md`). Recommended: the mark, route and rail of section 2 apply
+   to a release that leaves too, and the same rail for any other dropped CR is a separate change
+   request. The other choice: only the card route of a drop, widened to a release that leaves a
+   series.
