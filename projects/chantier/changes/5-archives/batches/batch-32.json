@@ -2,16 +2,296 @@
   "schema": 1,
   "batch": "batch-32",
   "number": 32,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-11-27T09:54:58Z",
-  "closed": null,
+  "closed": "2026-12-01T18:37:20Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "claude",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 64.8224,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-515",
+      "title": "Read the open inventory rows once more, then remove the inventory",
+      "result": "merged",
+      "archive": "5-archives/261201-0625-515-cards-inventory-last-reading",
+      "pr": "https://github.com/gsemet/chantier/pull/491",
+      "rounds": 2,
+      "cost_usd": 28.9482,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T06:25:42Z",
+      "shipped": "2026-11-27T14:35:53Z",
+      "version": null
+    },
+    {
+      "cr": "CR-516",
+      "title": "Delete the Chief of Staff side's dead help pages, rules moved first",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 1,
+      "cost_usd": 1.0077,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [
+        "CR-515"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:39:50Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-517",
+      "title": "Delete the dead help pages of the Foreman, Driver and host side",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 1,
+      "cost_usd": 1.0195,
+      "cost_unpriced": {},
+      "order": 3,
+      "after": [
+        "CR-515"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:39:50Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-518",
+      "title": "Delete the help topics that only print other topics' pages again",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 4,
+      "after": [
+        "CR-516",
+        "CR-517"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:38:29Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-519",
+      "title": "Join every -pN page set into one page per theme",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 5,
+      "after": [
+        "CR-518"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:38:28Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-520",
+      "title": "Brief names host rows instead of printing them, so sessions boot lighter",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 6,
+      "after": [
+        "CR-519"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:38:27Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-521",
+      "title": "Group chantier --help and list each role's commands in help",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 7,
+      "after": [
+        "CR-520"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:38:26Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-522",
+      "title": "TUI: wider default columns in live, narrowed on a small terminal",
+      "result": "merged",
+      "archive": "5-archives/261127-1404-522-tui-resize-columns",
+      "pr": "https://github.com/gsemet/chantier/pull/490",
+      "rounds": 1,
+      "cost_usd": 7.2334,
+      "cost_unpriced": {},
+      "order": 8,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-11-27T14:04:47Z",
+      "shipped": "2026-11-27T12:27:44Z",
+      "version": null
+    },
+    {
+      "cr": "CR-523",
+      "title": "TUI: resize live's main columns with the mouse and keep the widths",
+      "result": "merged",
+      "archive": "5-archives/261201-0625-523-tui-mouse-resize",
+      "pr": "https://github.com/gsemet/chantier/pull/492",
+      "rounds": 2,
+      "cost_usd": 14.3912,
+      "cost_unpriced": {},
+      "order": 9,
+      "after": [
+        "CR-522"
+      ],
+      "kind": "change",
+      "ended": "2026-12-01T06:25:43Z",
+      "shipped": "2026-11-27T14:54:41Z",
+      "version": null
+    },
+    {
+      "cr": "CR-524",
+      "title": "Release chantier v0.16.0: the card cleanup and the live view",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 10,
+      "after": [
+        "CR-515",
+        "CR-516",
+        "CR-517",
+        "CR-518",
+        "CR-519",
+        "CR-520",
+        "CR-521",
+        "CR-522",
+        "CR-523",
+        "CR-525",
+        "CR-526"
+      ],
+      "kind": "release",
+      "ended": "2026-12-01T16:25:29Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-525",
+      "title": "Any CR can leave a batch, and a batch can hold several releases",
+      "result": "merged",
+      "archive": "5-archives/261201-1622-525-any-cr-leaves-a-batch",
+      "pr": "https://github.com/gsemet/chantier/pull/494",
+      "rounds": 2,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 11,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T16:22:48Z",
+      "shipped": "2026-12-01T14:57:21Z",
+      "version": null
+    },
+    {
+      "cr": "CR-526",
+      "title": "On T3 Code, the watcher streams through Monitor and a task keeps it",
+      "result": "merged",
+      "archive": "5-archives/261201-1743-526-t3-watcher-through-monitor",
+      "pr": "https://github.com/gsemet/chantier/pull/495",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 12,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T17:43:22Z",
+      "shipped": "2026-12-01T16:16:36Z",
+      "version": null
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 12.22,
+      "calls": 268,
+      "unpriced": {},
+      "wakes": 47,
+      "context_avg": 182121
+    },
+    "drivers": [
+      {
+        "type": "chantier:cr-driver",
+        "usd": 52.6,
+        "calls": 1229,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 12.22,
+        "calls": 268,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 10.96,
+        "calls": 230,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 41.64,
+        "calls": 999,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 1488,
+        "usd": 64.37,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 9,
+        "usd": 0.45,
+        "unpriced": 0
+      }
+    ],
+    "outside": null,
+    "outside_unknown": "Chief of staff transcript not found: C:\\Users\\gaeta\\.claude\\projects\\C--Users-gaeta-Projets-gsemet-foss-planning-surface\\cb74b05b-7c7d-4397-b59b-4a0745847cf1.jsonl"
+  },
+  "report": "batch-32.md"
 }
