@@ -8,3 +8,7 @@ The owner waived the local Windows long gate of `any-cr-leaves-a-batch` (2026-12
 
 - After `any-cr-leaves-a-batch` is merged, run the local long gate (`scenario`) on Windows at the head of main that holds it.
 - A failure is fixed here.
+
+## Also (2026-12-01)
+
+The owner waived the local Windows long gate of `t3-watcher-through-monitor` too (its answer 18), onto this same follow-up: the head of main this change request runs on holds both.

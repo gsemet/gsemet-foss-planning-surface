@@ -45,3 +45,8 @@ Answer: « batch-32, en cours ».
 14. t3-watcher-Q10: **Claude Code's row** says `Monitor` runs "with no timeout", while the tool caps at 30 minutes (default 5), as seen on T3 Code, not seen on Claude Code outside it. B, « Corriger ici »: this change request corrects that row too. It narrows answer 10, point 7 ("other harnesses do not change"), for this correction only.
 15. t3-watcher-Q15: **Claude Code at `Monitor`'s expiry.** A, « Relancer si batch »: the session arms it again only while a batch runs or is paused, the rule of T3 Code.
 16. t3-watcher-Q16: **T3 Code, an agent without `Monitor`, no batch, the watcher's 2-hour end.** A, « Non »: it is not started again; it starts at the owner's next message, as with `Monitor`.
+
+## Approval (the specification after the critic's second pass)
+
+17. t3-watcher-Q17: **Approval.** A, « Oui, batch-32 »: the specification is approved; the change request joins the running batch `batch-32`, above `CR-525`.
+18. t3-watcher-Q18: **The local long gate on Windows.** Asked: with it (it would cover `CR-525` too, whose run was put off), or without, put off to the follow-up change request as for `CR-525`. B, « Sans ».
