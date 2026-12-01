@@ -12,7 +12,7 @@ What `chantier help` shows, before and after:
 |---|---|---|
 | first line of `chantier help` | `topics: 240; …` | `topics: 224; …` |
 | help pages in `skills/chantier/references/topics/` | 301 | 268 |
-| `help sync-offer`, `help asks`, `help board-lines` and the 13 other removed names | print the page | `no topic <name>; help lists them all` |
+| `help sync-offer`, `help asks`, `help board-lines` and the 13 other removed names | print the page | `error: no topic <name>; …; help lists them all` (14 of the 16 names add a `did you mean` suggestion) |
 | dead `help <name>` pointers in the shipped cards and pages | none (413 pointers) | none; a test now fails with file, line and name when one appears |
 
 Where the rules went (the full table, every statement with its quoted home, is in Details):
