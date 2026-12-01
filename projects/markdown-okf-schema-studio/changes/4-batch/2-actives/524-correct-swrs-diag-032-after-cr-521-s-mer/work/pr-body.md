@@ -59,7 +59,9 @@ Grade: 1. Two requirement documents; nothing that ships or runs changes.
       passed (0 errors, no file to change)
 - [x] Review: independent review passed at e9223d0 (reviewed as the working tree on 011f0f5, then
       committed unchanged)
-- [ ] CI green
+- [x] CI green: at e9223d0, `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report`
+      and `checks` passed; the real VS Code, performance, release and site jobs were skipped, as on
+      any pull request
 
 ## Known gaps
 
