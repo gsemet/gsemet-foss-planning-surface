@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Find whether the PlantUML engine marks its error picture in its SVG",
+  "summary": "Specified for batch-11, investigation only, no PR: probe every S8 row and word-count Known issue (after CR-524), 44 themes x 4 kinds, light/dark; R1-R6; verdict signal / partial (mixed check) / none (freeze, known gap) in evidence/signal-investigation.md for a later delivery CR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ec6ae92a8018a17b9f2ebe1c7a862ce649d22b9dbfc758bcd5412db4c144f8c0",
+    "03-change-spec.md": "df5d56474ed78e8e773cf048a7ddd22e6628a4e7876abed010cb890cdff27c4d",
+    "intake/request.md": "4705b245dbdc9e32172b3743a25d0be3c7f86ef226891e074c4ca078274d9629"
+  },
+  "summarized": "2026-12-01T15:16:08Z"
+}
