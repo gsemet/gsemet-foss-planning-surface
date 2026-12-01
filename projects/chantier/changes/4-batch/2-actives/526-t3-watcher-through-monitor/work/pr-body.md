@@ -65,7 +65,9 @@ The text of a host row, of the role briefs that print it, of several instruction
 ## Human decisions
 
 - With `Monitor`, the session arms it again at each expiry while the batch runs or waits for merges, a quiet period costing one wake every 30 minutes.
-- Every session that runs a watcher has the scheduled task, every 30 minutes, never beside its heartbeat; it is deleted when the batch closes (the Foreman, the session that runs a batch, deletes its own at its final report).
+- On T3 Code, an agent with `Monitor` streams the watcher through it; an agent without it, one never tried included, keeps the background command that ends at each event.
+- Other hosts do not change, but for the correction of Claude Code's row below.
+- On T3 Code, every session that runs a watcher has the scheduled task, every 30 minutes, never beside its heartbeat; it is deleted when the batch closes (the Foreman, the session that runs a batch, deletes its own at its final report).
 - With no batch running or paused: no scheduled task and no re-arm; the watcher starts at the user's next message, also for an agent without `Monitor` after its 2-hour end.
 - The way is chosen by the tools the session has, and a tester adds one by a pull request, with no refactor and no local setting.
 - `Monitor` on T3 Code is called proved only after a real trial there.

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "title": "Fix the HOL scan findings and add a security scan job",
+  "summary": "Specified: fix the HOL findings (SECURITY.md, Dependabot, .codexignore, a Codex manifest, two false positives) and add a pinned offline security job that fails on high; 3 open questions",
+  "origin": {
+    "kind": "github",
+    "ref": "#556",
+    "url": "https://github.com/gsemet/markdown-okf-schema-studio/issues/556"
+  },
+  "sources": {
+    "02-answers.md": "fe9812d4165458ba7dc772320dc6d2bd762c5478099b3ce9f0fcf1fb5cdfbc92",
+    "03-change-spec.md": "266739acd384f6ae4427b5c58bd483dc7e4a3914597888cc669beb9d37288901",
+    "intake/hol-scan.md": "ebda8c2b6a53d9b03417c29d674e972d7a9693f0f2cfafa9a35d15fca0055add",
+    "intake/request.md": "b8b737e476ce5665aa4bd672799e8c9cd55dfe9de25931889aae16e15592d306"
+  },
+  "summarized": "2026-12-01T15:45:15Z"
+}
