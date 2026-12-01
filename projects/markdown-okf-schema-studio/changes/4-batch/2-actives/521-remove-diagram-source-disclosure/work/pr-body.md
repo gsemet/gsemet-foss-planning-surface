@@ -3,8 +3,8 @@
 Every Mermaid and PlantUML diagram carried a collapsed "Diagram source" section under it, and a chart
 carried a "Chart source" section in the HTML export. A reader who wants the source reads the Markdown.
 A figure that draws now shows no source section; a figure that fails to render keeps it, closed, so a
-reader of an exported file does not lose the content. One case does not hold yet: some EBNF syntax errors
-hide their source (see Known gaps).
+reader of an exported file does not lose the content. Some syntax errors of the built-in PlantUML
+engine are still not recognised (see Known gaps).
 
 ## Deliverables
 
@@ -13,7 +13,7 @@ One rule for diagrams and charts, in the preview and in the HTML export:
 | Figure state                      | Before                                      | After                  |
 | --------------------------------- | ------------------------------------------- | ---------------------- |
 | Mermaid or PlantUML, drawn        | "Diagram source" in preview and export      | no source section      |
-| Mermaid or PlantUML, failed       | "Diagram source" in preview and export      | unchanged, but see gap |
+| Mermaid or PlantUML, failed       | "Diagram source" in preview and export      | unchanged (see gaps)   |
 | Chart, drawn                      | "Chart source" in the export only           | no source section      |
 | Chart, failed                     | "Chart source" in the export only           | in preview and export  |
 | Any figure not yet drawn          | diagrams: source section shown              | no source section      |
@@ -33,8 +33,8 @@ diagram element:
 - HTML export: the rule that showed "Chart source" again is removed, so the export follows the preview.
   The exported file needs no JavaScript for this.
 - Find bar: it skips a hidden source section of any kind and searches a shown one.
-- Built-in PlantUML engine: its syntax-error picture for `@startuml` sources now marks the figure as
-  failed; the EBNF "Syntax error!" picture does not (see Known gaps).
+- Built-in PlantUML engine: when it draws a syntax error as a picture, the figure is now marked as
+  failed. This covers its `@startuml` error pictures and the EBNF "Syntax error!" picture.
 - Requirements, the charts page of the user documentation, the changelog and the tests follow.
 
 ## Approved requirements changed
@@ -79,8 +79,10 @@ behaviour.
 
 ## Autonomous decisions
 
-- A PlantUML syntax error that the built-in engine draws as one of its three recognised error pictures
-  counts as a failed render: the picture shows as before and the source stays under it, closed.
+- A PlantUML syntax error that the built-in engine draws as one of its recognised error pictures counts
+  as a failed render: the picture shows as before and the source stays under it, closed.
+- The EBNF "Syntax error!" picture is recognised by its layout, and only for a source that starts with
+  `@startebnf`, so that a drawn diagram that writes those words still counts as drawn.
 - The hidden or shown choice is a style sheet rule on the render state, so the export decides the same
   way as the preview.
 - The find bar does not search again by itself when a render state changes after a search: a figure
@@ -88,19 +90,24 @@ behaviour.
 
 ## Known gaps
 
-- An EBNF syntax error that the built-in engine draws as "Syntax error!" (for example `a = [ "x" ;` inside
-  `@startebnf`) still counts as drawn: its source is hidden in the preview and the export, although it was
-  shown before this change.
+- An EBNF grammar that reaches the built-in engine only through `!include` (the diagram source does not
+  start with `@startebnf`) still counts as drawn when the engine answers "Syntax error!": its source is
+  hidden in the preview and the export, although it was shown before this change.
+- In an EBNF diagram, a comment whose text starts at the left margin of the picture hides a
+  "Syntax error!" line drawn right after it, which then counts as drawn.
+- Error pictures are recognised from the layout of `@plantuml/core` 1.2026.9; a later engine release
+  that draws them otherwise needs the recognition checked again.
+- Some sources that look wrong (for example `a = "x" ;;` in EBNF) are drawn by the engine without an
+  error and count as drawn.
 - Some valid diagrams are taken for an error picture and show their source although they draw: a light
   `@startsalt` whose first text is the engine's JSON, YAML or "Diagram not supported" message, and, in both
   themes, a boxless mindmap or work breakdown diagram whose root is one of these messages.
 - The picture the engine draws when it crashes is not recognised, and a source the engine draws only in part
   counts as drawn.
-- Only the light-theme error picture is covered by a committed test.
 - The find bar does not search again by itself when a figure's render state changes while it is open.
 - The PlantUML engine in Java (JAR) was not run for the syntax-error case; that path was read in code.
 - The test with the real built-in engine needs a browser and is skipped by the static CI jobs; a test
-  with a stand-in engine runs there.
+  with a stand-in engine, which replays pictures captured from the real one, runs there.
 - On a syntax error the built-in engine shows its error picture without a hint about the JAR engine,
   as before this change, which `StRS-MDOKFSTUDIO-DIAG-006` does not describe.
 
@@ -109,9 +116,8 @@ behaviour.
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` (table above)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` (static stage, Windows) at 0afb09dc: unit 5563 pass and 8 skipped,
-  security 116 pass
+- [ ] Local gates: `just preflight` (static stage, Windows)
 - [ ] Review
-- [x] CI green at 0afb09dc: pull request jobs and one run with the real VS Code window jobs
+- [ ] CI green: pull request jobs and one run with the real VS Code window jobs
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
