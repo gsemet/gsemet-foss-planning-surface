@@ -69,8 +69,8 @@ The 9 new warnings are all W2 on the two file kinds 0.19.0 now checks, and all a
 written inside inline code, the same pattern that already gives the 26 W2 warnings of 0.18.1 on
 SwRS bodies (PALETTE-004, -092, -109, -203, -264 and others):
 
-- `requirements/tiers/log.md`: 2 x `path`, 1 x `url` (the `![name](path)`, `[title](path)` and
-  `[text](url)` examples of older entries, around lines 2138 and 2201).
+- `requirements/tiers/log.md`: 2 x `path`, 1 x `url` (the image, title and text link examples of
+  older entries, around lines 2138 and 2201).
 - `requirements/tiers/swrs/palette-slash/index.md`: 2 x `path`, 3 x `url`, 1 x `name`, the
   generated summaries of SwRS-MDOKFSTUDIO-PALETTE-004, -092, -203 and -264.
 
@@ -89,8 +89,8 @@ No just target fails on a warning, so the gate stays green with no change to the
   `uv sync --group docs --group release --group requirements` sees the new specifier and re-locks,
   keeping every other locked version.
 - The resulting diff of `uv.lock` holds only the okf-schema entry (0.19.0, its sdist and wheel URLs
-  and hashes) and the `requires-dev` specifier `>=0.19.0`. Any other line moved is a defect: the
-  Coder reverts it and reports.
+  and hashes) and the `requires-dev` specifier `>=0.19.0`. If it changes more than these lines, the Coder
+  does not edit the lock by hand: it stops and reports the extra diff to the Chief of Staff.
 - `just update` is not used: it upgrades every npm and Python dependency (`ncu --upgrade`,
   `uv sync --upgrade`), which this change does not ask for.
 
@@ -104,6 +104,9 @@ No just target fails on a warning, so the gate stays green with no change to the
 
   `### okf-schema 0.19.0 for the requirement checks (CR-<n>)`
 
+  Reason: CR-<n>, the owner asked for the latest okf-schema release at the start of batch-11. No
+  requirement changes.
+
   - Bumped okf-schema to 0.19.0 (`pyproject.toml` `>=0.19.0`, `uv.lock` 0.19.0). No requirement,
     schema or `config.yml` change; the packaged okfreq skills and `okfreq init` output are
     unchanged, so `.agents/skills/okfreq*` and `requirements/guidelines/requirements.guidelines.md`
@@ -112,6 +115,8 @@ No just target fails on a warning, so the gate stays green with no change to the
     examples in inline code (`log.md`; the `palette-slash/index.md` summaries of PALETTE-004, -092,
     -203, -264), like the existing W2 on SwRS bodies. No target runs `--strict`; nothing fails.
 
+  The entry quotes no Markdown link example, in inline code or not: `log.md` is now link-checked,
+  and such an example would add a W2 and change the count of evidence 3.
   `just requirements-update` after the entry must leave the bundle otherwise unchanged.
 
 ### Skills, `justfile`, CI, Sphinx, `src/`
@@ -130,8 +135,9 @@ One commit, type `build`, no scope (allowed-scopes guideline), for example
 
 ## Out of scope
 
-- Removing the 35 W2 warnings (the 26 old ones or the 9 new ones). They do not fail any gate; see
-  the open questions.
+- Removing the 35 W2 warnings (the 26 old ones or the 9 new ones). They do not fail any gate,
+  stay in this CR and are explained in the pull request; no follow-up is filed now (`02-answers.md`,
+  2026-12-01 rulings, item 1).
 - Adding `--strict` to any okfreq call.
 - Any other dependency upgrade, npm or Python.
 - Using the new `okf-schema trust` command or `show_bundle().raw`.
@@ -155,13 +161,8 @@ The Coder records each command and its output in the CR's evidence:
 6. `just preflight` passes (on Windows the static stage); the pull request's CI is green, with
    `ci-static` on Linux and Windows.
 
-## Questions for the Chief of Staff
+## Rulings of 2026-12-01 (`02-answers.md`)
 
-1. The 9 new W2 warnings (and the 26 old ones) all come from link examples in inline code that
-   okfreq's link finder reads as links. Should this CR leave them (as specified), or should a
-   follow-up item be filed, either in this project (rewrite the examples) or upstream in
-   okf-schema (skip inline code spans in W2)? The `palette-slash/index.md` ones are generated from
-   SwRS descriptions, so only the source SwRS or okfreq can remove them, and `log.md` is history.
-2. The log entry is specified as substantive (AGENTS.md "Requirements (okfreq)"), following the
-   0.18.1 bump. If the Chief of Staff counts a pure version bump as not substantive, the entry can
-   be dropped; the specification keeps it.
+1. The W2 warnings (26 old, 9 new) stay in this CR. The pull request body explains them (link
+   examples in inline code, now also read in `index.md` and `log.md`); no follow-up is filed now.
+2. The dated entry in `requirements/tiers/log.md` stays, as for the 0.18.1 bump.

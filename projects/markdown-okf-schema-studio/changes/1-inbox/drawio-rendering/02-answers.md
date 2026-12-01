@@ -12,3 +12,16 @@ Short name: `drawio`
 - 2026-12-01, Chief of Staff, shown to the owner with no objection: a file with several pages
   shows its first page; `:page:` picks another one, by name or by number (1-based). The CR is
   ordered after CR-527.
+- 2026-12-01, owner, `drawio-Q1`: "Yes, with stencils". The bundle includes `viewer-static.min.js`
+  and `stencils.min.js` (about 9.3 MB, loaded only on pages with a draw.io diagram).
+- 2026-12-01, owner, `drawio-Q2`: "Vendored in git". The files go in `vendor/drawio/` unedited, with
+  `SOURCE.json` sha256 sums checked at build time and `just update-drawio TAG`.
+- 2026-12-01, Chief of Staff, rulings on the specification's other open points:
+  - Step 0 stays a stop: if it fails, the Driver stops and the owner chooses.
+  - `.dio` files stay out.
+  - The theme route is the Coder's choice from step 0 (draw.io's adaptive colours, else the invert
+    filter of CR-527), written in the PR.
+  - `vendor/drawio/` is excluded from CR-529's security scans by its allowance or exclusion
+    mechanism, with the reason "unedited third-party files checked by sha256".
+  - The closing comment for #557 is proposed in the PR. The Chief of Staff gets the owner's
+    approval before anything is posted, and the Driver posts nothing.

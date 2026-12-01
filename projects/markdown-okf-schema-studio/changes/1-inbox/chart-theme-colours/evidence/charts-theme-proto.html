@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphiques au thème</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@6.4.0/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.min.js"></script>
+<style>
+  .stage {
+    --bg: #ffffff; --fg: #1f1f1f; --muted: #6b6b6b; --grid: #d4d4d4; --accent: #2f6db5; --code: #f0f0f0;
+    background: var(--bg); color: var(--fg); border-radius: var(--radius, 8px); padding: 16px;
+    font: 13px/1.5 var(--font-sans, system-ui, sans-serif); border: 1px solid var(--grid);
+  }
+  .stage[data-theme="dark"] {
+    --bg: #1e1e1e; --fg: #e6e6e6; --muted: #a0a0a0; --grid: #3c3c3c; --accent: #6aa7e8; --code: #2a2a2a;
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 12px; }
+  .bar span { color: var(--muted); margin-right: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; background: transparent; color: var(--fg); border: 0; padding: 4px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .card { border-top: 1px solid var(--grid); padding: 12px 0 4px; }
+  .card h3 { margin: 0; font-size: 14px; }
+  .tool { color: var(--muted); font-size: 12px; }
+  .note { margin: 4px 0 8px; font-size: 12px; color: var(--muted); }
+  .note b { color: var(--fg); font-weight: 600; }
+  .chart { max-width: 100%; overflow: hidden; }
+  .chart svg { max-width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" data-theme="light">
+  <div class="bar">
+    <div><span>Thème</span><div class="seg" id="theme">
+      <button data-v="light">Clair</button><button data-v="dark">Sombre</button></div></div>
+    <div><span>Config</span><div class="seg" id="mode">
+      <button data-v="today">Aujourd'hui</button><button data-v="proposed">Proposée</button></div></div>
+  </div>
+
+  <div class="card"><h3>Heatmap <span class="tool">· Vega-Lite</span></h3>
+    <p class="note" id="n-heat"></p><div class="chart" id="heat"></div></div>
+  <div class="card"><h3>Treemap <span class="tool">· Vega</span></h3>
+    <p class="note" id="n-treemap"></p><div class="chart" id="treemap"></div></div>
+  <div class="card"><h3>Arbre <span class="tool">· Vega</span></h3>
+    <p class="note" id="n-tree"></p><div class="chart" id="tree"></div></div>
+  <div class="card"><h3>Sankey <span class="tool">· Mermaid sankey-beta</span></h3>
+    <p class="note" id="n-sankey"></p><div class="chart" id="sankey"></div></div>
+  <div class="card"><h3>Treemap court <span class="tool">· Mermaid treemap-beta</span></h3>
+    <p class="note" id="n-mtree"></p><div class="chart" id="mtree"></div></div>
+</div>
+
+<script>
+// Palettes copied from src/page/modules/vegaChart.ts (LIGHT_CATEGORIES / DARK_CATEGORIES).
+const LIGHT = ["#2f6db5", "#d9822b", "#3f9a68", "#b6455f", "#7a5ab8", "#2e9aa6", "#a08a1f", "#6b7280"];
+const DARK = ["#6aa7e8", "#f0a85c", "#6fcf97", "#e57a93", "#a78bda", "#5cc8d4", "#d8c35a", "#9ca3af"];
+const state = {
+  theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+  mode: "proposed",
+};
+const stage = document.getElementById("stage");
+
+function theme() {
+  const css = getComputedStyle(stage);
+  const v = (n) => css.getPropertyValue(n).trim();
+  const dark = state.theme === "dark";
+  return { dark, bg: v("--bg"), fg: v("--fg"), muted: v("--muted"), grid: v("--grid"),
+    accent: v("--accent"), code: v("--code"), font: "system-ui, sans-serif", size: 13,
+    cats: [v("--accent"), ...(dark ? DARK : LIGHT).slice(1)] };
+}
+
+// Today's chartConfig + vegaMarkColours, and the proposed additions.
+function vegaConfig(t, full) {
+  const text = { color: t.fg, font: t.font };
+  const c = {
+    background: "transparent", font: t.font, view: { stroke: "transparent" },
+    axis: { domainColor: t.muted, tickColor: t.muted, gridColor: t.grid, labelColor: t.fg,
+      titleColor: t.fg, labelFont: t.font, titleFont: t.font },
+    legend: { labelColor: t.fg, titleColor: t.fg, labelFont: t.font, titleFont: t.font },
+    title: { ...text }, mark: { color: t.accent }, text: { fill: t.fg, font: t.font },
+    range: { category: t.cats, ordinal: { scheme: "blues" } },
+  };
+  if (full) Object.assign(c, { line: { stroke: t.accent }, area: { fill: t.accent },
+    rect: { fill: t.accent }, symbol: { fill: t.accent }, arc: { fill: t.accent }, trail: { fill: t.accent } });
+  if (state.mode === "proposed") {
+    const low = t.dark ? "#262c35" : "#eef3fa";
+    c.range.heatmap = [low, t.accent];
+    c.range.ramp = [low, t.accent];
+    if (full) Object.assign(c, { path: { stroke: t.muted }, shape: { stroke: t.muted }, rule: { stroke: t.muted } });
+  }
+  return c;
+}
+
+async function drawVega(el, spec, lite) {
+  const t = theme();
+  const cfg = vegaConfig(t, !lite);
+  const vg = lite ? vegaLite.compile(spec, { config: cfg }).spec : spec;
+  const view = new vega.View(vega.parse(vg, lite ? undefined : cfg), { renderer: "svg" });
+  el.replaceChildren();
+  view.initialize(el);
+  await view.runAsync();
+}
+
+const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+const heatValues = [];
+days.forEach((d, i) => { for (let h = 8; h <= 20; h++) {
+  const work = i < 5 ? Math.max(0, 9 - Math.abs(h - 11) - Math.abs(h - 16) / 2) : (h > 13 && h < 18 ? 2 : 0);
+  heatValues.push({ jour: d, heure: h + "h", commits: Math.round(work + ((i * 7 + h * 3) % 4)) }); } });
+const heatSpec = {
+  width: 620, height: 190, data: { values: heatValues }, mark: "rect",
+  encoding: {
+    x: { field: "heure", type: "ordinal", sort: null, title: null },
+    y: { field: "jour", type: "ordinal", sort: days, title: null },
+    color: { field: "commits", type: "quantitative", title: "Commits" },
+  },
+};
+
+const treeData = [
+  { id: "studio", parent: null, nom: "Studio" },
+  { id: "rendu", parent: "studio", nom: "Rendu", groupe: "Rendu" },
+  { id: "page", parent: "studio", nom: "Page", groupe: "Page" },
+  { id: "hote", parent: "studio", nom: "Hôte VS Code", groupe: "Hôte" },
+  { id: "tests", parent: "studio", nom: "Tests", groupe: "Tests" },
+  { id: "myst", parent: "rendu", nom: "MyST", groupe: "Rendu", size: 42 },
+  { id: "diag", parent: "rendu", nom: "Diagrammes", groupe: "Rendu", size: 28 },
+  { id: "san", parent: "rendu", nom: "Sanitizer", groupe: "Rendu", size: 16 },
+  { id: "edit", parent: "page", nom: "Édition", groupe: "Page", size: 30 },
+  { id: "find", parent: "page", nom: "Recherche", groupe: "Page", size: 12 },
+  { id: "exp", parent: "page", nom: "Export", groupe: "Page", size: 14 },
+  { id: "panel", parent: "hote", nom: "Panneau", groupe: "Hôte", size: 18 },
+  { id: "cmd", parent: "hote", nom: "Commandes", groupe: "Hôte", size: 10 },
+  { id: "unit", parent: "tests", nom: "Unitaires", groupe: "Tests", size: 34 },
+  { id: "vis", parent: "tests", nom: "Visuels", groupe: "Tests", size: 20 },
+  { id: "e2e", parent: "tests", nom: "E2E", groupe: "Tests", size: 16 },
+];
+const treemapSpec = {
+  $schema: "https://vega.github.io/schema/vega/v6.json", width: 620, height: 260,
+  data: [
+    { name: "tree", values: treeData, transform: [
+      { type: "stratify", key: "id", parentKey: "parent" },
+      { type: "treemap", field: "size", sort: { field: "value", order: "descending" }, round: true,
+        method: "squarify", paddingInner: 3, size: [{ signal: "width" }, { signal: "height" }] }] },
+    { name: "leaves", source: "tree", transform: [{ type: "filter", expr: "!datum.children" }] },
+  ],
+  scales: [{ name: "color", type: "ordinal", domain: { data: "leaves", field: "groupe" }, range: "category" }],
+  marks: [
+    { type: "rect", from: { data: "leaves" }, encode: { enter: {
+      x: { field: "x0" }, y: { field: "y0" }, x2: { field: "x1" }, y2: { field: "y1" },
+      fill: { scale: "color", field: "groupe" }, fillOpacity: { value: 0.35 },
+      stroke: { scale: "color", field: "groupe" }, strokeWidth: { value: 1.5 }, cornerRadius: { value: 3 } } } },
+    { type: "text", from: { data: "leaves" }, encode: { enter: {
+      x: { signal: "datum.x0 + 6" }, y: { signal: "datum.y0 + 16" },
+      text: { signal: "datum.nom + ' · ' + datum.size" }, fontSize: { value: 12 }, limit: { signal: "datum.x1 - datum.x0 - 10" } } } },
+  ],
+  legends: [{ fill: "color", orient: "bottom", direction: "horizontal" }],
+};
+
+const treeSpec = {
+  $schema: "https://vega.github.io/schema/vega/v6.json", width: 620, height: 300,
+  data: [
+    { name: "tree", values: treeData, transform: [
+      { type: "stratify", key: "id", parentKey: "parent" },
+      { type: "tree", method: "tidy", size: [{ signal: "height" }, { signal: "width - 110" }], as: ["y", "x", "depth", "children"] }] },
+    { name: "links", source: "tree", transform: [
+      { type: "treelinks" }, { type: "linkpath", orient: "horizontal", shape: "diagonal" }] },
+  ],
+  scales: [{ name: "color", type: "ordinal", domain: [0, 1, 2], range: "category" }],
+  marks: [
+    { type: "path", from: { data: "links" }, encode: { update: { path: { field: "path" } } } },
+    { type: "symbol", from: { data: "tree" }, encode: { enter: {
+      x: { field: "x" }, y: { field: "y" }, size: { value: 90 }, fill: { scale: "color", field: "depth" } } } },
+    { type: "text", from: { data: "tree" }, encode: { enter: {
+      x: { field: "x" }, y: { field: "y" }, dx: { signal: "datum.children ? -9 : 9" }, baseline: { value: "middle" },
+      align: { signal: "datum.children ? 'right' : 'left'" }, text: { field: "nom" }, fontSize: { value: 12 } } } },
+  ],
+};
+
+const sankeySrc = `sankey-beta
+Markdown,MyST,60
+Markdown,GFM,25
+Markdown,HTML README,15
+MyST,Lecteur,50
+MyST,Sphinx,10
+GFM,Lecteur,25
+HTML README,Lecteur,15
+Lecteur,Export HTML,30
+Lecteur,Lecture,60
+`;
+const mtreeSrc = `treemap-beta
+"Rendu"
+    "MyST": 42
+    "Diagrammes": 28
+    "Sanitizer": 16
+"Page"
+    "Édition": 30
+    "Recherche": 12
+    "Export": 14
+"Tests"
+    "Unitaires": 34
+    "Visuels": 20
+`;
+
+let seq = 0;
+async function drawMermaid(el, src, sankey) {
+  const t = theme();
+  // Today's themeVariables (src/page/modules/mermaidPreview.ts:72-80).
+  const vars = { background: "transparent", primaryColor: t.code, primaryTextColor: t.fg,
+    primaryBorderColor: t.grid, lineColor: t.fg, secondaryColor: t.code, tertiaryColor: t.bg,
+    fontFamily: t.font, fontSize: "13px", darkMode: t.dark };
+  if (state.mode === "proposed") t.cats.concat(t.cats).slice(0, 12).forEach((c, i) => {
+    vars["cScale" + i] = c; vars["cScalePeer" + i] = c; vars["cScaleLabel" + i] = t.dark ? t.bg : "#ffffff";
+  });
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: vars,
+    sankey: { width: 620, height: 260, showValues: true, linkColor: state.mode === "proposed" ? "gradient" : "source" } });
+  try {
+    const { svg } = await mermaid.render("m" + (++seq), src);
+    el.innerHTML = svg;
+    if (sankey && state.mode === "proposed") recolorSankey(el, t);
+  } catch (e) { el.textContent = "Erreur Mermaid : " + e.message; }
+}
+
+// Prototype only: the node colours of Mermaid's sankey are a fixed Tableau 10; repaint them with the
+// chart palette, in order, and the gradient stops that follow them.
+function recolorSankey(el, t) {
+  const map = new Map();
+  el.querySelectorAll("rect").forEach((r, i) => {
+    const old = r.getAttribute("fill");
+    if (!old || old === "none") return;
+    if (!map.has(old)) map.set(old, t.cats[map.size % t.cats.length]);
+    r.setAttribute("fill", map.get(old));
+  });
+  el.querySelectorAll("stop, path").forEach((n) => {
+    for (const a of ["stop-color", "stroke"]) { const v = n.getAttribute(a); if (map.has(v)) n.setAttribute(a, map.get(v)); }
+  });
+  el.querySelectorAll("text").forEach((n) => n.setAttribute("fill", t.fg));
+  // Mermaid draws the links with mix-blend-mode: multiply, which turns them black on a dark page.
+  el.querySelectorAll(".link").forEach((n) => { n.style.mixBlendMode = "normal"; n.style.strokeOpacity = "0.45"; });
+}
+
+const notes = {
+  today: {
+    heat: "<b>Défaut Vega</b> : le dégradé « heatmap » de Vega, sans lien avec le thème.",
+    treemap: "Déjà au thème : la palette <b>category</b> vient de notre config.",
+    tree: "Les liens (<code>path</code>) prennent le <b>bleu par défaut de Vega</b> : notre config ne colore pas path, shape, rule.",
+    sankey: "Nœuds en <b>Tableau 10</b> figé, liens couleur de la source.",
+    mtree: "<b>cScale</b> déduit de <code>primaryColor</code> = fond des blocs de code (gris).",
+  },
+  proposed: {
+    heat: "<code>range.heatmap</code> et <code>range.ramp</code> : du fond vers l'accent.",
+    treemap: "Inchangé : déjà au thème.",
+    tree: "<code>path</code>, <code>shape</code>, <code>rule</code> : couleur atténuée du thème.",
+    sankey: "Liens en <code>gradient</code> ; nœuds repeints avec notre palette (<b>post-traitement, prototype</b>).",
+    mtree: "<code>cScale0</code>–<code>cScale11</code> = palette des graphiques.",
+  },
+};
+
+async function render() {
+  stage.dataset.theme = state.theme;
+  for (const [id, v] of [["theme", state.theme], ["mode", state.mode]])
+    document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+  for (const [k, html] of Object.entries(notes[state.mode])) document.getElementById("n-" + k).innerHTML = html;
+  await drawVega(document.getElementById("heat"), heatSpec, true);
+  await drawVega(document.getElementById("treemap"), treemapSpec, false);
+  await drawVega(document.getElementById("tree"), treeSpec, false);
+  await drawMermaid(document.getElementById("sankey"), sankeySrc, true);
+  await drawMermaid(document.getElementById("mtree"), mtreeSrc, false);
+}
+document.getElementById("theme").addEventListener("click", (e) => { if (e.target.dataset.v) { state.theme = e.target.dataset.v; render(); } });
+document.getElementById("mode").addEventListener("click", (e) => { if (e.target.dataset.v) { state.mode = e.target.dataset.v; render(); } });
+render().catch((e) => { stage.insertAdjacentHTML("beforeend", "<pre>" + e.stack + "</pre>"); });
+</script>
+</body>
+</html>
