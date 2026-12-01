@@ -30,5 +30,12 @@ Grill, 2026-12-01:
     10. The cards and help topics that say "one release" are updated.
     The owner was told the last points cover all of `many-releases-per-batch`, which then goes to the trash.
 
+Spec critic's questions, 2026-12-01:
+
+12. batch-leave-Q10, a release is leaving the batch and its PR gets merged before it has left: « B. Sortie refusée ». The drop of a running release that has an open PR and an active Driver is refused.
+13. batch-leave-Q11, which local long gate covers the CRs under a release when CRs are stacked above it: « Par tranche mais l’utilisateur reste libre de donner ses priorités ». Each part under a release has its own top CR, which runs the long gate for that part; the user can instruct otherwise.
+14. batch-leave-Q12, may a grant merge a release PR that has open PRs above it in the same stack: « B. Oui ». As asked: the grant merges the release PR and what is under it, and the protective rule is reworded.
+15. batch-leave-Q13, the web board draws every release on top: « A. Maintenant ». Corrected in this change request.
+
 Spec critic: yes: it changes the rails of irreversible release actions and the batch's frame (Chief of Staff's judgment, 2026-12-01).
 Destination: running batch batch-32.
