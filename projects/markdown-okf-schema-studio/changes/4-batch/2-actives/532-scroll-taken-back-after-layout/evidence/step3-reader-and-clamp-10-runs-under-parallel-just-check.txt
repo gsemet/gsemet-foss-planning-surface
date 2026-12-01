@@ -1,0 +1,73 @@
+# CR-532 step 3: the Chromium test file (reader case + clamp case), 10 runs while 'just check' runs its unit stage in parallel (log: work/scratch/just-check-r2.log)
+# head: 5f2f3bb8 + the uncommitted change of round 2
+# command per run: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec out/test/page/readerScrollInChromium.test.js
+
+## run 1
+✔ a key scroll made after a height change and before its settling pass is kept and reported (11496.4591ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (5469.0068ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 2
+✔ a key scroll made after a height change and before its settling pass is kept and reported (6632.2289ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1647.9767ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 3
+✔ a key scroll made after a height change and before its settling pass is kept and reported (4450.7563ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (2011.6506ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 4
+✔ a key scroll made after a height change and before its settling pass is kept and reported (4867.314ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1121.1705ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 5
+✔ a key scroll made after a height change and before its settling pass is kept and reported (4202.9692ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (3613.1087ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 6
+✔ a key scroll made after a height change and before its settling pass is kept and reported (3555.4754ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (850.0639ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 7
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2286.7721ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (749.0316ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 8
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2261.0087ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (844.7618ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 9
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2346.1081ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (766.7576ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## run 10
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2339.2245ms)
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (754.6804ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
