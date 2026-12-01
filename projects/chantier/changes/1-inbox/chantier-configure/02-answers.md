@@ -42,3 +42,15 @@ Restated in full in chat, « Oui, grillé ». Destination: running batch batch-3
 
 An open point takes the cautious default, noted in the spec as taken for the owner. A card sentence only where an old one becomes false; an AGENTS.md or floor edit only where a rule becomes false; tests parametrized in existing files; a cause or lead that stays unfound after a time-boxed look is said in Known gaps and the rest ships. No session id or private data in a public item. The release CR-524 stays above this CR.
 order: after CR-536 (it edits AGENTS.md, floor.md, the config page and the cards the stack rewrites)
+
+# Answers to the writer's seven questions (2026-12-01, the Chief of Staff, cautious defaults for the owner, who wants the switch to work overnight)
+
+1. One list per project and host; no list per role.
+2. The list is read at each agent start, so a list added mid-batch applies to later starts (the owner's answer 4: "an agent started afterwards takes the preferred model again, and switches again if the limit still holds"). Running agents are not touched.
+3. The check accepts one or more models, no exact count (the owner: "au moins 1 ou 2"); the interview recommends one or two.
+4. Yes: the user's own sessions (Chief of Staff, Griller, board's Griller) never switch; on a limit refusal the Chief of Staff says the exact refusal and names the list's first entry, one sentence.
+5. Ship first, the context question dormant: it adds no context key.
+6. A switch is made only when the refusal's exact text names a limit (quota, usage, rate); any other refusal is reported with its exact text and never switched (floor 9). A mistaken switch on a limit text is accepted; no ask before the first switch (it would stop the night).
+7. No shared CLI write path; the command edits the project's file after the user's yes, the page writes by its existing configuration op.
+
+A spec-critic checks this spec (it rewrites floor 3), then the Chief of Staff applies its fixes and joins it `after CR-536`.

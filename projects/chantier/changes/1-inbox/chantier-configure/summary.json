@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "/chantier:configure: models, fallbacks, context by chat",
+  "summary": "Specified: a chat command sets each role's model and a 1-2 model fallback list (switch on a limit, back at next start); same file as the board page; rule 'No fallback' rewritten for the user's list.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "06007aafcad94abc800bfc1ba0c9bd819dc069bd4be5de0504a209a2776e5b29",
+    "02-answers.md": "251d22f19ed62f90b2574e5d0804aa7e28089dc1b58a3c204e99a719ab6b788d",
+    "03-change-spec.md": "33fd90201b78cf35f50de27325a02208e46c177519183bfd966900a93d55c1ee",
+    "intake/request.md": "65a76d1c1b8f587cd2deccc07c06247c219e828e5fa4e63c389ec9341c46be7c"
+  },
+  "summarized": "2026-12-01T20:28:28Z"
+}

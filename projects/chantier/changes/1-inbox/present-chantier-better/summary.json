@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Present chantier in the README and the docs, the board included",
+  "summary": "Specified: an overview first, the board as the way to see the system from outside, every docs page checked against the code, the new command and budget documented.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "bf90056d75a1ff0a12f568eed9c7f51a65d7c1321e7be472ee8bfcabea704b1d",
+    "02-answers.md": "8c87eaa095af180d204e1cb79a066496d618fb8e3f48b689ee2a936a8f1a98c7",
+    "03-change-spec.md": "35fb43545774936026e1f435f1dd5a7e6e6ecd5d4612c010d4b18a04ed19f927",
+    "intake/request.md": "bb51171ffcf8b8d3f191efc3d524d157534215374f8b7b3364d89762cb83a594"
+  },
+  "summarized": "2026-12-01T20:26:46Z"
+}
