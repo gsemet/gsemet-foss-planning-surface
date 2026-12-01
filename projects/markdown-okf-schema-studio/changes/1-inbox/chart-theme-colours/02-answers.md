@@ -49,3 +49,12 @@ Short name: `chart-theme`
      fallback colours. The no-colour test covers only the new examples. The repaint runs after
      the `<br>` fix-up. The two Sankey edges (an author colour equal to a Tableau10 colour; more
      than 8 nodes) go to Known issues.
+6. Chief of Staff, 2026-12-01, rulings on critic 2 (`work/critic-2.md`):
+   - Blocking, `recolourTreemapLabels`: take the critic's fix. In the four label classes, rewrite
+     every `fill` without `!important`, in any form (hex, `rgb()`), and keep every `!important`
+     one: that is the author's. The unit cases and the Chromium `treemapValue` check from the
+     review are added.
+   - The browser defaults create `DOMParser` and `XMLSerializer` only when called; the test stub
+     stays limited to the few named calls the passes use.
+   - The background fallback (`#ffffff` / `#1e1e1e`) is defined in Change 1. One foreground
+     fallback is used everywhere; the contrast table and Settled 7 use that same value.

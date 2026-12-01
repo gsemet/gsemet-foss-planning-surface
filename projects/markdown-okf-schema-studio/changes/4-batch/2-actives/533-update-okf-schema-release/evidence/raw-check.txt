@@ -5703,3 +5703,500 @@ Markdown OKF Schema Studio: more than 2 linked targets; extra ones are not watch
 ℹ StRS-X-001 at 1280 px: natural 660 px, box 1030 px
 ℹ StRS-MDOKFSTUDIO-GFM-001 at 800 px: natural 660 px, box 750 px
 ℹ StRS-X-001 at 800 px: natural 660 px, box 750 px
+✔ every use case of the requirements report draws its map without an overlap at both widths (18356.3097ms)
+ℹ StRS-MDOKFSTUDIO-BLOCK-001 at 1280 px: natural 733 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-003 at 1280 px: natural 682 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-006 at 1280 px: natural 923 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-008 at 1280 px: natural 570 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-011 at 1280 px: natural 682 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-014 at 1280 px: natural 1260 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-016 at 1280 px: natural 923 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-025 at 1280 px: natural 790 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-027 at 1280 px: natural 1260 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CODE-001 at 1280 px: natural 668 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CODE-004 at 1280 px: natural 726 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CORE-001 at 1280 px: natural 776 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CORE-002 at 1280 px: natural 556 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CORE-003 at 1280 px: natural 434 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CORE-006 at 1280 px: natural 668 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CORE-007 at 1280 px: natural 668 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-CORE-008 at 1280 px: natural 1124 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-DIAG-001 at 1280 px: natural 1010 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-DIAG-006 at 1280 px: natural 443 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-DIAG-007 at 1280 px: natural 932 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-DIAG-009 at 1280 px: natural 776 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-DIAG-015 at 1280 px: natural 668 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMEDIT-001 at 1280 px: natural 944 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMEDIT-005 at 1280 px: natural 696 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMEDIT-008 at 1280 px: natural 570 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-001 at 1280 px: natural 856 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-006 at 1280 px: natural 989 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-010 at 1280 px: natural 1089 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-014 at 1280 px: natural 1317 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-GFM-002 at 1280 px: natural 730 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-GFM-003 at 1280 px: natural 923 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-GFM-005 at 1280 px: natural 715 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LAYOUT-001 at 1280 px: natural 448 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LAYOUT-003 at 1280 px: natural 1192 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LAYOUT-004 at 1280 px: natural 762 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-001 at 1280 px: natural 797 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-003 at 1280 px: natural 902 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-005 at 1280 px: natural 797 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-007 at 1280 px: natural 748 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-010 at 1280 px: natural 776 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-014 at 1280 px: natural 762 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-021 at 1280 px: natural 726 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-022 at 1280 px: natural 668 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-LIFE-023 at 1280 px: natural 1038 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-005 at 1280 px: natural 434 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-006 at 1280 px: natural 434 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-007 at 1280 px: natural 902 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-009 at 1280 px: natural 1187 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-012 at 1280 px: natural 563 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-015 at 1280 px: natural 705 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-016 at 1280 px: natural 797 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-017 at 1280 px: natural 684 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-MYST-018 at 1280 px: natural 471 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-002 at 1280 px: natural 1224 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-005 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-007 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-013 at 1280 px: natural 1026 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-015 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-018 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-019 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-020 at 1280 px: natural 712 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-021 at 1280 px: natural 712 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-001 at 1280 px: natural 1016 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-003 at 1280 px: natural 1548 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-008 at 1280 px: natural 696 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-012 at 1280 px: natural 811 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-015 at 1280 px: natural 944 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-017 at 1280 px: natural 1059 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-018 at 1280 px: natural 1192 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-001 at 1280 px: natural 1024 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-002 at 1280 px: natural 441 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-006 at 1280 px: natural 441 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-008 at 1280 px: natural 1001 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-013 at 1280 px: natural 682 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-014 at 1280 px: natural 471 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-015 at 1280 px: natural 804 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TABLE-016 at 1280 px: natural 804 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-THEME-002 at 1280 px: natural 804 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-THEME-004 at 1280 px: natural 762 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-THEME-011 at 1280 px: natural 1166 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-001 at 1280 px: natural 1224 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-002 at 1280 px: natural 1061 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-003 at 1280 px: natural 1082 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-004 at 1280 px: natural 826 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-006 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-009 at 1280 px: natural 1303 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-011 at 1280 px: natural 1224 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-013 at 1280 px: natural 798 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-014 at 1280 px: natural 968 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TRUST-001 at 1280 px: natural 790 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TRUST-004 at 1280 px: natural 797 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TRUST-006 at 1280 px: natural 923 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TRUST-009 at 1280 px: natural 783 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TRUST-012 at 1280 px: natural 441 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-TRUST-014 at 1280 px: natural 682 px, box 1030 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-001 at 800 px: natural 733 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-003 at 800 px: natural 682 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-006 at 800 px: natural 923 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-008 at 800 px: natural 570 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-011 at 800 px: natural 682 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-014 at 800 px: natural 1260 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-016 at 800 px: natural 923 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-025 at 800 px: natural 790 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-BLOCK-027 at 800 px: natural 1260 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CODE-001 at 800 px: natural 668 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CODE-004 at 800 px: natural 726 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CORE-001 at 800 px: natural 776 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CORE-002 at 800 px: natural 556 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CORE-003 at 800 px: natural 434 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CORE-006 at 800 px: natural 668 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CORE-007 at 800 px: natural 668 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-CORE-008 at 800 px: natural 1124 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-DIAG-001 at 800 px: natural 1010 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-DIAG-006 at 800 px: natural 443 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-DIAG-007 at 800 px: natural 932 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-DIAG-009 at 800 px: natural 776 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-DIAG-015 at 800 px: natural 668 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMEDIT-001 at 800 px: natural 944 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMEDIT-005 at 800 px: natural 696 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMEDIT-008 at 800 px: natural 570 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-001 at 800 px: natural 856 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-006 at 800 px: natural 989 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-010 at 800 px: natural 1089 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-FMSCHEMA-014 at 800 px: natural 1317 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-GFM-002 at 800 px: natural 730 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-GFM-003 at 800 px: natural 923 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-GFM-005 at 800 px: natural 715 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LAYOUT-001 at 800 px: natural 448 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LAYOUT-003 at 800 px: natural 1192 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LAYOUT-004 at 800 px: natural 762 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-001 at 800 px: natural 797 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-003 at 800 px: natural 902 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-005 at 800 px: natural 797 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-007 at 800 px: natural 748 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-010 at 800 px: natural 776 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-014 at 800 px: natural 762 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-021 at 800 px: natural 726 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-022 at 800 px: natural 668 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-LIFE-023 at 800 px: natural 1038 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-005 at 800 px: natural 434 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-006 at 800 px: natural 434 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-007 at 800 px: natural 902 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-009 at 800 px: natural 1187 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-012 at 800 px: natural 563 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-015 at 800 px: natural 705 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-016 at 800 px: natural 797 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-017 at 800 px: natural 684 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-MYST-018 at 800 px: natural 471 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-002 at 800 px: natural 1224 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-005 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-007 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-013 at 800 px: natural 1026 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-015 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-018 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-019 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-020 at 800 px: natural 712 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-PALETTE-021 at 800 px: natural 712 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-001 at 800 px: natural 1016 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-003 at 800 px: natural 1548 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-008 at 800 px: natural 696 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-012 at 800 px: natural 811 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-015 at 800 px: natural 944 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-017 at 800 px: natural 1059 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-REVIEW-018 at 800 px: natural 1192 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-001 at 800 px: natural 1024 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-002 at 800 px: natural 441 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-006 at 800 px: natural 441 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-008 at 800 px: natural 1001 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-013 at 800 px: natural 682 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-014 at 800 px: natural 471 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-015 at 800 px: natural 804 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TABLE-016 at 800 px: natural 804 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-THEME-002 at 800 px: natural 804 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-THEME-004 at 800 px: natural 762 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-THEME-011 at 800 px: natural 1166 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-001 at 800 px: natural 1224 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-002 at 800 px: natural 1061 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-003 at 800 px: natural 1082 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-004 at 800 px: natural 826 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-006 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-009 at 800 px: natural 1303 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-011 at 800 px: natural 1224 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-013 at 800 px: natural 798 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TOOLBAR-014 at 800 px: natural 968 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TRUST-001 at 800 px: natural 790 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TRUST-004 at 800 px: natural 797 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TRUST-006 at 800 px: natural 923 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TRUST-009 at 800 px: natural 783 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TRUST-012 at 800 px: natural 441 px, box 750 px
+ℹ StRS-MDOKFSTUDIO-TRUST-014 at 800 px: natural 682 px, box 750 px
+✔ Play path 2 on the frozen BLOCK-014 map lights its three steps and four states, and nothing with reduced motion (3552.2412ms)
+✔ buildMetroMap draws a state shared by two paths once, and a step of both paths once with both step indexes (1.5561ms)
+✔ buildMetroMap puts a path that shares nothing on the right of an earlier row, one free column after its climb (0.2662ms)
+✔ metroSvg gives every step its paths and step indexes, one stroke per path, and a natural size (56.017ms)
+✔ metroSvg shows the full ID and the test count on two lines of every pill, and a start disc (1.9374ms)
+✔ metroSvg draws the backtick spans of a caption in monospace, without the backticks (1.1422ms)
+✔ metroSvg draws a fourth path in the third colour (1.2001ms)
+✔ metroSvg keeps a 66-character caption inside the map when the text is wider than estimated (2.9156ms)
+✔ the model separates active from retired by req_lifecycle and reads the older key (16.8738ms)
+✔ the model counts the figures of active requirements and the areas (1.1293ms)
+✔ the model reads scenarios, files, parents, paths and known issues (0.7473ms)
+✔ the model reads table scenarios, notes and mixed scenarios in source order (0.6005ms)
+✔ a scenario heading carries its S<n> id, and the older heading has none (0.0995ms)
+✔ paths and scenarios are read from the frontmatter and joined with the trace markers (0.8603ms)
+✔ without the trace the declared counts stay and no file is listed (0.5775ms)
+✔ the acceptance waiver of a StRS is read with its reason (1.2066ms)
+✔ one page per active area, use case and behaviour and none for a retired one (26.9225ms)
+✔ every relative link resolves from every depth (20.5225ms)
+✔ a use case with paths draws the map, the phone list and the walk count (1.9983ms)
+✔ an unknown cited id is drawn without a link and a use case without paths says so (1.1971ms)
+✔ an area page lists its active use cases and keeps retired ones for History (0.8061ms)
+✔ behaviour page: files at the commit, test kinds, retired rows and the where section (1.2544ms)
+✔ without JavaScript the search and Play controls are hidden (6.8902ms)
+✔ the use case diagram sits under the user need and before the map, and without one the page is unchanged (7.2972ms)
+✔ a table scenario shows its table and a mixed scenario shows steps, note and table in order (0.9795ms)
+✔ the line above the map names the paths and what they share (2.2045ms)
+✔ a full ID is the text of every link to a requirement (1.9531ms)
+✔ a full ID names a requirement on its page (1.917ms)
+✔ a use case page lists each path with its tested and accepted files (1.864ms)
+✔ a waived StRS shows the waiver and its reason on each path (0.912ms)
+✔ a waived StRS shows the waiver and its reason on each path without a trace file (0.9335ms)
+✔ a behaviour page lists the tests of each scenario and marks the untested one missing (1.8265ms)
+✔ search index entries: areas, use cases, behaviours, files, retired flagged (14.7804ms)
+✔ a full ID, a short ID and any case list the use case first and the behaviour right under it (27.0853ms)
+✔ a number is not a text hit of another number: gfm-14 lists GFM-140 only after the ID matches (1.5462ms)
+✔ a full ID of one tier matches that tier only (1.8525ms)
+✔ a bare number lists every requirement numbered 14 first, then the text hits (0.9995ms)
+✔ 114 is not an ID match of 14: only a 014 entry is, and 114 is found by its own number (1.5495ms)
+✔ with more than 30 hits the ID matches are kept and the text hits are cut first (6.4301ms)
+✔ Enter opens the first ID match: the use case of a short ID (1.105ms)
+✔ a retired ID is hidden while History is off and listed once it is on (1.0474ms)
+✔ plainText removes the backticks and the link syntax and nothing else (1.2542ms)
+✔ shareDescription keeps a short text whole and cuts a long one at a word (0.2775ms)
+✔ no real requirement loses a word in its share text (865.882ms)
+✔ the diagram source is the first Mermaid fence of the Use case diagram section (0.8376ms)
+✔ no section, or a section without a Mermaid fence, has no diagram (0.1372ms)
+✔ with two fences the first is taken, and a section in the links block is ignored (0.0925ms)
+✔ a sequence diagram is drawn as an inline SVG in the cream ink colour, with no script (2620.5916ms)
+✔ a fence Mermaid cannot draw rejects with the StRS id, its file and Mermaid's message (982.1237ms)
+✔ the site navigation links requirements/ from the root and from nested pages (1.7289ms)
+✔ requirements.html redirects to requirements/ and carries the tags of the index (27.699ms)
+✔ the viewer is written under requirements/ with its assets, index and redirect (121.3083ms)
+✔ a missing report writes the home and the redirect only (243.9933ms)
+✔ the History checkbox sits inside the header landmark (0.3393ms)
+✔ the trace file next to the report feeds the path and scenario counts; without it the build still passes (289.2614ms)
+✔ accepts passed integration and visual artifacts from the current campaign (1.0523ms)
+✔ rejects a visually passing manifest left by an earlier campaign (0.1647ms)
+✔ rejects an artifact created with a different command even when its status passed (0.1151ms)
+✔ validates each stage against its own campaign identity when the stages ran as separate jobs (0.1484ms)
+✔ the visual-only check accepts the current visual stage and judges nothing about integration (0.243ms)
+✔ the counts come from the manifest (0.6324ms)
+✔ the PO gallery is item 0, ahead of the static cases, and no stale count remains (0.2874ms)
+✔ a visual run from another revision than the integration run is flagged (0.1163ms)
+✔ a campaign without the real VS Code stage says so (0.0959ms)
+✔ instance ids are sortable, unique per call and safe in a folder name (2.293ms)
+✔ the runner can pin the instance id through the environment, anything unsafe is replaced (0.1834ms)
+✔ two runs get different user-data and extensions directories, both removed on dispose (3.4106ms)
+✔ simultaneous ports are free and distinct while held (15.3659ms)
+✔ two evidence stores of the same suite and root never share a folder, instance id or manifest (14.3767ms)
+✔ scenario ids are unique, follow <group>/vNN-slug, and their numbers are unique per group (2.5016ms)
+✔ every scenario has a non-empty one-sentence locks statement and no id outside the scenarios has one (1.3971ms)
+✔ the TOC scenarios v22-v28 say that the fixture starts with a wide table (0.3545ms)
+✔ assertion-only scenarios: 111 real ids, never a PNG, no kept step (0.7152ms)
+✔ every STEPS_BY_ID key is a scenario and each step name is registered in capture.py (1.3687ms)
+✔ README sources are scenarios that write a PNG, with a crop and a unique destination (0.3331ms)
+✔ README crops that start at the top of the page keep the floating toolbar whole (right edge reaches the viewport) (0.1695ms)
+✔ generate-readme-images.py reads the visual README sources from the metadata, not from names (0.2397ms)
+✔ the orphan-box scenario scrolls on until the box in the bottom padding is in the frame (0.1554ms)
+✔ a clip's GIF with its WebM and poster becomes a looping video that falls back to the GIF (4.3308ms)
+✔ a clip without poster.png has no poster attribute (0.7692ms)
+✔ a clip GIF with no WebM beside it stays an image (0.3194ms)
+✔ a GIF outside the clips folder, or not named like its folder, is unchanged (0.5535ms)
+✔ copyClipMedia copies the WebM, GIF and poster of each clip and nothing else (26.8403ms)
+✔ copyClipMedia with no clips folder does nothing (0.6764ms)
+✔ the shipped settings page plays the raw copy clip as video (1382.5346ms)
+✔ the shipped editing page plays the list drag clip as video (619.7094ms)
+✔ the shipped editing page plays the renderings tour clip as video (40.6267ms)
+✔ the shipped editing page plays the radio clip as video (26.4476ms)
+✔ the shipped editing page plays the block editor modes clip as video (40.1073ms)
+✔ the shipped editing page plays the keyboard navigation clip as video (33.6869ms)
+✔ the shipped toolbar page plays the export clip as video (19.9372ms)
+✔ the shipped toolbar page plays the diff clip as video (6.918ms)
+✔ the shipped editing page plays the spreadsheet paste clip as video (28.9516ms)
+✔ the shipped editing page plays the table handles clip as video (30.0889ms)
+✔ the shipped editing page plays the figure editor clip as video (22.4679ms)
+✔ the shipped slash menu page plays the grid clip as video (7.2219ms)
+✔ the shipped themes page plays the theme switch clip as video (4.8494ms)
+✔ the shipped OKF page plays the frontmatter clip as video (27.4418ms)
+✔ the shipped wide tables page plays the wide table clip as video (5.8141ms)
+✔ the shipped OKF page plays the schema bundle frontmatter clip as video (5.3836ms)
+✔ a clip's storyboard and stage documents are not site pages (18.2334ms)
+✔ site branding resolves from root and nested pages (1.5374ms)
+✔ the site header links How we ship then How we test from root and nested pages (0.491ms)
+✔ a viewer page brands and links the site relative to its own folder (0.5952ms)
+✔ rewrites rendered Markdown documents and preserves fragments (0.2385ms)
+✔ publishes repository report paths under the copied reports tree (0.1217ms)
+✔ preserves query strings and fragments for copied assets (0.116ms)
+✔ never relativizes absolute or protocol-relative URLs (0.0732ms)
+✔ a clip's WebM keeps its relative path from a docs page (0.0976ms)
+✔ every site token equals its variable in the cream block of the extension (1.4949ms)
+✔ no page or stylesheet has a dark mode, a theme switch or a former palette (1.4841ms)
+✔ a main page and a viewer page carry the same brand and the seven links, only the viewer has a breadcrumb (0.6578ms)
+✔ the main page stylesheet uses the site tokens and the viewer's typography (0.2532ms)
+✔ the social card documents are cream (0.348ms)
+✔ the stylesheet keeps wide content and the breadcrumb inside the page (0.3094ms)
+✔ socialMetaTags writes each tag once, with absolute https urls and the picture size (0.9225ms)
+✔ SITE_URL is derived from the repository url of package.json (0.0775ms)
+✔ pageDocument carries the card tags in the head and is unchanged without a card (0.9112ms)
+✔ galleryCard shows the count and up to three tiles, and still draws without a mosaic (0.2097ms)
+✔ simpleCard puts the three lines in the body, escaped (9.7131ms)
+✔ SIMPLE_CARDS covers the home, Contributing, How we ship and How we test pages (0.7705ms)
+✔ writeCardPictures draws a 1200 x 630 png for each card (721.0717ms)
+✔ the Videos page loads no video file until a click on a picture, which plays that video (5147.5773ms)
+✔ the Videos page does not toggle a video twice: neither under a browser's own click toggle, nor once started (5458.4857ms)
+✔ the presentation video comes first, then each clip with its poster, source and on-screen title (89.6345ms)
+✔ a new clip folder appears on the next build (24.3776ms)
+✔ a folder without a WebM is skipped, a clip without a Text 1 row is titled with its name, one without a poster has none (22.8354ms)
+✔ no clips folder and no presentation video give a page with no card (0.954ms)
+✔ the build writes the Videos page, copies the presentation video and its poster, and lists the page (44.0701ms)
+✔ the shipped videos: the presentation video, then one click-to-play card per clip with a WebM (20.7457ms)
+ℹ tests 5589
+ℹ suites 0
+ℹ pass 5582
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 7
+ℹ todo 0
+ℹ duration_ms 70580.586
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run test:contracts
+
+> markdown-okf-schema-studio@1.13.0 test:contracts
+> node scripts/node-test.mjs contract "out/test/core/render/*.contract.js"
+
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9.9541
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run test:security
+
+> markdown-okf-schema-studio@1.13.0 test:security
+> node scripts/node-test.mjs security "out/test/security/*.test.js"
+
+✔ the bundle step writes the files the preview loads and the package keeps them (15692.9561ms)
+✔ the policy is spliced into the head and the rest of the page is left as written (0.7547ms)
+✔ a weaker policy meta in the head is dropped, in any case and quoting (0.2926ms)
+✔ a document without a head element still gets the policy (2.5427ms)
+✔ a head-like text in an attribute of the root element does not swallow the policy (1.6055ms)
+✔ rewrites local resources and removes active HTML content (28.0057ms)
+✔ reduced previews remove external scripts while retaining contained media (5.7557ms)
+✔ trusted previews also remove scripts and a nonce attribute of the document (3.1766ms)
+✔ removes tens of thousands of siblings in linear time (86.4494ms)
+✔ cuts very deep nesting with a visible marker instead of throwing (2528.4752ms)
+✔ maps rendered source lines to the active preview document (1.0188ms)
+✔ keeps the included-block marker next to the source mapping (0.4659ms)
+✔ keeps the single-line marker of a one-line card part next to the source mapping (0.4851ms)
+✔ CR038: a column width in percent becomes a stylesheet rule; other widths are dropped (3.3237ms)
+✔ rewrites sanitized table styles into a nonce-bearing stylesheet (5.9016ms)
+✔ blocks hostile CSS imports, schemes, and URLs while preserving local assets (0.5781ms)
+✔ generates a restrictive nonce-bearing CSP (0.1344ms)
+✔ adds the CSP as a head meta without retaining a weaker policy (0.3251ms)
+✔ removes refresh metadata with surrounding whitespace (0.2267ms)
+✔ keeps deferred relative navigation inert and host-routable (0.3611ms)
+✔ a mapped block that already carries a tabindex keeps it, so a radio group list stays out of the Tab order (0.3846ms)
+✔ resolves parent-relative figure images through the workspace root (11.6469ms)
+✔ strips figure images that escape even the workspace root (5.468ms)
+✔ data-okf-width keeps a plain length and nothing else (0.9589ms)
+✔ table styles share the colour grammar and refuse every injection shape (3.6629ms)
+✔ span style keeps only named, hex, rgb and hsl colour and background-color as data attributes (2.8238ms)
+✔ emits dir=auto on block elements and keeps only ltr, rtl and auto (0.8716ms)
+✔ a blocked link has no href and names the reason in its title (1.8914ms)
+✔ the SVG presentation attributes pass the final sanitizer only with a local value (9.7734ms)
+✔ the SVG value check never touches aria attributes nor an HTML element (1.5227ms)
+✔ the extension activates only on its commands, its Open With editor, panel restore and Markdown files (1.113ms)
+✔ the extension declares VS Code 1.95 as its minimum version (0.0935ms)
+✔ extension icon is a 256 pixel PNG and the Sphinx favicon matches the shared logo (9.582ms)
+✔ the icon contract fails for another icon file and for a file that is not a 256 pixel PNG (1.9662ms)
+✔ contributes only opt-in Markdown OKF-Schema Studio commands (1.9786ms)
+✔ pins Node 24 and keeps the lockfile on the official npm registry (3.9227ms)
+✔ every contributed setting is explained with a markdownDescription and a unique order (0.5582ms)
+✔ the built-in PlantUML engine ships pinned and the JAR is an explicit opt-in setting (7.4536ms)
+✔ CR 149: the chart runtime ships pinned in its own bundle and evaluates expressions with the interpreter (1.2191ms)
+✔ CR 119: undo, redo, select all and delete line are VS Code key bindings on the preview edit context (0.3905ms)
+✔ CR 143: Fold All and Unfold All are command palette entries offered to the preview only (0.4292ms)
+✔ CR 144: Cmd/Ctrl+F runs the find command on the focused preview only (0.3949ms)
+✔ CR 135: the VSIX leaves out source maps, internal docs, agent files and the Python project file (0.3072ms)
+✔ the .vscodeignore contract fails when out is excluded or source maps are kept (0.3466ms)
+✔ the Marketplace listing declares its categories and keywords (0.835ms)
+✔ CR 312: Cmd/Ctrl+S runs the save command on the side preview and the custom editor, and the command is not in the palette (0.3209ms)
+✔ CR-445: Open as Text is in the palette and the editor title overflow of a Studio tab, and the introductions reset is in the palette (0.3889ms)
+✔ CR-483: Open in Studio at This Line is a palette and title command for Markdown text editors, with no keybinding and no opening setting (0.3938ms)
+✔ the home folder, its ancestors and file-system roots are broad roots (13.5989ms)
+✔ a restricted-reads policy in the home folder reads nothing (9.4027ms)
+✔ a restricted-reads policy refuses dot-segments but a trusted policy keeps them (14.113ms)
+✔ a restricted-reads dot-directory is refused through a symbolic link as well (11.1146ms)
+✔ an include of a document in the home folder is refused with a diagnostic (1399.5142ms)
+✔ a restricted-reads preview includes a plain file but not a dot-directory file (80.8224ms)
+✔ a trusted workspace still includes from a dot-directory (19.1065ms)
+✔ a standalone file (no workspace root) includes a plain sibling, refuses dot-directories and non-image files outside its folder (20.3154ms)
+✔ the home folder is found with another letter case on case-insensitive systems (28.2207ms)
+✔ on Windows USERPROFILE wins over HOME, elsewhere HOME wins (15.4264ms)
+✔ a link to a file outside the root is refused with symlink-escape, a link inside the root is served (1.9847ms)
+✔ a file below a linked folder that leads outside the root is refused (0.2496ms)
+✔ the sync path decides from the primed answers only, and a request never primed is refused and listed (1.6922ms)
+✔ a policy never primed lists the request instead of refusing it as outside every root (0.1782ms)
+✔ a reference that is not a safe relative path is refused with the code of the failed check (8.8031ms)
+✔ canonicalizes local resources and rejects hostile paths (9.0346ms)
+✔ allows only explicit navigation schemes (6.7341ms)
+✔ rewrites srcset candidates without allowing data or script URLs (0.2642ms)
+✔ resolves parent-relative figure references through an ancestor root (11.9766ms)
+✔ still blocks references escaping the workspace root (5.2896ms)
+✔ keeps a plain picture with its viewBox, size and drawing elements (4.5621ms)
+✔ removes script elements with their content (0.4114ms)
+✔ removes event handler attributes (0.24ms)
+✔ removes foreignObject with the HTML inside it (0.9132ms)
+✔ removes a link to an external page, keeping its content out of the picture (0.3209ms)
+✔ removes the style element and a style attribute that is not a presentation property (0.4627ms)
+✔ drops a use that points outside the picture and keeps one that points at an id of it (0.4977ms)
+✔ removes javascript, data and external URLs from attribute values (0.4069ms)
+✔ renames each id and the references to it, so two pictures never share one (0.8218ms)
+✔ an unknown variable without a fallback takes the text colour; a known one and a fallback stay (0.2999ms)
+✔ the vocabulary holds the names of the owner's answer and each follows a --studio token (0.1243ms)
+✔ title and desc keep only text; an element inside them is dropped (0.6296ms)
+✔ returns nothing when the source holds no svg element (0.1978ms)
+✔ drops a reference whose id is not an id of the same picture (0.4062ms)
+✔ a value is an allow-list: no other function than colours, var, url(#id) and transforms, and no scheme (0.8307ms)
+✔ the value check of the final sanitizer accepts a presentation value and refuses a remote one (0.2203ms)
+✔ keeps an author's accessible name as text and renames the ids it points at (0.2506ms)
+✔ an embed, an object and a form are removed with their content and each records blocked-active-element (16.1107ms)
+✔ the lookup ignores the query and fragment of a reference and the webview address ends with them (4.6415ms)
+✔ a srcset whose candidates are all refused is removed and records blocked-srcset (7.5024ms)
+✔ a wiki link is routed by the host, a bad anchor and javascript: lose their href with blocked-navigation (3.4415ms)
+✔ an SVG xlink:href is treated like an HTML link: blocked loses its address, allowed keeps it, both keep the request for the host (2.8602ms)
+✔ a linked stylesheet is removed: inside the roots it is ignored, outside it is refused, each with blocked-stylesheet (5.3639ms)
+✔ a policy meta element in the body is kept as an inert element; only the policy of the head applies (3.7904ms)
+✔ the Mermaid and PlantUML scripts and the maths style carry the page nonce (1331.1761ms)
+✔ a built policy starts from none and every other directive names a kind of source (1.4057ms)
+✔ fonts and media load only from the webview source (0.1415ms)
+✔ the page may open no connection, frame, object or worker (0.1049ms)
+✔ the page may not change its base address or submit a form (0.0887ms)
+✔ each nonce is 18 random bytes as 24 base64url characters, fresh for every page (3.5704ms)
+✔ a status page carries the policy and its own nonce and no script (0.8357ms)
+✔ a resource must be an existing regular file (13.7825ms)
+✔ a resource root that does not exist is dropped with the diagnostic missing-root (6.8312ms)
+✔ an include that cannot be read is left unresolved (263.1849ms)
+ℹ the process reads files without permission: the unreadable case is skipped
+✔ a read-only preview reads includes from the folder of its document (943.3121ms)
+✔ the sanitizer removes style elements and records blocked-inline-style (3.381ms)
+✔ an automatic refresh is removed in any letter case and the viewport meta stays (1.3053ms)
+✔ event, srcdoc and style attributes are removed and each removal is recorded (0.7148ms)
+✔ an image without an alternative text gets an empty one, an existing one is kept (0.3418ms)
+✔ the sanitizer keeps only listed elements and attributes (0.9735ms)
+✔ the sanitizer reports a removed element and a removed attribute (0.5801ms)
+✔ an ignored linked stylesheet is reported and its link element is removed (0.3205ms)
+✔ an anchor or external link keeps its address and the original request (6.0876ms)
+✔ each removal or rewrite is recorded with its code, message and value (75.776ms)
+✔ the manifest declares limited support for untrusted workspaces (0.6449ms)
+✔ the manifest declares support for the Agents window (0.3108ms)
+✔ the literal scanner skips comments and finds strings in templates (1.1854ms)
+✔ no user-facing string literal mentions Sphinx (24.7022ms)
+ℹ tests 116
+ℹ suites 0
+ℹ pass 116
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16370.0864
+uv run --group docs --group release --group requirements pytest test/build/test_release.py test/build/test_select_e2e_run.py test/build/test_guideline_isolation.py test/build/test_workflows.py test/build/test_plugin_manifests.py test/build/test_table_bar_flow.py test/build/test_check_main_paths.py test/build/test_no_merge_commits.py test/build/test_changelog_refs.py test/build/test_unpack_vsix.py test/build/test_visual_parts.py
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-533
+configfile: pyproject.toml
+collected 298 items
+
+test\build\test_release.py ........................................      [ 13%]
+test\build\test_select_e2e_run.py ...................................... [ 26%]
+........                                                                 [ 28%]
+test\build\test_guideline_isolation.py .........                         [ 31%]
+test\build\test_workflows.py ........................................... [ 46%]
+....................................................................     [ 69%]
+test\build\test_plugin_manifests.py .........                            [ 72%]
+test\build\test_table_bar_flow.py ....                                   [ 73%]
+test\build\test_check_main_paths.py .............                        [ 77%]
+test\build\test_no_merge_commits.py ...................                  [ 84%]
+test\build\test_changelog_refs.py ...........                            [ 87%]
+test\build\test_unpack_vsix.py .......                                   [ 90%]
+test\build\test_visual_parts.py .............................            [100%]
+
+======================= 298 passed in 105.25s (0:01:45) =======================
+uv run --no-sync python scripts/release_notes.py --check
+release-notes: docs/releases-notes/2026-11-27-v1.13.0/release-notes.md ok
+uv run --no-sync --group requirements okfreq validate requirements --check-links --project-root .

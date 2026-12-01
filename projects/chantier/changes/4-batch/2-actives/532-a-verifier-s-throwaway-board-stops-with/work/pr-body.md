@@ -59,12 +59,12 @@ Verifiers that start a throwaway board stop it before they end; a board that can
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code), at `24251d7`: the topic names `server.stop`, `--stop-idle` and `X-Chantier-Board-Key`, and the shipped source holds each
-- [x] Local gates at `24251d7`: `just check` passes (2996 passed, 19 skipped)
-- [ ] Evidence: before at `f0af479`, after at `24251d7`: pending the real run (see Known gaps)
-- [x] Review: approved at `24251d7`
-- [ ] Verified at `24251d7`
-- [ ] CI green at `24251d7`
+- [x] New or changed tests (they fail on the previous code), at `07d3463` (carried from `24251d7`): the topic names `server.stop`, `--stop-idle` and `X-Chantier-Board-Key`, and the shipped source holds each
+- [x] Local gates at `07d3463` (carried from `24251d7`): `just check` passes (2996 passed, 19 skipped)
+- [ ] Evidence: before at `2f1b7e8`, after at `07d3463`: pending the real run (see Known gaps)
+- [x] Review: approved at `07d3463` (carried from `24251d7`)
+- [ ] Verified at `07d3463`
+- [ ] CI green at `07d3463`
 
 ## Internal references
 
