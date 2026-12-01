@@ -70,6 +70,16 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   `list_scheduled_tasks` then showed `lastRunStatus: succeeded`. The Foreman's heartbeat task woke
   its thread several times. `delete_scheduled_task` was not run; nothing was run on another
   provider.
+- `Monitor`'s expiry tried with a probe (`intake/trial-result.md`, "What `Monitor`'s expiry does to
+  the process"; Claude provider, Windows, 2026-12-01): a `Monitor` armed with `timeout_ms: 15000`
+  on `uv run --no-sync --project <checkout> python -u <probe>`; its first line woke the thread; at
+  the expiry the thread got "Monitor expired after 15s with 1 event delivered. Re-arm it if you
+  still need the watch."; the probe's beats stopped at the fifteenth and its PID was gone a few
+  seconds later: the expiry stopped the Python child that `uv run` had started. Not seen: the
+  watcher itself, macOS, Linux, Claude Code outside T3 Code.
+- The CLI's 2-hour end line, `IDLE_END` (`hub/watch_lines.py`), the Chief of Staff's, says "for
+  the Chief of Staff, start again in the background now: {watch}", whatever the host and whether a
+  batch runs.
 
 ## 1. A host row can hold ways
 
@@ -146,7 +156,13 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   30-minute expiry comes first).
 - `docs/proofs/t3code.md`, `## run-watcher`: "Untested in a live T3 Code session." gives way to:
   - `Monitor`: offered by the Claude Code harness on the Claude provider, not by the `t3-code`
-    server; capped at 30 minutes (5 by default) by its description there; not tried.
+    server; capped at 30 minutes (5 by default) by its description there. Its expiry tried with a
+    probe, not with the watcher (Claude provider, Windows, 2026-12-01): the probe's first line woke
+    the thread; at the expiry the thread got "Monitor expired after 15s with 1 event delivered.
+    Re-arm it if you still need the watch."; the process `uv run` had started (a Python child)
+    stopped at the expiry. Not seen: the watcher itself under `Monitor`, a 30-minute expiry, macOS,
+    Linux, Claude Code outside T3 Code. Hence way 1 runs the command again at the expiry rather
+    than counting on a watcher still running.
   - The background command: its end seen waking the Antigravity agent (`gemini-4-neon`) and the
     Claude provider's thread; a printed line not waking the Antigravity agent; the 2-hour stop of a
     background shell seen on the Claude provider.
@@ -185,10 +201,15 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   added": becomes "the printed command as is, with no flag added but the one the host row's way
   names". Its "A host whose watcher does not wake the session" sentence stays.
 - `references/topics/watcher-lines-p2.md`, the `no event for <name> in 2 h` item: "with no batch
-  in flight: start it again at once, say nothing" gains, host-agnostic: unless the host row
-  `run-watcher` says to start it at the user's next message (T3 Code's way 2, answer 16). Copilot,
-  whose row says nothing of it, keeps the restart at once; Claude Code's `Monitor` never reaches
-  that line (section 5).
+  in flight: start it again at once, say nothing" gains, host-agnostic, one sentence that settles
+  which order holds: the line itself says "start again in the background now" (the CLI's
+  `IDLE_END`, `hub/watch_lines.py`, which this change leaves as it is); when the host row
+  `run-watcher` says, with no batch running or paused, to start it at the user's next message
+  (T3 Code's way 2, answer 16), the host row wins and the line's "start again" is not followed. So
+  a session never reads two contrary orders without knowing which one holds. Copilot, whose row
+  says nothing of it, keeps the restart at once; Claude Code's `Monitor` never reaches that line
+  (section 5). `IDLE_END`'s text and `FOREMAN_IDLE_END` are unchanged (the Foreman's watcher ends
+  on that line only while its batch records it, where the restart stands).
 - `references/topics/watcher-pull.md`: unchanged.
 - `references/topics/host-heartbeat-t3code.md`, one paragraph: the watcher's scheduled task (host
   row `run-watcher`) is another task, never armed beside the heartbeat. When you delete the
@@ -229,7 +250,9 @@ Claude Code.
   "(`Monitor`, 30 minutes at most, ...", and one sentence says where the limit was seen: the
   `Monitor` tool's description caps it at 30 minutes, 5 by default, as seen in a T3 Code thread on
   the Claude provider (the Claude Code harness there), 2026-12-01; not seen on Claude Code outside
-  T3 Code. Its sentence "The `no event for <name> in 2 h` line: start again at once as printed,
+  T3 Code. A second sentence says what its expiry did there, tried with a probe (Windows): the
+  process `uv run` had started stopped at the expiry; not seen with the watcher itself, on macOS,
+  on Linux, or on Claude Code outside T3 Code. Its sentence "The `no event for <name> in 2 h` line: start again at once as printed,
   nothing told." becomes the expiry rule of the row's third line, untried like the row.
 - No card says "no timeout" (`grep` over `references/`, `agents/`, `com.github.copilot/agents/`);
   none changes for this.
@@ -285,8 +308,17 @@ happens. (The owner was offered the first sentence alone and chose both.)
 
 - Claude Code's rows, cards and printed forms beyond section 5's two lines; Copilot's rows, cards
   and printed forms (Copilot keeps the restart at once on the 2-hour line).
-- The CLI's own end of a watcher (the 2-hour rule `AGENTS.md` names): unchanged; this change says
-  only what a session does when its host's tool or its watcher stops.
+- The CLI's own end of a watcher (the 2-hour rule `AGENTS.md` names) and the text of its end lines
+  (`IDLE_END`, `FOREMAN_IDLE_END`): unchanged; this change says only what a session does when its
+  host's tool or its watcher stops, and the card says the host row wins over `IDLE_END`'s
+  "start again" where they differ (section 4).
+- The order with the `3-ready` stack: this change request lands first, in `batch-32`. The stack
+  that edits the same lines and pages (`516-cards-delete-pages-chief`,
+  `517-cards-delete-pages-crew`, `518-cards-delete-aggregate-topics`, `519-cards-one-page-per-theme`,
+  `520-brief-host-row-names`, `521-help-lists-role-commands`) rebases onto the sentences reworded
+  here (sections 4 and 5, among them `watcher.md`, `watcher-lines-p2.md`,
+  `host-heartbeat-t3code.md`, `batch-close-p1.md`, `retro.md`) and keeps them when it merges,
+  moves or renames those pages; this change edits none of those change requests.
 - `1-inbox/watcher-ends-after-2-h-with-no-event-don` and `1-inbox/a-batch-s-host-cannot-change-claude-desk`.
 - Marking any T3 Code row or way `proved`, or Claude Code's `run-watcher` row; trying `Monitor` or
   an `IsDaemon` command for real; running `delete_scheduled_task`, or `schedule_task` on a provider
@@ -318,12 +350,21 @@ happens. (The owner was offered the first sentence alone and chose both.)
   `--stream` in its `still watching` line and its idle-end line; with the host `claude`, the lines
   are as before.
 - `CHANTIER_HOST=t3code chantier host run-watcher` prints the row, its two ways and the untested
-  sentences; `chantier brief chief-of-staff` and `brief foreman` on T3 Code carry them;
-  `CHANTIER_HOST=claude chantier host run-watcher` prints the corrected first and third lines.
+  sentences, and `CHANTIER_HOST=claude chantier host run-watcher` prints the corrected first and
+  third lines: this is the check of record, since `host <cap>` keeps its output when
+  `3-ready/520-brief-host-row-names` lands. No worker-kind brief carries `run-watcher` (its roles
+  are `foreman` and `chief-of-staff`), so no worker brief is checked. The steering briefs
+  (`brief chief-of-staff`, `brief foreman` on T3 Code) show the ways only until that change lands,
+  after which they name the row and point at `$CHANTIER host run-watcher`; a check of the briefs, if
+  any, says no more than that.
 - `README.md` holds the paragraph of section 6; `topics/watcher.md`, `host-heartbeat-t3code.md`,
-  `batch-close-p1.md`, `retro.md` and `watcher-lines-p2.md` hold the sentences of section 4; `docs/proofs/claude-code.md`
-  holds section 5's sentences, and no shipped file under `references/` or `docs/proofs/` says
-  "no timeout" of `Monitor`.
+  `batch-close-p1.md`, `retro.md` and `watcher-lines-p2.md` hold the sentences of section 4
+  (`watcher-lines-p2.md` says the host row `run-watcher` wins over the 2-hour line's "start
+  again"), while `hub/watch_lines.py`'s `IDLE_END` is unchanged; `docs/proofs/t3code.md` and
+  `docs/proofs/claude-code.md` hold sections 2 and 5's sentences, each saying of `Monitor`'s expiry
+  what the probe showed and what was not seen (the watcher itself, macOS, Linux, Claude Code outside
+  T3 Code), and no shipped file under `references/` or `docs/proofs/` says "no timeout" of
+  `Monitor`.
 - `just scenario` stays green (the CLI changes).
 
 ## Questions for the Chief of Staff

@@ -31,6 +31,13 @@ This replaces "`schedule_task` was not run" above for the Claude provider only; 
 - The same day the batch's Foreman thread was woken by its own heartbeat, a scheduled task, several times about 55 minutes apart.
 - Not run: `delete_scheduled_task`.
 
+## What `Monitor`'s expiry does to the process (seen the same day, Claude provider, Windows)
+
+- The Chief of Staff's thread armed a `Monitor` with `timeout_ms: 15000` on `uv run --no-sync --project <checkout> python -u <probe>`: the probe printed its PID, then wrote one beat a second into a file, for 90 seconds.
+- Its first line woke the thread. At the expiry the thread got: « [Monitor expired after 15s with 1 event delivered. Re-arm it if you still need the watch.] »
+- The beats stopped at the fifteenth (seconds 0 to 14), the closing line was never written, and a few seconds later no process had that PID. So the expiry stopped the Python child that `uv run` had started.
+- Not seen: the watcher itself (a probe was used), macOS, Linux, Claude Code outside T3 Code.
+
 ## Not testable that day
 
 Codex, Cursor, Grok, OpenCode and the other providers: disabled in this T3 Code.
