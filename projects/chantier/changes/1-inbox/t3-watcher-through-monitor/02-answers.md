@@ -13,3 +13,10 @@ Answer: « Mes 2 points T3 » — this change request, with its two points. The 
 Asked: `batch-32`, still running (its closing waits for this change request to be merged), or the next batch. Both need a grill and a specification first.
 
 Answer: « batch-32, en cours ».
+
+## Grill
+
+3. t3-watcher-Q1: **Expiry.** `Monitor` expires after at most 30 minutes. A, « Réarmer toujours »: the session arms it again at each expiry while the batch runs or waits for the owner's merges; a quiet period costs one wake every 30 minutes.
+4. t3-watcher-Q2: **Sessions.** A, « Toutes »: every session that runs a watcher (Chief of Staff, Foreman, direct mode) has the scheduled task that checks it.
+5. t3-watcher-Q3: **Removal.** A, « À la fermeture »: the scheduled task stays during the pause in which merges are awaited and is deleted when the batch closes.
+6. t3-watcher-Q4: not answered. The owner asked: « Je ne comprend pas. On parle bien du tool exposé par T3, il est bien accessible à tous les modèles qui sont dessous, non ? »

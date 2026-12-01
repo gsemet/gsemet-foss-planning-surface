@@ -60,29 +60,31 @@ base: wmermaiddrawn, wplantdrawn, wnoteddrawn matched in their source; wlitefail
 
 ## 3. Built-in PlantUML engine failures end failed with the source shown; drawn diagrams stay drawn: PASS
 
-Every row below: light and dark, preview and export, state and panel equal in both, no page error.
+Every row below: light and dark unless marked, preview and export, state and panel equal in both.
 
 ```text
 mx-errors.log        errors 83/83, mismatches 0: syntax-error banner, unsupported kinds, JSON and YAML data that do not
                      parse (title, theme, background), @startjson5, @startjsonc, @startyaml_x, bad EBNF
                      (@startebnf, @startebnf2, @startebnfx, @startEBNF123), {uml}, indented in a list
-mx-hunt.log          hunt 30/30, mismatches 0
+mx-hunt.log          hunt 30/30 consistent: 24 error with the source shown, 1 refused include unavailable, 5 rendered
+                     (a source drawn in part, Known gap 10, or a picture with no engine error)
 mx-unsupported.log   9/9, mismatches 0: math, latex, ditaa, dot end error; u1, u2 (title or legend writes the
                      message) end rendered, as Known gap 5 says
-mx-unsupported-base  math, latex, dot ended rendered at base (source shown there), ditaa error
+mx-unsupported-base  (light) math, latex, dot ended rendered at base (source shown there), ditaa error
 mx-drawn.log         drawn 25/25 rendered, panel hidden, mismatches 0
 mx-drawninc.log      3/3 drawn through includes: rendered, panel hidden
 k-drawn.log          43 per theme: 35 rendered; 8 error, all kinds the engine does not support
 k-salt.log           28 per theme: 20 rendered (salt, mind map, title, note texts that write the messages), 8 error,
                      all unsupported kinds
-k-errors*.log        88 of 102 error with the panel shown; the 14 rendered pictures carry no engine error message
+k-errors*.log        per theme, 88 of 102 error with the panel shown; the 14 rendered pictures carry no engine error message
 plant-base, plant-head (realflow.cjs ... plant): @startjson5 bad data is rendered at base, error at head
 ```
 
 The `Syntax error!` EBNF pictures that failed the judgment at `0afb09d` now end `error` with the source shown.
 The specification defines "fails to render" as the state `error` or `unavailable`; the rule holds in each case run.
-Failures the page still does not recognise, where the source is hidden, were reproduced for Known gaps 4, 5, 6 and the
-partial draw of gap 10 (`mx-gaps.log`, `mx-unsupported.log`); the description states them for the owner to judge.
+Failures the page still does not recognise, where the source is hidden, were reproduced for Known gaps 4, 5 and 6
+(`mx-gaps.log` g4 to g6, `mx-unsupported.log` u1, u2) and the partial draw of gap 10 (`mx-hunt.log`); the description
+states them for the owner to judge.
 
 ## 4. Edit mode: the click on "Diagram source" of a failed figure opens the editor: PASS
 
@@ -94,7 +96,7 @@ wplantrefused  visible true  previewEditOpen [[30,36]]  disclosureOpen false  ed
 wnotedfail     visible true  previewEditOpen [[85,91]]  disclosureOpen false  editor first line ```{mermaid}
 ```
 
-## 5. The new and changed tests pass at the head; they fail on the previous code, one wording change apart: PASS
+## 5. The new and changed tests pass at the head; eight of them fail on the previous code: PASS
 
 `fnm exec -- node scripts/node-test.mjs verif out/test/page/blockReq.requirements.test.js
 out/test/page/chartCsp.test.js out/test/page/modules/chartError.test.js out/test/page/modules/findIndex.test.js
@@ -192,11 +194,12 @@ Proved, the rest:
 - Requirements changed table: matches the diff and the `@implements_req` and `@tests_req` markers.
 - Impacts (three bullets): claims 1 and 4. Blast radius: the `src/` diff touches only the styles, `findIndex.ts` and
   `plantumlDiagram.ts`.
-- Autonomous decisions: code and claim 3; the find bar searches again only when opened or when content is patched
-  (`findBar.ts` `refresh()`, read in code).
-- Known gaps 2 (the start-line reading, in code), 4, 5, 6, 7 (`mx-falsealarm.log` 9/9), 8 (`@plantuml/core` 1.2026.9
-  in `package.json`), 9, 10 (partial draw run, crash picture not produced), 11 and 12 (read in code), 13 (the test
-  skips where no Chromium starts; the stand-in replays captured pictures), 14.
+- Autonomous decisions: code and claim 3. The find bar does not search again on a render-state change: no render-state
+  code calls it, `refresh()` is called from `contentPatch.ts:135` only, and the other searches follow a user action in
+  the bar (read in code).
+- Known gaps 2 (the start-line reading, in code), 4, 5, 6, 7 (`mx-gaps.log` g7, `mx-falsealarm.log` 9/9), 8
+  (`@plantuml/core` 1.2026.9 in `package.json`), 9, 10 (partial draw run, crash picture not produced), 11 and 12
+  (read in code), 13 (the test skips where no Chromium starts; the stand-in replays captured pictures), 14.
 - Test plan ticked boxes: claims 6, 7, 8, 9.
 
 Not failures: "Before and after screenshots: provisional, to be added." and the unticked boxes. For whoever edits the
