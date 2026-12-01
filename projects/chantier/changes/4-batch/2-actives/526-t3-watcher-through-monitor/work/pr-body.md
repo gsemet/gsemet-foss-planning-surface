@@ -1,0 +1,92 @@
+## Summary
+
+A chantier session watches for what happens to its work (merges, red CI, board actions) through a long-running `watch` command. On T3 Code that command ended at every event and had to be started again, and nothing noticed when the host stopped it, so a watcher could stay dead. An agent that has the `Monitor` tool now keeps the watcher running through it, and a 30-minute scheduled task covers the periods where no other wake would restart it.
+
+## Deliverables
+
+On T3 Code, the session now picks the first "way" whose tool it really has. A way is a new, small entry of the host's data file:
+
+```json
+"ways": [
+  { "tool": "Monitor", "means": ["..."], "mark": "untested" },
+  { "tool": "a background command", "means": ["..."], "mark": "untested" }
+]
+```
+
+The last way is the one for any agent. Adding a way for another agent is one JSON object and one paragraph of proof, with no code change.
+
+| T3 Code | Before | After |
+| --- | --- | --- |
+| Agent with `Monitor` | the watcher ends at each event and is started again | streams through `Monitor` (`--stream`), re-armed at its 30-minute expiry while a batch runs or is paused |
+| Agent without it | background command, ends at each event | the same |
+| Watcher stopped by the host | stays stopped | one 30-minute scheduled task (or the heartbeat, itself a scheduled task, never both) restarts it while a batch runs or is paused |
+| No batch running or paused | restarted after 2 hours of silence | no task, no re-arm: the watcher starts at the user's next message |
+
+Claude Code's row said `Monitor` runs with no timeout; it now says 30 minutes and arms it again at its end only while a batch runs or is paused.
+
+```mermaid
+flowchart LR
+  rows["host_rows.py: HostRow.ways"] --> cli["chantier host, role briefs"]
+  watch["hub/watch.py: Watch.stream"] --> cmd["hub/autostart.py: watch_command(streaming)"]
+  cmd --> lines["restart lines carry --stream for a streaming watcher"]
+```
+
+## Blast radius
+
+Grade: 2
+
+The text of a host row, of the role briefs that print it, of several instruction cards and of the watcher's restart lines changes; the watcher's own lifetime and the record do not. A plain revert restores the previous behaviour.
+
+## Autonomous decisions
+
+- The two reworded lines of Claude Code's row are shorter than first drafted, to stay inside the size budgets of the role briefs; the proof file keeps the fuller wording of the expiry rule.
+- The Chief of Staff's skill (the session the user talks to) and the card for switching to direct mode also said "no flag added", which contradicted the `--stream` the `Monitor` way adds; both now allow the flag the host row's way names.
+- The "then start again" lines of a streaming watcher (seat, key and refusal ends) carry `--stream` too, so every restart command it prints can be run as is.
+- A `ways` entry that is not a list is refused like an unreadable way.
+- Two existing test expectations changed: a streaming watcher now prints `--stream` whatever the host.
+
+## Known gaps
+
+- **UNVERIFIED:** neither the watcher under `Monitor`, nor its 30-minute expiry, nor the deletion of the scheduled task was tried for real; the row and both ways stay marked `untested`. A trial in a live T3 Code session would close it.
+- `Monitor`'s expiry was seen with a probe only, on Windows, in T3 Code; not seen on macOS, Linux or Claude Code outside T3 Code.
+- The long end-to-end scenario was not run locally on Windows, by the maintainer's decision; a follow-up change owes that run.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `host_rows.py`: a row may hold `ways` (`HostWay`: tool, means of 1 to 4 lines, mark), refused with file, row and way index when unreadable, and printed by `chantier host` and the briefs.
+- `references/hosts/t3code.json`, row `run-watcher`: the choice of the way, the scheduled task, and the two ways. `references/hosts/claude-code.json`, same row: first and third lines.
+- `hub/autostart.py` and `hub/watch.py`: a watcher run with `--stream` prints `--stream` in its restart commands; the first start line keeps its host's form.
+- Cards: the watcher start rule, the 2-hour line (the host row wins), T3 Code's heartbeat, the batch close and the pause (delete your own watcher task).
+- `README.md`, `docs/proofs/t3code.md`, `docs/proofs/claude-code.md`, and tests.
+
+## Human decisions
+
+- With `Monitor`, the session arms it again at each expiry while the batch runs or waits for merges, a quiet period costing one wake every 30 minutes.
+- Every session that runs a watcher has the scheduled task, every 30 minutes, never beside its heartbeat; it is deleted when the batch closes (the Foreman, the session that runs a batch, deletes its own at its final report).
+- With no batch running or paused: no scheduled task and no re-arm; the watcher starts at the user's next message, also for an agent without `Monitor` after its 2-hour end.
+- The way is chosen by the tools the session has, and a tester adds one by a pull request, with no refactor and no local setting.
+- `Monitor` on T3 Code is called proved only after a real trial there.
+- Claude Code's "no timeout" is corrected here, with the same re-arm rule.
+- The README says chantier fits Claude Code best, and what `Monitor` costs when nothing happens.
+
+## Impacts
+
+A T3 Code session with `Monitor` is woken by each event without restarting the watcher. The watcher's restart lines show `--stream` when it streams. No visual change.
+
+## Test plan
+
+- [ ] New or changed tests: host row ways and their refusals, the shipped T3 Code and Claude Code rows, the printed restart commands of a streaming and a plain watcher
+- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [ ] Evidence: `chantier host run-watcher` for T3 Code and Claude Code
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-526 t3-watcher-through-monitor. Work files: `work/coder/r1.md`, `evidence/host-run-watcher.txt`.
+
+</details>

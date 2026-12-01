@@ -1,0 +1,204 @@
+diff --git a/README.md b/README.md
+index 74d39674..1f57d68f 100644
+--- a/README.md
++++ b/README.md
+@@ -271,6 +271,11 @@ On T3 Code (from a local checkout, symlinking the four skills into `~/.agents/sk
+ just install-t3code-skills
+ ```
+ 
++chantier fits Claude Code best, notably thanks to its `Monitor` tool, which keeps the watcher
++running and wakes the session at each event, saving at least one tool call per event (the watcher's
++restart). While a batch runs or waits for your merges, `Monitor` costs one re-arm every 30 minutes
++when nothing happens.
++
+ New to chantier? Follow the [step-by-step tutorial for Claude Code](docs/tutorial-claude-code.md),
+ then browse the [use cases](docs/use-cases.md), with one page per configuration:
+ [Foreman mode](docs/use-cases-foreman.md) and [direct mode](docs/use-cases-direct.md). To plan
+diff --git a/docs/proofs/claude-code.md b/docs/proofs/claude-code.md
+index 1fcfd8c0..97404c7f 100644
+--- a/docs/proofs/claude-code.md
++++ b/docs/proofs/claude-code.md
+@@ -242,7 +242,7 @@ No wake ever arriving is a stop. Proved: same.
+ 
+ ## run-watcher
+ 
+-Mark: untested (card: unproved; trial: a batch with two merges and one watcher, the Chief of Staff's transcript showing two notifications, two forge checks and two `order merged`, no watcher started and no user message between. A `config@1` line the board writes (a limit saved on its Configuration page) wakes the watcher like a merge: unproved; trial: save `batch.slots` on the board with a watcher running, see the `config changed on the board` line in its notification. The trial also covers a board move with no batch running and the session's turn that follows. The Foreman runs a watcher of its own the same way (`Monitor`, no timeout, the `watch: not running: for the Foreman` command as printed), which starts no board and ends when the batch records another Foreman or closes; whether a notification starts a turn of an idle Foreman session is unproved; trial: a batch whose Foreman is idle when a PR merges, the transcript showing the notification, the forge check and the `order merged` with no heartbeat wake before it, and one with the Foreman's session ended while the batch runs, to see whether the watcher outlives it; the first batch on this version runs both, and records the date and result here. The `no event for <name> in 2 h` line: start again at once as printed, nothing told. The watcher may start the board as a detached process (`serve --seat <id> --stop-idle`), no background task of the session: unproved that it outlives the watcher and that the host does not see it as one; trial: with no board running, start the watcher, see its `started the board (PID <n>)` line; stop the watcher's task, then ask `GET /api/board` with the key: it answers, and the host lists no board task; end the session, ask again: it answers (until the seat leaves or 30 minutes with no client); the trial, when run, records its date and result in this row.)
++Mark: untested (card: unproved; trial: a batch with two merges and one watcher, the Chief of Staff's transcript showing two notifications, two forge checks and two `order merged`, no watcher started and no user message between. A `config@1` line the board writes (a limit saved on its Configuration page) wakes the watcher like a merge: unproved; trial: save `batch.slots` on the board with a watcher running, see the `config changed on the board` line in its notification. The trial also covers a board move with no batch running and the session's turn that follows. The Foreman runs a watcher of its own the same way (`Monitor`, 30 minutes at most, the `watch: not running: for the Foreman` command as printed), which starts no board and ends when the batch records another Foreman or closes; whether a notification starts a turn of an idle Foreman session is unproved; trial: a batch whose Foreman is idle when a PR merges, the transcript showing the notification, the forge check and the `order merged` with no heartbeat wake before it, and one with the Foreman's session ended while the batch runs, to see whether the watcher outlives it; the first batch on this version runs both, and records the date and result here. The 30-minute limit was seen in the `Monitor` tool's description, which caps it at 30 minutes, 5 by default, in a T3 Code thread on the Claude provider (the Claude Code harness there), 2026-12-01; not seen on Claude Code outside T3 Code. Its expiry, tried with a probe (Windows), stopped the process `uv run` had started; not seen with the watcher itself, on macOS, on Linux, or on Claude Code outside T3 Code. At the monitor's end, arm it again with the last `still watching` command (else the first) while a batch runs or is paused, else at the user's next message: untried, like the row. The watcher may start the board as a detached process (`serve --seat <id> --stop-idle`), no background task of the session: unproved that it outlives the watcher and that the host does not see it as one; trial: with no board running, start the watcher, see its `started the board (PID <n>)` line; stop the watcher's task, then ask `GET /api/board` with the key: it answers, and the host lists no board task; end the session, ask again: it answers (until the seat leaves or 30 minutes with no client); the trial, when run, records its date and result in this row.)
+ 
+ Card row: Run the watcher.
+ 
+diff --git a/docs/proofs/t3code.md b/docs/proofs/t3code.md
+index 665a5a5d..11df412c 100644
+--- a/docs/proofs/t3code.md
++++ b/docs/proofs/t3code.md
+@@ -213,7 +213,36 @@ Untested. Intended path: `schedule_task` / `delete_scheduled_task` (or native `s
+ 
+ ## run-watcher
+ 
+-Untested in a live T3 Code session.
++The row and both its ways are untested. What was seen of the tools they name:
++
++- `Monitor`: offered by the Claude Code harness on the Claude provider, not by the `t3-code`
++  server; capped at 30 minutes (5 by default) by its description there. Its expiry was tried with a
++  probe, not with the watcher (Claude provider, Windows, 2026-12-01): the probe's first line woke
++  the thread; at the expiry the thread got "Monitor expired after 15s with 1 event delivered.
++  Re-arm it if you still need the watch."; the process `uv run` had started (a Python child)
++  stopped at the expiry. Not seen: the watcher itself under `Monitor`, a 30-minute expiry, macOS,
++  Linux, Claude Code outside T3 Code. Hence way 1 runs the command again at the expiry rather than
++  counting on a watcher still running.
++- The background command: its end was seen waking the Antigravity agent (`gemini-4-neon`) and the
++  Claude provider's thread; a printed line did not wake the Antigravity agent; the 2-hour stop of a
++  background shell was seen on the Claude provider.
++- The scheduled task: `schedule_task`, `delete_scheduled_task`, `list_scheduled_tasks` and
++  `run_scheduled_task_now` are T3 Code's tools, declared to the agent on the Claude and the
++  Antigravity providers. `bindToCurrentThread` (a parameter), the interval schedule and
++  `scheduledTaskId` (in the result, beside `boundThreadId` and `nextRunAt`) were seen in the Chief
++  of Staff's own T3 Code thread on the Claude provider, 2026-12-01, when it ran `schedule_task`
++  (every 55 minutes then; the row says 30). Observed: the task fired during a turn and its prompt
++  arrived once the turn had ended, headed as sent by the scheduled task; it found the watcher
++  stopped and started it again; `list_scheduled_tasks` showed `lastRunStatus: succeeded` and the
++  next run. Not observed: `delete_scheduled_task` was not run; nothing was run on another provider.
++
++### Adding a way
++
++Adding a way for another agent is one JSON object in the row's `ways` list of
++`references/hosts/t3code.json` and one paragraph in this section; no code changes. A way names the
++`tool` the session must see in its own tool list, its `means` (1 to 4 lines) and its `mark`
++(`proved` or `untested`). The order counts: a session uses the first way whose tool it has, and the
++last way is the one for any agent.
+ 
+ ## watcher-session-end
+ 
+diff --git a/skills/chantier/references/hosts/claude-code.json b/skills/chantier/references/hosts/claude-code.json
+index 3f2daf79..50fbf11a 100644
+--- a/skills/chantier/references/hosts/claude-code.json
++++ b/skills/chantier/references/hosts/claude-code.json
+@@ -516,9 +516,9 @@
+         "chief-of-staff"
+       ],
+       "means": [
+-        "`Monitor`, with no timeout, running the command the `watch: not running` or `still running` line prints, as is (it ends with `--stream`).",
++        "`Monitor`, 30 minutes (its longest), running the `watch: not running` or `still running` command as is (it ends with `--stream`).",
+         "Each notification (event lines closed by `... still watching`) and the monitor's end start a turn of the idle session.",
+-        "On the `no event for <name> in 2 h` line, start again at once as printed, nothing told.",
++        "At its end, re-arm it with the last `still watching` command (else the first) while a batch runs or is paused, else at the next user message.",
+         "Auto mode drops every `Monitor` allow rule, so the start is the classifier's call."
+       ],
+       "mark": "untested"
+diff --git a/skills/chantier/references/hosts/t3code.json b/skills/chantier/references/hosts/t3code.json
+index 63a242b4..4ee900e5 100644
+--- a/skills/chantier/references/hosts/t3code.json
++++ b/skills/chantier/references/hosts/t3code.json
+@@ -507,8 +507,30 @@
+         "chief-of-staff"
+       ],
+       "means": [
+-        "Run the printed `watch --after ...` command verbatim in a background shell (no `--stream`: it exits after each event block so completion wakes the session).",
+-        "Until reactive wake is confirmed on the active provider, also run the printed `watch --once` command at each user message."
++        "Use the first way below whose tool is in this session's own tool list; with none, the last.",
++        "While a batch runs or is paused and your heartbeat is not armed, keep one 30-minute `schedule_task` (`bindToCurrentThread: true`) and its `scheduledTaskId`.",
++        "Its prompt runs `$CHANTIER status`, starts the watcher by this row on its `watch: not running` line, and deletes the task when no batch runs or is paused.",
++        "Delete it with `delete_scheduled_task` when you arm your heartbeat, at your `final` (Foreman) and at the batch's close: never two tasks of yours at once."
++      ],
++      "ways": [
++        {
++          "tool": "Monitor",
++          "means": [
++            "Run the printed command with ` --stream` added, through `Monitor`, with its longest timeout (30 minutes); each block (`... still watching`) wakes you.",
++            "At its expiry, while a batch runs or is paused, run again the command the last `still watching` line printed, else the one it was armed with.",
++            "With no batch running or paused, do not arm it again at its expiry: start the watcher again at the user's next message."
++          ],
++          "mark": "untested"
++        },
++        {
++          "tool": "a background command",
++          "means": [
++            "Run the printed command as is in a background shell: it ends after each event block, and its end wakes the session.",
++            "At each user message, run the printed `watch --once` until a wake at the command's end is confirmed for this session's agent.",
++            "On `no event for <name> in 2 h` with no batch running or paused, do not start it again: start it at the user's next message."
++          ],
++          "mark": "untested"
++        }
+       ],
+       "mark": "untested"
+     },
+diff --git a/skills/chantier/references/topics/batch-close-p1.md b/skills/chantier/references/topics/batch-close-p1.md
+index e954807b..b973c036 100644
+--- a/skills/chantier/references/topics/batch-close-p1.md
++++ b/skills/chantier/references/topics/batch-close-p1.md
+@@ -1,4 +1,4 @@
+ # Closing the batch (part 1 of 2)
+ 
+ At the pause, after the Completion report and the Retro, once the steering session's retro critic has handed back (Foreman mode: after its `final`; direct: after your own critic; `close` does not judge a running critic, so this keeps its calls in the final cost), offer the close unprompted: run `$CHANTIER close --batch <batch>` (the check, no `--yes`), show the bilan, the final cost, what goes (the batch's own files; each `3-done` CR moves to `5-archives`), where the record goes (`5-archives/batches/batch-NN.md` and `.json`; `open` writes the `.json` as `running`, `close` completes it), its line of worktrees and branches to remove (the merged CRs' leftovers beside the trashed CRs', whatever `final` said, with why each was kept, from `final` or the `cleanup:` lines) and its `kept, moved out with their work` line (show it, remove nothing on it), and ask "close the batch?".
+-- `close --yes` only on the user's yes (to this offer or "close the batch"). In that turn: `close --batch <batch> --yes`, then every entry of its line yourself from the main checkout (`git -C <clone>` with a surface): `git worktree remove --force <path>`, `git branch -D <branch>` as listed; for a folder git no longer knows, `git worktree prune` then `git branch -D`. Never without the yes.
++- `close --yes` only on the user's yes (to this offer or "close the batch"). In that turn: `close --batch <batch> --yes`, then every entry of its line yourself from the main checkout (`git -C <clone>` with a surface): `git worktree remove --force <path>`, `git branch -D <branch>` as listed; for a folder git no longer knows, `git worktree prune` then `git branch -D`. Then delete your own scheduled task that the host row `run-watcher` armed, if any (`$CHANTIER host run-watcher`). Never without the yes.
+diff --git a/skills/chantier/references/topics/direct-mode-switch-p3.md b/skills/chantier/references/topics/direct-mode-switch-p3.md
+index db0e72c3..f1e3c1da 100644
+--- a/skills/chantier/references/topics/direct-mode-switch-p3.md
++++ b/skills/chantier/references/topics/direct-mode-switch-p3.md
+@@ -1,3 +1,3 @@
+ # A switch to direct mode (part 3 of 4)
+ 
+-7. Claim: `$CHANTIER foreman set <your session id> --epoch <n+1>` (`n` from `foreman get`), then `$CHANTIER foreman transcript <your transcript id> --epoch <n+1>`; the output's steering line confirms the switch. No such line: stop and tell the user (still a Foreman batch at Foreman n°<n+1>). Output ending `watch: not running: …`: start the watcher now, by the printed command as is, no flag added. Then, as after any claim of yours: `$CHANTIER rules` and the rule files, your title `[<code>] 💬 Project · CoS (Batch <nn>)`, and your heartbeat (`help direct-mode`). The old Foreman's number is now stale: any command it still sends is refused (exit 3) and it stops.
++7. Claim: `$CHANTIER foreman set <your session id> --epoch <n+1>` (`n` from `foreman get`), then `$CHANTIER foreman transcript <your transcript id> --epoch <n+1>`; the output's steering line confirms the switch. No such line: stop and tell the user (still a Foreman batch at Foreman n°<n+1>). Output ending `watch: not running: …`: start the watcher now, by the host row, the printed command as is, with no flag added but the one the host row's way names. Then, as after any claim of yours: `$CHANTIER rules` and the rule files, your title `[<code>] 💬 Project · CoS (Batch <nn>)`, and your heartbeat (`help direct-mode`). The old Foreman's number is now stale: any command it still sends is refused (exit 3) and it stops.
+diff --git a/skills/chantier/references/topics/host-heartbeat-t3code.md b/skills/chantier/references/topics/host-heartbeat-t3code.md
+index dfadeec5..01c22eaa 100644
+--- a/skills/chantier/references/topics/host-heartbeat-t3code.md
++++ b/skills/chantier/references/topics/host-heartbeat-t3code.md
+@@ -8,4 +8,9 @@ At every pause, the automatic one included, delete the scheduled task (`delete_s
+ `manage_task` `kill`) and record the stop with `chantier status --stop-heartbeat --batch <batch>
+ --epoch <n>` (`pause` already records it).
+ 
++The watcher's scheduled task (host row `run-watcher`) is another task, never armed beside the
++heartbeat. When you delete the heartbeat at a pause, arm the watcher's task in the same turn (not
++at the Foreman's `final`); when you arm the heartbeat again, delete the watcher's task in the same
++turn. While the heartbeat is armed, its wake restarts the watcher on its `watch: not running` line.
++
+ [Trials](../../../../docs/proofs/t3code.md#heartbeat)
+diff --git a/skills/chantier/references/topics/retro.md b/skills/chantier/references/topics/retro.md
+index e6f22f9f..72058f19 100644
+--- a/skills/chantier/references/topics/retro.md
++++ b/skills/chantier/references/topics/retro.md
+@@ -1,6 +1,6 @@
+ # The pause and the retro
+ 
+-At the last CR (`order merged`, a release CR's `handback released`, `cancel`, `order drop`) the CLI removes the merged, Driver-ended CRs' worktrees and branches and pauses the batch. In the same turn cancel the armed wake (as the host's reference says), fast-forward the main checkout, write the retro, then send `[foreman→chief-of-staff] final <STATUS.md path>`, and stay idle. The cost at the pause is the cost to date. `not paused` (a note, a QA or a stack Driver pending): finish that work, then `$CHANTIER pause --epoch <n>`.
++At the last CR (`order merged`, a release CR's `handback released`, `cancel`, `order drop`) the CLI removes the merged, Driver-ended CRs' worktrees and branches and pauses the batch. In the same turn cancel the armed wake (as the host's reference says) and, as the Foreman, delete your own scheduled task that the host row `run-watcher` armed, if any, before you send `final`; fast-forward the main checkout, write the retro, then send `[foreman→chief-of-staff] final <STATUS.md path>`, and stay idle. The cost at the pause is the cost to date. `not paused` (a note, a QA or a stack Driver pending): finish that work, then `$CHANTIER pause --epoch <n>`.
+ - `retro draft --epoch <n>` gives the frame from the batch's events: judge, tag and fill each point, or delete it. Append to `4-batch/retro.md` a section headed with the date and the CRs this pause covers, one line per problem: `- [<tag>] <problem>: <long-term fix>`. Tag `project` when the cause or fix is in the target project (code, tests, CI, rules, `AGENTS.md`, `chantier.yaml`, forge, infrastructure), `chantier` when in chantier's own way of working (cards, CLI, agent files, skills, how it drives the host and forge). A cause on both sides is two lines.
+ - The critic: `help retro-critic`.
+ The problems to list and the rules of the section: `help retro-lines`.
+diff --git a/skills/chantier/references/topics/watcher-lines-p2.md b/skills/chantier/references/topics/watcher-lines-p2.md
+index 8e0f76e9..24c4df0b 100644
+--- a/skills/chantier/references/topics/watcher-lines-p2.md
++++ b/skills/chantier/references/topics/watcher-lines-p2.md
+@@ -1,6 +1,6 @@
+ # The watcher's lines (part 2 of 2)
+ 
+-- `watch: no event for <name> in 2 h; ended ...` with no batch in flight: start it again at once, say nothing.
++- `watch: no event for <name> in 2 h; ended ...` with no batch in flight: start it again at once, say nothing. The line says "start again in the background now": when the host row `run-watcher` says, with no batch running or paused, to start it at the user's next message, the host row wins and the line's "start again" is not followed.
+ - It ends when the seat is another session's (`the seat of <project> is another session's now`: not started again). After a notification (last line `still watching`) there is no restart; after an end, run the printed command as is.
+ - `watch: not running: ...` prints after `open`, `seat`, `seat take`, a `take` or `order qa` that resumes a paused batch, a switch to direct, and in `status` (a session's start, a reload, any time): start it at once on the session's yes. Another session's watcher does not wake you. In Foreman mode the resuming `take` is the Foreman's: the line reaches you at your next `status`.
+ - Its events and what to do with them: `help watcher-events`, `help watcher-board`. The pull path: `help watcher-pull`.
+diff --git a/skills/chantier/references/topics/watcher.md b/skills/chantier/references/topics/watcher.md
+index 7bd28f3b..df829683 100644
+--- a/skills/chantier/references/topics/watcher.md
++++ b/skills/chantier/references/topics/watcher.md
+@@ -3,5 +3,5 @@
+ A Chief of Staff, whatever its batch (running, paused, none), asks once per session, on the `watch: not running` line, in the user's language: "I start the watcher, which starts the board if it is not running?" Explain: the watcher runs on in the background, subscribed to the board, and tells within about 20 s what the user does in the board and what the forge shows; the board (persistent, stops 30 minutes after its last client or when the seat leaves, its network exposure, its forge reads, its writer).
+ - A yes starts both (the watcher starts a missing board, detached, while this session holds the seat) and holds for the session: every later start, restart, resume and switch goes on without asking, also after the board stopped by itself.
+ - A no starts neither: writes to the surface are refused, merges wait for the user's word, and the pull path runs at each user message (`help watcher-pull`).
+-- Start it by the host row, the printed command as is, no flag added. Its notification, or its end, starts your turn. A host whose watcher does not wake the session: say once "This host may not wake me: what you do in the board reaches me at your next message." A host with no background command: one line, no workaround.
++- Start it by the host row, the printed command as is, with no flag added but the one the host row's way names. Its notification, or its end, starts your turn. A host whose watcher does not wake the session: say once "This host may not wake me: what you do in the board reaches me at your next message." A host with no background command: one line, no workaround.
+ - In Foreman mode the Foreman runs its own watcher with no question; `status` says `foreman watch: running` or `not running`. Never start a second watcher in the session while one runs, stop another session's, or start one after the user's no.
+diff --git a/skills/chief-of-staff/SKILL.md b/skills/chief-of-staff/SKILL.md
+index c0a86d6a..87f88c62 100644
+--- a/skills/chief-of-staff/SKILL.md
++++ b/skills/chief-of-staff/SKILL.md
+@@ -20,6 +20,6 @@ Cards: `../chantier/references/`; CLI: `../chantier/scripts/cli/`.
+ 
+ You are the **Chief of Staff**. Run `$CHANTIER brief chief-of-staff` and read the file its last line names, whole, first; run it again when your role changes.
+ 
+-A `watch: not running` line in any output, a reload's too: start the watcher now, on the session's yes; run the printed command as is: no flag added.
++A `watch: not running` line in any output, a reload's too: start the watcher now, on the session's yes; run the printed command as is, with no flag added but the one the host row's way names.
+ 
+ If the invocation's first word is `foreman` or `direct`, that mode holds for the session; the user's word changes it. With the argument `reload`, or on "chantier reload": run `$CHANTIER help reload`, follow it and run the brief again; of the rest of this file only the `$CHANTIER` paragraph and the `watch: not running` rule apply; it sets no mode.
