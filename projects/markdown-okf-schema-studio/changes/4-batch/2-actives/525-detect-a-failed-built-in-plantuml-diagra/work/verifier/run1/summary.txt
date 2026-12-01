@@ -1,0 +1,85 @@
+== banner: 220 failure pictures; 113 marks in every one
+survive R1 and R2 (C-drawn): 4 ["anyval:stroke=#33FF02","anyval:y=110","val:text@y=110","val:text@y=78"]
+survive R1, R2, twins and R3 cases: 0 []
+absence marks (no failure, every drawing): 0 []
+drawings with all shared marks: 0 
+drawings with all shared non-geometry marks: 0 
+twins and R3 cases with all shared marks: 2 twin_banner@light, twin_banner@dark
+failures whose marks one drawing carries: 0 
+the same ignoring geometry: 0 
+failures whose marks one twin or R3 case carries: 10 base_banner@light <= twin_banner@light, base_banner@dark <= twin_banner@light, chtfail_00@light <= twin_banner@light, chtfail_00@dark <= twin_banner@light, s8_banner_header@light <= twin_banner@light, s8_banner_header@dark <= twin_banner@light
+  root attributes: 24 marks; fail R1 17; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  data-*, class, id: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  other attributes and style: 253 marks; fail R1 173; pass R1, fail R2 76; pass R1 and R2, written by a twin or R3 case 4; survive 0
+  comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  defs: 8 marks; fail R1 0; pass R1, fail R2 8; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  group structure and element order: 46 marks; fail R1 30; pass R1, fail R2 16; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  text outside <text>: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+== unsupported: 276 failure pictures; 115 marks in every one
+survive R1 and R2 (C-drawn): 14 ["anyval:x=177.52","anyval:y=142","anyval:y=156","anyval:y=170","anyval:y=184","anyval:y=86","count:text=15","val:text@x=177.52","val:text@y=114","val:text@y=142","val:text@y=156","val:text@y=170","val:text@y=184","val:text@y=86"]
+survive R1, R2, twins and R3 cases: 0 []
+absence marks (no failure, every drawing): 0 []
+drawings with all shared marks: 0 
+drawings with all shared non-geometry marks: 0 
+twins and R3 cases with all shared marks: 2 twin_unsupported@light, twin_unsupported@dark
+failures whose marks one drawing carries: 0 
+the same ignoring geometry: 0 
+failures whose marks one twin or R3 case carries: 242 base_unsupported@light <= twin_unsupported@light, base_unsupported@dark <= twin_unsupported@dark, chtfail_04@light <= twin_unsupported@light, chtfail_04@dark <= twin_unsupported@dark, chtfail_32@light <= twin_unsupported@light, chtfail_32@dark <= twin_unsupported@dark
+  root attributes: 34 marks; fail R1 26; pass R1, fail R2 8; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  data-*, class, id: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  other attributes and style: 171 marks; fail R1 92; pass R1, fail R2 66; pass R1 and R2, written by a twin or R3 case 13; survive 0
+  comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  defs: 8 marks; fail R1 0; pass R1, fail R2 8; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  group structure and element order: 18 marks; fail R1 0; pass R1, fail R2 17; pass R1 and R2, written by a twin or R3 case 1; survive 0
+  text outside <text>: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+== json: 318 failure pictures; 71 marks in every one
+survive R1 and R2 (C-drawn): 0 []
+survive R1, R2, twins and R3 cases: 0 []
+absence marks (no failure, every drawing): 0 []
+drawings with all shared marks: 8 k149_function_twice_json@light, k149_function_twice_json@dark, k149_function_twice_yaml@light, k149_function_twice_yaml@dark
+drawings with all shared non-geometry marks: 130 chtdrawn_01@light, chtdrawn_01@dark, k149_escape_entity_banner@light, k149_escape_entity_banner@dark
+twins and R3 cases with all shared marks: 4 twin_json@light, twin_json@dark, twin_yaml@light, twin_yaml@dark
+failures whose marks one drawing carries: 6 chtfail_27@light <= k149_function_twice_json@light, chtfail_27@dark <= k149_function_twice_json@dark, fix_45@light <= k149_function_twice_json@light
+the same ignoring geometry: 22 chtfail_23@light <= k149_function_twice_json@light, chtfail_23@dark <= k149_function_twice_json@dark, chtfail_26@light <= k149_function_twice_json@light
+failures whose marks one twin or R3 case carries: 270 base_json@light <= twin_json@light, base_json@dark <= twin_json@dark, chtfail_02@light <= twin_json@light, chtfail_02@dark <= twin_json@dark, chtfail_33@light <= twin_json@light, chtfail_33@dark <= twin_json@dark
+  root attributes: 25 marks; fail R1 17; pass R1, fail R2 8; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  data-*, class, id: 5 marks; fail R1 5; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  other attributes and style: 167 marks; fail R1 124; pass R1, fail R2 43; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  defs: 10 marks; fail R1 3; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  group structure and element order: 37 marks; fail R1 26; pass R1, fail R2 11; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  text outside <text>: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+== yaml: 204 failure pictures; 71 marks in every one
+survive R1 and R2 (C-drawn): 0 []
+survive R1, R2, twins and R3 cases: 0 []
+absence marks (no failure, every drawing): 0 []
+drawings with all shared marks: 8 k149_function_twice_json@light, k149_function_twice_json@dark, k149_function_twice_yaml@light, k149_function_twice_yaml@dark
+drawings with all shared non-geometry marks: 130 chtdrawn_01@light, chtdrawn_01@dark, k149_escape_entity_banner@light, k149_escape_entity_banner@dark
+twins and R3 cases with all shared marks: 4 twin_json@light, twin_json@dark, twin_yaml@light, twin_yaml@dark
+failures whose marks one drawing carries: 2 s9_yaml_title@light <= k149_function_twice_yaml@light, s9_yaml_title@dark <= k149_function_twice_yaml@dark
+the same ignoring geometry: 10 chtfail_28@light <= k149_function_twice_json@light, chtfail_28@dark <= k149_function_twice_json@dark, fix_46@light <= k149_function_twice_json@light
+failures whose marks one twin or R3 case carries: 164 base_yaml@light <= twin_json@light, base_yaml@dark <= twin_json@dark, chtfail_03@light <= twin_json@light, chtfail_03@dark <= twin_json@dark, chtfail_40@light <= twin_json@light, chtfail_40@dark <= twin_json@dark
+  root attributes: 25 marks; fail R1 17; pass R1, fail R2 8; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  data-*, class, id: 5 marks; fail R1 5; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  other attributes and style: 167 marks; fail R1 124; pass R1, fail R2 43; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  defs: 10 marks; fail R1 3; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  group structure and element order: 37 marks; fail R1 26; pass R1, fail R2 11; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  text outside <text>: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+== ebnf: 264 failure pictures; 60 marks in every one
+survive R1 and R2 (C-drawn): 0 []
+survive R1, R2, twins and R3 cases: 0 []
+absence marks (no failure, every drawing): 0 []
+drawings with all shared marks: 1384 chtdrawn_00@light, chtdrawn_00@dark, chtdrawn_01@light, chtdrawn_01@dark
+drawings with all shared non-geometry marks: 1384 chtdrawn_00@light, chtdrawn_00@dark, chtdrawn_01@light, chtdrawn_01@dark
+twins and R3 cases with all shared marks: 52 r3_author_colors@light, r3_author_colors@dark, r3_back_attribute@light, r3_back_attribute@dark
+failures whose marks one drawing carries: 126 base_ebnf@light <= chtdrawn_08@light, base_ebnf@dark <= chtdrawn_08@dark, chtfail_06@light <= chtdrawn_08@light
+the same ignoring geometry: 126 base_ebnf@light <= chtdrawn_08@light, base_ebnf@dark <= chtdrawn_08@dark, chtfail_06@light <= chtdrawn_08@light
+failures whose marks one twin or R3 case carries: 126 base_ebnf@light <= twin_ebnf@light, base_ebnf@dark <= twin_ebnf@dark, chtfail_06@light <= twin_ebnf@light, chtfail_06@dark <= twin_ebnf@dark, chtfail_07@light <= twin_ebnf@light, chtfail_07@dark <= twin_ebnf@dark
+  root attributes: 81 marks; fail R1 74; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  data-*, class, id: 21 marks; fail R1 21; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  other attributes and style: 654 marks; fail R1 619; pass R1, fail R2 35; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  comments and processing instructions: 2 marks; fail R1 0; pass R1, fail R2 2; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  defs: 10 marks; fail R1 3; pass R1, fail R2 7; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  group structure and element order: 109 marks; fail R1 100; pass R1, fail R2 9; pass R1 and R2, written by a twin or R3 case 0; survive 0
+  text outside <text>: 0 marks; fail R1 0; pass R1, fail R2 0; pass R1 and R2, written by a twin or R3 case 0; survive 0

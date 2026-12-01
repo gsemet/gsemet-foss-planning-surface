@@ -1,0 +1,44 @@
+renders 2842 cases 1421
+('drawn', 'dark', 'drawing ') 752
+('drawn', 'light', 'drawing ') 752
+('fail', 'dark', 'error banner') 110
+('fail', 'dark', 'error ebnf') 132
+('fail', 'dark', 'error json') 159
+('fail', 'dark', 'error unsupported') 138
+('fail', 'dark', 'error yaml') 102
+('fail', 'light', 'error banner') 110
+('fail', 'light', 'error ebnf') 132
+('fail', 'light', 'error json') 159
+('fail', 'light', 'error unsupported') 138
+('fail', 'light', 'error yaml') 102
+('r3', 'dark', 'r3 ') 23
+('r3', 'light', 'r3 ') 23
+('twin', 'dark', 'twin ') 5
+('twin', 'light', 'twin ') 5
+fail renders not an error picture / drawn renders that are one: [] 0
+groups in cases: Counter({'drawn': 752, 'fail': 641, 'r3': 23, 'twin': 5})
+kind banner: failures 220 renders; marks every failure shares: 81; drawings (C-drawn) carrying all of them: 0 e.g. []
+   single marks shared by all failures of the kind and carried by no C-drawn render: 4  ['anyval:stroke=#33FF02', 'anyval:y=110', 'val:text@y=110', 'val:text@y=78']
+   twins (drawn sources imitating) carrying all of them: ['twin_banner@dark', 'twin_banner@light']
+kind ebnf: failures 264 renders; marks every failure shares: 38; drawings (C-drawn) carrying all of them: 922 e.g. ['chtdrawn_00@dark', 'chtdrawn_00@light', 'chtdrawn_04@dark']
+   single marks shared by all failures of the kind and carried by no C-drawn render: 0  []
+   twins (drawn sources imitating) carrying all of them: ['twin_ebnf@dark', 'twin_ebnf@light', 'twin_json@dark', 'twin_json@light', 'twin_unsupported@dark', 'twin_unsupported@light', 'twin_yaml@dark', 'twin_yaml@light']
+kind json: failures 318 renders; marks every failure shares: 46; drawings (C-drawn) carrying all of them: 8 e.g. ['k149_function_twice_json@dark', 'k149_function_twice_json@light', 'k149_function_twice_yaml@dark']
+   single marks shared by all failures of the kind and carried by no C-drawn render: 0  []
+   twins (drawn sources imitating) carrying all of them: ['twin_json@dark', 'twin_json@light', 'twin_yaml@dark', 'twin_yaml@light']
+kind unsupported: failures 276 renders; marks every failure shares: 84; drawings (C-drawn) carrying all of them: 0 e.g. []
+   single marks shared by all failures of the kind and carried by no C-drawn render: 15  ['anyval:x=177.52', 'anyval:y=142', 'anyval:y=156', 'anyval:y=170', 'anyval:y=184', 'anyval:y=86', 'count:text=15', 'seq:svg defs g text text text text text text text text text text text text text text text', 'val:text@x=177.52', 'val:text@y=114', 'val:text@y=142', 'val:text@y=156']
+   twins (drawn sources imitating) carrying all of them: ['twin_unsupported@dark', 'twin_unsupported@light']
+kind yaml: failures 204 renders; marks every failure shares: 46; drawings (C-drawn) carrying all of them: 8 e.g. ['k149_function_twice_json@dark', 'k149_function_twice_json@light', 'k149_function_twice_yaml@dark']
+   single marks shared by all failures of the kind and carried by no C-drawn render: 0  []
+   twins (drawn sources imitating) carrying all of them: ['twin_json@dark', 'twin_json@light', 'twin_yaml@dark', 'twin_yaml@light']
+twin banner light: states base='error picture banner' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: False; identical: False
+twin banner dark: states base='error picture banner' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: False; identical: False
+twin unsupported light: states base='error picture unsupported' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: False; identical: False
+twin unsupported dark: states base='error picture unsupported' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: False; identical: False
+twin json light: states base='error picture json' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: True; identical: False
+twin json dark: states base='error picture json' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: True; identical: False
+twin yaml light: states base='error picture yaml' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: True; identical: False
+twin yaml dark: states base='error picture yaml' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: True; identical: False
+twin ebnf light: states base='error picture ebnf' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: True; identical: False
+twin ebnf dark: states base='error picture ebnf' twin='twin'; equal outside PI and <text> text: True; equal outside PI only: True; identical: False
