@@ -452,12 +452,16 @@ const scenarios = {
 
   // The side-by-side comparison with the last commit, whose text still has the {include}.
   async sbs(browser) {
-    const before = includedCase["docs/handbook.md"];
-    const after = "# Handbook\n\nThe review step was dropped.\n";
-    for (const seen of [false, true]) {
-      say(`== sbs: ${seen ? "the preview was open before the {include} was removed" : "the preview opened after the {include} was removed"}`);
-      const files = { ...includedCase, "docs/handbook.md": seen ? before : after };
-      const p = await open(browser, "sbs-" + (seen ? "seen" : "unseen"), files, "docs/handbook.md", { headText: before });
+    const cases = [
+      { key: "include", what: "{include}", files: includedCase, doc: "docs/handbook.md", after: "# Handbook\n\nThe review step was dropped.\n", from: "docs/chapters/review.md", asked: "roles.puml" },
+      { key: "uml", what: "{uml}", files: umlFileCase, doc: "docs/release-flow.md", after: "# Release flow\n\nThe diagram was dropped.\n", from: "docs/diagrams/flow.puml", asked: "participants.puml" },
+    ];
+    for (const c of cases) for (const seen of [false, true]) {
+      const before = c.files[c.doc];
+      const after = c.after;
+      say(`== sbs: ${seen ? `the preview was open before the ${c.what} was removed` : `the preview opened after the ${c.what} was removed`}`);
+      const files = { ...c.files, [c.doc]: seen ? before : after };
+      const p = await open(browser, `sbs-${c.key}-${seen ? "seen" : "unseen"}`, files, c.doc, { headText: before });
       try {
         await p.render();
         if (seen) {
@@ -468,9 +472,14 @@ const scenarios = {
         say("    figures before the comparison: " + (await p.figures()).length);
         const mark = p.inbound.length;
         await p.page.evaluate(() => window.document.querySelector("[data-sphinx-preview-sbs-toggle]").click());
-        await p.page.waitForFunction(() => window.document.querySelector("[data-okf-sbs-side='base'] .myst-plantuml-diagram"), undefined, { timeout: 30_000 })
-          .catch((error) => say("    no diagram in a card: " + error.message.split("\n")[0]));
+        await p.page.waitForFunction(() => window.document.querySelector("[data-okf-sbs-card]"), undefined, { timeout: 30_000 })
+          .catch((error) => say("    no card: " + error.message.split("\n")[0]));
         await sleep(3000);
+        say("    cards: " + JSON.stringify(await p.page.evaluate(() => [...window.document.querySelectorAll("[data-okf-sbs-card]")].map((card) => ({
+          kind: card.getAttribute("data-okf-sbs-card"),
+          lastCommit: card.querySelector("[data-okf-sbs-side='base']")?.textContent.replace(/\s+/g, " ").trim().slice(0, 90),
+          diagramsOfLastCommit: card.querySelectorAll("[data-okf-sbs-side='base'] .myst-plantuml-diagram").length,
+        })))));
         say("    right after the comparison is shown:");
         p.showFigures(await p.figures());
         say("    include exchanges so far: " + JSON.stringify(p.exchanges(mark)));
@@ -487,8 +496,8 @@ const scenarios = {
         const figures = await p.figures();
         p.showFigures(figures);
         say("    include exchanges: " + JSON.stringify(p.exchanges(mark)));
-        const base = p.abs("docs/chapters/review.md");
-        const direct = await p.ask("roles.puml", base);
+        const base = p.abs(c.from);
+        const direct = await p.ask(c.asked, base);
         say("    a request from the old text's including file: " + JSON.stringify(direct));
       } finally {
         await p.close();

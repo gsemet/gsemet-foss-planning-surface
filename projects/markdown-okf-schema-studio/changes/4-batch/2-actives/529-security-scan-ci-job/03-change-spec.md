@@ -153,14 +153,30 @@ an optional extra (`cisco`). Read in the wheels of 3.24.2 and 3.61.0, and 3.61.0
   `uv.lock`: two dependency groups, `security = ["detect-secrets==1.5.0", "semgrep==1.187.0"]` and
   `plugin-scanner = ["plugin-scanner==3.61.0"]`, declared exclusive with
   `[tool.uv] conflicts = [[{ group = "security" }, { group = "plugin-scanner" }]]`: `uv lock`
-  succeeds (it forks the few shared packages, for example `wrapt`); `uv sync --group docs --group
-  release --group requirements --group security` fills `.venv` (semgrep 1.187.0, detect-secrets
-  1.5.0); `UV_PROJECT_ENVIRONMENT=<root>/.venv/plugin-scanner uv sync --only-group plugin-scanner`
-  fills a second environment nested in `.venv/` (plugin-scanner 3.61.0). A later `uv sync` of the
-  main environment, with or without the security group, leaves the nested one in place; both run.
-  Being under `.venv/`, the nested environment is skipped by everything that skips `.venv`
-  (`.gitignore`, `.vscodeignore`, `just clean`, the mutation config, the extension's own workspace
-  scans, plugin-scanner itself).
+  succeeds.
+- **The lock then holds two version sets for seven packages**, one for each side of the conflict:
+  `click` (8.4.2 / 8.5.0), `jsonschema` (4.25.1 / 4.26.0), `mcp` (1.29.0 / 1.30.0), `pyee`
+  (13.0.1 / 14.0.0), `rich` (14.3.4 / 15.0.0), `sphinx` (three entries in the lock: 9.0.4, 9.1.1,
+  9.2.0, one of them split by Python version) and `wrapt` (1.17.3 / 2.5.1) (the round-3 critic's
+  lock; the Driver re-lists them from the branch's `uv.lock`). The side without the security group
+  takes the newer set (`click` 8.5.0, `jsonschema` 4.26.0, `wrapt` 2.5.1).
+- **So neither conflicting group may live in the main `.venv`.** The justfile has syncing `uv run`
+  lines that name other groups but not `security` (`release-tests`, line 215; `bump-version`, line
+  578; `version`, line 586): each re-syncs the main environment to the non-security set, and semgrep
+  would then run on `click` 8.5.0, `jsonschema` 4.26.0 and `wrapt` 2.5.1, against its own pins
+  (`uv pip check` reports 4 incompatibilities; round-3 critic, on a copy), and a local run would
+  differ from CI. Each conflicting group therefore gets its own environment nested in `.venv/`, and
+  the main environment keeps only `docs`, `release` and `requirements`. Checked on a copy of the
+  repository's `pyproject.toml` and `uv.lock` (with `pytest` added to the security group, section
+  4.5): `uv sync --group docs --group release --group requirements` (the current line) fills `.venv`
+  without semgrep or plugin-scanner; `UV_PROJECT_ENVIRONMENT=<root>/.venv/security uv sync
+  --only-group security` fills `.venv/security/` (semgrep 1.187.0, detect-secrets 1.5.0, `jsonschema`
+  4.25.1, `click` 8.4.2); `UV_PROJECT_ENVIRONMENT=<root>/.venv/plugin-scanner uv sync --only-group
+  plugin-scanner` fills `.venv/plugin-scanner/` (plugin-scanner 3.61.0); `uv pip check` passes in all
+  three; a later syncing `uv run --group release` of the main environment leaves both nested ones in
+  place, and both run. Being under `.venv/`, the nested environments are skipped by everything that
+  skips `.venv` (`.gitignore`, `.vscodeignore`, `just clean`, the mutation config, the extension's
+  own workspace scans, plugin-scanner itself).
 - **`uv run` must name the project when it runs inside the export.** The export (section 4.6) holds
   the repository's own `pyproject.toml` and `uv.lock`; `uv run --no-sync <tool>` run from inside it
   takes the export as the project, creates an empty `.venv` there and fails ("Failed to spawn:
@@ -169,8 +185,8 @@ an optional extra (`cisco`). Read in the wheels of 3.24.2 and 3.61.0, and 3.61.0
   `os.getcwd()` is the export), and creates no `.venv` in it. `<root>` written `C:/Users/...` (the
   form `{{ replace(justfile_directory(), '\', '/') }}` gives, already used by the justfile's
   `check-no-merge-commits`) and `/c/Users/...` both work from Git for Windows `bash`. With
-  `UV_PROJECT_ENVIRONMENT=<root>/.venv/plugin-scanner` the same form runs plugin-scanner from its
-  environment.
+  `UV_PROJECT_ENVIRONMENT` set to `<root>/.venv/security` or `<root>/.venv/plugin-scanner` the same
+  form runs the tool from its nested environment.
 
 ### detect-secrets
 
@@ -248,7 +264,7 @@ folder, with a one-rule config:
 
 1. **The lock.** The Driver adds the two dependency groups and the `[tool.uv] conflicts` declaration of
    section 4.5 to `pyproject.toml` and runs `uv lock`. It must succeed with `plugin-scanner==3.61.0`,
-   `semgrep==1.187.0` and `detect-secrets==1.5.0`, and `just dev` must then fill both environments on
+   `semgrep==1.187.0` and `detect-secrets==1.5.0`, and `just dev` must then fill both nested environments on
    this machine (section 3, "Resolution and environments": checked on a copy; the Driver confirms on
    the branch). The Linux side is proved by the job's first CI run (section 8).
 2. **Offline.** The Driver runs, on `main` before any other change, `plugin-scanner scan .
@@ -328,7 +344,7 @@ Section 3 shows what to expect on `main`: 8 high and 3 low.
      `.secrets.baseline`, `.plugin-scanner-allowed.json` and `out/security/**` (the export of section
      4.6: `.vscodeignore` excludes `out/reports/**` and `out/site/**` but ships the rest of `out/`, so
      without this line a `just package` after a scan would ship the exported tree). The nested
-     environment `.venv/plugin-scanner/` is already covered by `.venv/**`.
+     environments `.venv/security/` and `.venv/plugin-scanner/` are already covered by `.venv/**`.
 5. **The false positives**, reworded so a static scanner no longer matches them, the tests unchanged
    in effect. The two of the HOL scan:
    - `vscode-ui.test.mjs`: the literal moves out of a `...token = "..."` assignment, for example a
@@ -394,29 +410,49 @@ The project's manifest validation is `test/build/test_plugin_manifests.py` (run 
   passes it to every `uv run` of section 4.6.
 - `just ci-security`: runs `just security-scan` and ends with `ci-security: passed` or
   `ci-security: FAILED` (CI rule 8), like `ci-static`.
-- **Environments** (section 4.5). `uv sync` is exact: every `uv sync` of `dev`, `dev-ci` and
-  `update` that must keep the scan tools names the security group, or the next sync removes them; the
-  plugin-scanner environment is synced by its own line, with
-  `UV_PROJECT_ENVIRONMENT="$root/.venv/plugin-scanner" uv sync --only-group plugin-scanner`
-  (`$root` computed as above; the recipe becomes a bash recipe where it is not one):
-  - `just dev` (justfile line 35) adds `--group security` and the plugin-scanner line;
-  - `just dev-ci security`, a new stage, installs only what `ci-security` uses: `uv sync --group
-    security` and the plugin-scanner line, no `npm ci`, no other group (CI rule 4: a job sets up only
-    what its target uses). `dev-ci`'s stage check (line 44) accepts `security`; the other stages keep
-    their `uv sync` line (line 52) unchanged, without the security group (they never scan);
-  - `just update` (line 114: `uv sync --upgrade --group docs --group release --group requirements`)
-    adds `--group security` and the plugin-scanner line after it, or `just security-scan`
-    (`--no-sync`) fails after an update.
-  If the plugin-scanner environment is missing (for example after uv recreated `.venv`), the scan
-  fails with a line saying to run `just dev`; it never installs anything itself.
+- **Environments** (section 4.5; round-3 decision). The main `.venv` never holds the `security` or
+  the `plugin-scanner` group: the main `uv sync` lines of `dev` (justfile line 35), `dev-ci` (52) and
+  `update` (114) stay as they are, and no `uv run` of the justfile names either group. Each group is
+  synced into its own nested environment by its own line (`$root` computed as above; a recipe becomes
+  a bash recipe where it is not one):
+
+  ```sh
+  UV_PROJECT_ENVIRONMENT="$root/.venv/security" uv sync --only-group security
+  UV_PROJECT_ENVIRONMENT="$root/.venv/plugin-scanner" uv sync --only-group plugin-scanner
+  ```
+
+  - `just dev` runs both lines after its main `uv sync`;
+  - `just dev-ci security`, a new stage, installs only what `ci-security` uses: the two lines, then
+    `uv pip check` on each of the two environments, no `npm ci`, no main `uv sync` (CI rule 4: a job
+    sets up only what its target uses). `dev-ci`'s stage check (line 44) accepts `security`; the
+    other stages keep their `uv sync` line (line 52) unchanged and never sync the nested environments
+    (they never scan);
+  - `just update` runs both lines after its main `uv sync --upgrade` (the lock is already upgraded by
+    then), or `just security-scan` (`--no-sync`) runs on stale environments.
+  If a nested environment is missing (for example after uv recreated `.venv`), the scan fails with a
+  line saying to run `just dev`; it never installs anything itself.
+- **The manifest check is part of the scan** (round-3 decision; the comment on #556 lists "a manifest
+  check" in the scan runnable through `just`): `just security-scan` also runs
+  `UV_PROJECT_ENVIRONMENT="$root/.venv/security" uv run --no-sync --project "$root" pytest test/build/test_plugin_manifests.py`
+  from the root (it reads the checkout, as in `just check`); its result is one line of the summary and
+  part of the verdict (a failure blocks). It stays in `just release-tests` too. It needs `pytest` and
+  `jsonschema` (its imports): `jsonschema` already comes with semgrep, `pytest` is added to the
+  security group (section 4.5).
+- `test/build/test_workflows.py` gains a test that guards the split: no `uv sync` and no `uv run` of
+  the justfile names `--group security` or `--group plugin-scanner`; each `--only-group security` or
+  `--only-group plugin-scanner` line sets `UV_PROJECT_ENVIRONMENT` to `.venv/security` or
+  `.venv/plugin-scanner` under the root; every `uv run` of `security-scan` sets one of the two.
 - `just release-tests` runs a fixed list of pytest files (justfile line 215): the test file of the
   summary script (section 4.7) is added to it, so `just check` and `ci-static` run it.
 - `just preflight` runs `just ci-security` right after `just ci-static`, before the Windows early exit,
   so it runs on Windows too (CI rule 7). `test_preflight_skips_only_the_stages_that_need_linux_or_macos_on_windows`
   is updated for it.
 - `AGENTS.md` ("Main targets", the CI jobs line) and CONTRIBUTING.md name `just security-scan` and the
-  `security` job; CONTRIBUTING.md says in one or two sentences why plugin-scanner has its own
-  environment under `.venv/plugin-scanner/` (section 3: its `mcp` pin conflicts with semgrep's).
+  `security` job; CONTRIBUTING.md explains in a short paragraph the two nested environments
+  `.venv/security/` and `.venv/plugin-scanner/`: why (section 3: plugin-scanner's `mcp` and
+  `jsonschema` pins conflict with semgrep's, and a conflicting group in the main `.venv` would be
+  swapped back by every syncing `uv run`), what fills them (`just dev`, `just update`), and that a
+  missing one is fixed by `just dev`.
 
 ### 4.5 Tools and pins
 
@@ -427,22 +463,23 @@ found on `PATH` is used, and nothing is installed at scan time. Two groups, beca
 
 ```toml
 [dependency-groups]
-security = ["detect-secrets==1.5.0", "semgrep==1.187.0"]
+security = ["detect-secrets==1.5.0", "semgrep==1.187.0", "pytest>=9.2.0"]
 plugin-scanner = ["plugin-scanner==3.61.0"]
 
 [tool.uv]
 conflicts = [[{ group = "security" }, { group = "plugin-scanner" }]]
 ```
 
-(the `[tool.uv]` table already exists: `conflicts` is added to it). The `security` group lives in the
-main `.venv` with the other groups; the `plugin-scanner` group lives alone in `.venv/plugin-scanner/`
-(section 4.4).
+(the `[tool.uv]` table already exists: `conflicts` is added to it). `pytest` takes the bound the
+`docs` group already uses; it serves the manifest check of the scan (section 4.4). The `security`
+group lives alone in `.venv/security/`, the `plugin-scanner` group alone in `.venv/plugin-scanner/`;
+the main `.venv` holds neither (sections 3 and 4.4).
 
 Every tool runs with the working folder inside the export (section 4.6) and in this form, never a
 bare `uv run --no-sync` there (section 3: it would create a `.venv` in the export and fail):
 
 ```sh
-uv run --no-sync --project "$root" <tool> ...
+UV_PROJECT_ENVIRONMENT="$root/.venv/security" uv run --no-sync --project "$root" <detect-secrets|semgrep> ...
 UV_PROJECT_ENVIRONMENT="$root/.venv/plugin-scanner" uv run --no-sync --project "$root" plugin-scanner ...
 ```
 
@@ -480,7 +517,7 @@ The three tools run in this order, each with the working folder `out/security/tr
 (`cd "$root/out/security/tree"`), each even when an earlier one failed (section 4.7).
 
 1. **detect-secrets**:
-   `uv run --no-sync --project "$root" detect-secrets scan --all-files --no-verify --baseline .secrets.baseline`.
+   `UV_PROJECT_ENVIRONMENT="$root/.venv/security" uv run --no-sync --project "$root" detect-secrets scan --all-files --no-verify --baseline .secrets.baseline`.
    The baseline is the export's own copy of the committed `.secrets.baseline`, so detect-secrets
    skips it as a target (section 3: with a copy anywhere else it scans the baseline and reports its
    hashes, a loop no allowance closes). Before the scan, the recipe copies the export's
@@ -503,7 +540,7 @@ The three tools run in this order, each with the working folder `out/security/tr
      type and hashed secret, not by line number (lines move) and not by detect-secrets' own file keys
      (they carry `\` on Windows, section 3), so Windows and Linux give the same verdict.
 2. **semgrep**:
-   `SEMGREP_ENABLE_VERSION_CHECK=0 uv run --no-sync --project "$root" semgrep scan --config .semgrep/ --project-root . --semgrepignore-v2 --no-git-ignore --metrics=off --json-output="$root/out/reports/security/semgrep.json" --sarif-output="$root/out/reports/security/semgrep.sarif"`.
+   `SEMGREP_ENABLE_VERSION_CHECK=0 UV_PROJECT_ENVIRONMENT="$root/.venv/security" uv run --no-sync --project "$root" semgrep scan --config .semgrep/ --project-root . --semgrepignore-v2 --no-git-ignore --metrics=off --json-output="$root/out/reports/security/semgrep.json" --sarif-output="$root/out/reports/security/semgrep.sarif"`.
    `--project-root .` makes the export a project without version control, so the checkout's
    `.gitignore` (which ignores `out/`) is not applied and the export's own `.semgrepignore` is read
    (section 3); `--no-git-ignore` says the same to a reader. A committed `.semgrepignore` (root) states
@@ -582,8 +619,10 @@ High and critical block; the rest is reported, as `just audit` (`--audit-level=h
 | semgrep | `ERROR` | `WARNING`, `INFO` |
 | plugin-scanner | `high` and `critical` findings not allowed by `.plugin-scanner-allowed.json` | the allowed findings (counted); `medium`, `low`, `info`; stale allowances |
 
-A small script (`scripts/security_scan_summary.py`, run from the root with `uv run --no-sync python
-scripts/security_scan_summary.py`) reads its inputs:
+A small script (`scripts/security_scan_summary.py`, standard library only, run from the root in the
+security environment with
+`UV_PROJECT_ENVIRONMENT="$root/.venv/security" uv run --no-sync --project "$root" python scripts/security_scan_summary.py`)
+reads its inputs:
 
 - `out/reports/security/detect-secrets.json` and `out/reports/security/detect-secrets-allowed.json`
   (the committed `.secrets.baseline` as exported, section 4.6);
@@ -591,13 +630,16 @@ scripts/security_scan_summary.py`) reads its inputs:
 - `out/reports/security/plugin-scanner.json` and `out/security/tree/.plugin-scanner-allowed.json`
   (the committed allowance file as exported);
 - the export itself, for the LFS pointer check of `images/logo.png` and the absence of
-  `out/security/tree/.venv`.
+  `out/security/tree/.venv`;
+- the exit status of the manifest check (section 4.4), passed by the recipe.
 
 It prints one line per tool with its version (plugin-scanner: `tool_version`) and its counts per
 severity (for detect-secrets and plugin-scanner: also new, allowed and stale; for semgrep: also the
-number of files scanned), then the blocking findings (file with `/` separators, line when there is
+number of files scanned), one line for the manifest check (passed or failed), then the blocking
+findings (file with `/` separators, line when there is
 one, rule or type), and returns the verdict. Zero files scanned by semgrep, an export whose
-`images/logo.png` is not an LFS pointer, a `.venv` in the export, a missing report, or a malformed
+`images/logo.png` is not an LFS pointer, a `.venv` in the export, a failed manifest check, a missing
+report, or a malformed
 allowance file is a failure. Every tool runs even when an earlier one failed, so one run reports all
 (as `ci-visual` does).
 
@@ -618,7 +660,8 @@ section 4.4), feed it prepared reports:
   - a stale allowance, an entry no finding matches (printed as stale, verdict passed);
   - an allowed file with another rule (blocks: the match is file and rule, not file alone);
   - an allowance entry without `reason` (failure);
-- the export: `images/logo.png` not a pointer (failure); a `.venv` folder in it (failure).
+- the export: `images/logo.png` not a pointer (failure); a `.venv` folder in it (failure);
+- the manifest check: a failed status (failure, named in the summary).
 
 ### 4.8 The CI job
 
@@ -651,8 +694,9 @@ and that a reader of the workflow sees. So: a new job, `security`, in `.github/w
 
 **The environment of the job, and what it lacks that a local machine has:** a fresh Ubuntu 24.04
 runner (glibc 2.39, above semgrep's `manylinux_2_34`); Python 3.12 from `.python-version`, fetched by
-uv; no `.venv` before `just dev-ci security` creates `.venv` (security group) and
-`.venv/plugin-scanner/` (plugin-scanner group), both from `uv.lock`; no `node_modules`, no `out/` (no
+uv; no `.venv` before `just dev-ci security` creates `.venv/security/` (security group) and
+`.venv/plugin-scanner/` (plugin-scanner group), both from `uv.lock`, and no main environment (the job
+needs none); no `node_modules`, no `out/` (no
 build runs); no semgrep login or token, no secret of any kind (the scan needs none); network only for
 the setup (PyPI through the uv cache); the scans themselves make no network call (`--no-verify`,
 `--metrics=off`, plugin-scanner offline, section 4.1); the export needs no LFS object (the filter is
@@ -736,9 +780,10 @@ before the PR opens. The PR body's Tests section lists CORE-074 and CORE-075 wit
 
 Each line of the comment on #556 maps to a proof: the HOL fixes (items 4, 6, 7, 8); `SECURITY.md`
 and Privacy (item 8); the false positives reworded with the tests unchanged in effect (items 4, 5);
-the pinned offline job runnable through `just` with detect-secrets, semgrep, the manifest check and
-plugin-scanner with its allowance list (items 1 to 3, 6, 10 to 12); files, not history (section 2,
-item 1); high and critical blocking, the rest reported (items 1, 2).
+the pinned offline job runnable through `just` with detect-secrets, semgrep, the manifest check
+(`test_plugin_manifests.py`, run by `just security-scan` and so by the `security` job) and
+plugin-scanner with its allowance list (items 1 to 3, 6, 10, 11 to 13); files, not history (section
+2, item 1); high and critical blocking, the rest reported (items 1, 2).
 
 Locally, on the head under test (Windows, this machine):
 
@@ -746,7 +791,8 @@ Locally, on the head under test (Windows, this machine):
    the reports are in `out/reports/security/`; `git status` shows no change (the committed
    `.secrets.baseline` is not rewritten). The export's `images/logo.png` is an LFS pointer;
    `out/security/tree/.venv` does not exist; the semgrep line gives a file count above zero, and its
-   report's scanned paths include `test/` files. The plugin-scanner line shows four allowed high
+   report's scanned paths include `test/` files. The manifest check line says passed. The
+   plugin-scanner line shows four allowed high
    findings, no blocking one and no stale allowance: an allowed plugin-scanner finding leaves the
    verdict passed.
 2. **Red on a planted high finding**, each tool on its own, in a scratch clone or worktree of the head
@@ -794,34 +840,47 @@ Locally, on the head under test (Windows, this machine):
    manifest's `privacyPolicyURL` anchor and `termsOfServiceURL` point to files and a heading that
    exist at the head.
 9. `just requirements-lint` and `just preflight` pass.
+10. **Environments** (round-3 decision): after `just dev`, then `just release-tests` (a syncing
+    `uv run` of the main environment), `uv pip list --python .venv` shows neither semgrep,
+    detect-secrets nor plugin-scanner; `uv pip check --python <env>` reports every package
+    compatible in each of `.venv`, `.venv/security` and `.venv/plugin-scanner`; `just ci-security`
+    then gives the same verdict and counts as item 1 (the nested environments were not swapped).
+    The guard test of section 4.4 passes. On a scratch copy, a failing manifest test (one interface
+    field removed from `.codex-plugin/plugin.json`) turns `just ci-security` red with the manifest
+    check named.
 
 In CI (the first runs prove what the local machine cannot, below):
 
-10. On the PR: the `security` job green, its report artifact present, `checks` green.
-11. **Red in CI on a planted high finding**: a throwaway branch from the PR head with one commit adding
+11. On the PR: the `security` job green, its report artifact present, `checks` green.
+12. **Red in CI on a planted high finding**: a throwaway branch from the PR head with one commit adding
     a JavaScript `eval(` call under `scripts/` (no secret is pushed to the forge), run with
     `gh workflow run ci.yml --ref <branch>`: `security` red with the planted file named in its log
     under semgrep and plugin-scanner, and in its SARIF reports, `checks` red. The branch is deleted
     afterwards. The run ids go in the PR body.
-12. After the merge, the `security` job green on the push to `main` (the Verifier reads that run when
+13. After the merge, the `security` job green on the push to `main` (the Verifier reads that run when
     the batch is still open, otherwise the steering session does).
 
 Host matrix: the scan target runs on two systems; one line each.
 
 | System | Where proved |
 | --- | --- |
-| Windows 11, Git for Windows bash, `just security-scan` | locally (items 1 to 9) |
-| Ubuntu 24.04 GitHub runner, `just ci-security` | first CI runs (items 10 to 12) |
+| Windows 11, Git for Windows bash, `just security-scan` | locally (items 1 to 10) |
+| Ubuntu 24.04 GitHub runner, `just ci-security` | first CI runs (items 11 to 13) |
 
 What only the job's first CI run can prove: the Linux wheels of semgrep and of plugin-scanner's
 dependencies and the detect-secrets wheel install from the lock file on the runner, in their two
-environments; the baselines written on Windows match the findings of a Linux run (same allowed counts,
+nested environments, and `uv pip check` passes in both there (`dev-ci security` runs it, so the CI
+log shows it); the baselines written on Windows match the findings of a Linux run (same allowed counts,
 nothing new, no stale allowance: plugin-scanner's `/` paths on Linux match the same entries); the
 job's duration fits `timeout-minutes: 15` with about half to spare.
 
 What cannot be proved before the merge: the HOL registry's new grade and its "Continuous scanner CI"
-signal (the registry rescans on its own schedule and its detection rule is not published); that
-Dependabot's `uv` updates handle the `[tool.uv] conflicts` declaration (its first weekly run shows it).
+signal (the registry rescans on its own schedule and its detection rule is not published); how
+Dependabot's `uv` updates handle the `[tool.uv] conflicts` declaration (its first weekly run shows
+it). A grouped `uv` update (minor and patch grouped, section 4.2 item 2) moves both version sets of
+the seven forked packages of section 3 in one pull request; that pull request runs the `security`
+job, which proves the security set still installs and scans, and `ci-static`, which proves the main
+set; the reviewer checks that both sets moved in `uv.lock`.
 
 ## 9. Settled questions
 
@@ -846,6 +905,7 @@ Settled by the owner on 2026-12-01 (02-answers.md, series 2):
 
 No question is open. One fact found in this revision goes against the round-2 premise and is
 reported to the steering session rather than decided here: plugin-scanner 3.61.0 and semgrep 1.187.0
-do not resolve into one environment (section 3); this specification keeps both pins and gives
-plugin-scanner its own lock-pinned environment (sections 4.4, 4.5). If the steering session refuses
-that, the stop rule of section 4.1, item 3 applies as written.
+do not resolve into one environment (section 3); this specification keeps both pins, each
+conflicting group in its own lock-pinned environment nested in `.venv/` (sections 3, 4.4, 4.5;
+round-3 decision for `.venv/security/`). If the steering session refuses that, the stop rule of
+section 4.1, item 3 applies as written.

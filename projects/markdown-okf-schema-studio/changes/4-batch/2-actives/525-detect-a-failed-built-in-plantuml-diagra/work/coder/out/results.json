@@ -6684,6 +6684,236 @@
    "writes": true
   },
   {
+   "id": "r_style_banner",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startuml",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "title [From textarea (line 3) ]",
+    "class A",
+    "@enduml"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_ebnf",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startuml",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "title Syntax error!",
+    "class A",
+    "@enduml"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_ebnf_banner",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startebnf",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "(* [From textarea (line 3) ] *)",
+    "a = \"x\" ;",
+    "@endebnf"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_ebnf_ebnf",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startebnf",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "(* Syntax error! *)",
+    "a = \"x\" ;",
+    "@endebnf"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_ebnf_json",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startebnf",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "(* Your data does not sound like JSON data *)",
+    "a = \"x\" ;",
+    "@endebnf"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_ebnf_unsupported",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startebnf",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "(* Diagram not supported by this release of PlantUML Sorry, but the following directive *)",
+    "a = \"x\" ;",
+    "@endebnf"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_ebnf_yaml",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startebnf",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "(* Your data does not sound like YAML data *)",
+    "a = \"x\" ;",
+    "@endebnf"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_json",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startuml",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "title Your data does not sound like JSON data",
+    "class A",
+    "@enduml"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_unsupported",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startuml",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "title Diagram not supported by this release of PlantUML Sorry, but the following directive",
+    "class A",
+    "@enduml"
+   ],
+   "writes": true
+  },
+  {
+   "id": "r_style_yaml",
+   "group": "drawn",
+   "expect": "rendered",
+   "spec": [
+    "S8-10",
+    "S8-10-style"
+   ],
+   "lines": [
+    "@startuml",
+    "<style>",
+    "root {",
+    " FontName monospaced",
+    " FontColor #C00000",
+    " BackGroundColor #FFFFEE",
+    "}",
+    "</style>",
+    "title Your data does not sound like YAML data",
+    "class A",
+    "@enduml"
+   ],
+   "writes": true
+  },
+  {
    "id": "r_suffix_ebnf2",
    "group": "drawn",
    "expect": "rendered",
@@ -27976,6 +28206,146 @@
    "truth": "drawing",
    "piSource": "taken from the source",
    "sha256": "e3d48831ffdd552a62bfd169398e03aad9335f68ebef49110baee43ec06b89de",
+   "message": null
+  },
+  "r_style_banner@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "807ae5c6932d5fb73195824c750f214ee1f52ebe906ea59cf5a5c6a64ae31ae3",
+   "message": null
+  },
+  "r_style_banner@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "f78c126964bedf0e101d90877da5e180917eb32d0b8a2799bd5c9531190db829",
+   "message": null
+  },
+  "r_style_ebnf@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "ec25b7eb60d45a2d8d697c4b7513a7b2dbb4358445eaf73a9c4511ee07a55ada",
+   "message": null
+  },
+  "r_style_ebnf@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "eddecae04c2d29ad869540fe5f3fa47028ee4f2f14123e686e279bfe0343f569",
+   "message": null
+  },
+  "r_style_ebnf_banner@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "60062b17a18bd66ac949da1c0c205857219405f29d51ffefa767a27bb78f920b",
+   "message": null
+  },
+  "r_style_ebnf_banner@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "4854b850b9171246c5dd97ec78368073ba45989fa8680c5f2e7b624182a173ef",
+   "message": null
+  },
+  "r_style_ebnf_ebnf@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "e0c0370d529b6e820410b9ec496c86fe0d6519b1ac6c256ad6f838165c6295a8",
+   "message": null
+  },
+  "r_style_ebnf_ebnf@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "d31fe20faaa6d07e1ef2118353dc3a6a1f0207bc0435337e114947b0f3b3ffab",
+   "message": null
+  },
+  "r_style_ebnf_json@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "1b3de1f8063b9a18d1dd118507ac3a8436ba575ee7f19c6196f46ae93b834e04",
+   "message": null
+  },
+  "r_style_ebnf_json@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "e3906787a5ffe44b7533b850023377120311acf37d38f24da0c123c3f006bdc2",
+   "message": null
+  },
+  "r_style_ebnf_unsupported@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "343dd287e908be9760a7f859ea7fce241e9abf2fd7589849824b30935d2109eb",
+   "message": null
+  },
+  "r_style_ebnf_unsupported@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "859416c68d87b388ac04e600b31aef66c364a4af342cc99a64cb0be0ab675750",
+   "message": null
+  },
+  "r_style_ebnf_yaml@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "e31b502a655ee80b4fabd7d8cc3bc507767e597f153e46807dfc2a3214f89e0f",
+   "message": null
+  },
+  "r_style_ebnf_yaml@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "d486d85c32078e10d07b65f88a07b1bda8e4997a7e42295c3d3b6e7055f9f59a",
+   "message": null
+  },
+  "r_style_json@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "715d81d468a8d5e39d5a6809fecf2d39b6704a9e811ef23398dfed56f9deffbb",
+   "message": null
+  },
+  "r_style_json@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "14f6a158a83ba955473c7fcb9d110a0e30c38b36b7c697fe65648337ac1a13ea",
+   "message": null
+  },
+  "r_style_unsupported@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "81429ca5b6fdfeb62ad71dd61f41ce93d194190e6da1b5eed3673962cae23e75",
+   "message": null
+  },
+  "r_style_unsupported@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "89e78ba500c9535852e5575f91e2fbb32a0815e311d04c6ab94af7fcbaef55e6",
+   "message": null
+  },
+  "r_style_yaml@light": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "387ed75403b926a2bb367a867fe55d3174c05abbbb0bb502a8f6ba47e6cb85e0",
+   "message": null
+  },
+  "r_style_yaml@dark": {
+   "state": "rendered",
+   "truth": "drawing",
+   "piSource": "taken from the source",
+   "sha256": "2108ee8180b2b68ad4576a60e46ba0f4aed65e34e0f0194a44a064d49141f5f1",
    "message": null
   },
   "r_suffix_ebnf2@light": {
