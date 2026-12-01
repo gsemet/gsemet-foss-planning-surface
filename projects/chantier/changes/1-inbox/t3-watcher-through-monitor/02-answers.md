@@ -20,3 +20,4 @@ Answer: « batch-32, en cours ».
 4. t3-watcher-Q2: **Sessions.** A, « Toutes »: every session that runs a watcher (Chief of Staff, Foreman, direct mode) has the scheduled task that checks it.
 5. t3-watcher-Q3: **Removal.** A, « À la fermeture »: the scheduled task stays during the pause in which merges are awaited and is deleted when the batch closes.
 6. t3-watcher-Q4: not answered. The owner asked: « Je ne comprend pas. On parle bien du tool exposé par T3, il est bien accessible à tous les modèles qui sont dessous, non ? »
+7. t3-watcher-Q4: asked again after the correction (`Monitor` comes from Claude Code, not from T3 Code). Not answered. The owner asked for a trial: « Et un modèle antigravity dans t3 il a accès à ce tool ? Lance un sous agent ou un autre thread pour tester »
