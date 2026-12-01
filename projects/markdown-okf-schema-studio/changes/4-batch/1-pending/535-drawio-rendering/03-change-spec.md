@@ -6,8 +6,9 @@ with CR-527 `diagrams-native` and CR-528 `diagram-align`). Decisions: the owner'
 first page by default and `:page:` by name or 1-based number; the owner's `drawio-Q1` (stencils
 bundled) and `drawio-Q2` (vendored in git); the Chief of Staff's rulings (step 0 a stop, `.dio` out,
 the theme route chosen in step 0, the CR-529 exclusions, the closing comment) and the theme ruling on
-critic-1 finding 1 (`adaptiveColors="none"`). Revised after spec critic round 1 (`work/critic-1.md`,
-8 findings, all applied). Destination: batch-11.
+critic-1 finding 1 (`adaptiveColors="none"`) and on critic-2 B1 (the panel is `#ffffff`, its padding
+the `getSvg` border). Revised after spec critic round 1 (`work/critic-1.md`, 8 findings, all
+applied) and round 2 (`work/critic-2.md`, B1 and the minor points applied). Destination: batch-11.
 
 **Ordered after CR-527.** This CR is written on top of CR-527's spec
 (`4-batch/2-actives/527-excalidraw-drawio-rendering/03-change-spec.md`, called "the base spec" below)
@@ -127,7 +128,7 @@ the measured facts, and the owner decides (Chief of Staff's ruling; see "If step
   directory, as CR-527 does for `scripts/excalidraw-licenses.txt`, so `test/security/builtPackage.test.ts`
   (which runs `esbuild.mjs` from a temporary folder) still builds. It checks the sha256 of both files
   against `SOURCE.json` and fails the build on a mismatch.
-- **Packaging.** `vendor/` is not packaged (`.vscodeignore`); only the bundle in `out/bundle/` is.
+- **Packaging.** `vendor/` is not packaged: `.vscodeignore` gains `vendor/**` (not listed today); only the bundle in `out/bundle/` is.
 - **Other tools.** None of the formatter (`just --fmt`), `check-file-sizes.mjs` (`src`, `test`),
   `tsconfig` (`src`, `test` `*.ts`), `check-unused-exports` (`.ts`, `.mjs`) or the import-boundary
   check reads `vendor/` today: no exclusion is added to them. The Coder checks every other tool the
@@ -204,7 +205,9 @@ Pass when:
 8. **Theme route (pixel check):** each `theme-*` fixture is drawn dark and light, shown as a data:
    SVG `img` on the dark and the light preview background, and its pixels are compared: in the dark
    preview, the default strokes and text must be light on `auto` and `simple`; on `none` the drawing
-   must show its author's colours on the light panel of "Theme". The check is run with route A
+   must show its author's colours on the `#ffffff` panel of "Theme", whose margin around the drawing
+   equals the border `getSvg` added (read from the SVG: the panel `rect` covers the whole `viewBox`,
+   the drawing's bounds sit that border inside it). The check is run with route A
    ("Theme") first; if route A fails it, route B. The route that passes is the one shipped, written
    in the round 1 report and the PR body. If neither passes, step 0 fails.
 
@@ -275,7 +278,8 @@ Staff's ruling).
 ### Bundle and build
 
 - `out/bundle/drawioPreview.js` is built by `esbuild.mjs` (a new function next to the base spec's
-  `excalidrawBundleOptions()` in `scripts/page-bundle.mjs`) as the concatenation of, in this order:
+  `excalidrawBundleOptions()`, which lives in CR-527's new `scripts/excalidraw-bundle.mjs`, wherever
+  it lands; for example `scripts/drawio-bundle.mjs`) as the concatenation of, in this order:
   1. the prologue, esbuild-built from `src/page/modules/drawioPrologue.ts` (IIFE, minified, es2020):
      it only sets globals;
   2. `vendor/drawio/viewer-static.min.js`, verbatim;
@@ -338,11 +342,12 @@ them (facts above):
   dark variant, the author's explicit colours included (a computed variant).
 - **`simple`**: in a dark preview, only the default colours switch; explicit colours stay as set.
 - **`none`** (the ruling on critic-1 finding 1): the author's colours are kept exactly. In a dark
-  preview the drawing is drawn on a **light panel**: the page's light background colour (the
-  background of the light variant of the preview's theme, read from the theme's tokens), with the
-  same padding as the figure, so its black lines stay readable. The panel is inside the SVG (a `rect`
-  behind the drawing, the `viewBox` grown by the padding), so the HTML export shows it too. In a
-  light preview, no panel.
+  preview the drawing is drawn on a **light panel**: a fixed `#ffffff` (draw.io's own page colour,
+  not a colour read from the theme: the page holds no light variant of a dark theme; the ruling on
+  critic-2 B1), so its black lines stay readable. Its padding is the border `getSvg` adds around the
+  drawing (the drawer's "small border" of drawing step 7): the panel is a `rect` filling the SVG's
+  whole `viewBox`, first child of the root, behind the drawing, so the HTML export shows it too. In
+  a light preview, no panel.
 
 The background is otherwise transparent. Two routes, chosen by step 0 check 8 (the Chief of Staff's
 ruling: the Coder's choice from step 0, written in the PR):
@@ -355,7 +360,7 @@ ruling: the Coder's choice from step 0, written in the PR):
   preview, the drawer puts the filter on the SVG root or on a `g` wrapping the drawing, as
   Excalidraw's `exportWithDarkMode` does, never as CSS on the `img`, so the HTML export keeps the dark
   look. With route B, `simple`'s explicit colours are inverted too; the PR body says so. `none` keeps
-  the light panel and no filter.
+  the `#ffffff` panel and no filter.
 
 ### Limits (stated in the docs and the skill)
 
@@ -377,7 +382,7 @@ ruling: the Coder's choice from step 0, written in the PR):
    listing the pages (Chief of Staff, shown to the owner with no objection).
 2. **E2. `.dio` stays out**: only `.drawio` is drawn from an image link; `.dio` and `.xml` links stay
    plain links (Chief of Staff's ruling).
-3. **E3. The theme route** chosen by step 0 check 8, and the light panel for `none` (Chief of Staff's
+3. **E3. The theme route** chosen by step 0 check 8, and the `#ffffff` panel for `none` (Chief of Staff's
    rulings); the PR says which route ships.
 4. **E4. The page background**: kept or dropped (Coder's choice, see "Limits").
 5. **E5. The PR closes #557** (the base spec's D7).
@@ -412,7 +417,7 @@ base spec's DIAG-130 to DIAG-137; CR-528 may take numbers first):
 | --- | --- |
 | A `drawio` fence or a `{drawio}` body is drawn as a figure | new StRS |
 | The draw.io engine draws with its bundled shapes and stencils, no request, no CSP violation, nothing from the file run | new StRS |
-| A draw.io drawing follows the preview theme by its `adaptiveColors` (`auto`, `simple`; `none` on a light panel in a dark preview) and redraws on a change | new StRS |
+| A draw.io drawing follows the preview theme by its `adaptiveColors` (`auto`, `simple`; `none` on a `#ffffff` panel in a dark preview) and redraws on a change | new StRS |
 | A file with several pages shows its first page; `:page:` picks one by name or 1-based number; an unknown page is an error listing the pages | new StRS |
 | A broken draw.io source shows the message and its source (invalid XML, not a draw.io file, no page, unknown page, unreadable page, empty page, engine error, engine unavailable) | new StRS |
 
@@ -424,7 +429,7 @@ Changed (all `proposed`, owned by the base spec; this CR adds a draw.io row or l
 - **SwRS DIAG-136** (file read, refusal, redraw): the label `draw.io`.
 - **SwRS DIAG-137** (click): the draw.io row.
 - **SwRS DIAG-128** (export): S1 gains a draw.io drawing exported as its data: SVG image in the theme
-  the preview showed (the shipped route; the light panel for `none` in a dark preview).
+  the preview showed (the shipped route; the `#ffffff` panel for `none` in a dark preview).
 - **SwRS DIAG-129** (script loading): the table gains `drawioPreview.js` and its attribute.
 - **SwRS TRUST-012** (CSP): check only; the policy does not change. If step 0 needs a change, stop.
 - `test/shared/e2eGroups.ts`: the `diagrams` group's scope string names draw.io diagrams (after the
@@ -439,7 +444,7 @@ Changed (all `proposed`, owned by the base spec; this CR adds a draw.io row or l
     number), `![alt](file.drawio)`".
   - The Images row: `.drawio.svg` / `.drawio.png` are plain images.
   - The Limits section: draw.io draws no URL images, web fonts or math; links in a drawing are not
-    clickable; a file set to `adaptiveColors="none"` shows on a light panel in a dark preview.
+    clickable; a file set to `adaptiveColors="none"` shows on a `#ffffff` panel in a dark preview.
   - `references/examples.md`: a small uncompressed `drawio` fence (an `mxGraphModel` with two boxes
     and an edge) and `{drawio} file.drawio` with `:page:` and `:caption:`.
   - `test/core/render/writingSkill.test.ts`: add `drawio` to `FAMILIES` (CORE-073); every example
@@ -463,7 +468,7 @@ on a fixture document next to these files:
   `{drawio} pages.drawio` with `:page: Flow` and `:caption:`, `{drawio} pages.drawio` with `:page: 3`
   and `:align: right` and `:width: 40%`;
 - a `drawio` fence (two boxes and an edge, default colours, so the dark screenshot shows the
-  adaptive colours), and `theme-none.drawio` through `{drawio}` (the light panel in dark);
+  adaptive colours), and `theme-none.drawio` through `{drawio}` (the `#ffffff` panel in dark);
 - `broken.drawio` (malformed XML) through `{drawio} broken.drawio`, and `{drawio} pages.drawio` with
   `:page: Missing`: each shows the error display; the scenario asserts the computed `display` of the
   source panel is `block` for both (the base spec: "an Excalidraw and a draw.io file that fail").
@@ -483,10 +488,10 @@ The Verifier works at the pushed head, with commands and their output. The base 
 | AC3 | `:page:` by name, by number, name before number, unknown page (message lists the pages), empty value warns; `data-diagram-options` holds it; a different page is a different cache key; fences and image links show the first page | unit tests (host) and page tests (draw) |
 | AC4 | Refusals and redraw with the label `draw.io` (the base spec's step 3 table) | the base spec's table test gains a draw.io row |
 | AC5 | Under the real CSP with nothing fetched: step 0 checks 1 to 4 on the step 0 fixtures, with the final bundle | Chromium page test modelled on `test/page/excalidrawCsp.test.ts`, with `chartCsp.test.ts`'s refused-timer control |
-| AC6 | Theme: on the `theme-*` fixtures, in a dark preview the default strokes and text are light on `auto` and `simple`, and `none` keeps its colours on the light panel; in a light preview all three keep their light look; a theme switch redraws; the drawing is transparent outside the `none` panel | page test with a pixel comparison, for the route shipped (route A: `color-scheme` on the root; route B: the filter on the root or a wrapping `g`); the visual scenario |
+| AC6 | Theme: on the `theme-*` fixtures, in a dark preview the default strokes and text are light on `auto` and `simple`, and `none` keeps its colours on a `#ffffff` panel that fills the `viewBox` with the `getSvg` border as its margin around the drawing (measured from the SVG); in a light preview all three keep their light look and `none` has no panel; a theme switch redraws; on these fixtures, the drawing is transparent outside the `none` panel | page test with a pixel comparison, for the route shipped (route A: `color-scheme` on the root; route B: the filter on the root or a wrapping `g`); the visual scenario |
 | AC7 | Errors: invalid XML, wrong root, no page, unknown page, unreadable compressed page, empty page, engine throw: each shows `div.myst-diagram-error` and the source panel; `unavailable` on the script's `error` event and on `load` with no drawer | page tests per case, with no timer |
 | AC8 | The script loads only with a draw.io figure, from a fence, a directive or a link | DIAG-129 tests extended |
-| AC9 | The HTML export holds the drawn data: SVG with no reference outside the file, in the theme the preview showed | export test as in the base spec's AC10: from a dark preview, the SVG holds the shipped route's dark marker (route A: `color-scheme: dark` on the root; route B: the filter in the SVG), and `theme-none.drawio` holds its light panel `rect`; from a light preview, neither |
+| AC9 | The HTML export holds the drawn data: SVG with no reference outside the file, in the theme the preview showed | export test as in the base spec's AC10: from a dark preview, the SVG holds the shipped route's dark marker (route A: `color-scheme: dark` on the root; route B: the filter in the SVG), and `theme-none.drawio` holds its panel `rect` with `fill="#ffffff"` covering the `viewBox`; from a light preview, neither |
 | AC10 | A click on a file drawing opens the file (reading mode click; edit mode Ctrl/Cmd+click) | the base spec's click tests gain a draw.io case; the real-window scenario of the `diagrams` group |
 | AC11 | Bundle: within budget and size written in the PR body; vendored files verbatim; `preview.js` holds no `mxStencilRegistry`; `out/bundle/drawio/LICENSE` present; the build fails on a sha256 mismatch; the build works from another working directory | `test/build/bundleSplit.test.ts`; a build test with a changed byte; `test/security/builtPackage.test.ts` with `drawioPreview.js` and `drawio/LICENSE` in `LOADED_BUNDLES` |
 | AC12 | No regression: Excalidraw, Mermaid, PlantUML, Vega unchanged | every existing diagram test passes; `git diff <base>..HEAD -- test/` removes or weakens no assertion |
@@ -544,7 +549,7 @@ stop condition above.
 | Step 0 fails | a stop: the Driver stops, the owner chooses | Chief of Staff's ruling |
 | `.dio` | out | Chief of Staff's ruling |
 | Theme route | the Coder's choice from step 0 check 8, written in the PR | Chief of Staff's ruling |
-| `adaptiveColors="none"` in a dark preview | the author's colours on a light panel, export too | Chief of Staff's ruling on critic-1 finding 1 |
+| `adaptiveColors="none"` in a dark preview | the author's colours on a fixed `#ffffff` panel, padded by the `getSvg` border, export too | Chief of Staff's rulings on critic-1 finding 1 and critic-2 B1 |
 | CR-529 scans | one exclusion per tool, reason "unedited third-party files checked by sha256" | Chief of Staff's ruling; critic-1 finding 3 |
 | Closing comment on #557 | proposed in the PR; the Chief of Staff gets the owner's approval; the Driver posts nothing | Chief of Staff's ruling |
 | Page background colour | the Coder's choice, written in the PR | critic-1 finding 8 |

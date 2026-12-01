@@ -30,3 +30,7 @@ Short name: `drawio`
   light panel, the page's light background colour with the same padding as the figure, so its black
   lines stay readable; the HTML export does the same. `auto` and `simple` follow the viewer's own
   dark variants. Step 0 chooses the route with a pixel check on `auto`, `simple` and `none` files.
+- 2026-12-01, Chief of Staff, ruling on critic-2 B1: the light panel behind an
+  `adaptiveColors="none"` drawing in a dark preview is a fixed `#ffffff` (draw.io's own page
+  colour), not a colour read from the theme. Its padding is the border `getSvg` adds around the
+  drawing, so check 8 and AC6 measure it from the SVG.
