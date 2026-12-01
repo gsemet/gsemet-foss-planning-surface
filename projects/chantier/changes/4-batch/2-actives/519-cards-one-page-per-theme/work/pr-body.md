@@ -1,0 +1,69 @@
+## Summary
+
+A help page that was cut in parts (`board-p1.md`, `board-p2.md`, and so on) held only half a theme, and `help` printed the parts one after the other. Every theme is now one file under `skills/chantier/references/topics/`, named for its theme, with the same words in the same order: only the part markers are gone. No file is named `-pN` any more, and a test keeps it so.
+
+## Deliverables
+
+The 83 page parts in 48 sets become 48 files, one per theme. The table shows what a reader of the folder sees before and after (a few of the sets, as examples):
+
+| Before (base) | After |
+| --- | --- |
+| `topics/board-p1.md`, `topics/board-p2.md` | `topics/board.md` |
+| `topics/direct-mode-switch-p1.md` … `-p4.md` | `topics/direct-mode-switch.md` |
+| `topics/session-shell-p1.md`, `-p2.md` | `topics/session-shell.md` |
+| `topics/config-p1.md`, `topics/config-p3.md` | `topics/config.md` |
+| `topics/direct-mode-p2.md` (one part left) | `topics/direct-mode.md` |
+
+Each joined file starts with the first part's heading minus its ` (part k of n)` marker, then each part's text in order, one blank line between parts. `topics.json` replaces the readings of a set by the one joined page, at the place of the set's first part; no topic is added or removed (192 before and after, `help`'s first line is unchanged). The page-size target of 1,500 bytes is written and checked nowhere in the tracked files outside the history folders (`docs/proofs/`, `evals/results/`), so no line was removed.
+
+The choices:
+
+- The join is scripted and proved by a script that rebuilds each expected file from the base's parts (`git show`) and compares it byte for byte with the file at the head; the script is not committed.
+- Four lines named a part by its number. Three are edited as the specification lists; the fourth is a `main-checkout` line that the specification does not list and is kept word for word (see Known gaps).
+
+## Blast radius
+
+Grade: 1
+
+The change moves help text between files and rewires `topics.json`; no code under the CLI's `src/` changes. A plain `git revert` restores the parts.
+
+## Autonomous decisions
+
+- `direct-mode-epoch-p1.md` and `direct-mode-p2.md`, whose only part left had no ` (part k of n)` marker at the base, keep their heading as is.
+- `main-checkout`'s line "The steps: part 2." is kept as it is, pending the steering session's answer (the specification lists three part references; this is a fourth).
+
+## Known gaps
+
+- `topics/main-checkout.md` line 3 still ends "The steps: part 2." (the sentence now points at the text right after it). It is not a listed edit; dropping it is a one-line follow-up if wanted.
+- `chantier help direct-mode-switch` prints two page headers (`topics/direct-mode-switch.md` and `topics/direct-mode-back.md`), not one: the topic also reads `direct-mode-back.md`, which is a page of its own and not a part.
+- Windows `scenario` run: not owed by this change (it is not on top of the stack).
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `skills/chantier/references/topics/`: 48 joined pages replace 83 part files (44 sets renamed from their first part with history kept, 4 shown by git as add and delete).
+- Three part references edited: the line "A stack, a merge by the steering session, GitLab and what the user hears: part 2." leaves `forge-permissions`; " (the others: part 2)" leaves `mode-switch`; `merge-gaps` says "the gap rule above" and "what is said above for that result".
+- `skills/chantier/references/topics.json`: each set's readings replaced by the joined page.
+- `docs/incidents.md`, `docs/protective-rules.md`, `evals/ticket-summary/RUNBOOK.md`: every `-pN` path replaced by the joined path.
+- Tests: `test_cli_stop.py`, `test_launch_modes.py` and `test_triage_moves.py` read `topics/session-shell.md`; new `test_no_topic_page_is_cut_in_parts` in `test_help_topics.py` fails if a file under `references/` is named `-p<digits>.md` or a Markdown line matches `# … (part k of n)`.
+
+## Impacts
+
+No visual change. `help <topic>` prints one `--- references/topics/<theme>.md ---` block per page instead of one per part; the text is the same. `references/` is 4,073 bytes smaller (594,665 to 590,592).
+
+## Test plan
+
+- [ ] New or changed tests (`test_no_topic_page_is_cut_in_parts` fails at the base, passes at the head)
+- [ ] Local gates at `<sha7>`: `just check`
+- [ ] Evidence: before at `0830cbb`, after at `<sha7>` (proof script output)
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-519 cards-one-page-per-theme. Work files: `work/r1.md`, `work/scratch/proof.py`, `work/scratch/proof-output.txt`.
+
+</details>
