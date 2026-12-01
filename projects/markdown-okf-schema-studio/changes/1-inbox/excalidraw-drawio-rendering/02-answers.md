@@ -14,3 +14,14 @@ Source: issue https://github.com/gsemet/markdown-okf-schema-studio/issues/557. R
 Proposed, no question: image links to the files (`![x](a.excalidraw)`) are in (the issue's criteria); 2-backlog/P4/drawio-block stays as the editing follow-up, linked; the writing skill is updated in the same PR.
 
 Destination: running batch batch-11.
+
+## Series 2 (2026-12-01): integration syntax
+
+Found at grill (main 011f0f5e): Mermaid has only its fence; PlantUML has its fence and `{uml}` / `{plantuml} file.puml`, whose options (`:caption:` …) are accepted and ignored (src/core/render/mystNormalize.ts); no diagram renders from an image link.
+
+5. diagrams-native-Q5, in-page: "A. Bloc excalidraw/drawio". `excalidraw` and `drawio` fences holding the JSON or XML.
+6. diagrams-native-Q6, a separate file: "Et fait pareil pour un puml externe. D'autres recommandations proches ? Il faut aligner aux max les comportements". Read as: the directive AND the image link, and one model for every diagram kind. This CR: `{excalidraw} a.excalidraw` and `![alt](a.excalidraw)`, with the shared options `:alt:`, `:width:`, `:align:`, `:caption:` (a caption as `{figure}`), `:name:` (a `{ref}` target) honoured; the shared behaviours: an error shows the message and the source the same way, the theme is followed, an external file changed redraws, a path outside the workspace is refused with one message, a click on a file's diagram opens the file, the HTML export holds the SVG, the same size limits.
+7. diagrams-native-Q7, exports holding their scene (`.excalidraw.svg`, `.drawio.svg`, `.drawio.png`): "A. Images, sans moteur". Shown as plain images.
+8. diagrams-native-Q8, draw.io directive name: "A. {drawio}".
+9. diagrams-native-Q9, aligning Mermaid and PlantUML: "A. CR sœur". A sister CR, 1-inbox/align-diagram-integration, built on this CR's common renderer, also in batch-11.
+10. diagrams-native-Q10, Vega: first "Pourquoi tu penses que Vega ne doit pas être aligné ?", then "A. Oui, aligné". In the sister CR: `{vega-lite} chart.vl.json`, `{vega} chart.vg.json`, image links on those two extensions (a plain `.json` stays a link), the same options and behaviours; the preview keeps the hover tooltips, the HTML export the static SVG.
