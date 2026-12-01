@@ -31,6 +31,8 @@ export interface Case {
   lines: string[];
   /** A `.puml` file drawn with `{uml} <file>` instead of a fenced block. */
   file?: string;
+  /** Include cases: the text of each included file when the picture was drawn. */
+  included?: Record<string, string>;
   /** Twins: the failed case whose picture the twin imitates. */
   twinOf?: string;
 }
