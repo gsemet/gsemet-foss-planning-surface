@@ -17,3 +17,18 @@ Grill, 2026-12-01:
 8. batch-leave-Q6, releases of one batch one at a time or in parallel: « A. Une à la fois ». In the order they were added.
 9. batch-leave-Q7, the grant (autonomous releases, fixes, budget): « A. Par release ». Each release CR has its own approvals and its own grant.
 10. batch-leave-Q8, the change request `many-releases-per-batch` (P1): « Corbeille si on a traiter tous les points de l’ancienne CR ». Moved to the trash only if every point of that request is handled here; its words: « Ah met un CR pour chantier: un batch peut avoir autant de release qu'il le souhaite, en P1 » (2026-11-27). Its points: several release CRs per batch; which CRs each waits for (answer 7); the cards and help topics that say one release per batch; the grant and the approvals (answers 5 and 9); how the close treats several releases.
+11. batch-leave-Q9, grilled enough, after the full restatement below, with the destination: « A. Oui, batch-32 ». The restatement, shown to the owner in French:
+    1. Any change request, release and fix included, can leave a batch on the user's word to `3-ready`, the backlog (P1 to P4) or the trash.
+    2. A release that did an irreversible action can no longer leave, the trash included (allowed today).
+    3. The approvals given to a release that leaves lapse.
+    4. Its fix CRs stay; each leaves only on the user's request.
+    5. A batch can hold as many release CRs as the user wants.
+    6. By default each release waits for all the other CRs; the user can give other instructions.
+    7. Releases run one at a time, in the order they were added. A release never waits for a release added after it, and a CR added after a release has started goes to the next one (the second sentence is the Chief of Staff's reading, accepted with the restatement).
+    8. Each release has its own approvals and grant.
+    9. The close waits for every release to be finished or gone, like any CR (the Chief of Staff's reading, accepted with the restatement).
+    10. The cards and help topics that say "one release" are updated.
+    The owner was told the last points cover all of `many-releases-per-batch`, which then goes to the trash.
+
+Spec critic: yes: it changes the rails of irreversible release actions and the batch's frame (Chief of Staff's judgment, 2026-12-01).
+Destination: running batch batch-32.
