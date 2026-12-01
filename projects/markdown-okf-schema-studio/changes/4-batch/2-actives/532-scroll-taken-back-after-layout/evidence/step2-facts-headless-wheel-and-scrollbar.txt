@@ -1,0 +1,31 @@
+# CR-532 step 2, facts only (no decision). command, from the CR worktree: fnm exec -- node --import ./scripts/register-myst-patches.mjs <this folder>/step2-facts.cjs
+default launch, wheel 100: distinct scrollY values over 60 frames: 2 -> 300, 400
+  smooth scrolling pref in page: matchMedia reduce=false
+default launch, 3 wheels of 100: distinct scrollY values over 60 frames: 4 -> 300, 400, 500, 600
+  smooth scrolling pref in page: matchMedia reduce=false
+default launch, ArrowDown: distinct scrollY values over 60 frames: 2 -> 300, 340
+  smooth scrolling pref in page: matchMedia reduce=false
+default launch, PageDown: distinct scrollY values over 60 frames: 2 -> 300, 825
+  smooth scrolling pref in page: matchMedia reduce=false
+scroll bars shown, wheel 100: distinct scrollY values over 60 frames: 2 -> 300, 400
+  smooth scrolling pref in page: matchMedia reduce=false
+scroll bars shown, ArrowDown: distinct scrollY values over 60 frames: 2 -> 300, 340
+  smooth scrolling pref in page: matchMedia reduce=false
+default launch: window.innerWidth=800 documentElement.clientWidth=800 -> scroll bar width 0px
+  press at (400,300) in the content: events=["pointerdown@400,300 target=P","mousedown@400,300 target=P","pointerup@400,300 target=P","mouseup@400,300 target=P"]
+--hide-scrollbars ignored: window.innerWidth=800 documentElement.clientWidth=785 -> scroll bar width 15px
+  press at (792.5,300) on the bar: events=["pointerdown@792.5,300 target=HTML","mousedown@792,300 target=HTML","pointerup@792.5,300 target=HTML","mouseup@792,300 target=HTML"]
+  scrollY after the press: 0
+  press at (400,300) in the content: events=["pointerdown@400,300 target=MAIN","mousedown@400,300 target=MAIN","pointerup@400,300 target=MAIN","mouseup@400,300 target=MAIN"]
+headed-like channel chromium (new headless), bars shown: window.innerWidth=800 documentElement.clientWidth=785 -> scroll bar width 15px
+  press at (792.5,300) on the bar: events=["pointerdown@792.5,300 target=HTML","mousedown@792,300 target=HTML","pointerup@792.5,300 target=HTML","mouseup@792,300 target=HTML"]
+  scrollY after the press: 525
+  press at (400,300) in the content: events=["pointerdown@400,300 target=MAIN","mousedown@400,300 target=MAIN","pointerup@400,300 target=MAIN","mouseup@400,300 target=MAIN"]
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21231.0915

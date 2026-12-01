@@ -1,0 +1,73 @@
+# CR-532 step 1: the same test on a detached worktree of 1fc9528, 10 runs
+# worktree: C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-532-1fc9528 (git worktree add --detach, HEAD 1fc952897df11915ce2b4f060414fde732567d17); just dev run there; test/page/chromiumPage.ts and test/page/readerScrollInChromium.test.ts copied in unchanged from the CR worktree; npm run compile ok (the two files compile against that commit's APIs)
+# command per run: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern='key scroll' out/test/page/readerScrollInChromium.test.js
+
+## run 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1995.0959ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1995.0959ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(42ms) layout@200+1pending(276ms) hold-start@200+1pending(276ms) hold-end@200+1pending(676ms) key@200+1pending(677ms) scroll@725+1pending(680ms) settle-run@725(680ms) scroll@164(682ms)
+
+## run 2
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1762.6226ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1762.6226ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(45ms) layout@200+1pending(279ms) hold-start@200+1pending(280ms) hold-end@200+1pending(680ms) key@200+1pending(680ms) scroll@725+1pending(684ms) settle-run@725(684ms) scroll@164(685ms)
+
+## run 3
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1780.6845ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1780.6845ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(44ms) layout@200+1pending(280ms) hold-start@200+1pending(280ms) hold-end@200+1pending(680ms) key@200+1pending(681ms) scroll@725+1pending(685ms) settle-run@725(685ms) scroll@164(687ms)
+
+## run 4
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1748.0811ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1748.0811ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(43ms) layout@200+1pending(276ms) hold-start@200+1pending(276ms) hold-end@200+1pending(676ms) key@200+1pending(677ms) scroll@725+1pending(681ms) settle-run@725(681ms) scroll@164(683ms)
+
+## run 5
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1761.3248ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1761.3248ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(45ms) layout@200+1pending(279ms) hold-start@200+1pending(279ms) hold-end@200+1pending(679ms) key@200+1pending(680ms) scroll@725+1pending(683ms) settle-run@725(683ms) scroll@164(685ms)
+
+## run 6
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1744.5506ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1744.5506ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(46ms) layout@200+1pending(280ms) hold-start@200+1pending(280ms) hold-end@200+1pending(680ms) key@200+1pending(681ms) scroll@725+1pending(686ms) settle-run@725(687ms) scroll@164(689ms)
+
+## run 7
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1761.5428ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1761.5428ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(45ms) layout@200+1pending(279ms) hold-start@200+1pending(279ms) hold-end@200+1pending(679ms) key@200+1pending(679ms) scroll@725+1pending(683ms) settle-run@725(683ms) scroll@164(685ms)
+
+## run 8
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1772.0899ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1772.0899ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(45ms) layout@200+1pending(279ms) hold-start@200+1pending(279ms) hold-end@200+1pending(679ms) key@200+1pending(680ms) scroll@725+1pending(685ms) settle-run@725(685ms) scroll@164(687ms)
+
+## run 9
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1775.8607ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1775.8607ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(46ms) layout@200+1pending(280ms) hold-start@200+1pending(280ms) hold-end@200+1pending(680ms) key@200+1pending(681ms) scroll@725+1pending(685ms) settle-run@725(685ms) scroll@164(687ms)
+
+## run 10
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1755.892ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1755.892ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(45ms) layout@200+1pending(279ms) hold-start@200+1pending(280ms) hold-end@200+1pending(680ms) key@200+1pending(680ms) scroll@725+1pending(684ms) settle-run@725(684ms) scroll@164(685ms)
