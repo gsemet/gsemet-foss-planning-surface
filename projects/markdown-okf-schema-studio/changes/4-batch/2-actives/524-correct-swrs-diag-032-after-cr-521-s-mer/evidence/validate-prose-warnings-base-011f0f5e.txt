@@ -1,0 +1,41 @@
+W002 requirements/tiers/swrs/block-editing/SwRS-MDOKFSTUDIO-BLOCK-014.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-032.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-009.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-238.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-268.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-010.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-076.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-090.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-094.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-095.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-096.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-097.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-098.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/table-editing/SwRS-MDOKFSTUDIO-TABLE-007.md: body has no filled EARS expression
+W002 requirements/tiers/swrs/toolbar-navigation/SwRS-MDOKFSTUDIO-TOOLBAR-012.md: body has no filled EARS expression
+W2 requirements/tiers/swrs/block-editing/SwRS-MDOKFSTUDIO-BLOCK-069.md'
+W2 requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-016.md'
+W2 requirements/tiers/swrs/gfm/SwRS-MDOKFSTUDIO-GFM-018.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-004.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-039.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-092.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-092.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-092.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-109.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-153.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-203.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-217.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-217.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-264.md'
+W2 requirements/tiers/swrs/palette-slash/SwRS-MDOKFSTUDIO-PALETTE-264.md'

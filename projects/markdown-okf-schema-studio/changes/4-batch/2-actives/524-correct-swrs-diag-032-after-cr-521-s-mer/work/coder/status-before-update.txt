@@ -1,2 +1,0 @@
- M requirements/tiers/log.md
- M requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-032.md
