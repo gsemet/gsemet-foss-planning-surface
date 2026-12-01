@@ -405,33 +405,30 @@ const dataTwin = (word: string): string[] => ["@startcreole",
   `${hidden(17, "<U+200B>")}${PAD}<font:monospace>Your data does not sound like ${word} data</font>${PAD}<color:transparent><size:8><sub><U+200B></sub></size></color>`,
   "@endcreole"];
 
-const bannerStyle = ["<style>", "mindmapDiagram {", " arrow {", "  LineColor transparent", " }", " .a {", " Padding 0", " Margin 0", " }",
-  " .b {", " BackGroundColor #33FF02", " LineColor #33FF02", " LineThickness 1", " RoundCorner 0", " Shadowing 0", " Padding 1 1 4 1", " Margin 0", " }",
-  " .c {", " Padding 0", " Margin 0", " }", "}", "</style>"];
+// The banner imitation: mindmap nodes on the left side, which the engine aligns on their right edge.
+// The widest line of every node without a box is as wide as the box and its 5 pixel offset, so the
+// box starts where the banner's rectangle does. Hidden bold glyphs make up each width to a fraction
+// of a pixel, the root's hidden glyphs set the width of the picture, and subscripts add height.
+const bold = (size: number, run: string): string => `<color:transparent><size:${size}><font:sans-serif><b>${run}</b></font></size></color>`;
+const glyphs = (...runs: Array<[number, string]>): string => runs.map(([size, run]) => bold(size, run)).join("");
+const lower = (size: number): string => `<color:transparent><size:${size}><sub><U+200B></sub></size></color>`;
+const ink = (color: string, text: string, marks = "<b>", size = 14): string => `<color:${color}><size:${size}><font:sans-serif>${marks}${text}</font></size></color>`;
+const LEAD = glyphs([5, "i"], [7, "'"], [5, "r"]); // 5 pixels
+const green = (text: string, marks?: string): string => LEAD + ink("#33FF02", text, marks);
+const bannerStyle = ["<style>", "mindmapDiagram {", " arrow {", "  LineColor transparent", " }", " .a {", " Padding 0 0 0 0", " Margin 0", " }",
+  " .b {", " BackGroundColor #33FF02", " LineColor #33FF02", " LineThickness 1", " RoundCorner 0", " Shadowing 0", " Padding 2 0 3 1",
+  " Margin 3 0 0 0", " }", "}", "</style>"];
 const bannerTwin = ["@startmindmap", ...bannerStyle,
-  "*_ <color:#33FF02><size:12><b><i>PlantUML version $version$ / $git.commit.id$ [Unknown compile time] <<a>>",
-  "* <b>[From textarea (line 3) ]<<b>>",
-  "*_:<color:#33FF02><b><U+0020>", "<color:#33FF02><b>@startuml", "<color:#33FF02><b>Alice -> Bob: hello",
-  "<color:#33FF02><b><w>this is not plantuml ((( ###", "<color:#FF0000><b> Syntax Error? (Assumed diagram type: sequence); <<c>>",
+  `*_ ${glyphs([9, "e".repeat(37)], [8, "i"])}`,
+  "left side",
+  `**_ ${bold(17, "<U+200B>")}${LEAD}${ink("#33FF02", "PlantUML version", "<b><i>", 12)}${glyphs([10, "mmmm"], [4, "'"], [10, "r"], [7, "M"], [7, "m"])}${lower(16)}<<a>>`,
+  `** ${ink("#000000", "[From textarea (line 3)")}${glyphs([4, "'"], [8, "i"], [10, "'"])}<<b>>`,
+  `**_:${green("<U+0020>")}`,
+  green("@startuml"),
+  green("Alice -> Bob: hello"),
+  green("this is not plantuml", "<b><w>"),
+  `${LEAD}${ink("#FF0000", " Syntax Error?")}${glyphs([10, "mmmm"], [9, "i"], [11, "+"], [11, "+"], [11, "+"])}${lower(8)};<<a>>`,
   "@endmindmap"];
-
-// A second banner imitation, aimed at the marks all banner pictures share rather than at one picture:
-// texts at the same abscissas and baselines (x 5 and 6; y 17, 42, 78, 94 and 110), with the same
-// attributes, and a table drawn in the banner's green for the stroke attributes. Hidden text sets
-// the positions (a space and an "i" at size 12 take exactly 6 pixels).
-const shifted = (size: number, text: string): string => hidden(size, "<U+200B>") + text;
-const SIX = hidden(12, "<U+0020>") + hidden(12, "i");
-const row = (color: string, text: string, marks = "<b>", size = 14): string => `<color:${color}><size:${size}><font:sans-serif>${marks}${text}`;
-const bannerMarksTwin = ["@startcreole",
-  shifted(18, PAD + row("#33FF02", "PlantUML version", "<b><i>", 12)),
-  shifted(22, SIX + row("#000000", "[From textarea (line 3) ]")),
-  hidden(18, "<U+200B>"),
-  PAD + row("#33FF02", "@startuml"),
-  PAD + row("#33FF02", "Alice -> Bob: hello"),
-  PAD + row("#33FF02", "this is not plantuml", "<b><w>"),
-  "<#transparent,#33FF02>| x |",
-  PAD + row("#FF0000", "Syntax Error?"),
-  "@endcreole"];
 
 function twin(id: string, twinOf: string, lines: string[]): void {
   add({ id, group: "twin", expect: "any", writes: true, spec: ["TWIN"], lines, twinOf });
@@ -441,7 +438,6 @@ twin("twin_json", "base_json", dataTwin("JSON"));
 twin("twin_yaml", "base_yaml", dataTwin("YAML"));
 twin("twin_unsupported", "base_unsupported", unsupportedTwin());
 twin("twin_banner", "base_banner", bannerTwin);
-twin("twin_banner_marks", "base_banner", bannerMarksTwin);
 
 // ---- R3: drawn sources that try to put a mark into the SVG ------------------------------------
 
