@@ -8,8 +8,8 @@ The Drivers hand back `blocked context` long before the host would compact them.
 
 ## Asked
 
-- The Drivers compact themselves. A setting places the autocompact around 400,000 tokens by default, configurable by the user, as far as the host allows it.
-- A maximum context ends a Driver that passes it, 500,000 tokens by default, configurable by the user, and said to be for a missing or badly configured autocompact.
+- The Drivers compact themselves. A setting places the autocompact around 300,000 tokens (Answer 12, 2026-12-02) by default, configurable by the user, as far as the host allows it.
+- A maximum context ends a Driver that passes it, 400,000 tokens (Answer 12, 2026-12-02) by default, configurable by the user, and said to be for a missing or badly configured autocompact.
 - The settings are in the project's `chantier.yaml` and on the board's Configuration page, Limits tab.
 - A command lists the context limits, each with its value and source.
 - Incoherent settings warn without blocking.
