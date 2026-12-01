@@ -3,7 +3,10 @@
 Short name: `diagrams-native`. Issue: https://github.com/gsemet/markdown-okf-schema-studio/issues/557
 (shared with the two sister CRs). Facts read at `origin/main` `860e9424`. Decisions: the owner's
 answers Q1 to Q11 in `02-answers.md` (series 1 to 3). Revised after spec critic round 1
-(`work/critic-1.md`, 11 findings, all applied). Destination: batch-11.
+(`work/critic-1.md`, 11 findings, all applied) and round 2 (`work/critic-2.md`, findings 1 to 7,
+all applied, with the Chief of Staff's decisions in 3, 5 and 7), plus two contract points from the
+revised `diagram-align` spec (a drawn element is an `img` or an inline `svg`; its kinds use the
+default script marker). Destination: batch-11.
 
 ## Goal
 
@@ -52,20 +55,25 @@ interface DiagramKindScript {
   bundle: string;                      // "excalidrawPreview.js" under out/bundle/
   attribute: string;                   // "data-sphinx-preview-excalidraw"
   type: "classic" | "module";          // classic: `defer`; module: `type="module"` (Mermaid today)
-  marker?: string;                     // the HTML text that asks for the script;
-                                       // default `data-diagram-kind="<id>"`
+  markers?: readonly string[];         // HTML texts that ask for the script, any one is enough;
+                                       // default [`data-diagram-kind="<id>"`]
   loadWhen?: (settings: DiagramScriptSettings) => boolean; // default: always
 }
 
 interface DiagramKindDescriptor {
-  id: string;                          // "excalidraw"; used in classes and data-diagram-kind
+  id: string;                          // "excalidraw"; data-diagram-kind, the cache key
+  cssName?: string;                    // the class stem (myst-<cssName>-figure …); default id
   label: string;                       // "Excalidraw"; used in messages and aria-label
   fences: readonly string[];           // ["excalidraw"]
   directives: readonly string[];       // ["excalidraw"]
   extensions: readonly string[];       // [".excalidraw"]  (lower case, matched case-insensitively)
   plainImageSuffixes: readonly string[]; // [".excalidraw.svg", ".excalidraw.png"]
   sourceLanguage: string;              // "json"; the highlight language of the source panel
+  sourceSummary?: string;              // the source panel's summary; default "Diagram source"
   options: readonly DiagramKindOption[]; // the kind's own directive options (Q11); Excalidraw: []
+  attributes?: Readonly<Record<string, DirectiveAttributeRule>>; // sanitizer rules of the kind's
+                                       // own attributes on the diagram div (`directive.ts` type)
+  fileMessageClass?: string;           // an extra class on the refusal paragraph (step 3)
   script?: DiagramKindScript;          // absent: the registry injects nothing (the kind's script
                                        // is loaded by its own code)
   ownPageModule: boolean;              // true: the kind's own page module draws it and the runtime
@@ -80,7 +88,19 @@ the descriptor:
 - **`script`** carries what today's three checks in `src/session/webview.ts` do by hand: Mermaid loads
   as `type="module"` (`injectMermaidRenderer`), PlantUML only when `plantUmlRenderer === "builtin"`,
   and each check matches an exact string (`class="myst-mermaid-figure"`, `class="myst-plantuml-figure"`,
-  `class="myst-vega-figure"`), which `marker` expresses.
+  `class="myst-vega-figure"`, `webview.ts` lines 315 to 328). A figure of the common markup has
+  several classes (`class="myst-diagram-figure myst-mermaid-figure align-center"`), so such a string
+  no longer matches it. Hence `markers`, a list where any one entry is enough, whose default
+  `data-diagram-kind="<id>"` is written on the diagram `div` of every form of the common markup: a
+  kind whose every form is on the common markup needs no other marker. A kind with a form still on
+  today's markup lists that form's string as well (for example `class="myst-mermaid-figure"`).
+- **Existing fences are not changed by this CR.** The Mermaid, PlantUML and Vega fences (and
+  `{uml}` / `{plantuml}`) keep today's markup, code and script checks until `diagram-align` moves
+  their kinds onto descriptors.
+- **`cssName`, `sourceSummary`, `attributes`, `fileMessageClass`** let a kind keep the markup its
+  page module and tests read today (step 3 and step 4): for example one stem `vega` for two chart
+  kinds, the summary "Chart source", the attributes `data-myst-chart-*`, and PlantUML's
+  `p.myst-plantuml-error`. Excalidraw uses none of them.
 - **`ownPageModule`** (A1): a kind that keeps its page module (Mermaid's lazy chunks, PlantUML's
   engine or JAR, Vega's live view) sets it to `true`. The runtime then never queues, draws, marks
   `unavailable` or shows an error for that kind; its module does, as today. The host pipeline (forms,
@@ -109,19 +129,46 @@ the descriptor:
    **How the directive options parse.** The MyST parser knows no diagram directive:
    `MYST_PARSE_OPTIONS` (`src/core/render/mystEngine.ts`) registers none, and `mystParse` is called
    at several sites (`mystEngine.ts`, `mystRenderer.ts`, `mystBlockTransforms.ts`,
-   `mystContextTags.ts`) that would all have to agree. An unknown directive comes out as a
-   `mystDirective` node whose `value` still holds its option lines, which is why `{uml}` tests them
-   with `OPTION_ONLY_BODY` (`mystNormalize.ts`). This CR keeps that: it registers nothing with the
-   parser. Instead:
+   `mystContextTags.ts`), all with `MYST_PARSE_OPTIONS` and all with the parser of `loadEngine`
+   (`mystEngine.ts`, the only import of `myst-parser` in `src/`). An unknown directive comes out as
+   a `mystDirective` node whose `value` still holds its option lines (`myst-parser`
+   `dist/directives.js` lines 46 to 60 fold `node.options` back into `value`), which is why `{uml}`
+   tests them with `OPTION_ONLY_BODY` (`mystNormalize.ts`). This CR keeps that: it registers nothing
+   with the parser (D8). Instead:
    - one pure function, for example `splitDiagramDirective(node)` in a new core module, returns the
      path (`node.args`), the options (the `:name: value` lines at the top of `value`, the
      `OPTION_ONLY_BODY` line pattern) and the inline source (the rest). The file read (step 2) and
-     the render pass both call it, so they agree;
+     the "diagram figures" pass (step 4) both call it, so they agree;
    - a new directive plug-in, for example `src/core/directives/diagram.ts`, added to
      `MYST_DIRECTIVES` (`src/core/directives/registry.ts`) with `names` read from the registry's
-     `directives`. Its `render` pass (run after parsing, `directive.ts`) stores the split result in
-     `node.data` and its `attributes` rules let the sanitizer keep the attributes of step 4. A
-     `{figure}` / `{image}` directive is known to mystmd, so its own options parse as today.
+     `directives`. It only carries the sanitizer `attributes` rules of step 4 (the generic ones and
+     each kind's `attributes`). Its `render` is not used for diagrams: it runs in the "normalize
+     nodes" pass, too late for figures (step 4). A `{figure}` / `{image}` directive is known to
+     mystmd, so its own options parse as today.
+
+   **A name mystmd already defines.** Such a name is not unknown: `{mermaid}` is one of mystmd's
+   default directives (`myst-parser` `dist/myst.js` line 30; `myst-directives` `dist/mermaid.js`:
+   body required, no argument, options `label`, `name`, `class`), so `{mermaid} a.mmd` becomes a
+   `mystDirectiveError` ("required body not provided"), never the `mystDirective` that
+   `splitDiagramDirective` reads. The Chief of Staff's decision (critic-2, finding 3): the names of
+   registered diagram kinds that mystmd already defines are removed from mystmd's directive list for
+   every parse, through one shared constant this CR exports:
+   - `MYSTMD_DIAGRAM_DIRECTIVES` (for example in `diagramKinds.ts`): the directive names of
+     registered kinds that mystmd also defines. Empty in this CR (mystmd has no `excalidraw`);
+     `diagram-align` adds `mermaid` when it registers `{mermaid}`. A unit test keeps it exact: each
+     name is in some descriptor's `directives`, and each descriptor directive that mystmd's default
+     list defines (as a name or an alias) is in it.
+   - Where it applies. A parse option cannot remove a directive in `myst-parser` 1.7.5:
+     `parseOptions` (`dist/myst.js` lines 32 to 41) always puts mystmd's default directives first and
+     appends `opts.directives`, and the first spec of a name wins (`dist/directives.js` lines 13 to
+     30; a duplicate only warns). So `loadEngine`, once, after importing `myst-parser`, replaces its
+     exported `defaultOptions.directives` with the same list without the specs whose `name` or
+     `alias` is in the constant, through a pure core function, for example
+     `withoutMystDirectives(specs, names)`. Every parse site then sees the same list, nested parses
+     of directive bodies included (they reuse the same options); `MYST_PARSE_OPTIONS` stays the one
+     options object of every site; nothing is registered with the parser (D8). The Driver checks at
+     the base that no other `src/` module imports `myst-parser`; if the replacement does not reach
+     a site, it stops and reports.
 
    The options: `alt`, `width`, `align` (`left`, `center`, `right`), `caption`, `label` with the
    alias `name`, and the kind's `options`. The label rule is mystmd's (`labelDirectiveOption` in
@@ -139,10 +186,22 @@ the descriptor:
      the document (`hostEvents.ts`, `session.queue.dependsOn`);
    - stores on the node the request and the resolved path, for example `data.diagramFile` (as
      written) and `data.diagramFilePath` (`read.path`), and the text as the node's source;
+   - runs inside the "includes" pass, as `resolvePlantUmlFile` does today (`expandIncludes`), so a
+     diagram of an included document reads its file relative to that document;
    - runs **before** every per-kind resolve step of the render, so a later step finds the resolved
      path: PlantUML's includes resolve against the file (`plantUmlBase: read.path` today), chart data
      files sit next to the chart file. A per-kind step reads `data.diagramFilePath`; this CR does not
      move PlantUML's or the charts' steps (`diagram-align` does).
+   - **PlantUML's `plantUmlBases` stays filled** (critic-2, finding 7). `1-inbox/plantuml-include-from-file`
+     lands on main before this CR. It adds `plantUmlBases` (the list of `data-plantuml-base`
+     values a render wrote) on `SourceRenderOutput` and `RenderStage`, collected where
+     `resolvePlantUmlFile` sets `plantUmlBase` and where a diagram of an included document gets its
+     base (`mystRenderer.ts` lines 209 and 292 at `860e9424`), and the host adds them to
+     `issuedIds`. This CR does not move that read, so the list keeps filling as it does. When the
+     `{uml}` / `{plantuml}` read moves into `resolveDiagramFiles` (`diagram-align`), the list fills
+     from the new place: `data.diagramFilePath` of a PlantUML file, and the included document's
+     path for a diagram of an included document. include-fix's test 1 guards it and passes
+     unchanged.
 
    Relative paths inside a diagram file are not read by this CR (Excalidraw has none; draw.io and
    PlantUML define their own).
@@ -165,10 +224,15 @@ the descriptor:
    | a directive with neither a path nor a body | `The {<name>} directive needs a diagram file path or a diagram body.` (`<name>` as written: `{uml}`, `{excalidraw}`) | the same rule, `mystNormalize.ts` |
 
    The Driver checks each sentence against the base before moving it and keeps it word for word. The
-   refusal shows in place of the figure (`div.myst-diagram-file-error > p.myst-diagram-file-message`,
-   the PlantUML markup with generic classes; the source lines through `sourcePositionProperties`) and
-   as a warning diagnostic, as `{uml}` does today. `p.myst-diagram-file-message` names only this
-   refusal; the failed draw of the page runtime is `div.myst-diagram-error`, a different element.
+   refusal shows in place of the figure and as a warning diagnostic, as `{uml}` does today. Its
+   markup has the generic classes next to the kind's, as the figure does:
+   `div.myst-diagram-file-error.myst-<cssName>-file-error > p.myst-diagram-file-message`, plus the
+   kind's `fileMessageClass` on the `p` when it has one; the source lines through
+   `sourcePositionProperties`. For PlantUML (when `diagram-align` moves it) that is
+   `div.myst-diagram-file-error.myst-plantuml-file-error > p.myst-diagram-file-message.myst-plantuml-error`,
+   so today's selectors (`plantUmlFile.test.ts`, the DIAG-032 style test) still match.
+   `p.myst-diagram-file-message` names only this refusal; the failed draw of the page runtime is
+   `div.myst-diagram-error`, a different element.
 
 4. **Emit one figure markup** for every kind and form (sister A4). For a file `a.excalidraw` with all
    shared options (`:align: center`, `:width: 50%`, `:label: my-name`):

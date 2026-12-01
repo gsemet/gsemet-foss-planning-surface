@@ -716,6 +716,9 @@
   "k148e_banner_title",
   "k148e_json",
   "k148e_yaml",
+  "k148e_ebnf_terminal",
+  "k148e_ebnf_title",
+  "k148e_ebnf_comment",
   "k148f_banner",
   "k148g_banner_plain",
   "k148g_banner_variable",
@@ -798,7 +801,10 @@
   "k148e_banner",
   "k148e_banner_title",
   "k148e_json",
-  "k148e_yaml"
+  "k148e_yaml",
+  "k148e_ebnf_terminal",
+  "k148e_ebnf_title",
+  "k148e_ebnf_comment"
  ],
  "KI148-f": [
   "k148f_banner",

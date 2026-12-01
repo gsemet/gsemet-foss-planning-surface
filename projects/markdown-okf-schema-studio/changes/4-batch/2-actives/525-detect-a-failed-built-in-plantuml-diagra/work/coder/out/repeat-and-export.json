@@ -1,5 +1,5 @@
 {
- "rendersCompared": 2258,
+ "rendersCompared": 2264,
  "differentBetweenRuns": [
   "r3_font_attribute@light",
   "r3_font_attribute@dark",
@@ -15,6 +15,8 @@
   "theme_carbon-gray_fail_banner@dark",
   "theme_cerulean_fail_banner@light",
   "theme_cerulean_fail_banner@dark",
+  "theme_cerulean-outline_fail_banner@light",
+  "theme_cerulean-outline_fail_banner@dark",
   "theme_cloudscape-design_fail_banner@light",
   "theme_cloudscape-design_fail_banner@dark",
   "theme_crt-amber_fail_banner@light",
@@ -43,6 +45,8 @@
   "theme_minty_fail_banner@dark",
   "theme_mono_fail_banner@light",
   "theme_mono_fail_banner@dark",
+  "theme_plain_fail_banner@light",
+  "theme_plain_fail_banner@dark",
   "theme_reddress-darkblue_fail_banner@light",
   "theme_reddress-darkblue_fail_banner@dark",
   "theme_reddress-darkgreen_fail_banner@light",
@@ -71,6 +75,8 @@
   "theme_spacelab_fail_banner@dark",
   "theme_spacelab-white_fail_banner@light",
   "theme_spacelab-white_fail_banner@dark",
+  "theme_sunlust_fail_banner@light",
+  "theme_sunlust_fail_banner@dark",
   "theme_superhero_fail_banner@light",
   "theme_superhero_fail_banner@dark",
   "theme_superhero-outline_fail_banner@light",
@@ -87,10 +93,10 @@
   "r3_font_attribute@dark"
  ],
  "differingTexts": {
-  "run1 \"Syntax Error? (Assumed diagram type: class)\" / run2 \"Syntax Error? (Assumed diagram type: sequence)\"": 78
+  "run1 \"Syntax Error? (Assumed diagram type: class)\" / run2 \"Syntax Error? (Assumed diagram type: sequence)\"": 84
  },
  "exportBatches": 32,
- "exportPictures": 4444,
+ "exportPictures": 4456,
  "exportDifferentFromPreview": [],
  "includeRequestsPerRunAndMode": [
   {
@@ -121,7 +127,7 @@
  "unparsableSvg": [],
  "plantumlSrcByGroup": {
   "drawn taken from the source": 1022,
-  "fail taken from the source": 1180,
+  "fail taken from the source": 1186,
   "fail undecodable": 4,
   "r3 taken from the source": 42,
   "twin taken from the source": 10
