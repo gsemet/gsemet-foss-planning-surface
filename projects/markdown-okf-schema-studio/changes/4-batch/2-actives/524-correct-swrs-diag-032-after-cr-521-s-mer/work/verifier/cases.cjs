@@ -268,4 +268,18 @@ const ctl = [
   ["j2 shape, failing whole JSON file inside @startyaml", ["@startyaml", "!include ctl-bad.puml", "@endyaml"]],
   ["j2 shape, good whole JSON file inside @startyaml", ["@startyaml", "!include ctl-good.puml", "@endyaml"]],
 ].map(([name, lines]) => ({ name, lines, files: files2, show: true, img: true }));
-module.exports = { neg, chars, trim, nul, kind, inc27, more, ctl };
+// More forms: lines after a first diagram, and an include before or after a block of another kind.
+const files3 = { ...files2, ...file("ctl-bady.puml", ...wholeY), ...file("ctl-bade.puml", ...wholeE) };
+const out = (name, lines) => ({ name, lines, files: files3, show: true, img: true });
+const ctl2 = [
+  out("comment line after @enduml, no include", ["@startuml", "@enduml", "' a comment"]),
+  out("plain words after @enduml, no include", ["@startuml", "@enduml", "plain words"]),
+];
+for (const [bad, f] of [["json", "ctl-bad.puml"], ["yaml", "ctl-bady.puml"], ["ebnf", "ctl-bade.puml"]]) {
+  for (const [own, block] of [["uml", ["@startuml", "A -> B", "@enduml"]], ["json", ["@startjson", "{ \"k\": 1 }", "@endjson"]], ["yaml", ["@startyaml", "k: v", "@endyaml"]], ["ebnf", ["@startebnf", "x = \"y\";", "@endebnf"]]]) {
+    ctl2.push(out(`failing ${bad} include before an own ${own} block`, [`!include ${f}`, ...block]));
+    ctl2.push(out(`failing ${bad} include after an own ${own} block`, [...block, `!include ${f}`]));
+    ctl2.push(out(`failing ${bad} include only, own ${own} start line inside a comment`, ["/'", block[0], "'/", `!include ${f}`]));
+  }
+}
+module.exports = { neg, chars, trim, nul, kind, inc27, more, ctl, ctl2 };
