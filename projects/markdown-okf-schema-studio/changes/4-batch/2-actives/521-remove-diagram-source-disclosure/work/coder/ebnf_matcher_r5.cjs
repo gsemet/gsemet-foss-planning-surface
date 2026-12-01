@@ -20,6 +20,6 @@ module.exports = (svg, source) => {
   if (ENGINE_ERROR_PICTURE.test(svg)) return true;
   const written = source.replace(PLANTUML_COMMENT, "");
   if (FIRST_START.exec(written)?.[1].toLowerCase() !== "ebnf") return false;
-  const drawn = Array.from(svg.matchAll(TEXT), (match) => match[1]).join("\n");
+  const drawn = Array.from(svg.matchAll(TEXT), (match) => match[1]).join("");
   return countWords(drawn) > countWords(written);
 };
