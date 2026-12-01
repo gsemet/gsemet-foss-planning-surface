@@ -74,5 +74,10 @@ Third series, 2026-12-01:
     4. When the release finishes, the CRs held back are proposed to the user again for merge.
     5. When a change would put a CR both under and over a release: the removal is refused; an arriving CR follows its dependency and is not added to that release's waits.
 
+Fourth series, 2026-12-01 (two cases the specification writer found):
+
+23. batch-leave-Q21, the user changes by hand what a queued CR waits for (`order after`) so that it would be both under and over a release: « A. Refusé ». Refused, as the removal of answer 22.5.
+24. batch-leave-Q22, a release leaves the batch while CRs are stacked on it, its unmerged changes still in them: « A. Bloquer ». As shown: treated as an abandonment (answer 21.6): those CRs cannot be merged until the changes are removed. The same problem for other CRs that leave a batch goes to a separate change request.
+
 Spec critic: yes: it changes the rails of irreversible release actions and the batch's frame (Chief of Staff's judgment, 2026-12-01).
 Destination: running batch batch-32.
