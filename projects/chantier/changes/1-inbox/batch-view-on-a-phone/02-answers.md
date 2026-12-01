@@ -83,3 +83,15 @@ Out of scope: the viewport jumps' root and the other pages (sibling CR
 Grilled enough: yes.
 
 Destination: running batch (batch-33).
+
+# Spec-writer's open questions (the owner said "Stop les questions": cautious defaults, taken for the owner by the Chief of Staff, 2026-12-01)
+
+- batch-phone-Q10 (desktop width): the one column is centred at a reading width (about 720 px maximum), never full width or left-aligned; on a phone it fills the width.
+- batch-phone-Q11 (phone tiles): "smaller" keeps the label and the value only; the sub-line and the meter are hidden on a phone, shown as today on desktop.
+- batch-phone-Q12 (phone card): the strict reading of "the rest stays": only the folder chip and the footer (rounds, wait count, PR mark, cost) go; the "next" tag, the burst, and a merged CR's "merged N ago" and gate stay.
+- batch-phone-Q13 (arrows between CRs that are not neighbours): drawn in a lane beside the column; the DESIGN.md line "no routing around cards" is rewritten, no other line of it.
+- batch-phone-Q14 (the one scroll): once per page load, the first time the Graph is shown, never on a tab re-entry; with no CR in progress it does not scroll.
+- batch-phone-Q15 (band membership): the writer's reading: In progress is any open state except queued, Coming is queued; an empty band is not drawn.
+- batch-phone-Q16 (open waits): the `after` dependencies of CRs that are not finished; an upward wait is drawn as is, no reordering.
+- batch-phone-Q17 (order with CR-545): the Chief of Staff declares `after CR-545` (same DESIGN.md and batch.css); no `depends.json`.
+- batch-phone-Q18 (band words): English, as the rest of the board: Finished, In progress, Coming.
