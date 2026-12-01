@@ -7,7 +7,9 @@ Decisions: the owner's answers diagrams-native-Q6, Q9 A and Q10 A
 (`02-answers.md`, series 1). Revised after spec critic round 1 (`work/critic-1.md`, 8 findings, all
 applied), then aligned with the sister's spec as revised after its critic rounds 2 and 3 (its table
 "The interface the sister CRs plug into", its step 4 for the bodies parsed by later passes, its
-step 5 for kinds sharing a bundle). Destination: batch-11.
+step 5 for kinds sharing a bundle). Revised after spec critic round 2 (`work/critic-2.md`, 5
+findings, the Chief of Staff's decisions applied on this CR's side; the sister's spec is unchanged).
+Destination: batch-11.
 
 ## Goal
 
@@ -84,12 +86,15 @@ each one: holds against the sister's committed code, or differs and what was don
   (`src/core/render/mystRenderer.ts`) onto it and deletes `resolvePlantUmlFile`; DIAG-068 S1 to S8
   behave the same. The per-kind steps of this CR stay in the "includes" walk (`expandIncludes`) after
   `resolveDiagramFiles` and read `data.diagramFilePath`:
-  - PlantUML: the include base of a diagram read from a file (today `plantUmlBase: read.path`,
-    `mystRenderer.ts:209`) comes from `data.diagramFilePath`, for the directive and for the image
-    link; a diagram of a document pulled in by `{include}` keeps `plantUmlBase: sourcePath`
-    (`mystRenderer.ts:292`). The step sets `node.data.diagramAttributes` with `data-plantuml-file` and
-    `data-plantuml-base`, written as today. `plantUmlBases` (include-fix) keeps filling from the
-    same two places (see "Relation to include-fix").
+  - PlantUML: the include base of a diagram read from a file (today `resolvePlantUmlFile` sets
+    `node.data.plantUmlBase = read.path`, `mystRenderer.ts:209`) comes from `data.diagramFilePath`,
+    for the directive and for the image link; a diagram of a document pulled in by `{include}` keeps
+    the included document's path as its base (today `expandIncludes` sets `plantUmlBase:
+    sourcePath`, `mystRenderer.ts:292`). Those two lines only set the base on the node; nothing is
+    collected there. The step sets `node.data.diagramAttributes` with `data-plantuml-file` and
+    `data-plantuml-base`, written as today. `plantUmlBases` (include-fix) is collected where the
+    "diagram figures" pass writes `data-plantuml-base` onto the diagram `div` (see "Relation to
+    include-fix").
   - Charts: `resolveChartFiles` runs for every chart form (as today for fences); the relative data
     URLs of a chart read from a file resolve next to `data.diagramFilePath` (decision 3); a fence or
     a directive body resolves next to the document, as today (DIAG-122). The step sets
@@ -119,7 +124,10 @@ each one: holds against the sister's committed code, or differs and what was don
   `data-diagram-file`, the `align-*` class; the per-kind attributes of A2 merged from
   `node.data.diagramAttributes` after the generic ones, never overwriting one. The kind classes stay
   because the page modules, styles and tests select them (decision 5). No `data-render-state` from
-  the host.
+  the host, with one exception: the PlantUML JAR path (`useJar` on), where the host draws the
+  diagram and `injectPlantUmlDiagrams` (`src/core/render/plantUmlRenderer.ts:465-498`) sets
+  `data-render-state` on the diagram `div` after the sanitizer, as today (DIAG-105; see "Sizing and
+  alt").
 
   **Bodies parsed after the pass.** Two later passes parse new Markdown: "version admonitions"
   (`expandVersionAdmonitions`, `mystBlockTransforms.ts:294`) and the one-block raw `<details>` case
@@ -225,6 +233,9 @@ Consequences for the `{mermaid}` body form, which keeps drawing as today:
 7. **The PR does not close issue #557**: "Part of #557". draw.io closes it.
 8. **`:class:` on `{mermaid}` warns as an unknown option**: the shared option set has no `class`,
    and today's markup never wrote it.
+9. **A chart without `:alt:` is labelled "Chart diagram"** on its `svg` (`aria-label`, with
+   `role="img"`): the diagram `div`'s `aria-label`, the text charts carry today (DIAG-121). Mermaid
+   and PlantUML keep "Mermaid diagram" and "PlantUML diagram" (Chief of Staff, critic-2 finding 2).
 
 **The label rule** is the sister's, which is mystmd's (`labelDirectiveOption` in `myst-directives`;
 `myst-parser` `dist/inlineAttributes.js` lines 43 to 59): `:label:` is the option and `:name:` its
@@ -261,26 +272,81 @@ shows the same text as the directive (A3).
 
 Each kind keeps its page module and its error texts, word for word. The layout is the sister's:
 
-- the error box carries the generic class `myst-diagram-error` next to its kind class
-  (`myst-mermaid-error`, `myst-plantuml-error`, `myst-vega-error`);
-- it holds the kind's message paragraph; an engine reason, where the kind has one, is in a closed
-  `details` under it (Mermaid already; the chart's `details` is open today, `chartError.ts:16`, and
-  becomes closed; PlantUML has no separate reason and keeps its one paragraph);
-- the source panel is shown, closed, under the box (as CR-521 left it).
+- Mermaid and the charts: the error box `div.myst-mermaid-error` (`mermaidError.ts`) and
+  `div.myst-vega-error` (`chartError.ts`) gains the generic class `myst-diagram-error`; it holds the
+  kind's message paragraph and the engine reason in a closed `details` under it (Mermaid already;
+  the chart's `details` is open today, `chartError.ts:16`, and becomes closed).
+- PlantUML, two cases, as on the base:
+  - **Error picture.** On a syntax error the built-in engine draws its own error picture; the page
+    shows it as the drawn `img`, with state `error`, and writes no box (DIAG-032, commits `63977dfe`
+    to `011f0f5e`). This does not change: no `myst-diagram-error` element, the source panel shown.
+  - **Message.** Where the page module writes a message instead of a picture (`showMessage`,
+    `src/page/modules/plantumlDiagram.ts:221`: source too large, unsupported diagram, a failed
+    draw) and where the JAR path writes one (`injectPlantUmlDiagrams`, the `p` for a result in
+    `error` or `unavailable`), the element stays a `p` and keeps the class `myst-plantuml-error`, and
+    gains `myst-diagram-error`: `p.myst-plantuml-error.myst-diagram-error`. PlantUML has no separate
+    reason, so no `details`.
+- The source panel `details` is shown, closed, when the diagram's state is `error` or
+  `unavailable` (as CR-521 left it), in both shapes of the sister's markup, for the four kinds:
+  `figure > div.myst-diagram + details` (fence, directive with a body) and
+  `figure > a.myst-diagram-file > div.myst-diagram` with the `details` a sibling of the `a`
+  (directive with a path, image link, `{figure}` / `{image}` naming a file). Today's rules
+  (`src/core/preview/styles/contentBlockStyles.ts:459-461`, the kind diagram `~` the kind `details`)
+  match only the first shape: in the second, the `details` is not a sibling of the diagram `div`. If
+  the sister's `diagramStyles.ts` already has a rule that shows `details.myst-diagram-source` for both
+  shapes, this CR uses it and adds nothing; otherwise this CR adds to
+  `src/core/preview/styles/diagramStyles.ts`:
 
-A file refusal (A3) is a different element, `p.myst-diagram-file-message`, written by the host. A
-test that asserts the chart's `details` open changes with the reason "diagram-align-Q2 A, shared
-layout". No other error assertion changes.
+  ```css
+  #sphinx-myst-preview-content .myst-diagram:is([data-render-state="error"], [data-render-state="unavailable"]) ~ details.myst-diagram-source,
+  #sphinx-myst-preview-content a.myst-diagram-file:has(> .myst-diagram:is([data-render-state="error"], [data-render-state="unavailable"])) ~ details.myst-diagram-source {
+    display: block;
+  }
+  ```
 
-### Sizing
+  The `:has()` is on the link, with a child combinator, never on the figure (the comment at
+  `contentBlockStyles.ts:456-458` rules out a `:has()` on the figure); the link holds only the
+  diagram `div`. Both selectors outrank the kinds' hiding rules (`details.myst-<cssName>-source {
+  display: none }`). Today's three kind rules stay (decision 5).
 
-Each of the three page modules calls the sister's `sizeDrawnDiagram(diagram, drawn)` after each draw
-(and redraw, theme change included), with its drawn element: Mermaid's `img`
-(`mermaidPreview.ts:99`), PlantUML's `img` (`plantumlDiagram.ts:210`), Vega's inline `svg` (the view
-uses `renderer: "svg"`, `vegaView.ts:72`). The sister's `applyFigureSizes` selects
+A file refusal (A3) is a different element, `p.myst-diagram-file-message`, written by the host; it
+does not get `myst-diagram-error`. A test that asserts the chart's `details` open changes with the
+reason "diagram-align-Q2 A, shared layout". No other error assertion changes, apart from exact-markup
+assertions on the PlantUML message `p` that gain `myst-diagram-error`.
+
+### Sizing and alt
+
+Each page module of the four kinds (Mermaid, PlantUML, and the Vega module for `vega-lite` and
+`vega`) calls the sister's `sizeDrawnDiagram(diagram, drawn)` after each draw (and redraw, theme
+change included), with its drawn element: Mermaid's `img` (`mermaidPreview.ts:99`), PlantUML's `img`
+(`plantumlDiagram.ts:210`), Vega's inline `svg` (the view uses `renderer: "svg"`, `vegaView.ts:72`;
+the module puts it in the page at `vegaPreview.ts:65`). The sister's `applyFigureSizes` selects
 `.myst-diagram svg[data-okf-width]` and floats `figure.myst-diagram-figure`, and its fill rule
 covers `:is(img, svg)`, so `:width:` and `:align: left|right` apply to every kind as for an
 Excalidraw drawing. Nothing is added to the shared function.
+
+**`:alt:` reaches the drawn picture.** Each of these modules copies the diagram `div`'s
+`data-diagram-alt` to its drawn element after each draw and redraw:
+
+- Mermaid: the `img`'s `alt`, in place of the hard-coded "Mermaid diagram"
+  (`mermaidPreview.ts:101`), which stays the `alt` when the `div` has no `data-diagram-alt`;
+- PlantUML (built-in engine): the `img`'s `alt`, in place of the hard-coded "PlantUML diagram"
+  (`plantumlDiagram.ts:212`), which stays the default; the engine's error picture takes it too;
+- Vega (both chart kinds): the inline `svg` gets `role="img"` and `aria-label` set to
+  `data-diagram-alt`, or, without it, to the diagram `div`'s `aria-label` ("Chart diagram", the text
+  charts carry today, DIAG-121) (decision 9). Vega's SVG renderer writes neither attribute on its
+  root `svg` (`vega-scenegraph`, `SVGRenderer.initialize` and `resize`), so they hold across its
+  redraws; the module sets them after each mount.
+
+**PlantUML through the JAR** (`useJar` on). The host draws the diagram: `injectPlantUmlDiagrams`
+(`src/core/render/plantUmlRenderer.ts:465-498`) replaces the diagram `div`'s children with an `img`
+and sets `data-render-state`, and the page module does not draw it. So the host gives the same
+result as `sizeDrawnDiagram` and the alt copy: the `img` it injects carries the diagram `div`'s
+`data-okf-width` and, as `alt`, its `data-diagram-alt` (default "PlantUML diagram", as today). The
+content patch's `applyFigureSizes` (`contentPatch.ts:119`) then finds `img[data-okf-width]` in the
+page and, through the sister's `closest("figure.myst-diagram-figure")`, floats the figure; the
+sister's fill rule makes the `img` fill it. AC4 holds with the JAR as with the built-in engine. Its
+message `p` follows "Error display".
 
 ### Shared behaviours
 
@@ -293,6 +359,10 @@ form (A1, DIAG-129).
 
 ### Architecture and size
 
+- `plantUmlBases` leaves the normalize walk: if include-fix still passes it through `NodeVisit`,
+  `normalizeNode` and `walk` (`mystNormalize.ts`) when this CR starts, this CR removes that argument
+  and the "normalize nodes" pass calls `walk(state.ast, state.diagnostics)` again (see "Relation to
+  include-fix").
 - New code goes into new modules. `src/core/render/mystNormalize.ts` (609 lines),
   `src/core/render/mystRenderer.ts` (624) and `src/session/webview.ts` (364) shrink or take only the
   calls to the new modules; nothing goes over the 800-line ratchet and the baseline does not grow.
@@ -302,20 +372,36 @@ form (A1, DIAG-129).
 
 CR-526 (`4-batch/2-actives/526-plantuml-include-from-file`) lands on main first; the sister bases on
 the main that holds it, so this CR's base holds it too. include-fix adds `plantUmlBases` (the
-`data-plantuml-base` values a render wrote) on `SourceRenderOutput` and `RenderStage`, collected where
-`resolvePlantUmlFile` sets `plantUmlBase` and where a diagram of an included document gets its base
-(`mystRenderer.ts` lines 209 and 292 at `860e9424`); the host accepts them as `from` of an include
-request.
+`data-plantuml-base` values a render wrote) on `SourceRenderOutput` and `RenderStage`; the host
+accepts them as `from` of an include request. The bases are set on the node in "includes"
+(`mystRenderer.ts:209`, `resolvePlantUmlFile`, and `:292`, `expandIncludes`, at `860e9424`), but
+include-fix collects them where they are written to the HTML: in its worktree on 2026-12-01
+(uncommitted), the "plantuml diagram" rule of `mystNormalize.ts` adds `node.data.plantUmlBase` to a
+`plantUmlBases` set that `walk`, `normalizeNode` and `NodeVisit` pass down from the render state
+(`mystRenderer.ts`, the "normalize nodes" pass). The sister's spec still says "collected where
+`resolvePlantUmlFile` sets `plantUmlBase`"; the code above is what this CR follows.
 
-When this CR moves the `{uml}` / `{plantuml}` read into `resolveDiagramFiles`:
+This CR collects the bases wherever include-fix finally does, moved to where this CR writes the
+attribute:
 
-- `plantUmlBases` keeps filling from the new places: `data.diagramFilePath` of a PlantUML node read
-  from a file, and the included document's path for a diagram of an included document. include-fix's
-  test 1 (`test/core/render/plantUmlFile.test.ts`, the real render whose `plantUmlBases` equals the
-  `data-plantuml-base` values of the HTML) passes unchanged.
-- This CR adds the `.puml` image link's base: the link's `data.diagramFilePath` goes into
-  `plantUmlBases`, so the list still equals the set of `data-plantuml-base` values, and the host
-  serves an `!include` of that diagram. A new test (not a change to test 1) renders a `.puml` image
+- If include-fix still collects in the "plantuml diagram" normalize rule, this CR deletes that rule
+  (see "Dependency on the sister CR"), so it moves the collection to the step that writes
+  `data-plantuml-base` onto the diagram `div`: the "diagram figures" pass's conversion, where it
+  merges `node.data.diagramAttributes` (A4). The conversion adds the `data-plantuml-base` value it
+  writes to the render state's `plantUmlBases`. The two later passes that call the conversion
+  ("version admonitions", raw `<details>`) pass the same set; their diagrams carry no base, since
+  "includes" has run, so they add nothing. The `plantUmlBases` argument leaves `walk`,
+  `normalizeNode` and `NodeVisit`.
+- If include-fix collects somewhere this CR keeps (for example from the final HTML), the collection
+  stays there.
+- Either way the list equals the set of `data-plantuml-base` values of the HTML: a PlantUML file read
+  by `resolveDiagramFiles` (its `data.diagramFilePath`) and a diagram of an included document (that
+  document's path). include-fix's test 1 (`test/core/render/plantUmlFile.test.ts`, the real render
+  whose `plantUmlBases` equals the `data-plantuml-base` values of the HTML) guards it and passes
+  unchanged.
+- This CR adds the `.puml` image link's base: the link's `data.diagramFilePath` is written as its
+  `data-plantuml-base` and so goes into `plantUmlBases`, and the host serves an `!include` of that
+  diagram. A new test (not a change to test 1) renders a `.puml` image
   link and checks the equality, and a session test in the shape of include-fix's test 3
   (`test/session/diagReq.plantuml.requirements.test.ts`) serves an include whose `from` is the
   link's base.
@@ -359,13 +445,22 @@ Changed:
 - **SwRS DIAG-122:** add a scenario: a chart file's data resolves next to the file.
 - **SwRS DIAG-123, DIAG-015, DIAG-023:** the error scenarios name the shared layout (`myst-diagram-error`,
   reason closed); DIAG-123's chart `details` is closed. Texts unchanged.
+- **SwRS DIAG-032:** the error picture of the built-in engine is unchanged (state `error`, no box);
+  the message paragraph is `p.myst-plantuml-error.myst-diagram-error`; the source disclosure of a
+  diagram read from a file (inside `a.myst-diagram-file`) is shown on an error as for a fence.
+- **SwRS DIAG-105** (JAR results): the injected image takes the diagram's `data-diagram-alt` as its
+  alt text (default "PlantUML diagram") and its `data-okf-width`; the message paragraph also has the
+  class `myst-diagram-error`.
+- **SwRS DIAG-135** (shared options, the sister's): its `:alt:` rows say where each kind puts it: the
+  drawn image's alt (Mermaid, PlantUML, built-in and JAR), the chart `svg`'s `aria-label` with
+  `role="img"`; without `:alt:`, "Mermaid diagram", "PlantUML diagram", "Chart diagram".
 - **SwRS DIAG-129:** the table's Mermaid, PlantUML and Vega rows come from the registry; the marker is
   `data-diagram-kind`; Vega's script is injected once for either chart kind.
 - **Proposed StRS DIAG-009** (PlantUML files): the "PUML files" bullet adds the image link and the
   shown options. **Proposed StRS DIAG-015** (charts): the description adds the `{vega-lite}` /
   `{vega}` directives and the image links. Main paths cite only SwRS that derive from them or that
   they `depends_on`.
-- **Check only, change only where this CR changes the behaviour:** SwRS DIAG-001, DIAG-032, DIAG-053,
+- **Check only, change only where this CR changes the behaviour:** SwRS DIAG-001, DIAG-053,
   DIAG-089, DIAG-127, DIAG-128.
 - A behaviour no row or scenario above holds gets a new proposed SwRS from the next free number
   (after the sister's and draw.io's), derived from StRS DIAG-017 (or DIAG-009 / DIAG-015 if specific
@@ -400,15 +495,15 @@ branch head that this CR sits on (a detached worktree for the before state).
 | AC1 | `{mermaid} a.mmd`, `{vega-lite} c.vl.json`, `{vega} c.vg.json`, `{uml} a.puml` and `{plantuml} a.puml` draw the file; `{mermaid}`, `{vega-lite}`, `{vega}` with a body draw the body; the four fences give the common markup; charts keep the stem `vega` and the summary "Chart source" | render tests in `test/core/render/` (generic and kind classes, `data-diagram-kind`, the summary, the file text, the dependency, `data.diagramFilePath`, `data-plantuml-*` and `data-myst-chart-*` on the diagram `div`); a visual scenario in the `diagrams` group, cream and dark, drawn pictures |
 | AC2 | `{mermaid}` with a path, no body, and the shared options gives no mystmd diagnostic (no "required body", "unexpected argument", "unexpected option") at every parse site; `MYSTMD_DIAGRAM_DIRECTIVES` holds `mermaid`; `:class:` warns as unknown | render tests on the diagnostics list in the main parse, an included file and a nested parse (inside an admonition); the sister's drift test passes with `mermaid` |
 | AC3 | Image links, for each of the four extensions: alone in a paragraph, drawn with the link text as alt; in `{figure}` with `:align: right`, `:caption:`, `:label:`, one `figure` (no `figure` inside it) with `myst-diagram-figure`, the kind class, `align-right`, number, `figcaption`, `id`; in `{image}`, the directive's markup; inside a sentence, a link with the kind's warning diagnostic; `![x](d.json)` renders exactly as on the base | render tests (a table: 4 extensions x 4 cases), the `.json` control compared with the base output; the visual scenario |
-| AC4 | The shared options on the four directives, with a file and with a body: alt, width, align, caption numbered, `{ref}` / `{numref}` to `:label:` and to `:name:`, `:label:` wins over `:name:` with a warning; `:align: right` with `:width: 40%` floats each kind's figure at that width after its module draws, the drawn `img` (Mermaid, PlantUML) or `svg` (Vega) filling it | render tests per kind and option; the `:caption:` test of `plantUmlFile.test.ts` now expects a caption (reason next to it); page tests per module that `sizeDrawnDiagram` is called with its drawn element after a draw and a redraw, and that the figure gets `width: 40%` and the drawn element the figure's content width; a screenshot of the visual scenario |
+| AC4 | The shared options on the four directives, with a file and with a body: alt (on the drawn picture: `img` `alt`, Vega `svg` `aria-label`, with the JAR too), width, align, caption numbered, `{ref}` / `{numref}` to `:label:` and to `:name:`, `:label:` wins over `:name:` with a warning; `:align: right` with `:width: 40%` floats each kind's figure at that width after its module draws, the drawn `img` (Mermaid, PlantUML) or `svg` (Vega) filling it | render tests per kind and option; the `:caption:` test of `plantUmlFile.test.ts` now expects a caption (reason next to it); page tests per module that `sizeDrawnDiagram` is called with its drawn element after a draw and a redraw, and that the figure gets `width: 40%` and the drawn element the figure's content width; page tests per kind (Mermaid, PlantUML built-in, `vega-lite`, `vega`) that after a draw and a redraw `data-diagram-alt` is the `img`'s `alt` (Mermaid, PlantUML) or the `svg`'s `aria-label` with `role="img"` (Vega), and that without it the text is "Mermaid diagram", "PlantUML diagram", "Chart diagram"; a render test with `useJar` on (`injectPlantUmlDiagrams` on the rendered HTML of `{uml} a.puml` with `:alt:` and `:width: 40%`) that the injected `img` carries the `div`'s `data-okf-width` and `alt`, and "PlantUML diagram" without `:alt:`; a screenshot of the visual scenario |
 | AC5 | Refusals (absolute, URL, outside the roots, missing, over 5 MiB, include budget, empty directive) give the step-3 texts with labels `Mermaid`, `PlantUML`, `Chart` on each kind and form, in `div.myst-diagram-file-error.myst-<cssName>-file-error > p.myst-diagram-file-message`, PlantUML's `p` also `myst-plantuml-error`; a missing file draws once created; Restricted Mode reads only the document's folder | render tests (table test per kind); the DIAG-068 S4/S5 tests and the DIAG-032 style test pass unchanged |
 | AC6 | Size limits: a `.mmd` file over 50,000 characters (under 5 MiB) draws Mermaid's "Maximum text size in diagram exceeded" picture, as a fence of the same text on the base; a chart file with more than 16 data files and a `.puml` file past DIAG-061's limits give today's messages | page test for the `.mmd` (the same result as the fence); render tests for the chart and PlantUML cases |
-| AC7 | A changed file redraws, for each kind; a chart file's data resolves next to the file; a `.puml` image link and directive write `data-plantuml-base` equal to the file's path; `plantUmlBases` equals the `data-plantuml-base` values with a `.puml` image link, and the host serves an include from the link's base | render tests (dependencies of each form, the data path, the base attribute, `plantUmlBases`); include-fix's test 1 passes unchanged; a session test as include-fix's test 3; DIAG-053 tests pass unchanged |
-| AC8 | Errors: each kind's error box has `myst-diagram-error`, its text unchanged, its reason (if any) in a closed `details`, the source panel shown closed; the theme is followed; the runtime gives none of the four kinds `data-render-state="unavailable"` (a window `load` with no runtime drawer, a failed script `error` event) | page tests for a broken `.mmd`, `.puml` and `.vl.json` file; a page test that dispatches the two events and finds no runtime state or error display on the four kinds; the existing DIAG-015/023/032/089/121/123 tests pass (only the chart `details` assertion changes, with its reason); the visual scenario shows one broken file per kind, cream and dark |
+| AC7 | A changed file redraws, for each kind; a chart file's data resolves next to the file; a `.puml` image link and directive write `data-plantuml-base` equal to the file's path; `plantUmlBases` equals the `data-plantuml-base` values with a `.puml` image link, collected where the "diagram figures" pass writes the attribute (or wherever include-fix collects, if this CR keeps that place), and no `plantUmlBases` argument is left on `walk` / `normalizeNode`; the host serves an include from the link's base | render tests (dependencies of each form, the data path, the base attribute, `plantUmlBases`); include-fix's test 1 passes unchanged; `git grep -n plantUmlBases -- src/core/render/mystNormalize.ts` prints nothing; a session test as include-fix's test 3; DIAG-053 tests pass unchanged |
+| AC8 | Errors: Mermaid's and the charts' error boxes have `myst-diagram-error`, their text unchanged, their reason in a closed `details`; PlantUML: a broken `.puml` file (a syntax error) shows the built-in engine's error picture as its `img`, state `error`, no `myst-diagram-error` element, and the source panel; the check "the error box has `myst-diagram-error`" applies to PlantUML's message case only (`showMessage` and the JAR's `p`: `p.myst-plantuml-error.myst-diagram-error`); for the four kinds the source panel `details` has a computed `display` other than `none` when the diagram is in `error` or `unavailable`, both in the direct shape (fence) and in the `figure > a.myst-diagram-file > .myst-diagram` shape (file directive, image link), and `none` when drawn; the theme is followed; the runtime gives none of the four kinds `data-render-state="unavailable"` (a window `load` with no runtime drawer, a failed script `error` event) | page tests for a broken `.mmd`, `.puml` and `.vl.json` file (classes, state, `details` closed; page tests do not load the stylesheet, so they do not check the display); a page test for a PlantUML message (source too large: `unavailable`, `p` with both classes) and a render test of `injectPlantUmlDiagrams` with an `error` result (`p` with both classes); a stylesheet test (`test/core/preview/`) that `PREVIEW_THEME_CSS` holds the selector named in "Error display" (or the sister's rule covering both shapes); the visual scenario, cream and dark, shows one broken file per kind in the file shape and one broken fence, and asserts the computed display of each source panel (`shownSource` of `test/visual/scenarioAssertions.ts` with selectors such as `figure > a.myst-diagram-file ~ details.myst-mermaid-source`); a page test that dispatches the two events and finds no runtime state or error display on the four kinds; the existing DIAG-015/023/032/089/121/123 tests pass (only the chart `details` assertion and exact markup of the PlantUML message `p` change, with their reason) |
 | AC9 | A click on a diagram read from a file opens the file (reading mode click; edit mode Ctrl/Cmd+click); a plain click in edit mode and a click on a fence do what they do on the base | page tests through `pageInput.ts` per kind; DIAG-127 tests unchanged |
 | AC10 | The HTML export holds the drawing of each form; a Vega chart from a file has tooltips in the preview and none in the export | export tests (as `test/page/chartCsp.test.ts`) for a file-based chart and a file-based Mermaid figure |
 | AC11 | Scripts: each engine script loads only with a figure of its kind, from a fence, a directive only or a link only; Mermaid as `type="module"`; PlantUML only with the built-in renderer; Vega as one script tag for a page with both chart kinds, and for a page with only one; `vega-lite` and `vega` agree on `attribute`, `type` and `loadWhen`; the hand-written checks of `webview.ts` are gone | DIAG-129 tests extended (a page with a `vega-lite` and a `vega` figure holds one `vegaPreview.js` tag); the sister's same-bundle registry test passes with the four descriptors; `git grep -n -e injectMermaidRenderer -e "myst-mermaid-figure" -e "myst-plantuml-figure" -e "myst-vega-figure" -- src/session/webview.ts` prints nothing |
-| AC12 | No regression on fences and `{uml}`, including in bodies parsed after the "diagram figures" pass | every existing test that names Mermaid, PlantUML or Vega passes; new render tests: a fence of each of the four kinds and a `{mermaid}` / `{uml}` / `{vega-lite}` body inside `{versionadded}`, `{deprecated}` and a raw `<details>` block get the common markup (with the kind classes and attributes), and `{mermaid} a.mmd` and `{uml} a.puml` there give the fallback text, each checked against the base's output for the forms that exist there; `git diff <base>..HEAD -- test/` shows no assertion removed or weakened, except the DIAG-068 S2 caption, the chart `details` open state, and exact-markup assertions that only gain the generic classes and attributes of A4, each listed in the PR body with its reason |
+| AC12 | No regression on fences and `{uml}`, including in bodies parsed after the "diagram figures" pass | every existing test that names Mermaid, PlantUML or Vega passes; new render tests: a fence of each of the four kinds and a `{mermaid}` / `{uml}` / `{vega-lite}` body inside `{versionadded}`, `{deprecated}` and a raw `<details>` block get the common markup (with the kind classes and attributes), and `{mermaid} a.mmd` and `{uml} a.puml` there give the fallback text, each checked against the base's output for the forms that exist there; `git diff <base>..HEAD -- test/` shows no assertion removed or weakened, except the DIAG-068 S2 caption, the chart `details` open state, and exact-markup assertions that only gain the generic classes and attributes of A4 or `myst-diagram-error` on the PlantUML message `p`, each listed in the PR body with its reason |
 | AC13 | Requirements | `just requirements-lint`, `just requirements-update` (no diff after it), `okfreq validate --check-links --project-root .`; `git diff <base> -- requirements/tiers/strs/diagrams/StRS-MDOKFSTUDIO-DIAG-001.md requirements/tiers/strs/diagrams/StRS-MDOKFSTUDIO-DIAG-006.md` is empty |
 | AC14 | Writing skill | `writingSkill.test.ts` passes; `SKILL.md` at most 160 lines; the table names the four file directives and the image links |
 | AC15 | Contract A1 to A10 | the round report says, for each, holds or differs and what was done; the Verifier checks each "holds" against the sister's code at the base |

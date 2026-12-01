@@ -414,7 +414,7 @@ The bundle's text holds 20 `createElementNS`, one `createProcessingInstruction` 
 ## R5: stability
 
 - Between the two invocations of `run.sh` all eleven result files are byte identical.
-- Within one invocation the two corpus runs differ in 86 of 2264 renders: 84
+- Within one invocation the two corpus runs differ in 86 of 2290 renders: 84
   `theme_<theme>_fail_banner` (42 themes, 2 modes), where only a text differs ("Assumed diagram
   type: class" against "sequence": the engine's answer depends on what it drew before), and
   `r3_font_attribute` in 2 modes, where a title's `x` differs (18.22 against 16.72: the engine's
@@ -441,7 +441,8 @@ Checked on `base_<kind>`, `k148c_empty_{variable,log}`, `valid_{uml,json,yaml,eb
   alike.
 - No console output for the five reference failures or the valid drawings. A source with `!log`
   writes `error: [Log] [From textarea (line 3) ]` to the console: that text is the source's.
-- `onError` answers "Unsupported diagram type" for 19 of the 49 start words tried.
+- `onError` answers "Unsupported diagram type" for 19 of the 49 start words tried in the plain
+  form.
 - The engine reads `globalThis.PLANTUML_DEBUG` (offsets 62176 and 89567) to log debug lines to the
   console. The probe did not set it.
 
