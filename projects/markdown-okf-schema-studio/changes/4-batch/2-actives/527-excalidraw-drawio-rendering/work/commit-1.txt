@@ -1,0 +1,11 @@
+feat(render): add a common renderer for diagram kinds
+
+A diagram kept in its own file or written in the page now goes through
+one shared path: the same options, refusal messages, loading, error
+display and sizing for every kind of diagram, so each new kind behaves
+like the others in the preview.
+
+No diagram kind is registered by this change, so nothing looks different
+yet. The Mermaid, PlantUML and Vega fences keep their own rendering.
+
+Assisted-by: Claude:Sonnet-5.5
