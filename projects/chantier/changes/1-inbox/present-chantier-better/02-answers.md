@@ -13,3 +13,16 @@ Destination: next batch (3-ready).
 ## Answer 2, presentation-Q1: how far (the owner)
 
 « Readme, doc complète et rework de la page configuré dans la web ui »: the README, the whole documentation, and a rework of the Configuration page of the web UI (to be made precise in the next round).
+
+## Answer 3, presentation-Q2: the Configuration page (the owner)
+
+« Y mettre les nouveaux réglages (Recommended) »: the rework of the Configuration page (the fallbacks and the context size) belongs to the `chantier-configure` CR, not to this one. This CR is the README and the whole documentation (it also presents the board as the way to "see" the system from outside, and documents the new command and page once they exist).
+
+## Grilled enough (the owner, 2026-12-01)
+
+Restated in full in chat, « Oui, grillé ». Destination: running batch batch-33.
+
+## Defaults for the night (2026-12-01, the Chief of Staff, on the owner's word « Stop les questions » for the specification)
+
+An open point takes the cautious default, noted in the spec as taken for the owner. A card sentence only where an old one becomes false; an AGENTS.md or floor edit only where a rule becomes false; tests parametrized in existing files; a cause or lead that stays unfound after a time-boxed look is said in Known gaps and the rest ships. No session id or private data in a public item. The release CR-524 stays above this CR.
+order: after the configure and budget CRs (it documents the command, the page and the budget)

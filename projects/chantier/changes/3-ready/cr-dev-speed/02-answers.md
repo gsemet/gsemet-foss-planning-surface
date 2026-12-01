@@ -14,4 +14,6 @@ Short name: `cr-speed`
 
 9. cr-speed-Q8: **The two ends of the measured time** (the spec-writer's Q-A). A (recommended): it starts at the CR's first `take` and ends at the later of its `ready` hand-back and green CI at its head. In a stack, a CR counts as ready at its own level, without waiting for the CRs below it: the study measures a CR's speed, not the stack's. Not chosen: the whole stack's readiness, or a start at the batch's opening.
 
+10. cr-speed-Q9: **What the study delivers, and who files the program** (the spec-writer's Q-C and Q-D). A (recommended): no PR and so no gates. The study leaves its results and its ranked program in its own folder and is handed back from there. Once the owner validates the program, the Chief of Staff (or a Griller) files each kept entry in the inbox, and each gets its own grill. Not chosen: a report under the chantier repository's `docs/` shipped as a PR, or the study's Driver filing the entries.
+
 Destination: next batch (3-ready)

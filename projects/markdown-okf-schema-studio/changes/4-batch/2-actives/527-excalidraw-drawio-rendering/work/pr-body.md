@@ -1,5 +1,3 @@
-Title: feat(render): draw Excalidraw natively in the preview on a common diagram renderer
-
 ## Summary
 
 Diagrams kept in their own file or written in the page each had their own path through the
@@ -37,8 +35,10 @@ flowchart LR
 ## Changes
 
 - `src/core/render/diagramKinds.ts`: the registry; `diagramDirective.ts`, `diagramFigures.ts`,
-  `diagramRefusal.ts`, `diagramSites.ts`: the shared pipeline; `core/directives/diagram.ts`: sanitizer rules.
-- `src/page/modules/diagramRuntime.ts`: the page runtime; `src/session/webview.ts`: script injection from the registry.
+  `diagramFiles.ts` (bounded file read), `includeBudget.ts`, `diagramRefusal.ts`, `diagramSites.ts`:
+  the shared pipeline; `core/directives/diagram.ts`: sanitizer rules.
+- `src/page/modules/diagramRuntime.ts`: the page runtime; `src/session/webviewScripts.ts`: script
+  injection from the registry.
 - Generic classes replace kind lists in export, copy, comments, width and find.
 
 ## Impacts
@@ -60,10 +60,12 @@ The table "The interface the sister CRs plug into" of the specification is writt
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (next commit)
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (next commit)
-- [ ] Local gates: `just check` pass; unit suite 5641 tests, 0 fail
+- [ ] Local gates: `just check` pass; unit suite 5657 tests, 0 fail
 - [ ] Review
 - [ ] CI green
 
 ## Autonomous decisions
 
 See the specification's D1 to D8 (to be written out at the final body).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
