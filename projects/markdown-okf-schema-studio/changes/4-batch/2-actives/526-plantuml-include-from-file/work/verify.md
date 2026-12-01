@@ -143,7 +143,7 @@ The refusal of the first include: claim 2, base.
 
 ## 14. Changed: the two Test plan boxes: PASS on content, SHA missing on the first (claim 17)
 
-- "8 of the 43 tests of the changed test files fail on the previous code": `<V>/ac2-base-with-head-tests.log` `tests 43 | pass 35 | fail 8`; `git diff --stat` lists those five test files. `git diff 860e9424..HEAD -- test/`: the five new tests and the three tests with new assertions are the eight that fail; the other changed lines only add a field to stubs.
+- "8 of the 43 tests of the changed test files fail on the previous code": `<V>/ac2-base-with-head-tests.log` `tests 43 | pass 35 | fail 8`; `git diff --stat` lists those five test files. `git diff 860e9424..HEAD -- test/`: the five new tests and the three tests with new assertions are the eight that fail; the other changed lines are imports, a header comment, helpers of the new tests and a field added to stubs.
 - "CI green: at 1ea4cd7, 7 checks pass (...); 10 jobs are skipped on pull requests, among them the real VS Code jobs": claim 9; `integration`, `acceptance` and `stress` are among the 10.
 
 ## 15. Changed: Known gaps, second bullet: FAIL (1ea4cd7)
