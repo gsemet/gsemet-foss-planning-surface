@@ -6,8 +6,8 @@ No candidate passes R2 to R6 with R1 holding for any of the specification's four
 unsupported, JSON/YAML and EBNF. This record counts JSON and YAML apart, so it speaks of five. That
 loses nothing: a signal for JSON/YAML would have to hold on the failures of both.
 
-For each of the five the corpus holds a **drawn** diagram whose SVG equals the SVG of a reference failure
-(`base_<kind>`) in everything the page may read (all but the text of `<text>` and the
+For each of the five the corpus holds a **drawn** diagram whose SVG equals the SVG of a reference
+failure (`base_<kind>`) in everything the page may read (all but the text of `<text>` and the
 `plantuml-src` instruction, which encodes lines of the source), in the light and the dark mode:
 
 | kind | drawn twin | equal to `base_<kind>` | elements | C-drawn alone already refutes all shared marks (R2) |
@@ -292,7 +292,7 @@ source carrying it). Case ids below are in the light mode unless said otherwise.
 | `id` | R1: no failure carries it (drawings do: `chtdrawn_00`) | same | same | same |
 | comments | none in any picture | none | none | none |
 | PI `plantuml-src` (present) | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` |
-| PI content | it is the source, encoded: R3 and R6. Empty only for `s1_empty` and `chtfail_05` (empty diagrams): R1 | R3, R6 | R3, R6 | R3, R6 |
+| PI content | it encodes lines of the source: R3 and R6. Empty only for `s1_empty` and `chtfail_05` (empty diagrams): R1 | R3, R6 | R3, R6 | R3, R6 |
 | `<defs>` present, empty (`el:defs`, `defs:empty`) | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` |
 | what follows `<defs>` (`bigram:svg:defs,rect`) | not carried | not carried | R1 `base_<kind>` lacks it (drawings carry it: `chtdrawn_17@dark`) | R1 `base_ebnf` |
 | one group under the root (`el:g`, `tree:svg>g`) | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` | R2 `chtdrawn_00` |
@@ -324,9 +324,10 @@ No absence mark exists (carried by no failure of a kind and by every drawing).
 | banner (4) | `anyval:stroke=#33FF02`, `anyval:y=110`, `val:text@y=110`, `val:text@y=78` | `twin_banner` |
 | unsupported (14) | `anyval:x=177.52`, `val:text@x=177.52`, `count:text=15`, `anyval:y=` 86, 142, 156, 170, 184, `val:text@y=` 86, 114, 142, 156, 170, 184 | `twin_unsupported` |
 
-Each is a colour, a position or a count of texts, and the twin of its kind carries it. Taking all the marks every failure of a kind
-shares, as one set: for banner and unsupported no drawing of C-drawn carries the whole set, and
-the twin does; for JSON, YAML and EBNF drawings of C-drawn carry it (see the first table).
+Each is a colour, a position or a count of texts, and the twin of its kind carries it. Taking all
+the marks every failure of a kind shares, as one set: for banner and unsupported no drawing of
+C-drawn carries the whole set, and the twin does; for JSON, YAML and EBNF drawings of C-drawn carry
+it (see the first table).
 
 ## R3: what a source can put into the SVG
 
@@ -361,7 +362,9 @@ kind, its reference failure among them. So any signal that passes R1 for a kind 
 the reference failure, and fails R3. The specification's kind JSON/YAML holds both `base_json` and
 `base_yaml`, and each has its twin.
 
-The twins are also drawn diagrams that write the error pictures' own tokens.
+As to drawn diagrams that write an error picture's own words: the JSON, YAML and EBNF twins draw
+the very text of their reference failure, and the `r_<place>_<kind>` cases write each kind's
+message in a title, a note, a JSON value and the other places of S8 row 132, all drawn.
 
 ## R4: the error paths in the bundle
 
@@ -462,9 +465,8 @@ This matters for any future signal: the engine keeps state between renders.
 
 ## R6: from the SVG alone
 
-No candidate used the kind or the source. The one carrier of source information in the SVG is the
-`plantuml-src` instruction; a test that reads it decides from the source again, which R3 and R6
-exclude.
+No candidate used the kind or the source. The `plantuml-src` instruction holds lines of the source;
+a test that reads it decides from the source again, which R3 and R6 exclude.
 
 ## Seen outside the SVG (recorded, not used)
 
@@ -521,12 +523,12 @@ As the specification states it:
 - DIAG-032 gains a Known issue: the engine writes no mark in its SVG that tells an error picture
   from a drawing (in short: failed and drawn pictures alike have no `data-*`, `class` or `id` on
   the root, one empty `<defs/>`, no comment and one `plantuml-src` instruction, which encodes lines
-  of the source. For one failure of each kind, JSON and YAML counted apart (`base_banner`,
-  `base_unsupported`, `base_json`, `base_yaml`, `base_ebnf`), a diagram the engine draws gives an
-  SVG that differs only in that instruction (JSON, YAML, EBNF), or in that instruction and the text
-  of `<text>` (banner, unsupported). A mark outside those two that every failure of a kind carries
-  is on that failure, so on that drawing too). The failure cases recognised are exactly those S8
-  lists. Any other failing picture counts as drawn.
+  of the source and is empty for an empty failed diagram. For one failure of each kind, JSON and
+  YAML counted apart (`base_banner`, `base_unsupported`, `base_json`, `base_yaml`, `base_ebnf`), a
+  diagram the engine draws gives an SVG that differs only in that instruction (JSON, YAML, EBNF),
+  or in that instruction and the text of `<text>` (banner, unsupported). A mark outside those two
+  that every failure of a kind carries is on that failure, so on that drawing too). The failure
+  cases recognised are exactly those S8 lists. Any other failing picture counts as drawn.
 - No test changes.
 
 One tension the delivery CR meets when it writes that Known issue. At this commit the page
@@ -537,7 +539,7 @@ DIAG-032 says"). A frozen recognition keeps recognising them. They are failures 
 123, 124 and 126, and each picture writes its message more often than the source, which row 130
 reads as failed. Row 131 (the source also writes its message in a title the error picture draws, or
 in a comment) can be read to cover `k148e_ebnf_title`, `k148e_ebnf_comment` and `k148k_banner`; no
-S8 row names the forms of the four others in so many words. So the two sentences do not both hold
-unchanged: for a case that "those S8 lists" includes, line 148 gives the opposite outcome; for a
-case it leaves out, "Any other failing picture counts as drawn" is false. This record adds nothing
-to the specification's list and does not decide the wording.
+S8 row names the forms of the four others in so many words. So the new Known issue and line 148 do
+not both hold unchanged: for a case that "those S8 lists" includes, line 148 gives the opposite
+outcome; for a case it leaves out, "Any other failing picture counts as drawn" is false. This
+record adds nothing to the specification's list and does not decide the wording.

@@ -1,0 +1,18 @@
+✔ the home folder, its ancestors and file-system roots are broad roots (9.7253ms)
+✔ a restricted-reads policy in the home folder reads nothing (6.923ms)
+✔ a restricted-reads policy refuses dot-segments but a trusted policy keeps them (9.3466ms)
+✔ a restricted-reads dot-directory is refused through a symbolic link as well (7.8665ms)
+✔ an include of a document in the home folder is refused with a diagnostic (436.4856ms)
+✔ a restricted-reads preview includes a plain file but not a dot-directory file (10.3512ms)
+✔ a trusted workspace still includes from a dot-directory (7.9408ms)
+✔ a standalone file (no workspace root) includes a plain sibling, refuses dot-directories and non-image files outside its folder (7.516ms)
+✔ the home folder is found with another letter case on case-insensitive systems (4.3988ms)
+✔ on Windows USERPROFILE wins over HOME, elsewhere HOME wins (5.2496ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 717.219

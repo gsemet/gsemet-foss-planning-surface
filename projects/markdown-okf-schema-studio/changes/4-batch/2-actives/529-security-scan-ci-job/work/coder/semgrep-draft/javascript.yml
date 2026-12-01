@@ -23,19 +23,21 @@ rules:
     languages: [javascript, typescript]
     severity: ERROR
     message: A timer given a string runs it as code. Pass a function.
-    patterns:
-      - pattern-either:
-          - pattern: setTimeout($CODE, ...)
-          - pattern: setInterval($CODE, ...)
-          - pattern: $HOST.setTimeout($CODE, ...)
-          - pattern: $HOST.setInterval($CODE, ...)
-      - metavariable-pattern:
-          metavariable: $CODE
-          pattern-either:
-            - pattern: '"..."'
-            - pattern: "`...`"
-            - pattern: '"..." + $REST'
-            - pattern: $REST + "..."
+    # The patterns name the first argument itself: a string literal, a template or an addition (a
+    # concatenation: an addition is never a function). A string inside a callback is not a match.
+    pattern-either:
+      - pattern: setTimeout("...", ...)
+      - pattern: setTimeout(`...`, ...)
+      - pattern: setTimeout($LEFT + $RIGHT, ...)
+      - pattern: setInterval("...", ...)
+      - pattern: setInterval(`...`, ...)
+      - pattern: setInterval($LEFT + $RIGHT, ...)
+      - pattern: $HOST.setTimeout("...", ...)
+      - pattern: $HOST.setTimeout(`...`, ...)
+      - pattern: $HOST.setTimeout($LEFT + $RIGHT, ...)
+      - pattern: $HOST.setInterval("...", ...)
+      - pattern: $HOST.setInterval(`...`, ...)
+      - pattern: $HOST.setInterval($LEFT + $RIGHT, ...)
 
   - id: js-shell-command
     languages: [javascript, typescript]
