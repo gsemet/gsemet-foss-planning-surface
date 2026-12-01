@@ -96,6 +96,7 @@ async function clicks(page) {
         .catch((e) => console.log("WAIT: " + e.message.split("\n")[0]));
       await page.waitForTimeout(4000);
       const preview = await read(page);
+      if (process.env.MX_SHOT) await page.screenshot({ path: path.join(h.root, set + "-" + themeId + ".png"), fullPage: true });
       const previewClicks = await clicks(page);
       const exported = await h.exportFile(page, set + "-" + themeId);
       const scripts = (fs.readFileSync(exported.target, "utf8").match(/<script/giu) || []).length;

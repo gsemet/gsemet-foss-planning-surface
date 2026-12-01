@@ -40,6 +40,11 @@ module.exports = {
     E_("u8 dot", kind("dot", "digraph G { a -> b }")),
     A_("u9 math title banner", kind("math", "title " + B, "x")),
   ],
+  peek: [
+    A_("note with embedded bad json", uml("note as N", "{{json", BADJ, "}}", "end note")),
+    A_("note with embedded bad ebnf", uml("note as N", "{{ebnf", BADE, "}}", "end note")),
+    A_("note with embedded bad sequence", uml("note as N", "{{", "this is not plantuml (((", "}}", "end note")),
+  ],
   falsealarm: [
     E_("f1 joined parts banner", uml("!$a = \"[Fr\"", "!$b = \"om textarea (line 3) ]\"", "Alice -> Bob : $a$b")),
     E_("f2 joined parts json message", kind("json", "!$a = \"Your data does not\"", "!$b = \" sound like JSON data\"", "[ \"$a$b\" ]")),
