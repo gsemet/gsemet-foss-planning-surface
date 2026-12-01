@@ -1,0 +1,35 @@
+ M .agents/skills/markdown-studio-exploratory-qa-claude/scripts/qa.mjs
+ M .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs
+ M .github/workflows/ci.yml
+ M .vscodeignore
+ M AGENTS.md
+ M CONTRIBUTING.md
+ M docs/how-we-test.md
+ M esbuild.mjs
+ M images/how-we-test/test-levels.svg
+ M justfile
+ M pyproject.toml
+ M requirements/tiers/log.md
+ M requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-074.md
+ M requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-075.md
+ M requirements/tiers/swrs/rendering-core/index.md
+ M scripts/version.py
+ M src/page/modules/vegaPreview.ts
+ M test/build/test_plugin_manifests.py
+ M test/build/test_release.py
+ M test/build/test_workflows.py
+ M test/page/chartCsp.test.ts
+ M test/page/modules/vegaChart.test.ts
+ M test/security/readOnlyRoot.requirements.test.ts
+ M test/session/readOnlyImages.test.ts
+ M uv.lock
+?? .codex-plugin/
+?? .codexignore
+?? .github/dependabot.yml
+?? .plugin-scanner-allowed.json
+?? .secrets.baseline
+?? .semgrep/
+?? .semgrepignore
+?? SECURITY.md
+?? scripts/security_scan_summary.py
+?? test/build/test_security_scan_summary.py
