@@ -49,11 +49,11 @@ behaviour; the record's key (`release`) is unchanged, so nothing needs migrating
 
 ## Known gaps
 
-- `just test` took 299 s on a machine shared with other sessions and 143 s at the rebased head, above its 30 s allowance; the focused files run in about 8 to 41 s, the two new git-heavy `ship` tests about 10 s each. To measure again on a quiet machine.
-- The working-request test is parametrized over the kind of request only (stack, ready), not over mode and destination; those are covered by the first test.
-- The five card sentences were edited against the base of this branch; the batch's other card changes are not in it, so they are re-read at the rebased head.
-- The local long gate (`scenario`, for Windows coverage) is waived for this request and was not run; the pipeline's `just scenario (ubuntu-latest)` passed at the pushed head. The scenario drops requests in about ten places, and a drop of a shipped request with a started request above it now adds lines.
-- A commit rewritten while a conflict was resolved is another patch and is not detected (out of scope, as for a release).
+- `just test` runs above its 30 s allowance. It took 299 s on a machine shared with other sessions and 143 s at the rebased head; the focused files run in about 8 to 41 s, the two new git-heavy `ship` tests about 10 s each, to measure again on a quiet machine.
+- The working-request test is parametrized over the kind of request only. Mode and destination are covered by the first test.
+- The five card sentences were edited against a base that lacks the batch's other card changes. They are re-read at the head those changes land on.
+- The local long gate is waived for this request. The pipeline's `just scenario (ubuntu-latest)` passed at the pushed head, and the scenario drops requests in about ten places, where a drop of a shipped request with a started request above it now adds lines.
+- A commit rewritten while a conflict was resolved is another patch and is not detected. This is out of scope, as for a release.
 
 <details>
 <summary>Details</summary>
@@ -85,7 +85,7 @@ Users see `do not merge: carries <cr>'s changes` and a route after dropping an o
 - [x] Evidence: before at `e3a7f3a`, after at `72e905f` (carried from `a85f463`): a 15-case probe drives the CLI on prepared batches (drop in a stack, a series and a parallel batch; middle of three; held and parked; two marks; `cancel`), and the seven focused test files pass (130 tests)
 - [x] Review: approved at `72e905f` (carried from `a85f463`, itself carried from `2b67758`: the same diff, rebased clean)
 - [x] Verified at `72e905f` (carried from `a85f463`: clean rebase, identical tree)
-- [ ] CI green at `<sha7>`
+- [x] CI green at `72e905f`: `gh pr checks 503`: `just check` (macos, ubuntu, windows), `just eval-dry-run` and `just scenario` (ubuntu) pass
 
 ## Internal references
 

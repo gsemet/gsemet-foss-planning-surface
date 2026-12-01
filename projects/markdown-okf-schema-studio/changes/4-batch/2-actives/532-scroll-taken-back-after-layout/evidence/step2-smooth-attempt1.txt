@@ -1,0 +1,18 @@
+--enable-smooth-scrolling, wheel 300: 2 distinct scrollY over 90 frames -> 300, 600
+--enable-smooth-scrolling, PageDown: 11 distinct scrollY over 90 frames -> 300, 303, 330, 386, 467, 565, 662, 742, 796, 822, 825
+--enable-features=SmoothScrolling, wheel 300: 2 distinct scrollY over 90 frames -> 300, 600
+--enable-features=SmoothScrolling, PageDown: 2 distinct scrollY over 90 frames -> 300, 825
+--enable-smooth-scrolling + ignore --disable-field-trial-config, wheel 300: 2 distinct scrollY over 90 frames -> 300, 600
+--enable-smooth-scrolling + ignore --disable-field-trial-config, PageDown: 10 distinct scrollY over 90 frames -> 300, 325, 377, 455, 551, 650, 733, 791, 820, 825
+channel chromium (new headless) + --enable-smooth-scrolling, wheel 300: 2 distinct scrollY over 90 frames -> 300, 600
+channel chromium (new headless) + --enable-smooth-scrolling, PageDown: 10 distinct scrollY over 90 frames -> 300, 306, 339, 403, 494, 599, 696, 770, 812, 825
+headed + --enable-smooth-scrolling, wheel 300: 2 distinct scrollY over 90 frames -> 300, 600
+headed + --enable-smooth-scrolling, PageDown: 9 distinct scrollY over 90 frames -> 300, 337, 400, 489, 593, 692, 767, 811, 825
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32042.5288
