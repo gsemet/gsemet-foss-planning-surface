@@ -36,7 +36,9 @@ diagram element:
 - Built-in PlantUML engine: when it answers with a picture of its own error (the "[From ... (line N) ]"
   banner, an unsupported diagram kind, JSON or YAML data that does not parse, the EBNF "Syntax error!"),
   the figure is now marked as failed, whatever the picture draws around the message (a title, a
-  background, a theme).
+  background, a theme). The kind is read from the start line as the engine reads it, so a suffixed
+  start word such as `@startjson5`, `@startjsonc`, `@startyaml_x`, `@startebnf2` or `@startEBNF123`
+  keeps its kind.
 - Requirements, the charts page of the user documentation, the changelog and the tests follow.
 
 ## Approved requirements changed
@@ -85,9 +87,9 @@ behaviour.
   the picture shows as before and the source stays under it, closed.
 - Such a picture is known by its words, not by its layout: the figure failed when the texts of the
   picture, joined and with spaces ignored, write one of the engine's messages more often than the source
-  does outside its PlantUML comments. The JSON, YAML and EBNF messages count only when the source's first
-  `@start` line is of that kind. A drawn diagram that writes these words therefore stays drawn
-  (exceptions in Known gaps).
+  does outside its PlantUML comments. The JSON, YAML and EBNF messages count only when the word after the
+  source's first `@start` line begins with that kind, in any case, as the engine reads it (`@startjson5`
+  is JSON). A drawn diagram that writes these words therefore stays drawn (exceptions in Known gaps).
 - The hidden or shown choice is a style sheet rule on the render state, so the export decides the same
   way as the preview.
 - The find bar does not search again by itself when a render state changes after a search: a figure
@@ -99,8 +101,12 @@ Each case below hides or shows the source against the rule. A hidden source was 
 
 - A failing JSON, YAML or EBNF diagram counts as drawn, source hidden, when that kind is reached only
   through `!include` (the diagram's own first `@start` line is another one).
-- A failing diagram that starts with a suffixed start word the engine still reads as its kind
-  (`@startjson5`, `@startjsonc`, `@startebnf2`, `@startebnfx`) counts as drawn, source hidden.
+- The start line is read as `@plantuml/core` 1.2026.9 was seen to read it: the first line that begins
+  with `@start` in lower case, after control characters, spaces or no-break spaces, inside a `/' '/`
+  comment of several lines too. The kind word is matched by its start, in any case. Start lines made by
+  the preprocessor or by an include, and other characters before `@start`, were not probed; a form the
+  engine reads otherwise would be a miss or a false alarm. The broad probe of every style and theme used
+  plain start words; suffixed ones were probed on targeted cases only.
 - A failed diagram counts as drawn, source hidden, when its source also writes the engine's message where
   the error picture does not draw it: in a legend, header or footer of a JSON or YAML diagram; in the
   title or a legend of an unsupported diagram kind; in a title, legend or other text of an empty
