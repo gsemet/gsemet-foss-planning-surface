@@ -18,3 +18,9 @@ Destination: running batch batch-11.
 5. sec-scan-ci-Q5, reporting: "A. GitHub private report". SECURITY.md points to GitHub private vulnerability reporting; the owner turns it on in the repository settings (owner action in the PR body).
 6. sec-scan-ci-Q6, manifest URLs: "A. LICENSE + SECURITY.md". terms → LICENSE on GitHub; privacy → a "Privacy" section of SECURITY.md saying the extension and the skill collect and send no data.
 7. sec-scan-ci-Q7, secret scanner: "B. detect-secrets (PyPI)". detect-secrets from PyPI, pinned by uv.lock, replaces gitleaks (constitution section 5 holds; departs from Q2's named tool by the owner's choice).
+
+## Series 3 (2026-12-01)
+
+8. sec-scan-ci-Q8, plugin-scanner: "A. Allowance list". plugin-scanner 3.61.0 runs in the job; the summary script judges its findings against a committed allowance list (file, rule, reason). The vegaPreview comment and the two PRIVATE-KEY-MATERIAL constants are reworded; the deliberate files (esbuild.mjs `new Function`, the test lines using `eval`) are allowed. A high or critical finding not on the list fails the build.
+
+Issue comment on #556: approved by the owner (2026-12-01), with the plugin-scanner line adjusted to Q8.

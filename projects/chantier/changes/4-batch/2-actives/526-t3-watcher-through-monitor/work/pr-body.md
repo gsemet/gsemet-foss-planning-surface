@@ -76,7 +76,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 
 ## Changes
 
-- `host_rows.py`: a row may hold `ways` (`HostWay`: tool, means of 1 to 4 lines, mark), refused with file, row and way index when unreadable, and printed by `chantier host` and the briefs.
+- `host_rows.py`: a row may hold `ways` (`HostWay`: tool, means, mark; tests hold the shipped ways to 1 to 4 lines of means), refused with file, row and way index when unreadable, and printed by `chantier host` and the briefs.
 - `references/hosts/t3code.json`, row `run-watcher`: the choice of the way, the scheduled task, and the two ways. `references/hosts/claude-code.json`, same row: first and third lines.
 - `hub/autostart.py` and `hub/watch.py`: a watcher run with `--stream` prints `--stream` in its restart commands; the first start line keeps its host's form.
 - Cards: the watcher start rules (the cards for starting and waking a Foreman included), the restart rules at an expiry or an end and the 2-hour line (the host row wins), T3 Code's heartbeat, the batch close and the pause (delete your own watcher task).
@@ -96,11 +96,11 @@ The text of a host row, of the role briefs that print it, of several instruction
 
 ## Impacts
 
-By its instructions, a T3 Code session with `Monitor` is woken by each event without restarting the watcher, and while a batch runs or is paused a T3 Code session is also woken every 30 minutes by the scheduled task or the `Monitor` expiry. On Claude Code, the instructions arm the watcher again at `Monitor`'s expiry only while a batch runs or is paused. The watcher's restart lines show `--stream` when it streams. No visual change.
+By its instructions, a T3 Code session with `Monitor` is woken by each event without restarting the watcher. While a batch runs or is paused, a T3 Code session that runs a watcher is also woken by the 30-minute scheduled task, which is never armed beside a heartbeat, and one with `Monitor` at each 30-minute expiry. On Claude Code, the instructions arm the watcher again at `Monitor`'s expiry only while a batch runs or is paused. The watcher's restart lines show `--stream` when it streams. No visual change.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code, at `051ad38`): host row ways and their refusals, the shipped T3 Code and Claude Code rows, the printed restart commands of a streaming and a plain watcher
+- [x] New or changed tests at `051ad38`: host row ways and their refusals, the shipped T3 Code and Claude Code rows, the printed restart commands of a streaming and a plain watcher. The tests of the new behaviour fail on the previous code (`f2035ac`); the cases that guard unchanged behaviour (Claude Code's restart commands, T3 Code's first start line) and the two raised brief size limits pass there
 - [x] Local gates at `051ad38` (Windows): `just check` (2970 passed, 19 skipped), `just eval-dry-run` (26 of 26 cases)
 - [x] Evidence: `chantier host run-watcher` for T3 Code and Claude Code and real isolated watcher runs, before at `f2035ac`, after at `051ad38`
 - [x] Review: approved at `051ad38`
