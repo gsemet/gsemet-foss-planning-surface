@@ -347,7 +347,7 @@ unsupported	other attributes and style	anyattr:xmlns	fails R2	pass	chtdrawn_00@l
 unsupported	other attributes and style	anyattr:y	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	anyval:fill=#000000	fails R1	base_unsupported@dark	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	anyval:fill=#FFFFFF	fails R1	base_unsupported@light	chtdrawn_00@dark	r3_author_colors@dark
-unsupported	other attributes and style	anyval:font-family=monospaced	fails R3	pass	pass	twin_unsupported@light
+unsupported	other attributes and style	anyval:font-family=monospaced	fails R2	pass	r_style_banner@light	twin_unsupported@light
 unsupported	other attributes and style	anyval:font-family=sans-serif	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	anyval:font-size=12	fails R2	pass	chtdrawn_11@light	twin_banner@light
 unsupported	other attributes and style	anyval:font-weight=bold	fails R2	pass	chtdrawn_01@light	r3_author_colors@light
@@ -526,7 +526,7 @@ unsupported	other attributes and style	val:svg@width=751	fails R1	base_unsupport
 unsupported	other attributes and style	val:svg@xmlns=http://www.w3.org/2000/svg	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	val:text@fill=#000000	fails R1	base_unsupported@dark	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	val:text@fill=#FFFFFF	fails R1	base_unsupported@light	chtdrawn_00@dark	r3_author_colors@dark
-unsupported	other attributes and style	val:text@font-family=monospaced	fails R3	pass	pass	twin_unsupported@light
+unsupported	other attributes and style	val:text@font-family=monospaced	fails R2	pass	r_style_banner@light	twin_unsupported@light
 unsupported	other attributes and style	val:text@font-family=sans-serif	fails R2	pass	chtdrawn_00@light	r3_author_colors@light
 unsupported	other attributes and style	val:text@font-size=12	fails R2	pass	chtdrawn_11@light	twin_banner@light
 unsupported	other attributes and style	val:text@font-weight=bold	fails R2	pass	chtdrawn_01@light	r3_author_colors@light

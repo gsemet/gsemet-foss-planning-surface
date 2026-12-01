@@ -12,8 +12,8 @@
   "dark": 10
  },
  "drawn @startebnf": {
-  "light": 158,
-  "dark": 158
+  "light": 163,
+  "dark": 163
  },
  "drawn @startexplainchart": {
   "light": 1,
@@ -92,8 +92,8 @@
   "dark": 11
  },
  "drawn @startuml": {
-  "light": 301,
-  "dark": 301
+  "light": 306,
+  "dark": 306
  },
  "drawn @startwbs": {
   "light": 8,
