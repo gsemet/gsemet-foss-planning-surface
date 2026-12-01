@@ -22,7 +22,7 @@ const startWord = (written) => {
 const countMessage = (text, message) => text.match(message)?.length ?? 0;
 module.exports = (svg, source) => {
   const written = source.replace(PLANTUML_COMMENT, "");
-  const word = startWord(written);
+  const word = startWord(source);
   const compactWritten = written.replace(/\s+/gu, "");
   const compactDrawn = Array.from(svg.matchAll(SVG_TEXT), (match) => match[1]).join("").replace(/\s+/gu, "");
   return ENGINE_MESSAGES.some((entry) => (entry.kind === undefined || word?.startsWith(entry.kind) === true)

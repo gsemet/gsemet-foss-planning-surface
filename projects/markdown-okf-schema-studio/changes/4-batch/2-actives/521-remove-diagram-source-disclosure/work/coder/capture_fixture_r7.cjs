@@ -32,6 +32,8 @@ const ADDED = [
   ["error", "an EBNF rule that fails, after @startebnf2", ["@startebnf2", 'a = [ "x" ;', "@endebnf"]],
   ["error", "an EBNF rule that fails, after @startebnfx", ["@startebnfx", 'a = [ "x" ;', "@endebnf"]],
   ["error", "an EBNF rule that fails, after @startEBNF123 under !theme blueprint", ["!theme blueprint", "@startEBNF123", 'a = [ "x" ;', "@endebnf"]],
+  ["error", "JSON that does not parse, after @startjson5 inside a /' '/ comment of several lines", ["/'", "@startjson5", "'/", BAD_JSON]],
+  ["error", "YAML that does not parse, after @startyamlx inside a /' '/ comment of several lines", ["/' note", "@startyamlx", "'/", ...BAD_YAML]],
   ["rendered", "a JSON value that is the JSON message, after @startjson5", ["@startjson5", JSON.stringify({ a: J }), "@endjson"]],
   ["rendered", "a YAML title that is the YAML message, after @startyamlx", ["@startyamlx", "title Your data does not sound like YAML data", "a: 1", "@endyaml"]],
   ["rendered", "an EBNF terminal that says Syntax error!, after @startebnf2", ["@startebnf2", 'a = "Syntax error!" ;', "@endebnf"]],
