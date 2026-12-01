@@ -19,7 +19,7 @@ Each joined file starts with the first part's heading minus its ` (part k of n)`
 The choices:
 
 - The join is scripted and proved by a script that rebuilds each expected file from the base's parts (`git show`) and compares it byte for byte with the file at the head; the script is not committed.
-- Four lines named a part by its number. Three are edited as the specification lists; the fourth is a `main-checkout` line that the specification does not list and is kept word for word (see Known gaps).
+- Four places named a part by its number: three are edited as the specification lists, and the fourth, the end of `main-checkout`'s first paragraph ("The steps: part 2."), is dropped the same way as the first (the steps follow right after it).
 
 ## Blast radius
 

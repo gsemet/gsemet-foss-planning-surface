@@ -15,7 +15,7 @@ What changes, before and after:
 | `uv.lock`, `okf-schema` | 0.18.1 | 0.19.0 (its source archive and wheel only) |
 | `requirements/tiers/log.md` | | one dated entry for the move |
 
-`okfreq validate` on the same bundle, with the same flags as the `justfile` passes:
+`okfreq validate` on the same bundle, with the flags of `just requirements-lint`:
 
 | | 0.18.1 | 0.19.0 |
 | --- | --- | --- |
@@ -70,14 +70,16 @@ tests do not import it. `git revert` restores 0.18.1.
 - [x] Requirements: No behaviour change; `just requirements-update` leaves the bundle unchanged
       (only `requirements/tiers/log.md` differs, by its new entry)
 - [x] Changelog: No user-facing change (a `build` change)
-- [ ] Local gates: `just requirements-lint` (1231 requirements, 0 errors, 35 warnings),
+- [x] Local gates at e7e1ec1: `just requirements-lint` (1231 requirements, 0 errors, 35 warnings),
       `just requirements-update`, `just requirements-report`, `just check`, `just preflight`
-- [ ] Review
-- [ ] CI green
+      (the Windows static stage); all pass
+- [x] Review: approved, committed as e7e1ec1
+- [x] CI green at e7e1ec1: `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph` and
+      `report`; the real VS Code jobs are skipped on a pull request
 
 ## Known gaps
 
-None yet.
+None.
 
 ## Autonomous decisions
 
