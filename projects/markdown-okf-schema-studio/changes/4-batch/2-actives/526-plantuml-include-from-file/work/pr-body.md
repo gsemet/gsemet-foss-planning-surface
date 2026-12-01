@@ -24,8 +24,9 @@ sequenceDiagram
   H->>P: text of the file next to the base
 ```
 
-Before this change the second and third steps did not exist: the host only accepted a `from` it had
-given in an earlier include answer, so the first include of such a diagram was refused.
+Before this change the render gave the host no list of bases, so the second step did not exist: the
+HTML already carried the base, but the host only accepted a `from` it had given in an earlier
+include answer, and the first include of such a diagram was refused.
 
 ## Changes
 
@@ -50,6 +51,13 @@ A visible change, with the built-in engine:
 | Java engine (`useJar`), trusted workspace | the JAR reads the includes | unchanged |
 | Editor host that cannot run processes | always the built-in engine, refused | as the first row |
 
+The two cases, drawn from the real render, page and preview controller (outside a VS Code window):
+
+| Case | Before | After |
+| --- | --- | --- |
+| A `{uml}` diagram file with `!include` | ![Before: the diagram file shows that participants.puml could not be read](https://github.com/user-attachments/assets/7cf15e13-bbaa-4c27-842d-ed69fee813fe) | ![After: the Writer and Reviewer diagram is drawn](https://github.com/user-attachments/assets/cef23c88-7439-44b3-979d-65c0fe7fa301) |
+| A diagram in an included document | ![Before: the included diagram shows that roles.puml could not be read](https://github.com/user-attachments/assets/49ae0642-6fd9-42ef-a50a-abe03a70d902) | ![After: the Author and Editor diagram is drawn](https://github.com/user-attachments/assets/73f58c5f-a643-4ea8-9b0a-5bfc8f4ec77a) |
+
 ## Blast radius
 
 Grade: 1
@@ -60,7 +68,8 @@ the shown document named, and the read rules still apply to each file.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): 8 of the 43 tests of the changed test
+      files fail on the previous code
 - [x] Requirements: SwRS DIAG-053 and DIAG-068 updated, markers in code and tests,
       `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
@@ -68,7 +77,9 @@ the shown document named, and the read rules still apply to each file.
       pass and 8 are skipped, 56 and 116 more tests pass. At 1ea4cd7, where only the changelog line
       changed, `just release-notes-check`: pass
 - [x] Review: approved, committed as 1ea4cd7b0df8840d9a1ebb1bcaffa42e0f729c39
-- [ ] CI green
+- [x] CI green: at 1ea4cd7, 7 checks pass (checks, report, static, static-windows,
+      viewer-graph, visual, visual-2); 10 jobs are skipped on pull requests, among them the real
+      VS Code jobs
 
 ## Autonomous decisions
 
@@ -84,12 +95,17 @@ the shown document named, and the read rules still apply to each file.
 
 - A render that writes more than 1024 distinct include bases keeps only the last 1024: the top-level
   includes of the first ones are refused.
-- In the side-by-side comparison with the last commit, a diagram of the old text whose including file
-  the current render no longer names (for example a removed `{include}`) still has its includes
-  refused, as before this change.
+- In the side-by-side comparison with the last commit, a `{uml}` diagram that only the old text
+  holds has its top-level includes refused, as before this change, when no render the preview
+  applied since it last followed another document named its file (for example when the preview is
+  opened after the diagram was removed). A diagram inside a removed `{include}` is not shown in the
+  comparison.
+- Not run in a real VS Code window, nor with the Java engine: the proof drives the real render, page
+  and preview controller outside VS Code, and the real VS Code jobs run on pushes to `main`.
 
 ## Internal references
 
 - CR-526 `include-fix`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
