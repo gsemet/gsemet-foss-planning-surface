@@ -30,7 +30,9 @@ Nothing by design: no file of the repository changes on a green run, no PR is op
 - It runs on Windows, locally. CI's `just scenario (ubuntu-latest)` job stays the pipeline's own
   coverage and is not this run (AGENTS.md: no Windows run covers the merged result of a stack).
 - It starts first in batch-33, with no `after`, so that a red result is known early, before the
-  stack's top gate (the owner's defaults for the night).
+  stack's top gate (the owner's defaults for the night). Its worktree starts on main's head, not on
+  the stack's top: with no `after` there is no carried work of CR-516 or CR-517, and the head under
+  test is main's alone (last answer, point 2).
 - No fallback: if `scenario` cannot run on this machine (a missing tool, a runner refusing), the
   Driver stops and reports the refusal with its exact text; it does not run another command, a
   subset of the scenario or the same gate on another machine.
@@ -41,9 +43,13 @@ Nothing by design: no file of the repository changes on a green run, no PR is op
   first line (CR, branch, full SHA), its last line (the result), the three `merge-base` checks and
   their outcome, and the run's start and end times. The record holds no username and no home
   folder path: a log line that shows one is shortened or quoted with the path replaced.
-- No PR, no commit, no push: the record stays in the planning folder. The CR then leaves
-  CR-524's waits (the owner's defaults), as the batch's brief already describes for a CR taken out
-  of the release's waits. How the CR itself ends in the batch is the open question below.
+- No PR, no commit, no push: the record stays in the planning folder. A green run ends with no
+  diff, no PR and no round: the Driver hands the CR back with the evidence file and says that no
+  change is to merge. The CR stays in batch-33, handed back, and leaves CR-524's waits by the
+  Chief of Staff's `order after CR-524 --remove` (the owner's defaults, last answer, point 1).
+- It leaves the batch by `order drop <cr> --note trash`, on the owner's own word at the morning
+  report. The Chief of Staff asks nothing before that and chooses no destination. No new CLI verb,
+  option or rail is added for it.
 
 ### A red run (the owner's answer 1)
 
@@ -69,10 +75,13 @@ Nothing by design: no file of the repository changes on a green run, no PR is op
 | 5 | Green: the run's output is recorded in the CR's folder, no PR, and the CR leaves CR-524's waits | defaults answer |
 | 6 | Red: fixed here, and the fix joins the stack like the others | defaults answer |
 | 7 | A card sentence only where an old one becomes false; `AGENTS.md` only where a rule becomes false; tests parametrized in existing files (30 s of `just test`); a cause unfound after a time-boxed look goes in Known gaps and the rest ships | defaults answer |
+| 8 | A green run ends with no diff, PR or round; the CR stays handed back with the evidence file, leaves CR-524's waits, and leaves the batch by `order drop <cr> --note trash` on the owner's word at the morning report; no new CLI verb | last answer, point 1 |
+| 9 | Its worktree starts on main's head, not the stack's top; the Driver checks with `git merge-base --is-ancestor` that the head holds the three CRs | last answer, point 2 |
 
-The last answer of `02-answers.md` (the defaults for the night) was taken for the owner, on the word « Stop les questions »
-(2026-12-01), from an advisor that read the code at 5776b305: its points 4 to 7 are the Chief of
-Staff's cautious defaults, not the owner's own words.
+The defaults answer of `02-answers.md` (the night's defaults) and the answers to the spec-writer's two
+questions (the last answer) were taken for the owner, on the word « Stop les questions » (2026-12-01), the
+first from an advisor that read the code at 5776b305: decisions 4 to 9 are the Chief of Staff's
+cautious defaults, not the owner's own words.
 
 ## Out of scope
 
@@ -93,11 +102,5 @@ Staff's cautious defaults, not the owner's own words.
 
 ## Questions for the Chief of Staff
 
-1. **How does a CR with no change end on green?** It has no diff, no PR and no round. Does it
-   leave batch-33 by a drop to the trash or the archive with its record, or does it stay as done by
-   a verb the CLI offers? The specification does not decide it; the Driver needs the verb named
-   before it ends.
-2. **Which batch position does it hold?** The defaults say first, with no `after`. In a stack
-   batch with a chain, say whether its worktree starts on main or on the stack's current top, since
-   the head under test must be main's (the three `merge-base` checks hold for either, but a stack
-   top would also carry CR-516 and CR-517's unmerged work).
+None open. The two questions of the first draft are answered (last answer, points 1 and 2) and
+folded into "A green run" and "The run" above.

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Windows long gate on main after any-cr-leaves-a-batch",
+  "summary": "Run the local long gate (scenario) on Windows at a main head holding CR-525, CR-526 and CR-515. Green: a record in the CR's folder, no PR, the CR stays handed back. Red: fixed here and joins the stack. Starts first, on main's head.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e81ef5baee5db4611e465cf3590f5fd8d3f2dd9a09a20402290e5ac4116c3f3a",
+    "02-answers.md": "edf392ea3f103314f28ae7675e64dc3afaa4f052f6221b86d551cdd81ae60e70",
+    "03-change-spec.md": "95b697c1ebbe26010a19a05ca4257eb69f4a841263435e85f182fabdb21f49b4",
+    "intake/request.md": "1eaead103261cf8bca56fff6af53214eb48b836f6fbdb6254c5886705cfa1d50"
+  },
+  "summarized": "2026-12-01T19:46:35Z"
+}
