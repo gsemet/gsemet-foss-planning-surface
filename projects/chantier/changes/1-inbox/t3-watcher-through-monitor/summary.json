@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "title": "On T3 Code, the watcher streams through Monitor and a task keeps it",
-  "summary": "Specified for batch-32. On T3 Code, an agent with Monitor runs the watcher streaming and re-arms it every 30 minutes; others keep the background command. Each way is one host-data entry a tester adds. A scheduled task restarts a dead watcher until the batch closes. README: best on Claude Code.",
+  "summary": "Specified for batch-32. On T3 Code, an agent with Monitor runs the watcher streaming and re-arms it at each expiry; others keep the background command. Each way is one host-data entry a tester adds. A scheduled task restarts a dead watcher; Foreman deletes it at final, CoS at close.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "5e4ff892da630fc6c96c42527633da1fefaa48708ba50c57e920867ee13dd299",
     "02-answers.md": "75746b796d7d15f4752e8598ce5a91e0cffba80b82482cd3ba360d5e5f07fd65",
-    "03-change-spec.md": "a5253c21815eae641e07f63d1011594d598161fdbd587bc343550771e4dc5f1e",
+    "03-change-spec.md": "e09c8de4a2c9551e0913e067e0cfb2ec85a342eb849821eca4c4f7c219b995c2",
     "intake/request.md": "0bd99b73218fd45a5a19d4533e883eeb77c30cd37d140681ee7a1d0c95781201",
-    "intake/trial-result.md": "bcfe1b235a02f48ac6f25c1b3d6a826cbda25b78e6ed354dc772b9e08d48fb1c"
+    "intake/trial-result.md": "137e9fc0ad9b54cf26fba14523df6bdae88d0d6607875cbe248a7b253bdce57e"
   },
-  "summarized": "2026-12-01T13:15:00Z"
+  "summarized": "2026-12-01T13:19:39Z"
 }

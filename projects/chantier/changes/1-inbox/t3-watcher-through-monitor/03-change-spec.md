@@ -8,7 +8,8 @@ event and wakes the session at each one, instead of ending and being started aga
 When `Monitor` expires (30 minutes at most), the session arms it again. An agent without `Monitor`
 keeps today's background command, which ends at each event. Every such session also has one
 scheduled task that checks its watcher and starts it again, so that a watcher the host stopped does
-not stay dead; the task goes away when the batch closes.
+not stay dead; the Foreman deletes its own at its `final`, the Chief of Staff its own when the batch
+closes.
 
 The way is chosen by the tools the session really has, not by the provider's or the host's name.
 Each way is one small entry of the host's data (the tool it needs, what to do, tried or not), so
@@ -43,7 +44,15 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   a background shell is stopped after at most 2 hours, which killed the Chief of Staff's watcher in
   a quiet period; on the Antigravity provider (Gemini) there is no `Monitor`, the end of a
   background command wakes the agent and a printed line does not, and T3 Code's `schedule_task`
-  tools are declared to it.
+  tools are declared to it, not run.
+- `schedule_task` run on the Claude provider (`intake/trial-result.md`, its last section): the Chief
+  of Staff's thread called it with `bindToCurrentThread: true` and an interval schedule
+  (`{"type":"interval","everyMs":3300000}`); the result held `scheduledTaskId`, `boundThreadId` and
+  `nextRunAt`. The task fired during a turn; its prompt arrived once that turn had ended, headed as
+  sent by the scheduled task; it found the watcher stopped and started it again;
+  `list_scheduled_tasks` then showed `lastRunStatus: succeeded`. The Foreman's heartbeat task woke
+  its thread several times. `delete_scheduled_task` was not run; nothing was run on another
+  provider.
 
 ## 1. A host row can hold ways
 
@@ -52,7 +61,8 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
 - A row may carry an optional `ways` list, in the JSON of any host. Each way is an object with
   `tool` (the name of the tool the session must have, as the session sees it in its own tool list,
   or a plain description for the way any agent has, such as `a background command`), `means` (1 to
-  4 lines, 160 characters at most each, no history: the same `HISTORY` check as a row's means) and
+  4 lines, 160 characters at most each, no history: the same `HISTORY` check as a row's means;
+  a way's minimum is one line, a row's stays two) and
   `mark` (`proved` or `untested`). A new frozen dataclass `HostWay` holds it; `HostRow` gains
   `ways: tuple[HostWay, ...]`, empty when the key is absent. A bad way is the same precondition
   failure as a bad row, naming the file, the row and the way's index.
@@ -64,7 +74,7 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   `    This path was never tried for real here.` (`UNTESTED`, indented). `chantier host` and the
   briefs print the ways with no other change.
 - Adding a way is one JSON object in the host's file and one paragraph in its proof file (section
-  4); no code changes. `docs/proofs/t3code.md` says so in one short "Adding a way" paragraph under
+  2); no code changes. `docs/proofs/t3code.md` says so in one short "Adding a way" paragraph under
   `## run-watcher` (a `###` heading, so the proof-heading test still matches).
 - No other host's row gains ways in this change.
 
@@ -73,30 +83,52 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
 `references/hosts/t3code.json`, row `run-watcher` (roles `foreman`, `chief-of-staff`, mark
 `untested`):
 
-- Its means (at most 4 lines), in substance:
-  1. Use the first way below whose tool is in this session's own tool list; with none, the last.
-  2. Also arm one recurring `schedule_task` bound to this thread (`bindToCurrentThread: true`), at
-     the interval of question 1, whose prompt runs `$CHANTIER status` and, on its
-     `watch: not running` line, starts the watcher again by this row; keep its `scheduledTaskId`.
-  3. Delete it with `delete_scheduled_task` when the batch closes, never at a pause; it is not the
-     heartbeat (`host-heartbeat-t3code.md`), which ends at every pause.
-- Way 1, `tool: "Monitor"`, mark `untested`:
-  - Run the printed command with ` --stream` added, through `Monitor`, with the longest timeout it
-    accepts; each block (closed by `... still watching`) wakes the session.
-  - At its end (its expiry), while the batch runs or is paused awaiting the owner's merges, start
-    it again at once with the command its last `still watching` line printed, as is.
-- Way 2, `tool: "a background command"`, mark `untested`: today's means, unchanged in substance:
-  the printed command as is in a background shell (it ends after each event block, and its end
-  wakes the session), and the printed `watch --once` at each user message until a wake at the
-  command's end is confirmed for the session's agent.
+- Its means, four lines (the scheduled task's content spread over lines 2 to 4; its interval is
+  question 1), then its two ways, in substance (one line each, each at most 160 characters as
+  measured here: 91, 151, 143, 127; 148, 154; 115, 125; the coder may reword within that bound
+  and the substance):
+
+  ```text
+  means:
+  Use the first way below whose tool is in this session's own tool list; with none, the last.
+  Also arm one recurring `schedule_task` bound to this thread (`bindToCurrentThread: true`, an interval schedule); keep the `scheduledTaskId` it returns.
+  Its prompt runs `$CHANTIER status` and, on its `watch: not running` line, starts the watcher again by this row; it is not the heartbeat's task.
+  Delete it with `delete_scheduled_task`: the Foreman at its `final`, the Chief of Staff when the batch closes; never at a pause.
+  way 1, tool "Monitor", untested:
+  Run the printed command with ` --stream` added, through `Monitor`, with the longest timeout it accepts; each block (`... still watching`) wakes you.
+  At its expiry, while the batch runs or is paused for merges, run again the command the last `still watching` line printed, else the one it was armed with.
+  way 2, tool "a background command", untested:
+  Run the printed command as is in a background shell: it ends after each event block, and its end wakes the session.
+  At each user message, run the printed `watch --once` until a wake at the command's end is confirmed for this session's agent.
+  ```
+
+- Way 1's restart at `Monitor`'s expiry: the command the last `still watching` line printed (it
+  carries `--stream`, section 3); else, when `Monitor` expired before any event block, the command
+  it was armed with (already with `--stream`).
+- Way 2 is today's means, unchanged in substance.
 - The scheduled task is for every session that runs a watcher on T3 Code, whatever its way: the
-  Chief of Staff (in Foreman mode or in direct mode) and the Foreman, each in its own thread. It
-  stays during a pause in which merges are awaited, and is deleted when the batch closes.
-- `docs/proofs/t3code.md`, `## run-watcher`: one paragraph per way: `Monitor` offered by the Claude
-  Code harness on the Claude provider, not tried, capped at 30 minutes; the background command, its
-  end seen waking the Antigravity agent (`gemini-4-neon`) and the Claude provider's thread, a printed
-  line not waking the Antigravity agent; the 2-hour stop of a background shell seen on the Claude
-  provider; `schedule_task` not run. The row and both ways stay `untested`; `Monitor` on T3 Code is
+  Chief of Staff (in Foreman mode or in direct mode) and the Foreman, each in its own thread. No
+  pause deletes it. The Foreman deletes its own at its `final`, where its job ends; the Chief of
+  Staff deletes its own when the batch closes, so its task covers the pause in which the owner's
+  merges are awaited (section 4 names the cards).
+- `docs/proofs/t3code.md`, `## run-watcher`: "Untested in a live T3 Code session." gives way to:
+  - `Monitor`: offered by the Claude Code harness on the Claude provider, not by the `t3-code`
+    server; capped at 30 minutes by its description; not tried.
+  - The background command: its end seen waking the Antigravity agent (`gemini-4-neon`) and the
+    Claude provider's thread; a printed line not waking the Antigravity agent; the 2-hour stop of a
+    background shell seen on the Claude provider.
+  - The scheduled task, where its names were seen and what was and was not observed:
+    `schedule_task`, `delete_scheduled_task`, `list_scheduled_tasks` and `run_scheduled_task_now`
+    are T3 Code's tools, declared to the agent on the Claude and the Antigravity providers;
+    `bindToCurrentThread` (a parameter), the interval schedule and `scheduledTaskId` (in the result,
+    beside `boundThreadId` and `nextRunAt`) were seen in the Chief of Staff's own T3 Code thread on
+    the Claude provider, 2026-12-01, when it ran `schedule_task`. Observed: the task fired during a
+    turn and its prompt arrived once the turn had ended, headed as sent by the scheduled task; it
+    found the watcher stopped and started it again; `list_scheduled_tasks` showed
+    `lastRunStatus: succeeded` and the next run. Not observed: `delete_scheduled_task` was not run;
+    nothing was run on another provider.
+  - The "Adding a way" paragraph (section 1).
+- Marks stay as the answers say: the row and both ways stay `untested`; `Monitor` on T3 Code is
   called proved only after a real trial there.
 
 ## 3. The command the CLI prints
@@ -120,11 +152,20 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   added": becomes "the printed command as is, with no flag added but the one the host row's way
   names". Its "A host whose watcher does not wake the session" sentence stays.
 - `references/topics/watcher-pull.md`: unchanged.
-- `references/topics/batch-close-p1.md` (or the close card that lists what the steering session
-  ends at a close): one host-agnostic sentence: delete the scheduled task the host row
-  `run-watcher` armed, if any (`$CHANTIER host run-watcher`).
+- The Chief of Staff's own task, at the close: `references/topics/batch-close-p1.md`, the card the
+  Chief of Staff reads when it runs `close --yes` (topics `batch-close` and `batch-end`). In its
+  "`close --yes` only on the user's yes" item, after the worktree and branch removals of that
+  turn, one host-agnostic sentence: then delete your own scheduled task that the host row
+  `run-watcher` armed, if any (`$CHANTIER host run-watcher`). It covers direct mode too, where the
+  Chief of Staff is the steering session.
+- The Foreman's own task, at its `final`: `references/topics/retro.md`, the card the Foreman reads
+  at the pause (topic `retro`, roles `foreman` and `chief-of-staff`). In its first paragraph, "In
+  the same turn cancel the armed wake (as the host's reference says)" gains, host-agnostic: and,
+  as the Foreman, delete your own scheduled task that the host row `run-watcher` armed, if any,
+  before you send `final`. In direct mode the Chief of Staff keeps its own until the close.
 - `references/topics/host-heartbeat-t3code.md`: one sentence: the watcher's scheduled task
-  (`run-watcher`) is another task; a pause deletes the heartbeat's only.
+  (`run-watcher`) is another task; a pause deletes the heartbeat's only (the Foreman deletes its
+  watcher's task at its `final`, the Chief of Staff its own at the close).
 - `agents/` and `com.github.copilot/agents/`: unchanged (T3 Code has no agent files).
 
 ## 5. The README
@@ -145,7 +186,9 @@ sentence alone and chose both.)
 4. Q2 Sessions, A: every session that runs a watcher (Chief of Staff, Foreman, direct mode) has the
    scheduled task (section 2).
 5. Q3 Removal, A: the task stays during the pause in which merges are awaited and is deleted when
-   the batch closes (sections 2 and 4).
+   the batch closes (sections 2 and 4). Read with the Chief of Staff's fix to the first draft: the
+   Chief of Staff's task is the one that covers that pause and goes at the close; the Foreman's,
+   whose job ends at its `final`, goes there; no pause deletes either.
 6. Q4 Agents without `Monitor`, A with the owner's condition: the scheduled task for every agent on
    T3 Code; agents without `Monitor` keep the background command; `Monitor` where the agent has it;
    the way chosen by the tools the session has, each way a small entry a tester adds by a pull
@@ -161,8 +204,8 @@ sentence alone and chose both.)
 - Claude Code's and Copilot's rows, cards and printed forms (Claude Code's row still says "with no
   timeout"; see question 3).
 - `1-inbox/watcher-ends-after-2-h-with-no-event-don` and `1-inbox/a-batch-s-host-cannot-change-claude-desk`.
-- Marking any T3 Code row or way `proved`; trying `Monitor`, `schedule_task` or an `IsDaemon`
-  command for real.
+- Marking any T3 Code row or way `proved`; trying `Monitor` or an `IsDaemon` command for real;
+  running `delete_scheduled_task`, or `schedule_task` on a provider other than Claude.
 - Ways for providers not seen (Codex, Cursor, Grok, OpenCode, ...): a tester adds them later.
 - The CLI detecting the session's tools: the session picks its way by its own tool list.
 - A Driver's CI wait (`topics/ci.md`), which stays a background shell.
@@ -175,9 +218,11 @@ sentence alone and chose both.)
   under test: every way of every host has a non-empty `tool`, 1 to 4 means of at most 160
   characters with no history, a valid mark; `row_lines` prints a way's heading, its means and, when
   not proved, the indented sentence; a bad way is refused with the file, row and index named (a
-  prepared file). The shipped `t3code.json`'s `run-watcher` row has ways `Monitor` then
-  `a background command`, both `untested`, and its means name `schedule_task` and
-  `delete_scheduled_task`. The rows still hold the same capabilities on every host.
+  prepared file). Ways have their own minimum, one means line, apart from a row's two
+  (`MIN_MEANS` stays 2 for rows, a new `MIN_WAY_MEANS = 1` for ways); the maximum (4 lines) and
+  the 160 characters are the same. The shipped `t3code.json`'s `run-watcher` row has ways `Monitor` then
+  `a background command`, both `untested`, and its four means name `schedule_task`,
+  `bindToCurrentThread`, `scheduledTaskId` and `delete_scheduled_task`. The rows still hold the same capabilities on every host.
 - `scripts/cli/tests/test_watch_stream.py` (or `test_watcher_autostart.py`): with the host
   `t3code`, the `watch: not running` line is plain, and a watcher run with `--stream` prints
   `--stream` in its `still watching` line and its idle-end line; with the host `claude`, the lines
@@ -192,7 +237,8 @@ sentence alone and chose both.)
 
 1. The scheduled task's interval is not in the answers. Proposal: the T3 Code `steering_wake`
    (`15m` by default, `timing: T3 Code session:`), the heartbeat's; or a fixed 30 minutes, matching
-   `Monitor`'s expiry. Which?
+   `Monitor`'s expiry. (The trial on the Claude provider used 55 minutes, `everyMs: 3300000`.)
+   Which?
 2. The Chief of Staff's watcher runs with no batch too. With no batch, the answers say neither
    whether the Chief of Staff arms the scheduled task nor whether it re-arms `Monitor` at its expiry
    (Q1 and Q3 speak of a batch running, paused for merges, or closing). Today a plain watcher with no
@@ -203,3 +249,8 @@ sentence alone and chose both.)
    contradicts, and section 5's README sentence speaks of a 30-minute re-arm on Claude Code too.
    Answer 7 keeps the other harnesses unchanged. Leave Claude Code's row as is in this CR and file
    the correction apart?
+4. While a batch runs, the Foreman's thread already has the heartbeat, a scheduled task whose
+   `status` shows a stopped watcher (`watch: not running`). Should the watcher's own task exist
+   then too (two wakes per interval), only from the pause on, or should the heartbeat's wake
+   restart the watcher and the watcher's task serve the pause only? This specification writes the
+   first (both tasks while the batch runs), pending the answer.
