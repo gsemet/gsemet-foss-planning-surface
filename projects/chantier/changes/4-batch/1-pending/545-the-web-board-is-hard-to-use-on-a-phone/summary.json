@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make the web board usable on a phone: scroll, space, jumps",
+  "summary": "Specified: Notifications, PR and Dashboard scroll to their end; Home shows four tiles; Triage gets sticky heads and two scrollable right halves; History is tighter with a chronological / state switch kept on the device; one root fix stops the viewport jump.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "1bdc78103f431fafb3fd9f5fde8eb2eb80a2d4d1dc24e5b959d77868065a9ae5",
+    "02-answers.md": "11039a6fc2999729ed3dcac42ff691c954e3507e84b3ac4de35b256218f1ab34",
+    "03-change-spec.md": "9836f3ba176807754cb32f33a2ab7dc39b318e2f3364cbad1cda4fedca1ce8c6",
+    "intake/request.md": "1dcebf1698216ed1c28162a0087d71c9bfb8f264a9da02e496d4541dcb38b247"
+  },
+  "summarized": "2026-12-01T20:57:32Z"
+}
