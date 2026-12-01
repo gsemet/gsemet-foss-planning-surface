@@ -1,0 +1,33 @@
+extra_w_drawn_creole_ebnf@light    group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_w_drawn_creole_ebnf@dark     group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_w_drawn_creole_yaml@light    group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_w_drawn_creole_yaml@dark     group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_w_drawn_salt@light           group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_w_drawn_salt@dark            group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_w_fail_banner_1@light        group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_w_fail_banner_1@dark         group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_w_fail_ebnf_1@light          group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_w_fail_ebnf_1@dark           group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_w_fail_json_1@light          group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_w_fail_json_1@dark           group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_w_fail_unsup_1@light         group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_w_fail_unsup_1@dark          group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_w_fail_yaml_1@light          group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_w_fail_yaml_1@dark           group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_w_fail_yaml_2@light          group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_w_fail_yaml_2@dark           group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_w_fail_yaml_3@light          group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_w_fail_yaml_3@dark           group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+--- extra renders whose SVG equals another render's SVG outside the plantuml-src content:
+extra_w_drawn_creole_ebnf@dark == ['fix_04@dark']
+extra_w_drawn_creole_ebnf@light == ['fix_04@light']
+extra_w_fail_json_1@dark == ['base_json@dark', 'chtfail_02@dark', 'chtfail_33@dark', 'chtfail_34@dark', 'chtfail_35@dark', 'chtfail_36@dark']
+extra_w_fail_json_1@light == ['base_json@light', 'chtfail_02@light', 'chtfail_33@light', 'chtfail_34@light', 'chtfail_35@light', 'chtfail_36@light']
+extra_w_fail_unsup_1@dark == ['s2_git@dark']
+extra_w_fail_unsup_1@light == ['s2_git@light']
+extra_w_fail_yaml_1@dark == ['base_yaml@dark', 'chtfail_03@dark', 'chtfail_40@dark', 'chtfail_42@dark', 'chtfail_47@dark', 'fix_64@dark']
+extra_w_fail_yaml_1@light == ['base_yaml@light', 'chtfail_03@light', 'chtfail_40@light', 'chtfail_42@light', 'chtfail_47@light', 'fix_64@light']
+extra_w_fail_yaml_2@dark == ['base_yaml@dark', 'chtfail_03@dark', 'chtfail_40@dark', 'chtfail_42@dark', 'chtfail_47@dark', 'fix_64@dark']
+extra_w_fail_yaml_2@light == ['base_yaml@light', 'chtfail_03@light', 'chtfail_40@light', 'chtfail_42@light', 'chtfail_47@light', 'fix_64@light']
+extra_w_fail_yaml_3@dark == ['base_yaml@dark', 'chtfail_03@dark', 'chtfail_40@dark', 'chtfail_42@dark', 'chtfail_47@dark', 'fix_64@dark']
+extra_w_fail_yaml_3@light == ['base_yaml@light', 'chtfail_03@light', 'chtfail_40@light', 'chtfail_42@light', 'chtfail_47@light', 'fix_64@light']
