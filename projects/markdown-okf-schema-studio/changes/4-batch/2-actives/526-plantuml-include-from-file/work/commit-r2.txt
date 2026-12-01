@@ -1,0 +1,6 @@
+docs: name the pull request in the changelog line
+
+Readers of the changelog can open the discussion of the PlantUML include
+fix from its entry.
+
+Assisted-by: Claude:Sonnet-5.5

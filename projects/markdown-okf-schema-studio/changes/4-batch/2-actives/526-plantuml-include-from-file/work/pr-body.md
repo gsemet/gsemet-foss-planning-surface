@@ -61,11 +61,12 @@ the shown document named, and the read rules still apply to each file.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS DIAG-053 and DIAG-068 updated, markers in code and tests,
+- [x] Requirements: SwRS DIAG-053 and DIAG-068 updated, markers in code and tests,
       `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just preflight` on Windows (static stage) at ced2f57: pass; 5581 unit tests
+      pass and 8 are skipped, 56 and 116 more tests pass
+- [x] Review: approved, committed as ced2f570a278eb3156ffa29f60b585be2b6784b8
 - [ ] CI green
 
 ## Autonomous decisions
