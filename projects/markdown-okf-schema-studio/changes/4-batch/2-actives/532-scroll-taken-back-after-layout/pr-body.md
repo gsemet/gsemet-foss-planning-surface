@@ -28,8 +28,10 @@ Two ways to land the reader were measured, as the specification asked:
 
 Rule (a) is kept. A smooth scroll of a key (about 150 ms in Chromium) was not cut by either rule, but a
 smooth wheel or touch scroll cannot be measured in headless Chromium (a Playwright wheel is never
-animated), so (b) cannot be shown not to cut it, and the specification says to keep (a) then. The
-measurements are in the change's evidence, `step2-rule-choice.md`.
+animated), so (b) cannot be shown not to cut it, and the specification says to keep (a) when neither
+rule is shown to do both. That is a judgment on an unmeasured case, not a measured tie: (b) has the
+smaller shift, and the maintainer may prefer it (a change of the one branch and of the expected values
+of the Chromium test). The measurements are in the change's evidence, `step2-rule-choice.md`.
 
 ## Changes
 
