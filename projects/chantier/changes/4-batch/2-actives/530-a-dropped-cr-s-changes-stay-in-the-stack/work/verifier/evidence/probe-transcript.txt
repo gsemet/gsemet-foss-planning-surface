@@ -1,0 +1,168 @@
+
+=== 1 stack/change order drop
+[chief-of-staff→foreman] order O-4: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-release-one
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3461
+stack: `take stack --note "drop: CR-102 to 3-ready"`, or `[foreman→stack] note drop: CR-102 to 3-ready` to the running stack driver; then the drop steps (help stack-changes)
+
+=== status
+handed back: 🟤 PR in draft CR-103 cee https://github.com/o/r/pull/3461 | do not merge: carries CR-102's changes | `help merge`
+
+=== out-of-draft
+exit 2: error: CR-103: it stays a draft: it carries CR-102's changes
+
+
+=== next
+due: a free slot (0 of 4 held): take CR-104 (`take CR-104 --epoch 1`)
+due: order O-1 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-1 --epoch 1`
+due: order O-2 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-2 --epoch 1`
+due: order O-3 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-3 --epoch 1`
+due: order O-4 drop CR-102 3-ready: the CLI applied it; `order done O-4 --epoch 1`
+due: restack owed: CR-103 carries CR-102's changes: the stack driver rebases it without them and ships
+
+=== take D after C
+exit 2: error: CR-104 waits for CR-103 carries CR-102's changes: it starts once each is handed back ready or merged
+
+
+=== 1 stack/release order drop
+[chief-of-staff→foreman] order O-4: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-release-one
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3461
+stack: `take stack --note "drop: CR-102 to 3-ready"`, or `[foreman→stack] note drop: CR-102 to 3-ready` to the running stack driver; then the drop steps (help stack-changes)
+
+=== status
+handed back: 🟤 PR in draft CR-103 cee https://github.com/o/r/pull/3461 | do not merge: carries CR-102's changes | `help merge`
+
+=== out-of-draft
+exit 2: error: CR-103: it stays a draft: it carries CR-102's changes
+
+
+=== next
+due: a free slot (0 of 4 held): take CR-104 (`take CR-104 --epoch 1`)
+due: order O-1 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-1 --epoch 1`
+due: order O-2 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-2 --epoch 1`
+due: order O-3 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-3 --epoch 1`
+due: order O-4 drop CR-102 3-ready: the CLI applied it; `order done O-4 --epoch 1`
+due: restack owed: CR-103 carries CR-102's changes: the stack driver rebases it without them and ships
+
+=== take D after C
+exit 2: error: CR-104 waits for CR-103 carries CR-102's changes: it starts once each is handed back ready or merged
+
+
+=== 1 series/change order drop
+[chief-of-staff→foreman] order O-4: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-release-one
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3461
+series, bottom up: `take CR-103 --note "rebase: CR-102 dropped"`
+
+=== status
+handed back: 🟤 PR in draft CR-103 cee https://github.com/o/r/pull/3461 | do not merge: carries CR-102's changes | `help merge`
+
+=== out-of-draft
+exit 2: error: batch batch-01 is not a stack
+
+
+=== next
+due: order O-1 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-1 --epoch 1`
+due: order O-2 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-2 --epoch 1`
+due: order O-3 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-3 --epoch 1`
+due: order O-4 drop CR-102 3-ready: the CLI applied it; `order done O-4 --epoch 1`
+due: restack owed: CR-103 carries CR-102's changes: `take CR-103 --note "rebase: CR-102 dropped" --epoch 1`
+
+=== 1 series/release order drop
+[chief-of-staff→foreman] order O-4: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-release-one
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3461
+series, bottom up: `take CR-103 --note "rebase: CR-102 dropped"`
+
+=== status
+handed back: 🟤 PR in draft CR-103 cee https://github.com/o/r/pull/3461 | do not merge: carries CR-102's changes | `help merge`
+
+=== out-of-draft
+exit 2: error: batch batch-01 is not a stack
+
+
+=== next
+due: order O-1 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-1 --epoch 1`
+due: order O-2 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-2 --epoch 1`
+due: order O-3 add <home>\<user>\AppData\Local\Temp\pytest: the CLI applied it; `order done O-3 --epoch 1`
+due: order O-4 drop CR-102 3-ready: the CLI applied it; `order done O-4 --epoch 1`
+due: restack owed: CR-103 carries CR-102's changes: `take CR-103 --note "rebase: CR-102 dropped" --epoch 1`
+
+=== 2 middle
+[chief-of-staff→foreman] order O-1: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-b
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3469
+stack: `take stack --note "drop: CR-102 to 3-ready"`, or `[foreman→stack] note drop: CR-102 to 3-ready` to the running stack driver; then the drop steps (help stack-changes)
+
+=== 3 parallel
+[chief-of-staff→foreman] order O-1: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-b
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3463
+`take CR-103 --note "rebase: CR-102 dropped"`
+
+=== 5a never shipped
+[chief-of-staff→foreman] order O-4: drop CR-102 3-ready
+dropped CR-102 to 3-ready: 3-ready/102-release-one
+
+=== 5b merged pr abandon
+[chief-of-staff→foreman] order O-4: abandon CR-102 stop
+abandoned CR-102: 4-batch/3-done/102-release-one
+what it did stays done:
+  merged: https://github.com/o/r/pull/346
+  published: v1
+its branch and worktree are kept
+close its PR https://github.com/o/r/pull/346 (the stack driver): no branch deletion, no comment
+
+=== 6 drop working
+[chief-of-staff→foreman] order O-4: drop CR-102 3-ready
+CR-102 is live: the Foreman stops its Driver, then `chantier cancel CR-102`
+CR-103 carry CR-102's changes: do not merge them until it is out
+turn the PR of CR-103 back to draft first: https://github.com/o/r/pull/3461
+stack: `take stack --note "drop: CR-102 to 3-ready"`, or `[foreman→stack] note drop: CR-102 to 3-ready` to the running stack driver; then the drop steps (help stack-changes)
+
+=== 6 cancel
+['cancelled CR-102 to 3-ready; stopped 0: none']
+
+=== 4 held stack shipped=True
+[chief-of-staff→foreman] order O-1: drop CR-101 6-trash
+CR-101 was held; waiting with it: CR-102
+dropped CR-101: 6-trash/261201-2151-101-a
+CR-102 carry CR-101's changes: do not merge them until it is out
+stack: `take stack --note "drop: CR-101 to 6-trash"`, or `[foreman→stack] note drop: CR-101 to 6-trash` to the running stack driver; then the drop steps (help stack-changes)
+[foreman→driver CR-102] note rebase: stacked on the default branch, without CR-101
+
+=== 4 held stack shipped=False
+[chief-of-staff→foreman] order O-1: drop CR-101 6-trash
+CR-101 was held; waiting with it: CR-102: the stack driver takes it out of their branches (`take stack --note "drop: CR-101 to 6-trash"`)
+dropped CR-101: 6-trash/261201-2151-101-a
+
+=== 4 held series shipped=True
+[chief-of-staff→foreman] order O-1: drop CR-101 6-trash
+CR-101 was held; waiting with it: CR-102
+dropped CR-101: 6-trash/261201-2151-101-a
+CR-102 carry CR-101's changes: do not merge them until it is out
+[foreman→driver CR-102] note rebase: CR-101 dropped
+
+=== 4 held series shipped=False
+[chief-of-staff→foreman] order O-1: drop CR-101 6-trash
+CR-101 was held; waiting with it: CR-102: their Drivers rebase to take its commits out (the Foreman's note `rebase: CR-101 dropped`)
+dropped CR-101: 6-trash/261201-2151-101-a
+
+=== 4 held parallel shipped=True
+[chief-of-staff→foreman] order O-1: drop CR-101 6-trash
+CR-101 was held; waiting with it: CR-102
+dropped CR-101: 6-trash/261201-2151-101-a
+CR-102 carry CR-101's changes: do not merge them until it is out
+[foreman→driver CR-102] note rebase: CR-101 dropped
+
+=== 4 held parallel shipped=False
+[chief-of-staff→foreman] order O-1: drop CR-101 6-trash
+CR-101 was held; waiting with it: CR-102: their Drivers rebase to take its commits out (the Foreman's note `rebase: CR-101 dropped`)
+dropped CR-101: 6-trash/261201-2151-101-a

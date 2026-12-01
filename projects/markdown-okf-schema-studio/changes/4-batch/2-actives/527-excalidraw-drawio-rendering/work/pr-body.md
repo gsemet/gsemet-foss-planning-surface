@@ -103,6 +103,19 @@ commits and the dependency change in the lock file.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+  Requirements (all `proposed`, source files / test files):
+  - StRS DIAG-016 (an Excalidraw drawing in the page), DIAG-017 (a diagram kept in its own file)
+  - SwRS DIAG-130 (fence and body figure): `diagramFigures.ts` / `excalidrawForms.test.ts`, visual scenarios
+  - SwRS DIAG-131 (engine, bundled fonts, no request, worker or WebAssembly): `excalidrawPreview.ts`,
+    `excalidrawPlatform.ts`, `excalidrawScene.ts`, `page-bundle.mjs` / `bundleSplit.test.ts`, `excalidrawCsp.test.ts`,
+    `excalidrawPage.test.ts`, `excalidrawExport.test.ts`, `builtPackage.test.ts`
+  - SwRS DIAG-132 (theme): `diagramRuntime.ts`, `excalidrawPreview.ts` / `excalidrawPage.test.ts`
+  - SwRS DIAG-133 (broken scene): `diagramRuntime.ts`, `excalidrawScene.ts` / `excalidrawScene.test.ts`, `excalidrawPage.test.ts`
+  - SwRS DIAG-134 (file forms and image links): `diagramFigures.ts` / `diagramFigures.test.ts`, `excalidrawForms.test.ts`
+  - SwRS DIAG-135 (options): `diagramFigures.ts`, `diagramRuntime.ts` / `excalidrawForms.test.ts`, `diagramRuntime.test.ts`
+  - SwRS DIAG-136 (read, refusals, redraw): `diagramFiles.ts`, `diagramRefusal.ts` / `excalidrawForms.test.ts`
+  - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`
+  - changed: SwRS DIAG-128 (export), DIAG-129 (script loading), DIAG-068 (shared refusal texts)
 - [ ] Local gates: `just check` and the unit suite pass at the round's head (5695 tests); `just preflight` pending
 - [ ] Review
 - [ ] CI green
