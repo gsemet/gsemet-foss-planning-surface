@@ -1,0 +1,31 @@
+CR folder: 527-long-gate-after-any-cr-leaves | rel: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b
+fingerprint without link: 75d293e7a14cb1d2b5c855af8f4b564636b67a5b96c45b276695d35016723693
+folder b own stat before/after links: size 0 4096 mtime changed: True
+fingerprint with links: OK, no error
+fingerprint with links, folder time restored == without (expected differs only by inner/in_link): False
+project_state: OK, batch: batch-33
+walk:
+   4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b ['in_link', 'inner'] ['keep.md']
+   4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/inner [] ['t.md']
+listdir: ['in_link', 'inner', 'keep.md']
+glob *: ['in_link', 'inner', 'keep.md']
+read node_modules: exists/is_dir/is_file/stat/glob/walk=[False, False, False, None, [], []] read_text/read_bytes/listdir=['FileNotFoundError', 'FileNotFoundError', 'FileNotFoundError']
+read sym_out: exists/is_dir/is_file/stat/glob/walk=[False, False, False, None, [], []] read_text/read_bytes/listdir=['FileNotFoundError', 'FileNotFoundError', 'FileNotFoundError']
+read dangling: exists/is_dir/is_file/stat/glob/walk=[False, False, False, None, [], []] read_text/read_bytes/listdir=['FileNotFoundError', 'FileNotFoundError', 'FileNotFoundError']
+read file_out.js: exists/is_dir/is_file/stat/glob/walk=[False, False, False, None, [], []] read_text/read_bytes/listdir=['FileNotFoundError', 'FileNotFoundError', 'FileNotFoundError']
+read node_modules/n1.js: exists/is_dir/is_file/stat/glob/walk=[False, False, False, None, [], []] read_text/read_bytes/listdir=['FileNotFoundError', 'FileNotFoundError', 'FileNotFoundError']
+read sym_out/pkg/index.js: exists/is_dir/is_file/stat/glob/walk=[False, False, False, None, [], []] read_text/read_bytes/listdir=['FileNotFoundError', 'FileNotFoundError', 'FileNotFoundError']
+write write_text node_modules/x.md: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/node_modules/x.md (code 1)
+write remove node_modules/x.md: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/node_modules/x.md (code 1)
+write make_folder node_modules/x.md: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/node_modules/x.md (code 1)
+write write_text sym_out/x.md: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/sym_out/x.md (code 1)
+write remove sym_out/x.md: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/sym_out/x.md (code 1)
+write make_folder sym_out/x.md: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/sym_out/x.md (code 1)
+write write_text file_out.js: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/file_out.js (code 1)
+write remove file_out.js: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/file_out.js (code 1)
+write make_folder file_out.js: refused: path must be inside the planning folder: 4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/file_out.js (code 1)
+in_link listed, read through: True t
+outside big count: 1000 nm file: x
+griller listing under work/scratch: ['work/coder/r1.md', 'work/gates/20261201-205124.log', 'work/pr-body.md', 'work/scratch/b/inner/t.md', 'work/scratch/b/keep.md', 'work/verify.md']
+griller clean: new.md removed: True | target files after: 1000 True | links still there: True
+links found: ['4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/dangling', '4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/file_out.js', '4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/in_link', '4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/node_modules', '4-batch/3-done/527-long-gate-after-any-cr-leaves/work/scratch/b/sym_out']

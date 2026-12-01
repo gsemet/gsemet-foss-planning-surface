@@ -1,0 +1,4 @@
+before: ['dangling', 'file_out.js', 'in_link', 'inner', 'keep.md', 'node_modules', 'sym_out']
+drop_links -> []
+after: ['inner', 'keep.md'] | inner/t.md: t | keep.md: k
+targets: big 1000 files; nm/pkg/index.js: x
