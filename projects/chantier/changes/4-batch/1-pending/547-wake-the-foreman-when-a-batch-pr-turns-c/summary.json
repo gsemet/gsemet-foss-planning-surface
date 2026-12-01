@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Wake the steering session when a batch PR turns conflicting",
+  "summary": "The hub journals one line when a batch PR conflicts with its base; the Foreman's or Chief of Staff's watcher wakes, and the session has the CR's Driver rebase it by the existing route. Specified; three questions open.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b8b53f7370fc7f192891ef0c1b92d8579e63072d86e9c5b02d78ba7e4d5098be",
+    "02-answers.md": "8d7df73fb2633ba3d48b55349aa9c1608e2d37bbda46d1c4736bdb57995c34a6",
+    "03-change-spec.md": "ee9dd655ea038ecf9e937e261203ed698812b4049737fd8cef2de89260dfafce",
+    "intake/request.md": "c58ebce85c0038fa98100431e56dbcfb69691fd03abd0b32be612a0fb2ae4bef"
+  },
+  "summarized": "2026-12-01T23:32:20Z"
+}
