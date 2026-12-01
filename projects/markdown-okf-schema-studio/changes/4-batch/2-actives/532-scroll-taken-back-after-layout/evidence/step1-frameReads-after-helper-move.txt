@@ -1,0 +1,8 @@
+# frameReadsInChromium.test.ts after moving its page helpers to chromiumPage.ts (unchanged tests)
+# command: STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node scripts/node-test.mjs breakout out/test/page/frameReadsInChromium.test.js
+✔ a scroll report carries the new text after the content under an unmoved selection changes (1510.186ms)
+✔ a scroll after the page took away or hid the selected text removes the Comment button (3968.0395ms)
+✔ a change of the page has the selection read again, once, and a scroll never does (716.6648ms)
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0

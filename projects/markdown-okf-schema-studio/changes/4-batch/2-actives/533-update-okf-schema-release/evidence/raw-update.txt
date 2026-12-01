@@ -1,0 +1,1 @@
+uv run --no-sync --group requirements okfreq update-coverage requirements
