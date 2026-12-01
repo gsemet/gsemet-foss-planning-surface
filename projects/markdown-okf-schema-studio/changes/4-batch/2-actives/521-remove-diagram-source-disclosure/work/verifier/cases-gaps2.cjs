@@ -50,6 +50,13 @@ module.exports = {
     R_("d2 include of a whole uml block draws", ["!include seq.puml"], file("seq.puml", "@startuml", "Alice -> Bob: from file", "@enduml")),
     R_("d3 json data from an include draws", ["@startjson", "!include good.puml", "@endjson"], file("good.puml", "[1, 2]")),
   ],
+  blankstart: [
+    ...[0x2003, 0x3000, 0xfeff, 0x202f].flatMap((cp) => { const c = String.fromCharCode(cp); const n = "U+" + cp.toString(16).toUpperCase(); return [
+      A_(n + " valid sequence", [c + "@startuml", "Alice -> Bob: hi", "@enduml"]),
+      A_(n + " valid json", [c + "@startjson", "[1, 2]", "@endjson"]),
+      A_(n + " bad json", [c + "@startjson", BADJ, "@endjson"]),
+    ]; }),
+  ],
   falsealarm: [
     E_("f1 joined parts banner", uml("!$a = \"[Fr\"", "!$b = \"om textarea (line 3) ]\"", "Alice -> Bob : $a$b")),
     E_("f2 joined parts json message", kind("json", "!$a = \"Your data does not\"", "!$b = \" sound like JSON data\"", "[ \"$a$b\" ]")),
