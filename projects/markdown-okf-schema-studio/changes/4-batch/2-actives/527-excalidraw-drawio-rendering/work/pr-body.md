@@ -47,8 +47,13 @@ No visual change at this commit: no kind is registered yet.
 
 ## Blast radius
 
-Grade: 3. Render pipeline, page runtime and script injection; the existing Mermaid, PlantUML and Vega
-paths are untouched. Rollback: revert the series.
+Grade: 3. Render pipeline, page runtime and script injection. The Mermaid, PlantUML and Vega fences keep
+their markup and their script checks; the PlantUML file read now goes through the shared bounded read
+and its refusal texts through the shared module (the words are unchanged). Rollback: revert the series.
+
+## Contract for the sister kinds
+
+The table "The interface the sister CRs plug into" of the specification is written here in the final body.
 
 ## Test plan
 
