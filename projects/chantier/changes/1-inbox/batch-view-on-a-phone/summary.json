@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "The batch view on a phone: less vertical space lost, a vertical graph",
-  "summary": "Grilled 2026-12-01 (Q1-Q9): one vertical graph everywhere in state bands (finished, in progress, coming), one scroll to in progress, open-wait arrows only; phone layout: one tile row, PR column below, lighter card, Graph tab default. For batch-33, to specify.",
+  "summary": "Batch page: one vertical graph at every width in three state bands (Finished, In progress, Coming), one scroll to In progress, open-wait arrows only; on a phone one tile row, PR column below, lighter card, Graph default tab.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "06c922a600a40a6d055283b16df77008e266ff7edb8c04abac53f9da322ba9fd",
     "02-answers.md": "afba14ba16ab38d8e79dd914cd46cc1e89f6240e6c68f3ae2c98ace9033f9caa",
+    "03-change-spec.md": "7d9fa0183de2574c3c3b3472b0ed0c396f0090cc0c2ffdd863b6132501527a25",
     "intake/request.md": "366d2656ee83b447ec9a8365f81eb57db947c7dc74cbe0096a7dc8daf1d28007"
   },
-  "summarized": "2026-12-01T21:40:37Z"
+  "summarized": "2026-12-01T21:44:36Z"
 }
