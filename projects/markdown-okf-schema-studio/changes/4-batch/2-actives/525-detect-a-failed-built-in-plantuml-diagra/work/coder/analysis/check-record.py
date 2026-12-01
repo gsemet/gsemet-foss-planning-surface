@@ -8,6 +8,7 @@ import collections
 import csv
 import gzip
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -123,7 +124,7 @@ for key, svg in pictures.items():
     facts[group, "renders"] += 1
     bare = re.sub(r"<!\[CDATA\[|<!--|<script\b|<style\b", "\x00", svg)
     check("\x00" not in bare, f"{key}: comment, CDATA, script or style")
-    check(set(re.findall(r"<\?([\w-]+)", svg)) <= {"plantuml-src"}, f"{key}: another processing instruction")
+    check(re.findall(r"<\?([\w-]+)", svg) == ["plantuml-src"], f"{key}: not one plantuml-src instruction alone")
     check(svg.count("<defs") == 1 and "<defs/>" in svg, f"{key}: defs not single and empty")
     root = re.match(r"<svg\b[^>]*>", svg).group(0)
     names = re.findall(r'([\w:-]+)="', root)
@@ -221,5 +222,155 @@ for line in record.split("## Listed cases the engine does not answer")[1].split(
         named_in_table.update(expand(text))
 check(named_in_table == {k.rsplit("@", 1)[0] for k in mismatched}, f"mismatch table names {sorted(named_in_table)}")
 print("state other than expected:", len(mismatched), "renders of", len(named_in_table), "cases")
+
+
+# What the record says beyond its figures.
+def source(identifier):
+    return "\n".join(cases[identifier]["lines"])
+
+
+def without_pi(svg):
+    return re.sub(r"<\?plantuml-src [^?]*\?>", "", svg)
+
+
+def without_text(svg):
+    return re.sub(r"(<text\b[^>]*>)[^<]*(</text>)", r"\1\2", svg)
+
+
+def squash(value):
+    return re.sub(r"\s+", "", value)
+
+
+def written(key):
+    return squash("".join(html.unescape(t) for t in re.findall(r"<text\b[^>]*>([^<]*)</text>", pictures[key])))
+
+
+modes = ("light", "dark")
+# The twins against the reference failures, and how they are written.
+for kind in kinds:
+    for mode in modes:
+        twin, base = pictures[f"twin_{kind}@{mode}"], pictures[f"base_{kind}@{mode}"]
+        check(without_text(without_pi(twin)) == without_text(without_pi(base)), f"twin_{kind}@{mode}: marks differ")
+        check((without_pi(twin) == without_pi(base)) == (kind in ("json", "yaml", "ebnf")),
+              f"twin_{kind}@{mode}: whole string but the PI")
+    start = "@startmindmap" if kind in ("banner", "unsupported") else "@startcreole"
+    check(cases[f"twin_{kind}"]["lines"][0] == start, f"twin_{kind}: start line")
+    check(("<style>" in source(f"twin_{kind}")) == (kind in ("banner", "unsupported")), f"twin_{kind}: style block")
+    check(("color:transparent" in source(f"twin_{kind}")) == (kind != "ebnf"), f"twin_{kind}: transparent text")
+check("skinparam" in source("twin_unsupported"), "twin_unsupported: skinparam")
+check([c for c in sorted(cases) if cases[c]["group"] == "twin"] == sorted(f"twin_{k}" for k in kinds), "twin cases")
+for r in rows:
+    if r["verdict"] == "fails R3":
+        check(r["R3 carrying drawn source"].startswith(f"twin_{r['kind']}@"), f"survivor not carried by its twin: {r}")
+# The pragma and its control.
+with_pragma = cases["r3_pragma_interactive"]["lines"]
+check([l for l in with_pragma if not l.startswith("!pragma svginteractive")] ==
+      cases["r3_pragma_interactive_control"]["lines"], "pragma control source")
+for mode in modes:
+    a, b = (without_pi(pictures[f"r3_pragma_interactive{s}@{mode}"]) for s in ("", "_control"))
+    number = r'data-source-line="(\d+)"'
+    check(a != b and re.sub(number, "", a) == re.sub(number, "", b), f"pragma {mode}: more than the line numbers differ")
+    pairs = list(zip(re.findall(number, a), re.findall(number, b)))
+    check(bool(pairs) and all(int(x) == int(y) + 1 for x, y in pairs), f"pragma {mode}: numbers {pairs}")
+    check(renders[f"r3_pragma_interactive_control@{mode}"]["state"] == "rendered", "control state")
+# The S8 row on drawings that write a message.
+messages = {"banner": "[From textarea (line 3) ]",
+            "unsupported": "Diagram not supported by this release of PlantUML Sorry, but the following directive",
+            "json": "Your data does not sound like JSON data", "yaml": "Your data does not sound like YAML data",
+            "ebnf": "Syntax error!"}
+places = ("json_value yaml_value title json_title note message salt creole mindmap_root wbs_root mainframe header "
+          "footer legend caption comment terminal special ebnf_comment").split()
+for kind in kinds:
+    for place in places:
+        check(not re.search(r"<style>|!theme|skinparam|!option", source(f"r_{place}_{kind}")),
+              f"r_{place}_{kind} sets a style or theme")
+themes = results["themes"]
+check(len(themes) == 44, "theme count")
+styled = [(f"r_style_{k}", k) for k in kinds] + [(f"r_style_ebnf_{k}", k) for k in kinds]
+themed = [(f"theme_{t}_writes_{k}", k) for t in themes for k in kinds]
+for identifier, kind in styled:
+    lines = cases[identifier]["lines"]
+    wanted = f"(* {messages[kind]} *)" if "_ebnf_" in identifier else f"title {messages[kind]}"
+    check("<style>" in lines and wanted in lines, f"{identifier}: source")
+for identifier, kind in themed:
+    check(messages[kind] in source(identifier), f"{identifier}: source writes the message")
+for identifier, kind in styled + themed:
+    for mode in modes:
+        key = f"{identifier}@{mode}"
+        check(renders[key]["state"] == "rendered" and renders[key]["truth"] == "drawing", f"{key}: not a rendered drawing")
+        check(written(key).count(squash(messages[kind])) == 1, f"{key}: message not written once")
+print("styled renders", len(styled) * 2, "themed renders that write a message", len(themed) * 2)
+for identifier, line in (("fix_15", "(* Syntax error! *)"), ("fix_16", "title Syntax error!")):
+    check("<style>" in source(identifier) and line in source(identifier), f"{identifier}: style and message")
+counted = json.loads((out / "counts.json").read_text(encoding="utf-8"))
+for theme in themes:
+    wanted = 9 if theme == "_none_" else 10
+    check(counted[f"THEME-{theme} drawn"] == {"light": wanted, "dark": wanted}, f"drawn under {theme}")
+# The C-drawn and R3 rows, the include cases.
+by_word = (f"uml {words['uml'] + words['uml5']} (3 of them `uml5`), ebnf {words['ebnf'] + words['ebnf2']} (3 `ebnf2`), "
+           f"json {words['json'] + words['json5']} (3 `json5`), yaml {words['yaml']}, "
+           f"salt {words['salt'] + words['salt5']} (3 `salt5`), creole {words['creole']}, mindmap {words['mindmap']}, "
+           f"wbs {words['wbs']}, yamlx {words['yamlx']};")
+check(by_word in flat, f"C-drawn by word: {by_word}")
+check(f"| R3 sources | {shown['r3', 'r3']}," in flat, f"R3 sources row: {shown['r3', 'r3']}")
+check(f"JSON/YAML: {shown['fail', 'json'] + shown['fail', 'yaml']} failed cases per mode" in flat, "JSON/YAML count")
+check(f"{repeat['exportBatches']} batches" in flat, "export batches")
+check(sum(1 for i in cases if i.startswith("inc_")) == 18, "include cases")
+# The seven listed cases the page recognises.
+seven = sorted({k.rsplit("@", 1)[0] for k in mismatched})
+check(seven == sorted(["k148d_banner", "k148f_banner", "k148f_unsupported", "k148k_banner"] +
+                      [f"k148e_ebnf_{p}" for p in ("terminal", "title", "comment")]), f"the seven cases: {seven}")
+signs = {"banner": r"\[From[^\[\]]*\(line\d+\)\]", "unsupported": "DiagramnotsupportedbythisreleaseofPlantUML",
+         "ebnf": "Syntaxerror!"}
+for identifier in seven:
+    kind = cases[identifier]["kind"]
+    for mode in modes:
+        key = f"{identifier}@{mode}"
+        check(renders[key]["state"] == "error", f"{key}: state")
+        in_source = squash("\n".join(l for l in cases[identifier]["lines"] if not l.lstrip().startswith("'")))
+        check(len(re.findall(signs[kind], written(key))) > len(re.findall(signs[kind], in_source)),
+              f"{key}: message not written more often than the source")
+# Outside the SVG.
+both = ["_measureCanvas", "_measureCtx"]
+probe_outside = json.loads((out / "outside.json").read_text(encoding="utf-8"))
+check(sorted(e["id"] for e in probe_outside) == sorted(
+    [f"base_{k}" for k in kinds] + ["k148c_empty_variable", "k148c_empty_log", "twin_banner", "twin_ebnf"] +
+    [f"valid_{w}" for w in ("uml", "json", "yaml", "ebnf", "creole")]), "outside.json sources")
+for e in probe_outside:
+    check(e["callback"] == "onSuccess" and e["newGlobals"] == both, f"outside {e['id']}: {e}")
+    wanted = ["error: [Log] [From textarea (line 3) ]"] if e["id"] == "k148c_empty_log" else []
+    check(e["console"] == wanted, f"outside {e['id']} console: {e['console']}")
+check(any(l.startswith("!log") for l in cases["k148c_empty_log"]["lines"]), "!log line")
+kinds_outside = json.loads((out / "start-kinds-outside.json").read_text(encoding="utf-8"))
+answers = dict(l.split("\t", 1) for l in (out / "start-kinds.txt").read_text(encoding="utf-8").splitlines()[1:])
+check(sorted(e["id"] for e in kinds_outside) == sorted(f"k_{w}" for w in answers), "start kinds sources")
+check(len(answers) == 78 and sum(1 for w in answers if w.startswith("explain")) == 29, "78 sources, 29 explain")
+empty_explain = {f"explain{w}" for w in "chart gantt nwdiag packetdiag project salt wbs".split()}
+tally = collections.Counter()
+for e in kinds_outside:
+    word = e["id"][2:]
+    answer = answers[word]
+    failed_call = answer.startswith("onError")
+    check(e["mode"] == "light" and e["console"] == [], f"{e['id']}: mode or console")
+    check(e["callback"] == ("onError" if failed_call else "onSuccess"), f"{e['id']}: callback")
+    check(e["newGlobals"] == ([] if failed_call or word in empty_explain else both), f"{e['id']}: globals")
+    tally[e["callback"], bool(e["newGlobals"])] += 1
+    tally["unsupported picture"] += answer == "unsupported picture"
+    if failed_call:
+        explain = word.startswith("explain")
+        check(("wip" if explain else "Unsupported diagram type") in answer, f"{e['id']}: {answer}")
+        tally["onError explain" if explain else "onError plain"] += 1
+check(tally == collections.Counter({("onSuccess", True): 49, ("onSuccess", False): 7, ("onError", False): 22,
+                                    "unsupported picture": 31, "onError plain": 19, "onError explain": 3}),
+      f"start kinds tally {tally}")
+check(sorted(w for w in answers if answers[w].startswith("onError") and w.startswith("explain")) ==
+      ["explaincreole", "explainjson", "explainyaml"], "explain onError words")
+# The empty explain pictures of the start kinds run have the sources of the corpus cases checked above.
+kinds_script = (here / "start-kinds.py").read_text(encoding="utf-8")
+namespace = {}
+exec(kinds_script[kinds_script.index("BODIES = {"):kinds_script.index('if sys.argv[1] == "sources":')], namespace)
+for word in sorted(empty_explain):
+    made = f"@start{word}\n{namespace['BODIES'][word]}\n@end{word}"
+    check(made == source(f"valid_explain_{word[7:]}"), f"{word}: source differs from the corpus case")
 print("quotes checked", quotes, "; failed checks", len(failures))
 sys.exit(1 if failures else 0)
