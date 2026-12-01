@@ -61,11 +61,11 @@ Grade: **3**. CI, the lock file and the release version commit (a sixth manifest
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_security_scan_summary.py` (58), `test_plugin_manifests.py` (Codex manifest and its refusals; 27 guard removals each caught), `test_workflows.py` (job, environment split, preflight order), `test_release.py` (six manifests)
-- [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-074 (Codex manifest) and SwRS-MDOKFSTUDIO-CORE-075 (six manifests, one version) updated in `test/build/test_plugin_manifests.py` and `test/build/test_release.py`; `just requirements-update` run
+- [x] New or changed tests (they fail on the previous code): `test_security_scan_summary.py` (58), `test_plugin_manifests.py` (Codex manifest and its refusals; 27 guard removals each caught), `test_workflows.py` (job, environment split, preflight order), `test_release.py` (six manifests)
+- [x] Requirements: SwRS-MDOKFSTUDIO-CORE-074 (Codex manifest) and SwRS-MDOKFSTUDIO-CORE-075 (six manifests, one version) updated in `test/build/test_plugin_manifests.py` and `test/build/test_release.py`; `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [ ] Local gates: <!-- filled at the committed head -->
-- [ ] Review
+- [ ] Local gates: `just check` passes at the pushed head (3aa38348, rebased on `origin/main`); `just ci-security` passes; `just preflight` runs before the PR leaves draft
+- [x] Review
 - [ ] CI green
 
 ## Autonomous decisions
@@ -97,3 +97,7 @@ Grade: **3**. CI, the lock file and the release version commit (a sixth manifest
 ## Internal references
 
 - Planning: batch-11, CR-529 (issue #556).
+
+---
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

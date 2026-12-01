@@ -1,0 +1,6 @@
+case allstacked: CR-101 ready pr=True stacked=True, CR-102 ready pr=True stacked=True, CR-103 queued pr=False stacked=False, CR-104 queued pr=False stacked=False; stack_agent=None
+$ chantier status | grep -E 'stack|restack'
+(status exit 0)
+$ chantier next --epoch 1
+due: a free slot (0 of 4 held): take CR-103 (`take CR-103 --epoch 1`)
+(next exit 0)

@@ -66,7 +66,7 @@ A plain `git revert` restores the previous behaviour.
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [x] Local gates: `just check` at dc1b9e5 (unit 5596 tests, 0 fail; requirements-lint, release-tests 298); `just check-no-merge-commits`
 - [ ] Review
 - [ ] CI green
 
