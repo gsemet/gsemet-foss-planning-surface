@@ -52,7 +52,7 @@ The pages are read only through `chantier help`, `chantier brief` and the cards'
 
 ## Known gaps
 
-- The byte ceilings in `test_brief_bytes.py` are raised for five briefs (chief-of-staff 24,500 to 25,900; foreman 22,700 to 23,900; inspector 4,400 to 4,500; conflict-resolver 3,900 to 4,000; demo-explorer 2,800 to 2,900), because the three new host rows print in every brief that lists the host rows. A later change in the same release stops printing the rows and lowers them again.
+- The byte ceilings in `test_brief_bytes.py` are raised for eleven briefs: chief-of-staff 24,500 to 25,900; foreman 22,700 to 23,900; cr-driver 11,100 to 11,200; release-driver 10,500 to 10,600; stack-driver 10,300 to 10,400; inspector 4,400 to 4,500; coder 4,000 to 4,100; conflict-resolver 3,900 to 4,000; investigator 3,900 to 4,000; spec-writer 3,000 to 3,100; demo-explorer 2,800 to 2,900. The three new host rows print in every brief that lists the host rows, and the longer `session-shell`, `cr-ship` and `cr-rounds` triggers print in the cards' "Rare cases". A later change in the same release stops printing the rows and lowers the ceilings again.
 - `host-claude-only`, `host-compact-copilot` and `host-sessions-copilot` stay (see Deliverables).
 - Rule N1 of `docs/protective-rules.md` still names a deleted page until the sibling change that rewrites it lands; this PR does not edit it. The sentence "tell the user the impact (Write refused, no work or evidence)" is dropped, not placed.
 - Dropped on purpose, as nothing protective: the `--amend` fold how-to, the new-session block, the surfaces option matrix, the announcement thread's format, the `release done:` note order (the CLI holds it).
@@ -63,7 +63,7 @@ The pages are read only through `chantier help`, `chantier brief` and the cards'
 
 ## Changes
 
-- `skills/chantier/references/topics/`: 31 pages deleted; `topics.json` drops 22 topics whole and a reading from seven kept ones; `session-shell` gains the seven worker roles and a trigger that names a file write and a text for the forge.
+- `skills/chantier/references/topics/`: 31 pages deleted; `topics.json` drops 22 topics whole and a reading from eight kept ones; `session-shell` gains the seven worker roles and a trigger that names a file write, a text for the forge and a step that is the user's (the Griller's lead-in and every card's "Rare cases" parenthesis read it); `cr-ship` and `cr-rounds` triggers name the matrix.
 - Pointers repaired in the cards' "Rare cases", the verifier and review-step cards, `cr-ship`, `cr-rounds`, `merge-recorded`, `host-*` topics, `docs/incidents.md` and one comment in `permissions.py`.
 - `hosts/claude-code.json`, `copilot.json` and `t3code.json`: rows `allow-rules`, `auto-mode`, `windows-powershell-args`; `claude-code.json` `start-foreman` goes from 2 to 4 means; matching proof headings in `docs/proofs/*.md`.
 - `hosts/claude-code.md` "Allow rules": matching facts (a compound command passes only if every part is allowed; no match past a leading assignment; P10 counts commands).
