@@ -1,0 +1,3 @@
+# Flaky unit test: an autosave applied slowly (saveCommand)
+
+Flake seen on 2026-12-01 in 'just check' while moving the requirement checks to okf-schema 0.19.0, a change that touches no TypeScript. Unit test 'CR 312: an autosave applied slowly is in the document when the save runs, and the editor stays open' (test/session/saveCommand.test.ts, compiled to out/test/session/saveCommand.test.js:148) failed with 'the edit is not applied yet: no save', 1 !== 0, after 200 ms, on a Windows machine running several worktrees. The same command passed on an immediate re-run at the same commit. The test probably waits on a real timer; make it deterministic.

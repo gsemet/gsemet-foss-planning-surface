@@ -101,12 +101,12 @@ const fmt = (log) => log.map(([kind, at, y, pending]) => `${kind}@${y}${pending 
       const D = control.rest - START;
       const distinct = new Set(control.samples.map((s) => s[1])).size;
       console.log(`control (no height change): rest ${control.rest}, the input scrolls D = ${D} px, distinct per-frame scrollY after the key: ${distinct}`);
-      for (const rule of ["base", "a", "b"]) {
+      for (const [rule, repeat] of ["base", "a", "b"].flatMap((name) => [1, 2, 3].map((index) => [name, index]))) {
         const r = await run(launchArgs, rule, scenario, true);
         const vtopBefore = r.refDocTop - START;
         const shift = r.refTop - (vtopBefore - D);
         const pendingScroll = r.log.some(([k, , , p]) => k === "scroll" && p > 0);
-        console.log(`rule ${rule}: lost h = ${r.lost} px; rest ${r.rest} (control ${control.rest}); content shift = ${Math.round(shift * 10) / 10} px; reports (scrollTop) after: ${JSON.stringify(r.posted.slice(-3))}`);
+        console.log(`rule ${rule} (run ${repeat}): lost h = ${r.lost} px; rest ${r.rest} (control ${control.rest}); content shift = ${Math.round(shift * 10) / 10} px; reports (scrollTop) after: ${JSON.stringify(r.posted.slice(-3))}`);
         console.log(`   a scroll event came with the settling pass pending: ${pendingScroll}; scrollY samples after the key: ${[...new Set(r.samples.map((s) => s[1]))].join(" ")}`);
         console.log(`   log: ${fmt(r.log)}`);
       }

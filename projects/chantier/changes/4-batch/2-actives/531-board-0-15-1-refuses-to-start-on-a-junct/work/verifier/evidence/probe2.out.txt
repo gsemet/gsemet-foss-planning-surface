@@ -1,0 +1,5 @@
+CR: 528-writer-failing-reported-as-synced
+equal as is: False | folder b own size 0 -> 0 mtime moved: True
+b own stat after restoring mtime: 0 True
+equal with folder b's own time restored: True
+project_state OK, batch batch-33
