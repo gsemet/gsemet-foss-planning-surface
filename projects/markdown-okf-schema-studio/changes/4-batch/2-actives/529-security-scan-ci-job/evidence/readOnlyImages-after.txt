@@ -1,0 +1,15 @@
+✔ a restricted-reads preview shows an image with spaces in its name, next to the document or in a subfolder (395.1875ms)
+✔ a restricted-reads preview of a document in the home folder shows the images of its own folder only (11.3439ms)
+✔ a restricted-reads preview refuses an image outside the document folder when the workspace root is the home folder (9.5998ms)
+✔ a restricted-reads preview reaches the images of the workspace root, not its includes or other files (18.8238ms)
+✔ the policy of a restricted-reads preview serves an image of the workspace root and nothing else there (9.707ms)
+✔ a link named .png that leads to another kind of file is not served from the workspace root (11.2593ms)
+✔ a restricted-reads preview still refuses an include in the home folder (11.6669ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 672.8967
