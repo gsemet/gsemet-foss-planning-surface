@@ -1,0 +1,8 @@
+case partial: CR-101 merged pr=True stacked=True, CR-102 ready pr=True stacked=False, CR-103 ready pr=True stacked=False, CR-104 queued pr=False stacked=False; stack_agent=None
+$ chantier status | grep -E 'stack|restack'
+stack: take stack now: CR-102, CR-103 ready with a PR, not stacked yet (`take stack --epoch <n>`)
+(status exit 0)
+$ chantier next --epoch 1
+due: a free slot (0 of 4 held): take CR-104 (`take CR-104 --epoch 1`)
+due: take stack now: CR-102, CR-103 ready with a PR, not stacked yet (`take stack --epoch 1`)
+(next exit 0)
