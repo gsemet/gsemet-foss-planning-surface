@@ -30,11 +30,11 @@ The change moves help text between files and rewires `topics.json`; no code unde
 ## Autonomous decisions
 
 - `direct-mode-epoch-p1.md` and `direct-mode-p2.md`, whose only part left had no ` (part k of n)` marker at the base, keep their heading as is.
-- `main-checkout`'s line "The steps: part 2." is kept as it is, pending the steering session's answer (the specification lists three part references; this is a fourth).
+- `main-checkout`'s sentence "The steps: part 2." is dropped: the specification lists three part references and this is a fourth, found at the base; it carried only the pointer, and the steps follow in the same page.
+- A search of every page under `references/` for other part pointers ("part 1" to "part 9", "part one" to "three", "page N", "the other part", `-pN`) found none besides the four above.
 
 ## Known gaps
 
-- `topics/main-checkout.md` line 3 still ends "The steps: part 2." (the sentence now points at the text right after it). It is not a listed edit; dropping it is a one-line follow-up if wanted.
 - `chantier help direct-mode-switch` prints two page headers (`topics/direct-mode-switch.md` and `topics/direct-mode-back.md`), not one: the topic also reads `direct-mode-back.md`, which is a page of its own and not a part.
 - Windows `scenario` run: not owed by this change (it is not on top of the stack).
 
@@ -44,14 +44,14 @@ The change moves help text between files and rewires `topics.json`; no code unde
 ## Changes
 
 - `skills/chantier/references/topics/`: 48 joined pages replace 83 part files (44 sets renamed from their first part with history kept, 4 shown by git as add and delete).
-- Three part references edited: the line "A stack, a merge by the steering session, GitLab and what the user hears: part 2." leaves `forge-permissions`; " (the others: part 2)" leaves `mode-switch`; `merge-gaps` says "the gap rule above" and "what is said above for that result".
+- Four part references edited: the line "A stack, a merge by the steering session, GitLab and what the user hears: part 2." leaves `forge-permissions`; " The steps: part 2." leaves `main-checkout`; " (the others: part 2)" leaves `mode-switch`; `merge-gaps` says "the gap rule above" and "what is said above for that result".
 - `skills/chantier/references/topics.json`: each set's readings replaced by the joined page.
 - `docs/incidents.md`, `docs/protective-rules.md`, `evals/ticket-summary/RUNBOOK.md`: every `-pN` path replaced by the joined path.
 - Tests: `test_cli_stop.py`, `test_launch_modes.py` and `test_triage_moves.py` read `topics/session-shell.md`; new `test_no_topic_page_is_cut_in_parts` in `test_help_topics.py` fails if a file under `references/` is named `-p<digits>.md` or a Markdown line matches `# … (part k of n)`.
 
 ## Impacts
 
-No visual change. `help <topic>` prints one `--- references/topics/<theme>.md ---` block per page instead of one per part; the text is the same. `references/` is 4,073 bytes smaller (594,665 to 590,592).
+No visual change. `help <topic>` prints one `--- references/topics/<theme>.md ---` block per page instead of one per part; the text is the same. `references/` is 4,092 bytes smaller (594,665 to 590,573).
 
 ## Test plan
 
