@@ -125,6 +125,20 @@ Object.assign(CASES, {
   "X|umlHandBanner": ["error", ["!option handwritten true", "@startuml", "Alice -> -> Bob", "@enduml"]],
   "X|umlSkinHandBanner": ["error", ["@startuml", "skinparam handwritten true", "Alice -> -> Bob", "@enduml"]],
   "X|umlSketchyBanner": ["error", ["@startuml", "!theme sketchy-outline", "Alice -> -> Bob", "@enduml"]],
+  // words written where nothing draws them, with a failing rule
+  "R|unusedVar": ["error", doc([], [], [`!$u = "${W}"`, ...FAILS.bracket])],
+  "R|ifFalse": ["error", doc([], [], ["!if 1 == 0", `t = "${W}" ;`, "!endif", ...FAILS.bracket])],
+  "R|secondDiagram": ["error", [...doc([], [], FAILS.bracket), ...doc([], [], [`t = "${W}" ;`])]],
+  "R|textBeforeStart": ["error", [`title ${W}`, ...doc([], [], FAILS.bracket)]],
+  "R|linkTooltip": ["error", doc([], [], [`title [[http://example.com{${W}} t]]`, ...FAILS.bracket])],
+  "R|unusedFunction": ["error", doc([], [], ["!function $f()", `!return "${W}"`, "!endfunction", ...FAILS.bracket])],
+  // words the engine draws in another form than the source writes them
+  "R|unicodeEscape": ["rendered", doc([], [], ["title Syntax error<U+0021>", ...GOOD])],
+  "R|tildeEscape": ["rendered", doc([], [], ["title Syntax error~!", ...GOOD])],
+  "R|entity": ["rendered", doc([], [], ["title Syntax error&#33;", ...GOOD])],
+  "R|function": ["rendered", doc([], [], ["!function $f()", `!return "${W}"`, "!endfunction", 't = "$f()", "$f()" ;'])],
+  "R|splitTerminals": ["rendered", doc([], [], ['t = "Syntax", "error!" ;'])],
+  "R|tabInside": ["rendered", doc([], [], ["title Syntax\terror!", ...GOOD])],
   "X|uml":["rendered", ["@startuml", `Alice -> Bob: ${W}`, "@enduml"]],
   "X|creole": ["rendered", ["@startcreole", W, "@endcreole"]],
 });

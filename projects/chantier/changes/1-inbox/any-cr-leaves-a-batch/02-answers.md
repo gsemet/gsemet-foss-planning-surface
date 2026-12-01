@@ -56,5 +56,23 @@ Second series, 2026-12-01:
     - Then the release driver merges the release PR alone, if the grant allows it.
     - Kept from answer 14: open PRs above the release do not stop the grant from merging it.
 
+Third series, 2026-12-01:
+
+19. batch-leave-Q17, who merges a release allowed by a grant: « A. L'agent pilote ». The session that steers the batch (the Foreman, or the Chief of Staff in direct mode) merges it, as today, after the release driver hands back: no further action from the user, and no new right for a Driver. This is how « le driver pourra merger la release tout seul » of answer 18 applies.
+20. batch-leave-Q18, what is left to run under the waiver "one long gate on the top PR of the stack" when the stack holds several releases: « A. Un par tranche ». A long gate stays on the top of each part under a release, so no release is published untested.
+21. batch-leave-Q19, abandoning a release: « A. Oui, tout ». As proposed:
+    1. Refused while a Driver holds it: the Driver hands back first.
+    2. Its approvals and its grant lapse.
+    3. The next release may then run.
+    4. Its open fix CRs become ordinary CRs, merged by the user.
+    5. Its open PR is closed; the branch and the worktree are kept.
+    6. Its unmerged changes are removed from the CRs stacked above it before those can be merged.
+22. batch-leave-Q20, five rules: « A. Oui, les 5 ». As proposed:
+    1. A grant needs a budget: the release's own amount or the batch's budget, either is enough.
+    2. After the user replaces the list of what a release waits for, CRs added later still join it (the user can remove them).
+    3. While a release runs, "do not merge" also applies to a CR the user removed from its waits.
+    4. When the release finishes, the CRs held back are proposed to the user again for merge.
+    5. When a change would put a CR both under and over a release: the removal is refused; an arriving CR follows its dependency and is not added to that release's waits.
+
 Spec critic: yes: it changes the rails of irreversible release actions and the batch's frame (Chief of Staff's judgment, 2026-12-01).
 Destination: running batch batch-32.
