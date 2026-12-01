@@ -359,6 +359,16 @@ export function themeCases(themes: readonly string[]): Case[] {
     }
     const good: Array<[string, string[]]> = [["uml", uml(line, "Alice -> Bob: hello")], ["json", json(line, '{"a": 1}')], ["yaml", yaml(line, "a: 1")], ["ebnf", ebnf(line, 'a = "x" ;')]];
     for (const [name, lines] of good) list.push({ id: `theme_${theme}_drawn_${name}`, group: "drawn", expect: "rendered", spec: ["THEME", `THEME-${theme}`], lines });
+    // S8-10 "under any style or bundled theme": a drawn diagram writes each message under the theme,
+    // in one place per message (a title, a JSON value, a YAML value, an EBNF terminal).
+    const writing: Array<[Kind, string[]]> = [
+      ["banner", uml(line, `title ${BANNER_MSG}`, "class A")], ["unsupported", uml(line, `title ${UNSUP_MSG}`, "class A")],
+      ["json", json(line, JSON.stringify({ a: JSON_MSG }))], ["yaml", yaml(line, `a: "${YAML_MSG}"`)],
+      ["ebnf", ebnf(line, `a = "${EBNF_MSG}" ;`)],
+    ];
+    for (const [kind, lines] of writing) {
+      list.push({ id: `theme_${theme}_writes_${kind}`, group: "drawn", expect: "rendered", writes: true, spec: ["S8-10", "S8-10-theme", "THEME", `THEME-${theme}`], lines });
+    }
     // An empty diagram under the theme: only _none_ was seen to answer the banner (KI line 145, "most bundled themes").
     list.push(theme === "_none_"
       ? { id: `theme_${theme}_empty`, group: "fail", expect: "error", kind: "banner", spec: ["KI145", `THEME-${theme}`], lines: uml(line) }

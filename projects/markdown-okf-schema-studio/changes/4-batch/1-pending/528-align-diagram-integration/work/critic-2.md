@@ -17,3 +17,7 @@ Five findings. The Chief of Staff's decision follows each; all applied in 03-cha
 5. Source panel on error for the file and image-link forms. contentBlockStyles.ts:459-461 are sibling rules (diagram `~` details); inside `a.myst-diagram-file` the details is no longer a sibling of the diagram div.
    Decision: make sure a rule (the sister's in diagramStyles.ts if it covers it, else one this CR adds) shows the source `details` in error/unavailable for the direct and the `figure > a.myst-diagram-file > .myst-diagram` shapes, four kinds; name the selector. AC8 checks the computed display in the visual scenario or a stylesheet test.
    Applied: "Error display" (selector named: a sibling rule on `.myst-diagram` and `a.myst-diagram-file:has(> .myst-diagram:is(...)) ~ details.myst-diagram-source`), AC8 (stylesheet test plus visual `shownSource`).
+
+## Round 3 (2026-12-01)
+
+No blocking finding. The Chief of Staff applied the four should-fix points: the source panel relies on CR-527's rule (no CSS here, AC8 adjusted); the sister is named CR-527 by its batch folder; include-fix is committed at `ced2f570`; DIAG-023 moved to the DIAG-032 wording; Vega's drawn element is the `svg` inside `live.host`; the empty `{plantuml}` message is listed as a behaviour change. Spec final.
