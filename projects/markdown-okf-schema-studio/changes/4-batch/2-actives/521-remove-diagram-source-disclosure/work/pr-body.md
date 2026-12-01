@@ -127,7 +127,8 @@ behaviour.
 
 ## Known gaps
 
-Each case below hides or shows the source against the rule. A hidden source was shown before this change.
+Some cases below hide or show the source against the rule; a source one of them hides was shown before
+this change. The others are limits of the recognition, of the checks or of the messages.
 
 - The start line is read as `@plantuml/core` 1.2026.9 was seen to read it: the first line that begins
   with `@start` in lower case, after characters from U+0001 to U+0020 or no-break spaces, inside a
@@ -173,7 +174,8 @@ Each case below hides or shows the source against the rule. A hidden source was 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): at 31251f7 all 84 tests of the six files
-      pass; 8 of them fail with the previous source code
+      pass; 8 of them fail with the previous source code. The other 76 pass on both, among them the
+      changed test of the edit-mode click on "Diagram source", a behaviour that is unchanged
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update` (table above)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at 31251f7: `just preflight` (static stage, Windows) passed: 5576 unit tests (8 skipped),
