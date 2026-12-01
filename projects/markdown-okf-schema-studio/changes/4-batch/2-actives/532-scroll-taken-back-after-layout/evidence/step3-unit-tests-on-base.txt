@@ -1,0 +1,61 @@
+# CR-532 unit tests against the BASE src/page/features/scrollCore.ts (git show HEAD:..., the fix removed for this run only)
+# command: fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern='a wheel before the pass|a reader input that ended|each input that scrolls|a key on a summary then|a wheel while a block editor|pending layout-induced|viewport resize fired before' out/test/page/runtimeScroll.test.js
+✔ a pending layout-induced scroll does not replace the reading anchor (459.95ms)
+✖ a wheel before the pass that settles a height change keeps the reader's scroll and reports it (6.8913ms)
+✔ a reader input that ended before the height change leaves the anchor to be re-applied (3.8009ms)
+✖ each input that scrolls the page marks the reader, and the keys used where they are pressed do not (3.4356ms)
+✔ a key on a summary then a height change and a clamp is the layout's: the anchor stays (2.7164ms)
+✖ a wheel while a block editor is open: the edited element follows the reader's scroll (10.4865ms)
+✔ a viewport resize fired before the scroll it accompanies does not pull the page back (7.0822ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.5063
+
+✖ failing tests:
+
+test at out\test\page\runtimeScroll.test.js:698:22
+✖ a wheel before the pass that settles a height change keeps the reader's scroll and reports it (6.8913ms)
+  AssertionError [ERR_ASSERTION]: the browser's position is kept, not taken back to the anchor
+  
+  375 !== 535
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 375,
+    expected: 535,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\runtimeScroll.test.js:721:22
+✖ each input that scrolls the page marks the reader, and the keys used where they are pressed do not (3.4356ms)
+  AssertionError [ERR_ASSERTION]: wheel: the reader's scroll is kept
+  
+  375 !== 535
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 375,
+    expected: 535,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\runtimeScroll.test.js:776:22
+✖ a wheel while a block editor is open: the edited element follows the reader's scroll (10.4865ms)
+  AssertionError [ERR_ASSERTION]: the reader's scroll is kept
+  
+  200 !== 300
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 300,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
