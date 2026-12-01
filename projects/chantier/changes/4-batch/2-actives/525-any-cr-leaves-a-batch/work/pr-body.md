@@ -49,17 +49,17 @@ Grade: 3. It changes the batch record, the rails of irreversible release actions
 
 ## Autonomous decisions
 
-- `abandoned` is a status of its own, not a flag on a cancelled CR, so nothing reads it as dropped.
-- A CR's place in a stack or series comes from what each release waits for, ended releases included, so the order does not move when a release finishes.
+- `abandoned` is a status of its own, not a flag on a cancelled change, so nothing reads it as dropped.
+- A change's place in a stack or series comes from what each release waits for, ended releases included, so the order does not move when a release finishes.
 - The old batch-level grant is moved onto the release's entry only at its first change, so an untouched record is written back as it was.
-- The note of where a CR was filed from now records its kind, so a trashed release cannot come back as an ordinary change.
-- "Held for its grant" applies in a stack only; in a parallel or series batch a granted release keeps its readiness word and the line adds what the user is told.
-- `order approve`, `grant`, `confirm` and `--fix-for` also refuse a release that is leaving the batch.
-- `order after` on a release keeps the ended entries of its list and refuses removing an earlier release that has not ended.
-- A CR that comes back without its former branch starts fresh, with no mark.
-- Marked CRs are cleared bottom up: a CR over one that still holds the release's commits is refused by `ship` until that one has shipped without them. This departs from the specification's wording, which excuses the commits in the recorded head of the CR below.
-- On the web board the server sends each CR's place and the page sorts by it; in French, the history now says "retirée" for a dropped CR so that "abandonnée" means abandoned only.
-- The terminal view gets no new code: it shows the record's own words, and it lists no ended CR.
+- The note of where a change was filed from now records its kind, so a trashed release cannot come back as an ordinary change.
+- "Held for its grant" applies in a stack only, because only there can another merge take the release PR with it; in a parallel or series batch a granted release keeps its readiness word and the line adds what the user is told.
+- `order approve`, `grant`, `confirm` and `--fix-for` also refuse a release that is leaving the batch, since nothing given to it would survive.
+- `order after` on a release keeps the ended entries of its list, which are history, and refuses removing an earlier release that has not ended, since releases run one at a time.
+- A change that comes back without its former branch starts fresh, with no mark, since none of the release's commits are on a new branch.
+- Marked changes are cleared bottom up: `ship` refuses one stacked over another that still holds the release's commits. Without this the upper one would lose its mark while those commits stayed in it. It departs from the specification's wording, which excuses every commit in the recorded head of the change below.
+- On the web board the server sends each change's place and the page sorts by it, to keep one definition of the order; in French, the history now says "retirée" for a dropped change so that "abandonnée" means abandoned only.
+- The terminal view gets no new code: it shows the record's own words, and it lists no ended change.
 - The title is marked as a breaking change: a grant's budget no longer sets the batch's, and a release that acted can no longer go to the trash.
 
 ## Known gaps
@@ -69,6 +69,8 @@ Grade: 3. It changes the batch record, the rails of irreversible release actions
 - **UNVERIFIED:** the same on GitLab: a draft MR cannot be merged, and merging the MRs under it leaves it unmerged.
 - The full end-to-end scenario was not run on Windows: only its `release`, `stack` and `gitlab` units ran there; the whole scenario is covered by the Linux pipeline job alone. A follow-up change runs it on `main` after the merge.
 - A release commit rewritten while a conflict was resolved is another patch, and `ship`'s check does not see it.
+- A change stacked over a marked one can still lose its mark while holding the release's commits, if an unmarked change between them was itself built on a still-marked one (placed there after the release left): its recorded head excuses those commits, as the specification words it. Narrowing which heads excuse a commit would close it.
+- A release that comes back to the batch and sits under a marked change that it no longer waits for excuses none of its commits: `ship` refuses them, saying it left, while the chain check asks for its head, until its PR merges.
 - Only a release's changes are held back this way: another change request that leaves a batch while others are stacked on it still leaves its commits in them. That is a separate change.
 - An evaluation scorecard row and two runbooks say a release is not taken before its procedure is confirmed, and name a check that does not exist; this was already so and is left as it is.
 
@@ -93,8 +95,9 @@ Grade: 3. It changes the batch record, the rails of irreversible release actions
 - Any change request, release and fix included, can leave a batch on request, to the backlog or the trash; a batch can hold several releases.
 - A release that did one irreversible action (a go that was answered, its PR merged, its publication declared) can no longer leave; on the user's explicit word it is declared abandoned and the batch can close.
 - Abandoning is refused while an agent works the release; its approvals and grant lapse, its open fixes become ordinary changes, its PR is closed and its branch and worktree are kept, and the next release may run.
+- The changes stacked above an abandoned release cannot be merged until its unmerged commits are out of them.
 - A release that leaves loses its unused approvals, procedure confirmation and grant; its fixes stay and leave only on request; it comes back only as a release.
-- Releases run one at a time, in the order added; by default each waits for every other change, and the user can change that before it starts.
+- Releases run one at a time, in the order added; by default each waits for every other change, and the user can change that before it starts. A change added after a release started goes to the next one, and changes added after the user replaced a release's list still join it.
 - A change never sits both under and over a release: such a removal or change of dependencies is refused, and an arriving change follows its dependency.
 - While a release runs, a change it does not wait for reads "do not merge", and is proposed again when the release finishes.
 - Each release has its own approvals, grant and budget amount; a grant needs that amount or the batch's budget.
@@ -111,9 +114,9 @@ Users of a batch see new refusals and new lines about releases; the web board dr
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] Local gates at `00b7fed`, on Windows: `just check` passes (2958 passed, 19 skipped), `just eval-dry-run` passes (26 of 26 cases), `just mod` passes (119 pass, 0 fail)
 - [ ] Evidence: before and after
-- [ ] Review
+- [x] Review: approved at `00b7fed`
 - [ ] Verified
 - [ ] CI green
 
@@ -122,5 +125,7 @@ Users of a batch see new refusals and new lines about releases; the web board dr
 - CR-525 any-cr-leaves-a-batch
 - Work files: `work/coder/r1.md`, `work/investigator/investigation.md`, `evidence/before-after-release.txt`.
 - Follow-up for the local long gate: `long-gate-after-any-cr-leaves`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>

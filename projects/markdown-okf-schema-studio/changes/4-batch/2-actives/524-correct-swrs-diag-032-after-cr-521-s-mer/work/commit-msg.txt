@@ -1,0 +1,12 @@
+docs: correct when a failed PlantUML figure shows its source
+
+Readers of the requirement now learn what the page does with unusual
+characters before the start line of a PlantUML diagram: four kinds of space
+at the very start of a block are trimmed, so a valid diagram is drawn and a
+JSON, YAML or EBNF error keeps its own message; a U+0000 typed in a fenced
+block gives the engine's banner, and one in a .puml file does not.
+
+It also no longer says that a failed JSON, YAML or EBNF diagram reached only
+through an include counts as drawn.
+
+Assisted-by: Claude:Sonnet-5.5

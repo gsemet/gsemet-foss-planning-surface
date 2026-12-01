@@ -1,10 +1,11 @@
 ## Summary
 
 The requirement that says when a failed PlantUML figure shows its source
-(SwRS-MDOKFSTUDIO-DIAG-032, still proposed) does not match the page merged in #553 on two points: it
-says four kinds of space before `@start` always give the engine's error banner, and that a failed
-JSON, YAML or EBNF diagram reached only through an include counts as drawn. This corrects the
-requirement documents; no code, test or behaviour changes.
+(SwRS-MDOKFSTUDIO-DIAG-032, still proposed) does not match the page merged in #553 in two of its
+statements: which characters before `@start` give the engine's error banner (four kinds of space and
+the U+0000 character were described wrongly), and that a failed JSON, YAML or EBNF diagram reached
+only through an include counts as drawn. This corrects the requirement documents; no code, test or
+behaviour changes.
 
 ## Deliverables
 
@@ -55,5 +56,11 @@ Grade: 1. Two requirement documents; nothing that ships or runs changes.
 - [ ] Local gates:
 - [ ] Review
 - [ ] CI green
+
+## Known gaps
+
+- No automated test holds the cases of the two new scenario rows (U+2003, U+3000, U+FEFF or U+202F
+  at the very start of a block; U+0000 in a `.puml` file). This change edits requirement documents
+  only and adds no test.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
