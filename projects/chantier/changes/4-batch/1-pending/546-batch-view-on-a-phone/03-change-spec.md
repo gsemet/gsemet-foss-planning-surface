@@ -65,6 +65,20 @@ Each one is in force; the section named after it says where it lands.
   page layout stays phone-only: on desktop the four tiles, the PR column on the right, the full
   card (folder chip, footer with rounds, PR and cost) and Kanban as the default tab stay as
   today. Not everything everywhere, not the bands alone with every arrow and no scroll.
+- **Q10 to Q18 (cautious defaults, taken for the owner by the Chief of Staff, 2026-12-01, after
+  "Stop les questions").** Q10: the one column is centred at a reading width, about 720px at most,
+  never full width nor left-aligned; on a phone it fills the width. Q11: a phone tile keeps its
+  label and value only; its sub-line and meter are hidden on a phone, shown as today on desktop.
+  Q12: on a phone only the folder chip and the footer (rounds, wait count, PR mark, cost) go; the
+  "next" tag, the burst, and a merged CR's "merged N ago" and gate stay. Q13: an arrow between CRs
+  that are not neighbours runs in a lane beside the column; `DESIGN.md`'s line "no routing around
+  cards" is rewritten, no other line of it. Q14: the one scroll happens once per page load, the
+  first time the Graph is shown, never on a tab re-entry, and not at all when no CR is in progress.
+  Q15: In progress is any open state except queued, Coming is queued, an empty band is not drawn.
+  Q16: the open waits are the `after` dependencies of CRs that are not finished; an upward wait is
+  drawn as is, no reordering. Q17: the Chief of Staff declares this CR `after CR-545` (same
+  `DESIGN.md` and `batch.css`); no `depends.json`. Q18: the band words are English, as the rest of
+  the board: Finished, In progress, Coming. → each in the section it names.
 - **Close of the grill.** The "N merged" fold chip goes. `DESIGN.md` is kept true: its graph's
   layout and arrows sections.
 
@@ -87,9 +101,10 @@ draws an arrow for every reduced dependency, from a card's right edge to the nex
 1. **One column, three bands.** `graphBlock` draws one column of CRs, top to bottom, in up to three
    bands, each with a short heading: **Finished** (a CR whose state is merged, cancelled or
    abandoned: `!isOpen(c)`), **In progress** (an open CR that is not queued: working, handed back,
-   blocked), **Coming** (a queued CR: `c.state === 'queued'`, held by dependencies or not). The
-   three headings are i18n keys in `js/i18n/en.js` and `fr.js`, replacing `batch.no_dep` and
-   `batch.level`. Within a band the CRs follow the dependency order: a CR comes after the CRs it
+   blocked), **Coming** (a queued CR: `c.state === 'queued'`, held by dependencies or not: Q15). A
+   band with no CR is not drawn. The three headings are i18n keys in `js/i18n/en.js` and `fr.js`,
+   replacing `batch.no_dep` and `batch.level`; the English words are Finished, In progress and
+   Coming (Q18), and `fr.js` carries the board's French for them ("Terminés", "En cours", "À venir"). Within a band the CRs follow the dependency order: a CR comes after the CRs it
    waits for (`levels()` computed over all the batch's rows, then each band sorted by that level,
    ties in the record's order). The barycentre pass `orderLevels` has no use left, and goes with
    its export. The same markup draws a closed batch's record (`recordedNode`, `recordRows`): its
@@ -99,47 +114,59 @@ draws an arrow for every reduced dependency, from a card's right edge to the nex
    flag, the `data-fold` handler in `js/views/batch.js` (`graphTab.mount`) and the keys
    `batch.fold_merged`, `batch.fold_cancelled`, `batch.fold_show`, `batch.fold_hide` go, in both
    languages. `batch.fold_abandoned` stays: `batch.js`'s `droppedSub` uses it.
-3. **Arrows: the open waits only, downward.** `drawEdges` draws only the reduced waits
-   (`reducedEdges`) among the CRs that are not finished, so no arrow leaves a finished CR. An
-   arrow runs from a card to the card that waits for it, lower in the column, and ends with its
-   head on the waiting card; one head per waiting CR (`path.head[data-to]`), unlit arrows behind
+3. **Arrows: the open waits only.** The open waits are the `after` dependencies of CRs that are not
+   finished (Q16), not the typed waits of `open_waits`, which have no CR at their other end.
+   `drawEdges` draws only the reduced waits (`reducedEdges`) among the CRs that are not finished, so
+   no arrow leaves a finished CR. An arrow runs from a card to the card that waits for it and ends
+   with its head on the waiting card; it normally goes downward, and a wait that points upward (a
+   CR in a higher band waiting for one in a lower band) is drawn upward as is, with no reordering
+   and no special case. An arrow between two cards that are not neighbours in the column runs in a
+   lane beside the column, so it never crosses the cards between (Q13); one head per waiting CR (`path.head[data-to]`), unlit arrows behind
    the cards, lit arrows drawn again above them in `svg.edges.top`, as today. A tap, hover or
    focus on a CR still lights every wait of it, the met ones included: `related()` is unchanged, so
    a finished CR it waited for is lit as a card, with no arrow. The Gantt keeps every declared
    wait and its own markers, and still uses `bindLight` and `badge` from this module.
-4. **One scroll, on opening.** When the Graph tab is first drawn on opening (see question 5 for
-   what counts), the page scrolls by itself once so that the In progress band is in view; after
-   that it never scrolls by itself again: no scroll on a live update, a repaint, a resize, a fold
-   or a tab change within the page. The code runs once from the graph's `after` hook, keeps its
+4. **One scroll, on opening.** The first time the Graph tab is shown in a page load (Q14), the page
+   scrolls by itself once so that the In progress band is in view; after that it never scrolls by
+   itself again: no scroll on a live update, a repaint, a resize, a fold, a tab re-entry, a change
+   of batch or of project. With no CR in progress it does not scroll and keeps its place. The code runs once from the graph's `after` hook, keeps its
    "done" mark, and does nothing else to the scroll. It uses no scroll-restoring logic of
    `js/core/paint.js` (CR-545's).
-5. **Layout.** `.gscroll` no longer scrolls sideways (the graph is one column, as wide as the
-   central column allows), the levels' sheet rules (`.lvl`, `.lvlh`, the `graph-level` container in
+5. **Layout.** `.gscroll` no longer scrolls sideways. The graph is one column centred at a reading
+   width, about 720px at most, on desktop (a token, added to `css/tokens.css` and `DESIGN.md`'s
+   table if none fits: Q10); on a phone it fills the width, with the lane of arrows (item 3) beside
+   it. The levels' sheet rules (`.lvl`, `.lvlh`, the `graph-level` container in
    `css/components/chip.css` that shortens the state badge on a narrow level) are replaced by the
    bands' own, and the state badge shows its word whenever the column is wide enough for it. The
    canvas stays measured from zero at each draw (`drawEdges`).
 
 `DESIGN.md`'s "The Batch graph's arrows" and "The Batch graph's layout" sections are rewritten for
-this: arrows go from a CR to a CR lower down; only open waits are drawn; the light still shows all
-of them; one column in three bands, the Finished band unfolded; no fold chip; no levels; the one
-scroll on opening. The line "No routing around cards" and the "right edge to left edge, arrives
-level" lines hold no more as written (see question 4).
+this: arrows go from a CR to the CR that waits for it, in a lane beside the column when the two are
+not neighbours; only open waits are drawn; the light still shows all of them; one column in three
+bands, centred at about 720px on desktop, the Finished band unfolded; no fold chip; no levels; the
+one scroll on opening. The line "No routing around cards" (Q13) and the line "An arrow goes from
+the right edge of a CR ... and arrives level" no longer hold as written, and are what those two
+sections rewrite for arrows; no other line of `DESIGN.md` changes but the layout lines the bands
+replace.
 
 ### The page on a phone (760px or less: Q1, Q2, Q5, Q7)
 
 1. **The figures: one row of four small tiles** (Q1). `css/views/batch.css`'s `@media (max-width:
    760px)` turns `.batch .bhead` into four columns (today `1fr 1fr`) and makes the tiles smaller
-   (`.kpi`'s padding, label, value and sub-line scale in `css/components.css`, scoped to
-   `.batch .bhead` so Home, Costs and History keep theirs). The same row holds `figures` (a live
+   (`.kpi`'s padding, label and value scale in `css/components.css`, scoped to `.batch .bhead` so
+   Home, Costs and History keep theirs). A small tile keeps its label and its value only: its
+   sub-line (`.kpi .sub`) and the Spent tile's meter are hidden on a phone and shown as today on
+   desktop (Q11). The same row holds `figures` (a live
    batch), `recordFigures` (a closed record) and the figures of a batch with no CR yet; the
-   markup of `js/views/batch.js` does not change. What a small tile keeps is question 2.
+   markup of `js/views/batch.js` does not change.
 2. **The PR column below the tab** (Q2). `.batch .gcol { order: 1 }` at 760px or less is what puts
    the PR column first today; the column follows the central view instead, and the title row, the
    figures, the tab bar and the open tab come before it. Desktop keeps its right-hand column (380px).
 3. **A lighter card in the graph** (Q5). On a phone the node of the graph drops its folder chip
-   (the `priority: c.stage` chip) and its footer band (rounds, PR, cost, and the rest of
-   `card-meta`; question 3 says which parts of it); it keeps the number, the state badge, the
-   title and the step line (`.np`), and a tap opens the CR as today (`opener`). Done in CSS at the
+   (the `priority: c.stage` chip) and its footer (`meta` and `end`: rounds, wait count, PR mark,
+   cost); nothing else goes (Q12). It keeps the number, the "next" tag, the folder label, the burst,
+   the state badge, the title and the step line (`.np`), and a merged CR's "merged N ago" and gate
+   (`foot`, `mergedBand`), and a tap opens the CR as today (`opener`). Done in CSS at the
    phone breakpoint, in the sheet that owns the card (`css/components/card.css`'s compact variant)
    or the way `test_board_design.py`'s rules allow, so that rotating a phone or resizing needs no
    new markup; the desktop card is untouched.
@@ -197,43 +224,15 @@ level" lines hold no more as written (see question 4).
   of four, the Graph tab open, the page opened on the In progress band, the PR column below the
   graph, the card without folder chip or footer; at both widths, the bands in order with the
   Finished band unfolded, arrows only between unfinished CRs, a tap lighting a CR's waits and the
-  finished CR it waited for; and that a refresh of the board's data (a CR changing state), a resize
+  finished CR it waited for; on desktop, the column centred at about 720px; an arrow between two CRs that are not neighbours in
+  the lane beside the column, crossing no card; the phone's tiles with no sub-line or meter, and
+  the card still showing its "next" tag, folder label and burst; and that a refresh of the board's data (a CR changing state), a resize
   and a rotation do not scroll the page by themselves.
 - The Gantt tab and the closed batch's record still draw, with the graph's markup changes.
 
 ## Questions for the Chief of Staff
 
-The answers of `02-answers.md` leave these open; the Driver does not decide them.
-
-1. **Desktop: how wide is the one column, and what sits beside it?** Q8 makes one vertical column
-   at every width. On a 1400px desktop, is the column the full width of the central column (the
-   card very wide), a fixed reading width centred in it, or left-aligned at a maximum width? The
-   answers give a phone's 375px only.
-2. **Phone tiles: what does "smaller" keep?** A tile today holds a label, a value, a sub-line
-   ("3 queued, next CR-545", "of $50 · 3h ago") and, for Spent, a meter. Four across 375px leave
-   about 85px each. Keep label and value only, or keep the sub-line truncated, or keep the meter?
-3. **Phone card: which extras of the card stay?** Q5 removes the folder chip and the "footer
-   (rounds, PR, cost)" and keeps "number, state badge, title, step line". Not named: the "next"
-   tag, the folder label (`slug(c.folder)`), the burst of a CR that just changed state, the wait
-   count (the `deps` span in the footer band), and a merged CR's "merged N ago" line and gate
-   (`foot`, also in the band). Reading "the rest stays" strictly, only the chip and the rounds,
-   wait count, PR mark and cost go, and "merged ago" and the gate stay; confirm, or say which go.
-4. **Arrows between CRs that are not next to each other.** In one column an arrow from a CR to a
-   CR two or more cards lower would cross the cards between. Draw it in a lane in the margin beside
-   the column (so `DESIGN.md`'s "no routing around cards" no longer holds for the graph), or draw
-   only the waits between neighbouring cards?
-5. **The one scroll: what is "on opening", and what when In progress is empty?** Once per page
-   load, or each time the Batch page's Graph tab is entered (from another view or project, or from
-   another tab, or on a change of batch)? When no CR is in progress (all queued, or all finished),
-   does the page stay at the top?
-6. **The bands' membership.** The grill words "in development, in review, blocked" and "queued, not
-   started" are read as: In progress = any open state but queued; Coming = `state` queued, held or
-   not. A band with no CR is not drawn. Right?
-7. **"Open waits".** Read as the CRs' `after` dependencies (today's arrows), drawn only while both
-   ends are unfinished, and not the typed waits of `open_waits` (answer, approval, pipeline, merge),
-   which have no CR at their other end. Right? And a wait that points upward (a CR in a higher band
-   waiting for one in a lower band) is drawn upward as is, with no special case?
-8. **Order with CR-545.** Both CRs edit `DESIGN.md` and `css/views/batch.css`, and the one scroll
-   here must not fight CR-545's scroll restore on `.main`. No `depends.json` is written for it (a
-   shared file is no real need); a text conflict is the later one's rebase. Confirm.
-9. **French words.** Proposed: "Terminés", "En cours", "À venir" for the three bands. Confirm.
+None open: Q10 to Q18 of `02-answers.md` answer each point the first draft raised, as cautious
+defaults taken by the Chief of Staff for the owner (2026-12-01). One residue: Q18 names the English
+band words only; the French ones ("Terminés", "En cours", "À venir") are the writer's wording, and
+the Chief of Staff may change them.
