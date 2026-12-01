@@ -1,0 +1,120 @@
+
+## instant (default launch: not animated), scenario hold
+control (no height change): rest 725, the input scrolls D = 525 px, distinct per-frame scrollY after the key: 1
+rule base (run 1): lost h = 36 px; rest 164 (control 725); content shift = 524.6 px; reports (scrollTop) after: [200]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725 164
+   log: layout@200+1p(0ms) key@200+1p(401ms) scroll@725+1p(406ms) pass@725(407ms) scroll@164(409ms)
+rule base (run 2): lost h = 36 px; rest 164 (control 725); content shift = 524.6 px; reports (scrollTop) after: [200]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725 164
+   log: layout@200+1p(0ms) key@200+1p(402ms) scroll@725+1p(406ms) pass@725(406ms) scroll@164(409ms)
+rule base (run 3): lost h = 36 px; rest 164 (control 725); content shift = 524.6 px; reports (scrollTop) after: [200]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725 164
+   log: layout@200+1p(0ms) key@200+1p(401ms) scroll@725+1p(407ms) pass@725(407ms) scroll@164(410ms)
+rule a (run 1): lost h = 36 px; rest 725 (control 725); content shift = -36.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725
+   log: layout@200+1p(0ms) key@200+1p(402ms) scroll@725+1p(407ms) pass@725(408ms)
+rule a (run 2): lost h = 36 px; rest 725 (control 725); content shift = -36.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725
+   log: layout@200+1p(0ms) key@200+1p(402ms) scroll@725+1p(407ms) pass@725(407ms)
+rule a (run 3): lost h = 36 px; rest 725 (control 725); content shift = -36.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725
+   log: layout@200+1p(0ms) key@200+1p(401ms) scroll@725+1p(407ms) pass@725(407ms)
+rule b (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) scroll@725+1p(407ms) pass@725(407ms) scroll@689(409ms)
+rule b (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725 689
+   log: layout@200+1p(0ms) key@200+1p(402ms) scroll@725+1p(408ms) pass@725(408ms) scroll@689(410ms)
+rule b (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 725 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) scroll@725+1p(407ms) pass@725(407ms) scroll@689(411ms)
+
+## instant (default launch: not animated), scenario animate
+control (no height change): rest 725, the input scrolls D = 525 px, distinct per-frame scrollY after the key: 1
+rule base (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(3ms) pass@725(119ms) scroll@689(135ms)
+rule base (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(13ms) pass@725(80ms) scroll@689(96ms)
+rule base (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(5ms) pass@725(88ms) scroll@689(104ms)
+rule a (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(13ms) pass@725(79ms) scroll@689(96ms)
+rule a (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(10ms) pass@725(95ms) scroll@689(110ms)
+rule a (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(6ms) pass@725(87ms) scroll@689(104ms)
+rule b (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(5ms) pass@725(83ms) scroll@689(100ms)
+rule b (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(12ms) pass@725(79ms) scroll@689(96ms)
+rule b (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [200,725]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 725 689
+   log: key@200(0ms) scroll@725(6ms) pass@725(88ms) scroll@689(105ms)
+
+## smooth (--enable-smooth-scrolling: animated), scenario hold
+control (no height change): rest 725, the input scrolls D = 525 px, distinct per-frame scrollY after the key: 10
+rule base (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [658,686,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 167 192 246 327 424 522 603 658 686 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) pass@200(407ms) scroll@164(411ms) scroll@167(415ms) scroll@192(432ms) scroll@246(449ms) scroll@327(465ms) scroll@424(482ms) scroll@522(498ms) scroll@603(516ms) scroll@658(533ms) scroll@686(549ms) scroll@689(566ms)
+rule base (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [659,686,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 167 193 248 328 426 523 604 659 686 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) pass@200(407ms) scroll@164(410ms) scroll@167(416ms) scroll@193(432ms) scroll@248(449ms) scroll@328(465ms) scroll@426(483ms) scroll@523(499ms) scroll@604(516ms) scroll@659(532ms) scroll@686(549ms) scroll@689(566ms)
+rule base (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [657,685,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 167 191 245 324 421 519 601 657 685 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) pass@200(407ms) scroll@164(409ms) scroll@167(415ms) scroll@191(432ms) scroll@245(448ms) scroll@324(465ms) scroll@421(481ms) scroll@519(499ms) scroll@601(515ms) scroll@657(531ms) scroll@685(548ms) scroll@689(564ms)
+rule a (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [657,685,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 166 191 244 323 420 518 600 657 685 689
+   log: layout@200+1p(0ms) key@200+1p(402ms) pass@200(408ms) scroll@164(411ms) scroll@166(416ms) scroll@191(433ms) scroll@244(449ms) scroll@323(466ms) scroll@420(482ms) scroll@518(499ms) scroll@600(516ms) scroll@657(533ms) scroll@685(549ms) scroll@689(566ms)
+rule a (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [658,685,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 167 192 246 326 423 520 602 658 685 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) pass@200(407ms) scroll@164(409ms) scroll@167(415ms) scroll@192(432ms) scroll@246(447ms) scroll@326(464ms) scroll@423(481ms) scroll@520(498ms) scroll@602(514ms) scroll@658(531ms) scroll@685(548ms) scroll@689(564ms)
+rule a (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [662,687,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 168 196 252 334 432 529 609 662 687 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) pass@200(407ms) scroll@164(410ms) scroll@168(416ms) scroll@196(433ms) scroll@252(450ms) scroll@334(466ms) scroll@432(484ms) scroll@529(499ms) scroll@609(517ms) scroll@662(533ms) scroll@687(550ms) scroll@689(566ms)
+rule b (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [660,686,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 167 194 250 331 429 526 606 660 686 689
+   log: layout@200+1p(0ms) key@200+1p(402ms) pass@200(407ms) scroll@164(410ms) scroll@167(417ms) scroll@194(432ms) scroll@250(449ms) scroll@331(466ms) scroll@429(483ms) scroll@526(499ms) scroll@606(517ms) scroll@660(534ms) scroll@686(549ms) scroll@689(566ms)
+rule b (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [659,686,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 167 193 248 329 426 524 605 659 686 689
+   log: layout@200+1p(0ms) key@200+1p(401ms) pass@200(408ms) scroll@164(410ms) scroll@167(416ms) scroll@193(432ms) scroll@248(450ms) scroll@329(466ms) scroll@426(482ms) scroll@524(500ms) scroll@605(516ms) scroll@659(533ms) scroll@686(549ms) scroll@689(566ms)
+rule b (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [661,686,689]
+   a scroll event came with the settling pass pending: false; scrollY samples after the key: 200 164 168 195 250 332 430 527 607 661 686 689
+   log: layout@200+1p(0ms) key@200+1p(402ms) pass@200(407ms) scroll@164(410ms) scroll@168(417ms) scroll@195(433ms) scroll@250(449ms) scroll@332(466ms) scroll@430(483ms) scroll@527(500ms) scroll@607(517ms) scroll@661(533ms) scroll@686(549ms) scroll@689(566ms)
+
+## smooth (--enable-smooth-scrolling: animated), scenario animate
+control (no height change): rest 725, the input scrolls D = 525 px, distinct per-frame scrollY after the key: 11
+rule base (run 1): lost h = 36 px; rest 590 (control 725); content shift = 98.6 px; reports (scrollTop) after: [546,582,590]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 218 264 337 431 530 483 546 582 590
+   log: key@200(0ms) scroll@218(26ms) scroll@264(43ms) scroll@337(59ms) scroll@431(76ms) scroll@530+1p(93ms) pass@530(94ms) scroll@483(109ms) scroll@546(126ms) scroll@582(143ms) scroll@590(160ms)
+rule base (run 2): lost h = 36 px; rest 593 (control 725); content shift = 95.6 px; reports (scrollTop) after: [557,588,593]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 223 274 351 447 413 498 557 588 593
+   log: key@200(0ms) scroll@223(29ms) scroll@274(45ms) scroll@351(62ms) scroll@447+1p(79ms) pass@447(79ms) scroll@413(95ms) scroll@498(113ms) scroll@557(129ms) scroll@588(146ms) scroll@593(162ms)
+rule base (run 3): lost h = 36 px; rest 594 (control 725); content shift = 94.6 px; reports (scrollTop) after: [554,587,594]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 221 269 344 439 407 493 554 587 594
+   log: key@200(0ms) scroll@221(27ms) scroll@269(44ms) scroll@344(60ms) scroll@439+1p(78ms) pass@439(78ms) scroll@407(94ms) scroll@493(110ms) scroll@554(126ms) scroll@587(144ms) scroll@594(161ms)
+rule a (run 1): lost h = 36 px; rest 725 (control 725); content shift = -36.4 px; reports (scrollTop) after: [674,713,725]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 214 255 324 416 516 606 674 713 725
+   log: key@200(0ms) scroll@214(24ms) scroll@255(41ms) scroll@324(57ms) scroll@416(74ms) scroll@516+1p(91ms) pass@516(91ms) scroll@606(107ms) scroll@674(124ms) scroll@713(140ms) scroll@725(157ms)
+rule a (run 2): lost h = 36 px; rest 725 (control 725); content shift = -36.4 px; reports (scrollTop) after: [684,718,725]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 220 267 341 436 535 622 684 718 725
+   log: key@200(0ms) scroll@220(26ms) scroll@267(44ms) scroll@341(60ms) scroll@436(76ms) scroll@535+1p(93ms) pass@535(93ms) scroll@622(110ms) scroll@684(126ms) scroll@718(143ms) scroll@725(159ms)
+rule a (run 3): lost h = 36 px; rest 725 (control 725); content shift = -36.4 px; reports (scrollTop) after: [683,717,725]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 219 266 340 435 534 621 683 717 725
+   log: key@200(0ms) scroll@219(27ms) scroll@266(44ms) scroll@340(60ms) scroll@435(77ms) scroll@534+1p(93ms) pass@534(93ms) scroll@621(110ms) scroll@683(126ms) scroll@717(143ms) scroll@725(160ms)
+rule b (run 1): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [661,686,689]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 231 287 369 467 528 608 661 686 689
+   log: key@200(0ms) scroll@231(31ms) scroll@287(48ms) scroll@369(65ms) scroll@467+1p(82ms) pass@467(82ms) scroll@528(98ms) scroll@608(114ms) scroll@661(131ms) scroll@686(149ms) scroll@689(165ms)
+rule b (run 2): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [670,688,689]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 208 243 306 393 492 550 624 670 688 689
+   log: key@200(0ms) scroll@208(22ms) scroll@243(37ms) scroll@306(54ms) scroll@393(70ms) scroll@492+1p(88ms) pass@492(89ms) scroll@550(104ms) scroll@624(120ms) scroll@670(137ms) scroll@688(155ms) scroll@689(170ms)
+rule b (run 3): lost h = 36 px; rest 689 (control 725); content shift = -0.4 px; reports (scrollTop) after: [663,687,689]
+   a scroll event came with the settling pass pending: true; scrollY samples after the key: 200 233 291 373 472 532 611 663 687 689
+   log: key@200(0ms) scroll@233(33ms) scroll@291(49ms) scroll@373(66ms) scroll@472+1p(83ms) pass@472(83ms) scroll@532(99ms) scroll@611(116ms) scroll@663(133ms) scroll@687(149ms) scroll@689(165ms)

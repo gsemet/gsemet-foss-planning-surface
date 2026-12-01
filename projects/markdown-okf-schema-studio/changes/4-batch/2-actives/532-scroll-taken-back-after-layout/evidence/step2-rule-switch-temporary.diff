@@ -1,0 +1,40 @@
+--- scrollCore.ruleA.ts
++++ scrollCore.ruleB-temp.ts
+@@ -342,7 +342,9 @@
+     }
+   }
+ 
++  let measuredY = 0; // TEMP-RULE-B
+   function measure(): void {
++    measuredY = window.scrollY; // TEMP-RULE-B
+     layout = parseMappings();
+     anchorMap = anchorPolicy.buildAnchorMap(layout.map((entry) => ({
+       top: entry.top,
+@@ -481,7 +483,7 @@
+         // reader's and is kept (reported below, once the new layout is measured). Without one it was
+         // caused by the layout (a clamp) and the stored anchor is re-applied. The browser's position
+         // is kept, not the anchor plus the reader's movement: see evidence/step2-rule-choice.md of CR-532.
+-        readerScroll = changed && readerIsScrolling();
++        readerScroll = changed && readerIsScrolling() && (window as unknown as { __rule?: string }).__rule !== "base"; // TEMP-RULE-B
+         if (!changed) postScroll();
+         else if (!readerScroll) frame = undefined;
+       }
+@@ -489,7 +491,18 @@
+       state.activeFrontmatterEdit?.resizeTextarea?.();
+       markWideTables();
+       rt.parts.widthMode.update();
++      const ruleB = readerScroll && (window as unknown as { __rule?: string }).__rule === "b" && state.anchor // TEMP-RULE-B
++        ? { line: state.anchor.line, moved: window.scrollY - (scrollAtLine(state.anchor.line) ?? window.scrollY) } : undefined; // TEMP-RULE-B
+       measure();
++      if (ruleB) { // TEMP-RULE-B
++        const base = scrollAtLine(ruleB.line); // TEMP-RULE-B
++        if (base !== undefined) { // TEMP-RULE-B
++          const target = Math.max(0, Math.min(maxScrollTop(), base + ruleB.moved)); // TEMP-RULE-B
++          programmaticScroll(target); // TEMP-RULE-B
++          const line = lineAtScroll(target); // TEMP-RULE-B
++          if (line !== undefined) state.anchor = { line, owner: "preview" }; // TEMP-RULE-B
++        } // TEMP-RULE-B
++      } // TEMP-RULE-B
+       if (readerScroll) postScroll();
+       applyAnchor();
+       rt.parts.stickyBand.updateStickyHeadings();
