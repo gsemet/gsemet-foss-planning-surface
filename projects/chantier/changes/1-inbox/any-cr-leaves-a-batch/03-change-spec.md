@@ -44,6 +44,12 @@ Paths below are relative to `skills/chantier/scripts/cli/src/chantier/` unless t
 - The fact is recorded in the batch record, on the release CR's entry, so a new Driver or a later
   session reads it. No option or order lifts the refusal. The release ends by its own procedure
   (its hand-back, as today), so the batch cannot close before.
+- A record written before this change does not hold that fact. For such a record the CLI derives it
+  for each release CR, as far as question 1 counts each source: the entry's `merged_pr`
+  (`rails_release.release_merged`), the published count of the old `release` grant that names it
+  (section 5), and the log's `release-go` events of that CR answered `go`
+  (`rails_release.release_go`). A release that acted before the change never reads as free to leave.
+  A test covers it.
 - `release start|go|published` (`commands/release.py`) refuse a release that left the batch or is
   leaving it (status `cancelled`, or a destination recorded): no `go` is ever answered for it.
 
@@ -117,7 +123,8 @@ Each message keeps its meaning and names only the CRs that release waits for.
   release CR's entry (`core/records.py`).
 - A record written before this change still works: its `release` grant belongs to the CR its `cr`
   names, with its counts. This is required, since the running batch-32 holds such a record and the
-  session runs the CLI live from the main checkout. A test covers it.
+  session runs the CLI live from the main checkout. A test covers it. Whether that release already
+  acted is derived as section 2 says, its published count included.
 - `order add --release` gives the new release the default grant (none), as today. `open`'s
   `--autonomous-releases` and `--grant-fixes` apply to the `--release` item only.
 - `release published`, `release go`, `fix_go`, `check_granted_fix` and the limit of three granted
@@ -133,6 +140,25 @@ With one release and no CR added after it started, every result below is today's
 
 - `stacks.chain`: a release sits above every CR it waits for and below every CR it does not wait
   for; an earlier release sits below a later one. It is no longer always last.
+- In a series, `stacks.chain` is empty and `rails.series_predecessor` skips releases. There an open
+  release is the predecessor of the CRs above it, for the start branch (`stacks.start_on_for`), the
+  base (`stacks.start_base`), the chain check (`commands/chain_check.py`, through
+  `stack_chain.chain_below`) and the next merge (`stacks.next_merge`, which today leaves releases
+  out). So a CR added after a release started is not based on the change CR below that release, and
+  is not named as the next merge before the release PR.
+- A release whose PR is merged stays open, `queued` with no PR, until it is published
+  (`rails_release.release_merged`). Once its PR is recorded merged (`merged_pr`), it counts as
+  merged for:
+  - the chain: it leaves `stacks.chain`, and in a series it is no longer an open predecessor;
+  - the base: the CRs above it no longer take its merged branch as their base, but the one they
+    would take over a merged CR;
+  - the restack: `order merged <release>` prints the restack line for the CRs that stood on its
+    branch (`commands/orders_merged.py`, `chain_above`; today `commands/orders_apply.py` gives a
+    release none);
+  - the stack's readiness ask: it no longer holds it back.
+- A later attempt's PR of such a release sits on the default branch, outside the chain: no CR stands
+  on it. The release stays open only for the next release's wait (section 4) and the close
+  (section 7).
 - A release's base is the highest open CR under it (`stacks.top_cr`, now for one release), and
   `check_release_branch` requires that branch to hold the head of each open CR it waits for, not of
   the CRs above it.
@@ -141,8 +167,9 @@ With one release and no CR added after it started, every result below is today's
   (`commands/orders_reorder.py`) and the places `park` and `order unhold` give
   (`park.place_on_top`) keep each CR on its side of each release.
 - `status` and `next` (`status/due.py`): a restack is owed by the position in the chain; the
-  stack's readiness ask is due when every CR under the lowest unfinished release is handed back
-  ready, so CRs above it do not hold it back (all CRs when there is no release, as today).
+  stack's readiness ask is due when every CR under the lowest unfinished release (one whose PR is
+  recorded merged counts as merged here, as above) is handed back ready, so CRs above it do not
+  hold it back (all CRs when there is no such release, as today).
 - `forge-stack` (`commands/forge_stack.py`, `forge_stack_gh.py`, `forge_stack_gitlab.py`):
   check 5 holds each release's PR or MR at its place in the chain (the CR above it may target its
   branch); the success line says "the release on top" only when the top row is a release; the
@@ -170,7 +197,23 @@ last / is the top", and say the rules above:
 - `topics/refusals-to-say-p1.md` and `refusals-to-say-more.md` (rows B and E);
 - `topics/chain.md`, `delivery-time-p1.md`, `stack-run.md`, `stack-takes.md`, `stack-make.md`,
   `stack-checks.md`, `stack-changes.md`, `stack-drop.md`;
+- `topics/hold.md`: only a held or parked CR that a release waits for stops that release
+  (`rails._check_no_held`, section 4);
 - any other card or topic found saying the same, `release-driver.md` and `foreman.md` included.
+
+The same sayings outside the cards change too:
+
+- `CONTRIBUTING.md`, "Release", step 3 (the release PR merged "last");
+- `docs/use-cases-foreman.md` (lines 59 and 132-133) and `docs/use-cases-direct.md`;
+- `docs/batch-modes.svg` with its texts file `docs/batch-modes-texts.md`, and
+  `docs/batch-pace.svg` (line 168);
+- `evals/SCORECARD.md`, rows C2 and C18;
+- `evals/claude-planted/RUNBOOK.md` (lines 28, 74 and 102);
+- `docs/protective-rules.md`, rule B12, changed by `rails._check_no_held`, with its quotes of
+  `topics/hold.md`;
+- the messages at `commands/orders_after.py:84-86` (`order after` on a release: "every other CR of
+  the batch"; what the command then allows is Q5) and `commands/orders_hold.py:30` ("the release is
+  the top piece of the stack"; the refusal itself stays).
 
 Also: `commands/opening.py`, `_release_tag`; the `--release` help of `declare/opening.py`;
 `docs/protective-rules.md` (a row for the new refusal of section 2, and the release rows that change);
@@ -218,8 +261,10 @@ and approvals (5); the close (7). All are covered, so the Chief of Staff moves
 - `just check` passes on Linux, macOS and Windows; `just eval-dry-run` passes at the pushed head
   (the CLI's `src/` changes).
 - Long gate: the pipeline's `just scenario (ubuntu-latest)` is green at the PR's head. The local
-  Windows long gate is waived on the owner's word (answer 2); the Chief of Staff records the waiver
-  (`order waive`).
+  Windows long gate is waived on the owner's word (answer 2). `order waive <cr>` is refused without
+  `--follow-up <folder>`, the change request that runs the gate on main afterwards
+  (`commands/orders_waive.py`, `waive_cr`): the Chief of Staff files that follow-up change request
+  and names it in the waiver.
 - Tests in `skills/chantier/scripts/cli/tests/`, few, parametrized, in-process:
   - `test_order_drop_to.py`: the trash-only test becomes: a release and a fix leave to `ready`, a
     `P<n>` and the trash; a release that acted is refused for each destination and by `cancel`,
@@ -232,6 +277,9 @@ and approvals (5); the close (7). All are covered, so the Chief of Staff moves
   - stack and series: the chain order, the release's base, the `stack` refusal and the `order
     mode` reorder, with a CR above a release;
   - a record with the old single `release` grant is read and written back without loss;
+  - a release of a record written before this change, with a `merged_pr`, a published count or a
+    logged `release go` answered `go` (as far as question 1 counts them), is refused by `order drop`
+    and `cancel`;
   - the existing tests that build a `release` grant (`test_rail_refusals.py`, `test_batch_end.py`,
     `test_park.py`, `test_stack_hold.py`, `test_ready_line.py`) still pass, changed only where the
     record's shape or a message changed;
@@ -243,7 +291,7 @@ and approvals (5); the close (7). All are covered, so the Chief of Staff moves
 | Mode | Proved in the scenario or a test |
 | --- | --- |
 | parallel | two releases in turn; the second starts once the first ended and its own CRs merged |
-| series | a CR added after a release started sits above it |
+| series | a CR added after a release started sits above it: the open release is its predecessor for the start branch, base, chain check and next merge |
 | stack | two releases at their places in the chain; a release that never acted leaves to `3-ready` |
 
 ## Questions for the Chief of Staff
