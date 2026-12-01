@@ -125,12 +125,12 @@ Agents that read the Chief of Staff or Foreman cards find the same rules in fewe
 
 ## Test plan
 
-- [ ] New or changed tests (the new pointer test fails on the previous cards, proved in a recorded run: 20 dead pointers found, each with file, line and name)
-- [ ] Local gates at `<sha7>`: `just check` passes
-- [ ] Evidence: before at `5776b30`, after at `<sha7>`: `chantier help` first line, `help <removed name>`, a search for the 33 file names and 16 topic names, `grep -n PID` on `board-p1.md`, the brief-byte lines
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (the new pointer test fails on the previous cards, proved in a recorded run: 20 dead pointers found, each with file, line and name)
+- [x] Local gates at `5c2c122`: `just check` passes (2971 passed; the rebase onto CR-528's tip `6c7d03f` to `b27aca7` is a clean carry, same patch)
+- [x] Evidence: before at `5776b30`, after at `5c2c122`: `chantier help` first line, `help <removed name>`, a search for the 33 file names and 16 topic names, `grep -n PID` on `board-p1.md`, the brief-byte lines
+- [x] Review: approved at `5c2c122`
+- [x] Verified at `5c2c122`, carried to `b27aca7` (clean rebase)
+- [x] CI green at `b27aca7`
 
 ## Internal references
 
