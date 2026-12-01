@@ -52,7 +52,7 @@ behaviour; the record's key (`release`) is unchanged, so nothing needs migrating
 - `just test` took 299 s on a machine shared with other sessions and 143 s at the rebased head, above its 30 s allowance; the focused files run in about 8 to 41 s, the two new git-heavy `ship` tests about 10 s each. To measure again on a quiet machine.
 - The working-request test is parametrized over the kind of request only (stack, ready), not over mode and destination; those are covered by the first test.
 - The five card sentences were edited against the base of this branch; the batch's other card changes are not in it, so they are re-read at the rebased head.
-- **UNVERIFIED:** the long gate (`scenario`) is waived for this request and was not run; the scenario drops requests in about ten places, and a drop of a shipped request with a started request above it now adds lines.
+- The local long gate (`scenario`, for Windows coverage) is waived for this request and was not run; the pipeline's `just scenario (ubuntu-latest)` passed at the pushed head. The scenario drops requests in about ten places, and a drop of a shipped request with a started request above it now adds lines.
 - A commit rewritten while a conflict was resolved is another patch and is not detected (out of scope, as for a release).
 
 <details>
@@ -81,10 +81,10 @@ Users see `do not merge: carries <cr>'s changes` and a route after dropping an o
 ## Test plan
 
 - [x] New or changed tests (the dropped-request cases fail on the previous code): `test_release_carries.py`, `test_release_rail.py`, `test_hold_live.py`, `test_park_back.py`, `test_order_drop_to.py`
-- [x] Local gates at `a85f463`: `just check` (3019 passed, 19 skipped), `just eval-dry-run` (26 of 26 cases as expected)
-- [ ] Evidence: before at `6c7d03f`, after at `a85f463` (to be shown by the verifier)
-- [x] Review: approved at `a85f463` (carried from `2b67758`: the same diff, committed and rebased clean)
-- [ ] Verified at `<sha7>`
+- [x] Local gates at `72e905f` (carried from `a85f463`, same tree): `just check` (3019 passed, 19 skipped), `just eval-dry-run` (26 of 26 cases as expected)
+- [x] Evidence: before at `e3a7f3a`, after at `72e905f` (carried from `a85f463`): a 15-case probe drives the CLI on prepared batches (drop in a stack, a series and a parallel batch; middle of three; held and parked; two marks; `cancel`), and the seven focused test files pass (130 tests)
+- [x] Review: approved at `72e905f` (carried from `a85f463`, itself carried from `2b67758`: the same diff, rebased clean)
+- [x] Verified at `72e905f` (carried from `a85f463`: clean rebase, identical tree)
 - [ ] CI green at `<sha7>`
 
 ## Internal references
