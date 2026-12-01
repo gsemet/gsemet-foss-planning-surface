@@ -130,12 +130,16 @@ behaviour.
 Each case below hides or shows the source against the rule. A hidden source was shown before this change.
 
 - The start line is read as `@plantuml/core` 1.2026.9 was seen to read it: the first line that begins
-  with `@start` in lower case, after control characters, spaces or no-break spaces, inside a `/' '/`
-  comment of several lines too. The kind word is matched by its start, in any case. Start lines made by
-  the preprocessor were not probed, nor were characters before `@start` other than control characters,
-  spaces, no-break spaces, U+2003, U+3000, U+200B, U+FEFF, U+0085, U+2028 and U+202F; a form the engine
-  reads otherwise would be a miss or a false alarm. The broad probe of every style and theme used plain
-  start words; suffixed ones were probed on targeted cases only.
+  with `@start` in lower case, after characters from U+0001 to U+0020 or no-break spaces, inside a
+  `/' '/` comment of several lines too (the page first trims the white space around the block). The kind
+  word is matched by its start, in any case. Start lines made by the preprocessor were not probed, nor
+  were characters before `@start` other than U+0000 to U+0020, no-break spaces, U+2003, U+3000, U+200B,
+  U+FEFF, U+0085, U+2028 and U+202F; a form the engine reads otherwise would be a miss or a false alarm.
+  The broad probe of every style and theme used plain start words; suffixed ones were probed on targeted
+  cases only.
+- No repository test covers the start-line cases of `SwRS-MDOKFSTUDIO-DIAG-032` with `\start`,
+  `@START`, `@ start`, U+0000, U+2003, U+3000, U+200B, U+FEFF, U+0085 or U+202F before `@start`; they
+  rest on probes of the built page in the light and dark modes.
 - A commented-out `@startuml` ... `@enduml` block placed before bad JSON, YAML or EBNF data makes the
   engine draw an empty picture with no error message: it counts as drawn, source hidden.
 - A failed diagram counts as drawn, source hidden, when its source also writes the engine's message where
@@ -165,12 +169,6 @@ Each case below hides or shows the source against the rule. A hidden source was 
   stand-in engine, which replays pictures captured from the real one, runs there.
 - On an error picture the built-in engine gives no hint about the JAR engine, as before this change, which
   `StRS-MDOKFSTUDIO-DIAG-006` does not describe.
-- The proposed requirement `SwRS-MDOKFSTUDIO-DIAG-032` is wrong in two places, still to be corrected. It
-  says a JSON, YAML or EBNF diagram reached only through an include counts as drawn when it fails, but in
-  27 include forms run on the built page, each one that drew an engine error message ended failed. It also
-  says that U+2003, U+3000, U+FEFF or U+202F before `@start` at the very start of a block makes the engine
-  draw its error banner, but the page trims them there and the diagram draws, or fails with its own
-  message.
 
 ## Test plan
 
