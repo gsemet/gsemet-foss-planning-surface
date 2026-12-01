@@ -45,6 +45,11 @@ module.exports = {
     A_("note with embedded bad ebnf", uml("note as N", "{{ebnf", BADE, "}}", "end note")),
     A_("note with embedded bad sequence", uml("note as N", "{{", "this is not plantuml (((", "}}", "end note")),
   ],
+  drawninc: [
+    R_("d1 nested local include draws", uml("!include common.puml", "Alice -> Carol: participants from an included file"), { files: { "common.puml": "!include participants.puml" + NL, "participants.puml": 'participant "Included Carol" as Carol' + NL } }),
+    R_("d2 include of a whole uml block draws", ["!include seq.puml"], file("seq.puml", "@startuml", "Alice -> Bob: from file", "@enduml")),
+    R_("d3 json data from an include draws", ["@startjson", "!include good.puml", "@endjson"], file("good.puml", "[1, 2]")),
+  ],
   falsealarm: [
     E_("f1 joined parts banner", uml("!$a = \"[Fr\"", "!$b = \"om textarea (line 3) ]\"", "Alice -> Bob : $a$b")),
     E_("f2 joined parts json message", kind("json", "!$a = \"Your data does not\"", "!$b = \" sound like JSON data\"", "[ \"$a$b\" ]")),
