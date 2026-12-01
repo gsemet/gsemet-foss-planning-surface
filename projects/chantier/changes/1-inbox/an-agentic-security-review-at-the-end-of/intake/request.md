@@ -29,5 +29,18 @@ The static part is done on the project's side, by a CI job (its CR `security-sca
 
 A project can already add a review step of its own in the `chantier` section of its `AGENTS.md`
 (`skills/chantier/references/review-step.md`, `docs/agents-and-models.md`): it runs after the
-Inspector approves and answers with the same verdict. The grill settles what chantier should add
-to that, and where the step sits (the Verifier, or a step after it).
+Inspector approves and answers with the same verdict.
+
+Today such a step runs in every round (`help cr-rounds`), and the Verifier runs at each pushed head
+(`help cr-ship`, `help cr-proof`).
+
+## Owner's precision (2026-12-01, to chantier's Chief of Staff)
+
+« C’est que le vérifier devra exécuter ces skills qui peuvent être cher que à la toute fin au lieu
+de chaque itération »
+
+That is what chantier adds to a project's review step: the Verifier runs these security skills,
+which can be expensive, once at the very end of the CR, not at each iteration.
+
+Open for the grill: what counts as the very end when the Verifier or these skills send the CR back
+for another round.

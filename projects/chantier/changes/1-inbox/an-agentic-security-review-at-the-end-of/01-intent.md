@@ -1,3 +1,3 @@
 # An agentic security review at the end of the development loop
 
-At the end of a CR's development loop, an agent runs a security skill on the CR's diff to judge what static tools cannot.
+The Verifier runs a security skill on the CR's diff, once, at the very end of the CR and not at each iteration, to judge what static tools cannot.
