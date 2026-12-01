@@ -10,11 +10,11 @@ const ENGINE_ERROR_PICTURE = new RegExp(
   + ")",
   "u",
 );
-const SYNTAX_ERROR = "Syntax error!";
+const SYNTAX_ERROR = "Syntaxerror!";
 const PLANTUML_COMMENT = /\/'[\s\S]*?'\/|^[ \t]*'.*$/gmu;
 const FIRST_START = /^[ \t]*@start(\w*)/mu;
 const TEXT = /<text\b[^>]*>([^<]*)<\/text>/gu;
-const countWords = (text) => text.split(SYNTAX_ERROR).length - 1;
+const countWords = (text) => text.replace(/s+/gu, "").split(SYNTAX_ERROR).length - 1;
 
 module.exports = (svg, source) => {
   if (ENGINE_ERROR_PICTURE.test(svg)) return true;
