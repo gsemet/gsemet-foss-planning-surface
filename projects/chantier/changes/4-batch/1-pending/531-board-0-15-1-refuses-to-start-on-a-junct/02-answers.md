@@ -20,3 +20,7 @@ Answers (the critic's recommended ones):
 Fixes the writer applies, once:
 - The file-symlink case gets its own skip (it cannot run on Windows without the symlink privilege); the folder cases still run through a junction.
 - Add a dangling link (a junction on Windows) to the conformance and fingerprint cases, and check that the fingerprint equals the one without the link.
+
+# Answer to the writer's last question (2026-12-01, the Chief of Staff, cautious default for the owner)
+
+Kept as taken: a content read of a named path through a link out answers "absent", like every other read; one rule. Spec is final.

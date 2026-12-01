@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A link in a CR folder never stops the board; done removes links",
+  "summary": "Specified: reads and scans skip a symlink or junction that leaves the planning folder (it crashed the 0.15.1 board), writes keep their refusal, and the move of a CR to done removes its links, never their targets.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ad05a8a64a0a1ca29d5ddf7be42ba3f35842d37ef4761d854596141fe72ea329",
+    "03-change-spec.md": "a30f7a8ffcc9fe6f67ff1457b1fcf71285d5f0a8f67c12a7a6076d89bde997d9",
+    "intake/request.md": "e611d797dc9ebf14ed862c7a838628f2613d346007e482a5444ef4ff4e084484"
+  },
+  "summarized": "2026-12-01T19:50:33Z"
+}

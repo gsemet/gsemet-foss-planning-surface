@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A Verifier stops its throwaway board before it ends",
+  "summary": "Specified. The verifier-scratch topic tells a Verifier to start its throwaway board with --stop-idle and stop it with server.stop and its key before it ends; a failed stop is reported, never killed. Cards only; no src change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "74417b7bcb3ada65597a3573857c507a7aadca707aff5069b594cf54097dab4e",
+    "03-change-spec.md": "24af589c1c019bed025c6f8a4714da34af1d60c87f18afc441cf7e276eacf1f3",
+    "intake/request.md": "c15a2651c8a77cda658870b19b187ae95eed009b2bf13b06a5246910e948f572"
+  },
+  "summarized": "2026-12-01T19:50:51Z"
+}

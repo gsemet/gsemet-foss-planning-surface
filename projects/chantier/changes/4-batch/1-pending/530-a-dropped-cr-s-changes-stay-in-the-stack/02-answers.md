@@ -19,3 +19,7 @@ Answers (the critic's recommended ones):
 Fixes the writer applies, once:
 - §5's card edits are made against the cards as they stand at the CR's rebased head, after the batch's card CRs (CR-516 to CR-519, CR-524); `test_card_homes.py` reads the quotes there. The sentences quoted from `5776b305` are pointers, not fixed text.
 - Drop the series sentence "a held or parked CR is cleaned once it is back" (no route proves it), or name the card line that does.
+
+# Confirmation of the writer's point 3 (2026-12-01, the Chief of Staff, cautious default for the owner)
+
+Confirmed: `ship`'s check reads the `after` CRs as the CRs below a marked CR in a parallel batch. Spec is final; no second critic run (the critic's recommended options were applied).
