@@ -234,8 +234,14 @@ the descriptor:
    `p.myst-diagram-file-message` names only this refusal; the failed draw of the page runtime is
    `div.myst-diagram-error`, a different element.
 
-4. **Emit one figure markup** for every kind and form (sister A4). For a file `a.excalidraw` with all
-   shared options (`:align: center`, `:width: 50%`, `:label: my-name`):
+4. **Emit one figure markup** for every kind and form (sister A4), in a new AST pass of
+   `mystRenderer.ts`, for example **"diagram figures"**, placed after "includes" and "toctrees" and
+   before "figure captions". The plug-in `render` runs in "normalize nodes", after "figure
+   captions", "caption-less references" and "bare block images": too late for numbering, `{ref}`
+   and a lone image link. The pass calls `splitDiagramDirective` and turns the directive, fence,
+   image-link and `{figure}` / `{image}` forms of registered kinds into a MyST figure container
+   holding the diagram, so the later passes treat it as a `{figure}`. For a file `a.excalidraw`
+   with all shared options (`:align: center`, `:width: 50%`, `:label: my-name`):
 
    ```html
    <figure class="myst-diagram-figure myst-excalidraw-figure align-center" id="my-name" data-line="…" data-end-line="…">
@@ -251,6 +257,17 @@ the descriptor:
    </figure>
    ```
 
+   - Class names: the generic class and the kind's, with the descriptor's `cssName` (default `id`):
+     `myst-diagram-figure myst-<cssName>-figure`, `myst-diagram myst-<cssName>-diagram`,
+     `myst-diagram-source myst-<cssName>-source`. `data-diagram-kind` always holds the `id`. The
+     `summary` is the descriptor's `sourceSummary` (default "Diagram source").
+   - Per-kind attributes: a per-kind resolve step may set `node.data.diagramAttributes` (a record
+     of strings); the pass merges it onto the diagram `div` after the generic attributes and never
+     overwrites a generic one. The sanitizer keeps an attribute under a prefix it allows today
+     (`data-myst-`, `data-plantuml-`, `data-okf-`, `data-sphinx-`, `html-sanitizer.ts`) or with a
+     rule in the kind's `attributes` (merged into the diagram plug-in's rules); it removes any other
+     with the rule's diagnostic. Today's `data-myst-chart-kind` / `-files` / `-errors` and
+     `data-plantuml-file` / `-base` pass this way unchanged.
    - The source lines are the `data-line` / `data-end-line` (and `data-sphinx-preview-included`)
      attributes of `sourcePositionProperties` (`src/core/render/mystNode.ts`), as every block.
    - The host writes **no `data-render-state`**: the sanitizer does not allow it
@@ -262,17 +279,27 @@ the descriptor:
    - `:alt:` sets `data-diagram-alt`; the page copies it to the drawn image's `alt`. Without it the
      `alt` is "Excalidraw diagram" (the `aria-label`). An image link's text is its `:alt:`.
    - `:width:` goes through `normalizeImageSize` to `data-okf-width` on the diagram `div`; the page
-     copies it to the drawn image and sizes it (see "Page runtime"), as for `{figure}`. Without a
+     copies it to the drawn element and sizes it (see "Page runtime"), as for `{figure}`. Without a
      width the drawing takes its natural width and never more than the column (`max-width: 100%`,
      height auto).
    - `:align:` adds the `align-left`, `align-center` or `align-right` class of `{figure}`
      (`src/core/directives/figure.ts`).
-   - `:caption:` and `:label:` / `:name:`: the diagram is built as a MyST figure container (`kind:
-     figure`, with `identifier` / `label` from the label and a caption node from `:caption:`) before
-     the render's "figure captions" pass (`normalizeFigureCaptions`, `mystRenderer.ts`), so
-     numbering, `{ref}` and `{numref}` resolve the same way as for `{figure}`. A diagram inside a
-     `{figure}` directive takes the figure's caption and label. Without caption or label the figure
-     has no number and no `figcaption`.
+   - `:caption:` and `:label:` / `:name:`: the "diagram figures" pass builds a MyST figure
+     container (`kind: figure`, with `identifier` / `label` from the label and a caption node from
+     `:caption:`) before the "figure captions" pass (`normalizeFigureCaptions`, `mystRenderer.ts`),
+     so numbering, `{ref}` and `{numref}` resolve the same way as for `{figure}`. Without caption or
+     label the figure has no number and no `figcaption`.
+   - **Inside `{figure}` / `{image}`, one figure, never nested.** `{figure} a.excalidraw` (or a
+     `{figure}` around the image link) gives one `figure`: the `{figure}`'s own element (its `id`,
+     `align-*` class, number and `figcaption` as today) gains `myst-diagram-figure
+     myst-<cssName>-figure`, and its image is replaced by the `a.myst-diagram-file > div.myst-diagram`
+     and the source `details`. The `{figure}`'s `:width:` and `:alt:` (mystmd puts them on the
+     image) go to the diagram `div`'s `data-okf-width` and `data-diagram-alt`. So
+     `closest("figure.myst-diagram-figure")` finds the figure that carries the `align-*` class, and
+     a `{figure}` with `:align: right` floats. `{image} a.excalidraw` gives the markup of
+     `{excalidraw} a.excalidraw` with the image's `:alt:`, `:width:` and `:align:`, and no caption.
+     A lone image link becomes the figure in place of its paragraph, before "bare block images"
+     could wrap it.
    - The `<a class="myst-diagram-file">` is written only for a diagram read from a file (directive with
      a path, image link). It reuses the link path that exists today (`pageInput.ts`,
      `resolveNavigation` returns `{kind: "local", path}`), so a click opens the file in VS Code in
@@ -288,12 +315,13 @@ the descriptor:
 
 5. **Script injection.** `src/session/webview.ts` injects, for each kind with a `script`, its
    `bundle` with the nonce and its `attribute`, as `type="module"` or as a classic `defer` script per
-   `type`, only when the HTML holds the kind's `marker` (default `data-diagram-kind="<id>"`) and
-   `loadWhen` (default: always) accepts the settings. The loop reads the registry (DIAG-129 gains a
-   row). The existing Mermaid, Vega and PlantUML checks stay as they are until `diagram-align` moves
-   them onto descriptors (Mermaid: `type: "module"`, marker `class="myst-mermaid-figure"`; PlantUML:
-   `loadWhen: (s) => s.plantUmlRenderer === "builtin"`; Vega: classic). The shell key changes when the
-   set of scripts changes, as today (`contentPatch.ts`), so the first Excalidraw figure in a page
+   `type`, only when the HTML holds at least one of the kind's `markers` (default
+   `[data-diagram-kind="<id>"]`) and `loadWhen` (default: always) accepts the settings. The loop
+   reads the registry (DIAG-129 gains a row). The existing Mermaid, Vega and PlantUML checks stay as
+   they are until `diagram-align` moves them onto descriptors (Mermaid: `type: "module"`; PlantUML:
+   `loadWhen: (s) => s.plantUmlRenderer === "builtin"`; Vega: classic; each with the default
+   marker, plus today's class string of any of its forms still on today's markup). The shell key
+   changes when the set of scripts changes, as today (`contentPatch.ts`), so the first Excalidraw figure in a page
    reloads the shell once.
 
 ### Page runtime (in `preview.js`, new modules)
@@ -336,20 +364,31 @@ others entirely):
 - on a rejected `draw`, shows one error display (sister A7):
   `div.myst-diagram-error` with "Unable to render Excalidraw diagram. Its source remains available
   below." (the Mermaid sentence of `mermaidError.ts` with the label), a closed `details` holding the
-  error message, and the source panel shown. If the bundle never registers (failed to load), the state
-  is `unavailable` with "The Excalidraw renderer is not available. Its source remains available
-  below.";
+  error message, and the source panel shown. If the bundle never registers, the state is
+  `unavailable` with "The Excalidraw renderer is not available. Its source remains available
+  below.". The trigger is an event, never a timeout, so nothing waits on the export's 10 s: the
+  `error` event of the kind's script element (`script[<attribute>]`, a failed load), or the
+  window's `load` event (at once when `document.readyState` is `complete`; every classic and module
+  script has run by then) with no drawer registered for the kind, the script element being absent or
+  loaded. A drawer that registers later draws the kind's diagrams then;
 - sizes each drawing it shows, through an exported function, for example
-  `sizeDrawnDiagram(diagram)`: it copies the diagram `div`'s `data-okf-width` onto the drawn `img`,
-  then calls `applyFigureSizes`. It runs after each draw, because `contentPatch.ts` calls
-  `applyFigureSizes` once per content patch, before any drawing exists. A kind with its own page
-  module calls the same function after it draws (`diagram-align` wires it).
+  `sizeDrawnDiagram(diagram, drawn)`, where `drawn` is the element shown in the diagram `div`: an
+  `img` (the runtime, Mermaid) or an inline `svg` (Vega's live view is an `svg`, never an `img`).
+  It copies the diagram `div`'s `data-okf-width` onto `drawn`, then calls `applyFigureSizes`. It
+  runs after each draw, because `contentPatch.ts` calls `applyFigureSizes` once per content patch,
+  before any drawing exists. A kind with its own page module calls the same function with its own
+  drawn element after it draws (`diagram-align` wires it).
 
 `applyFigureSizes` (`src/page/modules/figureSizes.ts`) selects `img[data-okf-width]` and takes
-`image.parentElement` as the figure that floats; a drawn image sits in `figure > a > div > img`, so it
-would never float. The figure becomes `image.parentElement` when it is a `FIGURE` (today's case,
-unchanged), else `image.closest("figure.myst-diagram-figure")`. With `:align: left` or `right` the
-diagram figure takes the width, as a floating `{figure}` does.
+`image.parentElement` as the figure that floats; a drawn element sits in `figure > a > div > img`
+(or `> svg`), so it would never float. It also selects `.myst-diagram svg[data-okf-width]`, and the
+figure becomes `parentElement` when it is a `FIGURE` (today's case, unchanged), else
+`closest("figure.myst-diagram-figure")`. With `:align: left` or `right` the diagram figure takes
+the width, as a floating `{figure}` does, and the drawn element fills it: today's rule
+`figure:is(.align-left, .align-right) > img[data-okf-width] { width: 100% }` (`figure.ts`) does not
+reach `figure > a > div > img`, so `diagramStyles.ts` adds
+`figure.myst-diagram-figure:is(.align-left, .align-right) .myst-diagram :is(img, svg)[data-okf-width]`
+with `width: 100%` and `height: auto`.
 
 The CSS of the generic classes goes into a new style module, for example
 `src/core/preview/styles/diagramStyles.ts`, imported by `src/core/preview/previewStyles.ts` like the
@@ -382,19 +421,22 @@ size.
 
 | Part | What this CR provides | What draw.io adds | What `diagram-align` adds |
 | --- | --- | --- | --- |
-| Fence | registry `fences` | `drawio` | none (its fences exist) |
-| Directive | registry `directives`; the diagram directive plug-in in `MYST_DIRECTIVES`; `splitDiagramDirective` (path, options, body) | `{drawio}` (Q8) | `{mermaid}`, `{uml}` / `{plantuml}` options, `{vega-lite}`, `{vega}` |
+| Fence | registry `fences`; the "diagram figures" pass builds their markup | `drawio` | none new; its existing fences keep today's markup and code until it moves their kinds onto descriptors |
+| Directive | registry `directives`; the diagram directive plug-in in `MYST_DIRECTIVES` (sanitizer rules only, its `render` unused); `splitDiagramDirective` (path, options, body) | `{drawio}` (Q8) | `{mermaid}`, `{uml}` / `{plantuml}` options, `{vega-lite}`, `{vega}` |
+| Names mystmd defines | `MYSTMD_DIAGRAM_DIRECTIVES` (empty here), removed from mystmd's default directive list by `loadEngine` for every parse, through `withoutMystDirectives` (D8); drift test | nothing | adds `mermaid` |
+| Figure pass | "diagram figures" pass after "includes" and "toctrees", before "figure captions"; one figure inside `{figure}` / `{image}`, never nested | nothing | its kinds' forms go through it once moved |
 | File extensions | registry `extensions`, image-link rule | `.drawio` | `.mmd`, `.puml`, `.vl.json`, `.vg.json` |
 | Plain images | `plainImageSuffixes` | `.drawio.svg`, `.drawio.png` (Q7) | none |
-| Shared options | `:alt: :width: :align: :caption:`, `:label:` with alias `:name:` (mystmd rule), markup of step 4 | nothing | nothing |
+| Shared options | `:alt: :width: :align: :caption:`, `:label:` with alias `:name:` (mystmd rule: `:label:` wins, warning), markup of step 4 | nothing | nothing |
 | Kind options (Q11) | descriptor `options`; parsed with the shared ones; `data-diagram-options`; passed to `draw` as `options`; in the cache key | its own (for example `:page:`), and how `draw` uses them | its kinds' own, if any |
-| File read, redraw | `resolveDiagramFiles` (before per-kind steps), dependencies, `data.diagramFile` and `data.diagramFilePath` on the node | nothing (its own reads inside a file, if any, from `data.diagramFilePath`) | its kinds' per-kind steps read `data.diagramFilePath`: PlantUML includes (today `plantUmlBase`), chart data next to the file |
-| Refusal | `describeDiagramFileRefusal(label, …)`, the budget, fallback and empty-directive texts (table of step 3) | label "draw.io" | Mermaid, Chart labels; PlantUML already on it |
+| Markup per kind | descriptor `cssName` (default `id`), `sourceSummary` (default "Diagram source"), `attributes` (sanitizer rules); `node.data.diagramAttributes` merged onto the diagram `div`; generic classes always next to the kind's | nothing | the stems, summaries and attributes its kinds read today (for example `vega` for both chart kinds, "Chart source", `data-myst-chart-*`, `data-plantuml-file` / `-base`) |
+| File read, redraw | `resolveDiagramFiles` (in the "includes" pass, before per-kind steps), dependencies, `data.diagramFile` and `data.diagramFilePath` on the node; PlantUML's read and `plantUmlBases` (include-fix) untouched | nothing (its own reads inside a file, if any, from `data.diagramFilePath`) | its kinds' per-kind steps read `data.diagramFilePath`: PlantUML includes (today `plantUmlBase`), chart data next to the file; when it moves the `{uml}` read, `plantUmlBases` keeps filling from `data.diagramFilePath` and the included document's path (include-fix's test 1 unchanged) |
+| Refusal | `describeDiagramFileRefusal(label, …)`, the budget, fallback and empty-directive texts (table of step 3); markup `div.myst-diagram-file-error.myst-<cssName>-file-error > p.myst-diagram-file-message` plus descriptor `fileMessageClass` | label "draw.io" | Mermaid, Chart labels; PlantUML already on the texts, `fileMessageClass: "myst-plantuml-error"` |
 | Click | `a.myst-diagram-file` | nothing | nothing |
-| Error | runtime error display (`ownPageModule: false` kinds) | nothing | `ownPageModule: true` kinds keep their texts (A7) |
+| Error | runtime error display (`ownPageModule: false` kinds); `unavailable` on the `error` event of `script[<attribute>]` or at window `load` with no drawer | nothing | `ownPageModule: true` kinds keep their texts (A7) |
 | Theme | runtime `dark` | its `draw` honours `dark` | engines keep their theme code |
-| Sizing | `data-okf-width` copied to the drawn `img`; `applyFigureSizes` finds `figure.myst-diagram-figure`; `sizeDrawnDiagram` after each draw | nothing | its page modules call `sizeDrawnDiagram` after they draw |
-| Script loading | descriptor `script`: `bundle`, `attribute`, `type` (`classic` / `module`), `marker`, `loadWhen`; absent `script` = nothing injected | a classic `drawioPreview.js` | Mermaid `module` with marker `class="myst-mermaid-figure"`; PlantUML `loadWhen` builtin; Vega classic |
+| Sizing | `data-okf-width` copied to the drawn element, an `img` or an `svg`; `sizeDrawnDiagram(diagram, drawn)` after each draw; `applyFigureSizes` also selects `.myst-diagram svg[data-okf-width]` and floats `figure.myst-diagram-figure`; the fill rule `:is(img, svg)` in `diagramStyles.ts` | nothing | its page modules call `sizeDrawnDiagram` with their drawn element after they draw (Vega: its inline `svg`) |
+| Script loading | descriptor `script`: `bundle`, `attribute`, `type` (`classic` / `module`), `markers` (any one matches, default `[data-diagram-kind="<id>"]`), `loadWhen`; absent `script` = nothing injected | a classic `drawioPreview.js` | Mermaid `module`; PlantUML `loadWhen` builtin; Vega classic; the default marker, plus today's class string for a form still on today's markup |
 | Page engine | `DiagramDrawer` registration; descriptor `ownPageModule` (runtime skips `true`) | a `draw` in `drawioPreview.js`, `ownPageModule: false` | `ownPageModule: true`, keeps its page modules (A1) |
 | Export | `DIAGRAM_SELECTOR` generic class; snapshot of the page as shown | nothing | nothing |
 
@@ -402,8 +444,12 @@ Assumptions of `diagram-align`'s spec: A1 (registry, with `ownPageModule` and `s
 that keep their module), A2 (shared read, with the resolved path on the node), A3 (`<Kind> file X …`),
 A4 (markup above), A5 (image link, the sentence rule of D3), A6 (click: decision D4), A7 (error
 display; kinds with their own module keep theirs), A8 (shared requirements: DIAG-017 and its table
-SwRS below), A9 (5 MiB and the budget), A10 (export by snapshot) all hold as written. The Driver
-writes them into the PR body as the contract.
+SwRS below), A9 (5 MiB and the budget), A10 (export by snapshot) hold as `diagram-align`'s revised
+spec states them against this table. One rule differs from its earlier text: its decision 4 had
+`:name:` win; this spec follows mystmd (`:label:` wins, with a warning, `myst-parser`
+`dist/inlineAttributes.js` lines 43 to 59), and by the Chief of Staff's decision (critic-2,
+finding 5) `diagram-align` follows this spec. The Driver writes the table into the PR body as the
+contract.
 
 ## Excalidraw
 
@@ -517,7 +563,12 @@ writes them into the PR body as the contract.
    draw.io CR closes it.
 8. **D8. The directives are not registered with the MyST parser**: the option lines are split from
    the body by one shared function, as `{uml}` is read today; the label rule is mystmd's (`:label:`
-   wins over its alias `:name:`).
+   wins over its alias `:name:`). A registered diagram directive name that mystmd already defines
+   (`mermaid`, added by `diagram-align`) is removed from mystmd's default directive list for every
+   parse, through the shared constant `MYSTMD_DIAGRAM_DIRECTIVES` applied once by `loadEngine`
+   (the Chief of Staff's decision, critic-2 finding 3). It is removed from mystmd's
+   `defaultOptions.directives`, not through `MYST_PARSE_OPTIONS`, because a parse option can only
+   add directives after mystmd's own, and the first one with a name wins.
 
 ## Requirements
 
@@ -560,7 +611,7 @@ Changed (all `proposed`):
 - **SwRS DIAG-128** (export): the description names Excalidraw; S1 gains an Excalidraw drawing
   exported as its image with its fonts inside, in the theme the preview showed.
 - **SwRS DIAG-129** (script loading): the table gains `excalidrawPreview.js` and its attribute; the
-  rule reads the registry (marker, script type, load condition).
+  rule reads the registry (markers, script type, load condition).
 - **SwRS DIAG-068**: the refusal texts come from the shared module; texts unchanged (D6).
 - **StRS DIAG-015** stays as it is (charts and inline SVG); check only.
 - `test/shared/e2eGroups.ts`: the scope string of the `diagrams` group names Excalidraw drawings and
@@ -592,19 +643,19 @@ The Verifier works at the pushed head, with commands and their output. The base 
 | # | Criterion | Proof |
 | --- | --- | --- |
 | AC1 | An `excalidraw` fence, a `{excalidraw}` body and a `{excalidraw} a.excalidraw` directive give the figure markup above | unit tests in `test/core/render/` (classes, `data-diagram-kind`, source text, `data-line` / `data-end-line`, no `data-render-state` in the host HTML, the source panel, the file in `dependencies`, `data.diagramFilePath` on the node) |
-| AC2 | `![alt](a.excalidraw)` alone in a paragraph and in `{figure}` is drawn with the link text as alt; inside a sentence it stays a link with the diagnostic; `![x](a.excalidraw.svg)` and `.excalidraw.png` render exactly as on the base | unit tests; the plain-image cases compared with the base output |
-| AC3 | The options: alt, width (`data-okf-width` copied to the drawn image and applied), align class, caption numbered, `{ref}` and `{numref}` to the label resolve, `:name:` as alias, `:label:` wins over `:name:` with a warning, unknown option warns; `:align: right` with `:width: 40%` makes the figure float at that width | unit tests per option; a page test that after a draw the figure with `align-right` gets `width: 40%` and a non-floating one sizes the image; the existing `{figure}` sizing tests pass unchanged |
+| AC2 | `![alt](a.excalidraw)` alone in a paragraph and in `{figure}` is drawn with the link text as alt; inside a sentence it stays a link with the diagnostic; `![x](a.excalidraw.svg)` and `.excalidraw.png` render exactly as on the base. `{figure} a.excalidraw` with `:align: right`, `:caption:` and `:label:` gives one `figure` (no `figure` inside it) with `myst-diagram-figure`, `align-right`, its number, `figcaption` and `id`; `{image} a.excalidraw` gives the directive's markup; a lone image link is a diagram figure, not wrapped by "bare block images" | unit tests; the plain-image cases compared with the base output |
+| AC3 | The options: alt, width (`data-okf-width` copied to the drawn element and applied), align class, caption numbered, `{ref}` and `{numref}` to the label resolve, `:name:` as alias, `:label:` wins over `:name:` with a warning, unknown option warns; `:align: right` with `:width: 40%` makes the figure float at that width and the drawn element fill it; the same for a drawn `svg`; a `{figure} a.excalidraw` with `:align: right` floats | unit tests per option; page tests: after a draw the figure with `align-right` gets `width: 40%` and its drawn `img` a computed width equal to the figure's content width; `sizeDrawnDiagram` called with an inline `svg` gives the same two results; a non-floating diagram sizes the drawn element; the existing `{figure}` sizing tests pass unchanged |
 | AC4 | Refusals: absolute, URL, outside the roots, symlink escape, missing, over 5 MiB, include budget exhausted, empty directive give the texts of the step 3 table; a missing file draws once created; a changed file redraws; Restricted Mode reads only the document's folder; the refused-file paragraph is `p.myst-diagram-file-message` | unit tests (table test); the existing DIAG-068 tests pass unchanged |
 | AC5 | The engine draws under the real CSP with nothing fetched: no CSP violation, no request, no `Worker`, no WebAssembly | a Chromium page test like `test/page/chartCsp.test.ts`, with the built bundle and the real CSP, listening to `securitypolicyviolation`, the request log, and `Worker` / `WebAssembly` spies |
 | AC6 | The bundled font applies inside the data: SVG image | the same Chromium test draws a text element in Excalifont and in Cascadia and compares pixels with the same scene drawn with fonts removed: they differ |
 | AC7 | The theme: light and dark drawings differ by the filter; a theme switch redraws; the background is transparent | page test (the `dark` flag reaches `exportToSvg`, the cache key changes); visual scenario in the `diagrams` group, cream and dark |
-| AC8 | Errors: invalid JSON, not a scene, empty scene, an engine throw, the bundle missing each show the error display (`div.myst-diagram-error`) and the source panel | page tests per case; visual screenshot of one broken scene, cream and dark |
+| AC8 | Errors: invalid JSON, not a scene, empty scene, an engine throw each show the error display (`div.myst-diagram-error`) and the source panel; `unavailable` comes from an event, deterministically: the script's `error` event, and a page `load` with no drawer registered (script absent, or loaded without registering) | page tests per case, with no timer: each `unavailable` case asserts the state right after the event is dispatched; visual screenshot of one broken scene, cream and dark |
 | AC9 | The script loads only with an Excalidraw figure, including from a directive or a link only | DIAG-129 tests extended |
 | AC10 | The HTML export holds the drawn SVG with its fonts and no reference outside the file, in the theme the preview showed | export test (as `test/integration/exportHtml.test.ts`) on a page with a fence and a file drawing: the `img` src is a data: SVG holding `@font-face` with data: URLs; the same page exported from a dark preview holds the dark drawing (the `invert` filter in the SVG) and from a light one the drawing without it |
 | AC11 | A click on a file drawing opens the file (reading mode click; edit mode Ctrl/Cmd+click); a plain click in edit mode opens the source editor | page tests through `pageInput.ts`; a real-window scenario in the `diagrams` e2e group (heavy CI on the branch) |
 | AC12 | Bundle: size within budget and written in the PR body; no Mermaid, locales or subset chunks; the LICENSE file copied | `test/build/bundleSplit.test.ts`; `ls out/bundle/excalidraw/LICENSE` |
 | AC13 | No regression on Mermaid, PlantUML, Vega | every existing diagram test passes; `git diff origin/main..HEAD -- test/` shows no assertion removed or weakened |
-| AC14 | The registry is the only list of kinds; a new kind needs only a descriptor, a drawer and a bundle; every descriptor field works | review of the diff; unit and page tests with fake kinds and no other change: (a) a classic kind with a fence, a directive, an extension and one declared option (with `values`) gets the figure, the refusal texts, the script injection, and its option reaches `draw` and changes the cache key (a value outside `values` warns); (b) a `module` kind with a custom `marker` and a `loadWhen` that refuses the current settings gets no script, then gets `type="module"` when it accepts; (c) an `ownPageModule: true` kind gets the host markup and its script, and the runtime leaves it alone (no queue, no `data-render-state`, no `unavailable`, no error display) |
+| AC14 | The registry is the only list of kinds; a new kind needs only a descriptor, a drawer and a bundle; every descriptor field works | review of the diff; unit and page tests with fake kinds and no other change: (a) a classic kind with a fence, a directive, an extension and one declared option (with `values`) gets the figure, the refusal texts, the script injection, and its option reaches `draw` and changes the cache key (a value outside `values` warns); (b) a `module` kind with `markers` [its default, a legacy `class="myst-x-figure"`] and a `loadWhen`: when `loadWhen` refuses, no script; when it accepts, `type="module"` both for a page holding only the common markup (`class="myst-diagram-figure myst-x-figure align-center"`, no legacy string) and for a page holding only the legacy string; (c) an `ownPageModule: true` kind with `cssName`, `sourceSummary`, `attributes` and `fileMessageClass` gets the host markup with those classes, summary and attributes (a `node.data.diagramAttributes` entry with a rule kept, one without a rule or allowed prefix removed), its refusal `p` with the extra class, and its script, and the runtime leaves it alone (no queue, no `data-render-state`, no `unavailable`, no error display); (d) `withoutMystDirectives` with `["mermaid"]` removes mystmd's `{mermaid}`, and through the loader's pure part a fake kind with directive `mermaid` reads `{mermaid} a.mmd` with `:label:` as a `mystDirective` with its path and options in the main parse, in an included file and in a nested parse (inside an admonition); the drift test of `MYSTMD_DIAGRAM_DIRECTIVES` passes |
 | AC15 | Requirements | `just requirements-lint`, `just requirements-update` (no diff after it), `okfreq validate --check-links --project-root .`; no diff on the approved StRS DIAG-001 and DIAG-006 |
 | AC16 | Writing skill | `writingSkill.test.ts` passes; `SKILL.md` at most 160 lines |
 | AC17 | Gates | `just check` (with `check-limits`), `just preflight` (static stage on Windows), and the heavy CI (`gh workflow run ci.yml --ref <branch> -f heavy=true`) green at the head: visual, integration, acceptance |
@@ -614,6 +665,9 @@ The Verifier works at the pushed head, with commands and their output. The base 
 - **Early heavy CI applies**: new visual and real-window scenarios.
 - **Blast radius 3**: render pipeline, page runtime, webview injection, bundling and a new dependency;
   the Inspector uses Opus. Rounds: the default limit of 3.
+- **Base and include-fix**: the facts are read at `860e9424`. `1-inbox/plantuml-include-from-file`
+  lands on main first; the Driver bases the branch on the main that holds it and keeps
+  `plantUmlBases` filled (step 2): include-fix's test 1 passes unchanged at the head.
 - **Stack**: this CR is the base of `diagram-align` and of the draw.io CR. Commit the common renderer
   first, as its own commit (with the fake-kind tests of AC14), so the sister CRs can start on it before
   Excalidraw is done.

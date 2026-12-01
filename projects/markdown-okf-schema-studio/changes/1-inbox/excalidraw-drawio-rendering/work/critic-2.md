@@ -14,3 +14,7 @@ Round 1: 10 of 11 resolved; 2, 5, 6 leave gaps at the sister interface (below). 
 ## Added by the Chief of Staff (from include-fix's critic, 2026-12-01)
 
 7. 1-inbox/plantuml-include-from-file lands on main before this CR. It adds `plantUmlBases` (the list of data-plantuml-base values a render wrote) on SourceRenderOutput and RenderStage, collected at mystRenderer.ts:209 and :292, and the host adds them to issuedIds. When this CR moves the {uml} read into resolveDiagramFiles and data.diagramFilePath, plantUmlBases must stay filled from the new place; include-fix's test 1 guards it. Name this in the process notes and the interface table.
+
+## Chief of Staff, after round 3 (2026-12-01)
+
+Finding 3 as applied is confirmed: myst-parser 1.7.5 puts its own directives first and the first name wins, so `loadEngine` replaces the exported `defaultOptions.directives` with the list minus `MYSTMD_DIAGRAM_DIRECTIVES`, once at load, with a drift test.

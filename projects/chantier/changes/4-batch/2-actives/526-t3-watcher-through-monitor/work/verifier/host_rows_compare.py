@@ -54,7 +54,13 @@ for label, tree in (("head", head), ("base", base)):
     print(probe.stdout.replace(str(tree), f"<{label}>") + probe.stderr)
 
 lines: list[str] = []
-for label, tree in (("base b600ec4f", base), ("head 18eb1e0e", head)):
+def short(tree: Path) -> str:
+    return subprocess.run(
+        ["git", "-C", str(tree), "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+
+
+for label, tree in ((f"base {short(base)}", base), (f"head {short(head)}", head)):
     for host in ("t3code", "claude", "copilot"):
         rc, text = run(tree, host, "host", "run-watcher")
         lines.append(f"### {label}: CHANTIER_HOST={host} chantier host run-watcher\n{text}exit {rc}\n")

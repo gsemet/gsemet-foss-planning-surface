@@ -12,7 +12,7 @@ if [ ! -f package.json ] || [ ! -f scripts/register-myst-patches.mjs ]; then
   echo "run this from the root of the worktree" >&2
   exit 2
 fi
-files="results.json analysis.json summary.txt counts.json coverage.json mismatches.txt twins.txt outside.json repeat-and-export.json candidates.tsv"
+files="results.json analysis.json summary.txt counts.json coverage.json mismatches.txt twins.txt outside.json repeat-and-export.json candidates.tsv pictures.jsonl.gz"
 
 rm -rf out/cr525/src out/cr525/page out/cr525/results out/cr525/results-b
 mkdir -p out/cr525/src out/cr525/page
@@ -30,6 +30,7 @@ for name in results results-b; do
   echo "probe into out/cr525/$name: exit $status ($(tail -n 1 "out/cr525/$name.log"))"
   [ "$status" -eq 0 ] || exit "$status"
   python -I -B "$here/../analysis/candidates.py" "out/cr525/$name" "out/cr525/$name/candidates.tsv" > "out/cr525/$name/candidates-totals.txt" || exit 1
+  python -I -B "$here/../analysis/pack.py" "out/cr525/$name" "out/cr525/$name/pictures.jsonl.gz" || exit 1
 done
 
 for file in $files; do

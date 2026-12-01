@@ -83,11 +83,11 @@ A T3 Code session with `Monitor` is woken by each event without restarting the w
 ## Test plan
 
 - [ ] New or changed tests: host row ways and their refusals, the shipped T3 Code and Claude Code rows, the printed restart commands of a streaming and a plain watcher
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: `chantier host run-watcher` for T3 Code and Claude Code, before at `f2035ac`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `051ad38` (Windows): `just check` (2970 passed, 19 skipped), `just eval-dry-run` (26 of 26 cases)
+- [ ] Evidence: `chantier host run-watcher` for T3 Code and Claude Code, before at `f2035ac`, after at `051ad38`
+- [x] Review: approved at `051ad38`
+- [ ] Verified at `051ad38`
+- [ ] CI green at `051ad38`
 
 ## Internal references
 
