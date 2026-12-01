@@ -36,3 +36,10 @@ Answer: « batch-32, en cours ».
     6. An agent never tried follows point 3, marked untested.
     7. Other harnesses do not change; `watcher-ends-after-2-h-with-no-event-don` stays apart; `Monitor` on T3 Code is called proved only after a real trial.
     8. The README says Chantier is better suited to Claude Code, notably thanks to `Monitor`, which avoids at least one tool call at each event; it says too that `Monitor` costs one re-arm every 30 minutes when nothing happens (the owner was told, and offered the sentence alone instead; they chose A).
+
+## After the spec critic (6 findings, 5 fixed without the owner)
+
+11. t3-watcher-Q7: **Interval.** How often the scheduled task checks the watcher. B, « 30 min ».
+12. t3-watcher-Q8: **The Foreman's second task.** A, « Une seule »: while its heartbeat is armed, the heartbeat's wake also restarts the watcher; the watcher's own task serves a pause only, never both at once.
+13. t3-watcher-Q9: **No batch running or paused.** A, « Rien »: no scheduled task and no re-arm; the watcher stops at `Monitor`'s expiry and starts again at the owner's next message (what the owner does on the board meanwhile reaches the session only then: told with the question).
+14. t3-watcher-Q10: **Claude Code's row** says `Monitor` runs "with no timeout", while the tool caps at 30 minutes (default 5), as seen on T3 Code, not seen on Claude Code outside it. B, « Corriger ici »: this change request corrects that row too. It narrows answer 10, point 7 ("other harnesses do not change"), for this correction only.
