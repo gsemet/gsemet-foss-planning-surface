@@ -21,6 +21,12 @@ BODIES = {
     "seqdiag": "a -> b", "sprites": "", "sudoku": "", "timing": 'clock "C" as C with period 50', "toml": "a = 1", "tree": "+ a",
     "uml": "Alice -> Bob", "wbs": "* root\n** child", "webp": "a", "wire": "* a [100x100]", "xearth": "", "yaml": "a: 1", "zed": "a",
 }
+# The 29 words of the engine's start word detection (pool strings 231 to 259), each also tried in the
+# engine's `@startexplain<word>` form.
+ENGINE_WORDS = ("bpm board chart creole chronology chen crash dot def ebnf flow files gantt git hcl json latex "
+                "math mindmap nwdiag project packetdiag regex salt sprites uml wire wbs yaml").split()
+for word in ENGINE_WORDS:
+    BODIES["explain" + word] = BODIES[word]
 
 if sys.argv[1] == "sources":
     cases = [{"id": f"k_{kind}", "source": f"@start{kind}\n{body}\n@end{kind}"} for kind, body in sorted(BODIES.items())]
