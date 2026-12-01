@@ -1,0 +1,38 @@
+[matrix] .github/workflows/ci.yml:13:    name: just check (${{ matrix.os }})
+[matrix] .github/workflows/ci.yml:16:      matrix:
+[matrix] .github/workflows/ci.yml:22:    runs-on: ${{ matrix.runner || matrix.os }}
+[matrix] .github/workflows/ci.yml:23:    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+[matrix] docs/release-notes/2026-11-18-v0.12.0/release-notes.md:59:- **Prompts that are complete.** `take`, `take stack` and `order qa` print the Driver's whole prompt skeleton, workers get a bare wri
+[matrix] docs/release-notes/2026-11-18-v0.12.0/release-notes.md:77:  - a specification's host and default matrix, probed before the first push;
+[matrix] evals/quiz/cr-driver/J8-cr-driver-fix-required-body.json:7:  "situation": "You are the Driver of CR-36 `ci-matrix`. The Inspector's verdict file reads `verdict: FIX-REQUIRED`, `head: 3c9d0aa`
+[matrix] evals/results/claims-v0.12.0.md:25:| Name a host and default matrix in a specification and probe it before a CR's first push | 6f1e4f76 | none: no row for a specification's host matrix | no c
+[matrix] skills/chantier/references/concepts.md:15:- **Host and default matrix**: the cases a CR proves one by one, because what it changes behaves differently per host (Claude Code, Copilot) or with 
+[matrix] skills/chantier/references/cr-driver.md:33:Rare cases: `$CHANTIER help <topic>`: `cr-workers` (starting a worker, its prompt, its reply); `cr-review-step` (a review step's prompt); `session-s
+[matrix] skills/chantier/references/inspector.md:22:Rare cases: `$CHANTIER help inspector-audit` (a CR's round: `pr-body.md`, a matrix, a carry); `$CHANTIER help session-shell` (a shell call that chai
+[matrix] skills/chantier/references/spec-writer.md:15:Rare cases: `$CHANTIER help session-shell` (a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the 
+[matrix] skills/chantier/references/topics.json:62:    "verifier-delta-matrix": {
+[matrix] skills/chantier/references/topics.json:64:        "topics/verifier-delta-matrix.md"
+[matrix] skills/chantier/references/topics.json:69:      "trigger": "a move after a judgment; `matrix probe`",
+[matrix] skills/chantier/references/topics.json:89:      "trigger": "a CR's round: `pr-body.md`, a matrix, a carry",
+[matrix] skills/chantier/references/topics.json:99:      "trigger": "a CI job added or changed, a host or default matrix, an `issue:` line, a prepared-text check",
+[matrix] skills/chantier/references/topics.json:407:      "trigger": "a round, a matrix, the board's write paths, an `APPROVE`, a `FIX-REQUIRED`"
+[matrix] skills/chantier/references/topics.json:427:      "trigger": "the commit, the checks before the first push, a matrix probe, the PR, `ship`, the `verifier`"
+[matrix] skills/chantier/references/topics/closing.md:9:The one note after `VERIFIED` (unless the log holds a `closing: VERIFIED at` note): `closing: VERIFIED at <sha7>; PR <link>; base <branch>; pr-b
+[matrix] skills/chantier/references/topics/cr-rounds.md:3:- Before round 1, when the code is unfamiliar, an `investigator`; its report ends in the CR's evidence plan, which you validate and correct (w
+[matrix] skills/chantier/references/topics/cr-ship.md:5:- Then, while a CR with a matrix has never been pushed, the matrix probe: `phase <cr> verifier matrix probe` and a `verifier` whose `Note:` says
+[matrix] skills/chantier/references/topics/inspector-audit.md:3:The pr-body, a host and default matrix, and a move's carry.
+[matrix] skills/chantier/references/topics/inspector-audit.md:6:- Matrix: when the specification or your prompt names a host and default matrix ([concepts](../concepts.md), "Words"), each cell needs a
+[matrix] skills/chantier/references/topics/spec-writer-extras.md:1:# Spec-writer: a CI job, a matrix, an issue
+[matrix] skills/chantier/references/topics/spec-writer-extras.md:6:- What the CR changes depends on the host, or on a shipped default versus a configured value: give its host and default matrix ([conc
+[matrix] skills/chantier/references/topics/verifier-delta-matrix.md:1:# Verifier: a move, a carry, a matrix probe
+[matrix] skills/chantier/references/topics/verifier-delta-matrix.md:5:Started after a move, given the previous `verify.md` (or a `matrix-r<n>.md`, a previous judgment whose cells are carried or judged
+[matrix] skills/chantier/references/topics/verifier-delta-matrix.md:9:Matrix probe: with `matrix probe` in your note, prove each cell of the matrix your prompt gives ([concepts](../concepts.md), "Word
+[matrix] skills/chantier/references/topics/verifier-delta-matrix.md:11:- Write `<work folder>/verifier/matrix-r<n>.md`, with a `Head:` line and each cell as a claim (SHA, command, output).
+[matrix] skills/chantier/references/verifier.md:32:Rare cases: `$CHANTIER help <topic>`: `verifier-scratch` (a scratch project to make; a path too long for Windows); `verifier-description` (a PR descr
+[matrix] skills/chantier/scripts/cli/tests/test_card_names.py:24:driver-matrix driver-pr-extras driver-refused driver-retake driver-session
+[matrix] skills/chantier/scripts/cli/tests/test_limits_cells.py:1:"""The limits' last matrix cells: the shipped file lacking a limit on the board's view, a board
+[matrix] skills/chantier/scripts/cli/tests/test_server_api_calls.py:3:each cell of the key matrix, the forge read shared by three watchers of the PRs topic."""
+[matrix] skills/chantier/scripts/cli/tests/test_server_api_calls.py:253:        body = {"project": board.id, "text": f"# matrix {n}"}
+[matrix] skills/chantier/scripts/cli/tests/test_server_api_calls.py:257:    assert filed == ["matrix-0", "matrix-2"]  # only the two that passed wrote
+[stack-run] skills/chantier/references/topics.json:892:    "stack-run": {
+[stack-run] skills/chantier/references/topics/stack-deliver.md:4:At the time, the stack on the forge is what the user gets: if it is not complete and no ask was sent for it, send the `stack-ready-to-m

@@ -1,0 +1,10 @@
+## topics/session-shell-p1.md: added lines 5
+## topics/session-shell-p2.md: added lines 5
+## topics/cr-ship.md: added lines 5
+4:+- Push with `chantier push <cr> --lease <n>` (`help refused-push`). Open the PR yourself as a draft (`gh pr create --draft --body-file <work folder>/pr-body.md`, `glab mr create --draft`), title and `pr-body.md` from the project's PR template, else the shipped one, the `## Issues References` section for `issue:` lines only. Before each post, read `pr-body.md` once against the template's audit l
+## topics/cr-rounds.md: added lines 2
+## topics/merge-recorded.md: added lines 1
+## topics/retake.md: added lines 1
+## chief-of-staff.md: added lines 2
+## topics/seat-p2.md: added lines 1
+## topics/direct-mode-p2.md: added lines 2

@@ -1,0 +1,64 @@
+=== claude allow-rules
+host: claude (this session)
+allow-rules: How an allow rule matches (untested)
+  A rule matches as the host's permissions page says: https://code.claude.com/docs/en/permissions
+  The recommended rules, and why: `references/hosts/claude-code.md`, "Allow rules", which P10 checks.
+  This path was never tried for real here.
+exit 0
+=== claude auto-mode
+host: claude (this session)
+auto-mode: A command in auto mode (untested)
+  One command per call: a chain, a loop or a script matches no rule and is judged alone.
+  Report a refusal with its exact text, the classifier's label included; a refused force push climbs `help refused-push`.
+  This path was never tried for real here.
+exit 0
+=== claude windows-powershell-args
+host: claude (this session)
+windows-powershell-args: A forge argument on Windows PowerShell 5.1 (untested)
+  A forge CLI argument with spaces or double quotes (`--jq`) can arrive split (`accepts 1 arg(s), received 3`).
+  Print `--json <fields>` alone and read it, or write the argument with no space and no double quote.
+  This path was never tried for real here.
+exit 0
+=== copilot allow-rules
+host: copilot (this session)
+allow-rules: How an allow rule matches (untested)
+  No allow rule or permission setting is recorded on this host: recommend none.
+  P10 does not run here; the user answers the host's prompt.
+  This path was never tried for real here.
+exit 0
+=== copilot auto-mode
+host: copilot (this session)
+auto-mode: A command in auto mode (untested)
+  No auto mode is recorded on this host.
+  A refusal is reported with its exact text; a refused force push climbs `help refused-push`.
+  A CR's branches must stay force-pushable; an unwatched session may stop on a prompt, which halts the batch.
+  This path was never tried for real here.
+exit 0
+=== copilot windows-powershell-args
+host: copilot (this session)
+windows-powershell-args: A forge argument on Windows PowerShell 5.1 (untested)
+  A forge CLI argument with spaces or double quotes (`--jq`) can arrive split (`accepts 1 arg(s), received 3`).
+  Print `--json <fields>` alone and read it, or write the argument with no space and no double quote.
+  This path was never tried for real here.
+exit 0
+=== t3code allow-rules
+host: t3code (this session)
+allow-rules: How an allow rule matches (untested)
+  P10 does not run on T3 Code and no `~/.claude/settings.json` allow rule is written there.
+  Tool permissions follow the thread's `runtimeMode`, inherited by `delegate_task` children unless narrowed.
+  This path was never tried for real here.
+exit 0
+=== t3code auto-mode
+host: t3code (this session)
+auto-mode: A command in auto mode (untested)
+  The thread's `runtimeMode` (`full-access`, `auto`, `auto-accept-edits` or `approval-required`) controls tool approvals.
+  A refused force push is reported like any refusal, with its exact text (`help refused-push`); a CR's branches must stay force-pushable.
+  This path was never tried for real here.
+exit 0
+=== t3code windows-powershell-args
+host: t3code (this session)
+windows-powershell-args: A forge argument on Windows PowerShell 5.1 (untested)
+  A forge CLI argument with spaces or double quotes (`--jq`) can arrive split (`accepts 1 arg(s), received 3`).
+  Print `--json <fields>` alone and read it, or write the argument with no space and no double quote.
+  This path was never tried for real here.
+exit 0
