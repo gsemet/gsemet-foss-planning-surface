@@ -30,6 +30,18 @@ batch's journal exists), so these are approximate.
   and the closing steps (verify, description pass, CI, hand-back, merge).
 - Cost of batch-32: $64.82; workers 64 %, Drivers 17 %, Foreman 19 %.
 
+## Decided by the grill (see 02-answers.md)
+
+- The pain is the wall-clock time from the "go" to a PR ready to merge (Q1).
+- Leads to put a figure on: lighter gates per CR, faster agents (a faster model for some roles,
+  shorter briefs and cards), and the split of the web UI and the board, which is done only if
+  their share of the gates' and CI's time is large (Q2, Q3).
+- No lever may cost precision in the implementation (Q2).
+- A study first: measure each step's time, cost each lead, propose a ranked program of CRs that
+  the owner validates (Q4).
+- The proof: median go-to-ready time down at least 30 % against batches 32 and 33, with no rise
+  in inspection rounds, NOT VERIFIED verdicts or red CI after a merge (Q5).
+
 ## Out of scope
 
 Doing any of the levers here: this item decides what to study or build, and in what order.

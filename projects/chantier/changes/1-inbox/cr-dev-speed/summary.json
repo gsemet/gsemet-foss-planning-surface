@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Study: make a CR's development faster (where its time goes, then levers)",
+  "summary": "Grilled (Q1-Q5): a study first. Measure each step from go to PR ready, cost lighter gates, faster agents and the web UI/board split (only if its share is large), then a ranked CR program; proof: median -30 % with no loss of precision.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f054523100cadc8b375f3984971f4dc90b18a9e2deff0e5aa097aa5992126d77",
+    "02-answers.md": "e12f768627b7b01c9944a152ae40f508c5c254f2886cf6122502cccb7cc7c064",
+    "intake/request.md": "63944e6651b2a81295a64094e1678f771c276c1555d7a95749b31a1dd6cd54a0"
+  },
+  "summarized": "2026-12-01T20:13:39Z"
+}
