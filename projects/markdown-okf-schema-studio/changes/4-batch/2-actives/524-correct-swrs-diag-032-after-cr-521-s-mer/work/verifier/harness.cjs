@@ -95,7 +95,9 @@ async function buildPage(name, withBundles) {
   const result = await buildPreviewWebviewHtml(fsys, rendered.html, workspace, assets, context, workspace,
     undefined, undefined, true, [], "builtin");
   const pagePath = path.join(root, name + ".page.html");
-  fs.writeFileSync(pagePath, result.html);
+  // VS Code hands the webview a string; from a file Chromium must not guess the encoding, so the
+  // page is written with a byte order mark (the HTML itself is unchanged).
+  fs.writeFileSync(pagePath, "﻿" + result.html);
   return { pagePath, nul: { rendered: nulCounts(rendered.html), page: nulCounts(result.html) } };
 }
 
@@ -108,6 +110,8 @@ async function openPage(browser, pagePath, themeId) {
     window.acquireVsCodeApi = () => ({ getState: () => ({}), setState: () => undefined, postMessage: (m) => { window.__posted.push(m); } });
   });
   await page.goto(pathToFileURL(pagePath).href);
+  const charset = await page.evaluate(() => document.characterSet);
+  if (charset !== "UTF-8") throw new Error("page decoded as " + charset);
   const theme = THEMES.find((t) => t.id === themeId);
   await page.evaluate(({ variables, id }) => {
     document.body.classList.add(id === "dark" ? "vscode-dark" : "vscode-light");
@@ -240,6 +244,7 @@ async function exportFile(page, name) {
       const scripts = (fs.readFileSync(exported.target, "utf8").match(/<script/giu) || []).length;
       const reader = await noJs.newPage();
       await reader.goto(pathToFileURL(exported.target).href);
+      if (await reader.evaluate(() => document.characterSet) !== "UTF-8") throw new Error("export not decoded as UTF-8");
       const outRows = await read(reader);
       await reader.close();
       say(`== ${setName} ${themeId}: ${waited}; preview figures ${preview.length}/${cases.length}, export figures ${outRows.length}, export ok=${exported.ok} scripts=${scripts}, includes asked=${asked.length}, pageErrors=${JSON.stringify(problems)}`);
