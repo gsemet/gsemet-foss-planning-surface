@@ -3,7 +3,7 @@
 "use strict";
 const ENGINE_ERROR_PICTURE = new RegExp(
   "^<svg\\b[^>]*><defs/><g>(?:"
-  + "(?:<text\\b[^>]*>[^<]*</text>)*<rect\\b[^>]*\\bfill=\"#33FF02\"[^>]*/>"
+  + "(?:<text\\b[^>]*>[^<]*</text>)*<(?:rect|polygon)\\b[^>]*\\bfill=\"#33FF02\"[^>]*/>"
   + "<text\\b[^>]*>\\[From [^<]*\\(line \\d+\\)[^<]*\\]</text>"
   + "|<text\\b[^>]*>(?:Your data does not sound like (?:JSON|YAML) data"
   + "|Diagram not supported by this release of PlantUML)</text>"
@@ -11,13 +11,15 @@ const ENGINE_ERROR_PICTURE = new RegExp(
   "u",
 );
 const SYNTAX_ERROR = "Syntax error!";
-const PLANTUML_COMMENT = /\/'[\s\S]*?(?:'\/|(?![\s\S]))|^[ \t]*'.*$/gmu;
+const PLANTUML_COMMENT = /\/'[\s\S]*?'\/|^[ \t]*'.*$/gmu;
 const FIRST_START = /^[ \t]*@start(\w*)/mu;
-const SYNTAX_ERROR_TEXT = /<text\b[^>]*>Syntax error!<\/text>/gu;
+const TEXT = /<text\b[^>]*>([^<]*)<\/text>/gu;
+const countWords = (text) => text.split(SYNTAX_ERROR).length - 1;
 
 module.exports = (svg, source) => {
   if (ENGINE_ERROR_PICTURE.test(svg)) return true;
   const written = source.replace(PLANTUML_COMMENT, "");
   if (FIRST_START.exec(written)?.[1].toLowerCase() !== "ebnf") return false;
-  return (svg.match(SYNTAX_ERROR_TEXT) ?? []).length > written.split(SYNTAX_ERROR).length - 1;
+  const drawn = Array.from(svg.matchAll(TEXT), (match) => match[1]).join("\n");
+  return countWords(drawn) > countWords(written);
 };
