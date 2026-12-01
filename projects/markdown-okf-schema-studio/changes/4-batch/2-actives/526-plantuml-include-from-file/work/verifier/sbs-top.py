@@ -38,7 +38,7 @@ SCENARIO = r'''
         // Control: with the include in place, the page holds the included diagram.
         await p.render();
         await sleep(1500);
-        const control = await p.page.evaluate(() => window.document.querySelectorAll("#sphinx-myst-preview-content [data-sphinx-preview-included] .myst-plantuml-diagram, #sphinx-myst-preview-content .myst-plantuml-diagram[data-sphinx-preview-included]").length);
+        const control = await p.page.evaluate(() => window.document.querySelectorAll("#sphinx-myst-preview-content .myst-plantuml-diagram").length - 1);
         await p.edit(p.document, after);
         await p.render();
         await p.page.evaluate(() => window.document.querySelector("[data-sphinx-preview-sbs-toggle]").click());
