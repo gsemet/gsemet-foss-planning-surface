@@ -71,10 +71,10 @@ Grade: 1
 
 - [x] New or changed tests (they fail on the previous code): `test_writer_failing.py` (new), `test_writer_lines.py`, `test_writer_commands.py`
 - [x] Local gates at `2b67758`: `just check` pass (2992 passed, 19 skipped), `just eval-dry-run` pass (26 of 26)
-- [ ] Evidence: before at `5776b30`, after at `2b67758` — to be captured by the verifier
+- [x] Evidence: before at `5776b30` (the writer tests fail there: 20 failed), after at `2b67758` (53 passed); the refusal's message with git's own error reproduced in a throwaway folder
 - [x] Review: approved at `5776b30` (carried over the commit as `2b67758`; the diff is the reviewed one)
-- [ ] Verified at `2b67758` — pending
-- [ ] CI green at `2b67758` — pending
+- [x] Verified at `2b67758`
+- [x] CI green at `2b67758`: `just check` on ubuntu, macos and windows, `just eval-dry-run` and `just scenario` pass
 
 ## Internal references
 
