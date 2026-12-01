@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Correct SwRS DIAG-032 after CR-521's merge",
+  "summary": "Specified for batch-11: apply the round 8-9 patch (DIAG-032 S8 start-line row, two new S8 rows, include Known issue removed, log entry) on main, run just requirements-update; documents only, accepted when Inspector and Verifier find every statement true on main.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "4d47387271db9649485bb2fc67ea085448dd8db9d9e8012719129444c1f6c5a9",
+    "03-change-spec.md": "2dddb421b736b14c273dccccc5ee5869db1381f3c5feb1f6d496a07bd738653d",
+    "intake/request.md": "ba16df905d93f99e76e836f319a8c6ef67f4f54874afb788d91a5421956afdfc"
+  },
+  "summarized": "2026-12-01T14:36:16Z"
+}
