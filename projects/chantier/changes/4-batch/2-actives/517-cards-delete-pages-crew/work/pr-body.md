@@ -52,7 +52,7 @@ The pages are read only through `chantier help`, `chantier brief` and the cards'
 
 - The byte ceilings in `test_brief_bytes.py` are raised for eleven briefs: chief-of-staff 24,500 to 25,900; foreman 22,700 to 23,900; cr-driver 11,100 to 11,200; release-driver 10,500 to 10,600; stack-driver 10,300 to 10,400; inspector 4,400 to 4,500; coder 4,000 to 4,100; conflict-resolver 3,900 to 4,000; investigator 3,900 to 4,000; spec-writer 3,000 to 3,100; demo-explorer 2,800 to 2,900. The three new host rows print in every brief that lists the host rows, and the longer `session-shell`, `cr-ship` and `cr-rounds` triggers print in the cards' "Rare cases". A later change in the same release stops printing the rows and lowers the ceilings again.
 - `host-claude-only`, `host-compact-copilot` and `host-sessions-copilot` stay (see Deliverables).
-- Rule N1 of `docs/protective-rules.md` still names a deleted page (`host-foreman-worktree`) until the sibling change that rewrites it lands; this PR does not edit it. The sibling's branch, read here, rewrites N1 to cite `foreman-start-p2.md` only. This branch is not rebased onto it (it is unpushed and changes `chief-of-staff.md` and `topics.json` too): the restack of the stack does that. The sentence "tell the user the impact (Write refused, no work or evidence)" is dropped, not placed.
+- Rule N1 of `docs/protective-rules.md` still names a deleted page (`host-foreman-worktree`) until the sibling change that rewrites it lands; this PR does not edit it. The sibling's branch, read here, rewrites N1 to cite `foreman-start-p2.md` only. This branch is not rebased onto it (it changes `chief-of-staff.md` and `topics.json` too, so the rebase has conflicts): the restack of the stack does that. The sentence "tell the user the impact (Write refused, no work or evidence)" is dropped, not placed.
 - Dropped on purpose, as nothing protective: the `--amend` fold how-to, the new-session block, the surfaces option matrix, the announcement thread's format, the `release done:` note order (the CLI holds it).
 - The three new rows are `untested`: no trial of them is recorded.
 
@@ -79,12 +79,12 @@ An agent that ran `chantier help <name>` for a deleted page now gets `no topic <
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_host_rows.py` counts 53 rows; the others follow moved needles
+- [x] New or changed tests (they fail on the previous code): `test_host_rows.py` counts 53 rows; the others follow moved needles
 - [x] Local gates at `aae1a3c`: `just check` pass, `just eval-dry-run` pass
-- [ ] Evidence: before at `5776b30`, after at `aae1a3c`: `help` lists no removed topic; `host allow-rules|auto-mode|windows-powershell-args` print on each host
+- [x] Evidence: before at `5776b30`, after at `aae1a3c`: `help` lists no removed topic; `host allow-rules|auto-mode|windows-powershell-args` print on each host
 - [x] Review: approved at `aae1a3c` (the reviewed diff, committed unchanged)
-- [ ] Verified at `aae1a3c`
-- [ ] CI green at `aae1a3c`
+- [x] Verified at `aae1a3c`
+- [x] CI green at `aae1a3c`
 
 ## Internal references
 
