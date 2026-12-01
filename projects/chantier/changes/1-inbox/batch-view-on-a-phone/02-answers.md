@@ -15,3 +15,31 @@ CRs folded behind an "N merged" chip; on a phone the box scrolls sideways.
 Answer B: the four figures stay as tiles, made smaller, in one row of four, and the central view
 (the open tab, the graph) comes right below them. Not the single compact line (A), not today's
 order with tighter margins only (C).
+
+# batch-phone-Q2: where the PR column goes on a phone (the owner, 2026-12-01)
+
+Answer B: on a phone the PR column stays on the Batch page, below the central view (the graph or
+the open tab), never between the figures and the central view as today. Not a tab of its own (A),
+not removed (C).
+
+# batch-phone-Q3: how the vertical graph orders the CRs (the owner, 2026-12-01)
+
+Answer A: three bands by state, top to bottom: Finished (merged, cancelled, abandoned), In progress
+(in development, in review, blocked), Coming (queued, not started). Within a band the CRs follow the
+dependency order and the arrows go downward. This holds in every batch mode (stack, series,
+parallel). Not today's dependency levels turned vertical (B), not a plain list without arrows (C).
+
+# batch-phone-Q4: how the vertical graph opens on the CRs in progress (the owner, 2026-12-01)
+
+Answer B: the Finished band is drawn unfolded, and on opening the page scrolls by itself, once, to
+the In progress band; it never scrolls by itself again (no scroll on a live update, a resize or a
+fold), so it adds no viewport jump (the sibling CR `the-web-board-is-hard-to-use-on-a-phone-` fixes
+the jumps' root). Not the Finished band folded to one line (A), not Finished and Coming both folded
+(C).
+
+# batch-phone-Q5: how a CR reads in the vertical graph on a phone (the owner, 2026-12-01)
+
+Answer B: today's card, lightened: the folder chip (`1-pending`, `2-actives`, `3-done`, which the
+band already says) and the footer (rounds, PR, cost) are removed on a phone; the rest stays (number,
+state badge, title, step line), about three lines. A tap opens the CR as today. Not the two-line
+compact card (A), not today's card unchanged (C).
