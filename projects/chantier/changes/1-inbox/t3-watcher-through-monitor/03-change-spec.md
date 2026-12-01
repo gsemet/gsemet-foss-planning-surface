@@ -22,7 +22,8 @@ that a future tester adds the way of their own agent by a pull request, with no 
 local setting.
 
 Claude Code's `run-watcher` row, which says `Monitor` runs "with no timeout", is corrected: the tool
-caps at 30 minutes, as seen on T3 Code. The README says chantier fits Claude Code best, notably
+caps at 30 minutes, as seen on T3 Code; at its expiry the session arms it again only while a batch
+runs or is paused, the rule of T3 Code. The README says chantier fits Claude Code best, notably
 thanks to `Monitor`.
 
 ## Today
@@ -36,8 +37,9 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   confirmed on the active provider".
 - `references/hosts/claude-code.json`, row `run-watcher` (untested): "`Monitor`, with no timeout,
   running the command the `watch: not running` or `still running` line prints, as is (it ends with
-  `--stream`)."; `docs/proofs/claude-code.md`, `## run-watcher`, says "(`Monitor`, no timeout, ...)"
-  of the Foreman's watcher.
+  `--stream`)."; its third line restarts at once on the `no event for <name> in 2 h` line;
+  `docs/proofs/claude-code.md`, `## run-watcher`, says "(`Monitor`, no timeout, ...)" of the
+  Foreman's watcher, and the same restart at once.
 - `hub/autostart.py`: `STREAM_HOSTS = frozenset({"claude"})`; `watch_command(repo, n)` adds
   `--stream` only on Claude Code. Every restart command the watcher prints goes through it:
   `not_running_line`, and in `hub/watch.py` `Watch.tell` (`STREAM_TOLD`) and `Watch.lines`
@@ -53,7 +55,7 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   task (`schedule_task`), deleted at every pause. Nothing keeps the Chief of Staff's watcher, and
   nothing keeps a watcher across a pause.
 - `references/topics/watcher-lines-p2.md`: "`watch: no event for <name> in 2 h; ended ...` with no
-  batch in flight: start it again at once, say nothing." (every host; see question 2).
+  batch in flight: start it again at once, say nothing." (every host).
 - Observed on T3 Code (`intake/request.md`, `intake/trial-result.md`): on the Claude provider the
   Claude Code harness offers `Monitor` (each output line wakes the thread; its description caps it
   at 30 minutes, 5 by default) and a background shell is stopped after at most 2 hours, which killed
@@ -100,7 +102,7 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
 
 - Its means, four lines (the scheduled task over lines 2 to 4), then its two ways, in substance (one
   line each, each at most 160 characters as measured here: 91, 155, 154, 153; 150, 141, 119; 115,
-  125; the coder may reword within that bound and the substance):
+  125, 124; the coder may reword within that bound and the substance):
 
   ```text
   means:
@@ -115,6 +117,7 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   way 2, tool "a background command", untested:
   Run the printed command as is in a background shell: it ends after each event block, and its end wakes the session.
   At each user message, run the printed `watch --once` until a wake at the command's end is confirmed for this session's agent.
+  On `no event for <name> in 2 h` with no batch running or paused, do not start it again: start it at the user's next message.
   ```
 
 - The interval is 30 minutes (`{"type":"interval","everyMs":1800000}`), matching `Monitor`'s
@@ -137,7 +140,10 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
 - Way 1's restart at `Monitor`'s expiry: the command the last `still watching` line printed (it
   carries `--stream`, section 3); else, when `Monitor` expired before any event block, the command
   it was armed with (already with `--stream`).
-- Way 2 is today's means, unchanged in substance.
+- Way 2 is today's means, unchanged in substance, and a third line (answer 16): with no batch
+  running or paused, the `no event for <name> in 2 h` line does not start the watcher again; it
+  starts at the owner's next message, as with `Monitor`. Under way 1 that line never comes (the
+  30-minute expiry comes first).
 - `docs/proofs/t3code.md`, `## run-watcher`: "Untested in a live T3 Code session." gives way to:
   - `Monitor`: offered by the Claude Code harness on the Claude provider, not by the `t3-code`
     server; capped at 30 minutes (5 by default) by its description there; not tried.
@@ -167,9 +173,9 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   say), `--stream` on Claude Code, plain on Copilot. `STREAM_HOSTS` is unchanged.
 - A watcher that runs with `--stream` prints its own restart commands with `--stream`, whatever the
   host: `watch_command` takes whether the running watcher streams (`Watch.stream`), and `Watch.tell`
-  and `Watch.lines` pass it. So the `still watching` line that `Monitor` last showed, and the
-  `no event ... in 2 h` line, give a command the session runs as is to arm `Monitor` again. On
-  Claude Code nothing changes (its form is already `--stream`). A plain watcher's lines stay plain.
+  and `Watch.lines` pass it. So the `still watching` line that `Monitor` last showed gives a command
+  the session runs as is to arm `Monitor` again; the idle-end lines take the same form. On Claude
+  Code nothing changes (its form is already `--stream`). A plain watcher's lines stay plain.
 - The scheduled task's and the heartbeat's `status` print the plain `watch: not running` line; a
   session on way 1 adds `--stream` to it, as way 1's means say.
 
@@ -178,6 +184,11 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
 - `references/topics/watcher.md`, "Start it by the host row, the printed command as is, no flag
   added": becomes "the printed command as is, with no flag added but the one the host row's way
   names". Its "A host whose watcher does not wake the session" sentence stays.
+- `references/topics/watcher-lines-p2.md`, the `no event for <name> in 2 h` item: "with no batch
+  in flight: start it again at once, say nothing" gains, host-agnostic: unless the host row
+  `run-watcher` says to start it at the user's next message (T3 Code's way 2, answer 16). Copilot,
+  whose row says nothing of it, keeps the restart at once; Claude Code's `Monitor` never reaches
+  that line (section 5).
 - `references/topics/watcher-pull.md`: unchanged.
 - `references/topics/host-heartbeat-t3code.md`, one paragraph: the watcher's scheduled task (host
   row `run-watcher`) is another task, never armed beside the heartbeat. When you delete the
@@ -198,20 +209,28 @@ Paths are relative to `skills/chantier/` unless they say otherwise; the CLI's co
   keeps it until the close.
 - `agents/` and `com.github.copilot/agents/`: unchanged (T3 Code has no agent files).
 
-## 5. Claude Code's `run-watcher` row (the correction alone)
+## 5. Claude Code's `run-watcher` row (the timeout and the expiry)
 
-Answer 14 narrows answer 10, point 7, for this correction only; nothing else changes on Claude Code.
+Answers 14 and 15 narrow answer 10, point 7, for these two lines only; nothing else changes on
+Claude Code.
 
 - `references/hosts/claude-code.json`, row `run-watcher`, first means line, in substance (159
   characters as measured here): "`Monitor`, with its longest timeout (30 minutes), running the
   command the `watch: not running` or `still running` line prints, as is (it ends with
-  `--stream`)." The other three lines, the mark (`untested`) and the roles stay. What the session
-  does at the expiry is question 1; this specification changes no other line for it.
+  `--stream`)."
+- Its third line, "On the `no event for <name> in 2 h` line, start again at once as printed,
+  nothing told.", gives way to the expiry (answer 15, the rule of T3 Code's way 1), in substance
+  (156 characters as measured here): "At the monitor's end, arm it again with the last `still
+  watching` command (else the first) while a batch runs or is paused, else at the user's next
+  message." The 2-hour line leaves the row: a `Monitor` that ends at 30 minutes never reaches a
+  watcher's 2-hour end. The row stays at four lines.
+- Its second and fourth lines, the mark (`untested`) and the roles stay.
 - `docs/proofs/claude-code.md`, `## run-watcher`: "(`Monitor`, no timeout, ..." becomes
   "(`Monitor`, 30 minutes at most, ...", and one sentence says where the limit was seen: the
   `Monitor` tool's description caps it at 30 minutes, 5 by default, as seen in a T3 Code thread on
   the Claude provider (the Claude Code harness there), 2026-12-01; not seen on Claude Code outside
-  T3 Code.
+  T3 Code. Its sentence "The `no event for <name> in 2 h` line: start again at once as printed,
+  nothing told." becomes the expiry rule of the row's third line, untried like the row.
 - No card says "no timeout" (`grep` over `references/`, `agents/`, `com.github.copilot/agents/`);
   none changes for this.
 
@@ -241,7 +260,7 @@ happens. (The owner was offered the first sentence alone and chose both.)
    the way chosen by the tools the session has, each way a small entry a tester adds by a pull
    request with no refactor (sections 1 and 2).
 7. Restatement points 6 and 7: an agent never tried follows the background command, marked
-   untested; other harnesses do not change, but for Claude Code's row correction (decision 12);
+   untested; other harnesses do not change, but for Claude Code's row (decisions 12 and 13);
    `Monitor` on T3 Code is proved only after a real trial (sections 1, 2 and Out of scope).
 8. Q5/Q6: the README sentence, with the 30-minute re-arm cost (section 6); grilled enough, for
    `batch-32`.
@@ -254,13 +273,20 @@ happens. (The owner was offered the first sentence alone and chose both.)
     `Monitor`'s expiry and starts again at the owner's next message; the owner was told that what
     they do on the board meanwhile reaches the session only then (section 2).
 12. Q10 Claude Code's row, B « Corriger ici »: this CR corrects that row's "with no timeout", with
-    the proof file and a test, and says where the limit was seen; nothing else on Claude Code
-    (section 5).
+    the proof file and a test, and says where the limit was seen (section 5).
+13. Q15 Claude Code at `Monitor`'s expiry, A « Relancer si batch »: the session arms it again only
+    while a batch runs or is paused, the rule of T3 Code; with none, the watcher starts at the
+    owner's next message (section 5). Nothing else on Claude Code.
+14. Q16 T3 Code, an agent without `Monitor`, no batch, the 2-hour end, A « Non »: the watcher is not
+    started again on that line; it starts at the owner's next message, as with `Monitor` (section 2,
+    way 2's third line; section 4, `watcher-lines-p2.md`).
 
 ## Out of scope
 
-- Claude Code's rows, cards and printed forms beyond section 5's correction; Copilot's rows, cards
-  and printed forms.
+- Claude Code's rows, cards and printed forms beyond section 5's two lines; Copilot's rows, cards
+  and printed forms (Copilot keeps the restart at once on the 2-hour line).
+- The CLI's own end of a watcher (the 2-hour rule `AGENTS.md` names): unchanged; this change says
+  only what a session does when its host's tool or its watcher stops.
 - `1-inbox/watcher-ends-after-2-h-with-no-event-don` and `1-inbox/a-batch-s-host-cannot-change-claude-desk`.
 - Marking any T3 Code row or way `proved`, or Claude Code's `run-watcher` row; trying `Monitor` or
   an `IsDaemon` command for real; running `delete_scheduled_task`, or `schedule_task` on a provider
@@ -282,8 +308,10 @@ happens. (The owner was offered the first sentence alone and chose both.)
   the 160 characters are the same. The shipped `t3code.json`'s `run-watcher` row has ways `Monitor`
   then `a background command`, both `untested`; its four means name `schedule_task`,
   `bindToCurrentThread`, `scheduledTaskId`, `delete_scheduled_task` and 30 minutes, and way 1's
-  means name the expiry with no batch running or paused. The shipped `claude-code.json`'s
-  `run-watcher` means no longer say "no timeout" and name 30 minutes. The rows still hold the same
+  means name the expiry with no batch running or paused, and way 2's means name the `2 h` line with
+  no batch running or paused. The shipped `claude-code.json`'s `run-watcher` means no longer say
+  "no timeout" nor "start again at once", name 30 minutes and the re-arm while a batch runs or is
+  paused. The rows still hold the same
   capabilities on every host.
 - `scripts/cli/tests/test_watch_stream.py` (or `test_watcher_autostart.py`): with the host
   `t3code`, the `watch: not running` line is plain, and a watcher run with `--stream` prints
@@ -291,30 +319,13 @@ happens. (The owner was offered the first sentence alone and chose both.)
   are as before.
 - `CHANTIER_HOST=t3code chantier host run-watcher` prints the row, its two ways and the untested
   sentences; `chantier brief chief-of-staff` and `brief foreman` on T3 Code carry them;
-  `CHANTIER_HOST=claude chantier host run-watcher` prints the corrected first line.
+  `CHANTIER_HOST=claude chantier host run-watcher` prints the corrected first and third lines.
 - `README.md` holds the paragraph of section 6; `topics/watcher.md`, `host-heartbeat-t3code.md`,
-  `batch-close-p1.md` and `retro.md` hold the sentences of section 4; `docs/proofs/claude-code.md`
-  holds section 5's sentence, and no shipped file under `references/` or `docs/proofs/` says
+  `batch-close-p1.md`, `retro.md` and `watcher-lines-p2.md` hold the sentences of section 4; `docs/proofs/claude-code.md`
+  holds section 5's sentences, and no shipped file under `references/` or `docs/proofs/` says
   "no timeout" of `Monitor`.
 - `just scenario` stays green (the CLI changes).
 
 ## Questions for the Chief of Staff
 
-The four questions of the first draft are answered (entries 11 to 14 of `02-answers.md`). Two
-remain, both left open by those answers:
-
-1. **Claude Code at `Monitor`'s expiry.** The corrected row says `Monitor` lasts 30 minutes at most;
-   its second line already says the monitor's end starts a turn, but no line says what that turn
-   does (its third line restarts only on the `no event ... in 2 h` line, which a 30-minute
-   `Monitor` never reaches). Answer 14 allows nothing beyond the correction. Options: (a) leave the
-   other lines as is and file the expiry's handling on Claude Code apart; (b) as part of the
-   correction, restart at the expiry as at the 2-hour line, always (the row's intent today: the
-   watcher runs the whole session); (c) as on T3 Code way 1: restart only while a batch runs or is
-   paused (answer 13's rule). This specification writes (a), pending the answer.
-2. **The `no event ... in 2 h` line on T3 Code with no batch.** `topics/watcher-lines-p2.md` says,
-   on every host, to start the watcher again at once on that line with no batch in flight. Answer
-   13 says no re-arm with no batch, but speaks of `Monitor`'s expiry; under way 1 the 30-minute
-   expiry comes first, so only way 2 (the background command) meets that line. Should way 2, with no
-   batch running or paused, also stop there and start again at the owner's next message (a T3 Code
-   way line, the card unchanged), or keep the card's restart? This specification keeps the card's
-   restart, pending the answer.
+None. The six questions of the earlier drafts are answered (entries 11 to 16 of `02-answers.md`).
