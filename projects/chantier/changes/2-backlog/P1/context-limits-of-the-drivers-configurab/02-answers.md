@@ -93,3 +93,18 @@ Open, for the next grill or the specification:
 Measured in batch-32 on 2026-11-27, from the Driver and worker transcripts: CR-515's Driver handed back at about 133,000 tokens and CR-522's closing hand-off came at about 116,000, neither having compacted; workers compacted between about 166,000 and 175,000 and went on.
 
 Destination: backlog, P1 ("laisse ca en P1"); not batch-32. Replaces the destination of Decision 9.
+
+# Answer 11, context-limits-Q10 (2026-12-01, the owner, in chat, to the markdown-okf-schema-studio Chief of Staff)
+
+Context: the owner asked whether the Drivers' context limits are fixed, after the Chief of Staff described the 115,000 closing hand-off and the 130,000 hand-back.
+
+Answer, verbatim: "115 ou 130 c'est beaucoup trop peu. Je voulais rendre ça configurable et les mettre à 300K et 400K, respectivement. Pas de mesure trop souvent d'ailleurs"
+
+What it asks:
+
+- Both thresholds of today's cards (the closing hand-off, 115,000, and the hand-back `blocked context`, 130,000) become settings, configurable, with the defaults 300,000 and 400,000 respectively.
+- The context is not measured too often: the measure that feeds the `context:` line is taken less frequently than today (how often: for the specification).
+
+Not reconciled with Answer 10 (autocompact around 400,000, maximum context 500,000): the owner's 400,000 here is the hand-back threshold, Answer 10's 400,000 is the autocompact. The Chief of Staff of chantier asks the owner at the grill whether these are one pair of limits or three. Until then, no figure is settled beyond "configurable, 300,000 and 400,000 by default, measured less often".
+
+Priority: stays P1. Raised by the markdown-okf-schema-studio batch-11, where a Driver's closing is cut short by the 115,000 line; that batch keeps today's figures (no setting exists).

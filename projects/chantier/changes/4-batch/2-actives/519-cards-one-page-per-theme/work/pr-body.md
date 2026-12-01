@@ -62,12 +62,12 @@ No visual change. `help <topic>` prints one `--- references/topics/<theme>.md --
 
 ## Test plan
 
-- [ ] New or changed tests (`test_no_topic_page_is_cut_in_parts` fails at the base, passes at the head)
-- [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: before at `0830cbb`, after at `<sha7>` (proof script output)
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (`test_no_topic_page_is_cut_in_parts` fails at the base, passes at the head `fc52f44`)
+- [x] Local gates at `fc52f44`: `just check` passes (2996 passed, 19 skipped)
+- [ ] Evidence: before at `0830cbb`, after at `fc52f44` (the proof script's output, rerun by the verifier)
+- [x] Review: approved at `fc52f44`
+- [ ] Verified at `fc52f44`
+- [ ] CI green at `fc52f44`
 
 ## Internal references
 
