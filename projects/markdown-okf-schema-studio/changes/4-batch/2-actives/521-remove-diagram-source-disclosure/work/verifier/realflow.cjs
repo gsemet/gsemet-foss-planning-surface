@@ -69,7 +69,7 @@ const EBNF = [
 // Mode "plant": a PlantUML diagram that draws and unparsable JSON data after a suffixed start word (screenshots).
 const PLANT = [
   { word: "wplantdrawn", kind: "plantuml", want: "rendered", md: ["## PlantUML, drawn", "", ...fence("plantuml", ["@startuml", "' wplantdrawn", "Alice -> Bob: hello", "@enduml"])] },
-  { word: "wplantjson", kind: "plantuml", want: "error", md: ["## @startjson5, data that does not parse", "", ...fence("plantuml", ["@startjson5", "{ \"wplantjson\": ", "@endjson"])] },
+  { word: "wplantjson", kind: "plantuml", want: "error", md: ["## JSON5 diagram, data that does not parse", "", ...fence("plantuml", ["@startjson5", "{ \"wplantjson\": ", "@endjson"])] },
 ];
 const figures = mode === "plant" ? PLANT : mode === "shots" ? FIGURES.filter((f) => SHOT_WORDS.includes(f.word)) : mode === "syntax" ? SYNTAX : mode === "ebnf" ? EBNF : FIGURES;
 const MARKDOWN = ["# Figures", "", ...figures.flatMap((f) => f.md), "The text after the figures.", ""].join("\n");
