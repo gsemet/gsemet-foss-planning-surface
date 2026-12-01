@@ -1,0 +1,26 @@
+<h1 data-line="1" data-end-line="1">Sample</h1>
+
+<figure class="myst-diagram-figure myst-excalidraw-figure" data-line="3" data-end-line="5"><div class="myst-diagram myst-excalidraw-diagram" data-diagram-kind="excalidraw" aria-label="Excalidraw diagram">{"type":"excalidraw","version":2,"elements":[{"id":"a","type":"rectangle","x":0,"y":0,"width":10,"height":10}]}</div><details class="myst-diagram-source myst-excalidraw-source"><summary>Diagram source</summary>
+<pre><code class="shiki language-json">{<span class="sd-9cdcfe sl-0451a5">"type"</span>:<span class="sd-ce9178 sl-a31515">"excalidraw"</span>,<span class="sd-9cdcfe sl-0451a5">"version"</span>:<span class="sd-b5cea8 sl-08764d">2</span>,<span class="sd-9cdcfe sl-0451a5">"elements"</span>:[{<span class="sd-9cdcfe sl-0451a5">"id"</span>:<span class="sd-ce9178 sl-a31515">"a"</span>,<span class="sd-9cdcfe sl-0451a5">"type"</span>:<span class="sd-ce9178 sl-a31515">"rectangle"</span>,<span class="sd-9cdcfe sl-0451a5">"x"</span>:<span class="sd-b5cea8 sl-08764d">0</span>,<span class="sd-9cdcfe sl-0451a5">"y"</span>:<span class="sd-b5cea8 sl-08764d">0</span>,<span class="sd-9cdcfe sl-0451a5">"width"</span>:<span class="sd-b5cea8 sl-08764d">10</span>,<span class="sd-9cdcfe sl-0451a5">"height"</span>:<span class="sd-b5cea8 sl-08764d">10</span>}]}</code></pre></details></figure>
+
+<figure id="fig-flow" class="myst-diagram-figure myst-excalidraw-figure align-right" data-line="7" data-end-line="13"><a class="myst-diagram-file" href="a.excalidraw"><div class="myst-diagram myst-excalidraw-diagram" data-diagram-kind="excalidraw" aria-label="Excalidraw diagram" data-diagram-alt="A flow" data-okf-width="40%" data-diagram-file="a.excalidraw">{"type":"excalidraw","version":2,"elements":[{"id":"a","type":"rectangle","x":0,"y":0,"width":10,"height":10}]}</div></a><details class="myst-diagram-source myst-excalidraw-source"><summary>Diagram source</summary>
+<pre><code class="shiki language-json">{<span class="sd-9cdcfe sl-0451a5">"type"</span>:<span class="sd-ce9178 sl-a31515">"excalidraw"</span>,<span class="sd-9cdcfe sl-0451a5">"version"</span>:<span class="sd-b5cea8 sl-08764d">2</span>,<span class="sd-9cdcfe sl-0451a5">"elements"</span>:[{<span class="sd-9cdcfe sl-0451a5">"id"</span>:<span class="sd-ce9178 sl-a31515">"a"</span>,<span class="sd-9cdcfe sl-0451a5">"type"</span>:<span class="sd-ce9178 sl-a31515">"rectangle"</span>,<span class="sd-9cdcfe sl-0451a5">"x"</span>:<span class="sd-b5cea8 sl-08764d">0</span>,<span class="sd-9cdcfe sl-0451a5">"y"</span>:<span class="sd-b5cea8 sl-08764d">0</span>,<span class="sd-9cdcfe sl-0451a5">"width"</span>:<span class="sd-b5cea8 sl-08764d">10</span>,<span class="sd-9cdcfe sl-0451a5">"height"</span>:<span class="sd-b5cea8 sl-08764d">10</span>}]}</code></pre></details><figcaption>
+<p><span class="caption-number">Figure 1</span>The flow</p></figcaption></figure>
+
+<figure class="myst-diagram-figure myst-excalidraw-figure" data-line="15" data-end-line="15"><a class="myst-diagram-file" href="a.excalidraw"><div class="myst-diagram myst-excalidraw-diagram" data-diagram-kind="excalidraw" aria-label="Excalidraw diagram" data-diagram-alt="Link alt" data-diagram-file="a.excalidraw">{"type":"excalidraw","version":2,"elements":[{"id":"a","type":"rectangle","x":0,"y":0,"width":10,"height":10}]}</div></a><details class="myst-diagram-source myst-excalidraw-source"><summary>Diagram source</summary>
+<pre><code class="shiki language-json">{<span class="sd-9cdcfe sl-0451a5">"type"</span>:<span class="sd-ce9178 sl-a31515">"excalidraw"</span>,<span class="sd-9cdcfe sl-0451a5">"version"</span>:<span class="sd-b5cea8 sl-08764d">2</span>,<span class="sd-9cdcfe sl-0451a5">"elements"</span>:[{<span class="sd-9cdcfe sl-0451a5">"id"</span>:<span class="sd-ce9178 sl-a31515">"a"</span>,<span class="sd-9cdcfe sl-0451a5">"type"</span>:<span class="sd-ce9178 sl-a31515">"rectangle"</span>,<span class="sd-9cdcfe sl-0451a5">"x"</span>:<span class="sd-b5cea8 sl-08764d">0</span>,<span class="sd-9cdcfe sl-0451a5">"y"</span>:<span class="sd-b5cea8 sl-08764d">0</span>,<span class="sd-9cdcfe sl-0451a5">"width"</span>:<span class="sd-b5cea8 sl-08764d">10</span>,<span class="sd-9cdcfe sl-0451a5">"height"</span>:<span class="sd-b5cea8 sl-08764d">10</span>}]}</code></pre></details></figure>
+
+<p data-line="17" data-end-line="17">Inside a sentence <a href="a.excalidraw">inline</a> stays a link.</p>
+
+<p data-line="19" data-end-line="19"><img src="a.excalidraw.svg" alt="plain"></p>
+
+<div class="myst-diagram-file-error myst-excalidraw-file-error" data-line="21" data-end-line="22">
+<p class="myst-diagram-file-message">Excalidraw file not found: ../outside.excalidraw.</p></div>
+
+<p data-line="24" data-end-line="24">See <a href="#fig-flow">Figure 1</a>.</p><div hidden data-okf-blank-runs=""></div>
+
+DIAGNOSTICS: [
+ "The staged resource does not exist or is not a regular file.",
+ "Excalidraw file not found: ../outside.excalidraw.",
+ "An Excalidraw image link is drawn only when it is alone in its paragraph."
+]
