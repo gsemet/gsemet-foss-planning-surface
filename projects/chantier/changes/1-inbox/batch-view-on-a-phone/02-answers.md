@@ -68,3 +68,18 @@ progress band on opening (Q4) and the open waits only as arrows (Q6) hold on des
 layout stays phone-only: on desktop the four tiles, the PR column on the right, the full card
 (folder chip, footer with rounds, PR and cost) and Kanban as the default tab stay as today. Not
 everything everywhere (B), not the bands alone with every arrow and no scroll (C).
+
+# Restatement and close (the owner, 2026-12-01)
+
+The full restatement was given to the owner: one vertical graph at every width, in three state
+bands (Finished unfolded, In progress, Coming; dependency order within a band; the "N merged" fold
+chip goes), one scroll to the In progress band on opening and none after, arrows for open waits only
+with a tap lighting every wait; on a phone only: one row of small tiles, the open tab right below,
+the PR column below the tab, the card without folder chip or footer, Graph as the default tab; on
+desktop: only the graph changes. `DESIGN.md` is kept true (the graph's layout and arrows sections).
+Out of scope: the viewport jumps' root and the other pages (sibling CR
+`the-web-board-is-hard-to-use-on-a-phone-`).
+
+Grilled enough: yes.
+
+Destination: running batch (batch-33).
