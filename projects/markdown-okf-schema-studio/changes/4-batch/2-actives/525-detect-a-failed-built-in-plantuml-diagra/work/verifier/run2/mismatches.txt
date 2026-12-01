@@ -1,0 +1,22 @@
+extra_v_fail_yaml_2@light [EXTRA]: page state rendered, expected error
+extra_v_fail_yaml_2@light [EXTRA]: engine picture not the expected error picture (shows no message), expected yaml
+extra_v_fail_yaml_2@dark [EXTRA]: page state rendered, expected error
+extra_v_fail_yaml_2@dark [EXTRA]: engine picture not the expected error picture (shows no message), expected yaml
+extra_v_fail_yaml_3@light [EXTRA]: page state rendered, expected error
+extra_v_fail_yaml_3@light [EXTRA]: engine picture not the expected error picture (shows no message), expected yaml
+extra_v_fail_yaml_3@dark [EXTRA]: page state rendered, expected error
+extra_v_fail_yaml_3@dark [EXTRA]: engine picture not the expected error picture (shows no message), expected yaml
+k148d_banner@light [KI148, KI148-d]: page state error, expected rendered
+k148d_banner@dark [KI148, KI148-d]: page state error, expected rendered
+k148e_ebnf_comment@light [KI148, KI148-e]: page state error, expected rendered
+k148e_ebnf_comment@dark [KI148, KI148-e]: page state error, expected rendered
+k148e_ebnf_terminal@light [KI148, KI148-e]: page state error, expected rendered
+k148e_ebnf_terminal@dark [KI148, KI148-e]: page state error, expected rendered
+k148e_ebnf_title@light [KI148, KI148-e]: page state error, expected rendered
+k148e_ebnf_title@dark [KI148, KI148-e]: page state error, expected rendered
+k148f_banner@light [KI148, KI148-f]: page state error, expected rendered
+k148f_banner@dark [KI148, KI148-f]: page state error, expected rendered
+k148f_unsupported@light [KI148, KI148-f]: page state error, expected rendered
+k148f_unsupported@dark [KI148, KI148-f]: page state error, expected rendered
+k148k_banner@light [KI148, KI148-k]: page state error, expected rendered
+k148k_banner@dark [KI148, KI148-k]: page state error, expected rendered

@@ -1,0 +1,12 @@
+[
+ { "id": "w_fail_yaml_1", "group": "fail", "kind": "yaml", "source": "@startyaml\n\t- a : : :\n  y\n@endyaml" },
+ { "id": "w_fail_yaml_2", "group": "fail", "kind": "yaml", "source": "@startyaml\n\t- - - : :\n\t  z\n@endyaml" },
+ { "id": "w_fail_yaml_3", "group": "fail", "kind": "yaml", "source": "@startyaml\nname: ok\n\t- : : :\n  x\n@endyaml" },
+ { "id": "w_fail_json_1", "group": "fail", "kind": "json", "source": "@startjson\n{\"a\": 1,, \"b\": [}\n@endjson" },
+ { "id": "w_fail_ebnf_1", "group": "fail", "kind": "ebnf", "source": "@startebnf\nr = \"a\" ;\ns = [ ;\n@endebnf" },
+ { "id": "w_fail_unsup_1", "group": "fail", "kind": "unsupported", "source": "@startgit\n* commit a\n* commit b\n@endgit" },
+ { "id": "w_fail_banner_1", "group": "fail", "kind": "banner", "source": "@startuml\n!theme cyborg\nfoo bar ???\n@enduml" },
+ { "id": "w_drawn_creole_yaml", "group": "drawn", "source": "@startcreole\n<font:monospace>Your data does not sound like YAML data</font>\n@endcreole" },
+ { "id": "w_drawn_creole_ebnf", "group": "drawn", "source": "@startcreole\n<font:sans-serif>Syntax error!</font>\n<font:sans-serif>Syntax error!</font>\n@endcreole" },
+ { "id": "w_drawn_salt", "group": "drawn", "source": "@startsalt\n{\n Syntax error! | Diagram not supported by this release of PlantUML\n}\n@endsalt" }
+]
