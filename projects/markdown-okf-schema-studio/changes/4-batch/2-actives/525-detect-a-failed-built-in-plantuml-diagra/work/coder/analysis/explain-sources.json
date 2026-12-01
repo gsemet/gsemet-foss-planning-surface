@@ -1,0 +1,11 @@
+[
+ { "id": "explainuml", "source": "@startexplainuml\nAlice -> Bob : hi\n@endexplainuml" },
+ { "id": "explainuml_enduml", "source": "@startexplainuml\nAlice -> Bob : hi\n@enduml" },
+ { "id": "explainregex", "source": "@startexplainregex\nab+c\n@endexplainregex" },
+ { "id": "explainregex_endregex", "source": "@startexplainregex\nab+c\n@endregex" },
+ { "id": "explainebnf", "source": "@startexplainebnf\na = \"x\";\n@endexplainebnf" },
+ { "id": "explainjson", "source": "@startexplainjson\n{\"b\": [1]}\n@endexplainjson" },
+ { "id": "explainsalt", "source": "@startexplainsalt\n{\n[ok]\n}\n@endexplainsalt" },
+ { "id": "explain_bare", "source": "@startexplain\nAlice -> Bob : hi\n@endexplain" },
+ { "id": "explainregex_bad", "source": "@startexplainregex\n(((\n@endexplainregex" }
+]

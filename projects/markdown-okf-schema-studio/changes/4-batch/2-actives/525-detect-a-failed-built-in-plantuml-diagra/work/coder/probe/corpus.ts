@@ -336,6 +336,15 @@ const valid: Array<[string, string[]]> = [
   ["uml_colored", uml("title <color:#33FF02>green</color> <color:#FF0000>red</color>", "rectangle R #33FF02")],
 ];
 for (const [name, lines] of valid) drawn(`valid_${name}`, [name.startsWith("uml_") ? "VALID-uml-types" : "VALID-kinds"], lines);
+// The engine also reads `@startexplain<kind>`: these eleven words draw (seven of them an empty
+// picture). `explaincreole`, `explainjson` and `explainyaml` answer onError and the other words the
+// unsupported picture (analysis/start-kinds.py). One failure of each of those two pictures follows.
+for (const name of ["chart", "ebnf", "gantt", "mindmap", "nwdiag", "packetdiag", "project", "regex", "salt", "uml", "wbs"]) {
+  const body = valid.find(([kind]) => kind === name)![1].slice(1, -1);
+  drawn(`valid_explain_${name}`, ["VALID-explain"], start(`explain${name}`, ...body));
+}
+fail("s1_explain_regex", "banner", ["S8-1"], start("explainregex", "((("));
+fail("s2_explain_math", "unsupported", ["S8-2"], start("explainmath", "a"));
 
 // ---- Every bundled theme ---------------------------------------------------------------------
 
