@@ -262,9 +262,9 @@ the test files: each asserts its row.
 | 23 | `test_order_after`; cards | 4 passed | 4 failed |
 | 24 | `test_release_carries`, `test_release_rail`; cards | passed | failed (1 rail case passes) |
 
-The base passes noted are cases whose behaviour did not change. The Coder's map names one test that
-does not exist (`...that_leaves...`); the real one is
-`test_the_crs_above_a_release_that_is_gone_carry_its_changes`.
+In the cases that also pass on base, the base gives the expected outcome too. One test the Coder's
+r1 map names was renamed in round 2 (`work/coder/r2.md`, "Names changed"); the rows above use the
+current name.
 
 ## 7. Section 11 and the protective rules (evidence plan, item 5)
 
