@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Measure and report a batch's spend on T3 Code",
+  "summary": "Specified: on T3 Code, read each thread's Claude transcript through T3's store, so a batch's spend, per CR and total, is reported like on Claude Code; other providers unknown, never 0; no automatic cut.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "572771dfe5bd8d75c2cc56d9bd5bd8cc5fb83f24dd8166c537d23ed62cd610ea",
+    "02-answers.md": "e91fb6afd2b259fef988588e657523767e29d4f498124e13da45df950582c394",
+    "03-change-spec.md": "597ea352267532e704680f566bc5556c91bd525c59932a546349e0e1b16fb0d1",
+    "intake/request.md": "c9da45be5cdb549ef0d4a80dc883bd045e24b751cec11007dab4b39659448444"
+  },
+  "summarized": "2026-12-01T20:27:17Z"
+}

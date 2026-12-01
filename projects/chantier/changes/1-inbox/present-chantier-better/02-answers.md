@@ -26,3 +26,11 @@ Restated in full in chat, « Oui, grillé ». Destination: running batch batch-3
 
 An open point takes the cautious default, noted in the spec as taken for the owner. A card sentence only where an old one becomes false; an AGENTS.md or floor edit only where a rule becomes false; tests parametrized in existing files; a cause or lead that stays unfound after a time-boxed look is said in Known gaps and the rest ships. No session id or private data in a public item. The release CR-524 stays above this CR.
 order: after the configure and budget CRs (it documents the command, the page and the budget)
+
+# Answers to the writer's three questions (2026-12-01, the Chief of Staff, cautious defaults for the owner)
+
+1. The README says what the code says at the head about the board's Griller (its button is off): no claim of a feature that is hidden.
+2. Yes: one line in the PR's Known gaps tells the owner that none of the five report-card kinds was reused, so they can file it as a CR of its own.
+3. The 12-line cap and the board section's title are kept as the writer chose; the Driver may shorten the overview.
+
+Spec is final; no critic run (docs and one test). It joins after the configure and budget CRs have joined (it documents them).
