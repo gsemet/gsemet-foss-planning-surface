@@ -7,3 +7,4 @@ Short name: `puml-fail-signal`
 
 Destination: running batch batch-11.
 Spec critic: yes, a design choice on a subject that cost CR-521 four rounds.
+3. puml-fail-signal-Q3: **Partial signal.** A. Mixed: use the SVG marker for the error-picture kinds where it holds, keep the current text recognition frozen for the other kinds; the rest is a known gap.
