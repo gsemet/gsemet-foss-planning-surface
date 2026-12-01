@@ -57,6 +57,7 @@ Grade: 3. It changes the batch record, the rails of irreversible release actions
 - `order approve`, `grant`, `confirm` and `--fix-for` also refuse a release that is leaving the batch.
 - `order after` on a release keeps the ended entries of its list and refuses removing an earlier release that has not ended.
 - A CR that comes back without its former branch starts fresh, with no mark.
+- Marked CRs are cleared bottom up: a CR over one that still holds the release's commits is refused by `ship` until that one has shipped without them. This departs from the specification's wording, which excuses the commits in the recorded head of the CR below.
 - On the web board the server sends each CR's place and the page sorts by it; in French, the history now says "retirée" for a dropped CR so that "abandonnée" means abandoned only.
 - The terminal view gets no new code: it shows the record's own words, and it lists no ended CR.
 - The title is marked as a breaking change: a grant's budget no longer sets the batch's, and a release that acted can no longer go to the trash.
