@@ -3,8 +3,8 @@
 Read [01-intent.md](01-intent.md) first. Every development rule is in the project constitution
 (`.agents/constitution.md`) and the guidelines it links to; this spec does not restate them.
 
-Round 2 of the spec: applies the Chief of Staff's rulings on critic 1 (`02-answers.md` item 5,
-`work/critic-1.md`).
+Round 3 of the spec: applies the Chief of Staff's rulings on critic 1 (`02-answers.md` item 5,
+`work/critic-1.md`) and on critic 2 (item 6, `work/critic-2.md`).
 
 ## Base
 
@@ -54,7 +54,14 @@ Round 2 of the spec: applies the Chief of Staff's rulings on critic 1 (`02-answe
   - Each label (`treemapLabel`, `treemapValue`, `treemapSectionLabel`, `treemapSectionValue`;
     lines 333-339, 384-390, 414-417, 469-472) gets an inline `style`. It starts with Mermaid's
     default `fill:<cScaleLabel>;` and then appends the author's label styles, with `color:`
-    rewritten to `fill:`. So an author's `color` comes later in the same inline style and wins.
+    rewritten to `fill:`. `styles2String` (`chunk-UHW7PFBP.mjs` 57-66) writes every author style
+    with `!important` (`fill:#00aa00 !important`), so the author's colour wins by `!important`, not
+    by its place in the style.
+  - The draw then calls d3 `.style(...)` on live label elements: on every `treemapValue`, and on
+    every `treemapLabel` whose font shrinks or which is hidden (lines 418-458, 469-503). Chromium
+    then writes the style again from the CSSOM, so one `fill` is left, in `rgb()` form:
+    `font-size: 23px; fill: rgb(31, 31, 31);`, or with an author colour
+    `fill: rgb(0, 170, 0) !important;` (seen by critic 2 in a Chromium drawing).
   - The diagram CSS has `.treemapLabel { fill: … }` and `.treemapValue { fill: … }` (lines
     549-556), which the inline style beats.
   - The root carries `aria-roledescription="treemap"` (`mermaid.core.mjs:630`, `id30 = "treemap"`).
@@ -72,16 +79,27 @@ In `src/page/modules/chartTheme.ts`:
   the Vega config into its bundle.
 - Add `chartCategories(theme): string[]`, the code now inlined in `chartConfig`:
   `[theme.accent, ...palette.slice(1)]`, with the palette chosen by `theme.dark`.
-- Add `background: string` to `ChartTheme`, filled by `chartThemeFrom` from the background it
-  already receives.
+- Add `background: string` to `ChartTheme`, always `#rrggbb`. `chartThemeFrom` fills it from the
+  background it already receives (a computed `rgb(30, 30, 30)` form, as `getComputedStyle` gives),
+  normalized.
+  - **Fallback:** when that background is transparent or does not parse, `background` is `#ffffff`
+    when the theme is light and `#1e1e1e` when it is dark. A transparent background always counts as
+    light (`isDarkColor`), so it always gives `#ffffff`; `#1e1e1e` is reached only by an opaque dark
+    colour the parser cannot read.
+- `foreground` keeps its existing fallback (`#1f1f1f` light, `#e6e6e6` dark), and it is **the one
+  foreground** of this CR: the label candidate of Change 3, the treemap label pass, and the contrast
+  tables all use `theme.foreground`.
 - Add `rampLow(theme): string`: the background mixed with the accent at 10%
   (`RAMP_LOW_ACCENT_SHARE = 0.1`, a named constant).
   - A small parser reads `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb()` and `rgba()`.
-  - When the background or the accent does not parse, or the background is transparent, it falls
-    back to the prototype's constants: `#eef3fa` (light) and `#262c35` (dark).
+  - When the accent does not parse, or the received background was transparent or unparsable (so
+    `background` holds its fallback), it falls back to the prototype's constants: `#eef3fa` (light)
+    and `#262c35` (dark).
   - It returns `#rrggbb`. With the fallback accents and a white or `#1e1e1e` background it gives
     `#eaf0f8` and `#262c32`.
 - Add `contrastRatio(a, b)` (WCAG relative luminance, the same parser) for Change 3.
+- Add `labelColourOn(colour, theme): string` for Change 3. It returns the chosen candidate as
+  `#rrggbb`, normalized.
 
 No other caller changes: `vegaPreview.ts` still calls `chartThemeFrom`, and its cache key already
 holds the whole theme, so the new `background` field enters the key for free.
@@ -122,17 +140,20 @@ run time by `labelColourOn(c, theme)` in `chartTheme.ts`. The candidates are:
 - the foreground;
 - the editor background.
 
-In light themes the background is white, so this is the ruling's "white or the foreground". In
-dark themes the ruling's two candidates fail: white is at most 3.07:1 and the foreground at most
-2.46:1 on the light dark-theme palette. The editor background is therefore the third candidate.
+"Foreground" and "background" are `theme.foreground` and `theme.background` (Change 1). In light
+themes the background is white, so this is the ruling's "white or the foreground". In dark themes
+the ruling's two candidates fail on the dark palette: white is at most 3.07:1, and the foreground
+(`#e6e6e6`) at most 2.46:1. Both maxima are on VS Code's dark accent `#3794ff`; on the palette with
+the fallback accent they are 2.86 and 2.29. The editor background is therefore the third candidate.
 See "Settled", point 7.
 
-Measured ratios with the default VS Code tokens (light: accent `#006ab1`, foreground `#1f1f1f`,
-background `#ffffff`; dark: accent `#3794ff`, foreground `#cccccc`, background `#1e1e1e`):
+Measured ratios with the `chartThemeFrom` fallbacks, the same values as the treemap table below
+(light: accent `#2f6db5`, foreground `#1f1f1f`, background `#ffffff`; dark: accent `#6aa7e8`,
+foreground `#e6e6e6`, background `#1e1e1e`):
 
 | Index | Light colour | Label | Ratio | Dark colour | Label | Ratio |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 (accent) | `#006ab1` | white | 5.68 | `#3794ff` | background | 5.43 |
+| 0 (accent) | `#2f6db5` | white | 5.28 | `#6aa7e8` | background | 6.59 |
 | 1 | `#d9822b` | foreground | 5.63 | `#f0a85c` | background | 8.30 |
 | 2 | `#3f9a68` | foreground | 4.74 | `#6fcf97` | background | 8.77 |
 | 3 | `#b6455f` | white | 5.24 | `#e57a93` | background | 5.98 |
@@ -141,8 +162,8 @@ background `#ffffff`; dark: accent `#3794ff`, foreground `#cccccc`, background `
 | 6 | `#a08a1f` | foreground | 4.83 | `#d8c35a` | background | 9.43 |
 | 7 | `#6b7280` | white | 4.83 | `#9ca3af` | background | 6.57 |
 
-- Every ratio is at least 4.5:1, the lowest being 4.74. The fallback accents (`#2f6db5` light:
-  white 5.28; `#6aa7e8` dark: background 6.59) also stay above 4.5.
+- Every ratio is at least 4.5:1, the lowest being 4.74. With VS Code's default accents in place of
+  the fallbacks, index 0 gives `#006ab1` light: white 5.68, and `#3794ff` dark: background 5.43.
 - An accent the theme sets itself is not bounded; the best candidate is still taken.
 - The treemap does not use these labels: its text sits on light tints and takes the foreground
   (next section).
@@ -176,17 +197,21 @@ today"). No rule uses `!important`.
 - **Label colour, by the post-draw pass (not by a stylesheet rule).** A plain rule cannot work:
   Mermaid's default label `fill` is inline, and an inline style beats any rule that has no
   `!important`. So the label colour is set in the same post-draw pass as the Sankey (Change 4):
-  - `recolourTreemapLabels(svg, foreground, labelColours, xml)` runs only when the root carries
-    `aria-roledescription="treemap"`.
+  - `recolourTreemapLabels(svg, foreground, xml)` runs only when the root carries
+    `aria-roledescription="treemap"`. `foreground` is `theme.foreground`.
   - It visits the elements with the class `treemapLabel`, `treemapValue`, `treemapSectionLabel` or
-    `treemapSectionValue`. In each one's inline `style`, it rewrites the first `fill:` declaration
-    to `fill:<foreground>`, and only when that value is one of the `cScaleLabel` values passed to
-    Mermaid (Mermaid's default).
-  - Any later `fill:` in the same style (the author's `color:`, which Mermaid appends rewritten to
-    `fill:`) is left alone, and still wins because it comes later.
+    `treemapSectionValue`. In each one's inline `style`, it rewrites **every** `fill` declaration
+    that has no `!important` to `fill: <foreground>`, whatever the value's form (`#hex`, `rgb()`),
+    with or without spaces around `:` and `;`.
+  - It keeps **every** `fill` declaration that has `!important`: Mermaid writes an author's style
+    only that way (`styles2String`), so the author's colour wins. No value compare is made, so an
+    author's `color: white` is kept even when it equals a label candidate.
+  - The rewrite is a pure string function, `rewriteDefaultFills(style, foreground): string`,
+    tested directly (Tests).
 
 - **Contrast of the foreground on the tints**, computed over the 8 palette colours (minimum), with
-  `#ffffff`/`#1f1f1f` light and `#1e1e1e`/`#e6e6e6` dark, the leaf drawn over its section:
+  the `chartThemeFrom` fallbacks (`#ffffff`/`#1f1f1f` light, `#1e1e1e`/`#e6e6e6` dark), the leaf
+  drawn over its section:
 
   | Opacities (section / leaf) | Light, section | Light, leaf | Dark, section | Dark, leaf |
   | --- | --- | --- | --- | --- |
@@ -204,12 +229,29 @@ Both run in the post-draw pass in `mermaidTheme.ts`. All of its functions take t
 serializer as a parameter:
 
 ```ts
-interface SvgXml { parse(svg: string): Document | null; serialize(doc: Document): string }
+interface SvgNode {
+  getAttribute(name: string): string | null;
+  setAttribute(name: string, value: string): void;
+}
+interface SvgDoc { querySelectorAll(selector: string): Iterable<SvgNode> }
+interface SvgXml { parse(svg: string): SvgDoc | null; serialize(doc: SvgDoc): string }
 ```
 
-- The browser default (`browserSvgXml`) uses `new DOMParser().parseFromString(svg,
-  "image/svg+xml")`, and returns `null` on a `parsererror`, then `new XMLSerializer()`.
-- The unit test passes a small stub. No DOM library is added (constitution, section 5).
+- **Lazy browser default.** `browserSvgXml` creates `new DOMParser()` inside `parse` and
+  `new XMLSerializer()` inside `serialize`, at each call, never when the module loads: the Node
+  `entryHarness` loads `mermaidPreview.ts`, where neither exists. `parse` calls
+  `parseFromString(svg, "image/svg+xml")` and returns `null` when the result holds a
+  `parsererror`.
+- **The DOM surface is limited** to the three calls above: `querySelectorAll` with a plain selector
+  (a class such as `.treemapLabel`, or a tag such as `rect`, `stop` or `g.link`), `getAttribute` and
+  `setAttribute`. The passes use nothing else: no traversal, no `style` property, no
+  `textContent`.
+- **The colour and style rewrites are pure string functions**, tested directly:
+  `rewriteDefaultFills(style, foreground)` (treemap), `blendNormal(style)` (`mix-blend-mode:
+  multiply` to `normal`) and `mapTableau(colour, categories)` (one colour to the palette, or
+  unchanged).
+- The unit test's stub implements only `SvgXml` over a small array of records (a selector match and
+  an attribute map). No DOM library is added (constitution, section 5).
 
 **`recolourSankey(svg, categories, xml)`:**
 
@@ -225,17 +267,18 @@ interface SvgXml { parse(svg: string): Document | null; serialize(doc: Document)
   - Mapping by Tableau10 index, rather than by order of appearance as the prototype does, keeps
     author `nodeColors` (see Known issues for the edges).
 - **Links:** it rewrites the inline `mix-blend-mode: multiply` of each `g.link` to
-  `mix-blend-mode: normal`.
+  `mix-blend-mode: normal` (`blendNormal`).
   - The inline style beats Mermaid's `.link { mix-blend-mode: multiply }` rule, so no CSS rule is
     needed.
   - `stroke-opacity` stays at Mermaid's 0.5. `linkColor` stays at its `"gradient"` default; it is
     not set explicitly.
-- **Labels** already take `primaryTextColor` (the foreground) through the root `fill`; nothing to
-  do.
+- **Labels** already take Mermaid's `primaryTextColor` through the root `fill`; this CR does not
+  change it (its fallback stays `#1f1f1f`, DIAG-005 S4). Every colour this CR computes uses
+  `theme.foreground` (Change 1).
 
 **Where:**
 
-- `repaintMermaidSvg(svg, { categories, foreground, labelColours }, xml = browserSvgXml)` runs
+- `repaintMermaidSvg(svg, { categories, foreground }, xml = browserSvgXml)` runs
   `recolourSankey` or `recolourTreemapLabels` by the root's role.
 - In `mermaidPreview.ts` at line 135:
   `encodeURIComponent(repaintMermaidSvg(normalizeSvgForDataImage(rendered.svg), …))`.
@@ -254,7 +297,9 @@ text that spells a colour.
 
 - The key becomes `diagramKey({ ...themeVariables, themeCSS }, source)`. The 36 palette entries are
   in `themeVariables` already; `themeCSS` is added under its own name. The foreground used by the
-  treemap pass is `primaryTextColor`, which is already in the key.
+  treemap pass is `theme.foreground`. It is read from the same token as `primaryTextColor`
+  (`--studio-editor-foreground`), which is already in the key, and its light/dark fallback follows
+  the `cScaleLabel` values, which are in the key too.
 - The `initializedTheme` comparison that drives `mermaid.initialize` uses the same object, so a
   `themeCSS` change re-initializes Mermaid.
 - `mermaidCache.ts` code is unchanged. Only its doc comment is updated to say that the key holds
@@ -284,8 +329,9 @@ text that spells a colour.
     `#rrggbb` (Vega-Lite interpolates in HCL, samples several stops and may write `rgb()`);
   - a Mermaid `sankey-beta` image `src` holds the chart palette, no Tableau10 colour, and no
     `multiply`;
-  - a Mermaid `treemap-beta` image `src` has its default labels in the foreground, and a node with
-    an author `classDef` (`fill` and `color`) keeps both.
+  - a Mermaid `treemap-beta` image `src` has its default labels in the foreground. This is checked
+    on a `treemapValue` and a `treemapLabel` (both rewritten by Chromium to `rgb()`) and on a
+    `treemapSectionLabel`. A node with an author `classDef` (`fill` and `color`) keeps both.
 
 ## Change 7: writing skill
 
@@ -320,9 +366,10 @@ change") first. Changes to proposed SwRS only; no StRS change (DIAG-001 and DIAG
 and untouched).
 
 - **SwRS DIAG-005** (Mermaid colours follow the theme):
-  - S4 (fallbacks) gains the new fallback colours Mermaid now uses: the accent `#2f6db5` (light)
-    / `#6aa7e8` (dark) from `chartThemeFrom`, which becomes `cScale0`, and the editor background
-    fallback `#ffffff` / `#1e1e1e` used as a label candidate. The two 8-colour palettes are
+  - S4 (fallbacks) gains the new fallback colours Mermaid now uses, all from `chartThemeFrom`: the
+    accent `#2f6db5` (light) / `#6aa7e8` (dark), which becomes `cScale0`; the background `#ffffff`
+    / `#1e1e1e` (Change 1), a label candidate; and the foreground `#1f1f1f` / `#e6e6e6`, used for
+    labels. The two 8-colour palettes are
     constants, not fallbacks; S6 lists them.
   - New S6: the palette diagrams (treemap, mindmap, timeline, kanban, radar) take the chart
     palette. Each `cScaleLabel` is the candidate (white, foreground, editor background) with the
@@ -350,12 +397,18 @@ and untouched).
   - a spec's own `config.range.heatmap` wins over the theme (the config merge order).
 - `test/page/modules/chartTheme.test.ts` (or the existing chart theme tests): `contrastRatio`, and
   `labelColourOn` giving the label of each row of the table in Change 3, each at least 4.5:1.
-- New `test/page/modules/mermaidTheme.test.ts`, in Node with a small `SvgXml` stub (no DOM library):
+- New `test/page/modules/mermaidTheme.test.ts`, in Node with the limited `SvgXml` stub of Change 4
+  (no DOM library):
   - `recolourSankey` maps Tableau10 by index, keeps a non-Tableau10 colour, rewrites `multiply` to
     `normal`, leaves a non-Sankey SVG unchanged without calling `parse`, and returns the input when
     `parse` gives `null`;
-  - `recolourTreemapLabels` rewrites only the first, default `fill:` and keeps a later author
-    `fill:`;
+  - `rewriteDefaultFills`, on the three styles critic 2 drew:
+    - the raw section style `...fill:#ffffff; ...;fill:#00aa00 !important` becomes
+      `...fill: <fg>; ...;fill:#00aa00 !important`;
+    - the CSSOM-rewritten `font-size: 23px; fill: rgb(31, 31, 31);` gets `fill: <fg>`;
+    - the CSSOM-rewritten `fill: rgb(0, 170, 0) !important;` is kept as it is;
+  - `recolourTreemapLabels` applies it to the four label classes only;
+  - `browserSvgXml` can be imported in Node without throwing (lazy creation);
   - `mermaidThemeCss` holds the two opacities and no `!important`.
 - `mermaidPreviewEntry.test.ts`: `cScale0`-`11`, `cScalePeer*` and `cScaleLabel*` are passed in
   light and dark, `themeCSS` is passed, plus the cache cases of Change 5.
@@ -456,18 +509,24 @@ appends.
    - The tints are plain stylesheet rules.
    - The label colour is set by the post-draw pass, because a plain rule cannot beat Mermaid's
      inline default (checked in Mermaid 12.2.0).
-   - There is no `!important`, so the author's colours win (ruling B1).
+   - The pass rewrites every label `fill` without `!important` and keeps every one with it. Mermaid
+     writes the author's style only with `!important`, which is why the author's colour wins, not
+     its place in the style (ruling 6, critic 2).
+   - `themeCSS` has no `!important` (ruling B1).
 3. **Sankey repaint by Tableau10 index**, not by order of appearance: author `nodeColors` are kept.
    The edges are listed in Known issues.
 4. **Palette moved into `chartTheme.ts`**, so the Mermaid bundle does not pull in the Vega config.
 5. **Mindmap, timeline, kanban and radar take the palette** as a side effect of `cScale`. Each
    label colour is chosen per palette colour, at 4.5:1 or more (ruling B2). The CHANGELOG notes it.
 6. **Visual fixture generated from the skill examples**, so the examples cannot drift.
-7. **Dark label candidate:** ruling B2 names white or the foreground. On the dark palette both stay
-   below 3.1:1, so the editor background is added as a third candidate, as critic 1 proposed. In
+7. **Dark label candidate:** ruling B2 names white or the foreground. On the dark palette white
+   stays at 3.07:1 or less, and the foreground (`theme.foreground`, fallback `#e6e6e6`, the value of
+   the tables) at 2.46:1 or less. So the editor background is added as a third candidate, as
+   critic 1 proposed. In
    light themes the result is exactly the ruling's.
-8. **Post-draw pass takes the XML parser and serializer as a parameter**, with a stub in the unit
-   test and the real path in Chromium. No DOM library is added (ruling B3).
+8. **Post-draw pass takes the XML parser and serializer as a parameter**, created lazily in the
+   browser default, with a stub limited to `querySelectorAll`/`getAttribute`/`setAttribute` in the
+   unit test and the real path in Chromium. No DOM library is added (ruling B3).
 
 ## Open points
 
