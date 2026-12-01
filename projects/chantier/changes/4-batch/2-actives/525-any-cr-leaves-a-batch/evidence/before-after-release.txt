@@ -1,0 +1,18 @@
+CR-525: a second release in a batch, and a release leaving to 3-ready.
+In-process CLI on a temporary project; paths replaced by <project>. Probe: work/scratch/probe_release.py.
+
+source under test: base b600ec4f
+$ chantier order add --release (first)
+  exit 0: [chief-of-staff→foreman] order O-1: add <project>\.agents\changes\1-inbox\release-one
+$ chantier order add --release (second)
+  exit 2: error: order add --release: CR-102 is already the release CR of batch-01; a batch has one. Put the second release in the next batch, once this one is closed
+$ chantier order drop CR-102 --note ready
+  exit 2: error: CR-102 is a release CR: it leaves the batch only to the trash (--note trash)
+
+source under test: this change (worktree)
+$ chantier order add --release (first)
+  exit 0: [chief-of-staff→foreman] order O-1: add <project>\.agents\changes\1-inbox\release-one
+$ chantier order add --release (second)
+  exit 0: [chief-of-staff→foreman] order O-2: add <project>\.agents\changes\1-inbox\release-two
+$ chantier order drop CR-102 --note ready
+  exit 0: [chief-of-staff→foreman] order O-3: drop CR-102 3-ready
