@@ -1,0 +1,10 @@
+ArrowDown from 300: first move at 25 ms, reaches its end 340 at 142 ms, 9 distinct values
+  9ms:300 25ms:302 42ms:306 59ms:312 75ms:319 92ms:327 109ms:333 125ms:337 142ms:340
+PageDown from 300: first move at 21 ms, reaches its end 825 at 154 ms, 10 distinct values
+  5ms:300 21ms:318 38ms:363 55ms:435 71ms:529 88ms:628 105ms:716 121ms:780 138ms:816 154ms:825
+End from 300: first move at 26 ms, reaches its end 5438 at 159 ms, 10 distinct values
+  10ms:300 26ms:568 43ms:1087 59ms:1867 76ms:2816 93ms:3775 109ms:4578 126ms:5128 142ms:5400 159ms:5438
+Space from 300: first move at 24 ms, reaches its end 825 at 157 ms, 10 distinct values
+  7ms:300 24ms:323 40ms:373 57ms:450 74ms:545 90ms:644 107ms:729 124ms:788 140ms:819 157ms:825
+PageDown from 4000: first move at 23 ms, reaches its end 4525 at 156 ms, 10 distinct values
+  6ms:4000 23ms:4021 39ms:4069 56ms:4144 73ms:4239 89ms:4338 107ms:4424 123ms:4485 139ms:4518 156ms:4525
