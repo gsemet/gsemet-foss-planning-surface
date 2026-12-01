@@ -281,21 +281,26 @@ const scenarios = {
   // An open preview gains a diagram, then loses it: content patches, and a base of an earlier render.
   async patch(browser) {
     say("== patch: a diagram added to an open preview arrives as a content patch");
-    const files = { ...umlFileCase, "docs/release-flow.md": "# Release flow\n\nNo diagram yet.\n" };
+    // A first diagram without an include keeps the page's scripts the same, so the edit can patch.
+    const inline = "\n```plantuml\n@startuml\nBob -> Alice : hello\n@enduml\n```\n";
+    const files = { ...umlFileCase, "docs/release-flow.md": "# Release flow\n" + inline };
     const p = await open(browser, "patch", files, "docs/release-flow.md");
     try {
       await p.render();
-      check("no figure at first", (await p.figures()).length === 0, "none");
+      const first = await p.figures();
+      check("one figure without a base at first", first.length === 1 && first[0].base === null && first[0].state === "rendered", first.map((f) => f.state));
       const loadsBefore = p.loads();
-      await p.edit(p.document, umlFileCase["docs/release-flow.md"]);
+      const mark = p.outbound.length;
+      await p.edit(p.document, umlFileCase["docs/release-flow.md"] + inline);
       await p.render();
       const figures = await p.figures();
       p.showFigures(figures);
-      const types = [...new Set(p.outbound.map((m) => m.type))];
+      const types = [...new Set(p.outbound.slice(mark).map((m) => m.type))];
       check("the update was a content patch, no reload", p.loads() === loadsBefore && types.includes("previewContentPatch"), { loadsBefore, loads: p.loads(), types });
-      check("the new diagram is drawn", figures.length === 1 && figures[0].state === "rendered", figures.map((f) => f.state));
+      const added = figures.find((f) => f.base !== null);
+      check("the new diagram is drawn with the included participants", figures.length === 2 && added?.state === "rendered" && added.texts.includes("Writer"), figures.map((f) => f.state));
       say("    include exchanges: " + JSON.stringify(p.exchanges()));
-      const base = figures[0]?.base;
+      const base = added?.base;
       await p.edit(p.document, "# Release flow\n\nThe diagram was removed again.\n");
       await p.render();
       check("no figure after the removal", (await p.figures()).length === 0, "none");
