@@ -1,0 +1,724 @@
+{
+  "schema_version": "scan-result.v1",
+  "contributorReview": {
+    "schemaVersion": "contributor-review.v1",
+    "purpose": "report-only",
+    "automaticApproval": false,
+    "sourceBoundAttestation": false,
+    "scannerVersion": "3.61.0",
+    "findingCount": 11,
+    "distinctEvidenceCount": 10,
+    "groups": [
+      {
+        "reportGroup": 1,
+        "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+        "severity": "high",
+        "filePath": "esbuild.mjs",
+        "lineNumber": null,
+        "source": "native",
+        "category": "code-quality",
+        "title": "Dynamic code execution detected",
+        "description": "esbuild.mjs: new Function() uses eval() or new Function().",
+        "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 2,
+        "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+        "severity": "high",
+        "filePath": "src\\page\\modules\\vegaPreview.ts",
+        "lineNumber": null,
+        "source": "native",
+        "category": "code-quality",
+        "title": "Dynamic code execution detected",
+        "description": "src\\page\\modules\\vegaPreview.ts: eval() uses eval() or new Function().",
+        "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 3,
+        "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+        "severity": "high",
+        "filePath": "test\\build\\test_workflows.py",
+        "lineNumber": null,
+        "source": "native",
+        "category": "code-quality",
+        "title": "Dynamic code execution detected",
+        "description": "test\\build\\test_workflows.py: eval() uses eval() or new Function().",
+        "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 4,
+        "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+        "severity": "high",
+        "filePath": "test\\page\\modules\\vegaChart.test.ts",
+        "lineNumber": null,
+        "source": "native",
+        "category": "code-quality",
+        "title": "Dynamic code execution detected",
+        "description": "test\\page\\modules\\vegaChart.test.ts: new Function() uses eval() or new Function().",
+        "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 5,
+        "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+        "severity": "high",
+        "filePath": "test\\visual\\capture_final_checks.py",
+        "lineNumber": null,
+        "source": "native",
+        "category": "code-quality",
+        "title": "Dynamic code execution detected",
+        "description": "test\\visual\\capture_final_checks.py: new Function() uses eval() or new Function().",
+        "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 6,
+        "ruleId": "HARDCODED_SECRET",
+        "severity": "high",
+        "filePath": ".agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs",
+        "lineNumber": 55,
+        "source": "native",
+        "category": "security",
+        "title": "Hardcoded secret detected",
+        "description": "Potential secret material was detected in .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs.",
+        "remediation": "Remove the secret from source control and load it securely at runtime.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 7,
+        "ruleId": "HARDCODED_SECRET",
+        "severity": "high",
+        "filePath": "test/security/readOnlyRoot.requirements.test.ts",
+        "lineNumber": 16,
+        "source": "native",
+        "category": "security",
+        "title": "Hardcoded secret detected",
+        "description": "Potential secret material was detected in test/security/readOnlyRoot.requirements.test.ts.",
+        "remediation": "Remove the secret from source control and load it securely at runtime.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 8,
+        "ruleId": "HARDCODED_SECRET",
+        "severity": "high",
+        "filePath": "test/session/readOnlyImages.test.ts",
+        "lineNumber": 17,
+        "source": "native",
+        "category": "security",
+        "title": "Hardcoded secret detected",
+        "description": "Potential secret material was detected in test/session/readOnlyImages.test.ts.",
+        "remediation": "Remove the secret from source control and load it securely at runtime.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 9,
+        "ruleId": "DEPENDABOT_MISSING",
+        "severity": "low",
+        "filePath": ".github/dependabot.yml",
+        "lineNumber": null,
+        "source": "native",
+        "category": "operational-security",
+        "title": "Dependabot configuration is missing",
+        "description": "Automation or dependency surfaces exist, but .github/dependabot.yml is missing.",
+        "remediation": "Add Dependabot updates for GitHub Actions and dependency manifests.",
+        "occurrences": 2,
+        "disposition": "not-adjudicated"
+      },
+      {
+        "reportGroup": 10,
+        "ruleId": "SECURITY_MD_MISSING",
+        "severity": "low",
+        "filePath": "SECURITY.md",
+        "lineNumber": null,
+        "source": "native",
+        "category": "security",
+        "title": "SECURITY.md is missing",
+        "description": "Plugins should publish a SECURITY.md file for responsible disclosure and support guidance.",
+        "remediation": "Add a SECURITY.md file with reporting guidance and supported versions.",
+        "occurrences": 1,
+        "disposition": "not-adjudicated"
+      }
+    ],
+    "steps": [
+      "Keep the full scan report, scanner version, source revision and scan run together.",
+      "Report suspected false positives to the scanner project with the rule, location, intended behavior and a reproducer. For catalog submissions, use the existing submission PR. Do not publish real secrets or private source.",
+      "A maintainer must distinguish a detector defect from a source problem, a risky capability or an infrastructure failure.",
+      "Scanner maintainers own detector fixes and releases; catalog operators own their pinned scanner updates. Contributors need not maintain a scanner fork.",
+      "Keep the score and severity gates unchanged; do not disable rules or trust a submitter-provided baseline.",
+      "Repeat the scan on the exact source revision with the reviewed scanner release and unchanged policy. Catalog submissions require a new centralized scan."
+    ]
+  },
+  "tool_version": "3.61.0",
+  "profile": "default",
+  "policy_pass": true,
+  "verify_pass": true,
+  "scope": "repository",
+  "score": 79,
+  "raw_score": 79,
+  "effective_score": 79,
+  "grade": "C",
+  "ecosystems": [
+    "claude",
+    "codex"
+  ],
+  "packages": [
+    {
+      "ecosystem": "claude",
+      "packageKind": "single-plugin",
+      "rootPath": "<root>\\out\\security\\tree",
+      "manifestPath": "<root>\\out\\security\\tree\\.claude-plugin\\plugin.json",
+      "name": "markdown-okf-schema-studio",
+      "version": "1.13.0"
+    },
+    {
+      "ecosystem": "codex",
+      "packageKind": "marketplace",
+      "rootPath": "<root>\\out\\security\\tree",
+      "manifestPath": "<root>\\out\\security\\tree\\.agents\\plugins\\marketplace.json",
+      "name": "markdown-okf-schema-studio",
+      "version": null
+    }
+  ],
+  "summary": {
+    "gradeLabel": "Acceptable",
+    "findings": {
+      "critical": 0,
+      "high": 8,
+      "medium": 0,
+      "low": 3,
+      "info": 0
+    },
+    "integrations": []
+  },
+  "trust": {
+    "total": 0.0,
+    "execution": {
+      "includeExternal": false,
+      "computedAt": "2026-12-01T18:06:31.235234+00:00"
+    },
+    "domains": []
+  },
+  "categories": [
+    {
+      "name": "[claude:.] Claude Plugin",
+      "score": 18,
+      "max": 18,
+      "checks": [
+        {
+          "name": "Claude manifest exists",
+          "passed": true,
+          "points": 4,
+          "maxPoints": 4,
+          "message": "Claude manifest found",
+          "findings": []
+        },
+        {
+          "name": "Claude required fields and semver",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "Claude required fields are present.",
+          "findings": []
+        },
+        {
+          "name": "Claude marketplace structure",
+          "passed": true,
+          "points": 0,
+          "maxPoints": 0,
+          "message": "Not a Claude marketplace package.",
+          "findings": []
+        },
+        {
+          "name": "Claude custom paths are relative",
+          "passed": true,
+          "points": 4,
+          "maxPoints": 4,
+          "message": "Claude custom paths use ./ relative form.",
+          "findings": []
+        },
+        {
+          "name": "Claude hooks and skills are parseable",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "Claude hooks and skills passed parse checks.",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "name": "[claude:.] Security",
+      "score": 6,
+      "max": 16,
+      "checks": [
+        {
+          "name": "SECURITY.md found",
+          "passed": false,
+          "points": 0,
+          "maxPoints": 3,
+          "message": "SECURITY.md not found",
+          "findings": [
+            {
+              "ruleId": "SECURITY_MD_MISSING",
+              "severity": "low",
+              "title": "SECURITY.md is missing",
+              "description": "Plugins should publish a SECURITY.md file for responsible disclosure and support guidance.",
+              "remediation": "Add a SECURITY.md file with reporting guidance and supported versions.",
+              "filePath": "SECURITY.md",
+              "lineNumber": null,
+              "source": "native"
+            }
+          ]
+        },
+        {
+          "name": "LICENSE found",
+          "passed": true,
+          "points": 3,
+          "maxPoints": 3,
+          "message": "LICENSE found (MIT)",
+          "findings": []
+        },
+        {
+          "name": "No hardcoded secrets",
+          "passed": false,
+          "points": 0,
+          "maxPoints": 7,
+          "message": "Hardcoded secrets found in: .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs, test/security/readOnlyRoot.requirements.test.ts, test/session/readOnlyImages.test.ts",
+          "findings": [
+            {
+              "ruleId": "HARDCODED_SECRET",
+              "severity": "high",
+              "title": "Hardcoded secret detected",
+              "description": "Potential secret material was detected in .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs.",
+              "remediation": "Remove the secret from source control and load it securely at runtime.",
+              "filePath": ".agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs",
+              "lineNumber": 55,
+              "source": "native"
+            },
+            {
+              "ruleId": "HARDCODED_SECRET",
+              "severity": "high",
+              "title": "Hardcoded secret detected",
+              "description": "Potential secret material was detected in test/security/readOnlyRoot.requirements.test.ts.",
+              "remediation": "Remove the secret from source control and load it securely at runtime.",
+              "filePath": "test/security/readOnlyRoot.requirements.test.ts",
+              "lineNumber": 16,
+              "source": "native"
+            },
+            {
+              "ruleId": "HARDCODED_SECRET",
+              "severity": "high",
+              "title": "Hardcoded secret detected",
+              "description": "Potential secret material was detected in test/session/readOnlyImages.test.ts.",
+              "remediation": "Remove the secret from source control and load it securely at runtime.",
+              "filePath": "test/session/readOnlyImages.test.ts",
+              "lineNumber": 17,
+              "source": "native"
+            }
+          ]
+        },
+        {
+          "name": "Runtime credential access",
+          "passed": true,
+          "points": 0,
+          "maxPoints": 0,
+          "message": "No supported runtime credential-access pattern detected; other access is not ruled out",
+          "findings": []
+        },
+        {
+          "name": "No dangerous MCP commands",
+          "passed": true,
+          "points": 0,
+          "maxPoints": 0,
+          "message": "No .mcp.json found, skipping check",
+          "findings": []
+        },
+        {
+          "name": "MCP remote transports are hardened",
+          "passed": true,
+          "points": 0,
+          "maxPoints": 0,
+          "message": "No .mcp.json found, skipping transport hardening checks.",
+          "findings": []
+        },
+        {
+          "name": "No approval bypass defaults",
+          "passed": true,
+          "points": 3,
+          "maxPoints": 3,
+          "message": "No risky approval or sandbox defaults detected.",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "name": "[claude:.] Operational Security",
+      "score": 17,
+      "max": 20,
+      "checks": [
+        {
+          "name": "Third-party GitHub Actions pinned to SHAs",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "All third-party GitHub Actions and reusable workflows are pinned to immutable SHAs.",
+          "findings": []
+        },
+        {
+          "name": "No write-all GitHub Actions permissions",
+          "passed": true,
+          "points": 4,
+          "maxPoints": 4,
+          "message": "No GitHub Actions workflow requests write-all permissions.",
+          "findings": []
+        },
+        {
+          "name": "No privileged untrusted checkout patterns",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "No privileged workflow checks out untrusted branch content.",
+          "findings": []
+        },
+        {
+          "name": "Dependabot configured for automation surfaces",
+          "passed": false,
+          "points": 0,
+          "maxPoints": 3,
+          "message": "Dependabot is not configured for workflows or dependency manifests.",
+          "findings": [
+            {
+              "ruleId": "DEPENDABOT_MISSING",
+              "severity": "low",
+              "title": "Dependabot configuration is missing",
+              "description": "Automation or dependency surfaces exist, but .github/dependabot.yml is missing.",
+              "remediation": "Add Dependabot updates for GitHub Actions and dependency manifests.",
+              "filePath": ".github/dependabot.yml",
+              "lineNumber": null,
+              "source": "native"
+            }
+          ]
+        },
+        {
+          "name": "Dependency manifests have lockfiles",
+          "passed": true,
+          "points": 3,
+          "maxPoints": 3,
+          "message": "Detected dependency manifests are paired with lockfiles or pinned requirements.",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "name": "[claude:.] Code Quality",
+      "score": 5,
+      "max": 10,
+      "checks": [
+        {
+          "name": "No eval or Function constructor",
+          "passed": false,
+          "points": 0,
+          "maxPoints": 5,
+          "message": "Found: esbuild.mjs: new Function(), src\\page\\modules\\vegaPreview.ts: eval(), test\\build\\test_workflows.py: eval()",
+          "findings": [
+            {
+              "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+              "severity": "high",
+              "title": "Dynamic code execution detected",
+              "description": "esbuild.mjs: new Function() uses eval() or new Function().",
+              "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+              "filePath": "esbuild.mjs",
+              "lineNumber": null,
+              "source": "native"
+            },
+            {
+              "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+              "severity": "high",
+              "title": "Dynamic code execution detected",
+              "description": "src\\page\\modules\\vegaPreview.ts: eval() uses eval() or new Function().",
+              "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+              "filePath": "src\\page\\modules\\vegaPreview.ts",
+              "lineNumber": null,
+              "source": "native"
+            },
+            {
+              "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+              "severity": "high",
+              "title": "Dynamic code execution detected",
+              "description": "test\\build\\test_workflows.py: eval() uses eval() or new Function().",
+              "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+              "filePath": "test\\build\\test_workflows.py",
+              "lineNumber": null,
+              "source": "native"
+            },
+            {
+              "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+              "severity": "high",
+              "title": "Dynamic code execution detected",
+              "description": "test\\visual\\capture_final_checks.py: new Function() uses eval() or new Function().",
+              "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+              "filePath": "test\\visual\\capture_final_checks.py",
+              "lineNumber": null,
+              "source": "native"
+            },
+            {
+              "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+              "severity": "high",
+              "title": "Dynamic code execution detected",
+              "description": "test\\page\\modules\\vegaChart.test.ts: new Function() uses eval() or new Function().",
+              "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+              "filePath": "test\\page\\modules\\vegaChart.test.ts",
+              "lineNumber": null,
+              "source": "native"
+            }
+          ]
+        },
+        {
+          "name": "No shell injection patterns",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "No shell injection patterns detected",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "name": "[codex:.] Repository Marketplace",
+      "score": 15,
+      "max": 15,
+      "checks": [
+        {
+          "name": "marketplace.json valid",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "marketplace.json is valid",
+          "findings": []
+        },
+        {
+          "name": "Policy fields present",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "All plugins have required policy fields",
+          "findings": []
+        },
+        {
+          "name": "Marketplace sources are safe",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "Marketplace sources are relative-safe local paths.",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "name": "[codex:.] Repository Operational Security",
+      "score": 17,
+      "max": 20,
+      "checks": [
+        {
+          "name": "Third-party GitHub Actions pinned to SHAs",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "All third-party GitHub Actions and reusable workflows are pinned to immutable SHAs.",
+          "findings": []
+        },
+        {
+          "name": "No write-all GitHub Actions permissions",
+          "passed": true,
+          "points": 4,
+          "maxPoints": 4,
+          "message": "No GitHub Actions workflow requests write-all permissions.",
+          "findings": []
+        },
+        {
+          "name": "No privileged untrusted checkout patterns",
+          "passed": true,
+          "points": 5,
+          "maxPoints": 5,
+          "message": "No privileged workflow checks out untrusted branch content.",
+          "findings": []
+        },
+        {
+          "name": "Dependabot configured for automation surfaces",
+          "passed": false,
+          "points": 0,
+          "maxPoints": 3,
+          "message": "Dependabot is not configured for workflows or dependency manifests.",
+          "findings": [
+            {
+              "ruleId": "DEPENDABOT_MISSING",
+              "severity": "low",
+              "title": "Dependabot configuration is missing",
+              "description": "Automation or dependency surfaces exist, but .github/dependabot.yml is missing.",
+              "remediation": "Add Dependabot updates for GitHub Actions and dependency manifests.",
+              "filePath": ".github/dependabot.yml",
+              "lineNumber": null,
+              "source": "native"
+            }
+          ]
+        },
+        {
+          "name": "Dependency manifests have lockfiles",
+          "passed": true,
+          "points": 3,
+          "maxPoints": 3,
+          "message": "Detected dependency manifests are paired with lockfiles or pinned requirements.",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "HARDCODED_SECRET",
+      "severity": "high",
+      "category": "security",
+      "title": "Hardcoded secret detected",
+      "description": "Potential secret material was detected in .agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs.",
+      "remediation": "Remove the secret from source control and load it securely at runtime.",
+      "filePath": ".agents/skills/markdown-studio-exploratory-qa/scripts/vscode-ui.test.mjs",
+      "lineNumber": 55,
+      "source": "native"
+    },
+    {
+      "ruleId": "HARDCODED_SECRET",
+      "severity": "high",
+      "category": "security",
+      "title": "Hardcoded secret detected",
+      "description": "Potential secret material was detected in test/security/readOnlyRoot.requirements.test.ts.",
+      "remediation": "Remove the secret from source control and load it securely at runtime.",
+      "filePath": "test/security/readOnlyRoot.requirements.test.ts",
+      "lineNumber": 16,
+      "source": "native"
+    },
+    {
+      "ruleId": "HARDCODED_SECRET",
+      "severity": "high",
+      "category": "security",
+      "title": "Hardcoded secret detected",
+      "description": "Potential secret material was detected in test/session/readOnlyImages.test.ts.",
+      "remediation": "Remove the secret from source control and load it securely at runtime.",
+      "filePath": "test/session/readOnlyImages.test.ts",
+      "lineNumber": 17,
+      "source": "native"
+    },
+    {
+      "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+      "severity": "high",
+      "category": "code-quality",
+      "title": "Dynamic code execution detected",
+      "description": "esbuild.mjs: new Function() uses eval() or new Function().",
+      "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+      "filePath": "esbuild.mjs",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+      "severity": "high",
+      "category": "code-quality",
+      "title": "Dynamic code execution detected",
+      "description": "src\\page\\modules\\vegaPreview.ts: eval() uses eval() or new Function().",
+      "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+      "filePath": "src\\page\\modules\\vegaPreview.ts",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+      "severity": "high",
+      "category": "code-quality",
+      "title": "Dynamic code execution detected",
+      "description": "test\\build\\test_workflows.py: eval() uses eval() or new Function().",
+      "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+      "filePath": "test\\build\\test_workflows.py",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+      "severity": "high",
+      "category": "code-quality",
+      "title": "Dynamic code execution detected",
+      "description": "test\\visual\\capture_final_checks.py: new Function() uses eval() or new Function().",
+      "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+      "filePath": "test\\visual\\capture_final_checks.py",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "DANGEROUS_DYNAMIC_EXECUTION",
+      "severity": "high",
+      "category": "code-quality",
+      "title": "Dynamic code execution detected",
+      "description": "test\\page\\modules\\vegaChart.test.ts: new Function() uses eval() or new Function().",
+      "remediation": "Remove dynamic code evaluation and replace it with explicit control flow.",
+      "filePath": "test\\page\\modules\\vegaChart.test.ts",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "SECURITY_MD_MISSING",
+      "severity": "low",
+      "category": "security",
+      "title": "SECURITY.md is missing",
+      "description": "Plugins should publish a SECURITY.md file for responsible disclosure and support guidance.",
+      "remediation": "Add a SECURITY.md file with reporting guidance and supported versions.",
+      "filePath": "SECURITY.md",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "DEPENDABOT_MISSING",
+      "severity": "low",
+      "category": "operational-security",
+      "title": "Dependabot configuration is missing",
+      "description": "Automation or dependency surfaces exist, but .github/dependabot.yml is missing.",
+      "remediation": "Add Dependabot updates for GitHub Actions and dependency manifests.",
+      "filePath": ".github/dependabot.yml",
+      "lineNumber": null,
+      "source": "native"
+    },
+    {
+      "ruleId": "DEPENDABOT_MISSING",
+      "severity": "low",
+      "category": "operational-security",
+      "title": "Dependabot configuration is missing",
+      "description": "Automation or dependency surfaces exist, but .github/dependabot.yml is missing.",
+      "remediation": "Add Dependabot updates for GitHub Actions and dependency manifests.",
+      "filePath": ".github/dependabot.yml",
+      "lineNumber": null,
+      "source": "native"
+    }
+  ],
+  "timestamp": "2026-12-01T18:06:31.235734+00:00",
+  "pluginDir": "<root>\\out\\security\\tree",
+  "repository": {
+    "marketplaceFile": "<root>\\out\\security\\tree\\.agents\\plugins\\marketplace.json",
+    "localPluginCount": 0
+  },
+  "plugins": [],
+  "skippedTargets": [
+    {
+      "name": "markdown-okf-schema-studio",
+      "reason": "local plugin manifest not found",
+      "sourcePath": "./"
+    }
+  ]
+}
