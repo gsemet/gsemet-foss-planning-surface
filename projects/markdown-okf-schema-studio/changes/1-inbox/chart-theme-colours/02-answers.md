@@ -28,3 +28,24 @@ Short name: `chart-theme`
    and these findings. Points the owner did not decide are the Chief of Staff's, written in the
    spec as settled. The CR is independent of CR-527 and CR-528, but the spec names any shared
    file in `src/page/modules/` or the `diagrams` visual group.
+5. Chief of Staff, 2026-12-01, rulings on critic 1 (`work/critic-1.md`):
+   - B1, treemap: no `!important` anywhere. The opacities are plain stylesheet rules (they beat
+     Mermaid's attribute; the author's inline style still wins). The label colour uses whichever
+     of a plain rule or the post-draw pass leaves an author-written colour winning on Mermaid
+     12.2.0; the writer checks which, in the installed source, and writes the choice. A new
+     acceptance row proves an author `fill`/`color` on a treemap node still wins.
+   - B2, labels on the palette: for each palette colour, the label is white or the foreground,
+     whichever contrasts more; the spec lists the measured ratios, each at least 4.5:1. Radar
+     joins mindmap, timeline and kanban in the list of diagrams reading `cScale`. The light-theme
+     "today" look is stated as inferred unless the writer checks it.
+   - B3, tests: `recolourSankey` takes the parser and serializer as parameters; the unit test
+     passes a small stub. The real path stays covered by a Chromium export test. No DOM library.
+   - Non-blocking points: all taken. `SKILL.md` gets no new line. The overlap table adds CR-535,
+     the Diagrams row conflict (line 43), CR-527's DIAG-128 S1 rows and the CR-528
+     `mermaidPreview.ts` conflict near line 135, and drops the glossary cell unless the spec adds
+     a term. PERF-07 is named as a code tag. The palette test uses `cScale1`. Heatmap checks test
+     the first and last legend stop with defined "between" and "near-black". The Restricted Mode
+     reference is fixed. The reader wrapper keeps the system-keyword filter. DIAG-005 S4 gets the
+     fallback colours. The no-colour test covers only the new examples. The repaint runs after
+     the `<br>` fix-up. The two Sankey edges (an author colour equal to a Tableau10 colour; more
+     than 8 nodes) go to Known issues.

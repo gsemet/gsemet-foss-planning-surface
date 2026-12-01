@@ -1,0 +1,74 @@
+# CR-532 step 1: the reader case, 10 runs on the base
+# base: 0e7bcf5fd5207d50743015c209518304df32fa0a (origin/main), worktree batch-11-CR-532, no change in src/
+# command per run (from the worktree): STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node --import ./scripts/register-myst-patches.mjs --test --test-reporter=spec --test-name-pattern='key scroll' out/test/page/readerScrollInChromium.test.js
+# the probe line is the AssertionError message: event@scrollY(+pending settling passes)(ms since the first event)
+
+## run 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1794.5558ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1794.5558ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(47ms) layout@200+1pending(281ms) hold-start@200+1pending(282ms) hold-end@200+1pending(682ms) key@200+1pending(682ms) scroll@725+1pending(685ms) settle-run@725(686ms) scroll@164(687ms)
+
+## run 2
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1770.6977ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1770.6977ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(44ms) layout@200+1pending(278ms) hold-start@200+1pending(279ms) hold-end@200+1pending(679ms) key@200+1pending(679ms) scroll@725+1pending(682ms) settle-run@725(683ms) scroll@164(684ms)
+
+## run 3
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1739.1451ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1739.1451ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(29ms) layout@200+1pending(263ms) hold-start@200+1pending(264ms) hold-end@200+1pending(664ms) key@200+1pending(664ms) scroll@725+1pending(668ms) settle-run@725(668ms) scroll@164(670ms)
+
+## run 4
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2523.9447ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2523.9447ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(41ms) layout@200+1pending(276ms) hold-start@200+1pending(276ms) hold-end@200+1pending(676ms) key@200+1pending(677ms) scroll@725+1pending(682ms) settle-run@725(683ms) scroll@164(685ms)
+
+## run 5
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1746.5814ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1746.5814ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(45ms) layout@200+1pending(278ms) hold-start@200+1pending(279ms) hold-end@200+1pending(679ms) key@200+1pending(679ms) scroll@725+1pending(682ms) settle-run@725(682ms) scroll@164(684ms)
+
+## run 6
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1824.2118ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1824.2118ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(44ms) layout@200+1pending(279ms) hold-start@200+1pending(279ms) hold-end@200+1pending(679ms) key@200+1pending(679ms) scroll@725+1pending(683ms) settle-run@725(683ms) scroll@164(685ms)
+
+## run 7
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2061.6226ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2061.6226ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(42ms) layout@200+1pending(277ms) hold-start@200+1pending(277ms) hold-end@200+1pending(677ms) key@200+1pending(678ms) scroll@725+1pending(683ms) settle-run@725(683ms) scroll@164(686ms)
+
+## run 8
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2358.6708ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2358.6708ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(66ms) layout@200+1pending(301ms) hold-start@200+1pending(302ms) hold-end@200+1pending(702ms) key@200+1pending(702ms) scroll@725+1pending(708ms) settle-run@725(708ms) scroll@164(711ms)
+
+## run 9
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2155.41ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (2155.41ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(30ms) layout@200+1pending(263ms) hold-start@200+1pending(264ms) hold-end@200+1pending(664ms) key@200+1pending(664ms) scroll@725+1pending(669ms) settle-run@725(669ms) scroll@164(671ms)
+
+## run 10
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1792.8974ms)
+ℹ pass 0
+ℹ fail 1
+✖ a key scroll made after a height change and before its settling pass is kept and reported (1792.8974ms)
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(28ms) layout@200+1pending(262ms) hold-start@200+1pending(263ms) hold-end@200+1pending(663ms) key@200+1pending(664ms) scroll@725+1pending(668ms) settle-run@725(668ms) scroll@164(671ms)
