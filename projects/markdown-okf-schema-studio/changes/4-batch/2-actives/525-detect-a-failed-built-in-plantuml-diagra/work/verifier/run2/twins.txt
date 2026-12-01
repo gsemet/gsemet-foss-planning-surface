@@ -1,0 +1,20 @@
+twin_ebnf@light vs base_ebnf@light: identical string but for the plantuml-src instruction
+  elements 4 vs 4; marks of the failure absent from the twin: 0
+twin_ebnf@dark vs base_ebnf@dark: identical string but for the plantuml-src instruction
+  elements 4 vs 4; marks of the failure absent from the twin: 0
+twin_json@light vs base_json@light: identical string but for the plantuml-src instruction
+  elements 4 vs 4; marks of the failure absent from the twin: 0
+twin_json@dark vs base_json@dark: identical string but for the plantuml-src instruction
+  elements 4 vs 4; marks of the failure absent from the twin: 0
+twin_yaml@light vs base_yaml@light: identical string but for the plantuml-src instruction
+  elements 4 vs 4; marks of the failure absent from the twin: 0
+twin_yaml@dark vs base_yaml@dark: identical string but for the plantuml-src instruction
+  elements 4 vs 4; marks of the failure absent from the twin: 0
+twin_unsupported@light vs base_unsupported@light: identical but for the plantuml-src instruction and the text of <text>
+  elements 18 vs 18; marks of the failure absent from the twin: 0
+twin_unsupported@dark vs base_unsupported@dark: identical but for the plantuml-src instruction and the text of <text>
+  elements 18 vs 18; marks of the failure absent from the twin: 0
+twin_banner@light vs base_banner@light: identical but for the plantuml-src instruction and the text of <text>
+  elements 11 vs 11; marks of the failure absent from the twin: 0
+twin_banner@dark vs base_banner@dark: identical but for the plantuml-src instruction and the text of <text>
+  elements 11 vs 11; marks of the failure absent from the twin: 0

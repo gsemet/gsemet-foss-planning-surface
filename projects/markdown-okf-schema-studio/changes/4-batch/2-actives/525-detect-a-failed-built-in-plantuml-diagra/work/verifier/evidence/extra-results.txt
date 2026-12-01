@@ -1,0 +1,50 @@
+extra_v_drawn_banner_1@light       group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_banner_1@dark        group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_banner_2@light       group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_banner_2@dark        group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_ebnf_1@light         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_ebnf_1@dark          group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_ebnf_2@light         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_ebnf_2@dark          group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_json_1@light         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_json_1@dark          group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_json_2@light         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_json_2@dark          group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_unsup_1@light        group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_unsup_1@dark         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_unsup_2@light        group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_unsup_2@dark         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_yaml_1@light         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_yaml_1@dark          group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_yaml_2@light         group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_drawn_yaml_2@dark          group=drawn kind=-           page_state=rendered  engine_drew=drawing
+extra_v_fail_banner_1@light        group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_v_fail_banner_1@dark         group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_v_fail_banner_2@light        group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_v_fail_banner_2@dark         group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_v_fail_banner_3@light        group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_v_fail_banner_3@dark         group=fail  kind=banner      page_state=error     engine_drew=error picture banner
+extra_v_fail_ebnf_1@light          group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_v_fail_ebnf_1@dark           group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_v_fail_ebnf_2@light          group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_v_fail_ebnf_2@dark           group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_v_fail_ebnf_3@light          group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_v_fail_ebnf_3@dark           group=fail  kind=ebnf        page_state=error     engine_drew=error picture ebnf
+extra_v_fail_json_1@light          group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_v_fail_json_1@dark           group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_v_fail_json_2@light          group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_v_fail_json_2@dark           group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_v_fail_json_3@light          group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_v_fail_json_3@dark           group=fail  kind=json        page_state=error     engine_drew=error picture json
+extra_v_fail_unsup_1@light         group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_v_fail_unsup_1@dark          group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_v_fail_unsup_2@light         group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_v_fail_unsup_2@dark          group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_v_fail_unsup_3@light         group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_v_fail_unsup_3@dark          group=fail  kind=unsupported page_state=error     engine_drew=error picture unsupported
+extra_v_fail_yaml_1@light          group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_v_fail_yaml_1@dark           group=fail  kind=yaml        page_state=error     engine_drew=error picture yaml
+extra_v_fail_yaml_2@light          group=fail  kind=yaml        page_state=rendered  engine_drew=not the expected error picture (shows no message)
+extra_v_fail_yaml_2@dark           group=fail  kind=yaml        page_state=rendered  engine_drew=not the expected error picture (shows no message)
+extra_v_fail_yaml_3@light          group=fail  kind=yaml        page_state=rendered  engine_drew=not the expected error picture (shows no message)
+extra_v_fail_yaml_3@dark           group=fail  kind=yaml        page_state=rendered  engine_drew=not the expected error picture (shows no message)
