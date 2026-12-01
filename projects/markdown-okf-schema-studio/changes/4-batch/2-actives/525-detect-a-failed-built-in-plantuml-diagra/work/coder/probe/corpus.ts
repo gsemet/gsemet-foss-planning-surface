@@ -275,8 +275,9 @@ for (const kind of KINDS) {
     : kind === "yaml" ? yaml(...lines, "a: 1") : kind === "ebnf" ? ebnf(...lines, 'a = "x" ;') : uml(...lines, "Alice -> Bob");
   alarm(`k149_variable_twice_${kind}`, "KI149-variable", frame(`!$a = "${m}"`, "title $a", "caption $a"));
   alarm(`k149_function_twice_${kind}`, "KI149-function", frame("!function $f()", `!return "${m}"`, "!endfunction", "title $f()", "caption $f()"));
-  const half = Math.floor(m.length / 2);
-  alarm(`k149_joined_${kind}`, "KI149-joined", frame(`!$a = "${m.slice(0, half)}" + "${m.slice(half)}"`, "title $a"));
+  // The cut keeps the message out of the source: the banner is a pattern, so it is cut inside "From".
+  const cut = kind === "banner" ? 3 : Math.floor(m.length / 2);
+  alarm(`k149_joined_${kind}`, "KI149-joined", frame(`!$a = "${m.slice(0, cut)}" + "${m.slice(cut)}"`, "title $a"));
 }
 const escaped: Record<Kind, [string, string]> = {
   banner: ["[From textarea <U+0028>line 3) ]", "[From textarea &#40;line 3) ]"],
