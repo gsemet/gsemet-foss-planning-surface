@@ -40,7 +40,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 ## Autonomous decisions
 
 - The two reworded lines of Claude Code's row are shorter than first drafted, to stay inside the size budgets of the role briefs; the proof file keeps the fuller wording of the expiry rule.
-- The Chief of Staff's skill (the session the user talks to) and the card for switching to direct mode also said "no flag added", which contradicted the `--stream` the `Monitor` way adds; both now allow the flag the host row's way names.
+- Other instructions contradicted the new rows and now defer to them: the start rules that said "no flag added" (the skill of the Chief of Staff, the session the user talks to; the card for switching to direct mode; the start and wake cards of the Foreman) now allow the flag the host row's way names, and the restart rules say the host row wins at an expiry or with no batch running or paused.
 - The "then start again" lines of a streaming watcher (seat, key and refusal ends) carry `--stream` too, so every restart command it prints can be run as is.
 - A `ways` entry that is not a list is refused like an unreadable way.
 - Two existing test expectations changed: a streaming watcher now prints `--stream` whatever the host.
@@ -59,7 +59,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 - `host_rows.py`: a row may hold `ways` (`HostWay`: tool, means of 1 to 4 lines, mark), refused with file, row and way index when unreadable, and printed by `chantier host` and the briefs.
 - `references/hosts/t3code.json`, row `run-watcher`: the choice of the way, the scheduled task, and the two ways. `references/hosts/claude-code.json`, same row: first and third lines.
 - `hub/autostart.py` and `hub/watch.py`: a watcher run with `--stream` prints `--stream` in its restart commands; the first start line keeps its host's form.
-- Cards: the watcher start rule, the 2-hour line (the host row wins), T3 Code's heartbeat, the batch close and the pause (delete your own watcher task).
+- Cards: the watcher start rules (the Foreman's start and wake cards included), the restart rules at an expiry or an end and the 2-hour line (the host row wins), T3 Code's heartbeat, the batch close and the pause (delete your own watcher task).
 - `README.md`, `docs/proofs/t3code.md`, `docs/proofs/claude-code.md`, and tests.
 
 ## Human decisions
