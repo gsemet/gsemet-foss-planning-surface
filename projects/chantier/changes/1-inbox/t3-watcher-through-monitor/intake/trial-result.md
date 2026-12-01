@@ -22,6 +22,15 @@ So on this provider the end of a background command wakes the agent; a line prin
 - `Monitor` is offered by the Claude Code harness, not by the `t3-code` server. Not tried. Its description caps it at 30 minutes.
 - The end of a background command wakes the thread (the watcher, several times).
 
+## `schedule_task` on the Claude provider (seen later the same day)
+
+This replaces "`schedule_task` was not run" above for the Claude provider only; it is still not run on Antigravity.
+
+- The Chief of Staff's thread called `schedule_task` with `bindToCurrentThread: true` and an interval schedule (`{"type":"interval","everyMs":3300000}`). The result held `scheduledTaskId`, `boundThreadId` and `nextRunAt`.
+- The task fired while a turn of the thread was running. Its prompt arrived once that turn had ended, headed as sent by the scheduled task and not typed by the user. It found the watcher stopped and started it again. `list_scheduled_tasks` then showed `lastRunStatus: succeeded` and the next run 55 minutes after the first.
+- The same day the batch's Foreman thread was woken by its own heartbeat, a scheduled task, several times about 55 minutes apart.
+- Not run: `delete_scheduled_task`.
+
 ## Not testable that day
 
 Codex, Cursor, Grok, OpenCode and the other providers: disabled in this T3 Code.
