@@ -57,7 +57,7 @@ No visual change and no change to what the extension does. The VSIX content is u
 
 ## Blast radius
 
-Grade: **2**. CI, the lock file and the release version commit (a sixth manifest) change; the extension's code does not. A `git revert` restores the previous behaviour; the new job is isolated from the others and gates `checks` only through its own result.
+Grade: **3**. CI, the lock file and the release version commit (a sixth manifest) change; the extension's code does not. A `git revert` of the whole pull request restores the previous behaviour; the new job is isolated from the others and gates `checks` only through its own result, so a red scan can also be fixed forward by an allowance entry.
 
 ## Test plan
 
