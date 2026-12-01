@@ -18,7 +18,8 @@ processing instruction and the text of `<text>`:
 | EBNF | `twin_ebnf` (creole) | the instruction only | 4 / 4 | yes: `chtdrawn_00` |
 
 The argument. A signal may not read the text of `<text>` (the specification), and may not decide
-from the content of the instruction, which is text taken from the source (R3, R6). A signal of a
+from the content of the instruction, which, where it is not empty, is text taken from the source
+(R3, R6). A signal of a
 kind must hold on every failure of the kind (R1), so on `base_<kind>` (for JSON/YAML, on
 `base_json` and on `base_yaml`). Whatever else it reads there, the twin has too, so it also holds
 on a drawn diagram, and fails R3. This covers single marks, sets of marks and absences alike.
@@ -34,7 +35,7 @@ of 1935 kind and mark pairs, none is left unrefuted.
   bytes, sha256 `21c049ce47d087eff61ae0836f9c62a2b0c0d2528a5f16c2247057544228fae7`.
 - Commit of the worktree: **`e9223d00f41b53b715ccad61ad6372981fde107f`**, the head that was read
   of CR-524's branch `chantier/batch-11/cr-524-correct-swrs-diag-032-after-cr-521-s-mer`:
-  `origin/main` `011f0f5e` plus two files of `requirements/`. During this CR, CR-524 (PR #559)
+  `011f0f5e` of `main` plus two files of `requirements/`. During this CR, CR-524 (PR #559)
   merged as `860e9424` on `main`, with a tree identical to that of `e9223d00`.
 - DIAG-032's S8 rows and Known issues were read from this commit
   (`requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-032.md`, lines 120 to 150).
@@ -213,7 +214,7 @@ R1 is computed over the C-fail cases of a kind, the themed ones among them.
 | 130, more than the message | `s8_<kind>_{title,blueprint,style_background,skinparam_background,sketchy_shapes,header,legend,title_header_legend_blueprint}` |
 | 130, what comes before the start line | `s8_<kind>_before_{comment,block_comment,theme,option,variable,skinparam,front_matter,blank,comment_blank}` |
 | 130, light, dark, any theme | the cases run in both modes; `theme_<theme>_fail_<kind>`, `theme_<theme>_inside_unsupported` |
-| 131, the message in a drawn title or a comment | `s9_{banner,json,yaml,ebnf}_title`, `s9_<kind>_comment`, `s9_<kind>_comment_before`, `k148c_empty_none_theme_comment`. The unsupported picture draws no title: `s9_unsupported_title` gives the picture of `base_unsupported` but for the instruction, and counts as drawn (Known issue b) |
+| 131, the message in a drawn title or a comment | `s9_{banner,json,yaml,ebnf}_title`, `s9_<kind>_comment`, `s9_<kind>_comment_before`, `k148c_empty_none_theme_comment`. `s9_unsupported_title` gives, in both modes, the picture of `base_unsupported` but for the instruction (its title is not drawn), and counts as drawn (Known issue b) |
 | 132, drawn diagram writing a message | `r_<place>_<kind>` for json_value, yaml_value, title, json_title, note, message, salt, creole, mindmap_root, wbs_root, mainframe, header, footer, legend, caption, comment, terminal, special, ebnf_comment; `r_hand_{sketchy_outline,option_handwritten,skinparam_handwritten}_<kind>`, `r_hand_ebnf_{sketchy_outline,option_handwritten,skinparam_handwritten}_<kind>`; `r_style_<kind>`, `r_style_ebnf_<kind>`, `fix_15`, `fix_16`; `theme_<theme>_writes_<kind>` |
 | 133, message in another kind | `r_other_{uml_json,yaml_json,json_yaml,uml_ebnf,json_ebnf}` |
 | 134, suffixed start word | `r_suffix_{json5,yamlx,ebnf2,uml5,salt5}` |
@@ -269,8 +270,9 @@ Drawn without an error picture (C-drawn), each in state `rendered`:
 | line 144, a YAML flow left open | `k144_yaml_flow_open`, `k144_yaml_flow_map_open` |
 
 `k145_empty_pragma` (`!pragma layout smetana`) is drawn too; line 145 does not name that form.
-`theme__none__empty` and `k148c_empty_none_theme_comment` answer the banner. The crash picture of
-line 144 has no case here: `@startcrash` (`s2_crash`) answers the unsupported picture.
+`theme__none__empty` and `k148c_empty_none_theme_comment` answer the banner. Line 144 says the
+crash picture could not be produced, and the corpus has no case of it: `@startcrash` (`s2_crash`)
+answers the unsupported picture.
 
 The specification's list adds a failure reached only through an include, if CR-524 leaves that
 sentence. At this commit line 148 holds no such sentence. `inc_{json,yaml,ebnf}_{first,memory}`
@@ -286,8 +288,7 @@ sequence_rich,state,usecase}`; the `@startexplain<word>` forms the engine draws:
 
 The engine answered each with the expected error picture, but the page's state is `error` where the
 Known issue of line 148 says the failure counts as drawn (`out/mismatches.txt`: 14 renders, 7
-cases in 2 modes). In each, the picture writes the message more often than the source does outside
-its comments:
+cases in 2 modes). In each, the picture writes the message more often than its whole source does:
 
 | cases | the message the picture writes again |
 | --- | --- |
@@ -299,7 +300,7 @@ its comments:
 | `k148k_banner` | the title line that holds the tooltip |
 
 So for these seven cases, line 148 does not describe what this engine and page answer. This CR
-edits nothing; whether the delivery CR rewords line 148 is not decided by the specification (see
+changes no tracked file; whether the delivery CR rewords line 148 is not decided by the specification (see
 "What the delivery CR must build").
 
 ## Candidates examined
@@ -428,8 +429,8 @@ No signal is claimed, so this record traces no mark through the bundle (R4).
 
 ## R6: from the SVG alone
 
-The candidate marks are read from the SVG string alone. The content of the `plantuml-src`
-instruction is text taken from the source: a test that reads it decides from the source again,
+The candidate marks are read from the SVG string alone. Where it is not empty, the content of the
+`plantuml-src` instruction is text taken from the source: a test that reads it decides from the source again,
 which R3 and R6 exclude. No candidate mark of `out/candidates.tsv` reads it.
 
 ## Seen outside the SVG (recorded, not used)
@@ -475,7 +476,7 @@ The engine's start word detection (`Foz`, byte offset 126481) knows 29 words, po
   empty picture (`viewBox="0 0 0 0"`, `<defs/>` and one group that holds only the instruction). The
   page shows the eleven as rendered.
 - `explain` forms answered otherwise: `onError` for creole, json, yaml; the unsupported picture for
-  the other 15. A failing `@startexplainregex` answers the banner picture (`s1_explain_regex`).
+  the other 15. The failing `@startexplainregex` source `s1_explain_regex` answers the banner picture.
 
 ## What the delivery CR must build (verdict "none")
 
