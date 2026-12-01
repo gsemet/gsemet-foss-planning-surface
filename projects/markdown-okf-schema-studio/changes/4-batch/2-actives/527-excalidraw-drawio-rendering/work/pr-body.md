@@ -1,16 +1,21 @@
 ## Summary
 
-Diagrams kept in their own file or written in the page each had their own path through the
-extension: their own syntax, options, error texts and loading. This pull request adds one common
-diagram renderer (a registry of diagram kinds, one host pipeline and one page runtime), so that a
-new kind of diagram needs a descriptor, a drawer and a bundle only. Excalidraw is its first kind.
-(State of the branch at the first commit: the common renderer, with no kind registered yet.)
+A writer can now draw an Excalidraw scene straight in the preview, with nothing fetched and nothing
+sent out of the page, in three ways: an `excalidraw` fence holding the scene JSON, a
+`{excalidraw} a.excalidraw` directive (or a `{excalidraw}` directive with the JSON in its body), and an
+image link `![alt](a.excalidraw)`. The drawing follows the preview theme and shares the options of
+`{figure}`: `:alt:`, `:width:`, `:align:`, `:caption:`, `:label:` (alias `:name:`).
+
+To get there this pull request adds one common diagram renderer (a registry of diagram kinds, one
+host pipeline, one page runtime), so that the next kinds (draw.io, then Mermaid, PlantUML and Vega)
+plug in with a descriptor, a drawer and a bundle and behave the same way. Excalidraw is its first
+kind. The first commit is the common renderer alone, the second is Excalidraw.
 
 Part of #557
 
 ## Deliverables
 
-A diagram kind is declared once and the shared parts read the declaration:
+A kind is declared once; the shared parts read the declaration:
 
 ```ts
 const kind: DiagramKindDescriptor = {
@@ -25,47 +30,101 @@ const kind: DiagramKindDescriptor = {
 ```mermaid
 flowchart LR
   F[fence / directive / image link] --> P[diagram figures pass]
-  P --> M[one figure markup]
-  M --> R[page runtime: queue, cache, theme, errors, sizing]
   K[kind descriptor] --> P
+  P --> M[one figure markup]
   K --> S[script injection]
-  D[drawer in the kind's bundle] --> R
+  D[drawer in the kind's bundle] --> R[page runtime: queue, cache, theme, errors, sizing]
+  M --> R
 ```
+
+An Excalidraw drawing is exported by the HTML export as its image, with its fonts inside, in the
+theme the preview showed.
+
+The contract the next kinds build on:
+
+| Part | What the common renderer provides |
+| --- | --- |
+| Fence, directive, image link | registry `fences`, `directives`, `extensions`; the "diagram figures" pass builds one figure for every form, one figure inside `{figure}` / `{image}`, never nested |
+| Plain images | `plainImageSuffixes` (`.excalidraw.svg`, `.excalidraw.png` stay plain images) |
+| Options | shared `:alt: :width: :align: :caption: :label:` (alias `:name:`, `:label:` wins with a warning); a kind's own `options` reach `draw` and the cache key |
+| Names mystmd defines | `MYSTMD_DIAGRAM_DIRECTIVES`, removed from mystmd's directive list once by the engine loader |
+| File read, redraw | `resolveDiagramFiles` (include rules, 5 MiB, include budget), dependencies for redraw, `data.diagramFile` / `data.diagramFilePath` |
+| Refusal | one text per reason with the kind's label, `div.myst-diagram-file-error > p.myst-diagram-file-message` |
+| Click | `a.myst-diagram-file` opens the file |
+| Error | runtime error display; `unavailable` from the script's `error` event or at window `load` with no drawer |
+| Theme, sizing | runtime `dark`; `data-okf-width` copied to the drawn `img` or `svg` by `sizeDrawnDiagram` |
+| Script loading | descriptor `script` (`bundle`, `attribute`, `type`, `markers`, `loadWhen`), one tag per shared bundle |
+| Kinds with their own page module | `ownPageModule: true`: the runtime skips them; the host pipeline still applies |
+
+How far the request to "avoid loading full editors when only rendering is required" is met: the
+Excalidraw package and React are loaded (the package imports them at top level), but no editor is
+mounted and no React tree is created; only `restore` and `exportToSvg` run, and the bundle loads only on
+a page that holds an Excalidraw figure. The Mermaid converter, the 55 locales and the font subsetting
+(Worker and WebAssembly, refused by the page's content security policy) are not in the bundle.
 
 ## Changes
 
-- `src/core/render/diagramKinds.ts`: the registry; `diagramDirective.ts`, `diagramFigures.ts`,
-  `diagramFiles.ts` (bounded file read), `includeBudget.ts`, `diagramRefusal.ts`, `diagramSites.ts`:
-  the shared pipeline; `core/directives/diagram.ts`: sanitizer rules.
-- `src/page/modules/diagramRuntime.ts`: the page runtime; `src/session/webviewScripts.ts`: script
-  injection from the registry.
-- Generic classes replace kind lists in export, copy, comments, width and find.
+- `src/core/render/`: `diagramKinds.ts` (registry), `diagramDirective.ts`, `diagramFigures.ts`,
+  `diagramFiles.ts`, `includeBudget.ts`, `diagramRefusal.ts`, `diagramSites.ts` (shared pipeline);
+  `core/directives/diagram.ts` (sanitizer rules); `diagramStyles.ts`.
+- `src/page/modules/diagramRuntime.ts` (page runtime), `src/session/webviewScripts.ts` (script
+  injection from the registry); generic classes replace kind lists in export, copy, comments, width, find.
+- Excalidraw: `src/page/modules/excalidrawPreview.ts` and companions, `scripts/excalidraw-bundle.mjs`
+  (esbuild bundle), bundled fonts, `out/bundle/excalidraw/LICENSE`.
+- Dependencies, pinned exactly (devDependencies, bundled): `@excalidraw/excalidraw` 0.18.1, `react` 19.3.1,
+  `react-dom` 19.3.1.
+- Bundle: `excalidrawPreview.js` is 1,653,346 bytes (the Mermaid chunks are 5.2 MB, PlantUML 3.44 MB, Vega
+  0.89 MB); the VSIX grows by about 0.75 MB compressed. Stubbed as empty modules (the export never needs
+  them or the CSP refuses them): `@excalidraw/mermaid-to-excalidraw`, the 55 locale files, the font
+  subsetting chunks (Worker and WebAssembly), `canvas-roundrect-polyfill`, `image-blob-reduce`, `pica`.
+- Fonts bundled as base64 (Excalifont, Virgil, Cascadia Code, Liberation Sans, Nunito, Lilita One: OFL-1.1;
+  Comic Shanns: MIT); sources in `scripts/excalidraw-licenses.txt`. CJK text uses the viewer's system font.
+- Two CSP problems of the package are neutralised while a drawing is built (a font loader that names a
+  remote URL, an inline style attribute): zero violations, no request, no Worker, no WebAssembly.
+- Writing skill, user guide `docs/user/excalidraw.md`, changelog, glossary; requirements StRS
+  DIAG-016 / 017, SwRS DIAG-130 to 137 (proposed), DIAG-068 / 128 / 129 updated.
 
 ## Impacts
 
-No visual change at this commit: no kind is registered yet.
+An Excalidraw drawing now shows in the preview in the three forms, light and dark, and in the HTML
+export. Mermaid, PlantUML and Vega keep their own rendering; the PlantUML file read now goes through the
+shared bounded read and its refusal texts through the shared module (the words are unchanged). The first
+Excalidraw figure of a page loads one extra script (reloads the shell once). Before/after screenshots
+(cream and dark, a broken scene) from the visual scenarios follow from the verification.
 
 ## Blast radius
 
-Grade: 3. Render pipeline, page runtime and script injection. The Mermaid, PlantUML and Vega fences keep
-their markup and their script checks; the PlantUML file read now goes through the shared bounded read
-and its refusal texts through the shared module (the words are unchanged). Rollback: revert the series.
-
-## Contract for the sister kinds
-
-The table "The interface the sister CRs plug into" of the specification is written here in the final body.
+Grade: 3. Render pipeline, page runtime, script injection, bundling and a new dependency (React and
+Excalidraw, bundled and loaded only on a page with an Excalidraw figure). Rollback: revert the two
+commits and the dependency change in the lock file.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (next commit)
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (next commit)
-- [ ] Local gates: `just check` pass; unit suite 5657 tests, 0 fail
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` and the unit suite pass at the round's head (5695 tests); `just preflight` pending
 - [ ] Review
 - [ ] CI green
 
 ## Autonomous decisions
 
-See the specification's D1 to D8 (to be written out at the final body).
+- The directive takes a path or a body; both given: the body is drawn.
+- The drawing is an image (a data: SVG in an `img`): nothing in a scene runs in the page; text in it cannot
+  be selected and links set on elements are not clickable.
+- An image link inside a sentence stays a link, with a warning; only one alone in its paragraph, or in
+  `{figure}` / `{image}`, is drawn.
+- A drawing from a file is a link to the file: a click opens it (reading mode); in edit mode Ctrl/Cmd+click
+  opens it and a plain click opens the block's source editor.
+- CJK text uses a system font (the CJK font is 13 MB).
+- The refusal texts keep the PlantUML form with the kind's label.
+- The directives are not registered with the MyST parser; a name mystmd defines is removed from its
+  default list once.
+
+## Known gaps
+
+- The click on a drawing is proven in headless Chromium with the real runtime, not in a real VS Code window.
+- Four visual scenarios of the `diagrams` group (PlantUML ones) fail on a Windows machine without Java; to
+  be confirmed green on Linux CI.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
