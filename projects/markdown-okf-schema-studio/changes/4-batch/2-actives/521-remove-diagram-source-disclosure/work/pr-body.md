@@ -82,9 +82,11 @@ behaviour.
 
 - A PlantUML syntax error that the built-in engine draws as one of its recognised error pictures counts
   as a failed render: the picture shows as before and the source stays under it, closed.
-- The EBNF "Syntax error!" picture is recognised by its layout, and only for a source that starts with
-  `@startebnf`, to keep most drawn diagrams that write those words counted as drawn (exceptions in
-  Known gaps).
+- An EBNF diagram (its first `@start` line is `@startebnf`, whatever comes before it) counts as failed
+  when its picture writes "Syntax error!" more often than its source does outside PlantUML comments,
+  spaces ignored. The engine draws those words for each rule it cannot read; counting them keeps a
+  grammar that writes them itself drawn, without reading the picture's layout (exceptions in Known
+  gaps).
 - The hidden or shown choice is a style sheet rule on the render state, so the export decides the same
   way as the preview.
 - The find bar does not search again by itself when a render state changes after a search: a figure
@@ -92,17 +94,20 @@ behaviour.
 
 ## Known gaps
 
-- An EBNF diagram whose source does not start with `@startebnf` still counts as drawn when the built-in
-  engine answers "Syntax error!": a comment, `!theme`, a variable, `skinparam` or front matter before
-  `@startebnf`, or a grammar reached only through `!include`. Its source is hidden in the preview and
-  the export, although it was shown before this change.
-- Some drawn EBNF grammars are taken for an error and show their source: one with a
-  `(* Syntax error! *)` comment in handwritten or sketchy style, and one titled
-  `mainframe Syntax error!`.
-- In an EBNF diagram, a comment whose text starts at the left margin of the picture hides a
-  "Syntax error!" line drawn right after it, which then counts as drawn.
-- Error pictures are recognised from the layout of `@plantuml/core` 1.2026.9; a later engine release
-  that draws them otherwise needs the recognition checked again.
+- An EBNF grammar reached only through `!include` (the diagram's own first `@start` line is not
+  `@startebnf`) counts as drawn when it fails. Its source is hidden in the preview and the export,
+  although it was shown before this change.
+- A failing EBNF grammar also counts as drawn, with its source hidden, when the source writes
+  "Syntax error!" where the picture shows no such text: in the rule that fails, on the `@startebnf`
+  line, on a line before it outside a comment, after `@endebnf`, in a variable or function never used,
+  in an `!if` branch not taken, or in a link tooltip.
+- A drawn EBNF grammar is taken for an error, and shows its source, when its picture writes the words
+  more often than its source: words produced by the preprocessor (a variable or function used more
+  than once, words joined from parts), by an included file or by an escape (`<U+0021>`, `&#33;`); texts
+  drawn one after the other that read those words together, such as the terminals `Syntax` and
+  `error!`; or the marks `/'` and `'/` written inside strings, which are read as a comment.
+- Error pictures are recognised as `@plantuml/core` 1.2026.9 draws them; a later engine release that
+  draws them otherwise needs the captured test pictures taken again and the recognition checked.
 - Some sources that look wrong (for example `a = "x" ;;` in EBNF) are drawn by the engine without an
   error and count as drawn.
 - Some valid diagrams are taken for an error picture and show their source although they draw: a light
