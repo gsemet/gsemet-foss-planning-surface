@@ -22,7 +22,7 @@ The last way is the one for any agent. Adding a way for another agent is one JSO
 | Watcher stopped by the host | stays stopped | one 30-minute scheduled task (or the heartbeat, itself a scheduled task, never both) restarts it while a batch runs or is paused |
 | No batch running or paused | restarted after 2 hours of silence | no task, no re-arm: the watcher starts at the user's next message |
 
-Claude Code's row said `Monitor` runs with no timeout; it now says 30 minutes and arms it again at its end only while a batch runs or is paused.
+Claude Code's row said `Monitor` runs with no timeout; it now says 30 minutes and arms it again at its expiry only while a batch runs or is paused.
 
 ```mermaid
 flowchart LR
@@ -40,7 +40,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 ## Autonomous decisions
 
 - The two reworded lines of Claude Code's row are shorter than first drafted, to stay inside the size budgets of the role briefs; the proof file keeps the fuller wording of the expiry rule.
-- Other instructions contradicted the new rows and now defer to them: the start rules that said "no flag added" (the skill of the Chief of Staff, the session the user talks to; the card for switching to direct mode; the start and wake cards of the Foreman) now allow the flag the host row's way names, and the restart rules say the host row wins at an expiry or with no batch running or paused.
+- Other instructions contradicted the new rows and now defer to them. The start rules that said "no flag added" or "as is" (the skill of the Chief of Staff, the session the user talks to; the card for switching to direct mode; the start and wake cards of the Foreman, the session that runs a batch) now allow the flag the host row's way names. The restart rules after a watcher's end say the host row wins at an expiry or with no batch running or paused.
 - The "then start again" lines of a streaming watcher (seat, key and refusal ends) carry `--stream` too, so every restart command it prints can be run as is.
 - A `ways` entry that is not a list is refused like an unreadable way.
 - Two existing test expectations changed: a streaming watcher now prints `--stream` whatever the host.
@@ -49,6 +49,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 
 - **UNVERIFIED:** neither the watcher under `Monitor`, nor its 30-minute expiry, nor the deletion of the scheduled task was tried for real; the row and both ways stay marked `untested`. A trial in a live T3 Code session would close it.
 - `Monitor`'s expiry was seen with a probe only, on Windows, in T3 Code; not seen on macOS, Linux or Claude Code outside T3 Code.
+- Two instructions still say to start the watcher at once whenever a command prints `watch: not running` (the watcher's line card and the Chief of Staff's skill), with no word of the rule that, with no batch running or paused, it starts at the user's next message. They were left as they are: an expiry alone needs no command that prints that line. A later change could make them defer to the host row too.
 - The long end-to-end scenario was not run locally on Windows, by the maintainer's decision; a follow-up change owes that run.
 
 <details>
@@ -67,7 +68,7 @@ The text of a host row, of the role briefs that print it, of several instruction
 - With `Monitor`, the session arms it again at each expiry while the batch runs or waits for merges, a quiet period costing one wake every 30 minutes.
 - On T3 Code, an agent with `Monitor` streams the watcher through it; an agent without it, one never tried included, keeps the background command that ends at each event.
 - Other hosts do not change, but for the correction of Claude Code's row below.
-- On T3 Code, every session that runs a watcher has the scheduled task, every 30 minutes, never beside its heartbeat; it is deleted when the batch closes (the Foreman, the session that runs a batch, deletes its own at its final report).
+- On T3 Code, every session that runs a watcher has the scheduled task, every 30 minutes, never beside its heartbeat; it is deleted when the batch closes (the Foreman deletes its own at its final report).
 - With no batch running or paused: no scheduled task and no re-arm; the watcher starts at the user's next message, also for an agent without `Monitor` after its 2-hour end.
 - The way is chosen by the tools the session has, and a tester adds one by a pull request, with no refactor and no local setting.
 - `Monitor` on T3 Code is called proved only after a real trial there.

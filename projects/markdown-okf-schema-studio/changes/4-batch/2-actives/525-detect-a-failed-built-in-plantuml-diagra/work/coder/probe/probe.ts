@@ -440,6 +440,7 @@ function extraCases(file: string): Case[] {
 async function main(): Promise<void> {
   const out = path.resolve(ROOT, argument("--out") ?? "out/cr525/results");
   fs.rmSync(path.join(out, "svg"), { recursive: true, force: true });
+  fs.rmSync(path.join(out, "differences"), { recursive: true, force: true });
   fs.mkdirSync(path.join(out, "svg"), { recursive: true });
   const write = (name: string, value: unknown): void => fs.writeFileSync(path.join(out, name),
     typeof value === "string" ? value : `${JSON.stringify(value, null, 1)}\n`);
@@ -506,7 +507,12 @@ async function main(): Promise<void> {
       const key = `${entry.id}@${mode}`;
       const render = first.get(key)!;
       const again = second.get(key)!;
-      if (render.svg !== again.svg || render.state !== again.state || render.message !== again.message) differences.push(key);
+      if (render.svg !== again.svg || render.state !== again.state || render.message !== again.message) {
+        differences.push(key);
+        fs.mkdirSync(path.join(out, "differences"), { recursive: true });
+        fs.writeFileSync(path.join(out, "differences", `${entry.id}.${mode}.run1.svg`), render.svg ?? "");
+        fs.writeFileSync(path.join(out, "differences", `${entry.id}.${mode}.run2.svg`), again.svg ?? "");
+      }
       if (render.state !== entry.expect && entry.expect !== "any") mismatches.push(`${key} [${entry.spec.join(", ")}]: page state ${render.state}, expected ${entry.expect}${render.message ? ` (${clean(render.message).slice(0, 120)})` : ""}`);
       const read = render.svg === null ? undefined : parsed.get(render.svg)!;
       const shown = read ? shownKinds(read.text) : [];
