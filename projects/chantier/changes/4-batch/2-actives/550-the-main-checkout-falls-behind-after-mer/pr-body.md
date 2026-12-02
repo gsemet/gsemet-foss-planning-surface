@@ -75,10 +75,10 @@ Steering sessions see `main checkout: <n> behind …` at every `status` when the
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: not yet run at the committed head
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_main_checkout_line.py` (new), `test_card_homes.py`, `test_brief_bytes.py`
+- [x] Local gates at `6cf0030`: `just check` pass (3411 passed, 39 skipped); `just eval-dry-run` pass (31 of 31 cases as expected)
+- [ ] Evidence: before at `8a052bb`, after at `6cf0030`
+- [x] Review: approved at `8a052bb` (the round's diff, committed as `6cf0030`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
