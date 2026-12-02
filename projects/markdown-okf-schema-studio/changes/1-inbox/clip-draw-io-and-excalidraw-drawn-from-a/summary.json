@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Clip of draw.io and Excalidraw drawn from a file",
+  "summary": "Feature clip drawio-excalidraw-files: both directives with an external file, drawn in the theme, one file saved again and redrawn; storyboard first, take from the Marketplace 1.14.1, GIF in the two docs pages; no code, SwRS or release-note change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "7f5ac326e333cb90b0621bf6f88d3b18fff10779592fe347da73084731175537",
+    "02-answers.md": "4f7a55ad759f634ba02de415c4c4f00547ad7094480ad8cabd9bf3265a4e1ac6",
+    "03-change-spec.md": "3eb65f58539dd84fadc4b53ddcbda3be457633a0ad8485f42cddfa69b3f44eda",
+    "intake/request.md": "ebdf2cf4dc1bd6f10f9f1ec9ef250cbdb030e5c96de3b156ec1253620cdb9804"
+  },
+  "summarized": "2026-12-02T20:07:23Z"
+}
