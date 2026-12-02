@@ -217,3 +217,41 @@ Result: **fail**. After `uvx --refresh --from <checkout> chantier --version`, th
 call still served the old build. Step 3 printed no `Building chantier` line. The spec (section 2) says that the CR
 stops and says so when this happens. I stopped there and tried no other form.
 Restore: `git checkout -- skills/chantier/scripts/cli/src/chantier/commands/help.py` in the scratch. `git status --short` is empty.
+
+## C2. Which uvx forms pick up a code change with no version bump
+
+Same scratch worktree and the same call: `uvx --from <scratch> chantier --skill <scratch>/skills/chantier help`.
+Only its header line and any `Building`/`Built` lines are shown. For each candidate I did four things: primed the
+cache with a call, edited `help.py:150` with a new marker, called again (still the old header), then ran the
+candidate and the same call. Each candidate was tried once, in the coordinator's order.
+
+| Candidate | Its output | `Building chantier`? | Header after | New build? |
+| --- | --- | --- | --- | --- |
+| (a) `uvx --refresh-package chantier --from <scratch> chantier --version` | `chantier 0.15.1`, exit 0 | no | `topics: 193; ...` (old) | no |
+| (b) `uvx --reinstall-package chantier --from <scratch> chantier --version` | `warning: Tools cannot be reinstalled via uvx; use uv tool upgrade --all --reinstall to reinstall all installed tools, uvx package@latest to run the latest version of a tool, or uv cache prune to clear any cached tool environments.` then `chantier 0.15.1`, exit 0 | no | `topics: 193; ...` (old) | no |
+| (c) `uvx --reinstall --from <scratch> chantier --version` | the same warning, then `chantier 0.15.1`, exit 0 | no | `topics: 193; ...` (old) | no |
+| (d) `uvx --no-cache --from <scratch> chantier --version` | `Building chantier @ file:///...cr-562-proof`, `Built ...`, `chantier 0.15.1`, exit 0 | yes, for that call only | `topics: 193; ...` (old) | no, for the next plain call |
+| (e) `touch pyproject.toml` (mtime only), then the plain help call | `Building chantier ...`, `Built ...` | yes | `topics (C2-c): 193; ...` (new) | **yes**; a second plain call also printed the new header, with no build |
+
+(d) ran because (a) to (c) failed. `uvx --help` says `--no-cache`: "Avoid reading from or writing to the cache,
+instead using a temporary directory for the duration of the operation". So it does not clear the shared uv cache,
+and its build is thrown away after the call. As a check, `uvx --no-cache --from <scratch> chantier --skill ... help`
+itself printed the new header (`topics (C2-c): ...`) with a Building line. Every later `--no-cache` call rebuilds,
+and it re-downloaded wheels (pydantic-core, pygments).
+
+What works on this machine (uv 0.13.6):
+- A change to `pyproject.toml`'s mtime makes the next plain `uvx --from <checkout>` call rebuild, and that new
+  build stays cached.
+- `--no-cache` serves the new code for its own call only.
+- `--refresh`, `--refresh-package chantier`, `--reinstall-package chantier` and `--reinstall` do not rebuild a
+  local `--from` source whose version is unchanged. uv itself says that `--reinstall*` is not supported by uvx.
+
+Side effect of (e): touching `pyproject.toml` also makes the checkout's own venv outdated for
+`uv sync --locked --check` (proof A). In the main checkout, that check would then stop until someone runs a sync.
+
+Clean-up:
+- `git checkout -- .../commands/help.py`.
+- `pyproject.toml` touched again, and a plain help call rebuilt uvx's cached build from the restored source (it
+  printed `topics: 193; ...`).
+- `uv sync --locked` of the scratch, then the check: exit 0.
+- `git status --short` in the scratch: empty.
