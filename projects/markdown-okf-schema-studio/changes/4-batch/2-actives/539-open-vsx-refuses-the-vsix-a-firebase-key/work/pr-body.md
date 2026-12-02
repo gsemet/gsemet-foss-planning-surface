@@ -55,7 +55,7 @@ flowchart LR
 
 No visual change: the Excalidraw drawer never read the removed configuration, and the Excalidraw tests pass
 unchanged; the visual jobs of CI pass with no new reference image. The VSIX is about 540 bytes smaller in its drawer. Packaging takes
-about 20 to 30 seconds longer because of the scan, and `just check` as well.
+about 15 to 30 seconds longer because of the scan, and `just check` as well.
 
 ## Blast radius
 
@@ -72,7 +72,7 @@ runner's `uv` fetches Python 3.12 for that call is only proved by the next relea
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` (15 steps), `just security-scan` and `just check-no-merge-commits` pass at the pushed head; `just package` passes with `no finding in 260 files`, and fails with one `gcp-api-key` finding when the strip is disabled locally; the scanner finds exactly one `gcp-api-key` in the published v1.14.0 VSIX
 - [x] Review: approved at cebe761
-- [x] CI green: the CI workflow run of this head (bea28d0) is green, and the earlier heavy run (real VS Code integration, acceptance and stress jobs) and the pull request run of cebe761 are green; the head differs from cebe761 by one CHANGELOG line
+- [x] CI green: the pull request's own CI run could not start for this head (GitHub webhooks were degraded), so the full CI workflow was dispatched by hand at this head (bea28d0) and is green; also green are the earlier heavy run (real VS Code integration, acceptance and stress jobs) and the pull request run of cebe761 are green; the head differs from cebe761 by one CHANGELOG line
 
 ## Known gaps
 
