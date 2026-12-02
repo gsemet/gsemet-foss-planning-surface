@@ -17,7 +17,19 @@ What a phone user gets (375 x 812, the board on its fictional demo; numbers meas
 | Shell | page 100vh, bottom bar fixed over the content (73 px bar, 62 px reserved; toast 1 px and selection bar -3 px from the bar) | page 100dvh, the bar takes its own room and is as tall as its token (73 px); the last item of Notifications, PRs and Dashboard ends above the bar; toast clears it by 12 px, selection bar by 8 px |
 | Triage layout | page 1674 px tall, columns do not scroll, heads static | page 739 px (no page scroll), columns scroll in themselves, lane heads sticky, last column in two halves |
 
-Screenshots (phone size, head SHA in each caption): to be attached after the verification pass of the pushed head `314ae01`.
+Screenshots after the change, 375 x 812, the board on its fictional demo, at `314ae01` (before at the base `55f9b451` is given by the numbers above; no before screenshots were taken):
+
+| Home: four tiles on one row | Triage: sticky heads |
+|---|---|
+| ![Home, four attention tiles on one row (314ae01)](./evidence/home-phone.png) | ![Triage, sticky column and lane heads while a column scrolls (314ae01)](./evidence/triage-sticky-heads-phone.png) |
+
+| Triage: the last column's two halves | Dashboard: the last card above the bar |
+|---|---|
+| ![Triage, the last column in two halves, each scrolling (314ae01)](./evidence/triage-last-column-phone.png) | ![Dashboard scrolled to its end, the last card above the bottom bar (314ae01)](./evidence/dashboard-bottom-phone.png) |
+
+| History: Chronological | History: By state |
+|---|---|
+| ![History, Chronological view (314ae01)](./evidence/history-chronological-phone.png) | ![History, By state view (314ae01)](./evidence/history-by-state-phone.png) |
 
 Choices made:
 
@@ -44,7 +56,8 @@ The redraw and the shell are shared by every page of the board, and the Triage h
 - **UNVERIFIED:** the effect of a real phone's dynamic browser toolbar (`100vh` against the visible height). Headless Chromium has no dynamic toolbar; the run proves the shell is `100dvh` and the bar is in the flow, not the toolbar's behaviour.
 - On Triage the toast floats over the selection bar when both are showing; it did so before this change and the toast is short-lived.
 - The Notifications page overflows its page by 8 px at 375 x 812 on the demo (747 against 739); the last item is above the bar.
-- No screenshot from a real phone session; the phone-size screenshots of the demo are attached after the verification pass.
+- No screenshot from a real phone session; the screenshots are of the fictional demo in a headless phone-size browser, after the change only.
+- **UNVERIFIED** on the real demo data: History's "dropped" and "Releases" groups and their order; the demo holds no such event, so they were shown with a labelled synthetic update frame.
 
 <details>
 <summary>Details</summary>
@@ -64,12 +77,12 @@ The board is usable on a phone: nothing jumps, every page scrolls to its end, Tr
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): eight parametrized checks of `tests/test_board_phone.py`, all false on the base client
+- [x] New or changed tests (they fail on the previous code): eight parametrized checks of `tests/test_board_phone.py`; the first six were run against the base client and fail there, the two bar-height and Home-only checks fail on the first version of this change and cannot hold on the base (its bar has no height)
 - [x] Local gates at `314ae01`: `just check` (3146 passed, 39 skipped), `just eval-dry-run` (26 of 26 cases as expected)
-- [ ] Evidence: before at the base `55f9b451`, after at `314ae01` (numbers above from the phone-size run; screenshots pending)
+- [x] Evidence: before at the base `55f9b451`, after at `314ae01` (phone-size run of the demo, numbers and screenshots above)
 - [x] Review: approved at `314ae01` (carried from `55f9b45`: the reviewed tree was committed unchanged)
-- [ ] Verified at `314ae01`
-- [ ] CI green at `314ae01`
+- [x] Verified at `314ae01`
+- [x] CI green at `314ae01`
 
 ## Internal references
 
