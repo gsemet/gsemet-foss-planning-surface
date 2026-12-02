@@ -38,6 +38,8 @@ Grade: 1. The change is inside the eval kit's audit and its dry run, plus one te
 ## Known gaps
 
 - The 10 s window rests on two measured stack merges (4 s over five PRs, 1 s over two); a stack merge whose forge-side merges are further apart than 10 s fails J5 until the window is revisited.
+- The two stack merges' times (19:06:40Z to :44Z over five PRs, 18:29:38Z to :39Z over two) were read on the forge before the work started and matched against the work's notes, not re-read at the head.
+- The long gate was not run locally: a change to the eval kit alone needs none; the pipeline's `scenario` job passes at the head.
 - The new tests live in the CLI's own test folder, as the specification's evidence asks, so they are the only file added under `skills/`.
 
 <details>
@@ -62,12 +64,12 @@ Maintainers who audit an eval run see fewer false failures on a T3 Code run; no 
 
 ## Test plan
 
-- [x] New or changed tests: 21 parametrized cases of the three readers and the dry-run cases `audit-stack-merge`, `audit-cleanup` and an extended `t3code-clean` (**UNVERIFIED:** that the previous code fails them; argued from the code, not run)
+- [x] New or changed tests: 21 parametrized cases of the three readers and the dry-run cases `audit-stack-merge`, `audit-cleanup` and an extended `t3code-clean` ; run against the previous audit at the base, `t3code-clean` finds 0 of 3 agents and fails J1, and `audit-stack-merge` fails J5; `audit-cleanup` fails there only on J14's old check text (it read a typed `git worktree remove`)
 - [x] Local gates at `eaa0727`: `just check` pass (3461 passed, 39 skipped); `just eval-dry-run` pass (33 of 33 cases)
-- [ ] Evidence: after at `eaa0727`, the dry-run cases above; run 4's and run 6's forge data for J5's window (Deliverables)
+- [x] Evidence: after at `eaa0727`, the three dry-run cases and the tests run by hand, a 10 s spread passing and an 11 s spread failing; run 4's and run 6's forge data for J5's window as in Deliverables
 - [x] Review: approved on the diff committed as `eaa0727`
-- [ ] Verified at `eaa0727`
-- [ ] CI green at `eaa0727`
+- [x] Verified at `eaa0727`
+- [x] CI green at `eaa0727`: `just check` on Linux, macOS and Windows, `just eval-dry-run` and `just scenario` on Linux pass
 
 ## Internal references
 
