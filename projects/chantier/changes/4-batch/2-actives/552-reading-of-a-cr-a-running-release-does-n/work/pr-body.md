@@ -44,9 +44,9 @@ Only words change: the text of one reading, the label built from it, and the car
 
 ## Known gaps
 
-- No screenshot of the pane from a real session: the board pane draws the new label unchanged (its test now holds the exact text), but a screenshot of a PR in draft held by a running release, from a real Claude Code session running this head, is not attached.
-- The reading names `order after <release> --add <cr>` for a release that has acted too; there the command is refused with the act and the routes left. It can also be refused for a CR the release cannot wait for alone. The reading points to the command; it does not promise that it is accepted.
-- With several running releases that do not wait for the CR, the reading names one command for each; the commands of the later releases may be refused by the rule that a later release cannot be added.
+- No screenshot of the pane from a real session. The board pane draws the new label unchanged and its test holds the exact text, but no screenshot of a PR in draft held by a running release, from a real Claude Code session running this head, is attached.
+- The reading names `order after <release> --add <cr>` for a release that has acted too. There the command is refused with the act and the routes left, and it can also be refused for a CR the release cannot wait for alone; the reading points to the command and does not promise that it is accepted.
+- With several running releases that do not wait for the CR, the reading names one command for each. The commands of the later releases may be refused by the rule that a later release cannot be added.
 
 <details>
 <summary>Details</summary>
@@ -74,7 +74,7 @@ The words of a held change request change in `status`, `judge`, the STATUS files
 - [x] Local gates at `022626f`: `just check` pass, `just eval-dry-run` pass (at `ae3f8e3`; the later commit changes one test file), `just mod` pass (hooks suite 130 pass), long gate `just scenario` pass on Windows
 - [x] Evidence: before at `882959a` (the old reading), after at `022626f` (the tests above read the new one)
 - [x] Review: approved at `ae3f8e3` and, for the follow-up test fix, at `022626f`
-- [ ] Verified at `<sha7>`
+- [x] Verified at `022626f`
 - [ ] CI green at `<sha7>`
 
 ## Internal references
