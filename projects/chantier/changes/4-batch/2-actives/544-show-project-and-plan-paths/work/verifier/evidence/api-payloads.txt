@@ -1,0 +1,10 @@
+== surf
+status 200 ok True
+surface: True
+{'id': 'demo', 'folder': 'projects/demo/', 'repo': '.repo', 'repo_path': '<scratch>/surf/projects/demo/.repo', 'plan_path': '<scratch>/surf/projects/demo'}
+keys of a project line: ['asks_unread', 'backlog', 'batch', 'blocked', 'budget_usd', 'by_priority', 'closed_rev', 'cost_at', 'folder', 'forge', 'heartbeat', 'heartbeat_stopped', 'id', 'inbox', 'last_event_at', 'merged', 'needs_you', 'open_prs', 'origin', 'plan_path', 'repo', 'repo_path', 'running', 'spent_usd', 'to_review', 'total', 'unpriced', 'working']
+== alone
+status 200 ok True
+surface: False
+{'id': 'alone', 'folder': None, 'repo': None, 'repo_path': '<scratch>/alone', 'plan_path': None}
+keys of a project line: ['asks_unread', 'backlog', 'batch', 'blocked', 'budget_usd', 'by_priority', 'closed_rev', 'cost_at', 'forge', 'heartbeat', 'heartbeat_stopped', 'id', 'inbox', 'last_event_at', 'merged', 'needs_you', 'open_prs', 'origin', 'repo_path', 'running', 'spent_usd', 'to_review', 'total', 'unpriced', 'working']
