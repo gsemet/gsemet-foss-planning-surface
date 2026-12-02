@@ -1,0 +1,82 @@
+## Summary
+
+It is easy to lose track of which project and which plan the board is showing. The Claude Code board pane and the web board's Home page now both say it in the same words: **Project** is the full path of the project's code repository, always; **Plan** is the full path of the project's plan folder, shown only when the plan is kept outside the project (in an external planning surface). On Home, this block is now the first one under the attention tiles.
+
+## Deliverables
+
+Pane (dim lines under the project's name):
+
+```
+chantier
+  Project  C:/…/chantier
+  Plan     C:/…/planning-surface/projects/chantier     (only with a planning surface)
+  3 live · 1 waiting for you
+```
+
+Home, before and after (the block that held Folder / Repository / Upstream, last on the page, becomes the first block):
+
+| Before (last block) | After (first block, under the tiles) |
+|---|---|
+| Folder `projects/<name>/` | Project `<repository path>` |
+| Repository `<repository path>` | Plan `<surface>/projects/<name>` (only with a planning surface) |
+| Upstream | Upstream |
+
+```mermaid
+flowchart LR
+  W["status/write.py: paths_view"] --> I["STATUS.json: project_path, plan_path"]
+  I --> P["hooks/register.tsx: Board"]
+  S["board/state.py: project_paths (+plan_path)"] --> H["web home-project.js: projectBlock"]
+  H --> HH["home.js: first block"]
+```
+
+Choices: paths are shown whole (no `~`, no shortening); each path on Home is in `<code>` with the full path in its `title`; French labels "Projet" and "Plan"; the pane's Plan line and Home's Plan line appear only when the plan is not the project itself.
+
+## Blast radius
+
+Grade: **1** — read-only display. One optional key added to the status index (`project_path`, `plan_path`; older files still draw, without the lines) and one optional key on a project's line of the board's API (`plan_path`). A plain `git revert` restores the previous behaviour.
+
+## Autonomous decisions
+
+- The web Home checks (Project block first, `project.p_plan` used, `project.p_folder` gone, same keys in both languages) live in `tests/test_board_web_menu.py`, not `tests/test_board_design.py`: that file is 396 lines and the repository's size check refuses a file over 400 lines.
+- The block goes first among the blocks, under the five attention tiles (not above them), as the specification reads it.
+
+## Known gaps
+
+- No screenshot of the pane from a real session.
+- No screenshot of Home yet.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `status/write.py`: `paths_view(repo)` gives `project_path` and `plan_path`; `write_dashboard` merges them into the index (schema stays 3; `dashboard_view`, which the board also uses, does not grow; `STATUS.md` unchanged).
+- `board/state.py`: `project_paths` adds `plan_path` for a project in a planning surface.
+- `types/index.d.ts`: `ChantierIndex.project_path?`, `plan_path?`.
+- `hooks/register.tsx`: `Board` draws the Project and Plan lines in dim text above the "live · waiting" line; none when the index has no `project_path`.
+- Web: `home-project.js` draws Project, Plan, Upstream (Folder and Repository labels removed); `home.js` renders it first among the blocks; `en.js`/`fr.js`: `project.p_repo` is "Project"/"Projet", new `project.p_plan`, `project.p_folder` removed; `css/views/home.css` header comment says where the block is.
+
+## Human decisions
+
+- The pane shows the project's path and, when it differs (a planning surface), the plan's path; the web Home shows the same, because the owner is never sure which project and plan they are on.
+- The plan's path is the project's folder in the surface (`<surface>/projects/<name>`).
+- The Project block moves to the top of Home, with no other layout change.
+
+## Impacts
+
+Users see the full Project path (and Plan path when planned in a surface) in the pane and at the top of Home. Developers: two optional keys in the status index and one on a project's line of the board's API. No visual change elsewhere.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`
+- [ ] Local gates at `<sha7>`: `just mod`, `just check`, `just eval-dry-run`
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-544 show-project-and-plan-paths (batch-33).
+
+</details>
