@@ -1,0 +1,3 @@
+ok t3code-setup: full, real-foreman, real-direct on t3code: the record's host, the skill prompt last, the rules but the monitor one, `--budget 30` for the real campaigns, `CHANTIER =` and `chantier init` with `uv run --no-sync`; claude-planted: the forge first on PATH; ticket-summary and copilot refused in one line
+(took 8 s)
+dry run: 1 of 1 cases as expected

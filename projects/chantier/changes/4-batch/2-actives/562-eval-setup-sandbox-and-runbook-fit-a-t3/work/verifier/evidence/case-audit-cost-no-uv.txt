@@ -1,0 +1,3 @@
+ok audit-cost-no-uv: README and runbooks at the head: the two audit commands, $30/$45, `one hour`, no `gh workflow run`; `uv sync --locked --check` exit 0; the cost call's argv, recorded in this process, runs no `uv`; a `uv` shim first on PATH and a held venv executable: claude exit 0, t3code exit 0, a figure each; planted: `not measured (C:\Users\gaeta\AppData\Local\Temp\chantier-dry-run-7q87lp82\…)`; copilot: today's `uv run --locked` call
+(took 131 s)
+dry run: 1 of 1 cases as expected
