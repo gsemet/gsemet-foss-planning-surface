@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release v1.14.0",
+  "summary": "Release 1.14.0 of everything on main since v1.13.0 (native Excalidraw and draw.io, diagram files, theme colours, three fixes) by the project's procedure, after a green heavy run of main HEAD; the steering session merges under the owner's auto.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "cb88ab34b4aa299d1013bf25cbf7eb9deb33dbad74e70a3b114d1e18c8fe8475",
+    "02-answers.md": "023d8fe73bf16a4ebb5baba5cffafc935c4cebf6eb8cfd78c90277de6ccaf4ec",
+    "03-change-spec.md": "d246e116444e0727ebe7c289742c1e48aeea0564b39855ab17e38be65f71f30b",
+    "intake/request.md": "6ab1b098ec6de9b9f496f62c2107fef94b11dc2d1eac6e24a5a7fb63ffe31326"
+  },
+  "summarized": "2026-12-02T14:01:19Z"
+}
