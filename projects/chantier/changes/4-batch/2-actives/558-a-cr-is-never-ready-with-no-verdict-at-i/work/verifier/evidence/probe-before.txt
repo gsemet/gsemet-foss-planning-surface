@@ -1,0 +1,9 @@
+=== BEFORE main checkout 55ae4bba
+code: main checkout
+[no carry] handed back: 🟢 ready to merge CR-1 the-slug https://github.com/o/r/pull/11 | long gate CR-1 at abc1234: passed | `help merge`
+[carry at head] handed back: 🟢 ready to merge CR-1 the-slug https://github.com/o/r/pull/11 | long gate CR-1 at abc1234: passed | `help merge`
+[VERIFIED at head] handed back: 🟢 ready to merge CR-1 the-slug https://github.com/o/r/pull/11 | long gate CR-1 at abc1234: passed | `help merge`
+[NOT VERIFIED at head] handed back: 🟢 ready to merge CR-1 the-slug https://github.com/o/r/pull/11 | long gate CR-1 at abc1234: passed | `help merge`
+[release CR with PR] handed back: 🟢 ready to merge CR-1 the-slug https://github.com/o/r/pull/11 | long gate CR-1 at abc1234: passed | `help merge`
+second --conflict ship at same head A: cut=3 verdict=None carry=None
+second --conflict ship at new head B: cut=3 verdict=None carry=None
