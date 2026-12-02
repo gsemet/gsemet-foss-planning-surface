@@ -1,0 +1,17 @@
+scratch commit 543c88364c14a0154d324134d32ac5b8e4b12775 on top of 91dfe7dd2bd4f2606e4a7bf03610a267b8731c34; changed: test/planted-eval.test.js 
+=== just ci-security (b-eval-test)
+The --semgrepignore-v2 flag is no longer needed!
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 3394 files with 9 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  ts                5    1235          Custom       9                                                                   
+  js                4      79                                                                                           
+  python            3      72                                                                                           
+  <multilang>       1      23                                                                                           
+                                                                                                                        
