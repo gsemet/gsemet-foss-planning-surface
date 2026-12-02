@@ -50,6 +50,7 @@ Grade: **1**. A new skill and card, host-row text, doc counts and tests; no CLI 
 - The new `skills` row of T3 Code is `untested` until a T3 Code thread lists the fifth skill.
 - The card's context-size step is dormant: the project's configuration carries no context setting today, so the card says there is nothing to set and moves on; only its wording is checked.
 - The specification named `topics/host-configuration-t3code.md` for the T3 Code install step; no such card exists at this head, so nothing was edited there (the install step is in `hosts/t3code.json` and `docs/hosts.md`, both updated).
+- The card does not say that a T3 Code session calls `orchestrator_capabilities` once per thread: a card names no host tool, so that stays in the T3 Code `models` row, read through `host models`.
 - No screenshot: the CR board pane is not touched.
 - **UNVERIFIED:** the card's behaviour in a live chat; the tests read the shipped files, not a session.
 
