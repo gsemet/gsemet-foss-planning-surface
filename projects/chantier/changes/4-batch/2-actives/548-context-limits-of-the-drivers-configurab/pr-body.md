@@ -43,6 +43,15 @@ applies from each Driver's next take
 measured by: round, note, phase release, lease O-k renew, stack
 ```
 
+With a repository `chantier.yaml` that sets `context.maximum: 200000` (its layer shows, and W1 follows):
+
+```text
+context.autocompact 300000 from config/chantier.defaults.yml
+context.maximum 200000 from chantier.yaml [surface project]
+...
+context warning: autocompact 300000 is at or above maximum 200000: the maximum would end a Driver before its host compacts it
+```
+
 Choices that shape the change:
 
 - The two settings are separate keys in the `context:` block of the shipped defaults and of `chantier.yaml`, editable on the board's Limits tab, listed by `playbook --context` (value and source file) and summarised by one `context:` line of plain `playbook` and `playbook --batch`.
@@ -105,10 +114,10 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_context_limits.py`, `test_context_line.py`, `test_limits.py`, `test_playbook_config.py`, `test_playbook_layers.py`, `test_board_config.py`, `test_cli_runs.py`, `test_event_audience.py`, `test_brief_bytes.py`
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`, `just scenario`
+- [x] New or changed tests (they fail on the previous code): `test_context_limits.py`, `test_context_line.py`, `test_limits.py`, `test_playbook_config.py`, `test_playbook_layers.py`, `test_board_config.py`, `test_cli_runs.py`, `test_event_audience.py`, `test_brief_bytes.py`
+- [x] Local gates at `0cfc396`: `just check` pass (3198 passed), `just eval-dry-run` pass (26 of 26), `just scenario` pass (Windows)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `d67855b` (committed as `0cfc396`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
