@@ -135,7 +135,7 @@ def phone(page, cdp, url):
     # Home
     d.goto(page, url, "home", "shop-api")
     out("home tiles", page.evaluate("""() => [...document.querySelectorAll('.home .tiles > .kpi')].map((k) => { const b = k.getBoundingClientRect();
-        return { top: Math.round(b.top), left: Math.round(b.left), w: Math.round(b.width), h: Math.round(b.height), scrollW: k.scrollWidth, clientW: k.clientWidth, text: k.innerText.replace(/\n/g, ' | ') }; })"""))
+        return { top: Math.round(b.top), left: Math.round(b.left), w: Math.round(b.width), h: Math.round(b.height), scrollW: k.scrollWidth, clientW: k.clientWidth, text: k.innerText.replace(/\\n/g, ' | ') }; })"""))
     page.screenshot(path=str(OUT / "home-phone.png"), animations="disabled", caret="hide")
 
     # Triage
@@ -156,7 +156,7 @@ def phone(page, cdp, url):
     heads = page.evaluate("""() => { const col = document.querySelectorAll('.tri > .column')[1]; const body = col.querySelector(':scope > .column-body');
       const bt = body.getBoundingClientRect().top; const ct = col.getBoundingClientRect().top;
       return { columnHead: (() => { const h = col.querySelector(':scope > .column-head'); const b = h.getBoundingClientRect(); return { top: Math.round(b.top - ct), pos: getComputedStyle(h).position, inBody: body.contains(h) }; })(),
-        laneHeads: [...body.querySelectorAll('.column-lane > .column-head')].map((h) => ({ pos: getComputedStyle(h).position, topInBody: Math.round(h.getBoundingClientRect().top - bt), text: h.innerText.replace(/\n/g, ' ') })), bodyScrollTop: body.scrollTop, bodyScrollH: body.scrollHeight }; }""")
+        laneHeads: [...body.querySelectorAll('.column-lane > .column-head')].map((h) => ({ pos: getComputedStyle(h).position, topInBody: Math.round(h.getBoundingClientRect().top - bt), text: h.innerText.replace(/\\n/g, ' ') })), bodyScrollTop: body.scrollTop, bodyScrollH: body.scrollHeight }; }""")
     out("sticky heads while column body scrolled 120", heads)
     page.screenshot(path=str(OUT / "triage-scrolled-phone.png"), animations="disabled", caret="hide")
     was = page.evaluate("() => localStorage.getItem('chantier.triageFolded')")
@@ -177,7 +177,7 @@ def phone(page, cdp, url):
     last = page.evaluate("""() => { const tri = document.querySelector('.tri'); const col = document.querySelector('[data-key="tri-last"]');
       return { triScrollLeft: tri.scrollLeft, triMax: tri.scrollWidth - tri.clientWidth, triH: Math.round(tri.getBoundingClientRect().height),
         lanes: [...col.querySelectorAll(':scope .column-lane')].map((l) => { const b = l.querySelector(':scope > .column-body'); const r = l.getBoundingClientRect();
-          return { head: l.querySelector('.column-head').innerText.replace(/\n/g, ' '), top: Math.round(r.top), h: Math.round(r.height), bodySh: b && b.scrollHeight, bodyCh: b && b.clientHeight, ovf: b && getComputedStyle(b).overflowY }; }) }; }""")
+          return { head: l.querySelector('.column-head').innerText.replace(/\\n/g, ' '), top: Math.round(r.top), h: Math.round(r.height), bodySh: b && b.scrollHeight, bodyCh: b && b.clientHeight, ovf: b && getComputedStyle(b).overflowY }; }) }; }""")
     out("last column", last)
     page.screenshot(path=str(OUT / "triage-last-column-phone.png"), animations="disabled", caret="hide")
     # each half scrolled by touch
@@ -205,6 +205,26 @@ def phone(page, cdp, url):
         out(f"batch {tab} {sel} scrollLeft across a forced redraw", {"before": b0, "after": b1, "kept": b0[0] == b1[0], "sameElement(false means element was replaced)": b1[3]})
 
 
+def batchmain(page, url):
+    """The Batch view at head f365afc: its graph is one vertical column, so the page's own scroller
+    (.main) is what a redraw must keep. Scroll .main, force a redraw (no markup change and a changed
+    minute), compare."""
+    for tab in ("graph", "kanban", "cards"):
+        d.goto(page, url, f"batch&t={tab}", "shop-api")
+        page.wait_for_timeout(800)
+        info = page.evaluate("() => { const m = document.querySelector('.main'); return [m.scrollHeight, m.clientHeight, m.scrollTop]; }")
+        out(f"batch {tab} main before", info)
+        page.evaluate("() => { const m = document.querySelector('.main'); m.scrollTop = Math.min(120, m.scrollHeight - m.clientHeight); }")
+        page.wait_for_timeout(300)
+        b0 = page.evaluate("() => document.querySelector('.main').scrollTop")
+        page.evaluate("""async () => { const p = await import(new URL('js/core/paint.js', location.href));
+          const s = await import(new URL('js/core/store.js', location.href));
+          p.forget(document.querySelector('#view')); s.update({ minute: s.snapshot().minute + 1 }); }""")
+        page.wait_for_timeout(600)
+        b1 = page.evaluate("() => document.querySelector('.main').scrollTop")
+        out(f"batch {tab} .main scrollTop across a forced redraw", {"before": b0, "after": b1, "kept": b0 == b1, "scrollable": info[0] > info[1]})
+
+
 def history(page, url):
     for hp in ("", "&hp=week", "&hp=month"):
         d.goto(page, url, f"history{hp}", "shop-api")
@@ -218,14 +238,14 @@ def history(page, url):
         page.locator('[data-hv="state"]').tap()
         page.wait_for_timeout(400)
         out(f"history{hp or ' day'} by state", page.evaluate("""() => ({ viewH: Math.round(document.querySelector('#view').getBoundingClientRect().height), mainSh: document.querySelector('.main').scrollHeight,
-          groups: [...document.querySelectorAll('.hgroup')].map((g) => [g.querySelector('h3').innerText.replace(/\n/g, ' '), g.querySelectorAll('.hrow').length]),
+          groups: [...document.querySelectorAll('.hgroup')].map((g) => [g.querySelector('h3').innerText.replace(/\\n/g, ' '), g.querySelectorAll('.hrow').length]),
           pref: localStorage.getItem('chantier.historyView'), pressed: [...document.querySelectorAll('[data-hv]')].map((b) => [b.dataset.hv, b.getAttribute('aria-pressed')]), url: location.search.replace(/key=[^&]*/, 'key=X') })"""))
         if hp == "":
             page.screenshot(path=str(OUT / "history-by-state-phone.png"), animations="disabled", caret="hide")
         page.reload()
         d.settle(page)
         out(f"history{hp or ' day'} after reload", page.evaluate("""() => ({ pressed: [...document.querySelectorAll('[data-hv]')].map((b) => [b.dataset.hv, b.getAttribute('aria-pressed')]),
-          groups: [...document.querySelectorAll('.hgroup h3')].map((h) => h.innerText.replace(/\n/g, ' ')) })"""))
+          groups: [...document.querySelectorAll('.hgroup h3')].map((h) => h.innerText.replace(/\\n/g, ' ')) })"""))
         # a different page of the same view keeps it
         page.evaluate("() => { const b = document.querySelector('[data-hp=\"week\"]'); if (b) b.click(); }")
         page.wait_for_timeout(500)
@@ -380,7 +400,7 @@ def main():
             ctx.route("**/api/v1/call/board.get", d.fix_board_call)
             page = ctx.new_page()
             cdp = ctx.new_cdp_session(page)
-            {"groups4": lambda: groups4(page, url), "scan": lambda: scan(page, url), "short": lambda: shells(page, cdp, url, [("inbox", "shop-api"), ("inbox", "*"), ("prs", "shop-api"), ("prs", "*"), ("dashboard", "shop-api"), ("dashboard", "*")]), "phone": lambda: phone(page, cdp, url), "history": lambda: history(page, url), "desktop": lambda: desktop(page, cdp, url)}[KIND]()
+            {"groups4": lambda: groups4(page, url), "batchmain": lambda: batchmain(page, url), "scan": lambda: scan(page, url), "short": lambda: shells(page, cdp, url, [("inbox", "shop-api"), ("inbox", "*"), ("prs", "shop-api"), ("prs", "*"), ("dashboard", "shop-api"), ("dashboard", "*")]), "phone": lambda: phone(page, cdp, url), "history": lambda: history(page, url), "desktop": lambda: desktop(page, cdp, url)}[KIND]()
             br.close()
     finally:
         if proc:

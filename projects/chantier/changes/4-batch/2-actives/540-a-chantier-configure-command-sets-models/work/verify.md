@@ -1,60 +1,49 @@
 # Verify CR-540
 
-Head: 55f9b45176bdfaa83d7bc95dbd5dfec4adccbab8
+Head: a58ca183f9d8b0de043a31664209a426b6dc351d
 
-All commands ran in the worktree `<worktree>` (batch-33-CR-540) at this head; `git status --short` was empty before and after. Paths with the home folder are shown as `<HOME>`. The long gate is waived (O-11, stack, validated by CR-548): none run. CI at 55f9b45: five checks green (as the brief says; not re-run by me).
+This is the pass after the restack move `55f9b45..a58ca18` (conflict, inspector approved). Commands ran in the worktree (batch-33-CR-540) at this head; `git status --short` was empty. Paths with the home folder are shown as `<HOME>`. The long gate is waived (O-11, stack, validated by CR-548): none run. `git ls-remote origin <branch>` returns `a58ca183f9d8b0de043a31664209a426b6dc351d`, and `gh pr view 516 --json headRefOid` returns the same: the pushed head. The earlier pass (VERIFIED at 55f9b45, kept in git history of this folder) is not carried by name below: each claim is re-judged at a58ca18.
 
-## 1. The skill (55f9b45)
-Commands: a python compare of the launch paragraph of `skills/configure/SKILL.md` and `skills/status/SKILL.md`; grep of the version and the links; `cat .github/plugin/plugin.json`.
+## 1. The move changed nothing of the CR's own patch but the brief-size ceilings (a58ca18)
+Command: `git diff 55f9b45~1 55f9b45 > old.patch; git diff a58ca183~1 a58ca183 > new.patch; diff <(grep -E '^[+-][^+-]' old.patch) <(grep -E '^[+-][^+-]' new.patch)` (scratchpad, outside the CR).
+Output: the only differing changed lines are in `test_brief_bytes.py`: the old patch had the docstring clause "(CR-540)" and `"chief-of-staff": 26_800`, `"foreman": 24_600`; the new patch has none of them. Every other added or removed line is identical (skill, card, host rows, five-skill ripple, tests). `git diff --stat a58ca183~1 a58ca183 -- .../test_brief_bytes.py` is empty. `conflicts.md` says the same (kept HEAD's figures 9_100 / 5_700 / 6_800).
+PASS.
+
+## 2. The skill and the card (a58ca18)
+Command: read `skills/configure/SKILL.md` and `skills/chantier/references/configure.md` whole at the head.
+Output: front matter `name: configure`, `icon`, `color`, a `description`; `chantier-version: 0.15.1`; the `$CHANTIER` paragraph; `Cards: ../chantier/references/`; `CLI: ../chantier/scripts/cli/`; the body says no role, seat, epoch, lease or brief, any session, one file after the yes, reads only `configure`. The card has the six parts of the specification in order: 1 Read first (`playbook`, `host models`, `host ask-questions`, exit 2 stops with the exact text), 2 Ask (Models, Fallbacks, Context size, Not asked), 3 Restate then yes, 4 Write (`hosts.<host>.roles.<role>.model`, `hosts.<host>.fallback`, `default`, no commit or push, `$CHANTIER access`), 5 Show the result, 6 When it applies ("next batch", "started from now on"). It names no host tool. Its two links (`concepts.md`, `topics/config.md`) resolve; `concepts.md` has `## Starting an agent` (line 73), which at this head says the fallback list is read live and names the user's `fallback` list for a limit.
+PASS.
+
+## 3. The card against the part (a) pieces the stack brought in, at this head (a58ca18)
+Commands, in a scratch project `work/scratch/proj` (its own `git init`; no `--project`, `$CHANTIER` not used as printed; the scratch folder is removed at my end): write a `chantier.yaml` as the card says, then `CHANTIER_HOST=<host> uv run --no-sync --project <worktree> chantier playbook`.
 Output:
-- `launch para equal: True 2328` (identical 2,328-char paragraph).
-- front matter `name: configure`; `chantier-version: 0.15.1` in the file; `__version__ = "0.15.1"` in `skills/chantier/scripts/cli/src/chantier/__init__.py`; `pyproject.toml` `version = "0.15.1"`.
-- line 18 of the skill: ``Cards: `../chantier/references/`; CLI: `../chantier/scripts/cli/`.``
-- `.github/plugin/plugin.json` `skills`: `./skills/chantier`, `./skills/chief-of-staff`, `./skills/configure`, `./skills/griller`, `./skills/status` (configure between chief-of-staff and griller). `.claude-plugin/plugin.json` lists no skills (unchanged, as the spec says); neither marketplace.json lists skills.
+- claude, `roles.coder.model: claude-haiku-5-5` and no fallback: `coder: agent=chantier:coder model=haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository] escalation=opus ...`, `fallback: (none)`, exit 0.
+- claude, `fallback: [claude-sonnet-5-5, claude-haiku-5-5]`: `fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]`, exit 0 (the `[repository]` mark is the layer name the card's step 5 relies on).
+- t3code, `fallback: [claude-sonnet-5-5]`: `fallback: claude-sonnet-5-5 (claude-sonnet-5-5, claude-sonnet-5-5) [repository]`, exit 0.
+- t3code, `fallback: [inherit]`: `playbook: the configuration (chantier.yaml) is not valid (1 problems)` / `chantier.yaml:4: hosts.t3code.fallback: "inherit" is the parent's own model on T3 Code: a fallback names another model`, exit 2 (the card's "never `inherit` on T3 Code" and its exit-2 rule).
+- claude, `fallback: default` and `roles.coder.model: default`: `fallback: (none)`, coder back to `model=(its file's)`, exit 0 (the card's `default` for a value taken back).
+- The live project (`--project` of the planning surface, read-only, exit 0) on claude, copilot and t3code prints `playbook: ..., valid, host <host>` and `fallback: (none)`.
+- `host ask-questions` (claude): "at most 4 questions per call, at most 4 options per question, plus its own free answer".
+PASS. Observation (not a failure, as in the earlier pass): a role's `model=` prints `(its file's)` when no model is set, so the "default" the card says `playbook` prints is read together with `host models`.
+
+## 4. The host rows and the five-skill ripple (a58ca18)
+Command: `git diff a58ca183~1 a58ca183 -- skills/chantier/references/hosts`; `scripts/install_t3code_skills.py --dest <CR folder>/work/scratch/skills-dest --dry-run`; `grep -rniE "four skills" . --exclude-dir=.git --exclude-dir=.venv --exclude-dir=proofs`.
+Output: claude `models` row gains "Accepted: `claude-opus-5-5` (Claude Opus 5.5), `claude-sonnet-5-5` ..., `claude-haiku-5-5` ..."; copilot `models` row names `skills/chantier/scripts/cli/src/chantier/playbook/copilot-models.json`; the three `skills` rows name `configure`, t3code's mark goes `proved` to `untested`; the install script's dry run prints five `would link` lines in the order chantier, chief-of-staff, configure, griller, status and creates no folder; "four skills" remains only in `AGENTS.md:347` (the past measure the specification keeps) and as the negative assertion in `test_card_homes.py:276`.
 PASS.
 
-## 2. The card (55f9b45)
-Commands: read `skills/chantier/references/configure.md` whole; python link check of the skill and the card; grep of each required word in the card.
-Output:
-- six parts: `## 1. Read first` (playbook, host models, host ask-questions), `## 2. Ask` (1 Models, 2 Fallbacks, 3 Context size, 4 Not asked), `## 3. Restate, then ask for the yes`, `## 4. Write` (`hosts.<host>.roles.<role>.model`, `hosts.<host>.fallback`, `default`, `access`), `## 5. Show the result`, `## 6. When it applies` ("next batch"; "started from now on").
-- word counts in the card: playbook 7, host models 1, host ask-questions 1, `hosts.<host>.fallback` 1, `hosts.<host>.roles.<role>.model` 1, default 3, access 1, restatement 2, yes 3, next batch 1, started from now on 1.
-- links: `skills/configure/SKILL.md ../chantier/references/configure.md True`; card: `concepts.md True`, `topics/config.md True`; `concepts.md` has `## Starting an agent` (line 73) as the card quotes.
-- no host tool named: the card names none (read whole; the guards in `test_card_homes.py` and `test_host_rows.py` pass, claim 5).
-PASS. Observation (not a failure): the spec lists `topics/host-configuration-t3code.md` for an edit; no such file exists at this head (`ls skills/chantier/references/topics | grep -i host` shows none, no file mentions the name); the coder says so in `work/coder/r1.md`. Nothing to edit.
+## 5. The fast tests (a58ca18)
+Command: `uv run --no-sync --project . python -m pytest <tests>/test_plugin_files.py test_launch_modes.py test_cli_stop.py test_host_rows.py test_card_homes.py test_brief_bytes.py test_t3code_host.py -q -p no:cacheprovider`.
+Output: `149 passed in 55.59s`. This is not `just check`: the Driver's pre-push `just check` at this head is not recorded in the notes (the log `work/conflict-resolver/check-6324ed02.log` is of the earlier rebased head 6324ed02: "3283 passed, 39 skipped"), and I do not claim it.
+PASS (for these files).
 
-## 3. The host rows (55f9b45)
-Command: `CHANTIER_HOST=<host> uv run --no-sync --project . chantier host models` and `... host skills`, for claude, copilot, t3code (all exit 0).
-Output (quoted lines):
-- claude models: "Accepted: `claude-opus-5-5` (Claude Opus 5.5), `claude-sonnet-5-5` (Claude Sonnet 5.5), `claude-haiku-5-5` (Claude Haiku 5.5); the name works too." then "This path was never tried for real here."
-- copilot models: "Offered models: `skills/chantier/scripts/cli/src/chantier/playbook/copilot-models.json` (plugin root): each `id` (name in lower case), `name`, status, plans." then the never-tried sentence. `ls -l` of that file: 17073 bytes, it exists.
-- t3code models: row `Models (proved)`, unchanged (names `orchestrator_capabilities`).
-- skills rows: claude "`/chantier:chantier` ..., `/chantier:configure`, `/chantier:griller`, `/chantier:status`" (names the five commands, does not write the word "five"); copilot "The same five skills ... `skills/configure` ..."; t3code "The same five skills: ... `skills/configure` ..." under the header `The skills (untested)`. Each not-proved row ends "This path was never tried for real here."
-PASS. Note: the Claude Code row lists five names without the word "five"; the count is carried by the list.
-
-## 4. The five-skill ripple (55f9b45)
-Commands and output:
-- `scripts/version.py` line 39: `(ROOT / "skills" / "configure" / "SKILL.md", rf"^chantier-version: {V}$", 1),` once (the path is written as parts, so a grep of the joined path finds 0).
-- `scripts/install_t3code_skills.py` line 12: `SKILLS = ("chantier", "chief-of-staff", "configure", "griller", "status")`; run with `--dest <scratchpad>/skills-dest --dry-run` (writes nothing; the dest folder was not created): five `would link ...` lines, in that order. Nothing of `~/.agents/skills/` touched.
-- `grep -rniE "four skills|..."` over the repo excluding `.git`, `.venv`, `docs/proofs/`: two lines only, `AGENTS.md:346` ("in each of the four skills", the past measure sentence) and `skills/chantier/references/topics/config.md:3` ("Four layers, weakest to strongest": config layers, not skills). No "four skills" left.
-- `AGENTS.md` lines 28-30: "`/chantier:configure` session's own edit of the project's `chantier.yaml`, after the user's yes (an agent's file edit, not the CLI's)".
-PASS.
-
-## 5. The fast tests (55f9b45)
-Command: `uv run --no-sync --project . python -m pytest test_plugin_files.py test_launch_modes.py test_cli_stop.py test_host_rows.py test_card_homes.py test_brief_bytes.py test_t3code_host.py -q -p no:cacheprovider` (all under `skills/chantier/scripts/cli/tests/`), in the worktree.
-Output: `149 passed in 36.65s`. The gate log the brief cites (check-55f9b451.log): `3138 passed, 39 skipped in 281.73s`; CI green on the five checks (brief).
-PASS.
-
-## 6. Dry walk of the card against `playbook` (55f9b45)
-Command: `CHANTIER_HOST=claude uv run --no-sync --project . chantier --project <planning surface>/projects/chantier playbook` (read-only, exit 0); copilot and t3code also run.
-Output (claude):
-- first line: `playbook: projects/chantier/chantier.yaml, <repo>/chantier.yaml, valid, host claude` (copilot and t3code: `host copilot`, `host t3code`).
-- each role's line, sixteen roles, e.g. `coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)`.
-- `escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (...); debugger opus (...)`.
-- `fallback: (none)`.
-- also `limits: specifying 4, markers 0; batch slots 4`, `long gate`, `timing`, `events` lines.
-Every element the card asks the session to read is in the output. PASS. Observation (not a failure): on all three hosts a role's `model=` prints `(its file's)`, not a model name, while card 2.1 says "The recommendation for a role is the default `playbook` prints for it". The concrete default comes from `host models` (Claude: Opus 5.5 for the spec roles, Sonnet 5.5 for the others), which part 1 of the card also reads, so a session must join the two outputs.
+## 6. The PR description (a58ca18): FAILS
+Command: `gh pr view 516 --json body -q .body | grep -n "26,800\|55f9b45\|a58ca18"`; read `pr-body.md`.
+Output (the posted body, lines 44, 83-88): "The Chief of Staff's and the Foreman's brief size ceilings in `test_brief_bytes.py` rise by 100 and 200 bytes (26,800 and 24,600)" and "Tests: ... `test_brief_bytes.py`" in Changes; the Test plan names `55f9b45` for tests, gates, evidence, review, verification and CI. At the head, `test_brief_bytes.py` is not in the CR's diff (claim 1) and the ceilings are 9_100 / 5_700 / 6_800 from the base. So the description states a delivered change the head does not carry, and its proofs name a SHA that is no longer the head, with no `carried from <sha7>` line giving the reason (valid after a clean rebase; this move was a conflict move).
+FAIL: `help verifier-description`: "inconsistent with the diff at the pushed head" and "a proof does not name its SHA".
 
 ## UNVERIFIED
-The interview itself (a host's question tool, the free answer, the user's yes, the edit of `chantier.yaml`, the second `playbook`) cannot be run here: no host question tool and no real session. It is UNVERIFIED on Claude Code, Copilot and T3 Code, as the spec's Known gaps say; the PR keeps that gap and the T3 Code `skills` row stays `untested`. Not a claim.
+The interview itself (a host's question tool, the free answer, the user's yes, the edit of `chantier.yaml`, the second `playbook`) cannot be run here: no host question tool and no real session. UNVERIFIED on Claude Code, Copilot and T3 Code, as the specification's Known gaps say and the PR keeps. Not a claim.
 
-VERIFIED
+The CR's code, card, host rows and tests do what the specification says at a58ca18. The only failure is the PR description, which the Driver can fix at once (drop the `test_brief_bytes.py` ceiling bullet and its Changes mention, and carry or renew the proofs' SHAs: `just check` at the new head, CI at the new head, the inspector's approval of the move at a58ca18, this verdict).
+
+NOT VERIFIED
