@@ -76,10 +76,10 @@ The change is advice and printed lines read from the record and the journal, plu
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_stack_due.py`, the new `test_next_stack_upkeep.py`, `test_stack_shape.py`, `test_judge.py`, and the scenario's stack unit
+- [x] Local gates at `8a74b97`: `just check` pass (3498 passed, 39 skipped); `just eval-dry-run` pass (31 of 31)
+- [ ] Evidence: before at `022626f`, after at `8a74b97`
+- [x] Review: approved at `022626f` (the round's worktree, committed as `8a74b97`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
