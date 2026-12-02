@@ -1,139 +1,81 @@
 # CR-538 verification
 
-Head: fd6529ab7c242568f3151877c0d1848d8a93c4ba
+Head: 89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab
 
-PR https://github.com/gsemet/chantier/pull/515 (draft); `gh pr view 515 --json headRefOid` →
-`fd6529ab7c242568f3151877c0d1848d8a93c4ba`. Every claim below is judged at `fd6529ab` with the
-worktree's real CLI, `uv run --no-sync --project <worktree> chantier` (written `chantier`), run
-from throwaway repositories under `<CR folder>/work/scratch/v/` (removed afterwards), never the
-live planning folder. Host chosen with `CHANTIER_HOST`. Worktree `git status --short` empty before
-and after. `just check` and the long gate were not run (gate waived, O-11, stack: validated by
-CR-548); the Driver's gate log `check-fd6529ab.log` ends `Success: no issues found in 567 source
-files`. The previous matrix probe, `work/verifier/matrix-r1.md` (same head), is consistent with
-every cell re-run here.
+PR https://github.com/gsemet/chantier/pull/515 (draft), `gh pr view 515 --json headRefOid` ->
+`89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab`, base `chantier/batch-33/cr-536-a-griller-s-brief-states-its-session-tit`.
+
+This head is a conflict-resolved restack of the CR (patch `fd6529ab`, judged VERIFIED before) onto a new base
+(`691f916c` -> `6bf92dc1`). `git range-diff fd6529ab~1..fd6529ab 89aecc56~1..89aecc56` shows the patch changed
+in the cards, `test_brief_bytes.py` and `topics/config.md`; `git diff --name-only 691f916c 6bf92dc1` shows the
+base brought ~150 changed files, among them `AGENTS.md`, `CONTRIBUTING.md`, `concepts.md`, `foreman.md`,
+`hosts/t3code.json`, `topics/direct-mode-back.md`, `foreman-start.md`, `commands/brief.py`, `playbook/lines.py`,
+`roles.yaml`, `test_brief_bytes.py`. Every claim below touches one of them, so every claim is judged again at
+`89aecc56`, none is carried. Method: the worktree's CLI, `uv run --no-sync --project <worktree> chantier`
+(written `chantier`), on throwaway repositories under `<CR folder>/work/scratch/v/` (removed afterwards), never
+the live planning folder; host by `CHANTIER_HOST`. Worktree `git status --short` empty before and after.
+`just check` ran here at the head (claim 10). Not run: `just eval-dry-run` and the long gate (the gate is waived,
+O-11, stack: validated by CR-548; the dry-run log in the facts is at `fd6529a`).
 
 ## 1. The `fallback` key: accepted, refused with file, line and reason. PASS
 
-SHA fd6529ab. Scratch external surface `s/` (project `demo`, clone `projects/demo/.repo`); file
-`projects/demo/.repo/chantier.yaml` (repository layer), `chantier --project demo playbook`:
+SHA 89aecc56. Scratch external surface `s/` (project `demo`, repository layer `projects/demo/.repo/chantier.yaml`),
+`chantier --project projects/demo playbook | grep ...`:
 
 ```
-== claude list [sonnet, haiku]                -> fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]   exit 0
-== copilot list [claude-sonnet-5.5, gpt-5.3-codex] (catalogue ids) -> accepted, exit 0
-== t3code list [openai/gpt-5, sonnet] (provider/model) -> accepted, exit 0
-== empty (claude): fallback: []
-playbook: the configuration (projects/demo/.repo/chantier.yaml) is not valid (1 problems)
-projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: is a list of one or more models: `[a, b]` or `- a` lines
-exit 2
-== scalar (claude): fallback: sonnet
-projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: is a list of one or more models: `[a, b]` or `- a` lines
-exit 2
-== duplicate (claude): fallback: [sonnet, claude-sonnet-5-5]
-projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: "claude-sonnet-5-5" is listed twice (claude-sonnet-5-5)
-exit 2
-== unknown (claude): fallback: [sonnet, gpt-9]
-projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: model "gpt-9" is unknown on Claude Code; known: claude-opus-5-5 (Claude Opus 5.5), claude-sonnet-5-5 (Claude Sonnet 5.5), claude-haiku-5-5 (Claude Haiku 5.5)
-exit 2
-== inherit-t3 (t3code): fallback: [inherit]
-projects/demo/.repo/chantier.yaml:3: hosts.t3code.fallback: "inherit" is the parent's own model on T3 Code: a fallback names another model
-exit 2
-== sibling (claude): fallbacks: [sonnet]
-projects/demo/.repo/chantier.yaml:3: host "claude": unknown key "fallbacks": one of roles, timing, fallback
-exit 2
+== claude [sonnet, haiku]  -> fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]  exit 0
+== copilot [claude-sonnet-5.5, gpt-5.3-codex] -> fallback: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5), gpt-5.3-codex (gpt-5.3-codex, GPT-5.3-Codex) [repository]  exit 0
+== t3code [openai/gpt-5, sonnet] -> fallback: openai/gpt-5 (openai/gpt-5, openai/gpt-5), sonnet (sonnet, sonnet) [repository]  exit 0
+== empty []        projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: is a list of one or more models: `[a, b]` or `- a` lines   exit 2
+== scalar sonnet   projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: is a list of one or more models: `[a, b]` or `- a` lines   exit 2
+== [sonnet, claude-sonnet-5-5]  projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: "claude-sonnet-5-5" is listed twice (claude-sonnet-5-5)   exit 2
+== [sonnet, gpt-9] projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback: model "gpt-9" is unknown on Claude Code; known: claude-opus-5-5 (Claude Opus 5.5), claude-sonnet-5-5 (Claude Sonnet 5.5), claude-haiku-5-5 (Claude Haiku 5.5)   exit 2
+== t3code [inherit] projects/demo/.repo/chantier.yaml:3: hosts.t3code.fallback: "inherit" is the parent's own model on T3 Code: a fallback names another model   exit 2
+== fallbacks: [sonnet] projects/demo/.repo/chantier.yaml:3: host "claude": unknown key "fallbacks": one of roles, timing, fallback   exit 2
 ```
 
 ## 2. Layers and `default`. PASS
 
-SHA fd6529ab. Same scratch surface; root `chantier.yaml` (surface), `projects/demo/chantier.yaml`
-(surface project), `projects/demo/.repo/chantier.yaml` (repository); `CHANTIER_HOST=claude
-chantier --project demo playbook | tail -1`:
+SHA 89aecc56. Files: root `chantier.yaml` (surface), `projects/demo/chantier.yaml` (surface project),
+`projects/demo/.repo/chantier.yaml` (repository); `CHANTIER_HOST=claude chantier --project projects/demo playbook | tail -1`:
 
 ```
-== one layer | root=[sonnet, haiku] project=- repo=-
-fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [surface]
-== replaced whole | root=[sonnet, haiku] project=[haiku] repo=-
-fallback: haiku (claude-haiku-5-5, Claude Haiku 5.5) [surface project]
-== repository wins | root=[sonnet] project=[haiku] repo=[opus, sonnet]
-fallback: opus (claude-opus-5-5, Claude Opus 5.5), sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) [repository]
-== default takes back | root=[sonnet] project=[haiku] repo=default
-fallback: (none)
-== null takes back | root=[sonnet] project=[haiku] repo=null
-fallback: (none)
-== host reset ~ | root=[sonnet] project=- repo=~      (hosts: claude: ~)
-fallback: (none)
-== set after reset | root=[sonnet] project=default repo=[haiku]
-fallback: haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]
-(exit 0 each)
+one layer   root=[sonnet, haiku]                              -> fallback: sonnet (...), haiku (...) [surface]
+replaced    root=[sonnet, haiku] project=[haiku]               -> fallback: haiku (claude-haiku-5-5, Claude Haiku 5.5) [surface project]
+repo wins   root=[sonnet] project=[haiku] repo=[opus, sonnet]  -> fallback: opus (...), sonnet (...) [repository]
+default     root=[sonnet] project=[haiku] repo=default          -> fallback: (none)
+null        same with null                                      -> fallback: (none)
+tilde       root=[sonnet] repo=~                                -> fallback: (none)
+set after   root=[sonnet] project=default repo=[haiku]          -> fallback: haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]
+host reset  root=[sonnet], repo `hosts: claude: ~`              -> fallback: (none)
 ```
-
-`config/chantier.defaults.yml` ships no list: with no user file, `fallback: (none)` on all three
-hosts (claim 3).
 
 ## 3. `playbook`'s `fallback:` line per host, right after `escalate:`. PASS
 
-SHA fd6529ab. `chantier --project demo playbook | grep -E "^(escalate|fallback|coder)"`.
-
-Shipped defaults, no user file:
-
-```
-== claude
-escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (...); debugger opus (...)
-fallback: (none)
-exit 0
-== copilot
-escalate: coder claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); ...
-fallback: (none)
-exit 0
-== t3code
-escalate: coder inherit (inherit, Inherit parent thread); ...
-fallback: (none)
-exit 0
-```
-
-A list on each host, and `hosts.copilot.roles.coder.agent: my-coder`:
+SHA 89aecc56. Shipped defaults, no user file (`... playbook | grep -E "^(escalate|fallback)"`): claude, copilot and
+t3code each print their `escalate:` line then `fallback: (none)`. With a list on each host and
+`hosts.copilot.roles.coder.agent: my-coder`:
 
 ```
-== claude
-coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
-fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]
-== copilot
-coder: agent=my-coder [repository] model=(its file's)
-fallback: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5), gpt-5.3-codex (gpt-5.3-codex, GPT-5.3-Codex) [repository]; no fallback for coder: its own agent
-== t3code
-coder: agent=coder model=(its file's) escalation=inherit (inherit, Inherit parent thread)
-fallback: openai/gpt-5 (openai/gpt-5, openai/gpt-5), sonnet (sonnet, sonnet) [repository]
-(exit 0 each)
+== claude   fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]
+== copilot  coder: agent=my-coder [repository] model=(its file's)
+            fallback: claude-sonnet-5.5 (...), gpt-5.3-codex (gpt-5.3-codex, GPT-5.3-Codex) [repository]; no fallback for coder: its own agent
+== t3code   fallback: openai/gpt-5 (openai/gpt-5, openai/gpt-5), sonnet (sonnet, sonnet) [repository]
 ```
 
-Invalid list without `--batch`: refused, exit 2 (claim 1). With `--batch`: claim 4.
+## 4. The live read: batch opened, then the list added; briefs and record unchanged. PASS
 
-## 4. The live read: batch opened, then the list added. PASS
-
-SHA fd6529ab. Scratch in-project repository `m/` with a bare origin (an external surface's `open`
-is refused while its writer is not running: `open: the surface's writer is not running: nothing
-written; ...`, so the batch flow ran in-project, as in matrix-r1):
+SHA 89aecc56. Scratch in-project repository `m/` with a bare origin (`CHANTIER_HOST=claude`):
 
 ```
-$ CHANTIER_HOST=claude chantier open --default-branch main
-opened batch-01 on claude: no CR, paused, 4 slots, parallel, steering foreman
-$ chantier order add --note .agents/changes/3-ready/001-probe --batch batch-01
-added CR-101, queued
+$ chantier open --default-branch main        -> opened batch-01 on claude: no CR, paused, 4 slots, parallel, steering foreman
+$ chantier order add --note .agents/changes/3-ready/001-probe --batch batch-01   -> added CR-101, queued
 $ chantier foreman set probe-session --batch batch-01 --epoch 1
-foreman probe-session epoch 1
-$ chantier take CR-101 --batch batch-01 --epoch 1
-lease: 1 (pass --lease 1 on your commands; ...)
-```
-
-Before the list:
-
-```
-$ chantier playbook --batch batch-01 | tail -1
-fallback: (none)
-$ chantier brief cr-driver CR-101 --lease 1 --batch batch-01
-Read .../m/.git/chantier/briefs/m/batch-01/CR-101-cr-driver.md whole, first.
-$ sha256sum <brief> .agents/changes/4-batch/batch.json
-273356c1effaaf8c17b932f2de0476fea39859f1729022b94c4eba24711ae04f  CR-101-cr-driver.md
-35ae040535c3f5e2babcce1c9320806fcf27141322ad1a8a1bed6dfd1f416723  batch.json
+$ chantier take CR-101 --batch batch-01 --epoch 1   -> lease: 1 ...
+$ chantier playbook --batch batch-01 | tail -1      -> fallback: (none)
+$ chantier brief cr-driver CR-101 --lease 1 --batch batch-01 ; sha256sum <brief> batch.json
+c9b4054bc7126d970285bfb807866f9a7ae5bf34aaf3c21de53f5123160c1e89 *.git/chantier/briefs/m/batch-01/CR-101-cr-driver.md
+5b20c973755bd5ac0cf5d4d98dbb36bf23c64b51694a19a5a33486a497b30bd7 *.agents/changes/4-batch/batch.json
 ```
 
 Then `chantier.yaml` = `hosts.claude.fallback: [sonnet, haiku]`:
@@ -141,195 +83,114 @@ Then `chantier.yaml` = `hosts.claude.fallback: [sonnet, haiku]`:
 ```
 $ chantier playbook --batch batch-01 | tail -1
 fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]
-$ chantier brief cr-driver CR-101 --lease 1 --batch batch-01      (brief rewritten)
-$ sha256sum ...
-273356c1effaaf8c17b932f2de0476fea39859f1729022b94c4eba24711ae04f  CR-101-cr-driver.md   (same)
-35ae040535c3f5e2babcce1c9320806fcf27141322ad1a8a1bed6dfd1f416723  batch.json            (same)
-$ cmp <brief> <copy before> && echo "brief bytes identical"
-brief bytes identical
-$ grep -c -i fallback .agents/changes/4-batch/batch.json
-0
-$ grep -n -i "fallback\|sonnet\|haiku" <brief>
-42:3. No fallback but the user's own list.      (the floor only, no list)
+$ chantier brief cr-driver CR-101 --lease 1 --batch batch-01 ; sha256sum ...   (the same two hashes)
+$ cmp <brief> <copy before>  -> brief bytes identical
+$ grep -c -i fallback .agents/changes/4-batch/batch.json -> 0
+$ grep -n -i "fallback\|sonnet\|haiku" <brief> -> 42:3. No fallback but the user's own list.   (the floor only)
 ```
 
-Invalid list under `--batch`:
-
-```
-fallback: [sonnet, sonnet] -> fallback: not readable: chantier.yaml:3: hosts.claude.fallback: "sonnet" is listed twice (claude-sonnet-5-5)   exit 0
-fallback: []               -> fallback: not readable: chantier.yaml:3: hosts.claude.fallback: is a list of one or more models: `[a, b]` or `- a` lines   exit 0
-```
+Invalid list under `--batch`: `fallback: not readable: chantier.yaml:3: hosts.claude.fallback: "sonnet" is listed
+twice (claude-sonnet-5-5)` and `... is a list of one or more models: ...` (exit 0 each). Without `--batch` the same
+file is refused: `playbook: the configuration (chantier.yaml) is not valid (1 problems)`, exit 2.
+`test_brief_bytes.py::test_a_fallback_list_adds_nothing_to_a_brief[cr-driver|foreman]` PASSED (claim 5's run).
 
 ## 5. The board's save keeps the list and judges it. PASS
 
-SHA fd6529ab. Scratch surface `s/`, writer recorded live for the calling process (as the tests'
-`live_writer` does); a script calls `edit.config_view` then `edit.edit_surface_file` (the write
-path the board's `config.put` runs) with `claude coder model = haiku`:
+SHA 89aecc56. From `skills/chantier/scripts/cli`:
+`uv run --no-sync pytest -v -p no:cacheprovider -k fallback tests/test_board_config.py tests/test_playbook_edit.py ...`:
 
 ```
---- projects/demo/chantier.yaml before
-# mine
-board:
-  port: 8123 # kept
-hosts:
-  claude:
-    fallback: [sonnet, haiku] # mine too
---- after the save
-# mine
-board:
-  port: 8123 # kept
-hosts:
-  claude:
-    fallback: [sonnet, haiku] # mine too
-    roles:
-      coder:
-        model: haiku
+test_board_config.py::test_the_configuration_is_written_or_refused_through_the_cli[keeps fallback] PASSED
+test_board_config.py::test_the_configuration_is_written_or_refused_through_the_cli[bad fallback] PASSED
+test_playbook_edit.py::test_the_surface_file_edit_keeps_comments_and_removes_what_it_empties[start3-...fallback...] PASSED
+test_playbook_edit.py::test_a_save_judges_the_fallback_list_the_file_holds_and_writes_nothing_on_a_bad_one PASSED
+================ 15 passed, 83 deselected in 70.33s ================   (the -k fallback tests of five files)
 ```
-
-A bad list in the file: the save is refused and the file unchanged:
-
-```
-sha256 before 1656dd0bd43a8ae25c39fcf95b0554cfc8c4256f1d0b1d66597f54ee9673cb66
-refused: projects/demo/chantier.yaml:3: hosts.claude.fallback: "sonnet" is listed twice (claude-sonnet-5-5)
-sha256 after  1656dd0bd43a8ae25c39fcf95b0554cfc8c4256f1d0b1d66597f54ee9673cb66
-```
-
-Through a real `config.put` over the server: `test_board_config.py` "keeps fallback" and "bad
-fallback" (run in claim 10).
 
 ## 6. Floor 3. PASS
 
-SHA fd6529ab.
+SHA 89aecc56.
 
 ```
-$ grep -n "^3\." skills/chantier/references/floor.md
-7:3. No fallback but the user's own list.
-$ grep -n "No fallback" skills/chantier/scripts/cli/tests/test_card_homes.py
-18:    3: "No fallback but the user's own list.",
+$ grep -n "^3\." skills/chantier/references/floor.md   -> 7:3. No fallback but the user's own list.
+$ grep -n '3: "' skills/chantier/scripts/cli/tests/test_card_homes.py -> 18:    3: "No fallback but the user's own list.",
 ```
 
-No other floor line changed (`git diff 691f916c fd6529ab -- skills/chantier/references/floor.md`:
-one line). Every brief carries it (claim 4: line 42 of the Driver's brief).
+Floor 3 is in the Driver's brief (claim 4, line 42).
 
-## 7. The rule files: no bare "No fallback" where the exception applies; "Not edited" still do. PASS
+## 7. The rule files: no bare "No fallback" where the exception applies; "Not edited" files still say it. PASS
 
-SHA fd6529ab.
+SHA 89aecc56.
 
 ```
-$ grep -n -i "no fallback\|no-fallback" AGENTS.md CONTRIBUTING.md docs/agents-and-models.md docs/protective-rules.md
-AGENTS.md:376:- No fallback but the user's own `fallback` list: when a limit refuses a model, the next model of
-CONTRIBUTING.md:197:The design rule that shapes everything: **no fallback** but the user's own list. When a tool, ...
-docs/agents-and-models.md:3:... the fallback models you list for a limit, and the no-fallback rule.
-docs/agents-and-models.md:185:**No fallback but your own list:** if a host refuses a model, a tool or an agent, chantier stops
+AGENTS.md:377:- No fallback but the user's own `fallback` list: when a limit refuses a model, the next model of the list the user wrote ... and nothing else; no look-alike model, tool or agent chosen by chantier and no workaround ...
+CONTRIBUTING.md:197:The design rule that shapes everything: **no fallback** but the user's own list. ...
+docs/agents-and-models.md:3: ... the fallback models you list for a limit, and the no-fallback rule.
+docs/agents-and-models.md:185:**No fallback but your own list:** if a host refuses a model, a tool or an agent, chantier stops ...
+docs/agents-and-models.md:126:## Fallbacks      (docs/web-board.md links it as `agents-and-models.md#fallbacks`)
 docs/protective-rules.md:116:| A10 | A second refused start of a worker is never retried without its model or with a model the user did not list. | `held` | floor 3 "No fallback but the user's own list."; `concepts.md` "never retried without the model or with another, but the user's `fallback` list, for a limit" |
 ```
 
-`docs/agents-and-models.md` has a "Fallbacks" section (linked as `#fallbacks` from
-`docs/web-board.md`). The "Not edited" files, unchanged
-(`git diff --stat 691f916c fd6529ab -- review-step.md docs/hosts.md connectors/__init__.py topics/grill-critic.md`: empty):
+Not edited, unchanged (`git diff --stat HEAD~1 HEAD -- review-step.md docs/hosts.md connectors/__init__.py topics/grill-critic.md topics/grill-options.md`:
+empty) and still saying it: `review-step.md:5 ... No fallback.`, `connectors/__init__.py:27 ... no fallback.`,
+`concepts.md:153 ... no stop, no look-alike`, `AGENTS.md:80 ... not a fallback)`.
+`test_card_homes.py::test_no_fallback_states_the_users_list_where_the_exception_applies[AGENTS.md|CONTRIBUTING.md|docs/agents-and-models.md|docs/protective-rules.md|review-step.md|docs/hosts.md]` PASSED (all six).
 
-```
-skills/chantier/references/review-step.md:5:... No fallback. Report a refusal's exact text to your Driver; never work around it.
-docs/hosts.md:17-18: ... An unattended run and a linked worktree are refused in both modes, with no fallback.
-skills/chantier/scripts/cli/src/chantier/connectors/__init__.py:27: connector and all of one repository; no fallback.
-skills/chantier/references/concepts.md:153: ... no stop, no look-alike.
-skills/chantier/references/topics/grill-critic.md:5: ... A host without it: say so, run the default, never a look-alike.
-AGENTS.md:73-74: ... behind a proxy for instance (not a fallback)
-AGENTS.md:80: user's own decision of 2026-11-21, not a fallback)
-```
+## 8. The switch rule is in concepts.md once; host-turn-end.md and the pointer cards. PASS
 
-(`options.md` is `topics/grill-options.md` at this head; no fallback wording in it, unchanged.)
-`test_card_homes.py::test_no_fallback_states_the_users_list_where_the_exception_applies` passes
-(claim 10).
-
-## 8. concepts.md holds the switch rule once; host-turn-end.md. PASS
-
-SHA fd6529ab. `git diff 691f916c fd6529ab -- skills/chantier/references/concepts.md`: the
-"Starting an agent" sentence gains ", but the user's `fallback` list, for a limit (below)" and one
-block follows with "- When: only when the exact text ... names a limit", "- How: run `$CHANTIER
-playbook` ...", "- An agent a limit ended while it worked ...", "- Said, never silent: ... `note
-<cr> "fallback: <role> on <model as printed>; ..."`", "- The return: nothing is recorded ...",
-"- The Foreman: ...", "- The user's own sessions (the Chief of Staff, a Griller, the board's
-Griller) never switch." `chief-of-staff.md` gains the own-session sentence ("resume on
-`<model>`"; start nothing, change no model). `test_the_switch_rule_is_said_once_in_concepts...`
-asserts the `fallback: <role> on <model as printed>` text lives in `concepts.md` only (passes,
-claim 10). The Foreman's `Resume:` line: the card names `help direct-mode`, whose readings include
-`topics/direct-mode-back.md`, which holds it.
-
-```
-$ grep -n "nothing started or restarted" skills/chantier/references/topics/host-turn-end.md
-(no output, exit 1)
-```
-
-host-turn-end.md now reads: "For a limit, restart the Foreman on the next model of the user's
-`fallback` list ([concepts](../concepts.md), "Starting an agent") and tell the user afterwards; for
-any other error, or no list, tell the user in one line ... and start nothing. **Unproved**."
-trouble-worker, lost-restart, escalation and config each gain one sentence pointing to concepts.md.
+SHA 89aecc56. `concepts.md` line 80 gains "but the user's `fallback` list, for a limit (below)" and lines 84-92 hold one
+block: the parent-only rule, "When" (limit text only, floor 9 otherwise), "How" (`playbook`, live `fallback:` line,
+first model not yet refused, list exhausted or `(none)` stops), the host failure restart that counts as the one
+restart, "Said, never silent" (`note <cr> "fallback: <role> on <model as printed>; <preferred model> refused: <exact text>"`),
+"The return", "The Foreman" (new Foreman of the next number, `help foreman-start`, `Resume:` line as `help direct-mode`
+gives it; `topics/direct-mode-back.md:5` holds `Resume:`), "The user's own sessions ... never switch".
+`topics/host-turn-end.md:15-18`: "For a limit, restart the Foreman on the next model of the user's `fallback` list ...
+and tell the user afterwards; for any other error, or no list, tell the user in one line ... and start nothing.
+**Unproved**."; `grep -n "nothing started or restarted"` on it: no match. `chief-of-staff.md:43`: "Your own session refused
+for a limit: ... name the first model of `playbook`'s `fallback:` line in one sentence ("resume on `<model>`"); start
+nothing, change no model." One sentence each in `trouble-worker.md`, `lost-restart.md`, `escalation.md`, `config.md`
+(`git diff -U0`). The "When" bullet uses the new base's host-row pointer style (`$CHANTIER host fallback-start`).
 
 ## 9. The three `fallback-start` host rows. PASS
 
-SHA fd6529ab. From a scratch repository with no batch:
+SHA 89aecc56. `CHANTIER_HOST=<h> chantier --project projects/demo host fallback-start` for claude, copilot, t3code: each
+prints `fallback-start: Start the next model of the user's fallback list (untested)`, a line on how a limit reads
+("no wording of it was observed here"), the start means (Claude Code: `model` of `Agent`, see `model-at-start`; Copilot:
+generic agent with the start value; T3 Code: `delegate_task` `target.model` / `providerInstanceId` and `model`), the
+Foreman start (`start_session` / `create_session` / `t3_thread_launch` `modelSelection`, see `start-foreman`) and ends
+`This path was never tried for real here.`
+`test_host_rows.py::test_the_fallback_start_row_is_on_every_host_untested_and_says_so_through_host[claude|copilot|t3code]` PASSED.
+
+## 10. `just check` and the CR's tests at the head. PASS
+
+SHA 89aecc56. `just check` in the worktree, log `verifier/evidence/check-89aecc5.log`:
 
 ```
-$ for h in claude copilot t3code; do CHANTIER_HOST=$h chantier host fallback-start; done
-== claude
-host: claude (this session)
-fallback-start: Start the next model of the user's fallback list (untested)
-  A limit reads in the refusal or the host's error: a usage, weekly, session or rate limit; no wording of it was observed here.
-  Start the same role again with the `model` parameter of `Agent` set to the next alias of the `fallback:` line (see `model-at-start`).
-  The Foreman: `start_session` with the next model of the list as its `model` (see `start-foreman`).
-  This path was never tried for real here.
+ruff format --check: 824 files already formatted   |  ruff check: All checks passed!
+mypy: Success: no issues found in 575 source files |  uv lock --check ok | biome: Checked 189 files. No fixes applied.
+pytest -q -n auto --dist worksteal: 3250 passed, 39 skipped in 369.12s (0:06:09)
+release-notes: docs/release-notes/2026-11-23-v0.15.1/release-notes.md ok
 exit 0
-== copilot
-fallback-start: Start the next model of the user's fallback list (untested)
-  A limit reads in the refusal or the host's error: a usage, weekly or rate limit, a quota; no wording of it was observed here.
-  A named plugin agent keeps its file's model: start the generic agent with the next start value of the `fallback:` line.
-  The Foreman: `create_session` with the next model of the list as its `model` (see `start-foreman`).
-  This path was never tried for real here.
-exit 0
-== t3code
-fallback-start: Start the next model of the user's fallback list (untested)
-  A limit reads in the refusal or the provider's error: a usage, weekly or rate limit, a quota; no wording of it was observed here.
-  `delegate_task` with the next entry of the `fallback:` line as `target.model`, or `providerInstanceId` and `model` (see `model-at-start`).
-  The Foreman: `t3_thread_launch` with the next model of the list in `modelSelection` (see `start-foreman`).
-  This path was never tried for real here.
-exit 0
-$ python -c "<fallback-start rows' mark in the three host JSONs>"
-claude-code ['untested']
-copilot ['untested']
-t3code ['untested']
 ```
 
-The three `start-foreman` rows already carry the model (`start_session`'s `model`,
-`create_session`'s `model`, `t3_thread_launch`'s `modelSelection`): no host lacks it, so no
-Known gap for it is owed.
+`just check` ran on this machine (Windows) only.
 
-## 10. The CR's tests at the head. PASS
+## 11. The PR description matches the diff and its proofs name this head. FAIL
 
-SHA fd6529ab.
+SHA 89aecc56. `gh pr view 515 --json body` (copy: `verifier/evidence/pr-body-live.md`) is `work/pr-body.md` apart from one
+trailing blank line. Checked against `git diff HEAD~1 HEAD`:
+- key, check, live loader, `read_fallback`, `fallback:` line, `ci_check.py` (the removed `_ci` body and the new `ci_key`
+  body are the same lines), `docs/proofs/<host>.md` (+6 lines each), cards and rules listed: match the diff.
+- FAILS, "The byte ceilings of six briefs are raised ... each measured": at this head
+  `git diff HEAD~1 HEAD -- skills/chantier/scripts/cli/tests/test_brief_bytes.py | grep -E '^[-+] +"'` shows four ceilings
+  moved, not six: `debugger 3_700 -> 3_800`, `verifier 5_500 -> 5_600`, `chief-of-staff 8_900 -> 9_100`, `foreman 6_700 -> 6_800`
+  (stack-driver and qa-driver, raised at `fd6529a`, are not raised here: the new base cut them).
+- Test plan boxes name `fd6529a` ("Local gates at `fd6529a`", "Evidence ... after at `fd6529a`", "Verified at `fd6529a`",
+  "CI green at `fd6529a`") and none says `carried from <sha7>: <reason>`; the head is `89aecc5`, after a conflict-resolved move.
 
-```
-$ uv run --no-sync pytest -q -p no:cacheprovider tests/test_board_config.py tests/test_playbook_edit.py tests/test_card_homes.py tests/test_host_rows.py tests/test_brief_bytes.py tests/test_playbook_layers.py tests/test_playbook_config.py tests/test_playbook_escalation.py
-154 passed in 115.72s (0:01:55)
-```
+Known gaps still true at this head (no real switch run; the board page does not show the list); no screenshot owed
+(no `hooks/` or `status.py` change in `git show --stat HEAD`).
+A description found NOT VERIFIED cancels an earlier VERIFIED (`help verifier-description`): the Driver fixes the
+sentence (four briefs) and the Test plan's SHAs, then a later pass says VERIFIED.
 
-## 11. The PR description matches the diff. PASS
-
-SHA fd6529ab. `gh pr view 515 --json body` equals `work/pr-body.md` (diff after CR stripping:
-only gh's trailing newline). Checked against `git diff 691f916c fd6529ab`:
-- the key, check, live loader, `read_fallback`, the `fallback:` line in `lines.py`/`rules.py`: the
-  diff's `fallback_check.py`, `fallback.py`, `plugin_files.py`, `config.py`, `lines.py`,
-  `rules.py`;
-- "`playbook/ci_check.py` takes the `ci` key check out of `config.py`, unchanged": the removed
-  `_ci` body and the new `ci_key` body are identical line for line;
-- `docs/proofs/<host>.md` headings: 6 lines added in each of the three;
-- "byte ceilings of six briefs are raised": `test_brief_bytes.py` raises stack-driver, qa-driver,
-  debugger, verifier, chief-of-staff, foreman (six);
-- cards and rules listed (concepts, trouble-worker, lost-restart, escalation, host-turn-end,
-  config, chief-of-staff, AGENTS.md, floor.md, CONTRIBUTING.md, agents-and-models.md,
-  protective-rules.md, web-board.md): all in the diff stat, nothing else under the cards;
-- Known gaps (no real switch run; board page does not show the list) are true at this head; no
-  screenshot owed (the CR board pane untouched: no `hooks/` or `status.py` change).
-The Test plan's "Verified" and "CI green" boxes are left `<sha7>` for after this verdict.
-
-VERIFIED
+NOT VERIFIED

@@ -1,6 +1,6 @@
 # Verification of CR-528 (PR #573)
 
-Head: 41d24a5cbd1afac8dc119895899d6a5699bc8381
+Head: 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2
 
 All claims judged at 09a5db202e6c7f462a3bd5b42079b7aac9a70139 (worktree clean at that head, `git status --short` empty
 after every run). Base for the before side and every diff: 5fe4ab77c2d1de5df785f2edc433d55059b13171, the head of CR-535
@@ -122,26 +122,50 @@ Logs of my runs: `work/verifier/check-09a5db20.log`. Screenshots: `work/verifier
   `(CR-528 diagram-align, PR #573, issue #557)`; `grep -n "PR #568\|PR #573" CHANGELOG.md` -> only `11:  (CR-528 diagram-align, PR #573, issue #557)`.
   So the behaviour claims (directive, image link, shared options, one error layout) are carried from 09a5db2/7616b4f: only a changelog line changed.
 
-### Head contains origin/main - FAILED
-- `git merge-base --is-ancestor origin/main HEAD` -> no output, exit 1 (the base branch check `... cr-535-... HEAD` printed `base-ok`).
-  `git log origin/main` now shows `54022def ci: leave the vendored draw.io viewer out of the secret scans` on top: CR-535 is on main (rewritten
-  commits), and 41d24a5 does not contain it.
+## Round 6 at 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2 (earlier claims carried: see each)
 
-### The pushed head is not 41d24a5 - FAILED
-- `gh pr view 573 --json headRefOid,baseRefName` -> `headRefOid 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2`, `baseRefName main`.
-  `git rev-parse origin/chantier/batch-11/cr-528-...` -> `0ba88fbe...` (`docs: name the pull request in the changelog line`, parent 078b7ab0, itself
-  on 54022def, main): the branch was rebased onto main after 41d24a5 and pushed. `git diff --stat 41d24a5 origin/<branch>` is empty (same tree), so the code
-  is the same, but the commits are not.
-- `gh pr view 573 --json statusCheckRollup` at 0ba88fbe: static, static-windows, security, visual, visual-2, viewer-graph `QUEUED`; integration,
-  acceptance, stress `SKIPPED`: not green.
-- The heavy run `gh run view 46823375441` (headSha 41d24a5cbd1afac8dc119895899d6a5699bc8381, workflow_dispatch) concluded `success` (integration, acceptance
-  (trust-security), stress, security, visual, visual-2, viewer-graph, static, static-windows, report, checks, gallery all success), but at a SHA that is no
-  longer the PR's head. No heavy run exists at 0ba88fbe.
+Note: the two "FAILED" claims of the run at 41d24a5 (head not containing origin/main; PR head moved) are superseded by this section.
+
+### Branch, head, history - PROVED at 0ba88fbe
+- `git rev-parse HEAD` and `git rev-parse origin/chantier/batch-11/cr-528-one-model-for-mermaid-plantuml-and-vega-` both print `0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2`; `git status --short` empty.
+- `gh pr view 573 --json headRefOid,baseRefName` -> `{"baseRefName":"main","headRefOid":"0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2"}`.
+- `git merge-base --is-ancestor origin/main HEAD && echo ancestor-ok` -> `ancestor-ok`.
+- `git rev-list --merges origin/main..HEAD` -> empty. `git log --oneline origin/main..HEAD` -> exactly
+  `0ba88fbe docs: name the pull request in the changelog line` and `078b7ab0 feat(render): show Mermaid, PlantUML and chart files like any diagram`.
+- `git diff 41d24a5 0ba88fbe | wc -c` -> `0` (same tree as the head judged before the rebase).
+
+### Changelog line - PROVED at 0ba88fbe
+- `sed -n 11p CHANGELOG.md` -> `  (CR-528 diagram-align, PR #573, issue #557)`; `grep -n "PR #568" CHANGELOG.md` -> no output.
+  `git show --stat 0ba88fbe` -> `CHANGELOG.md | 2 +-` only.
+
+### CI at 0ba88fbe - PROVED
+- `gh pr checks 573`: checks pass, report pass, security pass, static pass, static-windows pass, viewer-graph pass, visual pass, visual-2 pass
+  (integration, acceptance, stress skipping on a PR run; gallery, pages, release, tag-release skipping).
+- `gh run view 46826733738 --json headSha,conclusion,jobs`: `headSha 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2`, `conclusion success`; jobs success:
+  visual, viewer-graph, static-windows, visual-2, security, integration, stress, static, acceptance (trust-security), report, checks, gallery;
+  skipped: toc-loop, perf-547, release-check, tag-release, release, pages.
+
+### Gate preflight at 0ba88fbe - PROVED
+- `work/gates/preflight-0ba88fbe.log`: first line `just preflight at 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2`; last lines `security-scan: passed for commit 0ba88fbe... (blocking findings 0, failures 0)`,
+  `ci-security: passed`, `preflight: visual, viewer-graph, integration, acceptance, report and gallery stages skipped on Windows; CI runs them`, `exit 0`.
+  The skipped stages are covered by the green CI jobs above.
+
+### Behaviour claims (directive, image link, shared options for Mermaid, PlantUML, Vega; one error layout; the `uml` caption) - carried from 09a5db2: same code
+- `git cat-file -t 7616b4f6` -> `commit`; `git diff --stat 7616b4f6 0ba88fbe -- src test` -> empty (no src or test line differs);
+  the only change since 7616b4f6 is `CHANGELOG.md` line 11. The code and tests are those proved at 09a5db2 (174 targeted tests pass, `just check` exit 0,
+  real-Chromium scenarios v35 to v38, sections above) and again by `work/gates/check-41d24a5c.log` (same tree, exit 0). The visual and heavy jobs
+  above ran that same code on Linux and in real VS Code at 0ba88fbe. I did not rerun `just check`: no doubt about the carry.
+
+### PR description - PROVED at 0ba88fbe (re-checked after the body was applied)
+- `gh pr view 573 --json headRefOid,isDraft,updatedAt` -> `headRefOid 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2`, `isDraft true`, `updatedAt 2026-12-02T07:36:47Z`.
+- `gh pr view 573 --json body --jq .body` diffed with `work/pr-body.md`: only a trailing blank line differs.
+- Test plan: `- [x] Changelog: one user-facing line under ## Unreleased` (checked); `- [x] Local gates: just preflight ... passes at 0ba88fbe`;
+  `- [x] CI green at 0ba88fbe: static, static-windows, security, visual, visual-2, viewer-graph, report, checks ... heavy run (... run 46826733738) green: integration, acceptance, stress`
+  (all matching the log and runs proved above). The remaining `7616b4f` mentions say the review of the code was at 7616b4f carried from 09a5db2, which is true.
+- `## Known gaps` now holds only the two gaps still true: no screenshot of a Mermaid image link or a PlantUML directive, and four older visual scenarios failing on Windows without a PlantUML JAR
+  (both proved in the 09a5db2 sections above). `grep -n "PR #568"` on the body prints nothing; no "heavy CI has not run" line.
 
 ## Verdict
-The code claims hold (carried; same tree at the pushed head), but the PR's head (0ba88fbe) is not the head asked to be proved, the local worktree
-branch is behind the pushed branch, and CI at the pushed head is queued, with no heavy run there. Re-verify at 0ba88fbe once the worktree is
-aligned and its CI (heavy included) is green.
+Every code, history, CI, gate and description claim holds at 0ba88fbe.
 
-NOT VERIFIED
-
+VERIFIED

@@ -75,8 +75,7 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` (static stage on Windows) passes at 0ba88fbe (log `work/gates/preflight-0ba88fbe.log`,
-  run in the foreground at this head)
+- [x] Local gates: `just preflight` (static stage on Windows) passes at 0ba88fbe (run in the foreground at this head)
 - [x] Review: inspector approved the one-line `CHANGELOG.md` change (diff reviewed on 7616b4f, now 0ba88fbe, same tree);
   the code was approved at 7616b4f (carried from 09a5db2)
 - [x] CI green at 0ba88fbe: static, static-windows, security, visual, visual-2, viewer-graph, report, checks on the pull request;
