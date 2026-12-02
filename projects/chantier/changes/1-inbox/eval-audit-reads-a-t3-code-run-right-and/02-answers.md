@@ -11,3 +11,9 @@ Owner order (2026-12-02): « Corriges et refait un run. Il faut un support nicke
 - Q7 Tests: `just eval-dry-run` and a few parametrized tests on the new readers.
 
 Grilled enough: yes, the owner's order and the run 6 report (PR 536) hold the facts; nothing left to ask.
+
+- Q8 (taken for the owner) J5's proof of one stack merge: the PRs of the stack are merged with the same `mergedAt` to the second and the last one's base chain ends on the default branch; the Driver checks it against run 4's and run 6's forge data and says in the PR if it does not hold.
+- Q9 (taken for the owner) The audit's start command becomes `uv run --no-sync --project <checkout> python evals/kit/audit.py ...`; the README says to check `uv sync --locked --check` first (exit 0) and that a stale venv is a stop.
+- Q10 (taken for the owner) The stale uvx build refresh is `uvx --refresh --from <checkout> chantier --version`; the Driver proves it on this machine, and if it does not refresh, the CR stops and says so.
+- Q11 (taken for the owner) On T3 Code the opening budget is $30 and the single raise is to $45; a second ask drops the CR, as before.
+- Q12 (taken for the owner) `workflow_dispatch` plus the operator's `gh workflow run ci --ref <head branch>` once per head with no check after 5 minutes is enough; the runbook says so; sandbox only.

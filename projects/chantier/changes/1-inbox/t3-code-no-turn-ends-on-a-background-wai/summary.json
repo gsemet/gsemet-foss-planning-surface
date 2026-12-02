@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "T3 Code: no turn ends on a wait; steering wake 30 min",
+  "summary": "Specified. On T3 Code a Driver polls CI in-turn instead of ending its turn (host row, ci topic, Driver cards); steering wake default 30m; help stack names the 2-PR rebuild limit. Four open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "19fcd84bc8e15ed07a508e9a9a0216061363f18bf545cf4157d5f3bb962b9f7f",
+    "02-answers.md": "90c6b584436d0aaa3269275ac13c31a20d1b896ea0510b43dd25a476943d92b8",
+    "03-change-spec.md": "9deb9b30c691e350ccb701c73628c8e9b7fd8882987ae7d201ff6ecdfba779c2",
+    "intake/request.md": "19fcd84bc8e15ed07a508e9a9a0216061363f18bf545cf4157d5f3bb962b9f7f"
+  },
+  "summarized": "2026-12-02T19:15:29Z"
+}

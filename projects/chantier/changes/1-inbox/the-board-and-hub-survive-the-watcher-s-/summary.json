@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The board and hub survive the watcher's Monitor expiry on T3 Code",
+  "summary": "On Windows the board and hub start outside the watcher's job (breakaway), so a Monitor expiry no longer kills them; the cause is proved first, the run-watcher row says how to re-arm and stays untested.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "79a093203113def8e8f1e1500f41fe6c9b00870b7ff9f264c2f28323f50da3a6",
+    "02-answers.md": "1714b7db6b0a3489f716a80edc57bede67cbd6604a38407368d47f8cebb8c8ce",
+    "03-change-spec.md": "5111c8ebc1157a3e48acc383e01aa18082425ae052d5110351f816d1229c8980",
+    "intake/request.md": "79a093203113def8e8f1e1500f41fe6c9b00870b7ff9f264c2f28323f50da3a6"
+  },
+  "summarized": "2026-12-02T19:15:02Z"
+}
