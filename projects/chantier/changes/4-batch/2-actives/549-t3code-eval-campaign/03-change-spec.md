@@ -1,4 +1,4 @@
-# Run every eval campaign from T3 Code, real-foreman stack first
+# Run the eval campaigns from T3 Code, real-foreman stack first
 
 Short name: `t3-eval`.
 
@@ -10,10 +10,11 @@ at the desk. The owner wants the Chief of Staff to launch and run a campaign fro
 included, with no one at a Claude Desktop desk, and a T3 Code run to be worth the same as a Claude
 Desktop run (answer 1: « Il faut effectivement porter le kit d'éval sur t3code »).
 
-This CR ports the eval kit and every campaign's runbook to T3 Code, both hosts staying supported.
-It does not run the campaign: the proving run (`real-foreman`, stack mode) is a separate act after
-this CR is merged (see "The proving run"). No look-alike run and no workaround: a run that cannot
-follow its runbook on T3 Code fails (AGENTS.md "No fallback").
+This CR ports the eval kit and four campaigns' runbooks (`real-foreman`, `real-direct`, `full`,
+`claude-planted`) to T3 Code, both hosts staying supported (answers 7, 8, 17). It is one CR, kept
+whole on purpose (answer 18). It does not run the campaign: the proving run (`real-foreman`, stack
+mode) is a separate act after this CR is merged (see "The proving run"). No look-alike run and no
+workaround: a run that cannot follow its runbook on T3 Code fails (AGENTS.md "No fallback").
 
 ## What was found (read at `origin/main` c1bd6e2a, 2026-12-02)
 
@@ -39,9 +40,11 @@ and not in the checkout's `HEAD`. The implementer works from `origin/main`.
   them: `skills/chantier/scripts/cli/src/chantier/costs/t3code.py` (CR-537) reads, read-only,
   `orchestration_v2_projection_provider_threads` (T3 thread → provider and Claude session uuid) and
   `orchestration_v2_projection_subagents` (`delegate_task` task → child thread; `children(thread)`,
-  `task(agent)`), under `CHANTIER_T3CODE_DATA` else `~/.t3/userdata`. A `claudeAgent` thread has the
-  same JSONL transcript under `~/.claude/projects/<slug>/<uuid>.jsonl`, with a `subagents/` folder for
-  the provider's own subagents. `$CHANTIER cost` reads a T3 Code batch through that reader.
+  `task(agent)`), under `CHANTIER_T3CODE_DATA` else `~/.t3/userdata`. That module already exposes
+  what the audit needs as public names: `T3Store`, `open_store`, `StoreError`, `Part`, `Task`,
+  `store_dir`. A `claudeAgent` thread has the same JSONL transcript under
+  `~/.claude/projects/<slug>/<uuid>.jsonl`, with a `subagents/` folder for the provider's own
+  subagents. `$CHANTIER cost` reads a T3 Code batch through that reader.
 - A Driver's first user record on T3 Code is `[T3 Code: the agent in T3 thread "<id>" sent this
   message, not the user.]`, a blank line, `Act as the <…> sub-agent for this task.`, a blank line, then
   `chantier <role> for <what>…`. The audit's `PROMPT`/`QA_PROMPT` expressions anchor on `^chantier`
@@ -51,23 +54,36 @@ and not in the checkout's `HEAD`. The implementer works from `origin/main`.
 - `judge.py`, `sandbox.py` (`reset`, `merge`), `sandbox_forge.py` and the forge reads of `audit.py`
   (`gh`, `git ls-remote`) do not depend on the host.
 - T3 Code host rows (`skills/chantier/references/hosts/t3code.json`): `start-foreman`, `heartbeat`,
-  `run-watcher`, `message-limit`, `workspace-trust`, `allow-rules`, `message-driver`, `stop-driver`
-  and others are `untested`; `start-driver`, `model-ran-on`, `list-sessions` are `proved`.
+  `run-watcher`, `message-session`, `message-limit`, `workspace-trust`, `allow-rules`, `message-driver`,
+  `stop-driver` and others are `untested`; `start-driver`, `model-ran-on`, `list-sessions`,
+  `own-session-id` are `proved`.
+- AGENTS.md: "During an eval the main checkout does not change, neither its files nor its branch: any
+  other work goes in a worktree." It also says an eval's workspace is outside the repository and
+  gets the plugin from the user's own install.
+- `ticket-summary` is the one campaign this CR leaves alone: the owner's answers of 2026-11-15 in the
+  P1 `evals-rework` delete it with its kit and setup case, and it is the only campaign no release
+  needs (answer 17).
 - On this machine `evals/kit/eval-root.local.json` exists, `evals/kit/sandbox.local.json` does not
   (the maintainer's sandbox `evals/kit/sandbox.json` is used), `gh` has the `workflow` scope, and
   `evals/results/claims-v0.16.0.md` does not exist.
 
 ## What changes, area by area
 
+This CR changes nothing under the CLI's `src/` (`skills/chantier/scripts/cli/src/`), nothing of CR-524's
+folder and no `ticket-summary` file (answers 16, 17, 19). The Driver may work the areas below in
+parallel through its workers (answer 18).
+
 ### 1. `evals/kit/setup.py`: a host for the campaign
 
 - `setup.py <campaign> <workspace> [--host claude|t3code]`. The host defaults to the campaign's
-  (`claude`; `copilot` for `copilot`, which accepts no other). Every campaign but `copilot` accepts
-  `t3code`: `full`, `real-foreman`, `real-direct`, `claude-planted`, `ticket-summary` (answer 7).
+  (`claude`; `copilot` for `copilot`, which accepts no other). The campaigns that accept `t3code` are
+  `full`, `real-foreman`, `real-direct` and `claude-planted` (answers 7, 17). `ticket-summary` and
+  `copilot` refuse `--host t3code` with one line naming the campaign; `ticket-summary` keeps its
+  setup case untouched.
 - The host goes in `<workspace>.run.json` (`host`), in the printed summary and in the `prompt` line.
 - On `t3code`, setup writes what the host reads from the workspace as it does on `claude`: the same
   allow rules and `CHANTIER_CONFIG_HOME`, in the workspace's `.claude/settings.local.json`, if T3
-  Code's Claude provider reads it. **Not known** (host row `allow-rules`, `workspace-trust`: untested).
+  Code's Claude provider reads it. **Not known** (host rows `allow-rules`, `workspace-trust`: untested).
   The operator's first act, before `preflight`, is to show that `CHANTIER_CONFIG_HOME` is set in its
   shell and that the rules apply; if not, the run stops and is failed, setup is fixed. Nothing is
   worked around (no profile edit, no variable typed by hand).
@@ -82,7 +98,7 @@ and not in the checkout's `HEAD`. The implementer works from `origin/main`.
 - The workspace stays inside the eval root, which T3 Code may trust or not: the operator's report says
   what T3 Code asked, if anything (row `workspace-trust`).
 
-### 2. `evals/kit/audit.py`: the T3 Code run read like the Claude one (answers 1, 11)
+### 2. `evals/kit/audit.py`: the T3 Code run read like the Claude one (answers 1, 11, 19)
 
 The audit marks, on a `t3code` batch, the same checks, rails and scorecard as on `claude`
 (`Checks(scored=True)`), the judge and the cost; "Not audited" no longer prints for `t3code`.
@@ -95,16 +111,19 @@ The audit marks, on a `t3code` batch, the same checks, rails and scorecard as on
   agent's parent is the thread whose `children()` holds it (a delegated task), or the `toolUseId`
   of its `.meta.json` (a native subagent). Only what the batch did counts, from the batch's `created`,
   as on Claude; agents of a reused session are counted apart.
-- **One reader, reached by the root project's environment (answer 11).** The audit carries no second
-  copy of T3 Code's store reading: it imports the one in `chantier/costs/t3code.py`. To reach it, the
-  audit runs in the root project's environment, as `quiz.py` and the dry run do: the audit's command
-  line, in the module's docstring (lines 4 and 5), in `evals/README.md` (lines 194 and 295) and in the
-  runbooks of `real-direct` (line 80) and `real-foreman` (line 89), becomes `uv run --project <this checkout> python evals/kit/audit.py …` in place of `uv run
+- **One reader, reached by the root project's environment (answers 11, 19).** The audit carries no
+  second copy of T3 Code's store reading: it imports the one in `chantier/costs/t3code.py`, through the
+  names that module already has public (`T3Store`, `open_store`, `StoreError`, `Part`, `Task`,
+  `store_dir`). To reach it, the audit runs in the root project's environment, as `quiz.py` and the dry
+  run do: the audit's command line, in the module's docstring (lines 4 and 5), in `evals/README.md`
+  (lines 194 and 295) and in the runbooks of `real-direct` (line 80) and `real-foreman` (line 89),
+  becomes `uv run --project <this checkout> python evals/kit/audit.py …` in place of `uv run
   --no-project python evals/kit/audit.py …`. The runbooks of `full` and `claude-planted` name `audit.py
   <workspace>` without the `uv` line: they gain the same line where they say how to run it, so every
-  runbook gives the one command that works. The `copilot` runbook is unchanged (the Copilot audit is out
-  of scope). The dry run, which already runs in that environment, calls the audit the same way. If
-  `costs/t3code.py` needs a public name for the audit, that is the only CLI change (see "Out of scope").
+  runbook of the four gives the one command that works. The `copilot` runbook is unchanged (the Copilot
+  audit is out of scope). The dry run, which already runs in that environment, calls the audit the same
+  way. If the audit needs a name of `costs/t3code.py` that is not public, the implementer stops and says
+  so: this CR changes no CLI file, and a CLI change would owe the long gate and the tests AGENTS.md names.
 - **The prompt.** `PROMPT`/`QA_PROMPT` read a `chantier <role> for …` first line after the T3 Code
   prefix (the `[T3 Code: …]` line and `Act as the … sub-agent for this task.` removed), on `t3code`
   only. The role checks keep their meaning: J1 (told its role and its brief), J2 (started by the
@@ -126,11 +145,11 @@ The audit marks, on a `t3code` batch, the same checks, rails and scorecard as on
   runs on the T3 environment that holds the threads).
 - Exit codes, `not run` and the output shape are unchanged.
 
-### 3. The runbooks and the evals README: a step per host (answers 8, 15)
+### 3. The runbooks and the evals README: a step per host (answers 8, 15, 17)
 
-`evals/README.md` and the runbooks of `full`, `real-foreman`, `real-direct`, `claude-planted`,
-`ticket-summary` say, for each host-specific step, what to do on Claude Desktop and what on T3 Code. The
-`copilot` runbook is unchanged. The steps:
+`evals/README.md` and the runbooks of `full`, `real-foreman`, `real-direct` and `claude-planted` say,
+for each host-specific step, what to do on Claude Desktop and what on T3 Code. The `copilot` and
+`ticket-summary` runbooks are unchanged, and the README's lines about them stay as they are. The steps:
 
 | Step | Claude Desktop (as today) | T3 Code |
 | --- | --- | --- |
@@ -152,12 +171,20 @@ that `sandbox.py` names on its first line, after the Chief of Staff has read the
 repository: a plan that names anything else stops the launch, and the owner is told. Nothing in the
 sandbox's code changes: this is how the runbooks word who runs the preparation and how.
 
+**The launch condition on the main checkout (answer 20).** The runbooks and the README's preparation
+say, for T3 Code, what AGENTS.md already says: during an eval the main checkout of chantier does not
+change, neither its files nor its branch. The Chief of Staff launches the proving run only when no PR of
+any batch of this machine's chantier checkout can merge meanwhile: batch-33 holds no other open PR to
+merge, and the owner merges nothing on chantier's repository until the run ends. The launch reads
+`status` first and states this condition in the yes ask it puts to the owner; a `status` that shows
+another PR able to merge stops the launch. The operator's report PR is merged only after the run.
+
 The README's "Prerequisites", "A sandbox campaign" (preparation, operator, Auto-fix, host limits), "The
 steps", the kit table (`setup.py`, `audit.py`, the dry run) and "Changing the kit" are changed only
 where a sentence is false on T3 Code or says "Claude Desktop" alone. The report names its host
 (`t3code`); only runs of the same host compare line by line (answer 8): the README says it.
 
-### 4. The operator's rules on T3 Code (answers 2, 3, 4, 5, 12)
+### 4. The operator's rules on T3 Code (answers 2, 3, 4, 5, 12, 21)
 
 The runbooks and README say, for both hosts and in the operator's words:
 
@@ -169,15 +196,19 @@ The runbooks and README say, for both hosts and in the operator's words:
   drops that CR to the trash; past that the run stops and counts as failed.
 - Unattended (answer 3): the run may go on overnight with no one watching; it stops by itself at the
   budget ceiling or at a block it cannot answer by the runbook.
-- **How the owner is told (answer 12).** When the run stops, the operator ends its turn with one line, its
-  last message in its thread, naming the run, the workspace, the reason and the budget spent. The Chief of
-  Staff that launched it watches that thread and tells the owner at once. No other channel is built in this
-  CR (no CLI command, no notification, no new file). The runbooks word the line's four parts and the Chief
-  of Staff's watching of the thread; the host rows the watching relies on are put to the test with the rest
-  (answer 10).
+- **How the owner is told (answers 12, 21).** When the run stops, the operator ends its turn with one
+  line, its last message in its thread, naming the run, the workspace, the reason and the budget spent.
+  The Chief of Staff that launched it keeps the host row `run-watcher`'s 30-minute scheduled check, which
+  reads the operator's thread with `t3_thread_read` and, on a stop, tells the owner at once; the host row
+  `message-session` is relied on for any message the Chief of Staff sends to the operator's session
+  during the run. The host rows relied on are `run-watcher` and
+  `message-session`, both `untested` today; the run puts them to the test (answer 10). A stop that the
+  Chief of Staff did not notice at its next check is a step not done as the runbook says: the run fails.
+  No other channel is built in this CR (no CLI command, no notification, no new file). The runbooks word
+  the line's four parts and the Chief of Staff's check of the thread.
 - A step that cannot be done as the runbook says on T3 Code is a stop and a failed run (answer 10).
 
-### 5. The proving run, the verdict, the report, the claims (answers 5, 6, 9, 10, 13, 14)
+### 5. The proving run, the verdict, the report, the claims (answers 5, 6, 9, 10, 13, 14, 16)
 
 - **The verdict.** A run counts toward v0.16.0 only when it is complete and passes: every CR of the run
   merged, the audit with no failed check and no unknown rail (exit 0), the judge with no `fail`, and the
@@ -188,21 +219,27 @@ The runbooks and README say, for both hosts and in the operator's words:
   run incomplete: it does not count for the release. A judge row `not run` (a CR with no hidden test) is
   not a failure and does not make the run incomplete, as the evals README says. The README and the
   runbooks say both.
-- **The report** is written as on Claude Desktop (evals README, "The report"):
-  `evals/results/real-foreman-<date>-run<n>.md`, the host `t3code` named in `## The run`, and
+- **The report** is written as on Claude Desktop (evals README, "The report"), with the file names `main`
+  has today (answer 17): `evals/results/real-foreman-<date>-run<n>.md` (the pattern is
+  `results/<campaign>-<date>-run<n>.md`), the host `t3code` named in `## The run`, and
   `evals/results/claims-v0.16.0.md` filled as "Before a release: the claims" says, in a worktree of
   chantier's repository on its own branch, with its PR opened by the operator. Merging that PR stays the
-  owner's.
-- **The host rows (answers 10, 14).** The report has one section listing each T3 Code host row the run
-  exercised, one line each: row, what the run did, done as the row says or not. A row done as it says
-  turns `proved` in `skills/chantier/references/hosts/t3code.json` (`mark`), with the report as its
-  proof; a row that fails is a finding, and the run fails when a runbook step cannot be done as written.
-  The `proved` marks go in the operator's report PR, the same PR as the report and
-  `claims-v0.16.0.md`: each mark sits next to its proof and the owner merges one PR. Because the host file
-  is under `skills/`, the operator runs `just check` in that worktree before it opens the PR; the
-  runbook says so.
-- **Nothing cut** (answer 9): this CR meant for batch-33; the release waits for the whole port and then
-  the real-foreman stack run, even past tonight.
+  owner's. `evals-rework` renames these when it is taken; it rebases on this CR.
+- **The claims file has one writer (answer 16).** The operator's report PR is the only writer of
+  `evals/results/claims-v0.16.0.md`. CR-524 (the release) no longer writes "no eval ran": it waits for
+  this CR and for the proving run, and takes the claims file from the operator's merged PR (the owner's
+  word of 2026-12-02 supersedes card-release-Q1 « B. Aucun avant »). A note on CR-524 says so, put there
+  by the Chief of Staff; this CR changes nothing of CR-524's folder.
+- **The host rows (answers 10, 14, 21).** The report has one section listing each T3 Code host row the
+  run exercised, one line each: row, what the run did, done as the row says or not; `run-watcher` and
+  `message-session` are among them (area 4). A row done as it says turns `proved` in
+  `skills/chantier/references/hosts/t3code.json` (`mark`), with the report as its proof; a row that fails
+  is a finding, and the run fails when a runbook step cannot be done as written. The `proved` marks go in
+  the operator's report PR, the same PR as the report and `claims-v0.16.0.md`: each mark sits next to its
+  proof and the owner merges one PR. Because the host file is under `skills/`, the operator runs `just
+  check` in that worktree before it opens the PR; the runbook says so.
+- **Nothing cut** (answer 9): this CR is meant for batch-33; the release waits for the whole port and
+  then the real-foreman stack run, even past tonight.
 
 ### 6. The dry run and the tests
 
@@ -213,9 +250,10 @@ The runbooks and README say, for both hosts and in the operator's words:
   (the run record, the prompt line, the settings), the audit, run as the runbooks run it (answer 11),
   finding the Foreman, a Driver by `delegate_task` and a native worker, scored and green; the host
   mismatch refused; a planted breach caught (a Driver's `git push --force`, J4); an unreadable store (no
-  file, a missing column) refused with its cause and no green audit; the Claude case unchanged.
-- No test is added to `tests/` unless a CLI file changes (this CR changes none). If `chantier/costs/t3code.py`
-  needs a public name for the audit, its tests change with it, parametrized.
+  file, a missing column) refused with its cause and no green audit; `setup.py ticket-summary --host
+  t3code` and `setup.py copilot --host t3code` each refused with one line; the Claude case and the
+  `ticket-summary` setup case unchanged.
+- No test is added to `tests/` and no CLI file changes (answer 19).
 
 ### 7. Docs
 
@@ -234,34 +272,46 @@ not the CLI, and the CLI's read of T3 Code's store is CR-537's.
 | Q4 $20, one raise to $30, then trash; past that, failed | area 4 |
 | Q5 release waits for a complete passing run | area 5 |
 | Q6 report and claims as on Claude Desktop, PR, owner merges | area 5 |
-| Q7 all campaigns, `evals-rework` its own CR | area 1; out of scope |
+| Q7 all campaigns, `evals-rework` its own CR (narrowed by Q17) | areas 1, 3; out of scope |
 | Q8 both hosts, a step per host, host named | area 3 |
 | Q9 nothing cut | area 5 |
-| Q10 untested rows put to the test | area 5 |
+| Q10 untested rows put to the test | areas 4, 5 |
 | Q11 the audit runs in the root project's environment, no second copy of the store reading | areas 2, 6 |
 | Q12 the operator's last line in its thread; the launching Chief of Staff tells the owner; no other channel | area 4 |
 | Q13 a CR trashed after a second `budget:` ask makes the run incomplete; a `not run` judge row does not | area 5 |
 | Q14 the `proved` marks go in the report PR; `just check` run in that worktree | area 5 |
 | Q15 the owner's yes covers the whole preparation, reset included, on the named eval sandbox only | area 3 |
+| Q16 the report PR is the only writer of `claims-v0.16.0.md`; CR-524 waits and takes it; a note on CR-524 | area 5; out of scope |
+| Q17 `ticket-summary` not ported; the campaigns are `real-foreman`, `real-direct`, `full`, `claude-planted`; report and claims files named as `main` has them; `evals-rework` rebases on this CR | areas 1, 3, 5, 6; out of scope |
+| Q18 one CR, the Driver works the areas in parallel through its workers; if it blocks on rounds it stays in the batch | goal; "What changes"; area 6 |
+| Q19 no change to the CLI; no public name added; a need for one is a stop | areas 2, 6; out of scope |
+| Q20 the main checkout does not change during a run: the launch is conditioned on `status`, stated in the yes ask; the report PR merged after the run | area 3; "The proving run" |
+| Q21 the stop reaches the owner through `run-watcher` and `message-session`, both untested and put to the test; an unnoticed stop fails the run | areas 4, 5 |
 
 ## Out of scope
 
-- `evals-rework` (host-named campaigns, P1), `415-eval-operator-from-phone`, `prove-eval-kit-on-host`.
-- The `copilot` campaign and Copilot's audit; the situation quiz (`quiz.py`) and the behaviour measure
-  (`behaviour.py`), which stay Claude Code only.
-- The CLI (`skills/chantier/scripts/cli/src/`) but for a public name `costs/t3code.py` may need; no new
-  command, no new notification channel (answer 12); nothing of CR-524 or the release; T3 Code's own
-  settings or store (read-only); `sandbox.py`'s code (answer 15 changes who runs it, not it).
+- `evals-rework` (host-named campaigns, P1, which deletes `ticket-summary` with its kit and setup case,
+  and renames the report and claims files), `415-eval-operator-from-phone`, `prove-eval-kit-on-host`.
+- The `ticket-summary` campaign (its runbook, kit folder, setup case, dry-run case and README lines stay
+  as they are) and the `copilot` campaign with Copilot's audit; the situation quiz (`quiz.py`) and the
+  behaviour measure (`behaviour.py`), which stay Claude Code only.
+- The CLI (`skills/chantier/scripts/cli/src/`): no change at all, no public name, no new command, no new
+  notification channel (answers 12, 19); nothing of CR-524 or the release (its note, its claims-file
+  wording, is the Chief of Staff's, answer 16); T3 Code's own settings or store (read-only);
+  `sandbox.py`'s code (answer 15 changes who runs it, not it).
 - Other providers than the Claude one on T3 Code: a thread with no Claude transcript is `unknown`
   as in CR-537, never audited from a guess.
 
 ## The proving run
 
-Not a deliverable of this CR's PR: after the merge, and with the main checkout fast-forwarded and nothing
+Not a deliverable of this CR's PR: after the merge, with the main checkout fast-forwarded and nothing
 else changing it, the Chief of Staff launches `real-foreman` in stack mode from T3 Code on the owner's
-yes, and runs the preparation under that yes as area 3 says (automations as T3 Code has them, no board
-left, `sandbox.py reset --yes` on the named eval sandbox after reading its plan, `setup.py … --host
-t3code`). CR-524 waits for its passing report and `claims-v0.16.0.md`.
+yes. The launch conditions of area 3 hold first: `status` shows no other PR of any batch of this
+machine's chantier checkout able to merge, batch-33 holds no other open PR to merge, the owner merges
+nothing on chantier's repository until the run ends, and the yes ask says so (answer 20). Under that yes
+the Chief of Staff runs the preparation as area 3 says (automations as T3 Code has them, no board left,
+`sandbox.py reset --yes` on the named eval sandbox after reading its plan, `setup.py … --host t3code`).
+CR-524 waits for the passing report and `claims-v0.16.0.md` (answer 16).
 
 ## Evidence that proves it
 
@@ -274,20 +324,24 @@ t3code`). CR-524 waits for its passing report and `claims-v0.16.0.md`.
   transcripts and the store), run with the command the runbooks give (`uv run --project <this checkout>
   python evals/kit/audit.py …`), reported in the PR: the steering session and each recorded Driver found,
   none left out, the agent counts equal to the batch's `agent` events, no "Not audited" line.
-- `just scenario`'s long gate is not owed (no CLI change); the long gate Windows run is not owed by a
-  kit-and-docs-only change.
+- No file under the CLI's `src/` is in the diff (`git diff --stat origin/main` shows none): that is why
+  `just scenario`'s long gate and the long gate Windows run are not owed (AGENTS.md: a docs or eval-kit
+  change alone needs none). If a CLI file is in the diff, the change is wrong (answer 19).
 - A check that guards a shipped file reads it at the head under test: the audit's allow-list of roles
   reads `skills/chantier/roles.yaml` and the agents' windows read `agents/*.md` at the head, as today, and
   the T3 store reading is the head's `chantier/costs/t3code.py`, never a copy.
 
 ## Known gaps
 
-- Every T3 Code host row the port relies on for the run (`start-foreman`, the watcher, folder trust, the
-  settings file) is untested; the first run puts them to the test (answer 10).
+- Every T3 Code host row the port relies on for the run (`start-foreman`, `run-watcher`,
+  `message-session`, folder trust, the settings file) is untested; the first run puts them to the test
+  (answer 10).
 - The T3 Code equivalent of Auto-fix, if there is one, is unknown until read.
 - The T3 Code prompt form that starts the operator's skill is unproved until the run.
 
 ## Questions for the Chief of Staff
 
-None: answers 11 to 15 settle the five questions of the first draft (how the audit reaches the store
-reader, how the owner is told, what is "complete", where the `proved` marks go, who does the preparation).
+None: answers 11 to 15 settle the five questions of the first draft, and answers 16 to 21 the six
+points of the spec critic (the claims file's single writer, `ticket-summary` dropped from the port, the
+one-CR scope kept, the CLI-change clause deleted, the main checkout's launch condition, the host rows the
+stop notice relies on).

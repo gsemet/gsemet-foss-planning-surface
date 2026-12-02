@@ -1,0 +1,7 @@
+ci: update the five pinned GitHub Actions
+
+The checks, the release and the site build run on current versions of
+checkout, setup-uv, setup-just, the release action and the Pages
+artifact action, each pinned to a commit.
+
+Assisted-by: Claude:Sonnet-5.5

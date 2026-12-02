@@ -1,0 +1,6 @@
+ci: hold @types/node majors and @types/vscode ranges out of Dependabot
+
+Dependabot stops proposing type definitions that do not match the Node 24
+runtime or that make packaging fail for the supported VS Code versions.
+
+Assisted-by: Claude:Sonnet-5.5
