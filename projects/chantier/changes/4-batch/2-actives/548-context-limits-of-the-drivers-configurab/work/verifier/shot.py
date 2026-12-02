@@ -14,6 +14,7 @@ import websockets
 URL, OUT, PROFILE, SEL, URL2 = sys.argv[1:6]
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PORT = 9341
+CLICK = open(__file__.replace("shot.py", "click.txt"), encoding="utf-8").read()
 
 
 async def main():
@@ -51,9 +52,7 @@ async def main():
             await call("Page.navigate", url=URL2)
             for _ in range(20):
                 await asyncio.sleep(0.5)
-                r = await call("Runtime.evaluate", returnByValue=True, expression=(
-                    "(() => { const b = document.querySelector('[data-tab=\'limits\']');"
-                    " if (!b) return false; b.click(); return true; })()"))
+                r = await call("Runtime.evaluate", returnByValue=True, expression=CLICK)
                 if r.get("result", {}).get("value"):
                     break
             box = None
