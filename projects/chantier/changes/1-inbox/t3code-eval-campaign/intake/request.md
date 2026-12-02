@@ -1,0 +1,3 @@
+# Run an eval campaign from T3 Code, real-foreman first
+
+The owner (2026-12-02), about the release v0.16.0: « Il faut faire une eval avant » (the release is held). The campaign chosen: the quick one, real-foreman in stack mode. Asked who launches it, given that evals/README.md says campaigns start from a Claude Desktop (or Copilot) session and a Foreman campaign at the desk: « Ah il faut que tu puisses la lancer depuis t3. Normalement ça devrait être possible même en remote depuis t3 ». The ask: the Chief of Staff can launch and run an eval campaign from T3 Code, remotely included (no one at a Claude Desktop desk), starting with real-foreman (stack), before the v0.16.0 release.

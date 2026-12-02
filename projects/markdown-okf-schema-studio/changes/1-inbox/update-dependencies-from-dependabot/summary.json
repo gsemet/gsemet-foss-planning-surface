@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Take the eight Dependabot updates in one change",
-  "summary": "Take Dependabot PRs 578-585 in one PR on main: npm, uv and five action majors, locks regenerated, MyST and PlantUML reviews; keep the @types/vscode range, decline @types/node 26; proved by preflight, heavy CI and a Pages dry run.",
+  "summary": "Take Dependabot PRs 578-585 in one PR on main: npm, uv and five action majors, locks regenerated, MyST and PlantUML reviews; keep the @types/vscode range, ignore @types/node majors; proved by preflight, heavy CI and a Pages dry run.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "2d4b30322c231ce8a38112133bab228168f47d4869cebeef6fb876c75d56e355",
-    "02-answers.md": "ed7fc50ef5972ca4bb8bf5d0ebe21501099c5ef0b228dcfcd8126720db61606d",
-    "03-change-spec.md": "a9ff2834a76a6a8105a6a9fc5904e81843e5686a744995bad4ddd3297e164ea7",
+    "02-answers.md": "d1fe23069d45fdb52fcee80fc0fc754238b4cabcc0617ba05d563e2be7f655da",
+    "03-change-spec.md": "38b5412dfe7c4880e976f1377bfd1c0201493e672fd9b345f964dcd4bf07b1c0",
     "intake/request.md": "7c5e28bca993699e455edf3954484f2f6eb579323fbafb879e0ec11e5ef6392d"
   },
-  "summarized": "2026-12-02T11:10:19Z"
+  "summarized": "2026-12-02T11:13:45Z"
 }
