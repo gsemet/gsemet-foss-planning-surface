@@ -1,0 +1,8 @@
+Total: $11.36, no budget
+Foreman $11.36 (100%), Drivers $0.00 (0%), workers $0.00 (0%)
+Most: -
+Foreman: 109 wakes, context 170,974 tokens on average, 266,814 at its peak
+Chief of Staff, steering the batch (outside the budget): $5.44 since the batch opened (187 calls)
+Chief of Staff, grill and specifications with the user (outside the budget): $9.18 since the batch opened (244 calls, 0 spec-writers, 0 spec critics)
+Chief of Staff, whole session: $32.72, context 215,047 tokens; not counted: 4 compactions since the batch opened, which leave no record (about $0.12 each)
+Not counted: compaction calls, which leave no record (about $0.12 each)

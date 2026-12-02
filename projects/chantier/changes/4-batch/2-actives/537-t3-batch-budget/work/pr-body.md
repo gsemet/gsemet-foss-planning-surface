@@ -81,10 +81,10 @@ Users of T3 Code see real cost lines, budget checks and a receipt at close, and 
 
 - [x] New or changed tests (they fail on the previous code): `test_cost_t3code.py` (priced, transcript missing, antigravity, thread not in store, store missing, changed or locked, tied and untied task threads, unpriced model, `status --refresh` with the store readable and unreadable, `close` with and without a readable thread, two threads on one session)
 - [x] Local gates at `a7c63f9`: `just check` pass (3095 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
-- [ ] Evidence: after at `a7c63f9`, real read-only run (above); before at `fd348eb`, refused
+- [x] Evidence: after at `a7c63f9`, real read-only run (above); before at `fd348eb`, refused
 - [x] Review: approved at `a7c63f9`
-- [ ] Verified at `a7c63f9`
-- [ ] CI green at `a7c63f9`
+- [x] Verified at `a7c63f9`
+- [x] CI green at `a7c63f9`: just check (ubuntu, macos, windows), just eval-dry-run and just scenario (ubuntu) pass
 
 ## Internal references
 

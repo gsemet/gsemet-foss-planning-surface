@@ -1,0 +1,24 @@
+batch-33: at least $179.173 over 4650 priced model calls; unknown: a worker's thread: its Claude transcript is gone
+Foreman: $11.362 (387 calls, share not measured)
+  1 agent, 387 calls; model claude-sonnet-5-5; cost: cache reads 56%, cache writes 31%, output 13%, input 0%; 0 of 386 timed calls after the cache expired
+Driver T3 Code task: $37.702 (1394 calls, share not measured)
+  29 agents, 1394 calls; model claude-sonnet-5-5; cost: cache reads 44%, cache writes 37%, output 19%, input 0%; 0 of 1365 timed calls after the cache expired; 4 restarted on a CR that already had one
+Worker chantier:coder: $63.344 (1261 calls, share not measured)
+  25 agents, 1261 calls; model claude-opus-5-5, claude-sonnet-5-5; cost: cache reads 34%, cache writes 41%, output 25%, input 0%; 23 of 1236 timed calls after the cache expired
+Worker T3 Code task: at least $33.621 (603 calls, share not measured; unknown: a worker's thread: its Claude transcript is gone)
+  22 agents, 603 calls; model claude-opus-5-5, claude-sonnet-5-5; cost of the priced calls: cache reads 28%, cache writes 50%, output 22%, input 0%; 0 of 582 timed calls after the cache expired
+Worker chantier:verifier: $19.587 (621 calls, share not measured)
+  25 agents, 621 calls; model claude-opus-5-5, claude-sonnet-5-5; cost: cache reads 31%, cache writes 37%, output 32%, input 0%; 0 of 596 timed calls after the cache expired
+Worker chantier:inspector: $11.307 (316 calls, share not measured)
+  29 agents, 316 calls; model claude-opus-5-5, claude-sonnet-5-5; cost: cache reads 19%, cache writes 62%, output 19%, input 0%; 4 of 287 timed calls after the cache expired
+Worker chantier:investigator: $1.510 (39 calls, share not measured)
+  1 agent, 39 calls; model claude-opus-5-5; cost: cache reads 34%, cache writes 33%, output 33%, input 0%; 0 of 38 timed calls after the cache expired
+Worker chantier:conflict-resolver: $0.740 (29 calls, share not measured)
+  2 agents, 29 calls; model claude-opus-5-5, claude-sonnet-5-5; cost: cache reads 27%, cache writes 46%, output 27%, input 0%; 0 of 27 timed calls after the cache expired
+Orchestration (steering + Drivers): not measured (no parent link on this host)
+Chief of Staff, steering the batch (outside the budget): $5.44 since the batch opened (187 calls)
+Chief of Staff, grill and specifications with the user (outside the budget): $9.18 since the batch opened (244 calls, 0 spec-writers, 0 spec critics)
+Chief of Staff, whole session: at least $32.72, context 215,047 tokens; compactions: not measured on this host; unknown: the Chief of Staff's thread: provider antigravity: no transcript chantier reads
+A cache has expired when the gap from the agent's previous call is over its lifetime: 5 min after a 5-minute cache write, 1 h after a 1-hour one
+Not counted: compaction calls are not measured on this host
+On T3 Code: only the threads of the Claude provider are read; a thread of another provider or one T3 Code's store does not name is unknown, the Driver/worker split is not claimed
