@@ -18,9 +18,9 @@ What `order after <release>` does, by what the release has done:
 Three lines are new, and the refusal for a change request that already stands on the release:
 
 ```text
-order after: <release> has started: the steering session relays the new wait to its Driver (this command sends it nothing)
-order after: <release>'s place and base follow its waits: it now stands on <base>; the stack driver restacks it (`help stack-restack`)
-order add:        <release> does not wait for <cr> (it has started and has done nothing that cannot be undone): order after <release> --add <cr> makes it wait
+<release> has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+<release>'s place and base follow its waits: it now stands on <base>; the stack driver restacks it (`help stack-restack`)
+<release> does not wait for <cr> (it has started and has done nothing that cannot be undone): order after <release> --add <cr> makes it wait
 ```
 
 ```mermaid
@@ -57,6 +57,7 @@ Grade: **1**. Local to the order commands and the cards that quote them; a plain
 - Until the next change lands, the reading of a change request that a started release does not wait for still says "waits for <release>" and names no way out; the line of `order add` and the refusals name the command meanwhile.
 - A release with no PR that a stack or series edit moved has no `restack owed` line of its own: the line `order after` prints and the chain check at `ship` carry it.
 - The relay line is a sentence: nothing records that the steering session relayed it, and the command does not know whether the Driver is blocked on a question.
+- A paragraph of the foreman use-case page is rewrapped with one short line (`stack or a`): cosmetic, left as is.
 - No screenshot is owed: no label of the status files changes.
 
 <details>
