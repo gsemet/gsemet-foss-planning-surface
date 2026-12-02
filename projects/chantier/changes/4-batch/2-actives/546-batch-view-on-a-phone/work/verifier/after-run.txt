@@ -1,0 +1,136 @@
+== [phone] 375x812 fresh context, no t= (after 0c1d4ee)
+[phone] opening STATE: {"scrollTop": 493, "headBottom": 50, "navTop": 739, "progressHeadingTop": 70, "progressHeadingBottom": 85, "tab": "graph"}
+[phone] layout: {"kpis": [{"label": "Slots", "box": [12, -321, 94, -255], "subVisible": false, "meterVisible": false}, {"label": "Working", "box": [102, -321, 184, -255], "subVisible": false, "meterVisible": false}, {"label": "Handed back ready", "box": [192, -321, 273, -255], "subVisible": false, "meterVisible": false}, {"label": "Spent", "box": [281, -321, 363, -255], "subVisible": false, "meterVisible": false}], "kpiTops": [-321], "tabs": [12, -243, 363, -224], "tabSelected": "graph", "graph": [13, -211, 362, 713], "graphWidth": 349, "gscrollOverflowsX": false, "gcol": [12, -243, 363, 750], "prs": [12, 770, 363, 1249], "prsVisible": true, "docOverflowX": false}
+  shot: after-0c1d4ee-phone-open.png
+[phone] In progress heading fully visible below the sticky bar and above the bottom bar: True
+[phone] selected tab graph; four tiles in one row (same top): 4 tiles, tops [-321]
+[phone] tiles with sub-line visible: []; with meter visible: []
+[phone] tab bar top -243 vs tiles bottom -255; PR column top 770 vs graph bottom 713 (document coordinates differ: scrolled by 493)
+[phone] node: {"id": "CR-141", "band": "finished", "chipVisible": false, "chipText": "3-done", "metaVisible": true, "metaText": "r2/3PR$6.82merged 1 h agoLong gate: passed a1f03c9", "metaItemsVisible": ["merged 1 h ago", "Long gate: passed a1f03c9"], "next": null, "folderLabel": "order-tax-rules", "burst": false, "badge": true, "title": true, "step": false, "h": 111}
+[phone] node: {"id": "CR-142", "band": "finished", "chipVisible": false, "chipText": "3-done", "metaVisible": true, "metaText": "r2/3PR$9.35merged 50 min ago", "metaItemsVisible": ["merged 50 min ago"], "next": null, "folderLabel": "persistent-cart", "burst": false, "badge": true, "title": true, "step": false, "h": 92}
+[phone] node: {"id": "CR-144", "band": "progress", "chipVisible": false, "chipText": "2-actives", "metaVisible": false, "metaText": "r2/3PR$11.60", "metaItemsVisible": [], "next": null, "folderLabel": "webhook-backoff", "burst": true, "badge": true, "title": true, "step": true, "h": 79}
+[phone] node: {"id": "CR-146", "band": "progress", "chipVisible": false, "chipText": "2-actives", "metaVisible": false, "metaText": "r1/3$5.20", "metaItemsVisible": [], "next": null, "folderLabel": "payment-api-v3", "burst": false, "badge": true, "title": true, "step": true, "h": 79}
+[phone] node: {"id": "CR-149", "band": "progress", "chipVisible": false, "chipText": "2-actives", "metaVisible": false, "metaText": "r1/3PR$3.45", "metaItemsVisible": [], "next": null, "folderLabel": "negative-stock-fix", "burst": false, "badge": true, "title": true, "step": false, "h": 60}
+[phone] node: {"id": "CR-143", "band": "progress", "chipVisible": false, "chipText": "2-actives", "metaVisible": false, "metaText": "r1/3 1PR$8.10", "metaItemsVisible": [], "next": null, "folderLabel": "search-in-stock-first", "burst": false, "badge": true, "title": true, "step": false, "h": 60}
+[phone] node: {"id": "CR-145", "band": "progress", "chipVisible": false, "chipText": "2-actives", "metaVisible": false, "metaText": "r3/3 1$14.85", "metaItemsVisible": [], "next": null, "folderLabel": "delivery-dates", "burst": true, "badge": true, "title": true, "step": true, "h": 79}
+[phone] node: {"id": "CR-147", "band": "coming", "chipVisible": false, "chipText": "1-pending", "metaVisible": false, "metaText": "r0/3\u2014", "metaItemsVisible": [], "next": "next to start", "folderLabel": "admin-csv-export", "burst": false, "badge": true, "title": true, "step": false, "h": 61}
+[phone] node: {"id": "CR-148", "band": "coming", "chipVisible": false, "chipText": "1-pending", "metaVisible": false, "metaText": "r0/3 5\u2014", "metaItemsVisible": [], "next": null, "folderLabel": "localised-receipts", "burst": false, "badge": true, "title": true, "step": false, "h": 60}
+[phone] bands: [{"id": "finished", "heading": "Finished", "top": -195, "cards": ["CR-141", "CR-142"]}, {"id": "progress", "heading": "In progress", "top": 70, "cards": ["CR-144", "CR-146", "CR-149", "CR-143", "CR-145"]}, {"id": "coming", "heading": "Coming", "top": 525, "cards": ["CR-147", "CR-148"]}]
+[phone] gbar/lvl present: {"gbar": false, "lvl": false}
+[phone] arrows: [{"from": "CR-143", "to": "CR-145", "fromFinished": false, "toFinished": false, "laneRightOfCards": true, "crossesCards": []}, {"from": "CR-145", "to": "CR-148", "fromFinished": false, "toFinished": false, "laneRightOfCards": true, "crossesCards": []}, {"from": "CR-146", "to": "CR-148", "fromFinished": false, "toFinished": false, "laneRightOfCards": true, "crossesCards": []}]
+[phone] heads (data-to): ["CR-145", "CR-148"]
+[phone] graph box (left,right,width) [13, 362, 349]; cards box [29, 312, 283]; main [0, 375]; cards' centre minus main's centre -17
+[phone] arrows leaving a finished CR: []; arrows entering a finished CR: []
+[phone] arrows crossing a card: []
+[phone] lane right of every card for each arrow: [('CR-143', 'CR-145', True), ('CR-145', 'CR-148', True), ('CR-146', 'CR-148', True)]
+  shot: after-0c1d4ee-phone-full.png
+  shot: after-0c1d4ee-phone-top.png
+== [pc] 1400x860 fresh context, no t= (after 0c1d4ee)
+[pc] opening STATE: {"scrollTop": 0, "headBottom": 58, "navTop": null, "progressHeadingTop": null, "progressHeadingBottom": null, "tab": "kanban"}
+[pc] layout: {"kpis": [{"label": "Slots", "box": [280, 143, 543, 247], "subVisible": true, "meterVisible": false}, {"label": "Working", "box": [555, 143, 818, 247], "subVisible": true, "meterVisible": false}, {"label": "Handed back ready", "box": [830, 143, 1093, 247], "subVisible": true, "meterVisible": false}, {"label": "Spent", "box": [1105, 143, 1368, 247], "subVisible": true, "meterVisible": true}], "kpiTops": [143], "tabs": [280, 263, 968, 282], "tabSelected": "kanban", "graph": null, "graphWidth": null, "gscrollOverflowsX": null, "gcol": [280, 263, 968, 1293], "prs": [988, 263, 1368, 742], "prsVisible": true, "docOverflowX": false}
+  shot: after-0c1d4ee-pc-open.png
+  shot: after-0c1d4ee-pc-kanban-default.png
+[pc] default tab with no t= and nothing kept: kanban
+[pc] after clicking Graph: STATE: {"scrollTop": 507, "headBottom": 58, "navTop": null, "progressHeadingTop": 70, "progressHeadingBottom": 85, "tab": "graph"}
+[pc] layout on Graph: {"kpis": [{"label": "Slots", "box": [280, -364, 543, -260], "subVisible": true, "meterVisible": false}, {"label": "Working", "box": [555, -364, 818, -260], "subVisible": true, "meterVisible": false}, {"label": "Handed back ready", "box": [830, -364, 1093, -260], "subVisible": true, "meterVisible": false}, {"label": "Spent", "box": [1105, -364, 1368, -260], "subVisible": true, "meterVisible": true}], "kpiTops": [-364], "tabs": [280, -244, 968, -225], "tabSelected": "graph", "graph": [281, -212, 967, 944], "graphWidth": 686, "gscrollOverflowsX": false, "gcol": [280, -244, 968, 966], "prs": [988, -244, 1368, 235], "prsVisible": true, "docOverflowX": false}
+[pc] kpi tiles 4, sub-lines visible ['Slots', 'Working', 'Handed back ready', 'Spent'], meters visible ['Spent']
+[pc] graph width 686; gcol box [280, -244, 968, 966]; PR column box [988, -244, 1368, 235] (right of the graph column: True)
+[pc] after Graph click: cards box [297, 917, 620], graph box [281, 967, 686], main [248, 1400], centre offset -217
+[pc] arrows on Graph: [{"from": "CR-143", "to": "CR-145", "fromFinished": false, "toFinished": false, "laneRightOfCards": true, "crossesCards": []}, {"from": "CR-145", "to": "CR-148", "fromFinished": false, "toFinished": false, "laneRightOfCards": true, "crossesCards": []}, {"from": "CR-146", "to": "CR-148", "fromFinished": false, "toFinished": false, "laneRightOfCards": true, "crossesCards": []}]
+[pc] arrows crossing a card: []
+[pc] node on Graph: {"id": "CR-141", "band": "finished", "chipVisible": true, "chipText": "3-done", "metaVisible": true, "metaText": "r2/3PR$6.82merged 1 h agoLong gate: passed a1f03c9", "metaItemsVisible": ["r2/3", "PR", "$6.82", "merged 1 h ago", "Long gate: passed a1f03c9"], "next": null, "folderLabel": "order-tax-rules", "burst": false, "badge": true, "title": true, "step": false, "h": 112}
+[pc] node on Graph: {"id": "CR-142", "band": "finished", "chipVisible": true, "chipText": "3-done", "metaVisible": true, "metaText": "r2/3PR$9.35merged 50 min ago", "metaItemsVisible": ["r2/3", "PR", "$9.35", "merged 50 min ago"], "next": null, "folderLabel": "persistent-cart", "burst": false, "badge": true, "title": true, "step": false, "h": 93}
+[pc] node on Graph: {"id": "CR-144", "band": "progress", "chipVisible": true, "chipText": "2-actives", "metaVisible": true, "metaText": "r2/3PR$11.60", "metaItemsVisible": ["r2/3", "PR", "$11.60"], "next": null, "folderLabel": "webhook-backoff", "burst": true, "badge": true, "title": true, "step": true, "h": 112}
+[pc] node on Graph: {"id": "CR-146", "band": "progress", "chipVisible": true, "chipText": "2-actives", "metaVisible": true, "metaText": "r1/3$5.20", "metaItemsVisible": ["r1/3", "$5.20"], "next": null, "folderLabel": "payment-api-v3", "burst": false, "badge": true, "title": true, "step": true, "h": 112}
+[pc] node on Graph: {"id": "CR-149", "band": "progress", "chipVisible": true, "chipText": "2-actives", "metaVisible": true, "metaText": "r1/3PR$3.45", "metaItemsVisible": ["r1/3", "PR", "$3.45"], "next": null, "folderLabel": "negative-stock-fix", "burst": false, "badge": true, "title": true, "step": false, "h": 93}
+[pc] node on Graph: {"id": "CR-143", "band": "progress", "chipVisible": true, "chipText": "2-actives", "metaVisible": true, "metaText": "r1/3 1PR$8.10", "metaItemsVisible": ["r1/3", "1", "PR", "$8.10"], "next": null, "folderLabel": "search-in-stock-first", "burst": false, "badge": true, "title": true, "step": false, "h": 93}
+[pc] node on Graph: {"id": "CR-145", "band": "progress", "chipVisible": true, "chipText": "2-actives", "metaVisible": true, "metaText": "r3/3 1$14.85", "metaItemsVisible": ["r3/3", "1", "$14.85"], "next": null, "folderLabel": "delivery-dates", "burst": true, "badge": true, "title": true, "step": true, "h": 112}
+[pc] node on Graph: {"id": "CR-147", "band": "coming", "chipVisible": true, "chipText": "1-pending", "metaVisible": true, "metaText": "r0/3\u2014", "metaItemsVisible": ["r0/3", "\u2014"], "next": "next to start", "folderLabel": "admin-csv-export", "burst": false, "badge": true, "title": true, "step": false, "h": 93}
+[pc] node on Graph: {"id": "CR-148", "band": "coming", "chipVisible": true, "chipText": "1-pending", "metaVisible": true, "metaText": "r0/3 5\u2014", "metaItemsVisible": ["r0/3", "5", "\u2014"], "next": null, "folderLabel": "localised-receipts", "burst": false, "badge": true, "title": true, "step": false, "h": 93}
+  shot: after-0c1d4ee-pc-graph.png
+  shot: after-0c1d4ee-pc-graph-full.png
+== [phone] light of CR-148 (waits for CR-141, 142, 143, 145, 146)
+[phone] lit: {"cards": "CR-141:- CR-142:- CR-144:- CR-146:- CR-149:- CR-143:- CR-145:- CR-147:- CR-148:-", "arrowsLit": []}
+  shot: after-0c1d4ee-phone-lit.png
+== [pc] light of CR-148 (waits for CR-141, 142, 143, 145, 146)
+[pc] lit: {"cards": "CR-141:hl CR-142:hl CR-144:dim CR-146:hl CR-149:dim CR-143:hl CR-145:hl CR-147:dim CR-148:-", "arrowsLit": ["CR-145>CR-148", "CR-146>CR-148"]}
+  shot: after-0c1d4ee-pc-lit.png
+== [phone] scrollTop assertions
+[phone] after the first show of the Graph: scrollTop 493 (nonzero: True)
+[phone] user scrolls to 40
+[phone] (a1) refresh (spent $63.50 shown): scrollTop 40 -> 40
+[phone] (a2) bands before ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-149,CR-143,CR-145', 'coming:CR-147,CR-148']
+[phone] (a2) bands after  ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145', 'coming:CR-148']
+[phone] (a2) a CR changing state (CR-147 queued -> working): scrollTop 40 -> 40
+[phone] (b1) resize height 812 -> 712: scrollTop 40 -> 40
+[phone] (b2) rotate 375x812 -> 812x375: scrollTop 40 -> 40
+[phone] (b3) rotate back to 375x812: scrollTop 40 -> 40
+[phone] scrollIntoView calls since the opening: 0
+[phone] (b4) rotate and back with overflow-anchor: none, scrollTop 40 -> 40; scrollIntoView calls 0
+[phone] (c1) on Kanban: STATE {'scrollTop': 40, 'headBottom': 50, 'navTop': 739, 'progressHeadingTop': None, 'progressHeadingBottom': None, 'tab': 'kanban'}
+[phone] (c2) back on Graph (scrollTop was 40 on Kanban): STATE {'scrollTop': 40, 'headBottom': 50, 'navTop': 739, 'progressHeadingTop': 523, 'progressHeadingBottom': 538, 'tab': 'graph'}; scrollIntoView calls 0
+== [pc] scrollTop assertions
+[pc] after the first show of the Graph: scrollTop 507 (nonzero: True)
+[pc] user scrolls to 40
+[pc] (a1) refresh (spent $63.50 shown): scrollTop 40 -> 40
+[pc] (a2) bands before ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145', 'coming:CR-148']
+[pc] (a2) bands after  ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145', 'coming:CR-148']
+[pc] (a2) a CR changing state (CR-147 queued -> working): scrollTop 40 -> 40
+[pc] (b1) resize height 860 -> 760: scrollTop 40 -> 40
+[pc] (b2) rotate 1400x860 -> 860x1400: scrollTop 40 -> 40
+[pc] (b3) rotate back to 1400x860: scrollTop 40 -> 40
+[pc] scrollIntoView calls since the opening: 0
+[pc] (b4) rotate and back with overflow-anchor: none, scrollTop 40 -> 40; scrollIntoView calls 0
+[pc] (c1) on Kanban: STATE {'scrollTop': 40, 'headBottom': 58, 'navTop': None, 'progressHeadingTop': None, 'progressHeadingBottom': None, 'tab': 'kanban'}
+[pc] (c2) back on Graph (scrollTop was 40 on Kanban): STATE {'scrollTop': 40, 'headBottom': 58, 'navTop': None, 'progressHeadingTop': 537, 'progressHeadingBottom': 552, 'tab': 'graph'}; scrollIntoView calls 0
+== [phone] no CR in progress: no scroll
+[phone] bands with none in progress: ["finished", "coming"]
+[phone] STATE: {'scrollTop': 0, 'headBottom': 50, 'navTop': 755, 'progressHeadingTop': None, 'progressHeadingBottom': None, 'tab': 'graph'}
+== default-tab rule
+[phone, kept tab kanban] selected tab: kanban; localStorage chantier.batchTab afterwards: kanban; address now: ?p=shop-api&v=batch&t=kanban
+[phone, kept tab gantt, address t=graph] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
+[phone, kept kanban, address t=gantt] selected tab: gantt; localStorage chantier.batchTab afterwards: gantt; address now: ?p=shop-api&v=batch&t=gantt
+[phone, nothing kept, address t=gantt] selected tab: gantt; localStorage chantier.batchTab afterwards: gantt; address now: ?p=shop-api&v=batch&t=gantt
+[phone, nothing kept, no t=] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
+[pc, nothing kept, no t=] selected tab: kanban; localStorage chantier.batchTab afterwards: kanban; address now: ?p=shop-api&v=batch&t=kanban
+[pc, kept tab graph, no t=] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[pc, kept tab gantt, address t=cards] selected tab: cards; localStorage chantier.batchTab afterwards: cards; address now: ?p=shop-api&v=batch&t=cards
+== Gantt and a closed batch's record
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[phone] Gantt: {"svgChildren": 52, "rows": 10, "segments": 47, "arrowPaths": 7, "tab": "gantt"}
+  shot: after-0c1d4ee-phone-gantt.png
+[phone] closed record batch-01 (mobile-app): {"tab": "graph", "bands": ["finished:CR-31,CR-32"], "nodes": 2, "arrows": 0, "figures": 4, "title": "mobile-app/Batch/batch-01closed Mmobile-appno batch + New"}
+  shot: after-0c1d4ee-phone-record.png
+[pc] Gantt: {"svgChildren": 52, "rows": 10, "segments": 47, "arrowPaths": 7, "tab": "gantt"}
+  shot: after-0c1d4ee-pc-gantt.png
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[pc] closed record batch-01 (mobile-app): {"tab": "graph", "bands": ["finished:CR-31,CR-32"], "nodes": 2, "arrows": 0, "figures": 4, "title": "mobile-app/Batch/batch-01closed Mmobile-appno batch + New"}
+  shot: after-0c1d4ee-pc-record.png
