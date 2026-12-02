@@ -13,3 +13,9 @@ Decided by the Chief of Staff with cautious defaults ("Stop les questions"), tak
 Grilled enough: by default (the owner said to stop the questions).
 
 Destination: running batch batch-33.
+
+## Open points of the specification, decided by the Chief of Staff (cautious defaults, taken for the owner, 2026-12-02)
+
+6. release-waits-edit-Q6: **A raw `git push`.** A: acceptable. The record sees a pushed branch only through a `push` or `ship` event and the CLI reads no remote; a release pushed by a raw `git push` would still read as not acted. The specification names it in its Known gaps.
+7. release-waits-edit-Q7: **An unspent approval or procedure word.** A: both count as acts: the edit is refused when either is on the entry. The edit never voids an owner's word.
+8. release-waits-edit-Q8: **The wording of the reading.** A: it changes, because "waits for <release>" says the opposite of the fact. For a CR that the running release does not wait for, it reads `<release> does not wait for it: order after <release> --add <cr>` (the release's own name and the exact command). The cards that quote the old wording are updated.
