@@ -1,974 +1,470 @@
-FFFFFFFFFFFFFFFFFFFFFF
-================================== FAILURES ===================================
-_____________________ test_p1_started_not_acted[working] ______________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p1_started_not_acted_work0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5AD0250>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5A3E3F0>
-status = 'working'
-
-    @pytest.mark.parametrize("status", ["working", "blocked"])
-    def test_p1_started_not_acted(repo: Path, chantier: Chantier, monkeypatch, status: str) -> None:
-        title(f"claim 1: started ({status}), not acted")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:39: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p1_started_not_acted_work0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5AD0250>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5A3E3F0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p1_started_not_acted_work0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_____________________ test_p1_started_not_acted[blocked] ______________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p1_started_not_acted_bloc0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5BA2820>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5B962C0>
-status = 'blocked'
-
-    @pytest.mark.parametrize("status", ["working", "blocked"])
-    def test_p1_started_not_acted(repo: Path, chantier: Chantier, monkeypatch, status: str) -> None:
-        title(f"claim 1: started ({status}), not acted")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:39: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p1_started_not_acted_bloc0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5BA2820>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5B962C0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p1_started_not_acted_bloc0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-______________________________ test_p2_acted[pr] ______________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_pr_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5B2BE20>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5A5DB50>
-kind = 'pr'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_pr_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5B2BE20>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5A5DB50>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_pr_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_____________________________ test_p2_acted[ship] _____________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_ship_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5EA2B90>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5AE0050>
-kind = 'ship'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_ship_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5EA2B90>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5AE0050>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_ship_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_____________________________ test_p2_acted[push] _____________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_push_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F0B110>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5AE1370>
-kind = 'push'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_push_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F0B110>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5AE1370>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_push_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-___________________________ test_p2_acted[approval] ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_approval_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F259B0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E3AC50>
-kind = 'approval'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_approval_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F259B0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E3AC50>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_approval_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-__________________________ test_p2_acted[procedure] ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_procedure_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5FD12D0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E3B550>
-kind = 'procedure'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_procedure_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5FD12D0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E3B550>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_procedure_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-______________________________ test_p2_acted[go] ______________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_go_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5EA0880>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E408C0>
-kind = 'go'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_go_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5EA0880>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E408C0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_go_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-__________________________ test_p2_acted[published] ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_published_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5C221F0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5A919A0>
-kind = 'published'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_published_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5C221F0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5A919A0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_published_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-____________________________ test_p2_acted[merged] ____________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_merged_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5BA1E80>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5C4F930>
-kind = 'merged'
-
-    @pytest.mark.parametrize(
-        "kind", ["pr", "ship", "push", "approval", "procedure", "go", "published", "merged"]
-    )
-    def test_p2_acted(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2: started (blocked), act={kind}")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:53: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_merged_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5BA1E80>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5C4F930>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_acted_merged_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_____________________________ test_p2_routes[pr] ______________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_routes_pr_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5B62F00>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5840210>
-kind = 'pr'
-
-    @pytest.mark.parametrize("kind", ["pr", "go"])
-    def test_p2_routes(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2 routes: working with PR recorded, act={kind}")
->       (a,), rel = releases_after(repo, chantier, monkeypatch, "Alpha")
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:66: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_routes_pr_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5B62F00>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5840210>
-args = (), seat = True, titles = ('Alpha',)
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_routes_pr_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_____________________________ test_p2_routes[go] ______________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_routes_go_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F1ADA0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5F45CC0>
-kind = 'go'
-
-    @pytest.mark.parametrize("kind", ["pr", "go"])
-    def test_p2_routes(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 2 routes: working with PR recorded, act={kind}")
->       (a,), rel = releases_after(repo, chantier, monkeypatch, "Alpha")
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:66: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_routes_go_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F1ADA0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5F45CC0>
-args = (), seat = True, titles = ('Alpha',)
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p2_routes_go_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-___________________________ test_p3_unspent[grant] ____________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_unspent_grant_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5EC9220>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A60574D0>
-kind = 'grant'
-
-    @pytest.mark.parametrize("kind", ["grant", "refused-go"])
-    def test_p3_unspent(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 3: started, {kind} only")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:83: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_unspent_grant_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5EC9220>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A60574D0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_unspent_grant_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_________________________ test_p3_unspent[refused-go] _________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_unspent_refused_go_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5FD0E00>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A60196D0>
-kind = 'refused-go'
-
-    @pytest.mark.parametrize("kind", ["grant", "refused-go"])
-    def test_p3_unspent(repo: Path, chantier: Chantier, monkeypatch, kind: str) -> None:
-        title(f"claim 3: started, {kind} only")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:83: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_unspent_refused_go_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5FD0E00>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A60196D0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_unspent_refused_go_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-__________________________ test_p3_leaving_and_hold ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_leaving_and_hold0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A7104CA0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A71157B0>
-
-    def test_p3_leaving_and_hold(repo: Path, chantier: Chantier, monkeypatch) -> None:
-        title("claim 3: leaving release, and order hold")
->       (_, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:99: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_leaving_and_hold0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A7104CA0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A71157B0>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p3_leaving_and_hold0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-______________________________ test_p4_order_add ______________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p4_order_add0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F2FD70>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A712A360>
-
-    def test_p4_order_add(repo: Path, chantier: Chantier, monkeypatch) -> None:
-        title("claim 4: order add with a started, not-acted release")
->       (a, b), rel = releases_after(repo, chantier, monkeypatch, "Alpha", "Beta")
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:110: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p4_order_add0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5F2FD70>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A712A360>
-args = (), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p4_order_add0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-___________________________ test_p5_standing[stack] ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_stack_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A70E7270>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A70BC190>
-mode = 'stack'
-
-    @pytest.mark.parametrize("mode", ["stack", "series", "parallel"])
-    def test_p5_standing(repo: Path, chantier: Chantier, monkeypatch, mode: str) -> None:
-        title(f"claim 5: {mode}, C started standing on the release")
->       a, b, rel, c = stacked(repo, chantier, monkeypatch, mode)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:130: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_release_order.py:33: in stacked
-    (a, b), rel = releases_after(
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_stack_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A70E7270>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A70BC190>
-args = ('--mode', 'stack'), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_stack_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-__________________________ test_p5_standing[series] ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_series_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A714A2A0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E86CB0>
-mode = 'series'
-
-    @pytest.mark.parametrize("mode", ["stack", "series", "parallel"])
-    def test_p5_standing(repo: Path, chantier: Chantier, monkeypatch, mode: str) -> None:
-        title(f"claim 5: {mode}, C started standing on the release")
->       a, b, rel, c = stacked(repo, chantier, monkeypatch, mode)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:130: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_release_order.py:33: in stacked
-    (a, b), rel = releases_after(
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_series_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A714A2A0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E86CB0>
-args = ('--mode', 'series'), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_series_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-_________________________ test_p5_standing[parallel] __________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_parallel_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A71B8BF0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E54830>
-mode = 'parallel'
-
-    @pytest.mark.parametrize("mode", ["stack", "series", "parallel"])
-    def test_p5_standing(repo: Path, chantier: Chantier, monkeypatch, mode: str) -> None:
-        title(f"claim 5: {mode}, C started standing on the release")
->       a, b, rel, c = stacked(repo, chantier, monkeypatch, mode)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:130: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_release_order.py:33: in stacked
-    (a, b), rel = releases_after(
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_parallel_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A71B8BF0>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5E54830>
-args = ('--mode', 'parallel'), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_standing_parallel_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-____________________________ test_p5_follow[stack] ____________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_stack_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5BA2610>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A72188D0>
-mode = 'stack'
-
-    @pytest.mark.parametrize("mode", ["stack", "series", "parallel"])
-    def test_p5_follow(repo: Path, chantier: Chantier, monkeypatch, mode: str) -> None:
-        title(f"claim 5: {mode}, stacked helper, --add C then --remove C")
->       a, b, rel, c = stacked(repo, chantier, monkeypatch, mode)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:144: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_release_order.py:33: in stacked
-    (a, b), rel = releases_after(
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_stack_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5BA2610>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A72188D0>
-args = ('--mode', 'stack'), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_stack_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-___________________________ test_p5_follow[series] ____________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_series_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5A9B110>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5823B50>
-mode = 'series'
-
-    @pytest.mark.parametrize("mode", ["stack", "series", "parallel"])
-    def test_p5_follow(repo: Path, chantier: Chantier, monkeypatch, mode: str) -> None:
-        title(f"claim 5: {mode}, stacked helper, --add C then --remove C")
->       a, b, rel, c = stacked(repo, chantier, monkeypatch, mode)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:144: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_release_order.py:33: in stacked
-    (a, b), rel = releases_after(
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_series_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A5A9B110>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5823B50>
-args = ('--mode', 'series'), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_series_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-__________________________ test_p5_follow[parallel] ___________________________
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_parallel_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A70D8A90>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5DFB0E0>
-mode = 'parallel'
-
-    @pytest.mark.parametrize("mode", ["stack", "series", "parallel"])
-    def test_p5_follow(repo: Path, chantier: Chantier, monkeypatch, mode: str) -> None:
-        title(f"claim 5: {mode}, stacked helper, --add C then --remove C")
->       a, b, rel, c = stacked(repo, chantier, monkeypatch, mode)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_zz_probe_cr551.py:144: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\test_release_order.py:33: in stacked
-    (a, b), rel = releases_after(
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\release_world.py:40: in releases_after
-    ids = open_batch(repo, chantier, monkeypatch, *titles, **kw)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_parallel_0/proj')
-chantier = <function chantier.<locals>.run at 0x00000262A70D8A90>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000262A5DFB0E0>
-args = ('--mode', 'parallel'), seat = True, titles = ('Alpha', 'Beta')
-
-    def open_batch(
-        repo: Path,
-        chantier: Chantier,
-        monkeypatch: pytest.MonkeyPatch,
-        *titles: str,
-        args: tuple[object, ...] = (),
-        seat: bool = True,
-    ) -> list[str]:
-        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
-        host(monkeypatch)
-        folders = [prepared(repo, chantier, t) for t in titles]
-        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
->       assert code == 0, err
-               ^^^^^^^^^
-E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-27395/test_p5_follow_parallel_0/proj
-
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\551-a-cr-joining-after-a-started-release-is\work\scratch\h\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
-=========================== short test summary info ===========================
-FAILED tests\test_zz_probe_cr551.py::test_p1_started_not_acted[working] - Ass...
-FAILED tests\test_zz_probe_cr551.py::test_p1_started_not_acted[blocked] - Ass...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[pr] - AssertionError: erro...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[ship] - AssertionError: er...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[push] - AssertionError: er...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[approval] - AssertionError...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[procedure] - AssertionErro...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[go] - AssertionError: erro...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[published] - AssertionErro...
-FAILED tests\test_zz_probe_cr551.py::test_p2_acted[merged] - AssertionError: ...
-FAILED tests\test_zz_probe_cr551.py::test_p2_routes[pr] - AssertionError: err...
-FAILED tests\test_zz_probe_cr551.py::test_p2_routes[go] - AssertionError: err...
-FAILED tests\test_zz_probe_cr551.py::test_p3_unspent[grant] - AssertionError:...
-FAILED tests\test_zz_probe_cr551.py::test_p3_unspent[refused-go] - AssertionE...
-FAILED tests\test_zz_probe_cr551.py::test_p3_leaving_and_hold - AssertionErro...
-FAILED tests\test_zz_probe_cr551.py::test_p4_order_add - AssertionError: erro...
-FAILED tests\test_zz_probe_cr551.py::test_p5_standing[stack] - AssertionError...
-FAILED tests\test_zz_probe_cr551.py::test_p5_standing[series] - AssertionErro...
-FAILED tests\test_zz_probe_cr551.py::test_p5_standing[parallel] - AssertionEr...
-FAILED tests\test_zz_probe_cr551.py::test_p5_follow[stack] - AssertionError: ...
-FAILED tests\test_zz_probe_cr551.py::test_p5_follow[series] - AssertionError:...
-FAILED tests\test_zz_probe_cr551.py::test_p5_follow[parallel] - AssertionErro...
-22 failed in 5.03s
+
+===== claim 1: started (working), not acted
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+record: CR-103 status=working attempts=1 after=['CR-101']
+
+$ chantier order after CR-103 --add CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+record after=['CR-101', 'CR-102']; relay lines=1
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+record after=['CR-101']; relay lines=0
+
+$ chantier order after CR-103 --note CR-101,CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-5: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+record after=['CR-101', 'CR-102']; relay lines=1
+
+$ chantier order after CR-103 --remove CR-101
+exit 0
+  out| [chief-of-staff→foreman] order O-6: after CR-103 CR-102
+  out| CR-103 now waits for CR-102
+record after=['CR-102']; relay lines=0
+
+===== claim 1: started (blocked), not acted
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+record: CR-103 status=blocked attempts=1 after=['CR-101']
+
+$ chantier order after CR-103 --add CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+record after=['CR-101', 'CR-102']; relay lines=1
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+record after=['CR-101']; relay lines=0
+
+$ chantier order after CR-103 --note CR-101,CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-5: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+record after=['CR-101', 'CR-102']; relay lines=1
+
+$ chantier order after CR-103 --remove CR-101
+exit 0
+  out| [chief-of-staff→foreman] order O-6: after CR-103 CR-102
+  out| CR-103 now waits for CR-102
+record after=['CR-102']; relay lines=0
+
+===== claim 2: started (blocked), act=pr
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=ship
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (pushed branch chantier/batch-01/cr-103-release-one): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (pushed branch chantier/batch-01/cr-103-release-one): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (pushed branch chantier/batch-01/cr-103-release-one): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=push
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (pushed branch chantier/batch-01/cr-103-release-one): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (pushed branch chantier/batch-01/cr-103-release-one): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (pushed branch chantier/batch-01/cr-103-release-one): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=approval
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (approval: tag v1): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (approval: tag v1): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (approval: tag v1): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=procedure
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (procedure word: run it): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (procedure word: run it): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (procedure word: run it): what a release waits for is changed only before it acts. Left: `order drop CR-103 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=go
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (go: tag v1): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (go: tag v1): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (go: tag v1): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=published
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (published: v1): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (published: v1): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (published: v1): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2: started (blocked), act=merged
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+
+$ chantier order after CR-103 --add CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (merged: https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order after CR-103 --remove CR-101
+exit 2
+  err| error: order after: CR-103 has started and has acted (merged: https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order after CR-103 --note CR-102
+exit 2
+  err| error: order after: CR-103 has started and has acted (merged: https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order abandon CR-103 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+record untouched: True; events untouched: True; after=['CR-101']
+
+===== claim 2 routes: working with PR recorded, act=pr
+
+$ chantier order after CR-102 --remove CR-101
+exit 2
+  err| error: order after: CR-102 has started and has acted (PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order drop CR-102 --note trash|ready|P1..P4`, taken once its Driver has handed it back: a drop is refused while its PR https://github.com/o/r/pull/346 is open (`order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order drop CR-102 --note trash
+exit 2
+  err| error: CR-102 is working with its release PR https://github.com/o/r/pull/346 open: drop is taken once its Driver has handed it back
+-- status set to ready
+
+$ chantier order after CR-102 --remove CR-101
+exit 2
+  err| error: order after: CR-102 has started and has acted (PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order drop CR-102 --note trash|ready|P1..P4` (it leaves the batch and joins again with `order add --release`; `order abandon` is refused: it did nothing that cannot be undone).
+
+$ chantier order drop CR-102 --note trash
+exit 0
+  out| [chief-of-staff→foreman] order O-2: drop CR-102 6-trash; close its PR https://github.com/o/r/pull/346
+  out| dropped CR-102: 6-trash/261202-1545-102-release-one
+
+===== claim 2 routes: working with PR recorded, act=go
+
+$ chantier order after CR-102 --remove CR-101
+exit 2
+  err| error: order after: CR-102 has started and has acted (go: tag v1; PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order abandon CR-102 --note "<the user's words>"`, taken once its Driver has handed it back (`order drop` is refused: it did what cannot be undone).
+
+$ chantier order abandon CR-102 --note gone
+exit 2
+  err| error: CR-102 is working: abandon is taken once its Driver has handed it back
+-- status set to ready
+
+$ chantier order after CR-102 --remove CR-101
+exit 2
+  err| error: order after: CR-102 has started and has acted (go: tag v1; PR https://github.com/o/r/pull/346): what a release waits for is changed only before it acts. Left: `order abandon CR-102 --note "<the user's words>"` (the release stays until released or abandoned; `order drop` is refused).
+
+$ chantier order abandon CR-102 --note gone
+exit 0
+  out| [chief-of-staff→foreman] order O-2: abandon CR-102 gone
+  out| abandoned CR-102: 4-batch/3-done/102-release-one
+  out| what it did stays done:
+  out|   go: tag v1
+  out| its branch and worktree are kept
+  out| close its PR https://github.com/o/r/pull/346: no branch deletion, no comment
+
+===== claim 3: started, grant only
+grant={'autonomous': 1, 'published': 0, 'fixes': True}
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+after=['CR-101']
+
+$ chantier order after CR-103 --note CR-101,CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+after=['CR-101', 'CR-102']
+
+===== claim 3: started, refused-go only
+event: release-go result=budget
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+after=['CR-101']
+
+$ chantier order after CR-103 --note CR-101,CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+after=['CR-101', 'CR-102']
+
+===== claim 3: leaving release, and order hold
+
+$ chantier order hold CR-103
+exit 2
+  err| error: order hold: CR-103 is the release CR: the release stays above the CRs it waits for
+
+$ chantier order after CR-103 --remove CR-102
+exit 2
+  err| error: order after: CR-103 has started: what a release waits for is changed only before it starts
+record untouched: True
+
+===== claim 4: order add with a started, not-acted release
+
+$ chantier order after CR-103 --remove CR-102
+exit 0
+  out| [chief-of-staff→foreman] order O-2: after CR-103 CR-101
+  out| CR-103 now waits for CR-101
+$ chantier order add --note <Late>  (join helper) ->
+  out| [chief-of-staff→foreman] order O-3: add C:\Users\gaeta\AppData\Local\Temp\pytest-of-gaeta\pytest-27399\test_p4_order_add0\proj\.agents\changes\1-inbox\late
+  out| added CR-104, queued
+  out| CR-103 does not wait for CR-104 (it has started and has done nothing that cannot be undone): order after CR-103 --add CR-104 makes it wait
+after(CR-103)=['CR-101']
+
+$ chantier status
+exit 0
+  out| batch-01 running steering Foreman shape parallel live 0/4 queued 2 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 1 ready, 1 blocked, 2 queued; started 0 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: not running
+  out| watcher: not running
+  out| CR-101 queued r0/3 - | long gate - | -
+  out| CR-102 queued r0/3 - | long gate - | -
+  out| CR-103 blocked r0/3 - | long gate - release | step: waits for the user | -
+  out| CR-104 PR in draft r0/3 https://github.com/o/r/pull/347 | long gate - | -
+  out| handed back: 🟤 PR in draft CR-104 late https://github.com/o/r/pull/347 | do not merge: waits for CR-103 | `help merge`
+  out| orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 add C:\Users\gaeta\AppData\Local\Temp\pytest; O-2 after CR-103 CR-101; O-3 add C:\Users\gaeta\AppData\Local\Temp\pytest
+  out| watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h/skills/chantier" watch --once --after 0
+BEFORE edit: lines naming CR-104 with 'do not merge': ['handed back: 🟤 PR in draft CR-104 late https://github.com/o/r/pull/347 | do not merge: waits for CR-103 | `help merge`']
+
+$ chantier order after CR-103 --add CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101, CR-104
+  out| CR-103 now waits for CR-101, CR-104
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+
+$ chantier status
+exit 0
+  out| batch-01 running steering Foreman shape parallel live 0/4 queued 2 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+  out| figures: 4 CRs: 1 ready, 1 blocked, 2 queued; started 0 min ago; spent unknown; no merged CR priced yet
+  out| merged in this batch: none yet
+  out| server: not running
+  out| watcher: not running
+  out| CR-101 queued r0/3 - | long gate - | -
+  out| CR-102 queued r0/3 - | long gate - | -
+  out| CR-103 blocked r0/3 - | long gate - release | step: waits for the user | -
+  out| CR-104 ready to merge r0/3 https://github.com/o/r/pull/347 | long gate - | -
+  out| handed back: 🟢 ready to merge CR-104 late https://github.com/o/r/pull/347 | `help merge`
+  out| orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 add C:\Users\gaeta\AppData\Local\Temp\pytest; O-2 after CR-103 CR-101; O-3 add C:\Users\gaeta\AppData\Local\Temp\pytest; O-4 after CR-103 CR-101, CR-104
+  out| watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/551-a-cr-joining-after-a-started-release-is/work/scratch/h/skills/chantier" watch --once --after 0
+AFTER edit: lines naming CR-104 with 'do not merge': []
+
+$ chantier judge CR-104 --epoch 1
+exit 0
+  out| ask: ready-to-merge CR-104 late https://github.com/o/r/pull/347
+  out| handed back: 🟢 ready to merge CR-104 late https://github.com/o/r/pull/347 | `help merge`
+  out| decide: send it with `judge CR-104 --record ["<one sentence>"] --epoch 1`, or take it back with `take CR-104 --note "…" --epoch 1`; the merge is the user's
+
+===== claim 5: stack, C started standing on the release
+
+$ chantier order after CR-103 --add CR-104
+exit 2
+  err| error: order after: CR-104 has started and stands on CR-103 (standing on it: CR-104): nothing is put under a release that already carries a CR's commits
+
+$ chantier order after CR-103 --note CR-101,CR-102,CR-104
+exit 2
+  err| error: order after: CR-104 has started and stands on CR-103 (standing on it: CR-104): nothing is put under a release that already carries a CR's commits
+record untouched: True; events untouched: True
+
+===== claim 5: series, C started standing on the release
+
+$ chantier order after CR-103 --add CR-104
+exit 2
+  err| error: order after: CR-104 has started and stands on CR-103 (standing on it: CR-104): nothing is put under a release that already carries a CR's commits
+
+$ chantier order after CR-103 --note CR-101,CR-102,CR-104
+exit 2
+  err| error: order after: CR-104 has started and stands on CR-103 (standing on it: CR-104): nothing is put under a release that already carries a CR's commits
+record untouched: True; events untouched: True
+
+===== claim 5: parallel, C started standing on the release
+
+$ chantier order after CR-103 --add CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102, CR-104
+  out| CR-103 now waits for CR-101, CR-102, CR-104
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+
+$ chantier order after CR-103 --remove CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+
+$ chantier order after CR-103 --note CR-101,CR-102,CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-5: after CR-103 CR-101, CR-102, CR-104
+  out| CR-103 now waits for CR-101, CR-102, CR-104
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+
+===== claim 5: stack, stacked helper, --add C then --remove C
+before: in_order=['CR-101', 'CR-102', 'CR-103', 'CR-104'] stack_base(rel, planned)=chantier/batch-01/cr-102-beta; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+$ chantier order after CR-103 --add CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102, CR-104
+  out| CR-103 now waits for CR-101, CR-102, CR-104
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+  out| CR-103's place and base follow its waits: it now stands on chantier/batch-01/cr-104-late; the stack driver restacks it (`help stack-restack`)
+after --add: in_order=['CR-101', 'CR-102', 'CR-104', 'CR-103'] stack_base(rel, planned)=chantier/batch-01/cr-104-late; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+$ chantier order after CR-103 --remove CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103's place and base follow its waits: it now stands on chantier/batch-01/cr-102-beta; the stack driver restacks it (`help stack-restack`)
+after --remove: in_order=['CR-101', 'CR-102', 'CR-103', 'CR-104'] stack_base(rel, planned)=chantier/batch-01/cr-102-beta; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+===== claim 5: series, stacked helper, --add C then --remove C
+before: in_order=['CR-101', 'CR-102', 'CR-103', 'CR-104'] stack_base(rel, planned)=chantier/batch-01/cr-102-beta; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+$ chantier order after CR-103 --add CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102, CR-104
+  out| CR-103 now waits for CR-101, CR-102, CR-104
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+  out| CR-103's place and base follow its waits: it now stands on chantier/batch-01/cr-104-late; the stack driver restacks it (`help stack-restack`)
+after --add: in_order=['CR-101', 'CR-102', 'CR-104', 'CR-103'] stack_base(rel, planned)=chantier/batch-01/cr-104-late; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+$ chantier order after CR-103 --remove CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+  out| CR-103's place and base follow its waits: it now stands on chantier/batch-01/cr-102-beta; the stack driver restacks it (`help stack-restack`)
+after --remove: in_order=['CR-101', 'CR-102', 'CR-103', 'CR-104'] stack_base(rel, planned)=chantier/batch-01/cr-102-beta; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+===== claim 5: parallel, stacked helper, --add C then --remove C
+before: in_order=['CR-101', 'CR-102', 'CR-103', 'CR-104'] stack_base(rel, planned)=None; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+$ chantier order after CR-103 --add CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-3: after CR-103 CR-101, CR-102, CR-104
+  out| CR-103 now waits for CR-101, CR-102, CR-104
+  out| CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+after --add: in_order=['CR-101', 'CR-102', 'CR-104', 'CR-103'] stack_base(rel, planned)=None; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late
+
+$ chantier order after CR-103 --remove CR-104
+exit 0
+  out| [chief-of-staff→foreman] order O-4: after CR-103 CR-101, CR-102
+  out| CR-103 now waits for CR-101, CR-102
+after --remove: in_order=['CR-101', 'CR-102', 'CR-103', 'CR-104'] stack_base(rel, planned)=None; B=chantier/batch-01/cr-102-beta; C=chantier/batch-01/cr-104-late

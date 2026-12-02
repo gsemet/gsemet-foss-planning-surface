@@ -5,6 +5,7 @@ worktree's tests/ folder as test_zz_probe_cr551.py and run with `pytest -s`."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,14 @@ from test_release_waits_edit import act, log, log_bytes, started
 
 from chantier.core.repo import Repo
 from chantier.stacks import in_order, stack_base
+
+
+_OUT = os.environ["PROBE_OUT"]
+
+
+def print(*a: Any) -> None:  # noqa: A001 - capsys holds stdout; write the probe log aside
+    with open(_OUT, "a", encoding="utf-8") as f:
+        f.write(" ".join(map(str, a)) + chr(10))
 
 
 def run(chantier: Chantier, *args: Any) -> tuple[int, list[str], str]:
