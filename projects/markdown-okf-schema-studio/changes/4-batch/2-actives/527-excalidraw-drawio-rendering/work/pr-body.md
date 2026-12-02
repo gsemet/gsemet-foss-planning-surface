@@ -122,10 +122,10 @@ commits and the dependency change in the lock file.
   - SwRS DIAG-136 (read, refusals, redraw): `diagramFiles.ts`, `diagramRefusal.ts` / `excalidrawForms.test.ts`, `diagramFigures.test.ts`, `diagramFiles.test.ts`
   - SwRS DIAG-137 (click on a file drawing): `diagramFigures.ts` / `excalidrawClick.test.ts`, `diagramFileClick.test.ts`
   - changed: SwRS DIAG-128 (export), DIAG-129 (script loading), DIAG-068 (shared refusal texts)
-- [x] Local gates at d5c211c: `just check` and `just preflight` pass on Windows (preflight's static stage, `ci-static`, exit 0; its visual, viewer-graph, integration, acceptance, report and gallery stages are skipped on Windows and run in CI), 5698 unit tests, log `work/gates/preflight-d5c211c.log`
-- [x] Verified at d5c211c against the change's acceptance criteria (a real-window click scenario aside, see Known gaps).
-- [x] Review: approved at d5c211c; minors left in Known gaps
-- [x] CI green at d5c211c: `gh pr checks 561` (checks, static, static-windows, visual, visual-2, viewer-graph, report) and the heavy run 46762232666 (integration, acceptance, stress, gallery) pass
+- [x] Local gates at 7140d14: `just check` and `just preflight` pass on Windows (preflight's static stage, `ci-static`, exit 0; its visual, viewer-graph, integration, acceptance, report and gallery stages are skipped on Windows and run in CI), 5713 unit tests, log `work/preflight-7140d14.log`
+- [x] Verified at 7140d14 against the change's acceptance criteria (a real-window click scenario aside, see Known gaps).
+- [x] Review: approved at d5c211c; the restack move (conflict in CHANGELOG and requirements log) approved at 4de5d75, then a clean rebase to 7140d14; minors left in Known gaps
+- [x] CI green at 7140d14: `gh pr checks 561` (checks, static, static-windows, visual, visual-2, viewer-graph, report); the heavy run 46762232666 (integration, acceptance, stress, gallery) passed at d5c211c and is not re-run at 7140d14
 
 ## Autonomous decisions
 
