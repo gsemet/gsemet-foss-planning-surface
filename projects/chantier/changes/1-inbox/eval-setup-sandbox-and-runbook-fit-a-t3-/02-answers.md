@@ -12,3 +12,7 @@ Owner order (2026-12-02): « Corriges et refait un run. Il faut un support nicke
 - Q8 Tests: `just eval-dry-run`; a few parametrized tests in the kit's own style. The dry-run case that holds the venv's executable open runs the audit with `--no-sync` in an environment the case stages itself.
 
 Grilled enough: yes.
+- Q9 (taken for the owner) A batch recorded on Copilot keeps today's path for the audit's cost line exactly (its `uv run --locked --project` call is not touched); the child-process `python -m chantier cost` is used for the other hosts. One host branch in `cost_run`, no change of Copilot's output.
+- Q10 (taken for the owner) The Driver asks for the sandbox `reset --yes` at its proof; the Chief of Staff runs it on the owner's order of 2026-12-02 (fix and rerun) once `sandbox.json` is final. The sandbox standing at the unmerged base until the PR lands is accepted: no eval runs before the stack is built.
+- Q11 (taken for the owner) `real-direct`'s two budget lines and the `open` line setup prints on T3 Code follow the README: $30, one raise to $45.
+- Q12 (taken for the owner) Every `setup.py` campaign runs the uvx refresh before it creates anything, except `copilot` and `ticket-summary`; `just eval-dry-run` uses a `uvx` shim on `PATH`; the real call is proved by the Driver on this machine.

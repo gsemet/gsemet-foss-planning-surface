@@ -20,3 +20,4 @@ Grilled enough: yes.
 - Q13 (taken for the owner) `docs/proofs/t3code.md` `## end-turn-background` names what was not tried (another T3 Code version; a task that ends while its parent is still in a turn); the printed row stays general.
 - Q14 (taken for the owner) For the moved point 4 (`help stack`, a stack down to one PR): the Driver of that CR rereads `judge`, the `stacked` flag and `forge-stack` first and states only what the CLI does; if the CLI refuses the alone ask, that is filed as a separate CR.
 - Q15 (taken for the owner) `topics/host-subagent-signs.md` is edited only if T3 Code prints it; the spec says so; its out of scope notes `foreman-idle-wakes` keeps the measure of idle wakes.
+- Q16 (taken for the owner) The two extra cards the writer found (`session-shell.md`, `conflicts-early-push.md`) are reworded the same way; the gate wait applies Q14's pattern; QA driver and `lease.md` are not edited.
