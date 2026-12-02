@@ -32,7 +32,7 @@ Grade: **1**. Cards, one host row and tests only; a plain `git revert` restores 
 
 ## Autonomous decisions
 
-- The specification named pages that an earlier change had since merged (`wakes-p2`, `watcher-events-p2`): the same sentences were edited in `wakes.md` and `watcher-events.md`. Its sentence "Then one message, in the report format" and its `steering` topic no longer exist, so those two edits are skipped, and `wake-status` is registered as its own topic only.
+- The specification named pages that an earlier change had since merged (`wakes-p2`, `watcher-events-p2`): the same sentences were edited in `wakes.md` and `watcher-events.md`. Its sentence "Then one message, in the report format" no longer exists, and the `steering` topic it bundled the page into is gone (`steering-reports` holds the report rules only), so `wake-status` is registered as its own topic and the card points to it.
 - `watcher-events.md`: the other `board wrote` line ("one line, no tool call, no action") now also says "said in the mini status's first sentence", since it was false for the same reason.
 - `hosts/t3code.json`, row `run-watcher`: adding the mini status to the means line made it longer than the 160-character limit of the host-rows test, and the row already had four lines, so "deletes the task when no batch runs or is paused" moved into the last line ("Delete it ... once no batch runs or is paused, when you arm your heartbeat, at your `final` (Foreman)").
 - The Chief of Staff brief's size ceiling in `test_brief_bytes.py` goes from 26,000 to 26,100 bytes (measured 26,036 with the card's new sentence), as earlier changes raised it for their card lines.
