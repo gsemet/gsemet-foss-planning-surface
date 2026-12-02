@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A worker gets its brief unchanged from every starter",
+  "summary": "Every starter (Chief of Staff, Foreman, CR Driver, stack driver) passes brief's output unchanged as the agent's prompt; the facts gain a work: line; cards, one CLI line, two tests.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6601a8f16cfe8ec73daab3463c30d55c79f340db1a7984d14db5c6558b8f19db",
+    "02-answers.md": "b4420c7ea8b0d0b28ab07b3ae63551af853d9a834912c2d6be2db7cbd3cdddf7",
+    "03-change-spec.md": "cc3f4f809371658417a8b093082eaca44d876020b64ed6e69358f0bc3c5d8393",
+    "intake/request.md": "6601a8f16cfe8ec73daab3463c30d55c79f340db1a7984d14db5c6558b8f19db"
+  },
+  "summarized": "2026-12-02T19:15:14Z"
+}

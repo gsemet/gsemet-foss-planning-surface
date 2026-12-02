@@ -10,3 +10,6 @@ Owner order (2026-12-02): « Corriges et refait un run. Il faut un support nicke
 - Q6 Windows test is a real spawn test in `just check` where Windows runs it.
 
 Grilled enough: yes.
+
+- Q7 (taken for the owner) If the proof shows the Monitor's job refuses a breakaway (PermissionError), the Driver stops, the CR says so with the proof, and no other mechanism (Task Scheduler, WMI, a launcher) is built without the user's word.
+- Q8 (taken for the owner) The watcher's lock refuses a second watcher of one session, so there is no overlap: the row says to re-arm at the expiry and relies on the surviving board and the watcher's re-link from its cursor to lose no event.

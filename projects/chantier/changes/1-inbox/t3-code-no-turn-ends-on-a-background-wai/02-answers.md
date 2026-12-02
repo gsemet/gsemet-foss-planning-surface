@@ -9,3 +9,8 @@ Owner order (2026-12-02): « Corriges et refait un run. Il faut un support nicke
 - Q5 Tests: structure test on the t3code row text; one on the default.
 
 Grilled enough: yes.
+
+- Q6 (taken for the owner, « support nickel de t3code ») The other waits with the same flaw are in this CR: `ci-beside-gate`, `stack-gate`, `trouble-gate`, `host-subagent-signs` and the shared line of `release-driver.md`, reworded the same way, other hosts unchanged.
+- Q7 (taken for the owner) A stack of one PR hands back as the ordinary ready-to-merge ask on the default branch.
+- Q8 (taken for the owner) The poll bound is the shell tool's own timeout, no figure in the card.
+- Q9 (taken for the owner) A host-neutral wording of the shared lines of `cr-driver.md` and `stack-driver.md`, pointing to the host row and `help ci`, is accepted.

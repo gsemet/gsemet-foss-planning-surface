@@ -9,3 +9,6 @@ Owner order (2026-12-02): « Corriges et refait un run. Il faut un support nicke
 - Q5 Tests: one parametrized structure test that every starter card says "unchanged"; one for the `work:` line.
 
 Grilled enough: yes.
+
+- Q6 (taken for the owner) Confirmed: the rule applies to every starter named in Q2, including the Chief of Staff's spec-writer, spec-critic and demo-explorer starts, one sentence each.
+- Q7 (taken for the owner) Each pinned brief byte figure in `test_brief_bytes.py` rises by the added bytes only, rounded up to the next 100; none must stay fixed.
