@@ -27,8 +27,9 @@ Grade: 1
 ## Autonomous decisions
 
 - The default-tab rule lives in `store.js` (`defaultTab()`, Graph at 760px or less, else Kanban) and the router reads it, to avoid an import cycle between the router and the store.
-- The lighter phone card is a card variant (`lite`) whose folder chip and footer are hidden by CSS at the phone breakpoint, so the markup is the same at every width and a rotation needs no repaint.
+- The lighter phone card is a card variant (`lite`) whose folder chip and footer are hidden by CSS at the phone breakpoint, so the markup is the same at every width and a rotation needs no repaint; the page's scroll-by-itself on opening counts the sticky top bar and the phone's bottom bar.
 - A closed batch's record draws no arrow now (all its changes are finished): the note of a record without dependencies lost its "no arrow" tail, and `docs/web-board.md` says so.
+- The pull-request column goes below the open tab at 1100px or less (the spec says 760px for a phone), because between 761 and about 1100px (a phone turned sideways, a narrow window) the graph's column beside the 380px pull-request column shrank to 100-150px and its cards became unreadable now that the graph no longer scrolls sideways. Above 1100px the column stays on the right.
 - `docs/web-board.md` and a comment of `scripts/docs_screenshots.py` are updated to the new behaviour (prose only; the screenshots of the docs are retaken by hand before a release).
 
 ## Known gaps
