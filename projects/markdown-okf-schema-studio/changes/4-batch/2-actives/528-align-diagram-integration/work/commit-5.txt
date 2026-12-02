@@ -1,0 +1,6 @@
+docs: name the pull request in the changelog line
+
+The changelog entry for Mermaid, PlantUML and chart files now links to
+the pull request that delivers them, so readers land on the right page.
+
+Assisted-by: Claude:Sonnet-5.5
