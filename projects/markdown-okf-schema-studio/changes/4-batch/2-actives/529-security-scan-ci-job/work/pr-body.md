@@ -64,9 +64,9 @@ Grade: **3**. CI, the lock file and the release version commit (a sixth manifest
 - [x] New or changed tests (they fail on the previous code): `test_security_scan_summary.py` (58), `test_plugin_manifests.py` (Codex manifest and its refusals; 27 guard removals each caught), `test_workflows.py` (job, environment split, preflight order), `test_release.py` (six manifests)
 - [x] Requirements: SwRS-MDOKFSTUDIO-CORE-074 (Codex manifest) and SwRS-MDOKFSTUDIO-CORE-075 (six manifests, one version) updated in `test/build/test_plugin_manifests.py` and `test/build/test_release.py`; `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` and `just preflight` (with `ci-security`) pass at the pushed head (e0c314d3, which contains `origin/main`)
+- [x] Local gates: `just check` and `just preflight` (with `ci-security`) pass at the pushed head (91dfe7dd, which contains `origin/main`)
 - [x] Review
-- [x] CI green: `security` (82 s of its 15-minute limit), `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report` and `checks` at e0c314d3; the real VS Code jobs run on `main` only
+- [x] CI green: `security` (82 s of its 15-minute limit), `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report` and `checks` at 91dfe7dd; the real VS Code jobs run on `main` only
 
 ## Autonomous decisions
 

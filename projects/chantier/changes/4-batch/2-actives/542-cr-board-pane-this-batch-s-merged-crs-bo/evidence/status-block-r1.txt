@@ -1,0 +1,10 @@
+figures: 29 CRs: 6 merged, 11 ready, 4 working, 8 queued; started 8 h 22 min ago; spent unknown; no merged CR priced yet
+merged in this batch (6 of 29):
+  CR-530 Any CR that leaves a batch leaves nothing behind in the stack | https://github.com/gsemet/chantier/pull/503 | - | 2026-12-01T23:16:18Z
+  CR-531 A link in a CR folder never stops the board; done removes links | https://github.com/gsemet/chantier/pull/502 | - | 2026-12-01T23:16:12Z
+  CR-517 Delete the dead help pages of the Foreman, Driver and host side | https://github.com/gsemet/chantier/pull/499 | - | 2026-12-01T23:15:52Z
+  CR-516 Delete the Chief of Staff side's dead help pages, rules moved first | https://github.com/gsemet/chantier/pull/496 | - | 2026-12-01T23:15:48Z
+  CR-528 A failing surface writer is reported as failing, never as synced | https://github.com/gsemet/chantier/pull/498 | - | 2026-12-01T21:48:03Z
+  CR-527 Windows long gate on main after any-cr-leaves-a-batch | https://github.com/gsemet/chantier/pull/497 | - | 2026-12-01T21:48:00Z
+server: running, PID 15260, chantier 0.15.1, server runs another build of chantier 0.15.1 (<home>/Projets/chantier/skills/chantier/scripts/cli/src/chantier), read-only: http://192.168.5.45:8765/?k=<read-only key hidden> (it shows the board and acts on nothing; it can be shared)
+watcher: another session's runs (cb74b05b-7c7d-4397-b59b-4a0745847cf1, mcplaunch5e1303f6c0aac6ab5bbf93ea0f31b4a37c5ee007ff1e3eacaeebfd3058c2e673)
