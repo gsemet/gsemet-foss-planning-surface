@@ -1,6 +1,6 @@
 ## Summary
 
-On T3 Code, a thread that has completed is not woken when its background command ends, and the notice "Background shell command didn't finish before the previous session ended" is lost. A Driver that ended its turn to wait for CI or a gate was therefore left stranded: three such notices in one Driver of the last eval run, and 7 of the Foreman's 20 wakes on a Driver's completion were stops on a wait. The cards told every host to start the wait in a background shell and end the turn.
+On T3 Code, a thread that has completed is not woken when its background command ends, and the notice "Background shell command didn't finish before the previous session ended" is lost. A Driver (the chantier agent that takes one change request to a pull request) that ended its turn to wait for CI or a gate was therefore left stranded: three such notices in one Driver of the last eval run, and 7 of the 20 wakes of the Foreman (the agent that runs the Drivers) on a Driver's completion were stops on a wait. The cards told every host to start the wait in a background shell and end the turn.
 
 After this change, a T3 Code Driver waits inside its turn, one bounded command at a time; Claude Desktop and Copilot keep exactly the text and behaviour they have today.
 
@@ -73,7 +73,7 @@ T3 Code Drivers wait for CI inside their turn instead of ending it. Other hosts:
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `55215b4`: `just check` (Windows): 3462 passed, 39 skipped, release notes ok (run at the earlier commit `4e8ff0d` and by the last round's author); long gate `scenario` (Windows): pass
+- [x] Local gates at `55215b4`: `just check` (Windows): 3462 passed, 39 skipped, release notes ok, at `55215b4` (carried from `4e8ff0d`: the last commit changes two card lines only); long gate `scenario` (Windows): pass at `55215b4`
 - [x] Evidence: hand proof of the bounded poll on Windows (PowerShell 5.1, Git Bash), run before the commit at base `55ae4bb`; the proof does not touch the shipped text beyond the sentence on a cut command
 - [x] Review: approved at `55215b4`
 - [x] Verified at `55215b4`
