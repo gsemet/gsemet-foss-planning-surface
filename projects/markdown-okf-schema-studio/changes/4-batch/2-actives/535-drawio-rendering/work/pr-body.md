@@ -91,7 +91,15 @@ colours on a `#ffffff` panel that fills the `viewBox`, with the border `getSvg` 
 
 ## Impacts
 
-_Screenshots, light and dark (cream and dark themes), from the visual scenarios: to be added by the verification step._
+Before and after, on the same document (three pages of one file through an image link, a page by name with a caption, a
+page by number floated right, a fence, a file saved without adaptive colours) in the cream and the dark themes, and a
+broken diagram that shows its error and its source:
+
+| | Before | After |
+| --- | --- | --- |
+| Cream theme | ![before, cream](./before-v27-drawio-cream-900.png) | ![after, cream](./after-v27-drawio-cream-900.png) |
+| Dark theme | ![before, dark](./before-v28-drawio-dark-900.png) | ![after, dark](./after-v28-drawio-dark-900.png) |
+| Broken diagram | ![before, broken](./before-v29-drawio-broken-cream-900.png) | ![after, broken](./after-v29-drawio-broken-cream-900.png) |
 
 - New: draw.io diagrams in the preview, from a fence, a directive or an image link.
 - The VSIX grows by the compressed size of the bundle (see Changes); the page loads it only when it holds a draw.io figure.
@@ -153,7 +161,7 @@ them. A later viewer update is one command and one sha256 change.
 
 Proposed text, to be posted only once approved:
 
-> draw.io diagrams now render natively in the preview (PR #<n>): a `drawio` fence, a `{drawio} file.drawio` directive
+> draw.io diagrams now render natively in the preview (PR #570): a `drawio` fence, a `{drawio} file.drawio` directive
 > (`:page:` picks a page by name or number), and an image link `![alt](file.drawio)`. The official draw.io viewer
 > (Apache 2.0) is bundled and loaded only on pages with a draw.io diagram; nothing is fetched, and the drawing follows
 > the preview theme. `.drawio.svg` / `.drawio.png` stay plain images. Editing is tracked separately. With the
