@@ -61,10 +61,12 @@ def touch_scroll(page, cdp, x, y, dx=0, dy=0, steps=12):
     page.wait_for_timeout(500)
 
 
-def tap_el(page, sel):
+def tap_el(page, cdp, sel):
     """A touch tap at the element's centre, with no scrolling into view first."""
     x, y = page.evaluate("(s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }", sel)
-    page.touchscreen.tap(x, y)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    page.wait_for_timeout(60)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
 
 
 def touch_to_end(page, cdp, sel, x, y, axis="y"):
@@ -100,7 +102,7 @@ TRI = """() => { const q = (s) => document.querySelector(s);
   const bodies = [...document.querySelectorAll('.tri > .column > .column-body')];
   return { main: q('.main').scrollTop, mainSh: q('.main').scrollHeight, mainCh: q('.main').clientHeight,
     tri: q('.tri').scrollLeft, triH: Math.round(q('.tri').getBoundingClientRect().height), viewH: Math.round(q('#view').getBoundingClientRect().height),
-    bodies: bodies.map((b) => b.scrollTop) }; }"""
+    bodies: bodies.map((b) => b.scrollTop), p1: [...document.querySelectorAll('[data-fold="P1"]')].map((h) => h.getAttribute('aria-expanded') ?? h.className), cards: document.querySelectorAll('.tri .pi').length, folded: localStorage.getItem('chantier.triageFolded'), p1box: (() => { const h = document.querySelector('[data-fold="P1"]'); const b = h.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; })() }; }"""
 
 
 def shells(page, cdp, url, views, mid_x=187):
@@ -145,6 +147,8 @@ def phone(page, cdp, url):
     # scroll column 2's body by touch
     page.evaluate("() => { const b = document.querySelectorAll('.tri > .column')[1].querySelector(':scope > .column-body'); b.scrollTop = 120; }")
     page.wait_for_timeout(300)
+    page.evaluate("() => { document.querySelector('.main').scrollTop = 40; }")
+    page.wait_for_timeout(200)
     b4 = page.evaluate(TRI)
     out("triage scrolled (swipe, column body 120)", b4)
     heads = page.evaluate("""() => { const col = document.querySelectorAll('.tri > .column')[1]; const body = col.querySelector(':scope > .column-body');
@@ -153,12 +157,12 @@ def phone(page, cdp, url):
         laneHeads: [...body.querySelectorAll('.column-lane > .column-head')].map((h) => ({ pos: getComputedStyle(h).position, topInBody: Math.round(h.getBoundingClientRect().top - bt), text: h.innerText.replace(/\\n/g, ' ') })), bodyScrollTop: body.scrollTop, bodyScrollH: body.scrollHeight }; }""")
     out("sticky heads while column body scrolled 120", heads)
     page.screenshot(path=str(OUT / "triage-scrolled-phone.png"), animations="disabled", caret="hide")
-    tap_el(page, '.column-head[data-fold="P1"]')
+    tap_el(page, cdp, '.column-head[data-fold="P1"]')
     page.wait_for_timeout(600)
     a4 = page.evaluate(TRI)
     out("triage after P1 fold", a4)
     out("triage fold kept", {"main": b4["main"] == a4["main"], "tri": b4["tri"] == a4["tri"], "bodies": b4["bodies"] == a4["bodies"], "before": b4, "after": a4})
-    tap_el(page, '.column-head[data-fold="P1"]')
+    tap_el(page, cdp, '.column-head[data-fold="P1"]')
     page.wait_for_timeout(500)
     # last column
     touch_to_end(page, cdp, '.tri', 340, tri_box[1] + 18, axis='x')
