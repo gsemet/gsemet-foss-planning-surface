@@ -50,6 +50,7 @@ Grade: **1** — read-only display. One optional key added to the status index (
 
 ## Changes
 
+- `scenario/run_scenario.py`: the check that compares the status files of two project copies blanks each copy's own root first (the index now names it).
 - `status/write.py`: `paths_view(repo)` gives `project_path` and `plan_path`; `write_dashboard` merges them into the index (schema stays 3; `dashboard_view`, which the board also uses, does not grow; `STATUS.md` unchanged).
 - `board/state.py`: `project_paths` adds `plan_path` for a project in a planning surface.
 - `types/index.d.ts`: `ChantierIndex.project_path?`, `plan_path?`.
@@ -68,12 +69,12 @@ Users see the full Project path (and Plan path when planned in a surface) in the
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`
-- [x] Local gates at `9e3e5d3`: `just mod` (123 pass), `just check` (3143 passed, 39 skipped), `just eval-dry-run` (26 of 26)
+- [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`; the end-to-end scenario's STATUS comparison blanks each project copy's own path
+- [x] Local gates at `29a5794`: `just mod` (123 pass), `just check` (3143 passed, 39 skipped), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: the later commit touches only the scenario runner), `just scenario --unit surface-board` (391/391) on the same tree
 - [ ] Evidence: screenshots pending (see Known gaps)
-- [x] Review: approved at `9e3e5d3` (reviewed as the uncommitted diff over base `55f9b45`; committed unchanged)
-- [ ] Verified at `9e3e5d3` (pending)
-- [ ] CI green at `9e3e5d3` (pending)
+- [x] Review: approved at `29a5794` (two passes: the feature at `9e3e5d3`, the scenario fix at `29a5794`)
+- [ ] Verified at `29a5794` (pending)
+- [ ] CI green at `29a5794` (pending)
 
 ## Internal references
 
