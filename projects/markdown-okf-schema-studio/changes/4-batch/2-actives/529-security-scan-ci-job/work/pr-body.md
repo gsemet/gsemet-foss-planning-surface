@@ -21,15 +21,15 @@ flowchart LR
   SUM --> V["ci-security: passed | FAILED"]
 ```
 
-What the HOL scan said, and what it says now (plugin-scanner 3.61.0 on the repository, same tool and same rules):
+What the HOL scan said, and what it says now (plugin-scanner 3.61.0, run on the repository before and after; the HOL registry's own scan reported two findings that 3.61.0 does not, marked below):
 
 | Finding | Before | After |
 | --- | --- | --- |
 | `HARDCODED_SECRET` (test constants) | 3 | 0 |
-| `DANGEROUS_DYNAMIC_EXECUTION` in a comment or a script | `vegaPreview.ts`, `qa.mjs` | 0 |
+| `DANGEROUS_DYNAMIC_EXECUTION` in a comment or a script | `vegaPreview.ts`; `qa.mjs` (reported by the HOL scan, not by 3.61.0 on the base) | 0 |
 | `DANGEROUS_DYNAMIC_EXECUTION`, deliberate (build step and tests) | 4 | 4, each allowed with a reason |
-| `SECURITY_MD_MISSING`, `DEPENDABOT_MISSING`, `CODEXIGNORE_MISSING` | missing | present |
-| Codex interface fields (`PLUGIN_JSON_INTERFACE_*`) | not scanned: no Codex manifest | scanned, none reported |
+| `SECURITY_MD_MISSING`, `DEPENDABOT_MISSING`, `CODEXIGNORE_MISSING` | the files were missing (3.61.0 on the base reports the first two; the Codex target was not scanned, so not the third) | present, none reported |
+| Codex interface fields (`PLUGIN_JSON_INTERFACE_*`) | not scanned by 3.61.0 on the base: no Codex manifest | scanned, none reported |
 | Grade | C (79) | A (94) |
 
 The scan commands, from the repository root:
@@ -53,7 +53,7 @@ just ci-security    # security-scan, then "ci-security: passed" or "ci-security:
 
 ## Impacts
 
-No visual change and no change to what the extension does. The VSIX content is unchanged (`just package` after a scan lists none of the new files). Developers get one more local target, one more job, and two more environments under `.venv/` after `just dev`.
+No visual change and no change to what the extension does. The VSIX gains one file, `SECURITY.md`; none of the other new files (manifest, scan rules, baselines, `out/security/`) is packaged (`just package` after a scan, file list checked). Developers get one more local target, one more job, and two more environments under `.venv/` after `just dev`.
 
 ## Blast radius
 
@@ -64,9 +64,9 @@ Grade: **3**. CI, the lock file and the release version commit (a sixth manifest
 - [x] New or changed tests (they fail on the previous code): `test_security_scan_summary.py` (58), `test_plugin_manifests.py` (Codex manifest and its refusals; 27 guard removals each caught), `test_workflows.py` (job, environment split, preflight order), `test_release.py` (six manifests)
 - [x] Requirements: SwRS-MDOKFSTUDIO-CORE-074 (Codex manifest) and SwRS-MDOKFSTUDIO-CORE-075 (six manifests, one version) updated in `test/build/test_plugin_manifests.py` and `test/build/test_release.py`; `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check` passes at the pushed head (e0c314d3, rebased on `origin/main`); `just ci-security` passes; `just preflight` passes at the same head
+- [x] Local gates: `just check` and `just preflight` (with `ci-security`) pass at the pushed head (e0c314d3, which contains `origin/main`)
 - [x] Review
-- [ ] CI green
+- [x] CI green: `security` (82 s of its 15-minute limit), `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report` and `checks` at e0c314d3; the real VS Code jobs run on `main` only
 
 ## Autonomous decisions
 
@@ -85,7 +85,8 @@ Grade: **3**. CI, the lock file and the release version commit (a sixth manifest
 ## Known gaps
 
 - **Private vulnerability reporting is not enabled on this repository yet**, so the report link in `SECURITY.md` does not work until the owner turns it on (owner action below).
-- **The `security` job has not yet run on Linux**: its Linux wheels, its duration against the 15-minute limit, and a red run on a planted finding are proved by the first CI runs, recorded below.
+- **A red `security` job on a planted finding is not proved in CI**: it is proved locally (an `eval(` under `scripts/` and under `test/`, a credential-shaped string; each run ends `ci-security: FAILED`), but no throwaway branch was pushed to the forge. The reviewer may push one.
+- **The `security` job on the push to `main`** is read after the merge.
 - **How Dependabot's `uv` updates handle the conflicting groups** shows only at its first weekly run; a grouped update moves both version sets of the seven forked packages (`click`, `jsonschema`, `mcp`, `pyee`, `rich`, `sphinx`, `wrapt`), and the reviewer checks that both sets moved in `uv.lock`.
 - **The HOL registry's new grade** and its "Continuous scanner CI" signal depend on its own rescan schedule.
 
