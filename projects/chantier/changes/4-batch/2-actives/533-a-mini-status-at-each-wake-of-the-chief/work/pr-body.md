@@ -18,7 +18,17 @@ flowchart LR
   M --> M4[4 spend as status prints it]
 ```
 
-A real sample, a plain `status` of a running batch beside the mini status written from it, with every figure checked against a printed one, is in the Internal references (a file, not a screenshot: the board pane is untouched).
+A real sample: an excerpt of a plain `status` of the running batch (batch-33, 2026-12-02), and the mini status the Chief of Staff writes from it. Every figure of the message is a printed one.
+
+| What `status` printed (excerpt) | The mini status written from it |
+| --- | --- |
+| `batch: shape stack; slots 4/4; ... budget none (spent unknown)` | Spent: unknown; no budget set. |
+| `CR-520 working r2/3 ... step: coder r2 \| lease not confirmed since 23:59` | CR-520: coder, round 2 of 3 (its lease is not confirmed since 23:59). |
+| `CR-521 queued r0/3 ... waits for CR-520 working` | CR-521 (queued): queued behind CR-520. |
+| `CR-533 working r1/3 ... step: coder r1` | CR-533: coder, round 1 of 3. |
+| `CR-535 working r1/3 ... step: coder r1 \| lease not confirmed since 23:48 (11 min ago)` | CR-535: coder, round 1 of 3 (its lease is not confirmed since 23:48, 11 minutes). |
+| `CR-536 working r1/3 ... step: inspector r1` | CR-536: an inspector is checking round 1. |
+| no ask line | Nothing needs you at this wake, and I did nothing but read the status. |
 
 Choices made:
 - One home for the rule: `topics/wake-status.md`; the Chief of Staff's card carries one sentence because it applies at every wake.
@@ -71,6 +81,6 @@ At each wake the person reading the Chief of Staff's session sees a short status
 
 ## Internal references
 
-CR-533 a-mini-status-at-each-wake-of-the-chief (batch-33, stack). Sample: `evidence/wake-status-sample.md` in the CR's folder.
+CR-533 a-mini-status-at-each-wake-of-the-chief (batch-33, stack). The sample's file: `evidence/wake-status-sample.md` in the CR's folder.
 
 </details>
