@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Edit what a release waits for until it has acted, not until it starts",
+  "summary": "Specified: order after works on a started release that has not acted; the refusal after an act names it and each route with its precondition; a CR already standing on the release is refused; the line says the steering session relays the new wait. The reading moves to another CR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e3c749b58efc7aa92a3b46766c366f19a89a88806f9991c855c6546cbcf78827",
+    "02-answers.md": "d6b24695e9ad4d81b348f07e18bec21e5d0c8f659eb72d5603f6fd02ca21f7b1",
+    "03-change-spec.md": "e217a0f18a888957d2ac7088d3b36dcf20c1dceb4d919dbd61877fd1ff4ed55f",
+    "intake/request.md": "4cfe4f4808f1eb6307482d6c708768e703616aecdacacaae4f1f7d8230c08738"
+  },
+  "summarized": "2026-12-02T14:28:23Z"
+}
