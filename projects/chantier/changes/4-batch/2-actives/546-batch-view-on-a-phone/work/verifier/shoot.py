@@ -257,6 +257,19 @@ def run(url: str, batch_json: Path) -> None:
                     shot(page, "pc-graph")
                     shot(page, "pc-graph-full", full=True)
             ctx.close()
+        for width, height in ((1024, 768), (1800, 900)):
+            p(f"== [{width}x{height}] layout on the Graph tab")
+            ctx = ctx_for(browser, {"width": width, "height": height}, False)
+            page = ctx.new_page()
+            open_batch(page, url, "graph")
+            page.wait_for_timeout(500)
+            lay = page.evaluate(LAYOUT)
+            p(f"[{width}] graph box {lay['graph']} width {lay['graphWidth']}; gcol {lay['gcol']}; PR column {lay['prs']}; tiles {len(lay['kpis'])} in tops {lay['kpiTops']}")
+            if AFTER:
+                g = page.evaluate(GRAPH)
+                p(f"[{width}] cards box {g['cardsBox']} graph box {g['graphBox']} main {g['mainBox']} gcol-centre {(lay['gcol'][0] + lay['gcol'][2]) / 2} graph-centre {(g['graphBox'][0] + g['graphBox'][1]) / 2}")
+            shot(page, f"w{width}-graph")
+            ctx.close()
         if not AFTER:
             # before: the phone's graph tab (not the default there), top and full
             ctx = ctx_for(browser, PHONE, True)
@@ -278,15 +291,25 @@ def run(url: str, batch_json: Path) -> None:
             target = page.locator('.graph .node[data-id="CR-148"]')
             target.scroll_into_view_if_needed()
             if phone:
+                page.evaluate("""() => { window.__lit = []; const lit = %s;
+                  for (const t of ['pointerdown','mouseover','click'])
+                    document.addEventListener(t, () => window.__lit.push(t + ': ' + JSON.stringify(lit())), true); }""" % LIT)
                 target.tap(position={"x": 10, "y": 30})
+                page.wait_for_timeout(500)
+                for line in page.evaluate("window.__lit"):
+                    p(f"[phone] light seen at the tap's event {line}")
+                shot(page, "phone-tap-panel")
+                page.keyboard.press("Escape")
+                page.wait_for_timeout(500)
+                target.hover()
+                page.wait_for_timeout(500)
+                pj("[phone] lit after a hover (what a tap's mouse events do, kept for the picture)", page.evaluate(LIT))
+                shot(page, "phone-lit")
             else:
                 target.hover()
-            page.wait_for_timeout(500)
-            pj(f"[{name}] lit", page.evaluate(LIT))
-            shot(page, f"{name}-lit")
-            if phone:
-                page.keyboard.press("Escape")
-                page.wait_for_timeout(400)
+                page.wait_for_timeout(500)
+                pj("[pc] lit", page.evaluate(LIT))
+                shot(page, "pc-lit")
             ctx.close()
 
         # ------------------------------------------------------------------ scroll behaviour
@@ -303,7 +326,23 @@ def run(url: str, batch_json: Path) -> None:
               Element.prototype.scrollIntoView = function (...a) { window.__siv += 1; return f.apply(this, a); };
               window.__scrollEvents = 0; document.querySelector('.main').addEventListener('scroll', () => window.__scrollEvents += 1);
               window.__win = 0; window.addEventListener('scroll', () => window.__win += 1); }""")
-            page.evaluate("document.querySelector('.main').scrollTop = 40")
+            S = first["scrollTop"]
+            w, h = vp["width"], vp["height"]
+            page.set_viewport_size({"width": h, "height": w})
+            page.wait_for_timeout(600)
+            p(f"[{name}] (b0) at the opening position {S}: rotate {w}x{h} -> {h}x{w}: scrollTop {page.evaluate(STATE)['scrollTop']}")
+            page.set_viewport_size(vp)
+            page.wait_for_timeout(600)
+            p(f"[{name}] (b0) ... and back: scrollTop {page.evaluate(STATE)['scrollTop']} (opened at {S}); scrollIntoView calls {page.evaluate('window.__siv')}")
+            page.evaluate("document.querySelector('.main').scrollTop = %d; document.querySelector('.main').style.overflowAnchor = 'none'" % S)
+            page.wait_for_timeout(300)
+            page.set_viewport_size({"width": h, "height": w})
+            page.wait_for_timeout(600)
+            p(f"[{name}] (b0) same with overflow-anchor: none, while rotated to {h}x{w}: scrollTop {page.evaluate(STATE)['scrollTop']}")
+            page.set_viewport_size(vp)
+            page.wait_for_timeout(600)
+            p(f"[{name}] (b0) same with overflow-anchor: none: opened at {S}, after rotate and back {page.evaluate(STATE)['scrollTop']}; scrollIntoView calls {page.evaluate('window.__siv')}")
+            page.evaluate("document.querySelector('.main').style.overflowAnchor = ''; document.querySelector('.main').scrollTop = 40")
             page.wait_for_timeout(300)
             base = page.evaluate(STATE)["scrollTop"]
             p(f"[{name}] user scrolls to {base}")
@@ -315,17 +354,17 @@ def run(url: str, batch_json: Path) -> None:
             page.wait_for_function("() => document.body.textContent.includes('$63.50')", timeout=15000)
             page.wait_for_timeout(500)
             p(f"[{name}] (a1) refresh (spent $63.50 shown): scrollTop {base} -> {page.evaluate(STATE)['scrollTop']}")
+            BANDS = "[...document.querySelectorAll('.graph .band')].map((b) => b.dataset.band + ':' + [...b.querySelectorAll('.node')].map((n) => n.dataset.id).join(',')).join(' | ')"
             def change(d):
                 for c in d["crs"]:
                     if c["id"] == "CR-147":
-                        c["status"] = "working"
-                        c["after"] = []
+                        c["status"] = "queued" if c["status"] == "working" else "working"
                         c["updated"] = "2026-06-18T10:29:50Z"
-            before_bands = page.evaluate("[...document.querySelectorAll('.graph .band')].map((b) => b.dataset.band + ':' + [...b.querySelectorAll('.node')].map((n) => n.dataset.id).join(','))")
+            before_bands = page.evaluate(BANDS)
             edit(batch_json, change)
-            page.wait_for_function("() => [...document.querySelectorAll('.band[data-band=coming] .node')].every((n) => n.dataset.id !== 'CR-147')", timeout=15000)
+            page.wait_for_function("(b) => [...document.querySelectorAll('.graph .band')].map((b) => b.dataset.band + ':' + [...b.querySelectorAll('.node')].map((n) => n.dataset.id).join(',')).join(' | ') !== b", arg=before_bands, timeout=15000)
             page.wait_for_timeout(700)
-            after_bands = page.evaluate("[...document.querySelectorAll('.graph .band')].map((b) => b.dataset.band + ':' + [...b.querySelectorAll('.node')].map((n) => n.dataset.id).join(','))")
+            after_bands = page.evaluate(BANDS)
             p(f"[{name}] (a2) bands before {before_bands}")
             p(f"[{name}] (a2) bands after  {after_bands}")
             p(f"[{name}] (a2) a CR changing state (CR-147 queued -> working): scrollTop {base} -> {page.evaluate(STATE)['scrollTop']}")

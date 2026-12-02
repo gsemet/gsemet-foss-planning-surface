@@ -49,18 +49,44 @@
 [pc] node on Graph: {"id": "CR-148", "band": "coming", "chipVisible": true, "chipText": "1-pending", "metaVisible": true, "metaText": "r0/3 5\u2014", "metaItemsVisible": ["r0/3", "5", "\u2014"], "next": null, "folderLabel": "localised-receipts", "burst": false, "badge": true, "title": true, "step": false, "h": 93}
   shot: after-0c1d4ee-pc-graph.png
   shot: after-0c1d4ee-pc-graph-full.png
+== [1024x768] layout on the Graph tab
+[1024] graph box [281, -212, 991, 944] width 710; gcol [280, -244, 992, 966]; PR column [280, 986, 992, 1408]; tiles 4 in tops [-379]
+[1024] cards box [297, 941, 644] graph box [281, 991, 710] main [248, 1024] gcol-centre 636.0 graph-centre 636.0
+  shot: after-0c1d4ee-w1024-graph.png
+== [1800x900] layout on the Graph tab
+[1800] graph box [464, -212, 1184, 944] width 720; gcol [280, -244, 1368, 966]; PR column [1388, -244, 1768, 235]; tiles 4 in tops [-364]
+[1800] cards box [480, 1134, 654] graph box [464, 1184, 720] main [248, 1800] gcol-centre 824.0 graph-centre 824.0
+  shot: after-0c1d4ee-w1800-graph.png
 == [phone] light of CR-148 (waits for CR-141, 142, 143, 145, 146)
-[phone] lit: {"cards": "CR-141:- CR-142:- CR-144:- CR-146:- CR-149:- CR-143:- CR-145:- CR-147:- CR-148:-", "arrowsLit": []}
+[phone] light seen at the tap's event pointerdown: {"cards":"CR-141:- CR-142:- CR-144:- CR-146:- CR-149:- CR-143:- CR-145:- CR-147:- CR-148:-","arrowsLit":[]}
+[phone] light seen at the tap's event mouseover: {"cards":"CR-141:- CR-142:- CR-144:- CR-146:- CR-149:- CR-143:- CR-145:- CR-147:- CR-148:-","arrowsLit":[]}
+[phone] light seen at the tap's event click: {"cards":"CR-141:hl CR-142:hl CR-144:dim CR-146:hl CR-149:dim CR-143:hl CR-145:hl CR-147:dim CR-148:-","arrowsLit":["CR-145>CR-148","CR-146>CR-148"]}
+  shot: after-0c1d4ee-phone-tap-panel.png
+[phone] lit after a hover (what a tap's mouse events do, kept for the picture): {"cards": "CR-141:hl CR-142:hl CR-144:dim CR-146:hl CR-149:dim CR-143:hl CR-145:hl CR-147:dim CR-148:-", "arrowsLit": ["CR-145>CR-148", "CR-146>CR-148"]}
   shot: after-0c1d4ee-phone-lit.png
 == [pc] light of CR-148 (waits for CR-141, 142, 143, 145, 146)
 [pc] lit: {"cards": "CR-141:hl CR-142:hl CR-144:dim CR-146:hl CR-149:dim CR-143:hl CR-145:hl CR-147:dim CR-148:-", "arrowsLit": ["CR-145>CR-148", "CR-146>CR-148"]}
   shot: after-0c1d4ee-pc-lit.png
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
 == [phone] scrollTop assertions
 [phone] after the first show of the Graph: scrollTop 493 (nonzero: True)
+[phone] (b0) at the opening position 493: rotate 375x812 -> 812x375: scrollTop 493
+[phone] (b0) ... and back: scrollTop 493 (opened at 493); scrollIntoView calls 0
+[phone] (b0) same with overflow-anchor: none, while rotated to 812x375: scrollTop 493
+[phone] (b0) same with overflow-anchor: none: opened at 493, after rotate and back 493; scrollIntoView calls 0
 [phone] user scrolls to 40
 [phone] (a1) refresh (spent $63.50 shown): scrollTop 40 -> 40
-[phone] (a2) bands before ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-149,CR-143,CR-145', 'coming:CR-147,CR-148']
-[phone] (a2) bands after  ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145', 'coming:CR-148']
+[phone] (a2) bands before finished:CR-141,CR-142 | progress:CR-144,CR-146,CR-149,CR-143,CR-145 | coming:CR-147,CR-148
+[phone] (a2) bands after  finished:CR-141,CR-142 | progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145 | coming:CR-148
 [phone] (a2) a CR changing state (CR-147 queued -> working): scrollTop 40 -> 40
 [phone] (b1) resize height 812 -> 712: scrollTop 40 -> 40
 [phone] (b2) rotate 375x812 -> 812x375: scrollTop 40 -> 40
@@ -71,10 +97,14 @@
 [phone] (c2) back on Graph (scrollTop was 40 on Kanban): STATE {'scrollTop': 40, 'headBottom': 50, 'navTop': 739, 'progressHeadingTop': 523, 'progressHeadingBottom': 538, 'tab': 'graph'}; scrollIntoView calls 0
 == [pc] scrollTop assertions
 [pc] after the first show of the Graph: scrollTop 507 (nonzero: True)
+[pc] (b0) at the opening position 507: rotate 1400x860 -> 860x1400: scrollTop 587
+[pc] (b0) ... and back: scrollTop 507 (opened at 507); scrollIntoView calls 0
+[pc] (b0) same with overflow-anchor: none, while rotated to 860x1400: scrollTop 507
+[pc] (b0) same with overflow-anchor: none: opened at 507, after rotate and back 507; scrollIntoView calls 0
 [pc] user scrolls to 40
 [pc] (a1) refresh (spent $63.50 shown): scrollTop 40 -> 40
-[pc] (a2) bands before ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145', 'coming:CR-148']
-[pc] (a2) bands after  ['finished:CR-141,CR-142', 'progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145', 'coming:CR-148']
+[pc] (a2) bands before finished:CR-141,CR-142 | progress:CR-144,CR-146,CR-147,CR-149,CR-143,CR-145 | coming:CR-148
+[pc] (a2) bands after  finished:CR-141,CR-142 | progress:CR-144,CR-146,CR-149,CR-143,CR-145 | coming:CR-147,CR-148
 [pc] (a2) a CR changing state (CR-147 queued -> working): scrollTop 40 -> 40
 [pc] (b1) resize height 860 -> 760: scrollTop 40 -> 40
 [pc] (b2) rotate 1400x860 -> 860x1400: scrollTop 40 -> 40
@@ -86,51 +116,3 @@
 == [phone] no CR in progress: no scroll
 [phone] bands with none in progress: ["finished", "coming"]
 [phone] STATE: {'scrollTop': 0, 'headBottom': 50, 'navTop': 755, 'progressHeadingTop': None, 'progressHeadingBottom': None, 'tab': 'graph'}
-== default-tab rule
-[phone, kept tab kanban] selected tab: kanban; localStorage chantier.batchTab afterwards: kanban; address now: ?p=shop-api&v=batch&t=kanban
-[phone, kept tab gantt, address t=graph] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
-[phone, kept kanban, address t=gantt] selected tab: gantt; localStorage chantier.batchTab afterwards: gantt; address now: ?p=shop-api&v=batch&t=gantt
-[phone, nothing kept, address t=gantt] selected tab: gantt; localStorage chantier.batchTab afterwards: gantt; address now: ?p=shop-api&v=batch&t=gantt
-[phone, nothing kept, no t=] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
-[pc, nothing kept, no t=] selected tab: kanban; localStorage chantier.batchTab afterwards: kanban; address now: ?p=shop-api&v=batch&t=kanban
-[pc, kept tab graph, no t=] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
-Exception in callback _ProactorBasePipeTransport._call_connection_lost()
-handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
-Traceback (most recent call last):
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
-    self._context.run(self._callback, *self._args)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
-    self._sock.shutdown(socket.SHUT_RDWR)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
-[pc, kept tab gantt, address t=cards] selected tab: cards; localStorage chantier.batchTab afterwards: cards; address now: ?p=shop-api&v=batch&t=cards
-== Gantt and a closed batch's record
-Exception in callback _ProactorBasePipeTransport._call_connection_lost()
-handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
-Traceback (most recent call last):
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
-    self._context.run(self._callback, *self._args)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
-    self._sock.shutdown(socket.SHUT_RDWR)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
-[phone] Gantt: {"svgChildren": 52, "rows": 10, "segments": 47, "arrowPaths": 7, "tab": "gantt"}
-  shot: after-0c1d4ee-phone-gantt.png
-[phone] closed record batch-01 (mobile-app): {"tab": "graph", "bands": ["finished:CR-31,CR-32"], "nodes": 2, "arrows": 0, "figures": 4, "title": "mobile-app/Batch/batch-01closed Mmobile-appno batch + New"}
-  shot: after-0c1d4ee-phone-record.png
-[pc] Gantt: {"svgChildren": 52, "rows": 10, "segments": 47, "arrowPaths": 7, "tab": "gantt"}
-  shot: after-0c1d4ee-pc-gantt.png
-Exception in callback _ProactorBasePipeTransport._call_connection_lost()
-handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
-Traceback (most recent call last):
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
-    self._context.run(self._callback, *self._args)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
-    self._sock.shutdown(socket.SHUT_RDWR)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
-[pc] closed record batch-01 (mobile-app): {"tab": "graph", "bands": ["finished:CR-31,CR-32"], "nodes": 2, "arrows": 0, "figures": 4, "title": "mobile-app/Batch/batch-01closed Mmobile-appno batch + New"}
-  shot: after-0c1d4ee-pc-record.png
