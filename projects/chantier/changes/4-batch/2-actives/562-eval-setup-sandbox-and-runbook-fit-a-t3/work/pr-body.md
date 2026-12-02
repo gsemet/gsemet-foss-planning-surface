@@ -24,10 +24,10 @@ The T3 Code budget, which the setup step prints and the campaign text now names:
 
 Choices: the audit's cost call is a child process of its own interpreter, not a `uv` call, so it needs no environment rebuild; the sync check is a separate documented stop, and who syncs is left to the project's own rule. The kit's `CHANTIER =` line and its own `chantier init` call use `uv run --no-sync` for the same reason.
 
-Proofs on a Windows machine (uv 0.13.6), on this change's `evals/` edits before they were committed (the audit file is the same in `b9f95b2`, so the proofs are carried):
+Proofs on a Windows machine (uv 0.13.6):
 
-- `uv sync --locked --check --project <checkout>` exits 0 on a synced checkout and 1 on one made outdated (a changed pin in a scratch copy).
-- The two documented audit commands, with the environment's `chantier.exe` held open by another process, print a `## Cost` figure; the old form fails with `os error 32` in the same setup.
+- `uv sync --locked --check --project <checkout>` exits 0 on a synced checkout (at `b9f95b2`) and exits 1 on one made outdated by a changed pin in a scratch copy (at `2c4ce9c`, carried: no later commit touches the lock or the check).
+- The two documented audit commands, with the environment's `chantier.exe` held open by another process (a no-sharing open from a second process was refused), print a `## Cost` figure at `b9f95b2`; at `2c4ce9c` the old one-command form failed with `os error 32` in the same setup (carried).
 
 ## Blast radius
 
@@ -63,9 +63,9 @@ The audit's start is two commands on Claude and T3 Code; the T3 Code opening bud
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `audit-cost-no-uv` and the extended setup and `t3code-clean` cases of the eval dry run
+- [x] New or changed tests: `audit-cost-no-uv` and the extended setup and `t3code-clean` cases of the eval dry run pass at `b9f95b2`; the argument check of `audit-cost-no-uv` was shown to fail on a `uv run` cost call (a temporary change of `cost_call`, at `2c4ce9c`, carried)
 - [x] Local gates at `b9f95b2`: `just check` pass, `just eval-dry-run` pass (32 of 32 cases)
-- [ ] Evidence: the two proofs above, on a Windows machine
+- [x] Evidence: the two proofs above, on a Windows machine, at `b9f95b2` (the failing-environment half carried from `2c4ce9c`)
 - [x] Review: approved at `b9f95b2`
 - [x] Verified at `b9f95b2`
 - [ ] CI green at `b9f95b2`: four checks pass (`just check` on ubuntu, macos and windows, `just eval-dry-run`); `just scenario (ubuntu-latest)` is red in its `direct` unit only (see Known gaps), so CI is not green
