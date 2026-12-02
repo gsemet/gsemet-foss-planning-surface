@@ -331,15 +331,19 @@ export async function run(t) {
   const excalidrawLine = lines.find((line) => line.text.trim().startsWith("```{excalidraw}"));
   if (!drawioLine || !excalidrawLine) throw new Error(`the text editor shows no directive line: ${JSON.stringify(lines.map((line) => line.text))}`);
   const rects = await drawingRects(t);
-  const mark1 = air(union([drawioLine, excalidrawLine]), 8, 4);
+  // Mark 1 encloses both directive blocks whole: from the opening fence of {drawio} to the closing fence of {excalidraw},
+  // each line measured by a Range over its text (not the .view-line box), so the right edge follows the longest line.
+  const closingFence = lines.find((line) => line.y > excalidrawLine.y && line.text.trim() === "```");
+  if (!closingFence) throw new Error(`the text editor shows no closing fence after the {excalidraw} line: ${JSON.stringify(lines.map((line) => line.text))}`);
+  const directiveBlocks = lines.filter((line) => line.y >= drawioLine.y - 0.5 && line.y <= closingFence.y + 0.5);
+  const mark1 = air(union(directiveBlocks), 8, 5);
+  t.record("mark1Lines", directiveBlocks.map((line) => line.text));
   const mark2 = air(union([...partsOf(rects.drawio), ...partsOf(rects.excalidraw)]), 10, 8);
   const [windowWidth, windowHeight] = await page.evaluate(() => [innerWidth, innerHeight]);
-  // One zoom across both panes: every line of the text, the page's heading and both drawings with their captions, padded.
-  const content = union([...lines, rects.heading, ...partsOf(rects.drawio), ...partsOf(rects.excalidraw)]);
-  const padded = air(content, 24, 24);
-  const x = Math.max(0, padded.x);
-  const y = Math.max(0, padded.y);
-  const zoomRect = { x, y, w: Math.min(windowWidth, padded.x + padded.w) - x, h: Math.min(windowHeight, padded.y + padded.h) - y };
+  // One zoom across both panes at about 1x, so neither the left nor the right edge of the window is cropped: the Remotion
+  // scale is min(2, width / rect.w, 0.86 * height / rect.h), and the rect is centred, then clamped to the window. A rect of
+  // the window's full width (x 0) and 0.86 of its height (y 0) gives a scale of 1 and a translation of 0.
+  const zoomRect = { x: 0, y: 0, w: windowWidth, h: 0.86 * windowHeight };
   const scale = Math.min(2, windowWidth / zoomRect.w, (0.86 * windowHeight) / zoomRect.h);
   t.record("zoom", { rect: zoomRect, scale: Math.round(scale * 1000) / 1000 });
   for (const [name, rect] of [["1", mark1], ["2", mark2]]) {
