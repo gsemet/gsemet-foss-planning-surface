@@ -75,12 +75,12 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at 41d24a5 and `just preflight` (static stage on Windows) at 7616b4f pass; the
-  preflight log `work/gates/preflight-7616b4f6.log` carries to 41d24a5, whose one commit changes only the
-  `CHANGELOG.md` PR number
-- [x] Review: inspector approved the round's one-line change (worktree on 7616b4f, committed as 41d24a5); the code was approved at 7616b4f (carried from 09a5db2)
-- [x] CI green at 41d24a5: static, static-windows, security, visual, visual-2, viewer-graph, report, checks on the pull request;
-  the heavy run (`ci.yml` with `heavy=true`, run 46823375441) also green: integration, acceptance, stress
+- [x] Local gates: `just preflight` (static stage on Windows) passes at 0ba88fbe (log `work/gates/preflight-0ba88fbe.log`,
+  run in the foreground at this head)
+- [x] Review: inspector approved the one-line `CHANGELOG.md` change (diff reviewed on 7616b4f, now 0ba88fbe, same tree);
+  the code was approved at 7616b4f (carried from 09a5db2)
+- [x] CI green at 0ba88fbe: static, static-windows, security, visual, visual-2, viewer-graph, report, checks on the pull request;
+  the heavy run (`ci.yml` with `heavy=true`, run 46826733738) green: integration, acceptance, stress
 
 ## Autonomous decisions
 
