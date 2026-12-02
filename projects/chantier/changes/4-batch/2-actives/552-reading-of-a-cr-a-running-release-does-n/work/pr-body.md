@@ -70,10 +70,10 @@ The words of a held change request change in `status`, `judge`, the STATUS files
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just mod`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_held_label.py`, `test_releases_several.py`, `test_release_order.py`, the pane's label fixture
+- [x] Local gates at `ae3f8e3`: `just check` pass, `just eval-dry-run` pass, `just mod` pass (run by the author before the commit, hooks suite 130 pass), long gate `just scenario` pass on Windows
+- [x] Evidence: before at `882959a` (the old reading), after at `ae3f8e3` (the tests above read the new one)
+- [x] Review: approved at `ae3f8e3` (the reviewed diff, committed as `ae3f8e3` on top of `882959a`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
