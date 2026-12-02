@@ -62,6 +62,10 @@ brought back.
   measured with the new card line and host row).
 - The scenario's check after `pause` finds the `paused` line instead of the first line, since
   `pause` now prints `cleanup:` lines first.
+- The eval kit and the scenario harness remove a merged request's branch only when it still exists,
+  since the CLI now removes it itself; the eval audit's J14 accepts the CLI's cleanup (an `order
+  merged`, `pause` or `agents set stack -` call) as well as a `git worktree remove` by the steering
+  session. The audit keeps no tool output, so it cannot tell a `kept:` answer from a removal.
 
 ## Known gaps
 
@@ -90,7 +94,10 @@ brought back.
 - `AGENTS.md` (the batch-end clause), `references/topics/cleanup.md` (the three routes, `kept:`,
   `already gone`, the read that names a `.venv`'s holders).
 - Tests: `test_batch_end.py` (rewritten held-agent case), `test_batch_end_routes.py` (new),
-  `test_brief_bytes.py`; `scenario/run_scenario.py`.
+  `test_brief_bytes.py`.
+- Harnesses that removed merged worktrees by hand: `scenario/run_scenario.py` (the check after
+  `pause`, `remove_merged`), `evals/kit/dry_run.py` (`finish()`, a new `audit-claim-call` case),
+  `evals/kit/audit.py` and `evals/SCORECARD.md` (claim J14).
 
 ## Human decisions
 
