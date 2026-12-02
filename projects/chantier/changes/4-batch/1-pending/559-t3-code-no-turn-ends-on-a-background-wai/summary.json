@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "T3 Code: no turn ends on a background wait",
+  "summary": "Specified. On T3 Code, Drivers wait in-turn with a bounded poll (host row, ci, ci-beside-gate, stack-gate, trouble-gate, shared card lines) instead of ending the turn; the steering wake and help stack moved to another CR. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "19fcd84bc8e15ed07a508e9a9a0216061363f18bf545cf4157d5f3bb962b9f7f",
+    "02-answers.md": "c1767e8d4095c005bdd0a1c5bc66e17fc49f9128e37fa24df861e654da43281f",
+    "03-change-spec.md": "fe0289ae295b9798dd06199291b85bc691e7e0a52832731f5ef1ee17f75cfb30",
+    "intake/request.md": "19fcd84bc8e15ed07a508e9a9a0216061363f18bf545cf4157d5f3bb962b9f7f"
+  },
+  "summarized": "2026-12-02T19:23:05Z"
+}
