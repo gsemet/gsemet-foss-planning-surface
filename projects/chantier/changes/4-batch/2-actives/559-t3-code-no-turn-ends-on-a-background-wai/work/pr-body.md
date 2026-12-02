@@ -73,11 +73,11 @@ T3 Code Drivers wait for CI inside their turn instead of ending it. Other hosts:
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `55215b4`: `just check` (Windows): 3462 passed, 39 skipped, release notes ok, at `55215b4` (carried from `4e8ff0d`: the last commit changes two card lines only); long gate `scenario` (Windows): pass at `55215b4`
+- [x] Local gates at `23187bd` (the branch restacked on CR-558): long gate `scenario` (Windows): pass at `23187bd`; `just check` (Windows): 3462 passed, 39 skipped, release notes ok before the restack, and green on the Windows CI job at `23187bd` (no local re-run after the restack)
 - [x] Evidence: hand proof of the bounded poll on Windows (PowerShell 5.1, Git Bash), run before the commit at base `55ae4bb`; the proof does not touch the shipped text beyond the sentence on a cut command
-- [x] Review: approved at `55215b4`
-- [x] Verified at `55215b4`
-- [x] CI green at `55215b4`: just check (ubuntu, macos, windows), eval-dry-run, scenario (ubuntu)
+- [x] Review: approved before the restack; the restack move approved by an inspector at `23187bd`
+- [x] Verified at `23187bd`
+- [x] CI green at `23187bd`: just check (ubuntu, macos, windows), eval-dry-run, scenario (ubuntu)
 
 ## Internal references
 
