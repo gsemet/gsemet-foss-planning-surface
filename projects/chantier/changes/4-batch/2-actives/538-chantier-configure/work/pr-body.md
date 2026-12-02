@@ -84,8 +84,8 @@ Users get a `fallback:` line in `playbook` and a new optional key; developers se
 - [x] Local gates at `fd6529a`: `just check` pass (3133 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
 - [x] Evidence: before at `691f916`, after at `fd6529a`: the matrix probe printed `fallback:` for each host with the defaults, a list, an invalid list and a list added after a batch opened (all seven cells VERIFIED at `fd6529a`)
 - [x] Review: approved at `691f916` (round diff), committed as `fd6529a`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `fd6529a`
+- [x] CI green at `fd6529a`: just check on Linux, macOS and Windows, eval-dry-run, scenario (Linux)
 
 ## Internal references
 
