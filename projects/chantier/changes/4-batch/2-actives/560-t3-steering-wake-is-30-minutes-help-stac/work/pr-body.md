@@ -35,7 +35,7 @@ Grade: **1**. A shipped default (one value), five text files that quote it, one 
 
 ## Known gaps
 
-- The CLI refuses the plain `ready-to-merge` ask for the last CR of a stack that shrank to one PR, because the CR keeps `stacked: true` after the others merge; and `forge-stack rebuild` and `create` send the single PR to the forge, so after a refusal each tells the user to run the other. Not fixed here (out of scope: no CLI code changes); named to the steering session to be filed as a separate change request.
+- The CLI refuses the plain `ready-to-merge` ask for the last CR of a stack that shrank to one PR, because the CR keeps `stacked: true` after the others merge; and `forge-stack rebuild` and `create` send the single PR to the forge, so after a refusal each tells the user to run the other. Not fixed here (out of scope: no CLI code changes); it is to be tracked separately.
 - **UNVERIFIED:** the forge's HTTP 422 for a stack of one PR is quoted as the specification states it; it was not observed (no forge call was made, a stand-in forge was used offline).
 - The `steering-wake-bound` host row stays `untested` on T3 Code: no real Foreman has woken at 30 minutes yet. Whether 30 minutes is the right figure is left to the measure of idle wakes, which this change does not make.
 
@@ -49,6 +49,12 @@ Grade: **1**. A shipped default (one value), five text files that quote it, one 
 - `skills/chantier/references/topics/stack.md`: the two lines above.
 - `skills/chantier/scripts/cli/tests/test_t3code_host.py`: one parametrized test; the shipped wake read through the playbook's loader with no project file is 30m for T3 Code, 55m for Claude Code and 4m for Copilot, and on T3 Code the host row and the heartbeat card name the same `30m`.
 - `skills/chantier/scripts/cli/tests/test_help_topics.py`: `help stack`, printed whole, holds the two facts in their place.
+
+## Human decisions
+
+- T3 Code's steering wake is 30 minutes; every other host keeps its value, and a project's own `chantier.yaml` setting ranks above the shipped default. Measuring idle wakes, to find the right figure, is a separate piece of work.
+- `help stack` gets two lines and nothing else.
+- The hand-back for a stack down to one PR is stated only as far as the CLI does it; if the CLI refuses it, the gap is filed as a separate change and not fixed here.
 
 ## Impacts
 
