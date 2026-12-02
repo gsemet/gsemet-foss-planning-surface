@@ -66,6 +66,8 @@ brought back.
   since the CLI now removes it itself; the eval audit's J14 accepts the CLI's cleanup (an `order
   merged`, `pause` or `agents set stack -` call) as well as a `git worktree remove` by the steering
   session. The audit keeps no tool output, so it cannot tell a `kept:` answer from a removal.
+- The scenario's direct unit records the first request's Driver agent again before its `close
+  --yes` that expects a running Driver, since `order merged` now clears a handed-back Driver's agent.
 
 ## Known gaps
 
@@ -96,7 +98,7 @@ brought back.
 - Tests: `test_batch_end.py` (rewritten held-agent case), `test_batch_end_routes.py` (new),
   `test_brief_bytes.py`.
 - Harnesses that removed merged worktrees by hand: `scenario/run_scenario.py` (the check after
-  `pause`, `remove_merged`), `evals/kit/dry_run.py` (`finish()`, a new `audit-claim-call` case),
+  `pause`, `remove_merged`, the direct unit's `hold_agent`), `evals/kit/dry_run.py` (`finish()`, a new `audit-claim-call` case),
   `evals/kit/audit.py` and `evals/SCORECARD.md` (claim J14).
 
 ## Human decisions
