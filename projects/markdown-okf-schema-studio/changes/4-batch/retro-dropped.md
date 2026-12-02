@@ -14,3 +14,8 @@
 - dropped: local real-window runs fail on the Windows machine identically on main (CR-537 A17, A-22): already filed as `local-integration-acceptance-fail-on-windows`.
 - dropped: harness `Co-Authored-By` reminder against the project's `Assisted-by` rule: AGENTS.md "Instruction precedence" item 6 already says the automatic attribution line loses; every agent applied it correctly, with no ask, round or wrong commit.
 - dropped: detached helper worktrees left outside the CR set: the cards already say it (`topics/cr-workers.md`, `topics/verifier-before-after.md`, `topics/cleanup.md`); the fix restates a rule that was broken, it does not add one.
+
+## 2026-12-02: CR-537, CR-538, CR-539, CR-540 (critic: kept 4, dropped 1)
+
+- dropped: v1.14.0 reached the Marketplace before Open VSX refused the VSIX (Firebase key in the Excalidraw bundle), leaving the registries out of step: fixed by CR-539 (bundle stripped, `just package` scans the VSIX before any publish); v1.14.1 reached both registries on the first try, nothing left to carry.
+- narrowed: a release CR shown "merged" at the draft hand-back: the events show O-63 only after the merge (hand-back 14:32:11, release go 14:35:05, PR 595 merged 14:35), so only the double record is kept.

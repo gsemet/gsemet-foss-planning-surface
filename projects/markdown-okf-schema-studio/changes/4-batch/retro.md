@@ -67,3 +67,17 @@ Escalations (one line each):
 
 - [chantier] CR-536 escalation to round 4 (A-14/O-44, Chief of Staff): the PR-number changelog line: as the first line above.
 - [chantier] CR-528 escalation to round 5 (A-20/O-49, Chief of Staff): the PR-number changelog line: as the first line above.
+
+## 2026-12-02: CR-537, CR-538, CR-539, CR-540 (critic: kept 4, dropped 1)
+
+- [chantier] The uvx-cached chantier build lagged the checkout under the same label 0.15.1: `release go` answered "no: the release PR is the user's to merge" and `brief cr-driver` refused "roles.yaml: role cr-driver: unknown field commands; the plugin files are out of step"; only the live `uv run --no-sync --project` form unblocked it: the CLI prints a build id (commit or file hash) in `--version`, and `take`/`handoff`/briefs print the live form.
+  - home: CLI
+  - count: 3
+  - why not code: n/a (a CLI output rule)
+- [chantier] Two sessions recorded `order merged CR-538` (O-63 Foreman, O-64 Chief of Staff) and the second re-queued the CR under a new Release driver: `order merged` refuses a CR already recorded merged (it did so for CR-540: "already merged").
+  - home: refusal
+  - count: 1
+- [chantier] A release Driver ended its turn on the heavy-CI wait because `handback --wait pipeline=<sha>` refused "CR-540 has no recorded PR" (the wait comes before the release PR exists), costing a Driver restart and the Foreman's foreground watch: let a wait on a default-branch pipeline be recorded without a PR link.
+  - home: CLI
+  - count: 1
+- [project] Main's classic branch protection (required `checks`, strict) was read as "no branch rules" from `rules/branches` only; during the GitHub Actions outage no pull_request run started, PR 596 and release PR 597 were BLOCKED for about 30 minutes, and a hand-dispatched run did not clear `checks`: `ci.guidelines.md` names the protection API (`gh api repos/<repo>/branches/main/protection`) as the place to read the required checks and says a dispatched run does not satisfy `checks`.
