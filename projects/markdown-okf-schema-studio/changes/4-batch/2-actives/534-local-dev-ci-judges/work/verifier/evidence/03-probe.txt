@@ -1,0 +1,5 @@
+$ the recipe's probe line, module name swapped for one that is not installed (the real .venv is untouched)
+release-tests: pytest-xdist is not installed; run `just dev`
+probe branch: exit 1
+$ the real probe at the head
+xdist 3.8.0
