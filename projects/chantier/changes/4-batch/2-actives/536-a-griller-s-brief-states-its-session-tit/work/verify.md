@@ -1,81 +1,78 @@
 # CR-536 verification
 
-Head: 691f916c2b240d900ce24828ca41cb784fceecda
+Head: 6bf92dc10f23fd5471c74025fe647cbe16a22719
 
-Base of the before: `a11c696f` (chantier/batch-33/cr-534-say-take-stack-every-time-a-stack-is-due), a detached worktree under `work/scratch/base`, removed at the end.
-Runs: a scratch git project `work/scratch/proj` (removed at the end), the head's code run as
-`uv run --no-sync --project <head worktree> chantier brief <role>` with `CHANTIER_HOST=<host>`, in the scratch project as working folder;
-the base's code run through the head's venv with `PYTHONPATH=<base worktree>/skills/chantier/scripts/cli/src` (stderr printed `chantier.__file__` under the base worktree).
-Brief copies in `verifier/evidence/` (home paths replaced by `<home>`, `<head worktree>`, `<base worktree>`, `<scratch project>`).
-Long gate: waived (O-11, stack; validated by CR-548), not run. CI not judged.
+Judged at the restack head `6bf92dc` (move `691f916..8e93914`, conflict, then restacked on CR-535 `a4b692d`).
+Neighbours read: CR-520 (`c8c86c7c`) now makes the steering, Griller and Driver briefs *name* their host rows on one line
+instead of printing them; CR-535 and the CoS status card change nothing this CR touches.
+Runs: the head's code, `uv run --no-sync --project <worktree> chantier --project <planning project> brief griller`
+(the live batch records host `t3code`, which wins over `CHANTIER_HOST`; the `claude` host is covered by the structure test).
+Copies: `verifier/evidence/griller-brief-t3code.md` (and `-claude.md`, same run: batch host t3code), `verifier/evidence/just-check.log`.
+Long gate: waived (O-11, stack; validated by CR-548), not run.
 
-## 1. The facts hold one `session title:` line built by the rule (691f916)
+## 1. The Griller's facts hold the `session title:` line built by the rule (6bf92dc)
 
-This machine: `python -c "import socket;print(socket.gethostname())"` -> `battlestation`; expected code `Battle`.
-
-```text
-$ grep -n "session title" griller-<host>.md   (per host)
-claude:  64:session title: [Battle] 💬 Proj · Griller   (+ line 10, the card's step 2, not facts)
-t3code:  64:session title: [Battle] 💬 Proj · Griller
-copilot: 64:session title: [Battle] 💬 Proj · Griller
-```
-
-Exactly one `^session title:` line per brief, under `=== facts` (lines 55-64 of the file; project `proj` -> `Proj`).
-
-Faked name (`python -c "import socket,sys;socket.gethostname=lambda:'<m>';from chantier.cli import main;sys.argv=['chantier','brief','griller'];main()"`, claude host):
+`hostname` on this machine -> `battlestation`; expected code `Battle` (first label, first 6 characters, first letter uppercase), project `chantier` -> `Chantier`.
 
 ```text
-mac -> session title: [Mac] 💬 Proj · Griller
-BattleStation -> session title: [Battle] 💬 Proj · Griller
-gaetans-macbook.local -> session title: [Gaetan] 💬 Proj · Griller
+$ grep -n "session title" verifier/evidence/griller-brief-t3code.md
+session title: [Battle] 💬 Chantier · Griller        (under === facts, after the CLI/repo/host/prompt lines)
 ```
 
-PASS.
+The five name cases (`mac`->`Mac`, `BattleStation`->`Battle`, `gaetans-macbook.local`->`Gaetan`, `studio`->`Studio`, `box.example.org`->`Box`) are the parametrized test below, whose expected titles are literals in the test's cases.
 
-## 2. The card holds Seat, Title, Subject in order and no bare pointer (691f916)
-
-`griller-claude.md` lines 8-12: `## Start`, then `1. **Seat.** Read it: $CHANTIER seat ...`, `2. **Title.** Rename the session to the facts' session title: line by the host's means (the set-own-title row below) ...`, `3. **Subject.** Once the user's subject is known ...`.
-`grep -c "Your seat and title" griller-*.md` -> 0 in the three; `griller-claude-base.md` (base) holds it. PASS.
-
-## 3. `set-own-title` in the host rows on t3code, claude, copilot (691f916)
+## 2. The card holds the three start steps in order and no longer the pointer (6bf92dc)
 
 ```text
-$ awk '/^=== host rows/{p=1} p&&/^set-own-title/' griller-<host>.md
-claude:  set-own-title: Set a session's own title (untested)
-t3code:  set-own-title: Set a session's own title (proved)
-copilot: set-own-title: Set a session's own title (untested)
+$ sed -n '/^## Start/,/^## How you grill/p' verifier/evidence/griller-brief-t3code.md
+1. **Seat.** Read it: `$CHANTIER seat` (`help seat` ...). A Griller takes no seat; ...
+2. **Title.** Rename the session to the facts' `session title:` line by the host's means (`$CHANTIER host set-own-title`); a host that cannot rename: nothing, no workaround. The rule's home: `help titles`.
+3. **Subject.** Once the user's subject is known, add a few of their words (not a slug) after the title, ` · <subject>`, and rename the session again by the same means.
+$ grep -c "Your seat and title: \`help seat\`, \`help titles\`" verifier/evidence/griller-brief-t3code.md
+0
 ```
 
-PASS (marks unchanged, as the spec says).
+Step 2 names `$CHANTIER host set-own-title` (the moved neighbour, CR-520, names the rows rather than printing them) instead of "the `set-own-title` row below". The means exists: see claim 3.
 
-## 4. Chief of Staff and Foreman hold no `session title:` line; CoS facts unchanged (691f916)
+## 3. The host row for renaming is reachable from the Griller's brief (6bf92dc)
 
 ```text
-$ grep -c "^session title:" foreman-claude-head.md chief-*-head.md
-foreman-claude-head.md:0  chief-claude-head.md:0  chief-copilot-head.md:0  chief-t3code-head.md:0
-$ diff <(base CoS brief, plugin root -> <ROOT>) <(head CoS brief, plugin root -> <ROOT>)   # claude, t3code
-diff exit 0 (both hosts)
+$ sed -n '/=== host rows/,$p' verifier/evidence/griller-brief-t3code.md
+=== host rows: t3code
+`$CHANTIER host <capability>` prints one: set-own-title, start-spec-critic, end-turn-background, compact, reload-after-compact
+$ chantier host set-own-title        (head's CLI, live batch host t3code)
+set-own-title: Set a session's own title (proved)
+  `t3_thread_update` with `action: "rename"` and `title: "<title>"` ...
 ```
 
-The whole Chief of Staff brief, facts included, is identical between base and head once the plugin root is normalized. (The Foreman's card line "- Set your prompt's session title." is its own card text, not a facts line.) PASS.
+`skills/chantier/references/hosts/{claude-code,copilot,t3code}.json` each carry `set-own-title` with `griller` in `roles` (marks untested, untested, proved; no mark moved: `git diff` touches no `hosts/` file).
 
-## 5. Byte figure (691f916)
+## 4. The Chief of Staff's brief holds no `session title:` line; no other role changed (6bf92dc)
 
-`git diff HEAD~1 -- tests/test_brief_bytes.py`: `"griller": 6_500` -> `"griller": 7_300`.
-`pytest -q -s tests/test_brief_bytes.py -k griller` -> `brief-bytes role=griller bytes=7244` (<= 7,300; 7,244 rounded up to the next 100 is 7,300).
-Own measure with the test's normalization (paths as one byte): head 7,232 bytes (code `Battle`, 6 characters), base 6,434. PASS.
+`git diff <base>..HEAD` touches `brief.py` (`griller_title`, `_facts` branch for `griller` only), `griller-skill.md`, `roles.yaml` (the griller's `rows` only), `test_brief.py`, `test_brief_bytes.py`. The test asserts `"session title:" not in chief`; it passed (claim 5).
 
-## 6. Tests (691f916)
+## 5. Structure tests, byte figure, `just check` (6bf92dc)
 
 ```text
-$ cd skills/chantier/scripts/cli && uv run --no-sync --project <head worktree> pytest -q tests/test_brief.py tests/test_brief_bytes.py tests/test_card_names.py tests/test_card_homes.py
-84 passed in 122.61s (0:02:02)
+$ uv run --locked --group dev pytest -q -n auto tests/test_brief.py tests/test_brief_bytes.py tests/test_card_names.py tests/test_card_homes.py
+87 passed in 9.01s
+$ uv run --locked --group dev pytest -q -s tests/test_brief_bytes.py -k griller
+brief-bytes role=griller bytes=5614   ; 2 passed
+$ just check          (verifier/evidence/just-check.log)
+3219 passed, 39 skipped in 500.33s ; release-notes ... ok ; exit=0
 ```
 
-PASS.
+`BRIEF_BYTES["griller"]` goes 5,100 -> 5,700: the measure on the `claude` host is 5,614, rounded up to the next 100, as the specification says.
+`just eval-dry-run`: CI job `just eval-dry-run (ubuntu-latest)` pass at `6bf92dc` (`gh pr checks 512`, run 46826829113, whose headSha is the head); the local log `work/gates/eval-dry-run.log` ends `dry run: 26 of 26 cases as expected` (its head not named in its first line: not relied on). The macOS job was still pending when read; not judged.
 
-## 7. The PR's description (691f916)
+## 6. The PR description is consistent with the diff at the head: FAILED (6bf92dc)
 
-`gh pr view 512 --json body,headRefOid` -> head `691f916c2b24...`, draft. Its Deliverables (the steps, `session title: [Battle] 💬 Chantier · Griller`, the t3code `set-own-title` row), the 6,500 -> 7,300 figure and its 7,244 measure match what I ran. Its local-gate lines (`just check` 3102 passed, `just eval-dry-run` 26 of 26) match the brief's notes and gate log; not rerun by me. PASS.
+`gh pr view 512 --json body` (pushed description) says:
+- "the Griller's brief byte ceiling ... goes from 6,500 to 7,300: the brief measures 7,244 bytes ... at the base of this branch"; the diff at the head moves it **5,100 -> 5,700** (measure 5,614), since CR-520 cut the briefs.
+- "the host's `set-own-title` row printed in the brief" / the Deliverables block quotes step 2 as "(the `set-own-title` row below)" and a printed `set-own-title:` row under `=== host rows`; at the head the card says `$CHANTIER host set-own-title` and the brief only names the row on one line (claims 2 and 3).
+- the Test plan and Deliverables proofs are all "at `691f916`" (`just check` 3102 passed, "Verified at `691f916`", "CI green at `691f916`"), with no `carried from <sha7>: <reason>`; the head is `6bf92dc`.
+- the Known gap "The Griller's byte ceiling was measured at the base of this branch; the rewrites ... below it can change the measure" is now exactly what happened and is not updated.
 
-VERIFIED
+`help verifier-description`: a description inconsistent with the diff at the pushed head, or a proof that names no head or a carried one, fails. The code and tests are correct; the description must be refreshed (ceiling figures, step 2 wording, host-row wording, proof SHAs or `carried from`).
+
+NOT VERIFIED
