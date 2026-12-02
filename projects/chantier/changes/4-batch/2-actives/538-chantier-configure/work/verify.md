@@ -175,7 +175,7 @@ exit 0
 
 `just check` ran on this machine (Windows) only.
 
-## 11. The PR description matches the diff and its proofs name this head. FAIL
+## 11. The PR description matches the diff and its proofs name this head. FAIL (re-judged, third pass)
 SHA 89aecc56 (re-judged; the head is unchanged, `git rev-parse HEAD` and `gh pr view 515 --json headRefOid` both
 `89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab`; `gh run view 46826847587 --json headSha,conclusion` -> same SHA, `success`;
 `gh pr checks 515`: just check on three systems, eval-dry-run and scenario all pass). The live body
@@ -188,16 +188,24 @@ Fixed since the earlier pass, checked:
   the review); the Verified box is unchecked, pending. Known gaps still true; no `hooks/`, `types/` or `status.py` change
   in `git diff HEAD~1 HEAD --name-only`, so no screenshot owed.
 
-STILL FAILS (`help verifier-description`, "a role name is the doer of the work outside Internal references";
-`pr-template.md` "The rules" and check 3):
-- Test plan, "Local gates" bullet (body line 84): "`just check` pass (3250 passed, 39 skipped, the verifier's run)".
-- Test plan, "Evidence" bullet (body line 85): "the verifier judged the claims again at the head".
-Both name the Verifier as the one who did the work, in the Details block, outside Internal references. (The other role
-names, Chief of Staff, Foreman, Griller, are product terms of this change and pass.) Also the "Verified" bullet's
-"(the pass at `89aecc5` found this description inconsistent; refreshed here)" narrates the review process; it reads as
-internal and should be dropped with the fix.
-The Driver rewords those two sentences (for example "`just check` pass at the head (3250 passed, 39 skipped)" and "after
-at `89aecc5`: the claims judged again at the head ..."), then a later pass says VERIFIED. Claims 1 to 10 are unaffected:
-the head is the one they were judged at.
+RE-JUDGED (third pass), SHA 89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab (head unchanged: `git rev-parse HEAD` and
+`gh pr view 515 --json headRefOid --jq .headRefOid` both print it). The live body, `gh pr view 515 --json body --jq .body`,
+saved to `scratch/forge-body.md`, equals `work/pr-body.md` apart from one trailing blank line (`diff` with CRs stripped).
+
+Fixed since the second pass, checked in the live body:
+- `grep -n -i "verifier\|inspector\|driver\|coder\|investigator\|debugger\|conflict.resolver\|spec-\|STALE\|UNVERIFIED\|CR-5\|batch-3"`
+  on it matches only line 51 ("debugger 3,800, verifier 5,600": the `test_brief_bytes.py` ceilings are names of briefs the
+  diff changes, product terms) and line 92 (Internal references: "CR-538 ... (batch-33)"). The Test plan no longer names
+  the Verifier as the doer, and the parenthesis narrating the earlier pass is gone.
+- Layout, proofs, Known gaps, the SHAs: unchanged and still right (sections in order, fold with blank lines, nothing after
+  `</details>`, every Test plan proof names `89aecc5` or `carried from fd6529a: <reason>`, Verified box unchecked, no
+  screenshot owed).
+
+STILL FAILS (`help verifier-description`, "inconsistent with ... internal reference"; `pr-template.md` line 14: "no batch,
+round or order" outside Internal references):
+- Test plan, "Review" bullet (body line 86): "approved at `691f916` (round diff)". "round" is the process term the template
+  forbids outside Internal references; the parenthesis adds nothing a reader of the PR needs.
+The Driver drops "(round diff)" from that bullet (for example "Review: approved at `691f916`, committed as `fd6529a`; ..."),
+then a later pass says VERIFIED. Claims 1 to 10 are unaffected: the head is the one they were judged at.
 
 NOT VERIFIED
