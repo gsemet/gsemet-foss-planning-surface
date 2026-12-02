@@ -80,12 +80,12 @@ Users get a chat way to set models and fallbacks; the plugin lists five skills. 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): five skills listed, stamp of the new skill, card words, host rows, rules and docs counts
-- [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): five skills listed, stamp of the new skill, card words, host rows, rules and docs counts, at `55f9b45`
+- [x] Local gates at `55f9b45`: `just check` pass (3138 passed, 39 skipped); the long gate is waived for this stack change
+- [x] Evidence: after at `55f9b45` (the checked claims are in the verification record); no before: new skill
+- [x] Review: approved at `fd6529a` (committed as `55f9b45`)
+- [x] Verified at `55f9b45`
+- [x] CI green at `55f9b45`: `just check` on Ubuntu, macOS and Windows, `just scenario` and `just eval-dry-run` on Ubuntu
 
 ## Internal references
 
