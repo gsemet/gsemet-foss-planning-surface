@@ -98,9 +98,19 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
   are shown (decision of the previous stack step).
 - The chart error test: the reason `details` starts closed, as for Mermaid (shared error layout).
 - Exact-markup assertions only gain the generic classes and attributes or `myst-diagram-error`.
+- `chartKindOf` now answers for directive and image-link forms (it answered `undefined` for them before,
+  because only fences existed).
+- The takeover test of `diagramKinds.test.ts` no longer calls the takeover itself: the engine loader removes
+  `{mermaid}` from mystmd's directive list for every parse, so the test compares with the parser's saved
+  pristine list.
+- The `resolvePlantUmlFile` test of `diagramFiles.test.ts` now exercises the shared file read, since the
+  function is gone.
+- `rawCopy.test.ts`: `uml` is copied raw like the other file directives, and `mermaid` leaves the list of
+  whole directives (mystmd no longer parses it, so the entry was dead).
 
 ## Known gaps
 
-None known at this point.
+- The heavy CI (real VS Code integration and acceptance jobs) and the screenshots are still to come at the
+  pushed head.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
