@@ -1,17 +1,17 @@
-scratch commit 247e96f3332b370753e36fee5a134e13a3f6a76d on top of 91dfe7dd2bd4f2606e4a7bf03610a267b8731c34; changed: scripts/planted-token.js 
-=== just ci-security (c-token)
+scratch commit ec204d88ec062ae78684c26e268136fbf5f6ee26 on top of 91dfe7dd2bd4f2606e4a7bf03610a267b8731c34; changed: .plugin-scanner-allowed.json 
+=== just ci-security (f-remove-allowance)
 The --semgrepignore-v2 flag is no longer needed!
                
                
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 3394 files with 9 Code rules:
+  Scanning 3393 files with 9 Code rules:
                                                                                                                         
   Language      Rules   Files          Origin   Rules                                                                   
  ─────────────────────────────        ────────────────                                                                  
   ts                5    1235          Custom       9                                                                   
-  js                4      79                                                                                           
+  js                4      78                                                                                           
   python            3      72                                                                                           
   <multilang>       1      23                                                                                           
                                                                                                                         
@@ -23,11 +23,11 @@ The --semgrepignore-v2 flag is no longer needed!
 ✅ Scan completed successfully.
  • Findings: 14 (14 blocking)
  • Rules run: 9
- • Targets scanned: 1409
+ • Targets scanned: 1408
  • Parsed lines: ~99.9%
  • No ignore information available
  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
-Ran 9 rules on 1409 files: 14 findings.
+Ran 9 rules on 1408 files: 14 findings.
                     
                     
 ┌──────────────────┐
@@ -108,4 +108,3 @@ Ran 9 rules on 1409 files: 14 findings.
                                                                                           
           297┆ icon.innerHTML = entry.icon;
 
-Report written to C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/529-security-scan-ci-job/work/scratch/neg/out/reports/security/plugin-scanner.json
