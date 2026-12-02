@@ -1,6 +1,6 @@
 ## Summary
 
-On T3 Code, the session that steers a batch (the Foreman) was woken by a heartbeat every 15 minutes. In a real run on T3 Code, 9 of its 50 wakes were such heartbeats, about 18 % of its cache-read tokens, for a check that rarely finds anything. The shipped default is now 30 minutes. A project's own `chantier.yaml` value still ranks above it.
+On T3 Code, the session that steers a batch (the Foreman) was woken by a heartbeat every 15 minutes. An evaluation run on T3 Code reported 9 of its 50 wakes as such heartbeats, about 18 % of its cache-read tokens (**UNVERIFIED:** figures from that run's report, not reproducible from this repository). The shipped default is now 30 minutes. A project's own `chantier.yaml` value still ranks above it.
 
 Separately, `help stack` said nothing about a stack that shrinks to one pull request: the forge refuses a stack of one PR, so there is nothing to rebuild, and the CLI does not give that last change request the plain `ready-to-merge` ask. The topic now says both, as the CLI behaves today.
 
@@ -37,6 +37,7 @@ Grade: **1**. A shipped default (one value), five text files that quote it, one 
 
 - The CLI refuses the plain `ready-to-merge` ask for the last CR of a stack that shrank to one PR, because the CR keeps `stacked: true` after the others merge; and `forge-stack rebuild` and `create` send the single PR to the forge, so after a refusal each tells the user to run the other. Not fixed here (out of scope: no CLI code changes); it is to be tracked separately.
 - **UNVERIFIED:** the forge's HTTP 422 for a stack of one PR is quoted as the specification states it; it was not observed (no forge call was made, a stand-in forge was used offline).
+- **UNVERIFIED:** the evaluation run's figures (9 of 50 wakes, about 18 % of cache-read tokens) that motivate the 30-minute default come from that run's report; no data of that run is in this repository, and the config comment quotes the wake count.
 - The `steering-wake-bound` host row stays `untested` on T3 Code: no real Foreman has woken at 30 minutes yet. Whether 30 minutes is the right figure is left to the measure of idle wakes, which this change does not make.
 
 <details>
