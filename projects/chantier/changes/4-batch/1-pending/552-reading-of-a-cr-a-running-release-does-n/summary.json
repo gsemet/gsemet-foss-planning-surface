@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A held CR reads that its release does not wait for it, and the fix",
+  "summary": "Specified. A CR a running release does not wait for reads '<release> does not wait for it: order after <release> --add <cr>' in the do-not-merge line and the table label; cards, docs, scenario and pane fixture follow. After release-waits-edit; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b6b6740c850c3156c478e74aa4dde52601074d2ca148e229710e2e197ee919fb",
+    "02-answers.md": "6219977ea5fe24b58acf831497e2ff6219d6c76037741c65adbd8c75b0b67cd1",
+    "03-change-spec.md": "5243bb4f53b8c64b325eb458d98abae5c409162100085a3313569654eb8d5af8",
+    "intake/request.md": "0add9bb947a8ecde2980c8756b8f8301f487a4ccf1ddd916ff168fb1be23c15e"
+  },
+  "summarized": "2026-12-02T14:27:52Z"
+}
