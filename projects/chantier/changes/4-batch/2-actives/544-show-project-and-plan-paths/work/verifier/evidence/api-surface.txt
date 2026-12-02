@@ -1,4 +1,0 @@
-status 200 ok True
-surface: True
-{'id': 'demo', 'folder': 'projects/demo/', 'repo': '.repo', 'repo_path': 'C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/544-show-project-and-plan-paths/work/scratch/v/surf/projects/demo/.repo', 'plan_path': 'C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/544-show-project-and-plan-paths/work/scratch/v/surf/projects/demo'}
-keys of a project line: ['asks_unread', 'backlog', 'batch', 'blocked', 'budget_usd', 'by_priority', 'closed_rev', 'cost_at', 'folder', 'forge', 'heartbeat', 'heartbeat_stopped', 'id', 'inbox', 'last_event_at', 'merged', 'needs_you', 'open_prs', 'origin', 'plan_path', 'repo', 'repo_path', 'running', 'spent_usd', 'to_review', 'total', 'unpriced', 'working']

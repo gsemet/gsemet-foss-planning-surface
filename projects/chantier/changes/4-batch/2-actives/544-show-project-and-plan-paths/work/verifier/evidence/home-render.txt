@@ -1,0 +1,12 @@
+##### surf en
+--- projectBlock en
+<section class="block wide pjt"><h2>Project</h2><dl><dt>Project</dt><dd><code title="<scratch>/surf/projects/demo/.repo"><scratch>/surf/projects/demo/.repo</code></dd><dt>Plan</dt><dd><code title="<scratch>/surf/projects/demo"><scratch>/surf/projects/demo</code></dd><dt>Upstream</dt><dd><span title="<scratch>/surf/../alone"><scratch>/surf/../alone</span></dd></dl></section>
+home render not run in node: Cannot read properties of null (reading 'batch')
+##### surf fr
+--- projectBlock fr
+<section class="block wide pjt"><h2>Projet</h2><dl><dt>Projet</dt><dd><code title="<scratch>/surf/projects/demo/.repo"><scratch>/surf/projects/demo/.repo</code></dd><dt>Plan</dt><dd><code title="<scratch>/surf/projects/demo"><scratch>/surf/projects/demo</code></dd><dt>Amont</dt><dd><span title="<scratch>/surf/../alone"><scratch>/surf/../alone</span></dd></dl></section>
+home render not run in node: Cannot read properties of null (reading 'batch')
+##### alone en
+--- projectBlock en
+<section class="block wide pjt"><h2>Project</h2><dl><dt>Project</dt><dd><code title="<scratch>/alone"><scratch>/alone</code></dd><dt>Upstream</dt><dd><span class="mut">none</span></dd></dl></section>
+home render not run in node: Cannot read properties of null (reading 'batch')
