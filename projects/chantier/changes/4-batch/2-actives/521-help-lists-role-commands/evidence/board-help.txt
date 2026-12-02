@@ -1,0 +1,45 @@
+usage: chantier board [-h] {serve,webui,live,login,logout,watch} ...
+
+the surface server's commands: serve, webui, live, login, logout, watch
+
+positional arguments:
+  {serve,webui,live,login,logout,watch}
+    serve               serve the board's API and the web client (or another UI: --ui) on this
+                        machine (on the local network with --host or chantier.yaml's board.host:
+                        network), behind a key; --restart: stop the running board cleanly, after
+                        its writer's last cycle, then serve on this build
+    webui               print the web board's link, with its key; start the surface server,
+                        detached, when none runs (it stops by itself 30 minutes after its last
+                        client)
+    live                watch a running board live in the terminal, read-only toward it: counts,
+                        projects and Drivers, the flow of events, the tasks with their lease time
+                        left; a mouse drag resizes the side columns, kept in live.json
+    login               log in to a chantier server (the link `chantier webui` prints): afterwards
+                        every command for the projects named runs on that server; with no link,
+                        list the profiles; --profile NAME names the profile (default `default`)
+    logout              forget a profile (the default one, or the one --profile NAME names):
+                        commands run here again
+    watch               wait in the background for the events of this project, subscribed to the
+                        surface server (chantier serve): the forge's (merges, CI red on a PR ready
+                        to merge), the board's writes (backlog, configuration) and the issue
+                        events an outside poller writes, with or without a batch; with no server
+                        running it starts one, detached, when the project's seat is this
+                        session's, else it ends and says why; every event is addressed (its
+                        audience: project, role:<name>, cr:<id>, session:<key> or user) and a
+                        watcher reads the lines for it: the project's, its own session's and each
+                        --for value; 20 s after the last new event for it that wakes, and no
+                        sooner than events.wake_every after its start or its last telling, it
+                        tells the events it gathered and ends, or with --stream prints them with a
+                        still watching line and runs on; it ends when the project's seat is
+                        another session's, and, while no batch runs and none is paused with an
+                        open PR, 2 h after the latest of its start, its last event that wakes and
+                        the last moment such a batch ran or was paused so; run by the session that
+                        the running or paused batch records as its Foreman, it is the Foreman's
+                        watcher: it reads only that batch's merge, red-CI and wait-met lines,
+                        starts no server (it ends at once when none runs), and never ends on the
+                        seat but when the batch records another Foreman or closes; the server
+                        alone reads the forge, every 20 s while observed; --once --after SEQ
+                        prints the journal's lines for it past SEQ and exits
+
+options:
+  -h, --help            show this help message and exit
