@@ -135,3 +135,33 @@ Fails:
 - Blast radius "The brief grows by about 100 to 350 bytes per role": not true per role. `test_brief_bytes.py`'s pinned (rounded) figures do not move for spec-writer, spec-critic, board-griller, retro-critic, demo-explorer, griller and qa-driver; the card deltas measured (`git show <sha>:<card> | wc -c`) include foreman.md +59 and cr-driver.md +50, below 100 for a brief with no `work:` line (the Foreman's). Narrow it to the roles whose card or facts changed, or state the measured range.
 
 NOT VERIFIED
+
+## Description pass 2 (1fbcdeb)
+
+Posted description re-read with `gh --repo gsemet/chantier pr view 540 --json body,title,headRefOid`: `headRefOid` `1fbcdebb8f1e6bf789d6f35d3fcc4428738f0997` (equals `git rev-parse HEAD` in the worktree). Diff: `git diff --stat ee292cad..1fbcdebb` (29 files, 75 insertions, 39 deletions). The code proof (claims 1-9) and the holds of pass 1 are carried from 1fbcdeb: same head, unchanged sections.
+
+Brief bytes measured with `python -m pytest -p no:cacheprovider -q -s tests/test_brief_bytes.py -k each_roles` (the `brief-bytes role=… bytes=…` line it prints), at the base in the CR-553 worktree (`ee292cad`) and at the head here (`1fbcdebb`), both 18 passed:
+
+| role | base | head | delta |
+| --- | --- | --- | --- |
+| cr-driver | 8189 | 8239 | +50 |
+| release-driver | 7559 | 7608 | +49 |
+| stack-driver | 7373 | 7720 | +347 |
+| coder, conflict-resolver, debugger, investigator, verifier | 4042, 3974, 3720, 3925, 5521 | 4131, 4063, 3809, 4014, 5610 | +89 each |
+| inspector | 4469 | 4469 | 0 |
+| chief-of-staff | 9272 | 9380 | +108 |
+| foreman | 6848 | 6907 | +59 |
+| qa-driver, spec-writer, spec-critic, board-griller, retro-critic, demo-explorer, griller | — | — | 0 |
+
+Each delta equals the card's own (`git show <sha>:skills/chantier/references/<card> | wc -c`: coder 1682→1771, cr-driver 5178→5228, stack-driver 4990→5337, foreman 4925→4984, chief-of-staff 7125→7233), so in this world the `work:` line adds no counted byte; in a real run it adds `work: <CR folder>/work`, whose length is the path's.
+
+The three fixes:
+- Changes now names `cr-driver.md`, `release-driver.md` and the PR template (bullet 4), and Deliverables says the same: holds (diff hunks `cr-driver.md:5`, `release-driver.md:3`, `pr-template.md:7`).
+- Blast radius "seven host rows of means text (three in the Claude Code host, four in the Copilot host)": holds (`claude-code.json`: `start-spec-writer`, `start-spec-critic`, `start-retro-critic`, +3 lines; `copilot.json`: those three +3 lines and `start-generic-agent` reworded).
+- Blast radius byte growth: fails. "The briefs of the roles that have a CR folder grow by about 100 to 350 bytes": the 350 is the stack driver's +347, and the stack driver has no CR folder (the description says so itself under Deliverables); the CR-folder roles' card part grows 0 to 89 bytes (inspector 0, release-driver +49, cr-driver +50, five workers +89), plus the `work:` line, whose size is the path's. "the other roles' briefs do not change in size": false for the stack driver (+347). "the Foreman's and the Chief of Staff's grow by under 150": holds (+59, +108).
+
+Other claims re-checked against the diff: the starter table (14 cards, all in the diff), the `work:` sample and its source `crs.work`, the five worker cards, Autonomous decisions (`roles.yaml` `brief`, `test_brief.py` at 400 lines, copilot `start-generic-agent`), Known gaps, the Test plan (9 `STARTERS`, `test_brief_bytes.py` figures raised to the next 100 above each measured head value: all 18 head values are under their pins): hold.
+
+Failed: Blast radius byte growth (stack driver's +347 put on the CR-folder roles, and "the other roles' briefs do not change in size" false for it).
+
+NOT VERIFIED
