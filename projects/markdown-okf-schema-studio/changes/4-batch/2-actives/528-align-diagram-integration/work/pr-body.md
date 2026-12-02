@@ -54,7 +54,7 @@ flowchart LR
 - Page modules: Mermaid, PlantUML and Vega call `sizeDrawnDiagram` after each draw and copy the diagram's
   alternative text to the drawn picture; the error boxes gain the shared class.
 - `injectPlantUmlDiagrams` (JAR path): the injected image carries the width and alternative text.
-- Requirements (all `proposed`): SwRS DIAG-134 to DIAG-137 rows per kind, DIAG-138, DIAG-136 S3 (a Mermaid
+- Requirements (all `proposed`): SwRS DIAG-134 to DIAG-137 rows per kind, DIAG-143, DIAG-136 S3 (a Mermaid
   text over its 50,000 characters reaches the page whole and Mermaid draws its own limit picture, for a file
   and a fence alike), and the changed SwRS and StRS listed in the log; writing skill, user guide pages, changelog.
 
@@ -76,7 +76,7 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates
-- [x] Review: inspector approved at d44013d
+- [x] Review: inspector approved at 09a5db2
 - [ ] CI green
 
 ## Autonomous decisions
@@ -108,7 +108,7 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
   function is gone.
 - `rawCopy.test.ts`: `uml` is copied raw like the other file directives, and `mermaid` leaves the list of
   whole directives (mystmd no longer parses it, so the entry was dead).
-- The scenario count lock of `test/site/e2eGroups.test.ts` goes from 534 to 538 (four new visual scenarios);
+- The scenario count lock of `test/site/e2eGroups.test.ts` goes from 542 to 546 (four new visual scenarios);
   the PlantUML fixture markup of `diagReq.plantuml.requirements.test.ts` takes the generic classes.
 
 ## Known gaps

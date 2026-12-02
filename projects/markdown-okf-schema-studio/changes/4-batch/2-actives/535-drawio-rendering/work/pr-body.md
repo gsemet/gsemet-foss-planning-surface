@@ -139,9 +139,6 @@ them. A later viewer update is one command and one sha256 change.
 
 ## Known gaps
 
-- The security-scan exclusions for `vendor/drawio/` (semgrep, detect-secrets, plugin-scanner, the Codex ignore list) are
-  not in this pull request: those scans and their files are not on this branch's base yet. They are added in a rebase once
-  they land.
 - A shared option written with no value (`:caption:`) still reads as the text `true`: the cause is the Markdown parser's
   fold of an option with no value, global to every unknown directive, so this change only handles it for `:page:`
   (the common renderer reads a bare value of an option without a list of values as no value).
@@ -155,7 +152,7 @@ them. A later viewer update is one command and one sha256 change.
 | `vsce package` | yes | `vendor/**` in `.vscodeignore` (done): only the bundle ships |
 | git line-ending normalisation | yes | `vendor/** -text -diff linguist-vendored` in `.gitattributes` (done) |
 | file-size, import-boundary, unused-export, marker and TypeScript checks, `just --fmt` | no | nothing |
-| semgrep, detect-secrets, plugin-scanner, the Codex ignore list | yes | an exclusion each, reason "unedited third-party files checked by sha256" (see Known gaps) |
+| semgrep, detect-secrets, plugin-scanner, the Codex ignore list | yes | an exclusion each (done), reason "unedited third-party files checked by sha256": `vendor/drawio/` in `.semgrepignore`, `.codexignore` and the detect-secrets file filter of `.secrets.baseline`; one `HARDCODED_SECRET` entry for `vendor/drawio/viewer-static.min.js` in `.plugin-scanner-allowed.json`. The one detect-secrets hit outside the folder, the PNG signature in `test/page/pngPixels.ts`, has an inline allowlist pragma. Any edit of a vendored file fails `test/build/drawioBundle.test.ts` (sha256 against `SOURCE.json`, in `just check`) |
 
 ## Proposed closing comment for the issue
 

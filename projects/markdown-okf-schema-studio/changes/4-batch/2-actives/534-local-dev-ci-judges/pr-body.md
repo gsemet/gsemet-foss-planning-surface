@@ -1,5 +1,3 @@
-<!-- Title: ci: run the independent steps of just check at the same time -->
-
 ## Summary
 
 `just check` ran its fifteen steps one after another and stopped at the first failure, so a
