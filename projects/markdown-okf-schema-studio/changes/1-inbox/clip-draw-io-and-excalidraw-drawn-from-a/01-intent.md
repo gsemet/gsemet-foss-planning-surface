@@ -9,7 +9,7 @@
 ## Why
 
 Since v1.14.0 Studio draws a draw.io diagram and an Excalidraw drawing kept in their own files,
-from a `{drawio}` or `{excalidraw}` directive, in the preview theme's colours, and draws them again
+from a `{drawio}` or `{excalidraw}` directive, as saved on the Cream page, and draws them again
 when the file changes. Nothing shows it in motion: the docs pages (`docs/user/drawio.md`,
 `docs/user/excalidraw.md`) are text only. A feature clip of a few seconds shows a reader what the
 feature does before they read the page, and gives the owner a video for a post.
