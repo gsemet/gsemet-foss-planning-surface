@@ -2,7 +2,7 @@
 
 When a release is running and a change request does not wait for it, `status` told the owner the opposite of the fact: a ready change request read "PR in draft ... do not merge: waits for <release>", as if the change request were waiting for the release. The release does not wait for it, and the line named no way out.
 
-The reading and the table label now say the fact and the command that fixes it: `<release> does not wait for it: order after <release> --add <cr>`. A held change request reads the same words in its `do not merge:` line, in the tables, in the CR's own status files, in the Driver's now line and in the refusal of `stack --out-of-draft`. One `status` no longer shows "waits for" and "does not wait for" for one change request.
+The reading and the table label now say the fact and the command that fixes it: `<release> does not wait for it: order after <release> --add <cr>`. A held change request reads the same words in its `do not merge:` line, in the tables, in the CR's own status files, in the now line of a change request's working session and in the refusal of `stack --out-of-draft`. One `status` no longer shows "waits for" and "does not wait for" for one change request.
 
 ## Deliverables
 
@@ -57,6 +57,12 @@ Only words change: the text of one reading, the label built from it, and the car
 - `status/words.py`: `state_label` gives a PR in draft that a release holds the label `<icon> PR in draft, <reading>`; every other PR in draft keeps `waits for <what>`.
 - Cards and docs that quoted the old reading: `concepts.md`, `status-layout.md`, `topics/merge-words.md`, `topics/refusals-to-say.md`, `topics/release-chief.md`, `docs/boards.md`, `scenario/README.md`.
 - Tests: the reading tests of `test_releases_several.py` and `test_release_order.py` are rewritten; `test_held_label.py` checks the three readings across `state_label`, the batch and CR STATUS files and the `handed back:` line, and that no shipped card, doc or scenario text quotes the old reading; `hooks/register.test.tsx` gains the new label; the scenario's checks quote the new reading.
+
+## Human decisions
+
+- The reading and the table label follow the fact, with the release's own id and the exact command.
+- The change follows the one that makes the named command work on a started release that has not acted; this one changes words only, nothing about the orders.
+- The pane's screenshot is named in Known gaps unless one is supplied.
 
 ## Impacts
 
