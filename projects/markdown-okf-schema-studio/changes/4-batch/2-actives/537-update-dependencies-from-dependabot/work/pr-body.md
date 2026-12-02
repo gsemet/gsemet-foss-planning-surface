@@ -49,7 +49,9 @@ Declined, with the reason:
 
 ## Impacts
 
-No visual change. The visual stage renders every document of the visual suite with the updated Mermaid, Shiki, MyST, `parse5` and PlantUML, and passes without a re-baselined picture (run links in the test plan). The MyST 1.8 fix for inline directive options parsed twice was checked in Studio's preview, on `main` and on this branch; the result is in the Test plan.
+No visual change in the documents of the visual suite: it renders them with the updated Mermaid, Shiki, MyST, `parse5` and PlantUML, and no recorded picture is re-baselined (run links in the Test plan once CI has run).
+
+One effect comes from the new PlantUML engine, not from Studio's code: a ```` ```plantuml ```` fence that starts with `@startmath` or `@startlatex` is now drawn by the engine as a plain picture of its text, where 1.2026.9 drew its "Diagram not supported by this release of PlantUML" banner, which Studio shows as a failed render. Every other unsupported kind (for example `@startflow`) still gets the banner. This is the engine's own behaviour; no Studio setting or code changes, and no changelog line is added for it.
 
 ## Blast radius
 
@@ -59,7 +61,8 @@ Grade: **3**. Every renderer of the preview and of the HTML export changes versi
 
 - [ ] New or changed tests (they fail on the previous code): the MyST version-mismatch test now edits `markdown-it-myst` 1.1.0 into 1.1.1 (same assertion), the two PlantUML error-picture tests use a diagram kind the engine still does not support (see Autonomous decisions), and the recorded pictures are captured again
 - [ ] Requirements: SwRS updated, `just requirements-update` and `just requirements-lint` pass
-- [ ] Changelog: No user-facing change
+- [ ] Changelog: No Studio change, so no line (the one engine effect is named in Impacts)
+- [ ] MyST 1.8 double parse: a code block caption written as an inline option, rendered in the preview on `main` and on this branch
 - [ ] Local gates: `just check` (15 of 15 steps), `just package` (the packaging check of `@vscode/vsce`), `just audit` (0 vulnerabilities), `uv lock --locked`
 - [ ] Review
 - [ ] CI green
@@ -76,7 +79,7 @@ Grade: **3**. Every renderer of the preview and of the HTML export changes versi
 
 - Each update is taken unless it cannot be; the two exceptions are the `@types/node` major and the `@types/vscode` range rewrite, with their reasons above.
 - New action inputs for changed defaults are not added (`prune-cache` keeps the v9 default; the three uses of `astral-sh/setup-uv` that rely on `enable-cache: auto` keep it).
-- `@startmath` is a diagram kind that `@plantuml/core` 1.2026.10 now draws, so two tests that used it as "a kind the engine does not support" failed. The intent of the tests is unchanged: they now use `@startflow`, which the engine still does not support, and the recorded pictures are captured again for it. No assertion or expected state changed.
+- `@startmath` (and `@startlatex`) are diagram kinds that `@plantuml/core` 1.2026.10 now draws, so two tests that used `@startmath` as "a kind the engine does not support" failed. The intent of the tests is unchanged: they now use `@startflow`, which the engine still does not support, and the recorded pictures are captured again for it. No assertion or expected state changed.
 - The Dependabot pull requests #578 to #585 are not touched by this pull request; the maintainers close them once it is open.
 
 ## Internal references
