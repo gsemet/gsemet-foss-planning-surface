@@ -39,7 +39,7 @@ Grade: 1. A new read-only line in `status` and one extra clause in one `next:` l
 
 ## Autonomous decisions
 
-- The checkout's remote and default branch are read from what `open` recorded for the batch, then from the project's configuration, then from the remote's HEAD: the specification named fields the batch record does not have under those names, so the record's settings are used instead.
+- The checkout's remote and default branch are read from what `open` recorded for the batch, then from the project's configuration, then from the remote's HEAD: the batch record keeps them in its settings.
 - The `order merged` next-line tests live in `test_main_checkout_line.py` rather than `test_next_advice.py`, which would otherwise pass the repository's 400-line file limit.
 - The brief size ceilings are raised for both the Foreman (6,800 to 6,900 bytes; now 6,848) and the Chief of Staff (9,100 to 9,300 bytes; now 9,272), because both cards gained one line.
 - The same lag wording was added to `topics/status-notes-more.md`, the page that names the `main checkout:` note, besides `steering-reports.md`.
@@ -47,7 +47,8 @@ Grade: 1. A new read-only line in `status` and one extra clause in one `next:` l
 
 ## Known gaps
 
-- None.
+- The check "after the fast-forward, neither `status` nor `order merged` prints the lag" has not been run by hand at the head: it needs a scratch clone left one commit behind its remote; the tests cover the level case.
+- The long gate (`scenario`) has not run yet at this head.
 
 <details>
 <summary>Details</summary>
