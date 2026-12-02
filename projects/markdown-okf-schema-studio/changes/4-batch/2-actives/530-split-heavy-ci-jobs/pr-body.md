@@ -26,7 +26,23 @@ flowchart LR
 | `integration` | one job, about 18 min | `integration (1)` and `integration (2)`, `just ci-integration [1\|2]` |
 | `stress` | one job, about 15 min | `stress (1)` and `stress (2)`, `just ci-stress [REPEAT] [SHARD]` |
 
-<!-- the table of durations of the heavy run on this branch goes here once it has run -->
+### Durations of a heavy run
+
+| Run | Event, head | Whole run | `integration` | `stress` | Longest other jobs |
+| --- | --- | --- | --- | --- | --- |
+| 45893802335, 45838037906 | before the split | about 20 min | 18.2 to 18.8 min | 16.1 to 16.3 min | |
+| 46690321245 | push, `main` 860e9424 | 19.8 min | 17.9 min | 16.1 min | `visual-2` 8.7, `visual` 8.1, `static-windows` 6.6 |
+| 46719912413 | push, `main` 0e7bcf5f | 20.5 min | 19.0 min | 14.4 min | `visual-2` 7.7, `visual` 8.2, `static-windows` 8.8 |
+| [46800303172](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/46800303172) | this branch, ca02290 | 17.2 min | `integration (1)` 10.1 min, `integration (2)` 9.0 min | `stress (1)` 6.9 min, `stress (2)` 8.9 min | `static-windows` 12.0, `visual-2` 8.5, `visual` 8.0 |
+
+The four legs now finish within about 10 minutes, on separate runners that overlap. The whole run is 2.6 to 3.3 minutes shorter, not the 6 to 7 minutes the legs alone would give: `static-windows` took 12 minutes on this branch's runs (6.6 to 8.8 before), and `report` plus `gallery` add 4.2 minutes after the slowest leg.
+
+### What the run shows
+
+- `integration (1)` plus `integration (2)` run the same 61 steps as the `integration` job before the split (`TRUSTED LAUNCH: trusted-suite.js part 1/2` in the first leg, `part 2/2` in the second).
+- The `PASS stress` lines of `stress (1)` and `stress (2)` give 242 lines together (21 trusted scenarios plus `untrusted-read-only`, 11 rounds each), as before, with no scenario in both legs.
+- Only the integration manifest, the campaign and the hang-dump `ps.txt` are written by both parts. The merged manifest is `passed`, scope `all`, with no `part`; `report` accepts it and `gallery` runs.
+- A leg forced to fail (a temporary step, dropped from this branch afterwards; run 46803743397): `integration (2)` red, `integration (1)` green, `report` red with "integration part 2 is missing", `gallery` skipped. GitHub's documentation has no sentence saying that a failed matrix leg makes `needs.<job>.result` `failure`, so this dispatch is the proof; `report` failing at the same time means it does not isolate `needs.integration.result` alone.
 
 ## Changes
 
@@ -53,11 +69,12 @@ CI workflow and the `ci-*` targets change, and the release gate (`tag-release`) 
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just preflight` at ca02290 (its static stage on Windows, `just check` included), exit 0; the real-window stages run in CI
 - [x] Review: inspector approved at ca02290 (carried from 86dc457)
-- [ ] CI green
+- [x] CI green: pull request checks pass at ca02290, and the heavy run 46800303172 is green
 
 ## Known gaps
 
-- The durations, the per-artifact download layout, the matrix job names and the two-runner start are proved only by a heavy dispatch on this branch (below, once it has run).
+- Whether a failed leg turns `needs.integration.result` to `failure` is shown by the forced-red dispatch only together with the red `report`; GitHub's documentation does not state it.
+- The whole run is 17.2 min, not the 13 to 14 min expected from the legs: `static-windows` was slow (12 min) and is out of this change.
 - The two-part merge of real artifacts is not run locally: Windows has no real-window stages.
 
 ## Internal references

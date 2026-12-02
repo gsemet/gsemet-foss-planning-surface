@@ -1,0 +1,221 @@
+uv run --no-project python scripts/mod.py
+just mod: using C:\Users\<user>\.local\bin\claude.EXE
+
+$ claude plugin validate .
+Validating marketplace manifest: C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-542\.claude-plugin\marketplace.json
+
+⚠ Found 1 warning:
+
+  ❯ description: No marketplace description provided. Adding a description helps users understand what this marketplace offers
+
+Validating plugin: C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-542\.claude-plugin\plugin.json
+
+  ❯ types ./types/index.d.ts declares on $: nothing (no EngineInterface member)
+  ❯ types ./types/index.d.ts declares state: chantier.site, chantier.feed, chantier.pages, chantier.turned, chantier.roles, chantier.checkedAt, chantier.workers
+
+Validating hooks: C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-542\hooks\hooks.json
+
+  ❯ ./register.tsx hooks: agent.spawn, tool.call, skill.prompt, session.compact, session.start, command.run{command=chantier-board}, ui.close{id=cr-board}, ui.render{component=Pane, requestId=cr-board} (default matcher key: plugin)
+  ❯ ./register.tsx gating hook without .catch: agent.spawn
+  ❯ ./register.tsx gating hook without .catch: tool.call
+  ❯ ./register.tsx gating hook without .catch: session.compact
+  ❯ ./register.tsx gating hook without .catch: command.run{command=chantier-board}
+  ❯ ./register.tsx gating hook without .catch: ui.close{id=cr-board}
+  ❯ ./register.tsx calls: $.clock.every (via begin), $.clock.now, $.command.register, $.fs.exists, $.fs.list (via findBases, loadPage, surfaceCandidates), $.fs.read (via findBases, loadPage, readJson), $.fs.stat (via checkIndex, checkPage, idsOf, loadPage, showPath), $.process.run (via findRoot, findSurface), $.session.cwd (via findRoot), $.session.id (via readSessionId), $.session.info, $.state.get, $.state.set, $.ui.close, $.ui.open (via open), $.ui.panes, $.ui.resolve
+  ❯ ./register.tsx state writes: chantier.checkedAt, chantier.feed, chantier.pages, chantier.roles, chantier.site, chantier.turned, chantier.workers
+  ❯ ./register.tsx state reads: chantier.checkedAt, chantier.feed, chantier.pages, chantier.roles, chantier.site, chantier.turned, chantier.workers
+
+Validating hooks: C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-542\hooks\register.tsx
+
+⚠ Found 14 warnings:
+
+  ❯ line 61, column 79: error TS2353: Object literal may only specify known properties, and 'common' does not exist in type '{ root: string | null; bases: { name: string | null; dir: string; }[]; error: string | null; unseated: string | null; sid: { id: string | null; error: string | null; } | null; }'.
+  ❯ line 62, column 67: error TS2353: Object literal may only specify known properties, and 'views' does not exist in type 'ChantierFeed'.
+  ❯ line 428, column 42: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 444, column 40: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 528, column 40: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 529, column 110: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 540, column 51: error TS2345: Argument of type '{ root: string | null; bases: { name: string | null; dir: string; }[]; error: string | null; unseated: string | null; sid: { id: string | null; error: string | null; } | null; }' is not assignable to parameter of type 'Site'. Property 'common' is missing in type '{ root: string | null; bases: { name: string | null; dir: string; }[]; error: string | null; unseated: string | null; sid: { id: string | null; error: string | null; } | null; }' but required in type 'Site'.
+  ❯ line 541, column 51: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 563, column 62: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 1086, column 9: error TS2322: Type 'unknown' is not assignable to type 'RenderChildren'.
+  ❯ line 1095, column 9: error TS2322: Type 'unknown' is not assignable to type 'RenderChildren'.
+  ❯ line 1103, column 29: error TS2339: Property 'views' does not exist on type 'ChantierFeed'.
+  ❯ line 1112, column 110: error TS2339: Property 'common' does not exist on type '{ root: string | null; bases: { name: string | null; dir: string; }[]; error: string | null; unseated: string | null; sid: { id: string | null; error: string | null; } | null; }'.
+  ❯ line 1193, column 11: error TS2322: Type 'unknown' is not assignable to type 'RenderChildren'.
+
+Provides:
+
+  ❯ modules: hooks/register.tsx
+  ❯ skills: chantier:chantier
+  ❯ skills: chantier:chief-of-staff
+  ❯ skills: chantier:configure
+  ❯ skills: chantier:griller
+  ❯ skills: chantier:status
+  ❯ agents: chantier:board-griller
+  ❯ agents: chantier:coder
+  ❯ agents: chantier:conflict-resolver
+  ❯ agents: chantier:cr-driver
+  ❯ agents: chantier:debugger
+  ❯ agents: chantier:demo-explorer
+  ❯ agents: chantier:inspector
+  ❯ agents: chantier:investigator
+  ❯ agents: chantier:qa-driver
+  ❯ agents: chantier:release-driver
+  ❯ agents: chantier:retro-critic
+  ❯ agents: chantier:spec-critic
+  ❯ agents: chantier:spec-writer
+  ❯ agents: chantier:stack-driver
+  ❯ agents: chantier:verifier
+
+Hosts not read for: modules (1), skills (5)
+Hosts not declared: list what these parts reach under "network.hosts" in plugin.json
+
+Plugin directory checks for C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-542. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.
+  ❯ hooks/hooks.json names a hooks module (a code file listed under `modules`). The plugin directory has rules of its own for such code, and these checks apply none of them, so passing here does not mean the directory accepts the plugin. The developer portal's own validation applies those rules.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed with warnings
+
+$ claude plugin test .
+
+hooks\register.test.tsx:
+(pass) the chantier skill opens the pane and returns its prompt unchanged [67.52ms]
+(pass) the chief-of-staff skill opens the pane, the griller skill does not [38.05ms]
+(pass) /chantier-board opens the pane, then closes it [34.31ms]
+(pass) the command is registered immediate, to run during a turn [26.86ms]
+(pass) a session in a worktree reads the main checkout [74.00ms]
+(pass) outside a git repository the session folder is the root [35.51ms]
+(pass) a planning surface shows one section per project, each read from its own folder [54.20ms]
+(pass) the session id in seat session keeps only that project, with no line [39.40ms]
+(pass) the session id in seat transcript keeps only that project, with no line [48.49ms]
+(pass) the session id in batch foreman keeps only that project, with no line [52.66ms]
+(pass) the session id in batch foreman_transcript keeps only that project, with no line [40.45ms]
+(pass) the session id in batch foreman_transcripts keeps only that project, with no line [45.64ms]
+(pass) the session id in batch chief_transcript keeps only that project, with no line [38.96ms]
+(pass) the session id in batch chief_transcripts keeps only that project, with no line [44.27ms]
+(pass) two projects that name the session are both drawn, with no line [37.61ms]
+(pass) a session id that cannot be read shows every project, with the error [37.58ms]
+(pass) a single project with no status and no match says it, in the one-line view [37.76ms]
+(pass) a seat written after opening is followed by the next check, which reads no file that did not change [56.15ms]
+(pass) a periodic check keeps the seated project alone from the id held in the site atom, as after a plugin reload [39.68ms]
+(pass) a session in the project itself reads no seat and draws no line [34.90ms]
+(pass) a process that is refused is said in one line, with its error [26.49ms]
+(pass) a file whose time did not change is not read again; one that changed is [29.35ms]
+(pass) a closed pane runs no timer [31.64ms]
+(pass) without an index the pane says so in one line [29.48ms]
+(pass) the header says when the last check ran and the period, not the age of the last change [41.70ms]
+(pass) a press reads an unchanged file again and the age returns to 0 [44.95ms]
+(pass) a press keeps the page shown and the folds, and reads the page again [46.06ms]
+(pass) a press keeps a fold turned before it [44.29ms]
+(pass) a press finds a planning folder created after opening, without waiting for the timer [35.24ms]
+(pass) a press finds a project added to a surface after opening [37.33ms]
+(pass) the Refresh button is on every view [46.00ms]
+(pass) the Refresh button is on the one-line view [35.96ms]
+(pass) presses start no second timer [54.95ms]
+(pass) a file that does not parse keeps the last view; another schema is said alone [42.02ms]
+(pass) the board, a sheet and a document open and go back; a path leaving the checkout is plain text [42.93ms]
+(pass) the board has a Long gate column, and the sheet a Long gate line, in the CLI words [33.37ms]
+(pass) a paused batch is folded, with its cost on its title line [34.59ms]
+(pass) a paused batch with crs_total 0 says no CR yet on its title line [31.75ms]
+(pass) a paused batch with crs_total 2 does not say no CR yet on its title line [38.99ms]
+(pass) a batch title line shows the spend age, says it is unknown, or shows none without a spend [47.23ms]
+(pass) a row draws its severity icon once, in the State column [32.36ms]
+(pass) a row shows its step in the Step column, a dash with none, and an older file with no phase field [39.03ms]
+(pass) the board shows each label the CLI draws unchanged, one icon per state [33.41ms]
+(pass) only a PR ready to merge waits for the user: a draft or a CR ready locally does not [51.54ms]
+(pass) Backlog, Merged and Trashed are folded and open when pressed [48.70ms]
+(pass) a table holds no long text: why a CR is blocked is a fold of its own [37.12ms]
+(pass) a cell escapes backslash and pipe and folds whitespace; a link out of the checkout opens nothing on the board [32.12ms]
+(pass) a batch header shows its slots, and nothing when the index has none [45.55ms]
+(pass) a batch header ends its slots line with the batch shape, and says unknown when it is null or odd [130.12ms]
+(pass) a live batch whose Foreman is silent for long says so [44.43ms]
+(pass) an item holding only a sub-folder lists it, and the folder lists its file, which opens [54.75ms]
+(pass) an inbox or backlog item opens as the list of every file it holds [40.95ms]
+(pass) a document over 200 KB or not UTF-8 is not shown, with one line [39.81ms]
+(pass) an https link stays a link; a relative link opens in the pane [47.63ms]
+(pass) the reload message names the floor and no removed file [0.42ms]
+(pass) a compaction of a session that loaded a role skill ends with the reload line, manual or auto [39.28ms]
+(pass) a compaction after loading chantier, griller names the last role [35.38ms]
+(pass) a compaction after loading griller, chief-of-staff, griller names the last role [31.27ms]
+(pass) a compaction after loading chantier names the last role [25.80ms]
+(pass) a session that loaded no role skill, or only another, gets its compaction unchanged [27.71ms]
+(pass) a subagent's own compaction is unchanged [20.52ms]
+(pass) the reload hook never vetoes a compaction [35.01ms]
+(pass) a guarded agent writes inside each folder of its line, with each tool [32.27ms]
+(pass) outside its folders is refused with the one message, for Write, Edit and NotebookEdit [30.05ms]
+(pass) a CR driver's shell write outside its folder is refused, with the one message [25.38ms]
+(pass) a CR driver's shell writes inside its folder, to a null device, or by git, gh and the CLI pass [35.54ms]
+(pass) a shell write the guard cannot judge passes, with the note: a variable [33.61ms]
+(pass) a shell write the guard cannot judge passes, with the note: a change of folder [33.54ms]
+(pass) a shell write the guard cannot judge passes, with the note: an unterminated quote [29.45ms]
+(pass) a worker's shell write inside its worktree passes, and outside is refused [28.32ms]
+(pass) an agent with no writes line has its shell left alone [24.30ms]
+(pass) the null device closing a command substitution passes: a Bash substitution [39.75ms]
+(pass) the null device closing a command substitution passes: a Bash backtick [33.39ms]
+(pass) the null device closing a command substitution passes: a PowerShell $null [33.11ms]
+(pass) the null device closing a command substitution passes: a PowerShell NUL [32.70ms]
+(pass) a non-null target closed by a parenthesis keeps today's reading [64.65ms]
+(pass) a write inside the session's scratchpad passes, for each tool [35.35ms]
+(pass) a POSIX scratchpad passes a Write [21.97ms]
+(pass) a write outside is still refused, with the scratchpad listed [24.82ms]
+(pass) no scratchpad from the host: today's refusal [24.87ms]
+(pass) the host's call fails: the call passes, with the note [29.76ms]
+(pass) the scratchpad is read lazily, once per refused call [27.49ms]
+(pass) a Windows path in another drive case or with backslashes is judged the same [23.18ms]
+(pass) a Git Bash drive path is read as its drive form, for Write, Edit, NotebookEdit and the shell [44.05ms]
+(pass) a writes folder in the Git Bash form is judged against a drive-form path [21.25ms]
+(pass) a POSIX agent reads /c/ as a plain path: no mapping [27.73ms]
+(pass) the spawn reaches the engine in the first folder, and a relative path is read against it [24.69ms]
+(pass) a CR driver whose worktree exists starts in it, and a relative path is read against it [23.89ms]
+(pass) a CR driver whose worktree does not exist yet starts in the project's root [19.96ms]
+(pass) a CR driver with no worktree and no root to read starts in its parent's folder, guarded, with a note [27.62ms]
+(pass) a short prompt from `chantier brief` guards its writes and starts in its worktree [28.78ms]
+(pass) a worker with a worktree line keeps starting in its worktree [20.22ms]
+(pass) a prompt with no writes line is not guarded and its folder is not rewritten [29.06ms]
+(pass) a role the hook never heard of is guarded by its line alone [20.51ms]
+(pass) a denied spawn records nothing [25.14ms]
+(pass) the batch-10 regression: a call with no flat path passes, and the board says so [28.36ms]
+(pass) an empty path passes with the note [38.18ms]
+(pass) a writes line with a relative entry leaves the agent unguarded and unmoved, with the note [30.80ms]
+(pass) a guard that throws lets the call pass, with the note [41.22ms]
+(pass) a batch whose active CRs are all merged shows its merged CRs, never an empty batch [30.41ms]
+(pass) each state of the batch is shown with the batch section open, no other fold turned [37.40ms]
+(pass) the figures line shows the CRs per state out of the total, the time since the start and the spend per merged CR [28.61ms]
+(pass) a batch with {"spent_usd":null} says spent unknown in its title and its figures, as status does [37.32ms]
+(pass) a batch with {"spent_usd":1.5,"unpriced":{"m-x":3}} says spent at least $1.50 in its title and its figures, as status does [31.61ms]
+(pass) a batch with {"spent_usd":0} says spent $0.00 in its title and its figures, as status does [32.01ms]
+(pass) a folded (paused) batch carries its counters on its title; an open one does not [72.90ms]
+(pass) Backlog, Merged and Services are folded by default, and Backlog says how many CRs are ready [33.55ms]
+(pass) the Services fold shows the server, the hub, the writer and this session's watcher, as of a snapshot age [46.87ms]
+(pass) the board links carry the keys read from server.json, each named; no read_key gives the private link alone [51.84ms]
+(pass) with no readable server.json the links carry no key and one line says so [57.43ms]
+(pass) an index of the older shape (no merged, counts or services) draws as it did [41.14ms]
+(pass) a project with a planning pointer reads its project from the surface beside it (origin git@github.com:o/surface.git) [54.10ms]
+(pass) a project with a planning pointer reads its project from the surface beside it (origin https://github.com/o/surface.git) [39.61ms]
+(pass) a project with a planning pointer reads its project from the surface beside it (origin ssh://git@GitHub.com/o/surface) [47.85ms]
+(pass) a pointer hides the own folder even when it holds a status [35.70ms]
+(pass) a clone nested in the surface finds the surface among its ancestors [42.75ms]
+(pass) with a sibling holding the project but another origin the pane says so in one line, draws no board, and a press finds the surface once cloned [46.50ms]
+(pass) with no candidate at all the pane says so in one line, draws no board, and a press finds the surface once cloned [37.52ms]
+(pass) two checkouts of the surface are named, and none is picked [34.30ms]
+(pass) with an AGENTS.md with no planning line the project's own folder is read, and no origin is asked [32.88ms]
+(pass) with no AGENTS.md the project's own folder is read, and no origin is asked [42.84ms]
+(pass) the surface's board keys are read from the surface's git folder [38.12ms]
+(pass) a Windows drive path and a CRLF pointer line find the same board [44.23ms]
+
+ 123 pass
+ 0 fail
+Ran 123 tests across 1 file. [4.84s]
