@@ -53,8 +53,8 @@ flowchart LR
 
 ## Impacts
 
-No visual change: the Excalidraw drawer never read the removed configuration, and the Excalidraw tests and the
-visual tests pass with no new reference image. The VSIX is about 400 bytes smaller in its drawer. Packaging takes
+No visual change: the Excalidraw drawer never read the removed configuration, and the Excalidraw tests pass
+unchanged; the visual jobs of CI are expected to pass with no new reference image. The VSIX is about 400 bytes smaller in its drawer. Packaging takes
 about 20 to 30 seconds longer because of the scan, and `just check` as well.
 
 ## Blast radius
@@ -73,6 +73,17 @@ runner's `uv` fetches Python 3.12 for that call is only proved by the next relea
 - [ ] Local gates:
 - [ ] Review
 - [ ] CI green
+
+## Autonomous decisions
+
+- The "no Excalidraw module defined the property" guard of the strip only applies when the build loaded at
+  least one Excalidraw module: the visual-scope test bundles the drawer entry with its packages kept external, so
+  it loads none.
+- `test/build/marketplaceReadme.test.ts` runs the packaging script in a temporary folder with a fake `vsce`; it
+  now also provides a fake scanner there and checks that the scan receives the VSIX path, is not run when
+  `vsce` fails, and fails the step when it exits 1.
+- A scan that cannot run (a missing file, a corrupt VSIX) ends with exit 2, like a changed rules file, so it is
+  never read as a finding.
 
 ## Internal references
 
