@@ -80,7 +80,8 @@ Steering sessions see `main checkout: <n> behind …` at every `status` when the
 - [x] Evidence at `6cf0030`: on a scratch repository with a bare remote, left 2 commits behind after a fetch, the real CLI's `status` and `status --since 0` print `main checkout: 2 behind origin/main (as of the last fetch)`, `order merged` prints `next: the main checkout is 2 behind origin/main: \`help main-checkout\``; after a fast-forward neither prints it; `order done` prints no mention
 - [x] Review: approved at `8a052bb` (the round's diff, committed as `6cf0030`)
 - [x] Verified at `6cf0030`
-- [ ] CI green at `<sha7>`
+- [x] Long gate (`just scenario`) passed locally on Windows at `6cf0030`
+- [x] CI green at `6cf0030`: `just check` on ubuntu, macos and windows, `just eval-dry-run` and `just scenario` on ubuntu, all pass (`gh pr checks 531`)
 
 ## Internal references
 
