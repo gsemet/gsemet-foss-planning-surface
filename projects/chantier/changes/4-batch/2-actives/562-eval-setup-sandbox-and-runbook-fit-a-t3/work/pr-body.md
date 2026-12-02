@@ -24,7 +24,7 @@ The T3 Code budget, which the setup step prints and the campaign text now names:
 
 Choices: the audit's cost call is a child process of its own interpreter, not a `uv` call, so it needs no environment rebuild; the sync check is a separate documented stop, and who syncs is left to the project's own rule. The kit's `CHANTIER =` line and its own `chantier init` call use `uv run --no-sync` for the same reason.
 
-Proofs on a Windows machine (uv 0.13.6), at `2c4ce9c` plus this change's uncommitted `evals/` edits (the audit file is the same in the committed head, so the proofs are carried):
+Proofs on a Windows machine (uv 0.13.6), at `2c4ce9c` plus this change's then-uncommitted `evals/` edits (the audit file is the same in `ae0e70f`, so the proofs are carried from there):
 
 - `uv sync --locked --check --project <checkout>` exits 0 on a synced checkout and 1 on one made outdated (a changed pin in a scratch copy).
 - The two documented audit commands, with the environment's `chantier.exe` held open by another process, print a `## Cost` figure; the old form fails with `os error 32` in the same setup.
@@ -63,9 +63,9 @@ The audit's start is two commands on Claude and T3 Code; the T3 Code opening bud
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `audit-cost-no-uv` and the extended setup and `t3code-clean` cases of the eval dry run
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [x] Local gates at `ae0e70f`: `just check` pass, `just eval-dry-run` pass (34 of 34 cases)
 - [ ] Evidence: the two proofs above, on a Windows machine
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `ae0e70f` (the round's diff approved at `2c4ce9c` plus the working tree, carried over a rebase with one resolved conflict, whose resolution was reviewed at `ae0e70f`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
