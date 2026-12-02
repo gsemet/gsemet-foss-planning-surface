@@ -1,0 +1,40 @@
+(pass) each state of the batch is shown with the batch section open, no other fold turned [946.45ms]
+(pass) the figures line shows the CRs per state out of the total, the time since the start and the spend per merged CR [537.20ms]
+(fail) a batch with {"spent_usd":null} says spent unknown in its title and its figures, as status does [1.64ms]
+  ReferenceError: skill is not defined
+(fail) a batch with {"spent_usd":1.5,"unpriced":{"m-x":3}} says spent at least $1.50 in its title and its figures, as status does [0.18ms]
+  ReferenceError: skill is not defined
+(fail) a batch with {"spent_usd":0} says spent $0.00 in its title and its figures, as status does [0.15ms]
+  ReferenceError: skill is not defined
+(fail) a folded (paused) batch carries its counters on its title; an open one does not [0.38ms]
+  ReferenceError: skill is not defined
+(pass) Backlog, Merged and Services are folded by default, and Backlog says how many CRs are ready [587.75ms]
+(pass) the Services fold shows the server, the hub, the writer and this session's watcher, as of a snapshot age [1057.59ms]
+(pass) the board links carry the keys read from server.json, each named; no read_key gives the private link alone [944.60ms]
+(pass) with no readable server.json the links carry no key and one line says so [186.50ms]
+(pass) an index of the older shape (no merged, counts or services) draws as it did [1057.52ms]
+(pass) a project with a planning pointer reads its project from the surface beside it (origin git@github.com:o/surface.git) [1375.76ms]
+(pass) a project with a planning pointer reads its project from the surface beside it (origin https://github.com/o/surface.git) [1069.39ms]
+(pass) a project with a planning pointer reads its project from the surface beside it (origin ssh://git@GitHub.com/o/surface) [757.65ms]
+(pass) a pointer hides the own folder even when it holds a status [1217.68ms]
+(pass) a clone nested in the surface finds the surface among its ancestors [1317.61ms]
+(pass) with a sibling holding the project but another origin the pane says so in one line, draws no board, and a press finds the surface once cloned [221.69ms]
+(pass) with no candidate at all the pane says so in one line, draws no board, and a press finds the surface once cloned [926.15ms]
+(pass) two checkouts of the surface are named, and none is picked [1336.33ms]
+(pass) with an AGENTS.md with no planning line the project's own folder is read, and no origin is asked [1127.96ms]
+(pass) with no AGENTS.md the project's own folder is read, and no origin is asked [558.26ms]
+(pass) the surface's board keys are read from the surface's git folder [1086.98ms]
+(pass) a Windows drive path and a CRLF pointer line find the same board [1023.05ms]
+(fail) the board says the project's path, and the plan's only in a surface: a project's own folder [0.89ms]
+  ReferenceError: skill is not defined
+(fail) the board says the project's path, and the plan's only in a surface: a project with a planning pointer [0.37ms]
+  ReferenceError: skill is not defined
+(fail) the board says the project's path, and the plan's only in a surface: a session in the surface with two projects [0.28ms]
+  ReferenceError: skill is not defined
+(fail) an index without the paths draws neither line and no error [0.24ms]
+  ReferenceError: skill is not defined
+
+ 122 pass
+ 8 fail
+Ran 130 tests across 1 file. [123.44s]
+just mod: claude plugin test failed (1)
