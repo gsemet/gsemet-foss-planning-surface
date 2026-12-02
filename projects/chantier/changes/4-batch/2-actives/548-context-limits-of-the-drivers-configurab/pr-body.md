@@ -69,7 +69,7 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 
 - The line-measuring code moved into a new module, `commands/context_size.py`, because `commands/driver.py` was at the repository's 400-line cap; `driver.py` re-exports `context_line`, so `commands/delivery.py` is untouched.
 - The `does not compact` branch is a constant for hosts that measure the context but cannot compact (`NO_COMPACT`, empty today): the host reference data has no capability flag for it.
-- `BRIEF_BYTES["qa-driver"]` rises from 6,400 to 6,500 bytes, 100 bytes of the 300 the project's owner allowed, for the one clause that tells the QA Driver how to end past the maximum.
+- The QA Driver card's size ceiling (`BRIEF_BYTES["qa-driver"]`) rises from 3,300 to 3,500 bytes, 200 of the 300 the project's owner allowed, for the one clause that tells the QA Driver how to end past the maximum.
 - Ten agent files (not nine, as the specification said) keep the 200,000 window; only the four Driver agent files move to 300,000.
 - The test that the board's `limits` view holds a given set of keys is written here for four keys, because the two-key test it replaces is not at this change's base.
 
@@ -115,9 +115,9 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_context_limits.py`, `test_context_line.py`, `test_limits.py`, `test_playbook_config.py`, `test_playbook_layers.py`, `test_board_config.py`, `test_cli_runs.py`, `test_event_audience.py`, `test_brief_bytes.py`
-- [x] Local gates at `0cfc396`: `just check` pass (3198 passed), `just eval-dry-run` pass (26 of 26), `just scenario` pass (Windows)
+- [x] Local gates at `cab4527`: `just check` pass (3395 passed); `just eval-dry-run` and `just scenario` pass at an earlier head (`cf72b79`/`0cfc396`), rerun below
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `d67855b` (committed as `0cfc396`)
+- [x] Review: approved at `cab4527`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
