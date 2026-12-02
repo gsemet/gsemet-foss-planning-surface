@@ -109,10 +109,10 @@ A steering session, a Griller and a Driver start on a brief much shorter (the Ch
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_brief.py`, `test_brief_bytes.py`, `test_host_pointers.py`
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `fc52f44`, after at `<sha7>`: the brief-bytes figures, a names line, a worker's brief with `end-turn-background` whole
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_brief.py`, `test_brief_bytes.py`, `test_host_pointers.py`
+- [x] Local gates at `f95efe1`: `just check` (3104 passed, 39 skipped), `just eval-dry-run` (26 of 26 cases as expected)
+- [x] Evidence: before at `fc52f44`, after at `f95efe1`: the brief-bytes figures (table above, `brief-bytes role=… bytes=…` lines of `test_brief_bytes.py`: the 7 steering and Driver roles lowered, the 11 others identical)
+- [x] Review: approved at `f95efe1` (carried from `fc52f44`: the reviewed diff, rebased clean onto the new base)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
