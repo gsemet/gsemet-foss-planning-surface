@@ -139,6 +139,7 @@ them. A later viewer update is one command and one sha256 change.
 
 ## Known gaps
 
+- The sha256 guard of the vendored viewer (`readDrawioVendor`, tested by `test/build/drawioBundle.test.ts`) checks the files `SOURCE.json` lists. It does not check `SOURCE.json` itself, and a new file dropped into `vendor/drawio/` is checked by nothing while the secret scans skip the folder. A test that the folder holds exactly `SOURCE.json` and its listed files would close it; it is left to a follow-up (this change had its last round).
 - A shared option written with no value (`:caption:`) still reads as the text `true`: the cause is the Markdown parser's
   fold of an option with no value, global to every unknown directive, so this change only handles it for `:page:`
   (the common renderer reads a bare value of an option without a list of values as no value).

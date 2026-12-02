@@ -70,10 +70,10 @@ The steering session is woken when a batch PR conflicts with its base and has th
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `d67855b`: `just check` (3162 passed, 39 skipped), `just eval-dry-run` (26 of 26 cases as expected); the long gate is waived for this change
-- [ ] Evidence: tests only, no visible change; to be verified at the pushed head
+- [x] Evidence: tests only, no visible change; the hub, type, watcher and card claims shown by a run at `d67855b`
 - [x] Review: approved at `1c5ec2a` (carried to `d67855b`, the same tree committed)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `d67855b`
+- [x] CI green at `d67855b`
 
 ## Internal references
 
