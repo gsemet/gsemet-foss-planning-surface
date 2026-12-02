@@ -1,10 +1,11 @@
 // The scenario of the clip: one Markdown document open twice, side by side, each half the width of the window: the
 // built-in text editor on the left (its two directives, {drawio} and {excalidraw}, each naming a file), Studio on the
-// right, in reading mode and in Cream, with the two drawings drawn from those files as saved. One light zoom spans
-// both panes; two marks outline the two directive lines, then the two drawings; then the scenario writes the saved
-// version of the draw.io file into the workspace (a step "Review" is added in the flow), as a save from draw.io would,
-// and Studio draws the file again: a third mark outlines the redrawn flow.
-// The text of every caption and every time is in clip.md, not here.
+// right, in reading mode and in Cream, with the two drawings drawn from those files as saved. Mark 1 outlines the two
+// directive blocks (at 1x); then one zoom, on the two drawings in Studio, pans from the whole window toward Studio;
+// mark 2 outlines the two drawings; then the scenario writes the saved version of the draw.io file into the workspace
+// (a step "Review" is added in the flow), as a save from draw.io would, and Studio draws the file again: mark 3
+// outlines the redrawn flow. The text of every caption is in clip.md; the times of the action are in AT below and
+// equal clip.md's (a gate compares them).
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -17,8 +18,26 @@ export const stage = {
 /** Opened with the window as the built-in text editor (Studio has priority "option"); setup puts Studio on its right. */
 export const open = ["design-notes.md"];
 
-/** No setting: every setting at its default, no editor association for the document, no theme (Cream is the default). */
-export const settings = {};
+/**
+ * No Studio setting (every Studio setting at its default, Cream is the default theme), no editor association. One VS Code
+ * window setting: the editor actions of the tab bar are hidden ("default", "titleBar" or "hidden"), so the logo the kit pins
+ * at the top right of the frame sits over a bare tab bar, not over the icons of the right editor group.
+ */
+export const settings = { "workbench.editor.editorActionsLocation": "hidden" };
+
+/**
+ * The times of the action, in seconds from the start of run: the same as clip.md's Zoom and Mark rows, the Text rows' beats
+ * and Length. Mark 1 plays at 1x, before the zoom; the redraw (written at `write`, about 0.7 s to draw) must show before
+ * mark 3 starts; every mark ends at or before the zoom's hold end (`zoomOut`).
+ */
+export const AT = { mark1: [0.3, 1.5], zoom: 1.5, mark2: [2.2, 3.3], write: 3.4, mark3: [4.3, 6.8], zoomOut: 7.0, end: 8.5 };
+
+/** The clip's size (clip.md `Size`) and the kit's zoom rules (Clip.tsx: CLEAR, MAX_ZOOM). */
+const OUTPUT = { w: 1280, h: 720 };
+const CLEAR = 0.86;
+const MAX_ZOOM = 2;
+/** How far inside the visible part of the zoomed view a mark must lie, in CSS pixels (its border is drawn outside its rect). */
+const VIEW_MARGIN = 4;
 
 /** A reading mode clip with no paste: check.json holds no paste-options line and wants reading mode at the start. */
 export const checks = { editMode: "off", paste: false };
@@ -50,6 +69,22 @@ const union = (rects) => {
 };
 const inside = (inner, outer) => inner.x >= outer.x - 0.5 && inner.y >= outer.y - 0.5 && inner.x + inner.w <= outer.x + outer.w + 0.5 && inner.y + inner.h <= outer.y + outer.h + 0.5;
 const rectText = (r) => `{x ${r.x.toFixed(1)}, y ${r.y.toFixed(1)}, w ${r.w.toFixed(1)}, h ${r.h.toFixed(1)}}`;
+const mid = ([from, to]) => Math.round(((from + to) / 2) * 100) / 100;
+const round2 = (value) => Math.round(value * 100) / 100;
+
+/**
+ * The zoom as Clip.tsx draws it, for a window of cw x ch CSS pixels: the scale, and the part of the window (CSS pixels) that
+ * shows above the caption band (the bottom 14%) once the zoom is held. Same formulas as Clip.tsx: scale = min(2, cw / w,
+ * 0.86 * ch / h), the rect centred (on the 0.86 band vertically), then clamped so no edge of the window is passed.
+ */
+function zoomView(zoom, cw, ch) {
+  const k = OUTPUT.w / cw;
+  const scale = Math.min(MAX_ZOOM, cw / zoom.w, (CLEAR * ch) / zoom.h);
+  const fx = Math.min(0, Math.max(OUTPUT.w - OUTPUT.w * scale, OUTPUT.w / 2 - (zoom.x + zoom.w / 2) * k * scale));
+  const fy = Math.min(0, Math.max(OUTPUT.h - OUTPUT.h * scale, (OUTPUT.h * CLEAR) / 2 - (zoom.y + zoom.h / 2) * k * scale));
+  const unit = k * scale;
+  return { scale, visible: { x: -fx / unit, y: -fy / unit, w: OUTPUT.w / unit, h: (OUTPUT.h * CLEAR) / unit } };
+}
 
 /**
  * The text editor is the leftmost of the editors that show lines (the workbench page itself, not the Studio webview).
@@ -304,71 +339,79 @@ export async function setup(t) {
   const dirty = await page.locator(".tabs-container .tab.dirty").count();
   if (dirty !== 0) throw new Error(`${dirty} dirty tab(s) in the window`);
 
-  // 7. The pointer parked in the blank page below the last caption, off every block: frame 0 shows no hover.
-  const rects = await drawingRects(t);
+  // 7. The pointer parked off the window, 40 px past its right edge at mid height: frame 0 shows no hover, and the kit, which
+  // draws its own pointer at the logged position and clips it at the frame, draws none in the frame (the real pointer is not
+  // in the screencast).
   const [windowWidth, windowHeight] = await page.evaluate(() => [innerWidth, innerHeight]);
-  const bottom = Math.max(...partsOf(rects.excalidraw).map((r) => r.y + r.h));
-  await t.moveTo(windowWidth - 110, Math.min(bottom + 70, windowHeight - 50), 0.1);
+  await t.moveTo(windowWidth + 40, windowHeight / 2, 0.1);
   await t.sleep(800);
   t.record("setupDrawings", found);
 }
 
-/** The filmed action, at the times of clip.md: the zoom, mark 1, mark 2, the file saved again, mark 3, the zoom out. */
+/** The filmed action, at the times of AT (clip.md): mark 1, the zoom, mark 2, the file saved again, mark 3, the zoom out. */
 export async function run(t) {
   const { page } = t;
   const start = Date.now();
-  const until = (seconds) => t.sleep(Math.max(0, start + seconds * 1000 - Date.now()));
+  const seconds = () => round2((Date.now() - start) / 1000);
+  const until = (target) => t.sleep(Math.max(0, start + target * 1000 - Date.now()));
   t.keyFrame("start");
 
-  const before = await readDrawings(t);
-  if (!drawn(before)) throw new Error(`the two drawings are not both drawn at the start: ${JSON.stringify(before)}`);
-  t.record("drawioBefore", before.drawio.sig);
-  t.record("excalidrawBefore", before.excalidraw.sig);
+  const [cw, ch] = await page.evaluate(() => [innerWidth, innerHeight]);
+  const windowRect = { x: 0, y: 0, w: cw, h: ch };
+  const inWindow = (name, rect) => {
+    if (!inside(rect, windowRect)) throw new Error(`mark ${name} is outside the window: mark ${rectText(rect)}, window ${rectText(windowRect)}`);
+  };
 
-  // The rectangles, read before anything moves: the two directive lines, the two drawings, the whole content.
+  // Mark 1 first, the only measure before 0.3 s: it encloses both directive blocks whole, from the opening fence of
+  // {drawio} to the closing fence of {excalidraw}, each line measured by a Range over its text (not the .view-line box),
+  // so the right edge follows the longest line. It plays at 1x, before the zoom, so it need not lie in the zoom.
   const { lines } = await editorLines(page);
   const drawioLine = lines.find((line) => line.text.trim().startsWith("```{drawio}"));
   const excalidrawLine = lines.find((line) => line.text.trim().startsWith("```{excalidraw}"));
   if (!drawioLine || !excalidrawLine) throw new Error(`the text editor shows no directive line: ${JSON.stringify(lines.map((line) => line.text))}`);
-  const rects = await drawingRects(t);
-  // Mark 1 encloses both directive blocks whole: from the opening fence of {drawio} to the closing fence of {excalidraw},
-  // each line measured by a Range over its text (not the .view-line box), so the right edge follows the longest line.
   const closingFence = lines.find((line) => line.y > excalidrawLine.y && line.text.trim() === "```");
   if (!closingFence) throw new Error(`the text editor shows no closing fence after the {excalidraw} line: ${JSON.stringify(lines.map((line) => line.text))}`);
   const directiveBlocks = lines.filter((line) => line.y >= drawioLine.y - 0.5 && line.y <= closingFence.y + 0.5);
   const mark1 = air(union(directiveBlocks), 8, 5);
   t.record("mark1Lines", directiveBlocks.map((line) => line.text));
-  const mark2 = air(union([...partsOf(rects.drawio), ...partsOf(rects.excalidraw)]), 10, 8);
-  const [windowWidth, windowHeight] = await page.evaluate(() => [innerWidth, innerHeight]);
-  // One zoom across both panes at about 1x, so neither the left nor the right edge of the window is cropped: the Remotion
-  // scale is min(2, width / rect.w, 0.86 * height / rect.h), and the rect is centred, then clamped to the window. A rect of
-  // the window's full width (x 0) and 0.86 of its height (y 0) gives a scale of 1 and a translation of 0.
-  const zoomRect = { x: 0, y: 0, w: windowWidth, h: 0.86 * windowHeight };
-  const scale = Math.min(2, windowWidth / zoomRect.w, (0.86 * windowHeight) / zoomRect.h);
-  t.record("zoom", { rect: zoomRect, scale: Math.round(scale * 1000) / 1000 });
-  for (const [name, rect] of [["1", mark1], ["2", mark2]]) {
-    if (!inside(rect, zoomRect)) throw new Error(`mark ${name} is outside the zoom: mark ${rectText(rect)}, zoom ${rectText(zoomRect)}`);
-  }
-
-  await until(0.6);
-  t.zoom("both", zoomRect);
-
-  await until(1.2);
+  inWindow("1", mark1);
+  await until(AT.mark1[0]);
   t.mark("1", mark1);
-  await until(2.2);
-  t.keyFrame("directives");
-  await until(3.2);
-  t.unmark("1");
+  t.record("mark1At", seconds());
 
-  await until(3.4);
+  // The rest of the measures, while mark 1 plays: the drawings before the change, the drawings' rectangles, the zoom.
+  const before = await readDrawings(t);
+  if (!drawn(before)) throw new Error(`the two drawings are not both drawn at the start: ${JSON.stringify(before)}`);
+  t.record("drawioBefore", before.drawio.sig);
+  t.record("excalidrawBefore", before.excalidraw.sig);
+  const rects = await drawingRects(t);
+  const mark2 = air(union([...partsOf(rects.drawio), ...partsOf(rects.excalidraw)]), 10, 8);
+  inWindow("2", mark2);
+  // The one zoom is on what mark 2 outlines: the two drawings and their captions in Studio. The kit takes the scale, so the
+  // view it gives is computed here with its formulas, and marks 2 and 3 must lie in the part above the caption band.
+  const zoomRect = { ...mark2 };
+  const view = zoomView(zoomRect, cw, ch);
+  const safe = { x: view.visible.x + VIEW_MARGIN, y: view.visible.y + VIEW_MARGIN, w: view.visible.w - 2 * VIEW_MARGIN, h: view.visible.h - 2 * VIEW_MARGIN };
+  t.record("zoom", { rect: zoomRect, scale: Math.round(view.scale * 1000) / 1000, window: { w: cw, h: ch }, visible: view.visible });
+  if (!inside(mark2, safe)) throw new Error(`mark 2 is not in the visible part of the zoomed view: mark ${rectText(mark2)}, visible ${rectText(view.visible)} (above the caption band)`);
+
+  await until(mid(AT.mark1));
+  t.keyFrame("directives");
+  await until(AT.mark1[1]);
+  t.unmark("1");
+  t.zoom("drawings", zoomRect);
+  t.record("zoomAt", seconds());
+
+  await until(AT.mark2[0]);
   t.mark("2", mark2);
-  await until(4.4);
+  t.record("mark2At", seconds());
+  await until(mid(AT.mark2));
   t.keyFrame("drawn");
-  await until(5.4);
+  await until(AT.mark2[1]);
   t.unmark("2");
 
   // The file is saved again: the saved version of flow.drawio replaces the file, as a save from draw.io would.
-  await until(6.2);
+  await until(AT.write);
   const writtenAt = Date.now();
   writeFileSync(join(t.workspace, "diagrams", "flow.drawio"), CHANGED);
   const deadline = writtenAt + 5000;
@@ -387,24 +430,36 @@ export async function run(t) {
   if (!after) {
     throw new Error(`the draw.io drawing was not drawn again within 5 s of the write (a finding against the feature): ${JSON.stringify(await readDrawings(t))}`);
   }
+  const redrawnAt = seconds();
+  t.record("redrawnAt", redrawnAt);
+  if (redrawnAt > AT.mark3[0]) {
+    throw new Error(`the draw.io drawing was drawn again ${redrawMs} ms after the write, at ${redrawnAt} s: after mark 3 starts at ${AT.mark3[0]} s, so mark 3 would outline the old picture (a finding against the feature)`);
+  }
   t.record("drawioAfter", after.drawio.sig);
   t.record("excalidrawAfter", after.excalidraw?.sig ?? "");
 
-  // Mark 3: the redrawn flow (its picture is wider than tall, with the new step in it).
-  await until(7.6);
-  t.record("mark3At", Math.round((Date.now() - start) / 10) / 100);
+  // Mark 3: the redrawn flow (its picture is wider than tall, with the new step in it), measured as soon as it is drawn.
   const redrawn = await drawingRects(t);
   const mark3 = air(redrawn.drawio.image, 10, 8);
-  if (!inside(mark3, zoomRect)) throw new Error(`mark 3 is outside the zoom: mark ${rectText(mark3)}, zoom ${rectText(zoomRect)}`);
+  inWindow("3", mark3);
+  if (!inside(mark3, safe)) throw new Error(`mark 3 is not in the visible part of the zoomed view: mark ${rectText(mark3)}, visible ${rectText(view.visible)} (above the caption band)`);
+  t.record("redrawnDrawingsInView", inside(air(union([...partsOf(redrawn.drawio), ...partsOf(redrawn.excalidraw)]), 10, 8), safe));
+  await until(AT.mark3[0]);
   t.mark("3", mark3);
-  await until(10.0);
+  t.record("mark3At", seconds());
+  await until(mid(AT.mark3));
   t.keyFrame("redrawn");
-  await until(12.4);
+  // The layout is final: the flow is where mark 3 outlines it.
+  const settled = air((await drawingRects(t)).drawio.image, 10, 8);
+  const drift = Math.max(...["x", "y", "w", "h"].map((key) => Math.abs(settled[key] - mark3[key])));
+  t.record("mark3Drift", round2(drift));
+  if (drift > 2) throw new Error(`the flow moved after mark 3 was placed (${round2(drift)} px): mark ${rectText(mark3)}, flow now ${rectText(settled)}`);
+  await until(AT.mark3[1]);
   t.unmark("3");
 
-  await until(13.2);
-  t.unzoom("both");
-  await until(14.0);
+  await until(AT.zoomOut);
+  t.unzoom("drawings");
+  await until(AT.end);
   t.record("marks", { 1: mark1, 2: mark2, 3: mark3 });
 }
 
