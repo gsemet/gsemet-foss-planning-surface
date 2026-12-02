@@ -246,8 +246,8 @@ Body fetched with `gh pr view 576 --json body` [pr-576-body.md]; it equals `pr-b
   gaps between the end of consecutive runs are 381 s (dev log -> warm-up), 289 s, 301 s, 243 s, which exceed the quoted
   durations by about 5-7 s of start-up. The 315 s run and the "other work on the machine" remark are in the body.
 - "Longest steps of the last run: `requirements-lint` 186 s, `unit` 117 s, `release-tests` 72 s, `security` 48 s":
-  `headS2-run2.log` shows `unit` 117.1 s and `security` 48.0 s; the `requirements-lint` and `release-tests` rows are in the same log
-  (not re-read one by one). Partly verified; "pytest about 185 s one test at a time and about 26 s with -n auto" is UNVERIFIED
+  `headS2-run2.log` shows `requirements-lint` 186.4 s, `unit` 117.1 s, `release-tests` 71.5 s, `security` 48.0 s: VERIFIED.
+  "pytest about 185 s one test at a time and about 26 s with -n auto" is UNVERIFIED
   (no log holds it; my own `just check` shows `release-tests` 184.4 s with `-n auto` under load, so the body's number is not contradicted
   but not reproduced).
 - Test plan boxes: "Requirements: SwRS updated or added..." is left unticked in the body although CORE-099 and the S12 rows are in the diff
