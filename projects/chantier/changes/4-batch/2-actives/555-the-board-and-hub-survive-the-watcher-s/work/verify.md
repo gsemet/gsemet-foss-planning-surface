@@ -110,4 +110,47 @@ Not judged here: the local Windows long gate `gate CR-555 scenario` at this head
 7753422a51e83442b28c6ca6486c626f3e787a57`) was still running, queued behind CR-556's, when this
 was written; it is the Driver's run, not cited as a pass.
 
+## 6. The posted description (short pass) - at 7753422
+
+    gh pr view 539 --json body,headRefOid  ->  headRefOid 7753422a51e83442b28c6ca6486c626f3e787a57
+
+Checked against the diff (`git diff ee292cad 7753422`), `log CR-555`, the gate logs and sections
+1 to 5: the Summary, Deliverables (table, sequence diagram, `LAUNCHER`/`LAUNCH_S`, `python -I -c`),
+Changes (7 files), Human decisions (02-answers Q1 to Q6), Known gaps and the SHAs `ee292ca`,
+`5d8fb4e` (just check 3500 passed 39 skipped, eval-dry-run 31 of 31), `7753422` (CI: run
+46960300858 success; local Windows long gate `gates/20261202-211044.log`, first line `gate CR-555
+branch chantier/batch-33/cr-555-... head 7753422a51e83442b28c6ca6486c626f3e787a57`, last line
+`result: pass at 7753422a51e83442b28c6ca6486c626f3e787a57`; log `driver gate result=pass
+head=7753422...`) all hold. Sections in order, fold in place, nothing after `</details>`, no
+Issues References (no `issue:` line in the spec).
+
+    gh pr view 539 --json body -q .body | grep -n -i -E "round|batch|CR-|driver|coder|inspector|verifier|foreman|chief"
+    78:- [x] Review: approved at `5d8fb4e` (round 2; round 1 approved at `ee292ca`, the base it was judged on, uncommitted), carried to `7753422` (no change since the review but the committed doc edit)
+    84:CR-555 the-board-and-hub-survive-the-watcher-s (batch-33). Proof notes: the CR's notes; the Coder's `work/coder/r1.md`.
+
+Line 84 is Internal references (allowed). Line 78, Test plan: "round 2; round 1" is an internal
+reference outside Internal references (pr-template.md, audit 3: "no batch, round or order").
+Fail: reword e.g. "approved at `5d8fb4e` (an earlier pass approved the same patch uncommitted on
+`ee292ca`), carried to `7753422` (...)".
+
+## 7. The re-posted description (second short pass) - at 7753422
+
+Sections 1 to 5 carried from 7753422: same head, judged in this file; section 6's checks of
+every other part of the body carried from 7753422: only the Review item changed (below).
+
+    gh pr view 539 --json body,headRefOid  ->  headRefOid 7753422a51e83442b28c6ca6486c626f3e787a57
+    (body saved as `verifier/evidence/pr-body-7753422-pass2.md`; `diff work/pr-body.md` it: only a trailing newline)
+
+    grep -n -i -E "round|batch|CR-|driver|coder|inspector|verifier|foreman|chief|order" pr-body-7753422-pass2.md
+    84:CR-555 the-board-and-hub-survive-the-watcher-s (batch-33). Proof notes: the CR's notes; the Coder's `work/coder/r1.md`.
+
+The only hit is in Internal references (allowed, pr-template.md audit 3). The Test plan's Review
+item now reads "approved at `5d8fb4e` (an earlier pass approved the same patch uncommitted, on
+`ee292ca`), carried to `7753422` (no change since the review but the committed doc edit)",
+matching `log CR-555` (r1 approved at ee292cad, r2 approved at 5d8fb4e7, committed as 7753422a).
+The Known gaps' "long gate ... on Windows locally ... green at `7753422`" holds: gate log
+`gates/20261202-211044.log` first line `gate CR-555 branch chantier/batch-33/cr-555-the-board-and-hub-survive-the-watcher-s- head 7753422a51e83442b28c6ca6486c626f3e787a57`,
+last line `result: pass at 7753422a51e83442b28c6ca6486c626f3e787a57`; `log CR-555`:
+`driver gate result=pass head=7753422a... name=scenario run=20261202-211044-33532`. Pass.
+
 VERIFIED

@@ -25,13 +25,13 @@ work: <planning folder>/.../556-a-worker-gets-its-brief-unchanged-from-e/work
 scratch: <planning folder>/.../556-a-worker-gets-its-brief-unchanged-from-e/work/scratch
 ```
 
-It comes from the function that makes the CR's work folder, so there is one answer; the stack driver and the QA driver have no CR folder and print none. The investigator, verifier, coder, debugger and conflict-resolver cards now say that `<work folder>` is that line and that a worker's notes go there and nowhere else.
+It comes from the function that makes the CR's work folder, so there is one answer; the stack driver and the QA driver have no CR folder and print none. The investigator, verifier, coder, debugger and conflict-resolver cards now say that `<work folder>` is that line and that a worker's notes go there and nowhere else; the CR Driver's and release Driver's cards and the PR template name the same source.
 
 ## Blast radius
 
 Grade: 1
 
-Card wording, three host rows of means text, one facts line and its tests; a plain `git revert` restores the previous cards and brief. The brief grows by about 100 to 350 bytes per role.
+Card wording, seven host rows of means text (three in the Claude Code host, four in the Copilot host), one facts line and its tests; a plain `git revert` restores the previous cards and brief. The briefs of the roles that have a CR folder grow by about 100 to 350 bytes; the Foreman's and the Chief of Staff's grow by under 150, and the other roles' briefs do not change in size.
 
 ## Autonomous decisions
 
@@ -52,7 +52,8 @@ Card wording, three host rows of means text, one facts line and its tests; a pla
 
 - Cards of every starter: the prompt is `brief`'s output, unchanged; the restart sentences say to run `brief` again instead of copying a first line.
 - `stack-driver.md`: one bullet on starting workers, in the words of the CR Driver's card; its line about a long text no longer names a folder its facts do not give.
-- Host rows `start-retro-critic`, `start-spec-writer`, `start-spec-critic` of the Claude Code and Copilot hosts say the prompt is `brief <role>`'s output, unchanged, as the T3 Code host already did.
+- Host rows `start-retro-critic`, `start-spec-writer`, `start-spec-critic` of the Claude Code and Copilot hosts say the prompt is `brief <role>`'s output, unchanged, as the T3 Code host already did; the Copilot `start-generic-agent` row is aligned to the same wording.
+- `cr-driver.md`, `release-driver.md` and the PR template name `<work folder>` as the `work:` line of the facts, and the investigator, verifier, coder, debugger and conflict-resolver cards say a worker's notes go there and nowhere else.
 - `commands/facts.py`: the `work:` line in the facts head, shared by the Driver's and each worker's brief.
 - Tests: one parametrized structure test over the nine starter cards (`test_card_homes.py`); the `work:` line asserted in `test_driver_prompt.py`; the pinned brief byte figures of `test_brief_bytes.py` raised by the added bytes, rounded up to the next 100.
 
