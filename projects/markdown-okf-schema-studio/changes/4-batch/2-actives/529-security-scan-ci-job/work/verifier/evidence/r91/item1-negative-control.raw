@@ -1,0 +1,7 @@
+scratch commit 5ce6129e50ffbdec11b3cd74f933f4c87d8a12ff on top of 91dfe7dd2bd4f2606e4a7bf03610a267b8731c34; changed: test/page/excalidrawCsp.test.ts (line 121 comment removed)
+ + tuf==7.0.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+=== just ci-security (negative control)
