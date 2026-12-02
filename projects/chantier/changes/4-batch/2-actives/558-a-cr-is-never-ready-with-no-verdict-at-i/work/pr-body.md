@@ -56,12 +56,12 @@ The `handed back:` line of a ready CR with no verdict at its head names it. No v
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: no visual change
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_ready_line.py`, `test_carry_restack.py`
+- [x] Local gates at `2c4ce9c`: `just check` pass (3449 passed, 39 skipped), `just eval-dry-run` pass (31 of 31), long gate `just scenario` pass
+- [x] Evidence: no visual change; the tests above are the evidence
+- [x] Review: approved at `2c4ce9c`
+- [ ] Verified at `<sha7>` (pending)
+- [ ] CI green at `<sha7>` (pending)
 
 ## Internal references
 

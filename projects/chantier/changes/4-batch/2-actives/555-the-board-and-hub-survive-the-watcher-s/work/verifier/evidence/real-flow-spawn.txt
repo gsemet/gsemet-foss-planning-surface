@@ -1,0 +1,14 @@
+way=spawn stand-in pid=27040 spawn returned (uv wrapper) pid=27400
+server.json board pid=34960 alive=True
+board chain: [(13712, 'python.exe'), (36304, 'chantier.exe'), (35712, 'uv.exe')]; board parent pid=13712 (uv wrapper 27400); board cmdline tail=['C:\\Users\\gaeta\\Projets\\chantier.worktrees\\batch-33-CR-555\\.venv\\Scripts\\chantier.exe', 'serve']
+stand-in tree before kill: [(35524, 'python.exe')]
+tree kill of stand-in 27040: killed [35524, 27040]
+after tree kill: board 34960 alive=True; uv wrapper 27400 alive=True
+chantier webui exit=0:
+board already running at http://127.0.0.1:8766/?k=<key redacted>
+read-only: http://127.0.0.1:8766/?k=<key redacted> (it shows the board and acts on nothing; it can be shared)
+board: watches the planning files
+server.json board pid after webui=34960
+stopped by recorded pid 34960
+stopped by recorded pid 27400
+end: {34960: False, 27400: False}
