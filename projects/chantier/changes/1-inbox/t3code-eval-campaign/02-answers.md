@@ -27,3 +27,15 @@ Grilled by a Griller session in T3 Code, 2026-12-02, in French; recorded in Engl
 Grilled enough (2026-12-02, the owner): yes, after the full restatement. The Chief of Staff marks it for the running batch, has it specified and has it join.
 
 Destination: running batch batch-33.
+
+## Open points of the specification, decided by the Chief of Staff (the owner said "Stop les questions"; cautious defaults, taken for the owner, 2026-12-02)
+
+11. t3-eval-Q11: **How the audit reaches the T3 store reader.** A: the audit runs in the root project's environment, as `quiz.py` and the dry run do: the runbooks' audit command becomes `uv run --project <this checkout> python evals/kit/audit.py ...`. The audit carries no second copy of the store reading.
+
+12. t3-eval-Q12: **How the owner is told when an unattended run stops.** A: the operator ends its turn with one line saying why (its last message in its thread, naming the run, the workspace, the reason and the budget spent), and the launching Chief of Staff, which watches that thread, tells the owner at once. No other channel is built in this CR.
+
+13. t3-eval-Q13: **What is "complete".** A: a CR dropped to the trash after a second `budget:` ask makes the run incomplete (it does not count for the release). A judge row `not run` (a CR with no hidden test) is not a failure and does not make the run incomplete, as the evals README says.
+
+14. t3-eval-Q14: **Where a host row's `proved` mark goes.** A: in the operator's report PR, the same PR as the report and `claims-v0.16.0.md`: the mark sits next to its proof, and the owner merges one PR. The operator runs `just check` in that worktree before the PR, since the host file is under `skills/`.
+
+15. t3-eval-Q15: **The preparation on T3 Code.** A: the owner's yes to launch covers the Chief of Staff running the whole preparation, `sandbox.py reset --yes` included, but only on the eval sandbox that `sandbox.py` names on its first line, after reading the plan it prints (it refuses a repository that is not a chantier eval sandbox). Never on chantier's own repository; a plan that names anything else stops the launch.
