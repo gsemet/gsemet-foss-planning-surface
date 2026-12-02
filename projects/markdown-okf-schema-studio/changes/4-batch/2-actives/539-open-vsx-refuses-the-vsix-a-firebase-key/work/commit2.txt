@@ -1,0 +1,8 @@
+build: scan the packaged VSIX for secrets before publishing
+
+A release that a registry would refuse because of a secret in the package
+now fails at the package step, before the tag and before anything is
+published. The same scan runs on the files the package ships in the
+repository checks, so a finding shows on the pull request.
+
+Assisted-by: Claude:Sonnet-5.5
