@@ -14,3 +14,4 @@ Decided by the Chief of Staff with cautious defaults ("Stop les questions"), tak
 Grilled enough: by default (the owner said to stop the questions).
 
 Destination: running batch batch-33.
+7. stack-overdue-wake-Q7: **The writer's open points.** A: defaults kept. The interface from `stack-upkeep` is read from that CR's spec after its split (`stack_upkeep.overdue`, one function wording the `stack overdue:` line for `status` and the watcher); the watcher uses that one wording, never a copy. The rename of `watch_stack.py` is left for later. Taken for the owner by the Chief of Staff, 2026-12-02.

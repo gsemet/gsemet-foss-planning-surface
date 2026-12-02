@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The Chief of Staff's watcher tells a stack left overdue",
+  "summary": "Specified: the Chief of Staff's watcher holds one 'stack overdue' line after 30 min with no take stack, once per CR and run, from record and events alone; hub/watch.py sheds _flight/_idle to hub/watch_stack.py; amends the AGENTS.md watcher clause. After stack-upkeep.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "58a82a4fc12690533206eaf0d09b985e1fd718eb08bedc32c7937196bf89abf9",
+    "02-answers.md": "826fca7fc1545949a9236e94b8f1f342d8d50a2d0bd8a815e5e6d6b7533ecb0b",
+    "03-change-spec.md": "2ca0f2cfa457e80378b82dc8798717fcc8397ffe96b0cc56ed523d265fa06702",
+    "intake/request.md": "fc8ed8eb3de79e22421ff171e9a8c24edb7a873c6e6d1ccf167904f2ff34a6fe"
+  },
+  "summarized": "2026-12-02T14:59:27Z"
+}
