@@ -59,14 +59,14 @@ No role, card, order or message overrides these.
 10. Never stop a process by name or pattern; use `close --yes` only on the user's yes.
 
 === facts
-CLI ($CHANTIER): uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/base" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/base/skills/chantier" <command>
-Repository: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/proj
-planning folder: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/proj/.agents/changes
+CLI ($CHANTIER): uvx --from "<base worktree>" chantier --skill "<base worktree>/skills/chantier" <command>
+Repository: <scratch project>
+planning folder: <scratch project>/.agents/changes
 project instructions: none
 host: t3code
-retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/proj.
-spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/proj.
-spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/proj.
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch project>.
 
 === host rows: t3code
 start-foreman: Start the Foreman's session (untested)
