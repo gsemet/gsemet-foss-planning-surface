@@ -30,3 +30,19 @@ Automated checks over all pages:
 - Each backticked repository path exists.
 - Each `help <topic>` is in topics.json.
 - Each image exists.
+
+## Round 2 (after the rebase onto CR-540, CR-538, CR-543, CR-548, CR-547's base)
+
+Pages re-read for what the base changed: `/chantier:configure` (skills/configure/SKILL.md, references/configure.md), the fallback list (`hosts.<host>.fallback`, floor 3 "No fallback but the user's own list.", AGENTS.md), the pane opened by `/chantier-board` only, five skills, the `pr-conflicting@1` wake.
+
+| Page | Checked | Fixed (what) | Left (what, why) |
+|---|---|---|---|
+| README.md | yes | the overview's watcher events name a PR in conflict; the configuration bullet names the fallback models and the `chantier.yaml` that `/chantier:configure` edits after the yes | the entry paragraph and the "Use" table row for `/chantier:configure` came from the base (CR-540): kept, not repeated |
+| docs/agents-and-models.md | yes | - | "Fallbacks" section, the `/chantier:configure` paragraph and "No fallback but your own list" came from the base, true at the head |
+| docs/tutorial-claude-code.md | yes | the "which agents and models?" part points to `/chantier:configure` for choosing the models and the fallbacks | five skills and the entry sentence came from the base |
+| docs/use-cases.md | yes | "Use your own agents" gains a `/chantier:configure` case (what it asks, when a change applies) | - |
+| docs/web-board.md | yes | one sentence: `/chantier:configure` sets the models and the fallback list from the chat | the page does not show the fallback list (no `fallback` in the web client at the head), as the base's sentence says |
+| docs/costs.md, README "What a batch costs" | yes | - | T3 Code cost is still not measured at the head (`cost` refuses, `close` prints "Spent: not measured on T3 Code yet"); CR-537 is not in the base |
+| docs/boards.md | yes | - | the base (CR-543's commit 1c5ec2aa) changed "How to open it"; README's pane bullet already says `/chantier-board` |
+| docs/hosts.md, planning-folder.md, forge-connectors.md | yes | - | the conflict wake was documented by the base; hosts.md's "with no fallback" is about refused hosts, not models: true |
+| docs/protective-rules.md | yes | - | A10 updated by the base to floor 3's new words |
