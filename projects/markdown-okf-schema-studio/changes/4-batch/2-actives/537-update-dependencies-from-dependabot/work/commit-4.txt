@@ -1,0 +1,8 @@
+fix(render): show a code block caption given as an inline option once
+
+A code block whose caption is written as an inline option with Markdown,
+for example {code-block caption="[A](a.md) **b**"}, now shows the links
+and bold text of its caption once in the preview, as the option line
+form does, where they were shown twice.
+
+Assisted-by: Claude:Sonnet-5.5
