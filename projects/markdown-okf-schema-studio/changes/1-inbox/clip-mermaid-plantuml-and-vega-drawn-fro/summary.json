@@ -6,10 +6,10 @@
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "6301bea78f573a5522325b786f387bf36e776480914935e132fafc5c3f0b0f7c",
-    "02-answers.md": "67f12d360c4b2e5a1119c2691698e77251374ceeebf413b274079db77cfab053",
-    "03-change-spec.md": "06c4320957beb83cf8953ebc44ee9ad087f82bc037e035852cad4dde292c23c6",
+    "01-intent.md": "d987e6defccdc370dbe6eee289d494425e3f37b5dde0833d31b62aa3961de26d",
+    "02-answers.md": "3ecd6be157fb270208107f54f6ae306015a113aef5632f04f78f5849530feaf6",
+    "03-change-spec.md": "cb42e7774a69e4cc0a50e9d7da1631a4c7e384788dca9af9b775777602eec1c6",
     "intake/request.md": "f3a54fe807ec7ae6bf08fc7fa69288d40c1439a3a68477d43360f8bca337bb7c"
   },
-  "summarized": "2026-12-02T20:19:34Z"
+  "summarized": "2026-12-02T20:20:40Z"
 }

@@ -4,8 +4,8 @@
 
 A reader of the docs, or of the owner's post, sees in a few seconds what Studio does since v1.14.0:
 a Markdown document points at a draw.io file and an Excalidraw file with the `{drawio}` and
-`{excalidraw}` directives, the preview draws both in the theme's colours, and when one file is saved
-again the preview draws it again. The clip shows the document's text in the text editor beside Studio,
+`{excalidraw}` directives, the preview draws both, as saved, on the Cream page, and when one file is
+saved again the preview draws it again. The clip shows the document's text in the text editor beside Studio,
 so the directives read on screen next to the drawings they make. The owner's words: "support de drawio et excalidraw directement
 (fichier externe)", then "Faisons les clips" (2026-12-02).
 
@@ -25,15 +25,16 @@ process. That guideline rules wherever this text is silent, and a project rule w
 
 | Answer | What it fixes here |
 | --- | --- |
-| A1, the clip | Name `drawio-excalidraw-files`; one clip, `Length` 5 to 30 s, aiming under 15 s; MP4, WebM, GIF in Git LFS, `poster.png` and the evidence files. On screen: both directives with an external file, both drawings in the theme's colours, one file change that draws again. Demo files small, readable, pretty: a flow for draw.io, a hand-drawn sketch for Excalidraw; neutral content, no personal data (section 4.2). |
+| A1, the clip | Name `drawio-excalidraw-files`; one clip, `Length` 5 to 30 s, aiming under 15 s; MP4, WebM, GIF in Git LFS, `poster.png` and the evidence files. On screen: both directives with an external file, both drawings drawn as saved on the Cream page (A7), one file change that draws again. Demo files small, readable, pretty: a flow for draw.io, a hand-drawn sketch for Excalidraw; neutral content, no personal data (section 4.2). |
 | A2, version | The take installs the extension from the Marketplace (no `--vsix`); `check.json` names the version (`extensionSource` `marketplace`, `extensionVersion`). `doctor` failing on the display is a stop, reported; no fallback (section 5, step 1). |
 | A3, order of work | Storyboard first: draft and one trial take in the CR's work folder, outside the repository, before any branch; hand-back `blocked approval: storyboard`; the owner edits the *(on screen)* rows; only then the take, render, check and the PR. The Driver edits no project file: a coder writes the scenario and the stage (section 5). |
-| A4, destination | The GIF embedded in `docs/user/drawio.md` and `docs/user/excalidraw.md` under the feature; the WebM reaches the site's Videos page with no edit; the MP4 is the owner's, for his post. No release-note file and no CHANGELOG line (section 4.6). |
+| A4, A12, destination | The GIF embedded in `docs/user/drawio.md` and `docs/user/excalidraw.md` under the feature; the WebM reaches the site's Videos page with no edit; the MP4 is the owner's, for his post. The clip goes into the next release's notes, which the Chief of Staff records for that release; this CR changes no release-note file and adds no CHANGELOG line (section 4.6). |
 | A5, app-window work | A take never runs while another change runs app-window tests on the same machine; the clip CR `clip-mermaid-plantuml-and-vega-drawn-fro` takes after this one (section 7). |
 | A6, requirements, skill, tests | No SwRS, no `requirements/` hand edit, no writing-skill change; `just clip-kit-test` (in `just check`) reads the shipped `clip.md` (section 4.5). |
 | A7, theme | Cream only: no theme switch, no Dark. The scenario checks Cream off camera (4.3). |
 | A8, directive on screen | The document's text editor beside Studio, each half of the window's width; the directives read in the text editor, the drawings in Studio; captions and framing follow from it (4.1, 4.3). |
 | A9, issue #557 | Nothing posted on issue #557 by the Driver, the coder or the Spec-writer; the Chief of Staff proposes a comment to the owner at the PR and posts only approved text (section 6). |
+| A11, the zoom | One zoom spanning both panes at about 1x; the trial proves the directive lines and the drawings read in the 960 px GIF; the owner reframes at the storyboard hand-back; no whole-window fallback (4.1, section 5 step 3). |
 | A10, version drift | Film the Marketplace version when it is 1.14.1 or a later 1.14.x patch; a new minor or major (1.15.0, 2.0.0) is a stop reported to the Chief of Staff (section 5, steps 3 and 5). |
 
 ## 3. Facts at the time of writing (2026-12-02)
@@ -41,10 +42,8 @@ process. That guideline rules wherever this text is silent, and a project rule w
 - `origin/main` is `a24b009b` ("chore: version 1.14.1"). v1.14.1 is published on the Marketplace.
 - The features: `{excalidraw}` (CR-527, PR #561) and `{drawio}` with `:page:` (CR-535, PR #570),
   both from GitHub issue #557, shipped in v1.14.0. Their pages: `docs/user/drawio.md`,
-  `docs/user/excalidraw.md`. Both say "A file that is created or changed draws again", and that the
-  drawing takes the theme: on Cream and White a draw.io diagram is "drawn as saved", on Dark the
-  colours left to the theme are drawn light on dark; an Excalidraw scene is drawn as saved on Cream
-  and White and with Excalidraw's dark filter on Dark; both on a transparent background.
+  `docs/user/excalidraw.md`. Both say "A file that is created or changed draws again", and that on
+  the Cream page a drawing is drawn as saved, on a transparent background.
 - In the page, a drawing is `.myst-diagram[data-diagram-kind="drawio"]` or
   `[data-diagram-kind="excalidraw"]` (`src/core/render/diagramFigures.ts`), with
   `data-diagram-file` for a file, inside `a.myst-diagram-file`; when drawn it carries
@@ -68,6 +67,13 @@ process. That guideline rules wherever this text is silent, and a project rule w
   then checks that exactly one text editor is beside Studio.
 - Cream is the theme of a fresh workspace (`advanced-renderings-tour/clip.md`); the page shows it as
   `data-sphinx-preview-theme-mode="cream"`.
+- The zoom (`docs/demo-video/clip-kit/remotion/src/Clip.tsx`): the scale is
+  `min(MAX_ZOOM, cw / zoom.w, 0.86 * ch / zoom.h)` with `MAX_ZOOM` 2, so a rect as wide as the window
+  plays at about 1x (a whole-window rect at 0.86, no magnification).
+- `check.mjs` reads Studio's start mode from `verify.notes.readingMode` (its `takeLines`), which
+  `setup` records with `t.record("readingMode", ...)` before the screencast starts.
+- Every shipped clip so far was filmed from a VSIX built from a branch (their `Filmed on` rows);
+  this is the first take from the Marketplace.
 - The model clips: `docs/demo-video/clips/wide-table-auto-width/` (reading mode, no paste, one
   zoom, two marks, named key frames, 1280x720 at 15 fps) and `advanced-renderings-tour/` (diagrams
   waited on `data-render-state="rendered"` off camera).
@@ -99,11 +105,13 @@ The format of the guideline, section 2, modelled on `wide-table-auto-width/clip.
   measured render and redraw times, what the author did not check (motion, rhythm, the loop as
   watched).
 
-Framing (A8): the directives are read in the text editor, the drawings in Studio, in the same frame.
-The captions say what happens (the directive in the text draws the file beside it; the file saved
-again is drawn again); they need not quote the directives, which are on screen. The one zoom and the
-marks may cover both panes (a mark on a directive line in the text editor, then on its drawing) or
-Studio alone; the draft proposes, the owner edits.
+Framing (A8, A11): the directives are read in the text editor, the drawings in Studio, in the same
+frame. The captions say what happens (the directive in the text draws the file beside it; the file
+saved again is drawn again); they need not quote the directives, which are on screen. No caption
+claims the theme's colours: the drawings are drawn as saved on the Cream page (A7). The one zoom
+spans both panes, at about 1x (a rect about the width of the window: section 3, the zoom); the marks
+fall inside it (for example a directive line in the text editor, then its drawing, then the
+redrawn part). There is no whole-window fallback; the owner reframes at the storyboard hand-back.
 
 ### 4.2 The stage, `stage/`
 
@@ -140,7 +148,8 @@ Written by a coder, shaped like `wide-table-auto-width/scenario.mjs`:
   (`.editor-group-container`) each half the editor area's width within a few pixels, else
   "View: Reset Editor Group Sizes" (`workbench.action.evenEditorWidths`) through the Command Palette
   and the widths checked again; the text editor scrolled to the top with every line of the document
-  in view; Studio in reading mode (`t.record("readingMode", ...)`) and in Cream
+  in view; Studio in reading mode, recorded with `t.record("readingMode", ...)` as `"off"` before
+  the screencast starts (what `check` reads for its start mode line), and in Cream
   (`data-sphinx-preview-theme-mode="cream"`, else the take fails); both drawings at
   `data-render-state="rendered"` within a deadline; the page at the top; the pointer parked off the
   content; no dirty tab. Which side holds which pane is the draft's proposal (the `drag-list-item`
@@ -175,15 +184,17 @@ Following commit `b690afb7`:
   `clips/drawio-excalidraw-files/clip.md` (size, frame rate, the captions' texts and times end to
   end, no badges, the zoom id and hold, the marks' ids and times inside the hold, no expected paste)
   and runs `validateStory` against a filmed record of the scenario's zoom and marks; and a test that
-  each exported stage constant equals its shipped stage file, byte for byte. This is what
+  imports the stage texts the scenario exports (`STAGE`, `DRAWIO`, `EXCALIDRAW`, `CHANGED`, as
+  `STAGE_THEME` is imported from `theme-switch/scenario.mjs`) and compares each with its shipped
+  stage file, byte for byte: the scenario's value against the file, never a file with itself. This is what
   `just clip-kit-test` (a step of `just check`) runs on the shipped `clip.md`.
 - `docs/demo-video/clip-kit/lib/check.test.mjs`: the new scenario added to "the shipped scenarios
   declare their checks", `{ editMode: "off", paste: false }`.
 - `test/site/siteClips.test.ts`: one test per page ("the shipped draw.io page plays the drawio and
   Excalidraw clip as video", and the same for the Excalidraw page) that renders the shipped page and
   finds `<video src="../demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm"`, and
-  checks the WebM, GIF and poster exist; marked `@tests_req SwRS-MDOKFSTUDIO-CORE-095#S1` as its
-  siblings. Each check reads the shipped file at the head under test, never a copy.
+  checks the WebM, GIF and poster exist; both new tests carry `@tests_req
+  SwRS-MDOKFSTUDIO-CORE-095#S1`, as their siblings. Each check reads the shipped file at the head under test, never a copy.
 
 ### 4.6 Docs pages, and what does not change
 
@@ -195,11 +206,14 @@ Following commit `b690afb7`:
 - README: unchanged (a clip there is the maintainer's choice, not asked).
 - `CHANGELOG.md`: no line. Release-process step 2: only `feat` and `fix` PRs add a `## Unreleased`
   line; `docs`, `test` PRs tick the template's Changelog checkbox with "No user-facing change".
-- Release notes: none changed (`docs/releases-notes/`); the next release may carry the clip by the
-  owner's choice (release-process step 3, and 7.1 for the MP4 in the GitHub release body).
+- Release notes: the owner's destination holds (A4, A12): the clip goes into the next release's
+  notes (release-process step 3: its GIF is the picture of the feature's highlight in
+  `release-notes.md`; step 7.1: the owner puts the MP4 in the GitHub release body), and the Chief of
+  Staff records that for that release. This CR still changes no release-note file
+  (`docs/releases-notes/`).
 - Requirements: no SwRS added or changed (constitution section 1 ties an SwRS to a feature or fix);
-  the new site tests carry an existing marker. Run `just requirements-update` and commit only what it
-  generates, with no hand edit; no `requirements/tiers/log.md` entry unless it changes a requirement
+  the two new site tests carry the existing marker `@tests_req SwRS-MDOKFSTUDIO-CORE-095#S1`. Run
+  `just requirements-update` and commit only its generated output, with no hand edit; no `requirements/tiers/log.md` entry unless it changes a requirement
   file.
 - Writing skill: unchanged (constitution section 6: no rendered syntax changes).
 - Constitution section 3 ("a behaviour change comes with a test that fails on the previous code")
@@ -214,8 +228,8 @@ Following commit `b690afb7`:
 
 ## 5. The steps, with the hand-back points
 
-1. **Doctor.** The Driver runs `just clip drawio-excalidraw-files doctor` (from the base checkout,
-   after `just dev`; with the clip folder of step 2 it is `fnm exec -- node
+1. **Doctor.** In the CR's worktree (at `origin/main`, no commit), `just dev` runs first; then the
+   Driver runs the kit's `doctor` on the clip folder of step 2 (`fnm exec -- node
    docs/demo-video/clip-kit/clip.mjs <work folder>/drawio-excalidraw-files doctor`). A failure on the
    display (or ffmpeg, Node) is a stop: hand back `blocked` with the exact output. No fallback.
 2. **Draft, outside the repository, no branch.** In the CR's `work/clip/drawio-excalidraw-files/`
@@ -227,9 +241,22 @@ Following commit `b690afb7`:
    selection and no key press); (d) at least the storyboard's frame rate after retiming. A failure
    of (a) or (c) takes only the guideline's replacements, else stops and is reported. It also proves
    the two-pane layout of 4.3 (both panes in the frames, the directives readable in the text editor
-   at the GIF's 960 px width). The key frames go in the draft as its pictures. The trial's
-   `check.json` gives the extension version: 1.14.1 or a later 1.14.x is filmed; a new minor or major
-   is a stop, hand back `blocked` to the Chief of Staff with the version (A10).
+   at the GIF's 960 px width). It also proves:
+   - the half-width layout: the two editor groups each half the editor area's width within a few
+     pixels, and the "View: Reset Editor Group Sizes" command (`workbench.action.evenEditorWidths`)
+     run through the Command Palette evens them (the trial runs it once even when they are already
+     even, and measures the widths after it); a failure is reported to the Chief of Staff, with no
+     kit change;
+   - the zoom (A11): one rect spanning both panes at about 1x, the directive lines and the drawings
+     readable in the 960 px GIF;
+   - the Marketplace install: `setup` with no `--vsix` installs the extension, and `extensionVersion`
+     in `check.json` (with `extensionSource` `marketplace`) is the version the Marketplace serves at
+     that time (read with `fnm exec -- npx vsce show GaetanSemet.markdown-okf-schema-studio`, the
+     repository's `@vscode/vsce`). If the install fails or the versions differ: stop and report to the
+     Chief of Staff; no `--vsix` fallback (A2).
+   Then the version rule (A10), which stands on that proof: 1.14.1 or a later 1.14.x is filmed; a new
+   minor or major is a stop, hand back `blocked` to the Chief of Staff with the version. The key
+   frames go in the draft as its pictures.
 4. **Hand-back `blocked approval: storyboard`.** The Driver reports the draft's path, its pictures,
    the measured render and redraw times, the version filmed, and what the trial proved. The owner
    edits the *(on screen)* rows and says when done; the Driver brings the rest of the draft in line

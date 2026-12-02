@@ -73,3 +73,14 @@ Short name: `clip-diagram-files`
       Why: each beat marks the directive in the editor and its drawing in Studio, so the zoom must
       hold both panes; whether that reads is the trial's proof and the owner's call, not a second
       framing decided in advance.
+7. 2026-12-02, Chief of Staff, on the clip 1 critic's points that apply here:
+   1. **Next release.** The owner's own words (`intake/request.md`): "If the clip is not approved
+      when the release v1.14.1 is prepared, it goes with the next release". The clip goes into the
+      next release's notes (release-process steps 3 and 7.1); the Chief of Staff records that for
+      that release; this CR changes no release-note file. This replaces "may carry it" in 4.4.
+      Why: the owner already decided; "may" left it open.
+   2. **Trial proofs.** The trial take also proves that the Marketplace install with no `--vsix`
+      succeeds, that `check.json`'s `extensionVersion` is the version the Marketplace serves, and
+      that "View: Reset Editor Group Sizes" (`workbench.action.evenEditorWidths`) works. If one
+      fails: stop and report; no `--vsix` fallback.
+      Why: every shipped clip was filmed from a VSIX, and no clip has used that command yet.

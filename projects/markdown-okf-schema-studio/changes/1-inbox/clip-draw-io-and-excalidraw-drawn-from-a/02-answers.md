@@ -110,3 +110,23 @@ major version on the Marketplace at the take is a stop, reported to the Chief of
 
 Why: the Spec-writer's question 4 (the take installs whatever the Marketplace serves); a patch shows
 the same features, a minor or major may change what is filmed.
+
+## A11. The zoom (Chief of Staff, 2026-12-02)
+
+The one zoom spans both panes at about 1x. The trial take proves that the directive lines and the
+drawings read in the 960 px GIF; the owner reframes at the storyboard hand-back. No "whole window"
+fallback.
+
+Why: the kit's composition (`clip-kit/remotion/src/Clip.tsx`) scales a zoom by
+`min(MAX_ZOOM, cw / zoom.w, 0.86 * ch / zoom.h)`, so a rect that spans both halves of the window
+plays at about 1x and a whole-window rect at 0.86, a shrink rather than a magnification; the
+readability of the two panes is proved on the trial's pictures, not assumed.
+
+## A12. Destination: the next release (Chief of Staff, 2026-12-02)
+
+The owner's destination holds: the clip goes into the notes of the next release (release-process
+steps 3 and 7.1), and the Chief of Staff records that for that release. This CR still changes no
+release-note file.
+
+Why: the owner chose the release notes as a destination (intake, 2026-12-02); v1.14.1 shipped
+without the clip, so the next release carries it, and the release's own CR writes its notes.

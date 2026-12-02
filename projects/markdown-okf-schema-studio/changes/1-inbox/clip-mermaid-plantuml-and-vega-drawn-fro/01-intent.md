@@ -23,7 +23,8 @@ request.
 > chose to show the three kinds together.
 
 Where it goes: the GIF in two docs pages, Mermaid and charts; the WebM on the site's Videos
-page (automatic); the MP4 for the owner's post. The release v1.14.1 is already published, so the
-clip may go in the next release's notes; this change writes no release notes.
+page (automatic). The release v1.14.1 is already published, so, in the owner's words, "it goes with
+the next release": its GIF in that release's notes and its MP4 in the GitHub release and the
+announcement. This change itself writes no release notes.
 
 What does not change: no product code, no requirement, no writing-skill text.

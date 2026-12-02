@@ -140,7 +140,14 @@ drawings appear [5.2].
    chord). It shows whether the three drawings fit the Studio half (or need a scroll), whether the
    Sankey reads at half width, that the two groups are equal halves (`setup`'s check), that the
    directive lines and the Sankey's labels read in the 960 px GIF at about 1x, and whether the
-   `!include` reads well.
+   `!include` reads well. It also proves three things no shipped clip has proved, each a stop if it
+   fails (the Driver hands back with the exact output; no `--vsix` fallback) [7.2]:
+   - the Marketplace install with no `--vsix` succeeds (every shipped clip was filmed from a VSIX);
+   - `check.json`'s `extensionVersion` is the version the Marketplace serves at that time (a 1.14.x
+     patch, [5.5]), with `extensionSource: "marketplace"`;
+   - "View: Reset Editor Group Sizes" (`workbench.action.evenEditorWidths`) runs from the Command
+     Palette and leaves the two groups equal halves (run once in the trial even when the split
+     already gives equal halves).
 3. **Hand-back: `blocked approval: storyboard`.** The Driver hands back the path of the draft
    `clip.md` and its pictures. The owner edits the rows marked *(on screen)* and says when done; the
    Driver brings the rest of the file in line. A Sankey finding from step 2 is handed back instead,
@@ -192,8 +199,12 @@ change runs app-window tests on the same machine, and the screen stays unlocked 
   hand edit of a generated field or index block).
 - **Videos page.** Automatic: `videos.html` lists every clip with a WebM; its title is the clip's
   first `Text 1` row.
-- **MP4.** For the owner's post; the next release's notes may carry the clip (release-process
-  steps 3 and 7.1). This change writes no release notes.
+- **The next release** [7.1]. The owner's words (`intake/request.md`): "If the clip is not
+  approved when the release v1.14.1 is prepared, it goes with the next release". v1.14.1 shipped
+  without it, so the clip goes into the next release's notes: its GIF is the picture of the
+  feature's highlight in `release-notes.md` (release-process step 3) and its MP4 is uploaded into
+  the GitHub release body and attached to post 1 of the announcement thread (step 7.1). The Chief of
+  Staff records that for that release. This CR changes no release-note file.
 
 ## What the project rules ask of this change [4.6]
 
