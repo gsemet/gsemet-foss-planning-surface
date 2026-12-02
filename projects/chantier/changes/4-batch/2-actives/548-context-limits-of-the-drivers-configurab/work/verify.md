@@ -1,6 +1,6 @@
 Head: cab4527231b9be9952f7dae6009ef50fc7be1ebc
 
-# CR-548 verification (Verifier, round 2, second pass)
+# CR-548 verification (Verifier, round 2, third pass: description only)
 
 Second pass at the same head: no commit since the first pass (`git rev-parse HEAD` and
 `gh pr view 527 --json headRefOid` both `cab4527231b9be9952f7dae6009ef50fc7be1ebc`). Sections 1 to 5
@@ -217,6 +217,49 @@ Read with `gh pr view 527 --json body -q .body`, saved as `work/verifier/pr-body
   two new ones (Driver autocompact 250000, Driver maximum 180000, "surface project"), W1 and W2, the
   S2 limit sentence; "Files read" is folded; no path, username or home folder shows. It is the
   screenshot of section 4. Its caption ("two new rows and a W1 warning, at cab4527") is true (W2 also shows).
+
+## 6c. The PR description, short pass (Verified and CI boxes checked)  -- PASS at cab4527
+
+Third pass, same head: `git rev-parse HEAD` and `gh pr view 527 --json headRefOid` both give
+`cab4527231b9be9952f7dae6009ef50fc7be1ebc`; worktree clean (`git status --short`: empty).
+Sections 1 to 5, Gates and CI and 6b: carried from cab4527: no change of head, and the posted
+body differs from 6b's only in the Verified and CI boxes.
+
+- Posted body equals `pr-body.md` but for the screenshot URL: `gh pr view 527 --json body -q .body`
+  saved as `work/verifier/pr-body-posted-3.md`; `diff <(tr -d '\r' < pr-body.md) <(tr -d '\r' < work/verifier/pr-body-posted-3.md)`:
+  ```text
+  57c57
+  < ![Limits tab at cab4527](./work/verifier/evidence/limits-tab-cab4527.png)
+  ---
+  > ![Limits tab at cab4527](https://github.com/user-attachments/assets/1f6a7fbf-3917-40b9-85e0-2e2adc5cc3e4)
+  133a134
+  >
+  ```
+  (the second hunk is one trailing empty line). The image at that URL: `curl -sL` gives
+  `200 image/png 91906`; `cmp` with `work/verifier/evidence/limits-tab-cab4527.png`: identical; opened
+  again: no path, username or home folder.
+- Base: `gh pr view 527 --json baseRefName` gives
+  `chantier/batch-33/cr-541-present-chantier-in-the-readme-and-the-d` (CR-541's branch).
+- Each checked box names a recorded proof at `cab4527`:
+  - `Local gates at cab4527 ...`: `handoff CR-548` prints `before first push at cab4527: just check: pass (3395 passed)`
+    and `long gate: just scenario passed at cab4527 (Windows, local)`; gate log
+    `work/gates/20261202-090336.log`, first line
+    `gate CR-548 branch chantier/batch-33/cr-548-drivers-autocompact-at-300k-a-400k-maxim head cab4527231b9be9952f7dae6009ef50fc7be1ebc`;
+    `handoff` `result: pass at cab4527231b9be9952f7dae6009ef50fc7be1ebc`. The eval-dry-run carry names its reason.
+  - `Review: approved at cab4527`: `handoff` `r2 inspector approved at cab4527231b...` and
+    `r2 body re-inspection approved at cab4527231b...`.
+  - `Verified at cab4527`: `handoff` `[x] verdict VERIFIED` at the PR's head cab4527231b..., and this note.
+  - `CI green at cab4527: all five checks pass`: `gh pr checks 527` now:
+    ```text
+    just check (macos-latest)	pass	11m33s
+    just check (ubuntu-latest)	pass	3m44s
+    just check (windows-latest)	pass	15m3s
+    just eval-dry-run (ubuntu-latest)	pass	1m34s
+    just scenario (ubuntu-latest)	pass	6m39s
+    ```
+    Five checks, as the box says.
+- Nothing stale: `grep -n "<sha7>\|0cfc396\|d67855b\|cf72b79"` on the posted body finds only the
+  eval-dry-run carry (with its reason) and the review's `d67855b` history clause; no placeholder left.
 
 ## 6a. The PR description, first pass  -- FAIL at cab4527 (superseded by 6b)
 
