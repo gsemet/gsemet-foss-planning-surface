@@ -13,3 +13,10 @@ Decided by the Chief of Staff with cautious defaults ("Stop les questions"), tak
 Grilled enough: by default (the owner said to stop the questions).
 
 Destination: running batch batch-33.
+
+## Open points of the specification, decided by the Chief of Staff (cautious defaults, taken for the owner, 2026-12-02)
+
+6. main-checkout-lag-Q6: **When the line shows.** A: whenever the CLI can name the main checkout and read how far it is behind, in any mode (dev mode or not), and only when it is behind. Not "both conditions at once": a lag matters wherever the checkout is the plugin or the release source.
+7. main-checkout-lag-Q7: **The word "as of the last fetch".** A: yes. The line reads the tracking ref with no fetch, so it can understate the lag; it says `main checkout: <n> behind <remote>/<default> (as of the last fetch)`.
+8. main-checkout-lag-Q8: **How a session knows an eval is running.** A: no automatic signal is built. The session that launches an eval (the Chief of Staff) tells the steering session in its launch message that the checkout must not move for the run's length; only that word stops the step, and the note then reads `main checkout: not fast-forwarded: eval running`. Without that word the step runs.
+9. main-checkout-lag-Q9: **A prompt at the merge.** A: yes, cheaply. The `next:` line that `order merged` prints names the step when the checkout is behind (it prints nothing when level or unreadable). This widens Q5 by that one printed line; no new record, no new git write.

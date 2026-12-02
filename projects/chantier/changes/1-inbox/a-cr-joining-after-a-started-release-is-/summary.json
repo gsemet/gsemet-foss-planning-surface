@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Edit what a release waits for until it has acted, not until it starts",
-  "summary": "Specified: order after works on a started release that has done nothing irreversible; the refusal after it acted names the act and the routes; order add tells the release does not wait for the new CR. Three questions for the Chief of Staff.",
+  "summary": "Specified: order after works on a started release that has not acted (PR, push, approval, word, go); the refusal after an act names it and the routes; order add and the do-not-merge reading say the release does not wait for the CR and give the command. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "e3c749b58efc7aa92a3b46766c366f19a89a88806f9991c855c6546cbcf78827",
-    "02-answers.md": "2f365bdbf145a2cfcae0a0902dea3c65d7662836a113c51b74aa274ee8cd400c",
-    "03-change-spec.md": "425d0c736e4e972f26f16f387d645173fd385a6fc29405090d3c3d3c38b2c1e5",
+    "02-answers.md": "7b75cd18b9f33c92b7dc7a3cbae6da481e251463a6fd7cdbf09113026fad0a19",
+    "03-change-spec.md": "18f4c48fb3b1328f6b1fc93d6d3f0b8dcd8f6590e9a2b94cda7fb979f6d09431",
     "intake/request.md": "4cfe4f4808f1eb6307482d6c708768e703616aecdacacaae4f1f7d8230c08738"
   },
-  "summarized": "2026-12-02T14:08:11Z"
+  "summarized": "2026-12-02T14:11:07Z"
 }

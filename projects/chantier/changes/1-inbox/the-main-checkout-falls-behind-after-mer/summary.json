@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The main checkout's lag behind its remote is never silent",
+  "summary": "Specified: status prints 'main checkout: <n> behind <remote>/<default>' in the dev mode; the main-checkout card and the Foreman and Chief of Staff cards make the post-merge step a duty whose skip carries a reason. Four open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "8e8dc54e74508ae7f158a79647030be87e2b3e90179c0656a085d4f405a230f4",
+    "02-answers.md": "e28a05a6b3cf84d3d3e97906406941d980af1bd2e0bc2a7163452dbc182dd935",
+    "03-change-spec.md": "fe8de9f796826c7d7e80bb930278f20c60580d066115307223c7e533c42fc7fa",
+    "intake/request.md": "611bcf235eba349fa511a661d99b4e48240336f15121c85566f8dfcd0743b8b0"
+  },
+  "summarized": "2026-12-02T14:11:22Z"
+}
