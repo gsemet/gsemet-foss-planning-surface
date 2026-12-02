@@ -142,11 +142,11 @@ request changes `justfile`), and `checks` passed.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Requirements: SwRS-MDOKFSTUDIO-CORE-099 added, scenario S12 of CORE-076 extended, markers in code and tests, `just requirements-update` (`requirements-lint` passes inside `just check`)
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` (7 green runs at the head), `just preflight` (static stage on Windows) at the head
-- [ ] Review
-- [ ] CI green
+- [x] Review: inspector approved round 1 at ca022902a7cb and rounds 2 and 3 at bf83f676cf06 (the worktree on top of it), committed as bf83f676 and 598724b4; verifier VERIFIED at 598724b477f4
+- [x] CI green at 598724b477f4 (run 46818073764)
 
 ## Known gaps
 
@@ -156,6 +156,9 @@ request changes `justfile`), and `checks` passed.
   after the merge shows the skip.
 - The Linux branch of the runner's interrupt (`setsid`, `kill -- -<pid>`) is run by `static` on
   `ubuntu-latest` only; a native Windows Ctrl+C was not run.
+- The `static` job on `ubuntu-latest` was not faster in the one run measured (341 s against 310 s at
+  the base head), because the runner has few cores and `requirements-lint` and `unit` take most of
+  the wall time.
 
 ## Internal references
 
