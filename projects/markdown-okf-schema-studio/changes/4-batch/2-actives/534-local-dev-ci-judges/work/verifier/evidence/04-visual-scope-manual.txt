@@ -44,3 +44,10 @@ stdout=[] exit=1
 stderr:
   ci-visual-scope: cannot find the merge base of nope and HEAD; fetch the base
   error: recipe `ci-visual-scope` failed with exit code 1
+--- real recipe (with [no-exit-message]) unknown base via GITHUB_BASE_REF=nope
+stdout=[] exit=1
+stderr:
+  ci-visual-scope: cannot find the merge base of origin/nope and HEAD; fetch the base
+--- BASE arg
+stdout=[] exit=1
+  ci-visual-scope: cannot find the merge base of nope and HEAD; fetch the base

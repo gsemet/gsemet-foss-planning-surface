@@ -1,48 +1,63 @@
+(throwaway copy of src/ test/ scripts/ and the build inputs in a scratch folder; the repository is untouched)
 == control: unchanged list
-✔ every entry of the visual scope list names a file or a folder of the repository (7.0733ms)
-✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (1.9333ms)
-✖ the scope list covers every repository file that the visual stage imports (910.2358ms)
-✔ the scope list covers every file the visual stage reads without importing it (3.4716ms)
-✔ the files the list leaves out are the ones the visual stage does not read (1.2612ms)
-ℹ pass 4
-ℹ fail 1
-✖ failing tests:
-✖ the scope list covers every repository file that the visual stage imports (910.2358ms)
+✔ every entry of the visual scope list names a file or a folder of the repository (4.364ms)
+✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (11.0687ms)
+✔ the scope list covers every repository file that the visual stage imports (963.7336ms)
+✔ the scope list covers every file the visual stage reads without importing it (2.0946ms)
+✔ the files the list leaves out are the ones the visual stage does not read (0.9997ms)
+ℹ pass 5
+ℹ fail 0
 
 == throwaway copy, entry removed: src/page/
-✔ every entry of the visual scope list names a file or a folder of the repository (8.4358ms)
-✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (2.2182ms)
-✖ the scope list covers every repository file that the visual stage imports (827.6093ms)
-✔ the scope list covers every file the visual stage reads without importing it (3.323ms)
-✔ the files the list leaves out are the ones the visual stage does not read (1.3471ms)
+✔ every entry of the visual scope list names a file or a folder of the repository (4.4533ms)
+✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (1.6552ms)
+✖ the scope list covers every repository file that the visual stage imports (465.3356ms)
+✔ the scope list covers every file the visual stage reads without importing it (2.1715ms)
+✔ the files the list leaves out are the ones the visual stage does not read (0.9282ms)
 ℹ pass 4
 ℹ fail 1
-✖ failing tests:
-✖ the scope list covers every repository file that the visual stage imports (827.6093ms)
+✖ the scope list covers every repository file that the visual stage imports (465.3356ms)
   AssertionError [ERR_ASSERTION]: add each of these to scripts/visual-scope-paths.txt, or remove the import
+  +   'src/page/bootContext.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/page/buildConstants.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/page/features/anchorMode.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/page/features/blankLines.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/page/features/blankRunHosts.ts  (imported by src/page/main.ts (esbuild.mjs))',
 
 == throwaway copy, entry removed: scripts/js-yaml-shim.mjs
-✔ every entry of the visual scope list names a file or a folder of the repository (9.0935ms)
-✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (1.814ms)
-✖ the scope list covers every repository file that the visual stage imports (732.5077ms)
-✖ the scope list covers every file the visual stage reads without importing it (0.6651ms)
-✔ the files the list leaves out are the ones the visual stage does not read (1.8881ms)
-ℹ pass 3
-ℹ fail 2
-✖ failing tests:
-✖ the scope list covers every repository file that the visual stage imports (732.5077ms)
-  AssertionError [ERR_ASSERTION]: add each of these to scripts/visual-scope-paths.txt, or remove the import
-✖ the scope list covers every file the visual stage reads without importing it (0.6651ms)
+✔ every entry of the visual scope list names a file or a folder of the repository (5.4866ms)
+✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (1.6948ms)
+✔ the scope list covers every repository file that the visual stage imports (448.2993ms)
+✖ the scope list covers every file the visual stage reads without importing it (0.732ms)
+✔ the files the list leaves out are the ones the visual stage does not read (0.7779ms)
+ℹ pass 4
+ℹ fail 1
+✖ the scope list covers every file the visual stage reads without importing it (0.732ms)
   AssertionError [ERR_ASSERTION]: scripts/js-yaml-shim.mjs: not in scripts/visual-scope-paths.txt (page-bundle.mjs aliases js-yaml to it with a file URL)
 
 == throwaway copy, entry removed: src/core/
-✔ every entry of the visual scope list names a file or a folder of the repository (9.8953ms)
-✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (2.3379ms)
-✖ the scope list covers every repository file that the visual stage imports (795.0834ms)
-✔ the scope list covers every file the visual stage reads without importing it (4.5847ms)
-✔ the files the list leaves out are the ones the visual stage does not read (1.2306ms)
+✔ every entry of the visual scope list names a file or a folder of the repository (5.4031ms)
+✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (1.439ms)
+✖ the scope list covers every repository file that the visual stage imports (436.5695ms)
+✔ the scope list covers every file the visual stage reads without importing it (2.8116ms)
+✔ the files the list leaves out are the ones the visual stage does not read (0.6563ms)
 ℹ pass 4
 ℹ fail 1
-✖ failing tests:
-✖ the scope list covers every repository file that the visual stage imports (795.0834ms)
+✖ the scope list covers every repository file that the visual stage imports (436.5695ms)
   AssertionError [ERR_ASSERTION]: add each of these to scripts/visual-scope-paths.txt, or remove the import
+  +   'src/core/configuration/editingConfiguration.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/core/configuration/previewConfiguration.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/core/configuration/settingsRegistry.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/core/edits/lineEndings.ts  (imported by src/page/main.ts (esbuild.mjs))',
+  +   'src/core/export/chromeMarks.ts  (imported by src/page/main.ts (esbuild.mjs))',
+
+== throwaway copy, entry removed: scripts/myst-patch-hooks.mjs
+✔ every entry of the visual scope list names a file or a folder of the repository (5.8853ms)
+✔ every build of esbuild.mjs is either covered by the closure test or excluded by name (1.3602ms)
+✔ the scope list covers every repository file that the visual stage imports (451.0651ms)
+✖ the scope list covers every file the visual stage reads without importing it (0.7559ms)
+✔ the files the list leaves out are the ones the visual stage does not read (0.9863ms)
+ℹ pass 4
+ℹ fail 1
+✖ the scope list covers every file the visual stage reads without importing it (0.7559ms)
+  AssertionError [ERR_ASSERTION]: scripts/myst-patch-hooks.mjs: not in scripts/visual-scope-paths.txt (register-myst-patches.mjs registers it by name for `node --import`)
