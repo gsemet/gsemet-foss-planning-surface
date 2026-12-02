@@ -38,7 +38,11 @@ file, as a save from the editor would.
 
 ## 1. Two directives, two files
 
-PICTURES: to fill from the trial take (`frames/start.png`, `frames/03-zoomed.png`, the marks).
+![Frame 0: the document's text in the text editor on the left, the flow and the hand-drawn sketch drawn on the Cream page in Studio on the right](frames/start.png)
+
+![Mark 1: an orange outline around the two directive blocks in the text editor](frames/04-mark-1.png)
+
+![Mark 2: an orange outline around the two drawings in Studio](frames/05-mark-2.png)
 
 | Field | Content |
 | --- | --- |
@@ -46,12 +50,14 @@ PICTURES: to fill from the trial take (`frames/start.png`, `frames/03-zoomed.png
 | Shot *(filmed)* | The text editor on the left shows the heading, a sentence, the `{drawio}` directive with its file and caption, and the `{excalidraw}` directive with its file and caption. Studio on the right shows the same page: the flow drawn from the draw.io file, the hand-drawn sketch drawn from the Excalidraw file, each with its caption, on the Cream page. |
 | Text 1 *(on screen)* | Two **directives** name a draw.io file and an Excalidraw file |
 | Zoom | both, hold to 13.2 s |
-| Mark 1 *(on screen)* | Orange outline around the two directive lines in the text editor, 1.2 to 3.2 s |
+| Mark 1 *(on screen)* | Orange outline around the two directive blocks in the text editor, 1.2 to 3.2 s |
 | Mark 2 *(on screen)* | Orange outline around the two drawings in Studio, 3.4 to 5.4 s |
 
 ## 2. The file is saved again, the preview draws it again
 
-PICTURES: to fill from the trial take (`frames/redrawn.png`, the third mark).
+![The flow redrawn with its new Review step, after the file was saved again; the sketch and the text unchanged](frames/redrawn.png)
+
+![Mark 3: an orange outline around the flow, redrawn with its new Review step](frames/06-mark-3.png)
 
 | Field | Content |
 | --- | --- |
@@ -75,8 +81,30 @@ never changed but the one that is saved again):
 
 ## Review notes
 
-DRAFT: to fill after the trial take (measured render and redraw times, the zoom, the half-width
-layout, the Marketplace version).
+What the trial take (two takes, the second after fixing the mark and zoom rects) proved:
+
+- **Marketplace install**: `setup` with no `--vsix` installed extension 1.14.1; `check.json` reads
+  `extensionVersion` 1.14.1, `extensionSource` `marketplace`, and `vsce show` served 1.14.1 at the
+  time. VS Code 1.147.0 (pinned), device scale 1.75.
+- **Half-width layout**: the two editor groups are 579 and 581 CSS px wide in an editor area of
+  1161 px, before and after "View: Reset Editor Group Sizes" run through the Command Palette.
+- **Render and redraw times**: both drawings are `rendered` at the end of `setup`; after the write of
+  the saved `flow.drawio` the new picture shows 723 ms later (first take 715 ms), well before mark 3
+  at 7.6 s.
+- **Frame rate**: the screencast gave 2 frames in 14 s (0.1 raw fps: the screen is static but for
+  the redraw); the kit retimes them to 30 fps, so the storyboard's 15 fps holds. The redraw is a cut
+  between two frames, not an animation.
+- **Zoom**: one rect, the whole window width and 0.86 of its height, so the scale is exactly 1
+  (the zoom is a no-op, as in `wide-table-auto-width`, kept only so the marks show). Any scale above
+  1 crops the left and right edges of the two panes. The directive lines and the drawings read in
+  the 960 px GIF (a frame was read at 960 px: the 14 px code text is legible). The owner can
+  reframe: a rect narrower than the window zooms in and crops an edge.
+- `check` passes every line (MP4 0.41 MB, WebM 0.27 MB, GIF 1.4 MB at 960 px and 12 fps, loop seam
+  SSIM 0.993).
+- Which change is filmed (proposal): the draw.io flow gains a Review step between Draft and
+  Publish (in the saved file, in violet). The Excalidraw sketch does not change.
+- The logo (top right) sits over the right end of Studio's tab bar; the pointer, parked in
+  Studio's empty area, is visible in the lower right.
 
 - Not filmed: the edit of the diagram in draw.io (the scenario writes the saved file), the two-pane
   layout (made off camera).
