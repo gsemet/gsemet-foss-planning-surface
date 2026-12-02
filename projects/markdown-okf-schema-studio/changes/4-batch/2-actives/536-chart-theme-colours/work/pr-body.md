@@ -2,8 +2,6 @@
 no internal ids (CR, backlog, plan or task numbers). Put any such reference in an optional
 last section "Internal references". -->
 
-Title: feat(render): charts and diagrams take the theme's colours
-
 ## Summary
 
 Vega heatmaps and Mermaid treemaps and Sankey diagrams ignore the editor theme: a Vega heatmap
@@ -62,14 +60,14 @@ diagrams group would need the matching update.
       `chartCsp` (heatmap legend after the HTML export snapshot, Sankey image palette, treemap labels with an
       author colour kept). Four visual scenarios (`diagrams/v23`-`v26`): light, dark, HTML export dark and
       Restricted Mode light, each asserted from the drawn SVG (no near-black treemap rect, no Tableau10 colour
-      in the Sankey, heatmap cells between `rampLow` and the accent).
+      in the Sankey, heatmap cells between `rampLow` and the accent, Vega tree links in the muted colour).
 - [x] Requirements: SwRS DIAG-005 (S4, new S6 and S7), DIAG-009 S2, DIAG-123 S1 and DIAG-128 S1 updated;
       markers in code and tests; `just requirements-update` and `just requirements-lint` clean.
       Sources: `chartTheme.ts`, `mermaidTheme.ts`, `mermaidPreview.ts`, `vegaChart.ts`; tests: `chartCsp`,
       `chartTheme`, `mermaidTheme`, `vegaChart`, `mermaidPreviewEntry`.
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the pull request number is
       added once the PR exists)
-- [ ] Local gates: <!-- filled at ship -->
+- [x] Local gates: `just check` (unit 5630 pass, 0 fail; requirements lint, boundaries, limits, exports, markers, security) and `check-no-merge-commits`, at the rebased head; the four visual scenarios captured locally on Windows
 - [ ] Review
 - [ ] CI green
 
