@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Strip Excalidraw's Firebase key and scan the VSIX for secrets",
+  "summary": "Specified, no open question; spec-critic findings applied. Strips the Firebase config from the Excalidraw drawer at bundling; scans every VSIX file with vendored gitleaks v8.30.1 rules in npm run package and just check. Push-protection fallback pre-ruled. Ships in v1.14.1.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a55c4ca49de5c4d9a540c384a1f23bea06385daa1ce9e38d3c3a3da4d81c2b30",
+    "02-answers.md": "bd93b7636fc53e4bc7299b6b209488e083dce96b596f71d2d86dda88383b53bf",
+    "03-change-spec.md": "b20e170d7816e7501f229de6290326f7415469b4c3462f7d06b92d08c19235f0",
+    "intake/request.md": "787ad229ac5b8ba98a2b7c40dd85cd6c2e23162699fec1a459bcac9a453faf63"
+  },
+  "summarized": "2026-12-02T15:53:55Z"
+}
