@@ -1,9 +1,11 @@
 # Answers: Clip of draw.io and Excalidraw drawn from an external file
 
 Source: the owner's word "Faisons les clips" (2026-12-02), and earlier "support de drawio et
-excalidraw directement (fichier externe)". A1 to A6 are the Chief of Staff's rulings; A7 to A10 are the
-are the Chief of Staff's, given 2026-12-02 when this change request was handed to the Spec-writer.
-Each is recorded as given, with its why.
+excalidraw directement (fichier externe)". There was no grill with the owner for A1 to A6: they are
+the Chief of Staff's rulings, given 2026-12-02 when this change request was handed to the
+Spec-writer. A7 to A10 are the owner's answers to the Spec-writer's four questions, given
+2026-12-02 through a questionnaire and relayed by the Chief of Staff. Each is recorded as given,
+with its why.
 
 ## A1. The clip (Chief of Staff, 2026-12-02)
 
