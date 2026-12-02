@@ -21,3 +21,4 @@ Grilled enough: yes.
 - Q15 A Verifier starts probes only as host background tasks, so `TaskStop` is the one way to stop them; a probe started another way is reported to its Driver with its PID in the verdict note, and the Verifier never stops a process by name or pattern.
 - Q16 The Verifier's stop reduces the held-folder case and does not close it (a Coder's or Inspector's probe can still hold a `.venv`); the spec says so.
 - Q17 One CR (no split). A second cleanup run (`agents set stack -` then `pause`) prints `already gone` for each merged CR. `agents set stack -` cleans only when every CR has ended, the batch is not paused and `end_blockers` are met; it does not pause and prints no retro line.
+- Q-A13 (2026-12-02, Chief of Staff, for the owner) Round 4 granted for one scenario fix: order merged now clears a handed-back Driver's agent, so the scenario re-records agent-1 before its close --yes.
