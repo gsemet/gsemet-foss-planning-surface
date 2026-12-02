@@ -31,7 +31,7 @@ By hand, on Windows (PowerShell 5.1 and Git Bash), the shell tool's timeout set 
 
 ## Blast radius
 
-Grade: 1. Plugin text, one host row, two test files and one docs line; no CLI code. Claude Desktop and Copilot print today's text. A `git revert` restores the previous pages.
+Grade: 1. Plugin text, one host row, two test files, a docs proof section and one coverage line of `scenario/README.md`; no CLI code. Claude Desktop and Copilot print today's text. A `git revert` restores the previous pages.
 
 ## Autonomous decisions
 
