@@ -1,0 +1,48 @@
+IDS CR-101 CR-102 CR-103 CR-104
+after: {'CR-101': None, 'CR-102': ['CR-101'], 'CR-103': ['CR-101', 'CR-102'], 'CR-104': None}
+
+########## BEFORE `order after`
+$ chantier status   -> exit 0
+  CR-101 queued r0/3 - | long gate - | -
+  CR-102 working r0/3 - | long gate - release | no Driver recorded | -
+  CR-103 working r0/3 - | long gate - release | no Driver recorded | -
+  CR-104 PR in draft r0/3 https://github.com/o/r/pull/346 | long gate - | -
+  handed back: 🟤 PR in draft CR-104 late https://github.com/o/r/pull/346 | do not merge: CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104 | `help merge`
+$ chantier judge CR-104 --epoch 1   -> exit 0
+  ask: pr-in-draft CR-104 late https://github.com/o/r/pull/346 do not merge: CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104
+  handed back: 🟤 PR in draft CR-104 late https://github.com/o/r/pull/346 | do not merge: CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104 | `help merge`
+  decide: send it with `judge CR-104 --record ["<one sentence>"] --epoch 1`, or take it back with `take CR-104 --note "…" --epoch 1`; the merge is the user's
+
+=== STATUS files BEFORE `order after` (written in-process by write_batch, as a saved change does)
+4-batch STATUS.json label: ['🟤 PR in draft, CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104']
+4-batch STATUS.md: ['| [104](1-pending/104-late/03-change-spec.md) | Late | [🟤 PR in draft, CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104](1-pending/104-late/STATUS.md) | - | `chantier/batch-01/cr-104-late` | [PR](https://github.com/o/r/pull/34']
+104-late STATUS.json label: ['🟤 PR in draft, CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104']
+forge-stack row `held` = 'CR-102 does not wait for it: order after CR-102 --add CR-104; CR-103 does not wait for it: order after CR-103 --add CR-104'
+
+=== AFTER `order after <release> --add <cr>`
+$ chantier order after CR-102 --add CR-104   -> exit 0
+  [chief-of-staff→foreman] order O-4: after CR-102 CR-101, CR-104
+  CR-102 now waits for CR-101, CR-104
+  CR-102 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+$ chantier order after CR-103 --add CR-104   -> exit 0
+  [chief-of-staff→foreman] order O-5: after CR-103 CR-101, CR-102, CR-104
+  CR-103 now waits for CR-101, CR-102, CR-104
+  CR-103 has started: the steering session relays the new wait to its Driver (this command sends it nothing)
+
+########## AFTER `order after`
+$ chantier status   -> exit 0
+  CR-101 queued r0/3 - | long gate - | -
+  CR-102 working r0/3 - | long gate - release | no Driver recorded | -
+  CR-103 working r0/3 - | long gate - release | no Driver recorded | -
+  CR-104 ready to merge r0/3 https://github.com/o/r/pull/346 | long gate - | -
+  handed back: 🟢 ready to merge CR-104 late https://github.com/o/r/pull/346 | `help merge`
+$ chantier judge CR-104 --epoch 1   -> exit 0
+  ask: ready-to-merge CR-104 late https://github.com/o/r/pull/346
+  handed back: 🟢 ready to merge CR-104 late https://github.com/o/r/pull/346 | `help merge`
+  decide: send it with `judge CR-104 --record ["<one sentence>"] --epoch 1`, or take it back with `take CR-104 --note "…" --epoch 1`; the merge is the user's
+
+=== STATUS files AFTER `order after` (written in-process by write_batch, as a saved change does)
+4-batch STATUS.json label: ['🟢 ready to merge Notify 1/3']
+4-batch STATUS.md: []
+104-late STATUS.json label: ['🟢 ready to merge Notify 1/3']
+forge-stack row `held` = None
