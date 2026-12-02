@@ -75,7 +75,7 @@ The words of a held change request change in `status`, `judge`, the STATUS files
 - [x] Evidence: before at `882959a` (the old reading), after at `022626f` (the tests above read the new one)
 - [x] Review: approved at `ae3f8e3` and, for the follow-up test fix, at `022626f`
 - [x] Verified at `022626f`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `022626f`
 
 ## Internal references
 
