@@ -80,7 +80,7 @@ Maintainers can start and audit an eval campaign from T3 Code. Nothing changes f
 - [x] Evidence: read-only trial of the new audit on a real T3 Code batch at `5207dfd`: with `uv run --locked --project . python evals/kit/audit.py` on a copy of a running batch's record and its transcripts, both recorded steering ids are found, the 41 agents the log names are all found through the store (114 tasks walked, 144 native subagents read), no "Not audited" line; exit 1 on the batch's own findings (it is still running, the staging sits in a planning repository) and on five role-less tasks (J1)
 - [x] Review: approved at `5207dfd` (recorded at the round's tree, committed as `5207dfd`)
 - [x] Verified at `5207dfd`
-- [ ] CI green at `5207dfd`
+- [x] CI green at `5207dfd`: `just check` on macOS, Ubuntu and Windows, `just eval-dry-run` and `just scenario` on Ubuntu, all pass
 
 ## Internal references
 
