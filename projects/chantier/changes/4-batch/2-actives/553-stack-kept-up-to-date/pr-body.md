@@ -34,7 +34,7 @@ Impactful choices:
 
 Grade: 1
 
-The change is advice and printed lines read from the record and the journal, plus topic text. Nothing it adds writes a record; a plain `git revert` restores the previous lines. The one visible behaviour change in a paused stack batch is that the shape line says `parallel until 2 ready with a PR` where it said `take stack`.
+The change is advice and printed lines read from the record and the journal, plus topic text. Nothing it adds writes a record; a plain `git revert` restores the previous lines. The one other visible behaviour change is in a paused stack batch: the shape line no longer says `take stack`; it says `parallel until 2 ready with a PR` with no stack standing, and `take stack at the next ready CR or merge` beside a standing stack.
 
 ## Autonomous decisions
 
@@ -76,7 +76,7 @@ The change is advice and printed lines read from the record and the journal, plu
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): `test_stack_due.py`, the new `test_next_stack_upkeep.py`, `test_stack_shape.py`, `test_judge.py`, and the scenario's stack unit
+- [x] New or changed tests (they fail on the previous code): `test_stack_due.py`, the new `test_next_stack_upkeep.py`, `test_stack_shape.py`, `test_judge.py`, `test_next_advice.py` (two constants), and the scenario's stack unit
 - [x] Local gates at `8a74b97`: `just check` pass (3498 passed, 39 skipped); `just eval-dry-run` pass (31 of 31)
 - [x] Evidence: before at `022626f`, after at `8a74b97`: `status`, `next --epoch` and `judge` run on prepared stack records at both heads; the base prints none of the new lines (take line beside a standing stack, note to the running driver, `stack overdue:` at 31 minutes and none at 29, the mergeable-part line and its `judge` item, `judge`'s `next:` line)
 - [x] Review: approved at `022626f` (the round's worktree, committed as `8a74b97`)
