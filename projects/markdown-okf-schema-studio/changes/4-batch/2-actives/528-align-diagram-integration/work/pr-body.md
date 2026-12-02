@@ -75,8 +75,8 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [x] Review: inspector approved at 09a5db2
+- [x] Local gates: `just check` and `just preflight` (static stage on Windows) pass at 7616b4f
+- [x] Review: inspector approved at 7616b4f (carried from 09a5db2)
 - [ ] CI green
 
 ## Autonomous decisions
@@ -113,7 +113,13 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 
 ## Known gaps
 
-- The heavy CI (real VS Code integration and acceptance jobs) and the screenshots are still to come at the
-  pushed head.
+- The heavy CI (real VS Code integration and acceptance jobs) has not run at this head; a pull request runs
+  only the simulated jobs.
+- The `CHANGELOG.md` line still reads `PR #568`; this pull request is #573. The correction is a one-line
+  commit that the round limit has not allowed yet.
+- The visual fixtures show no Mermaid image link and no PlantUML directive; the render tests cover those two
+  forms, not a screenshot.
+- On Windows without a PlantUML JAR, four older visual scenarios fail the same way on the base; Linux CI is
+  the check for them.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
