@@ -1,19 +1,20 @@
-# Description check of PR 544 (CR-559) at 55215b48a90abbded9fb8ae9ff5a7fafadda8656
+# Description check of PR 544 (CR-559) at 55215b48a90abbded9fb8ae9ff5a7fafadda8656, second pass
 
-Result: NOT VERIFIED (two small defects, both wording; the facts match).
+Result: VERIFIED
 
-Read: `gh pr view 544 --repo gsemet/chantier --json body,headRefOid,title`: headRefOid 55215b48a90abbded9fb8ae9ff5a7fafadda8656 (the head verified). Title "feat(hosts): T3 Code waits inside its turn, one bounded poll at a time": a Conventional Commit subject, no internal reference.
+Read: `gh pr view 544 --repo gsemet/chantier --json body,headRefOid,title`: headRefOid 55215b48a90abbded9fb8ae9ff5a7fafadda8656 (`git rev-parse HEAD` in the worktree: the same). Title "feat(hosts): T3 Code waits inside its turn, one bounded poll at a time": Conventional Commit subject, no internal reference. The posted body equals `work/pr-body.md` (line endings aside).
 
-## Checked and true
-- Sections, order and fold: Summary, Deliverables, Blast radius, Autonomous decisions, Known gaps visible; one `<details><summary>Details</summary>` holding Changes, Human decisions, Impacts, Test plan, Internal references (last); nothing after `</details>`. No Issues References (no `issue:` line), correct.
-- Deliverables: table and Mermaid flowchart use real names from the diff (`topics.json` host maps, `ci-wait.md`, `ci-wait-t3code.md`, `hosts/t3code.json`, `end-turn-background`); the claude/copilot "unchanged" claim matches `git diff origin/main...HEAD` (only `ci.md` loses its title and wait paragraph to `ci-wait.md`; `ci-beside-gate.md`, `stack-gate.md`, `trouble-gate.md` untouched). The table's cells match the four T3 Code pages read in the worktree.
-- Changes vs `git diff origin/main...HEAD --stat` (17 files): every file named or covered; `scenario/README.md` rename in Autonomous decisions; no CLI code (Blast radius "no CLI code" true: nothing under `scripts/cli/src`).
-- Known gaps true: no gate-wait command (also verify.md claim 1); row stays `untested`; hand proof limits; the local long gate on Windows only, Linux/macOS by CI.
-- Internal references holds "CR-559 t3-code-no-turn-ends-on-a-background-wai (batch-33)", the only CR name; `archive: not in the PR`, none named.
-- Proofs and SHAs: `gh pr checks 544`: just check (macos, ubuntu, windows), eval-dry-run, scenario (ubuntu) all pass, same head (CI green at 55215b4 true). Gate log `work/gates/20261202-223205.log`: first line `gate CR-559 branch ... head 55215b48a90abbded9fb8ae9ff5a7fafadda8656`, last line `result: pass at 55215b48a90abbded9fb8ae9ff5a7fafadda8656` (long gate pass true). Review: STATUS.md `r3 approved at 4e8ff0d, committed as 55215b48`, the same patch as the head, so "approved at 55215b4" is consistent with the r2 pattern. Verified at 55215b4: verify.md section 7.
+## The two earlier defects
+1. Test plan, Local gates: now "`just check` (Windows): 3462 passed, 39 skipped, release notes ok, at `55215b4` (carried from `4e8ff0d`: the last commit changes two card lines only); long gate `scenario` (Windows): pass at `55215b4`". No round, no agent as the doer; the carried form follows the template. The figures match work/coder/r3.md ("3462 passed and 39 skipped, release-notes ok"). The delta 4e8ff0d..55215b4 is `release-driver.md` and `stack-driver.md`, one line each (`git diff 4e8ff0d5 HEAD --stat`), and verify.md section 7d ran the help, host-row and byte-cap tests at the head (102 passed). Fixed.
+2. Summary: "A Driver (the chantier agent that takes one change request to a pull request)" and "the Foreman (the agent that runs the Drivers)" are defined on first use. Fixed.
 
-## Defects
-1. Test plan, "Local gates" item: "(run at the earlier commit `4e8ff0d` and by the last round's author)" is an internal reference (a "round", an agent as the doer) in the body text outside Internal references, and the item says "at `55215b4`" while the run was at 4e8ff0d on the same tree. Fix: `Local gates at 55215b4 (carried from 4e8ff0d: the head differs by two card lines only): just check (Windows): 3462 passed, 39 skipped, release notes ok; ...`.
-2. Summary (minor): "Driver" and "Foreman" are not defined on first use ("A Driver that ended its turn...", "7 of the Foreman's 20 wakes"), for a reader outside the team. Driver is a product term of this change (its cards change), so only the definition is missing (for example "a Driver, the agent that carries one change to its PR"); the Foreman's figure could say "7 of the 20 wakes of the session that steers the batch".
+## The rest, checked again
+- Audit 1-2, sections, order, fold: Summary, Deliverables, Blast radius, Autonomous decisions, Known gaps visible; one `<details><summary>Details</summary>` with Changes, Human decisions, Impacts, Test plan, Internal references (last); blank lines after `</summary>` and before `</details>`; nothing after. No Issues References (no `issue:` line).
+- Audit 3: the CR name and `batch-33` appear only in Internal references; no `.agents/changes/` path; Driver and Foreman appear as product terms (the diff changes the Driver cards), defined in Summary. No other role named.
+- Audit 4-5: the table and Mermaid flowchart use names found in the diff (`topics.json`, `ci-wait.md`, `ci-wait-t3code.md`, `hosts/t3code.json`, `end-turn-background`, the four `-t3code` pages). Changes lists all 17 files of `git diff origin/main...HEAD --stat` (the two tests, proofs doc, scenario README, five cards, the pages, the row); "no CLI code" true (nothing under `scripts/cli/src`).
+- Audit 6-8: Blast radius grade 1 with its explanation; Autonomous decisions match the notes (ci.md move, shortened Driver lines in round 3, README rename, cut-poll sentence); Human decisions match 02-answers.md Q1, Q2/Q8/Q11, Q6/Q10, Q12/Q13 and the split of Q10.
+- Audit 10: Known gaps true and visible (no gate-wait command; row `untested`; hand proof limits; long gate on Windows only, other systems by CI). No `**UNVERIFIED:**` claim needed.
+- Proofs and SHAs: `gh pr checks 544`: just check (macos, ubuntu, windows), eval-dry-run, scenario (ubuntu) all pass; gate log `work/gates/20261202-223205.log` first line `gate CR-559 branch ... head 55215b48a90abbded9fb8ae9ff5a7fafadda8656`, last line `result: pass at 55215b48a90abbded9fb8ae9ff5a7fafadda8656`. Review: STATUS.md "r3 approved at 4e8ff0d, committed as 55215b48" (the same patch). Verified at 55215b4: verify.md section 7, verdict recorded (STATUS.md "Verdict VERIFIED: 55215b4"). Each proof names its SHA; none STALE.
+- Summary's figures (three notices, 7 of 20 wakes) match 01-intent.md and the specification.
 
-Both defects are text only; nothing the description claims is untrue.
+VERIFIED

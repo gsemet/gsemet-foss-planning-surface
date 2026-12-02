@@ -119,10 +119,10 @@ Users of a stack batch no longer clean merged worktrees by hand with `--force`; 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: <!-- just check, just eval-dry-run, scenario -->
+- [x] New or changed tests (they fail on the previous code): `test_batch_end_routes.py` (new), the rewritten held-agent case in `test_batch_end.py`
+- [x] Local gates at `e3954e6`: `just check` pass (3453 passed, 39 skipped), `just eval-dry-run` pass (31 of 31); the `scenario` long gate is still to run
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `e3954e6` (the round-3 inspection of the whole branch, committed as `e3954e6`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
