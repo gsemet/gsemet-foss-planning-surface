@@ -32,7 +32,7 @@ Grade: **3**: a release (version, tag, public registries). Before the merge noth
 - [x] Local gates: `just release-notes-check` ok; `just preflight` passed at the head (the static and security stages, on Windows; CI runs the others)
 - [x] Heavy run of the exact `main` HEAD `635af780`: CI run [46893033237](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/46893033237), attempt 2, all jobs `success` (`integration (1)`, `integration (2)`, `acceptance (trust-security)`, `stress (1)`, `stress (2)`, `visual`, `checks`); attempt 1 had `visual` part 1 red on a timing flake of `readerScrollInChromium`, and the re-run of the failed job passed with no code change
 - [ ] Review
-- [ ] CI green (the PR checks at the head)
+- [x] CI green: `gh pr checks 595` at `1887838`, run [46901537522](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/46901537522), every job completed `pass` (the heavy jobs are skipped on a pull request by design)
 
 Self-check of "Release notes", answered at this head:
 
