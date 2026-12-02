@@ -110,12 +110,41 @@ visual stage always runs on a push to `main` and on a dispatch; the closure test
 misses an imported file; the `checks` script is tested on every combination of results. Roll back
 with a `git revert` of this pull request.
 
+## Measurement
+
+`just check` on one Windows PC (16 logical cores, Git for Windows `bash`), same conditions, other
+work on the machine not stopped (the 315 s run shows it). Before: a detached worktree of the base
+(`just dev`, one warm-up run of 374 s, then 3 timed runs). After: this head.
+
+| | Runs (wall time, s) | Median |
+| --- | --- | --- |
+| Before (one step after another) | 282, 296, 243 | 282 s |
+| After (independent steps together) | 157, 150, 196, 177, 156, 315, 189 | 177 s |
+
+All 7 runs at the head are green, which also shows that the parallel steps do not collide on
+Windows. Longest steps of the last run: `requirements-lint` 186 s, `unit` 117 s, `release-tests`
+72 s (pytest took about 185 s one test at a time and takes about 26 s with `-n auto`),
+`security` 48 s. The wall time is now bounded by `requirements-lint`.
+
+CI, `pull_request` run at the base head (726 s and 310 s) against this head's run:
+
+| Job | Base head | This head |
+| --- | --- | --- |
+| `static-windows` | 726 s | 440 s |
+| `static` (ubuntu) | 310 s | 341 s |
+| `visual` / `visual-2` | 507 / 510 s | 513 / 466 s |
+
+On `ubuntu-latest` the parallel `check` took 212 s (summary: `requirements-lint` 207 s, `unit` 198 s)
+and the job is not faster: the runner has few cores and the long steps compete for them. The gain
+is on Windows and on the owner's PC. `visual-scope` ran for 8 s with `visual=true` (this pull
+request changes `justfile`), and `checks` passed.
+
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check`
+- [x] Local gates: `just check` (7 green runs at the head), `just preflight` (static stage on Windows) at the head
 - [ ] Review
 - [ ] CI green
 
