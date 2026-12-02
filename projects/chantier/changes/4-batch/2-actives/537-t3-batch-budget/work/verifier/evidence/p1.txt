@@ -1,0 +1,4 @@
+batch-33: $420.650 over 4729 model calls
+Foreman: $64.752 (387 calls, 15%)
+Worker chantier:coder: $65.569 (1261 calls, 16%)
+Chief of Staff, steering the batch (outside the budget): $29.29 since the batch opened (187 calls)

@@ -1,0 +1,9 @@
+batch-33: $11.362 over 387 model calls
+Foreman: $11.362 (387 calls, 100%)
+  1 agent, 387 calls; model claude-sonnet-5-5; cost: cache reads 56%, cache writes 31%, output 13%, input 0%; 0 of 386 timed calls after the cache expired
+Orchestration (steering + Drivers): 100% of the batch's spend
+Chief of Staff, steering the batch (outside the budget): $5.44 since the batch opened (187 calls)
+Chief of Staff, grill and specifications with the user (outside the budget): $9.18 since the batch opened (244 calls, 0 spec-writers, 0 spec critics)
+Chief of Staff, whole session: $32.72, context 215,047 tokens; not counted: 4 compactions since the batch opened, which leave no record (about $0.12 each)
+A cache has expired when the gap from the agent's previous call is over its lifetime: 5 min after a 5-minute cache write, 1 h after a 1-hour one
+Not counted: 2 compaction calls, which leave no record (about $0.12 each, $0.24)
