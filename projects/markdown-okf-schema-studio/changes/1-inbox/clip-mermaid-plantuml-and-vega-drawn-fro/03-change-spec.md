@@ -50,8 +50,9 @@ drawings appear [5.2].
   off camera, clicks the text editor, presses `ControlOrMeta+Backslash` (Split Editor Right) and
   `ControlOrMeta+1`, runs F1 "Reopen Editor With..." then "Markdown OKF-Schema Studio", and checks
   that exactly one text editor stays beside Studio. The result: Studio in the left group, the text
-  in the right group, each half the window; `t.frameOf()` then finds the preview frame as with
-  Studio alone.
+  in the right group; `t.frameOf()` then finds the preview frame as with Studio alone. It does not
+  check that the two groups are equal halves: this clip's `setup` does (below), and the trial take
+  proves it.
 
 ## The clip [4.1]
 
@@ -67,16 +68,27 @@ drawings appear [5.2].
   shipped [5.5].
 - **Layout: the text editor beside Studio** [5.2]. `stage/energy-note.md` is open twice in the one
   window: Studio in reading mode in the left group, the same file in the built-in text editor in
-  the right group, each half the window (the proven `drag-list-item` arrangement). `setup(t)` lays
-  it out off camera with the `drag-list-item` steps above, then waits for the three drawings, puts
-  both panes at the top and parks the pointer off the content. The text editor shows the three
+  the right group (the `drag-list-item` arrangement). `setup(t)`, off camera:
+  - lays the two panes out with the `drag-list-item` steps above, each step checked with a
+    deadline, then checks exactly one text editor and one Studio preview;
+  - checks that the two editor groups (`.editor-group-container`) are each half the editor area's
+    width within a few pixels; if not, runs "View: Reset Editor Group Sizes"
+    (`workbench.action.evenEditorWidths`) through the Command Palette and checks the widths again,
+    else the take fails;
+  - records Studio's mode with `t.record("readingMode", mode)` before the screencast (the kit's
+    `check` wants `readingMode` to be `"off"`), and fails unless it is `"off"`;
+  - checks Cream (`data-sphinx-preview-theme-mode="cream"`), waits for the three drawings, puts
+    both panes at the top and parks the pointer off the content. The text editor shows the three
   directive blocks, each with its `:caption:`; the document is short enough that the editor shows
   all of them without a scroll. The Sankey gets the width of the Studio half.
 - Cream only (the default of a fresh workspace; `setup` brings the page to Cream if it is not)
   [5.3]; every setting at its default; `checks = { editMode: "off", paste: false }`.
-- Framing: one zoom, at most 2x, whose rect holds what each beat marks in the editor and in Studio
-  (the whole window when nothing narrower holds both). Per beat, in turn, inside the zoom hold: a
+- Framing [6.2]: one zoom whose rect spans both panes, so it plays at about 1x: the kit's
+  `Clip.tsx` sets the scale to `min(MAX_ZOOM, cw / zoom.w, 0.86 * ch / zoom.h)`, so a rect of the
+  whole window shrinks to 0.86 and nothing is magnified. Per beat, in turn, inside the zoom hold: a
   mark on the directive lines in the text editor, then a mark on the drawing they give in Studio.
+  The trial take proves that the directive lines and the Sankey's labels read in the 960 px GIF; if
+  they do not, the owner reframes at the storyboard hand-back.
   The beats' captions name the kind and its file (for example "A **Mermaid** Sankey from its own
   .mmd file"). Studio scrolls under the zoom only if the three drawings do not fit in its half (the
   `advanced-renderings-tour` way); the editor does not scroll. The loop ends on frame 0's view.
@@ -114,10 +126,11 @@ drawings appear [5.2].
 
 ## Order of work, with the hand-back points [4.3]
 
-1. **Doctor.** From the CR's worktree at its base, before any commit:
+1. **Setup, then doctor.** In the CR's worktree at its base, before any commit: `just dev` first
+   (`AGENTS.md`, "Setup"), then
    `fnm exec -- node docs/demo-video/clip-kit/clip.mjs <the CR's work folder>/clip/diagram-files-mermaid-plantuml-vega doctor`.
-   A failed `doctor` (display, ffmpeg, VS Code download) is a stop: the Driver hands back with
-   `doctor`'s exact text; no fallback [4.2].
+   With the dependencies in place, a failed `doctor` (the display, ffmpeg, the VS Code download) is
+   a stop: the Driver hands back with `doctor`'s exact text; no fallback [4.2].
 2. **Draft and trial, outside the repository.** A coder writes the draft `scenario.mjs` and
    `stage/` into `<the CR's work folder>/clip/diagram-files-mermaid-plantuml-vega/` (the CR folder
    in the planning surface, not the repository). The Driver writes the storyboard draft `clip.md`
@@ -125,7 +138,9 @@ drawings appear [5.2].
    `render` writes the key pictures (`frames/`) beside the draft. The trial proves the guideline's
    points (a) and (d) and the expected result above; (b) and (c) do not apply (no selection, no
    chord). It shows whether the three drawings fit the Studio half (or need a scroll), whether the
-   Sankey reads at half width, and whether the `!include` reads well.
+   Sankey reads at half width, that the two groups are equal halves (`setup`'s check), that the
+   directive lines and the Sankey's labels read in the 960 px GIF at about 1x, and whether the
+   `!include` reads well.
 3. **Hand-back: `blocked approval: storyboard`.** The Driver hands back the path of the draft
    `clip.md` and its pictures. The owner edits the rows marked *(on screen)* and says when done; the
    Driver brings the rest of the file in line. A Sankey finding from step 2 is handed back instead,
@@ -136,7 +151,11 @@ drawings appear [5.2].
    - in `docs/demo-video/clip-kit/lib/storyboard.test.mjs`, a test that the shipped `clip.md`
      reads as the clip the owner reviewed (size, frame rate, the captions in order, end to end, the
      zoom id, the marks inside the hold, no badge, no expected paste), as the
-     `advanced-renderings-tour` test does, and that each stage file is the shipped file;
+     `advanced-renderings-tour` test does; and that each stage text the scenario exports (for
+     example `STAGE`, `MMD`, `PUML`, `VEGA_LITE`, and `PARTS` when the `!include` stays) equals its
+     shipped `stage/` file character for character, as the theme-switch test compares `STAGE_THEME`
+     with `stage/handbook.md`. The scenario's `verify` compares the workspace files with the same
+     constants;
    - in `docs/demo-video/clip-kit/lib/check.test.mjs`, the clip's
      `resolveChecks(checks)` equal to `{ editMode: "off", paste: false }`;
    - the GIF in the two docs pages and their two tests (see "Destination").
@@ -167,7 +186,10 @@ change runs app-window tests on the same machine, and the screen stays unlocked 
 - **Their tests.** In `test/site/siteClips.test.ts`, one test per page, as "the shipped editing
   page plays the renderings tour clip as video" does: the shipped `mermaid.md`, then the shipped
   `charts.md`, rendered and passed through `clipVideos`, holds a `<video>` of
-  `diagram-files-mermaid-plantuml-vega.webm` with its poster and the GIF as fallback.
+  `diagram-files-mermaid-plantuml-vega.webm` with its poster and the GIF as fallback. Each of the
+  two tests carries `// @tests_req SwRS-MDOKFSTUDIO-CORE-095#S1`, as the other page tests of that
+  file do. Then `just requirements-update` runs, and only its generated output is committed (no
+  hand edit of a generated field or index block).
 - **Videos page.** Automatic: `videos.html` lists every clip with a WebM; its title is the clip's
   first `Text 1` row.
 - **MP4.** For the owner's post; the next release's notes may carry the clip (release-process
@@ -175,7 +197,7 @@ change runs app-window tests on the same machine, and the screen stays unlocked 
 
 ## What the project rules ask of this change [4.6]
 
-- No requirement changes: the clip films shipped behaviour (constitution, section 1 binds a
+- No requirement text changes: the clip films shipped behaviour (constitution, section 1 binds a
   behaviour change; there is none). No writing-skill change: no rendered syntax changes
   (constitution, section 6).
 - **CHANGELOG:** none. The PR has only `docs` and `test` commits, which add no line
