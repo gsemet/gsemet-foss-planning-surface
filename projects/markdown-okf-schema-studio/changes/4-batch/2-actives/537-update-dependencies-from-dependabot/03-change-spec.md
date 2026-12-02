@@ -22,8 +22,8 @@ change"), CONTRIBUTING.md "Architecture" (`check-min-vscode`) and the MyST overr
 | Dependabot PR | Update | Decision |
 | --- | --- | --- |
 | #578 | uv: `commitizen` 4.19.3 to 4.20.1, `myst-parser` (Python) 5.1.0 to 5.2.0, `playwright` (Python) 1.64.1 to 1.65.2 | Taken |
-| #579 | npm group: `@plantuml/core` 1.2026.9 to 1.2026.10, `mermaid` 12.2.0 to 12.4.0, `myst-parser` and `myst-to-html` 1.7.5 to 1.8.0, `parse5` 8.0.1 to 8.1.1, `shiki` 4.5.0 to 4.6.0, `@vscode/vsce` 4.1.0 to 4.1.1, `dependency-cruiser` 18.7.0 to 18.9.0, `playwright-core` 1.64.1 to 1.65.1 | Taken, with the reviews of 3.2 |
-| #579 | `@types/vscode` 1.140.0 to 1.146.0 | Version taken in the lock; the range rewrite `^1.95.0` to `^1.146.0` declined (3.3) |
+| #579 | npm group: `@plantuml/core` 1.2026.9 to 1.2026.10, `mermaid` 12.2.0 to 12.4.0, `myst-parser` and `myst-to-html` 1.7.5 to 1.8.0 (taken at the newest 1.8.x npm resolves, 1.8.1 on 2026-12-02, 3.2), `parse5` 8.0.1 to 8.1.1, `shiki` 4.5.0 to 4.6.0, `@vscode/vsce` 4.1.0 to 4.1.1, `dependency-cruiser` 18.7.0 to 18.9.0, `playwright-core` 1.64.1 to 1.65.1 | Taken, with the reviews of 3.2 |
+| #579 | `@types/vscode` 1.140.0 to 1.146.0 | Version taken in the lock; the range rewrite `^1.95.0` to `^1.146.0` declined, `ignore` entry for its minor and major updates (3.3, deps1202-R14) |
 | #580 | `@types/node` 24.19.2 to 26.6.11 | Declined (3.4), `ignore` entry for every `@types/node` major (deps1202-R7) |
 | #581 | `softprops/action-gh-release` v2 (2.6.2) to v3.0.4 | Taken |
 | #582 | `extractions/setup-just` v2 to v4.0.0 | Taken |
@@ -54,9 +54,16 @@ Why #578 and #579 must land together: the CI run of #579 alone (run 46826968062)
   input `server-url` removed (not used). v8: no floating major or minor tags, custom manifest format
   removed (not used; the workflows pin a SHA). v9: `prune-cache` default becomes `false` (the saved
   uv cache is larger; kept as is, deps1202-R9: no `with:` change, the pull request body names the
-  larger uv cache as a known effect). v10: `enable-cache: auto` turns the cache off for
-  `pull_request_target`, `workflow_run`, `release` and tag pushes; the workflows set
-  `enable-cache: true` explicitly on 14 uses and use none of those events where they do. No
+  larger uv cache as a known effect). v10: `enable-cache: auto` (still the default) turns the cache off
+  on "release, tag push, pull_request_target, and workflow_run events" (v10.4.0 `action.yml`); in v5
+  `auto` cached on every GitHub-hosted run. 14 of the 17 uses set `enable-cache: true` and run on
+  none of those events. The three uses that keep the default `auto` (no `with:`; checked on f9a111d9):
+  `ci.yml` job `release-check` (line 363) and job `tag-release` (line 846), both on `push` to `main`,
+  `pull_request` or `workflow_dispatch` only (cache unchanged); and `release.yml` (line 68), whose
+  triggers are `push: tags: ["v*.*.*"]` and `workflow_dispatch`. A release run dispatched by
+  `tag-release` (`gh workflow run release.yml`, `ci.yml` line 901), the usual path, keeps the cache;
+  a hand-pushed tag now runs `release.yml` without the uv cache (slower, same result). Kept as is
+  (deps1202-R15): no `with:` change, stated as a known effect (section 6). No
   `pyproject.toml` `required-version` exists, so the installed uv stays the latest, as with v5.
 - `extractions/setup-just` v3: composite action over `extractions/setup-crate`; v4: setup-crate on
   Node 24. Inputs unchanged (`just-version`, `github-token`); the workflows pass
@@ -97,7 +104,7 @@ No `with:` input, job, timeout or step changes, so `docs/how-we-test.md` does no
 Commands, from the worktree root with Node 24 (`.nvmrc`), never a hand edit of the lock:
 
 ```bash
-fnm exec -- npm install --registry=https://registry.npmjs.org/ --save-exact @plantuml/core@1.2026.10 myst-parser@1.8.0 myst-to-html@1.8.0
+fnm exec -- npm install --registry=https://registry.npmjs.org/ --save-exact @plantuml/core@1.2026.10 myst-parser@~1.8.0 myst-to-html@~1.8.0
 fnm exec -- npm install --registry=https://registry.npmjs.org/ mermaid@^12.4.0 parse5@^8.1.1 shiki@^4.6.0
 fnm exec -- npm install --registry=https://registry.npmjs.org/ --save-dev @vscode/vsce@^4.1.1 dependency-cruiser@^18.9.0 playwright-core@^1.65.1
 fnm exec -- npm update --registry=https://registry.npmjs.org/ @types/vscode
@@ -105,21 +112,32 @@ fnm exec -- npm ci --registry=https://registry.npmjs.org/
 ```
 
 `npm update` keeps the range `^1.95.0` in `package.json` (npm's `save` is false for `update`) and
-moves the lock to 1.146.0, the same result as `just update`, which rejects `@types/vscode` from its
-range rewrite and then resolves the lock afresh. The exact pins stay exact (`@plantuml/core`, the two
-MyST packages); the other ranges take Dependabot's new floors. A newer patch inside a range (for
-example `playwright-core` 1.65.2) is what npm resolves and is accepted.
+moves the lock to the newest 1.x (1.146.0 on 2026-12-02), the same result as `just update`, which
+rejects `@types/vscode` from its range rewrite and then resolves the lock afresh.
+
+The ranges are what the project's tool writes, not Dependabot's numbers (deps1202-R11):
+`npm install <pkg>@^X` saves `^<the version it resolved>`, so each of `mermaid`, `parse5`, `shiki`,
+`@vscode/vsce`, `dependency-cruiser` and `playwright-core` gets `^` plus its version in the lock that
+day (on 2026-12-02: `mermaid ^12.4.1` and `playwright-core ^1.65.2`, not Dependabot's `^12.4.0` and
+`^1.65.1`). The Driver writes the numbers from that result, never by hand. The exact pins stay exact:
+`@plantuml/core` 1.2026.10, and the two MyST packages at the newest 1.8.x (`--save-exact` with `~1.8.0`
+saves the resolved version: 1.8.1, published 2026-12-01, on 2026-12-02).
 
 The two MyST packages carry reviewed in-memory source patches (`scripts/myst-patches.mjs`,
-SwRS-MDOKFSTUDIO-CORE-070). Reviewed on the published packages: `myst-to-html` 1.8.0
-`dist/utils.js` still imports `markdown-it/lib/common/utils.js` (the import patch applies as is);
+SwRS-MDOKFSTUDIO-CORE-070). The guard is re-checked at the version the lock resolves (deps1202-R15).
+Reviewed on the published packages: `myst-to-html` 1.8.0 and 1.8.1 `dist/utils.js` still import
+`markdown-it/lib/common/utils.js` (the import patch applies as is; 1.8.1's other change is in
+`dist/htmlToMdast.js`, where an HTML comment becomes a `comment` node, covered by the visual stage);
+`myst-parser` 1.8.0 and 1.8.1 both depend on `markdown-it-myst` 1.1.0;
 `markdown-it-myst` 1.1.0 `dist/directives.js` still holds the same `computeBlockTightness(src, map)`
 head and call (the tightness patch applies as is; the only change in that file is a new last
 argument `'run_directives'` to `inlineOptionsToTokens`). `markdown-it-dollarmath` stays 0.5.0. So:
 
-- `scripts/myst-patches.mjs`: in `MYST_PATCHES`, `myst-to-html` version `1.8.0` and
-  `markdown-it-myst` version `1.1.0`; the comment above `TIGHTNESS_MARKER` names 1.1.0. No patch
-  function changes.
+- `scripts/myst-patches.mjs`: in `MYST_PATCHES`, `myst-to-html` at the version the lock resolves
+  (1.8.1 on 2026-12-02) and `markdown-it-myst` version `1.1.0`; the comment above `TIGHTNESS_MARKER`
+  names 1.1.0. No patch function changes. If the resolved version no longer takes a patch as is, that
+  version is not taken: the Driver goes back to the newest 1.8.x that does, or declines the MyST
+  update with the reason (version-only `ignore`, reason in the body), and reports it.
 - `test/build/mystSourcePatches.test.ts`, test "a MyST package of another version or with
   unexpected content fails the build": the scratch manifest edit replaces `"1.1.0"` (was
   `"1.0.19"`) with another version (for example `"1.1.1"`). Same assertion, same intent: with the
@@ -127,8 +145,8 @@ argument `'run_directives'` to `inlineOptionsToTokens`). `markdown-it-dollarmath
 - `requirements/tiers/swrs/rendering-core/SwRS-MDOKFSTUDIO-CORE-070.md` scenario S3: "a
   markdown-it-myst version other than 1.1.0".
 
-MyST 1.8.0 also brings unified 11, vfile 6 and unist v3 transitively (mystmd #3107) and fixes inline
-directive options with Markdown values parsed twice (mystmd #3117, #3118).
+MyST 1.8 also brings unified 11, vfile 6 and unist v3 transitively (mystmd #3107) and fixes inline
+directive options with Markdown values parsed twice (mystmd #3117, #3118; section 3.8).
 
 `@plantuml/core` 1.2026.10 (still MIT, as 1.2026.9) touches three texts that name the engine
 version, and one fixture:
@@ -142,10 +160,14 @@ version, and one fixture:
   pictures stored in place of the old ones. Do it; the fixture changes only if the engine draws a
   picture otherwise. The comment of the S8 test in `test/page/modules/plantumlDiagram.test.ts`
   names 1.2026.10.
-- `requirements/guidelines/project.guidelines.md` names the site's `mermaid ^12.2.0`: it becomes
-  `^12.4.0`.
+- `requirements/guidelines/project.guidelines.md` (line 119) names the site's `mermaid ^12.2.0`: it
+  becomes the range npm wrote (`^12.4.1` on 2026-12-02). The same sentence says GitHub draws with "a
+  newer Mermaid than the site's": re-check it after the floor moves (deps1202-R15) with a
+  ```` ```mermaid ```` fence holding `info` in a GitHub preview of the branch, which draws GitHub's
+  Mermaid version. If GitHub's is still newer, the sentence keeps "newer"; if not, it says "its own
+  Mermaid version (checked <date>: <version>)" and drops the comparison.
 
-### 3.3 `@types/vscode`: why the range is not raised
+### 3.3 `@types/vscode`: why the range is not raised, and the `ignore` entry that holds it
 
 `@vscode/vsce` refuses to package when the minor of the `@types/vscode` range in `package.json` is
 above `engines.vscode` (`node_modules/@vscode/vsce/out/validation.js`: "@types/vscode ^1.146.0
@@ -156,13 +178,16 @@ user-facing change out of scope (deps1202-R6). CONTRIBUTING.md says to raise the
 the three. The packaging check runs only in `npm run package` (`just package`, `release.yml`), not
 in the pull request CI, which is why #579's red run did not show it.
 
-No `ignore` entry for `@types/vscode` (deps1202-R7): vsce checks only the range written in
-`package.json` `devDependencies` (`out/package.js`: `validateVSCodeTypesCompatibility(engines.vscode,
-manifest.devDependencies['@types/vscode'])`), never the locked version. With the range kept at
-`^1.95.0`, no locked version (1.146.0 now, any later 1.x) is refused. Only a range rewrite would be,
-and that is the part of Dependabot's proposal this change does not take; Dependabot may propose it
-again with the next npm group, and that pull request is declined the same way (the Chief of Staff
-closes it, deps1202-R5).
+vsce checks only the range written in `package.json` `devDependencies`, never the locked version
+(re-checked in the published `@vscode/vsce` 4.1.1: `out/package.js` line 1044 calls
+`validateVSCodeTypesCompatibility(engines.vscode, manifest.devDependencies['@types/vscode'])`, and
+`out/validation.js` line 132 throws when `typeMajor === engineMajor && typeMinor > engineMinor`). So
+the range must keep a minor at or below `engines.vscode`, and a range rewrite such as #579's passes
+the pull request CI and breaks the next release. `.github/dependabot.yml` therefore holds
+`@types/vscode` back from minor and major updates (deps1202-R14, which re-rules R7 for this package);
+see the YAML in 3.4. The lock still moves: this change (`npm update @types/vscode`) and every
+`just update` resolve the newest 1.x under `^1.95.0`. Effect: Dependabot no longer proposes
+`@types/vscode` minor updates at all (patch updates still come); the pull request body says so.
 
 ### 3.4 `@types/node` 26: why it is declined
 
@@ -178,10 +203,16 @@ major, as `just update` holds it, not only 26.6.11):
       # Node 24 is the runtime (.nvmrc); @types/node follows its major (just update installs @types/node@24).
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # vsce refuses to package when the @types/vscode range is above engines.vscode, and checks it
+      # only when packaging; the lock moves with just update (CONTRIBUTING.md, check-min-vscode).
+      - dependency-name: "@types/vscode"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
 ```
 
-Minor and patch updates of `@types/node` 24.x still come through the `npm-minor-and-patch` group.
-Raising `.nvmrc` to a new major is the change that also removes this entry.
+The `@types/vscode` entry is deps1202-R14 (3.3). Minor and patch updates of `@types/node` 24.x still
+come through the `npm-minor-and-patch` group. Raising `.nvmrc` to a new major is the change that also
+removes the `@types/node` entry; raising `engines.vscode` is the one that reviews the `@types/vscode`
+entry.
 
 ### 3.5 Python (`uv.lock`)
 
@@ -196,27 +227,35 @@ uv sync --group docs --group release --group requirements
 ### 3.6 Requirements bundle
 
 A dated entry in `requirements/tiers/log.md` (CORE-070 S3, TRUST-075, DIAG-032 version texts, the
-fixture if recaptured), then `just requirements-update`; no generated block edited by hand.
+fixture capture and its result, and the CODE-014 scenario of 3.8 if added), then
+`just requirements-update`; no generated block edited by hand.
 
 ### 3.7 Commits and pull request
 
 - Suggested commits (subjects without scope): `build: take the npm and Python updates of Dependabot`
   (manifests, locks, MyST and PlantUML reviews, requirements), `ci: update the five pinned GitHub
-  Actions`, `ci: hold @types/node majors out of Dependabot`. Messages per the commit guideline. If
+  Actions`, `ci: hold @types/node majors and @types/vscode range updates out of Dependabot`.
+  Messages per the commit guideline. If
   the check of 3.8 shows the double parse, the MyST update goes in its own commit
   `fix(render): show a code block caption given as an inline option once` (the scope per
-  `git-commit-allowed-scopes.md`), so the release notes pick it up.
+  `git-commit-allowed-scopes.md`), with its test and SwRS scenario (3.8), so the release notes pick
+  it up.
 - Draft pull request, template `.github/PULL_REQUEST_TEMPLATE.md`, for an outside reader. Summary
   says these updates replace the Dependabot pull requests. Deliverables: the table of section 2 with,
   per line, the Dependabot pull request it replaces (#578 to #585 are public pull requests, not
-  internal ids) and taken or declined with the reason (3.3, 3.4). Impacts: "No visual change", with
-  the reason (the visual stage passes on the updated renderers). Autonomous decisions: the six
-  rulings deps1202-R1 to R10 and the `@types/vscode` split. Test plan: the evidence of section 5,
+  internal ids) and taken or declined with the reason (3.3, 3.4). Changes: the areas of section 3
+  (workflows, npm, Python, MyST and PlantUML reviews, requirements, `dependabot.yml`). Impacts: "No
+  visual change", with the reason (the visual stage passes on the updated renderers), or the caption
+  fix of 3.8 if it shows. Blast radius: every renderer of the preview and the HTML export (`mermaid`,
+  `shiki`, MyST, `parse5`, `@plantuml/core`), the packaging tool (`@vscode/vsce`), and every CI and
+  Pages job (five actions). Autonomous decisions: the fifteen rulings deps1202-R1 to R15 and the
+  `@types/vscode` split. Test plan: the evidence of section 5,
   with run links. A "Known gaps and effects" paragraph (section 6): the release-only paths
   `tag-release`, `release.yml` and `deploy-pages` are first run at the next release, with the
   SHA-versus-tag check of section 2.1 as the proof available now (deps1202-R8); setup-uv v9's
   `prune-cache: false` default saves a larger uv cache in GitHub's cache budget, kept on purpose
-  (deps1202-R9). No `Fixes`/`Closes` line for the Dependabot pull requests: the Chief of Staff closes
+  (deps1202-R9); a hand-pushed release tag runs `release.yml` without the uv cache (setup-uv v10,
+  2.1); Dependabot no longer proposes `@types/vscode` minor updates (3.3). No `Fixes`/`Closes` line for the Dependabot pull requests: the Chief of Staff closes
   them (deps1202-R5).
 - `CHANGELOG.md`: per 3.8 (deps1202-R6, R10).
 
@@ -247,9 +286,22 @@ The check: render the fixture in Studio's preview (or the visual harness, `npm r
 on `main` and at the head. The double parse shows if, on `main`, the first block's caption reads the
 link `A` and bold `b` twice and the second block's once, and at the head both read them once.
 
-- If it shows: the pull request is user-visible for that one effect. It adds, under `## Unreleased`,
-  the line below (CR number and pull request filled in), and the commit split of 3.7; the pull
-  request body's Impacts names it, with a before-and-after picture per the pull request guideline.
+- If it shows: the pull request is user-visible for that one effect, and the fix is proved like any
+  fix (deps1202-R12, constitution section 3, AGENTS.md "Requirements"):
+  - a committed test, written first and seen failing on `main`'s packages, that renders the first
+    block of the fixture through the project's MyST render path and asserts the caption holds the
+    link `A` and the bold `b` once each, next to the option-line form as control; it passes at the
+    head;
+  - a new scenario of SwRS-MDOKFSTUDIO-CODE-014 ("A code directive shows its file name or caption
+    above the code", `req_lifecycle: proposed`, so no approval round), for example "S7 (boundary): a
+    caption given as an inline option is shown once", with the test's `@tests_req` marker and the
+    `tiers/log.md` entry;
+  - the line below under `## Unreleased` (CR number and pull request filled in), the commit split
+    of 3.7, and the pull request body's Impacts naming it, with a before-and-after picture per the
+    pull request guideline.
+
+  No fix ships without both the test and the scenario: if either cannot be made, the Driver stops
+  and hands back `blocked` to the Chief of Staff.
 
   ```markdown
   - A code block whose caption is written as an inline option with Markdown (`{code-block caption="..."}`)
@@ -267,21 +319,26 @@ link `A` and bold `b` twice and the second block's once, and at the head both re
   `deploy-pages` v4 to v5): Dependabot holds them back behind `open-pull-requests-limit: 5`; they will
   come as new pull requests once these are closed.
 - Removing a MyST source patch, a full refresh by `just update`, `uv sync --upgrade`.
-- Any new `with:` input for a changed default: `prune-cache` keeps v9's default (deps1202-R9); any
-  other one only through failure case F1.
+- Any new `with:` input for a changed default: `prune-cache` keeps v9's default (deps1202-R9), the
+  three `enable-cache: auto` uses keep `auto` (deps1202-R15); any other one only through failure case
+  F1.
 - Closing the Dependabot pull requests (the Chief of Staff, deps1202-R5).
 
 ## 5. Evidence: observable acceptance at the head
 
 The Verifier checks these at the pushed head, on the shipped files (not copies).
 
-- A1 `git diff origin/main -- package.json` holds exactly the nine range or pin changes of 3.2;
+- A1 `git diff origin/main -- package.json` holds exactly the nine range or pin changes of 3.2,
+  each range `^` plus the version the lock resolves for it and each pin that exact version
+  (deps1202-R11);
   `@types/vscode` is `^1.95.0`, `@types/vscode-min` `npm:@types/vscode@1.95.0`, `@types/node`
   `^24.19.2`, `engines.vscode` `^1.95.0`, `contributes` unchanged.
-- A2 `package-lock.json` resolves `@plantuml/core` 1.2026.10, `myst-parser` and `myst-to-html`
-  1.8.0, `markdown-it-myst` 1.1.0, `mermaid` at least 12.4.0, `parse5` at least 8.1.1, `shiki` at
+- A2 `package-lock.json` resolves `@plantuml/core` 1.2026.10, `myst-parser` and `myst-to-html` the
+  same 1.8.x (at least 1.8.0) and equal to the versions reviewed in `scripts/myst-patches.mjs`,
+  `markdown-it-myst` 1.1.0, `mermaid` at least 12.4.0, `parse5` at least 8.1.1, `shiki` at
   least 4.6.0, `@vscode/vsce` at least 4.1.1, `dependency-cruiser` at least 18.9.0,
-  `playwright-core` 1.65.x, `@types/vscode` 1.146.0, `@types/vscode-min` 1.95.0, `@types/node` 24.x;
+  `playwright-core` 1.65.x, `@types/vscode` the newest 1.x the lock resolves, not below 1.146.0,
+  `@types/vscode-min` 1.95.0, `@types/node` 24.x;
   every resolved address on `https://registry.npmjs.org/` (the TRUST-075 contract test).
 - A3 `uv.lock` resolves `commitizen` 4.20.1, `myst-parser` 5.2.0, `playwright` 1.65.2;
   `uv lock --locked` passes; `pyproject.toml` unchanged.
@@ -291,18 +348,24 @@ The Verifier checks these at the pushed head, on the shipped files (not copies).
 - A5 Workflows: `git grep` finds no `uses:` line with an old SHA of the five actions, every use of
   them is at the new SHA with its full tag comment, and the workflow diff touches only `uses:` lines.
   Counts as in 3.1, or more if `main` added uses of them meanwhile (all bumped).
-- A6 `.github/dependabot.yml` holds the `ignore` entry of 3.4 (`@types/node`,
-  `update-types: ["version-update:semver-major"]`), no `@types/vscode` entry, and nothing else new;
+- A6 `.github/dependabot.yml` holds the two `ignore` entries of 3.4 (`@types/node` with
+  `update-types: ["version-update:semver-major"]`, `@types/vscode` with
+  `update-types: ["version-update:semver-minor", "version-update:semver-major"]`) and nothing else new;
   it parses as YAML
   (`uv run --no-sync python -c "import yaml,sys; yaml.safe_load(open('.github/dependabot.yml'))"`).
 - A7 `scripts/myst-patches.mjs` and the MyST test as in 3.2; `npm run test:unit` passes the three
   CORE-070 tests.
 - A8 Requirements: CORE-070, TRUST-075, DIAG-032 and the S8 test comment name the new versions; a
   `tiers/log.md` entry; `just requirements-lint` passes and `just requirements-update` leaves no diff.
+  The PlantUML capture is shown run even when the fixture does not change: the Verifier re-runs the
+  capture of 3.2 with 1.2026.10 at the head and gets the committed
+  `test/page/modules/plantuml-fixtures/syntax-error-pictures.json` byte for byte, and the pull request
+  body says whether the capture changed it.
 - A9 `just package` passes at the head on Windows (the vsce types-versus-engines check, otherwise
   run only at a release).
 - A10 `just preflight` passes in the foreground at the head (deps1202-R4). On Windows it runs
-  `ci-static` and `ci-security` only, as the justfile says; the other stages are proved by A11 and A12.
+  `ci-static` and `ci-security` only, as the justfile says; the other stages are proved by A11, A12
+  and A17.
 - A11 Pull request CI green at the head: `static`, `static-windows` (the lock installs with `npm ci`
   and `uv` on Windows), `security`, `visual-scope` reporting `visual=true` (the change touches
   `package.json`, `package-lock.json`, `uv.lock`, `scripts/myst-patches.mjs`), `visual`, `visual-2`,
@@ -319,11 +382,21 @@ The Verifier checks these at the pushed head, on the shipped files (not copies).
   unchanged, or holding only the line of 3.8 when its check showed the double parse.
 - A15 The pull request body as in 3.7, with its "Known gaps and effects" paragraph.
 - A16 The check of 3.8 made on `main` and at the head, its result in the pull request body (the
-  picture if it showed).
+  picture if it showed); if it showed, the test and the CODE-014 scenario of 3.8 are in the change,
+  and the test fails on `main`'s packages.
+- A17 Local real-window runs (deps1202-R13). Rule 13 of `.agents/guidelines/ci.guidelines.md` says of
+  the heavy jobs: "Run them before merging a change to the extension host, the webview or the
+  real-window tests, and run `npm run test:integration` and `npm run test:acceptance` locally (one
+  VS Code window at a time)." This change replaces the renderers the webview bundle runs, so at the
+  head, in the foreground, on the Windows worktree, one window at a time: `npm run test:integration`
+  then `npm run test:acceptance` pass, in addition to A12. If a local run cannot be made on the
+  machine, the Driver stops and hands back `blocked` to the Chief of Staff, who rules; no silent
+  fallback to the CI run alone.
 
 Host matrix (what installs or runs differs by host; no shipped-default dependency):
 
-- Windows, local worktree: `just dev` installs both locks; A9, A10 (static stage).
+- Windows, local worktree: `just dev` installs both locks; A9, A10 (static stage), A17 (real VS
+  Code windows, integration and acceptance).
 - Windows, CI `static-windows`: `just dev-ci`, `just ci-static`, setup-just v4 composite on Windows.
 - Linux, CI pull request: `static`, `security`, `visual`, `visual-2`, `viewer-graph`, `report`.
 - Linux, CI heavy dispatch: `integration`, `acceptance`, `stress`, gallery and site.
@@ -342,7 +415,12 @@ Host matrix (what installs or runs differs by host; no shipped-default dependenc
 - F3 A visual, contract, viewer-graph or real-window test fails after a renderer update (`mermaid`,
   `shiki`, `@plantuml/core`, MyST, `parse5`): no assertion intent changes (constitution section 3)
   and nothing is re-baselined to pass. If the cause is the dependency and the fix needs product
-  code, the update is declined (version-only `ignore`, reason in the body) and reported.
+  code, the update is declined (version-only `ignore`, reason in the body) and reported. The same
+  rule holds for the other gates of `ci-static` an update can break: `just audit`
+  (`npm audit --omit=dev --audit-level=high`, a high advisory in a taken version) and the size and
+  bundle checks (`just check-limits`, `test/build/bundleSplit.test.ts`, which matches the mermaid
+  inputs; MyST 1.8 brings unified 11): no limit is raised and no expectation loosened to pass; a
+  failure caused by the update declines that update and is reported.
 - F4 "Chromium is required ... Executable doesn't exist": the npm and Python Playwright builds differ
   (A4); align them through the locks, never by a browser path.
 - F5 `just package` fails with the vsce types message: the `@types/vscode` range moved; put back
@@ -354,7 +432,10 @@ Host matrix (what installs or runs differs by host; no shipped-default dependenc
   already says for the release wiring); the proof available now is the SHA-versus-tag check of
   section 2.1 and the same actions green in A11 to A13. A failure there is recovered as "Recovering
   from a red heavy job on a release push" says, or by a fix pull request before re-dispatching
-  Release VSIX. The uv cache saved by setup-uv is larger (`prune-cache` default `false` since v9).
+  Release VSIX. The uv cache saved by setup-uv is larger (`prune-cache` default `false` since v9). A
+  hand-pushed release tag runs `release.yml` without the uv cache (setup-uv v10 `auto`; the usual
+  path, a dispatch from `tag-release`, keeps it). Dependabot no longer proposes `@types/vscode` minor
+  updates; `just update` moves its lock (3.3).
 
 ## 7. Expected conflicts
 
@@ -363,7 +444,11 @@ Host matrix (what installs or runs differs by host; no shipped-default dependenc
   rebased by this change; once its pull request exists, the Chief of Staff closes them with a comment
   naming it. Closing a Dependabot pull request also makes Dependabot skip that version, which is
   harmless for the taken ones; for #580 the `ignore` entry of 3.4 covers 26.6.11 and every later
-  major.
+  major, and the `@types/vscode` entry covers #579's range rewrite.
+- With the backlog: CR-525 (`2-backlog/P3/525-detect-a-failed-built-in-plantuml-diagra`) rests on
+  `@plantuml/core` 1.2026.9 (its spec cites `plantuml.js` 1.2026.9 and relies on
+  `syntax-error-pictures.json`). Once this change merges, its engine facts and the fixture are
+  re-checked against 1.2026.10 before it is taken; the pull request body names it.
 - With other changes landing on `main` meanwhile (recent ones touched `ci.yml` and `justfile`):
   update by rebase only, `--force-with-lease`. A conflict in `package-lock.json` or `uv.lock` is
   resolved by taking `main`'s file and running the commands of 3.2 or 3.5 again; a conflict in a
@@ -374,5 +459,5 @@ Host matrix (what installs or runs differs by host; no shipped-default dependenc
 
 ## 8. Questions for the Chief of Staff
 
-None. Q1 to Q4 of the first draft are ruled by deps1202-R7 to R10 (`02-answers.md`) and applied
-above.
+None. Q1 to Q4 of the first draft are ruled by deps1202-R7 to R10, and the spec critic's round 1
+(`work/critic-1.md`) by deps1202-R11 to R15 (`02-answers.md`); all are applied above.

@@ -18,5 +18,5 @@ versions whose in-memory source patches were reviewed, which the build refuses
 
 One pull request on the current `main` that takes every update that can be taken, declines with a
 reason the ones that cannot, regenerates the lock files with the project's tools and is proved by
-`just preflight` and a heavy CI run at its head. The Chief of Staff then closes the eight Dependabot
-pull requests, each with a comment naming the replacing pull request.
+`just preflight`, the local real-window runs and a heavy CI run at its head. The Chief of Staff then
+closes the eight Dependabot pull requests, each with a comment naming the replacing pull request.
