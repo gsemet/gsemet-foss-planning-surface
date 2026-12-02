@@ -29,7 +29,7 @@ Grade: 1
 - The default-tab rule lives in `store.js` (`defaultTab()`, Graph at 760px or less, else Kanban) and the router reads it, to avoid an import cycle between the router and the store.
 - The lighter phone card is a card variant (`lite`) whose folder chip and footer are hidden by CSS at the phone breakpoint, so the markup is the same at every width and a rotation needs no repaint; the page's scroll-by-itself on opening counts the sticky top bar and the phone's bottom bar.
 - A closed batch's record draws no arrow now (all its changes are finished): the note of a record without dependencies lost its "no arrow" tail, and `docs/web-board.md` says so.
-- The pull-request column goes below the open tab at 1100px or less (the spec says 760px for a phone), because between 761 and about 1100px (a phone turned sideways, a narrow window) the graph's column beside the 380px pull-request column shrank to 100-150px and its cards became unreadable now that the graph no longer scrolls sideways. Above 1100px the column stays on the right.
+- The pull-request column goes below the open tab at 1100px or less (the spec says 760px for a phone), because between 761 and about 1100px (a phone turned sideways, a narrow window) the graph's column beside the 380px pull-request column shrank to 100-150px and its cards became unreadable now that the graph no longer scrolls sideways. Above 1100px the column stays on the right. For the same reason the phone rule that put the pull-request column first (`order: -1` in `batch-prs.css`) is gone.
 - `docs/web-board.md` and a comment of `scripts/docs_screenshots.py` are updated to the new behaviour (prose only; the screenshots of the docs are retaken by hand before a release).
 
 ## Known gaps
@@ -68,10 +68,10 @@ The Batch page's graph is vertical and in bands at every width; on a phone the p
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_board_graph_arrows.py` (bands, open waits only, no fold, default tab and phone rules), `test_board_design.py` passes
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [x] New or changed tests (they fail on the previous code): `test_board_graph_arrows.py` (bands, open waits only, no fold, default tab and phone rules), `test_board_design.py` passes
+- [x] Local gates at `0c1d4ee`: `just check` (3076 passed, 39 skipped, release notes ok), `just eval-dry-run` (26 of 26 cases as expected)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `0c1d4ee` (inspector approval recorded in round 2, committed as `0c1d4ee`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
