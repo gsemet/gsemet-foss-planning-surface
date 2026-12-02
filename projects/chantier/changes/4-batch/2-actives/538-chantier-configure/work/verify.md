@@ -175,7 +175,7 @@ exit 0
 
 `just check` ran on this machine (Windows) only.
 
-## 11. The PR description matches the diff and its proofs name this head. FAIL (re-judged, third pass)
+## 11. The PR description matches the diff and its proofs name this head. PASS (re-judged, fourth pass)
 SHA 89aecc56 (re-judged; the head is unchanged, `git rev-parse HEAD` and `gh pr view 515 --json headRefOid` both
 `89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab`; `gh run view 46826847587 --json headSha,conclusion` -> same SHA, `success`;
 `gh pr checks 515`: just check on three systems, eval-dry-run and scenario all pass). The live body
@@ -208,4 +208,22 @@ round or order" outside Internal references):
 The Driver drops "(round diff)" from that bullet (for example "Review: approved at `691f916`, committed as `fd6529a`; ..."),
 then a later pass says VERIFIED. Claims 1 to 10 are unaffected: the head is the one they were judged at.
 
-NOT VERIFIED
+RE-JUDGED (fourth pass), SHA 89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab. Head unchanged: `git rev-parse HEAD` and
+`gh pr view 515 --json headRefOid -q .headRefOid` both print it. Live body, `gh pr view 515 --json body -q .body`
+saved to `scratch/forge-body.md`; `diff` against `work/pr-body.md` with CRs stripped: only one trailing blank line.
+
+The failing phrase is gone: `grep -c -i "round diff\|(round" scratch/forge-body.md` -> 0; `grep -n -i "round"` -> no line.
+The Review bullet now reads "Review: approved at `691f916`, committed as `fd6529a`; carried from `fd6529a`: ...".
+Whole description read again against `pr-template.md` ("The rules", "The audit") and `help verifier-description`:
+- `grep -n -i "round|batch|order|verifier|inspector|driver|coder|foreman|chief|griller|STALE|UNVERIFIED|CR-"`: line 40
+  (Chief of Staff, Griller) and line 74 (Foreman) are product terms of the change (the cards `chief-of-staff.md` and the
+  foreman start/brief are in the diff, defined by their sentence); line 51 names briefs whose ceilings the diff changes;
+  "batch record" (lines 37, 83) is the product's own record the feature leaves untouched (claim 4); line 92 is Internal
+  references. No role is the doer of the work, no CR/batch id outside Internal references, no STALE, no UNVERIFIED mark.
+- Sections in template order (Summary, Deliverables, Blast radius, Autonomous decisions, Known gaps visible; fold with
+  Changes, Human decisions, Impacts, Test plan, Internal references; blank line after `</summary>` and before `</details>`,
+  nothing after). Deliverables has a sequence diagram, a config sketch and the printed line; names checked in claims 1 to 10.
+- Test plan proofs name `89aecc5` or `carried from fd6529a: <reason>`; Verified box unchecked; CI claim matches
+  `gh pr checks 515`. Known gaps: the untried switch and the board page, both true; no image attached.
+
+VERIFIED
