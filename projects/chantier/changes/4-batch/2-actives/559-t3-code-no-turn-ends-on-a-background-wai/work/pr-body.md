@@ -71,10 +71,10 @@ T3 Code Drivers wait for CI inside their turn instead of ending it. Other hosts:
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check` (Windows)
-- [ ] Evidence: hand proof of the bounded poll on Windows (PowerShell 5.1, Git Bash)
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `4e8ff0d`: `just check` (Windows): 3462 passed, 39 skipped, release notes ok
+- [x] Evidence: hand proof of the bounded poll on Windows (PowerShell 5.1, Git Bash), run before the commit at base `55ae4bb`; the proof does not touch the shipped text beyond the sentence on a cut command
+- [x] Review: approved at `4e8ff0d`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
