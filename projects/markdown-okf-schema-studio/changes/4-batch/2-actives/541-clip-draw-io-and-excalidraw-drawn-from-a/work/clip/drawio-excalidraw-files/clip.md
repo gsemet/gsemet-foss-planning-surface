@@ -48,7 +48,7 @@ file in draw.io is not filmed: the scenario writes the saved file, as a save fro
 | Time | 0 to 2.0 s (mark 1 from 0.3 to 1.5 s at 1x; the zoom starts at 1.5 s and takes 0.6 s) |
 | Shot *(filmed)* | The whole window at 1x: the text editor on the left shows the heading, a sentence, the `{drawio}` directive with its file and caption, and the `{excalidraw}` directive with its file and caption. Studio on the right shows the same page: the flow drawn from the draw.io file, the hand-drawn sketch drawn from the Excalidraw file, each with its caption, on the Cream page. From 1.5 s the view zooms and pans toward Studio. |
 | Text 1 *(on screen)* | Two **directives** name two files |
-| Zoom | drawings, hold to 7.0 s |
+| Zoom | drawings, hold to 7.1 s |
 | Mark 1 *(on screen)* | Orange outline around the two directive blocks in the text editor, 0.3 to 1.5 s |
 
 ## 2. Studio draws them
@@ -57,10 +57,10 @@ file in draw.io is not filmed: the scenario writes the saved file, as a save fro
 
 | Field | Content |
 | --- | --- |
-| Time | 2.0 to 3.6 s (mark 2 from 2.2 to 3.3 s; the zoom is in place from 2.1 s) |
+| Time | 2.0 to 3.4 s (mark 2 from 2.2 to 3.1 s; the zoom is in place from 2.1 s) |
 | Shot *(filmed)* | The zoomed view holds on Studio: the flow drawn from the draw.io file above the hand-drawn sketch drawn from the Excalidraw file, each with its caption. |
 | Text 2 *(on screen)* | Studio **draws** them |
-| Mark 2 *(on screen)* | Orange outline around the two drawings in Studio, 2.2 to 3.3 s |
+| Mark 2 *(on screen)* | Orange outline around the two drawings in Studio, 2.2 to 3.1 s |
 
 ## 3. The file is saved again, the preview draws it again
 
@@ -72,10 +72,10 @@ file in draw.io is not filmed: the scenario writes the saved file, as a save fro
 
 | Field | Content |
 | --- | --- |
-| Time | 3.6 to 8.5 s (the draw.io file is written at 3.4 s; the new drawing shows from about 4.1 s; mark 3 from 4.3 to 6.8 s; the zoom ends at 7.0 s and takes 0.6 s; 7.6 to 8.5 s at 1x for the loop) |
-| Shot *(filmed)* | The scenario writes the saved version of `flow.drawio` into the workspace: a step "Review" is added in the flow. Studio draws the file again: the flow has one more box and arrow; the Excalidraw sketch and the text do not change. The zoom ends at 7.0 s and the whole window shows again. |
+| Time | 3.4 to 8.5 s (the draw.io file is written at 3.2 s; the new drawing shows at about 4.2 to 4.4 s; mark 3 from 4.6 to 6.9 s; the zoom ends at 7.1 s and takes 0.6 s; 7.7 to 8.5 s at 1x for the loop) |
+| Shot *(filmed)* | The scenario writes the saved version of `flow.drawio` into the workspace: a step "Review" is added in the flow. Studio draws the file again: the flow has one more box and arrow; the Excalidraw sketch and the text do not change. The zoom ends at 7.1 s and the whole window shows again. |
 | Text 3 *(on screen)* | Save the file: it is **drawn again** |
-| Mark 3 *(on screen)* | Orange outline around the flow, redrawn with its new step, 4.3 to 6.8 s |
+| Mark 3 *(on screen)* | Orange outline around the flow, redrawn with its new step, 4.6 to 6.9 s |
 
 Expected result, the scenario's check (visible state, read from the preview; the stage files are
 never changed but the one that is saved again):
@@ -98,7 +98,7 @@ clip, marks and captions that arrive sooner, and the redraw sooner. What changed
 become 8.5 s; 15 fps become 24 fps (a smoother zoom; the GIF stays at 12 fps); two captions become
 three, one per beat, each shorter; one zoom that moves (about 1.55x), on the two drawings in Studio,
 instead of a zoom at 1x; three shorter marks in turn, instead of two long ones and one; the file is written at
-3.4 s instead of 6.2 s.
+3.2 s instead of 6.2 s.
 
 - **The zoom (expected, not measured)**: one rect, `drawings`, the two drawings and their captions in
   Studio (the rect of mark 2, about 450 by 255 CSS px from the pictures of take 2) expanded about its
@@ -123,9 +123,11 @@ instead of a zoom at 1x; three shorter marks in turn, instead of two long ones a
   Sizes" run through the Command Palette.
 - **Render and redraw times** (proved by take 2, re-proved by take 3: to fill): both drawings are
   `rendered` at the end of `setup`; after the write of the saved `flow.drawio` the new picture shows
-  723 ms later in take 2 (715 ms in take 1). In this storyboard the file is written at 3.4 s and the
-  picture shows at about 4.1 s, before mark 3 at 4.3 s; the scenario fails the take, as a finding
-  against the feature, if the redraw is later than 4.3 s.
+  723 ms later in take 2 (715 ms in take 1), but 1004 ms and 1156 ms in the two failed attempts of
+  take 3: the redraw takes about 0.7 s in take 2 and about 1.0 to 1.16 s in take 3, a real timing on
+  this setup. In this storyboard the file is written at 3.2 s and the picture shows at about 4.2 to
+  4.4 s, before mark 3 at 4.6 s; the scenario records the redraw time and fails the take, as a finding
+  against the feature, if the redraw is later than 4.6 s.
 - **Frame rate** (proved by take 2, re-proved by take 3: to fill): the screencast gave 2 frames in
   14 s (0.1 raw fps: the screen is static but for the redraw); the kit retimes them to 30 fps, so
   the storyboard's 24 fps holds. The redraw is a cut between two frames, not an animation; the zoom
@@ -137,7 +139,7 @@ instead of a zoom at 1x; three shorter marks in turn, instead of two long ones a
   and clips it at the frame, so none shows.
 - Pictures: `start`, `directives` (the same moment as `04-mark-1`), `drawn` (the same moment as
   `05-mark-2`), `redrawn` (the same moment as `06-mark-3`) and `03-zoomed` (the middle of the zoom
-  hold, 4.25 s, just after the redraw).
+  hold, 4.3 s, at the redraw: it may still show the flow before it).
 - Which change is filmed (proposal): the draw.io flow gains a Review step between Draft and
   Publish (in the saved file, in violet). The Excalidraw sketch does not change.
 - `check` passes every line in take 2 (MP4 0.41 MB, WebM 0.27 MB, GIF 1.4 MB at 960 px and 12 fps,
