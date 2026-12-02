@@ -108,6 +108,9 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - `rawCopy.test.ts`: `uml` is copied raw like the other file directives, and `mermaid` leaves the list of
   whole directives (mystmd no longer parses it, so the entry was dead).
 
+- The scenario count lock of `test/site/e2eGroups.test.ts` goes from 534 to 538 (four new visual scenarios);
+  the PlantUML fixture markup of `diagReq.plantuml.requirements.test.ts` takes the generic classes.
+
 ## Known gaps
 
 - The heavy CI (real VS Code integration and acceptance jobs) and the screenshots are still to come at the
