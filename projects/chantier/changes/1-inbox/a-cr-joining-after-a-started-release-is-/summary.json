@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Edit what a release waits for until it has acted, not until it starts",
+  "summary": "Specified: order after works on a started release that has done nothing irreversible; the refusal after it acted names the act and the routes; order add tells the release does not wait for the new CR. Three questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e3c749b58efc7aa92a3b46766c366f19a89a88806f9991c855c6546cbcf78827",
+    "02-answers.md": "2f365bdbf145a2cfcae0a0902dea3c65d7662836a113c51b74aa274ee8cd400c",
+    "03-change-spec.md": "425d0c736e4e972f26f16f387d645173fd385a6fc29405090d3c3d3c38b2c1e5",
+    "intake/request.md": "4cfe4f4808f1eb6307482d6c708768e703616aecdacacaae4f1f7d8230c08738"
+  },
+  "summarized": "2026-12-02T14:08:11Z"
+}
