@@ -52,7 +52,7 @@ A mod hook, two card lines, two doc sentences and tests; a `git revert` restores
 ## Changes
 
 - `hooks/register.tsx`: the `PANE_SKILLS` constant and the pane opening in the `skill.prompt` hook are removed; the hook still records `chantier`, `chief-of-staff` and `griller` for the compaction reload line; its comment is rewritten. `/chantier-board` is untouched.
-- `hooks/register.test.tsx`: the two tests that expected a skill load to open the pane become one parametrized test over five skills (prompt unchanged, no pane opened); the other board tests open the pane through `/chantier-board`.
+- `hooks/register.test.tsx`: the two tests that expected a skill load to open the pane become one parametrized test over five skills (prompt unchanged, no pane opened); the other board tests open the pane through `/chantier-board`; the two tests that still called `skill($)` now call `openBoard($)` (amended at `b2cfdf3`, after `just mod` was red).
 - `skills/chantier/references/topics/first-turn.md` and `skills/chantier/SKILL.md`: the entry points close the welcome and the router's role question.
 - `docs/boards.md`, `README.md`: the sentences that said a skill load opens the pane now say the command opens it.
 - `skills/chantier/scripts/cli/tests/test_help_topics.py`: two parametrized tests on the shipped files: the welcome and the router's question name the three entry points and hold no key or `?k=`, nor ask for `webui` to be run; no shipped card or agent file says a skill load opens the pane.
@@ -68,11 +68,11 @@ Users no longer get a pane when a chantier skill loads; they open it with `/chan
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code; two of the five skill-load cases fail on the base `55f9b45`, shown at `1c5ec2a`): the hook's parametrized skill-load test, the card test for the welcome's entry points, the card test for the pane-on-load sentence
-- [x] Local gates at `1c5ec2a`: `just check` (3143 passed, 39 skipped), `just mod` (122 pass, 0 fail)
-- [ ] Evidence: before at `55f9b45`, after at `1c5ec2a`: no screenshot yet (Known gaps)
-- [x] Review: approved at `1c5ec2a` (reviewed at `55f9b45` plus the working tree, committed as `1c5ec2a`)
-- [x] Verified at `1c5ec2a`
-- [x] CI green at `1c5ec2a` (the three `just check`, `just eval-dry-run` and `just scenario` jobs pass)
+- [x] Local gates: `just mod` at `b2cfdf3` (126 pass, 0 fail; it was red before the two-call fix); `just check` (3143 passed, 39 skipped) carried from `1c5ec2a`: restacks and the two-call test fix since, no record of it at `b2cfdf3`
+- [ ] Evidence: before at `55f9b45`, after at `1c5ec2a` (carried from `1c5ec2a`: restacks since): no screenshot yet (Known gaps)
+- [x] Review: approved at `1c5ec2a` (reviewed at `55f9b45` plus the working tree, committed as `1c5ec2a`; carried from `1c5ec2a`: restacks and the two-call test fix since)
+- [ ] Verified: carried from `1c5ec2a`; re-verification pending at `b2cfdf3`
+- [ ] CI at `b2cfdf3`: pending (`gh pr checks 521`: all five jobs pending when read); green at `1c5ec2a` (carried from `1c5ec2a`)
 
 ## Internal references
 

@@ -54,6 +54,7 @@ Grade: **1** — read-only display. One optional key added to the status index (
 - `status/write.py`: `paths_view(repo)` gives `project_path` and `plan_path`; `write_dashboard` merges them into the index (schema stays 3; `dashboard_view`, which the board also uses, does not grow; `STATUS.md` unchanged).
 - `board/state.py`: `project_paths` adds `plan_path` for a project in a planning surface.
 - `types/index.d.ts`: `ChantierIndex.project_path?`, `plan_path?`.
+- `hooks/register.test.tsx`: the two tests that called `skill($)` now call `openBoard($)` (one commit, `eff8f3c`, after CR-543's change to the helper).
 - `hooks/register.tsx`: `Board` draws the Project and Plan lines in dim text above the "live · waiting" line; none when the index has no `project_path`.
 - Web: `home-project.js` draws Project, Plan, Upstream (Folder and Repository labels removed); `home.js` renders it first among the blocks; `en.js`/`fr.js`: `project.p_repo` is "Project"/"Projet", new `project.p_plan`, `project.p_folder` removed; `css/views/home.css` header comment says where the block is.
 
@@ -70,11 +71,11 @@ Users see the full Project path (and Plan path when planned in a surface) in the
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`; the end-to-end scenario's STATUS comparison blanks each project copy's own path
-- [x] Local gates at `873da35`: `just mod` (123 pass), `just check` (3143 passed, 39 skipped), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: later commits touch only the scenario runner), the scenario's summary section (35 of 35, Windows)
-- [ ] Evidence: no screenshot yet (see Known gaps); the client's rendering was proved at `873da35` on real board payloads
-- [x] Review: approved at `873da35` (three passes: the feature at `9e3e5d3`, the scenario fixes at `29a5794` and `873da35`)
-- [x] Verified at `873da35`
-- [x] CI green at `873da35`: `just check` on three systems, `just eval-dry-run`, `just scenario`
+- [x] Local gates: `just mod` at `eff8f3c` (130 pass, 0 fail); at `873da35`: `just mod` (123 pass, carried from `873da35`: conflict-resolved restack onto CR-543, then the two-call test fix), `just check` (3143 passed, 39 skipped, carried from `873da35`: same), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: later commits touch only the scenario runner), the scenario's summary section (35 of 35, Windows, carried from `873da35`: same)
+- [ ] Evidence: no screenshot yet (see Known gaps); the client's rendering was proved at `873da35` on real board payloads (carried from `873da35`: restack onto CR-543)
+- [x] Review: approved at `873da35` (three passes: the feature at `9e3e5d3`, the scenario fixes at `29a5794` and `873da35`; carried from `873da35`: restack onto CR-543 and the two-call test fix since)
+- [ ] Verified: second judgment at `fb62818` (the restack move; `work/verify.md`); re-verification pending at `eff8f3c`
+- [ ] CI at `eff8f3c`: pending (`gh pr checks 522`: all five jobs pending when read); green at `873da35` (carried from `873da35`: restack and test fix since)
 
 ## Internal references
 
