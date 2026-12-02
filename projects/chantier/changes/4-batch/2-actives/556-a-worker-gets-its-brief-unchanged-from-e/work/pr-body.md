@@ -72,10 +72,10 @@ An agent started from these cards gets its brief whole and knows where its notes
 
 - [x] New or changed tests (they fail on the previous code): the structure test fails on 7 of the 9 cards at the base, the `work:` assertion fails at the base
 - [x] Local gates at `1fbcdeb`: `just check` pass (3507 passed, 39 skipped), `just eval-dry-run` pass (31 of 31), `just scenario` pass (Windows)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `ee292ca`, after at `1fbcdeb`: the head's two new tests fail on the base (7 starter cards, 3 `work:` assertions) and pass at the head; a brief printed with the head's code holds the `work:` line after `folder:`, and the stack driver's and the retro-critic's hold none
 - [x] Review: approved at `1fbcdeb`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `1fbcdeb`
+- [x] CI green at `1fbcdeb`: `just check` on Linux, macOS and Windows, `just eval-dry-run` and `just scenario` pass
 
 ## Internal references
 
