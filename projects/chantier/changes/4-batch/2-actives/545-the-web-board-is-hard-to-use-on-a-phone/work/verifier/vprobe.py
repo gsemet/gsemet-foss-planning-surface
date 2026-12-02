@@ -258,8 +258,77 @@ def scan(page, url):
             page.wait_for_timeout(700)
 
 
+SYNTH = {}
+
+
+def synth_socket(ws):
+    """d.fix_board_socket's job, plus: the History answer gets one dropped and one release event
+    added (the demo holds none), cloned from a real event of the answer, so the four groups can be
+    seen. The page's WebSocket frames are the only thing changed; the demo and the server are not."""
+    server = ws.connect_to_server()
+    board_calls = set()
+
+    def from_page(message):
+        if isinstance(message, str):
+            frame = json.loads(message)
+            if frame.get("t") == "call" and frame.get("op") == "board.get":
+                board_calls.add(frame["id"])
+        server.send(message)
+
+    def from_server(message):
+        if isinstance(message, str):
+            frame = json.loads(message)
+            data = frame.get("data")
+            board = (frame.get("t") == "result" and frame.get("id") in board_calls) or (frame.get("t") == "event" and frame.get("topic") == "board")
+            if board and isinstance(data, dict):
+                d.fix_board(data)
+                message = json.dumps(frame)
+            elif isinstance(data, dict) and isinstance(data.get("days"), list) and data["days"] and data["days"][0]["items"]:
+                day = data["days"][0]
+                first = day["items"][0]
+                SYNTH["first"] = first
+                drop = {**first, "kind": "dropped", "cr": "CR-900", "title": "A dropped item of the demo (added by the check)", "to": "6-trash", "at": first["at"]}
+                rel = {**first, "kind": "release", "cr": "v1.4.0", "title": "Release 1.4.0 (added by the check)", "version": "1.4.0", "batch": None, "to": None}
+                day["items"] = [*day["items"], drop, rel]
+                day["counts"] = {**day["counts"], "dropped": day["counts"].get("dropped", 0) + 1, "releases": day["counts"].get("releases", 0) + 1}
+                data["totals"] = {**data["totals"], "dropped": data["totals"]["dropped"] + 1, "releases": data["totals"]["releases"] + 1}
+                message = json.dumps(frame)
+        ws.send(message)
+
+    ws.on_message(from_page)
+    server.on_message(from_server)
+
+
+def groups4(page, url):
+    d.goto(page, url, "history", "shop-api")
+    page.evaluate("() => localStorage.setItem('chantier.historyView', 'state')")
+    page.reload()
+    d.settle(page)
+    out("event keys", sorted(SYNTH.get("first", {})))
+    out("synthetic four groups", page.evaluate("""() => ({ pressed: [...document.querySelectorAll('[data-hv]')].map((b) => [b.dataset.hv, b.getAttribute('aria-pressed')]),
+      groups: [...document.querySelectorAll('.hgroup')].map((g) => [g.querySelector('h3').innerText.replace(/[ ]*[^ -~]+[ ]*/g, ' '), g.querySelectorAll('.hrow').length]),
+      rowsInGroup: [...document.querySelectorAll('.hgroup')].map((g) => [...g.querySelectorAll('.hrow .hat')].map((e) => e.innerText)), viewH: Math.round(document.querySelector('#view').getBoundingClientRect().height) })"""))
+    page.screenshot(path=str(OUT / "history-four-groups.png"), animations="disabled", caret="hide")
+    page.evaluate("() => localStorage.setItem('chantier.historyView', 'chronological')")
+    page.reload()
+    d.settle(page)
+    out("synthetic chronological", page.evaluate("""() => ({ days: document.querySelectorAll('.hday').length, rows: document.querySelectorAll('.hrow').length })"""))
+    # a filter hides a kind: By state keeps the same filters
+    page.evaluate("() => localStorage.setItem('chantier.historyView', 'state')")
+    page.reload()
+    d.settle(page)
+    page.locator('[data-hfk="opened"]').click()
+    page.wait_for_timeout(400)
+    out("synthetic by state with PR opened filtered off", page.evaluate("""() => ({ groups: [...document.querySelectorAll('.hgroup h3')].map((h) => h.innerText.replace(/[ ]*[^ -~]+[ ]*/g, ' ')) })"""))
+    # a row opens what it opens in chronological: its key
+    rows = page.evaluate("() => [...document.querySelectorAll('.hgroup .hrow')].map((r) => [r.dataset.key, r.getAttribute('data-open') ?? r.getAttribute('data-opener'), r.getAttribute('tabindex'), r.title])")
+    out("by state rows attributes", rows)
+
+
 def desktop(page, cdp, url):
     d.goto(page, url, "triage", "shop-api")
+    page.wait_for_selector(".tri .column", state="attached")
+    page.wait_for_timeout(500)
     out("desktop triage", page.evaluate("""() => { const q = (s) => document.querySelector(s);
       return { main: [q('.main').scrollHeight, q('.main').clientHeight], tri: Math.round(q('.tri').getBoundingClientRect().height), triScrollW: [q('.tri').scrollWidth, q('.tri').clientWidth],
         columns: [...document.querySelectorAll('.tri > .column')].map((c) => { const b = c.querySelector(':scope > .column-body'); const r = c.getBoundingClientRect();
@@ -307,11 +376,11 @@ def main():
             else:
                 ctx = br.new_context(viewport={"width": 375, "height": 812}, locale="en-US", timezone_id="UTC", is_mobile=True, has_touch=True, device_scale_factor=1, reduced_motion="reduce")
             ctx.clock.set_fixed_time(d.CLOCK)
-            ctx.route_web_socket("**/api/v1/ws", d.fix_board_socket)
+            ctx.route_web_socket("**/api/v1/ws", synth_socket if KIND == "groups4" else d.fix_board_socket)
             ctx.route("**/api/v1/call/board.get", d.fix_board_call)
             page = ctx.new_page()
             cdp = ctx.new_cdp_session(page)
-            {"scan": lambda: scan(page, url), "short": lambda: shells(page, cdp, url, [("inbox", "shop-api"), ("inbox", "*"), ("prs", "shop-api"), ("prs", "*"), ("dashboard", "shop-api"), ("dashboard", "*")]), "phone": lambda: phone(page, cdp, url), "history": lambda: history(page, url), "desktop": lambda: desktop(page, cdp, url)}[KIND]()
+            {"groups4": lambda: groups4(page, url), "scan": lambda: scan(page, url), "short": lambda: shells(page, cdp, url, [("inbox", "shop-api"), ("inbox", "*"), ("prs", "shop-api"), ("prs", "*"), ("dashboard", "shop-api"), ("dashboard", "*")]), "phone": lambda: phone(page, cdp, url), "history": lambda: history(page, url), "desktop": lambda: desktop(page, cdp, url)}[KIND]()
             br.close()
     finally:
         if proc:

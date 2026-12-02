@@ -1,0 +1,102 @@
+{
+  "summary": "Dark theme, 900 px pane: a Mermaid, a PlantUML and a chart file that can be read but not drawn, and the same three written in the document, show their reason in the same layout, and all six show their source panel, closed.",
+  "locks": "On the dark page at 900 px, a Mermaid, a PlantUML and a chart file that can be read but not drawn, and the same three written in the document, show their reason in the same layout and all six show their source panel, closed.",
+  "info": {
+    "id": "diagrams/v38-diagram-file-errors-dark-900",
+    "fixture": "105-diagram-file-errors.md",
+    "theme": "Dark Modern",
+    "viewport": {
+      "width": 900,
+      "height": 1000
+    },
+    "scroll": "final y=0; pinned to the top of the document",
+    "status": "passed",
+    "runId": null
+  },
+  "actions": [
+    "pinned to the top of the document",
+    "check_content_assertions"
+  ],
+  "capturedState": {
+    "scrollY": 0,
+    "editMode": "off",
+    "previewTheme": "dark",
+    "editors": [],
+    "savedMessages": [],
+    "mockHostResults": [],
+    "visiblePropertyColumns": [],
+    "uncheckedBooleans": [],
+    "visibleContent": [
+      "A diagram file that can be read but not drawn keeps its source below its reason, in the same layout ",
+      "the source of a diagram is in a panel like this one",
+      "Unable to render Mermaid diagram. Its source remains available below.Show the parser errorParse erro",
+      "Unable to render Mermaid diagram. Its source remains available below.",
+      "Parse error on line 2:\ngraph TD; A-->\n--------------^\nExpecting 'AMP', 'COLON', 'PIPE', 'TESTSTR', '",
+      "Diagram source@startuml\nAlice -> Bob: hello\nthis is not plantuml ((( ###\n@enduml",
+      "Unable to render the chart.Show the errorThe chart specification is neither valid JSON nor valid YAM",
+      "Unable to render the chart.",
+      "The chart specification is neither valid JSON nor valid YAML: Flow sequence in block collection must",
+      "The same three, written in the document:",
+      "Unable to render Mermaid diagram. Its source remains available below.Show the parser errorParse erro",
+      "Unable to render Mermaid diagram. Its source remains available below.",
+      "Parse error on line 2:\ngraph TD; B-->\n--------------^\nExpecting 'AMP', 'COLON', 'PIPE', 'TESTSTR', '",
+      "Diagram source@startuml\nAlice -> Bob: hello\nthis is also not plantuml ((( ###\n@enduml",
+      "Unable to render the chart.Show the errorThe chart specification is neither valid JSON nor valid YAM",
+      "Unable to render the chart."
+    ],
+    "machineChecks": [
+      {
+        "id": "overlay-covers-text",
+        "applicable": false,
+        "pass": true,
+        "detail": "no visible overlay"
+      },
+      {
+        "id": "overlay-clipped",
+        "applicable": false,
+        "pass": true,
+        "detail": "no visible overlay"
+      },
+      {
+        "id": "identifier-split",
+        "applicable": false,
+        "pass": true,
+        "detail": "no identifier cell"
+      },
+      {
+        "id": "status-two-lines",
+        "applicable": false,
+        "pass": true,
+        "detail": "no status with a strong line and message"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "overlay-covers-text",
+      "applicable": false,
+      "pass": true,
+      "detail": "no visible overlay"
+    },
+    {
+      "id": "overlay-clipped",
+      "applicable": false,
+      "pass": true,
+      "detail": "no visible overlay"
+    },
+    {
+      "id": "identifier-split",
+      "applicable": false,
+      "pass": true,
+      "detail": "no identifier cell"
+    },
+    {
+      "id": "status-two-lines",
+      "applicable": false,
+      "pass": true,
+      "detail": "no status with a strong line and message"
+    }
+  ],
+  "failures": [],
+  "notes": "diagrams/v38-diagram-file-errors-dark-900\n=========================================\n\nFixture:  105-diagram-file-errors.md\nTheme:    Dark Modern\nPreview:  forced dark\nViewport: 900x1000 (full page capture)\nScroll:   top - final y=0; pinned to the top of the document\nStatus:   passed\n\nSetup\n-----\nStatic renderer output with fixture source mappings and mock VS Code message host.\nEdit mode requested: False; target: none.\n\nActions before capture\n----------------------\nOpen the named fixture at the specified viewport and select the forced dark preview theme.\nScroll to the requested top position.\n\nCaptured state\n--------------\nThe preview is scrolled to 0 pixels. Edit mode is off.\nVisible content: A diagram file that can be read but not drawn keeps its source below its reason, in the same layout ; the source of a diagram is in a panel like this one; Unable to render Mermaid diagram. Its source remains available below.Show the parser errorParse erro; Unable to render Mermaid diagram. Its source remains available below.; Parse error on line 2:\ngraph TD; A-->\n--------------^\nExpecting 'AMP', 'COLON', 'PIPE', 'TESTSTR', '; Diagram source@startuml\nAlice -> Bob: hello\nthis is not plantuml ((( ###\n@enduml; Unable to render the chart.Show the errorThe chart specification is neither valid JSON nor valid YAM; Unable to render the chart.; The chart specification is neither valid JSON nor valid YAML: Flow sequence in block collection must; The same three, written in the document:; Unable to render Mermaid diagram. Its source remains available below.Show the parser errorParse erro; Unable to render Mermaid diagram. Its source remains available below.; Parse error on line 2:\ngraph TD; B-->\n--------------^\nExpecting 'AMP', 'COLON', 'PIPE', 'TESTSTR', '; Diagram source@startuml\nAlice -> Bob: hello\nthis is also not plantuml ((( ###\n@enduml; Unable to render the chart.Show the errorThe chart specification is neither valid JSON nor valid YAM; Unable to render the chart.\n\nExpected content and stakeholder visual checks\n---------------------------------------------\nDark theme, 900 px pane: a Mermaid, a PlantUML and a chart file that can be read but not drawn, and the same three written in the document, show their reason in the same layout, and all six show their source panel, closed.\nCheck the named landmark/editor is visible, text does not collide with the toolbar or sticky band, and foreground text remains readable. Reject clipped controls or unintended whole-page horizontal overflow; internal horizontal scrolling is intentional in wide-table and diagram cases.\n\nMachine checks\n--------------\nn/a overlay-covers-text: no visible overlay\nn/a overlay-clipped: no visible overlay\nn/a identifier-split: no identifier cell\nn/a status-two-lines: no status with a strong line and message\n\nLimitations\n-----------\nStatic generated HTML, not an installed extension: mock saves are recorded but do not rerender. Native browser popups are not captured.\n"
+}
