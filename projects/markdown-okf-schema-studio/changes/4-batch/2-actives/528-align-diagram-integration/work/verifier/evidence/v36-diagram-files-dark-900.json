@@ -1,0 +1,97 @@
+{
+  "summary": "Dark theme, 900 px pane: a Mermaid file, a PlantUML file and a chart file are drawn by a directive or an image link with the same figure, caption, alternative and width; three files that cannot be read and a chart fence that cannot be drawn show their reason in the same layout.",
+  "locks": "On the dark page at 900 px, a Mermaid file, a PlantUML file and a chart file are drawn by a directive or an image link with the same figure, caption, alternative and width, and three files that cannot be read and a chart fence that cannot be drawn show their reason in the same layout.",
+  "info": {
+    "id": "diagrams/v36-diagram-files-dark-900",
+    "fixture": "104-diagram-files.md",
+    "theme": "Dark Modern",
+    "viewport": {
+      "width": 900,
+      "height": 1000
+    },
+    "scroll": "final y=0; pinned to the top of the document",
+    "status": "passed",
+    "runId": null
+  },
+  "actions": [
+    "pinned to the top of the document",
+    "check_content_assertions"
+  ],
+  "capturedState": {
+    "scrollY": 0,
+    "editMode": "off",
+    "previewTheme": "dark",
+    "editors": [],
+    "savedMessages": [],
+    "mockHostResults": [],
+    "visiblePropertyColumns": [],
+    "uncheckedBooleans": [],
+    "visibleContent": [
+      "A Mermaid, PlantUML or chart file is drawn by a directive that names it, or by an image link alone\ni",
+      "Diagram sourceflowchart LR\n  Client[Client] --> Server[Server]\n  Server --> Store[(Store)]\nFigure 1A",
+      "Figure 1A Mermaid file",
+      "Diagram source@startuml\nAlice -> Bob: read from sequence.puml\nBob --> Alice: drawn without Java\n@end",
+      "ABCletter02040amountChart source{\n  \"width\": 300,\n  \"height\": 120,\n  \"data\": {\"values\": [{\"letter\": ",
+      "A chart file",
+      "ABCletter02040amountChart source{\n  \"width\": 300,\n  \"height\": 120,\n  \"data\": {\"values\": [{\"letter\": ",
+      "A file that cannot be read draws nothing and says why, with one layout for every kind:",
+      "Mermaid file not found: diagram-files/gone.mmd.",
+      "PlantUML file not found: diagram-files/gone.puml.",
+      "Chart file not found: diagram-files/gone.vl.json."
+    ],
+    "machineChecks": [
+      {
+        "id": "overlay-covers-text",
+        "applicable": false,
+        "pass": true,
+        "detail": "no visible overlay"
+      },
+      {
+        "id": "overlay-clipped",
+        "applicable": false,
+        "pass": true,
+        "detail": "no visible overlay"
+      },
+      {
+        "id": "identifier-split",
+        "applicable": false,
+        "pass": true,
+        "detail": "no identifier cell"
+      },
+      {
+        "id": "status-two-lines",
+        "applicable": false,
+        "pass": true,
+        "detail": "no status with a strong line and message"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "overlay-covers-text",
+      "applicable": false,
+      "pass": true,
+      "detail": "no visible overlay"
+    },
+    {
+      "id": "overlay-clipped",
+      "applicable": false,
+      "pass": true,
+      "detail": "no visible overlay"
+    },
+    {
+      "id": "identifier-split",
+      "applicable": false,
+      "pass": true,
+      "detail": "no identifier cell"
+    },
+    {
+      "id": "status-two-lines",
+      "applicable": false,
+      "pass": true,
+      "detail": "no status with a strong line and message"
+    }
+  ],
+  "failures": [],
+  "notes": "diagrams/v36-diagram-files-dark-900\n===================================\n\nFixture:  104-diagram-files.md\nTheme:    Dark Modern\nPreview:  forced dark\nViewport: 900x1000 (full page capture)\nScroll:   top - final y=0; pinned to the top of the document\nStatus:   passed\n\nSetup\n-----\nStatic renderer output with fixture source mappings and mock VS Code message host.\nEdit mode requested: False; target: none.\n\nActions before capture\n----------------------\nOpen the named fixture at the specified viewport and select the forced dark preview theme.\nScroll to the requested top position.\n\nCaptured state\n--------------\nThe preview is scrolled to 0 pixels. Edit mode is off.\nVisible content: A Mermaid, PlantUML or chart file is drawn by a directive that names it, or by an image link alone\ni; Diagram sourceflowchart LR\n  Client[Client] --> Server[Server]\n  Server --> Store[(Store)]\nFigure 1A; Figure 1A Mermaid file; Diagram source@startuml\nAlice -> Bob: read from sequence.puml\nBob --> Alice: drawn without Java\n@end; ABCletter02040amountChart source{\n  \"width\": 300,\n  \"height\": 120,\n  \"data\": {\"values\": [{\"letter\": ; A chart file; ABCletter02040amountChart source{\n  \"width\": 300,\n  \"height\": 120,\n  \"data\": {\"values\": [{\"letter\": ; A file that cannot be read draws nothing and says why, with one layout for every kind:; Mermaid file not found: diagram-files/gone.mmd.; PlantUML file not found: diagram-files/gone.puml.; Chart file not found: diagram-files/gone.vl.json.\n\nExpected content and stakeholder visual checks\n---------------------------------------------\nDark theme, 900 px pane: a Mermaid file, a PlantUML file and a chart file are drawn by a directive or an image link with the same figure, caption, alternative and width; three files that cannot be read and a chart fence that cannot be drawn show their reason in the same layout.\nCheck the named landmark/editor is visible, text does not collide with the toolbar or sticky band, and foreground text remains readable. Reject clipped controls or unintended whole-page horizontal overflow; internal horizontal scrolling is intentional in wide-table and diagram cases.\n\nMachine checks\n--------------\nn/a overlay-covers-text: no visible overlay\nn/a overlay-clipped: no visible overlay\nn/a identifier-split: no identifier cell\nn/a status-two-lines: no status with a strong line and message\n\nLimitations\n-----------\nStatic generated HTML, not an installed extension: mock saves are recorded but do not rerender. Native browser popups are not captured.\n"
+}
