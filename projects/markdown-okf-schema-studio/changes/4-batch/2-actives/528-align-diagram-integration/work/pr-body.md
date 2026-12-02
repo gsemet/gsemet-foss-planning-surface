@@ -75,9 +75,12 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` and `just preflight` (static stage on Windows) pass at 7616b4f
-- [x] Review: inspector approved at 7616b4f (carried from 09a5db2)
-- [x] CI green: static, static-windows, security, visual, visual-2, viewer-graph, report at 7616b4f (heavy jobs not run)
+- [x] Local gates: `just check` at 41d24a5 and `just preflight` (static stage on Windows) at 7616b4f pass; the
+  preflight log `work/gates/preflight-7616b4f6.log` carries to 41d24a5, whose one commit changes only the
+  `CHANGELOG.md` PR number
+- [x] Review: inspector approved the round's one-line change (worktree on 7616b4f, committed as 41d24a5); the code was approved at 7616b4f (carried from 09a5db2)
+- [x] CI green at 41d24a5: static, static-windows, security, visual, visual-2, viewer-graph, report, checks on the pull request;
+  the heavy run (`ci.yml` with `heavy=true`, run 46823375441) also green: integration, acceptance, stress
 
 ## Autonomous decisions
 
@@ -113,8 +116,6 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 
 ## Known gaps
 
-- The heavy CI (real VS Code integration and acceptance jobs) has not run at this head; a pull request runs
-  only the simulated jobs.
 - The visual fixtures show no Mermaid image link and no PlantUML directive; the render tests cover those two
   forms, not a screenshot.
 - On Windows without a PlantUML JAR, four older visual scenarios fail the same way on the base; Linux CI is
