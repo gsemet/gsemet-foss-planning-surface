@@ -68,9 +68,8 @@ runner's `uv` fetches Python 3.12 for that call is only proved by the next relea
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code: the drawer assertions fail with the strip disabled)
-- [x] Requirements: SwRS updated or added (new SwRS-MDOKFSTUDIO-TRUST-093, DIAG-131 scenario S3), markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (its pull request number is added once this pull request exists)
-- [x] Local gates: `just check` (15 steps), `just security-scan` and `just check-no-merge-commits` pass at the pushed head; `just package` passes with `no finding in 260 files`, and fails with one `gcp-api-key` finding when the strip is disabled locally; the scanner finds exactly one `gcp-api-key` in the published v1.14.0 VSIX
+- [x] Requirements: SwRS updated or added (new SwRS-MDOKFSTUDIO-TRUST-093, and the Excalidraw drawer bundle requirement SwRS-MDOKFSTUDIO-DIAG-131), markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`- [x] Local gates: `just check` (15 steps), `just security-scan` and `just check-no-merge-commits` pass at the pushed head; `just package` passes with `no finding in 260 files`, and fails with one `gcp-api-key` finding when the strip is disabled locally; the scanner finds exactly one `gcp-api-key` in the published v1.14.0 VSIX
 - [x] Review: approved at cebe761
 - [ ] CI green
 
