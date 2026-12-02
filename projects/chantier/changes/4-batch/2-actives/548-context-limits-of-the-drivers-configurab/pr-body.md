@@ -98,6 +98,8 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 
 ## Human decisions
 
+The last five bullets were ruled on the owner's behalf and stay open at review.
+
 - Two separate settings, autocompact and maximum; the maximum is for a missing or badly configured autocompact.
 - Defaults 300,000 and 400,000.
 - Both are set in `chantier.yaml` and on the board's Limits tab.
@@ -121,8 +123,8 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 - [x] Local gates at `cab4527`: `just check` pass (3395 passed), `just scenario` pass (Windows, local); `just eval-dry-run` pass at `0cfc396` (carried to `cab4527`: the pipeline's `just eval-dry-run (ubuntu-latest)` is green at `cab4527`)
 - [x] Evidence: after at `cab4527` (`playbook --context` output, the Limits tab screenshot); before is the base's `context:` line and its absent settings
 - [x] Review: approved at `cab4527` (after two restacks with conflicts; the first pass at `d67855b` carried over the clean part)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `cab4527`
+- [x] CI green at `cab4527`: all five checks pass (`just check` on macOS, Ubuntu and Windows, `just eval-dry-run`, `just scenario` on Ubuntu)
 
 ## Internal references
 
