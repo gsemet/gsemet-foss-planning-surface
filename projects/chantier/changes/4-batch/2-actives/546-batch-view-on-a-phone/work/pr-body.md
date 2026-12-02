@@ -14,7 +14,24 @@ flowchart TD
 ```
 
 - On a phone (760px or less): the four figures in one row of small tiles (label and value only), the open tab right below them, the pull-request column below the tab, a lighter card in the graph (no folder chip, no footer) and the Graph as the tab the page opens on. On desktop only the graph changes.
-- Screenshots (375 x 812 and desktop, before at the base and after at the head): see the section Impacts. **UNVERIFIED** until the browser run is attached.
+- Before (base `fd348eb`) and after (head `0c1d4ee`), demo data, on a phone (375 x 812): the first screen of the Batch page, then the page as it opens (on the In progress band, below the top bar).
+
+| Before `fd348eb` | After `0c1d4ee` |
+| --- | --- |
+| ![Phone, top of the page, before](./before-fd348eb-phone-top.png) | ![Phone, top of the page, after: four tiles in one row](./after-0c1d4ee-phone-top.png) |
+| ![Phone, opened page, before](./before-fd348eb-phone-open.png) | ![Phone, opened on the In progress band, after](./after-0c1d4ee-phone-open.png) |
+
+- The same graph on desktop (1400 x 860), before and after: one centred column in bands instead of levels side by side.
+
+| Before `fd348eb` | After `0c1d4ee` |
+| --- | --- |
+| ![Desktop graph, before](./before-fd348eb-pc-graph.png) | ![Desktop graph, after](./after-0c1d4ee-pc-graph.png) |
+
+- After `0c1d4ee`: a tap on a card lights all its waits and the finished card it waited for (phone), and the whole phone page with the pull-request column below the graph.
+
+| Tap lights the waits (phone) | Whole phone page |
+| --- | --- |
+| ![Phone, a card lit](./after-0c1d4ee-phone-lit.png) | ![Phone, full page](./after-0c1d4ee-phone-full.png) |
 
 Impactful choices: the column is centred at a reading width of 720px at most on desktop (token `--graph-width`); an arrow between two cards that are not neighbours runs in a lane beside the column and never crosses a card; a wait that points upward is drawn upward as is; the page scrolls by itself once per page load, the first time the graph is shown, and never again (no scroll on a live update, a resize or a tab change).
 
@@ -35,7 +52,8 @@ Grade: 1
 ## Known gaps
 
 - A device that already opened the Batch page keeps the tab it last used (the rule of an address and of the kept tab is unchanged), so an existing phone still opens on Kanban until the Graph is picked once; the Graph default reaches a first visit.
-- **UNVERIFIED:** the browser run at 375 x 812 and at desktop width (tile fit, lane arrows, the one scroll) is not attached yet.
+- When the phone is rotated back, the page's scroll position can move by itself in Chromium (its scroll anchoring keeps the visible content in place while the layout changes); the page itself scrolls only once, on opening, which the browser run measured.
+- The graph is 686px wide at 1400px (bounded by its column); the 720px cap shows from about 1800px.
 - The documentation's screenshots under `docs/` still show the old page; they are retaken by hand before a release.
 
 <details>
@@ -64,16 +82,16 @@ Grade: 1
 
 ## Impacts
 
-The Batch page's graph is vertical and in bands at every width; on a phone the page is shorter before the graph and opens on it. The screenshots show the phone page and the desktop graph before and after (to attach).
+The Batch page's graph is vertical and in bands at every width; on a phone the page is shorter before the graph and opens on it. The screenshots show the phone page and the desktop graph before and after.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_board_graph_arrows.py` (bands, open waits only, no fold, default tab and phone rules), `test_board_design.py` passes
 - [x] Local gates at `0c1d4ee`: `just check` (3076 passed, 39 skipped, release notes ok), `just eval-dry-run` (26 of 26 cases as expected)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `fd348eb`, after at `0c1d4ee` (browser run at 375 x 812, 1024, 1400 and 1800 px)
 - [x] Review: approved at `0c1d4ee` (inspector approval recorded in round 2, committed as `0c1d4ee`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `0c1d4ee`
+- [x] CI green at `0c1d4ee`
 
 ## Internal references
 
