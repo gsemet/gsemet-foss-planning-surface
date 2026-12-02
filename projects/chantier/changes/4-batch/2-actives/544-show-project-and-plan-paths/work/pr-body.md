@@ -71,11 +71,11 @@ Users see the full Project path (and Plan path when planned in a surface) in the
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`; the end-to-end scenario's STATUS comparison blanks each project copy's own path
-- [x] Local gates: `just mod` at `eff8f3c` (130 pass, 0 fail); at `873da35`: `just mod` (123 pass, carried from `873da35`: conflict-resolved restack onto CR-543, then the two-call test fix), `just check` (3143 passed, 39 skipped, carried from `873da35`: same), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: later commits touch only the scenario runner), the scenario's summary section (35 of 35, Windows, carried from `873da35`: same)
+- [x] Local gates: `just mod` at `eff8f3c` (130 pass, 0 fail), at `f09e9c5` carried from `eff8f3c`: clean rebase; at `873da35`: `just mod` (123 pass, carried from `873da35`: conflict-resolved restack onto CR-543, then the two-call test fix), `just check` (3143 passed, 39 skipped, carried from `873da35`: same), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: later commits touch only the scenario runner), the scenario's summary section (35 of 35, Windows, carried from `873da35`: same)
 - [ ] Evidence: no screenshot yet (see Known gaps); the client's rendering was proved at `873da35` on real board payloads (carried from `873da35`: restack onto CR-543)
 - [x] Review: approved at `873da35` (three passes: the feature at `9e3e5d3`, the scenario fixes at `29a5794` and `873da35`; carried from `873da35`: restack onto CR-543 and the two-call test fix since)
-- [ ] Verified: second judgment at `fb62818` (the restack move; `work/verify.md`); re-verification pending at `eff8f3c`
-- [ ] CI at `eff8f3c`: pending (`gh pr checks 522`: all five jobs pending when read); green at `873da35` (carried from `873da35`: restack and test fix since)
+- [x] Verified: VERIFIED at `eff8f3c` (re-verification; second judgment earlier at `fb62818`, the restack move, `work/verify.md`); at `f09e9c5` carried from `eff8f3c`: clean rebase
+- [ ] CI at `f09e9c5`: pending (`gh pr checks 522`: all five jobs pending when read); green at `873da35` (carried from `873da35`: restack and test fix since)
 
 ## Internal references
 
