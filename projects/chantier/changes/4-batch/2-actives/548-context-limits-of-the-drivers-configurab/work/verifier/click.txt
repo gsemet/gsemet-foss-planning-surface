@@ -1,0 +1,1 @@
+(() => { const b = document.querySelector('[data-tab="limits"]'); if (!b) return false; b.click(); return true; })()
