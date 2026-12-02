@@ -137,7 +137,8 @@ them. A later viewer update is one command and one sha256 change.
 - A shared option written with no value (`:caption:`) still reads as the text `true`: the cause is the Markdown parser's
   fold of an option with no value, global to every unknown directive, so this change only handles it for `:page:`
   (the common renderer reads a bare value of an option without a list of values as no value).
-- The real VS Code scenarios (click on a file drawing, acceptance) run in the heavy CI only.
+- There is no real VS Code window scenario for a draw.io diagram (as for Excalidraw): the click on a file drawing is covered
+  by a page test with the simulated host; the existing real-window scenarios pass unchanged in the heavy CI.
 
 ## Tools that read `vendor/`
 
