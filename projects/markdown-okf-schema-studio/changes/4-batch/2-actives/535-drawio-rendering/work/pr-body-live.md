@@ -115,12 +115,12 @@ them. A later viewer update is one command and one sha256 change.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): the page tests under the real policy, the host forms, the
-      build and package tests, and the visual scenarios; verified at `43a29b4`
+      build and package tests, and the visual scenarios; verified by the Verifier (see CI and the Verifier's note at the pushed head)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (no diff afterwards)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, naming this pull request
-- [x] Local gates: `just check` (unit 5,752 pass, 0 fail, 8 skipped of 5,760); `just preflight` (static stage on Windows): passed at `43a29b4`
-- [x] Review: approved at `43a29b4` (the last round's two-line change carried over the earlier approvals)
-- [x] CI green: all checks of the pull request pass at `43a29b4`, and the heavy run (integration, stress, acceptance) succeeded at the same head
+- [x] Local gates: `just check` passed at `b7f4082`; `just preflight` (static stage on Windows): passed at `b7f4082` (security scan included, exit 0)
+- [x] Review: all four rounds approved by the Inspector; the last (the scan exclusions) approved before commit `b7f4082`
+- [ ] CI green (pending at `b7f4082`)
 
 ## Owner decisions
 
@@ -140,9 +140,7 @@ them. A later viewer update is one command and one sha256 change.
 
 ## Known gaps
 
-- The security-scan exclusions for `vendor/drawio/` (semgrep, detect-secrets, plugin-scanner, the Codex ignore list) are
-  not in this pull request: those scans and their files are not on this branch's base yet. They are added in a rebase once
-  they land.
+- The sha256 guard of the vendored viewer (`readDrawioVendor`, tested by `test/build/drawioBundle.test.ts`) checks the files `SOURCE.json` lists. It does not check `SOURCE.json` itself, and a new file dropped into `vendor/drawio/` is checked by nothing while the secret scans skip the folder. A test that the folder holds exactly `SOURCE.json` and its listed files would close it; it is left to a follow-up (this change had its last round).
 - A shared option written with no value (`:caption:`) still reads as the text `true`: the cause is the Markdown parser's
   fold of an option with no value, global to every unknown directive, so this change only handles it for `:page:`
   (the common renderer reads a bare value of an option without a list of values as no value).
@@ -156,7 +154,7 @@ them. A later viewer update is one command and one sha256 change.
 | `vsce package` | yes | `vendor/**` in `.vscodeignore` (done): only the bundle ships |
 | git line-ending normalisation | yes | `vendor/** -text -diff linguist-vendored` in `.gitattributes` (done) |
 | file-size, import-boundary, unused-export, marker and TypeScript checks, `just --fmt` | no | nothing |
-| semgrep, detect-secrets, plugin-scanner, the Codex ignore list | yes | an exclusion each, reason "unedited third-party files checked by sha256" (see Known gaps) |
+| semgrep, detect-secrets, plugin-scanner, the Codex ignore list | yes | an exclusion each (done), reason "unedited third-party files checked by sha256": `vendor/drawio/` in `.semgrepignore`, `.codexignore` and the detect-secrets file filter of `.secrets.baseline`; one `HARDCODED_SECRET` entry for `vendor/drawio/viewer-static.min.js` in `.plugin-scanner-allowed.json`. The one detect-secrets hit outside the folder, the PNG signature in `test/page/pngPixels.ts`, has an inline allowlist pragma. Any edit of a vendored file fails `test/build/drawioBundle.test.ts` (sha256 against `SOURCE.json`, in `just check`) |
 
 ## Proposed closing comment for the issue
 
