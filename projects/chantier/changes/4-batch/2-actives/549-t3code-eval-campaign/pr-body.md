@@ -47,6 +47,7 @@ Grade: 1. The change is the eval kit and its documents; no CLI file, card or tes
 - **UNVERIFIED:** the form of the prompt that starts the operator's skill on T3 Code, and whether T3 Code's Claude provider reads the workspace's `.claude/settings.local.json`; proved by the first run.
 - The T3 Code equivalent of Claude Desktop's Auto-fix is unknown; the runbooks say so and the run records what it saw.
 - On T3 Code, J29 and C10 stay `by hand` and J15 is `not seen` (no Claude Code counterpart to read).
+- The `claude-planted` runbook does not restate what a complete run is; its change request that is meant to end in the trash makes a Claude Desktop run on it incomplete by design, as before.
 - When two steering ids share one transcript, the audit keeps the earliest start time; a tied task not reached from a steering thread has no parent and fails J2.
 
 <details>
@@ -76,9 +77,9 @@ Maintainers can start and audit an eval campaign from T3 Code. Nothing changes f
 
 - [x] New or changed tests (they fail on the previous code): the dry run's five `t3code` cases (`t3code-setup`, `t3code-clean`, `t3code-host-mismatch`, `t3code-force-push`, `t3code-store-unreadable`); no test under `tests/` and no CLI file changed
 - [x] Local gates at `5207dfd`: `just check` pass; `just eval-dry-run` pass, 31 of 31 cases
-- [ ] Evidence: read-only trial of the new audit on a real T3 Code batch at `5207dfd`
+- [x] Evidence: read-only trial of the new audit on a real T3 Code batch at `5207dfd`: with `uv run --locked --project . python evals/kit/audit.py` on a copy of a running batch's record and its transcripts, both recorded steering ids are found, the 41 agents the log names are all found through the store (114 tasks walked, 144 native subagents read), no "Not audited" line; exit 1 on the batch's own findings (it is still running, the staging sits in a planning repository) and on five role-less tasks (J1)
 - [x] Review: approved at `5207dfd` (recorded at the round's tree, committed as `5207dfd`)
-- [ ] Verified at `<sha7>`
+- [x] Verified at `5207dfd`
 - [ ] CI green at `5207dfd`
 
 ## Internal references
