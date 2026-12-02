@@ -61,3 +61,15 @@ Short name: `clip-diagram-files`
       proposes any text to the owner.
    5. **Version drift:** film a Marketplace patch of 1.14.x; a new minor or major on the
       Marketplace is a stop, reported.
+6. 2026-12-02, Chief of Staff, ruling on the spec critic's framing finding:
+   1. **Two panes, equal halves.** `setup` checks that the two editor groups are each half the
+      editor area within a few pixels, re-evens them (View: Reset Editor Group Sizes) if not, and
+      the trial take proves it.
+      Why: `drag-list-item` proves two panes in one window, not equal halves.
+   2. **Framing, ruling A.** The one zoom spans both panes and plays at about 1x (the kit's
+      `Clip.tsx` scales a whole-window rect to 0.86; nothing is magnified). The trial take proves
+      the directive lines and the Sankey's labels read in the 960 px GIF; if they do not, the owner
+      reframes at the storyboard hand-back. No other fallback.
+      Why: each beat marks the directive in the editor and its drawing in Studio, so the zoom must
+      hold both panes; whether that reads is the trial's proof and the owner's call, not a second
+      framing decided in advance.
