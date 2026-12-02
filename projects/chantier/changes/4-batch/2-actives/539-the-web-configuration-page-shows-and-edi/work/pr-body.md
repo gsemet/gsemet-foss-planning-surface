@@ -18,6 +18,10 @@ Fallback models
   overridden by <path>      (only when the code repository's file sets the key)
 ```
 
+The block on a Copilot host with two models (at `efc9df7`):
+
+![The Fallback models block on the Models tab: two rows with move up, move down and remove, an add select, the inherit control and the line in effect](./models-tab-fallback-copilot-efc9df7.png)
+
 One save, from the page to the file:
 
 ```mermaid
@@ -56,7 +60,6 @@ Grade: 1. A new block on one page and one new key accepted by the board's `confi
 ## Known gaps
 
 - The page was never run against a real board with a real limit refusal (a limit cannot be provoked on demand).
-- **UNVERIFIED:** a screenshot of the Models tab with a list, captioned with the head's SHA, is not attached yet.
 - `docs/web-board/config-pc.png` is not retaken here (`just docs-screenshots`, by hand before a release).
 
 <details>
@@ -81,13 +84,13 @@ Grade: 1. A new block on one page and one new key accepted by the board's `confi
 
 ## Impacts
 
-Users can edit their fallback list from the board's Models tab and see which layer sets the list in effect. Developers get a new `config-fallback` view and sheet. A screenshot of the tab is not attached yet (see Known gaps).
+Users can edit their fallback list from the board's Models tab and see which layer sets the list in effect. Developers get a new `config-fallback` view and sheet. The screenshot shows the block on a Copilot host with a two-model list.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): view, write and refusals, journals and effect lines, host and default matrix, page markup and words, docs sentences
 - [x] Local gates at `efc9df7`: `just check` pass (3161 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
-- [ ] Evidence: before at `fd6529a`, after at `efc9df7`: to come from the Verifier's run of the board's real flow
+- [x] Evidence: before at `fd6529a` (no fallback block), after at `efc9df7`: a real board served from the head on a scratch surface, 66 of 66 API checks (view, write, refusals, journals, effect lines, the host and default matrix) and 23 of 23 page checks, and the screenshot above
 - [x] Review: approved at `fd6529a` (round diff), committed as `efc9df7`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
