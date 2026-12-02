@@ -211,7 +211,9 @@ def batchmain(page, url):
     minute), compare."""
     for tab in ("graph", "kanban", "cards"):
         d.goto(page, url, f"batch&t={tab}", "shop-api")
-        page.wait_for_timeout(800)
+        page.wait_for_selector({"graph": ".graph [data-band]", "kanban": ".board .column", "cards": ".batch .paper, .batch .tcard, .batch [data-key]"}[tab], state="attached", timeout=20000)
+        page.wait_for_timeout(1500)
+        page.screenshot(path=str(OUT / f"batch-{tab}-phone.png"), animations="disabled", caret="hide")
         info = page.evaluate("() => { const m = document.querySelector('.main'); return [m.scrollHeight, m.clientHeight, m.scrollTop]; }")
         out(f"batch {tab} main before", info)
         page.evaluate("() => { const m = document.querySelector('.main'); m.scrollTop = Math.min(120, m.scrollHeight - m.clientHeight); }")
@@ -228,6 +230,13 @@ def batchmain(page, url):
 def history(page, url):
     for hp in ("", "&hp=week", "&hp=month"):
         d.goto(page, url, f"history{hp}", "shop-api")
+        import time as _t
+        _t0 = _t.time()
+        try:
+            page.wait_for_selector(".hrow", timeout=20000)
+        except Exception as e:
+            out("history rows never appeared in 20s", str(e)[:80])
+        out(f"history{hp or ' day'} rows after wait (s)", round(_t.time() - _t0, 1))
         out(f"history{hp or ' day'} chronological", page.evaluate("""() => ({ viewH: Math.round(document.querySelector('#view').getBoundingClientRect().height), mainSh: document.querySelector('.main').scrollHeight,
           title: document.querySelector('.histview h2, .histview h1')?.innerText, kinds: [...document.querySelectorAll('.hrow')].length,
           switch: [...document.querySelectorAll('[data-hv]')].map((b) => [b.dataset.hv, b.innerText, b.getAttribute('aria-pressed')]) })"""))
