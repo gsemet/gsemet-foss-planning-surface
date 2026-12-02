@@ -305,11 +305,15 @@ def run(url: str, batch_json: Path) -> None:
                 page.wait_for_timeout(500)
                 pj("[phone] lit after a hover (what a tap's mouse events do, kept for the picture)", page.evaluate(LIT))
                 shot(page, "phone-lit")
+                shot(page, "phone-lit-full", full=True)
+                pj("[phone] lit still on in the tall shot", page.evaluate(LIT))
             else:
                 target.hover()
                 page.wait_for_timeout(500)
                 pj("[pc] lit", page.evaluate(LIT))
                 shot(page, "pc-lit")
+                shot(page, "pc-lit-full", full=True)
+                pj("[pc] lit still on in the tall shot", page.evaluate(LIT))
             ctx.close()
 
         # ------------------------------------------------------------------ scroll behaviour
