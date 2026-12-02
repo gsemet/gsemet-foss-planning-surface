@@ -1,0 +1,26 @@
+blocks: [{"host": "claude", "afterTable": true, "title": "Fallback models", "text": "when a limit refuses a model, an agent starts on the next one of this list; it applies to every role of the host", "eff": "in effect: none: a refused limit stops the start, as before", "select": true, "input": false}, {"host": "copilot", "afterTable": true, "title": "Fallback models", "text": "when a limit refuses a model, an agent starts on the next one of this list; it applies to every role of the host", "eff": "in effect: none: a refused limit stops the start, as before", "select": true, "input": false}, {"host": "t3code", "afterTable": true, "title": "Fallback models", "text": "when a limit refuses a model, an agent starts on the next one of this list; it applies to every role of the host", "eff": "in effect: none: a refused limit stops the start, as before", "select": false, "input": true}]
+ok   a block under each host's role table
+ok   catalogue hosts have the add select, t3code the add input
+ok   no list: the none line  | ['in effect: none: a refused limit stops the start, as before', 'in effect: none: a refused limit stops the start, as before', 'in effect: none: a refused limit stops the start, as before']
+ok   add (select) sends one list change through the dry run  | {'project': 'demo', 'changes': [{'host': 'copilot', 'key': 'fallback', 'value': ['gpt-6.1-sol']}], 'base_sha256': 'b666f23b5a66440694811b7fedf3edff1f8ced1b9b6aa9edbc42b0103abc8837', 'dry_run': True}
+ok   a second add appends; the pending change replaces the first  | {'project': 'demo', 'changes': [{'host': 'copilot', 'key': 'fallback', 'value': ['gpt-6.1-sol', 'gpt-6.1-terra']}], 'base_sha256': 'b666f23b5a66440694811b7fedf3edff1f8ced1b9b6aa9edbc42b0103abc8837', 'dry_run': True}
+ok   two rows shown  | ['1.\ngpt-6.1-sol (GPT-6.1 Sol)\nMove up\nMove down\nRemove', '2.\ngpt-6.1-terra (GPT-6.1 Terra)\nMove up\nMove down\nRemove']
+ok   first row cannot move up, last cannot move down
+ok   controls carry aria-label and title  | [['Move up', 'Move up'], ['Move down', 'Move down'], ['Remove', 'Remove']]
+ok   down sends the reordered list  | {'project': 'demo', 'changes': [{'host': 'copilot', 'key': 'fallback', 'value': ['gpt-6.1-terra', 'gpt-6.1-sol']}], 'base_sha256': 'b666f23b5a66440694811b7fedf3edff1f8ced1b9b6aa9edbc42b0103abc8837', 'dry_run': True}
+ok   up sends the reordered list  | {'project': 'demo', 'changes': [{'host': 'copilot', 'key': 'fallback', 'value': ['gpt-6.1-sol', 'gpt-6.1-terra']}], 'base_sha256': 'b666f23b5a66440694811b7fedf3edff1f8ced1b9b6aa9edbc42b0103abc8837', 'dry_run': True}
+ok   the file is untouched before Save
+ok   Save writes the list  | b'specifying:\n  parallel: 3\nhosts:\n  copilot:\n    fallback:\n      - gpt-6.1-sol\n      - gpt-6.1-terra\n'
+ok   in effect line with its layer after save  | in effect: gpt-6.1-sol, gpt-6.1-terra (surface project)
+ok   inherit control shown when the project holds a list
+ok   remove sends the shorter list  | {'project': 'demo', 'changes': [{'host': 'copilot', 'key': 'fallback', 'value': ['gpt-6.1-terra']}], 'base_sha256': 'd296f61621e23f96f0653dd686c4d5a68c591df1cd0dd6112ec78f6f7b681d07', 'dry_run': True}
+ok   removing the last model sends null  | {'project': 'demo', 'changes': [{'host': 'copilot', 'key': 'fallback', 'value': None}], 'base_sha256': 'd296f61621e23f96f0653dd686c4d5a68c591df1cd0dd6112ec78f6f7b681d07', 'dry_run': True}
+ok   Save of null removes the key  | b'specifying:\n  parallel: 3\n'
+ok   add (input) on t3code sends the free identifier  | {'project': 'demo', 'changes': [{'host': 't3code', 'key': 'fallback', 'value': ['openai/gpt-6']}], 'base_sha256': 'b666f23b5a66440694811b7fedf3edff1f8ced1b9b6aa9edbc42b0103abc8837', 'dry_run': True}
+ok   inherit typed is sent; the CLI's refusal shown; the list kept  | (['projects/demo/chantier.yaml:7: hosts.t3code.fallback: "inherit" is the parent\'s own model on T3 Code: a fallback names another model'], {'project': 'demo', 'changes': [{'host': 't3code', 'key': 'fallback', 'value': ['openai/gpt-6', 'inherit']}], 'base_sha256': 'b666f23b5a66440694811b7fedf3edff1f8ced1b9b6aa9edbc42b0103abc8837', 'dry_run': True})
+ok   Save writes the t3code list  | b'specifying:\n  parallel: 3\nhosts:\n  t3code:\n    fallback:\n      - openai/gpt-6\n'
+ok   inherit sends null  | {'project': 'demo', 'changes': [{'host': 't3code', 'key': 'fallback', 'value': None}], 'base_sha256': '636ddec9ee219de5afe85b5d66a2dabf43f579975eaf6b11016567af5c51ebe0', 'dry_run': True}
+ok   Save of inherit removes the key  | b'specifying:\n  parallel: 3\n'
+ok   config-fallback.css loaded by the page
+
+0 failed: []
