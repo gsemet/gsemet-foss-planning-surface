@@ -43,6 +43,8 @@ A new line told by the Chief of Staff's watcher and the records it reads; nothin
 - A restarted watcher may tell the same overdue CRs once more (the told set is in memory).
 - A CR told as overdue, then stacked or taken and due again in the same run, is not told again; `status` still shows it.
 - The wake needs a watcher: a host with none, or a board started with `--forge-always` and no watcher, gets the `status` line only.
+- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
+- The first local long-gate run failed on one check of the scenario's `gates` unit (a cancel moves the CR's folder while the gate writes its final log line: `FileNotFoundError` in `commands/gate.py`), in code this change does not touch; the rerun at the same head passed, and CI's scenario was green. It is a race for the Chief of Staff to file.
 - The 30 minutes use the record's timestamps and the machine's clock.
 - A stack taken on the forge side and not yet recorded is still named overdue until `take stack` records it.
 
@@ -70,12 +72,12 @@ The Chief of Staff's watcher prints one new line type. No visual change.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_watch_stack.py`, `test_watch_stream.py` unchanged, the scenario's watcher section
-- [ ] Local gates: `just check`, `just eval-dry-run`
-- [ ] Evidence: the watcher run against a real board, stack batch, two ready CRs, `t` backdated 31 minutes, line once; the Foreman's watcher none
-- [ ] Review: approved at the head
-- [ ] Verified; the local long gate `scenario` passed on Windows
-- [ ] CI green: `just check` on ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario` on ubuntu
+- [x] New or changed tests (they fail on the previous code): `test_watch_stack.py` (new), `test_watch_stream.py` unchanged, the scenario's watcher section 16d
+- [x] Local gates at `8f063e4`: `just check` pass (3510 passed, 39 skipped); `just eval-dry-run` pass (31 of 31)
+- [x] Evidence at `8f063e4`: the watcher run against a real board on a stack batch with two ready CRs and `t` backdated: at 31 minutes one `stack overdue` line in the first block, none in the second, the plain form the same; at 29 minutes none; the Foreman's watcher none; direct mode ends with the direct tail; `status` prints the same words; `events.jsonl`, `forge-journal.jsonl` and `batch.json` byte for byte unchanged (`work/verify.md`)
+- [x] Review: approved at `8a74b97` (the round's worktree, committed as `b3eb387`, rebased as `8f063e4`)
+- [x] Verified at `8f063e4`; the local long gate `scenario` passed at `8f063e4` on Windows
+- [x] CI green at `8f063e4`: `just check` on ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario` on ubuntu
 
 ## Internal references
 
