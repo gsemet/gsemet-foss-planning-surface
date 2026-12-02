@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The main checkout's lag behind its remote is never silent",
+  "summary": "Specified: status prints 'main checkout: <n> behind <remote>/<default> (as of the last fetch)' in any mode, order merged's next: line names the step when behind, and the cards make the post-merge step a duty whose skip carries a reason. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "8e8dc54e74508ae7f158a79647030be87e2b3e90179c0656a085d4f405a230f4",
+    "02-answers.md": "d1e33cbfc25ba61fc1a58d22f0c30755069aefc11363f857326eaa1bccb73aa8",
+    "03-change-spec.md": "a76d67a2aba9a1b880af430973666c6adef3154c216a656768710e173fa20b7b",
+    "intake/request.md": "611bcf235eba349fa511a661d99b4e48240336f15121c85566f8dfcd0743b8b0"
+  },
+  "summarized": "2026-12-02T14:13:28Z"
+}
