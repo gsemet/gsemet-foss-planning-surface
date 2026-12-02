@@ -42,3 +42,14 @@ Spec-writer's reading of the ruling, for the Chief of Staff to correct if it dif
    Why: the constitution anchors every behaviour to an SwRS (section 1); a clip shows a feature
    the user sees, and the writing skill follows rendered syntax, neither of which this change
    touches.
+
+## The owner's word and the Chief of Staff's rulings on the writer's questions (2026-12-02)
+
+5. ovsx-secret-Q5, the go: the owner said "Je suis d'accord. ... Corrige et fait une release .1, et puis tu mets en CR P1 une demande de mise en place de gitleaks" (2026-12-02). The fix goes into batch-11, then the release v1.14.1. The gitleaks set-up is a separate P1 item (`2-backlog/P1/set-up-gitleaks-on-the-repository-and-on`) and is no part of this change; it starts from this change's merged state.
+   Why: the owner asked for the fix and the patch release now, and the full gitleaks set-up apart.
+6. ovsx-secret-Q6, push protection and the vendored rules file: the Driver vendors the file as the writer says. If GitHub push protection refuses the push because of the sample keys inside the file, it stops and reports the exact text; it never uses a bypass. The Chief of Staff's ruling for that case: the vendored copy drops the upstream sample-key lines (the `examples`/test strings of the rules), keeps the sha256 of the upstream file and of the stripped copy in a comment, and the script checks the stripped copy's sha256. Say it in the pull request.
+   Why: sample keys are test data of the upstream project, not part of any rule; dropping them changes no rule.
+7. ovsx-secret-Q7, `generic-api-key`: the guard keeps skipping it, as Open VSX does today. The P1 gitleaks item revisits it.
+   Why: the two matches it gives here are harmless strings, and a guard stricter than the registry's would fail the release for no gain.
+8. ovsx-secret-Q8, where the scan runs: in `just check`, as the writer proposes; 19 to 30 s in a parallel step is accepted.
+   Why: a finding must show before the tag, and `check` runs on every change.

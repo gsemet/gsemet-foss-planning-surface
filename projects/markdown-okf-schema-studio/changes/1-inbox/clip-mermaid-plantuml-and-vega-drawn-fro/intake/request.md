@@ -1,0 +1,7 @@
+# Clip: Mermaid, PlantUML and Vega drawn from external files
+
+A feature clip (the process of docs/demo-video/guidelines/feature-clip-process.guidelines.md: storyboard `clip.md` first, reviewed by the owner before the take and before a render, then the take with the kit, `just clip <name>`, MP4, WebM and GIF) for the owner's request of 2026-12-02: Studio draws Mermaid, PlantUML and Vega-Lite diagrams kept in external files, by the same directive, with a pretty result such as a Sankey diagram.
+
+The owner's answer (2026-12-02): show Mermaid, PlantUML and Vega together. A Sankey exists in Mermaid (`sankey-beta`, in a `.mmd` file), not in the Vega and Vega-Lite shipped; so the clip shows a Mermaid Sankey file (the most striking), a PlantUML file (`.puml`, with an `!include` if it reads well) and a Vega-Lite file (`.vl.json`, a bar or area chart), each by its directive (`{mermaid} a.mmd`, `{uml} a.puml`, `{vega-lite} c.vl.json`) with a caption, the diagrams in the theme's colours (CR-536). Shipped in v1.14.0 (PR #573, #560), the options `:alt:`, `:width:`, `:align:`, `:caption:`, `:name:`.
+
+Destination (the owner's choice, 2026-12-02): the notes of the release v1.14.1 and the docs: MP4 for X and the GitHub release, WebM for the site, GIF for the release-note file and the diagrams' docs page. If the clip is not approved when the release v1.14.1 is prepared, it goes with the next release, never holding the Open VSX fix.
