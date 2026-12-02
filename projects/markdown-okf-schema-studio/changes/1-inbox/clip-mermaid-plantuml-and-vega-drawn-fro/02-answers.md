@@ -47,3 +47,17 @@ Short name: `clip-diagram-files`
       constitution requires of a clip change. `just clip-kit-test` runs in `just check` on the
       shipped `clip.md`.
       Why: a clip films shipped behaviour and changes no rendered syntax.
+5. 2026-12-02, owner, through a questionnaire (relayed by the Chief of Staff), on the spec's two
+   open questions and on the other clip of the same questionnaire:
+   1. **Docs page:** "Uniquement mermaid et vega, 2 types de diagrammes". The GIF goes in two
+      pages only: `docs/user/mermaid.md` (end of "Options") and `docs/user/charts.md` ("Chart
+      files", where the shared options are listed); not in `plantuml.md`. One test of
+      `test/site/siteClips.test.ts` per page.
+   2. **"From a file" on screen:** "Éditeur de texte à côté". The document's text editor beside
+      Studio, the three directives visible in the editor; each pane half the window, so the Sankey
+      gets half. The captions and the framing follow.
+   3. **Theme:** Cream only.
+   4. **Issue comment:** none is posted by the Driver or the Spec-writer; the Chief of Staff
+      proposes any text to the owner.
+   5. **Version drift:** film a Marketplace patch of 1.14.x; a new minor or major on the
+      Marketplace is a stop, reported.

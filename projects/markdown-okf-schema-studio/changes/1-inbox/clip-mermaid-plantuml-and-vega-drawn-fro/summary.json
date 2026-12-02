@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Clip: Mermaid, PlantUML and Vega-Lite drawn from their own files",
-  "summary": "One feature clip, diagram-files-mermaid-plantuml-vega: a Mermaid Sankey (.mmd), a PlantUML diagram (.puml) and a Vega-Lite chart (.vl.json), each from its directive with a caption in the theme colours, filmed on Marketplace v1.14.1; storyboard approved before the take; GIF in the docs.",
+  "summary": "Spec settled: clip diagram-files-mermaid-plantuml-vega, Mermaid Sankey (.mmd), PlantUML (.puml), Vega-Lite (.vl.json) by directives, text editor beside Studio, Cream, Marketplace 1.14.x; storyboard approved before the take; GIF in mermaid.md and charts.md.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "9a27708a4ce9408763df6d71d2a862ff8638f278469add8dbb37770538859786",
-    "02-answers.md": "5c8144db1da6ae2f2bbc6f9c6fb1c048c6bc5e36f5d1e0d103d55fa3294e3c97",
-    "03-change-spec.md": "4b0dd4f78a2f2b9412bbcd3e27e690ac99e3f94d62f3771ccf974766ea9d8883",
+    "01-intent.md": "6301bea78f573a5522325b786f387bf36e776480914935e132fafc5c3f0b0f7c",
+    "02-answers.md": "750f1093f24dd6203c6cb78d5767da271537cbef771eb5d32561cb4ae947c4f7",
+    "03-change-spec.md": "e253f108ce8c9effb8d98cadac5f32342d3d1b1f90c44945325e50f452ef650c",
     "intake/request.md": "f3a54fe807ec7ae6bf08fc7fa69288d40c1439a3a68477d43360f8bca337bb7c"
   },
-  "summarized": "2026-12-02T20:08:13Z"
+  "summarized": "2026-12-02T20:15:38Z"
 }

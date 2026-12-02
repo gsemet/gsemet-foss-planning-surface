@@ -15,7 +15,9 @@ clip-draw-io-and-excalidraw-drawn-from-a`.
 The owner asked for diagrams kept in their own files, "avec des jolis diagrammes genre sankey"
 [1], and then "Faisons les clips" [2]. One feature clip shows that Studio draws a Mermaid Sankey
 from a `.mmd` file, a PlantUML diagram from a `.puml` file and a Vega-Lite chart from a `.vl.json`
-file, each by its own directive with a caption, in the colours of the theme [3, 4.1].
+file, each by its own directive with a caption, in the colours of the theme [3, 4.1]. The
+document's text editor stands beside Studio, so the three directive lines are on screen while the
+drawings appear [5.2].
 
 ## What the shipped version does (read in the code at `a24b009b`, v1.14.1)
 
@@ -42,6 +44,14 @@ file, each by its own directive with a caption, in the colours of the theme [3, 
   absent and writes `extensionVersion` and `extensionSource: "marketplace"` in `check.json`
   (`docs/demo-video/clip-kit/lib/profile.mjs`). It films VS Code `DEFAULT_CODE_VERSION` (1.147.0,
   `lib/platform.mjs`).
+- The kit films one VS Code window with its whole editor area, so two editor groups side by side
+  are filmed together. `docs/demo-video/clips/drag-list-item/scenario.mjs` proves it: its `open`
+  lists the file, which opens as text (no `workbench.editorAssociations` setting); its `setup(t)`,
+  off camera, clicks the text editor, presses `ControlOrMeta+Backslash` (Split Editor Right) and
+  `ControlOrMeta+1`, runs F1 "Reopen Editor With..." then "Markdown OKF-Schema Studio", and checks
+  that exactly one text editor stays beside Studio. The result: Studio in the left group, the text
+  in the right group, each half the window; `t.frameOf()` then finds the preview frame as with
+  Studio alone.
 
 ## The clip [4.1]
 
@@ -50,13 +60,26 @@ file, each by its own directive with a caption, in the colours of the theme [3, 
   `stage/`, the outputs and the evidence of the guideline's "Where things live").
 - One clip, `Length` 5 to 30 s, aim under 20 s; the storyboard format of the guideline's section 2.
   A `Length` over 12 s says why in the review notes (guideline, first paragraph).
-- Version: the Marketplace v1.14.1, no `--vsix` [4.2]. `clip.md`'s `Filmed on` row names the
-  extension version that `check.json` records. A `check.json` with another `extensionVersion` or
-  with `extensionSource` other than `marketplace` is reported, not shipped.
-- Studio alone in reading mode, in Cream (the default of a fresh workspace), every setting at its
-  default; `checks = { editMode: "off", paste: false }`. One zoom, at most 2x; one mark per drawing,
-  in turn, inside the zoom hold; a scroll under the zoom only if the three drawings do not fit in
-  one view (the `advanced-renderings-tour` way). The loop ends on frame 0's view.
+- Version: the Marketplace, no `--vsix` [4.2]: v1.14.1 today, or a later 1.14.x patch if one is
+  published before the take. `clip.md`'s `Filmed on` row names the extension version that
+  `check.json` records. A `check.json` with `extensionSource` other than `marketplace`, or with a
+  version outside 1.14.x (a new minor or major), is a stop: the Driver reports it and nothing is
+  shipped [5.5].
+- **Layout: the text editor beside Studio** [5.2]. `stage/energy-note.md` is open twice in the one
+  window: Studio in reading mode in the left group, the same file in the built-in text editor in
+  the right group, each half the window (the proven `drag-list-item` arrangement). `setup(t)` lays
+  it out off camera with the `drag-list-item` steps above, then waits for the three drawings, puts
+  both panes at the top and parks the pointer off the content. The text editor shows the three
+  directive blocks, each with its `:caption:`; the document is short enough that the editor shows
+  all of them without a scroll. The Sankey gets the width of the Studio half.
+- Cream only (the default of a fresh workspace; `setup` brings the page to Cream if it is not)
+  [5.3]; every setting at its default; `checks = { editMode: "off", paste: false }`.
+- Framing: one zoom, at most 2x, whose rect holds what each beat marks in the editor and in Studio
+  (the whole window when nothing narrower holds both). Per beat, in turn, inside the zoom hold: a
+  mark on the directive lines in the text editor, then a mark on the drawing they give in Studio.
+  The beats' captions name the kind and its file (for example "A **Mermaid** Sankey from its own
+  .mmd file"). Studio scrolls under the zoom only if the three drawings do not fit in its half (the
+  `advanced-renderings-tour` way); the editor does not scroll. The loop ends on frame 0's view.
 - The stage: one neutral Markdown document and the three files it names, small and readable, no
   personal data, no hard-coded colour in any of them (a colour set by the author stays fixed and
   would not show the theme). A starting point the storyboard may change:
@@ -81,6 +104,8 @@ file, each by its own directive with a caption, in the colours of the theme [3, 
   - the Vega-Lite block (`.myst-vega-diagram[data-myst-chart-kind="vega-lite"]`) is rendered with a
     live `.myst-vega-view > svg`;
   - each block shows its caption text;
+  - exactly one text editor is beside Studio, and it shows the `{mermaid}`, `{uml}` and
+    `{vega-lite}` directive lines;
   - every stage file on disk is byte for byte its `stage/` copy, and the workspace holds only the
     stage files.
 - A drawing that differs from this (the Sankey in Tableau10 colours, a file message instead of a
@@ -99,7 +124,8 @@ file, each by its own directive with a caption, in the colours of the theme [3, 
    there and runs one trial take with the same command and step `all` (no `--vsix`). The kit's
    `render` writes the key pictures (`frames/`) beside the draft. The trial proves the guideline's
    points (a) and (d) and the expected result above; (b) and (c) do not apply (no selection, no
-   chord). It shows whether the three drawings fit one view and whether the `!include` reads well.
+   chord). It shows whether the three drawings fit the Studio half (or need a scroll), whether the
+   Sankey reads at half width, and whether the `!include` reads well.
 3. **Hand-back: `blocked approval: storyboard`.** The Driver hands back the path of the draft
    `clip.md` and its pictures. The owner edits the rows marked *(on screen)* and says when done; the
    Driver brings the rest of the file in line. A Sankey finding from step 2 is handed back instead,
@@ -113,7 +139,7 @@ file, each by its own directive with a caption, in the colours of the theme [3, 
      `advanced-renderings-tour` test does, and that each stage file is the shipped file;
    - in `docs/demo-video/clip-kit/lib/check.test.mjs`, the clip's
      `resolveChecks(checks)` equal to `{ editMode: "off", paste: false }`;
-   - the GIF in the docs page (see "Destination").
+   - the GIF in the two docs pages and their two tests (see "Destination").
 5. **Take, render, check.** `just clip diagram-files-mermaid-plantuml-vega all` (no `--vsix`), then
    the guideline's section 6 self-check: every frame of the contact sheet and the named frames, no
    tooltip, no personal name or path, no user name or home folder in any image. A change of text or
@@ -132,11 +158,16 @@ change runs app-window tests on the same machine, and the screen stays unlocked 
 
 ## Destination [4.4]
 
-- **Docs page.** The GIF, as a plain Markdown image with an alt text that says what the clip
-  shows, `![...](../demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.gif)`,
-  under the feature. Proposed: `docs/user/mermaid.md`, at the end of "Options", the section that
-  states the options the three kinds share (question 1). The site build turns it into the looping
-  WebM.
+- **Docs pages: two only** [5.1]. The same GIF, as a plain Markdown image with an alt text that
+  says what the clip shows,
+  `![...](../demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.gif)`,
+  in `docs/user/mermaid.md` at the end of "Options" and in `docs/user/charts.md` at the end of
+  "Chart files" (the section that lists the shared options). Not in `docs/user/plantuml.md`. The
+  site build turns each into the looping WebM.
+- **Their tests.** In `test/site/siteClips.test.ts`, one test per page, as "the shipped editing
+  page plays the renderings tour clip as video" does: the shipped `mermaid.md`, then the shipped
+  `charts.md`, rendered and passed through `clipVideos`, holds a `<video>` of
+  `diagram-files-mermaid-plantuml-vega.webm` with its poster and the GIF as fallback.
 - **Videos page.** Automatic: `videos.html` lists every clip with a WebM; its title is the clip's
   first `Text 1` row.
 - **MP4.** For the owner's post; the next release's notes may carry the clip (release-process
@@ -153,7 +184,10 @@ change runs app-window tests on the same machine, and the screen stays unlocked 
   and `test: check the diagram files clip storyboard` (the two test files); no scope on `docs` or
   `test`; attribution as `.agents/guidelines/git-commit-message.guidelines.md` says. Explicit paths
   only; the outputs and pictures go to Git LFS through `.gitattributes`; nothing under `out/`.
-- `just clip-kit-test` (in `just check`) runs the new test on the shipped `clip.md`.
+- `just clip-kit-test` (in `just check`) runs the new test on the shipped `clip.md`; the unit
+  tests of `just check` run the two new `siteClips.test.ts` tests.
+- **Issue comment:** none. This CR has no `issue:` line; neither the Driver nor the Spec-writer
+  posts on any issue; the Chief of Staff proposes any text to the owner [5.4].
 - `just preflight` passes (constitution, section 4; on Windows its static and security stages).
   The PR's CI: the simulated jobs and `security`; the visual jobs are skipped (`docs/` is not in
   `scripts/visual-scope-paths.txt`).
@@ -162,33 +196,17 @@ change runs app-window tests on the same machine, and the screen stays unlocked 
 
 - The draw.io and Excalidraw clip (its own CR, before this one).
 - Vega (`.vg.json`), the image-link form, data files, the click that opens a file, the edit mode,
-  a theme switch, the `useJar` PlantUML pipeline.
+  a theme other than Cream, a theme switch, the `useJar` PlantUML pipeline.
+- The GIF in `docs/user/plantuml.md`.
 - Release notes, the announcement thread, the README, the writing skill, `src/`, `requirements/`.
 - A newer VS Code than `DEFAULT_CODE_VERSION`.
 
 ## Evidence
 
-- Step 2: the trial's `check.json` (`extensionSource: "marketplace"`, `extensionVersion: "1.14.1"`)
+- Step 2: the trial's `check.json` (`extensionSource: "marketplace"`, `extensionVersion` 1.14.x)
   and its key pictures, beside the draft in the CR's work folder.
 - Step 3: the owner's approval of the storyboard, recorded in the CR's status.
 - At the PR's head: `check.json` with every line of the guideline's section 6 passing, `verify`
   passed, the contact sheet and the named frames read; `just check` (with `clip-kit-test`) and
-  `just preflight` green; the PR's CI green.
+  `just preflight` green (with the two `siteClips.test.ts` tests); the PR's CI green.
 - The PR body with the GIF inline and the MP4 and WebM links at the head.
-
-## Questions for the Chief of Staff
-
-1. **Docs page.** The three kinds have three pages (`docs/user/mermaid.md`, `plantuml.md`,
-   `charts.md`). Where does the GIF go?
-   - (recommended) `mermaid.md`, end of "Options" (the section on what the three share; the Sankey
-     is the clip's centre);
-   - the same GIF in each of the three pages, under its file section;
-   - `charts.md`, "Chart files".
-2. **How the screen says "a file".** In reading mode the page shows the drawings, not the directive
-   lines.
-   - (recommended) Studio alone, whole window; the captions name the file kind (for example "A
-     **Mermaid** Sankey, from its own .mmd file"), so the Sankey keeps the space;
-   - the document's text editor beside Studio, the three directive lines in view (half the width
-     for the drawings; the trial says whether the Sankey still reads);
-   - Studio alone, and a last beat where a click on the Sankey opens `energy.mmd` (a second
-     editor in the clip, and the loop must come back to frame 0).
