@@ -114,21 +114,21 @@ instead of a zoom at 1x; three shorter marks in turn, instead of two long ones a
 - **Marks 2 and 3 in the view**: the scenario computes the part of the window the zoomed view shows
   above the caption band with the kit's formulas, and the take fails if mark 2 or mark 3 is not
   inside it.
-- **Marketplace install** (proved by take 2, re-proved by take 3: to fill): `setup` with no `--vsix`
+- **Marketplace install** (proved by take 2, re-proved by take 3): `setup` with no `--vsix`
   installed extension 1.14.1; `check.json` reads `extensionVersion` 1.14.1, `extensionSource`
   `marketplace`, and `vsce show` served 1.14.1 at the time. VS Code 1.147.0 (pinned), device scale
   1.75.
-- **Half-width layout** (proved by take 2, re-proved by take 3: to fill): the two editor groups are
+- **Half-width layout** (proved by take 2, re-proved by take 3): the two editor groups are
   579 and 581 CSS px wide in an editor area of 1161 px, before and after "View: Reset Editor Group
   Sizes" run through the Command Palette.
-- **Render and redraw times** (proved by take 2, re-proved by take 3: to fill): both drawings are
+- **Render and redraw times** (proved by take 2, re-proved by take 3): both drawings are
   `rendered` at the end of `setup`; after the write of the saved `flow.drawio` the new picture shows
   723 ms later in take 2 (715 ms in take 1), but 1004 ms and 1156 ms in the two failed attempts of
   take 3: the redraw takes about 0.7 s in take 2 and about 1.0 to 1.16 s in take 3, a real timing on
   this setup. In this storyboard the file is written at 3.2 s and the picture shows at about 4.2 to
   4.4 s, before mark 3 at 4.6 s; the scenario records the redraw time and fails the take, as a finding
   against the feature, if the redraw is later than 4.6 s.
-- **Frame rate** (proved by take 2, re-proved by take 3: to fill): the screencast gave 2 frames in
+- **Frame rate** (proved by take 2, re-proved by take 3): the screencast gave 2 frames in
   14 s (0.1 raw fps: the screen is static but for the redraw); the kit retimes them to 30 fps, so
   the storyboard's 24 fps holds. The redraw is a cut between two frames, not an animation; the zoom
   and the marks are drawn by the render, at 24 fps.
@@ -143,9 +143,16 @@ instead of a zoom at 1x; three shorter marks in turn, instead of two long ones a
 - Which change is filmed (proposal): the draw.io flow gains a Review step between Draft and
   Publish (in the saved file, in violet). The Excalidraw sketch does not change.
 - `check` passes every line in take 2 (MP4 0.41 MB, WebM 0.27 MB, GIF 1.4 MB at 960 px and 12 fps,
-  loop seam SSIM 0.993); take 3: (to fill).
+  loop seam SSIM 0.993); take 3: every line passes (MP4 0.46 MB, WebM 0.33 MB, GIF 1.37 MB at 960 px and 12 fps, loop seam SSIM 0.995).
 
-Measured by the take 3: (to fill)
+Measured by the take 3 (2026-12-02, after two takes the scenario's own redraw guard refused, see below):
+
+- Extension 1.14.1 from the Marketplace (`extensionSource` marketplace), VS Code 1.147.0, device scale 1.75.
+- Groups 579 and 581 CSS px in an editor area of 1161 px, before and after "View: Reset Editor Group Sizes".
+- Zoom rect 651 x 366 CSS px (the two drawings with their captions, expanded), kit scale min(2, 1.80, 1.55) = **1.55**.
+- Redraw after the write of the saved file: 663 ms in the accepted take. The two refused takes measured 1004 ms and 1156 ms, so the redraw on this machine ranges from 0.66 to 1.16 s; the storyboard writes the file at 3.2 s and starts mark 3 at 4.6 s, which holds for all three.
+- Frame 0 shows no pointer and no mark; the logo sits clear of the tab bar's icons (editor actions hidden).
+- Length 8.5 s, playback rate 1.006, 2 screencast frames retimed to 30 fps, 24 fps in the clip.
 
 - Not filmed: the edit of the diagram in draw.io (the scenario writes the saved file), the two-pane
   layout (made off camera).
