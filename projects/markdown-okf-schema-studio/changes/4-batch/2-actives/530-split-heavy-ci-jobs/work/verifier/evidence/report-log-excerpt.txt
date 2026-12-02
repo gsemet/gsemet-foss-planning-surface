@@ -1,0 +1,38 @@
+##[group]Run just ci-report all
+just ci-report all
+shell: /usr/bin/bash -e {0}
+env:
+  STUDIO_NPM: npm --registry=https://registry.npmjs.org/
+  STUDIO_E2E_RUN_ID: 46800303172
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+##[endgroup]
+visual part 1: passed, 278 scenarios, 357 s
+visual part 2: passed, 256 scenarios, 429 s
+visual parts: merged
+integration part 1: passed, kept attempt 1 (e2e-integration-1-attempt-1)
+integration part 2: passed, kept attempt 1 (e2e-integration-2-attempt-1)
+integration parts: passed
+
+> markdown-okf-schema-studio@1.13.0 compile
+> tsc -p .
+
+
+> markdown-okf-schema-studio@1.13.0 review:finish
+> node out/test/integration/review-index.js
+
+Review index: /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/reports/e2e/REVIEW.md
+PO gallery: /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/reports/e2e/GALLERY.md
+checkbox-e2e: keep 1 (0 protected), removed 0
+frontmatter-e2e: keep 1 (0 protected), removed 0
+real-input: keep 1 (0 protected), removed 0
+reload-e2e: keep 1 (0 protected), removed 0
+scroll-e2e: keep 1 (0 protected), removed 0
+untrusted-e2e: keep 1 (0 protected), removed 0
+Removed 0 old run folders under out/reports (keep 5 per kind).
+acceptance trust-security: kept attempt 1 (e2e-acceptance-trust-security-attempt-1)
+ok     visual
+ok     integration
+ok     acceptance
+ok     review-index
+ci-report: passed
+##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

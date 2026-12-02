@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "command": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node /home/runner/work/markdown-okf-schema-studio/markdown-okf-schema-studio/out/test/integration/run-tests.js --part 2",
+  "campaignCommand": "just ci-integration",
+  "runId": "46800303172",
+  "instanceId": "20261202T031024Z-c904d5ab",
+  "campaignStartedAt": "2026-12-02T03:10:16.463Z",
+  "startedAt": "2026-12-02T03:10:24.655Z",
+  "revision": "ca022902a7cbd19c5989b137ee71d9ec84cb9608",
+  "dirty": false,
+  "scope": "all",
+  "part": "2",
+  "completedAt": "2026-12-02T03:18:44.928Z"
+}
