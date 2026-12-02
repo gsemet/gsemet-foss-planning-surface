@@ -19,3 +19,11 @@ Grilled by a Griller session in T3 Code, 2026-12-02, in French; recorded in Engl
 7. t3-eval-Q7: **Scope of the port.** C (not the recommended A): all the campaigns. The common kit (setup, the operator, the audit, the judge, the cost) and every campaign's runbook (`full`, `real-foreman`, `real-direct`, `claude-planted`, `ticket-summary`) run from T3 Code in this CR, real-foreman's modes included; the proving run before v0.16.0 is real-foreman in stack mode. `evals-rework` (host-named campaigns) stays a CR of its own.
 
 8. t3-eval-Q8: **Claude Desktop after the port.** A: both hosts stay supported. Each runbook says, for each host-specific step (Auto-fix, the folder's trust, the 10-message limit, starting the Foreman), what to do on Claude Desktop and on T3 Code; the report names its host, and only runs of the same host compare line by line.
+
+9. t3-eval-Q9: **Timing.** A: nothing is cut. The CR is meant to join batch-33; the v0.16.0 release (CR-524) waits for the whole port and then the real-foreman stack run, even if that goes past tonight.
+
+10. t3-eval-Q10: **The untested T3 Code host rows.** A: the run puts them to the test. The report lists each T3 Code host row the run exercised: one done as the row says turns `proved`, with the report as its proof; one that fails is a finding, and the run fails when a runbook step cannot be done as the runbook says.
+
+Grilled enough (2026-12-02, the owner): yes, after the full restatement. The Chief of Staff marks it for the running batch, has it specified and has it join.
+
+Destination: running batch batch-33.

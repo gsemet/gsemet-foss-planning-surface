@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Run an eval campaign from T3 Code, real-foreman first",
+  "summary": "Grilled (10 answers): port the whole eval kit and every campaign to T3 Code, full audit and scorecard, operator launched remotely by the Chief of Staff; v0.16.0 waits for a passing real-foreman stack run. Destination: running batch batch-33, to specify.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a89eb7ee5f50653213b66792e4856d2b4d7ac51d34af936ffec23c3e441758bf",
+    "02-answers.md": "22f1109839e6257e2d024248570f6228cca83d0fbb7b194945b72aae917b8dc7",
+    "intake/request.md": "bcf503f8c77bac0220362f02f1c80a85747c7bfc645b23354d6fb199f9629e1f"
+  },
+  "summarized": "2026-12-02T11:41:11Z"
+}
