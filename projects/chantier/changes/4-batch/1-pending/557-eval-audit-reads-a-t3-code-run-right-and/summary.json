@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Eval audit reads a T3 Code run, a stack merge and a cleanup right",
+  "summary": "Specified: the eval audit resolves T3 task ids and skips agent clears, reads a native stack merge (J5) and the CLI's cleanup end state (J14), and accepts the J1 brief line without its final period. No open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "7fe47cc01c9f9a2cae392495d4b68b0fe99983daefbbb7ec346292782e3571d9",
+    "02-answers.md": "a60842e9bc6b683a87299f8aa09b6d81a7c65306cc24370b516f098bece69074",
+    "03-change-spec.md": "540b0be13f0b11db5d0838f6e777347d4fce56e23f4f319975056d0cb011ae0c",
+    "intake/request.md": "7fe47cc01c9f9a2cae392495d4b68b0fe99983daefbbb7ec346292782e3571d9"
+  },
+  "summarized": "2026-12-02T19:20:42Z"
+}
