@@ -13,3 +13,11 @@ Short name: `stack-upkeep`
 4. stack-upkeep-Q4: **Roots and merges out of order.** A: one stack at a time per batch. A CR that turns ready, a root on the default branch included, joins the top of the standing stack (above its dependencies, in readiness order); after a partial merge what remains is the next stack and newly ready CRs go on top of it; a PR the owner merges outside the stack is recorded as any merge and the stack is restacked without it. Unchanged: a fix CR, a held CR, a CR truly alone and a release keep today's rules.
 
 5. stack-upkeep-Q5: **The owner learns the stack's state.** The owner, in their words: "La stack est déclarée dans le mini status ou le status à la demande. À chaque fois qu'une stack est prête tu peux réveiller le cos pour qu'il le dise." So: the stack as it stands (its top PR to merge, how many PRs are mergeable) is shown in the Chief of Staff's mini status and in `status`; each time a stack becomes ready to merge, a new one or the standing one whose mergeable part grew, the Chief of Staff is woken and says it to the owner. No separate question per CR.
+
+# Restatement and destination (2026-12-02)
+
+Restated in full to the owner (the six changes above, what stays unchanged, the scope: after CR-534, same files, extending its threshold to one CR beside a standing stack; no batch-33 CR touched; a possible `AGENTS.md` watcher/hub rule named by the spec; tests few, parametrized, in existing files (`tests/test_stack_due.py`, `tests/test_next_advice.py`), within `just test`'s 30 s allowance; the briefs' byte ceilings kept; a card sentence changed only where an old one becomes false). The owner: "grillé assez", A.
+
+Destination: running batch batch-33 (the owner, 2026-12-02: « une fois grillé tu mets dans le batch en cours »). The Chief of Staff marks it, has it specified and joins it, after CR-534.
+
+Grilled enough: the owner said "grillé assez" after the full restatement (2026-12-02), the Griller reported it to the Chief of Staff.
