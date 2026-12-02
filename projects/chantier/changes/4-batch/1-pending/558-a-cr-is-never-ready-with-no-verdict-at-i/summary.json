@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A CR is never ready with no verdict at its head after a restack",
+  "summary": "Specified: the ready line lists a missing VERIFIED verdict by head, a second --conflict ship at the same head voids nothing more, and the stack driver's card forbids cutting ship's output.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "08f6e929adb84015bf5c335b5e17dca876f9c55422ac7cfca780f7419bebec24",
+    "02-answers.md": "31f90792b23853126893b0a26498e52bdd52a2213d8f0cf0366451d82974d43a",
+    "03-change-spec.md": "d24827e7d1d882178a6466c5dcb586ca7a401085013e2096abda0ec2e1b2921b",
+    "intake/request.md": "08f6e929adb84015bf5c335b5e17dca876f9c55422ac7cfca780f7419bebec24"
+  },
+  "summarized": "2026-12-02T19:19:25Z"
+}
