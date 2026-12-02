@@ -12,3 +12,7 @@ Grilled enough: yes.
 
 - Q6 (taken for the owner) Confirmed: the rule applies to every starter named in Q2, including the Chief of Staff's spec-writer, spec-critic and demo-explorer starts, one sentence each.
 - Q7 (taken for the owner) Each pinned brief byte figure in `test_brief_bytes.py` rises by the added bytes only, rounded up to the next 100; none must stay fixed.
+- Q8 (taken for the owner, from the critic) The restart sentences (`grill-specify.md`, `grill-critic-steps.md`, `concepts.md`) follow the rule: run `brief` again, pass its output unchanged.
+- Q9 (taken for the owner) The `start-retro-critic`, `start-spec-writer` and `start-spec-critic` rows of the three hosts all say the prompt is `brief <role>`'s output, unchanged.
+- Q10 (taken for the owner) `playbook`'s `prompt, first line:` lines and their test stay as they are.
+- Q11 (taken for the owner) The stack driver card's "work folder" clause is reworded to a place its own facts give, else removed.

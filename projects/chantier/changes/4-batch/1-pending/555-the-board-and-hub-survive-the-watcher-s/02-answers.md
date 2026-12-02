@@ -13,3 +13,5 @@ Grilled enough: yes.
 
 - Q7 (taken for the owner) If the proof shows the Monitor's job refuses a breakaway (PermissionError), the Driver stops, the CR says so with the proof, and no other mechanism (Task Scheduler, WMI, a launcher) is built without the user's word.
 - Q8 (taken for the owner) The watcher's lock refuses a second watcher of one session, so there is no overlap: the row says to re-arm at the expiry and relies on the surviving board and the watcher's re-link from its cursor to lose no event.
+- Q9 (taken for the owner) The Driver proves the spawn and `chantier webui` under Monitor; the real watcher across an expiry is proved by the next eval's report only.
+- Q10 (taken for the owner) The tests and the AGENTS.md clause are written after the proof names the mechanism (job or tree kill); a tree kill is "another cause" of Q1.

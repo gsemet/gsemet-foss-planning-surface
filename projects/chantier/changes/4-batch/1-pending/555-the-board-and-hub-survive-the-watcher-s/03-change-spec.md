@@ -4,17 +4,17 @@
 
 On T3 Code, the web board and the forge hub (one process, `chantier serve`) must stay up when the watcher's `Monitor` ends. Today they go down at each 30-minute expiry. In eval run 6 the run saw six board PIDs, one per Monitor. At each expiry `status` said `forge hub: none running` while `foreman watch: running`, so no forge event (merge, red CI, conflict, wait cleared) reached the Foreman until the operator re-armed the watcher.
 
-After this CR, on Windows, a board that a watcher (or `chantier webui`) starts is not part of the watcher's job, so the end of the watcher's `Monitor` does not take it down. The board still stops by its own rules. The `run-watcher` host row tells the session how to re-arm the watcher before the expiry.
+After this CR, on Windows, a board that a watcher (or `chantier webui`) starts is not part of the watcher's job, so the end of the watcher's `Monitor` does not take it down. The board still stops by its own rules. The `run-watcher` host row tells the session that the board outlives the expiry and that a watcher re-armed at the expiry links to it from the cursor in its printed command.
 
-The cause is probable, not proved: `spawn()` in `skills/chantier/scripts/cli/src/chantier/hub/feed.py` starts the board with `CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW` and no breakaway from the job the host's `Monitor` puts the watcher in. The host kills the job, and the board with it. Proving it is the first step of the work (decision Q1).
+The cause is probable, not proved: `spawn()` in `skills/chantier/scripts/cli/src/chantier/hub/feed.py` starts the board with `CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW` and no breakaway from the job the host's `Monitor` puts the watcher in. That the host's end of the `Monitor` stops the board is seen (`docs/proofs/t3code.md`); whether it does so by the job or by a kill of the process tree by parent PID is not known. Proving the mechanism is the first step of the work (decision Q1); the tests of Part 5 and the `AGENTS.md` clause of Part 4 are written, or kept, only after Part 1 names it. A tree kill is "another cause" of Q1: the CR then fixes that proved cause and says so.
 
 ## What changes
 
 ### 1. Prove the cause, on Windows, with T3 Code's `Monitor` (first, before any code change)
 
 - A small test of the spawn: under `Monitor`, a process starts a child with `feed.spawn`'s current flags and a child with the breakaway added (a throwaway child that only writes its PID to a file and sleeps). The `Monitor` is left to expire. After the expiry, the two children are checked by PID: which one is gone and which one lives.
-- Then the real expiry: the real watcher (`watch --stream`, started by the host row's way) under `Monitor`, with its longest timeout (30 minutes), the board it starts recorded by PID in `server.json`; at the expiry, whether that PID lives, and what `status` says.
-- Record both results (commands, PIDs, what was seen, the date, the head) in the CR's notes, and in the `run-watcher` section of `docs/proofs/t3code.md` as what was seen, marked untested as the file does today.
+- Then the board through the same `feed.spawn` under `Monitor`: the Driver runs `chantier webui` under `Monitor` with its longest timeout (30 minutes), the board's PID recorded in `server.json`; at the expiry, whether that PID lives, and what `status` says. A Driver does not hold the seat, so the watcher's own start of the board (`hub/watch_seat.py`) and its re-link are not exercised by the Driver: the proof of the real watcher across an expiry is the next eval's report (decision Q9), and the CR claims no more.
+- Record the results (commands, PIDs, what was seen, the date, the head) in the CR's notes, and in the `run-watcher` section of `docs/proofs/t3code.md` as what was seen, marked untested as the file does today.
 - If the proof shows a cause other than the job's breakaway, the CR fixes the proved cause and says so in its notes (decision Q1). Parts 2 and 4 below then name that cause instead; the rest stands.
 - The throwaway children are the test's own: it stops them by the PID it recorded, never by name or pattern (floor 10).
 
@@ -28,8 +28,8 @@ The cause is probable, not proved: `spawn()` in `skills/chantier/scripts/cli/src
 
 ### 3. The `run-watcher` host row, `skills/chantier/references/hosts/t3code.json`
 
-- The `Monitor` way's `means` say how to re-arm before the expiry, in the way that works as the proof shows: either an overlap the watcher's lock (`chantier/watch-<project>/<session>.lock`, `hub/lock.py`, `WatcherLock`) allows, or, when the lock refuses a second watcher of the same session, a re-arm at the expiry that finds the board up. The text names which one and why, from the proof's result. The way keeps its present lines on "no batch running or paused: do not arm it again at its expiry".
-- The row and the way stay `untested` (decision Q4): they turn `proved` only by a later eval's report that shows the board up across an expiry, never by this CR. The row's text says the board outlives the expiry on Windows as built, not as proved.
+- The `Monitor` way keeps its line "At its expiry, while a batch runs or is paused, run again the command the last `still watching` line printed" and says, in the line that follows it or in place of one, that the board outlives the expiry and the re-armed watcher links to it from the cursor in that command. No re-arm before the expiry (decision Q8): the watcher's lock (`hub/watch.py` calls `self.own.acquire()` and ignores a `False`, `hub/lock.py`) is advisory, not a refusal, so a second watcher of the same session would start beside the first and could print duplicate blocks. The way keeps its present lines on "no batch running or paused: do not arm it again at its expiry".
+- The row and the way stay `untested` (decision Q4): they turn `proved` only by a later eval's report that shows the board up across an expiry, never by this CR. The row's `means` say only what the board does; no word of the proof's state goes in a `means` line (`test_means_carry_no_history` refuses `proved` and `untested` there): the mark and the printed sentence carry it.
 - The row's limits (`skills/chantier/scripts/cli/tests/test_host_rows.py`): 2 to 4 `means` per row and per way, 160 characters at most per line; the row already has 4. The new text fits the way's lines or replaces lines, and never adds a fifth.
 - `docs/proofs/t3code.md`, `## run-watcher`: adds what was seen at the proof (part 1) and the line that the row turns `proved` only by an eval's report. The `## run-watcher` heading stays (a test checks every capability is a heading there).
 - The other host rows and files (`claude-code.json`, `copilot.json`) are not changed by this CR.
@@ -42,7 +42,7 @@ The cause is probable, not proved: `spawn()` in `skills/chantier/scripts/cli/src
 
 - `skills/chantier/scripts/cli/tests/test_watch_board.py`, `test_the_start_is_detached_on_each_system`: on Windows the asserted flags become `CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW | CREATE_BREAKAWAY_FROM_JOB`, still without `DETACHED_PROCESS` and without `start_new_session`; the macOS and Linux branch is unchanged. This one is the unit test with a faked `Popen`; it runs everywhere.
 - A real spawn test on Windows (decision Q6), in the test suite `just check` runs, skipped where the system is not Windows: it creates a job object of its own (`ctypes`, kill-on-close, breakaway allowed), puts a launcher process in it, which calls `feed.spawn` for a child that sleeps and records its PID; it closes the job, so the launcher dies, and checks that the child is alive; then stops the child by the PID it recorded. The same test without the breakaway shows the child dead (the control, so the test proves something). It is fast (seconds) and stays within `just test`'s budget. A job that a CI runner already holds around the whole run must not make it fail for a reason of the runner: the test builds its own job and never depends on the runner's.
-- `test_host_rows.py`: `test_the_t3code_watcher_row_names_its_task_and_its_ways` adds the checks of the new text (the re-arm before the expiry; the row and ways still `untested`).
+- `test_host_rows.py`: `test_the_t3code_watcher_row_names_its_task_and_its_ways` adds the checks of the new text (the board outlives the expiry and the re-armed watcher links from the cursor; the row and ways still `untested`).
 - `test_brief_bytes.py` measures briefs against host rows; if the new row text moves a measured size, the test is updated with the measure, not loosened.
 - `just check` passes on the three systems; the fix is tested on Windows (the real spawn test, and the proof of part 1 with T3 Code's `Monitor`).
 
@@ -72,7 +72,9 @@ The cause is probable, not proved: `spawn()` in `skills/chantier/scripts/cli/src
 - `AGENTS.md` names the breakaway.
 - The PR's Known gaps say the row is not proved: only an eval's report showing the board up across an expiry proves it.
 
-## Questions for the Chief of Staff
+## Further decisions (taken for the owner, `02-answers.md` Q7 to Q10)
 
-1. If the proof shows that the `Monitor`'s job does not allow a breakaway (`CREATE_BREAKAWAY_FROM_JOB` refused, `PermissionError`), the cause is the job but this fix cannot work. `02-answers.md` fixes "the proved cause" only. Cautious default taken: the Driver stops there and the CR says so, with the proof, and no other mechanism (Task Scheduler, WMI, a launcher service) is built without the user's word. Right?
-2. If the watcher's lock refuses a second watcher of the same session (it likely does: it is a try-lock on one file per project and session), "an overlap the watcher's lock allows" does not exist. Cautious default taken: the row then says to re-arm at the expiry, and relies on the surviving board and the watcher's link from its cursor to lose no event. Right?
+- Q8 The row says to re-arm at the expiry, never before (the watcher's lock is advisory); the surviving board and the re-link from the cursor lose no event. (Part 3.)
+- Q9 The Driver proves the spawn and `chantier webui` under `Monitor`; the real watcher across an expiry is proved by the next eval's report only. (Part 1.)
+- Q7 If the job refuses a breakaway (`PermissionError`), the Driver stops, the CR says so with the proof, and no other mechanism (Task Scheduler, WMI, a launcher service) is built without the user's word. (Parts 1, 2.)
+- Q10 The tests of Part 5 and the `AGENTS.md` clause of Part 4 are written after Part 1 names the mechanism (job or tree kill). (Parts 4, 5.)
