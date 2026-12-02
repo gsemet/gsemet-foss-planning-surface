@@ -26,3 +26,52 @@ fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
 > node scripts/check-use-case-diagrams.mjs requirements
 
 use case diagrams: 96 StRS checked, all parse (Mermaid 12.2.0)
+== head-run1:  31
+check:   release-notes-check    passed   0.8 s
+check:   unit                   passed   88.1 s
+check:   contracts              passed   2.4 s
+check:   security               passed   41.8 s
+check: total wall time 157.1 s
+check: passed
+== head-run2:  31
+check:   release-notes-check    passed   0.8 s
+check:   unit                   passed   77.9 s
+check:   contracts              passed   3.5 s
+check:   security               passed   29.0 s
+check: total wall time 149.2 s
+check: passed
+== headS1-run1:  31
+check:   release-notes-check    passed   0.7 s
+check:   unit                   passed   82.7 s
+check:   contracts              passed   2.8 s
+check:   security               passed   36.3 s
+check: total wall time 195.5 s
+check: passed
+== headS1-run2:  31
+check:   release-notes-check    passed   0.9 s
+check:   unit                   passed   108.9 s
+check:   contracts              passed   3.5 s
+check:   security               passed   42.6 s
+check: total wall time 176.9 s
+check: passed
+== headS1-run3:  31
+check:   release-notes-check    passed   0.4 s
+check:   unit                   passed   83.1 s
+check:   contracts              passed   3.2 s
+check:   security               passed   34.6 s
+check: total wall time 155.8 s
+check: passed
+== headS2-run1:  31
+check:   release-notes-check    passed   0.8 s
+check:   unit                   passed   297.7 s
+check:   contracts              passed   2.9 s
+check:   security               passed   42.8 s
+check: total wall time 314.1 s
+check: passed
+== headS2-run2:  31
+check:   release-notes-check    passed   1.7 s
+check:   unit                   passed   117.1 s
+check:   contracts              passed   4.4 s
+check:   security               passed   48.0 s
+check: total wall time 187.6 s
+check: passed
