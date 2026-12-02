@@ -1,0 +1,28 @@
+topic ci: CI runs on the pushed head (cr-driver, stack-driver, release-driver)
+--- references/topics/ci.md ---
+# CI
+
+While CI runs, do everything that needs no result first: `pr-body.md` and the description as far as they go, the archive's `delivery.md` when `take` printed an archive path, your notes. Then one long wait: start the forge's watch (`gh pr checks <pr> --watch`, `glab ci status --live`) as one command in a background shell, run `lease <unit> hold --lease <n>`, end your turn (`$CHANTIER host end-turn-background`), and let the command's end wake you; no look in between. A Monitor tool used from a subagent is unproved; use the background shell.
+- The only source: a claim about CI (running, green, red or none) comes from the forge's list of checks for the PR at the pushed head (`gh pr checks <pr>`, `glab ci list`). The project's files, its rules, an earlier Driver's note and a guess are no source.
+- The head first: confirm the PR's head on the forge is the head you pushed (`gh pr view <pr> --json headRefOid`). Checks for an older commit prove nothing.
+- Judge by the project's rules: a skipped job is never green; a job also red on the default branch is not the CR's (note it); an infrastructure failure or a flake: `help trouble-remote`; the rest is a round, with a `debugger` first when the cause is not plain.
+- The note names the command and the head: `CI: gh pr checks 12 at abc1234: test pass`. The body's CI box says the same, in the template's words.
+- A failure is never taken whole: `gh run view <run> --log-failed > <work folder>/ci-<run>.log`, then Grep or Read with an offset, or give it to a `debugger`.
+- A stack driver's "PR" is its pushed branch's, the stack's top.
+--- references/topics/ci-no-check.md ---
+# When CI lists no check
+
+- The rules do not replace the look: even when they say the project has no CI, the claim comes from the forge's list; the rules only say how to judge it. A list that contradicts them (a check where they say none, none where they say some) is said in a `note`.
+- "No CI" needs two looks a minute apart. An empty first look, or a watch that ends at once because no check is reported yet, is no conclusion: a forge registers its checks a few seconds after the push. Say "No CI" only when a second look, a minute or more after the push, still lists no check at the same head. Fill that minute with the work that needs no CI result. A second look that lists checks leads to the normal long wait (`help ci`).
+- When that work ends before a minute has passed since the push, run one bounded wait, once (for instance a single `sleep` of the seconds that remain), then take the second look. At most once per pushed head, never a loop.
+- The note: `CI: no check listed at abc1234 (gh pr checks 12, two looks, the second a minute after the push)`.
+--- references/topics/ci-beside-gate.md ---
+# CI beside the long gate
+
+- The project's rules name a pipeline job as the long gate: run no `gate`. Push and open the PR after the approved round (the first push starts the job; `ship`'s `off: no long gate passed at <sha>` is expected), read CI (`help ci`), and once that job is green at the PR's head with the `VERIFIED` verdict there, `handback <cr> ready <link> … --no-gate "<the rule>"`, quoting the rule. A red run of that job is a red CI job: a round. A rebase needs no gate carry: the job runs again at the pushed head. GitLab and Copilot: unproved.
+- The `ci: beside the long gate` line (a CR Driver only): after the approved round, the commit and the rebase, push, open or update the PR as a draft (the audit pass on `pr-body.md` first), `ship`, then start the long gate (`$CHANTIER gate <cr> <name>…`) and the CI watch (`gh pr checks <pr> --watch --fail-fast`; GitLab `glab ci status --live`, unproved), each in its own background shell, do what needs neither, and end your turn: the first to end wakes you.
+  - A red job that is the CR's: at once `gate <cr> --stop` (recorded `stopped`, not a round), a `note` naming the job and the head, the log to `<work folder>/ci-<run>.log`, a `debugger`, the next round.
+  - An infrastructure failure, or a job also red on the default branch: `help trouble-remote`; the gate is not stopped.
+  - The gate fails first: a round, and stop the CI watch's shell by its id. The gate passes first: wait for CI, and the reverse. Both done, the gate passed and CI green or judged by the rules: the `verifier` at the pushed head.
+  - The early push of an existing PR (`help conflicts-early-push`) uses the same outcomes.
+- With that line, read from the forge's checks the systems CI covers (a job name such as `just check (ubuntu-latest)` names its system) and compare them with the system the long gate ran on. Known gaps gets one bullet naming the systems only CI covers, for example "The long gate ran on Windows only; Linux and macOS are covered by CI alone." A forge that lists no check gives no such bullet.

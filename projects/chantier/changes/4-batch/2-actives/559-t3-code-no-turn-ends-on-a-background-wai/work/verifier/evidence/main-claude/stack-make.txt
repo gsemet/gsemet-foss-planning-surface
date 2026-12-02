@@ -1,0 +1,16 @@
+topic stack-make: making the stack, the five checks, the local gate at the top (stack-driver)
+--- references/topics/stack-make.md ---
+# Making the stack
+
+- Once two CRs are handed back ready with PRs, and the stack can form (ordered, restacked, pushed, shipped, CI green at the top), create the native stack with the means your prompt names: the `gh stack` extension, or `$CHANTIER forge-stack create` when the user declined it (it retargets the PRs whose base is not the record's, then creates the stack; never a retarget by hand). Bottom to top, CRs not handed back ready on top as drafts. A means that is not available as named is an `anomaly` with the exact text: no other means without the user's word.
+- Then, after the chain check, turn every PR of the mergeable part ready (`gh pr ready`), never one whose line says `do not merge:`, and record right after: `$CHANTIER stack --out-of-draft <cr>…`. On GitLab the means is always `forge-stack create` (the MRs of the mergeable part: `glab mr update <iid> --ready`, drafts on top; unproved).
+- Any later change (insertion, restack after a merge, reorder) is `forge-stack rebuild`, after the rebases and pushes. A `rebuild` refused is an `anomaly` with the exact text, except when its error ends `stack #<n> is dissolved and no stack replaces it yet: run forge-stack create`: run `create` yourself. `the stack's state is unknown: run forge-stack show` stays an `anomaly`; you may run `show` and quote it.
+- The five checks, by `$CHANTIER forge-stack show` (a line per failed check): the stack is open; holds every PR of the stack as it stands and no other; in `take stack` order; no ready-to-merge PR is a draft and every draft sits above them; each release PR, when in the stack, at its place. Drafts on top and `to come:` are no failure. On GitLab the checks read the chain (unproved).
+- Next: `help stack-gate` (the local gate at the top, the hand-back, the lease).
+--- references/topics/stack-gate.md ---
+# The local gate at the top and the hand-back
+
+- The local gate at the mergeable top: when the rules ask the stack's top a local run and the stack has drafts or CRs to come, the top of the mergeable part has passed that gate at its pushed head (`$CHANTIER gate <cr> <name>…` in its worktree, as any long gate; a head with a pass or a `carried:` is not run again; a docs-only top included). A PR that would become the new top turns out of draft only once its gate passed; a failure leaves it a draft, the previous top stands, and `[stack→foreman] anomaly <cr> local gate failed at <head7>: <the log's path>` goes before the hand-back. You change nothing for it. With releases, each part's top (under the first, between two, above the last) runs it; a CR joining a part takes the run; a release finished, or its PR merged, makes its parts one.
+- Hand-back: `[stack→foreman] hand-back ready to merge <stack link> <cr>=<link>…[ local gate <cr> at <head7>: passed|failed|not run][ <cr> to come: <cr below> not shipped at <tip7>]…`, the gate tail on every hand-back that leaves a partial stack.
+- Lease: `lease: stack <n>` on `stack`, `stack --out-of-draft|--draft`, `forge-stack create|rebuild|unstack`. Before the local gate, `lease stack hold --lease <n> --minutes 90`, again at each wake while it runs.
+- Making the stack itself: `help stack-make`.
