@@ -13,8 +13,8 @@ What a phone user gets (375 x 812, the board on its fictional demo; numbers meas
 | Triage, collapse a P1 box | swiped column offset 289 -> 0 (jumps back to the first column) | main 0 = 0, swiped column 289 = 289, column body 120 = 120 (kept) |
 | Batch graph, a data redraw | graph scroll 150 -> 0 | 799 -> 799 (kept); kanban board 629 -> 629 |
 | Home | five tiles on three rows | four tiles on one row |
-| History, page height | 968 px, no switch | 642 px (chronological), 675 px (by state) |
-| Shell | page 100vh, bottom bar fixed over the content (73 px bar, 62 px reserved) | page 100dvh, the bar takes its own room; the last item of Notifications, PRs and Dashboard ends above the bar |
+| History, page height | 968 px, no switch | 673 px (chronological), 706 px (by state) |
+| Shell | page 100vh, bottom bar fixed over the content (73 px bar, 62 px reserved; toast 1 px and selection bar -3 px from the bar) | page 100dvh, the bar takes its own room and is as tall as its token (73 px); the last item of Notifications, PRs and Dashboard ends above the bar; toast clears it by 12 px, selection bar by 8 px |
 | Triage layout | page 1674 px tall, columns do not scroll, heads static | page 739 px (no page scroll), columns scroll in themselves, lane heads sticky, last column in two halves |
 
 Screenshots (phone size, head SHA in each caption) are added to this section when the head is pushed.
@@ -35,14 +35,14 @@ The redraw and the shell are shared by every page of the board, and the Triage h
 
 - Triage is bounded at every width rather than only on a phone, because a phone-only rule would leave the last-column rule dead on desktop.
 - `data-scroll` is kept as a name that wins over the generic capture, so the Gantt, journal and file panel keep working unchanged.
-- The Home sub-lines of "to review: none" and "next batch" are shortened (both languages) to fit a 375 px tile.
-- The `.kpi` phone compaction is in the shared component sheet, so it applies to every figure card on a phone, not only Home's.
+- The Home sub-lines of "to review: none" and "next batch" are shortened (both languages) to fit a 375 px tile; the compact figure card is scoped to Home's tiles, other pages' figure cards keep their size.
+- The bottom bar's token `--bar-height` is raised from 62 px to 73 px, the bar's real height, and the bar is sized by it, so the toast and the selection bar (offset by the token) clear it.
 - History's groups use the words the page already shows for its state chips ("merged", "PR opened", "dropped"), and the existing "Releases" word.
 
 ## Known gaps
 
 - **UNVERIFIED:** the effect of a real phone's dynamic browser toolbar (`100vh` against the visible height). Headless Chromium has no dynamic toolbar; the run proves the shell is `100dvh` and the bar is in the flow, not the toolbar's behaviour.
-- The fixed toast and selection bar are still offset by `--bar-height` (62 px) while the bar measures 73 px; not re-measured on a phone.
+- On Triage the toast floats over the selection bar when both are showing; it did so before this change and the toast is short-lived.
 - The Notifications page overflows its page by 8 px at 375 x 812 on the demo (747 against 739); the last item is above the bar.
 - No screenshot from a real phone session.
 
@@ -52,19 +52,19 @@ The redraw and the shell are shared by every page of the board, and the Triage h
 ## Changes
 
 - `js/core/paint.js`: capture and restore of the scroll of the painted root, the scrollers that contain it (`.main`) and every scrolled element of the markup, found again by `data-scroll`, else `data-key`, else its place.
-- `css/shell.css`: `.app` is `100dvh`; on a phone the bottom bar is in the flow and `.main` loses its bottom padding; the view that holds Triage is a flex column.
-- `js/views/home.js`, `js/i18n/en-write.js`, `js/i18n/fr-write.js`, `css/views/home.css`, `css/components.css`: the "Written by the board" tile and its words removed; four tiles on one row on a phone with a compact figure card.
+- `css/shell.css`, `css/tokens.css`: `.app` is `100dvh`; on a phone the bottom bar is in the flow, sized by `--bar-height` (73 px), and `.main` loses its bottom padding; the view that holds Triage is a flex column.
+- `js/views/home.js`, `js/i18n/en-write.js`, `js/i18n/fr-write.js`, `css/views/home.css`: the "Written by the board" tile and its words removed; four tiles on one row on a phone with a compact figure card scoped to them.
 - `css/views/triage.css`, `css/components/column.css`: Triage fills the bounded view; column heads and lane heads are sticky.
 - `js/views/history.js`, `js/views/history-view.js` (new), `css/views/history.css`, `js/i18n/*-history.js`, `js/core/store.js`: the switch, the four groups, the `historyView` device preference, the phone layout.
 - `DESIGN.md` of the web client and the tests (`tests/test_board_phone.py` new, `tests/test_board_history_client.py`).
 
 ## Impacts
 
-The board is usable on a phone: nothing jumps, every page scrolls to its end, Triage and History take less height. Desktop Triage now scrolls inside its columns. The screenshots show Home's four tiles, Triage's sticky heads and halves, and both History views.
+The board is usable on a phone: nothing jumps, every page scrolls to its end, Triage and History take less height. Desktop Triage now scrolls inside its columns. The bottom bar is now 73 px, matching its token. The screenshots show Home's four tiles, Triage's sticky heads and halves, and both History views.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): six parametrized checks of `tests/test_board_phone.py`, all false on the base client
+- [ ] New or changed tests (they fail on the previous code): eight parametrized checks of `tests/test_board_phone.py`, all false on the base client
 - [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
 - [ ] Evidence: before at the base `55f9b451`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
