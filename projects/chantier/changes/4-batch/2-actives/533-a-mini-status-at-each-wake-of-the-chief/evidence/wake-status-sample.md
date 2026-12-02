@@ -18,9 +18,9 @@ CR-536 working r1/3 - | long gate waived → CR-548 | step: inspector r1 | -
 
 Nothing needs you at this wake, and I did nothing but read the status.
 
-- CR-520 brief-names-host-rows: coder, round 2 of 3 (its lease is not confirmed since 23:59).
+- CR-520: coder, round 2 of 3 (its lease is not confirmed since 23:59).
 - CR-521 (queued): queued behind CR-520.
-- CR-533 wake-status: coder, round 1 of 3.
+- CR-533: coder, round 1 of 3.
 - CR-535: coder, round 1 of 3 (its lease is not confirmed since 23:48, 11 minutes).
 - CR-536: an inspector is checking round 1.
 

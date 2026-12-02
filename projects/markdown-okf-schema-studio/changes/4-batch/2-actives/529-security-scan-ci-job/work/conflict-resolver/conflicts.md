@@ -1,22 +1,22 @@
-# Conflicts: CR-529 rebase on origin/main (0e7bcf5f)
+# Conflicts: rebase of CR-529 onto origin/main 35b1e0dd
 
-Rebase of 7 commits; commits 1-5 replayed clean before this run, 6-7 replayed clean after the one conflict below.
-Result: branch `chantier/batch-11/cr-529-fix-the-hol-scan-findings-and-add-a-secu` is 7 commits over origin/main, 0 merge commits, working tree clean.
-Head: 3aa38348.
+Result: rebase finished clean, 7 commits, no merge commit. Head e0c314d3 (ci: scan for secrets and dynamic code on every pull request). Old head 3aa38348.
 
-## Hunk 1: requirements/tiers/log.md (commit "build: add the Codex plugin manifest to the writing skill", was c7322ad5, now 86cb3624)
+## Commit 5 (b56b6a0c, build: add the Codex plugin manifest)
 
-Both sides added a dated entry at the top of `## 2026-12-01`.
-- main (HEAD): "The host serves the includes of a diagram from the base its render wrote (CR-526)".
-- CR: "The writing skill has a Codex plugin manifest (CR-529)".
+- `requirements/tiers/log.md`, one hunk under `## 2026-12-01`: origin/main added the CR-531 entry, this CR added the CR-529 entry at the same spot. Kept both, as two `###` sections, origin/main's CR-531 first, then CR-529 (blank line between). No other line changed; no BOM (file starts with `# U`, as before).
+- `requirements/tiers/swrs/rendering-core/index.md`: auto-merged, checked: the only difference to origin/main is the CORE-074 line this CR rewrites.
 
-Choice: kept both entries whole, unedited. The log is newest first (CR-526 sits above CR-521 on main), so the CR-529 entry goes on top, then CR-526, then the existing CR-521 entry. Conflict markers removed, one blank line between entries, no BOM (the file starts with `# U` as before), LF line endings kept.
-Staged with `git add -- requirements/tiers/log.md`, then `GIT_EDITOR=true git rebase --continue`.
+## Commit 7 (e0c314d3, ci: scan for secrets and dynamic code)
 
-No other file conflicted: the remaining commits (build: pin the security scan tools..., ci: scan for secrets...) replayed without conflict.
+Origin/main (CR-531, commit 6856e3fd) renamed "simulated bench" to "simulated VS Code host" and dropped the "Where" column of the test-level table. This CR added the security scan to the same lines.
+
+- `docs/how-we-test.md`, hunk 1 (the "Every pull request" bullet): kept origin/main's "simulated VS Code host", added this CR's "It also runs the security scan."
+- `docs/how-we-test.md`, hunk 2 (the table): kept origin/main's table without the "Where" column and its "Simulated VS Code host" row; reapplied this CR's change to the Security row (command adds `just ci-security`, CI job adds `security`). This CR's "Where" column values are dropped on purpose (origin/main removed the column).
+- `images/how-we-test/test-levels.svg`, hunk on the `<desc>`: kept origin/main's "simulated VS Code host" wording (both occurrences), added this CR's "with the security scan in the job security". The visible label "static, static-windows, security" auto-merged. No "simulated bench" left in either file.
+
+No file starts with a BOM before or after (the SVG starts with `<sv`, the markdown files with `# `/`#`).
 
 ## Fast gate
 
-Command, run in the worktree:
-`uv run --no-sync --group requirements okfreq validate requirements --check-links --project-root .`
-Result: exit 0, "1231 requirements, 0 errors, 26 warnings". The 26 warnings are W2 "Broken cross-link" lines on palette-slash SwRS files (PALETTE-092, 109, 153, 203, 217, 264: link-looking text such as `url`, `a.png`); none names a file this rebase touched (log.md, CORE-074, CORE-075, rendering-core/index.md). Not compared against a baseline run on origin/main.
+Command as run: `just requirements-lint` (okfreq validate --check-links, okfreq lint --check --check-links, okfreq update-coverage --check, check_main_paths.py, check:diagrams), the requirements part of `just check`. Result: exit 0; 0 indexes would change, 0 projections would change, 0 files would change, main paths all valid, 94 use case diagrams parse. It prints W2 "Broken cross-link" warnings on palette-slash SwRS files untouched by this CR (they are warnings, exit 0). The whole `just check` was not run, as ordered.
