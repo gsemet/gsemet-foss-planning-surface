@@ -60,7 +60,7 @@ No product or user-visible change. A heavy run shows `integration (1)`, `integra
 
 Grade: 3
 
-CI workflow and the `ci-*` targets change, and the release gate (`tag-release`) reads the two jobs through their results. The result of a matrix job is `failure` when one leg fails, which is the documented GitHub behaviour (to be cited from the documentation or shown by a forced-red dispatch). A `git revert` restores the previous jobs.
+CI workflow and the `ci-*` targets change, and the release gate (`tag-release`) reads the two jobs through their results. A failed leg must make the matrix job's result `failure`; GitHub's documentation does not say it, so a dispatch with a forced-red leg shows it (see Deliverables). A `git revert` restores the previous jobs.
 
 ## Test plan
 
