@@ -54,7 +54,7 @@ flowchart LR
 ## Impacts
 
 No visual change: the Excalidraw drawer never read the removed configuration, and the Excalidraw tests pass
-unchanged; the visual jobs of CI are expected to pass with no new reference image. The VSIX is about 400 bytes smaller in its drawer. Packaging takes
+unchanged; the visual jobs of CI are expected to pass with no new reference image. The VSIX is about 540 bytes smaller in its drawer. Packaging takes
 about 20 to 30 seconds longer because of the scan, and `just check` as well.
 
 ## Blast radius
@@ -69,7 +69,8 @@ runner's `uv` fetches Python 3.12 for that call is only proved by the next relea
 
 - [x] New or changed tests (they fail on the previous code: the drawer assertions fail with the strip disabled)
 - [x] Requirements: SwRS updated or added (new SwRS-MDOKFSTUDIO-TRUST-093, and the Excalidraw drawer bundle requirement SwRS-MDOKFSTUDIO-DIAG-131), markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`- [x] Local gates: `just check` (15 steps), `just security-scan` and `just check-no-merge-commits` pass at the pushed head; `just package` passes with `no finding in 260 files`, and fails with one `gcp-api-key` finding when the strip is disabled locally; the scanner finds exactly one `gcp-api-key` in the published v1.14.0 VSIX
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` (15 steps), `just security-scan` and `just check-no-merge-commits` pass at the pushed head; `just package` passes with `no finding in 260 files`, and fails with one `gcp-api-key` finding when the strip is disabled locally; the scanner finds exactly one `gcp-api-key` in the published v1.14.0 VSIX
 - [x] Review: approved at cebe761
 - [ ] CI green
 
