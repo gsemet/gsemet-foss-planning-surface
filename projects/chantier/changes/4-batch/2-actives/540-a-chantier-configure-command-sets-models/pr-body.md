@@ -41,7 +41,6 @@ Grade: **1**. A new skill and card, host-row text, doc counts and tests; no CLI 
 - The T3 Code `skills` row goes from `proved` to `untested`: it was proved for four skills, and no T3 Code thread has listed the fifth. (The default taken for the specification's open question.)
 - Host-row data, not a CLI listing: `host models` prints no list, so the Claude Code and Copilot rows gain one data line each, and no command is added.
 - The Copilot `models` row had no room for a line, so the catalogue line replaced the `just copilot-models` mention (a user of the plugin may not have that recipe) and the model-policy and defaults lines were merged into one.
-- The Chief of Staff's and the Foreman's brief size ceilings in `test_brief_bytes.py` rise by 100 and 200 bytes (26,800 and 24,600): their briefs carry the host rows, which grew by this change. Earlier changes raised them the same way.
 - The stamp and card tests live in `test_card_homes.py` rather than `test_plugin_files.py`, which would pass its 400-line cap.
 
 ## Known gaps
@@ -65,7 +64,7 @@ Grade: **1**. A new skill and card, host-row text, doc counts and tests; no CLI 
 - `skills/chantier/SKILL.md`: the description names `/chantier:configure`.
 - `README.md`, `docs/tutorial-claude-code.md`, `docs/hosts.md`, `docs/agents-and-models.md`, `CONTRIBUTING.md`: counts and one sentence each.
 - `AGENTS.md`: the paragraph of what chantier writes names a configure session's own edit of the project's `chantier.yaml`, after the user's yes.
-- Tests: `test_plugin_files.py`, `test_launch_modes.py`, `test_cli_stop.py`, `test_host_rows.py`, `test_card_homes.py`, `test_brief_bytes.py`.
+- Tests: `test_plugin_files.py`, `test_launch_modes.py`, `test_cli_stop.py`, `test_host_rows.py`, `test_card_homes.py`.
 
 ## Human decisions
 
@@ -80,12 +79,12 @@ Users get a chat way to set models and fallbacks; the plugin lists five skills. 
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): five skills listed, stamp of the new skill, card words, host rows, rules and docs counts, at `55f9b45`
-- [x] Local gates at `55f9b45`: `just check` pass (3138 passed, 39 skipped); the long gate is waived for this stack change
-- [x] Evidence: after at `55f9b45` (the checked claims are in the verification record); no before: new skill
-- [x] Review: approved at `fd6529a` (committed as `55f9b45`)
-- [x] Verified at `55f9b45`
-- [x] CI green at `55f9b45`: `just check` on Ubuntu, macOS and Windows, `just scenario` and `just eval-dry-run` on Ubuntu
+- [x] New or changed tests (they fail on the previous code): five skills listed, stamp of the new skill, card words, host rows, rules and docs counts; carried from `55f9b45`: conflict-resolved restack, patch unchanged except the `test_brief_bytes.py` edits, dropped as the base already carries its figures; the verifier's run at `a58ca18` over the CR's five test files, `test_brief_bytes.py` and `test_t3code_host.py` passes (149 passed)
+- [ ] Local gates: `just check` pass at `6324ed0` (3283 passed, 39 skipped, the conflict-resolver's run on the first restack head, not the pushed head `a58ca18`); no `just check` recorded at `a58ca18`; carried from `55f9b45` (3138 passed, 39 skipped): the long gate is waived for this stack change
+- [x] Evidence: after at `a58ca18` (the verifier re-judged the claims at the head: the move's patch, the skill and card, the card against `playbook` per host, the host rows and the five-skill ripple; the checked claims are in the verification record); no before: new skill
+- [x] Review: the inspector approved the move `55f9b45..a58ca18` (per the verification record); carried from `fd6529a`: the round's approval, committed as `55f9b45`
+- [ ] Verified: re-verification pending at `a58ca18` (the pass at `a58ca18` found this description inconsistent; refreshed here)
+- [ ] CI green at `a58ca18`: `gh pr checks 516` read with `just check` on Ubuntu and Windows, `just eval-dry-run` and `just scenario` pass, `just check` on macOS pending
 
 ## Internal references
 

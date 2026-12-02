@@ -48,7 +48,7 @@ Grade: 2. A new optional configuration key and card rules; with no list nothing 
 
 - `playbook/ci_check.py` takes the `ci` key check out of `playbook/config.py`, unchanged, to keep that file under its length limit.
 - The `fallback-start` host rows each get a matching heading in `docs/proofs/<host>.md`, which the proof-file test requires.
-- The byte ceilings of six briefs are raised (floor 3's longer line in every brief; the new host row and own-session sentence in two of them), each measured.
+- The byte ceilings of four briefs are raised in `test_brief_bytes.py` (debugger 3,800, verifier 5,600, chief-of-staff 9,100, foreman 6,800), each measured at the head `89aecc5`: floor 3's longer line is in every brief and the own-session sentence in the Chief of Staff's. The stack-driver and qa-driver ceilings are not raised: the new base had already cut them.
 
 ## Known gaps
 
@@ -81,11 +81,11 @@ Users get a `fallback:` line in `playbook` and a new optional key; developers se
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): key accepted and refused, layers, the printed line, live read with nothing in the batch record, board save keeps the list, floor text, host rows
-- [x] Local gates at `fd6529a`: `just check` pass (3133 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
-- [x] Evidence: before at `691f916`, after at `fd6529a`: the matrix probe printed `fallback:` for each host with the defaults, a list, an invalid list and a list added after a batch opened (all seven cells VERIFIED at `fd6529a`)
-- [x] Review: approved at `691f916` (round diff), committed as `fd6529a`
-- [x] Verified at `fd6529a`
-- [x] CI green at `fd6529a`: just check on Linux, macOS and Windows, eval-dry-run, scenario (Linux)
+- [x] Local gates at `89aecc5`: `just check` pass (3250 passed, 39 skipped, the verifier's run); `just eval-dry-run` pass in CI at `89aecc5`; the local run (26 of 26) is carried from `fd6529a`: conflict-resolved restack, patch unchanged except the cards, `test_brief_bytes.py` and `topics/config.md`
+- [x] Evidence: before at `691f916`; after at `89aecc5`: the verifier judged the claims again at the head (the `fallback` key, layers, the printed line per host, the live read, the board's save, floor 3, the rule files, the switch rule and the three `fallback-start` rows)
+- [x] Review: approved at `691f916` (round diff), committed as `fd6529a`; carried from `fd6529a`: conflict-resolved restack, patch unchanged except the cards, `test_brief_bytes.py` (four ceilings) and `topics/config.md`
+- [ ] Verified: re-verification pending at `89aecc5` (the pass at `89aecc5` found this description inconsistent; refreshed here)
+- [x] CI green at `89aecc5`: `gh pr checks 515`, all five jobs pass (just check on Linux, macOS and Windows, eval-dry-run, scenario)
 
 ## Internal references
 
