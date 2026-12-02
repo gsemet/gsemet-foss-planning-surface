@@ -33,6 +33,14 @@ def wrap_t3(world, *a, **k):
     return r
 
 
+orig_doc = dry_run.audit_documented
+def wrap_doc(world):
+    code, text = orig_doc(world)
+    print(f"-- audit_documented exit {code}; first line: {text.splitlines()[0]}", flush=True)
+    echo("audit", text)
+    print("   'name no agent' in text:", "name no agent" in text, "| 'Not audited' in text:", "Not audited" in text, flush=True)
+    return code, text
+dry_run.audit_documented = wrap_doc
 dry_run.audit_in_process = wrap_in
 dry_run.audit_t3_process = wrap_t3
 if sys.argv[2] == "spread":
