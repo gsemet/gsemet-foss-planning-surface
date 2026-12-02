@@ -81,9 +81,9 @@ Users get a `fallback:` line in `playbook` and a new optional key; developers se
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): key accepted and refused, layers, the printed line, live read with nothing in the batch record, board save keeps the list, floor text, host rows
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `fd6529a`: `just check` pass (3133 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
+- [x] Evidence: before at `691f916`, after at `fd6529a`: the matrix probe printed `fallback:` for each host with the defaults, a list, an invalid list and a list added after a batch opened (all seven cells VERIFIED at `fd6529a`)
+- [x] Review: approved at `691f916` (round diff), committed as `fd6529a`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
