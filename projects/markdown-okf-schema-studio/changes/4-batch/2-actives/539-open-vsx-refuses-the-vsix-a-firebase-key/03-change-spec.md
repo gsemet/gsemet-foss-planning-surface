@@ -27,7 +27,7 @@ After this change:
    published (ovsx-secret-Q2).
 3. `just check` (so the `static` and `static-windows` jobs of `ci.yml`, which the `checks` job and
    then `tag-release` wait for) runs the same scan on the files the package ships, built at the
-   head under test, so a finding is known before a release is tagged (ovsx-secret-Q2).
+   head under test, so a finding is known before a release is tagged (ovsx-secret-Q2, ovsx-secret-Q8).
 4. The scan finds nothing in the shipped files of this change's head.
 
 ## 2. Out of scope
@@ -44,6 +44,10 @@ After this change:
   its export service, flags): left as they are; only the Firebase configuration is removed
   (ovsx-secret-Q1 names only it, and none of them matches a rule of the scan, section 3.4).
 - The git history: GitHub secret scanning (enabled on the repository) covers it.
+- Setting up gitleaks on the repository: a separate P1 item
+  (`2-backlog/P1/set-up-gitleaks-on-the-repository-and-on`) that starts from this change's merged
+  state; it also revisits the `generic-api-key` skip (ovsx-secret-Q5, ovsx-secret-Q7). The owner's
+  go for this change and the v1.14.1 release is ovsx-secret-Q5.
 
 ## 3. Facts found while writing this specification
 
@@ -135,9 +139,13 @@ copied) and EclipseFdn/open-vsx.org 715d70541a94cbb0f6cf77837b011973e854eaac
 
 ### 3.6 Facts that bear on committing the vendored rules
 
-- The repository has GitHub secret scanning and push protection enabled. The vendored
-  `gitleaks.toml` holds 16 example Google API keys (the `gcp-api-key` allowlist) and other
-  example tokens. Push protection may refuse the push (question 1, section 9).
+- The repository has GitHub secret scanning and push protection enabled. The upstream
+  `gitleaks.toml` has no `examples` strings; the 16 sample Google API keys it holds sit in the
+  `regexes` of the `gcp-api-key` rule's allowlist (one `[[rules.allowlists]]` table, 20 lines).
+  Push protection may refuse a push of the file because of them (section 7, step 4).
+- A copy of the file without that allowlist table (no Google API key left in it) applied by the
+  probe of section 3.4 to the published v1.14.0 VSIX, minus `generic-api-key`, gives exactly the
+  one finding of section 3.4 (`gcp-api-key`, `excalidrawPreview.js` line 1, entropy 4.680027).
 - detect-secrets 1.5.0 reports 18 findings (Base64 and Hex High Entropy) in that file; plugin-scanner
   3.61.0 reports none. `vendor/drawio/` is the precedent for unedited vendored files: excluded from
   detect-secrets by the `should_exclude_file` filter of `.secrets.baseline`, from semgrep by
@@ -204,9 +212,10 @@ the rule's allowlists (`regexes` on the target named by `regexTarget`, `stopword
 (its `paths` not applied); Shannon entropy of the secret strictly above the rule's `entropy`. The
 path-only rule `pkcs12-file` and the rules with a `path` are applied to the shipped name.
 
-Excluded rule: `generic-api-key`, a named constant with its why (Open VSX production skips it,
-`application-production.yml` at the commit of section 3.3; it flags the base64 alphabet and the
-PlantUML engine, section 3.4).
+Excluded rule: `generic-api-key` (ovsx-secret-Q7), a named constant with its why (Open VSX
+production skips it, `application-production.yml` at the commit of section 3.3; here it flags
+only the base64 alphabet and an obfuscated string of the PlantUML engine, section 3.4; the P1
+gitleaks item revisits it).
 
 Start-up stops, exit code 2, no scan: the vendored file's sha256 differs from
 `vendor/gitleaks/SOURCE.json`; a regex does not compile after the rewrite; a rule has a field the
@@ -220,7 +229,12 @@ files (<k> rules)`. Exit 1 on a finding, 0 on none.
 ### 4.3 The rules: `vendor/gitleaks/` and the project's two rules
 
 - `vendor/gitleaks/gitleaks.toml`: gitleaks v8.30.1 `config/gitleaks.toml`, unedited (sha256 of
-  section 3.4).
+  section 3.4). If push protection refuses it, section 7, step 4 replaces it with the stripped copy
+  ruled in ovsx-secret-Q6: the same file without the `[[rules.allowlists]]` table of
+  `gcp-api-key` (its 16 sample keys), a comment at its top naming the upstream sha256 and what was
+  dropped; `SOURCE.json` then records both sha256 (upstream and stripped copy) and the scanner
+  checks the stripped copy's. The guard is then stricter than Open VSX on those documentation
+  keys, which the pull request says.
 - `vendor/gitleaks/LICENSE`: gitleaks' MIT licence at the same tag.
 - `vendor/gitleaks/SOURCE.json`, the shape of `vendor/drawio/SOURCE.json`: repository
   `https://github.com/gitleaks/gitleaks`, tag `v8.30.1`, commit
@@ -231,7 +245,8 @@ files (<k> rules)`. Exit 1 on a finding, 0 on none.
   EPL-2.0 file. The scanner loads both files.
 - `CONTRIBUTING.md`: where the vendored folders are described (draw.io), one paragraph on
   `vendor/gitleaks/`: what it is, that it is unedited, how to update it (new tag, new sha256 in
-  `SOURCE.json`, re-run the scan) and that the scanner refuses a changed file.
+  `SOURCE.json`, re-run the scan) and that the scanner refuses a changed file (and, with the
+  stripped copy, how it was made).
 
 ### 4.4 The package step scans the VSIX
 
@@ -256,7 +271,7 @@ it lists the repository's shipped files with
 So the scan reads the files the package ships, built from the head under test, not a copy. This
 runs in `just check` (`security` step), hence in `ci-static` on Linux and Windows on every pull
 request and every push to `main`, before `checks` and `tag-release`. It adds the scan's time (19 to
-30 s, section 3.4) to that step.
+30 s, section 3.4) to that step, accepted by ovsx-secret-Q8.
 
 Scanner exclusions for the new committed folder, as for `vendor/drawio/`:
 
@@ -306,8 +321,9 @@ Per `requirements/guidelines/project.guidelines.md`, "During a change", run as
 
 - New SwRS in scope `trust-security`, created with `okfreq new ... --lifecycle proposed`, the next
   free TRUST id (TRUST-093 on afe15734), `derives_from: StRS-MDOKFSTUDIO-TRUST-014` ("The extension
-  is built from pinned dependencies and ships what it loads"; approved StRS are locked, so the
-  StRS is not edited). Title: "The package step refuses a VSIX that holds a secret". Scenarios:
+  is built from pinned dependencies and ships what it loads", `req_lifecycle: proposed`). That
+  StRS already covers the behaviour (the package ships what it loads, nothing else), so it needs
+  no edit). Title: "The package step refuses a VSIX that holds a secret". Scenarios:
   - S1 (nominal): the package step scans every entry of the written VSIX with the vendored
     gitleaks rules at their recorded sha256, minus `generic-api-key`, plus the two marketplace
     token rules, and passes with no finding.
@@ -317,13 +333,18 @@ Per `requirements/guidelines/project.guidelines.md`, "During a change", run as
     scanned; a changed vendored rules file stops the scan.
   - S4 (nominal): the files the package ships, built at the head under test, hold no finding
     (`just check`).
-- `@implements_req`: `scripts/` is not a source folder of `trust-security`, so the markers go in
-  a companion `src/core/security/packageSecrets.markers.ts` (precedent
-  `src/core/security/packageIcon.markers.ts`): `// Companion of: scripts/package-extension.mjs`,
-  one line per code point (`// @implements_req SwRS-MDOKFSTUDIO-TRUST-0xx — <code point>`) for the
-  scan call of `package-extension.mjs` and for the scan of `scripts/package_secret_scan.py`.
-  `scripts/check-marker-companions.mjs`, rule 3, accepts a code point named in the host file or in
-  a file directly in the host's folder, so one companion covers both scripts.
+- `@implements_req`: directly in the scripts, no companion file and no `requirements/config.yml`
+  change: `// @implements_req SwRS-MDOKFSTUDIO-TRUST-0xx` above the scan call of
+  `scripts/package-extension.mjs`, and `# @implements_req SwRS-MDOKFSTUDIO-TRUST-0xx` above the scan
+  function of `scripts/package_secret_scan.py`. Why this is accepted: `scripts` is a source folder
+  of the `rendering-core` scope (`requirements/config.yml`, line 26), and both checks take the
+  union of the scopes' source folders, not the folders of the ID's own scope:
+  `scripts/check-marker-companions.mjs` (`readScopes`, rule 1) and okfreq's coverage, which lists
+  `scripts/page-bundle.mjs` in the `implemented_in_files` of SwRS-MDOKFSTUDIO-DIAG-131 although the
+  `diagrams` scope's source folders are `src` and `sphinx` only. `scripts/changelog_refs.py`
+  (`# @implements_req SwRS-MDOKFSTUDIO-CORE-094`) is the precedent for a Python script. The Driver
+  confirms with `just requirements-lint` and `just check-markers`; if either refuses, it stops and
+  reports the exact text.
 - `@tests_req`: `test/build/test_package_secret_scan.py` (S1, S2, S3) and
   `test/security/builtPackage.test.ts` (S4), at most three IDs per marker block.
 - SwRS-MDOKFSTUDIO-DIAG-131, S3: the THEN line becomes "`out/bundle/excalidrawPreview.js` is one
@@ -356,7 +377,15 @@ Per `requirements/guidelines/project.guidelines.md`, "During a change", run as
 2. Section 4.3 (vendored rules, `SOURCE.json`), section 4.2 with its pytest file, then 4.4 and
    4.5; exclusions of section 4.5.
 3. Requirements (section 5), CHANGELOG, `just preflight`.
-4. Push. If the push is refused, stop and report its exact text (question 1).
+4. Push, with the unedited vendored file. If GitHub push protection refuses the push, the Driver
+   stops and reports the exact text, never uses a bypass (ovsx-secret-Q6). The pre-decided answer
+   then applies: the vendored copy becomes the stripped copy of section 4.3 (both sha256 recorded,
+   the scanner checking the stripped copy's, said in the pull request), the branch is amended by a
+   rebase of the CR's own branch, and the push is tried again. Condition before that push: the
+   scanner with the stripped copy, run on the published v1.14.0 VSIX (`gh release download v1.14.0
+   -p "*.vsix"`, outside the repository), gives exactly the one `gcp-api-key` finding in
+   `extension/out/bundle/excalidrawPreview.js`; any other finding is part of this change. A second
+   refusal (another sample token) is reported the same way and goes to the Chief of Staff.
 
 ## 8. Proof (the evidence the Verifier checks)
 
@@ -375,6 +404,13 @@ Per `requirements/guidelines/project.guidelines.md`, "During a change", run as
    change touches `scripts/excalidraw-bundle.mjs`, a path of `scripts/visual-scope-paths.txt`)
    pass with no new reference image.
 6. `just security-scan` passes with the new exclusions.
+6a. The scanner run on the published v1.14.0 VSIX, downloaded outside the repository, gives exactly
+   one finding: `gcp-api-key` in `extension/out/bundle/excalidrawPreview.js` line 1 (whichever
+   vendored copy, upstream or stripped, the branch holds; with the stripped copy this is the
+   condition of section 7, step 4).
+6b. With the stripped copy only: `SOURCE.json` holds both sha256, the copy's top comment names the
+   upstream sha256, the scanner refuses the upstream file (exit 2), and the pull request body says
+   the guard is stricter than Open VSX on the documentation keys.
 7. `just preflight` passes; CI green on the pull request.
 
 Host and default matrix (the scan depends on the host it runs on, not on a setting):
@@ -392,17 +428,3 @@ the placeholder-notes path no `uv run` precedes it, and section 3.5 shows `uv ru
 works with no environment. Whether the runner's uv downloads Python 3.12 there is proved only by
 the v1.14.1 release run (the release change request watches it); the `static` job (Linux, same
 uv setup through `just dev-ci`) is the nearest evidence before that.
-
-## 9. Questions for the Chief of Staff
-
-1. Push protection (section 3.6): if GitHub refuses the push of `vendor/gitleaks/gitleaks.toml`
-   for its example Google API keys, the Driver stops and reports the exact text (floor 9). The
-   choices then are yours: allow those example secrets through GitHub's bypass (an owner action),
-   or keep the rules outside the repository in another form. This specification does not choose.
-2. `generic-api-key` (section 4.2): the guard skips it as Open VSX production does today. If Open
-   VSX stops skipping it, two non-secret matches in the PlantUML and draw.io drawers would refuse
-   the next release. Keep the skip (mirror Open VSX), or keep the rule and allow those two
-   matches by name in this change?
-3. The check-time scan (section 4.5) adds 19 to 30 s to the `security` step of `just check`. Is
-   that acceptable, or should it run only in `ci-security` (which today scans committed files and
-   builds nothing)?
