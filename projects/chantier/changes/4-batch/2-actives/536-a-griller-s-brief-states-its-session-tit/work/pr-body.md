@@ -66,10 +66,10 @@ A Griller started by a session now renames itself to the rule's title at its sta
 
 - [x] New or changed tests (they fail on the previous code): `test_a_grillers_brief_states_its_session_title_and_its_start_steps`, 5 cases.
 - [x] Local gates at `691f916`: `just check` pass (3102 passed, 39 skipped); `just eval-dry-run` pass (26 of 26 cases).
-- [ ] Evidence: after at `691f916`: the brief's text above <!-- verifier -->
+- [x] Evidence: after at `691f916`: the brief's text above, regenerated and checked on three hosts
 - [x] Review: approved at `691f916`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `691f916`
+- [x] CI green at `691f916`: `gh pr checks 512`, all five jobs pass (just check on ubuntu, macOS and Windows; just eval-dry-run; just scenario)
 
 ## Internal references
 
