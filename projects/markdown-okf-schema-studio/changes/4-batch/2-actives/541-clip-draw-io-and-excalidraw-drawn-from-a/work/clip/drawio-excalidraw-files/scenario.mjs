@@ -27,10 +27,10 @@ export const settings = { "workbench.editor.editorActionsLocation": "hidden" };
 
 /**
  * The times of the action, in seconds from the start of run: the same as clip.md's Zoom and Mark rows, the Text rows' beats
- * and Length. Mark 1 plays at 1x, before the zoom; the redraw (written at `write`, about 0.7 s to draw) must show before
+ * and Length. Mark 1 plays at 1x, before the zoom; the redraw (written at `write`; 0.7 s to draw in take 2, 1.0 to 1.2 s in take 3) must show before
  * mark 3 starts; every mark ends at or before the zoom's hold end (`zoomOut`).
  */
-export const AT = { mark1: [0.3, 1.5], zoom: 1.5, mark2: [2.2, 3.3], write: 3.4, mark3: [4.3, 6.8], zoomOut: 7.0, end: 8.5 };
+export const AT = { mark1: [0.3, 1.5], zoom: 1.5, mark2: [2.2, 3.1], write: 3.2, mark3: [4.6, 6.9], zoomOut: 7.1, end: 8.5 };
 
 /** The clip's size (clip.md `Size`) and the kit's zoom rules (Clip.tsx: CLEAR, MAX_ZOOM). */
 const OUTPUT = { w: 1280, h: 720 };
