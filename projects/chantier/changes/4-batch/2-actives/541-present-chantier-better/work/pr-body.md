@@ -50,6 +50,7 @@ Grade: **1**. Markdown and one test; `git revert` restores the previous pages. T
 
 - The batch budget on T3 Code (measuring a batch's spend there) is not in the branch this PR is based on, so no page says anything of it. `docs/costs.md` says that cost is not measured on T3 Code, which is true at this head; it is read again once that change lands below this one.
 - `docs/web-board/config-pc.png` may predate the Configuration page's Timing tab; retaking it belongs to the change that reworks that page.
+- The README says the project's `chantier.yaml` is among what chantier writes in the planning folder; with no external planning surface that file is at the repository root, not in the planning folder.
 - The owner also supplied someone else's text about their own system, as inspiration. Its idea of five kinds of report has no counterpart in chantier, so none of it was reused; filing that idea as its own request is left to the owner.
 
 <details>
@@ -78,8 +79,8 @@ README and docs read differently; no code or behaviour changes. No picture chang
 - [x] Local gates at `c04d068`: `just check` pass (3192 passed, 39 skipped)
 - [ ] Evidence: pages read against the code at the head; table of pages in the work folder
 - [x] Review: approved at `c04d068`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `c04d068`
+- [x] CI green at `c04d068`: all five checks pass (`just check` on Linux, macOS, Windows; `just eval-dry-run`; `just scenario`)
 
 ## Internal references
 
