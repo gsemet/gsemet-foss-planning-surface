@@ -1,0 +1,44 @@
+# c4-lone: no stack stands: a lone CR-1 ready out of draft (CR-2 working, no PR)
+now (UTC) 2026-12-02T18:29:37Z; local 19:29 +0100
+
+batch.json crs: [{"id": "CR-1", "order": 1, "status": "ready", "pr": "https://github.com/o/r/pull/1", "pr_draft": false, "head": "abc1234def"}, {"id": "CR-2", "order": 2, "status": "working", "pr": null, "pr_draft": null, "head": "abc1234def"}]
+batch fields: {}
+events.jsonl:
+  {"t": "2026-12-02T18:19:37Z", "actor": "driver", "kind": "handback", "cr": "CR-1", "result": "ready"}
+
+===== base 022626fa =====
+$ chantier status   (exit 0)
+batch-01 running steering Foreman shape stack live 1/0 queued 0 foreman none e1 heartbeat never spent unknown
+batch: shape stack; slots 1/0; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: CR-1 (the Foreman); merges: the user; rules: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/553-stack-kept-up-to-date/work/scratch/b/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 2 CRs: 1 ready, 1 working; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-1 ready to merge r0/3 https://github.com/o/r/pull/1 | long gate - | -
+CR-2 working r0/3 - | long gate - | no Driver recorded | -
+handed back: 🟢 ready to merge CR-1 slug-1 https://github.com/o/r/pull/1 | owed before the merge: its long gate passes at abc1234 (the Foreman) | long gate CR-1 at abc1234: not run | `help merge`
+watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/553-stack-kept-up-to-date/work/scratch/b" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/553-stack-kept-up-to-date/work/scratch/b/skills/chantier" watch --after 0; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/553-stack-kept-up-to-date/work/scratch/b" chantier --skill "C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/553-stack-kept-up-to-date/work/scratch/b/skills/chantier" watch --once --after 0
+
+$ chantier next --epoch 1   (exit 0)
+nothing due: wait
+
+
+===== head 8a74b971 =====
+$ chantier status   (exit 0)
+batch-01 running steering Foreman shape stack live 1/0 queued 0 foreman none e1 heartbeat never spent unknown
+batch: shape stack; slots 1/0; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: CR-1 (the Foreman); merges: the user; rules: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-553/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 2 CRs: 1 ready, 1 working; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-1 ready to merge r0/3 https://github.com/o/r/pull/1 | long gate - | -
+CR-2 working r0/3 - | long gate - | no Driver recorded | -
+handed back: 🟢 ready to merge CR-1 slug-1 https://github.com/o/r/pull/1 | owed before the merge: its long gate passes at abc1234 (the Foreman) | long gate CR-1 at abc1234: not run | `help merge`
+watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-553" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-553/skills/chantier" watch --after 0; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-553" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-553/skills/chantier" watch --once --after 0
+
+$ chantier next --epoch 1   (exit 0)
+nothing due: wait

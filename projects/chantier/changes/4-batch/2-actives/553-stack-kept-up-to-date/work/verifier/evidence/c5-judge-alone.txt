@@ -1,0 +1,20 @@
+# c5-judge-alone: a stack batch with CR-1 alone (CR-2 working, no PR); judge CR-1
+now (UTC) 2026-12-02T18:29:37Z; local 19:29 +0100
+
+batch.json crs: [{"id": "CR-1", "order": 1, "status": "ready", "pr": "https://github.com/o/r/pull/1", "pr_draft": false, "head": "abc1234def"}, {"id": "CR-2", "order": 2, "status": "working", "pr": null, "pr_draft": null, "head": "abc1234def"}]
+batch fields: {}
+events.jsonl:
+  {"t": "2026-12-02T18:19:37Z", "actor": "driver", "kind": "handback", "cr": "CR-1", "result": "ready"}
+
+===== base 022626fa =====
+$ chantier judge CR-1 --epoch 1   (exit 0)
+ask: ready-to-merge CR-1 slug-1 https://github.com/o/r/pull/1 owed before the merge: its long gate passes at abc1234 (the Foreman)
+handed back: 🟢 ready to merge CR-1 slug-1 https://github.com/o/r/pull/1 | owed before the merge: its long gate passes at abc1234 (the Foreman) | long gate CR-1 at abc1234: not run | `help merge`
+decide: send it with `judge CR-1 --record ["<one sentence>"] --epoch 1`, or take it back with `take CR-1 --note "…" --epoch 1`; the merge is the user's
+
+
+===== head 8a74b971 =====
+$ chantier judge CR-1 --epoch 1   (exit 0)
+ask: ready-to-merge CR-1 slug-1 https://github.com/o/r/pull/1 owed before the merge: its long gate passes at abc1234 (the Foreman)
+handed back: 🟢 ready to merge CR-1 slug-1 https://github.com/o/r/pull/1 | owed before the merge: its long gate passes at abc1234 (the Foreman) | long gate CR-1 at abc1234: not run | `help merge`
+decide: send it with `judge CR-1 --record ["<one sentence>"] --epoch 1`, or take it back with `take CR-1 --note "…" --epoch 1`; the merge is the user's

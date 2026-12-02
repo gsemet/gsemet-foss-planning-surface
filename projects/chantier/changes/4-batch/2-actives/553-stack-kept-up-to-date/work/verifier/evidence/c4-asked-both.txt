@@ -1,0 +1,17 @@
+# c4-asked-both: same stack; the last stack-ready-to-merge ask named CR-1 and CR-2
+now (UTC) 2026-12-02T18:29:37Z; local 19:29 +0100
+
+batch.json crs: [{"id": "CR-1", "order": 1, "status": "ready", "pr": "https://github.com/o/r/pull/1", "pr_draft": false, "head": "abc1234def", "stacked": true}, {"id": "CR-2", "order": 2, "status": "ready", "pr": "https://github.com/o/r/pull/2", "pr_draft": false, "head": "abc1234def", "stacked": true}, {"id": "CR-3", "order": 3, "status": "working", "pr": "https://github.com/o/r/pull/3", "pr_draft": true, "head": "abc1234def", "stacked": true}]
+batch fields: {"asks": [{"id": "A-1", "sent": "2026-12-02T17:39:37Z", "text": "stack-ready-to-merge merge CR-2 https://github.com/o/r/pull/2 CR-1=https://github.com/o/r/pull/1 CR-2=https://github.com/o/r/pull/2"}]}
+events.jsonl:
+  {"t": "2026-12-02T17:29:37Z", "actor": "driver", "kind": "handback", "cr": "CR-1", "result": "ready"}
+  {"t": "2026-12-02T17:34:37Z", "actor": "driver", "kind": "handback", "cr": "CR-2", "result": "ready"}
+
+===== base 022626fa =====
+$ chantier next --epoch 1   (exit 0)
+nothing due: wait
+
+
+===== head 8a74b971 =====
+$ chantier next --epoch 1   (exit 0)
+nothing due: wait
