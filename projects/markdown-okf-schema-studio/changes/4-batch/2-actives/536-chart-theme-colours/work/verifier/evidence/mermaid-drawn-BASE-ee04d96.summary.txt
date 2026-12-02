@@ -1,0 +1,44 @@
+== treemap-light
+ page bg rgb(255, 255, 255)
+  section attr=hsl(0, 0%, 70.2941176471%) shown=rgb(179, 179, 179) opacity=0.6 composedOverPage=209,209,209 lum=0.6403
+  section attr=hsl(0, 0%, 72.2549019608%) shown=rgb(170, 0, 0) opacity=0.6 composedOverPage=204,102,102 lum=0.233
+  leaf attr=hsl(0, 0%, 70.2941176471%) shown=rgb(179, 179, 179) opacity=0.3 composedOverPage=232,232,232 lum=0.8085
+  leaf attr=hsl(0, 0%, 70.2941176471%) shown=rgb(0, 170, 0) opacity=0.3 composedOverPage=179,230,179 lum=0.6907
+  leaf attr=hsl(0, 0%, 72.2549019608%) shown=rgb(184, 184, 184) opacity=0.3 composedOverPage=234,234,234 lum=0.8204
+  text treemapSectionLabel    "Fruit" fill=rgb(59, 59, 59)
+  text treemapSectionValue    "50" fill=rgb(59, 59, 59)
+  text treemapSectionLabel    "Vegetables" fill=rgb(255, 255, 255)
+  text treemapSectionValue    "25" fill=rgb(255, 255, 255)
+  text treemapLabel           "Apple" fill=rgb(59, 59, 59)
+  text treemapValue           "30" fill=rgb(59, 59, 59)
+  text treemapLabel           "Pear" fill=rgb(59, 59, 59)
+  text treemapValue           "20" fill=rgb(59, 59, 59)
+  text treemapLabel           "Leek" fill=rgb(59, 59, 59)
+  text treemapValue           "25" fill=rgb(59, 59, 59)
+== sankey-light
+  nodeFills #4e79a7 #f28e2c #e15759 #76b7b2 #59a14f
+  stops #4e79a7 #f28e2c #e15759 #f28e2c #f28e2c #76b7b2 #f28e2c #59a14f
+  linkInlineStyle "mix-blend-mode: multiply;"  shownBlend multiply,multiply,multiply,multiply
+== treemap-dark
+ page bg rgb(31, 31, 31)
+  section attr=hsl(0, 0%, 0%) shown=rgb(0, 0, 0) opacity=0.6 composedOverPage=12,12,12 lum=0.0038
+  section attr=hsl(0, 0%, 0%) shown=rgb(170, 0, 0) opacity=0.6 composedOverPage=114,12,12 lum=0.039
+  leaf attr=hsl(0, 0%, 0%) shown=rgb(0, 0, 0) opacity=0.3 composedOverPage=22,22,22 lum=0.0079
+  leaf attr=hsl(0, 0%, 0%) shown=rgb(0, 170, 0) opacity=0.3 composedOverPage=22,73,22 lum=0.0495
+  leaf attr=hsl(0, 0%, 0%) shown=rgb(0, 0, 0) opacity=0.3 composedOverPage=22,22,22 lum=0.0079
+  text treemapSectionLabel    "Fruit" fill=rgb(204, 204, 204)
+  text treemapSectionValue    "50" fill=rgb(204, 204, 204)
+  text treemapSectionLabel    "Vegetables" fill=rgb(255, 255, 255)
+  text treemapSectionValue    "25" fill=rgb(255, 255, 255)
+  text treemapLabel           "Apple" fill=rgb(204, 204, 204)
+  text treemapValue           "30" fill=rgb(204, 204, 204)
+  text treemapLabel           "Pear" fill=rgb(204, 204, 204)
+  text treemapValue           "20" fill=rgb(204, 204, 204)
+  text treemapLabel           "Leek" fill=rgb(204, 204, 204)
+  text treemapValue           "25" fill=rgb(204, 204, 204)
+== sankey-dark
+  nodeFills #4e79a7 #f28e2c #e15759 #76b7b2 #59a14f
+  stops #4e79a7 #f28e2c #e15759 #f28e2c #f28e2c #76b7b2 #f28e2c #59a14f
+  linkInlineStyle "mix-blend-mode: multiply;"  shownBlend multiply,multiply,multiply,multiply
+light default label fill 59,59,59 | on section tint 7.36 | on leaf over section 6.71
+dark default label fill 204,204,204 | on section tint 12.15 | on leaf over section 12.42

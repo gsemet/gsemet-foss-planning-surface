@@ -23,8 +23,18 @@ flowchart LR
   R --> I[data: image, cache key holds palette and CSS]
 ```
 
-Before/after screenshots (light, dark, HTML export, Restricted Mode) come from the visual CI run
-and are attached to the pull request.
+Drawn values, read from the real Chromium page, before (base) and after (this branch), dark theme
+(page background `rgb(31, 31, 31)`):
+
+| Diagram | Before | After |
+| --- | --- | --- |
+| Treemap section fill | `rgb(0, 0, 0)` at 0.6 opacity, luminance 0.004 (near-black) | `#4daafc` at 0.25 opacity, luminance 0.05 |
+| Treemap leaf fill | `rgb(0, 0, 0)` at 0.3 opacity, luminance 0.008 | `#4daafc` at 0.2 opacity, luminance 0.04 |
+| Sankey node fills | `#4e79a7 #f28e2c #e15759 #76b7b2 #59a14f` (Tableau10) | `#4daafc #f0a85c #6fcf97 #e57a93 #a78bda` (chart palette) |
+| Sankey links | `mix-blend-mode: multiply` | `mix-blend-mode: normal` |
+
+The four visual scenarios (light, dark, HTML export dark, Restricted Mode light) run in CI and their
+screenshots are in the visual job's artifacts.
 
 ## Changes
 
@@ -65,11 +75,11 @@ diagrams group would need the matching update.
       markers in code and tests; `just requirements-update` and `just requirements-lint` clean.
       Sources: `chartTheme.ts`, `mermaidTheme.ts`, `mermaidPreview.ts`, `vegaChart.ts`; tests: `chartCsp`,
       `chartTheme`, `mermaidTheme`, `vegaChart`, `mermaidPreviewEntry`.
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the pull request number is
-      added once the PR exists)
-- [x] Local gates: `just check` (unit 5630 pass, 0 fail; requirements lint, boundaries, limits, exports, markers, security) and `check-no-merge-commits`, at the rebased head; the four visual scenarios captured locally on Windows
-- [ ] Review
-- [ ] CI green
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (ends with its CR and pull
+      request references)
+- [x] Local gates: `just check` (unit 5747 pass, 0 fail; requirements lint, boundaries, limits, exports, markers, security) and `check-no-merge-commits`, and `just preflight` (static stage on Windows, exit 0) at the pushed head; the four visual scenarios also captured locally on Windows
+- [x] Review: inspector approved at 566ab5b95f0f499b758ee5876926776890e00c9e (the rebase onto the moved base); the earlier rounds were approved at 4ba47b91
+- [x] CI green: `gh pr checks` at 566ab5b: checks, report, static, static-windows, viewer-graph, visual, visual-2 pass; the heavy run (`heavy=true`) at the same head is a success
 
 ## Known gaps
 
@@ -81,8 +91,9 @@ diagrams group would need the matching update.
   author's label `color` on a leaf is not applied (already the case before this change).
 - The Sphinx export has no Mermaid or Vega renderer (`grep -ri "mermaid\|vega" sphinx/` finds nothing),
   so there is nothing to align there.
-- The visual scenarios were captured locally on Windows (four screenshots); the Linux baselines come from
-  the heavy CI run.
+- In dark themes the Vega tree's node labels stay dark grey on the dark page and are hard to read; the
+  label colour of full Vega marks is not part of this change.
+- The Linux visual baselines come from the CI visual jobs; the local Windows captures are not baselines.
 
 ## Internal references
 

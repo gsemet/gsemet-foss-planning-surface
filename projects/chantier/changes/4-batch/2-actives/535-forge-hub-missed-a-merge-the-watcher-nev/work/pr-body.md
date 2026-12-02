@@ -1,6 +1,6 @@
 ## Summary
 
-A merge on the forge could be lost between the forge and the session that records it. In one real batch the forge hub wrote the merge of one change, then wrote nothing for three more merges in a row, while a watcher was running; the user found the first by hand and the steering session recorded each one by hand. Three things change: the hub no longer lets one failure hide another PR's merge (and names every failure), the watcher checks the forge once through the server when it may have missed a merge, and `status` names a change merged on the forge that the journal has no `merged` line for.
+A merge on the forge could be lost between the forge and the session that records it. In one real batch the forge hub wrote the merge of one change, then wrote nothing for three more merges in a row, while a watcher was running; the user found the first by hand and a session of the user's recorded each one by hand. Three things change: the hub no longer lets one failure hide another PR's merge (and names every failure), the watcher checks the forge once through the server when it may have missed a merge, and `status` names a change merged on the forge that the journal has no `merged` line for.
 
 ## Deliverables
 
@@ -47,7 +47,7 @@ Grade: 2. The hub's read, the `merged@1` duplicate key (the payload is unchanged
 - The net waits at least `max(events.wake_every, three hub cycles = 60 s)` after the watcher's start or its last check, so the hub's own read comes first.
 - The hub entry's `merged` items also carry `into_cr` and `landed_with`, so `status` words a PR merged into another change's branch as "not landed, record nothing" and not as an `order merged`.
 - When the server's answer carries a `skipped:` error (events it set aside) the watcher tells the rows and prints no "not made" line; for an unclaimed link it tells the rows and one "not made" line; only a failed forge read tells no rows and prints the "not made" line.
-- `watch.run` moved to `watch_cmd.py`, and `merged_into` and `merged_then` to `watch_net.py` and `lines.py`, to keep files within the 400-line limit.
+- `watch.run` moved to `watch_cmd.py`, and the new `merged_into` and `merged_then` are in `watch_net.py` and `lines.py`, to keep files within the 400-line limit.
 - `read_batch_json` names a file that cannot be read or is not valid JSON, where `status` used to print a traceback.
 
 ## Known gaps
@@ -66,7 +66,8 @@ Grade: 2. The hub's read, the `merged@1` duplicate key (the payload is unchanged
 
 ## Changes
 
-- `hub/cycle.py`: a guard per project, `collect_each` per provider with any exception named, one read per repository and a link-by-link re-read when an error names one PR; `read_at` and the new `merged` field written at a read.
+- `hub/cycle.py`: a guard per project, one read per repository and a link-by-link re-read when an error names one PR; `read_at` and the new `merged` field written at a read.
+- `hub/interests.py`: `collect_each` catches any exception of a provider and names it.
 - `hub/batch_prs.py`: `read_followed` raises for an unreadable `batch.json`; `merged_seen` lists the followed batch's PRs the read shows merged.
 - `hub/schemas.py`, `hub/journal.py`: the `merged@1` duplicate key holds the PR; `SKIPPED` constant.
 - `hub/state.py`: the `hub` entry's per-project fields gain `merged`; docstring updated.
@@ -85,7 +86,7 @@ Users see the new `watch: forge check` lines and the new `status` lines. Develop
 
 - [x] New or changed tests (they fail on the previous code: H2, H3, H6, H1 failed on 0.15.1's code when tried in a throwaway tree)
 - [x] Local gates at `f590181`: `just check` pass (3146 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
-- [x] Evidence: the Verifier's `verify.md`, at `f590181`: the H1, H2, H3 and H6 tests pass at the head and fail on `a11c696`; the real `status` and a real `watch --stream` against a throwaway board with a stub `gh` print the new lines
+- [x] Evidence: the verification notes at `f590181`: the H1, H2, H3 and H6 tests pass at the head and fail on `a11c696`; the real `status` and a real `watch --stream` against a throwaway board with a stub `gh` print the new lines
 - [x] Review: approved at `f590181`
 - [x] Verified at `f590181`
 - [x] CI green at `f590181`: `just check` on ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario (ubuntu-latest)` pass
