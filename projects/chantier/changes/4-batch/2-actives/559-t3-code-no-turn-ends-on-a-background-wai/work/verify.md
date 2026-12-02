@@ -1,8 +1,8 @@
 # Verification of CR-559 (PR 544)
 
-Re-judged at 55215b4 after one move since the judgment at 4e8ff0d: `git diff 4e8ff0d..55215b4 --stat` is `release-driver.md | 2 +-` and `stack-driver.md | 2 +-` only (the long-wait bullet of each). Claims 1 to 5 below, dated 4e8ff0d, were redone at 55215b4: see section 7, which supersedes their SHA. Origin/main is still 55ae4bba (the merge-base).
+Section 8 (the last) re-judges the restack onto CR-558 at 23187bd; sections 1-7 keep their SHA and are carried in section 8. Earlier: re-judged at 55215b4 after one move since the judgment at 4e8ff0d: `git diff 4e8ff0d..55215b4 --stat` is `release-driver.md | 2 +-` and `stack-driver.md | 2 +-` only (the long-wait bullet of each). Claims 1 to 5 below, dated 4e8ff0d, were redone at 55215b4: see section 7, which supersedes their SHA. Origin/main is still 55ae4bba (the merge-base).
 
-Head: 55215b48a90abbded9fb8ae9ff5a7fafadda8656
+Head: 23187bd33976af8d51900b3f944de87b2e977e46
 
 Method: the worktree's own CLI (`uv run --no-sync --project <worktree>/skills/chantier/scripts/cli chantier ...`). The base is origin/main at 55ae4bba (also the merge-base); its plugin files were extracted with `git archive origin/main skills/chantier` and read through `--skill`, so the same CLI code printed the "before" text. `git diff origin/main...HEAD --stat -- skills/chantier/scripts/cli/src` is empty: no CLI code changed. Outputs are in `work/verifier/evidence/` (`t3code/`, `claude/`, `copilot/` at the head; `main-<host>/` at origin/main).
 
@@ -82,5 +82,25 @@ f. PR and gate. `gh pr view 544 --json headRefOid,isDraft` -> `55215b48a90abbded
 ## Not claimed (at 55215b4)
 
 A real T3 Code run of the bounded poll (the row stays `untested`); the Driver's hand proof of the shell tool's timeout (reported in the PR's Known gaps); the PR's `Verified at` box, the steering session's.
+
+## 8. Restack onto CR-558 (judged at 23187bd33976af8d51900b3f944de87b2e977e46)
+
+Move: base origin/main (old head 55215b4, range 55ae4bba..55215b4) onto CR-558's branch (3ea9909); new head 23187bd, range 3ea9909..23187bd. Outputs in `work/verifier/evidence/head3/`.
+
+a. The patch is the same. `git range-diff 55ae4bba..55215b4 3ea9909..23187bd`: both commits show `!` with only context lines changed in `stack-driver.md` (CR-558's "Start each worker with the agent and model of the `Team:` line..." line, now context where the old range showed "A PR you move stays a draft..."). `git diff -U0 55ae4bba 55215b4` and `git diff -U0 3ea9909 23187bd`, keeping only +/- lines: `diff head3/old.txt head3/new.txt` printed nothing (SAME_CHANGED_LINES, 151 lines each). `git diff --stat 3ea9909 23187bd`: 17 files, 132 insertions, 19 deletions, as before; `-- skills/chantier/scripts/cli/src` empty (no CLI code). `git status --short` empty.
+
+b. Files the move touched, at 23187bd. `stack-driver.md:13` "- A long wait: `$CHANTIER lease stack hold --lease <n>`, then `help ci`, `help stack-gate`, `host end-turn-background`."; `release-driver.md:9` "- A long wait: `$CHANTIER lease <cr> hold --lease <n>`, then `help ci` and `host end-turn-background`."; `cr-driver.md:13` points to `host end-turn-background` and `help ci`. `grep -rn -i -E "end of the command wakes you|in its own background shell"` over the cards, topics, topics.json and hosts: one hit, `topics/ci-beside-gate.md:4`, the claude and copilot page, unchanged vs main. Sizes: stack-driver 5465 bytes at head and at its base 3ea9909 (`git show 3ea9909:... | wc -c` 5465): the long-wait line is shorter and CR-558's own growth on that file is the base's; release-driver 4892 (main 4850 at the old base: CR-558 added to it too). The spec's caps (cr 8,200, release 7,600, stack 7,400) hold: `test_brief_bytes.py` passed (below). Observation: against the new base the byte total of stack-driver.md is unchanged, not smaller; the line-level change of the spec (each shared line host-neutral) is as at 55215b4.
+
+c. Help pages, 15 runs (`chantier help <topic> --host <t3code|claude|copilot>`, topics ci, ci-beside-gate, stack-gate, stack-make, trouble-gate), all rc=0. `grep -n -i -E "wakes you|end your turn|end the turn|in its own background shell" head3/t3code/*.txt`: no match (rc=1). `cmp evidence/head2/<host>/<topic>.txt evidence/head3/<host>/<topic>.txt`: byte-identical for all 15 (the outputs at 55215b4 and at 23187bd are the same). claude and copilot against origin/main: `ci-beside-gate`, `stack-gate`, `stack-make`, `trouble-gate` identical; `ci` differs only by the marker lines (2c2, one added marker at line 6), as in claim 2.
+
+d. Host row. `T3CODE_THREAD_ID=verifier-probe chantier host end-turn-background` rc=0 (`head3/host.txt`): the same four lines as in claim 3 plus "This path was never tried for real here." with `(untested)` kept. `git diff --stat 3ea9909 HEAD -- skills/chantier/references/hosts`: `t3code.json | 3 ++-` only. Proof file: `git diff --stat 3ea9909 HEAD -- docs/proofs` 9 insertions, 1 deletion in `docs/proofs/t3code.md` (claim 5 unchanged; the guarding test passes).
+
+e. Tests. `uv run --locked --group dev pytest -q skills/chantier/scripts/cli/tests/test_help_topics.py skills/chantier/scripts/cli/tests/test_host_rows.py skills/chantier/scripts/cli/tests/test_brief_bytes.py` at 23187bd: `102 passed in 25.87s` (includes the t3code proof test, the three-host topic resolution and the brief byte caps).
+
+f. PR and gates. `gh pr view 544 --json headRefOid,isDraft,baseRefName`: `23187bd33976af8d51900b3f944de87b2e977e46`, draft, base `chantier/batch-33/cr-558-...` (the stack's base after the restack). `gh pr checks 544` at this moment: `just check (ubuntu-latest)` and `just eval-dry-run` pass; macos, windows and `just scenario (ubuntu-latest)` pending, so CI at this head is not yet complete. The local long gate's only pass is `work/gates/20261202-223205.log`, first line naming head 55215b48a90abbded9fb8ae9ff5a7fafadda8656, `result: pass at 55215b48...`: it is not a pass at 23187bd. I ran no gate (the patch is the same lines, claim 8a, but the tree differs by CR-558's changes); the gate at 23187bd is owed before `handback ready`, and this note does not cover it.
+
+## Not claimed (at 23187bd)
+
+The local long gate and the pending CI jobs at 23187bd; a real T3 Code run of the bounded poll (the row stays `untested`); the Driver's hand proof (the PR's Known gaps); the PR's `Verified at` box, the steering session's.
 
 VERIFIED

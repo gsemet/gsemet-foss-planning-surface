@@ -1,0 +1,151 @@
+-Untested.
++Untested. The bounded in-turn poll the row names has not been run on T3 Code. Observations only,
++none a proof:
++
++- Seen (eval run 6, T3 Code): a Driver that ended its turn on a background CI wait was not woken
++  when the command ended; the notice "Background shell command didn't finish before the previous
++  session ended" was lost, three times in one Driver.
++- Not tried: another T3 Code version; a background task that ends while its parent is still in a
++  turn.
++- Not tried: `t3_background_wait`. The cards do not name it; they say to poll only.
+-- help topics: `help lease` prints a topic whole with no batch; every topic resolves on both hosts
++- help topics: `help lease` prints a topic whole with no batch; every topic resolves on every host
+-  (test: test_help_topics.py::test_every_topic_resolves_on_both_hosts).
++  (test: test_help_topics.py::test_every_topic_resolves_on_every_host).
+-- A long wait is one command in a background shell, then `$CHANTIER lease <cr> hold --lease <n>`, then `$CHANTIER host end-turn-background`; the end of the command wakes you (`help ci`).
++- A long wait: `$CHANTIER lease <cr> hold --lease <n>`, then what `$CHANTIER host end-turn-background` and `help ci` say for your host.
+-        "A delegated child stops its own background tasks before returning its final answer to `delegate_task`.",
++        "A thread that completed is not woken by its background task: the command's end and its printed lines reach no one.",
++        "Never end the turn on a background wait: wait inside it with a bounded poll (`help ci`); stop your own background tasks before the final answer.",
+-- A long wait is one command in a background shell, then `$CHANTIER lease <cr> hold --lease <n>`, then `$CHANTIER host end-turn-background`.
++- A long wait: `$CHANTIER lease <cr> hold --lease <n>`, then `help ci` and `host end-turn-background`.
+-- A long wait (a gate, CI) is one command in a background shell, then `$CHANTIER lease stack hold --lease <n>`, then `$CHANTIER host end-turn-background`.
++- A long wait: `$CHANTIER lease stack hold --lease <n>`, then `help ci`, `help stack-gate`, `host end-turn-background`.
+-        "topics/trouble-gate.md"
++        {
++          "claude": "topics/trouble-gate.md",
++          "copilot": "topics/trouble-gate.md",
++          "t3code": "topics/trouble-gate-t3code.md"
++        }
++        {
++          "claude": "topics/ci-wait.md",
++          "copilot": "topics/ci-wait.md",
++          "t3code": "topics/ci-wait-t3code.md"
++        },
+-        "topics/ci-beside-gate.md"
++        {
++          "claude": "topics/ci-beside-gate.md",
++          "copilot": "topics/ci-beside-gate.md",
++          "t3code": "topics/ci-beside-gate-t3code.md"
++        }
+-        "topics/ci-beside-gate.md"
++        {
++          "claude": "topics/ci-beside-gate.md",
++          "copilot": "topics/ci-beside-gate.md",
++          "t3code": "topics/ci-beside-gate-t3code.md"
++        }
+-        "topics/stack-gate.md"
++        {
++          "claude": "topics/stack-gate.md",
++          "copilot": "topics/stack-gate.md",
++          "t3code": "topics/stack-gate-t3code.md"
++        }
+-        "topics/stack-gate.md"
++        {
++          "claude": "topics/stack-gate.md",
++          "copilot": "topics/stack-gate.md",
++          "t3code": "topics/stack-gate-t3code.md"
++        }
++# CI beside the long gate
++
++- The project's rules name a pipeline job as the long gate: run no `gate`. Push and open the PR after the approved round (the first push starts the job; `ship`'s `off: no long gate passed at <sha>` is expected), read CI (`help ci`), and once that job is green at the PR's head with the `VERIFIED` verdict there, `handback <cr> ready <link> … --no-gate "<the rule>"`, quoting the rule. A red run of that job is a red CI job: a round. A rebase needs no gate carry: the job runs again at the pushed head. GitLab and Copilot: unproved.
++- The `ci: beside the long gate` line (a CR Driver only): after the approved round, the commit and the rebase, push, open or update the PR as a draft (the audit pass on `pr-body.md` first), `ship`, then wait for the two one after the other in your turn, each bounded, never both left running: first CI, polled as `help ci` says (`gh pr checks <pr> --watch --fail-fast`; GitLab `glab ci status --live`, unproved), then the long gate (`$CHANTIER gate <cr> <name>…`).
++  - A red job that is the CR's: a `note` naming the job and the head, the log to `<work folder>/ci-<run>.log`, a `debugger`, the next round; no gate. A gate of yours still running: at once `gate <cr> --stop` (recorded `stopped`, not a round).
++  - An infrastructure failure, or a job also red on the default branch: `help trouble-remote`; then the gate, as below.
++  - CI green or judged by the rules: the gate, one command in the foreground with the shell tool's longest timeout. `gate` records its result only when that command ends, and the CLI has no command that waits on a running gate: a gate whose command ends first (the tool's timeout, the thread's end) records nothing (no pass), and its suite may run on, the next gate waiting for it. A gate the tool's timeout cuts: `msg steering anomaly` naming the timeout, no workaround.
++  - The gate fails: a round. The gate passes, CI green or judged by the rules: the `verifier` at the pushed head.
++  - The early push of an existing PR (`help conflicts-early-push`) uses the same outcomes.
++- With that line, read from the forge's checks the systems CI covers (a job name such as `just check (ubuntu-latest)` names its system) and compare them with the system the long gate ran on. Known gaps gets one bullet naming the systems only CI covers, for example "The long gate ran on Windows only; Linux and macOS are covered by CI alone." A forge that lists no check gives no such bullet.
++# CI
++
++While CI runs, do everything that needs no result first: `pr-body.md` and the description as far as they go, the archive's `delivery.md` when `take` printed an archive path, your notes. Then wait inside your turn, a bounded poll at a time: a thread that completed is not woken by a command's end (`$CHANTIER host end-turn-background`).
++- The poll: one command that waits for the checks and returns, in the foreground, with the shell tool's longest timeout where the tool takes one: the forge's watch (`gh pr checks <pr> --watch`, `glab ci status --live`). It runs the same in PowerShell 5.1 and in Git Bash. No background shell, no loop of your own around it (`help session-shell`).
++- Before the first poll, and again after a return with a check still running, `lease <unit> hold --lease <n>` when the wait is over 3 minutes (`help lease`).
++- A return by the tool's timeout is no result, and the command it cut keeps running in the background: stop it by its id (`$CHANTIER host stop-own-background-task`) before the next poll. Then read the list of checks at the pushed head (the only source, below) and, while a check still runs, run the next poll. A return with a result is judged as below.
++# CI
++
++While CI runs, do everything that needs no result first: `pr-body.md` and the description as far as they go, the archive's `delivery.md` when `take` printed an archive path, your notes. Then one long wait: start the forge's watch (`gh pr checks <pr> --watch`, `glab ci status --live`) as one command in a background shell, run `lease <unit> hold --lease <n>`, end your turn (`$CHANTIER host end-turn-background`), and let the command's end wake you; no look in between. A Monitor tool used from a subagent is unproved; use the background shell.
+-# CI
+-
+-While CI runs, do everything that needs no result first: `pr-body.md` and the description as far as they go, the archive's `delivery.md` when `take` printed an archive path, your notes. Then one long wait: start the forge's watch (`gh pr checks <pr> --watch`, `glab ci status --live`) as one command in a background shell, run `lease <unit> hold --lease <n>`, end your turn (`$CHANTIER host end-turn-background`), and let the command's end wake you; no look in between. A Monitor tool used from a subagent is unproved; use the background shell.
+-- Start the long gate and the CI watch side by side, each in its own background shell, by the outcomes of `help ci-beside-gate`: a red CR job stops the gate, a failed gate stops the watch.
++- Wait for the long gate and the CI watch as `help ci-beside-gate` says, by its outcomes: a red CR job stops the gate, a failed gate stops the watch.
+-- No `sleep`, no polling loop (`until grep …; do sleep …; done` is one). A wait is the forge's own watch or the gate, in a background task. Two bounded waits, each once: before a second CI look (`help ci-no-check`), and, after GitHub answers a merge `pending`, one `sleep` of at most 30 s then one read.
++- No `sleep`, no polling loop (`until grep …; do sleep …; done` is one). A wait is the forge's own watch or the gate (`help ci`). Two bounded waits, each once: before a second CI look (`help ci-no-check`), and, after GitHub answers a merge `pending`, one `sleep` of at most 30 s then one read.
++# The local gate at the top and the hand-back
++
++- The local gate at the mergeable top: when the rules ask the stack's top a local run and the stack has drafts or CRs to come, the top of the mergeable part has passed that gate at its pushed head (`$CHANTIER gate <cr> <name>…` in its worktree, as any long gate; a head with a pass or a `carried:` is not run again; a docs-only top included). A PR that would become the new top turns out of draft only once its gate passed; a failure leaves it a draft, the previous top stands, and `[stack→foreman] anomaly <cr> local gate failed at <head7>: <the log's path>` goes before the hand-back. You change nothing for it. With releases, each part's top (under the first, between two, above the last) runs it; a CR joining a part takes the run; a release finished, or its PR merged, makes its parts one.
++- Hand-back: `[stack→foreman] hand-back ready to merge <stack link> <cr>=<link>…[ local gate <cr> at <head7>: passed|failed|not run][ <cr> to come: <cr below> not shipped at <tip7>]…`, the gate tail on every hand-back that leaves a partial stack.
++- Lease: `lease: stack <n>` on `stack`, `stack --out-of-draft|--draft`, `forge-stack create|rebuild|unstack`. Before the local gate, `lease stack hold --lease <n> --minutes 90`, and again after each return of the shell tool while the gate still runs. The gate runs in your turn, one command in the foreground with the shell tool's longest timeout: `gate` records its result only when that command ends, and the CLI has no command that waits on a running gate (`help trouble-gate`).
++- Making the stack itself: `help stack-make`.
++# Stopping a long gate
++
++Stop only your own CR's running long gate, with `$CHANTIER gate <cr> --stop`, never another CR's (`cancel` is the steering session's, never a Driver's), and only when its result can no longer count: the head is about to move (a `rebase:` note, a change that needs a round), a red CI job that is the CR's, or the steering session's `stop`. Never because it is slow: a run that would still be a valid pass is worth more finished than restarted.
++- A stopped run is recorded `stopped`: not a failure, so not a round; no pass, and it voids an earlier pass at that head: run the long gate again at the head you push.
++- A gate of yours still waiting for the lock (its log says `waiting for the long gate of …`) has started no suite, and `--stop` refuses it because the lock names another CR: end the `gate` command you started, by its id. A refusal for the hour names the gate that holds the lock: report it to the steering session as it is; never read it as a stale lock.
++- `long_gate.parallel` (`chantier.yaml`; 1 if absent) gates run at once; the queue: the next merge first (stack or series: the order's first open CR, a release too while a change CR is open, a fix CR excepted; parallel: none), then those the Foreman moved first (`gate --first`), then arrival order.
++- A long gate still running at your hand-back is left to finish; stop only what waits on it. A thread that completed is not woken (`$CHANTIER host end-turn-background`). The CLI records the gate's result for the next Driver only if its `gate` command lives to its end: a `gate` command stopped before its end (its shell ended, as a provider session's end does) records nothing, no pass, and its suite may run on, the next gate in that slot waiting for it.
+-@pytest.mark.parametrize("host", ["claude", "copilot"])
+-def test_every_topic_resolves_on_both_hosts(host: str) -> None:
++@pytest.mark.parametrize("host", ["claude", "copilot", "t3code"])
++def test_every_topic_resolves_on_every_host(host: str) -> None:
++# A wait's page per host: T3 Code's own words, and the words of today's page on the others.
++WAIT_PAGES = {
++    "ci": ("bounded poll", ("background shell", "wake you")),
++    "ci-beside-gate": ("one after the other", ("in its own background shell", "wakes you")),
++    "stack-gate": ("shell tool's longest timeout", ("at each wake",)),
++    "stack-make": ("shell tool's longest timeout", ("at each wake",)),
++    "trouble-gate": ("is not woken", ("When its end wakes you",)),
++}
++NO_WAKE = ("wakes you", "end your turn", "end the turn", "in its own background shell")
++
++
++@pytest.mark.parametrize("host", ["claude", "copilot", "t3code"])
++@pytest.mark.parametrize("topic", list(WAIT_PAGES))
++def test_a_wait_page_says_the_hosts_own_wait(
++    capsys: pytest.CaptureFixture[str], topic: str, host: str
++) -> None:
++    code, out, err = _run(capsys, "help", topic, "--host", host)
++    assert code == 0, err
++    text, (t3, today) = "\n".join(out), WAIT_PAGES[topic]
++    if host == "t3code":
++        assert t3 in text and not [w for w in NO_WAKE if w in text], topic
++        assert topic != "ci" or "by its id" in text, topic
++    else:
++        assert t3 not in text and all(w in text for w in today), topic
++
++
++SHARED_WAIT_LINES = ("cr-driver.md", "stack-driver.md", "release-driver.md")
++
++
++@pytest.mark.parametrize(
++    "card", [*SHARED_WAIT_LINES, "topics/session-shell.md", "topics/conflicts-early-push.md"]
++)
++def test_no_shared_card_says_a_commands_end_wakes_you(card: str) -> None:
++    text = (REFERENCES / card).read_text(encoding="utf-8")
++    said = ("the end of the command wakes you", "in its own background shell")
++    assert not [w for w in said if w in text], card
++    if card in SHARED_WAIT_LINES:
++        assert "`help ci`" in text and "host end-turn-background" in text, card
++
++
++def test_the_t3code_turn_never_ends_on_a_background_wait_and_its_proof_says_what_was_seen() -> None:
++    (row,) = [r for r in load_rows("t3code") if r.capability == "end-turn-background"]
++    means = " ".join(row.means)
++    assert row.mark == "untested" and "not woken" in means and "Never end the turn" in means
++    text = (PLUGIN_ROOT / "docs" / "proofs" / "t3code.md").read_text(encoding="utf-8")
++    story = " ".join(text.split("## end-turn-background", 1)[1].split("\n## ", 1)[0].split())
++    told = ("Untested.", "didn't finish before the previous session ended", "another T3 Code")
++    assert all(w in story for w in (*told, "while its parent is still in", "t3_background_wait"))
++
++
