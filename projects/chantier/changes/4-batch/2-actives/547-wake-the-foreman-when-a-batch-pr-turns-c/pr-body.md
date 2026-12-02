@@ -33,6 +33,7 @@ Grade: 1. The hub writes one more kind of journal line and the watchers read it;
 - The new payload model and text live in a new module `hub/schemas_forge.py` (and the shared `SHA_SHOWN`, `CrId` moved to `hub/schemas_base.py`), because `hub/schemas.py` went over the repository's 400-line limit; it follows the existing `schemas_msg.py` / `schemas_sync.py` split.
 - The Chief of Staff's reading is added to `watcher-events.md`, the page the specification calls `watcher-events-p1.md` (no file by that name exists).
 - `docs/surface-server-texts.md` and `docs/surface-server.svg`: "runs no git, messages no agent" moved to the shorter line above, so the longer hub line fits its box.
+- The specification's three open questions were taken at their recommended defaults: the name `pr-conflicting@1` with four fields, the PR-and-head key, and every CR not ended told (a working one included).
 - `docs/server-api.md` is not edited: it lists no published types or hub lines to extend.
 
 ## Known gaps
@@ -67,10 +68,10 @@ The steering session is woken when a batch PR conflicts with its base and has th
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `d67855b`: `just check` (3162 passed, 39 skipped), `just eval-dry-run` (26 of 26 cases as expected); the long gate is waived for this change
+- [ ] Evidence: tests only, no visible change; to be verified at the pushed head
+- [x] Review: approved at `1c5ec2a` (carried to `d67855b`, the same tree committed)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
