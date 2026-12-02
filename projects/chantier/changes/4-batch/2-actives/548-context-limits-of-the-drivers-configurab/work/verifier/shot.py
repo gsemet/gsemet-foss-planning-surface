@@ -49,6 +49,13 @@ async def main():
             await call("Page.navigate", url=URL)
             await asyncio.sleep(3)
             await call("Page.navigate", url=URL2)
+            for _ in range(20):
+                await asyncio.sleep(0.5)
+                r = await call("Runtime.evaluate", returnByValue=True, expression=(
+                    "(() => { const b = document.querySelector('[data-tab=\'limits\']');"
+                    " if (!b) return false; b.click(); return true; })()"))
+                if r.get("result", {}).get("value"):
+                    break
             box = None
             for _ in range(60):
                 await asyncio.sleep(0.5)
