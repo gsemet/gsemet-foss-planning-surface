@@ -1,0 +1,270 @@
+{
+ "treemap-light": {
+  "pageBackground": "rgb(255, 255, 255)",
+  "rects": [
+   {
+    "kind": "section",
+    "attrFill": "#005fb8",
+    "shownFill": "rgb(0, 95, 184)",
+    "opacity": "0.25",
+    "composedOverPage": "191,215,237",
+    "composedLuminance": 0.6584
+   },
+   {
+    "kind": "section",
+    "attrFill": "#d9822b",
+    "shownFill": "rgb(170, 0, 0)",
+    "opacity": "0.25",
+    "composedOverPage": "234,191,191",
+    "composedLuminance": 0.5859
+   },
+   {
+    "kind": "leaf",
+    "attrFill": "#005fb8",
+    "shownFill": "rgb(0, 95, 184)",
+    "opacity": "0.2",
+    "composedOverPage": "204,223,241",
+    "composedLuminance": 0.7195
+   },
+   {
+    "kind": "leaf",
+    "attrFill": "#005fb8",
+    "shownFill": "rgb(0, 170, 0)",
+    "opacity": "0.2",
+    "composedOverPage": "204,238,204",
+    "composedLuminance": 0.7835
+   },
+   {
+    "kind": "leaf",
+    "attrFill": "#d9822b",
+    "shownFill": "rgb(217, 130, 43)",
+    "opacity": "0.2",
+    "composedOverPage": "247,230,213",
+    "composedLuminance": 0.8122
+   }
+  ],
+  "texts": [
+   {
+    "cls": "treemapSectionLabel",
+    "text": "Fruit",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapSectionValue",
+    "text": "50",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapSectionLabel",
+    "text": "Vegetables",
+    "shownFill": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "treemapSectionValue",
+    "text": "25",
+    "shownFill": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "treemapLabel",
+    "text": "Apple",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapValue",
+    "text": "30",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapLabel",
+    "text": "Pear",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapValue",
+    "text": "20",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapLabel",
+    "text": "Leek",
+    "shownFill": "rgb(59, 59, 59)"
+   },
+   {
+    "cls": "treemapValue",
+    "text": "25",
+    "shownFill": "rgb(59, 59, 59)"
+   }
+  ]
+ },
+ "sankey-light": {
+  "nodeFills": [
+   "#005fb8",
+   "#d9822b",
+   "#3f9a68",
+   "#b6455f",
+   "#7a5ab8"
+  ],
+  "stops": [
+   "#005fb8",
+   "#d9822b",
+   "#3f9a68",
+   "#d9822b",
+   "#d9822b",
+   "#b6455f",
+   "#d9822b",
+   "#7a5ab8"
+  ],
+  "linkInlineStyle": [
+   "mix-blend-mode: normal;",
+   "mix-blend-mode: normal;",
+   "mix-blend-mode: normal;",
+   "mix-blend-mode: normal;"
+  ],
+  "linkShownBlend": [
+   "normal",
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "linkStrokeOpacity": [
+   "0.5",
+   "0.5",
+   "0.5",
+   "0.5"
+  ]
+ },
+ "treemap-dark": {
+  "pageBackground": "rgb(31, 31, 31)",
+  "rects": [
+   {
+    "kind": "section",
+    "attrFill": "#4daafc",
+    "shownFill": "rgb(77, 170, 252)",
+    "opacity": "0.25",
+    "composedOverPage": "43,66,86",
+    "composedLuminance": 0.0505
+   },
+   {
+    "kind": "section",
+    "attrFill": "#f0a85c",
+    "shownFill": "rgb(170, 0, 0)",
+    "opacity": "0.25",
+    "composedOverPage": "66,23,23",
+    "composedLuminance": 0.0184
+   },
+   {
+    "kind": "leaf",
+    "attrFill": "#4daafc",
+    "shownFill": "rgb(77, 170, 252)",
+    "opacity": "0.2",
+    "composedOverPage": "40,59,75",
+    "composedLuminance": 0.0407
+   },
+   {
+    "kind": "leaf",
+    "attrFill": "#4daafc",
+    "shownFill": "rgb(0, 170, 0)",
+    "opacity": "0.2",
+    "composedOverPage": "25,59,25",
+    "composedLuminance": 0.0338
+   },
+   {
+    "kind": "leaf",
+    "attrFill": "#f0a85c",
+    "shownFill": "rgb(240, 168, 92)",
+    "opacity": "0.2",
+    "composedOverPage": "73,58,43",
+    "composedLuminance": 0.0465
+   }
+  ],
+  "texts": [
+   {
+    "cls": "treemapSectionLabel",
+    "text": "Fruit",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapSectionValue",
+    "text": "50",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapSectionLabel",
+    "text": "Vegetables",
+    "shownFill": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "treemapSectionValue",
+    "text": "25",
+    "shownFill": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "treemapLabel",
+    "text": "Apple",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapValue",
+    "text": "30",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapLabel",
+    "text": "Pear",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapValue",
+    "text": "20",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapLabel",
+    "text": "Leek",
+    "shownFill": "rgb(204, 204, 204)"
+   },
+   {
+    "cls": "treemapValue",
+    "text": "25",
+    "shownFill": "rgb(204, 204, 204)"
+   }
+  ]
+ },
+ "sankey-dark": {
+  "nodeFills": [
+   "#4daafc",
+   "#f0a85c",
+   "#6fcf97",
+   "#e57a93",
+   "#a78bda"
+  ],
+  "stops": [
+   "#4daafc",
+   "#f0a85c",
+   "#6fcf97",
+   "#f0a85c",
+   "#f0a85c",
+   "#e57a93",
+   "#f0a85c",
+   "#a78bda"
+  ],
+  "linkInlineStyle": [
+   "mix-blend-mode: normal;",
+   "mix-blend-mode: normal;",
+   "mix-blend-mode: normal;",
+   "mix-blend-mode: normal;"
+  ],
+  "linkShownBlend": [
+   "normal",
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "linkStrokeOpacity": [
+   "0.5",
+   "0.5",
+   "0.5",
+   "0.5"
+  ]
+ }
+}
