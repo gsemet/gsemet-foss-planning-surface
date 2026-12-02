@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A stack batch keeps its stack up to date as CRs turn ready",
+  "summary": "Specified: stack due at 2 ready, 1 beside a standing stack; Foreman told by judge next:, next --epoch and status; stack overdue status line (no wake, next CR); growth-only ask when the mergeable part grows.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2a65407c93a6a926d9acbb12896dad2faec07e1d90896bb52a9d431890634c33",
+    "02-answers.md": "ce8269ce15f86aed5a12ea95028c8da95c09b2dce513df316babc20a9e971428",
+    "03-change-spec.md": "1a316848e8bfe4e69e98316871c583784ea9569d1a7b82478fbcba9ebbbfb6c5",
+    "intake/request.md": "42f6ba024d7f35a8a11d2d34508363908ccba09d1c716dcad2589b06af79e81d"
+  },
+  "summarized": "2026-12-02T14:58:04Z"
+}
