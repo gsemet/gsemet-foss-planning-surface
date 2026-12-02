@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Run the eval campaigns from T3 Code, real-foreman stack first",
+  "summary": "Specified: port the eval kit (setup, T3 thread audit, runbooks per host) and four campaigns (real-foreman, real-direct, full, claude-planted) to T3 Code, both hosts kept; no CLI change; a passing real-foreman stack run backs v0.16.0. Answers 1-21 carried.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a89eb7ee5f50653213b66792e4856d2b4d7ac51d34af936ffec23c3e441758bf",
+    "02-answers.md": "1680516ab3b3e6a3f614f6123c2cf8033bd0dd9cd7bf23f25b0e5503b83d0eda",
+    "03-change-spec.md": "4b682b10269cd9507908b32aeb66e03abfc8cba93c0a6e61086a8916aa0db4b6",
+    "intake/request.md": "bcf503f8c77bac0220362f02f1c80a85747c7bfc645b23354d6fb199f9629e1f"
+  },
+  "summarized": "2026-12-02T11:51:40Z"
+}

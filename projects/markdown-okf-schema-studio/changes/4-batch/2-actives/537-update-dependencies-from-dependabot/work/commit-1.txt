@@ -1,0 +1,8 @@
+build: take the npm and Python updates of Dependabot
+
+Diagrams, charts, code highlighting and MyST documents are drawn by newer
+versions of Mermaid, PlantUML, Shiki and MyST, and the build and packaging
+tools are current. The type definitions of VS Code stay at the minimum
+supported version, so the extension still packages for VS Code 1.95.
+
+Assisted-by: Claude:Sonnet-5.5
