@@ -1,0 +1,2 @@
+dashboard_view keys: ['active_crs', 'backlog', 'batches', 'merged', 'merged_total', 'schema', 'trashed', 'trashed_total', 'updated']
+False False
