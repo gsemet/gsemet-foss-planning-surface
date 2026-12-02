@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release v1.14.1",
+  "summary": "Patch release 1.14.1 (CR-540) carrying CR-539's fix so Open VSX accepts the VSIX; replaces abandoned CR-538; waits for CR-539's merge and green CI on main HEAD; published only when Open VSX, Marketplace and GitHub serve 1.14.1; steering session merges on the owner's word.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "aceb55f57accfb9279f1d6e7bc9b75fc75a044e55c122c0e4fe7b73c9d90aa50",
+    "02-answers.md": "2ae9020ec31523d90d0e2b74ed270a3afb3938c12784d4be17c67ca015ce9702",
+    "03-change-spec.md": "92c4a849733449e2f3d4ee5e37ce63d6cdf9968cd56b5e1a05580fa827ea18ef",
+    "intake/request.md": "e0bd23b34e668cdbe914621acc1a895f406c027e6f9a29f79a0e150219402e89"
+  },
+  "summarized": "2026-12-02T16:19:45Z"
+}
