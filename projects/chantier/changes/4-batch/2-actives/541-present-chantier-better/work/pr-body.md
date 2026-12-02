@@ -74,10 +74,10 @@ README and docs read differently; no code or behaviour changes. No picture chang
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the command and skill names test
-- [ ] Local gates at `<sha7>`: <!-- to fill -->
+- [x] New or changed tests (they fail on the previous code): the command and skill names test, `tests/test_doc_pages.py`
+- [x] Local gates at `c04d068`: `just check` pass (3192 passed, 39 skipped)
 - [ ] Evidence: pages read against the code at the head; table of pages in the work folder
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `c04d068`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
