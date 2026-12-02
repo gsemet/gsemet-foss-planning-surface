@@ -1,5 +1,5 @@
-scratch commit ec204d88ec062ae78684c26e268136fbf5f6ee26 on top of 91dfe7dd2bd4f2606e4a7bf03610a267b8731c34; changed: .plugin-scanner-allowed.json 
-=== just ci-security (f-remove-allowance)
+scratch commit 5e91296d9251da86a9d5360bd10497ec97739d44 on top of 91dfe7dd2bd4f2606e4a7bf03610a267b8731c34; changed: .plugin-scanner-allowed.json 
+=== just ci-security (g-stale-allowance)
 The --semgrepignore-v2 flag is no longer needed!
                
                

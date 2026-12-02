@@ -85,10 +85,10 @@ Users can edit their fallback list from the board's Models tab and see which lay
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): view, write and refusals, journals and effect lines, host and default matrix, page markup and words, docs sentences
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): view, write and refusals, journals and effect lines, host and default matrix, page markup and words, docs sentences
+- [x] Local gates at `efc9df7`: `just check` pass (3161 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
+- [ ] Evidence: before at `fd6529a`, after at `efc9df7`: to come from the Verifier's run of the board's real flow
+- [x] Review: approved at `fd6529a` (round diff), committed as `efc9df7`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

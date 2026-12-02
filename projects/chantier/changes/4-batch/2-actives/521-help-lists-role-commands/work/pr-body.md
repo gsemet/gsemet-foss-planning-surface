@@ -489,12 +489,12 @@ Developers and agents see grouped help and a per-role command line. Nothing else
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just roles`
-- [ ] Evidence: `chantier --help`, `help --for cr-driver`, `help --for chief-of-staff` at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_command_folds.py` (new), `test_roles_data.py`, `test_help_topics.py`, `test_command_names.py`, `test_near_misses.py`, `test_serve_webui.py`
+- [x] Local gates at `6a1820e`: `just check` pass (3143 passed, 39 skipped), `just eval-dry-run` pass (26 of 26 cases); `just roles` pass (run before the commit, same tree)
+- [x] Evidence: `chantier --help`, `help --for cr-driver`, `help --for chief-of-staff` at `6a1820e` (pasted in Deliverables; run on the same tree before the commit)
+- [x] Review: approved at `6a1820e` (body re-inspection approved at `f95efe1` over the same uncommitted tree, committed as `6a1820e`)
+- [ ] Verified at `6a1820e`
+- [ ] CI green at `6a1820e`
 
 ## Internal references
 
