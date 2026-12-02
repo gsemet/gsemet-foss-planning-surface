@@ -1,0 +1,4 @@
+watch: p from cursor 4 for project, session:sess-cos
+board: watches the planning files
+watch: stack overdue: CR-101, CR-102 (https://github.com/acme/demo/pull/950, https://github.com/acme/demo/pull/951) ready since 20:37; for the Chief of Staff: tell the Foreman that a `take stack` is due; ask the owner nothing
+watch: batch-01 still running: for the Chief of Staff, start again in the background now: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-554" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-554/skills/chantier" watch --after 4 --stream
