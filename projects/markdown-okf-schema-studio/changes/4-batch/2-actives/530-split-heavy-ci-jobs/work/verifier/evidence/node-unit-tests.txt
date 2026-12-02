@@ -1,0 +1,64 @@
+✔ CR 173: withTimeout passes a value through and rejects a call that never returns with its label (60.9433ms)
+✔ CR 173: runStep logs start and done, and a step past its budget names itself and its last marker (56.7877ms)
+✔ CR 173: budgets and the launch deadline come from one place and the environment (0.8208ms)
+✔ CR 173: whole-suite steps and the reload campaign fail well before the 20-minute CI step timeout (0.8506ms)
+✔ CR 173: the launcher verdict: deadline first, staleness only after a first heartbeat (0.2164ms)
+✔ CR 173: the heartbeat file holds the running step and survives an unwritable folder (20.581ms)
+✔ CR 173: processTree selects the roots, the user-data matches and their descendants, never the caller (0.33ms)
+﹣ CR 173: the hang dump writes the processes, the log tails, the host state and the heartbeat (0.0813ms) # the hang watchdog reads the process list with ps, which Windows lacks
+﹣ CR 173: a launch whose heartbeat goes stale is dumped, killed with its descendants and failed (0.1032ms) # the hang watchdog reads the process list with ps, which Windows lacks
+﹣ CR 173: a launch past its deadline is killed even without any heartbeat; a healthy one passes (0.108ms) # the hang watchdog reads the process list with ps, which Windows lacks
+﹣ CR 173: without a root pid the watchdog kills the launch found by its user-data directory, not a parallel one (0.056ms) # the hang watchdog reads the process list with ps, which Windows lacks
+✔ CR 327: a stress launch computes its deadline from its rounds and scenarios (0.7541ms)
+✔ CR 327: the default stress plan keeps a third of margin under its deadline (0.1312ms)
+✔ a toc-loop launch computes its deadline from its rounds and steps unless one is set (0.3239ms)
+✔ both parts passed: the merged run is passed, scope all, from the earliest start to the latest end (163.7131ms)
+✔ a failed part fails the run and is named with its attempt (208.31ms)
+✔ a missing part fails the run and is named (181.3467ms)
+✔ a part keeps its newest attempt, compared as a number (130.4738ms)
+✔ attempt 2 of a part without a report beats its attempt 1: the run fails (144.0365ms)
+✔ the single-artifact layout reads its part from the manifest (99.6144ms)
+✔ under a pinned run id the campaign is aligned on the earliest part (115.7487ms)
+✔ without a pinned run id the campaign file is left as it is (101.9323ms)
+✔ parts of two runs or two revisions are not one run (96.9758ms)
+✔ without any download a local report changes nothing (69.0398ms)
+✔ --acceptance-only asks for the acceptance files, of one group with --group (1.6141ms)
+✔ without --acceptance-only the launcher runs the integration suites its flags name (0.2581ms)
+✔ a --group the launcher cannot honour is refused (0.5324ms)
+✔ the launcher process refuses an unknown group at once and names the groups (2118.5089ms)
+✔ the acceptance files are selected by group, in the group order (0.7674ms)
+✔ a file declares its window kind once, as the line the launcher reads (0.4227ms)
+✔ every acceptance file of the repository is named after a group and declares its window (0.9423ms)
+✔ a run is pinned only by the campaign file of its own CI run (0.2472ms)
+✔ --part 1 and --part 2 select one part of the full integration run (0.2078ms)
+✔ a --part the launcher cannot honour is refused, naming the argument (0.4799ms)
+✔ the launcher process refuses an unknown part at once (396.3689ms)
+✔ parts 1 and 2 together are the full integration run, in its order, with no launch twice (0.4605ms)
+✔ a scope flag runs the suite it names (0.1466ms)
+✔ each group keeps the reports of its newest attempt, compared as a number (128.8746ms)
+✔ the reports of a single downloaded artifact are read from the download folder itself (98.4463ms)
+✔ a newest attempt without a report leaves the group missing: no older attempt stands in (93.7836ms)
+✔ without any download a local report changes nothing (76.3236ms)
+✔ CR 041: the stress plan runs every scenario the default number of times (1.7601ms)
+✔ CR 041: a scenario filter keeps the given order and drops duplicates (0.1287ms)
+✔ CR 041: an invalid repeat count or an unknown scenario fails before any window opens (1.124ms)
+✔ CR 043: each window runs only its own stress scenarios, and a filter may name either window (0.3966ms)
+✔ CR 043: every T2 real-window scenario is in the stress plan, and no name is listed twice (0.1895ms)
+✔ CR 048: the slash menu scenario runs in the trusted window's stress plan (0.1746ms)
+✔ find in preview (cream and dark, with replace) runs in the trusted window's stress plan (0.1595ms)
+✔ CR 454: paste-url and drop-files run in the default trusted plan, alone when named, never in the untrusted window (0.2077ms)
+✔ CR 453: table-insert-slash is on demand in the trusted window and never in the default plan (0.1898ms)
+✔ CR 464: diff-preview-scroll is on demand in the trusted window and never in the default plan (0.2329ms)
+✔ the two stress shards of the default plan together are the unsharded plan, with no scenario twice (0.2605ms)
+✔ the stress shards of a narrowed plan, on-demand names included, together are the narrowed plan (0.1822ms)
+✔ the Restricted Mode stress window belongs to shard 2 only (0.1772ms)
+✔ an invalid STUDIO_STRESS_SHARD fails before any window opens, naming the variable (0.2278ms)
+✔ each stress shard keeps the default rounds, and its launch deadline is at most the unsharded one (0.3433ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 2781.7487

@@ -70,9 +70,9 @@ Grade: **1**. The change adds lines to `status`, a few words to the pane, and on
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_status_index_services.py`, `hooks/register.test.tsx`
-- [ ] Local gates at `<sha7>`: `just check`, `just mod`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `95d4d2b`: `just check` (3147 passed, 39 skipped), `just mod` (123 pass), `just eval-dry-run` (26 of 26 cases as expected)
+- [ ] Evidence: after at `95d4d2b`: a paste of `status` from a live batch is in the Verifier's proof; no pane screenshot yet (Known gaps)
+- [x] Review: approved at `55f9b45` (the reviewed tree, committed as `95d4d2b`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
