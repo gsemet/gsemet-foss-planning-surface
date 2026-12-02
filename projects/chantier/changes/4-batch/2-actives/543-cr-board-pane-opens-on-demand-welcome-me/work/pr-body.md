@@ -68,11 +68,11 @@ Users no longer get a pane when a chantier skill loads; they open it with `/chan
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): the hook's parametrized skill-load test, the card test for the welcome's entry points, the card test for the pane-on-load sentence
-- [ ] Local gates at `<sha7>`: `just check`, `just mod`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`: no screenshot yet (Known gaps)
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `1c5ec2a`: `just check` (3143 passed, 39 skipped), `just mod` (122 pass, 0 fail)
+- [ ] Evidence: before at `55f9b45`, after at `1c5ec2a`: no screenshot yet (Known gaps)
+- [x] Review: approved at `1c5ec2a` (reviewed at `55f9b45` plus the working tree, committed as `1c5ec2a`)
+- [ ] Verified at `1c5ec2a`
+- [ ] CI green at `1c5ec2a`
 
 ## Internal references
 
