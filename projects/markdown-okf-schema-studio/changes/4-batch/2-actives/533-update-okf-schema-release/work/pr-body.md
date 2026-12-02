@@ -70,11 +70,11 @@ tests do not import it. `git revert` restores 0.18.1.
 - [x] Requirements: No behaviour change; `just requirements-update` leaves the bundle unchanged
       (only `requirements/tiers/log.md` differs, by its new entry)
 - [x] Changelog: No user-facing change (a `build` change)
-- [x] Local gates at e7e1ec1: `just requirements-lint` (1231 requirements, 0 errors, 35 warnings),
+- [x] Local gates at efcacbf: `just requirements-lint` (1231 requirements, 0 errors, 35 warnings),
       `just requirements-update`, `just requirements-report`, `just check`, `just preflight`
       (the Windows static stage); all pass
-- [x] Review: approved, committed as e7e1ec1
-- [x] CI green at e7e1ec1: `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph` and
+- [x] Review: approved, committed as efcacbf (restacked twice onto main; the move was inspected and approved)
+- [x] CI green at efcacbf: `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph` and
       `report`; the real VS Code jobs are skipped on a pull request
 
 ## Known gaps
