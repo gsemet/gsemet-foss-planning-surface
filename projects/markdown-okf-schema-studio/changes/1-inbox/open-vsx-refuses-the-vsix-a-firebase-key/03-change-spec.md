@@ -112,10 +112,11 @@ copied) and EclipseFdn/open-vsx.org 715d70541a94cbb0f6cf77837b011973e854eaac
   with no line-length skip and no path or extension skip, on every entry of the v1.14.0 VSIX
   (from its GitHub release: 14,389,306 bytes, 261 files) gave exactly one finding:
   `gcp-api-key` in `extension/out/bundle/excalidrawPreview.js` line 1, entropy 4.680027, Open
-  VSX's own finding. It ran in about 19 s on this machine.
-- With `generic-api-key` kept, the same probe adds three findings that are not secrets:
-  `plantumlPreview.js` line 18 (an obfuscated string of the PlantUML engine), `drawioPreview.js`
-  line 18 (`_keyStr:"..."`, the base64 alphabet) and one more of that kind. gitleaks 8.30.1 itself
+  VSX's own finding. It ran in 19 to 30 s on this machine.
+- With `generic-api-key` kept, the same probe gives four findings: the same Firebase key a
+  second time (`excalidrawPreview.js` line 1, gone with section 4.1), and two that are not secrets:
+  `plantumlPreview.js` line 18 (an obfuscated string of the PlantUML engine, entropy 4.16) and
+  `drawioPreview.js` line 18 (`_keyStr:"..."`, the base64 alphabet, entropy 6.02). gitleaks 8.30.1 itself
   (a scoop binary, not a project dependency) gives `gcp-api-key` and the `plantumlPreview.js`
   `generic-api-key` with its default config.
 
@@ -254,8 +255,8 @@ it lists the repository's shipped files with
 `uv run --no-sync python` and asserts exit 0, with the scanner's output in the failure message.
 So the scan reads the files the package ships, built from the head under test, not a copy. This
 runs in `just check` (`security` step), hence in `ci-static` on Linux and Windows on every pull
-request and every push to `main`, before `checks` and `tag-release`. It adds the scan's time (about
-19 s, section 3.4) to that step.
+request and every push to `main`, before `checks` and `tag-release`. It adds the scan's time (19 to
+30 s, section 3.4) to that step.
 
 Scanner exclusions for the new committed folder, as for `vendor/drawio/`:
 
@@ -320,16 +321,16 @@ Per `requirements/guidelines/project.guidelines.md`, "During a change", run as
   a companion `src/core/security/packageSecrets.markers.ts` (precedent
   `src/core/security/packageIcon.markers.ts`): `// Companion of: scripts/package-extension.mjs`,
   one line per code point (`// @implements_req SwRS-MDOKFSTUDIO-TRUST-0xx — <code point>`) for the
-  scan call of `package-extension.mjs` and for `scripts/package_secret_scan.py`, as `just
-  check-markers` accepts companions (one companion per script if it accepts one source only).
+  scan call of `package-extension.mjs` and for the scan of `scripts/package_secret_scan.py`.
+  `scripts/check-marker-companions.mjs`, rule 3, accepts a code point named in the host file or in
+  a file directly in the host's folder, so one companion covers both scripts.
 - `@tests_req`: `test/build/test_package_secret_scan.py` (S1, S2, S3) and
   `test/security/builtPackage.test.ts` (S4), at most three IDs per marker block.
 - SwRS-MDOKFSTUDIO-DIAG-131, S3: the THEN line becomes "`out/bundle/excalidrawPreview.js` is one
   classic script of at most 3 MB, holding no Mermaid, no locale file, no font subsetting module and
   no web service configuration of excalidraw.com"; `scripts/excalidraw-bundle.mjs` gets its
-  `@implements_req SwRS-MDOKFSTUDIO-DIAG-131` on the strip (the file is listed in the `rendering-core`
-  scope's folders; `scripts/page-bundle.mjs` already carries this ID at line 113), or a companion
-  line in `src/page/modules/excalidrawBundle.markers.ts` if `just check-markers` refuses it there.
+  `// @implements_req SwRS-MDOKFSTUDIO-DIAG-131` above the strip, as `scripts/page-bundle.mjs`
+  already carries this ID at line 113.
 - Then `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
 ## 6. Commits, CHANGELOG and the pull request
@@ -399,9 +400,9 @@ uv setup through `just dev-ci`) is the nearest evidence before that.
    choices then are yours: allow those example secrets through GitHub's bypass (an owner action),
    or keep the rules outside the repository in another form. This specification does not choose.
 2. `generic-api-key` (section 4.2): the guard skips it as Open VSX production does today. If Open
-   VSX stops skipping it, three non-secret matches in the PlantUML and draw.io drawers would refuse
-   the next release. Keep the skip (mirror Open VSX), or keep the rule and allow those three
+   VSX stops skipping it, two non-secret matches in the PlantUML and draw.io drawers would refuse
+   the next release. Keep the skip (mirror Open VSX), or keep the rule and allow those two
    matches by name in this change?
-3. The check-time scan (section 4.5) adds about 19 s to the `security` step of `just check`. Is
+3. The check-time scan (section 4.5) adds 19 to 30 s to the `security` step of `just check`. Is
    that acceptable, or should it run only in `ci-security` (which today scans committed files and
    builds nothing)?
