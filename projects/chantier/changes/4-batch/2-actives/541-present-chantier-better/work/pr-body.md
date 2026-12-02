@@ -44,14 +44,13 @@ Grade: **1**. Markdown and one test; `git revert` restores the previous pages. T
 - The README says the Grill button is not shown yet, as the code does, rather than promising it: the page must be true at the head.
 - No page is added, renamed or moved, and no heading another file links to is renamed, so the documentation's later restructuring starts from the same paths.
 - A statement already true is left as written; only false or stale statements are fixed.
+- The new test sits in its own file, because adding it to `test_plugin_files.py` took that file past the repository's 400-line limit for a test file.
 
 ## Known gaps
 
 - The batch budget on T3 Code (measuring a batch's spend there) is not in the branch this PR is based on, so no page says anything of it. `docs/costs.md` says that cost is not measured on T3 Code, which is true at this head; it is read again once that change lands below this one.
 - `docs/web-board/config-pc.png` may predate the Configuration page's Timing tab; retaking it belongs to the change that reworks that page.
-- None of the five "kinds of report" of the inspiration text was reused, because chantier has none; filing that idea as its own request is left to the owner.
-- No screenshot of the CR board pane from a real session: the pane's code is not changed.
-- `just check` and the Windows and macOS runs: see the Test plan.
+- The owner also supplied someone else's text about their own system, as inspiration. Its idea of five kinds of report has no counterpart in chantier, so none of it was reused; filing that idea as its own request is left to the owner.
 
 <details>
 <summary>Details</summary>
@@ -60,7 +59,8 @@ Grade: **1**. Markdown and one test; `git revert` restores the previous pages. T
 
 - `README.md`: overview, board section, Grill sentence, configuration and fallback wording.
 - `docs/web-board.md`, `docs/agents-and-models.md`, `docs/use-cases*.md`, `docs/tutorial-claude-code.md`, `docs/costs.md`, `docs/planning-folder.md`: facts fixed against the code.
-- `skills/chantier/scripts/cli/tests/test_plugin_files.py`: the command and skill names test, reading the CLI's own parser for the command list.
+- `skills/chantier/scripts/cli/tests/test_doc_pages.py` (new): the command and skill names test, reading the CLI's own parser for the command list.
+- The README's "More" list also links the protective rules and the incidents pages; `docs/web-board.md` words the configuration events as the board writes them; `docs/agents-and-models.md` words the watcher's wake interval as the configuration reads it.
 
 ## Human decisions
 
