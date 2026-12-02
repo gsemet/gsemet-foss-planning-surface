@@ -61,6 +61,13 @@ One user-visible fix comes with MyST 1.8: a code block whose caption is written 
 
 A new test (it fails with the packages of `main`, and passes here), a boundary scenario of the code-block requirement and a `CHANGELOG.md` line cover it.
 
+The same inline-option caption, drawn by the preview's render path, before (`main`) and after (this branch), light and dark theme. The pictures come from a bare harness (the preview's figure frame and the VS Code link colour are not applied), so they show the duplication and its fix, not the final look:
+
+| | Light | Dark |
+| --- | --- | --- |
+| Before (`main`, MyST 1.7.5): caption twice | ![Before, light: the caption link and bold text appear twice](https://github.com/user-attachments/assets/3d41be86-55fd-4c41-b498-7daaf4fddc57) | ![Before, dark: the caption link and bold text appear twice](https://github.com/user-attachments/assets/d001fe53-a6b3-4938-9c1b-0a5ad344662d) |
+| After (this branch, MyST 1.8.1): caption once | ![After, light: the caption link and bold text appear once](https://github.com/user-attachments/assets/b5e40ec9-95cd-496c-86f5-bbf891ce13e6) | ![After, dark: the caption link and bold text appear once](https://github.com/user-attachments/assets/82b74fc0-b9cb-42c2-ac2e-baa0fc89029e) |
+
 One effect comes from the new PlantUML engine, not from Studio's code: a ```` ```plantuml ```` fence that starts with `@startmath` or `@startlatex` is now drawn by the engine as a plain picture of its text, where 1.2026.9 drew its "Diagram not supported by this release of PlantUML" banner, which Studio shows as a failed render. Every other unsupported kind (for example `@startflow`) still gets the banner. This is the engine's own behaviour; no Studio setting or code changes, and no changelog line is added for it.
 
 ## Blast radius
@@ -75,11 +82,15 @@ Grade: **3**. Every renderer of the preview and of the HTML export changes versi
 - [x] MyST 1.8 double parse: a code block caption written as an inline option, rendered in the preview on `main` and on this branch (table in Impacts)
 - [x] Local gates: `just check` (15 of 15 steps), `just package` (the packaging check of `@vscode/vsce`), `just audit` (0 vulnerabilities), `uv lock --locked`
 - [x] Mermaid on GitHub: a GitHub preview of this branch draws Mermaid 12.3.0, older than the site's 12.4.1, so the requirements guideline no longer says "newer" and names GitHub's own version (checked 2026-12-02)
+- [x] Local proof by the Verifier at `f0e7555`: every claim of the specification, `just preflight` and `just package`
+- [x] Real VS Code (integration, acceptance, stress) at `f0e7555`: heavy CI run [46879357817](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/46879357817), green, instead of a local run (see Known gaps and effects)
+- [x] CI green at `f0e7555`: pull request run [46879359107](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/46879359107) (the integration, acceptance, stress and gallery jobs are skipped by design on a pull request, and not counted)
+- [x] Pages build, dry run at `f0e7555` (the `pages.yml` workflow with its actions at their new commits): [46882035949](https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/46882035949), green, `deploy-pages` skipped on purpose
 - [ ] Review
-- [ ] CI green
 
 ## Known gaps and effects
 
+- The local runs of `npm run test:integration` and `npm run test:acceptance` at this head are not a pass on the author's Windows machine, and the same two runs fail identically on `main` (`f9a111d9`, VS Code 1.149.0), so this change is not the cause: integration part 1 ends with `STEP failed: scroll-sync-suite: the fixture must support inline edits`, after `Failed to fetch dynamically imported module ... textMateTokenizationWorker.workerMain.js`; acceptance ends with the 30 s timeouts of `STEP failed: trust-004-s1-local-image` and `STEP failed: trust-001-s1-restricted-edit`. This local proof is waived for this machine only; the real-VS-Code proof is the heavy CI run 46879357817 at `f0e7555` (integration (1)(2), acceptance trust-security, stress (1)(2), all green). The failures on `main` are filed as a separate inbox item.
 - The release-only paths are not run before the merge: the `tag-release` job (a version push to `main`), `release.yml` (a tag or a dispatch; publishing is irreversible) and the `deploy-pages` job. Their first real run with `actions/checkout` v7, `astral-sh/setup-uv` v10 and `softprops/action-gh-release` v3 is the next version push. The proof available now is the commit-versus-tag check of the table above and the same actions running green in the pull request jobs, the heavy run and the Pages dry run.
 - `astral-sh/setup-uv` v9 stops pruning its cache by default, so the saved uv cache is larger in GitHub's cache budget; kept on purpose.
 - `astral-sh/setup-uv` v10 turns its cache off on release, tag push, `pull_request_target` and `workflow_run` events: a release tag pushed by hand runs `release.yml` without the uv cache (slower, same result). The usual path, a dispatch from `tag-release`, keeps it.
@@ -95,6 +106,7 @@ Grade: **3**. Every renderer of the preview and of the HTML export changes versi
 
 ## Internal references
 
-- Change request 537 of batch 11 and its specification and rulings (deps1202-R1 to R15) in the planning surface.
+- Change request 537 of batch 11 and its specification and rulings (deps1202-R1 to R16; R16 waives the local real-window runs on the author's machine) in the planning surface.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
