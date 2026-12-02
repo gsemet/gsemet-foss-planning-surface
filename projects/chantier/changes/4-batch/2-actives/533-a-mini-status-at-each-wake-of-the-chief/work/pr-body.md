@@ -72,12 +72,12 @@ At each wake the person reading the Chief of Staff's session sees a short status
 
 ## Test plan
 
-- [ ] New or changed tests (the new `wake-status` row fails on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: the real sample, at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (the new `wake-status` row fails on the previous code)
+- [x] Local gates at `cec5188`: `just check` pass (Windows)
+- [x] Evidence: the real sample, at `cec5188`
+- [x] Review: approved at `a11c696`, committed as `cec5188`
+- [x] Verified at `cec5188`
+- [x] CI green at `cec5188`: `gh pr checks 511`, five checks pass
 
 ## Internal references
 
