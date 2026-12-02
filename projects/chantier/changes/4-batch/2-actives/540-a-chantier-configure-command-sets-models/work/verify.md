@@ -2,7 +2,7 @@
 
 Head: a58ca183f9d8b0de043a31664209a426b6dc351d
 
-This is the pass after the restack move `55f9b45..a58ca18` (conflict, inspector approved). Commands ran in the worktree (batch-33-CR-540) at this head; `git status --short` was empty. Paths with the home folder are shown as `<HOME>`. The long gate is waived (O-11, stack, validated by CR-548): none run. `git ls-remote origin <branch>` returns `a58ca183f9d8b0de043a31664209a426b6dc351d`, and `gh pr view 516 --json headRefOid` returns the same: the pushed head. The earlier pass (VERIFIED at 55f9b45, kept in git history of this folder) is not carried by name below: each claim is re-judged at a58ca18.
+This is the re-verification at a58ca18 after the restack move `55f9b45..a58ca18` (conflict, inspector approved), after the PR description was corrected. Commands ran in the worktree (batch-33-CR-540) at this head; `git status --short` was empty. Paths with the home folder are shown as `<HOME>`. The long gate is waived (O-11, stack, validated by CR-548): none run. `git ls-remote origin <branch>` returns `a58ca183f9d8b0de043a31664209a426b6dc351d`, and `gh pr view 516 --json headRefOid` returns the same: the pushed head. The earlier pass (VERIFIED at 55f9b45, kept in git history of this folder) is not carried by name below: each claim is re-judged at a58ca18.
 
 ## 1. The move changed nothing of the CR's own patch but the brief-size ceilings (a58ca18)
 Command: `git diff 55f9b45~1 55f9b45 > old.patch; git diff a58ca183~1 a58ca183 > new.patch; diff <(grep -E '^[+-][^+-]' old.patch) <(grep -E '^[+-][^+-]' new.patch)` (scratchpad, outside the CR).
@@ -31,19 +31,19 @@ Command: `git diff a58ca183~1 a58ca183 -- skills/chantier/references/hosts`; `sc
 Output: claude `models` row gains "Accepted: `claude-opus-5-5` (Claude Opus 5.5), `claude-sonnet-5-5` ..., `claude-haiku-5-5` ..."; copilot `models` row names `skills/chantier/scripts/cli/src/chantier/playbook/copilot-models.json`; the three `skills` rows name `configure`, t3code's mark goes `proved` to `untested`; the install script's dry run prints five `would link` lines in the order chantier, chief-of-staff, configure, griller, status and creates no folder; "four skills" remains only in `AGENTS.md:347` (the past measure the specification keeps) and as the negative assertion in `test_card_homes.py:276`.
 PASS.
 
-## 5. The fast tests (a58ca18)
-Command: `uv run --no-sync --project . python -m pytest <tests>/test_plugin_files.py test_launch_modes.py test_cli_stop.py test_host_rows.py test_card_homes.py test_brief_bytes.py test_t3code_host.py -q -p no:cacheprovider`.
-Output: `149 passed in 55.59s`. This is not `just check`: the Driver's pre-push `just check` at this head is not recorded in the notes (the log `work/conflict-resolver/check-6324ed02.log` is of the earlier rebased head 6324ed02: "3283 passed, 39 skipped"), and I do not claim it.
-PASS (for these files).
+## 5. `just check` at the head (a58ca18)
+Command: `just check` in the worktree at `a58ca183f9d8b0de043a31664209a426b6dc351d`, `git status --short` empty before; output in `work/scratch/just-check-a58ca18.log`.
+Output: exit 0; `3283 passed, 39 skipped in 257.77s (0:04:17)`; `release-notes: docs/release-notes/2026-11-23-v0.15.1/release-notes.md ok`; biome `Checked 191 files ... No fixes applied`. (This is this Windows machine; the pipeline's ubuntu and windows `just check` and `just scenario`, `just eval-dry-run` are green at the head per `gh pr view 516 --json statusCheckRollup`, macOS IN_PROGRESS at my read.)
+PASS. The long gate is waived (O-11, stack, validated by CR-548): none run.
 
-## 6. The PR description (a58ca18): FAILS
-Command: `gh pr view 516 --json body -q .body | grep -n "26,800\|55f9b45\|a58ca18"`; read `pr-body.md`.
-Output (the posted body, lines 44, 83-88): "The Chief of Staff's and the Foreman's brief size ceilings in `test_brief_bytes.py` rise by 100 and 200 bytes (26,800 and 24,600)" and "Tests: ... `test_brief_bytes.py`" in Changes; the Test plan names `55f9b45` for tests, gates, evidence, review, verification and CI. At the head, `test_brief_bytes.py` is not in the CR's diff (claim 1) and the ceilings are 9_100 / 5_700 / 6_800 from the base. So the description states a delivered change the head does not carry, and its proofs name a SHA that is no longer the head, with no `carried from <sha7>` line giving the reason (valid after a clean rebase; this move was a conflict move).
-FAIL: `help verifier-description`: "inconsistent with the diff at the pushed head" and "a proof does not name its SHA".
+## 6. The PR description (a58ca18), re-judged
+Command: `gh pr view 516 --json body -q .body` compared with `pr-body.md` (`diff`: identical but a trailing blank line); `grep -n "STALE\|26,800\|brief_bytes\|55f9b45\|6324ed0\|a58ca18" pr-body.md`; `git diff --name-only 508b9e9a a58ca183 | grep -c brief_bytes`; `git ls-tree -r --name-only HEAD | grep -c host-configuration-t3code`.
+Output: the posted body no longer claims the brief-size ceilings: `test_brief_bytes.py` is named only in the test-plan line as a test the verifier ran (not as a change) and as dropped in the move; the diff against the base has 0 `test_brief_bytes.py` files; Changes lists the same files as `git diff --stat` (skill, card, three host rows, plugin.json, install script, justfile, version.py, SKILL.md, README, tutorial, hosts.md, agents-and-models.md, CONTRIBUTING, AGENTS.md, five test files); each proof names its SHA (`a58ca18`, `6324ed0` for the conflict-resolver's check, `55f9b45` and `fd6529a` with `carried from` and the reason); no `STALE`; Known gaps carries a bullet for the `**UNVERIFIED:**` claim, the T3 Code `untested` row, the dormant context step, and the absent `topics/host-configuration-t3code.md` (confirmed: 0 files at the head). The boxes Local gates, Verified and CI are left unchecked on purpose and say so: the `just check` of claim 5 is a verifier's run at the head and is recorded here, and the macOS job was still running at my read. The description's "five test files" matches the diff (`test_plugin_files`, `test_launch_modes`, `test_cli_stop`, `test_host_rows`, `test_card_homes`).
+PASS. Observation for the Driver, not a failure: the Local gates box can be ticked now with `just check` at `a58ca18` (3283 passed, 39 skipped), citing this note.
 
 ## UNVERIFIED
 The interview itself (a host's question tool, the free answer, the user's yes, the edit of `chantier.yaml`, the second `playbook`) cannot be run here: no host question tool and no real session. UNVERIFIED on Claude Code, Copilot and T3 Code, as the specification's Known gaps say and the PR keeps. Not a claim.
 
-The CR's code, card, host rows and tests do what the specification says at a58ca18. The only failure is the PR description, which the Driver can fix at once (drop the `test_brief_bytes.py` ceiling bullet and its Changes mention, and carry or renew the proofs' SHAs: `just check` at the new head, CI at the new head, the inspector's approval of the move at a58ca18, this verdict).
+The CR's code, card, host rows, tests and the PR description do what the specification says at a58ca18.
 
-NOT VERIFIED
+VERIFIED

@@ -21,15 +21,15 @@ Screenshots after the change, 375 x 812, the board on its fictional demo (before
 
 | Triage: sticky heads | Triage: the last column's two halves |
 |---|---|
-| ![Triage, sticky column and lane heads while a column scrolls (carried from 314ae01)](./evidence/triage-sticky-heads-phone.png) | ![Triage, the last column in two halves, each scrolling (carried from 314ae01)](./evidence/triage-last-column-phone.png) |
+| ![Triage, sticky column and lane heads while a column scrolls (carried from 314ae01)](https://github.com/user-attachments/assets/87185f7f-c906-490a-9bb1-e88d3901ef81) | ![Triage, the last column in two halves, each scrolling (carried from 314ae01)](https://github.com/user-attachments/assets/aabd0b13-951b-4424-b70b-638127e9e20e) |
 
 | Dashboard: the last card above the bar | History: Chronological |
 |---|---|
-| ![Dashboard scrolled to its end, the last card above the bottom bar (carried from 314ae01)](./evidence/dashboard-bottom-phone.png) | ![History, Chronological view (carried from 314ae01)](./evidence/history-chronological-phone.png) |
+| ![Dashboard scrolled to its end, the last card above the bottom bar (carried from 314ae01)](https://github.com/user-attachments/assets/87c62f2f-ac4f-46d3-93db-240cfd457f0f) | ![History, Chronological view (carried from 314ae01)](https://github.com/user-attachments/assets/3375bdbd-9c2f-438b-8723-9a787bdb7476) |
 
 | History: By state |
 |---|
-| ![History, By state view (carried from 314ae01)](./evidence/history-by-state-phone.png) |
+| ![History, By state view (carried from 314ae01)](https://github.com/user-attachments/assets/c31f094f-c434-465f-afca-885cb1aa70ac) |
 
 Choices made:
 
