@@ -58,7 +58,6 @@ Grade: **1**. Local to the order commands and the cards that quote them; a plain
 - A release with no PR that a stack or series edit moved has no `restack owed` line of its own: the line `order after` prints and the chain check at `ship` carry it.
 - The relay line is a sentence: nothing records that the steering session relayed it, and the command does not know whether the Driver is blocked on a question.
 - A paragraph of the foreman use-case page is rewrapped with one short line (`stack or a`): cosmetic, left as is.
-- No screenshot is owed: no label of the status files changes.
 
 <details>
 <summary>Details</summary>
@@ -89,11 +88,11 @@ Owners can put a change request before a release that has only been prepared, wi
 ## Test plan
 
 - [x] New or changed tests (the rewritten test of the old rule failed on the previous code before its rewrite; the new suite covers each act, the routes, the lines and the stack and series follow)
-- [x] Local gates at `9eaf5d0`: `just check` pass (3424 passed, 39 skipped), `just eval-dry-run` pass (31 of 31)
-- [ ] Evidence: before at `8a052bb`, after at `9eaf5d0` (pending the verifier)
-- [x] Review: approved at `8a052bb` on the round's diff, committed as `9eaf5d0`
-- [ ] Verified at `9eaf5d0` (pending)
-- [ ] CI green at `9eaf5d0` (pending)
+- [x] Local gates at `882959a`: `just check` pass (3440 passed, 39 skipped); `just eval-dry-run` pass (31 of 31) at `9eaf5d0` and in CI at `882959a`; the long gate `scenario` pass on Windows at `882959a`
+- [x] Evidence: after at `882959a`, a probe of each claim on prepared stack, series and parallel batches, with commands and outputs kept in the proof file; before is the refusal of the old rule at `8a052bb`
+- [x] Review: approved at `8a052bb` on the round's diff, committed as `9eaf5d0` (carried to `882959a` over a clean rebase)
+- [x] Verified at `882959a`
+- [x] CI green at `882959a`: checks on Linux, macOS and Windows, the scenario job and the eval dry run all pass
 
 ## Internal references
 
