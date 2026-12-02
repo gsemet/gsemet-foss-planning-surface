@@ -11,3 +11,9 @@ Grilled by a Griller session in T3 Code, 2026-12-02, in French; recorded in Engl
 3. t3-eval-Q3: **Who launches, and unattended runs.** A: the Chief of Staff launches the operator's session on the owner's yes, from T3 Code, remotely included (no desk needed, the Foreman campaign included). The run may go on overnight with no one watching; it stops by itself at the budget ceiling or at a block, and tells the owner.
 
 4. t3-eval-Q4: **Spend ceiling.** A: the runbook's rules unchanged: opening budget $20, one raise to $30 on the first `budget:` ask, then a later `budget:` ask drops that CR to the trash. Past that, the run stops and counts as failed.
+
+5. t3-eval-Q5: **A failed or half-run campaign.** A: the release waits. A failed or incomplete run does not count; it is fixed or run again, and the v0.16.0 release goes only on a complete run that passes (the audit and the judge). Nothing is published on a run that did not follow its runbook.
+
+6. t3-eval-Q6: **The report and the claims afterwards.** A: as on Claude Desktop. The operator writes the report (`results/real-foreman-<date>-run<n>.md`, naming the host `t3code`) and fills `evals/results/claims-v0.16.0.md`, in a worktree of chantier's repository on its own branch, and opens the PR; merging that PR stays the owner's.
+
+7. t3-eval-Q7: **Scope of the port.** C (not the recommended A): all the campaigns. The common kit (setup, the operator, the audit, the judge, the cost) and every campaign's runbook (`full`, `real-foreman`, `real-direct`, `claude-planted`, `ticket-summary`) run from T3 Code in this CR, real-foreman's modes included; the proving run before v0.16.0 is real-foreman in stack mode. `evals-rework` (host-named campaigns) stays a CR of its own.
