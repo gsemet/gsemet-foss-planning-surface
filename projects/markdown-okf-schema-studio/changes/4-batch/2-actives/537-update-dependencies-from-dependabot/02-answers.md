@@ -68,3 +68,14 @@ Rulings of the Chief of Staff on critic 1 (`work/critic-1.md`, 3 blocking, 8 non
   or the update is declined with the reason; F3 adds `just audit` and the size and bundle checks;
   the sentence on "a newer Mermaid than the site's" in `project.guidelines.md` is re-checked after
   the floor moves.
+
+- deps1202-R16 (Chief of Staff, 2026-12-02, on the Foreman's A-22): A17 (`npm run test:integration` and
+  `npm run test:acceptance` locally at the head, R13) is waived for this machine only. The Driver's
+  evidence: both runs fail the same way on `origin/main` f9a111d9 (integration part 1: `STEP failed:
+  scroll-sync-suite: the fixture must support inline edits`, after `Failed to fetch dynamically imported
+  module ... textMateTokenizationWorker.workerMain.js` in VS Code 1.149.0; acceptance: the 30 s
+  timeouts of `trust-004-s1-local-image` and `trust-001-s1-restricted-edit`), so this change is not
+  the cause. The proof stands on the heavy CI at the head (real VS Code: integration (1)(2), acceptance
+  trust-security, stress (1)(2): run 46879357817 green at f0e7555). The pull request body names the
+  waiver and the failures on `main` as a known gap; the machine's failures are filed as an inbox item.
+  A waiver is the Chief of Staff's ruling, not a fallback taken by the Driver.
