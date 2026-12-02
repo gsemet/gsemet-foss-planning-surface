@@ -60,8 +60,8 @@ The `handed back:` line of a ready CR with no verdict at its head names it. No v
 - [x] Local gates at `2c4ce9c`: `just check` pass (3449 passed, 39 skipped), `just eval-dry-run` pass (31 of 31), long gate `just scenario` pass
 - [x] Evidence: no visual change; the tests above are the evidence
 - [x] Review: approved at `2c4ce9c`
-- [ ] Verified at `<sha7>` (pending)
-- [ ] CI green at `<sha7>` (pending)
+- [x] Verified at `2c4ce9c`
+- [x] CI green at `2c4ce9c`: 5 of 5 checks pass
 
 ## Internal references
 
