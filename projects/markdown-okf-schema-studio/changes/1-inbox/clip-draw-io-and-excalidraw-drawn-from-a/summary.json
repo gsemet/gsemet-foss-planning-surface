@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Clip of draw.io and Excalidraw drawn from a file",
-  "summary": "Feature clip drawio-excalidraw-files: both directives with an external file, drawn in the theme, one file saved again and redrawn; storyboard first, take from the Marketplace 1.14.1, GIF in the two docs pages; no code, SwRS or release-note change.",
+  "summary": "Feature clip drawio-excalidraw-files: the text editor beside Studio, both directives with an external file drawn in Cream, one file saved again and redrawn; storyboard first, take from the Marketplace 1.14.x, GIF in the two docs pages; no code, SwRS or release-note change.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "7f5ac326e333cb90b0621bf6f88d3b18fff10779592fe347da73084731175537",
-    "02-answers.md": "4f7a55ad759f634ba02de415c4c4f00547ad7094480ad8cabd9bf3265a4e1ac6",
-    "03-change-spec.md": "3eb65f58539dd84fadc4b53ddcbda3be457633a0ad8485f42cddfa69b3f44eda",
+    "02-answers.md": "7a6a4e09a48ea60de32d0dd1241616022e4ce3c0964f405985be890e85a5247b",
+    "03-change-spec.md": "a5ef276ce3d5d3eda2b2ce52976131b9d713cfa2a3c5775c89955659ad65e090",
     "intake/request.md": "ebdf2cf4dc1bd6f10f9f1ec9ef250cbdb030e5c96de3b156ec1253620cdb9804"
   },
-  "summarized": "2026-12-02T20:07:23Z"
+  "summarized": "2026-12-02T20:15:57Z"
 }
