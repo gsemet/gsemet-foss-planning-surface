@@ -1,7 +1,7 @@
 # Answers: Clip of draw.io and Excalidraw drawn from an external file
 
 Source: the owner's word "Faisons les clips" (2026-12-02), and earlier "support de drawio et
-excalidraw directement (fichier externe)". There was no grill with the owner: the six rulings below
+excalidraw directement (fichier externe)". A1 to A6 are the Chief of Staff's rulings; A7 to A10 are the
 are the Chief of Staff's, given 2026-12-02 when this change request was handed to the Spec-writer.
 Each is recorded as given, with its why.
 
@@ -74,3 +74,37 @@ Spec-writer checks what the constitution says about a clip change (CHANGELOG, te
 Why: constitution section 1 ties an SwRS to a feature or fix of the product, section 6 ties the
 writing skill to a rendered syntax; a clip changes neither. The storyboard parser's tests are the
 check a shipped `clip.md` gets in `just check` (guideline section 2).
+
+## A7. Theme (owner, 2026-12-02, questionnaire)
+
+"Cream seulement": the clip is filmed in Cream only, with no theme switch.
+
+Why: the Spec-writer's question 1 (on Cream and White both drawings are drawn as saved; the theme's
+own colours show only on Dark); the owner chose the default theme alone, which keeps the clip short.
+
+## A8. The directive on screen (owner, 2026-12-02, questionnaire)
+
+"Éditeur de texte à côté": the document's text editor beside Studio, each taking half the width of
+the window; the directives are read in the text editor, the drawings in Studio. Captions and
+framing follow from it. The kit films the two panes in the one window, laid out off camera by the
+scenario's `setup(t)`; the specification says how.
+
+Why: the Spec-writer's question 2 (Studio's reading mode shows the drawings, not the directive
+text); the text beside the picture shows both in one frame, as the `drag-list-item` clip already
+does.
+
+## A9. Issue #557 (owner, 2026-12-02, questionnaire)
+
+Nothing is posted on GitHub issue #557 by the Driver or by the Spec-writer. The Chief of Staff
+proposes a comment to the owner at the PR and posts only the text the owner approves.
+
+Why: the Spec-writer's question 3 (the features came from issue #557); a comment in the owner's
+name is the owner's word.
+
+## A10. Version drift (owner, 2026-12-02, questionnaire)
+
+Film the Marketplace version when it is a patch of 1.14.x (1.14.1, 1.14.2, ...). A new minor or
+major version on the Marketplace at the take is a stop, reported to the Chief of Staff.
+
+Why: the Spec-writer's question 4 (the take installs whatever the Marketplace serves); a patch shows
+the same features, a minor or major may change what is filmed.

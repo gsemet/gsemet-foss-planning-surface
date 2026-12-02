@@ -70,10 +70,10 @@ An agent started from these cards gets its brief whole and knows where its notes
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the structure test fails on 7 of the 9 cards at the base, the `work:` assertion fails at the base
-- [ ] Local gates at `<sha7>`: <!-- to fill -->
+- [x] New or changed tests (they fail on the previous code): the structure test fails on 7 of the 9 cards at the base, the `work:` assertion fails at the base
+- [x] Local gates at `1fbcdeb`: `just check` pass (3507 passed, 39 skipped), `just eval-dry-run` pass (31 of 31), `just scenario` pass (Windows)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `1fbcdeb`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

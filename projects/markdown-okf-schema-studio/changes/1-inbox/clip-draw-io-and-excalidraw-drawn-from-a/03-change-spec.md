@@ -5,7 +5,8 @@
 A reader of the docs, or of the owner's post, sees in a few seconds what Studio does since v1.14.0:
 a Markdown document points at a draw.io file and an Excalidraw file with the `{drawio}` and
 `{excalidraw}` directives, the preview draws both in the theme's colours, and when one file is saved
-again the preview draws it again. The owner's words: "support de drawio et excalidraw directement
+again the preview draws it again. The clip shows the document's text in the text editor beside Studio,
+so the directives read on screen next to the drawings they make. The owner's words: "support de drawio et excalidraw directement
 (fichier externe)", then "Faisons les clips" (2026-12-02).
 
 The deliverable is one feature clip, `drawio-excalidraw-files`, made by the project's feature clip
@@ -30,6 +31,10 @@ process. That guideline rules wherever this text is silent, and a project rule w
 | A4, destination | The GIF embedded in `docs/user/drawio.md` and `docs/user/excalidraw.md` under the feature; the WebM reaches the site's Videos page with no edit; the MP4 is the owner's, for his post. No release-note file and no CHANGELOG line (section 4.6). |
 | A5, app-window work | A take never runs while another change runs app-window tests on the same machine; the clip CR `clip-mermaid-plantuml-and-vega-drawn-fro` takes after this one (section 7). |
 | A6, requirements, skill, tests | No SwRS, no `requirements/` hand edit, no writing-skill change; `just clip-kit-test` (in `just check`) reads the shipped `clip.md` (section 4.5). |
+| A7, theme | Cream only: no theme switch, no Dark. The scenario checks Cream off camera (4.3). |
+| A8, directive on screen | The document's text editor beside Studio, each half of the window's width; the directives read in the text editor, the drawings in Studio; captions and framing follow from it (4.1, 4.3). |
+| A9, issue #557 | Nothing posted on issue #557 by the Driver, the coder or the Spec-writer; the Chief of Staff proposes a comment to the owner at the PR and posts only approved text (section 6). |
+| A10, version drift | Film the Marketplace version when it is 1.14.1 or a later 1.14.x patch; a new minor or major (1.15.0, 2.0.0) is a stop reported to the Chief of Staff (section 5, steps 3 and 5). |
 
 ## 3. Facts at the time of writing (2026-12-02)
 
@@ -52,7 +57,17 @@ process. That guideline rules wherever this text is silent, and a project rule w
   (`lib/platform.mjs`). The helpers `t` gives include `t.workspace` (the workspace folder),
   `t.workspaceFile(name)`, `keyFrame`, `zoom`, `mark`, `record`; a scenario may use Node's `fs`
   (as `advanced-renderings-tour` and `figure-editor` do). `checks` accepts only `editMode` and
-  `paste`.
+  `paste`. The kit films the whole VS Code window (the workbench page's screencast), so two editor
+  groups side by side are in the frames; the profile hides the minimap, breadcrumbs, status bar and
+  activity bar and turns `editor.wordWrap` on (`BASE_SETTINGS`, `lib/profile.mjs`).
+- Two panes are already filmed: `docs/demo-video/clips/drag-list-item/` has the same file in Studio
+  (left) and in the built-in text editor (right). Its `setup(t)` opens the file with no editor
+  association (so in the text editor), runs Split Editor Right (`ControlOrMeta+Backslash`), focuses
+  the left group (`ControlOrMeta+1`) and reopens it with Studio through the Command Palette
+  ("Reopen Editor With...", then "Markdown OKF-Schema Studio"), each step checked with a deadline,
+  then checks that exactly one text editor is beside Studio.
+- Cream is the theme of a fresh workspace (`advanced-renderings-tour/clip.md`); the page shows it as
+  `data-sphinx-preview-theme-mode="cream"`.
 - The model clips: `docs/demo-video/clips/wide-table-auto-width/` (reading mode, no paste, one
   zoom, two marks, named key frames, 1280x720 at 15 fps) and `advanced-renderings-tour/` (diagrams
   waited on `data-render-state="rendered"` off camera).
@@ -71,20 +86,24 @@ The format of the guideline, section 2, modelled on `wide-table-auto-width/clip.
 - front matter `title: Feature clip drawio-excalidraw-files`, `status`, `date`;
 - `## Clip`: `Length` (aim under 15 s, at most 30), `Size` `1280x720 16:9` and `Frame rate` as the
   model clips unless the draft says why not, `Outputs`, `Cards | none`, `Logo | top right`,
-  `Setting filmed` (every Studio setting at its default, or the theme the answer to Q1 sets),
-  `Filmed on` (platform, VS Code version and extension version, "from the Marketplace"), `Stage`;
+  `Setting filmed` (every Studio setting at its default; the Cream theme, the default),
+  `Filmed on` (platform, VS Code version and extension version, "from the Marketplace"), `Stage`
+  (the document opened twice: in the text editor and in Studio, side by side, each half the width);
 - one `## <n>. <beat>` per beat, each with its pictures (the key frames of the take) and its table:
   `Time`, `Shot *(filmed)*`, one `Text <n> *(on screen)*` per beat, the one `Zoom` and the `Mark`
   rows (a mark around each drawing, and one around what the file change redraws). No `Badge` row
   unless the scenario presses a key; no "Expected paste" block (the clip pastes nothing);
 - "Expected result": the scenario's check in prose (section 4.3);
 - "Review notes": what is not filmed (the edit of the file in draw.io or Excalidraw: the scenario
-  writes the saved file, section 4.3), the theme filmed and why, the measured render and redraw
-  times, what the author did not check (motion, rhythm, the loop as watched).
+  writes the saved file, section 4.3), Cream only (A7), the two-pane layout made off camera, the
+  measured render and redraw times, what the author did not check (motion, rhythm, the loop as
+  watched).
 
-The on-screen texts name the directives, for example `{drawio}` and `{excalidraw}` with their file
-paths, so that A1's "both directives with an external file" reads on screen (how the directive text
-shows is Q2).
+Framing (A8): the directives are read in the text editor, the drawings in Studio, in the same frame.
+The captions say what happens (the directive in the text draws the file beside it; the file saved
+again is drawn again); they need not quote the directives, which are on screen. The one zoom and the
+marks may cover both panes (a mark on a directive line in the text editor, then on its drawing) or
+Studio alone; the draft proposes, the owner edits.
 
 ### 4.2 The stage, `stage/`
 
@@ -93,9 +112,10 @@ neutral content (no person, company, place or date that is not invented, no pers
 
 - one Markdown document (a neutral name, for example `design-notes.md`) with a heading, a sentence,
   a `{drawio}` directive and an `{excalidraw}` directive, each naming a file under `diagrams/` and
-  `:caption:` (draw.io may use `:page:` if the file has several pages), sized (`:width:`) so both
-  drawings and their captions are in one view at frame 0;
-- `diagrams/flow.drawio`: a flow of a few boxes and arrows, colours that read on the filmed theme;
+  `:caption:` (draw.io may use `:page:` if the file has several pages). Short enough that its whole
+  text fits the text editor's half of the window with no scroll (word wrap is on), and the drawings
+  sized (`:width:`) so both, with their captions, are in Studio's half at frame 0;
+- `diagrams/flow.drawio`: a flow of a few boxes and arrows, colours that read on Cream;
   written by hand as a minimal `<mxfile>` with its `<diagram>` pages only: no `host`, `agent`,
   `etag`, `modified` or `version` attribute (draw.io writes the editor's user agent there);
 - `diagrams/flow.excalidraw`: a hand-drawn sketch (Excalidraw's hand-drawn font, `fontFamily` 5, and
@@ -109,16 +129,24 @@ neutral content (no person, company, place or date that is not invented, no pers
 
 Written by a coder, shaped like `wide-table-auto-width/scenario.mjs`:
 
-- `stage`, `open` (the document), `settings` (`workbench.editorAssociations` so Studio opens the
-  document; the theme setting only if the answer to Q1 asks for one), `checks = { editMode: "off",
-  paste: false }`;
+- `stage`, `open` (the document), `settings` with no `workbench.editorAssociations` for the
+  document (it opens in the text editor first, as in `drag-list-item`) and no theme setting,
+  `checks = { editMode: "off", paste: false }`;
 - the stage texts exported as constants (for example `STAGE`, `DRAWIO`, `EXCALIDRAW`, `CHANGED`),
   each the stage file character for character, so the tests compare them (section 4.5);
-- `setup(t)` off camera: reading mode, the filmed theme checked (`data-sphinx-preview-theme-mode`),
-  both drawings at `data-render-state="rendered"` within a deadline, the page at the top, the
-  pointer parked off the content;
-- `run(t)`: the filmed beats of `clip.md`, every time from `clip.md`'s rows (the scenario holds no
-  text or time of its own); the file change is a write of the saved version into `t.workspace`
+- `setup(t)` off camera, the two panes laid out as `drag-list-item/scenario.mjs` does: Split Editor
+  Right, then the one group reopened with Studio by "Reopen Editor With..."; each step checked with a
+  deadline; then exactly one text editor and one Studio preview; the two editor groups
+  (`.editor-group-container`) each half the editor area's width within a few pixels, else
+  "View: Reset Editor Group Sizes" (`workbench.action.evenEditorWidths`) through the Command Palette
+  and the widths checked again; the text editor scrolled to the top with every line of the document
+  in view; Studio in reading mode (`t.record("readingMode", ...)`) and in Cream
+  (`data-sphinx-preview-theme-mode="cream"`, else the take fails); both drawings at
+  `data-render-state="rendered"` within a deadline; the page at the top; the pointer parked off the
+  content; no dirty tab. Which side holds which pane is the draft's proposal (the `drag-list-item`
+  layout is Studio left, text right);
+- `run(t)`: the filmed beats of `clip.md`, at the times of `clip.md`'s rows (the texts are
+  `clip.md`'s alone); the file change is a write of the saved version into `t.workspace`
   (Node `fs`), standing in for a save from the editor; after it, `run` waits with a deadline until
   the changed drawing is `rendered` again and its `img.myst-diagram-image` `src` differs from the
   one before the write, then records the redraw time (`t.record`); key frames named for each beat
@@ -197,15 +225,18 @@ Following commit `b690afb7`:
    proves, per "A trial first": (a) the preview webview is in the screencast frames; (b) and (c)
    read here as "the file write reaches the preview and the redraw shows on screen" (the clip has no
    selection and no key press); (d) at least the storyboard's frame rate after retiming. A failure
-   of (a) or (c) takes only the guideline's replacements, else stops and is reported. The key frames
-   go in the draft as its pictures. The trial's `check.json` gives the extension version.
+   of (a) or (c) takes only the guideline's replacements, else stops and is reported. It also proves
+   the two-pane layout of 4.3 (both panes in the frames, the directives readable in the text editor
+   at the GIF's 960 px width). The key frames go in the draft as its pictures. The trial's
+   `check.json` gives the extension version: 1.14.1 or a later 1.14.x is filmed; a new minor or major
+   is a stop, hand back `blocked` to the Chief of Staff with the version (A10).
 4. **Hand-back `blocked approval: storyboard`.** The Driver reports the draft's path, its pictures,
    the measured render and redraw times, the version filmed, and what the trial proved. The owner
    edits the *(on screen)* rows and says when done; the Driver brings the rest of the draft in line
    (a changed *(filmed)* row means a new trial take, then the same hand-back).
 5. **Branch and take.** Only after the owner's word: the branch from `origin/main`; a coder moves the
    approved files into `docs/demo-video/clips/drawio-excalidraw-files/`, runs `just clip
-   drawio-excalidraw-files all` (no `--vsix`), the self-check of the guideline's section 6 (every
+   drawio-excalidraw-files all` (no `--vsix`; the version rule of step 3 again), the self-check of the guideline's section 6 (every
    frame of the contact sheet and the named frames: framing, a tooltip, a dirty tab, a personal name
    or path), then 4.5 and 4.6, and commits with explicit paths. A text or time change after the
    approval goes back to the owner before its render (guideline "The storyboard first", step 4).
@@ -223,7 +254,9 @@ Following commit `b690afb7`:
 - Any change to the draw.io or Excalidraw rendering, the kit, the site build or the Videos page.
 - A clip of fences or image links (`drawio`/`excalidraw` fences, `![...](x.drawio)`), of `{figure}`
   or `{image}` with a drawing file, of clicks on a drawing, or of errors.
-- A comment on GitHub issue #557 (Q3).
+- Any comment on GitHub issue #557 by the Driver, a coder or the Spec-writer (A9: the Chief of
+  Staff proposes one to the owner at the PR and posts only approved text).
+- Dark and White themes, and a theme switch (A7).
 
 ## 7. Order and machine
 
@@ -243,24 +276,11 @@ overwrites the system clipboard. `clip-mermaid-plantuml-and-vega-drawn-fro` take
 - `just check` green at the PR's head, its `clip-kit-test` step running the tests of 4.5 on the
   shipped `clip.md`; `test/site/siteClips.test.ts` green; `just preflight` passing.
 - The PR body with the GIF inline and the MP4 and WebM links at the head.
-- Host matrix (one line per cell; the clip films default settings, so no setting column):
+- Host matrix (one line per cell; the clip films default settings and the default Cream theme, so
+  no setting column; "1.14.x" is the Marketplace version filmed, A10):
 
 | Host | VS Code | Extension | Expected | Proof |
 | --- | --- | --- | --- | --- |
-| Windows (the owner's machine) | 1.147.0 (pinned) | Marketplace 1.14.1 | both drawings drawn; the changed file drawn again; `check` passes | the take, `check.json` |
-| macOS | 1.147.0 | Marketplace 1.14.1 | the same | not proved (no take there) |
-| Linux | 1.147.0 | Marketplace 1.14.1 | the same | not proved (no take there) |
-
-## 9. Questions for the Chief of Staff
-
-1. **Theme.** A1 says "the drawings in the theme's colours". On Cream and White both drawings are
-   drawn as saved; the theme's colours show only on Dark (draw.io's theme-left colours drawn light on
-   dark, Excalidraw's dark filter). Film in Cream only, in Dark only, or switch Cream to Dark during
-   the clip (a few more seconds, still under 15 s to aim for)?
-2. **The directive on screen.** A1 says the clip "shows both directives". Studio's reading mode shows
-   the drawings, not the directive text. Quote the directives in the captions, show the Markdown
-   source next to Studio (a split at 1280x720), or open a block's source editor in edit mode?
-3. **Issue #557.** The features came from GitHub issue #557. Post a comment there with the clip
-   once merged (an owner-approved text), or nothing?
-4. **Version drift.** A2 films the Marketplace. If a version newer than 1.14.1 is on the Marketplace
-   at the take, film it (and `Filmed on` says it), or stop and report?
+| Windows (the owner's machine) | 1.147.0 (pinned) | Marketplace 1.14.x | text editor and Studio side by side; both drawings drawn in Cream; the changed file drawn again; `check` passes | the take, `check.json` |
+| macOS | 1.147.0 | Marketplace 1.14.x | the same | not proved (no take there) |
+| Linux | 1.147.0 | Marketplace 1.14.x | the same | not proved (no take there) |

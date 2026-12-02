@@ -14,14 +14,15 @@ This change makes one feature clip that shows it, by the feature clip process of
 - each drawn by its own directive with a caption, in the colours of the theme.
 
 The clip is `diagram-files-mermaid-plantuml-vega`: 5 to 30 seconds (aim: under 20), filmed on the
-Marketplace v1.14.1. The owner reviews the storyboard before the take, then the clip in the pull
+Marketplace v1.14.1 (or a later 1.14.x patch), in Cream, with the text editor beside Studio so the
+three directives show. The owner reviews the storyboard before the take, then the clip in the pull
 request.
 
 > [!NOTE]
 > The Sankey is Mermaid's, not Vega's: the shipped Vega and Vega-Lite have no Sankey. The owner
 > chose to show the three kinds together.
 
-Where it goes: the GIF in the diagrams' docs page, under the feature; the WebM on the site's Videos
+Where it goes: the GIF in two docs pages, Mermaid and charts; the WebM on the site's Videos
 page (automatic); the MP4 for the owner's post. The release v1.14.1 is already published, so the
 clip may go in the next release's notes; this change writes no release notes.
 
