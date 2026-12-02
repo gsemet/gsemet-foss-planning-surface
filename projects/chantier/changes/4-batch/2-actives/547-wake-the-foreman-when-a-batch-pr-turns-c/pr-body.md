@@ -69,11 +69,12 @@ The steering session is woken when a batch PR conflicts with its base and has th
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `d67855b`: `just check` (3162 passed, 39 skipped), `just eval-dry-run` (26 of 26 cases as expected); the long gate is waived for this change
-- [x] Evidence: tests only, no visible change; the hub, type, watcher and card claims shown by a run at `d67855b`
-- [x] Review: approved at `1c5ec2a` (carried to `d67855b`, the same tree committed)
-- [x] Verified at `d67855b`
-- [x] CI green at `d67855b`
+- [x] Local gates: `just check` (3162 passed, 39 skipped) and `just eval-dry-run` (26 of 26 cases as expected) at `d67855b`; at `3336502` the Driver's `just check` after the move read 3329 passed, 39 skipped (record: `work/verify.md`); at `6854093` carried from `3336502`: clean rebase; the long gate is waived for this change
+- [x] Evidence: tests only, no visible change; the hub, type, watcher and card claims shown by a run at `3336502` (the verification's 201 selected tests passed); at `6854093` carried from `3336502`: clean rebase
+- [x] Review: approved at `1c5ec2a` (carried to `d67855b`, the same tree committed; to `3336502` by the move's inspector approval; at `6854093` carried from `3336502`: clean rebase)
+- [ ] Verified at `3336502`; at `6854093` carried from `3336502`: clean rebase, re-verification pending at `6854093`
+- [ ] CI at `6854093`: pending (`gh pr checks 523`: all five jobs pending when read); green at `d67855b`, carried from `d67855b`: restacked since, no record at the later heads
+
 
 ## Internal references
 
