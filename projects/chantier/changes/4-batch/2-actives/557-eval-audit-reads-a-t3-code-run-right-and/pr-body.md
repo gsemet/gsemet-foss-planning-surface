@@ -38,9 +38,9 @@ Grade: 1. The change is inside the eval kit's audit and its dry run, plus one te
 ## Known gaps
 
 - The 10 s window rests on two measured stack merges (4 s over five PRs, 1 s over two); a stack merge whose forge-side merges are further apart than 10 s fails J5 until the window is revisited.
-- The two stack merges' times (19:06:40Z to :44Z over five PRs, 18:29:38Z to :39Z over two) were read on the forge before the work started and matched against the work's notes, not re-read at the head.
+- The two stack merges' times (19:06:40Z to :44Z over five PRs, 18:29:38Z to :39Z over two) were read on the forge before the work started, and not re-read at the head.
 - The long gate was not run locally: a change to the eval kit alone needs none; the pipeline's `scenario` job passes at the head.
-- The new tests live in the CLI's own test folder, as the specification's evidence asks, so they are the only file added under `skills/`.
+- The new tests live in the CLI's own test folder, beside the CLI's other tests, so they are the only file added under `skills/`.
 
 <details>
 <summary>Details</summary>
