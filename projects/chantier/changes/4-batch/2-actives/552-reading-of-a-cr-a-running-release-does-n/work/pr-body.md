@@ -71,9 +71,9 @@ The words of a held change request change in `status`, `judge`, the STATUS files
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_held_label.py`, `test_releases_several.py`, `test_release_order.py`, the pane's label fixture
-- [x] Local gates at `ae3f8e3`: `just check` pass, `just eval-dry-run` pass, `just mod` pass (run by the author before the commit, hooks suite 130 pass), long gate `just scenario` pass on Windows
-- [x] Evidence: before at `882959a` (the old reading), after at `ae3f8e3` (the tests above read the new one)
-- [x] Review: approved at `ae3f8e3` (the reviewed diff, committed as `ae3f8e3` on top of `882959a`)
+- [x] Local gates at `022626f`: `just check` pass, `just eval-dry-run` pass (at `ae3f8e3`; the later commit changes one test file), `just mod` pass (hooks suite 130 pass), long gate `just scenario` pass on Windows
+- [x] Evidence: before at `882959a` (the old reading), after at `022626f` (the tests above read the new one)
+- [x] Review: approved at `ae3f8e3` and, for the follow-up test fix, at `022626f`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
