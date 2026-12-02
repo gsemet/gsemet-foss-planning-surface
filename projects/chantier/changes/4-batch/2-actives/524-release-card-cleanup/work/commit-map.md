@@ -72,17 +72,17 @@ Counted on the release branch before the version commit. Each commit appears onc
 | 24367196 | feat(cost): measure and report a batch's spend on T3 Code | Highlight: T3 Code |
 | 76df9ea4 | fix(cost): price one Claude transcript once over the merged windows of the T3 threads that share it | Fix: T3 Code |
 | 5e8261e6 | feat(web): draw the batch graph as one vertical column in state bands and lighten the batch page on a phone | Smaller: the batch graph is one column |
-| 30d04b3e | fix(stack): say take stack each time a stack is due, not only the first | Fix: stacks |
-| c8c86c7c | feat(brief): name the host rows of steering, Griller and Driver briefs instead of printing them | Highlight: new role cards and help |
-| 6b814611 | feat(cli): group chantier --help and list each role's commands in help | Highlight: new role cards and help |
-| a4b692d6 | fix(hub): name a missed merge: per-link reads, a net at the watcher's quiet end, status lines | Fix: hub |
-| 6bf92dc1 | feat(brief): a Griller's brief states its session title and its start steps | Smaller: a Griller's brief |
-| 89aecc56 | feat(config): a limit switches a role to the user's own fallback model list | Smaller: fallback models |
-| 508b9e9a | feat(board): show and edit each host's fallback model list on the Configuration page | Smaller: fallback models |
-| a58ca183 | feat(configure): a chat sets the project's models and fallbacks | Smaller: fallback models |
-| b5e111f8 | feat(status): print the batch's figures, merged CRs and services, and word the pane the same | Smaller: the pane and status show the batch |
-| 3613d64b | feat(board): open the pane on /chantier-board only and list the entry points in the welcome | Changed: the pane opens on /chantier-board |
-| a2e51131 | feat(board): show the project and plan paths in the pane and on the web Home | Smaller: the pane and status show the batch |
-| e6258368 | fix(board): make the web board usable on a phone | Fix: board |
-| 3664fd15 | feat(hub): wake the steering session when a batch PR turns conflicting | Smaller: the Foreman's watcher |
-| cab45272 | feat(drivers): autocompact and maximum context settings replace the fixed hand-back figures | Changed: Driver context settings |
+| 74a70275 | fix(stack): say take stack each time a stack is due, not only the first | Fix: stacks |
+| 3e785db5 | feat(brief): name the host rows of steering, Griller and Driver briefs instead of printing them | Highlight: new role cards and help |
+| c456cb31 | feat(cli): group chantier --help and list each role's commands in help | Highlight: new role cards and help |
+| fc5cd60b | fix(hub): name a missed merge: per-link reads, a net at the watcher's quiet end, status lines | Fix: hub |
+| 21767b2b | feat(brief): a Griller's brief states its session title and its start steps | Smaller: a Griller's brief |
+| b176924c | feat(config): a limit switches a role to the user's own fallback model list | Smaller: fallback models |
+| b24a2d88 | feat(board): show and edit each host's fallback model list on the Configuration page | Smaller: fallback models |
+| b6dfeb38 | feat(configure): a chat sets the project's models and fallbacks | Smaller: fallback models |
+| 673e6f2a | feat(status): print the batch's figures, merged CRs and services, and word the pane the same | Smaller: the pane and status show the batch |
+| d1e013ef | feat(board): open the pane on /chantier-board only and list the entry points in the welcome | Changed: the pane opens on /chantier-board |
+| 6521744b | feat(board): show the project and plan paths in the pane and on the web Home | Smaller: the pane and status show the batch |
+| d6c4d07e | fix(board): make the web board usable on a phone | Fix: board |
+| 979bf2c3 | feat(hub): wake the steering session when a batch PR turns conflicting | Smaller: the Foreman's watcher |
+| c1bd6e2a | feat(drivers): autocompact and maximum context settings replace the fixed hand-back figures | Changed: Driver context settings |
