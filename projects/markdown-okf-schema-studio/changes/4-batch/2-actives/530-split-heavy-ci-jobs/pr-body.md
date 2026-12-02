@@ -67,9 +67,9 @@ CI workflow and the `ci-*` targets change, and the release gate (`tag-release`) 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: `SwRS-MDOKFSTUDIO-CORE-076` updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` at ca02290 (its static stage on Windows, `just check` included), exit 0; the real-window stages run in CI
-- [x] Review: inspector approved at ca02290 (carried from 86dc457)
-- [x] CI green: pull request checks pass at ca02290, and the heavy run 46800303172 is green
+- [x] Local gates: `just preflight` at ebf0acf (its static stage on Windows, `just check` included), exit 0; the real-window stages run in CI
+- [x] Review: inspector approved at ebf0acf (the branch was moved onto the pull request below it; the patch is unchanged apart from the context of one requirements log entry)
+- [x] CI green: pull request checks pass at ebf0acf. The heavy run 46800303172 (green) ran at ca02290, before that move, and is the one the table above reports
 
 ## Known gaps
 

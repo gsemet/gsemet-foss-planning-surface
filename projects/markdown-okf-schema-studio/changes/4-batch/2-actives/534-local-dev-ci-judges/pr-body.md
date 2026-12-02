@@ -144,9 +144,9 @@ request changes `justfile`), and `checks` passed.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS-MDOKFSTUDIO-CORE-099 added, scenario S12 of CORE-076 extended, markers in code and tests, `just requirements-update` (`requirements-lint` passes inside `just check`)
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` (7 green runs at the head), `just preflight` (static stage on Windows) at the head
-- [x] Review: inspector approved round 1 at ca022902a7cb and rounds 2 and 3 at bf83f676cf06 (the worktree on top of it), committed as bf83f676 and 598724b4; verifier VERIFIED at 598724b477f4
-- [x] CI green at 598724b477f4 (run 46818073764)
+- [x] Local gates: `just check` (7 green runs at the head), `just preflight` (static stage on Windows) at 221a077, exit 0
+- [x] Review: inspector approved the rounds before the branch was moved onto its new base; the move itself was inspected at 3a394b6 (one product edit: `scripts/visual-scope-paths.txt` gained the draw.io bundle paths) and the next move, onto the pull request below it, changed no patch
+- [x] CI green: pull request checks pass at 221a077 (an earlier green run, 46818073764, was at 598724b)
 
 ## Known gaps
 
