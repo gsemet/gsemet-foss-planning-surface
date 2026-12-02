@@ -1,6 +1,6 @@
 ## Summary
 
-A change request handed back as ready could reach the user's merge with no verified verdict at its head. After a restack, a second `ship --conflict` voided every earlier pass and verdict again, `ship` printed `off: …` with no `carried:` line, and the stack driver cut that output with `tail`, so nobody saw the gap. This change makes the gap visible in the `handed back:` line, stops a second `--conflict` ship at the same head from voiding again, and tells the stack driver never to cut a `ship` output.
+A change request handed back as ready could reach the user's merge with no verified verdict at its head. After a restack, a second `ship --conflict` voided every earlier pass and verdict again, `ship` printed `off: …` with no `carried:` line, and the stack driver (the agent that restacks and ships a stack of pull requests) cut that output with `tail`, so nobody saw the gap. This change makes the gap visible in the `handed back:` line, stops a second `--conflict` ship at the same head from voiding again, and tells the stack driver never to cut a `ship` output.
 
 ## Deliverables
 
@@ -36,7 +36,7 @@ Two small read-side changes (one clause of the status line, one index in the eve
 ## Known gaps
 
 - No step of the long scenario was extended: its only `--conflict` ship is followed by the refusal, with no verdict after it, so a second ship at the same head would be a new step.
-- The run 6 sequence itself (two `--conflict` ships at two different heads after a clean patch-id match) is caught by the new clause, not by the same-head rule.
+- Two `--conflict` ships at two different heads, after a clean patch-id match, are not stopped by the same-head rule: the new `owed before the merge` clause catches them.
 
 <details>
 <summary>Details</summary>
@@ -59,7 +59,7 @@ The `handed back:` line of a ready CR with no verdict at its head names it. No v
 - [x] New or changed tests (they fail on the previous code): `test_ready_line.py`, `test_carry_restack.py`
 - [x] Local gates at `2c4ce9c`: `just check` pass (3449 passed, 39 skipped), `just eval-dry-run` pass (31 of 31), long gate `just scenario` pass
 - [x] Evidence: no visual change; the tests above are the evidence
-- [x] Review: approved at `2c4ce9c`
+- [x] Review: approved at `2c4ce9c` (carried from `55ae4bb`, the reviewed uncommitted diff; committed as `2c4ce9c`)
 - [x] Verified at `2c4ce9c`
 - [x] CI green at `2c4ce9c`: 5 of 5 checks pass
 
