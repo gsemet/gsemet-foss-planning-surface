@@ -44,6 +44,7 @@ Only the eval kit (`evals/kit/`) and the eval documentation change; no CLI sourc
 
 - A stale `uvx` build by version remains, not fixed here: uvx caches this checkout's build by version, so a code change with no version bump gives `unknown field commands` at the first CLI call, which stops the run as before. `uvx --refresh`, `--refresh-package` and `--reinstall` do not rebuild a local source whose version is unchanged on this machine; the remedy is its own item, and the cache is handled by hand before a run.
 - The sandbox's `ci` workflow and a head that GitHub Actions never gave a check are not changed: the runbooks only say to wait, say so in the report and, past one hour, stop the run and tell the owner. No workflow is dispatched.
+- The scenario is red at this head, in its `direct` unit only (3 checks of 87: `close` exits 2, a Driver that still runs, the unit does not run to its end), on CI (ubuntu) and in the local long gate on Windows. The same 3 checks are red on the change below this one, whose own fix is not in this branch yet; this change touches no file the scenario reads, and the scenario is expected green once this branch is restacked on that fix. The other eight units pass locally (parallel, stack, release, gates, series-deps, surface-board, qa-driver, gitlab).
 - Nothing was run against a real T3 Code campaign; the dry run (`just eval-dry-run`) stages the T3 Code batch.
 
 <details>
@@ -66,8 +67,8 @@ The audit's start is two commands on Claude and T3 Code; the T3 Code opening bud
 - [x] Local gates at `b9f95b2`: `just check` pass, `just eval-dry-run` pass (32 of 32 cases)
 - [ ] Evidence: the two proofs above, on a Windows machine
 - [x] Review: approved at `b9f95b2`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `b9f95b2`
+- [ ] CI green at `b9f95b2`: four checks pass (`just check` on ubuntu, macos and windows, `just eval-dry-run`); `just scenario (ubuntu-latest)` is red in its `direct` unit only (see Known gaps), so CI is not green
 
 ## Internal references
 
