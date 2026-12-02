@@ -11,8 +11,8 @@ A batch that has run or finished looked empty: the Claude Code board pane showed
 ```text
 figures: 29 CRs: 6 merged, 14 ready, 4 working, 5 queued; started 9 h 6 min ago; spent unknown; no merged CR priced yet
 merged in this batch (6 of 29):
-  CR-530 <title> | https://github.com/gsemet/chantier/pull/503 | - | 2026-12-01T23:16:18Z
-  CR-531 <title> | https://github.com/gsemet/chantier/pull/502 | - | 2026-12-01T23:16:12Z
+  CR-<n> <title> | https://github.com/gsemet/chantier/pull/503 | - | 2026-12-01T23:16:18Z
+  CR-<n> <title> | https://github.com/gsemet/chantier/pull/502 | - | 2026-12-01T23:16:12Z
   ...
 server: running, PID 15260, chantier 0.15.1, <build note>, read-only: http://<lan-ip>:8765/?k=<read-key> (it shows the board and acts on nothing; it can be shared)
 watcher: another session's runs (<session id>)
@@ -30,7 +30,7 @@ flowchart LR
 ```
 
 - The pane's batch title and figures line say `spent unknown` for a spend not measured and `at least $x` while calls are not priced; a measured `$0.00` stays `$0.00`.
-- A folded (paused or finished) batch's title carries its counters: `batch-33  $12.40 · 15 merged of 18`.
+- A folded (paused or finished) batch's title carries its counters: `<batch>  $12.40 · 15 merged of 18`.
 - `status` prints the board's read-only link only, never the private link or any key; the pane keeps both links with their keys, as it is the user's own screen.
 - The watcher is named by session id (no PID: its lock file stays empty by design).
 
@@ -41,12 +41,12 @@ Grade: **1**. The change adds lines to `status`, a few words to the pane, and on
 ## Autonomous decisions
 
 - The merged lines of `status` are indented by two spaces, so that readers that look for lines starting with `CR-` (the scenario, the tests) do not take them for CR rows.
-- The new block also appears in `status --refresh` (the steering session's heartbeat): the specification asks for it on every `status` without `--since`.
+- The new block also appears in `status --refresh`, the call that refreshes the batch's cost before printing: it is printed by every `status` without `--since`.
 
 ## Known gaps
 
 - **UNVERIFIED:** no screenshot of the pane from a real session at this head: the pane's wording is proved by its tests, not by a real Claude Code session.
-- The merged list is uncapped, so a heartbeat of a batch with many merged CRs gets longer; the specification chose that, and a cap would be a later change.
+- The merged list is uncapped, so each `status --refresh` of a batch with many merged CRs prints more lines; a cap would be a later change.
 - The watcher shows by session id only; a PID in its lock file would change the "empty lock" rule and is a later change.
 
 <details>
@@ -75,7 +75,7 @@ Grade: **1**. The change adds lines to `status`, a few words to the pane, and on
 
 - [x] New or changed tests (they fail on the previous code): `test_status_index_services.py`, `hooks/register.test.tsx`
 - [x] Local gates at `95d4d2b`: `just check` (3147 passed, 39 skipped), `just mod` (123 pass), `just eval-dry-run` (26 of 26 cases as expected)
-- [x] Evidence: after at `95d4d2b`: the paste of `status` above, from a live batch, with the base's output diffed line by line (every old line unchanged); no pane screenshot yet (Known gaps)
+- [x] Evidence: after at `95d4d2b`: the paste of `status` above, from a live batch, with the output at the base (`55f9b45`) diffed line by line (every old line unchanged); no pane screenshot yet (Known gaps)
 - [x] Review: approved at `55f9b45` (the reviewed tree, committed as `95d4d2b`)
 - [x] Verified at `95d4d2b`
 - [x] CI green at `95d4d2b`: `just check` on Ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario` on Ubuntu

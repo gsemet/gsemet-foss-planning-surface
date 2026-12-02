@@ -1,0 +1,11 @@
+--- CHANTIER_HOST=claude
+host: claude (this session)
+--- CHANTIER_HOST=copilot
+host: copilot (this session)
+--- CHANTIER_HOST=t3code
+host: t3code (this session)
+--- CHANTIER_HOST=claude-code
+error: unknown host `claude-code`: one of claude, copilot, t3code
+skills/chantier/references/hosts/claude-code.json:2:  "host": "claude",
+skills/chantier/references/hosts/copilot.json:2:  "host": "copilot",
+skills/chantier/references/hosts/t3code.json:2:  "host": "t3code",
