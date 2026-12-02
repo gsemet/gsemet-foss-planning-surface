@@ -1,0 +1,4 @@
+<figure class="numbered"><pre><code data-line="1">x = 1
+</code></pre><figcaption><p data-line="1"><a href="a.md">A</a> <strong>b</strong></p></figcaption></figure>
+<figure class="numbered"><pre><code class="shiki language-python" data-line="5">x = <span class="sd-b5cea8 sl-08764d">1</span>
+</code></pre><figcaption><p data-line="5"><a href="a.md">A</a> <strong>b</strong></p></figcaption></figure><div hidden data-okf-blank-runs=""></div>
