@@ -1,0 +1,106 @@
+## Summary
+
+A writer can now keep a Mermaid diagram, a PlantUML diagram or a Vega / Vega-Lite chart in its own file and
+show it in the same three ways as an Excalidraw drawing: a fence in the page (as before), a directive that
+names a file or holds the source (`{mermaid} a.mmd`, `{uml} a.puml`, `{plantuml} a.puml`,
+`{vega-lite} c.vl.json`, `{vega} c.vg.json`), and an image link to the file (`![alt](a.mmd)`, `.puml`,
+`.vl.json`, `.vg.json`, alone in its paragraph). Every directive form takes the shared options `:alt:`,
+`:width:`, `:align:`, `:caption:` and `:label:` (alias `:name:`), and every kind behaves the same way on an
+error, a theme change, a changed file, a refused path, a click, the HTML export and the size limits.
+
+This builds on the common diagram renderer of the previous pull request in the stack. The Mermaid,
+PlantUML and Vega fences and the `{uml}` / `{plantuml}` directives move onto it, with the same drawing, texts
+and click as before.
+
+Part of #557
+
+## Deliverables
+
+The four kinds are four descriptors in the registry; the file read, the markup, the options and the script
+loading come from the shared parts:
+
+```ts
+{ id: "vega-lite", label: "Chart", cssName: "vega", sourceSummary: "Chart source",
+  fences: ["vega-lite"], directives: ["vega-lite"], extensions: [".vl.json"],
+  ownPageModule: true, script: { bundle: "vegaPreview.js", type: "classic", ... } },
+```
+
+```mermaid
+flowchart LR
+  A[fence / directive / image link] --> I[includes pass: shared file read]
+  I --> K[per-kind step: PlantUML base, chart data]
+  K --> P[diagram figures pass: one figure markup]
+  P --> M[page module of the kind draws it]
+  M --> Z[sizeDrawnDiagram: width, align, alt]
+```
+
+| Before | After |
+| --- | --- |
+| `{uml}` shown options ignored (caption not shown) | `{uml}` shows `:alt:`, `:width:`, `:align:`, `:caption:`, `:label:` |
+| `{mermaid}` is mystmd's directive: a path is an error | `{mermaid} a.mmd` draws the file, with a body as before |
+| no directive or link for charts | `{vega-lite}`, `{vega}` and `.vl.json`, `.vg.json` links |
+| chart error `details` open, boxes with kind classes only | the shared error layout: `myst-diagram-error`, reason closed |
+| Mermaid, PlantUML and Vega each inject their own script | one registry loop; one `vegaPreview.js` tag for both chart kinds |
+
+## Changes
+
+- `src/core/render/`: four descriptors in `diagramKinds.ts` (`"mermaid"` added to the directives mystmd
+  defines that the engine removes); `diagramKindSteps.ts` (the per-kind steps after the shared file read:
+  PlantUML include base, chart data next to the chart file); `diagramFigures.ts` (collects the PlantUML include
+  bases where it writes them); the rules "mermaid diagram", "vega chart" and "plantuml diagram" and
+  `resolvePlantUmlFile` are gone.
+- `src/session/webview.ts`, `webviewScripts.ts`: the three hand-written script checks are replaced by the
+  registry loop.
+- Page modules: Mermaid, PlantUML and Vega call `sizeDrawnDiagram` after each draw and copy the diagram's
+  alternative text to the drawn picture; the error boxes gain the shared class.
+- `injectPlantUmlDiagrams` (JAR path): the injected image carries the width and alternative text.
+- Requirements (all `proposed`): SwRS DIAG-134 to DIAG-137 rows per kind, DIAG-138, and the changed SwRS and
+  StRS listed in the log; writing skill, user guide pages, changelog.
+
+## Impacts
+
+The Mermaid, PlantUML and chart figures of every form now share one markup, one set of options and one
+error layout. Fences and `{uml}` look and behave as before, apart from the changes listed under "Autonomous
+decisions" and "Changed assertions". Screenshots (cream and dark, a file and a fence of each kind, a broken
+file of each kind): to be added after the verification.
+
+## Blast radius
+
+Grade: 3. The render pipeline, three page modules and the script injection change for every Mermaid, PlantUML
+and Vega figure. Rollback: revert the commits; the requirements and the writing skill revert with them.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates
+- [ ] Review
+- [ ] CI green
+
+## Autonomous decisions
+
+- Every kind also takes a body in its directive form (`{vega-lite}`, `{vega}`; `{mermaid}` as today); with a
+  path and a body that is not only options, the body is drawn.
+- A directive picks the kind from its name; an image link picks it from the extension only.
+- Relative paths inside a diagram file resolve next to that file: the PlantUML `!include` as today, and
+  now the relative data URLs of a chart file.
+- Fences take no options, as before.
+- The kind classes (`myst-mermaid-figure` …) stay next to the generic ones; dropping them is a later clean-up.
+- The script marker of the four kinds is `data-diagram-kind="<id>"`.
+- `:class:` on `{mermaid}`, accepted by mystmd and never written by today's markup, is now an unknown
+  option: a warning, ignored.
+- A chart without `:alt:` is labelled "Chart diagram" on its `svg`.
+
+## Changed assertions
+
+- The `{uml}` `:caption:` assertion (DIAG-068 S2): the caption now shows under the figure; the shared options
+  are shown (decision of the previous stack step).
+- The chart error test: the reason `details` starts closed, as for Mermaid (shared error layout).
+- Exact-markup assertions only gain the generic classes and attributes or `myst-diagram-error`.
+
+## Known gaps
+
+None known at this point.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
