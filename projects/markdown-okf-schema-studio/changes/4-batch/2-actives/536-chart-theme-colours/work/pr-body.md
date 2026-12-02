@@ -58,7 +58,7 @@ diagrams group would need the matching update.
 - [x] New or changed tests (they fail on the previous code): `vegaChart`, `chartTheme`,
       `mermaidTheme`, `mermaidPreviewEntry`, `themeTokens`, `writingSkill`, and three Chromium cases in
       `chartCsp` (heatmap legend after the HTML export snapshot, Sankey image palette, treemap labels with an
-      author colour kept). Four visual scenarios (`diagrams/v23`-`v26`): light, dark, HTML export dark and
+      author colour kept). Four visual scenarios (`diagrams/v27`-`v30`): light, dark, HTML export dark and
       Restricted Mode light, each asserted from the drawn SVG (no near-black treemap rect, no Tableau10 colour
       in the Sankey, heatmap cells between `rampLow` and the accent, Vega tree links in the muted colour).
 - [x] Requirements: SwRS DIAG-005 (S4, new S6 and S7), DIAG-009 S2, DIAG-123 S1 and DIAG-128 S1 updated;
