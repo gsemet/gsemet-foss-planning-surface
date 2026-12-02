@@ -65,6 +65,7 @@ def tap_el(page, cdp, sel):
     """A touch tap at the element's centre, with no scrolling into view first."""
     page.wait_for_timeout(1500)  # a fling in progress or a screenshot just taken swallows a tap
     x, y = page.evaluate("(s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }", sel)
+    out("tap at", [round(x), round(y), page.evaluate("([x, y]) => { const e = document.elementFromPoint(x, y); return (e ? e.tagName + '.' + e.className : null) + ' main=' + document.querySelector('.main').scrollTop; }", [x, y])])
     cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
     page.wait_for_timeout(60)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
@@ -158,13 +159,18 @@ def phone(page, cdp, url):
         laneHeads: [...body.querySelectorAll('.column-lane > .column-head')].map((h) => ({ pos: getComputedStyle(h).position, topInBody: Math.round(h.getBoundingClientRect().top - bt), text: h.innerText.replace(/\\n/g, ' ') })), bodyScrollTop: body.scrollTop, bodyScrollH: body.scrollHeight }; }""")
     out("sticky heads while column body scrolled 120", heads)
     page.screenshot(path=str(OUT / "triage-scrolled-phone.png"), animations="disabled", caret="hide")
-    tap_el(page, cdp, '.column-head[data-fold="P1"]')
-    page.wait_for_timeout(600)
+    was = page.evaluate("() => localStorage.getItem('chantier.triageFolded')")
+    for attempt in (1, 2, 3):
+        tap_el(page, cdp, '.column-head[data-fold="P1"]')
+        page.wait_for_timeout(600)
+        if page.evaluate("() => localStorage.getItem('chantier.triageFolded')") != was:
+            break
+        out("fold tap did not register, attempt", attempt)
     a4 = page.evaluate(TRI)
     out("triage after P1 fold", a4)
     out("triage fold kept", {"main": b4["main"] == a4["main"], "tri": b4["tri"] == a4["tri"], "bodies": b4["bodies"] == a4["bodies"], "before": b4, "after": a4})
-    tap_el(page, cdp, '.column-head[data-fold="P1"]')
-    page.wait_for_timeout(500)
+    page.evaluate("() => { localStorage.removeItem('chantier.triageFolded'); }")
+    d.goto(page, url, "triage", "shop-api")
     # last column
     touch_to_end(page, cdp, '.tri', 340, tri_box[1] + 18, axis='x')
     page.wait_for_timeout(600)

@@ -97,9 +97,9 @@ broken diagram that shows its error and its source:
 
 | | Before | After |
 | --- | --- | --- |
-| Cream theme | ![before, cream](./before-v27-drawio-cream-900.png) | ![after, cream](./after-v27-drawio-cream-900.png) |
-| Dark theme | ![before, dark](./before-v28-drawio-dark-900.png) | ![after, dark](./after-v28-drawio-dark-900.png) |
-| Broken diagram | ![before, broken](./before-v29-drawio-broken-cream-900.png) | ![after, broken](./after-v29-drawio-broken-cream-900.png) |
+| Cream theme | ![before, cream](https://github.com/user-attachments/assets/bbd0e0f2-85e5-46ea-95fb-170ce186a4a1) | ![after, cream](https://github.com/user-attachments/assets/578e6ba6-aba3-47b9-b7e4-e3e16cebb22f) |
+| Dark theme | ![before, dark](https://github.com/user-attachments/assets/2e3a5bb5-be45-475f-9da4-0b5f8a33e28b) | ![after, dark](https://github.com/user-attachments/assets/865af771-d4f8-4a39-a10e-7cd07d9c05ec) |
+| Broken diagram | ![before, broken](https://github.com/user-attachments/assets/188bd0f8-bf5e-483d-b97a-b74033016d5a) | ![after, broken](https://github.com/user-attachments/assets/f25e6687-3e6c-4909-9e76-cd29e8aa1873) |
 
 - New: draw.io diagrams in the preview, from a fence, a directive or an image link.
 - The VSIX grows by the compressed size of the bundle (see Changes); the page loads it only when it holds a draw.io figure.
@@ -114,12 +114,13 @@ them. A later viewer update is one command and one sha256 change.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the pull request number is added once the PR is opened)
-- [ ] Local gates: `just check` (unit 5,752 pass, 0 fail, 8 skipped of 5,760); `just preflight` (static stage on Windows): passed
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): the page tests under the real policy, the host forms, the
+      build and package tests, and the visual scenarios; verified by the Verifier (see CI and the Verifier's note at the pushed head)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (no diff afterwards)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, naming this pull request
+- [x] Local gates: `just check` passed at `b7f4082`; `just preflight` (static stage on Windows): passed at `b7f4082` (security scan included, exit 0)
+- [x] Review: all four rounds approved by the Inspector; the last (the scan exclusions) approved before commit `b7f4082`
+- [ ] CI green (pending at `b7f4082`)
 
 ## Owner decisions
 
@@ -170,3 +171,4 @@ Proposed text, to be posted only once approved:
 - CR-535 drawio-rendering, batch-11, stacked on CR-527 (the common diagram renderer).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
