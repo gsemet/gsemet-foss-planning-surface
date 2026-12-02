@@ -4,7 +4,8 @@
 # ///
 import sys, shutil, tempfile
 from pathlib import Path
-sys.argv = ["x", "after", "phone", "runs/dbg"]
+MODE4 = sys.argv[1]
+sys.argv = ["x", "after", "phone", "runs/dbg"] + [MODE4]
 src = open("vprobe.py", encoding="utf-8").read().replace("\nmain()\n", "\n")
 ns = {"__name__": "vp", "__file__": "vprobe.py"}
 exec(compile(src, "vprobe.py", "exec"), ns)
@@ -21,22 +22,21 @@ try:
         ctx.route("**/api/v1/call/board.get", d.fix_board_call)
         page = ctx.new_page(); cdp = ctx.new_cdp_session(page)
         d.goto(page, url, "triage", "shop-api")
-        page.evaluate("() => { document.querySelector('.tri').scrollLeft = 289; }")
-        page.wait_for_timeout(400)
-        print(page.evaluate("""() => { const h = document.querySelector('[data-fold="P1"]'); const b = h.getBoundingClientRect(); const x = b.left + b.width/2, y = b.top + b.height/2;
-          const e = document.elementFromPoint(x, y); return { x, y, hit: e.outerHTML.slice(0,200), tri: document.querySelector('.tri').scrollLeft }; }"""))
-        x, y = page.evaluate("() => { const b = document.querySelector('[data-fold=\"P1\"]').getBoundingClientRect(); return [b.left + b.width/2, b.top + b.height/2]; }")
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
-        page.wait_for_timeout(60)
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        tp = ns["touch_scroll"]; tap = ns["tap_el"]
+        def folded(): return page.evaluate("() => localStorage.getItem('chantier.triageFolded')")
+        mode = sys.argv[4]
+        if mode == "swipe":
+            tp(page, cdp, 340, 297, dx=304)
+        else:
+            page.evaluate("() => { document.querySelector('.tri').scrollLeft = 289; }")
+        page.wait_for_timeout(800)
+        if mode != "noscroll":
+            page.evaluate("() => { document.querySelectorAll('.tri > .column')[1].querySelector(':scope > .column-body').scrollTop = 120; }")
+            page.wait_for_timeout(300)
+        page.screenshot(path="runs/dbg/x.png", animations="disabled", caret="hide")
+        tap(page, cdp, '.column-head[data-fold="P1"]')
         page.wait_for_timeout(500)
-        print("after cdp tap", page.evaluate("() => localStorage.getItem('chantier.triageFolded')"))
-        page.touchscreen.tap(x, y)
-        page.wait_for_timeout(500)
-        print("after pw tap", page.evaluate("() => localStorage.getItem('chantier.triageFolded')"))
-        page.mouse.click(x, y)
-        page.wait_for_timeout(500)
-        print("after mouse click", page.evaluate("() => localStorage.getItem('chantier.triageFolded')"))
+        print(mode, "folded:", repr(folded()))
         br.close()
 finally:
     d.stop(proc); shutil.rmtree(work, ignore_errors=True)
