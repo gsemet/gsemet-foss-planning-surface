@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Eval setup and runbooks fit a T3 Code run",
+  "summary": "Three fixes for T3 Code eval runs: the audit's cost via python -m chantier after a sync check, a uvx refresh in setup, and a $30 opening budget with one raise to $45. The sandbox ci dispatch is dropped; a head with no check waits.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d0bc5aa3977d8bd2774d252b4f066ef301203a57bc2ef7b9d1f6880eac25f72a",
+    "02-answers.md": "855ada8d300a9339bcf26e57dd621502f7b135f0403eb4f1d5d9400fb30a4456",
+    "03-change-spec.md": "29f0fcf4bf01a7427455d2f7e3fb7e6bdca0c850a61823512d2d9a9e608de964",
+    "intake/request.md": "d0bc5aa3977d8bd2774d252b4f066ef301203a57bc2ef7b9d1f6880eac25f72a"
+  },
+  "summarized": "2026-12-02T19:27:27Z"
+}
