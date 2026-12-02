@@ -1,0 +1,13 @@
+way=popen stand-in pid=26432 spawn returned (uv wrapper) pid=26292
+server.json board pid=31672 alive=True
+board chain: [(35532, 'python.exe'), (35056, 'chantier.exe'), (27676, 'uv.exe')]; board parent pid=35532 (uv wrapper 26292); board cmdline tail=['C:\\Users\\gaeta\\Projets\\chantier.worktrees\\batch-33-CR-555\\.venv\\Scripts\\chantier.exe', 'serve']
+stand-in tree before kill: [(22092, 'python.exe'), (26292, 'uv.exe'), (26248, 'conhost.exe'), (27676, 'uv.exe'), (35056, 'chantier.exe'), (35532, 'python.exe'), (31672, 'python.exe')]
+tree kill of stand-in 26432: killed [22092, 26292, 26248, 27676, 35056, 35532, 31672, 26432]
+after tree kill: board 31672 alive=False; uv wrapper 26292 alive=False
+chantier webui exit=0:
+board on http://127.0.0.1:8766/?k=<key redacted> over C:/Users/gaeta/AppData/Local/Temp/claude/f81ba1603abd10b3/c0f063eb-a9f7-4aaf-b161-81bff4c69993/scratchpad/v555-popen/.agents/changes
+read-only: http://127.0.0.1:8766/?k=<key redacted> (it shows the board and acts on nothing; it can be shared)
+board: stops by itself after 30 min with no client (webui started it)
+server.json board pid after webui=7512
+stopped by recorded pid 7512
+end: {31672: False, 7512: False, 26292: False}

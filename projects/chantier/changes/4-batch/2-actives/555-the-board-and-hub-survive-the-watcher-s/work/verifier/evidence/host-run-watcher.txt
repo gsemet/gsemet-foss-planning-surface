@@ -1,0 +1,32 @@
+$ uv run --no-sync --project C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-555 chantier --project <surface>/projects/chantier host run-watcher --batch batch-33   (at 7753422a)
+host: t3code (batch-33)
+run-watcher: Run the watcher (untested)
+  Use the first way below whose tool is in this session's own tool list; with none, the last.
+  While a batch runs or is paused and your heartbeat is not armed, keep one 30-minute `schedule_task` (`bindToCurrentThread: true`) and its `scheduledTaskId`.
+  Its prompt runs `$CHANTIER status`, starts the watcher by this row on its `watch: not running` line, and answers with the mini status (`help wake-status`).
+  Delete it (`delete_scheduled_task`) once no batch runs or is paused, when you arm your heartbeat, at your `final` (Foreman): never two tasks of yours at once.
+  This path was never tried for real here.
+  way: Monitor (untested)
+    Run the printed command with ` --stream` added, through `Monitor`, with its longest timeout (30 minutes); each block (`... still watching`) wakes you.
+    At its expiry, while a batch runs or is paused, run again the command the last `still watching` line printed, else the one it was armed with.
+    The board outlives the expiry: the watcher run again links to it from the cursor in that command, so no event is lost; never arm it before the expiry.
+    With no batch running or paused, do not arm it again at its expiry: start the watcher again at the user's next message.
+    This path was never tried for real here.
+  way: a background command (untested)
+    Run the printed command as is in a background shell: it ends after each event block, and its end wakes the session.
+    At each user message, run the printed `watch --once` until a wake at the command's end is confirmed for this session's agent.
+    On `no event for <name> in 2 h` with no batch running or paused, do not start it again: start it at the user's next message.
+    This path was never tried for real here.
+exit 0
+row mark untested ['untested', 'untested']
+91 False Use the first way below whose tool is in this session's own 
+156 False While a batch runs or is paused and your heartbeat is not ar
+155 False Its prompt runs `$CHANTIER status`, starts the watcher by th
+158 False Delete it (`delete_scheduled_task`) once no batch runs or is
+150 False Run the printed command with ` --stream` added, through `Mon
+141 False At its expiry, while a batch runs or is paused, run again th
+150 False The board outlives the expiry: the watcher run again links t
+119 False With no batch running or paused, do not arm it again at its 
+115 False Run the printed command as is in a background shell: it ends
+125 False At each user message, run the printed `watch --once` until a
+124 False On `no event for <name> in 2 h` with no batch running or pau
