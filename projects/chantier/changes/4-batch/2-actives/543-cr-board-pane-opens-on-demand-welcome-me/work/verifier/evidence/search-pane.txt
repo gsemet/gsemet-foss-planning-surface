@@ -1,0 +1,84 @@
+## files naming the pane (any case) in skills agents copilot-agents docs/boards.md README CONTRIBUTING (excluding web client)
+skills/chantier/references/concepts.md
+skills/chantier/references/topics/first-turn.md
+skills/chantier/references/topics/merge-gaps.md
+skills/chantier/references/topics/orders.md
+skills/chantier/references/topics/verifier-scratch.md
+skills/chantier/roles.yaml
+skills/chantier/scripts/cli/src/chantier/board/key.py
+skills/chantier/scripts/cli/src/chantier/board/__pycache__/key.cpython-315.pyc
+skills/chantier/scripts/cli/src/chantier/clients/tui/link.py
+skills/chantier/scripts/cli/src/chantier/clients/tui/__pycache__/link.cpython-315.pyc
+skills/chantier/scripts/cli/src/chantier/commands/driver_notes.py
+skills/chantier/scripts/cli/src/chantier/commands/__pycache__/driver_notes.cpython-315.pyc
+skills/chantier/scripts/cli/src/chantier/declare/driver.py
+skills/chantier/scripts/cli/src/chantier/status/gate.py
+skills/chantier/scripts/cli/src/chantier/status/__pycache__/gate.cpython-315.pyc
+skills/chantier/scripts/cli/tests/test_board.py
+skills/chantier/scripts/cli/tests/test_board_ui.py
+skills/chantier/scripts/cli/tests/test_help_topics.py
+skills/chantier/scripts/cli/tests/test_park_pane.py
+skills/chantier/scripts/cli/tests/__pycache__/test_board.cpython-315-pytest-9.2.0.pyc
+skills/chantier/scripts/cli/tests/__pycache__/test_board_ui.cpython-315-pytest-9.2.0.pyc
+skills/chantier/scripts/cli/tests/__pycache__/test_help_topics.cpython-315-pytest-9.2.0.pyc
+skills/chantier/scripts/cli/tests/__pycache__/test_park_pane.cpython-315-pytest-9.2.0.pyc
+skills/chantier/scripts/cli/tests/__pycache__/test_park_pane.cpython-315-pytest-9.2.0.pyc.13072
+skills/chantier/SKILL.md
+com.github.copilot/agents/chantier-board-griller.agent.md
+docs/boards.md
+README.md
+CONTRIBUTING.md
+hooks/register.test.tsx
+hooks/register.tsx
+## lines with 'chantier-board' or 'opens it too' or 'PANE_SKILLS' or 'by loading'
+skills/chantier/references/topics/first-turn.md:8:- End with the board's entry points, one short line each: `/chantier-board` shows or hides the board pane (only when the session's host, `$CHANTIER host`, is `claude`: the pane is its mod; elsewhere leave this 
+skills/chantier/roles.yaml:231:        wrapper: com.github.copilot/agents/chantier-board-griller.agent.md
+skills/chantier/scripts/cli/src/chantier/board/key.py:20:HEADER = "x-chantier-board-key"
+Binary file skills/chantier/scripts/cli/src/chantier/board/__pycache__/key.cpython-315.pyc matches
+skills/chantier/scripts/cli/tests/test_board.py:221:    head = {"x-chantier-board-key": ctx.key.current(), "host": "board"}
+skills/chantier/scripts/cli/tests/test_board_ui.py:74:    head = {"x-chantier-board-key": "k1", "host": "board"} if key else {"host": "board"}
+skills/chantier/scripts/cli/tests/test_help_topics.py:183:        ("X-Chantier-Board-Key", "board/key.py", 'HEADER = "x-chantier-board-key"'),
+skills/chantier/scripts/cli/tests/test_help_topics.py:301:    for command in ("`/chantier-board`", "`chantier live`", "`chantier webui`"):
+Binary file skills/chantier/scripts/cli/tests/__pycache__/test_board.cpython-315-pytest-9.2.0.pyc matches
+Binary file skills/chantier/scripts/cli/tests/__pycache__/test_board_ui.cpython-315-pytest-9.2.0.pyc matches
+Binary file skills/chantier/scripts/cli/tests/__pycache__/test_help_topics.cpython-315-pytest-9.2.0.pyc matches
+skills/chantier/SKILL.md:17:- With **no live Chief of Staff in the seat** (none, or a session that looks stopped): ask the user which role they want in this session, the Chief of Staff or a Griller, ending the question with the board's entry points as the `fir
+com.github.copilot/agents/chantier-board-griller.agent.md:2:name: chantier-board-griller
+docs/boards.md:22:`/chantier-board` shows or hides it. Loading a skill opens nothing; the first-turn welcome names
+README.md:239:the same record beside it; open it with `/chantier-board`. See
+CONTRIBUTING.md:184:   hooks `skill.prompt`, `session.compact` (the automatic reload), the `/chantier-board` command
+hooks/register.tsx:26:const COMMAND = 'chantier-board'
+hooks/register.tsx:997:  // reload after a compaction and opens nothing: the pane opens on `/chantier-board` only. The
+## CONTRIBUTING mod paragraph
+182:4. **A mod** ([`hooks/`](hooks/), Claude Code only): the CR board, a read-only pane over
+184:   hooks `skill.prompt`, `session.compact` (the automatic reload), the `/chantier-board` command
+185:   and the `cr-board` pane, and guards the writes of a worker and a CR Driver (`agent.spawn` and
+193:   `STATUS.json` (`schema` 3) as `status.py` writes it: change both together. The CR board pane
+315:`on` hooks; they do not draw a real pane. A change to the pane therefore carries one screenshot
+319:replaces the installed copy of the same name, that the board pane draws from it, that Claude
+423:  `panel`, then one file per view; the board's design rules are in `DESIGN.md`).
+## docs/boards.md How to open it
+file, the git folder's `chantier/server.json`, for the web board's key (the links of the Services section).
+
+### How to open it
+
+`/chantier-board` shows or hides it. Loading a skill opens nothing; the first-turn welcome names
+the command.
+
+### How to read it
+
+## README 238-241
+*The web board with a batch running, on a made-up project.* It updates live, and it is one client of the server's published API ([server API](docs/server-api.md)), which a script or another app can use too ([the server, drawn](docs/surface-server.svg)). On Claude Code, a read-only pane shows
+the same record beside it; open it with `/chantier-board`. See
+[boards](docs/boards.md) for the pane and [the web board](docs/web-board.md) for every view, with
+pictures.
+## every 'pane' occurrence in the card/agent/doc files (pane word, ±0 line, 160 chars around)
+skills/chantier/references/concepts.md:67:); a working CR's `STATUS.json` holds it as `phase`, shown by the board, `status` and the pane.
+skills/chantier/references/topics/merge-gaps.md:8:- The project's rules asking a screenshot of the board pane for a change to it, and a gap naming it missing: ask the user for one
+skills/chantier/references/topics/merge-gaps.md:8: screenshot of the pane from a session running the PR's branch, with made-up paths, no userna
+skills/chantier/references/topics/orders.md:6:- An order note `evidence: <path>` (the user's screenshot of the board pane) becomes `take <cr> --note "evidence: <path>"`.
+CONTRIBUTING.md:182:4. **A mod** ([`hooks/`](hooks/), Claude Code only): the CR board, a read-only pane over
+CONTRIBUTING.md:185:   and the `cr-board` pane, and guards the writes of a worker and a CR Driver (`agent.spawn` and
+CONTRIBUTING.md:193:  `STATUS.json` (`schema` 3) as `status.py` writes it: change both together. The CR board pane
+CONTRIBUTING.md:315:`on` hooks; they do not draw a real pane. A change to the pane therefore carries one screenshot
+CONTRIBUTING.md:319:replaces the installed copy of the same name, that the board pane draws from it, that Claude
