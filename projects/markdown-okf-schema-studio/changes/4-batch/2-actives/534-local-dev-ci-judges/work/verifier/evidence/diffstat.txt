@@ -1,0 +1,24 @@
+ .../change-requests-lifecycle.guidelines.md        |  74 +--
+ .agents/guidelines/ci.guidelines.md                |  10 +-
+ .agents/guidelines/pull-request.guidelines.md      |   3 +-
+ .github/workflows/ci.yml                           |  57 ++-
+ AGENTS.md                                          |   9 +-
+ CONTRIBUTING.md                                    |  23 +-
+ docs/how-we-test.md                                |  19 +-
+ images/how-we-test/test-levels.svg                 |   5 +-
+ justfile                                           |  53 ++-
+ pyproject.toml                                     |   1 +
+ requirements/tiers/log.md                          |  14 +
+ .../rendering-core/StRS-MDOKFSTUDIO-CORE-007.md    |   2 +
+ .../rendering-core/SwRS-MDOKFSTUDIO-CORE-076.md    |  13 +-
+ .../rendering-core/SwRS-MDOKFSTUDIO-CORE-099.md    |  97 ++++
+ requirements/tiers/swrs/rendering-core/index.md    |   1 +
+ scripts/run-steps.sh                               | 265 +++++++++++
+ scripts/visual-scope-paths.txt                     |  66 +++
+ scripts/visual-scope.sh                            | 101 ++++
+ test/build/test_check_runner.py                    | 356 ++++++++++++++
+ test/build/test_visual_scope.py                    | 513 +++++++++++++++++++++
+ test/build/test_workflows.py                       |  13 +-
+ test/build/visualScope.test.ts                     | 216 +++++++++
+ uv.lock                                            |  24 +
+ 23 files changed, 1879 insertions(+), 56 deletions(-)
