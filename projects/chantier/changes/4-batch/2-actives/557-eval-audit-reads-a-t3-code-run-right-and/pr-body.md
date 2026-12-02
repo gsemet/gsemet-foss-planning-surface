@@ -62,12 +62,12 @@ Maintainers who audit an eval run see fewer false failures on a T3 Code run; no 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests: 21 parametrized cases of the three readers and the dry-run cases `audit-stack-merge`, `audit-cleanup` and an extended `t3code-clean` (**UNVERIFIED:** that the previous code fails them; argued from the code, not run)
+- [x] Local gates at `eaa0727`: `just check` pass (3461 passed, 39 skipped); `just eval-dry-run` pass (33 of 33 cases)
+- [ ] Evidence: after at `eaa0727`, the dry-run cases above; run 4's and run 6's forge data for J5's window (Deliverables)
+- [x] Review: approved on the diff committed as `eaa0727`
+- [ ] Verified at `eaa0727`
+- [ ] CI green at `eaa0727`
 
 ## Internal references
 
