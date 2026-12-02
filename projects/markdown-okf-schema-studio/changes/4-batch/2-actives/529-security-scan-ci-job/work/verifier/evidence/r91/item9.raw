@@ -1,0 +1,2 @@
+91dfe7dd2bd4f2606e4a7bf03610a267b8731c34
+uv run --no-sync --group requirements okfreq validate requirements --check-links --project-root .
