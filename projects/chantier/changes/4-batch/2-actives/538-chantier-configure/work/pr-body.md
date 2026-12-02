@@ -83,7 +83,7 @@ Users get a `fallback:` line in `playbook` and a new optional key; developers se
 - [ ] New or changed tests (they fail on the previous code): key accepted and refused, layers, the printed line, live read with nothing in the batch record, board save keeps the list, floor text, host rows
 - [x] Local gates at `89aecc5`: `just check` pass (3250 passed, 39 skipped, at `89aecc5`); `just eval-dry-run` pass in CI at `89aecc5`; the local run (26 of 26) is carried from `fd6529a`: conflict-resolved restack, patch unchanged except the cards, `test_brief_bytes.py` and `topics/config.md`
 - [x] Evidence: before at `691f916`; after at `89aecc5`: the claims judged again at the head (the `fallback` key, layers, the printed line per host, the live read, the board's save, floor 3, the rule files, the switch rule and the three `fallback-start` rows)
-- [x] Review: approved at `691f916` (round diff), committed as `fd6529a`; carried from `fd6529a`: conflict-resolved restack, patch unchanged except the cards, `test_brief_bytes.py` (four ceilings) and `topics/config.md`
+- [x] Review: approved at `691f916`, committed as `fd6529a`; carried from `fd6529a`: conflict-resolved restack, patch unchanged except the cards, `test_brief_bytes.py` (four ceilings) and `topics/config.md`
 - [ ] Verified: re-verification pending at `89aecc5`
 - [x] CI green at `89aecc5`: `gh pr checks 515`, all five jobs pass (just check on Linux, macOS and Windows, eval-dry-run, scenario)
 
