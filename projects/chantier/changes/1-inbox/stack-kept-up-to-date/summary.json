@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A stack batch keeps its stack up to date as CRs turn ready",
+  "summary": "Inbox, grilling. Study done: after the first stack the due rule goes silent (CR-534 fixes it, not merged), the shape line is ignored, a stack driver ends at each hand-back, one CR beside a stack is never due, no one sees a stack overdue.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2a65407c93a6a926d9acbb12896dad2faec07e1d90896bb52a9d431890634c33",
+    "02-answers.md": "8ba7ea1a038e7a2c0db60364a58ac1a4412948ef16241663318d388a1b3d318a",
+    "intake/request.md": "42f6ba024d7f35a8a11d2d34508363908ccba09d1c716dcad2589b06af79e81d"
+  },
+  "summarized": "2026-12-02T06:41:42Z"
+}

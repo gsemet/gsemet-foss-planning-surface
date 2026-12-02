@@ -1,6 +1,6 @@
 # Verification of CR-528 (PR #573)
 
-Head: 09a5db202e6c7f462a3bd5b42079b7aac9a70139
+Head: 41d24a5cbd1afac8dc119895899d6a5699bc8381
 
 All claims judged at 09a5db202e6c7f462a3bd5b42079b7aac9a70139 (worktree clean at that head, `git status --short` empty
 after every run). Base for the before side and every diff: 5fe4ab77c2d1de5df785f2edc433d55059b13171, the head of CR-535
@@ -114,4 +114,34 @@ Logs of my runs: `work/verifier/check-09a5db20.log`. Screenshots: `work/verifier
   rebased onto it for `security` to go green).
 - `just preflight` end to end on Windows (it stops at `security-scan` on CR-535's content; `ci-static` passed, and `just check` passes here).
 
-VERIFIED
+## Round 5 at 41d24a5cbd1afac8dc119895899d6a5699bc8381 (the claims above, judged at 09a5db20, are carried from 09a5db2 for the code: see the diff below)
+
+### One line changed since 7616b4f - PROVED at 41d24a5
+- `git rev-parse HEAD` -> `41d24a5cbd1afac8dc119895899d6a5699bc8381`.
+- `git diff --stat 7616b4f..41d24a5`: `CHANGELOG.md | 2 +-` (1 insertion, 1 deletion); the diff is `(CR-528 diagram-align, PR #568, issue #557)` ->
+  `(CR-528 diagram-align, PR #573, issue #557)`; `grep -n "PR #568\|PR #573" CHANGELOG.md` -> only `11:  (CR-528 diagram-align, PR #573, issue #557)`.
+  So the behaviour claims (directive, image link, shared options, one error layout) are carried from 09a5db2/7616b4f: only a changelog line changed.
+
+### Head contains origin/main - FAILED
+- `git merge-base --is-ancestor origin/main HEAD` -> no output, exit 1 (the base branch check `... cr-535-... HEAD` printed `base-ok`).
+  `git log origin/main` now shows `54022def ci: leave the vendored draw.io viewer out of the secret scans` on top: CR-535 is on main (rewritten
+  commits), and 41d24a5 does not contain it.
+
+### The pushed head is not 41d24a5 - FAILED
+- `gh pr view 573 --json headRefOid,baseRefName` -> `headRefOid 0ba88fbe7bb5a5be59c1ec26bb5efaf286f220c2`, `baseRefName main`.
+  `git rev-parse origin/chantier/batch-11/cr-528-...` -> `0ba88fbe...` (`docs: name the pull request in the changelog line`, parent 078b7ab0, itself
+  on 54022def, main): the branch was rebased onto main after 41d24a5 and pushed. `git diff --stat 41d24a5 origin/<branch>` is empty (same tree), so the code
+  is the same, but the commits are not.
+- `gh pr view 573 --json statusCheckRollup` at 0ba88fbe: static, static-windows, security, visual, visual-2, viewer-graph `QUEUED`; integration,
+  acceptance, stress `SKIPPED`: not green.
+- The heavy run `gh run view 46823375441` (headSha 41d24a5cbd1afac8dc119895899d6a5699bc8381, workflow_dispatch) concluded `success` (integration, acceptance
+  (trust-security), stress, security, visual, visual-2, viewer-graph, static, static-windows, report, checks, gallery all success), but at a SHA that is no
+  longer the PR's head. No heavy run exists at 0ba88fbe.
+
+## Verdict
+The code claims hold (carried; same tree at the pushed head), but the PR's head (0ba88fbe) is not the head asked to be proved, the local worktree
+branch is behind the pushed branch, and CI at the pushed head is queued, with no heavy run there. Re-verify at 0ba88fbe once the worktree is
+aligned and its CI (heavy included) is green.
+
+NOT VERIFIED
+
