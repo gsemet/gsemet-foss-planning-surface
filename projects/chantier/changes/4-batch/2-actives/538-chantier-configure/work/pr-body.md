@@ -29,7 +29,7 @@ hosts:
 ```
 
 ```text
-fallback: sonnet (…), haiku (…) [project chantier.yaml]    # or: fallback: (none)
+fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [repository]    # or: fallback: (none)
 ```
 
 Choices made:
@@ -54,7 +54,6 @@ Grade: 2. A new optional configuration key and card rules; with no list nothing 
 
 - A switch was never run in a real session on any host (a real limit cannot be provoked on demand): the reading of "a limit" rests on the cards' examples and the three `fallback-start` host rows, all marked untested.
 - The board's Configuration page does not show or edit the list yet; a save through the board keeps the list and judges it.
-- Where a host's Foreman start cannot take a model, the old report stays; this was not exercised.
 
 <details>
 <summary>Details</summary>
