@@ -1,0 +1,84 @@
+project id: demo | server version: 0.15.1
+
+== 1. the view (shipped default)
+ok   view claude: fallback keys  | {'layers': {'defaults': None, 'surface': None, 'surface project': None, 'repository': None}, 'effective': [], 'layer': None, 'overridden_by': None}
+ok   view claude: shipped default empty, layer null, not overridden  | {'layers': {'defaults': None, 'surface': None, 'surface project': None, 'repository': None}, 'effective': [], 'layer': None, 'overridden_by': None}
+ok   view copilot: fallback keys  | {'layers': {'defaults': None, 'surface': None, 'surface project': None, 'repository': None}, 'effective': [], 'layer': None, 'overridden_by': None}
+ok   view copilot: shipped default empty, layer null, not overridden  | {'layers': {'defaults': None, 'surface': None, 'surface project': None, 'repository': None}, 'effective': [], 'layer': None, 'overridden_by': None}
+ok   view t3code: fallback keys  | {'layers': {'defaults': None, 'surface': None, 'surface project': None, 'repository': None}, 'effective': [], 'layer': None, 'overridden_by': None}
+ok   view t3code: shipped default empty, layer null, not overridden  | {'layers': {'defaults': None, 'surface': None, 'surface project': None, 'repository': None}, 'effective': [], 'layer': None, 'overridden_by': None}
+ok   no project file holds a fallback key  | b'<no file>'
+ok   others lists no hosts.<host>.fallback  | []
+ok   limits holds exactly the two limits  | ['batch.slots', 'specifying.parallel']
+ok   no context key anywhere in the view
+
+== 2. writes per host (dry run, then save), the view and playbook
+ok   claude: dry run of one model is 200 and writes nothing  | (200, None)
+ok   claude: list of one written, BOM, comments, other keys, LF  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\nhosts:\n  claude:\n    fallback:\n      - claude-sonnet-5-5\n'
+ok   claude: answer lines  | ['wrote projects/demo/chantier.yaml', 'fallback applies from the next agent start (a running agent keeps its model)']
+ok   claude: board journal word  | fallback = claude-sonnet-5-5 (claude)
+ok   claude: one config@1 for hosts.claude.fallback, old null, new text  | [{'v': 2, 'seq': 1, 't': '2026-12-02T03:15:58Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.claude.fallback', 'old': None, 'new': 'claude-sonnet-5-5', 'batch': None}]
+ok   claude: list of two replaces the list of one  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\nhosts:\n  claude:\n    fallback:\n      - claude-sonnet-5-5\n      - claude-haiku-5-5\n'
+ok   claude: config@1 old/new joined texts  | ([{'v': 2, 'seq': 2, 't': '2026-12-02T03:15:59Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.claude.fallback', 'old': 'claude-sonnet-5-5', 'new': 'claude-sonnet-5-5, claude-haiku-5-5', 'batch': None}], None)
+ok   claude: board word for two  | fallback = claude-sonnet-5-5, claude-haiku-5-5 (claude)
+ok   claude: view effective and layer  | {'layers': {'defaults': None, 'surface': None, 'surface project': ['claude-sonnet-5-5', 'claude-haiku-5-5'], 'repository': None}, 'effective': [{'id': 'claude-sonnet-5-5', 'name': 'Claude Sonnet 5.5'}, {'id': 'claude-haiku-5-5', 'name': 'Claude Haiku 5.5'}], 'layer': 'surface project', 'overridden_by': None}
+ok   claude: playbook fallback line same models same order  | fallback: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5), haiku (claude-haiku-5-5, Claude Haiku 5.5) [surface project]
+ok   claude: a save that moves nothing appends no config@1  | (200, [])
+ok   claude: null removes the key and the maps it empties  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\n'
+ok   claude: null's config@1 new null  | [{'v': 2, 'seq': 3, 't': '2026-12-02T03:16:00Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.claude.fallback', 'old': 'claude-sonnet-5-5, claude-haiku-5-5', 'new': None, 'batch': None}]
+ok   copilot: dry run of one model is 200 and writes nothing  | (200, None)
+ok   copilot: list of one written, BOM, comments, other keys, LF  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\nhosts:\n  copilot:\n    fallback:\n      - gpt-6.1-terra\n'
+ok   copilot: answer lines  | ['wrote projects/demo/chantier.yaml', 'fallback applies from the next agent start (a running agent keeps its model)']
+ok   copilot: board journal word  | fallback = gpt-6.1-terra (copilot)
+ok   copilot: one config@1 for hosts.copilot.fallback, old null, new text  | [{'v': 2, 'seq': 4, 't': '2026-12-02T03:16:00Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.copilot.fallback', 'old': None, 'new': 'gpt-6.1-terra', 'batch': None}]
+ok   copilot: list of two replaces the list of one  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\nhosts:\n  copilot:\n    fallback:\n      - gpt-6.1-sol\n      - gpt-6.1-terra\n'
+ok   copilot: config@1 old/new joined texts  | ([{'v': 2, 'seq': 5, 't': '2026-12-02T03:16:01Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.copilot.fallback', 'old': 'gpt-6.1-terra', 'new': 'gpt-6.1-sol, gpt-6.1-terra', 'batch': None}], None)
+ok   copilot: board word for two  | fallback = gpt-6.1-sol, gpt-6.1-terra (copilot)
+ok   copilot: view effective and layer  | {'layers': {'defaults': None, 'surface': None, 'surface project': ['gpt-6.1-sol', 'gpt-6.1-terra'], 'repository': None}, 'effective': [{'id': 'gpt-6.1-sol', 'name': 'GPT-6.1 Sol'}, {'id': 'gpt-6.1-terra', 'name': 'GPT-6.1 Terra'}], 'layer': 'surface project', 'overridden_by': None}
+ok   copilot: playbook fallback line same models same order  | fallback: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol), gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) [surface project]
+ok   copilot: a save that moves nothing appends no config@1  | (200, [])
+ok   copilot: null removes the key and the maps it empties  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\n'
+ok   copilot: null's config@1 new null  | [{'v': 2, 'seq': 6, 't': '2026-12-02T03:16:02Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.copilot.fallback', 'old': 'gpt-6.1-sol, gpt-6.1-terra', 'new': None, 'batch': None}]
+ok   t3code: dry run of one model is 200 and writes nothing  | (200, None)
+ok   t3code: list of one written, BOM, comments, other keys, LF  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\nhosts:\n  t3code:\n    fallback:\n      - openai/gpt-6\n'
+ok   t3code: answer lines  | ['wrote projects/demo/chantier.yaml', 'fallback applies from the next agent start (a running agent keeps its model)']
+ok   t3code: board journal word  | fallback = openai/gpt-6 (t3code)
+ok   t3code: one config@1 for hosts.t3code.fallback, old null, new text  | [{'v': 2, 'seq': 7, 't': '2026-12-02T03:16:02Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.t3code.fallback', 'old': None, 'new': 'openai/gpt-6', 'batch': None}]
+ok   t3code: list of two replaces the list of one  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\nhosts:\n  t3code:\n    fallback:\n      - openai/gpt-6\n      - anthropic/claude-sonnet\n'
+ok   t3code: config@1 old/new joined texts  | ([{'v': 2, 'seq': 8, 't': '2026-12-02T03:16:03Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.t3code.fallback', 'old': 'openai/gpt-6', 'new': 'openai/gpt-6, anthropic/claude-sonnet', 'batch': None}], None)
+ok   t3code: board word for two  | fallback = openai/gpt-6, anthropic/claude-sonnet (t3code)
+ok   t3code: view effective and layer  | {'layers': {'defaults': None, 'surface': None, 'surface project': ['openai/gpt-6', 'anthropic/claude-sonnet'], 'repository': None}, 'effective': [{'id': 'openai/gpt-6', 'name': 'openai/gpt-6'}, {'id': 'anthropic/claude-sonnet', 'name': 'anthropic/claude-sonnet'}], 'layer': 'surface project', 'overridden_by': None}
+ok   t3code: playbook fallback line same models same order  | fallback: openai/gpt-6 (openai/gpt-6, openai/gpt-6), anthropic/claude-sonnet (anthropic/claude-sonnet, anthropic/claude-sonnet) [surface project]
+ok   t3code: a save that moves nothing appends no config@1  | (200, [])
+ok   t3code: null removes the key and the maps it empties  | b'\xef\xbb\xbf# my project file\nspecifying:\n  parallel: 3 # mine\n'
+ok   t3code: null's config@1 new null  | [{'v': 2, 'seq': 9, 't': '2026-12-02T03:16:04Z', 'type': 'config@1', 'source': 'board', 'audience': ['project'], 'key': 'hosts.t3code.fallback', 'old': 'openai/gpt-6, anthropic/claude-sonnet', 'new': None, 'batch': None}]
+
+== 2b. replace a plain default; null keeps a role reset
+ok   a list replaces a plain default  | b'hosts:\n  copilot:\n    fallback:\n      - gpt-6.1-sol\n'
+ok   null keeps a role's own reset  | b'hosts:\n  copilot:\n    roles:\n      coder:\n        model: default\n'
+
+== 2c. refusals: nothing written, the CLI's text
+ok   refused empty list: dry 400, save 400, nothing written  | 400: "'value' of fallback is a list of one or more models, or null to inherit"
+ok   refused scalar: dry 400, save 400, nothing written  | 400: "'value' of fallback is a list of one or more models, or null to inherit"
+ok   refused non-text item: dry 400, save 400, nothing written  | 400: "'value' of fallback is a list of one or more models, or null to inherit"
+ok   refused duplicate: dry 400, save 400, nothing written  | 400: "'value' of fallback is a list of one or more models, or null to inherit"
+ok   refused item default: dry 409, save 409, nothing written  | 409: 'no agent or model is named "default": to take the value back, choose "inherited" (the key is removed from the file)'
+ok   refused unknown model: dry 409, save 409, nothing written  | 409: 'projects/demo/chantier.yaml:7: hosts.copilot.fallback: model "gpt-nope" is unknown on Copilot; known: claude-fable-5 (Claude Fable 5), claude-fable-5.1 (Claude Fable 5.1), claude-fable-5.2 (Claude Fable 5.2), claude-haiku-4.5 (Claude Haiku 4.5), claude-haiku-5.5 (Claude Haiku 5.5), claude-opus-4.8 (Claude Opus 4.8), claude-opus-4.8-(fast-mode) (Claude Opus 4.8 (fast mode)), claude-opus-5 (Claude Opus 5), claude-opus-5.5 (Claude Opus 5.5), claude-sonnet-4.6 (Claude Sonnet 4.6), claude-sonnet-5 (Claude Sonnet 5), claude-sonnet-5.5 (Claude Sonnet 5.5), gemini-3.8-flash (Gemini 3.8 Flash), gemini-4-argon (Gemini 4 Argon), gemini-4-carbon (Gemini 4 Carbon), gemini-4-hydrogen (Gemini 4 Hydrogen), gpt-5.3-codex (GPT-5.3-Codex), gpt-5.6-luna (GPT-5.6 Luna), gpt-5.6-sol (GPT-5.6 Sol), gpt-5.6-terra (GPT-5.6 Terra), gpt-6-astra (GPT-6 Astra), gpt-6-luna (GPT-6 Luna), gpt-6-sol (GPT-6 Sol), gpt-6.1-sol (GPT-6.1 Sol), gpt-6.1-terra (GPT-6.1 Terra), grok-4.5 (Grok 4.5), grok-4.6 (Grok 4.6), grok-4.7 (Grok 4.7), kimi-k3 (Kimi K3), mai-code-1.1-flash (MAI-Code-1.1-Flash)'
+ok   refused inherit on t3code: dry 409, save 409, nothing written  | 409: 'projects/demo/chantier.yaml:7: hosts.t3code.fallback: "inherit" is the parent\'s own model on T3 Code: a fallback names another model'
+ok   a stale hash writes nothing  | (409, 'projects/demo/chantier.yaml changed since you read it: reload it', {'ok': False, 'error': 'projects/demo/chantier.yaml changed since you read it: reload it', 'stale': True})
+
+== 1b. layers, reset, the repository's override
+claude fallback: {"layers": {"defaults": null, "surface": ["sonnet"], "surface project": ["haiku"], "repository": ["opus", "sonnet"]}, "effective": [{"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}, {"id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5"}], "layer": "repository", "overridden_by": "projects/demo/.repo/chantier.yaml"}
+copilot fallback: {"layers": {"defaults": null, "surface": "reset", "surface project": null, "repository": null}, "effective": [], "layer": null, "overridden_by": null}
+ok   layers list / reset / null
+ok   repository's list overrides, shown with overridden_by  | ('repository', 'projects/demo/.repo/chantier.yaml')
+ok   effective entries are {id, name}
+ok   a list save under a repository override says overridden by  | fallback = claude-haiku-5-5 (claude), overridden by projects/demo/.repo/chantier.yaml
+
+== 3. the answer's effect lines
+ok   role + list: both lines, the role line last  | ['wrote projects/demo/chantier.yaml', 'fallback applies from the next agent start (a running agent keeps its model)', 'applies at the next batch']
+ok   role only: applies at the next batch, no fallback line  | ['wrote projects/demo/chantier.yaml', 'applies at the next batch']
+ok   limits only: neither line  | ['wrote projects/demo/chantier.yaml', 'slots 4 -> 2: from the next open']
+board journal tail: tems": [], "text": "fallback = inherited (copilot)"}, {"t": "2026-12-02T03:16:08Z", "kind": "config", "items": [], "text": "fallback = claude-haiku-5-5 (claude), overridden by projects/demo/.repo/chantier.yaml"}, {"t": "2026-12-02T03:16:08Z", "kind": "config", "items": [], "text": "coder.model = gpt-6.1-terra (copilot); fallback = gpt-6.1-sol (copilot)"}, {"t": "2026-12-02T03:16:08Z", "kind": "config", "items": [], "text": "coder.model = gpt-6.1-sol (copilot)"}, {"t": "2026-12-02T03:16:08Z", "kind": "config", "items": [], "text": "batch.slots = 2"}], "count": 18, "now": "2026-12-02T03:16:08Z"}
+
+0 failed: []
