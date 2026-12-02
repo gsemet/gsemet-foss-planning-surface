@@ -77,7 +77,7 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` and `just preflight` (static stage on Windows) pass at 7616b4f
 - [x] Review: inspector approved at 7616b4f (carried from 09a5db2)
-- [ ] CI green
+- [x] CI green: static, static-windows, security, visual, visual-2, viewer-graph, report at 7616b4f (heavy jobs not run)
 
 ## Autonomous decisions
 
