@@ -47,8 +47,8 @@ Grade: 1. A new read-only line in `status` and one extra clause in one `next:` l
 
 ## Known gaps
 
-- The check "after the fast-forward, neither `status` nor `order merged` prints the lag" has not been run by hand at the head: it needs a scratch clone left one commit behind its remote; the tests cover the level case.
-- The long gate (`scenario`) has not run yet at this head.
+- The `main checkout:` line prints right after the watcher lines, as specified; with no watcher running it sits above the `watch: not running` line, which the CLI always keeps last.
+- The "first due item; the main checkout is …" form of the `next:` line was proved by the in-process tests only: the scratch batch used for the real run had nothing due.
 
 <details>
 <summary>Details</summary>
@@ -77,9 +77,9 @@ Steering sessions see `main checkout: <n> behind …` at every `status` when the
 
 - [x] New or changed tests (they fail on the previous code): `test_main_checkout_line.py` (new), `test_card_homes.py`, `test_brief_bytes.py`
 - [x] Local gates at `6cf0030`: `just check` pass (3411 passed, 39 skipped); `just eval-dry-run` pass (31 of 31 cases as expected)
-- [ ] Evidence: before at `8a052bb`, after at `6cf0030`
+- [x] Evidence at `6cf0030`: on a scratch repository with a bare remote, left 2 commits behind after a fetch, the real CLI's `status` and `status --since 0` print `main checkout: 2 behind origin/main (as of the last fetch)`, `order merged` prints `next: the main checkout is 2 behind origin/main: \`help main-checkout\``; after a fast-forward neither prints it; `order done` prints no mention
 - [x] Review: approved at `8a052bb` (the round's diff, committed as `6cf0030`)
-- [ ] Verified at `<sha7>`
+- [x] Verified at `6cf0030`
 - [ ] CI green at `<sha7>`
 
 ## Internal references
