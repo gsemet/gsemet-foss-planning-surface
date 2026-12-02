@@ -4,8 +4,8 @@ Source: the owner's word "Faisons les clips" (2026-12-02), and earlier "support 
 excalidraw directement (fichier externe)". There was no grill with the owner for A1 to A6: they are
 the Chief of Staff's rulings, given 2026-12-02 when this change request was handed to the
 Spec-writer. A7 to A10 are the owner's answers to the Spec-writer's four questions, given
-2026-12-02 through a questionnaire and relayed by the Chief of Staff. Each is recorded as given,
-with its why.
+2026-12-02 through a questionnaire and relayed by the Chief of Staff. A11 and A12 are the Chief of
+Staff's rulings on the spec-critic's review, 2026-12-02. Each is recorded as given, with its why.
 
 ## A1. The clip (Chief of Staff, 2026-12-02)
 
@@ -18,6 +18,9 @@ draw.io, a hand-drawn sketch for Excalidraw; neutral content, no personal data.
 Why: the owner asked for "the clips" of the external-file support; one clip for the two directives
 keeps it in one view and within the guideline's length (section 2 of the guideline: 5 to 30 s, most
 under 12 s); the file change is what "external file" adds over a fence.
+
+Note (2026-12-02, after A7): with Cream only, "the drawings in the theme's colours" reads as "both
+drawn as saved on the Cream page"; no caption claims theme colours.
 
 ## A2. The version filmed (Chief of Staff, 2026-12-02)
 
