@@ -248,11 +248,14 @@ def run(url: str, batch_json: Path) -> None:
                     nodes = page.evaluate(NODES)
                     for n in nodes:
                         pj("[pc] node on Graph", n)
+                    page.mouse.move(262, 400)
+                    page.wait_for_timeout(500)
                     shot(page, "pc-graph")
                     shot(page, "pc-graph-full", full=True)
                 else:
                     shot(page, "pc-kanban-default")
                     page.click('[data-tab="graph"]')
+                    page.mouse.move(262, 400)
                     page.wait_for_timeout(1200)
                     shot(page, "pc-graph")
                     shot(page, "pc-graph-full", full=True)
@@ -305,15 +308,22 @@ def run(url: str, batch_json: Path) -> None:
                 page.wait_for_timeout(500)
                 pj("[phone] lit after a hover (what a tap's mouse events do, kept for the picture)", page.evaluate(LIT))
                 shot(page, "phone-lit")
-                shot(page, "phone-lit-full", full=True)
-                pj("[phone] lit still on in the tall shot", page.evaluate(LIT))
             else:
                 target.hover()
                 page.wait_for_timeout(500)
                 pj("[pc] lit", page.evaluate(LIT))
                 shot(page, "pc-lit")
-                shot(page, "pc-lit-full", full=True)
-                pj("[pc] lit still on in the tall shot", page.evaluate(LIT))
+            ctx.close()
+
+        for name, vp, phone in (("phone", PHONE, True), ("pc", PC, False)):
+            tall = {"width": vp["width"], "height": 1500 if not phone else 1300}
+            ctx = ctx_for(browser, tall, phone)
+            page = ctx.new_page()
+            open_batch(page, url, "graph")
+            page.locator('.graph .node[data-id="CR-148"]').hover()
+            page.wait_for_timeout(500)
+            pj(f"[{name}] lit in a tall window {tall['width']}x{tall['height']}: CR-148 hovered", page.evaluate(LIT))
+            shot(page, f"{name}-lit-tall")
             ctx.close()
 
         # ------------------------------------------------------------------ scroll behaviour

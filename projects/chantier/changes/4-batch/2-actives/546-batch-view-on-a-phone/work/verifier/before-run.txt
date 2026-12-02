@@ -1,8 +1,3 @@
-Using CPython 3.15.2
-Creating virtual environment at: C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-546-base\.venv
-   Building chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-546-base
-      Built chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-546-base
-Installed 33 packages in 1.09s
 == [phone] 375x812 fresh context, no t= (before fd348eb)
 [phone] opening STATE: {"scrollTop": 0, "headBottom": 50, "navTop": 739, "progressHeadingTop": null, "progressHeadingBottom": null, "tab": "kanban"}
 [phone] layout: {"kpis": [{"label": "Slots", "box": [12, 176, 182, 285], "subVisible": true, "meterVisible": false}, {"label": "Working", "box": [194, 176, 363, 285], "subVisible": true, "meterVisible": false}, {"label": "Handed back ready", "box": [12, 297, 182, 416], "subVisible": true, "meterVisible": false}, {"label": "Spent", "box": [194, 297, 363, 416], "subVisible": true, "meterVisible": true}], "kpiTops": [176, 297], "tabs": [12, 931, 397, 950], "tabSelected": "kanban", "graph": null, "graphWidth": null, "gscrollOverflowsX": null, "gcol": [12, 931, 397, 1861], "prs": [12, 432, 397, 911], "prsVisible": true, "docOverflowX": true}
@@ -22,8 +17,6 @@ Installed 33 packages in 1.09s
 == [1800x900] layout on the Graph tab
 [1800] graph box [281, 322, 1367, 945] width 1086; gcol [280, 263, 1368, 967]; PR column [1388, 263, 1768, 742]; tiles 4 in tops [143]
   shot: before-fd348eb-w1800-graph.png
-  shot: before-fd348eb-phone-graph-tab.png
-  shot: before-fd348eb-phone-graph-tab-full.png
 Exception in callback _ProactorBasePipeTransport._call_connection_lost()
 handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
 Traceback (most recent call last):
@@ -34,3 +27,5 @@ Traceback (most recent call last):
     self._sock.shutdown(socket.SHUT_RDWR)
     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+  shot: before-fd348eb-phone-graph-tab.png
+  shot: before-fd348eb-phone-graph-tab-full.png

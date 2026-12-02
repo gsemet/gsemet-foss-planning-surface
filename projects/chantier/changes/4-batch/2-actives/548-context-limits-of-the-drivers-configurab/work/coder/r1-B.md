@@ -65,7 +65,8 @@
 - ruff format and check on `src/chantier/commands` and the tests: pass. mypy strict (dev group):
   no issues.
 - `just scenario --unit qa-driver`: 98/98 checks, 161.6 s (the new case included).
-- `just scenario --unit parallel --unit release --unit stack`: see the result line below.
+- `just scenario --unit parallel --unit release --unit stack --jobs 3`: parallel 311/311,
+  release 218/218, stack 292/292, all ok.
 
 ## Not run
 

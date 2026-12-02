@@ -120,7 +120,7 @@ them. A later viewer update is one command and one sha256 change.
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, naming this pull request
 - [x] Local gates: `just check` passed at `b7f4082`; `just preflight` (static stage on Windows): passed at `b7f4082` (security scan included, exit 0)
 - [x] Review: all four rounds approved by the Inspector; the last (the scan exclusions) approved before commit `b7f4082`
-- [ ] CI green (pending at `b7f4082`)
+- [x] CI green: all checks of the pull request pass at `b7f4082` (security included); integration, acceptance and stress are skipped on the PR path
 
 ## Owner decisions
 
