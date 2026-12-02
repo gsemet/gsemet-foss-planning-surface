@@ -72,11 +72,11 @@ and Vega figure. Rollback: revert the commits; the requirements and the writing 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates
-- [ ] Review
+- [x] Review: inspector approved at d44013d
 - [ ] CI green
 
 ## Autonomous decisions
