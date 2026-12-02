@@ -58,14 +58,15 @@ brought back.
 - `agents` joins the commands whose output is never cut at ten lines: the cleanup prints one line
   per merged CR.
 - A change request with no lease record counts as not handed back, so its agent stays.
-- The Verifier's brief limit in `test_brief_bytes.py` rises from 5,600 to 6,300 bytes (6,229
-  measured with the new card line and host row).
+- The Verifier's brief limit in `test_brief_bytes.py` rises from 5,700 to 6,400 bytes (6,378
+  measured with the new card line and host row, on top of CR-560's raised limits).
 - The scenario's check after `pause` finds the `paused` line instead of the first line, since
   `pause` now prints `cleanup:` lines first.
 - The eval kit and the scenario harness remove a merged request's branch only when it still exists,
-  since the CLI now removes it itself; the eval audit's J14 accepts the CLI's cleanup (an `order
-  merged`, `pause` or `agents set stack -` call) as well as a `git worktree remove` by the steering
-  session. The audit keeps no tool output, so it cannot tell a `kept:` answer from a removal.
+  since the CLI now removes it itself. The eval audit's J14 needs no change here: CR-560's
+  `cleanup_checks` reads the end state (worktree and branch gone, a held Driver named), so the
+  CLI's cleanup passes it as well as a `git worktree remove` by the steering session; the
+  SCORECARD's J14 row now says "by the steering session or the CLI".
 - The scenario's direct unit records the first request's Driver agent again before its `close
   --yes` that expects a running Driver, since `order merged` now clears a handed-back Driver's agent.
 
@@ -98,8 +99,8 @@ brought back.
 - Tests: `test_batch_end.py` (rewritten held-agent case), `test_batch_end_routes.py` (new),
   `test_brief_bytes.py`.
 - Harnesses that removed merged worktrees by hand: `scenario/run_scenario.py` (the check after
-  `pause`, `remove_merged`, the direct unit's `hold_agent`), `evals/kit/dry_run.py` (`finish()`, a new `audit-claim-call` case),
-  `evals/kit/audit.py` and `evals/SCORECARD.md` (claim J14).
+  `pause`, `remove_merged`, the direct unit's `hold_agent`), `evals/kit/dry_run.py` (`finish()` removes a branch only when it
+  still exists) and `evals/SCORECARD.md` (the J14 row's wording).
 
 ## Human decisions
 
@@ -122,9 +123,9 @@ Users of a stack batch no longer clean merged worktrees by hand with `--force`; 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_batch_end_routes.py` (new), the rewritten held-agent case in `test_batch_end.py`
-- [x] Local gates at `a4fdd58`: `just check` pass, `just eval-dry-run` pass (round 4's Coder ran both on the same tree; `e3954e6` passed 3453 tests, 31 of 31 dry-run cases); the `scenario` long gate passed at `a4fdd58` (third run: the first two failed only on `surface-board`'s "seat take ends A's watcher" check, a load-dependent race in code this change does not touch; that unit passes alone and passed at `e3954e6`)
+- [x] Local gates at `4fd8da4`: `just check` pass (3590 passed, 39 skipped), `just eval-dry-run` pass (33 of 33); the `scenario` long gate is still to run at this head (it passed at `a4fdd58` before the rebase onto CR-560; two earlier runs failed only on `surface-board`'s "seat take ends A's watcher" check, a load-dependent race in code this change does not touch)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `e3954e6` (rounds 1 to 3) and the round-4 diff approved at `e3954e6` over the uncommitted tree, committed as `a4fdd58`
+- [ ] Review: the rebase onto CR-560 resolved a conflict, its move inspection is pending
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
