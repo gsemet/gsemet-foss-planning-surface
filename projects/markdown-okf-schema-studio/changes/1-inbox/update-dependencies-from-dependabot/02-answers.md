@@ -38,3 +38,33 @@ Rulings of the Chief of Staff on the writer's open questions (2026-12-02):
   directive options on `main`; the specification states the check and what the line says if it shows.
 
 Spec critic: asked by the Chief of Staff after these rulings.
+
+Rulings of the Chief of Staff on critic 1 (`work/critic-1.md`, 3 blocking, 8 non-blocking), 2026-12-02:
+
+- deps1202-R11 (B1, ranges): the project's own tool decides: `npm install <pkg>@^X` writes the
+  resolved version, so the ranges become what the tool writes the day of the work (`mermaid ^12.4.1`,
+  `playwright-core ^1.65.2` today, not Dependabot's `^12.4.0` and `^1.65.1`). The specification states
+  the rule, not the numbers; A1 and the `project.guidelines.md` text ("becomes ...") follow the tool's
+  result and the Driver writes them from it.
+- deps1202-R12 (B2, the caption fix): option (a): if the check shows the double parse on `main`, the
+  change carries a committed test that fails on `main` and passes at the head, and an SwRS scenario
+  (constitution section 3, AGENTS.md "Requirements"); no fix without both.
+- deps1202-R13 (B3, local runs): the specification quotes rule 13 of `ci.guidelines.md` and adds an
+  acceptance item: `npm run test:integration` and `npm run test:acceptance` run locally in the
+  foreground at the head, in addition to the heavy CI. If a local run cannot be made on the machine,
+  the Driver stops and hands back `blocked`, and the Chief of Staff rules; no silent fallback.
+- deps1202-R14 (N5, re-rules R7 for `@types/vscode`): the range of `@types/vscode` must keep a minor
+  at or below `engines.vscode`, and vsce only checks it when packaging, so a Dependabot range rewrite
+  would pass PR CI and break the next release. `.github/dependabot.yml` gets an `ignore` entry for
+  `@types/vscode` with `update-types: ["version-update:semver-minor", "version-update:semver-major"]`;
+  the lock moves with `just update` and this change. The specification says so and names the reason.
+- deps1202-R15 (N4, N6 to N11): all applied as the critic wrote them: name the three `enable-cache:
+  auto` uses and the known effect (cache off on a tag push in `release.yml`), keep the `auto` input;
+  "R1 to R15" in 3.7 and the template's "Changes" and "Blast radius" sections in the PR body; name
+  CR-525 (P3 backlog, rests on `@plantuml/core` 1.2026.9) in section 7; A8 states how the capture run
+  is shown when the fixture does not change; A2 pins `@types/vscode` as "the newest 1.x the lock
+  resolves, not below 1.146.0", and the MyST patch guard is re-checked at whatever version the lock
+  resolves (1.8.1 came out on 2026-12-01): the reviewed numbers in `scripts/myst-patches.mjs` are those,
+  or the update is declined with the reason; F3 adds `just audit` and the size and bundle checks;
+  the sentence on "a newer Mermaid than the site's" in `project.guidelines.md` is re-checked after
+  the floor moves.
