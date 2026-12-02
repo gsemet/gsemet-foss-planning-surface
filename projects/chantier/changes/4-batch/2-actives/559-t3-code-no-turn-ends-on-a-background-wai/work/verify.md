@@ -1,6 +1,8 @@
 # Verification of CR-559 (PR 544)
 
-Head: 4e8ff0d5f9840d9c3dfe0bda2ac92376ca5bb660
+Re-judged at 55215b4 after one move since the judgment at 4e8ff0d: `git diff 4e8ff0d..55215b4 --stat` is `release-driver.md | 2 +-` and `stack-driver.md | 2 +-` only (the long-wait bullet of each). Claims 1 to 5 below, dated 4e8ff0d, were redone at 55215b4: see section 7, which supersedes their SHA. Origin/main is still 55ae4bba (the merge-base).
+
+Head: 55215b48a90abbded9fb8ae9ff5a7fafadda8656
 
 Method: the worktree's own CLI (`uv run --no-sync --project <worktree>/skills/chantier/scripts/cli chantier ...`). The base is origin/main at 55ae4bba (also the merge-base); its plugin files were extracted with `git archive origin/main skills/chantier` and read through `--skill`, so the same CLI code printed the "before" text. `git diff origin/main...HEAD --stat -- skills/chantier/scripts/cli/src` is empty: no CLI code changed. Outputs are in `work/verifier/evidence/` (`t3code/`, `claude/`, `copilot/` at the head; `main-<host>/` at origin/main).
 
@@ -52,5 +54,33 @@ Not re-run by me: the Driver's hand proof (shell tool's timeout at 5 s on a 40 s
 
 - The local Windows long gate (`gate CR-559 scenario`) at this head: the Driver's run is in progress (log `20261202-220620.log`, `gates (github): 176/176 checks` so far, waiting earlier on CR-558's gate); I started none. It owes its pass before `handback ready`; this note does not cover it.
 - A real T3 Code run of the bounded poll: the row stays `untested`, as the specification says.
+
+## 7. Delta 4e8ff0d..55215b4, evidence plan redone at 55215b4 (judged at 55215b48a90abbded9fb8ae9ff5a7fafadda8656)
+
+Method as above (worktree's CLI, `--no-sync`); outputs in `work/verifier/evidence/head2/`.
+
+a. The five pages on three hosts (claims 1 and 2). Command: `chantier help <topic> --host <t3code|claude|copilot>` for `ci`, `ci-beside-gate`, `stack-gate`, `stack-make`, `trouble-gate`: 15 runs, all rc=0.
+ - t3code: `grep -n -i -E "wakes you|end your turn|end the turn|in its own background shell" head2/t3code/*.txt` printed nothing (rc=1).
+ - claude and copilot: `diff main-<host>/<topic>.txt head2/<host>/<topic>.txt`: IDENTICAL for `ci-beside-gate`, `stack-gate`, `stack-make`, `trouble-gate`; `ci` differs only by the marker lines (`2c2` `ci.md` -> `ci-wait.md`, and one added `--- references/topics/ci.md ---` at line 6), as at 4e8ff0d.
+ - `cmp evidence/<host>/<topic>.txt evidence/head2/<host>/<topic>.txt` (the 4e8ff0d outputs): byte-identical for all 15, as expected since the move touches neither topics nor `topics.json`.
+ - The remaining `in its own background shell` hit in the cards, `references/topics/ci-beside-gate.md:4`, is the claude and copilot page (`topics.json` lines 223-225: claude and copilot -> `ci-beside-gate.md`, t3code -> `ci-beside-gate-t3code.md`); `git diff origin/main...HEAD --stat -- skills/chantier/references/topics/ci-beside-gate.md` is empty, so it is today's text, which claim 2 requires unchanged.
+
+b. Host row. `T3CODE_THREAD_ID=verifier-probe chantier host end-turn-background` rc=0, `head2/host-end-turn-background-t3code.txt`: the same four lines as at 4e8ff0d (`untested` kept, the sentence "This path was never tried for real here." printed); the only difference is the header word, `(batch-33)` instead of `(this session)`, from passing `--batch` this time. `git diff --stat origin/main...HEAD -- skills/chantier/references/hosts` is `t3code.json | 3 ++-`.
+
+c. Cards free of the old words. `grep -rn -i -E "end of the command wakes you|in its own background shell" skills/chantier/references/*.md references/topics/*.md references/topics.json references/hosts/*.json`: one hit only, `topics/ci-beside-gate.md:4` (claude and copilot, unchanged vs main, above). None in `cr-driver.md`, `stack-driver.md`, `release-driver.md`, `session-shell.md`, `conflicts-early-push.md`.
+
+d. Proof file. `sed -n 262,280p docs/proofs/t3code.md` at the head: `## end-turn-background` still reads "Untested.", keeps the eval run 6 observation, "Not tried: another T3 Code version ...", "Not tried: `t3_background_wait` ...". `git diff 4e8ff0d..55215b4 --stat` names no `docs/` file. `uv run --locked --group dev pytest -q skills/chantier/scripts/cli/tests/test_help_topics.py test_host_rows.py test_brief_bytes.py` at 55215b4: `102 passed in 13.80s` (includes `test_the_t3code_turn_never_ends_on_a_background_wait_and_its_proof_says_what_was_seen` and the brief byte caps).
+
+e. Sizes against origin/main (`git show origin/main:<file> | wc -c` against `wc -c` in the worktree), the delta's own request:
+ - `stack-driver.md`: main 4990 -> head 4988 bytes (smaller by 2).
+ - `release-driver.md`: main 4850 -> head 4843 bytes (smaller by 7).
+ This supersedes the observation of claim 4 (head 5021 and 4876 at 4e8ff0d, both larger than main): both are now smaller.
+ Pointers kept: `stack-driver.md:12` is "- A long wait: `$CHANTIER lease stack hold --lease <n>`, then `help ci`, `help stack-gate`, `host end-turn-background`." (help ci, help stack-gate, host end-turn-background); `release-driver.md:9` is "- A long wait: `$CHANTIER lease <cr> hold --lease <n>`, then `help ci` and `host end-turn-background`." (help ci, host end-turn-background). The diff of the move changed only these two lines; the lease-hold command is intact in both. `stack-driver.md` dropped the "(a gate, CI)" parenthesis; `help ci` and `help stack-gate` still name both waits.
+
+f. PR and gate. `gh pr view 544 --json headRefOid,isDraft` -> `55215b48a90abbded9fb8ae9ff5a7fafadda8656`, draft. `gh pr checks 544`: macos, ubuntu, windows `just check`, `just eval-dry-run`, `just scenario (ubuntu-latest)` all pass. Local long gate: `work/gates/20261202-223205.log`, first line `gate CR-559 branch chantier/batch-33/cr-559-t3-code-no-turn-ends-on-a-background-wai head 55215b48a90abbded9fb8ae9ff5a7fafadda8656`, last line `result: pass at 55215b48a90abbded9fb8ae9ff5a7fafadda8656` (I ran no gate). `git diff origin/main...HEAD --stat -- skills/chantier/scripts/cli/src` is empty: no CLI code.
+
+## Not claimed (at 55215b4)
+
+A real T3 Code run of the bounded poll (the row stays `untested`); the Driver's hand proof of the shell tool's timeout (reported in the PR's Known gaps); the PR's `Verified at` box, the steering session's.
 
 VERIFIED

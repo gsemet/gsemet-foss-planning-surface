@@ -27,7 +27,7 @@ flowchart LR
 
 Choices: the poll is the forge's own watch in the foreground, bounded by the shell tool's own timeout (no figure, no wrapper, no `t3_background_wait`); the `ci-beside-gate` page runs CI and the gate one after the other; the CLI offers no way to wait on a running gate, so the T3 Code pages say only that and name the case as an anomaly to report, not a workaround.
 
-By hand, on Windows (PowerShell 5.1 and Git Bash), the shell tool's timeout set to 5 s on a command that prints a line then waits 40 s: the tool returned at the timeout with the line printed so far and moved the command to the background, still running (stopped by its id). That is the sentence the `help ci` page now carries.
+By hand, on Windows (PowerShell 5.1 and Git Bash), the shell tool's timeout set to 5 s on a command that prints a line then waits 40 s: the tool returned at the timeout with the line printed so far and moved the command to the background, still running (stopped by its id). The same happened with the real `gh pr checks <pr> --watch` in Git Bash at the tool's 600 s limit while this PR's CI ran: it returned at the timeout and was moved to the background. That is the sentence the `help ci` page now carries.
 
 ## Blast radius
 
@@ -36,6 +36,7 @@ Grade: 1. Plugin text, one host row, two test files, a docs proof section and on
 ## Autonomous decisions
 
 - `topics/ci.md` loses its `# CI` title and wait paragraph, which move to the new `ci-wait.md`, so the printed page keeps today's text and order; only the file marker lines of `help ci` differ (the page prints one marker per reading).
+- The long-wait bullets of the stack and release Drivers' cards are reworded to be shorter than before, a spec requirement, after a first wording that was a few bytes longer.
 - `scenario/README.md` names the renamed test `test_every_topic_resolves_on_every_host`, which its coverage check requires.
 - The `help ci` T3 Code page says that a poll cut by the tool's timeout keeps running in the background and is stopped by its id, after the hand proof showed it. The same sentence is not added for a gate: a `gate` shell is stopped only with `gate <cr> --stop`.
 
@@ -43,8 +44,8 @@ Grade: 1. Plugin text, one host row, two test files, a docs proof section and on
 
 - The CLI has no command that waits on a running gate, and a `gate` command that ends first (the shell tool's timeout, the thread's end) records nothing. The T3 Code pages state only that; a gate longer than the tool's timeout cannot be waited on in a turn. To file as a separate change: a way to wait on or poll a running gate within a bounded command.
 - The row `end-turn-background` stays `untested`, and `docs/proofs/t3code.md` records observations only: another T3 Code version, a task that ends while its parent is in a turn and `t3_background_wait` were not tried. A new eval run proves it, not this PR.
-- The hand proof ran the shell tool's timeout on a sleeping command, not on `gh pr checks --watch` itself, and not on a POSIX system other than Git Bash on Windows (no Linux or macOS here).
-- The long gate ran nowhere yet at this head (the pipeline's Linux job and the Windows local run follow).
+- The hand proof ran PowerShell 5.1 on a sleeping command only, and the real `gh pr checks --watch` in Git Bash on Windows; no Linux or macOS shell was tried here.
+- The long gate ran locally on Windows only; Linux and macOS are covered by CI alone (the pipeline's checks at the head are green).
 
 <details>
 <summary>Details</summary>
@@ -72,11 +73,11 @@ T3 Code Drivers wait for CI inside their turn instead of ending it. Other hosts:
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `4e8ff0d`: `just check` (Windows): 3462 passed, 39 skipped, release notes ok
+- [x] Local gates at `55215b4`: `just check` (Windows): 3462 passed, 39 skipped, release notes ok (run at the earlier commit `4e8ff0d` and by the last round's author); long gate `scenario` (Windows): pass
 - [x] Evidence: hand proof of the bounded poll on Windows (PowerShell 5.1, Git Bash), run before the commit at base `55ae4bb`; the proof does not touch the shipped text beyond the sentence on a cut command
-- [x] Review: approved at `4e8ff0d`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Review: approved at `55215b4`
+- [x] Verified at `55215b4`
+- [x] CI green at `55215b4`: just check (ubuntu, macos, windows), eval-dry-run, scenario (ubuntu)
 
 ## Internal references
 
