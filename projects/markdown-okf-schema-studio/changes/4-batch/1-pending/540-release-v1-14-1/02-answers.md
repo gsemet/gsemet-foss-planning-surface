@@ -100,3 +100,7 @@ Appended by the Spec-writer, as the Chief of Staff gave them; this release is CR
   step 7.1 put it (its GIF the picture of a highlight in `release-notes.md`, its MP4 dragged into
   the release at that highlight), as a short highlight that says these 1.14.0 features reach Open
   VSX users with 1.14.1. A clip not approved when the PR is prepared stays out and holds nothing.
+
+## The grant (Chief of Staff, 2026-12-02)
+
+A10. The owner, "Corrige et fait une release .1" (2026-12-02), agreed to the plan I offered: the steering session merges the release PR alone and runs the steps the procedure asks a go for, this release only; the announcement stays the owner's. Order O-68, `releases=1`. Preflight `--autonomous-releases 1` passed; P9's probe 5 holds as for the v1.14.0 release (`main` has no branch rules, only the rebase merge method is allowed, the account is admin). The owner merges the pull request of CR-539 (no fixes grant).
