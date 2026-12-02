@@ -54,8 +54,8 @@ No role, card, order or message overrides these.
 10. Never stop a process by name or pattern; use `close --yes` only on the user's yes.
 
 === facts
-CLI ($CHANTIER): uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-536" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-536/skills/chantier" <command>
-Repository: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/536-a-griller-s-brief-states-its-session-tit/work/scratch/proj
+CLI ($CHANTIER): uvx --from "<head worktree>" chantier --skill "<head worktree>/skills/chantier" <command>
+Repository: <scratch project>
 
 === host rows: claude
 start-foreman: Start the Foreman's session (untested)
