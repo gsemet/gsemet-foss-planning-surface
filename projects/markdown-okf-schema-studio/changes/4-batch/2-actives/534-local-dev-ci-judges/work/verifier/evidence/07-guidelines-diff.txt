@@ -1,0 +1,176 @@
+diff --git a/.agents/guidelines/change-requests-lifecycle.guidelines.md b/.agents/guidelines/change-requests-lifecycle.guidelines.md
+index ec13f8f7..49aae8f9 100644
+--- a/.agents/guidelines/change-requests-lifecycle.guidelines.md
++++ b/.agents/guidelines/change-requests-lifecycle.guidelines.md
+@@ -25,7 +25,7 @@ replacing this table.
+ | --- | --- |
+ | Requirements check | [requirements/guidelines/project.guidelines.md](../../requirements/guidelines/project.guidelines.md): "Approved requirements" at the grill, "During a change" (the SwRS, the markers, `just requirements-update`, the log entry) while coding, and its check before the PR |
+ | Status table | chantier's board (`chantier board`), see "Status table" |
+-| Visual evidence | the headless visual run of the local gates for the editor and the preview; otherwise the e2e group that covers the change |
++| Visual evidence | the visual jobs of CI (`visual`, `visual-2`) at the pushed head: those of the pull request, or of `gh workflow run ci.yml --ref <branch>` when the pull request is out of their scope; locally, only the visual scenarios of the touched area (`npm run test:visual -- --scenario <id>` or `-- --group <id>`), never the whole visual stage as a gate; otherwise the e2e group that covers the change |
+ | PR template | `.github/PULL_REQUEST_TEMPLATE.md`, filled as in [pull-request.guidelines.md](pull-request.guidelines.md) |
+ | Keep awake | `caffeinate`, as in [local-worktree.guidelines.md](local-worktree.guidelines.md) |
+ 
+@@ -105,37 +105,52 @@ These hold whoever runs the steps:
+   [pull-request.guidelines.md](pull-request.guidelines.md); with a tracker issue, its body names
+   the issue with the tracker's closing keyword. Before opening it, run the requirements check; a gap
+   is a new round. The Changelog checkbox is ticked, or says "No user-facing change".
+-- **Early heavy CI**: a change request that adds or changes visual, integration or stress scenarios
+-  gets the heavy CI after round 1, not at the end. On Windows, `just preflight` runs only the static
+-  stage, so visual and real VS Code window failures show up only in CI. The rule applies when the
+-  round 1 diff touches `test/visual/`, `test/integration/` or the stress list
+-  `test/shared/stressPlan.ts`, or when `03-change-spec.md` asks for such scenarios. Other change
+-  requests keep the current steps.
+-  - **Early push**: after round 1, whatever the round's review verdict, the change request's own
+-    Driver does these steps in order:
+-    - Make a checkpoint commit of round 1's state: explicit paths, project commit format.
+-    - Rebase on the base, then run the project's fast gate (`just check`) at the rebased head.
+-    - Push the branch without the long gate (`just preflight`).
+-    - Open the pull request as a draft with a provisional body: the template's sections, with what
+-      is not known yet marked as provisional.
+-    - In its own command, run `gh workflow run ci.yml --ref <branch> -f heavy=true`.
+-  - The requirements check stays before the pull request leaves draft, as the **Pull request**
+-    bullet says. `just preflight` stays a long gate before ready. This overrides the chantier
+-    Driver card's "gate before the first push" for these change requests.
++- **Local work, CI judges**: for every change request. Local work is quick; CI is the judge of the
++  heavy stages. On Windows, `just preflight` runs only the static stage, so visual and real VS Code
++  window failures show up only in CI. In order:
++  1. **Local**: the tests of the touched files (their unit test files, the visual scenarios of the
++     touched area, one acceptance group), then `just check` once before the push. No local run of
++     the whole visual stage (`just ci-visual`) or of a real-window stage proves a change: CI runs
++     them.
++  2. **Early push after round 1, whatever the round's review verdict**: the change request's own
++     Driver does these steps in order:
++     - Make a checkpoint commit of round 1's state: explicit paths, project commit format.
++     - Rebase on the base, then run the project's fast gate (`just check`) at the rebased head.
++     - Push the branch without the long gate (`just preflight`).
++     - Open the pull request as a draft with a provisional body: the template's sections, with what
++       is not known yet marked as provisional.
++     - The pull request CI runs while the review runs. The **heavy dispatch**, in its own command,
++       `gh workflow run ci.yml --ref <branch> -f heavy=true`, keeps its trigger: the round 1 diff
++       touches `test/integration/` or the stress list `test/shared/stressPlan.ts`, or
++       `03-change-spec.md` asks for real-window scenarios, or rule 13 of
++       [ci.guidelines.md](ci.guidelines.md) asks for it (extension host, webview). A change with
++       visual effect whose pull request is out of the visual scope (it changes no path of
++       `scripts/visual-scope-paths.txt`, so CI skips `visual` and `visual-2`) gets the plain
++       dispatch `gh workflow run ci.yml --ref <branch>`.
++  3. **Review**: the reviewer reads the CI result of the pushed head (the run whose `headSha` is
++     that head, as **Reading the run** says) and does not run the suites again.
++  4. **Proof**: a proof worth keeping is a test in the repository. No long throwaway comparison
++     (old and new runs side by side, a full campaign on a detached worktree of the base) unless
++     `03-change-spec.md` asks for it.
++
++  The requirements check stays before the pull request leaves draft, as the **Pull request**
++  bullet says. `just preflight` stays a long gate before ready (the constitution, section 4). This
++  overrides the chantier Driver card's "gate before the first push" for every change request.
+   - **Stack**: a change request in a stack follows the same steps. Its own Driver pushes and opens
+     the draft pull request against the base that `take` printed. The stack driver only restacks
+     later, as "Parallel Change Requests Orchestration" says.
+   - **Open-pull-request cap**: the early draft counts in the user's cap of open pull requests
+-    (default 4). At the cap, the Driver pushes the branch and dispatches the heavy run without
+-    opening the pull request. It opens the pull request when a slot frees up, by the usual steps.
++    (default 4). At the cap, the Driver pushes the branch and dispatches the run, when the change
++    needs one, without opening the pull request. It opens the pull request when a slot frees up,
++    by the usual steps.
+   - **Reading the run**: find it with
+-    `gh run list --workflow ci.yml --branch <branch> --event workflow_dispatch --json databaseId,headSha,status,conclusion`.
+-    Check that its `headSha` is the head that was pushed: a run at another head is not this run.
+-    For a red job, `gh run view <id> --log-failed` gives the log. The run is input to the next
+-    round; it never proves a later head green. A failure goes into the next round as the **CI**
+-    bullet says. A red `stress` job is advisory (rule 12 of [ci.guidelines.md](ci.guidelines.md))
+-    but still a flake to fix. When round 1 was approved and no round 2 follows, read the run
+-    before **Verify**.
++    `gh run list --workflow ci.yml --branch <branch> --event workflow_dispatch --json databaseId,headSha,status,conclusion`
++    (a pull request's own run: `--event pull_request`). Check that its `headSha` is the head that
++    was pushed: a run at another head is not this run. For a red job, `gh run view <id> --log-failed`
++    gives the log. The run is input to the next round; it never proves a later head green. A failure
++    goes into the next round as the **CI** bullet says. A red `stress` job is advisory (rule 12 of
++    [ci.guidelines.md](ci.guidelines.md)) but still a flake to fix. When round 1 was approved and
++    no round 2 follows, read the run before **Verify**.
+   - **Re-dispatch**: the change request's own Driver dispatches the same command once after
+     round 1, then once after each round that fixes a red `integration` or `stress` job of the
+     early heavy run, after pushing that round. It never dispatches when the last heavy run is
+@@ -157,6 +172,11 @@ These hold whoever runs the steps:
+   [pull-request.guidelines.md](pull-request.guidelines.md) (every template section filled, Impacts
+   holds the images or the "no visible change" line, "Autonomous decisions" exists). The verdict
+   names the head SHA it ran on; a push after it makes it stale.
++  - A claim that a CI job proves is proved by that job's result at the pushed head (run id, job,
++    conclusion), not by running the suite again.
++  - The before and after images come from the scenarios that show the change: a targeted local run,
++    or the visual artifacts of CI (`e2e-visual-*`) of the head and of the last push run of the base.
++    They never come from a full local visual run.
+ - **Round limit**: at most 3 rounds per change request, all causes together. Only the user grants
+   more (written in `03-change-spec.md`, for example "rounds: 5").
+ - **Landing**: after the owner merges, remove the worktree and the CR branch (keep its screenshot
+diff --git a/.agents/guidelines/ci.guidelines.md b/.agents/guidelines/ci.guidelines.md
+index c310d224..d0491d15 100644
+--- a/.agents/guidelines/ci.guidelines.md
++++ b/.agents/guidelines/ci.guidelines.md
+@@ -27,6 +27,7 @@ The CI only runs what a developer can run locally. All logic lives in the task r
+    branch protection does not change when jobs are split or renamed.
+ 7. **The local full gate stays one command** (`just preflight`) running the same `ci-*`
+    targets in sequence. CI parallelises them, it never adds steps that preflight lacks.
++   `visual-scope` only decides and runs no check; preflight runs the visual stage every time.
+ 8. **Failures must be readable from the target output**: each `ci-*` target ends with a clear
+    pass/fail line and writes its reports under a documented folder of `out/reports/` that the
+    workflow uploads.
+@@ -80,9 +81,12 @@ The CI only runs what a developer can run locally. All logic lives in the task r
+       so a red stress run does not block a merge, but it is a flake to fix with the steps above,
+       never to ignore.
+ 13. **Real VS Code jobs run on every push to `main`, never on a pull request.**
+-    A pull request runs the simulated tests only: static checks and the Playwright/Chromium visual
+-    tests against a mock host, then `ci-report` with the real VS Code stage reported as skipped
+-    (`just ci-report visual`). The real VS Code window jobs, `integration`, `acceptance` and
++    A pull request runs the simulated tests only: the static checks and `security`, and the
++    Playwright/Chromium visual tests against a mock host only when it changes a path of
++    `scripts/visual-scope-paths.txt` (job `visual-scope`, `just ci-visual-scope`), then `ci-report`
++    with the real VS Code stage reported as skipped (`just ci-report visual`). Otherwise `visual`,
++    `visual-2` and `report` are skipped and `checks` accepts it. A push to `main` and a dispatch
++    always run the visual jobs. The real VS Code window jobs, `integration`, `acceptance` and
+     `stress`, are too heavy for that path. They run on every push to `main`, so a red real-window
+     scenario shows up on the merge that causes it: a red `integration` or a red `acceptance` shard
+     fails `report`, then `checks`, and `stress` stays advisory except on a version change
+diff --git a/.agents/guidelines/pull-request.guidelines.md b/.agents/guidelines/pull-request.guidelines.md
+index 4a374e85..473e42f4 100644
+--- a/.agents/guidelines/pull-request.guidelines.md
++++ b/.agents/guidelines/pull-request.guidelines.md
+@@ -121,7 +121,8 @@ of a release, which may be merged on the owner's standing permission (see
+ ## Screenshots in the PR
+ 
+ The Verifier takes them (before on a detached worktree of the base, after at the pushed head) from
+-the e2e/visual run, light and dark when themes matter, and leaves them in
++a targeted run of the scenarios that show the change, or from the visual artifacts of CI, light and
++dark when themes matter, and leaves them in
+ `work/verifier/evidence/`; the agent that opens the PR pushes them as follows. Push them as raw
+ blobs to a side branch (bypasses Git LFS) and link the raw URLs (`<id>` is the change number and
+ `<slug>` its short name):
+diff --git a/AGENTS.md b/AGENTS.md
+index 7a987331..9d293be6 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -75,6 +75,9 @@ this repository.
+ - Build: `just compile`; format the justfile: `just format`; package a VSIX: `just package`
+ - Formatting, TypeScript, import boundaries, file size, unused exports, settings schema, the feature clip
+   kit's storyboard tests (`just clip-kit-test`), unit, contract and security checks: `just check`
++  (formats first, then runs its steps in parallel through `scripts/run-steps.sh`: one log per step
++  under `out/reports/check/`, one line per finished step, the whole log of a failed step, a summary
++  and the total time)
+ - Merge commits in the branch (base `origin/main` by default; `ci-static` runs it first): `just check-no-merge-commits [BASE]`
+ - Settings schema of `package.json` from the settings registry: `just generate-settings`
+ - Python Sphinx source-mapping contract: `just sphinx-check`
+@@ -89,11 +92,13 @@ this repository.
+ - Release notes of the current version, in `docs/releases-notes/`: `just release-notes-check`
+ - CI jobs (in parallel in `.github/workflows/ci.yml`, in sequence in `just preflight`):
+   `just ci-static` (on Linux and Windows), `just ci-security` (job `security`, which runs
+-  `just security-scan`), `just ci-visual [PART]` (jobs `visual` and `visual-2`),
++  `just security-scan`), `just ci-visual-scope` (job `visual-scope`: says whether the visual jobs run),
++  `just ci-visual [PART]` (jobs `visual` and `visual-2`),
+   `just ci-viewer-graph`, `just ci-integration [PART]` (jobs `integration (1)` and `integration (2)`),
+   `just ci-acceptance [GROUP]` (the acceptance tests of the use cases in real VS Code, one CI shard per
+   e2e group), then `just ci-report` and `just ci-gallery`. A pull request runs only the simulated jobs
+-  and `security`;
++  and `security`, and the visual jobs (`visual`, `visual-2`) only when it changes a path of
++  `scripts/visual-scope-paths.txt`;
+   the real VS Code jobs (integration, acceptance, stress with `just ci-stress [REPEAT] [SHARD]`, jobs `stress (1)` and `stress (2)`) run on every
+   push to `main`, and on a branch with `gh workflow run ci.yml --ref <branch> -f heavy=true`
+ 

@@ -1,0 +1,46 @@
+warning: in the working copy of 'docs/a.md', LF will be replaced by CRLF the next time Git touches it
+--- docs-only PR change (docs/a.md)
+stdout=[visual=false] exit=0
+stderr:
+  ci-visual-scope: no changed path is read by the visual stage (1 files changed)
+  ci-visual-scope: visual=false
+warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/host-vscode/h.ts', LF will be replaced by CRLF the next time Git touches it
+--- ci.yml + src/host-vscode only
+stdout=[visual=false] exit=0
+stderr:
+  ci-visual-scope: no changed path is read by the visual stage (2 files changed)
+  ci-visual-scope: visual=false
+warning: in the working copy of 'src/page/x.ts', LF will be replaced by CRLF the next time Git touches it
+--- src/page change
+stdout=[visual=true] exit=0
+stderr:
+  ci-visual-scope: 1 of 1 changed paths are read by the visual stage:
+    src/page/x.ts
+  ci-visual-scope: visual=true
+--- same, GITHUB_EVENT_NAME=pull_request + GITHUB_BASE_REF=main
+stdout=[visual=true] exit=0
+stderr:
+  ci-visual-scope: 1 of 1 changed paths are read by the visual stage:
+    src/page/x.ts
+  ci-visual-scope: visual=true
+--- docs-only branch with GITHUB_EVENT_NAME=push
+stdout=[visual=true] exit=0
+stderr:
+  ci-visual-scope: push, the visual stage runs on every run that is not a pull request
+  ci-visual-scope: visual=true
+--- docs-only branch with GITHUB_EVENT_NAME=workflow_dispatch
+stdout=[visual=true] exit=0
+stderr:
+  ci-visual-scope: workflow_dispatch, the visual stage runs on every run that is not a pull request
+  ci-visual-scope: visual=true
+--- unknown base (GITHUB_BASE_REF=nope)
+stdout=[] exit=1
+stderr:
+  ci-visual-scope: cannot find the merge base of origin/nope and HEAD; fetch the base
+  error: recipe `ci-visual-scope` failed with exit code 1
+--- unknown base (BASE arg nope)
+stdout=[] exit=1
+stderr:
+  ci-visual-scope: cannot find the merge base of nope and HEAD; fetch the base
+  error: recipe `ci-visual-scope` failed with exit code 1

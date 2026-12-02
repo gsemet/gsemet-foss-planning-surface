@@ -1,0 +1,28 @@
+== base-warmup-run1:  9
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+
+> markdown-okf-schema-studio@1.13.0 check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+use case diagrams: 96 StRS checked, all parse (Mermaid 12.2.0)
+== base-a-run1:  9
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+
+> markdown-okf-schema-studio@1.13.0 check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+use case diagrams: 96 StRS checked, all parse (Mermaid 12.2.0)
+== base-b-run1:  9
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+
+> markdown-okf-schema-studio@1.13.0 check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+use case diagrams: 96 StRS checked, all parse (Mermaid 12.2.0)
+== base-c-run1:  9
+fnm exec -- npm.cmd --registry=https://registry.npmjs.org/ run check:diagrams
+
+> markdown-okf-schema-studio@1.13.0 check:diagrams
+> node scripts/check-use-case-diagrams.mjs requirements
+
+use case diagrams: 96 StRS checked, all parse (Mermaid 12.2.0)

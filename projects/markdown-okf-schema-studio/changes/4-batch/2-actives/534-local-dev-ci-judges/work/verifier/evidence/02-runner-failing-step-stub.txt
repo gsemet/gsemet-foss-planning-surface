@@ -1,0 +1,31 @@
+$ bash scripts/run-steps.sh --label check --log-dir out/reports/check format good:format slow:format bad:format needs-bad:bad needs-needs-bad:needs-bad needs-good:good
+check: format passed (1.7 s)
+check: bad FAILED (0.6 s), log: out/reports/check/bad.log
+check: ---- begin bad log ----
+echo "line1 of bad"; echo "last line of bad (no newline)" ; exit 7
+line1 of bad
+last line of bad (no newline)
+error: recipe `bad` failed on line 8 with exit code 7
+check: ---- end bad log ----
+check: needs-bad not run (bad failed)
+check: needs-needs-bad not run (bad failed)
+check: good passed (2.9 s)
+check: slow passed (3.9 s)
+check: needs-good passed (1.2 s)
+check: summary
+check:   format                 passed   1.7 s
+check:   good                   passed   2.9 s
+check:   slow                   passed   3.9 s
+check:   bad                    FAILED   0.6 s
+check:   needs-bad              not run (bad failed)
+check:   needs-needs-bad        not run (bad failed)
+check:   needs-good             passed   1.2 s
+check: total wall time 7.2 s
+check: FAILED (bad)
+exit=1
+$ ls out/reports/check
+bad.log
+format.log
+good.log
+needs-good.log
+slow.log
