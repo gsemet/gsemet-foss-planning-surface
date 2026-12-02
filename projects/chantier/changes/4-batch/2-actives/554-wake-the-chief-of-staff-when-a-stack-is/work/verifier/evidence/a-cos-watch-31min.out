@@ -1,0 +1,6 @@
+watch: p from cursor 4 for project, session:sess-cos
+board: watches the planning files
+watch: stack overdue: CR-101, CR-102 (https://github.com/acme/demo/pull/950, https://github.com/acme/demo/pull/951) ready since 20:32; for the Chief of Staff: tell the Foreman that a `take stack` is due; ask the owner nothing
+watch: batch-01 told up to cursor 4; still watching (if this watcher stops, start again: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-554" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-554/skills/chantier" watch --after 4 --stream)
+watch: forge check not made: the forge read failed: gh api graphql: gh: Could not resolve to a Repository with the name 'acme/demo'.
+watch: batch-01 told up to cursor 4; still watching (if this watcher stops, start again: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-554" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-554/skills/chantier" watch --after 4 --stream)
