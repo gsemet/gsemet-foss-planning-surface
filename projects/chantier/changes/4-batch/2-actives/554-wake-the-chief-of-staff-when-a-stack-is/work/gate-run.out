@@ -1,0 +1,3 @@
+pass just scenario at 8f063e4
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\554-wake-the-chief-of-staff-when-a-stack-is\work\gates\20261202-204239.log
+next: CI on https://github.com/gsemet/chantier/pull/538 at 8f063e4: green, start the Verifier at 8f063e4; red, a new round (`round CR-554 --lease 1`)
