@@ -1,0 +1,5 @@
+chantier: C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-520\skills\chantier\scripts\cli\src\chantier\__init__.py
+claude: 53 capabilities, exit 0 and row line '<cap>: ' after the 'host: claude (this session)' header
+copilot: 53 capabilities, exit 0 and row line '<cap>: ' after the 'host: copilot (this session)' header
+t3code: 53 capabilities, exit 0 and row line '<cap>: ' after the 'host: t3code (this session)' header
+bad: 0
