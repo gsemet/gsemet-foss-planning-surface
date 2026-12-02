@@ -1,0 +1,25 @@
+        host row `steering-wake-bound` and the heartbeat card name the same 30 minutes."""
+        resolved = _timing([])[host]
+>       assert resolved["general"]["steering_wake"]["value"] == wake
+E       assert 900 == 1800
+
+tests\test_t3code_host.py:222: AssertionError
+___________________ test_help_stack_explains_a_stack_of_one ___________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x000002EAB0705FD0>
+
+    def test_help_stack_explains_a_stack_of_one(capsys: pytest.CaptureFixture[str]) -> None:
+        """`help stack` says when a stack is rebuilt and how the one CR left asks, after the stack's
+        other lines."""
+        code, out, err = _run(capsys, "help", "stack")
+        assert code == 0, err
+        page = "\n".join(out)
+>       rebuild = page.index("- A stack is rebuilt")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tests\test_help_topics.py:243: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_t3code_host.py::test_the_shipped_wake_agrees_with_the_t3code_row_and_card[t3code-1800]
+FAILED tests/test_help_topics.py::test_help_stack_explains_a_stack_of_one - V...
+2 failed, 2 passed in 0.55s

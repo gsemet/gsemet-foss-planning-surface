@@ -1,0 +1,83 @@
+﻿
+STATE after the two merges (CR-103 still working, restack owed): [('CR-101', 'merged', 'stacked', 'main'), ('CR-102', 'merged', 'stacked', 'chantier/batch-01/cr-101-cr-a'), ('CR-103', 'working', 'stacked', 'chantier/batch-01/cr-102-cr-b')]
+
+### status --refresh, CR-103 working
+exit=2
+OUT: shape stack: next take stack at the next ready CR or merge; stack driver: none; native stack: present (CR-103); alone asks: refused
+OUT: shape: stack: read `$CHANTIER help stack` now and after each compaction
+OUT: CR-103 working r0/3 https://github.com/acme/demo/pull/3 | long gate - | no Driver recorded | -
+
+### verdict VERIFIED
+exit=0
+OUT: verdict CR-103 VERIFIED at a5fa8da
+OUT: next: `round CR-103 --lease 1` before the round's Coder
+
+### handback ready
+exit=0
+OUT: [driver CR-103→foreman] hand-back ready to merge, no long gate: docs only https://github.com/acme/demo/pull/3
+OUT: CR-103 ready to merge
+OUT: next: send the hand-back line above to the Foreman; nothing else is due from you
+
+STATE after handback ready: [('CR-101', 'merged', 'stacked', 'main'), ('CR-102', 'merged', 'stacked', 'chantier/batch-01/cr-101-cr-a'), ('CR-103', 'ready', 'stacked', 'main')]
+
+### status --refresh, CR-103 ready
+exit=2
+OUT: shape stack: next take stack at the next ready CR or merge; stack driver: none; native stack: present (CR-103); alone asks: refused
+OUT: shape: stack: read `$CHANTIER help stack` now and after each compaction
+OUT: CR-103 ready to merge r0/3 https://github.com/acme/demo/pull/3 | long gate exempt: docs only | -
+
+### judge
+exit=0
+OUT: no ask: CR-103 is in batch-01's stack and not alone (open: CR-103); its readiness goes up with the stack's: `forge-stack show`, then `asks "stack-ready-to-merge …"`
+OUT: for the stack's ask: CR-103=https://github.com/acme/demo/pull/3
+
+### asks ready-to-merge
+exit=2
+ERR: error: refused: batch-01 is a stack and CR-103 is not alone (open: CR-103 (stacked)): its readiness goes up with the stack's (next: take stack at the next ready CR or merge; then the stack driver's hand-back and `asks "stack-ready-to-merge …"`); a CR not in the stack's chain asks alone; `--outside-stack "O-<k>: <why>"` records this ask on an open order on CR-103 that carries the user's word
+
+### next (steering)
+exit=0
+OUT: due: CR-103 handed back stack-ready-to-merge, no ask yet (`asks "stack-ready-to-merge …"`)
+OUT: due: restack owed: CR-103 stood on CR-102's branch; the stack driver restacks them in one pass: one `take stack --epoch 1` once every CR this merge merged is recorded (`help stack-merge`)
+
+### next CR
+exit=0
+OUT: next: The merge, then the archive.
+
+### forge-stack show
+exit=0
+OUT: stack #7 ready to merge: open, 1 PRs in order, stack complete, mergeable below a5fa8da (#3)
+
+### forge-stack rebuild
+exit=4
+ERR: error: unstacked #7
+ERR: gh api -X POST repos/acme/demo/stacks -F pull_requests[]=3: HTTP 422: Validation Failed (stand-in text)
+ERR: stack #7 is dissolved and no stack replaces it yet: run `forge-stack create`
+
+forge calls: ['GET stacks', 'GET stacks', 'POST stacks/7/unstack', 'GET stacks', 'GET pulls/3']
+
+### forge-stack create
+exit=4
+ERR: error: gh api -X POST repos/acme/demo/stacks -F pull_requests[]=3: HTTP 422: Validation Failed (stand-in text) (`forge-stack rebuild` replaces a stack)
+
+### forge-stack show, the forge holds no stack
+exit=2
+OUT: check 1: no stack on the forge holds the batch's PRs #3
+
+### order note (the user's word)
+exit=0
+OUT: [chief-of-staff→foreman] order O-3: note CR-103 the user's word
+OUT: noted on CR-103: the Foreman reads it in `status`
+OUT: CR-103 is ready: no Driver works on it until the Foreman takes it back (take CR-103 --note "<why>")
+
+### asks ready-to-merge --outside-stack
+exit=0
+OUT: [foreman→chief-of-staff] ask A-1: ready-to-merge CR-103 https://github.com/acme/demo/pull/3 outside the stack: O-3: the user's word
+
+### asks stack-ready-to-merge
+exit=0
+OUT: [foreman→chief-of-staff] ask A-2: stack-ready-to-merge CR-103 https://github.com/acme/demo/pull/3
+
+ASKS: [{'id': 'A-1', 'text': "ready-to-merge CR-103 https://github.com/acme/demo/pull/3 outside the stack: O-3: the user's word", 'sent': '2026-12-02T22:44:18Z', 'read': None}, {'id': 'A-2', 'text': 'stack-ready-to-merge CR-103 https://github.com/acme/demo/pull/3', 'sent': '2026-12-02T22:44:18Z', 'read': None}]
+.
+1 passed in 7.21s

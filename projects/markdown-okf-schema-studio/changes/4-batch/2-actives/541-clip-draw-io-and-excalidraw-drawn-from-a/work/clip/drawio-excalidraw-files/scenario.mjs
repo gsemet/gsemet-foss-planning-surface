@@ -1,7 +1,7 @@
 // The scenario of the clip: one Markdown document open twice, side by side, each half the width of the window: the
 // built-in text editor on the left (its two directives, {drawio} and {excalidraw}, each naming a file), Studio on the
 // right, in reading mode and in Cream, with the two drawings drawn from those files as saved. Mark 1 outlines the two
-// directive blocks (at 1x); then one zoom, on the two drawings in Studio, pans from the whole window toward Studio;
+// directive blocks (at 1x); then one zoom (scale about 1.55), on the two drawings in Studio, pans from the whole window toward Studio;
 // mark 2 outlines the two drawings; then the scenario writes the saved version of the draw.io file into the workspace
 // (a step "Review" is added in the flow), as a save from draw.io would, and Studio draws the file again: mark 3
 // outlines the redrawn flow. The text of every caption is in clip.md; the times of the action are in AT below and
@@ -36,6 +36,9 @@ export const AT = { mark1: [0.3, 1.5], zoom: 1.5, mark2: [2.2, 3.3], write: 3.4,
 const OUTPUT = { w: 1280, h: 720 };
 const CLEAR = 0.86;
 const MAX_ZOOM = 2;
+/** The scale the zoom aims at (a bit of zoom, not the kit's cap of 2), and how far the computed scale may be from it. */
+const ZOOM_TARGET = 1.55;
+const ZOOM_TOLERANCE = 0.1;
 /** How far inside the visible part of the zoomed view a mark must lie, in CSS pixels (its border is drawn outside its rect). */
 const VIEW_MARGIN = 4;
 
@@ -71,6 +74,19 @@ const inside = (inner, outer) => inner.x >= outer.x - 0.5 && inner.y >= outer.y 
 const rectText = (r) => `{x ${r.x.toFixed(1)}, y ${r.y.toFixed(1)}, w ${r.w.toFixed(1)}, h ${r.h.toFixed(1)}}`;
 const mid = ([from, to]) => Math.round(((from + to) / 2) * 100) / 100;
 const round2 = (value) => Math.round(value * 100) / 100;
+
+/**
+ * The zoom rect: `rect` expanded about its centre by the factor that gives the kit's scale ZOOM_TARGET (the scale is
+ * min(2, cw / w, 0.86 * ch / h): the factor is the binding fit over the target, at least 1), then moved, never resized, to lie
+ * inside the window (cw x ch CSS pixels); a rect larger than the window is cut to it.
+ */
+function zoomRectFor(rect, cw, ch) {
+  const factor = Math.max(1, Math.min(cw / rect.w, (CLEAR * ch) / rect.h) / ZOOM_TARGET);
+  const w = Math.min(cw, rect.w * factor);
+  const h = Math.min(ch, rect.h * factor);
+  const clamp = (value, max) => Math.min(Math.max(value, 0), max);
+  return { x: clamp(rect.x + rect.w / 2 - w / 2, cw - w), y: clamp(rect.y + rect.h / 2 - h / 2, ch - h), w, h };
+}
 
 /**
  * The zoom as Clip.tsx draws it, for a window of cw x ch CSS pixels: the scale, and the part of the window (CSS pixels) that
@@ -387,12 +403,14 @@ export async function run(t) {
   const rects = await drawingRects(t);
   const mark2 = air(union([...partsOf(rects.drawio), ...partsOf(rects.excalidraw)]), 10, 8);
   inWindow("2", mark2);
-  // The one zoom is on what mark 2 outlines: the two drawings and their captions in Studio. The kit takes the scale, so the
-  // view it gives is computed here with its formulas, and marks 2 and 3 must lie in the part above the caption band.
-  const zoomRect = { ...mark2 };
+  // The one zoom is on the two drawings and their captions in Studio (mark 2's rect), expanded about its centre so the kit's
+  // scale is about ZOOM_TARGET, and kept inside the window. The kit takes the scale, so the view it gives is computed here
+  // with its formulas, and marks 2 and 3 must lie in the part above the caption band.
+  const zoomRect = zoomRectFor(mark2, cw, ch);
   const view = zoomView(zoomRect, cw, ch);
+  if (Math.abs(view.scale - ZOOM_TARGET) > ZOOM_TOLERANCE) throw new Error(`the zoom scale is ${view.scale.toFixed(3)}, not about ${ZOOM_TARGET}: zoom ${rectText(zoomRect)}, mark 2 ${rectText(mark2)}, window ${cw} x ${ch}`);
   const safe = { x: view.visible.x + VIEW_MARGIN, y: view.visible.y + VIEW_MARGIN, w: view.visible.w - 2 * VIEW_MARGIN, h: view.visible.h - 2 * VIEW_MARGIN };
-  t.record("zoom", { rect: zoomRect, scale: Math.round(view.scale * 1000) / 1000, window: { w: cw, h: ch }, visible: view.visible });
+  t.record("zoom", { rect: zoomRect, expandedBy: round2(zoomRect.w / mark2.w), scale: Math.round(view.scale * 1000) / 1000, window: { w: cw, h: ch }, visible: view.visible });
   if (!inside(mark2, safe)) throw new Error(`mark 2 is not in the visible part of the zoomed view: mark ${rectText(mark2)}, visible ${rectText(view.visible)} (above the caption band)`);
 
   await until(mid(AT.mark1));

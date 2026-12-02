@@ -64,10 +64,10 @@ A T3 Code Foreman on the shipped default is woken at most every 30 minutes by it
 
 - [x] New or changed tests (they fail on the previous code): the two tests above
 - [x] Local gates at `a9707e0`: `just check` pass (3577 passed, 39 skipped); the long gate `just scenario` pass
-- [ ] Evidence: before at `23187bd`, after at `a9707e0`
+- [x] Evidence: before at `23187bd`, after at `a9707e0`: the playbook prints `steering wake 30 min` for T3 Code (55 min Claude Code, 4 min Copilot unchanged), the host row and heartbeat card print `30m`, `help stack` adds two lines and removes none, and both new tests fail on the base and pass at the head
 - [x] Review: approved at `a9707e0` (carried from `30a84bc`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `a9707e0`
+- [x] CI green at `a9707e0`: just check (ubuntu, macos, windows), just scenario (ubuntu), just eval-dry-run
 
 ## Internal references
 
