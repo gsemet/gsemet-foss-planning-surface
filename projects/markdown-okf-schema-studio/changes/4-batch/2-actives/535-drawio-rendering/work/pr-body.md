@@ -109,7 +109,7 @@ them. A later viewer update is one command and one sha256 change.
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the pull request number is added once the PR is opened)
-- [ ] Local gates: `just check` (unit 5,750 pass, 0 fail, 8 skipped); `just preflight`: _pending_
+- [ ] Local gates: `just check` (unit 5,752 pass, 0 fail, 8 skipped of 5,760); `just preflight`: _pending_
 - [ ] Review
 - [ ] CI green
 
@@ -124,7 +124,7 @@ them. A later viewer update is one command and one sha256 change.
 1. `:page:` picks the page whose name equals the value (exact, case-sensitive), else the page at that 1-based number;
    an unknown page is an error listing the pages.
 2. `.dio` and `.xml` links stay plain links; only `.drawio` is drawn from an image link.
-3. The theme route follows the pixel check of step 0: route A (`color-scheme` on the SVG root); `adaptiveColors="none"`
+3. The theme route follows the pixel check described under Changes: route A (`color-scheme` on the SVG root); `adaptiveColors="none"`
    in a dark preview is drawn on a fixed `#ffffff` panel.
 4. The page's background colour is dropped (the drawing is transparent), stated as a limit in the docs and the skill.
 5. The pull request closes the issue it belongs to.
