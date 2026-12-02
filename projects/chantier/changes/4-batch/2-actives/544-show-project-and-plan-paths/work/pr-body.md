@@ -70,11 +70,11 @@ Users see the full Project path (and Plan path when planned in a surface) in the
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`; the end-to-end scenario's STATUS comparison blanks each project copy's own path
-- [x] Local gates at `29a5794`: `just mod` (123 pass), `just check` (3143 passed, 39 skipped), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: the later commit touches only the scenario runner), `just scenario --unit surface-board` (391/391) on the same tree
+- [x] Local gates at `873da35`: `just mod` (123 pass), `just check` (3143 passed, 39 skipped), `just eval-dry-run` (26 of 26) at `9e3e5d3` (carried from `9e3e5d3`: later commits touch only the scenario runner), the scenario's summary section (35 of 35, Windows)
 - [ ] Evidence: screenshots pending (see Known gaps)
-- [x] Review: approved at `29a5794` (two passes: the feature at `9e3e5d3`, the scenario fix at `29a5794`)
-- [ ] Verified at `29a5794` (pending)
-- [ ] CI green at `29a5794` (pending)
+- [x] Review: approved at `873da35` (three passes: the feature at `9e3e5d3`, the scenario fixes at `29a5794` and `873da35`)
+- [ ] Verified at `873da35` (pending)
+- [ ] CI green at `873da35` (pending)
 
 ## Internal references
 
