@@ -92,7 +92,7 @@ Not exercised by a real run: the `IDLE` end (a merged row of an open CR cannot e
 
 - 5.1 `just check` at f5901816017944e90b3c1322176f7a9d5592e10a: see the result line below (`E/head-just-check.log`).
 
-CHECK_RESULT_PLACEHOLDER
+`just check` (Windows, the worktree, f5901816017944e90b3c1322176f7a9d5592e10a): ruff `All checks passed!`, `3146 passed, 39 skipped in 217.96s`, `release-notes: docs/release-notes/2026-11-23-v0.15.1/release-notes.md ok`, `exit 0`. This matches the Driver's figure in the PR (3146 passed, 39 skipped).
 
 ## Notes (not blocking)
 
@@ -100,3 +100,9 @@ CHECK_RESULT_PLACEHOLDER
 - N2 The net waits `max(events.wake_every, 3 cycles)` between checks, where the spec says `events.wake_every`: declared in the PR's "Autonomous decisions", and tested (2.3).
 - N3 No committed test for the watcher counting an unreadable `batch.json` as in flight (claim 1.5, proved here by a probe).
 - N4 The "Test plan" boxes of the PR for evidence and verification are open, as expected before this verdict.
+
+## Verdict
+
+All four parts hold at f5901816017944e90b3c1322176f7a9d5592e10a; the notes above are not blocking.
+
+VERIFIED
