@@ -1,0 +1,3 @@
+ok t3code-clean: audit (`uv sync --locked --check`, exit 0, then `uv run --no-sync --project`) exit 0, no failed check, scored on t3code: the Foreman by its two ids, 3 Driver tasks and 2 native workers found through the store; judge pass, pass, pass
+(took 56 s)
+dry run: 1 of 1 cases as expected
