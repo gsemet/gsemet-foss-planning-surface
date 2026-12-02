@@ -50,14 +50,15 @@ def out(name, value):
     print(name, json.dumps(value), flush=True)
 
 
-def touch_scroll(page, cdp, x, y, dx=0, dy=0, times=1):
-    """A real touch scroll (CDP Input.synthesizeScrollGesture, touch source). dy>0 scrolls down."""
-    for _ in range(times):
-        cdp.send(
-            "Input.synthesizeScrollGesture",
-            {"x": x, "y": y, "xDistance": -dx, "yDistance": -dy, "gestureSourceType": "touch", "speed": 1500},
-        )
-        page.wait_for_timeout(250)
+def touch_scroll(page, cdp, x, y, dx=0, dy=0, steps=12):
+    """A real touch swipe (CDP Input.dispatchTouchEvent: touchStart, touchMove steps, touchEnd) from
+    (x, y) to (x - dx, y - dy): dy > 0 scrolls the content down, dx > 0 to the right."""
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    for i in range(1, steps + 1):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x - dx * i / steps, "y": y - dy * i / steps}]})
+        page.wait_for_timeout(16)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    page.wait_for_timeout(500)
 
 
 def tap_el(page, sel):
@@ -74,7 +75,7 @@ def touch_to_end(page, cdp, sel, x, y, axis="y"):
         if cur == prev:
             break
         prev = cur
-        touch_scroll(page, cdp, x, y, dx=300 if axis == "x" else 0, dy=300 if axis == "y" else 0)
+        touch_scroll(page, cdp, x, y, dx=300 if axis == "x" else 0, dy=400 if axis == "y" else 0)
     return page.evaluate(f"() => document.querySelector('{sel}').{key}")
 
 
@@ -102,16 +103,20 @@ TRI = """() => { const q = (s) => document.querySelector(s);
     bodies: bodies.map((b) => b.scrollTop) }; }"""
 
 
-def phone(page, cdp, url):
-    for view, proj in [("inbox", "shop-api"), ("prs", "shop-api"), ("dashboard", "*"), ("dashboard", "shop-api")]:
+def shells(page, cdp, url, views, mid_x=187):
+    for view, proj in views:
         d.goto(page, url, view, proj)
         pre = page.evaluate(SHELL)
-        end = touch_to_end(page, cdp, ".main", 187, 300)
+        y0 = round(page.evaluate("() => innerHeight") * 0.8)
+        end = touch_to_end(page, cdp, ".main", mid_x, y0)
         post = page.evaluate(SHELL)
         out(f"shell {view} {proj} before-scroll", pre)
         out(f"shell {view} {proj} after-touch-scroll-to-end (scrollTop {end})", post)
-        page.screenshot(path=str(OUT / f"{view}-{'all' if proj == '*' else proj}-end-phone.png"), animations="disabled", caret="hide")
+        page.screenshot(path=str(OUT / f"{view}-{'all' if proj == '*' else proj}-end-{KIND}.png"), animations="disabled", caret="hide")
 
+
+def phone(page, cdp, url):
+    shells(page, cdp, url, [("inbox", "shop-api"), ("inbox", "*"), ("prs", "shop-api"), ("prs", "*"), ("dashboard", "*"), ("dashboard", "shop-api")])
     # toast and selection bar against the bar
     d.goto(page, url, "triage", "shop-api")
     page.evaluate("async () => { const m = await import(new URL('js/ui/toast.js', location.href)); m.toast('probe toast'); }")
@@ -136,8 +141,7 @@ def phone(page, cdp, url):
     # swipe to column 2 by touch (page.evaluate for the position of a column)
     tri_box = page.evaluate("() => { const b = document.querySelector('.tri').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }")
     out("tri box", tri_box)
-    touch_scroll(page, cdp, 300, tri_box[1] + 18, dx=289)
-    page.wait_for_timeout(500)
+    touch_scroll(page, cdp, 340, tri_box[1] + 18, dx=304)
     # scroll column 2's body by touch
     page.evaluate("() => { const b = document.querySelectorAll('.tri > .column')[1].querySelector(':scope > .column-body'); b.scrollTop = 120; }")
     page.wait_for_timeout(300)
@@ -157,7 +161,7 @@ def phone(page, cdp, url):
     tap_el(page, '.column-head[data-fold="P1"]')
     page.wait_for_timeout(500)
     # last column
-    touch_scroll(page, cdp, 300, tri_box[1] + 18, dx=900)
+    touch_to_end(page, cdp, '.tri', 340, tri_box[1] + 18, axis='x')
     page.wait_for_timeout(600)
     last = page.evaluate("""() => { const tri = document.querySelector('.tri'); const col = document.querySelector('[data-key="tri-last"]');
       return { triScrollLeft: tri.scrollLeft, triMax: tri.scrollWidth - tri.clientWidth, triH: Math.round(tri.getBoundingClientRect().height),
@@ -266,6 +270,8 @@ def main():
             br = pw.chromium.launch()
             if KIND == "desktop":
                 ctx = br.new_context(viewport={"width": 1400, "height": 860}, locale="en-US", timezone_id="UTC", device_scale_factor=1, reduced_motion="reduce")
+            elif KIND == "short":
+                ctx = br.new_context(viewport={"width": 375, "height": 420}, locale="en-US", timezone_id="UTC", is_mobile=True, has_touch=True, device_scale_factor=1, reduced_motion="reduce")
             else:
                 ctx = br.new_context(viewport={"width": 375, "height": 812}, locale="en-US", timezone_id="UTC", is_mobile=True, has_touch=True, device_scale_factor=1, reduced_motion="reduce")
             ctx.clock.set_fixed_time(d.CLOCK)
@@ -273,7 +279,7 @@ def main():
             ctx.route("**/api/v1/call/board.get", d.fix_board_call)
             page = ctx.new_page()
             cdp = ctx.new_cdp_session(page)
-            {"phone": lambda: phone(page, cdp, url), "history": lambda: history(page, url), "desktop": lambda: desktop(page, cdp, url)}[KIND]()
+            {"short": lambda: shells(page, cdp, url, [("inbox", "shop-api"), ("inbox", "*"), ("prs", "shop-api"), ("prs", "*"), ("dashboard", "shop-api"), ("dashboard", "*")]), "phone": lambda: phone(page, cdp, url), "history": lambda: history(page, url), "desktop": lambda: desktop(page, cdp, url)}[KIND]()
             br.close()
     finally:
         if proc:
