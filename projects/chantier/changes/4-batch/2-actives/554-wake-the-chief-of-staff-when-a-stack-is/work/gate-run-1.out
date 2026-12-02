@@ -1,0 +1,10 @@
+FAIL just scenario (exit 1) at 8f063e4
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\554-wake-the-chief-of-staff-when-a-stack-is\work\gates\20261202-202055.log
+WARN surface-board (github) over its budget: 888.9 s > 780 s
+WARN qa-driver (github) over its budget: 318.6 s > 255 s
+WARN gitlab (gitlab) over its budget: 195.9 s > 130 s
+FAIL gates (github): a cancel stops the suite and moves the CR while its gate runs; the gate ends cleanly
+transcript C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-554\scenario\results\scenario-20261202-202059-21776.md
+unit files C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-554\scenario\results\20261202-202059-21776
+… 2 more lines
+next: the long gate failed at 8f063e4: fix it in a new round (`round CR-554 --lease 1`)
