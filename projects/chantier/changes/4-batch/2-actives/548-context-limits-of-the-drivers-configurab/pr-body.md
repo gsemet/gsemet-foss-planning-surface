@@ -43,14 +43,18 @@ applies from each Driver's next take
 measured by: round, note, phase release, lease O-k renew, stack
 ```
 
-With a repository `chantier.yaml` that sets `context.maximum: 200000` (its layer shows, and W1 follows):
+With the repository's `chantier.yaml` setting `context.maximum: 200000` (its layer shows, and W1 follows):
 
 ```text
 context.autocompact 300000 from config/chantier.defaults.yml
-context.maximum 200000 from chantier.yaml [surface project]
+context.maximum 200000 from chantier.yaml [repository]
 ...
 context warning: autocompact 300000 is at or above maximum 200000: the maximum would end a Driver before its host compacts it
 ```
+
+The board's Limits tab with the two new rows and a W1 warning, at `cab4527`:
+
+![Limits tab at cab4527](./work/verifier/evidence/limits-tab-cab4527.png)
 
 Choices that shape the change:
 
@@ -79,7 +83,6 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 - **UNVERIFIED:** that a compacted Driver notices its compaction and reads its brief again.
 - The autocompact setting moves no compaction for the plugin's Drivers on Claude Code; it acts through the user's own Driver agent's file (the text and warning W2 say so).
 - **UNVERIFIED:** Copilot's and T3 Code's own compaction; chantier sets no window there and their `context:` line stays `not measured`.
-- No screenshot of the board's Limits tab with the two new rows and a warning yet.
 
 <details>
 <summary>Details</summary>
@@ -110,14 +113,14 @@ Grade: **2**. The change touches shared code (the settings reader, the `context:
 
 - Users: two new rows on the board's Limits tab, a `context:` line in `playbook`, and warnings in `open`; Drivers no longer hand back work at 115,000 or 130,000 tokens.
 - Developers: the `context:` line is printed less often (a third fewer lines in a batch); the scenario's `phase` expectations changed.
-- The visual change is the Limits tab's two rows; the screenshot is a known gap above.
+- The visual change is the Limits tab's two rows and its warning; the screenshot in Deliverables shows them.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_context_limits.py`, `test_context_line.py`, `test_limits.py`, `test_playbook_config.py`, `test_playbook_layers.py`, `test_board_config.py`, `test_cli_runs.py`, `test_event_audience.py`, `test_brief_bytes.py`
-- [x] Local gates at `cab4527`: `just check` pass (3395 passed); `just eval-dry-run` and `just scenario` pass at an earlier head (`cf72b79`/`0cfc396`), rerun below
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `cab4527`
+- [x] Local gates at `cab4527`: `just check` pass (3395 passed), `just scenario` pass (Windows, local); `just eval-dry-run` pass at `0cfc396` (carried to `cab4527`: the pipeline's `just eval-dry-run (ubuntu-latest)` is green at `cab4527`)
+- [x] Evidence: after at `cab4527` (`playbook --context` output, the Limits tab screenshot); before is the base's `context:` line and its absent settings
+- [x] Review: approved at `cab4527` (after two restacks with conflicts; the first pass at `d67855b` carried over the clean part)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
