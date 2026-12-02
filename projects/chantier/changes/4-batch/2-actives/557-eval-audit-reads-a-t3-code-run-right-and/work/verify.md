@@ -52,4 +52,12 @@ Not re-read on the forge by me (the sandbox's PRs were not queried). Confirmed t
 - Driver's `work/check.log`: `just check` pass (3461 passed, 39 skipped); `work/dry.log`: `just eval-dry-run` `dry run: 33 of 33 cases as expected` (the CR's notes, before first push, at eaa0727). I re-ran the three cases above and the new test file myself; I did not re-run the whole `just check` or `just eval-dry-run`.
 - Long gate `scenario`: not owed (eval kit and a test only; AGENTS.md: a change to the eval kit alone needs none).
 
+## 6. Posted description of PR 542 (description pass, judged at eaa0727c9aef87eb1a46e2f86454db1b06f40ec2)
+Command: `gh pr view 542 --json body,headRefOid` -> headRefOid `eaa0727c9aef87eb1a46e2f86454db1b06f40ec2` (= Head). Judged against skills/chantier/references/pr-template.md's audit:
+- Sections in order, Known gaps visible after Autonomous decisions, one Details fold holding Changes, Human decisions, Impacts, Test plan, Internal references; nothing after `</details>`; no Issues References (no `issue:` line); no archive named (archive: not in the PR).
+- CR name only in Internal references; the body outside it names no CR, batch, round, role or planning path (the two earlier internal references in Known gaps are gone).
+- Deliverables: table plus a mermaid flowchart; names (`task_key`, `stack_chain`, `STACK_WINDOW`, `forge_view`, `headRefName`, `cleanup_checks`, `brief_line`, `audit-stack-merge`, `audit-cleanup`, `t3code-clean`) found in the diff by grep; SCORECARD J14 row changed.
+- Test plan: `pytest test_eval_audit_readers.py` -> `21 passed in 0.14s` (matches "21 parametrized cases"); SHAs named; Human decisions match 02-answers Q2, Q14, Q17.
+Result: claim holds.
+
 VERIFIED
