@@ -52,10 +52,12 @@ Grade: 2. The hub's read, the `merged@1` duplicate key (the payload is unchanged
 
 ## Known gaps
 
-- **UNVERIFIED:** the scenario was not run at this head by the author of the change: the project's long gate is waived for this change (it is validated by the stack's top change). Three hub-line assertions of `scenario/run_scenario.py` were updated for the new clause and read against the code, not run; the idle end's new `prs.get` call may change a forge-call count there.
+- The long gate (`just scenario`) is waived for this change (it is validated by the stack's top change) and was not run locally. It passed at `f590181` in the pipeline's `just scenario (ubuntu-latest)` job, after three hub-line assertions of `scenario/run_scenario.py` were updated for the new clause; the scenario was not run on Windows or macOS.
 - `status` reads the hub's recorded reads: it cannot name a merge the hub never read (a hub idle, or one that missed the PR). The watcher's check is the cover for that case, and `status` says in one line when the hub's read is absent or stale.
 - The check asks the server for a read, so it works only while a server answers; when none does, it says so in one line and cannot find the merge.
 - The cause of the three missed merges is the best-supported one (a second server of another build, H4), not a proof from the incident's own data, which was not available.
+- No committed test covers the watcher counting an unreadable `batch.json` as a batch in flight (a probe showed it does).
+- `STATUS.md` does not carry the new `status` lines: they are in the `status` command's output only, and `STATUS.json` gains no field.
 - A failed forge read leaves the last good read's rows in the server's answer; the watcher tells none of them.
 - H4 (a), a sink that raises once being unsubscribed, is cleared by reading and by one test of the unsubscription; no live reproduction.
 
@@ -83,10 +85,10 @@ Users see the new `watch: forge check` lines and the new `status` lines. Develop
 
 - [x] New or changed tests (they fail on the previous code: H2, H3, H6, H1 failed on 0.15.1's code when tried in a throwaway tree)
 - [x] Local gates at `f590181`: `just check` pass (3146 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
-- [ ] Evidence: before at `a11c696`, after at `f590181`
+- [x] Evidence: the Verifier's `verify.md`, at `f590181`: the H1, H2, H3 and H6 tests pass at the head and fail on `a11c696`; the real `status` and a real `watch --stream` against a throwaway board with a stub `gh` print the new lines
 - [x] Review: approved at `f590181`
-- [ ] Verified at `f590181`
-- [ ] CI green at `f590181`
+- [x] Verified at `f590181`
+- [x] CI green at `f590181`: `just check` on ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario (ubuntu-latest)` pass
 
 ## Internal references
 
