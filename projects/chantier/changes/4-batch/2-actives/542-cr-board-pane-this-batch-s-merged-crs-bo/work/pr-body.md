@@ -6,11 +6,15 @@ A batch that has run or finished looked empty: the Claude Code board pane showed
 
 `chantier status` gains one block, printed after the `watch:` lines and before the CR rows. It is read from the same functions as the pane's index (`status/views.py`, `status/write.py`), so the two cannot disagree. No existing line is removed or reworded.
 
+`status` of a running batch at `95d4d2b` (addresses and key redacted):
+
 ```text
-figures: 29 CRs: 6 merged, 11 ready, 4 working, 8 queued; started 8 h 22 min ago; spent unknown; no merged CR priced yet
+figures: 29 CRs: 6 merged, 14 ready, 4 working, 5 queued; started 9 h 6 min ago; spent unknown; no merged CR priced yet
 merged in this batch (6 of 29):
-  CR-… <title> | <PR link> | <$cost or -> | <merge time>
-server: running, PID 15260, chantier 0.15.1, <build note or source>, read-only: http://<host>:8765/?k=<key hidden> (...)
+  CR-530 <title> | https://github.com/gsemet/chantier/pull/503 | - | 2026-12-01T23:16:18Z
+  CR-531 <title> | https://github.com/gsemet/chantier/pull/502 | - | 2026-12-01T23:16:12Z
+  ...
+server: running, PID 15260, chantier 0.15.1, <build note>, read-only: http://<lan-ip>:8765/?k=<read-key> (it shows the board and acts on nothing; it can be shared)
 watcher: another session's runs (<session id>)
 ```
 
@@ -41,7 +45,7 @@ Grade: **1**. The change adds lines to `status`, a few words to the pane, and on
 
 ## Known gaps
 
-- **UNVERIFIED:** no screenshot of the pane from a real session at this head.
+- **UNVERIFIED:** no screenshot of the pane from a real session at this head: the pane's wording is proved by its tests, not by a real Claude Code session.
 - The merged list is uncapped, so a heartbeat of a batch with many merged CRs gets longer; the specification chose that, and a cap would be a later change.
 - The watcher shows by session id only; a PID in its lock file would change the "empty lock" rule and is a later change.
 
@@ -71,10 +75,10 @@ Grade: **1**. The change adds lines to `status`, a few words to the pane, and on
 
 - [x] New or changed tests (they fail on the previous code): `test_status_index_services.py`, `hooks/register.test.tsx`
 - [x] Local gates at `95d4d2b`: `just check` (3147 passed, 39 skipped), `just mod` (123 pass), `just eval-dry-run` (26 of 26 cases as expected)
-- [ ] Evidence: after at `95d4d2b`: a paste of `status` from a live batch is in the Verifier's proof; no pane screenshot yet (Known gaps)
+- [x] Evidence: after at `95d4d2b`: the paste of `status` above, from a live batch, with the base's output diffed line by line (every old line unchanged); no pane screenshot yet (Known gaps)
 - [x] Review: approved at `55f9b45` (the reviewed tree, committed as `95d4d2b`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `95d4d2b`
+- [x] CI green at `95d4d2b`: `just check` on Ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario` on Ubuntu
 
 ## Internal references
 
