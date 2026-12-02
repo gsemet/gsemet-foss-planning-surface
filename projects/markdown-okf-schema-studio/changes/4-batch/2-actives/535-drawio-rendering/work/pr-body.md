@@ -53,15 +53,16 @@ flowchart LR
 - **The drawer** (`src/page/modules/drawioPreview.ts`): parses the XML with `DOMParser`, picks the page, reads a
   compressed page with the viewer's own decompression, lays the graph out off screen, exports it with `getSvg`, makes
   the SVG inert (no script, no event attribute, no `javascript:` URL, no remote `src` or `href`), and serialises it.
-- **The kind** is one descriptor in `SHIPPED_DIAGRAM_KINDS` (`:page:` is its only option). The only change to the
-  common renderer's code is the article of the "image link … alone in its paragraph" warning ("A draw.io" / "An
-  Excalidraw"); its contract is unchanged.
+- **The kind** is one descriptor in `SHIPPED_DIAGRAM_KINDS` (`:page:` is its only option). The common renderer's code
+  changes in two small places, its contract does not: the article of the "image link … alone in its paragraph" warning
+  ("A draw.io" / "An Excalidraw"), and a kind option with no list of values written with no value (`:page:`) is read as
+  no value, so it warns and is dropped, as the renderer's rule for such an option says.
 - **Requirements, skill, docs:** new StRS DIAG-018 and SwRS DIAG-138 to DIAG-142 (`proposed`), draw.io rows in SwRS
   DIAG-128, 129, 134, 135, 136 and 137, markers on code and tests; the writing skill and `docs/user/drawio.md`.
 
-### How the page policy is met (step 0 of the work)
+### How the page policy is met
 
-The viewer was checked under the real page policy before anything else. Levers used, all inside the bundle's own code (the
+The viewer was checked under the real page policy before any other work. Levers used, all inside the bundle's own code (the
 prologue and the drawer): the viewer's path and URL globals set to `data:,`, resource and stylesheet loading off,
 `onDrawioViewerLoad` a no-op so nothing scans the page, a detached `head` while the viewer loads, drawing through
 `Graph.createOffscreenGraph`, math and web fonts off, a guard on the stencil loader (an unknown name returns no stencil
@@ -134,12 +135,29 @@ them. A later viewer update is one command and one sha256 change.
   not in this pull request: those scans and their files are not on this branch's base yet. They are added in a rebase once
   they land.
 - The VSIX size is not measured yet.
-- An empty `:page:` is not ignored with a warning: the common renderer turns an option with no value into the string
-  `"true"`, which then names no page (an unknown-page error).
-- `:page:` on `{figure}` / `{image}` is ignored without a warning; the docs say to use `{drawio}` with `:caption:`.
-- The visual scenarios draw inline `{drawio}` bodies, not `.drawio` files, because the visual harness has no diagram-file
-  workspace; the file forms are covered by the page and host tests.
+- A shared option written with no value (`:caption:`) still reads as the text `true`: the cause is the Markdown parser's
+  fold of an option with no value, global to every unknown directive, so this change only handles it for `:page:`
+  (the common renderer reads a bare value of an option without a list of values as no value).
 - The real VS Code scenarios (click on a file drawing, acceptance) run in the heavy CI only.
+
+## Tools that read `vendor/`
+
+| Tool | Reads it | What it got or will need |
+| --- | --- | --- |
+| `vsce package` | yes | `vendor/**` in `.vscodeignore` (done): only the bundle ships |
+| git line-ending normalisation | yes | `vendor/** -text -diff linguist-vendored` in `.gitattributes` (done) |
+| file-size, import-boundary, unused-export, marker and TypeScript checks, `just --fmt` | no | nothing |
+| semgrep, detect-secrets, plugin-scanner, the Codex ignore list | yes | an exclusion each, reason "unedited third-party files checked by sha256" (see Known gaps) |
+
+## Proposed closing comment for the issue
+
+Proposed text, to be posted only once approved:
+
+> draw.io diagrams now render natively in the preview (PR #<n>): a `drawio` fence, a `{drawio} file.drawio` directive
+> (`:page:` picks a page by name or number), and an image link `![alt](file.drawio)`. The official draw.io viewer
+> (Apache 2.0) is bundled and loaded only on pages with a draw.io diagram; nothing is fetched, and the drawing follows
+> the preview theme. `.drawio.svg` / `.drawio.png` stay plain images. Editing is tracked separately. With the
+> Excalidraw support of #561, this closes the issue.
 
 ## Internal references
 
