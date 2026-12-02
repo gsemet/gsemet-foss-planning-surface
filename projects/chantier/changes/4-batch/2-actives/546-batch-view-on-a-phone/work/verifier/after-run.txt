@@ -64,19 +64,13 @@
   shot: after-0c1d4ee-phone-tap-panel.png
 [phone] lit after a hover (what a tap's mouse events do, kept for the picture): {"cards": "CR-141:hl CR-142:hl CR-144:dim CR-146:hl CR-149:dim CR-143:hl CR-145:hl CR-147:dim CR-148:-", "arrowsLit": ["CR-145>CR-148", "CR-146>CR-148"]}
   shot: after-0c1d4ee-phone-lit.png
+  shot: after-0c1d4ee-phone-lit-full.png
+[phone] lit still on in the tall shot: {"cards": "CR-141:dim CR-142:dim CR-144:- CR-146:dim CR-149:dim CR-143:dim CR-145:dim CR-147:dim CR-148:dim", "arrowsLit": []}
 == [pc] light of CR-148 (waits for CR-141, 142, 143, 145, 146)
 [pc] lit: {"cards": "CR-141:hl CR-142:hl CR-144:dim CR-146:hl CR-149:dim CR-143:hl CR-145:hl CR-147:dim CR-148:-", "arrowsLit": ["CR-145>CR-148", "CR-146>CR-148"]}
   shot: after-0c1d4ee-pc-lit.png
-Exception in callback _ProactorBasePipeTransport._call_connection_lost()
-handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
-Traceback (most recent call last):
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
-    self._context.run(self._callback, *self._args)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
-    self._sock.shutdown(socket.SHUT_RDWR)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+  shot: after-0c1d4ee-pc-lit-full.png
+[pc] lit still on in the tall shot: {"cards": "CR-141:dim CR-142:dim CR-144:dim CR-146:- CR-149:dim CR-143:dim CR-145:dim CR-147:dim CR-148:hl", "arrowsLit": ["CR-146>CR-148"]}
 == [phone] scrollTop assertions
 [phone] after the first show of the Graph: scrollTop 493 (nonzero: True)
 [phone] (b0) at the opening position 493: rotate 375x812 -> 812x375: scrollTop 493
@@ -114,5 +108,29 @@ ConnectionResetError: [WinError 10054] Une connexion existante a dû être ferm�
 [pc] (c1) on Kanban: STATE {'scrollTop': 40, 'headBottom': 58, 'navTop': None, 'progressHeadingTop': None, 'progressHeadingBottom': None, 'tab': 'kanban'}
 [pc] (c2) back on Graph (scrollTop was 40 on Kanban): STATE {'scrollTop': 40, 'headBottom': 58, 'navTop': None, 'progressHeadingTop': 537, 'progressHeadingBottom': 552, 'tab': 'graph'}; scrollIntoView calls 0
 == [phone] no CR in progress: no scroll
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
 [phone] bands with none in progress: ["finished", "coming"]
 [phone] STATE: {'scrollTop': 0, 'headBottom': 50, 'navTop': 755, 'progressHeadingTop': None, 'progressHeadingBottom': None, 'tab': 'graph'}
+== default-tab rule
+[phone, kept tab kanban] selected tab: kanban; localStorage chantier.batchTab afterwards: kanban; address now: ?p=shop-api&v=batch&t=kanban
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[phone, kept tab gantt, address t=graph] selected tab: graph; localStorage chantier.batchTab afterwards: graph; address now: ?p=shop-api&v=batch&t=graph
+[phone, kept kanban, address t=gantt] selected tab: gantt; localStorage chantier.batchTab afterwards: gantt; address now: ?p=shop-api&v=batch&t=gantt

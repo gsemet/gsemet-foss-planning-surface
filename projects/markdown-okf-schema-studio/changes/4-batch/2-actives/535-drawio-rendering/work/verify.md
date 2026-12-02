@@ -1,184 +1,181 @@
-# Verification of CR-535: draw.io diagrams drawn natively in the preview (check of the move 43a29b4..5fe4ab7)
+# Verification of CR-535: draw.io diagrams drawn natively in the preview (round 4, the scan exclusions, order O-48)
 
-Head: 5fe4ab77c2d1de5df785f2edc433d55059b13171
+Head: b7f40827faf2c3804ff8e6a64d5d8c147a5fb962
 
-Judged at 5fe4ab7, the pushed head of PR #570 (draft), restacked on CR-536's head 1744f7e8 by a conflict-resolver.
-The previous verdict, VERIFIED at 43a29b4dd0af68f0233374d7144d564173917298, is kept below as the base of the carried
-claims. Evidence of this round: `work/verifier/evidence/head5fe4ab7/` (logs and four screenshots). Unit and page tests
-ran on the compiled `out/` of the worktree after `npm run compile` and `npm run bundle` at this head.
+Judged at b7f4082, the pushed head of PR #570 (draft, base on the forge CR-536's branch 1744f7e8). The previous judgment,
+NOT VERIFIED at 5fe4ab77c2d1de5df785f2edc433d55059b13171, failed on AC16 only (the security job). Evidence of this round:
+`work/verifier/evidence/head-b7f4082/`; the evidence of 5fe4ab7 stays in `work/verifier/evidence/head5fe4ab7/`.
 
 ```text
-$ git rev-parse HEAD            -> 5fe4ab77c2d1de5df785f2edc433d55059b13171
-$ git ls-remote origin refs/heads/chantier/batch-11/cr-535-draw-io-diagrams-drawn-natively-in-the-p
-5fe4ab77c2d1de5df785f2edc433d55059b13171
+$ git rev-parse HEAD            -> b7f40827faf2c3804ff8e6a64d5d8c147a5fb962
+$ git status --short | wc -l    -> 0       (worktree clean after all my probes; also checked at the end)
 $ gh pr view 570 --json headRefOid,baseRefName,isDraft,state
-{"baseRefName":"chantier/batch-11/cr-527-a-common-diagram-renderer-and-excalidraw","headRefOid":"5fe4ab77c2d1de5df785f2edc433d55059b13171","isDraft":true,"state":"OPEN"}
+{"baseRefName":"chantier/batch-11/cr-536-charts-and-diagrams-take-the-theme-s-col","headRefOid":"b7f40827faf2c3804ff8e6a64d5d8c147a5fb962","isDraft":true,"state":"OPEN"}
+$ git merge-base --is-ancestor origin/main HEAD && echo yes   -> yes   (origin/main is 35b1e0dd, an ancestor of the head)
 ```
 
-## What the move touched (5fe4ab7)
-
-`git range-diff 7140d14f..43a29b4 1744f7e8..5fe4ab7`:
+## Scope of the move 5fe4ab7..b7f4082 (judged at b7f4082)
 
 ```text
-1:  4e0fa11f = 1:  a1d1f87b build: keep the official draw.io viewer as an unedited vendored copy
-2:  f8d8cf32 ! 2:  f5e783a8 feat(render): draw draw.io diagrams natively in the preview
-3:  43a29b4d = 3:  5fe4ab77 docs: name the draw.io pull request in the changelog line
+$ git diff --stat 5fe4ab77..b7f40827
+ .codexignore                 | 2 ++
+ .plugin-scanner-allowed.json | 5 +++++
+ .secrets.baseline            | 6 ++++++
+ .semgrepignore               | 4 +++-
+ test/page/pngPixels.ts       | 2 +-
+ 5 files changed, 17 insertions(+), 2 deletions(-)
 ```
 
-Commits 1 and 3 are patch-identical. In commit 2 the range-diff shows only the conflict files and their context:
-CHANGELOG.md, requirements log, SwRS DIAG-128 (THEN line, Verification notes), the writing skill (Diagrams, Images,
-limits rows), `test/site/e2eGroups.test.ts` (count 538 to 542), `test/visual/scenarioDefinitions1.ts` (both spreads
-kept), `test/visual/scenarioIds.ts` (the four draw.io ids renamed v27-v30 to v31-v34), and `test/visual/drawioScenarios.ts`
-(the same rename). No file of `src/` is in the conflict hunks: the CR's own `src/`, `vendor/`, `scripts/drawio-*`,
-`docs/user` and tests are blob-identical between 43a29b4 and 5fe4ab7:
+Exactly the five files named. I read every hunk (`git diff 5fe4ab77..b7f40827`):
+
+- `.codexignore`: one pattern, `vendor/drawio/`, with a comment giving the reason (unedited third-party, sha256-checked).
+- `.semgrepignore`: one pattern, `vendor/drawio/`, with the reason line; the header comment was reworded from "holds no
+  pattern" to "each pattern added here needs a comment line", which the new one has.
+- `.secrets.baseline`: one detect-secrets filter, `detect_secrets.filters.regex.should_exclude_file` with the single
+  pattern `^vendor[/\\]drawio[/\\]` (anchored at the start, followed by a separator).
+- `.plugin-scanner-allowed.json`: one entry bound to one file and one rule: `vendor/drawio/viewer-static.min.js`,
+  `HARDCODED_SECRET`, with a reason (line 5020 is draw.io's table of AI setting names `gptApiKey`, `geminiApiKey`, `claudeApiKey`).
+- `test/page/pngPixels.ts:18`: a trailing comment `// pragma: allowlist secret (...)` on the PNG signature line; the code
+  of the line is unchanged, so no behaviour changed.
+
+No file of `src/`, `scripts/`, `requirements/`, `docs/` or any other test changed since 5fe4ab7, so the behaviour
+claims AC1 to AC15 judged at 5fe4ab7 are carried (see "Carried claims"). The exclusions are no wider than `vendor/drawio/`
+and that one line.
+
+## Scope proof: the filters hide `vendor/drawio/` and nothing else (judged at b7f4082)
+
+I exported the committed head the way the recipe does (`out/security/tree`, from `just security-scan`), added probe files
+that must be found, and ran the recipe's own commands in that export (the export is under the ignored `out/`; I removed it
+afterwards, and the worktree has no change).
+
+detect-secrets (`detect-secrets scan --all-files --no-verify --baseline .secrets.baseline`, exit 0), probe
+`zz_probe_secret.js` holding an AWS-key-shaped string and a `password = "..."` literal, put in six folders; the baseline's
+results afterwards (`evidence/head-b7f4082/probe-scan-stdout.log`, the listing below is my script's output):
 
 ```text
-$ for f in $(git diff --name-only 7140d14f 43a29b4 -- src vendor scripts/drawio-bundle.mjs scripts/update-drawio-viewer.mjs scripts/drawio-notices.txt test/page test/core test/session test/build test/security docs/user); do compare git rev-parse 43a29b4:$f with 5fe4ab7:$f; done
-DIFF test/core/render/writingSkill.test.ts        (the only difference: CR-536 also edits it; the file passes, see AC14)
-$ sha256sum vendor/drawio/*.js
-c9beaba2221993dcb398802078b7d44222edaa2cfa09b9b1541aa2c846ee948c *vendor/drawio/stencils.min.js
-b17e28a0ba1c598698123eadd2cfeecfd961c1f2678a6ade6f5ddff5f055d5f9 *vendor/drawio/viewer-static.min.js
+src\vendor\drawio\zz_probe_secret.js ['AWS Access Key', 'Secret Keyword']     reported
+src\zz_probe_secret.js               ['AWS Access Key', 'Secret Keyword']     reported
+test\zz_probe_secret.js              ['AWS Access Key', 'Secret Keyword']     reported
+vendor\drawio2\zz_probe_secret.js    ['AWS Access Key', 'Secret Keyword']     reported
+vendor\other\zz_probe_secret.js      ['AWS Access Key', 'Secret Keyword']     reported
+vendor/drawio/ entries in the baseline: []                                    (the probe in vendor/drawio/ is hidden, as are the real files)
 ```
 
-Files both CR-536 and CR-535 changed that git merged without conflict: `.vscodeignore`, `CONTRIBUTING.md`,
-`esbuild.mjs`, `justfile`, `test/visual/capture.py`. The build, the bundle tests and `just check` below exercise them.
-
-## AC0, AC11: vendored bytes, the bundle (5fe4ab7)
-
-The two sums above equal `vendor/drawio/SOURCE.json` and the upstream sums recorded at 43a29b4 (carried from 43a29b4:
-the three upstream files downloaded at tag v32.7.10 gave the same sums; the files are blob-identical now).
-`npm run bundle` at the head, then:
+semgrep (the recipe's flags: `--config .semgrep/ --project-root . --semgrepignore-v2 --no-git-ignore`), probes
+`zz_probe_semgrep.{js,ts}` holding `eval(v)`, put in `vendor/drawio/`, `vendor/drawio2/`, `src/vendor/drawio/`, `test/`
+(`evidence/head-b7f4082/probe-semgrep-result.txt`):
 
 ```text
-9241861 out/bundle/drawioPreview.js ; 15103 out/bundle/drawio/LICENSE ; 3442567 out/bundle/plantumlPreview.js   (equal to 43a29b4)
-$ node --import ./scripts/register-myst-patches.mjs --test out/test/core/render/drawioForms.test.js out/test/core/render/diagramKinds.test.js out/test/core/render/diagramFigures.test.js out/test/session/drawioScript.test.js out/test/page/modules/drawioStructure.test.js out/test/build/bundleSplit.test.js out/test/build/drawioBundle.test.js out/test/core/render/writingSkill.test.js out/test/site/e2eGroups.test.js
-ℹ tests 74  ℹ pass 74  ℹ fail 0  ℹ skipped 0        (evidence/head5fe4ab7/run-unit-drawio.log)
+findings at: src\vendor\drawio\zz_probe_semgrep.{js,ts}, test\zz_probe_semgrep.{js,ts}, vendor\drawio2\zz_probe_semgrep.{js,ts}
+scanned files: src\vendor\drawio\*, test\*, vendor\drawio2\*       (nothing under vendor/drawio/: probes and the real files are skipped)
+Findings: 6 (6 blocking)
 ```
 
-These cover AC1 to AC4 (kind, image link, `:page:`, refusals), AC8 (script loaded only with a draw.io figure), AC11
-(bundle split, build stops on a vendor mismatch, build reads from the repository), AC14 (writing skill) and the e2e group
-count. The by-hand build failure on one appended byte (`evidence/build-vendor-check.log`) is carried from 43a29b4: the
-`drawioBundle` test "a vendored file that differs from SOURCE.json stops the build" passes at this head. PASS.
+So both pattern filters stop at `vendor/drawio/` (a sibling `vendor/drawio2/`, a nested `src/vendor/drawio/`, `src/` and `test/`
+are still scanned and reported). `.codexignore` is the Codex ignore list (not a scan whose findings I can probe); its one
+pattern is the same path. The plugin-scanner entry is bound to one file and one rule. PASS.
 
-## AC5, AC6, AC7, AC9, AC10, AC12: page behaviour on top of CR-536 (5fe4ab7)
+## AC16: the security scan at the head (judged at b7f4082)
+
+The spec (`03-change-spec.md`, "Security scans", and AC16) puts `just security-scan` passing at the head among the gates.
+
+1. Forge. `gh pr checks 570` (`evidence/head-b7f4082/pr-checks.txt`), run 46817069731, `headSha` b7f40827faf2c3804ff8e6a64d5d8c147a5fb962, conclusion success:
 
 ```text
-drawioCsp:     tests 4  pass 4  fail 0   drawio step 0 facts: bundle 9241861 bytes, script load 75 ms, three pages drawn in 97 ms, window names added: 924
-               drawio step 0 theme route A facts: auto: dark look 388 light / 6038 dark of 6527; simple: same; none: margin 8.0
-drawioPage:    tests 15 pass 15 fail 0   (errors, pages, theme redraw, compressed page, unavailable script)
-drawioExport:  tests 2  pass 2  fail 0   (light and dark page)
-drawioClick:   tests 4  pass 4  fail 0
-excalidrawCsp: tests 2  pass 2  fail 0
-chartCsp:      tests 19 pass 19 fail 0   (16 at 43a29b4, CR-536 added 3; the shared chartPage.ts serves Vega, Mermaid, Excalidraw and draw.io)
+security pass 1m51s; checks pass 4s; static pass 7m16s; static-windows pass 12m39s; visual pass 8m4s; visual-2 pass 7m56s;
+viewer-graph pass 2m31s; report pass 55s; integration, acceptance, stress, gallery, perf-547, toc-loop, release-check, pages,
+release, tag-release: skipping (the PR path)
 ```
 
-Logs: `evidence/head5fe4ab7/run-<name>.log`. Same figures as at 43a29b4 (pixels 388 / 6038, margin 8, 924 names). The same
-NOT SHOWN as before: no real VS Code window scenario for a draw.io click (AC10 is proved on the simulated host).
+   The job log of `security` (job 143241253995, `evidence/head-b7f4082/ci-security-summary.log`, only the summary lines kept):
+
+```text
+detect-secrets 1.5.0: 11 high (new 0, allowed 11, stale allowances 0)
+semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1433 files scanned, scan warnings: 2
+plugin-scanner 3.61.0: 0 critical, 5 high, 0 medium, 0 low, 0 info (new 0, allowed 5, stale allowances 0)
+plugin manifest check: passed
+security-scan: passed for commit 449149fc4a3c00e2fd40745257cbbd29cec8e753 (blocking findings 0, failures 0)
+```
+
+   (449149fc is the pull request's merge ref that CI checks out, as `004de501` was in the red run at 5fe4ab7; the run's `headSha` is the head.)
+
+2. Local, by me, in the worktree at the head (`evidence/head-b7f4082/just-security-scan.log`, first line the head, last line `exit=0`):
+
+```text
+$ (git rev-parse HEAD; just security-scan; echo exit=$?)
+b7f40827faf2c3804ff8e6a64d5d8c147a5fb962
+detect-secrets 1.5.0: 11 high (new 0, allowed 11, stale allowances 0)
+semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1433 files scanned, scan warnings: 2
+plugin-scanner 3.61.0: 0 critical, 5 high, 0 medium, 0 low, 0 info (new 0, allowed 5, stale allowances 0)
+plugin manifest check: passed       (43 passed)
+security-scan: passed for commit b7f40827faf2c3804ff8e6a64d5d8c147a5fb962 (blocking findings 0, failures 0)
+exit=0
+```
+
+   The 214 findings of 5fe4ab7 (205 + 3 + 4 detect-secrets in `vendor/drawio/`, 1 plugin-scanner `HARDCODED_SECRET`, 1 detect-secrets
+   at `test/page/pngPixels.ts:18`) are gone; the totals "allowed 11 / allowed 5" are the base's own allowed findings (as at 5fe4ab7
+   the base had "allowed 11" and "allowed 4"; the 5th plugin-scanner allowance is the new `viewer-static.min.js` entry).
+   The Driver's log `work/gates/security-scan-b7f40827.log` gives the same summary. PASS.
+
+## The sha256 guard (judged at b7f4082)
+
+`evidence/head-b7f4082/sha256-guard.log`. Clean worktree, `node ... --test out/test/build/drawioBundle.test.js`: tests 4, pass 4,
+fail 0. Then one byte appended to `vendor/drawio/viewer-static.min.js` (in the worktree, restored at once with
+`git checkout -- <file>`):
+
+```text
+ M vendor/drawio/viewer-static.min.js        sha256 07f27d80... (was b17e28a0...)
+ℹ tests 4  ℹ pass 1  ℹ fail 3                exit=1
+Error: vendor/drawio/viewer-static.min.js does not match SOURCE.json (expected 5320668 bytes, sha256 b17e28a0...; found 5320669 bytes, sha256 07f27d80...). The vendored files are never edited: restore them, or run `just update-drawio TAG`.
+# restored   git status --short: 0 lines   sha256 b17e28a0... (the recorded sum)
+```
+
+The guard fails on any edit of a listed vendored file; it runs in `just check` (`unit`). Known gap, written in the PR body's
+"Known gaps" and confirmed by reading `readDrawioVendor`/the test: a file added to `vendor/drawio/` and `SOURCE.json` itself are
+unguarded (and the scans skip the folder); the PR body names a follow-up test (the folder holds exactly `SOURCE.json` and its
+listed files). Not part of this round's scope (O-48). PASS for what the order asked ("a test or script that fails if a vendored file changes").
+
+## The PR description (judged at b7f4082, read from the forge)
+
+`gh pr view 570 --json body,updatedAt` (updated `2026-12-02T05:26:34Z`; `evidence/head-b7f4082/pr-body.md`):
+
+- Known gaps: the first bullet says the sha256 guard does not check `SOURCE.json` or a file added to the folder, "while the
+  secret scans skip the folder", left to a follow-up. The old gap "exclusions are not in the PR because the scans are not on
+  its base" is gone. Matches what I proved above.
+- "Tools that read `vendor/`": the semgrep / detect-secrets / plugin-scanner / Codex row says "an exclusion each (done)", with
+  the same paths I read in the diff, the one `HARDCODED_SECRET` entry, the pragma in `pngPixels.ts` and the guard test. Accurate.
+- Test plan: boxes checked for the tests, requirements, changelog, local gates ("`just check` passed at `b7f4082`; `just preflight`
+  ... passed at `b7f4082`"), and review ("all four rounds approved"); the CI box is unchecked ("pending at `b7f4082`").
+  Backed by the chantier log of CR-535 (`log CR-535`): r1 FIX-REQUIRED then r2 approved at 7140d14f, r3 approved at f8d8cf32,
+  r4 inspector approved at 5fe4ab7, committed as b7f4082; the Driver's `just preflight` log
+  `work/gates/preflight-b7f40827.log`: first line `head b7f40827faf2c3804ff8e6a64d5d8c147a5fb962`, line 6481 `security-scan:
+  passed for commit b7f40827...`, last line `exit=0` (static stage on Windows). `just check` log `work/gates/check-b7f40827.log` exists.
+- No sha7 in the body names a commit outside this head's history (the Driver's `ship` warnings about 43a29b4 were fixed in the
+  body now on the forge).
+- Follow-up (not a failure): the "CI green" box can be checked now: the non-heavy CI is green at the head (run 46817069731).
+
 PASS.
 
-## AC12, AC13, AC16 (static part): `just check` at the head (5fe4ab7)
+## Carried claims (AC1 to AC15)
 
-`(git rev-parse HEAD; just check)` in the worktree, log `evidence/head5fe4ab7/just-check.log`, first line
-`5fe4ab77c2d1de5df785f2edc433d55059b13171`, last line `exit=0`:
+`carried from 5fe4ab7: only 5 scan-config files and a pragma changed since`. The diff above shows no file of `src/`, `scripts/`,
+`vendor/`, `docs/`, `requirements/` or any other test changed. Carried, with their SHA:
 
-```text
-check-boundaries: passed (436 modules)   check-limits: passed (1475 files, 0 on the size baseline)   check-settings: passed (21 settings)
-unit:      ℹ tests 5801  ℹ pass 5794  ℹ fail 0  ℹ skipped 7
-contracts: ℹ tests 116   ℹ pass 116   ℹ fail 0
-security tests (test:security): ℹ tests 56 pass 56 fail 0;  release tests: 398 passed in 101.97s
-requirements-lint: use case diagrams: 97 StRS checked, all parse (Mermaid 12.2.0)
-```
-
-The check includes `format`, `compile`, `check-min-vscode`, `check-exports`, `check-markers`, `clip-kit-test`,
-`release-notes-check` and `requirements-lint`; none failed. The 7 skipped are the Windows-only skips named at
-43a29b4 (the 8th, a requirements-report map test, is not skipped here). PASS for `just check`. I did not run
-`just preflight`; the Driver's gate at 43a29b4 is carried only for what the move did not touch, and the move touched
-the files above, so the claim stands on `just check` and CI below.
-
-## AC15: visual scenarios, renumbered (5fe4ab7)
-
-The scenarios were renamed, not re-taken by the Coder; I took them. `npm run visual:render` (exit 0), then
-`uv run --no-sync --group docs python test/visual/capture.py --scenario <id> ...` (900 px pane):
-
-```text
-passed: diagrams/v31-drawio-cream-900       passed: diagrams/v32-drawio-dark-900
-passed: diagrams/v33-drawio-broken-cream-900 passed: diagrams/v34-drawio-broken-dark-900
-{"status": "passed", "scenario_count": 4, "screenshot_count": 4}
-CR-536's own: passed: diagrams/v27-chart-theme-light-900, v28-chart-theme-dark-900, v30-chart-theme-restricted-light-900   (still pass beside the renamed ones)
-```
-
-Four images in `evidence/head5fe4ab7/`: `after-v31-drawio-cream-900.png` (five drawn pictures, caption, float right at 40 %),
-`after-v32-drawio-dark-900.png` (light strokes on the dark page, the `none` file on a white panel),
-`after-v33-drawio-broken-cream-900.png` and `after-v34-drawio-broken-dark-900.png` (two errors with reasons, source panels,
-text after stays readable). I opened all four: none shows a username or the home folder. The unique ids: `grep` of
-`test/visual/scenarioIds.ts` shows v27-v30 are CR-536's `chart-theme` ids and the four draw.io ids are v31-v34 (no clash;
-the `e2eGroups` test above, which checks unique ids and the count 542, passes). The "before" images of 43a29b4's
-round (`work/verifier/evidence/before-v27..v30-*.png`, 7140d14f) are still the before of the same scenarios under their
-old numbers. The CI `visual` and `visual-2` jobs pass at the head (run 46806631016). PASS.
-
-## AC16: gates, the security scan: FAILED at the head (5fe4ab7)
-
-The spec (`03-change-spec.md` "Security scans", lines 139 to 162, and AC16, line 501) puts `just security-scan` (or
-`just ci-security`) passing at the head among the gates, with one exclusion per tool for `vendor/drawio/`, and says: "If
-CR-529 is not on main when this CR starts, the Coder adds these entries in a rebase once CR-529 lands". The restack put
-CR-529's scan under this CR (`git log 7140d14f..1744f7e8` holds `669d358c ci: scan for secrets and dynamic code on every
-pull request`, `b9b50df7 build: pin the security scan tools and write their rules`). The move did not add the entries:
-`git diff --name-only 1744f7e8 HEAD -- .semgrepignore .secrets.baseline .plugin-scanner-allowed.json .codexignore`
-prints nothing. At 43a29b4 the scan was not on the branch, so this was not a failing check then; now it is.
-
-`gh pr checks 570` at the head (workflow run 46806631016, `headSha 5fe4ab77c2d1de5df785f2edc433d55059b13171`):
-
-```text
-security fail 1m37s; checks fail 4s; static pass 7m31s; static-windows pass 10m13s; visual pass 8m1s; visual-2 pass 7m28s;
-viewer-graph pass 2m2s; report pass 40s; integration, acceptance, stress, gallery, perf-547, toc-loop, release-check,
-pages, release, tag-release: skipping
-```
-
-The job log (`evidence/head5fe4ab7/ci-security-46806631016.log`, from `gh api repos/gsemet/markdown-okf-schema-studio/actions/jobs/143206205807/logs`):
-
-```text
-security-scan: FAILED for commit 004de5013046fd133e6d4b856369a1f591eb5811 (blocking findings 214, failures 0)
-error: recipe `ci-security` failed with exit code 1
-BLOCKING by tool and file (grep '^BLOCKING' | sort | uniq -c):
-  205 detect-secrets vendor/drawio/stencils.min.js
-    3 detect-secrets vendor/drawio/viewer-static.min.js
-    4 detect-secrets vendor/drawio/SOURCE.json
-    1 plugin-scanner vendor/drawio/viewer-static.min.js (HARDCODED_SECRET, high; line 5020)
-    1 detect-secrets test/page/pngPixels.ts:18 (Hex High Entropy String: the PNG signature "89504e470d0a1a0a")
-```
-
-Every one of the 214 findings is in a file this CR adds (`vendor/drawio/`, `test/page/pngPixels.ts`); none is on
-the base. So the check is red because of the CR, not red on the default branch. The tool summary lines of the same log
-(`ci-security-46806631016.log`, lines 565 to 567): `detect-secrets 1.5.0: 224 high (new 213, allowed 11, stale allowances 0)`,
-`semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1433 files scanned` (the 14 are in `src/page/` files of the base, none in a
-draw.io file, and no semgrep line is BLOCKING), `plugin-scanner 3.61.0: ... (new 1, allowed 4, stale allowances 0)`.
-So the missing entries are the detect-secrets ones (213, one is the PNG signature in the CR's own test file) and the
-plugin-scanner one (`HARDCODED_SECRET` on `viewer-static.min.js`); semgrep passes. I could not run `just security-scan` locally:
-
-```text
-$ just security-scan
-security-scan: detect-secrets is missing from .venv/security; run 'just dev'
-error: recipe `security-scan` failed with exit code 1      (evidence/head5fe4ab7/just-security-scan.log)
-```
-
-I did not run `just dev` (it installs the toolchain); the proof is CI's log at the head. The PR body (Known gaps,
-line 143) still says the exclusions are not in the PR because the scans are not on its base: that is no longer true
-of the branch, whatever the forge's base ref says. FAILED: AC16 is not met at 5fe4ab7.
-
-## Carried claims
-
-- Carried from 43a29b4: the PR description's numbers (bundle 9,241,861 bytes, 921 to 924 names, pixels 388 / 6038, margin
-  8 px) match this round's figures; the description follow-ups 1 to 5 of the previous verify.md (placeholders for
-  screenshots and VSIX size, `just preflight` pending, `PR #<n>`, changelog box) are not re-judged: the body was last
-  updated `2026-12-02T03:59:50Z`, before this restack's CI; the VSIX size I measured then (about 4.19 MB) is unchanged
-  because `drawioPreview.js` and the LICENSE are byte-identical.
-- Carried from 43a29b4: AC2/AC3 page side, AC4 label and AC5 route A facts were re-run above, not carried.
+- AC0, AC11 (vendored bytes, the bundle, the sha256 build stop), AC1 to AC4 (forms, kinds, `:page:`, refusals), AC8 (script only with a
+  draw.io figure), AC14 (writing skill): judged at 5fe4ab77; 74 unit tests, `drawioBundle` tests also re-run clean at b7f4082 above (4 of 4).
+- AC5, AC6, AC7, AC9, AC10, AC12 (page behaviour on top of CR-536): judged at 5fe4ab77 (drawioCsp 4, drawioPage 15, drawioExport 2,
+  drawioClick 4, excalidrawCsp 2, chartCsp 19, all passing; theme pixels 388 / 6038, margin 8 px, 924 window names).
+- AC12, AC13 (`just check`): judged at 5fe4ab77 (exit 0); the Driver's `just check` at b7f4082 passed (`work/gates/check-b7f40827.log`),
+  and CI `static` and `static-windows` pass at the head.
+- AC15 (visual scenarios v31 to v34): judged at 5fe4ab77 (four images checked, no username or home folder); CI `visual` and `visual-2` pass at the head.
+- The PR description's figures (bundle 9,241,861 bytes, 921 to 924 names, 388 / 6038, margin 8 px, VSIX about 4.17 MB): carried from 5fe4ab7 and 43a29b4.
 
 ## Not shown
 
-- A real VS Code window click scenario for a draw.io drawing (AC10).
-- `just preflight` at 5fe4ab7: not run (static stage on Windows; `just check` is what I ran). The heavy CI (`heavy=true`)
-  has no run at 5fe4ab7: the last heavy run is 46799080438 at 43a29b4.
-- `just security-scan` locally: the tool environments are missing, see AC16.
+- A real VS Code window click scenario for a draw.io drawing (AC10): proved on the simulated host only.
+- The heavy CI (`heavy=true`: integration, acceptance, stress) has no run at this head: the last is 46799080438 at 43a29b4; the
+  round touched scan configuration only.
+- `just preflight` was not run by me: I cite the Driver's gate log (head line, `exit=0`) and ran `just security-scan` myself.
+- The three upstream files were not downloaded again this round (carried from 43a29b4).
 
-NOT VERIFIED
+VERIFIED

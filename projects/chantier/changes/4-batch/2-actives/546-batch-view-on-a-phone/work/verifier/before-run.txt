@@ -1,0 +1,36 @@
+Using CPython 3.15.2
+Creating virtual environment at: C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-546-base\.venv
+   Building chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-546-base
+      Built chantier @ file:///C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-546-base
+Installed 33 packages in 1.09s
+== [phone] 375x812 fresh context, no t= (before fd348eb)
+[phone] opening STATE: {"scrollTop": 0, "headBottom": 50, "navTop": 739, "progressHeadingTop": null, "progressHeadingBottom": null, "tab": "kanban"}
+[phone] layout: {"kpis": [{"label": "Slots", "box": [12, 176, 182, 285], "subVisible": true, "meterVisible": false}, {"label": "Working", "box": [194, 176, 363, 285], "subVisible": true, "meterVisible": false}, {"label": "Handed back ready", "box": [12, 297, 182, 416], "subVisible": true, "meterVisible": false}, {"label": "Spent", "box": [194, 297, 363, 416], "subVisible": true, "meterVisible": true}], "kpiTops": [176, 297], "tabs": [12, 931, 397, 950], "tabSelected": "kanban", "graph": null, "graphWidth": null, "gscrollOverflowsX": null, "gcol": [12, 931, 397, 1861], "prs": [12, 432, 397, 911], "prsVisible": true, "docOverflowX": true}
+  shot: before-fd348eb-phone-open.png
+  shot: before-fd348eb-phone-full.png
+  shot: before-fd348eb-phone-top.png
+== [pc] 1400x860 fresh context, no t= (before fd348eb)
+[pc] opening STATE: {"scrollTop": 0, "headBottom": 58, "navTop": null, "progressHeadingTop": null, "progressHeadingBottom": null, "tab": "kanban"}
+[pc] layout: {"kpis": [{"label": "Slots", "box": [280, 143, 543, 247], "subVisible": true, "meterVisible": false}, {"label": "Working", "box": [555, 143, 818, 247], "subVisible": true, "meterVisible": false}, {"label": "Handed back ready", "box": [830, 143, 1093, 247], "subVisible": true, "meterVisible": false}, {"label": "Spent", "box": [1105, 143, 1368, 247], "subVisible": true, "meterVisible": true}], "kpiTops": [143], "tabs": [280, 263, 968, 282], "tabSelected": "kanban", "graph": null, "graphWidth": null, "gscrollOverflowsX": null, "gcol": [280, 263, 968, 1293], "prs": [988, 263, 1368, 742], "prsVisible": true, "docOverflowX": false}
+  shot: before-fd348eb-pc-open.png
+  shot: before-fd348eb-pc-kanban-default.png
+  shot: before-fd348eb-pc-graph.png
+  shot: before-fd348eb-pc-graph-full.png
+== [1024x768] layout on the Graph tab
+[1024] graph box [281, 366, 913, 989] width 632; gcol [280, 307, 592, 1026]; PR column [612, 307, 992, 786]; tiles 4 in tops [172]
+  shot: before-fd348eb-w1024-graph.png
+== [1800x900] layout on the Graph tab
+[1800] graph box [281, 322, 1367, 945] width 1086; gcol [280, 263, 1368, 967]; PR column [1388, 263, 1768, 742]; tiles 4 in tops [143]
+  shot: before-fd348eb-w1800-graph.png
+  shot: before-fd348eb-phone-graph-tab.png
+  shot: before-fd348eb-phone-graph-tab-full.png
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant

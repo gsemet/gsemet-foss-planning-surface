@@ -1,0 +1,10 @@
+findings at: ['src\\vendor\\drawio\\zz_probe_semgrep.js', 'src\\vendor\\drawio\\zz_probe_semgrep.ts', 'test\\zz_probe_semgrep.js', 'test\\zz_probe_semgrep.ts', 'vendor\\drawio2\\zz_probe_semgrep.js', 'vendor\\drawio2\\zz_probe_semgrep.ts']
+scanned files: 8
+src\vendor\drawio\zz_probe_secret.js
+src\vendor\drawio\zz_probe_semgrep.js
+src\vendor\drawio\zz_probe_semgrep.ts
+test\zz_probe_semgrep.js
+test\zz_probe_semgrep.ts
+vendor\drawio2\zz_probe_secret.js
+vendor\drawio2\zz_probe_semgrep.js
+vendor\drawio2\zz_probe_semgrep.ts
