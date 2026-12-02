@@ -165,3 +165,52 @@ Other claims re-checked against the diff: the starter table (14 cards, all in th
 Failed: Blast radius byte growth (stack driver's +347 put on the CR-folder roles, and "the other roles' briefs do not change in size" false for it).
 
 NOT VERIFIED
+
+## Description pass 3 (1fbcdeb)
+
+Posted description read with `gh --repo gsemet/chantier pr view 540 --json body,title,headRefOid`: `headRefOid` `1fbcdebb8f1e6bf789d6f35d3fcc4428738f0997` (equals `git rev-parse HEAD`). Only the Blast radius byte sentence changed since pass 2; the other sections are carried from 1fbcdeb: same head, same text, held in passes 1-2 (re-read: the starter table, the facts sample, Autonomous decisions, Known gaps, Changes and Test plan agree with the diff).
+
+Brief bytes re-measured, each worktree with its own code (`chantier.__file__` printed under each worktree's `src/`), from `skills/chantier/scripts/cli`: `uv run --no-sync --project <worktree> python -m pytest -p no:cacheprovider -q -s tests/test_brief_bytes.py -k each_roles`, base in the CR-553 worktree (`git rev-parse HEAD` = `ee292cad514415157529887a7c42a2b5d3b5027b`, clean), head here; both `18 passed, 2 deselected`. Re-run at the head on cr-driver, coder, inspector: same figures.
+
+| role | base | head | delta |
+| --- | --- | --- | --- |
+| stack-driver | 7373 | 7720 | +347 |
+| cr-driver | 8189 | 8299 | +110 |
+| release-driver | 7559 | 7668 | +109 |
+| coder, conflict-resolver, debugger, investigator, verifier | 4042, 3974, 3720, 3925, 5521 | 4191, 4123, 3869, 4074, 5670 | +149 each |
+| inspector | 4469 | 4529 | +60 |
+| chief-of-staff | 9272 | 9380 | +108 |
+| foreman | 6848 | 6907 | +59 |
+| qa-driver, spec-writer, spec-critic, board-griller, retro-critic, demo-explorer, griller | 3424, 3050, 2862, 2861, 2762, 2888, 5638 | same | 0 |
+
+Card deltas (`git show <sha>:skills/chantier/references/<card> | wc -c`): cr-driver 5178→5228 (+50), release-driver 4850→4899 (+49), coder 1682→1771 (+89), inspector 2109→2109 (0), foreman +59, chief-of-staff +108, stack-driver +347. The remaining +60 on every CR-folder brief is the `work:` line (the inspector's +60 is that line alone). Pass 2's head figures (cr-driver 8239, workers +89, inspector 0) left that line out; they were wrong, and the rewritten sentence was built on them.
+
+Blast radius byte sentence:
+- "The stack driver's brief grows by about 350 bytes": holds (+347).
+- "the CR Driver's, the release Driver's and the workers' ... by under 100": fails (+110, +109, +149).
+- "(except the inspector's, which is unchanged)": fails (+60, its `work:` line).
+- "the Foreman's and the Chief of Staff's by under 110": holds (+59, +108).
+- "the other roles' briefs do not change in size": holds (qa-driver and the six others, 0).
+
+Test plan "pinned figures raised ... rounded up to the next 100": holds, every head figure is at or under its pin (cr-driver 8299 ≤ 8300, verifier 5670 ≤ 5700, coder 4191 ≤ 4200, inspector 4529 ≤ 4600, ...).
+
+Failed: Blast radius byte growth (CR Driver +110, release Driver +109, workers +149, not under 100; the inspector +60, not unchanged). A right wording: stack driver about 350, the workers about 150, the CR and release Drivers and the Chief of Staff about 110, the inspector and the Foreman about 60, the others unchanged.
+
+NOT VERIFIED
+
+## Description pass 4 (1fbcdeb)
+
+Posted description read with `gh --repo gsemet/chantier pr view 540 --json body,title,headRefOid` (saved: `work/verifier/pr-body-pass4.json`, body as `work/verifier/pr-body-pass4.md`): `headRefOid` `1fbcdebb8f1e6bf789d6f35d3fcc4428738f0997`, equal to `git rev-parse HEAD` in the worktree. `diff` of the posted body against `work/pr-body.md` (CR removed): no difference.
+
+Brief bytes re-measured at the head: `uv run --no-sync --project <worktree> python -m pytest -p no:cacheprovider -q -s tests/test_brief_bytes.py -k each_roles` from `skills/chantier/scripts/cli`: `18 passed, 2 deselected`, the same 18 head figures as pass 3 (cr-driver 8299, release-driver 7668, stack-driver 7720, coder 4191, conflict-resolver 4123, debugger 3869, investigator 4074, verifier 5670, inspector 4529, chief-of-staff 9380, foreman 6907, the seven others unchanged). Base figures carried from pass 3 (ee292ca: same base commit, not re-run).
+
+Blast radius byte sentence, against pass 3's deltas:
+- "The stack driver's brief grows by about 350 bytes": +347, holds.
+- "the workers' (inspector excepted) by about 150": coder, conflict-resolver, debugger, investigator, verifier +149 each, holds.
+- "the CR Driver's, the release Driver's and the Chief of Staff's by about 110": +110, +109, +108, holds.
+- "the inspector's and the Foreman's by about 60": +60, +59, holds.
+- "the other roles' briefs do not change in size": qa-driver, spec-writer, spec-critic, board-griller, retro-critic, demo-explorer, griller 0, holds.
+
+Rest of the description re-checked briefly against the diff and passes 1-3 (Summary, Deliverables and starter table, facts sample, the seven host rows, Autonomous decisions, Known gaps with its UNVERIFIED line, Changes, Human decisions, Test plan, CI and gates at `1fbcdeb`): carried from 1fbcdeb: same head, these sections' text unchanged since pass 3 and held there. No wrong claim found.
+
+VERIFIED

@@ -31,7 +31,7 @@ It comes from the function that makes the CR's work folder, so there is one answ
 
 Grade: 1
 
-Card wording, seven host rows of means text (three in the Claude Code host, four in the Copilot host), one facts line and its tests; a plain `git revert` restores the previous cards and brief. The stack driver's brief grows by about 350 bytes (its new bullet), the CR Driver's, the release Driver's and the workers' (except the inspector's, which is unchanged) by under 100, the Foreman's and the Chief of Staff's by under 110, and the other roles' briefs do not change in size.
+Card wording, seven host rows of means text (three in the Claude Code host, four in the Copilot host), one facts line and its tests; a plain `git revert` restores the previous cards and brief. The stack driver's brief grows by about 350 bytes (its new bullet), the workers' (inspector excepted) by about 150, the CR Driver's, the release Driver's and the Chief of Staff's by about 110, the inspector's and the Foreman's by about 60, and the other roles' briefs do not change in size.
 
 ## Autonomous decisions
 
