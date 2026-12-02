@@ -11,13 +11,13 @@ What a phone user gets (375 x 812, the board on its fictional demo; numbers meas
 | Page | Before | After |
 |---|---|---|
 | Triage, collapse a P1 box | swiped column offset 289 -> 0 (jumps back to the first column) | main 0 = 0, swiped column 289 = 289, column body 120 = 120 (kept) |
-| Batch, a data redraw (head `7766717`, base redone: the graph is one vertical column with no sideways scroll, `.gscroll` 349 = 349) | graph scroll 150 -> 0 at the old base | `.main` scroll 120 -> 120 on the graph, kanban and cards tabs (measured at `f365afc`, `7766717` is a clean rebase of it); kanban board 575 / 926 / 351 -> unchanged |
+| Batch, a data redraw (head `e625836`, base redone: the graph is one vertical column with no sideways scroll, `.gscroll` 349 = 349) | graph scroll 150 -> 0 at the old base | `.main` scroll 120 -> 120 on the graph, kanban and cards tabs (measured at `f365afc`, `7766717` and `e625836` are clean rebases of it); kanban board 575 / 926 / 351 -> unchanged |
 | Home | five tiles on three rows | four tiles on one row |
 | History, page height | 968 px, no switch | 673 px (chronological), 706 px (by state) |
 | Shell | page 100vh, bottom bar fixed over the content (73 px bar, 62 px reserved; toast 1 px and selection bar -3 px from the bar) | page 100dvh, the bar takes its own room and is as tall as its token (73 px); the last item of Notifications, PRs and Dashboard ends above the bar; toast clears it by 12 px, selection bar by 8 px |
 | Triage layout | page 1674 px tall, columns do not scroll, heads static | page 739 px (no page scroll), columns scroll in themselves, lane heads sticky, last column in two halves |
 
-Screenshots after the change, 375 x 812, the board on its fictional demo (before at the base `55f9b451` is given by the numbers above; no before screenshots were taken). Each is carried from `314ae01`: the head moved to `7766717` by a conflict-resolved restack, after which the CR's own patch differs in one hunk only (`js/views/home.js`'s `render`, the Project block of CR-544), and the pictures were not retaken. There is no Home screenshot: the old one predates the Project block that now sits under the tiles, and a new one would show the plan path (see Known gaps).
+Screenshots after the change, 375 x 812, the board on its fictional demo (before at the base `55f9b451` is given by the numbers above; no before screenshots were taken). Each is carried from `314ae01`: the head moved to `7766717` by a conflict-resolved restack, and to `e625836` by a clean rebase, after which the CR's own patch differs in one hunk only (`js/views/home.js`'s `render`, the Project block of CR-544), and the pictures were not retaken. There is no Home screenshot: the old one predates the Project block that now sits under the tiles, and a new one would show the plan path (see Known gaps).
 
 | Triage: sticky heads | Triage: the last column's two halves |
 |---|---|
@@ -79,11 +79,11 @@ The board is usable on a phone: nothing jumps, every page scrolls to its end, Tr
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): eight parametrized checks of `tests/test_board_phone.py`; the first six were run against the base client and fail there, the two bar-height and Home-only checks fail on the first version of this change and cannot hold on the base (its bar has no height)
-- [x] Local gates: `just check` at `f365afc` (3310 passed, 39 skipped; second verification's run), at `7766717` carried from `f365afc`: clean rebase; `just eval-dry-run` (26 of 26 cases as expected) carried from `314ae01`: restacks since (the CI job `just eval-dry-run` is SUCCESS at `f365afc` in the verification's record)
-- [x] Evidence: before at the base `55f9b451`, after measured at `f365afc` (phone-size run of the demo, numbers above), at `7766717` carried from `f365afc`: clean rebase; screenshots carried from `314ae01` (Home dropped, see Known gaps)
+- [x] Local gates: `just check` at `f365afc` (3310 passed, 39 skipped; second verification's run), at `7766717` carried from `f365afc`: clean rebase, at `e625836` carried from `7766717`: clean rebase; `just eval-dry-run` (26 of 26 cases as expected) carried from `314ae01`: restacks since (the CI job `just eval-dry-run` is SUCCESS at `f365afc` in the verification's record)
+- [x] Evidence: before at the base `55f9b451`, after measured at `f365afc` (phone-size run of the demo, numbers above), at `7766717` carried from `f365afc`: clean rebase, at `e625836` carried from `7766717`: clean rebase; screenshots carried from `314ae01` (Home dropped, see Known gaps)
 - [x] Review: approved at `314ae01` (carried from `55f9b45`: the reviewed tree was committed unchanged)
-- [ ] Verified: re-verification pending at `7766717` (second judgment at `f365afc`: code and tests hold; its description findings are fixed in this text)
-- [ ] CI at `7766717`: pending (`gh pr checks 524`: all five jobs pending when read); at `f365afc` the verification's record reads `just check` ubuntu and windows, `just eval-dry-run` and `just scenario` SUCCESS (macos still running then)
+- [ ] Verified: re-verification pending at `e625836` (second judgment at `f365afc`: code and tests hold; its description findings are fixed in this text)
+- [ ] CI at `e625836`: pending (`gh pr checks 524`: all five jobs pending when read); at `f365afc` the verification's record reads `just check` ubuntu and windows, `just eval-dry-run` and `just scenario` SUCCESS (macos still running then)
 
 ## Internal references
 
