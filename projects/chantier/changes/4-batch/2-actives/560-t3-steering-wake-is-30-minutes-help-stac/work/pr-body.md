@@ -21,7 +21,7 @@ The two lines added to `help stack`, after the bullet that describes the stack a
 - When one PR remains, the CLI does not give the plain `ready-to-merge` ask: that CR keeps `stacked`, so `asks "ready-to-merge <cr>"` is refused (`not alone (open: <cr> (stacked))`) and `judge` prints `no ask:`. Its readiness goes up as `asks "stack-ready-to-merge <cr> <pr>"`, which the CLI accepts, or as the plain ask with `--outside-stack "O-<k>: <why>"` on an open order that carries the user's word.
 ```
 
-What the CLI does for a stack down to one CR, measured at the base head `55215b48` on a prepared stack batch (three CRs, the first two merged, the third handed back): `asks "ready-to-merge"` is refused with exit 2 (`batch-01 is a stack and CR-103 is not alone (open: CR-103 (stacked))`); `judge` prints `no ask:` and routes to `forge-stack show`, then `asks "stack-ready-to-merge …"`; the shape line reads `alone asks: refused`; `asks "stack-ready-to-merge"` is accepted.
+What the CLI does for a stack down to one CR, measured on the base's code (the CLI source is the same at the head `a9707e0`) with a prepared stack batch (three CRs, the first two merged, the third handed back): `asks "ready-to-merge"` is refused with exit 2 (`batch-01 is a stack and CR-103 is not alone (open: CR-103 (stacked))`); `judge` prints `no ask:` and routes to `forge-stack show`, then `asks "stack-ready-to-merge …"`; the shape line reads `alone asks: refused`; `asks "stack-ready-to-merge"` is accepted.
 
 ## Blast radius
 
@@ -62,10 +62,10 @@ A T3 Code Foreman on the shipped default is woken at most every 30 minutes by it
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the two tests above
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): the two tests above
+- [x] Local gates at `a9707e0`: `just check` pass (3577 passed, 39 skipped); the long gate `just scenario` pass
+- [ ] Evidence: before at `23187bd`, after at `a9707e0`
+- [x] Review: approved at `a9707e0` (carried from `30a84bc`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
