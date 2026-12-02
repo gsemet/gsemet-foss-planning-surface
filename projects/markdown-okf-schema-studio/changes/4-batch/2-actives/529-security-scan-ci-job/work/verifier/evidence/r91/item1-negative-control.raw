@@ -5,3 +5,118 @@ scratch commit 5ce6129e50ffbdec11b3cd74f933f4c87d8a12ff on top of 91dfe7dd2bd4f2
  + urllib3==2.8.0
  + uvicorn==0.55.0
 === just ci-security (negative control)
+The --semgrepignore-v2 flag is no longer needed!
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 3393 files with 9 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  ts                5    1235          Custom       9                                                                   
+  js                4      78                                                                                           
+  python            3      72                                                                                           
+  <multilang>       1      23                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 15 (15 blocking)
+ • Rules run: 9
+ • Targets scanned: 1408
+ • Parsed lines: ~99.9%
+ • No ignore information available
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 9 rules on 1408 files: 15 findings.
+                    
+                    
+┌──────────────────┐
+│ 15 Code Findings │
+└──────────────────┘
+                                          
+    src\page\features\frontmatterEditor.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+           61┆ existing.insertAdjacentHTML("beforebegin", markup);
+            ⋮┆----------------------------------------
+           64┆ main.insertAdjacentHTML("afterbegin", markup);
+                                        
+    src\page\features\frontmatterMenu.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+           66┆ button.innerHTML = icon;
+            ⋮┆----------------------------------------
+          121┆ confirm.innerHTML = icons.add;
+                                        
+    src\page\features\tableCellEditor.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+          375┆ button.innerHTML = icon;
+                                
+    src\page\modules\codeCopy.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+           37┆ button.innerHTML = copyIcon;
+            ⋮┆----------------------------------------
+           56┆ created.innerHTML = copyIcon;
+            ⋮┆----------------------------------------
+           76┆ created.innerHTML = copied ? checkIcon : refusedIcon;
+                                    
+    src\page\modules\contentMorph.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+          161┆ container.innerHTML = html;
+            ⋮┆----------------------------------------
+          165┆ template.innerHTML = html;
+                                   
+    src\page\modules\editPalette.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+          614┆ button.innerHTML = icons[action.icon] ?? "";
+                               
+    src\page\modules\findBar.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+          160┆ element.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"
+               focusable="false">${icon}</svg>`;                               
+                                  
+    src\page\modules\sideBySide.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+          396┆ template.innerHTML = message.html;
+                                 
+    src\page\modules\slashMenu.ts
+    ❯❱ semgrep.js-page-html-write
+          ❰❰ Blocking ❱❱
+          HTML written into the page. Check that every part of it is escaped or sanitised.
+                                                                                          
+          297┆ icon.innerHTML = entry.icon;
+                                   
+    test\page\excalidrawCsp.test.ts
+   ❯❯❱ semgrep.js-string-timer
+          ❰❰ Blocking ❱❱
+          A timer given a string runs it as code. Pass a function.
+                                                                  
+          121┆ await page.evaluate(() => { setTimeout("window.__evalRan = true", 0); });
+
