@@ -81,19 +81,25 @@ CI at 566ab5b: `gh pr checks 567` lists `checks, report, static, static-windows,
 
 DIAG-005 "Known issues" (lines 134-137) holds: the Sankey author colour equal to a Tableau10 colour; more than 8 nodes repeat unevenly; the multiply rule stays in the diagram style sheet; the treemap leaf labels lose their inline style under the policy. Confirmed on the drawn data: at base and head the leaf label `Pear` (author `color:#ffffff`) draws rgb(59,59,59), so the author's label colour on a leaf does not win; the author's leaf and section fills, and the section label colour, do. The spec's row 11 and its chartCsp case cover the fill and the section label; the leaf label colour is a pre-existing limit, disclosed in the PR body.
 
-## The PR description as posted on the forge: FAIL (NOT VERIFIED)
+## The PR description as posted on the forge, third pass (same head 566ab5b): PASS
 
-`gh pr view 567 --repo gsemet/markdown-okf-schema-studio --json body` compared with `work/pr-body.md` (`diff`): the forge body differs and is inconsistent with the head:
-1. It says "Four visual scenarios (`diagrams/v23`-`v26`)": the ids at the head are `v27`-`v30` (`test/visual/chartThemeScenarios.ts`; the local file `work/pr-body.md` was corrected, the forge copy was not).
-2. Both the forge body and `work/pr-body.md` say "`just check` (unit 5630 pass ...) ... at the rebased head": the rebased head's run is 5747 tests (the gate log; the conflict-resolver note).
-3. Both say "Before/after screenshots ... come from the visual CI run and are attached to the pull request": the PR has no comment (`.comments | length` = 0) and no image in its body; nothing attached.
-4. Both say the changelog line gets its PR number "once the PR exists": the CHANGELOG already ends `PR #567`.
-The rest of the body matches the diff (changes, known gaps, grade, requirement list).
+First pass (body with v23-v26, 5630, screenshots "attached", stale changelog sentence): failed on those four points.
+Second pass: `gh pr view 567 --repo gsemet/markdown-okf-schema-studio --json body,headRefOid,isDraft` → headRefOid 566ab5b95f0f499b758ee5876926776890e00c9e (= worktree HEAD), draft. Re-checked at that head:
+- Fixed, v27-v30: body says `diagrams/v27`-`v30`; ids in `test/visual/chartThemeScenarios.ts` are v27-v30. OK.
+- Fixed, changelog: body says the line "ends with its CR and pull request references"; CHANGELOG ends `(CR-536 chart-theme, PR #567)`. OK.
+- Fixed, screenshots: the claim is now "screenshots are in the visual job's artifacts". `gh run download 46786561692 -n e2e-visual-attempt-1 -n e2e-visual-2-attempt-1` (to `work/scratch/artifacts-46786561692/`) holds `v27-chart-theme-light-900.png`, `v28-...dark`, `v29-...export-html-dark--export.png`, `v30-...restricted-light`. OK. (Artifact images not opened by me; the PR itself no longer carries any.)
+- New before/after table, each number against `evidence/mermaid-drawn-*.summary.txt` (and the `.json`): page background rgb(31,31,31) OK; section before `rgb(0, 0, 0)` 0.6, lum 0.0038 ("0.004") OK; after `#4daafc` 0.25, lum 0.0505 ("0.05") OK; leaf before `rgb(0, 0, 0)` 0.3, lum 0.0079 ("0.008") OK; after `#4daafc` 0.2, lum 0.0407 ("0.04") OK; Sankey node fills before `#4e79a7 #f28e2c #e15759 #76b7b2 #59a14f`, after `#4daafc #f0a85c #6fcf97 #e57a93 #a78bda` OK; links `multiply` before, `normal` after OK.
+- New Known gap, dark Vega tree labels: matches my observation of v28/v29 screenshots at 566ab5b. OK.
+- Review box: "inspector approved at 566ab5b95f0f499b758ee5876926776890e00c9e" matches the CR notes (move fd0015c..566ab5b approved); "earlier rounds approved at 4ba47b91": STATUS.md "r3 approved at 4ba47b9177691fbf35edcde7ae28c9840b79d060" (a pre-rebase SHA, not an ancestor of HEAD; stated as earlier, accepted).
+- CI box: matches `gh pr checks 567` and run 46786569280 `success` at 566ab5b9. OK. Gates: `just preflight` static stage exit 0 (`work/gates/preflight-566ab5b.log`, first line `head 566ab5b9...`, last `exit=0`). OK.
+- Second pass found one failure, the unit count ("5747 pass" against 5747 tests, 5739 pass, 8 skipped). Third pass: `gh pr view 567 --repo gsemet/markdown-okf-schema-studio --json body,headRefOid` → headRefOid 566ab5b95f0f499b758ee5876926776890e00c9e (= worktree HEAD); `grep -n "unit 5"` on the body → line 80 `unit 5747 tests, 5739 pass, 8 skipped, 0 fail`, which equals `work/gates/preflight-566ab5b.log` lines 6002-6009 (`tests 5747 / pass 5739 / fail 0 / skipped 8`). OK. `diff` of the forge body with `work/pr-body.md`: only a trailing blank line differs. No `v23`, `5630` or "once the PR exists" left (grep: none).
+The rest of the body matches the diff.
 
 ## Not run
 
 - CI heavy jobs (integration, acceptance, stress) and the Linux visual baselines: cited from the forge only.
 - The full `just check` / `just preflight`: cited from the gate log, not re-run (the targeted tests, requirements lint and no-merge-commits were run by me).
 - No before-capture of the four visual scenarios (the base has no such scenarios); the before is the decoded base drawing above.
+- The CI artifact screenshots were listed by file name, not opened.
 
-NOT VERIFIED
+VERIFIED

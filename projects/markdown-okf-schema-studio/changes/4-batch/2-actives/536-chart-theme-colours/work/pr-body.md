@@ -77,7 +77,7 @@ diagrams group would need the matching update.
       `chartTheme`, `mermaidTheme`, `vegaChart`, `mermaidPreviewEntry`.
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (ends with its CR and pull
       request references)
-- [x] Local gates: `just check` (unit 5747 pass, 0 fail; requirements lint, boundaries, limits, exports, markers, security) and `check-no-merge-commits`, and `just preflight` (static stage on Windows, exit 0) at the pushed head; the four visual scenarios also captured locally on Windows
+- [x] Local gates: `just check` (unit 5747 tests, 5739 pass, 8 skipped, 0 fail; requirements lint, boundaries, limits, exports, markers, security) and `check-no-merge-commits`, and `just preflight` (static stage on Windows, exit 0) at the pushed head; the four visual scenarios also captured locally on Windows
 - [x] Review: inspector approved at 566ab5b95f0f499b758ee5876926776890e00c9e (the rebase onto the moved base); the earlier rounds were approved at 4ba47b91
 - [x] CI green: `gh pr checks` at 566ab5b: checks, report, static, static-windows, viewer-graph, visual, visual-2 pass; the heavy run (`heavy=true`) at the same head is a success
 
