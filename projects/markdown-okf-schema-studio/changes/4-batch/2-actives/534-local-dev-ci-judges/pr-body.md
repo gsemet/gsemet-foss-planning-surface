@@ -60,8 +60,8 @@ Developers get one run that reports every failing step. No visual change.
 ## Blast radius
 
 Grade: **2**. `check` is the local and CI static gate; a bug in the runner would hide a failing step.
-The runner's exit code is the failed steps' count, tests cover it, and `git revert` restores the
-previous recipe.
+The runner exits 1 when any step failed, tests cover it, and `git revert` restores the previous
+recipe.
 
 ## Test plan
 
