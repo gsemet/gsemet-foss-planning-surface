@@ -43,7 +43,7 @@ Grade: **1** — read-only display. One optional key added to the status index (
 ## Known gaps
 
 - No screenshot of the pane from a real session.
-- No screenshot of Home yet.
+- No screenshot of Home yet; both screenshots will hide the user name and the home folder.
 
 <details>
 <summary>Details</summary>
@@ -69,11 +69,11 @@ Users see the full Project path (and Plan path when planned in a surface) in the
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `tests/test_status_index_services.py`, `tests/test_board.py`, `tests/test_board_web_menu.py`, `hooks/register.test.tsx`
-- [ ] Local gates at `<sha7>`: `just mod`, `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `9e3e5d3`: `just mod` (123 pass), `just check` (3143 passed, 39 skipped), `just eval-dry-run` (26 of 26)
+- [ ] Evidence: screenshots pending (see Known gaps)
+- [x] Review: approved at `9e3e5d3` (reviewed as the uncommitted diff over base `55f9b45`; committed unchanged)
+- [ ] Verified at `9e3e5d3` (pending)
+- [ ] CI green at `9e3e5d3` (pending)
 
 ## Internal references
 
