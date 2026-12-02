@@ -1,0 +1,33 @@
+commands: take, round, note, phase, gate, push, ship, handback, handoff, lease, wait, msg, next, host, help
+session-shell: a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the forge; a step that is the user's
+lease: a `--lease` refusal, `claim lost`, a lease `not confirmed`, a wait over 3 minutes
+refused-push: `push <cr>` exit 4, a force push or rebase the host refuses
+refused-push-answer: the `take` note after a push that was refused
+restart: a `take` note `resume:`, `rebase:` or `context:`
+steering-messages: a message from or to the steering session
+trouble-worker: a worker refused, ended, out of format or too long; a dirty coder
+trouble-remote: a remote command or a CI job that fails on the infrastructure
+trouble-gate: a long gate to stop
+trouble-git: a git command run in the wrong place
+ci: CI runs on the pushed head
+ci-no-check: the forge lists no check
+ci-beside-gate: a pipeline job named as the long gate, the `ci: beside the long gate` line
+conflicts: a `ship` refused, a carry, a resolved conflict, the early push
+conflicts-early-push: a rebase of a CR with a PR that needs a long gate
+conflicts-local-gate: a rule that asks a local run
+handback-other: a hand-back out of the ordinary
+handback-refused: a hand-back that is refused
+handback-gate-draft: `--no-gate`, a waived long gate, a PR in draft
+closing: the pushed-head `VERIFIED`, a context near 115,000 tokens
+pr-extras: `archive: in the PR at <path>`, images
+pr-images: an image to keep or upload
+retake: a first `take` that shows a `PR:` link, a `rebase:` note
+retake-stack: a CR placed on another CR's branch
+retake-notes: a note `unhold:`, `rebase: <cr> dropped`, `rebase: mode`, `folded:`
+cr-workers: starting a worker, its prompt, its reply
+cr-rounds: a round, a matrix, the board's write paths, an `APPROVE`, a `FIX-REQUIRED`
+cr-review-step: an extra review step of `Team:` to brief
+cr-ship: the commit, the checks before the first push, a matrix probe, the PR, `ship`, the `verifier`
+cr-handback: the ready hand-back
+cr-prompt: a worker's prompt lines, `phase`, a reply to check
+host-subagent-signs: what the host says of a subagent

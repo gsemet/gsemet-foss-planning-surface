@@ -48,11 +48,11 @@ CI workflow and the `ci-*` targets change, and the release gate (`tag-release`) 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: `SwRS-MDOKFSTUDIO-CORE-076` updated, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: `SwRS-MDOKFSTUDIO-CORE-076` updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check` (5616 unit tests, 411 Python build tests)
-- [ ] Review
+- [x] Local gates: `just preflight` at ca02290 (its static stage on Windows, `just check` included), exit 0; the real-window stages run in CI
+- [x] Review: inspector approved at ca02290 (carried from 86dc457)
 - [ ] CI green
 
 ## Known gaps
