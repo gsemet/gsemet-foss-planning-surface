@@ -176,21 +176,28 @@ exit 0
 `just check` ran on this machine (Windows) only.
 
 ## 11. The PR description matches the diff and its proofs name this head. FAIL
+SHA 89aecc56 (re-judged; the head is unchanged, `git rev-parse HEAD` and `gh pr view 515 --json headRefOid` both
+`89aecc5600ba9e6f3a3fc5446a5d51824b6d4fab`; `gh run view 46826847587 --json headSha,conclusion` -> same SHA, `success`;
+`gh pr checks 515`: just check on three systems, eval-dry-run and scenario all pass). The live body
+(`verifier/evidence/pr-body-live2.md`) equals `work/pr-body.md` apart from one trailing blank line.
 
-SHA 89aecc56. `gh pr view 515 --json body` (copy: `verifier/evidence/pr-body-live.md`) is `work/pr-body.md` apart from one
-trailing blank line. Checked against `git diff HEAD~1 HEAD`:
-- key, check, live loader, `read_fallback`, `fallback:` line, `ci_check.py` (the removed `_ci` body and the new `ci_key`
-  body are the same lines), `docs/proofs/<host>.md` (+6 lines each), cards and rules listed: match the diff.
-- FAILS, "The byte ceilings of six briefs are raised ... each measured": at this head
-  `git diff HEAD~1 HEAD -- skills/chantier/scripts/cli/tests/test_brief_bytes.py | grep -E '^[-+] +"'` shows four ceilings
-  moved, not six: `debugger 3_700 -> 3_800`, `verifier 5_500 -> 5_600`, `chief-of-staff 8_900 -> 9_100`, `foreman 6_700 -> 6_800`
-  (stack-driver and qa-driver, raised at `fd6529a`, are not raised here: the new base cut them).
-- Test plan boxes name `fd6529a` ("Local gates at `fd6529a`", "Evidence ... after at `fd6529a`", "Verified at `fd6529a`",
-  "CI green at `fd6529a`") and none says `carried from <sha7>: <reason>`; the head is `89aecc5`, after a conflict-resolved move.
+Fixed since the earlier pass, checked:
+- `git diff HEAD~1 HEAD -- .../test_brief_bytes.py | grep -E '^[-+] +"'`: `debugger 3_700 -> 3_800`, `verifier 5_500 ->
+  5_600`, `chief-of-staff 8_900 -> 9_100`, `foreman 6_700 -> 6_800`: four ceilings, as the description now says.
+- The Test plan's proofs name `89aecc5` (gates, evidence, CI) or `carried from fd6529a: <reason>` (the local dry run,
+  the review); the Verified box is unchecked, pending. Known gaps still true; no `hooks/`, `types/` or `status.py` change
+  in `git diff HEAD~1 HEAD --name-only`, so no screenshot owed.
 
-Known gaps still true at this head (no real switch run; the board page does not show the list); no screenshot owed
-(no `hooks/` or `status.py` change in `git show --stat HEAD`).
-A description found NOT VERIFIED cancels an earlier VERIFIED (`help verifier-description`): the Driver fixes the
-sentence (four briefs) and the Test plan's SHAs, then a later pass says VERIFIED.
+STILL FAILS (`help verifier-description`, "a role name is the doer of the work outside Internal references";
+`pr-template.md` "The rules" and check 3):
+- Test plan, "Local gates" bullet (body line 84): "`just check` pass (3250 passed, 39 skipped, the verifier's run)".
+- Test plan, "Evidence" bullet (body line 85): "the verifier judged the claims again at the head".
+Both name the Verifier as the one who did the work, in the Details block, outside Internal references. (The other role
+names, Chief of Staff, Foreman, Griller, are product terms of this change and pass.) Also the "Verified" bullet's
+"(the pass at `89aecc5` found this description inconsistent; refreshed here)" narrates the review process; it reads as
+internal and should be dropped with the fix.
+The Driver rewords those two sentences (for example "`just check` pass at the head (3250 passed, 39 skipped)" and "after
+at `89aecc5`: the claims judged again at the head ..."), then a later pass says VERIFIED. Claims 1 to 10 are unaffected:
+the head is the one they were judged at.
 
 NOT VERIFIED
