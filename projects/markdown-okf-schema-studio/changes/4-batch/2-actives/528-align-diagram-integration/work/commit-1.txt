@@ -1,0 +1,12 @@
+feat(render): show Mermaid, PlantUML and chart files like any diagram
+
+A Mermaid diagram, a PlantUML diagram or a Vega or Vega-Lite chart can now
+be kept in its own file and shown by a directive or an image link, with
+the same options as a figure: alternative text, width, alignment, caption
+and label. A file that cannot be read gives one clear message, and a
+changed file is drawn again.
+
+Mermaid, PlantUML and chart errors share one layout, and the source panel
+opens on a failed diagram whatever way it was written.
+
+Assisted-by: Claude:Sonnet-5.5

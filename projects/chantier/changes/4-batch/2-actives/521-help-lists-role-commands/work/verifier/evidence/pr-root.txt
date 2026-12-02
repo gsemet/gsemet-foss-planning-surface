@@ -1,0 +1,245 @@
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+
+The chantier team's CLI.
+
+positional arguments:
+  <command>          one of the commands below
+
+options:
+  -h, --help         show this help message and exit
+  --version          show program's version number and exit
+  --project PROJECT  the project's folder in a planning surface
+                     (`<surface>/projects/<name>`, or the bare name); omitted:
+                     the project's own .agents/changes/, or the surface's only
+                     project
+  --profile PROFILE  the profile (`chantier login`) that runs this command on
+                     its server, or `local` to run it here; omitted: the
+                     default profile, for the projects it was logged in for
+  --skill SKILL      the chantier skill's folder, needed when this code runs
+                     from uv's cache (a plugin install); omitted:
+                     CHANTIER_SKILL_DIR, else the folder this code lives in
+
+session:
+  preflight           check P1, P4–P8, P10 and P12; exit 2 if any fails (P10
+                      only warns)
+  init                create the empty stage folders of the planning folder
+                      and its .gitignore; changes nothing else
+  seat                the repository's Chief of Staff session: show, take or
+                      leave the seat
+  rules               the project's instruction file and the files it links
+  playbook            the agent and model each role runs, from chantier.yaml
+                      (or, with --batch, as the batch opened); exit 2 if the
+                      file is invalid
+  host                how this host does a capability, from the plugin's host
+                      rows; with no capability, every row
+  help                print a help topic whole, the rare case a refusal or a
+                      line named; with no topic, list them; --for lists one
+                      role's; reads only the plugin's cards, needs no batch
+                      and no project
+  brief               write one role's start brief (its card, the floor, its
+                      unit's facts, its host rows (a worker's whole, the other
+                      roles' by name)) in the git folder and print the short
+                      prompt that points at it; it records nothing and renews
+                      no lease
+  access              explain, read-only, why this session may or may not
+                      write the planning folder, claim a CR or push its
+                      branch; it changes nothing and renews no lease
+
+backlog:
+  file                file a request in the inbox
+  triage              move an inbox, backlog or 3-ready CR to a priority of
+                      the backlog, to 3-ready, or back to the inbox; or mark a
+                      grilled CR for the running batch; --abandon and
+                      --restore run abandon and restore
+  summary             the CR's condensed JSON (title, summary, origin, labels,
+                      group): lint lists what is missing or late, set stores
+                      what an agent wrote, label and group link CRs
+  validate            check the whole planning folder: stages, CR folders,
+                      outside archives' names, summary.json's format, missing
+                      or late summaries, broken links, a planning surface's
+                      chantier.yaml naming a long gate's command (ignored: a
+                      gap); exit 0 with gaps, 3 on errors, 1 when it cannot
+                      run
+
+batch:
+  open                open a batch: each prepared CR gets its folder, and a
+                      branch and worktree name; with no CR the batch is born
+                      paused
+  order               the user's word, recorded at once; the Foreman does what
+                      needs its hands
+  status              one line per CR, the open orders (untouched, then
+                      applied), the unread asks; --refresh: the live facts;
+                      its line says `heartbeat N min` (since the last
+                      `--refresh --epoch`), `never` or `stopped`
+  asks                the Foreman's asks still unread; with text, record one
+                      (a readiness ask marks the CR's earlier unread one
+                      read); in a stack batch, a per-CR ready-to-merge is
+                      refused while another CR of the stack has an open PR or
+                      a stacked CR is open; a CR not in the stack's chain asks
+                      alone; --outside-stack "O-<k>: <why>" records it on an
+                      open order on that CR that carries the user's word
+  cost                price the Foreman's transcript and its subagents
+  retro               draft: the retro's draft points from the batch's events
+                      (asks, blocks, refusals, Driver restarts, red gates,
+                      cost outliers), each with `home:`, `count:` and `why not
+                      code:` for the author; printed, or appended to
+                      `retro.md` with `--write` when it has no draft section;
+                      it files no point
+  close               refused while anything of the batch runs (a held agent,
+                      the current Foreman included, whose transcript shows it
+                      still runs, or that cannot be read); the session's other
+                      subagents and replaced Foremans are listed, never a
+                      block; prints the final cost and what deleting a paused
+                      batch would remove; --yes deletes it; --stopped NAME
+                      passes a held agent that stopped without its hand-back,
+                      on the user's word
+  cancel              stop a dropped CR's processes, mark it cancelled and
+                      move it where its drop order said
+
+steering:
+  foreman             the Foreman claims its epoch (set) and records its
+                      transcript
+  next                read-only advice: with `--epoch`, what the steering
+                      session has due; with `<cr>`, that CR's next step; with
+                      neither, the Chief of Staff's view. It records nothing,
+                      renews no lease and reads no forge
+  judge               the steering session's ask to the user for a CR handed
+                      back, worded from the record (its readiness word, gaps,
+                      gate, waits, owed items); `--record` records it as
+                      `asks` does; it decides no merge and no take-back
+  conflicts           the Foreman's early conflict check of a parallel batch,
+                      at a ready hand-back: the CR against each other ready PR
+                      on the default branch, by `git merge-tree` only; notes
+                      each conflict on the CR and prints the one ask to send
+  agents              map a CR (or stack) to its agent id
+  msg                 a Driver tells the batch's steering session (the
+                      Foreman, or the Chief of Staff in direct mode) through
+                      its watcher: anomaly and blocked wake it, a note waits
+                      for its next wake; msg --read: the steering session's
+                      unread messages (runs inbox)
+  stack               the stack's order, as its driver set it
+  forge-stack         create: the stack batch's stack as it stands (the bottom
+                      CRs with a PR, drafts on top), on GitHub its native
+                      stack, on GitLab the chain of MRs each targeting the one
+                      below, bottom to top, a release above the CRs it waits
+                      for; show: read it back, one line per failed check (exit
+                      2), else `stack #N ready to merge:`; rebuild: make the
+                      forge's stack match the record (GitHub unstacks,
+                      retargets and creates again, GitLab retargets); unstack:
+                      dissolve the open stacks that hold the batch's PRs and
+                      retarget each open PR to the base the record gives; any
+                      mode
+  pause               pause the batch once its work is done: refused while
+                      anything is live or already paused; prints the cost to
+                      date
+
+unit:
+  take                a Driver takes the CR (or `stack`): the slot, then its
+                      facts
+  round               count a round of the CR (exit 5 past the budget or the
+                      limit); its facts
+  note                a line in the CR's record, shown in its STATUS.md
+  phase               record the step the CR is at, shown by the status, the
+                      board and the pane
+  gate                run the long gate, by the names chantier.yaml's
+                      long_gate.commands gives, in the CR worktree, as many at
+                      once as chantier.yaml's long_gate.parallel (1 by
+                      default), the others wait their turn: the next merge's
+                      first, then those moved first, then arrival order;
+                      --stop stops this CR's running one; --first --epoch
+                      moves a waiting one first
+  push                push the CR's own recorded `chantier/*` branch from its
+                      worktree with `git push --force-with-lease`: chantier's
+                      own update of the CR's branch after a rebase, declared
+                      legitimate by this command, with the lease held; never
+                      another branch, never `--force`, never `--no-verify`, no
+                      forge call
+  ship                record the PR the Driver opened or updated, with its
+                      base and draft state read from the forge; say what is
+                      off; in a stack or series batch, refused (nothing
+                      recorded) for a CR whose branch does not hold the
+                      recorded head of the CR below it
+  verdict             the Verifier's verdict on the CR's worktree head:
+                      VERIFIED or "NOT VERIFIED"
+  handback            a Driver's end: ready <link> or blocked <reason>
+  handoff             the CR's facts, for any agent; changes nothing (with
+                      --lease: renews it)
+  lease               a unit's lease: `lease <unit>` shows it, `lease <unit>
+                      renew --lease <n>` renews it, `lease <unit> hold --lease
+                      <n> [--minutes N]` keeps it live for N minutes (1 to 90,
+                      45 by default) and runs nothing
+  wait                a CR's typed waits: list, `<cr> add <type>`, `<cr> clear
+                      <id>`
+  release             release driver: start an attempt, go for an irreversible
+                      action, published
+
+board:
+  board serve         serve the board's API and the web client (or another UI:
+                      --ui) on this machine (on the local network with --host
+                      or chantier.yaml's board.host: network), behind a key;
+                      --restart: stop the running board cleanly, after its
+                      writer's last cycle, then serve on this build
+  board webui         print the web board's link, with its key; start the
+                      surface server, detached, when none runs (it stops by
+                      itself 30 minutes after its last client)
+  board live          watch a running board live in the terminal, read-only
+                      toward it: counts, projects and Drivers, the flow of
+                      events, the tasks with their lease time left; a mouse
+                      drag resizes the side columns, kept in live.json
+  board login         log in to a chantier server (the link `chantier webui`
+                      prints): afterwards every command for the projects named
+                      runs on that server; with no link, list the profiles;
+                      --profile NAME names the profile (default `default`)
+  board logout        forget a profile (the default one, or the one --profile
+                      NAME names): commands run here again
+  board watch         wait in the background for the events of this project,
+                      subscribed to the surface server (chantier serve): the
+                      forge's (merges, CI red on a PR ready to merge), the
+                      board's writes (backlog, configuration) and the issue
+                      events an outside poller writes, with or without a
+                      batch; with no server running it starts one, detached,
+                      when the project's seat is this session's, else it ends
+                      and says why; every event is addressed (its audience:
+                      project, role:<name>, cr:<id>, session:<key> or user)
+                      and a watcher reads the lines for it: the project's, its
+                      own session's and each --for value; 20 s after the last
+                      new event for it that wakes, and no sooner than
+                      events.wake_every after its start or its last telling,
+                      it tells the events it gathered and ends, or with
+                      --stream prints them with a still watching line and runs
+                      on; it ends when the project's seat is another
+                      session's, and, while no batch runs and none is paused
+                      with an open PR, 2 h after the latest of its start, its
+                      last event that wakes and the last moment such a batch
+                      ran or was paused so; run by the session that the
+                      running or paused batch records as its Foreman, it is
+                      the Foreman's watcher: it reads only that batch's merge,
+                      red-CI and wait-met lines, starts no server (it ends at
+                      once when none runs), and never ends on the seat but
+                      when the batch records another Foreman or closes; the
+                      server alone reads the forge, every 20 s while observed;
+                      --once --after SEQ prints the journal's lines for it
+                      past SEQ and exits
+  sync                the surface's writer: show its state, or `now` to ask
+                      for a cycle at once
+  journal             append one event an outside poller read on a tracker to
+                      this project's journal: only issue@1, only for an issue
+                      a CR's issue: line names; --json - reads the payload
+                      from stdin; journal interests: what the CRs wait for
+                      (runs interests)
+
+old names, still accepted:
+  abandon <item>             = triage <item> --abandon
+  restore <item> [--slug S]  = triage <item> --restore [--slug S]
+  park <cr>                  = order park <cr>
+  inbox [--read SEQ|all]     = msg --read [SEQ|all]
+  interests                  = journal interests
+  log <cr>                   = handoff <cr> --log
+  serve                      = board serve
+  webui                      = board webui
+  live                       = board live
+  login                      = board login
+  logout                     = board logout
+  watch                      = board watch

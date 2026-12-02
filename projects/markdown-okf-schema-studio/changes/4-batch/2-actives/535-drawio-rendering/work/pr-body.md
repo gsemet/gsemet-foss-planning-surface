@@ -82,7 +82,7 @@ added to `window` and none overwrites an existing one.
 | `drawioPreview.js` | 9,241,861 bytes (limit 10 MB; `plantumlPreview.js` 3.44 MB) |
 | Script load, in the page test | 76 to 124 ms |
 | First drawing of `pages.drawio` (its 3 pages, one after the other) | 101 to 162 ms |
-| VSIX growth | _to be measured_ |
+| VSIX growth | about 4.17 MB (`drawioPreview.js` compressed in the package: 4,167,854 bytes; the package is 13.63 MB; `vendor/` is not packaged) |
 
 The theme route is **A**: `color-scheme: dark | light` on the SVG root, produced by the viewer's own export, resolves
 `light-dark()` in a data: SVG `img` and in the HTML export. Pixel check: in a dark preview, the default strokes and text
@@ -109,7 +109,7 @@ them. A later viewer update is one command and one sha256 change.
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the pull request number is added once the PR is opened)
-- [ ] Local gates: `just check` (unit 5,752 pass, 0 fail, 8 skipped of 5,760); `just preflight`: _pending_
+- [ ] Local gates: `just check` (unit 5,752 pass, 0 fail, 8 skipped of 5,760); `just preflight` (static stage on Windows): passed
 - [ ] Review
 - [ ] CI green
 
@@ -134,7 +134,6 @@ them. A later viewer update is one command and one sha256 change.
 - The security-scan exclusions for `vendor/drawio/` (semgrep, detect-secrets, plugin-scanner, the Codex ignore list) are
   not in this pull request: those scans and their files are not on this branch's base yet. They are added in a rebase once
   they land.
-- The VSIX size is not measured yet.
 - A shared option written with no value (`:caption:`) still reads as the text `true`: the cause is the Markdown parser's
   fold of an option with no value, global to every unknown directive, so this change only handles it for `:page:`
   (the common renderer reads a bare value of an option without a list of values as no value).

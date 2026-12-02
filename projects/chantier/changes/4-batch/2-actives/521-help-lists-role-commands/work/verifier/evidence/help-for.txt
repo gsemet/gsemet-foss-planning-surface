@@ -1,0 +1,14 @@
+== cr-driver
+commands: take, round, note, phase, gate, push, ship, handback, handoff, lease, wait, msg, next, host, help
+session-shell: a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the forge; a step that is the user's
+lease: a `--lease` refusal, `claim lost`, a lease `not confirmed`, a wait over 3 minutes
+exit 0
+== chief-of-staff
+commands: init, playbook, brief, open, order, status, asks, note, triage, close, cancel, foreman, next, msg, host, help
+session-shell: a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the forge; a step that is the user's
+lease: a `--lease` refusal, `claim lost`, a lease `not confirmed`, a wait over 3 minutes
+exit 0
+== board-griller
+commands: summary, access, rules
+no topic for board-griller; help lists them all
+exit 0
