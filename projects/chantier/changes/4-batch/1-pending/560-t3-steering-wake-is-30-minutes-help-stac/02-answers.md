@@ -9,3 +9,5 @@ Owner order (2026-12-02): « Corriges et refait un run. Il faut un support nicke
 - Q5 Tests: structure test on the t3code row, the heartbeat card and the config default agreeing at 30 minutes; a `help stack` case.
 
 Grilled enough: yes.
+- Q6 (taken for the owner) The gap (the last CR of a shrunk stack keeps its `stacked` flag, so `asks "ready-to-merge"` is refused and only `--outside-stack` lets it through) is filed by the Chief of Staff as a separate inbox item beside this CR, not in this batch; line 2 of `help stack` states what the CLI does at its head.
+- Q7 (taken for the owner) The search for 15-minute quotes covers the repository only, not the planning surface's files.

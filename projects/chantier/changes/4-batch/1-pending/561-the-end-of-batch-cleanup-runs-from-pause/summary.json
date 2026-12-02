@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "End-of-batch cleanup runs from pause and clears merged CRs' agents",
+  "summary": "The cleanup of merged CRs' worktrees and branches also runs from pause and, cleaning only, from agents set stack - once every CR has ended; order merged clears a handed-back CR's agent; the Verifier stops its probe app before its verdict.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b6e58b2a513fc3f121087d7df6ec7e8184a29a374e10930022b9058815fa0255",
+    "02-answers.md": "6432fd517e79395b405f3e8298eef7fca1ea21aeea5eb0fc1430779a3e173bb3",
+    "03-change-spec.md": "dd9007d48a82c0b280a9715c1e1a5dbe5ec5e4bb78e5941cdfe624a2a3552535",
+    "intake/request.md": "b6e58b2a513fc3f121087d7df6ec7e8184a29a374e10930022b9058815fa0255"
+  },
+  "summarized": "2026-12-02T19:25:43Z"
+}

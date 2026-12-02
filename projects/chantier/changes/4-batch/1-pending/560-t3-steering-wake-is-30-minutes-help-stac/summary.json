@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "T3 steering wake is 30 minutes; help stack explains a stack of one",
+  "summary": "Specified: T3 Code's shipped steering wake 15m to 30m in config, host row, heartbeat card and docs; help stack gains two lines on a stack of one PR, stated as far as the CLI allows.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "03b569e25266c4638adf9683277d2fd19355a2500d0e1e3d86b6a2c84b8cb560",
+    "02-answers.md": "66769a8cce06bb18c617d32e24e93e33ac055327294c33cfefa774702a848b95",
+    "03-change-spec.md": "0803042c835b5abc7af0e0c8edbeb9a2b0fb03b86e9e201ad60a1383d7fee33a",
+    "intake/request.md": "03b569e25266c4638adf9683277d2fd19355a2500d0e1e3d86b6a2c84b8cb560"
+  },
+  "summarized": "2026-12-02T19:24:39Z"
+}
