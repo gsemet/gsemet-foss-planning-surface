@@ -1,0 +1,25 @@
+E           AssertionError: assert 'default for `t3code` is `30m`.' in 'T3 Code schedules accept cron expressions (`schedule_task` or `schedule`), with no 60-minute cap enforced by the CLI. The shipped `steering_wake` default for `t3code` is `15m`.'
+E            +  where 'T3 Code schedules accept cron expressions (`schedule_task` or `schedule`), with no 60-minute cap enforced by the CLI. The shipped `steering_wake` default for `t3code` is `15m`.' = <built-in method join of str object at 0x00007FFDCA76C048>(('T3 Code schedules accept cron expressions (`schedule_task` or `schedule`), with no 60-minute cap enforced by the CLI.', 'The shipped `steering_wake` default for `t3code` is `15m`.'))
+E            +    where <built-in method join of str object at 0x00007FFDCA76C048> = ' '.join
+E            +    and   ('T3 Code schedules accept cron expressions (`schedule_task` or `schedule`), with no 60-minute cap enforced by the CLI.', 'The shipped `steering_wake` default for `t3code` is `15m`.') = HostRow(capability='steering-wake-bound', name='Steering wake bound (60 minutes)', roles=('foreman', 'chief-of-staff')...ute cap enforced by the CLI.', 'The shipped `steering_wake` default for `t3code` is `15m`.'), mark='untested', ways=()).means
+
+tests\test_t3code_host.py:227: AssertionError
+___________________ test_help_stack_explains_a_stack_of_one ___________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x000002AE933667B0>
+
+    def test_help_stack_explains_a_stack_of_one(capsys: pytest.CaptureFixture[str]) -> None:
+        """`help stack` says when a stack is rebuilt and how the one CR left asks, after the stack's
+        other lines."""
+        code, out, err = _run(capsys, "help", "stack")
+        assert code == 0, err
+        page = "\n".join(out)
+>       rebuild = page.index("- A stack is rebuilt")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tests\test_help_topics.py:243: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_t3code_host.py::test_the_shipped_wake_agrees_with_the_t3code_row_and_card[t3code-1800]
+FAILED tests/test_help_topics.py::test_help_stack_explains_a_stack_of_one - V...
+2 failed, 2 passed in 0.53s
