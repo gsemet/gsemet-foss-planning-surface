@@ -1,0 +1,60 @@
+== head run 1
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (731.5769ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2840.6482ms)
+== head run 2
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (731.1846ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2247.762ms)
+== head run 3
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (733.5659ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2213.5878ms)
+== head run 4
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (758.1078ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2224.1216ms)
+== head run 5
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (788.7705ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2716.8414ms)
+== head run 6
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (816.931ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2354.948ms)
+== head run 7
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (742.4451ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2285.8995ms)
+== head run 8
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (765.53ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2261.9278ms)
+== head run 9
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (749.3567ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2410.7806ms)
+== head run 10
+ℹ fail 0
+ℹ pass 2
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (749.659ms)
+✔ a key scroll made after a height change and before its settling pass is kept and reported (2228.7288ms)

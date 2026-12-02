@@ -66,12 +66,15 @@ A plain `git revert` restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): the Chromium reader case fails 10 of 10 on
+      the base and passes 10 of 10 at a11aef2; 3 of the unit tests fail on the base (verified at a11aef2)
+- [x] Requirements: SwRS-MDOKFSTUDIO-LIFE-119 (S4) and LIFE-108 (S1) updated, markers in code and tests,
+      `just requirements-update`, `just requirements-lint` 0 errors
+- [x] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` and `just preflight` (Windows static stage) at a11aef2, pass;
+      `just check-no-merge-commits`
+- [x] Review: inspector approved each round and the conflict move; verifier VERIFIED at a11aef2
+- [x] CI green: static, static-windows, visual, visual-2, viewer-graph, report pass at a11aef2
 
 ## Known gaps
 

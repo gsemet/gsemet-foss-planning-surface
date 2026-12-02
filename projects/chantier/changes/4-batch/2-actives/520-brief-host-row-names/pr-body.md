@@ -73,10 +73,10 @@ The change is the text of a brief section, one line of a Driver's prompt, one re
 
 No row exists on either host for these pointers; they are not invented and not reworded:
 
-- `chief-of-staff.md`: "A session ends by the host row `ending`" has no row;
-- `trials.md`: the host row "Trial before the go" has no row;
-- `foreman-start.md`: "give the host's "For you" block" has no row;
-- `ticket-summary.md`: "the host's means to send one" (a file sent to the user) has no row.
+- `chief-of-staff.md:37`: "A session ends by the host row `ending`" has no row;
+- `trials.md:3`: the host row "Trial before the go" has no row;
+- `foreman-start.md:5`: "give the host's "For you" block" has no row (the same line's "Start the session as the host row says" now names `start-foreman`);
+- `ticket-summary.md:11`: "the host's means to send one" (a file sent to the user) has no row.
 
 The guard test keeps exactly these three phrases that it catches in its exemption list, each entry must still match a line, so the test fails once a gap is fixed.
 
@@ -91,7 +91,9 @@ The guard test keeps exactly these three phrases that it catches in its exemptio
 - `driver_prompt.py`: the `Steering:` line of a Driver's brief names `$CHANTIER host driver-hand-back`, in direct mode `$CHANTIER host driver-messages-steering-direct`.
 - `commands/msg.py`: the `not delivered` text names `chantier host driver-messages-steering-direct`.
 - `declare/brief.py`, `roles_data.py`, `AGENTS.md`: the wording of what `brief` prints.
-- `skills/chantier/references/` (cards and help pages, 40 lines of about 35 files): the pointers; `concepts.md` words what the brief holds.
+- `skills/chantier/references/` (cards and help pages, 56 lines of 37 files): the pointers; `concepts.md:84` words what the brief holds. Each line that got a pointer, with the capability it names (the page and line at this head):
+  - role cards: `chief-of-staff.md:3` → `ask-questions`, `start-foreman`, `run-board`, `run-watcher`; `chief-of-staff.md:14` → `stop-session`; `chief-of-staff.md:22` → `start-driver`, `start-spec-writer`, `start-spec-critic`, `start-retro-critic`; `chief-of-staff.md:35` → `own-session-id`; `foreman.md:6` → `set-own-title`; `foreman.md:8` → `own-session-id`; `foreman.md:9` and `:17` → `message-chief`; `foreman.md:10` → `compact`; `foreman.md:13` → `start-driver`, `model-at-start`; `foreman.md:16` → `heartbeat`, `run-watcher`, `stop-own-background-task`; `griller-skill.md:5` → `start-spec-writer`, `start-spec-critic`; `griller-skill.md:10` → `ask-questions`; `griller-skill.md:29` → `message-chief`; `cr-driver.md:5` → `write-guard`;
+  - other pages: `concepts.md:75` → `start-driver`, `start-generic-agent`; `sync-checkout.md:15` → `stop-own-background-task`; `allow-rules.md:3` and `:4` → `allow-rules`; `batch-pause.md:5` → `heartbeat`; `batch-plan-mode.md:11` → `start-foreman`; `board.md:4` and `board-restart.md:4` → `run-board`; `config.md:6` → `session-skills-tools`; `cr-workers.md:5` → `start-driver`, `start-generic-agent`; `direct-mode-back.md:4` → `stop-driver`; `direct-mode-epoch.md:3` → `heartbeat`; `direct-mode-switch.md:4` → `own-session-id`; `direct-mode-switch.md:8` → `stop-session`; `foreman-start.md:5` → `start-foreman`; `griller-worktree.md:4` → `griller-in-worktree`, `message-chief`; `handback-refused.md:3` and `steering-messages.md:10` → `driver-hand-back`, in direct mode `driver-messages-steering-direct`; `handover.md:4` → `stop-driver`, `heartbeat`; `lost-driver.md:5` → `stop-woken-driver`; `order-verbs.md:3` → `message-session`; `retro.md:3` → `heartbeat`, `run-watcher`; `titles.md:3` → `set-own-title`; `trials.md:8` → `auto-mode`; `wakes.md:3` → `heartbeat`; `watcher-pull.md:3` and `watcher.md:6` → `run-watcher`.
 - Tests: `test_brief.py` reads the names line for the seven roles and checks that `chantier host` accepts every name on every host file; `test_brief_bytes.py` lowers the seven figures; `test_host_pointers.py` checks that every pointer names a capability on every host, and that no line says "host row", "host rows", "host's means", "host's row", "host's stop" or "host's reference" without a `$CHANTIER host` on the same line, but for the three exempt phrases.
 
 ## Human decisions
@@ -102,7 +104,7 @@ The guard test keeps exactly these three phrases that it catches in its exemptio
 
 ## Impacts
 
-A steering session, a Griller and a Driver start on a brief about two thirds shorter (Chief of Staff and Foreman) and fetch a host row with one command when they need it. Workers see no change. No visual change.
+A steering session, a Griller and a Driver start on a brief much shorter (the Chief of Staff's from 26 KB to 8.7 KB, the Foreman's from 24 KB to 6.7 KB) and fetch a host row with one command when they need it. Workers see no change. No visual change.
 
 ## Test plan
 
@@ -115,6 +117,6 @@ A steering session, a Griller and a Driver start on a brief about two thirds sho
 
 ## Internal references
 
-CR-520 brief-host-row-names (batch-33, a PR of the stack, above the one that joins the help pages). Work files in the CR folder: `work/investigator/investigation.md`, `work/r1.md`. The long gate is waived for this stack (validated by CR-546).
+CR-520 brief-host-row-names (batch-33, a PR of the stack, above the one that joins the help pages). Work files in the CR folder: `work/investigator/investigation.md`, `work/r1.md`. The long gate is waived for this stack (validated by CR-548).
 
 </details>
