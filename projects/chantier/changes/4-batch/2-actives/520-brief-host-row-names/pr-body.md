@@ -72,16 +72,12 @@ The change is the text of a brief section, one line of a Driver's prompt, one re
 
 ## Known gaps
 
-No row exists on either host for these pointers; they are not invented and not reworded:
-
-- `chief-of-staff.md:37`: "A session ends by the host row `ending`" has no row;
-- `trials.md:3`: the host row "Trial before the go" has no row;
-- `foreman-start.md:5`: "give the host's "For you" block" has no row (the same line's "Start the session as the host row says" now names `start-foreman`);
-- `ticket-summary.md:11`: "the host's means to send one" (a file sent to the user) has no row.
-
-The guard test keeps exactly these three phrases that it catches in its exemption list, each entry must still match a line, so the test fails once a gap is fixed.
-
-- No real session has yet booted on the lighter brief and fetched a row with `host` at its moment.
+- The Chief of Staff's pointer "A session ends by the host row `ending`" (`chief-of-staff.md:37`) names no capability, because no row exists on either host for it; it is not invented and not reworded.
+- The host row "Trial before the go" (`trials.md:3`) names no capability, because no row exists on either host for it; it is not invented and not reworded.
+- The host's "For you" block (`foreman-start.md:5`) names no capability, because no row exists on either host for it; the same line's "Start the session as the host row says" now names `start-foreman`.
+- "The host's means to send one" (`ticket-summary.md:11`, a file sent to the user) names no capability, because no row exists on either host for it. The guard test keeps exactly the three of these four phrases that it catches in its exemption list, each entry must still match a line, so the test fails once a gap is fixed.
+- The Chief of Staff's brief has little room under its 9,000-byte bound: it is 8,696 bytes by the test's measure (each file path counted as one byte) and about 8,976 with this project's real paths, so a longer pointer in that card needs a check.
+- No real session has yet booted on the lighter brief and fetched a row with `host` at its moment; that waits for the next batch run.
 
 <details>
 <summary>Details</summary>
@@ -113,8 +109,8 @@ A steering session, a Griller and a Driver start on a brief much shorter (the Ch
 - [x] Local gates at `f95efe1`: `just check` (3104 passed, 39 skipped), `just eval-dry-run` (26 of 26 cases as expected)
 - [x] Evidence: before at `fc52f44`, after at `f95efe1`: the brief-bytes figures (table above, `brief-bytes role=… bytes=…` lines of `test_brief_bytes.py`: the 7 steering and Driver roles lowered, the 11 others identical)
 - [x] Review: approved at `f95efe1` (carried from `fc52f44`: the reviewed diff, rebased clean onto the new base)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `f95efe1`
+- [x] CI green at `f95efe1`: `just check` on ubuntu, macOS and Windows, `just scenario` and `just eval-dry-run` on ubuntu, all pass
 
 ## Internal references
 
