@@ -63,8 +63,8 @@ def touch_scroll(page, cdp, x, y, dx=0, dy=0, steps=12):
 
 def tap_el(page, cdp, sel):
     """A touch tap at the element's centre, with no scrolling into view first."""
+    page.wait_for_timeout(1500)  # a fling in progress or a screenshot just taken swallows a tap
     x, y = page.evaluate("(s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }", sel)
-    page.wait_for_timeout(1500)  # a fling in progress swallows a tap
     cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
     page.wait_for_timeout(60)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})

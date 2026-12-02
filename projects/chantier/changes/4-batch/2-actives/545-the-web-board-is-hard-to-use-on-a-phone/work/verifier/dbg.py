@@ -34,6 +34,7 @@ try:
             page.evaluate("() => { document.querySelectorAll('.tri > .column')[1].querySelector(':scope > .column-body').scrollTop = 120; }")
             page.wait_for_timeout(300)
         page.screenshot(path="runs/dbg/x.png", animations="disabled", caret="hide")
+        page.wait_for_timeout(1500)
         tap(page, cdp, '.column-head[data-fold="P1"]')
         page.wait_for_timeout(500)
         print(mode, "folded:", repr(folded()))
