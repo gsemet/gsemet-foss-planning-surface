@@ -1,0 +1,3 @@
+pass just scenario at 5207dfd
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\549-t3code-eval-campaign\work\gates\20261202-144140.log
+next: `handback CR-549 ready https://github.com/gsemet/chantier/pull/530 --lease 1`, then send its line to the Foreman
