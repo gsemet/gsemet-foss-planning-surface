@@ -466,6 +466,7 @@ Grade: 1. The old names and every printed line are untouched; the change adds sp
 ## Known gaps
 
 - No card, topic, host row or printed line uses the new spellings yet; they keep the old names, which still run (a later step).
+- The test that reads each role card's commands also accepts the first word of a folded spelling (`msg` for `msg --read`), which is looser than "by its new spelling"; the shipped lists themselves are exact.
 - `just test` was not timed against its budget on this machine (the full suite took 221 to 604 s under load).
 
 <details>
@@ -493,8 +494,8 @@ Developers and agents see grouped help and a per-role command line. Nothing else
 - [x] Local gates at `6a1820e`: `just check` pass (3143 passed, 39 skipped), `just eval-dry-run` pass (26 of 26 cases); `just roles` pass (run before the commit, same tree)
 - [x] Evidence: `chantier --help`, `help --for cr-driver`, `help --for chief-of-staff` at `6a1820e` (pasted in Deliverables; run on the same tree before the commit)
 - [x] Review: approved at `6a1820e` (body re-inspection approved at `f95efe1` over the same uncommitted tree, committed as `6a1820e`)
-- [ ] Verified at `6a1820e`
-- [ ] CI green at `6a1820e`
+- [x] Verified at `6a1820e`
+- [x] CI green at `6a1820e`: `just check` (macOS, Ubuntu, Windows), `just eval-dry-run` and `just scenario` (Ubuntu) pass
 
 ## Internal references
 

@@ -66,7 +66,7 @@ Grade: **3**. CI, the lock file and the release version commit (a sixth manifest
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` and `just preflight` (with `ci-security`) pass at the pushed head (91dfe7dd, which contains `origin/main`)
 - [x] Review
-- [x] CI green: `security` (82 s of its 15-minute limit), `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report` and `checks` at 91dfe7dd; the real VS Code jobs run on `main` only
+- [x] CI green: `security` (80 s of its 15-minute limit), `static`, `static-windows`, `visual`, `visual-2`, `viewer-graph`, `report` and `checks` at 91dfe7dd; the real VS Code jobs run on `main` only
 
 ## Autonomous decisions
 
