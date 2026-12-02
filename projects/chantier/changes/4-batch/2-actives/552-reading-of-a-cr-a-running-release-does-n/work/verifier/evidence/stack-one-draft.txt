@@ -1,12 +1,43 @@
+$ chantier file Alpha   -> exit 0
+  filed .agents/changes/1-inbox/alpha; write the intent and grill the CR here
+$ chantier open C:\Users\gaeta\AppData\Local\Temp\claude\f81ba1603abd10b3\090b9ec7-a11d-4681-bc31-36816c102817\scratchpad\proj-stack-one-draft\.agents\changes\1-inbox\alpha --default-branch main --mode stack   -> exit 0
+  opened batch-01 on claude: 1 CRs, 4 slots, stack, steering foreman
+  next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+  CR-101 Alpha: 1-inbox/alpha -> 4-batch/1-pending/101-alpha
+  watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier" watch --once --after 0
+$ chantier foreman set local_foreman_t --epoch 1   -> exit 0
+  foreman local_foreman_t epoch 1
+  next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+$ chantier file Release one   -> exit 0
+  filed .agents/changes/1-inbox/release-one; write the intent and grill the CR here
+$ chantier order add --note C:\Users\gaeta\AppData\Local\Temp\claude\f81ba1603abd10b3\090b9ec7-a11d-4681-bc31-36816c102817\scratchpad\proj-stack-one-draft\.agents\changes\1-inbox\release-one --release   -> exit 0
+  [chief-of-staff→foreman] order O-1: add C:\Users\gaeta\AppData\Local\Temp\claude\f81ba1603abd10b3\090b9ec7-a11d-4681-bc31-36816c102817\scratchpad\proj-stack-one-draft\.agents\changes\1-inbox\release-one
+  added CR-102 (release), queued, after CR-101; each irreversible action waits for the merge of the release PR (`order grant` changes it); it starts once the CRs it waits for are handed back ready (stack, series) or merged (parallel), and its PR is the user's to merge unless a grant allows the merge (`order grant` then says what you merge)
+$ chantier file Late   -> exit 0
+  filed .agents/changes/1-inbox/late; write the intent and grill the CR here
+$ chantier order add --note C:\Users\gaeta\AppData\Local\Temp\claude\f81ba1603abd10b3\090b9ec7-a11d-4681-bc31-36816c102817\scratchpad\proj-stack-one-draft\.agents\changes\1-inbox\late   -> exit 0
+  [chief-of-staff→foreman] order O-2: add C:\Users\gaeta\AppData\Local\Temp\claude\f81ba1603abd10b3\090b9ec7-a11d-4681-bc31-36816c102817\scratchpad\proj-stack-one-draft\.agents\changes\1-inbox\late
+  added CR-103, queued
+  CR-102 does not wait for CR-103 (it has started and has done nothing that cannot be undone): order after CR-102 --add CR-103 makes it wait
 IDS CR-101 CR-102 None CR-103
 after: {'CR-101': None, 'CR-102': ['CR-101'], 'CR-103': None}
 
 ########## BEFORE `order after`
 $ chantier status   -> exit 0
+  batch-01 running steering Foreman shape stack live 1/4 queued 1 foreman local_foreman_t e1 heartbeat never spent unknown
+  batch: shape stack; slots 1/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  last closed: none
+  forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+  figures: 3 CRs: 1 ready, 1 working, 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+  merged in this batch: none yet
+  server: not running
+  watcher: not running
   CR-101 queued r0/3 - | long gate - | -
   CR-102 working r0/3 - | long gate - release | no Driver recorded | -
   CR-103 PR in draft r0/3 https://github.com/o/r/pull/346 | long gate - | -
   handed back: 🟤 PR in draft CR-103 late https://github.com/o/r/pull/346 | do not merge: CR-102 does not wait for it: order after CR-102 --add CR-103 | `help merge`
+  orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 add C:\Users\gaeta\AppData\Local\Temp\claude; O-2 add C:\Users\gaeta\AppData\Local\Temp\claude
+  watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier" watch --once --after 0
 $ chantier judge CR-103 --epoch 1   -> exit 0
   no ask: CR-103 is in batch-01's stack and not alone (open: CR-103); its readiness goes up with the stack's: `forge-stack show`, then `asks "stack-ready-to-merge …"`
   for the stack's ask: CR-103=https://github.com/o/r/pull/346
@@ -28,10 +59,20 @@ $ chantier order after CR-102 --add CR-103   -> exit 2
 
 ########## AFTER `order after`
 $ chantier status   -> exit 0
+  batch-01 running steering Foreman shape stack live 1/4 queued 1 foreman local_foreman_t e1 heartbeat never spent unknown
+  batch: shape stack; slots 1/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  last closed: none
+  forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+  figures: 3 CRs: 1 ready, 1 working, 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+  merged in this batch: none yet
+  server: not running
+  watcher: not running
   CR-101 queued r0/3 - | long gate - | -
   CR-102 working r0/3 - | long gate - release | no Driver recorded | -
   CR-103 PR in draft r0/3 https://github.com/o/r/pull/346 | long gate - | -
   handed back: 🟤 PR in draft CR-103 late https://github.com/o/r/pull/346 | do not merge: CR-102 does not wait for it: order after CR-102 --add CR-103 | `help merge`
+  orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 add C:\Users\gaeta\AppData\Local\Temp\claude; O-2 add C:\Users\gaeta\AppData\Local\Temp\claude
+  watch: not running: for the Chief of Staff, start in the background: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-552/skills/chantier" watch --once --after 0
 $ chantier judge CR-103 --epoch 1   -> exit 0
   no ask: CR-103 is in batch-01's stack and not alone (open: CR-103); its readiness goes up with the stack's: `forge-stack show`, then `asks "stack-ready-to-merge …"`
   for the stack's ask: CR-103=https://github.com/o/r/pull/346

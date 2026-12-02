@@ -1,0 +1,28 @@
+$ chantier stack --out-of-draft CR-103 -> exit 2
+  $ chantier judge CR-103 --epoch 1 -> exit 0
+      ##### carries: held CR CR-103, reading "carries CR-102's changes"
+      CR-103 PR in draft r0/3 https://github.com/o/r/pull/3461 | long gate - | -
+      handed back: 🟤 PR in draft CR-103 cee https://github.com/o/r/pull/3461 | do not merge: carries CR-102's changes | `help merge`
+    no ask: CR-103 is in batch-01's stack and not alone (open: CR-103); its readiness goes up with the stack's: `forge-stack show`, then `asks "stack-ready-to-merge …"`
+    for the stack's ask: CR-103=https://github.com/o/r/pull/3461
+  error: CR-103: it stays a draft: it carries CR-102's changes
+batch STATUS.json label: ["🟤 PR in draft, carries CR-102's changes"]
+batch STATUS.md: []
+own STATUS.json label: 🟤 PR in draft, carries CR-102's changes
+own STATUS.md Now: ["🟤 PR in draft, carries CR-102's changes · [batch-01](../../STATUS.md) · [PR](https://github.com/o/r/pull/3461)", "**Now:** PR in draft: its PR https://github.com/o/r/pull/3461 is out of draft on the forge; it carries CR-102's changes."]
+.$ chantier stack --out-of-draft CR-103 -> exit 2
+  $ chantier judge CR-103 --epoch 1 -> exit 0
+      ##### grant: held CR CR-103, reading 'held for its grant'
+      batch: shape stack; slots 0/4; steering Foreman; rounds 3; budget unknown of $10; long gate owed: CR-102 (the Foreman); merges: the user; under the grant: the release/fix PR of CR-103 (steering session); merge the PRs under it yourself, from https://github.com/o/r/pull/2 (CR-102); CR-103's release PR is not yours: the grant lets the steering session merge it; rules: C:/Users/gaeta/Projets/chan
+      CR-103 PR in draft r0/3 https://github.com/o/r/pull/3 | long gate - release | -
+      handed back: 🟤 PR in draft CR-103 release-one https://github.com/o/r/pull/3 | do not merge: held for its grant | `help merge`
+      orders the CLI applied, the Foreman marks each `order done <O-k> --epoch <n>`: O-1 add C:\Users\gaeta\AppData\Local\Temp\pytest; O-2 grant CR-103 releases=1
+    no ask: CR-103 is in batch-01's stack and not alone (open: CR-101, CR-102, CR-103); its readiness goes up with the stack's: `forge-stack show`, then `asks "stack-ready-to-merge …"`
+    for the stack's ask: CR-101=https://github.com/o/r/pull/1 CR-102=https://github.com/o/r/pull/2 CR-103=https://github.com/o/r/pull/3
+  error: CR-103: it stays a draft: it is held for its grant
+batch STATUS.json label: ['🟤 PR in draft, held for its grant']
+batch STATUS.md: []
+own STATUS.json label: 🟤 PR in draft, held for its grant
+own STATUS.md Now: ['🟤 PR in draft, held for its grant · [batch-01](../../STATUS.md) · [PR](https://github.com/o/r/pull/3)', '**Now:** PR in draft: the release PR https://github.com/o/r/pull/3 is a draft on the forge; it is held for its grant.', '**Next:** Ready to merge once what is under it is and the PR is out of draft.']
+.
+2 passed in 1.43s
