@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 Before/after screenshots (light, dark, HTML export, Restricted Mode) come from the visual CI run
-and are attached when the scenarios land in this branch.
+and are attached to the pull request.
 
 ## Changes
 
@@ -58,19 +58,33 @@ diagrams group would need the matching update.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `vegaChart`, `chartTheme`,
-      `mermaidTheme`, `mermaidPreviewEntry`, `themeTokens` (round 1)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+      `mermaidTheme`, `mermaidPreviewEntry`, `themeTokens`, `writingSkill`, and three Chromium cases in
+      `chartCsp` (heatmap legend after the HTML export snapshot, Sankey image palette, treemap labels with an
+      author colour kept). Four visual scenarios (`diagrams/v23`-`v26`): light, dark, HTML export dark and
+      Restricted Mode light, each asserted from the drawn SVG (no near-black treemap rect, no Tableau10 colour
+      in the Sankey, heatmap cells between `rampLow` and the accent).
+- [x] Requirements: SwRS DIAG-005 (S4, new S6 and S7), DIAG-009 S2, DIAG-123 S1 and DIAG-128 S1 updated;
+      markers in code and tests; `just requirements-update` and `just requirements-lint` clean.
+      Sources: `chartTheme.ts`, `mermaidTheme.ts`, `mermaidPreview.ts`, `vegaChart.ts`; tests: `chartCsp`,
+      `chartTheme`, `mermaidTheme`, `vegaChart`, `mermaidPreviewEntry`.
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the pull request number is
+      added once the PR exists)
 - [ ] Local gates: <!-- filled at ship -->
 - [ ] Review
 - [ ] CI green
 
 ## Known gaps
 
-- Not yet in this branch: the Chromium tests of the HTML export, the writing-skill examples, the
-  SwRS text and the visual scenarios (next round).
 - Sankey: an author colour that equals one of the ten Tableau10 colours is repainted like a default
   colour; with more than 8 nodes the 10-to-8 colour fold repeats colours unevenly.
+- The Sankey diagram's own style sheet still holds `.link { mix-blend-mode: multiply }`; the repaint
+  overrides it on each link's inline style, so the drawn links are not multiplied.
+- Under the page's content security policy, leaf treemap labels keep only their font size, so an
+  author's label `color` on a leaf is not applied (already the case before this change).
+- The Sphinx export has no Mermaid or Vega renderer (`grep -ri "mermaid\|vega" sphinx/` finds nothing),
+  so there is nothing to align there.
+- The visual scenarios were captured locally on Windows (four screenshots); the Linux baselines come from
+  the heavy CI run.
 
 ## Internal references
 
