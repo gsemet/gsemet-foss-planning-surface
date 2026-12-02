@@ -20,7 +20,7 @@ Fallback models
 
 The block on a Copilot host with two models (at `efc9df7`):
 
-![The Fallback models block on the Models tab: two rows with move up, move down and remove, an add select, the inherit control and the line in effect](./models-tab-fallback-copilot-efc9df7.png)
+![The Fallback models block on the Models tab: two rows with move up, move down and remove, an add select, the inherit control and the line in effect](https://github.com/user-attachments/assets/7e7cfa8a-cdb0-4b48-a509-a668fe3412ba)
 
 One save, from the page to the file:
 
@@ -92,11 +92,12 @@ Users can edit their fallback list from the board's Models tab and see which lay
 - [x] Local gates at `efc9df7`: `just check` pass (3161 passed, 39 skipped); `just eval-dry-run` pass (26 of 26)
 - [x] Evidence: before at `fd6529a` (no fallback block), after at `efc9df7`: a real board served from the head on a scratch surface, 66 of 66 API checks (view, write, refusals, journals, effect lines, the host and default matrix) and 23 of 23 page checks, and the screenshot above
 - [x] Review: approved at `fd6529a` (round diff), committed as `efc9df7`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `efc9df7`
+- [x] CI green at `efc9df7`: just check on Linux, macOS and Windows, eval-dry-run, scenario (Linux)
 
 ## Internal references
 
 CR-539 the-web-configuration-page-shows-and-edits-the-fallback-list (batch-33). Part (c) of the configure request; part (a), the setting itself, is the change this one is stacked on.
 
 </details>
+

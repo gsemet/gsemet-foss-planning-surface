@@ -2,20 +2,24 @@
 
 Head: efc9df72250ef8fa0da5cb46fe7c2bfb9b8d9de9
 
-First verification. All claims below are judged at efc9df7 (`git rev-parse HEAD` in the worktree:
-`efc9df72250ef8fa0da5cb46fe7c2bfb9b8d9de9`, clean tree; PR 518's `headRefOid` is the same SHA).
+Second verification, same pushed head. `git rev-parse HEAD` in the worktree:
+`efc9df72250ef8fa0da5cb46fe7c2bfb9b8d9de9`, `git status --short | wc -l` -> `0`;
+`gh pr view 518 -R gsemet/chantier --json headRefOid,body` (saved as `verifier/pr-body.json`):
+`headRefOid` `efc9df72250ef8fa0da5cb46fe7c2bfb9b8d9de9`. The first judgment (NOT VERIFIED on claim 8
+only) is kept whole as `verifier/verify-r1-first.md`. Claims 1 to 7 are carried with their evidence;
+no board and no API or page probe was run again in this pass. Claim 8 is judged again; claims 9 and
+10 are new.
 
-The real flow: a throwaway planning surface made by hand under `work/scratch/v/s` (its own `git init`,
-one project `demo` with `checkout.yml` and a code clone `.repo`, as `tests/conftest.py`'s `Surface`),
-a real board started from the head on it
+The real flow of the first pass: a throwaway planning surface made by hand under `work/scratch/v/s`
+(its own `git init`, one project `demo` with `checkout.yml` and a code clone `.repo`, as
+`tests/conftest.py`'s `Surface`), a real board started from the head on it
 (`uv run --no-sync --project <worktree> chantier serve --host 127.0.0.1 --port 0`, cwd the scratch
-surface, `CHANTIER_CONFIG_HOME` in the scratch folder): `board on http://127.0.0.1:57724/... over
-.../work/scratch/v/s`, `server version: 0.15.1`. Every op went over the published HTTP binding
-(`POST /api/v1/call/<op>`, private key in the header). Scripts: `verifier/probe.py` (API) and
-`verifier/page_probe.py` (headless Chromium); full outputs: `verifier/probe-out.txt` (66 ok, 0 FAIL)
-and `verifier/page-probe-out.txt` (23 ok, 0 FAIL).
+surface, `CHANTIER_CONFIG_HOME` in the scratch folder), `server version: 0.15.1`. Every op went over
+the published HTTP binding (`POST /api/v1/call/<op>`, private key in the header). Scripts:
+`verifier/probe.py` (API) and `verifier/page_probe.py` (headless Chromium); full outputs:
+`verifier/probe-out.txt` (66 ok, 0 FAIL) and `verifier/page-probe-out.txt` (23 ok, 0 FAIL).
 
-## 1. The view — PASS (efc9df7)
+## 1. The view — PASS at efc9df7 (carried from efc9df7: head unchanged)
 
 Command: `uv run --no-sync --project <worktree> python -I verifier/probe.py <scratch surface> <worktree>`.
 Output (excerpt):
@@ -34,7 +38,7 @@ ok   repository's list overrides, shown with overridden_by  | ('repository', 'pr
 ok   effective entries are {id, name}
 ```
 
-## 2. The write — PASS (efc9df7)
+## 2. The write — PASS at efc9df7 (carried from efc9df7: head unchanged)
 
 Same command. For each host, a dry run (200, file unchanged) then a save, on a file with a BOM, a
 comment and another key:
@@ -66,7 +70,7 @@ ok   copilot: playbook fallback line same models same order  | fallback: gpt-6.1
 ok   t3code: playbook fallback line same models same order  | fallback: openai/gpt-6 (openai/gpt-6, openai/gpt-6), anthropic/claude-sonnet (anthropic/claude-sonnet, anthropic/claude-sonnet) [surface project]
 ```
 
-## 3. Journals and effect lines — PASS (efc9df7)
+## 3. Journals and effect lines — PASS at efc9df7 (carried from efc9df7: head unchanged)
 
 Same command:
 
@@ -91,7 +95,7 @@ config changed on the board: hosts.claude.roles.coder.model inherited -> a, b; a
 config changed on the board: hosts.copilot.roles.coder.agent inherited -> a, b; applies at the next batch; for the Chief of Staff: tell the user, act on nothing
 ```
 
-## 4. The page — PASS (efc9df7), seen running
+## 4. The page — PASS at efc9df7 (carried from efc9df7: head unchanged), seen running
 
 Seen running: the shipped client served by the scratch board at the head, driven in headless
 Chromium (Playwright, the user's installed chromium_headless_shell-1248), `uv run --script
@@ -138,7 +142,7 @@ Tests at the head: `uv run --locked --group dev pytest -q -n auto tests/test_boa
 tests/test_board_config.py tests/test_limits.py tests/test_board_design.py tests/test_playbook_edit.py`
 -> `119 passed in 52.81s`.
 
-## 5. The docs and the rule — PASS (efc9df7)
+## 5. The docs and the rule — PASS at efc9df7 (carried from efc9df7: head unchanged)
 
 `grep -n "next agent start\|fallback" docs/server-api.md docs/web-board.md AGENTS.md` at the head:
 AGENTS.md:84 `each role's agent, model and escalation, per host, and each host's fallback list, and
@@ -150,13 +154,13 @@ agent keeps its model)`, :126 the Fallback models block and `hosts.<host>.fallba
 is named in web-board.md; server-api.md names no effect line for any key, and the spec's section 7
 asks only the two rows there.
 
-## 6. No context size — PASS (efc9df7)
+## 6. No context size — PASS at efc9df7 (carried from efc9df7: head unchanged)
 
 `git diff fd6529ab efc9df72 | grep -i "^+.*context"` -> one line only, the test's assertion
 `assert not any("context" in o["path"] for o in view["others"])`; the view holds no "context"
 (claim 1); `limits` holds the two keys.
 
-## 7. CI and gates — PASS (efc9df7)
+## 7. CI and gates — PASS at efc9df7 (carried from efc9df7: head unchanged)
 
 `gh api repos/gsemet/chantier/commits/efc9df72.../check-runs`: `just scenario (ubuntu-latest)
 success efc9df7`, `just check (macos-latest|ubuntu-latest|windows-latest) success efc9df7`,
@@ -164,27 +168,92 @@ success efc9df7`, `just check (macos-latest|ubuntu-latest|windows-latest) succes
 CR-548), not run. Driver's local gates (facts): just check pass (3161 passed, 39 skipped), just
 eval-dry-run pass (26 of 26) at efc9df7.
 
-## 8. The PR description — FAIL (efc9df7)
+## 8. The PR description — PASS at efc9df7
 
-`gh pr view 518 --json headRefOid,body`: head efc9df72, layout, fold and sections in order, changes
-consistent with the diff, no image, Known gaps lists the UNVERIFIED screenshot. It fails one rule of
-`pr-template.md` (no chantier role as the doer of the work outside Internal references): Test plan
-says `- [ ] Evidence: before at fd6529a, after at efc9df7: to come from the Verifier's run of the
-board's real flow`. Fix: drop the role ("to come from a run of the board's real flow"), or better,
-fill it from this note; the screenshot above can close the UNVERIFIED gap once attached.
+Command: `gh pr view 518 -R gsemet/chantier --json headRefOid,body` (body in
+`verifier/pr-body.json`), judged against `skills/chantier/references/pr-template.md`'s audit and
+`help verifier-description`. A Python scan of the body printed:
+
+```text
+['## Summary', '## Deliverables', '## Blast radius', '## Autonomous decisions', '## Known gaps', '## Changes', '## Human decisions', '## Impacts', '## Test plan', '## Internal references']
+blank after summary: True blank before /details: True
+after details: '\n'
+```
+
+- Audit 1, 2 (sections, fold): every section present in order; no `issue:` line in the spec, no
+  Issues References; one `<details><summary>Details</summary>` block holding Changes, Human
+  decisions, Impacts, Test plan, Internal references; nothing after `</details>`; the screenshot in
+  Deliverables.
+- Audit 3 (internal references): a scan of the text before `## Internal references` for the
+  thirteen role names, `CR-`, `batch`, `round`, `order` and `.agents` printed only `the next batch`
+  (twice, product behaviour), `config.next_batch` (an i18n key the diff changes), `byte-order mark`
+  and `approved at fd6529a (round diff)` in the Review item; no role name at all. The failure of the
+  first pass is gone: the Test plan's Evidence item now reads "before at `fd6529a` (no fallback
+  block), after at `efc9df7`: a real board served from the head on a scratch surface, 66 of 66 API
+  checks ... and 23 of 23 page checks, and the screenshot above". The CR's name is only in Internal
+  references.
+- Audit 4 (Deliverables): a text sketch of the block, the uploaded screenshot (claim 9) and a
+  `sequenceDiagram` whose names (`config.put`, `edit` and `edit_text`, the file's check) exist in the
+  diff (`playbook/edit.py`, `playbook/edit_text.py`, `board/config_api.py`); choices listed.
+- Audit 5 (Changes, Impacts vs diff): carried from efc9df7 (head unchanged): each Changes bullet
+  maps to the diff's files; Impacts names what the screenshot shows ("the block on a Copilot host
+  with a two-model list"), true of the image (claim 9).
+- Audit 6, 7: Blast radius grade 1 with its line; two autonomous decisions with reasons.
+- Audit 8 (Human decisions vs answers): the five bullets match `02-answers.md` and the answers it
+  points at (`538-chantier-configure/02-answers.md`: "Par projet" l.19, "Tous les rôles" l.31,
+  "the command and the page write the same file" l.35, "One list per project and host" l.48,
+  "Running agents are not touched" l.49, "it adds no context key" l.52); nothing invented.
+- Audit 10 (Known gaps): two bullets, both true and matching the first pass's accepted gaps (no real
+  limit refusal; `config-pc.png` not retaken); the screenshot gap is closed (claim 9), no
+  `**UNVERIFIED:**` claim is left; no `STALE` mark.
+- SHAs: every checked Test plan item names its SHA, and they hold:
+  `git log --oneline -1 fd6529ab` -> `fd6529ab feat(config): a limit switches a role to the user's
+  own fallback model list` (the base, CR-538's head); "no fallback block" at the base:
+  `git ls-tree -r --name-only fd6529ab | grep -c config-fallback` -> `0`, and
+  `git show fd6529ab:skills/chantier/scripts/cli/src/chantier/clients/web/js/views/config.js | grep -ci fallback`
+  -> `0`; at the head `git ls-tree -r --name-only efc9df72 | grep config-fallback` ->
+  `.../css/views/config-fallback.css`, `.../js/views/config-fallback.js`. The 66 and 23 counts are
+  `verifier/probe-out.txt` and `verifier/page-probe-out.txt`. Local gates: the facts' notes
+  (`just check` 3161 passed, 39 skipped; `just eval-dry-run` 26 of 26, at efc9df7). Review: the
+  facts' note `r1 inspector approved at fd6529ab`.
+- The last two items, "Verified at `<sha7>`" and "CI green at `<sha7>`", are unchecked with the
+  template's placeholder: they claim nothing, so no failure. CI is green at efc9df7 (claim 7); both
+  can be checked after this verdict.
+
+## 9. The uploaded screenshot is the evidence file, with no username or home folder — PASS at efc9df7
+
+Command: `curl -sSL -H "Authorization: token <gh auth token>" -o verifier/dl/asset.png
+https://github.com/user-attachments/assets/7e7cfa8a-cdb0-4b48-a509-a668fe3412ba` (the Deliverables
+image), then `sha256sum` against the evidence file and `file`:
+
+```text
+200 image/png
+c08920c3dd33463aa91b4ab00d073f7c9f93070e4575c12cc2b916d8d805af82 *verifier/dl/asset.png
+c08920c3dd33463aa91b4ab00d073f7c9f93070e4575c12cc2b916d8d805af82 *../evidence/models-tab-fallback-copilot-efc9df7.png
+verifier/dl/asset.png: PNG image data, 1088 x 230, 8-bit/color RGB, non-interlaced
+```
+
+Byte for byte the image `evidence/models-tab-fallback-copilot-efc9df7.png`. Opened as an image: the
+Copilot "Fallback models" block only (its hint line, rows `gpt-6.1-sol (GPT-6.1 Sol)` and
+`gpt-6.1-terra (GPT-6.1 Terra)` with Move up / Move down / Remove, the "add a model" select, "use the
+inherited value", "in effect: gpt-6.1-sol, gpt-6.1-terra (surface project)"); no path, no username,
+no home folder, no window title. Its alt text and its caption ("at `efc9df7`") match what it shows.
+The downloaded copy was deleted after the comparison.
+
+## 10. No process of the first run holds the scratch folder; no board started — PASS at efc9df7
+
+Command (PowerShell): `Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -eq 28152 -or
+$_.CommandLine -like '*scratch\v*' -or $_.CommandLine -like '*scratch/v*' }`, counted ->
+`count: 0` (the first run's board, PID 28152, has exited; no process names the scratch folder).
+`mv scratch/v scratch/v-locktest && mv scratch/v-locktest scratch/v` -> `rename ok` (Windows
+refuses to rename a folder a process holds open or works in). This pass started no board, no server
+and no probe.
 
 ## Known and accepted gaps (not failed)
 
-- No real limit refusal can be provoked.
-- `docs/web-board/config-pc.png` is not retaken.
-- A screenshot of the Models tab: taken (element only, above), not yet in the PR.
+- No real limit refusal can be provoked (in the PR's Known gaps).
+- `docs/web-board/config-pc.png` is not retaken (in the PR's Known gaps).
+- Not seen running in the first pass: the open-batch banner and the read-only (disabled) state of
+  the block (no batch on the scratch surface); covered by the head's tests only.
 
-## Observation, not this CR's claim
-
-The scratch board answered `server.stop` (`{"stopping":true,"pid":28152}`) and stopped listening
-(a second call: connection refused), but its process (PID 28152) had not exited 2 minutes later;
-its writer was `blocked` (`origin/HEAD is unset`, the scratch surface has no remote) and the log
-shows `ConnectionResetError: [WinError 10054]` in asyncio's `_call_connection_lost`. Not stopped by
-another way (floor 10).
-
-NOT VERIFIED
+VERIFIED
