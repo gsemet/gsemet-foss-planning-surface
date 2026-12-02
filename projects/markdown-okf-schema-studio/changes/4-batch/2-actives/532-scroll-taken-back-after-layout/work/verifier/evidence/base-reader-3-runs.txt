@@ -1,0 +1,24 @@
+== base run 1
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(62ms) layout@200+1pending(297ms) hold-start@200+1pending(298ms) hold-end@200+1pending(698ms) key@200+1pending(698ms) scroll@725+1pending(704ms) settle-run@725(704ms) scroll@164(707ms)
+ℹ fail 1
+ℹ pass 1
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (3543.8698ms)
+✖ a key scroll made after a height change and before its settling pass is kept and reported (5477.6932ms)
+✖ failing tests:
+== base run 2
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(98ms) layout@200+1pending(366ms) hold-start@200+1pending(367ms) hold-end@200+1pending(767ms) key@200+1pending(767ms) scroll@725+1pending(773ms) settle-run@725(773ms) scroll@164(776ms)
+ℹ fail 1
+ℹ pass 1
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1284.3793ms)
+✖ a key scroll made after a height change and before its settling pass is kept and reported (3255.9579ms)
+✖ failing tests:
+== base run 3
+  AssertionError [ERR_ASSERTION]: the page rests at the browser's position 725, not 164; 0 report(s) after the change: settle-run@0(0ms) scroll@200(77ms) layout@200+1pending(311ms) hold-start@200+1pending(312ms) hold-end@200+1pending(712ms) key@200+1pending(712ms) scroll@725+1pending(717ms) settle-run@725(717ms) scroll@164(720ms)
+ℹ fail 1
+ℹ pass 1
+ℹ tests 2
+✔ a clamp caused by a height change, with no reader input, is not reported and keeps the anchor (1700.3538ms)
+✖ a key scroll made after a height change and before its settling pass is kept and reported (3488.3348ms)
+✖ failing tests:

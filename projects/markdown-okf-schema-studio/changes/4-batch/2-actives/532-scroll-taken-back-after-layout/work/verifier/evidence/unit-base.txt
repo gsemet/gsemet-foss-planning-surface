@@ -1,0 +1,7 @@
+ℹ fail 3
+ℹ pass 56
+ℹ tests 59
+✖ a wheel before the pass that settles a height change keeps the reader's scroll and reports it (4.4429ms)
+✖ a wheel while a block editor is open: the edited element follows the reader's scroll (5.2354ms)
+✖ each input that scrolls the page marks the reader, and the keys used where they are pressed do not (3.5845ms)
+✖ failing tests:
