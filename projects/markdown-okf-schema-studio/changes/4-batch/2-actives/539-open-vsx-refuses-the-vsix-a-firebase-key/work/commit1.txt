@@ -1,0 +1,8 @@
+fix(render): ship the Excalidraw drawer without a Firebase key
+
+The extension can be published to registries that scan packages for
+secrets again: the Excalidraw drawer no longer carries the public Firebase
+configuration of excalidraw.com, which no drawing ever used. Excalidraw
+figures draw exactly as before.
+
+Assisted-by: Claude:Sonnet-5.5
