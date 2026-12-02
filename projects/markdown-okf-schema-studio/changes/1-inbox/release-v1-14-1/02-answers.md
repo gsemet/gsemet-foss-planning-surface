@@ -82,3 +82,21 @@ the batch. The Driver needs them to draft the notes and the thread.
 
 Why: the release-chief card has the Chief of Staff write them at the join; the thread's post 1
 starts from a concrete moment that only the conversation holds.
+
+
+## A9. Rulings on the Spec-writer's questions (Chief of Staff, 2026-12-02)
+
+Appended by the Spec-writer, as the Chief of Staff gave them; this release is CR-540.
+
+- Q1, CR-538: abandoned (`order abandon CR-538`, 2026-12-02, on the owner's words "Corrige et fait
+  une release .1" and his answer "L'abandonner, la 1.14.1 la remplace"); its grant lapsed. CR-540
+  runs after it; no fold-in, no redo. The new grant is the Chief of Staff's order at
+  `order add --release` time ("releases=1"); the owner agreed to the plan "the steering session
+  merges the release PR alone, and runs the steps the procedure asks a go for, this release only".
+- Q2, Open VSX tries: the 4 tries apply only to the "Registry is in read-only mode" error; any
+  other refusal is a stop to the owner. The conflict with the guideline's "re-run once" is stated
+  in `04-report.md`.
+- Q3, clips: the owner approves the clips. An approved clip goes where the guideline's step 3 and
+  step 7.1 put it (its GIF the picture of a highlight in `release-notes.md`, its MP4 dragged into
+  the release at that highlight), as a short highlight that says these 1.14.0 features reach Open
+  VSX users with 1.14.1. A clip not approved when the PR is prepared stays out and holds nothing.
