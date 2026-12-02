@@ -26,10 +26,10 @@ The command forms, per host:
 | --- | --- | --- |
 | Setup | `uv run --no-project python evals/kit/setup.py <campaign> <workspace>` | same, with `--host t3code` (`full`, `real-foreman`, `real-direct`, `claude-planted`; `ticket-summary` and `copilot` refuse it in one line) |
 | Prompt line | `/chantier:chief-of-staff …` | "Invoke the skill `chantier:chief-of-staff` with the argument `foreman` and follow the runbook at <path>…" |
-| Audit | `uv run --no-project python evals/kit/audit.py …` | `uv run --locked --project <checkout> python evals/kit/audit.py …` |
+| Audit | `uv run --locked --project <checkout> python evals/kit/audit.py …` (was `--no-project`) | the same command |
 | Operator, Foreman, preparation, limits | typed at the desk | launched and run by the Chief of Staff on the owner's yes, unattended, remotely included |
 
-Choices made: the T3 Code audit reads each agent's role from the first prompt after T3 Code's prefix (the store has no role field); it counts the steering session once when two recorded ids resolve to one transcript; a thread on a provider other than Claude is a failed check with its cause, never a silent skip; a check that reads a Claude-only fact is read from what T3 Code records or reported `not seen` with its reason, never passed vacuously.
+Choices made: the T3 Code audit reads each agent's role from the first prompt after T3 Code's prefix (the store has no role field); it counts the steering session once when two recorded ids resolve to one transcript; a thread on a provider other than Claude is a failed check with its cause, never a silent skip; a check that reads a Claude-only fact (the agent type, the agent file's window) is reported `not seen` with its reason, never passed vacuously.
 
 ## Blast radius
 
@@ -37,8 +37,8 @@ Grade: 1. The change is the eval kit and its documents; no CLI file, card or tes
 
 ## Autonomous decisions
 
-- The documented T3 Code audit command carries `--locked` (`uv run --locked --project <checkout> python evals/kit/audit.py …`), as the dry run and the situation quiz do, so a run cannot re-lock or re-sync the checkout during an eval.
-- A task with no `chantier <role>` first prompt is reported `not seen` under J1 on T3 Code, where the same prompt on Claude is a failure: T3 Code records no agent type, so a role cannot be asserted from nothing.
+- The documented audit command for the Claude and T3 Code campaigns is one form, `uv run --locked --project <checkout> python evals/kit/audit.py …`, with `--locked` as the dry run and the situation quiz have it, so the command fails instead of re-locking the checkout during an eval. The Copilot form is unchanged.
+- J17 (the agent file's context window) is reported `not seen`, with its reason, for a T3 Code task, which runs no plugin agent file; native `chantier:` subagents keep their J17 check. A T3 Code task whose first prompt names no `chantier <role>` fails J1, as it does on Claude.
 - The exact wording of the prompt line that starts the operator's skill on T3 Code is a proposal; the proving run fixes the form.
 
 ## Known gaps
@@ -55,7 +55,7 @@ Grade: 1. The change is the eval kit and its documents; no CLI file, card or tes
 ## Changes
 
 - `evals/kit/setup.py`: `--host claude|t3code`, defaulting to the campaign's own; the host goes in the run record, the summary and the prompt line; on `t3code` the settings carry the same allow rules and `CHANTIER_CONFIG_HOME` (and `claude-planted`'s `PATH`), without the Claude Desktop monitor rule.
-- `evals/kit/audit.py`: a T3 Code loader (steering transcripts by T3 thread id or session id, deduped; Drivers and workers by the batch's `agent` events and the store's task and child threads, recursively; native subagents as before), the T3 prompt prefix stripped on `t3code` only, the host-match check, models and run table for `t3code`, an unreadable store exits non-zero with its cause; the import of the store reader is lazy so the Claude and Copilot forms keep `--no-project`.
+- `evals/kit/audit.py`: a T3 Code loader (steering transcripts by T3 thread id or session id, deduped; Drivers and workers by the batch's `agent` events and the store's task and child threads, recursively; native subagents as before), the T3 prompt prefix stripped on `t3code` only, the host-match check, models and run table for `t3code`, an unreadable store exits non-zero with its cause; the import of the store reader is lazy, so a Claude run audited from the old `--no-project` form and the behaviour measure's `import audit` keep working.
 - `evals/kit/dry_run.py`: a staged T3 store and transcripts, and the cases `t3code-setup`, `t3code-clean`, `t3code-host-mismatch`, `t3code-force-push` and `t3code-store-unreadable`.
 - `evals/README.md`, the four runbooks, `evals/SCORECARD.md`, `CONTRIBUTING.md`: a step per host, the preparation and the launch condition on T3 Code, the operator's rules, spend, how an unattended stop reaches the owner, the verdict, the report and the host-rows section.
 
