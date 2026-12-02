@@ -74,12 +74,12 @@ Maintainers can start and audit an eval campaign from T3 Code. Nothing changes f
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the dry run's five `t3code` cases, no test under `tests/` <!-- filled with the SHA -->
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: read-only trial of the new audit on a real T3 Code batch at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): the dry run's five `t3code` cases (`t3code-setup`, `t3code-clean`, `t3code-host-mismatch`, `t3code-force-push`, `t3code-store-unreadable`); no test under `tests/` and no CLI file changed
+- [x] Local gates at `5207dfd`: `just check` pass; `just eval-dry-run` pass, 31 of 31 cases
+- [ ] Evidence: read-only trial of the new audit on a real T3 Code batch at `5207dfd`
+- [x] Review: approved at `5207dfd` (recorded at the round's tree, committed as `5207dfd`)
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] CI green at `5207dfd`
 
 ## Internal references
 
