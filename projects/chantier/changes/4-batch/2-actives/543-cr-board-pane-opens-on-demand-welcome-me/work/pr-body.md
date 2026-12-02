@@ -44,7 +44,7 @@ A mod hook, two card lines, two doc sentences and tests; a `git revert` restores
 ## Known gaps
 
 - No screenshot of the pane from a real session: the user is asked for one, running this PR's head, showing `/chantier-board` opening the pane in a session where no skill was loaded for it.
-- The `/chantier-board` line is not given on T3 Code (see Autonomous decisions); a one-line change to the card once the pane is tried there.
+- The `/chantier-board` line is not given on T3 Code (see Autonomous decisions), and a one-line change to the card adds it once the pane is tried there.
 
 <details>
 <summary>Details</summary>
@@ -67,12 +67,12 @@ Users no longer get a pane when a chantier skill loads; they open it with `/chan
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the hook's parametrized skill-load test, the card test for the welcome's entry points, the card test for the pane-on-load sentence
+- [x] New or changed tests (they fail on the previous code; two of the five skill-load cases fail on the base `55f9b45`, shown at `1c5ec2a`): the hook's parametrized skill-load test, the card test for the welcome's entry points, the card test for the pane-on-load sentence
 - [x] Local gates at `1c5ec2a`: `just check` (3143 passed, 39 skipped), `just mod` (122 pass, 0 fail)
 - [ ] Evidence: before at `55f9b45`, after at `1c5ec2a`: no screenshot yet (Known gaps)
 - [x] Review: approved at `1c5ec2a` (reviewed at `55f9b45` plus the working tree, committed as `1c5ec2a`)
-- [ ] Verified at `1c5ec2a`
-- [ ] CI green at `1c5ec2a`
+- [x] Verified at `1c5ec2a`
+- [x] CI green at `1c5ec2a` (the three `just check`, `just eval-dry-run` and `just scenario` jobs pass)
 
 ## Internal references
 
