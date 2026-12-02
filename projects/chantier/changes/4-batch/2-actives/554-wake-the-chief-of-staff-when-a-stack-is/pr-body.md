@@ -36,7 +36,7 @@ A new line told by the Chief of Staff's watcher and the records it reads; nothin
 ## Autonomous decisions
 
 - The stack-overdue words were built inline in `status_lines`; they now live in `stack_upkeep.overdue_words` so `status` and the watcher print the same text.
-- The notification topic is `watcher-events.md` at this base (the `-p2` page set is joined), so the bullet went there.
+- The notification topic is `watcher-events.md` at this base (the `-p2` page set is joined), so the bullet went there; it has no `What it tells:` line, so the list entry the plan named has no home and the bullet alone carries the rule.
 
 ## Known gaps
 
