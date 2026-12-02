@@ -43,7 +43,7 @@ Grade: 1. One function on Windows, a host-row line and docs; macOS and Linux pat
 
 - The `run-watcher` row and its ways stay `untested`: only a later eval's report that shows the board up across a real watcher's `Monitor` expiry proves it. Here, the real watcher was not run across an expiry; the board started by the same `feed.spawn` under a live parent was observed across a 30-minute `Monitor` expiry (see Test plan).
 - `chantier webui` under a 30-minute `Monitor` showed nothing either way: its board stops by itself 30 minutes after its start with no client, the same minute as the expiry.
-- The long gate (`scenario`) is green on Ubuntu in CI at `7753422`; its run on Windows is the Driver's local gate at that head, recorded in the hand-back.
+- The long gate (`just scenario`) ran on Windows locally and on Ubuntu in CI, both green at `7753422`; macOS is covered by `just check` in CI only.
 - macOS and Linux were not changed and not tried; CI covers the tests only.
 
 <details>
@@ -75,7 +75,7 @@ On Windows with T3 Code, the board and hub keep running when the watcher's `Moni
 - [x] New or changed tests (the real-start test fails with the old direct start: its control child dies with its starter): `test_spawn_windows.py`
 - [x] Local gates at `5d8fb4e`: `just check` (3500 passed, 39 skipped) and `just eval-dry-run` (31 of 31 cases)
 - [x] Evidence: the proof of the cause (children and grandchildren, the `Monitor`'s job limits) at `ee292ca`; under a 30-minute `Monitor` on Windows, with a stand-in for the watcher kept alive as the board's parent, the board started with the old spawn (`ee292ca`) was dead after the expiry and the one started with the new spawn (`5d8fb4e`) was alive after it
-- [x] Review: approved at `5d8fb4e` (round 2; round 1 approved at `ee292ca`, the base it was judged on, uncommitted), carried to `7753422` (no change since the review but the committed doc edit)
+- [x] Review: approved at `5d8fb4e` (an earlier pass approved the same patch uncommitted, on `ee292ca`), carried to `7753422` (no change since the review but the committed doc edit)
 - [x] Verified at `7753422`: a stand-in watcher started the real board with `feed.spawn`; after a kill of its whole process tree by parent PID the board was alive and `chantier webui` printed `board already running`; the control (a direct start with the same flags) was dead
 - [x] CI green at `7753422`: `just check` on Ubuntu, macOS and Windows, `just eval-dry-run` and `just scenario` on Ubuntu all pass
 

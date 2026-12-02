@@ -116,3 +116,22 @@ t3code.json-228:  ... `task` carrying the brief prompt from `$CHANTIER brief ret
 A run of a real T3 Code agent reading its brief (spec "Evidence", and the PR's Known gaps).
 
 VERIFIED
+
+## Description pass (1fbcdeb)
+
+Posted description read with `gh --repo gsemet/chantier pr view 540 --json body,title,headRefOid`: `headRefOid` `1fbcdebb8f1e6bf789d6f35d3fcc4428738f0997` (equals `git rev-parse HEAD`). Checked against `git diff --stat ee292cad..1fbcdebb` (29 files, 75 insertions, 39 deletions), `git diff ee292cad..1fbcdebb`, and claims 1-9 above (which stand). Rule: `help verifier-description`.
+
+Holds:
+- Starter table: each of the 14 cards it names is in the diff with the rule (claims 3-4; `chief-of-staff.md`, `topics/{retro-critic,retro-route,grill-specify,grill-critic-steps,demo,config}.md`, `concepts.md`, `foreman.md`, `topics/cr-workers.md`, `stack-driver.md`, `topics/{stack-restack,stack-record,conflicts}.md`).
+- Facts sample: `folder:`, `work:`, `scratch:` in that order, `work:` = `<CR folder>/work` (claim 1); from `crs.work(repo, c)` (`crs.py:41`, "The CR's work folder"; claim 8); none for the stack driver (claim 2) or the QA driver (`test_driver_prompt.py`: `any(work:) == (which in {"change","release"})`).
+- Five worker cards (investigator, verifier, coder, debugger, conflict-resolver) gain the `<work folder>` sentence: in the diff.
+- Autonomous decisions: `roles.yaml` gains `brief` in the stack driver's `commands` (diff); the test that requires it is `test_roles_data.py:173-203` (`spelled in role.commands`); `test_brief.py` is 400 lines (`wc -l`); copilot `start-generic-agent` means reworded (diff).
+- Known gaps: real T3 Code run marked **UNVERIFIED** with its bullet; the out-of-scope `roles.yaml` touch disclosed.
+- Changes and Test plan: nine starter cards parametrized (`STARTERS`, 9 entries); 7 of 9 fail at the base and 3 `work:` assertions fail (claim 6); `check-prepush.log`: `3507 passed, 39 skipped in 253.50s`; eval dry run 31 of 31; scenario log first line names `1fbcdebb…` (claim 9); CI 5 jobs SUCCESS (claim 9); SHAs `ee292ca` base, `1fbcdeb` head are right. Review box: the record's note "r1 approved at ee292cad…, committed as 1fbcdebb" (the reviewed tree is the head's commit). Renders: sections and the `<details>` fold close; no images.
+
+Fails:
+- A delivered change unmentioned: `cr-driver.md`, `release-driver.md` and `pr-template.md` each gain the gloss "`<work folder>`: the `work:` line of (your|the CR's) facts" (diff hunks at `cr-driver.md:5`, `release-driver.md:3`, `pr-template.md:7`); neither Deliverables (it names only the five worker cards) nor Changes mentions them.
+- Blast radius says "three host rows of means text": the diff edits seven rows' means, three in `claude-code.json` (`start-spec-writer`, `start-spec-critic`, `start-retro-critic`) and four in `copilot.json` (the same three plus `start-generic-agent`).
+- Blast radius "The brief grows by about 100 to 350 bytes per role": not true per role. `test_brief_bytes.py`'s pinned (rounded) figures do not move for spec-writer, spec-critic, board-griller, retro-critic, demo-explorer, griller and qa-driver; the card deltas measured (`git show <sha>:<card> | wc -c`) include foreman.md +59 and cr-driver.md +50, below 100 for a brief with no `work:` line (the Foreman's). Narrow it to the roles whose card or facts changed, or state the measured range.
+
+NOT VERIFIED
