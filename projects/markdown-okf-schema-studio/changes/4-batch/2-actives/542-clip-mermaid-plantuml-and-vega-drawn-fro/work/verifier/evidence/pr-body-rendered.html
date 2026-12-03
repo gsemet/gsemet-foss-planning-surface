@@ -1,0 +1,120 @@
+<h2 dir="auto">Summary</h2>
+<p dir="auto">Studio draws a Mermaid diagram, a PlantUML diagram and a Vega-Lite chart kept in their own files, but the documentation shows none of it in motion. This adds a 9 second feature clip: a note names three files with three directives, Studio draws all three beside the text, and the view then moves to the directive lines. The clip kit gains the camera move (a pan) that this ending needs.</p>
+<h2 dir="auto">Deliverables</h2>
+<p dir="auto">The clip, filmed with extension 1.14.1 installed from the Marketplace:</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/gsemet/markdown-okf-schema-studio/raw/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.gif"><img src="https://github.com/gsemet/markdown-okf-schema-studio/raw/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.gif" alt="A note names three diagram files with three directives, shown as text beside Studio: Studio draws the Mermaid Sankey, the PlantUML sequence and the Vega-Lite bar chart from them, then the view pans from the drawings to the three directive lines" data-animated-image="" style="max-width: 100%;"></a></p>
+<ul dir="auto">
+<li>MP4: <a href="https://github.com/gsemet/markdown-okf-schema-studio/raw/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.mp4">https://github.com/gsemet/markdown-okf-schema-studio/raw/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.mp4</a></li>
+<li>WebM: <a href="https://github.com/gsemet/markdown-okf-schema-studio/raw/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.webm">https://github.com/gsemet/markdown-okf-schema-studio/raw/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.webm</a></li>
+<li>Storyboard: <a href="https://github.com/gsemet/markdown-okf-schema-studio/blob/51fb773e768500c4828cf69926c98c528698f65d/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/clip.md">clip.md</a></li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Time</th>
+<th>Caption</th>
+<th>What shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 2.3 s</td>
+<td>Three directives, three diagram files</td>
+<td>the whole window; the three directive blocks are outlined, then the view zooms onto Studio</td>
+</tr>
+<tr>
+<td>2.3 to 4.7 s</td>
+<td>A Mermaid Sankey from its .mmd file</td>
+<td>the Sankey is outlined, then the page scrolls</td>
+</tr>
+<tr>
+<td>4.7 to 6.5 s</td>
+<td>PlantUML and Vega-Lite files, too</td>
+<td>the sequence diagram and the bar chart are outlined</td>
+</tr>
+<tr>
+<td>6.5 to 9.0 s</td>
+<td>Include and see external diagrams directly in Markdown</td>
+<td>the view pans, at the same zoom, to the three directive lines, which are outlined; the clip ends there and loops</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">A storyboard can now move the held zoom to a second part of the window:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="| Zoom | drawings, hold to 9.0 s |
+| Pan  | raw, 6.5 to 7.4 s |        &lt;- new, optional row"><pre lang="text" class="notranslate"><code class="notranslate">| Zoom | drawings, hold to 9.0 s |
+| Pan  | raw, 6.5 to 7.4 s |        &lt;- new, optional row
+</code></pre></div>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="await t.pan(&quot;raw&quot;, rect);             // new scenario helper"><pre class="notranslate"><span class="pl-k">await</span> <span class="pl-s1">t</span><span class="pl-kos">.</span><span class="pl-en">pan</span><span class="pl-kos">(</span><span class="pl-s">"raw"</span><span class="pl-kos">,</span> <span class="pl-s1">rect</span><span class="pl-kos">)</span><span class="pl-kos">;</span>             <span class="pl-c">// new scenario helper</span></pre></div>
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li><code class="notranslate">docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/</code>: the stage, the storyboard, the scenario, and the rendered MP4, WebM, GIF, poster, contact sheet, key frames and <code class="notranslate">check.json</code> (MP4 and WebM at 1280x720 and 24 fps, GIF at 960 px and 12 fps, binaries in Git LFS).</li>
+<li>Clip kit: an optional <code class="notranslate">Pan</code> row and the <code class="notranslate">t.pan(id, rect)</code> helper; the camera is now a pure function (<code class="notranslate">remotion/src/camera.mjs</code>) used by <code class="notranslate">Clip.tsx</code>. With a pan the zoom may hold to the end of the clip. The clip guideline describes it.</li>
+<li><code class="notranslate">docs/user/mermaid.md</code> and <code class="notranslate">docs/user/charts.md</code>: the clip's GIF.</li>
+<li>Tests: the camera and the <code class="notranslate">Pan</code> row, the shipped storyboard, stage texts and scenario checks, and one site test per page that plays the clip.</li>
+</ul>
+<h2 dir="auto">Impacts</h2>
+<p dir="auto">No visual change in the extension (no <code class="notranslate">src/</code> or <code class="notranslate">sphinx/</code> file changes). The Mermaid and charts pages of the user docs gain the clip shown in Deliverables. Clips without a <code class="notranslate">Pan</code> row are framed as before.</p>
+<p dir="auto">This pull request and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6763977422" data-permission-text="Title is private" data-url="https://github.com/gsemet/markdown-okf-schema-studio/issues/598" data-hovercard-type="pull_request" data-hovercard-url="/gsemet/markdown-okf-schema-studio/pull/598/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/pull/598">#598</a> (the draw.io and Excalidraw clip) both add tests to <code class="notranslate">storyboard.test.mjs</code>, <code class="notranslate">check.test.mjs</code> and <code class="notranslate">siteClips.test.ts</code>. No conflict is expected: a trial merge of this head (<code class="notranslate">51fb773</code>) with <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6763977422" data-permission-text="Title is private" data-url="https://github.com/gsemet/markdown-okf-schema-studio/issues/598" data-hovercard-type="pull_request" data-hovercard-url="/gsemet/markdown-okf-schema-studio/pull/598/hovercard" href="https://github.com/gsemet/markdown-okf-schema-studio/pull/598">#598</a>'s head <code class="notranslate">fea10a4</code> is clean. Whoever merges second rebases onto the other.</p>
+<h2 dir="auto">Blast radius</h2>
+<p dir="auto">Grade: 2. The clip kit's framing code is shared by every clip's render. It does not ship in the extension, and a plain <code class="notranslate">git revert</code> restores the previous state.</p>
+<h2 dir="auto">Test plan</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> New or changed tests at <code class="notranslate">51fb773</code>: the camera, the <code class="notranslate">Pan</code> row, the shipped storyboard, stage texts and checks, and one site test per page (they fail without the kit change and the clip files)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Requirements at <code class="notranslate">51fb773</code>: No behaviour change (<code class="notranslate">just requirements-update</code> leaves nothing to change; two added test markers on <code class="notranslate">SwRS-MDOKFSTUDIO-CORE-095</code>)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Changelog at <code class="notranslate">51fb773</code>: No user-facing change (no <code class="notranslate">feat</code> or <code class="notranslate">fix</code> commit)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Local gates at <code class="notranslate">51fb773</code>: <code class="notranslate">just preflight</code> passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 68; security scan 0 blocking findings</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Review at <code class="notranslate">51fb773</code> (the reviewed changes, committed unchanged): an independent review approved them</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> CI green at <code class="notranslate">51fb773</code> (<code class="notranslate">static</code>, <code class="notranslate">static-windows</code>, <code class="notranslate">security</code>, <code class="notranslate">viewer-graph</code>; the visual and real VS Code window jobs did not run)</li>
+</ul>
+<h2 dir="auto">What the clip proves</h2>
+<p dir="auto">Proved by the take in a real VS Code 1.147.0 window, with its results in <code class="notranslate">check.json</code> (every line passes): Studio in reading mode and the text editor side by side, each half the width; the Mermaid file drawn as a Sankey in the theme's chart colours; the PlantUML file drawn with no error; the Vega-Lite file drawn as a live chart; each with its caption; the three directive lines on screen; no stage file changed. A second, separate take of the committed clip folder at <code class="notranslate">51fb773</code> also passes every check line.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Host</th>
+<th>VS Code</th>
+<th>Extension</th>
+<th>Expected</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>1.147.0</td>
+<td>Marketplace 1.14.1</td>
+<td>three files drawn beside their directives; check passes</td>
+<td>the take and <code class="notranslate">check.json</code>; a second take at <code class="notranslate">51fb773</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>1.147.0</td>
+<td>Marketplace 1.14.x</td>
+<td>the same</td>
+<td>not proved</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>1.147.0</td>
+<td>Marketplace 1.14.x</td>
+<td>the same</td>
+<td>not proved</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">Known gaps</h2>
+<ul dir="auto">
+<li>The scroll to the second and third drawings is less even than in the trial cut approved with the storyboard: two frames stand still (about 4.3 and 4.5 s) and the largest step is 121 px, against one still frame and 114 px. The kit puts the captured frames on a 25 fps grid before sampling them at 24 fps, so each take falls differently; this is the most even of five takes.</li>
+<li>The kit also keeps captured frames in their arrival order, and <code class="notranslate">check</code> measures neither this nor the uneven step. A first take whose frames arrived out of order passed <code class="notranslate">check</code> and was discarded. Fixing the kit is a separate change.</li>
+<li>No test runs the pan from the take to the rendered clip: the camera and the <code class="notranslate">Pan</code> row are tested, and this clip's take is the end-to-end proof.</li>
+<li>The preview is set to scroll on its own before filming, so the directive lines stay still. At the default settings the text editor follows the preview.</li>
+<li>PlantUML keeps its own colours; the Sankey and the chart take the theme's.</li>
+<li>macOS and Linux are not proved: the clip was filmed and checked on Windows only.</li>
+<li>Motion, rhythm and the loop as watched are not checked by the take: they are judged by watching.</li>
+</ul>
+<h2 dir="auto">Autonomous decisions</h2>
+<ul dir="auto">
+<li>The clip's script writes out the demo file texts, so that a test compares them with the files.</li>
+<li>No <code class="notranslate">!include</code> in the PlantUML file: its source is never on screen, so it would show nothing.</li>
+<li>The same scenario was filmed five times and the take with the most even scroll among the usable ones is kept, although it is still less even than the trial cut approved with the storyboard.</li>
+</ul>
