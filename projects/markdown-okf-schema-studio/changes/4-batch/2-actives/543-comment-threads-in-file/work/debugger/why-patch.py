@@ -10,7 +10,7 @@ def swap(old, new):
         raise SystemExit("missing: " + old)
     s = s.replace(old, new, 1)
 plugin = r'''
-  const why = { name: "why", setup(build) { build.onLoad({ filter: /widthVerdicts\.ts$/ }, (args) => {
+  const why = { name: "why", setup(build) { build.onLoad({ filter: /widthVerdicts[.]ts$/ }, (args) => {
     const source = fs.readFileSync(args.path, "utf8");
     const marker = "    keep(wrappers) {";
     const contents = source.replace(marker, marker + `
@@ -29,7 +29,8 @@ plugin = r'''
     return { contents, loader: "ts" };
   }); } };
 '''
-swap('  const bundle = await esbuild.build({', plugin.rstrip() + '\n  const bundle = await esbuild.build({ plugins: [why],')
+call = "  const bundle = await esbuild.build({ plugins, "
+swap(call, plugin.strip("\n") + "\n" + "  const bundle = await esbuild.build({ plugins: [...plugins, why], ")
 swap("    const cpuBefore = cpuTimes();\n", "    await page.evaluate(() => { window.__why = []; });\n    const cpuBefore = cpuTimes();\n")
 swap("    // checks: the action did what it names\n", "    console.log(`== ${kind} ${mode} git=${GIT || \"no\"}`);\n    for (const line of await page.evaluate(() => window.__why)) console.log(\"   \" + line);\n")
 swap("    // warm-up, discarded: module loading, JIT and the renderer's caches of both trees\n    for (const kind of CASES) await measure(browser, kind, MODES[0]);\n", "")
