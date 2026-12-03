@@ -1,0 +1,165 @@
+
+===== base: full id recorded, `mcp:` stored
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['mcp:11111111-aaaa-4bbb-8ccc-222222222222']
+$ [base] chantier cost  -> exit 0
+  out| batch-01: $0.130 over 10 model calls
+  out| Foreman: $0.065 (5 calls, 50%)
+  out| Driver T3 Code task: $0.065 (5 calls, 50%)
+  out| Orchestration (steering + Drivers): not measured (no parent link on this host)
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+
+===== base: BARE id recorded, `mcp:` stored (the run 7 case)
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [base] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+$ [base] chantier status --refresh  -> exit 4
+  out| batch-01 running steering Foreman shape parallel live 2/4 queued 0 foreman local_foreman_t e1 heartbeat never spent unknown
+  out| batch: shape parallel; slots 2/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: <scratch>/vb/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+  out| ... (13 more lines)
+  record spent_usd: None  foreman_transcripts unchanged: ['11111111-aaaa-4bbb-8ccc-222222222222']
+
+===== head: full id recorded, `mcp:` stored
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['mcp:11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 0
+  out| batch-01: $0.130 over 10 model calls
+  out| Foreman: $0.065 (5 calls, 50%)
+  out| Driver T3 Code task: $0.065 (5 calls, 50%)
+  out| Orchestration (steering + Drivers): not measured (no parent link on this host)
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+
+===== head: BARE id recorded, `mcp:` stored (the run 7 case)
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 0
+  out| batch-01: $0.130 over 10 model calls
+  out| Foreman: $0.065 (5 calls, 50%)
+  out| Driver T3 Code task: $0.065 (5 calls, 50%)
+  out| Orchestration (steering + Drivers): not measured (no parent link on this host)
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+$ [head] chantier status --refresh  -> exit 0
+  out| batch-01 running steering Foreman shape parallel live 2/4 queued 0 foreman local_foreman_t e1 heartbeat never spent $0.13, 0 min old
+  out| batch: shape parallel; slots 2/4; steering Foreman; rounds 3; budget none (spent $0.13); long gate owed: none; merges: the user; rules: <head>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+  out| last closed: none
+  out| forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+  out| ... (13 more lines)
+  record spent_usd: 0.1302  foreman_transcripts unchanged: ['11111111-aaaa-4bbb-8ccc-222222222222']
+
+===== head: bare id recorded, stored only as 'mcp:launch:11111111-aaaa-4bbb-8ccc-222222222222'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: bare id recorded, stored only as 'import:claudeAgent:11111111-aaaa-4bbb-8ccc-222222222222'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: bare id recorded, stored only as 'acp:11111111-aaaa-4bbb-8ccc-222222222222'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: bare id recorded, stored only as 'mcp:11111111-aaaa-4bbb-8ccc-222222222222-2'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: bare id recorded, stored only as '11111111-aaaa-4bbb-8ccc-222222222222-2'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: bare id recorded, stored only as 'x11111111-aaaa-4bbb-8ccc-222222222222'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: bare id recorded, stored only as 'MCP:11111111-aaaa-4bbb-8ccc-222222222222'
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: exact thread id wins over mcp: (exact has 11 calls, mcp: has 5)
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 0
+  out| batch-01: $0.182 over 14 model calls
+  out| Foreman: $0.143 (11 calls, 79%)
+  out| Driver T3 Code task: $0.039 (3 calls, 21%)
+  out| Orchestration (steering + Drivers): not measured (no parent link on this host)
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+
+===== head: Claude session uuid wins over mcp: (session thread has the 11-call session)
+$ [head] chantier cost  -> exit 0
+  out| batch-01: $0.143 over 11 model calls
+  out| Foreman: $0.143 (11 calls, 100%)
+  out| Orchestration (steering + Drivers): not measured (no parent link on this host)
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+
+===== head: an id already `mcp:`-prefixed, only `mcp:mcp:` stored
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['mcp:11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== head: recorded `mcp:<id>`, only bare `<id>` stored (no stripping)
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['mcp:11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier cost  -> exit 4
+  err| error: no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store
+
+===== base: BARE id, whole path to close (pause, then close --yes)
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [base] chantier close --yes  -> exit 0
+  out| closed batch-01: its files are deleted, 0 CRs archived
+  out| 0 CRs move from 3-done to 5-archives: none
+  out| retro: no retro
+  out| record: .agents/changes/5-archives/batches/batch-01.json closed
+  out| the trashed CRs and the merged CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): CR-101 (dropped) worktree <world>\r.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-t3-one; CR-102 (dropped) worktree <world>\r.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-t3-two
+  out| kept, moved out with their work: none
+  out| final cost, up to now (nothing runs):
+  out| Spent: unknown: the Foreman's thread: not in T3 Code's store
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+  archived cost_usd: None cost_cause: the Foreman's thread: not in T3 Code's store closed_unpriced: None
+
+===== head: BARE id, whole path to close (pause, then close --yes)
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['11111111-aaaa-4bbb-8ccc-222222222222']
+$ [head] chantier close --yes  -> exit 0
+  out| closed batch-01: its files are deleted, 0 CRs archived
+  out| 0 CRs move from 3-done to 5-archives: none
+  out| retro: no retro
+  out| record: .agents/changes/5-archives/batches/batch-01.json closed
+  out| the trashed CRs and the merged CRs' leftovers, to remove on the same word where they still exist (`git worktree remove --force`, `git branch -D`; for a folder git no longer knows, `git worktree prune` once it is deleted): CR-101 (dropped) worktree <world>\r.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-t3-one; CR-102 (dropped) worktree <world>\r.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-t3-two
+  out| kept, moved out with their work: none
+  out| final cost, up to now (nothing runs):
+  out| Total: $0.13, no budget
+  out| Foreman $0.07 (50%), Drivers $0.06 (50%), workers $0.00 (0%)
+  out| Most: CR-101 at least $0.04, agents not tied to a CR $0.03, CR-102 unknown
+  out| Driver T3 Code task with its workers: $0.07 (5 calls)
+  out| Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  out| Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  out| Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+  out| Not counted: compaction calls, which leave no record (about $0.12 each)
+  archived cost_usd: 0.1302 cost_cause: None closed_unpriced: None
+
+===== base: the Chief of Staff's id recorded bare too
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['mcp:11111111-aaaa-4bbb-8ccc-222222222222']
+  Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff's thread: not in T3 Code's store)
+  Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff's thread: not in T3 Code's store)
+  Chief of Staff, whole session: unknown (the Chief of Staff's thread: not in T3 Code's store)
+
+===== head: the Chief of Staff's id recorded bare too
+  record: host=t3code chief=['mcp:chief-made-up-0001'] foreman=['mcp:11111111-aaaa-4bbb-8ccc-222222222222']
+  Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+  Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+  Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
