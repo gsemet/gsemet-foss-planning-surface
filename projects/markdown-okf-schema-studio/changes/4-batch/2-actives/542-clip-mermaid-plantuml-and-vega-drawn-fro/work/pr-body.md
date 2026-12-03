@@ -68,8 +68,8 @@ Proved by the take in a real VS Code 1.147.0 window, with its results in `check.
 
 ## Known gaps
 
-- The scroll to the second and third drawings steps unevenly: two frames stand still at about 4.3 and 4.5 s and one step is large. The kit puts the captured frames on a 25 fps grid before sampling them at 24 fps, so each take falls differently; the take approved with the storyboard had one still frame.
-- The kit also keeps captured frames in their arrival order, and `check` measures neither this nor the uneven step. A first take whose frames arrived out of order passed `check` and was discarded.
+- The scroll to the second and third drawings is less even than in the trial cut approved with the storyboard: two frames stand still (about 4.3 and 4.5 s) and the largest step is 121 px, against one still frame and 114 px. The kit puts the captured frames on a 25 fps grid before sampling them at 24 fps, so each take falls differently; this is the most even of five takes.
+- The kit also keeps captured frames in their arrival order, and `check` measures neither this nor the uneven step. A first take whose frames arrived out of order passed `check` and was discarded. Fixing the kit is a separate change.
 - The preview is set to scroll on its own before filming, so the directive lines stay still. At the default settings the text editor follows the preview.
 - PlantUML keeps its own colours; the Sankey and the chart take the theme's.
 - macOS and Linux are not proved: the clip was filmed and checked on Windows only.
