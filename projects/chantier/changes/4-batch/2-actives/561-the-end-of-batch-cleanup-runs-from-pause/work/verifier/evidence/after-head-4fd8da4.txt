@@ -1,0 +1,119 @@
+
+=== 1. stack batch, 2 CRs, stack agent recorded
+$ agents set stack stack-1 --epoch 1   -> exit 0
+   stack → stack-1
+$ order merged CR-101 --epoch 1   -> exit 0
+   merged CR-101: moved to 3-done
+   next: nothing due: wait
+$ order merged CR-102 --epoch 1   -> exit 0
+   merged CR-102: moved to 3-done
+   every CR is merged or cancelled, not paused: stack driver stack-1; `chantier pause --epoch <n>` once they are done
+   next: nothing due: wait
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(True, True); CR-102: status=merged agent=None worktree,branch exist=(True, True)
+$ agents set stack - --epoch 1   -> exit 0
+   stack → None
+   cleanup: CR-101 worktree <tmp>/proj.worktrees/batch-01-CR-101 and branch chantier/batch-01/cr-101-end-0 removed
+   cleanup: CR-102 worktree <tmp>/proj.worktrees/batch-01-CR-102 and branch chantier/batch-01/cr-102-end-1 removed
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(False, False); CR-102: status=merged agent=None worktree,branch exist=(False, False)
+$ pause --epoch 1   -> exit 0
+   cleanup: CR-101 worktree and branch already gone
+   cleanup: CR-102 worktree and branch already gone
+   paused batch-01: cost to date below
+   report: <tmp>/proj/.agents/changes/4-batch/STATUS.md
+   Spent: unknown (no Foreman transcript recorded)
+   state: batch status = paused | CR-101: status=merged agent=None worktree,branch exist=(False, False); CR-102: status=merged agent=None worktree,branch exist=(False, False)
+$ agents set stack - --epoch 1   (paused batch)   -> exit 0
+   stack → None
+
+=== 2. all CRs merged in the record, not cleaned; pause
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(True, True); CR-102: status=merged agent=None worktree,branch exist=(True, True)
+$ pause --epoch 1   -> exit 0
+   cleanup: CR-101 worktree <tmp>/proj.worktrees/batch-01-CR-101 and branch chantier/batch-01/cr-101-end-0 removed
+   cleanup: CR-102 worktree <tmp>/proj.worktrees/batch-01-CR-102 and branch chantier/batch-01/cr-102-end-1 removed
+   paused batch-01: cost to date below
+   report: <tmp>/proj/.agents/changes/4-batch/STATUS.md
+   Spent: unknown (no Foreman transcript recorded)
+   state: batch status = paused | CR-101: status=merged agent=None worktree,branch exist=(False, False); CR-102: status=merged agent=None worktree,branch exist=(False, False)
+
+=== 3. pause refused: one CR not merged / stack driver recorded
+$ pause --epoch 1 (second CR not merged)   -> exit 2
+   ERR error: cannot pause batch-01: live CR-102, queued -, not merged -, orders pending - (the Foreman ends each with `order done <O-k> --epoch <n>`), stack driver none
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(True, True); CR-102: status=working agent=None worktree,branch exist=(True, True)
+$ pause --epoch 1 (stack driver recorded)   -> exit 2
+   ERR error: cannot pause batch-01: live -, queued -, not merged -, orders pending - (the Foreman ends each with `order done <O-k> --epoch <n>`), stack driver stack-1
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(True, True); CR-102: status=merged agent=None worktree,branch exist=(True, True)
+
+=== 4. order merged: agent of a handed-back CR, of one not handed back, of a release CR
+$ order merged CR-101 --epoch 1   -> exit 0
+   merged CR-101: moved to 3-done
+   next: nothing due: wait
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(True, True)
+$ order merged CR-102 --epoch 1   -> exit 0
+   merged CR-102: moved to 3-done
+   next: nothing due: wait
+   state: batch status = running | CR-102: status=merged agent=agent-CR-102 worktree,branch exist=(True, True)
+$ order merged CR-103 --epoch 1   -> exit 0
+   merged CR-103: the procedure goes on with a new Release driver
+   next: a free slot (0 of 4 held): take CR-103 (`take CR-103 --epoch 1`)
+   state: batch status = running | CR-103: status=queued agent=agent-CR-103 worktree,branch exist=(True, True)
+   event agent cr=CR-101 agent=agent-CR-101
+   event agent cr=CR-102 agent=agent-CR-102
+   event agent cr=CR-103 agent=agent-CR-103
+   event agent cr=CR-101 agent=None
+   (the release CR's own `order merged` leaves the batch running, so none of the above paused it)
+
+=== 5. dirty worktree kept, other removed, batch paused
+$ pause --epoch 1   -> exit 0
+   cleanup: CR-101 worktree <tmp>/proj.worktrees/batch-01-CR-101 not removed: fatal: '<tmp>/proj.worktrees/batch-01-CR-101' contains modified or untracked files, use --force to delete it
+   cleanup: CR-102 worktree <tmp>/proj.worktrees/batch-01-CR-102 and branch chantier/batch-01/cr-102-end-1 removed
+   kept: remove them once their Driver has ended, or on the user's word at `close`, which names them
+   paused batch-01: cost to date below
+   report: <tmp>/proj/.agents/changes/4-batch/STATUS.md
+   Spent: unknown (no Foreman transcript recorded)
+   state: batch status = paused | CR-101: status=merged agent=None worktree,branch exist=(True, True); CR-102: status=merged agent=None worktree,branch exist=(False, False)
+
+=== 6. agents set stack - while a CR is not merged / an order is pending
+$ agents set stack stack-1 --epoch 1   -> exit 0
+   stack → stack-1
+$ agents set stack - --epoch 1 (second CR not merged)   -> exit 0
+   stack → None
+$ agents set stack - --epoch 1 (order pending)   -> exit 0
+   stack → None
+   state: batch status = running | CR-101: status=merged agent=None worktree,branch exist=(True, True); CR-102: status=merged agent=None worktree,branch exist=(True, True)
+
+=== 7. two CRs, first has an agent, handed back=True: cost before/after, then the last `order merged`
+$ cost --by cr (before the first merge)   -> exit 2
+   ERR error: no Foreman transcript recorded: the Foreman runs `chantier foreman transcript $CLAUDE_CODE_SESSION_ID --epoch <n>`
+$ order merged CR-101 --epoch 1   -> exit 0
+   merged CR-101: moved to 3-done
+   next: nothing due: wait
+$ cost --by cr (after the first merge)   -> exit 2
+   ERR error: no Foreman transcript recorded: the Foreman runs `chantier foreman transcript $CLAUDE_CODE_SESSION_ID --epoch <n>`
+$ order merged CR-102 --epoch 1   -> exit 0
+   merged CR-102: moved to 3-done
+   cleanup: CR-101 worktree <tmp>/proj.worktrees/batch-01-CR-101 and branch chantier/batch-01/cr-101-end-0 removed
+   cleanup: CR-102 worktree <tmp>/proj.worktrees/batch-01-CR-102 and branch chantier/batch-01/cr-102-end-1 removed
+   paused batch-01: every CR is merged or cancelled; cost to date below
+   report: <tmp>/proj/.agents/changes/4-batch/STATUS.md
+   Spent: unknown (no Foreman transcript recorded)
+   next: the retro (with its critic), then offer the close (`chantier close`, then `close --yes` on the user's yes)
+   state: batch status = paused | CR-101: status=merged agent=None worktree,branch exist=(False, False); CR-102: status=merged agent=None worktree,branch exist=(False, False)
+
+=== 7. two CRs, first has an agent, handed back=False: cost before/after, then the last `order merged`
+$ cost --by cr (before the first merge)   -> exit 2
+   ERR error: no Foreman transcript recorded: the Foreman runs `chantier foreman transcript $CLAUDE_CODE_SESSION_ID --epoch <n>`
+$ order merged CR-101 --epoch 1   -> exit 0
+   merged CR-101: moved to 3-done
+   next: nothing due: wait
+$ cost --by cr (after the first merge)   -> exit 2
+   ERR error: no Foreman transcript recorded: the Foreman runs `chantier foreman transcript $CLAUDE_CODE_SESSION_ID --epoch <n>`
+$ order merged CR-102 --epoch 1   -> exit 0
+   merged CR-102: moved to 3-done
+   cleanup: CR-101 kept: agent agent-x still held
+   cleanup: CR-102 worktree <tmp>/proj.worktrees/batch-01-CR-102 and branch chantier/batch-01/cr-102-end-1 removed
+   paused batch-01: every CR is merged or cancelled; cost to date below
+   report: <tmp>/proj/.agents/changes/4-batch/STATUS.md
+   Spent: unknown (no Foreman transcript recorded)
+   next: the retro (with its critic), then offer the close (`chantier close`, then `close --yes` on the user's yes)
+   kept: remove them once their Driver has ended, or on the user's word at `close`, which names them
+   state: batch status = paused | CR-101: status=merged agent=agent-x worktree,branch exist=(True, True); CR-102: status=merged agent=None worktree,branch exist=(False, False)
