@@ -60,12 +60,12 @@ No visual change. On Claude Code, a worker or CR Driver that tries to write a sc
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code) at `12e930c`: `hooks/register.test.tsx`, `tests/test_eval_audit_readers.py`
-- [x] Local gates at `12e930c`: `just check` (3740 passed, 39 skipped), `just mod` (132 pass), `just eval-dry-run` (35 of 35)
-- [x] Evidence: before at `6152bb7`, after at `12e930c` (guard calls and audit checks run on both)
-- [x] Review: approved at `12e930c` (carried from `3d22ef8`)
-- [x] Verified at `12e930c`
-- [x] CI green at `12e930c`
+- [x] New or changed tests (they fail on the previous code): `hooks/register.test.tsx` (shown at `12e930c`, unchanged since), `tests/test_eval_audit_readers.py` (shown at `f7d54c2`)
+- [x] Local gates at `f7d54c2`: `just mod` (132 pass), the long gate `just scenario` on Windows (pass)
+- [x] Evidence: audit checks before at `c0f6675`, after at `f7d54c2`; guard calls run at `12e930c` (the guard's files are unchanged since)
+- [x] Review: approved at `12e930c`; the conflict resolution of the rebase approved at `f7d54c2`
+- [x] Verified at `f7d54c2`
+- [x] CI green at `f7d54c2`: `just check` on Linux, macOS and Windows, `just eval-dry-run` (35 of 35), `just scenario`
 
 ## Internal references
 
