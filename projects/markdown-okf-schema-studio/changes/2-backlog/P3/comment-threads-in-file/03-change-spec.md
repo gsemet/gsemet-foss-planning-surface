@@ -12,8 +12,9 @@ ambiguous, and an agent cannot work with the threads without special tools.
 
 After this change the Markdown file is the only place a new thread is stored. Two hidden HTML-comment
 markers with the same thread ID delimit the commented passage, and a hidden HTML comment below the
-passage holds the thread, its resolved state and its messages. An ordinary Markdown reader (GitHub,
-any CommonMark renderer) shows none of it. In the preview, commenting works as before: select,
+passage holds the thread, its resolved state and its messages. A Markdown renderer that passes
+HTML comments through or drops them (GitHub, a CommonMark renderer with raw HTML on) shows none of
+it; one that escapes raw HTML shows the comments as text. In the preview, commenting works as before: select,
 Comment, reply, resolve, reopen, delete. A thread stays on its passage whatever editor moves or
 rewrites the text, as long as its two markers and its thread block are kept.
 
@@ -46,7 +47,7 @@ Rulings of the Chief of Staff on this specification's gaps (answers 12 to 20):
 12. B: the Thread button and `/thread` put block markers around the block after which the thread is
     inserted, the thread block below.
 13. C: existing `<!-- THREAD` comments keep Reply and Delete thread in the old format; no conversion.
-14. D: the first Reply or Resolve on an orphaned JSON thread appends its thread block at the end of
+14. D: the first Reply, Resolve or Reopen on an orphaned JSON thread appends its thread block at the end of
     the document without markers (orphaned, "both markers are missing") and removes it from the
     JSON file; nothing is guessed.
 15. E: a JSON file whose last thread leaves is kept, with an empty list.
@@ -59,6 +60,11 @@ Rulings of the Chief of Staff on this specification's gaps (answers 12 to 20):
     confirmed.
 20. J: Undo after a JSON thread was moved removes it from the document while its JSON entry is gone
     (Redo brings it back); accepted.
+
+Rulings of the Chief of Staff on the spec-critic's points (answers 22 to 25): with the setting off,
+ordinary HTML comments keep their gray chips hidden as today (22); a comment is still refused on
+an untitled (never saved) document, as today (26, replacing 23); an external save while a comment is unsaved is proved
+in real VS Code (24); this stays one CR (25).
 
 The owner's agreement on the approved requirements (answer 21, 2026-12-03): asked "#604:
 approuvez-vous la modification des 4 exigences REVIEW-001, -003, -012 et -015 telle que décrite dans
@@ -189,14 +195,22 @@ source first." (the rule of today's `REVIEW-004`: what cannot be read is never o
   one undo step; refused while a Markdown edit is open ("Save or cancel the open Markdown edit
   before changing a thread."); refused when the document changed between the plan and the apply
   ("The document changed meanwhile. Try again."); refused on a file VS Code holds read-only with
-  `READ_ONLY_FILE` of `src/core/edits/readOnlyReasons.ts`. They work in Restricted Mode and for a
-  file outside the workspace. The Studio writes only through the editor buffer, never the file on
-  disk, so a concurrent external save is never overwritten. The document is left unsaved
+  `READ_ONLY_FILE` of `src/core/edits/readOnlyReasons.ts`; refused on an untitled (never saved)
+  document with today's text "save the document first.", keeping today's `file:` checks of `post`
+  and `writeComment` (answer 26). They work in Restricted Mode and for a file outside the
+  workspace. The Studio writes only through the
+  editor buffer, never the file on disk, so a concurrent external save is never overwritten. The
+  assumption this rests on, proved in real VS Code (answer 24): when the file changes on disk while
+  the buffer holds an unsaved comment, VS Code neither reloads over the buffer nor saves over the
+  file silently; a save (manual or autosave) reports the conflict and leaves the disk text as the
+  other writer left it until the user chooses. When the buffer is clean, VS Code reloads the new
+  text and the comment applies to it. The document is left unsaved
   (answer 5). The outcome goes back to the page with `previewCommentResult` as today, so typed text
   is kept until the host accepts it (`REVIEW-044`, `REVIEW-086`).
 - The author is resolved as today (`resolveAuthor`: `comments.authorName`, Git `user.name`, system
   user name).
-- `preview.showComments` off (answer 8): the host posts no thread and refuses
+- `preview.showComments` off (answer 8): the gray chips of ordinary HTML comments stay hidden as
+  today, along with every review thread (answer 22); the host posts no thread and refuses
   `previewCommentCreate`, `previewCommentReply`, `previewCommentResolve`, `previewCommentDelete`,
   `previewThreadReply` and `previewThreadDelete` with "Review comments are turned off
   (preview.showComments)."; the document and the JSON file are never touched.
@@ -214,7 +228,7 @@ source first." (the rule of today's `REVIEW-004`: what cannot be read is never o
   When that removal fails, the thread is in both places and the document copy is shown; a warning
   says the JSON entry is left.
 - Delete on a JSON thread removes it from the JSON file only, after the confirmation in the popover.
-- Reply or Resolve on an orphaned JSON thread (its quote is not found) appends its thread block at
+- Reply, Resolve or Reopen on an orphaned JSON thread (its quote is not found) appends its thread block at
   the end of the document without markers, so it stays orphaned with "both markers are missing",
   then removes it from the JSON file (answer 14).
 - A JSON file whose last thread leaves is kept, with an empty list (answer 15).
@@ -269,14 +283,18 @@ change") first.
     threads in its Markdown (or, read-only, in a comments file next to it), the Studio highlights
     each thread's marked passage and lists a thread whose markers are missing, duplicated or out of
     order as orphaned with its reason, keeping it in the document.
-  - `StRS-MDOKFSTUDIO-REVIEW-003`. Before: a comment, reply, resolve, reopen or delete is saved in
+  - `StRS-MDOKFSTUDIO-REVIEW-003` (its "Reasons a change cannot be saved" list is kept whole: "a
+    document that is not saved yet" stays, answer 26; "a damaged comments file" and "a comments file
+    with unsaved changes in an editor" stay, for the JSON threads). Before: a comment, reply, resolve, reopen or delete is saved in
     the review comments file, which is created when missing. After: it is written into the open
     document (hidden markers and a hidden thread block) as one undo step, left for the user or
     autosave to save; no comments file is created, and a thread read from one moves into the
     document on its first action.
   - `StRS-MDOKFSTUDIO-REVIEW-012`. Before: the setting hides the gray comment chips and the review
     marks. After: the setting turns review threads off entirely: nothing shown, nothing created,
-    the document and the comments file untouched.
+    the document and the comments file untouched. It still hides the gray chips of ordinary HTML
+    comments as today; every other clause (the chips and their box, the TODO chips that always
+    show, the TODO toggle, the Comments button) is unchanged (answer 22).
   - `StRS-MDOKFSTUDIO-REVIEW-015`. Before: the Thread action inserts an inline `<!-- THREAD`
     comment, shown as a chip with Reply and Delete. After: the Thread action inserts a thread in the
     `COMMENT` format around the block; existing `<!-- THREAD` comments are still shown, answered and
@@ -319,6 +337,12 @@ change") first.
   markers: unchanged; a thread they break shows as orphaned with its reason.
 - Diagnostics in VS Code's Problems panel: the reason is shown in the Orphaned comments box.
 - Merge conflicts in Git: one file makes them reviewable, it does not remove them.
+- Backlog item `comment-failure-messages-and-lost-drafts` (P3) stays open. Its first point (raw
+  error text and a full path when a comments file write fails) becomes obsolete for document
+  threads, which write no file; it remains for the two JSON writes left (removing a moved thread,
+  the rename move). Its second point (a typed draft lost when its thread vanishes or Comments is
+  toggled off) overlaps: a thread vanishes too when its thread block is edited away; this change
+  does not fix it.
 
 ## Evidence
 
@@ -339,7 +363,9 @@ broken input (a thread block that is not valid, duplicated or missing markers), 
   shows.
 - **Edit plans** (core): create, reply, resolve, reopen and delete change only their ranges; the
   rest of the document is byte for byte the same; the line ending is kept.
-- **Host** (`test/session/`, with `src/host-memory/`): a create edits the buffer, leaves the file on
+- **Host** (`test/session/`, with `src/host-memory/`): a create in an untitled document is refused
+  with "save the document first." and changes nothing;
+  with the setting off, an ordinary HTML comment's chip is hidden as today; a create edits the buffer, leaves the file on
   disk unchanged until a save, and creates no `.comments.json`; one undo step per action; the
   refusals (open edit, changed revision, read-only file, setting off) with their texts; a JSON thread
   is moved on Reply and on Resolve, removed from the JSON file after the document edit, deleted from
@@ -351,7 +377,10 @@ broken input (a thread block that is not valid, duplicated or missing markers), 
 - **Real VS Code** (`test/integration/commentWrite.test.ts`, `reviewComments.test.ts`,
   `inlineThread.test.ts`, `commentAnchors.test.ts`): select, Comment, save: the document is dirty,
   then saved with its markers; Undo removes the whole create; a passage moved by an external rewrite
-  that keeps markers and block stays highlighted; Reply on a JSON thread moves it. These run in CI
+  that keeps markers and block stays highlighted; Reply on a JSON thread moves it; a comment left unsaved, the file then rewritten on disk by another writer,
+  then a save and, in a second case, autosave (`files.autoSave` `afterDelay`): the disk keeps the
+  other writer's text and VS Code reports the conflict, nothing is lost silently (answer 24). These
+  run in CI
   only on `main` or a dispatch: `gh workflow run ci.yml --ref <branch> -f heavy=true` before the PR
   is ready.
 - **Visual**: `test/visual/fixtures/45-review-threads.md` gains in-file threads (anchored, resolved,
