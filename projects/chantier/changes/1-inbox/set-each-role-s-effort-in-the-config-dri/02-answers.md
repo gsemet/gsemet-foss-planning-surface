@@ -15,5 +15,10 @@ The items below without the owner's words are cautious defaults taken for the ow
 
 The owner's direction for the whole program (2026-12-03): « trouver les leviers pour minimiser les coûts sans perdre en précision. Je peux admettre un temps d'exécution un peu plus long. » A saving that loses precision (verification, review, audit, a rule) is not one; a longer run is acceptable when it costs less.
 
+The writer's questions, 2026-12-03, taken for the owner:
+effort-Q7: Copilot stays refused; no trial in this CR or before the release.
+effort-Q8: only an option named `effort`; mapping onto another provider's option is out of scope.
+effort-Q9: an escalated or fallback model keeps the role's effort, as specified.
+
 Spec critic: yes, a configuration the user sees and a host behaviour at every Driver's start
 Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.
