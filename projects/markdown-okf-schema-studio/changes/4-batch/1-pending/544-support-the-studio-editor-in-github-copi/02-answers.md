@@ -54,3 +54,5 @@ of `03-change-spec.md`, each open to the owner's change at review.
 17. Option a: keep the author-label check; a comment from the page whose resolved author is `Copilot` is refused; forging the `Copilot` label by editing the file is listed under Limitations. Why: the page cannot pose as Copilot, and a file edit is outside what the canvas can check.
 18. Option a: the author comes from `resolveAuthor` with no setting and no Git process (the operating system user name, else "Anonymous"); `preview.showComments` takes its default, on. Why: the canvas has no VS Code settings and runs no process.
 19. The order with 604 is handled by the Chief of Staff (604 enters batch-11 first). Why: batch order is the Chief of Staff's.
+
+20. Confirmed by the Chief of Staff: the change also updates the sentence of rule 13 in `.agents/guidelines/ci.guidelines.md` so its list of skipped jobs names `canvas`, and the pull request body says so. Why: the guideline must describe the workflow the change ships; the owner reviews and merges it.
