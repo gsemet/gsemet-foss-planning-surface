@@ -75,4 +75,16 @@ Local `just check` (3730 passed, 39 skipped, work/prepush-check.log) and `just e
 Local long gate `scenario`: NOT run by me and no pass is recorded at the head. The change is eval kit, docs, justfile and
 AGENTS.md; whether CR-572 owes it as a stack member is the Driver's and the steering session's call.
 
+## 7. Description pass on the posted body (4f6c355)
+Commands: `gh pr view 567 --repo gsemet/chantier --json body,headRefOid,files` -> head 4f6c355b003c..., 11 files;
+`diff` of the posted body (CR stripped) with work/pr-body.md -> one trailing blank line only; `gh pr checks 567` ->
+just check (ubuntu, macos, windows), eval-dry-run, scenario: pass. `help verifier-description` and pr-template.md applied.
+- Sections, order and fold follow the template; one mermaid diagram and tables, no image; no STALE or UNVERIFIED mark.
+- Files listed in Changes, Deliverables and Blast radius match the 11 files. Figures are carried from 4f6c355: section 6 (same head).
+- Test plan: all boxes are now ticked; Verified matches sections 1 and 3, CI green matches the checks above, Review matches
+  the note "r2 approved at 181d203..., committed as 4f6c355". Known gaps is not "None" and names the agreed departure.
+- Human decisions agree with 02-answers.md.
+- Minor, not failures: the Evidence item says "the reviewed tree" instead of the SHA (4f6c355, per the Review item and
+  section 1); "the batch's steering session" mentions the batch in Autonomous decisions without naming it.
+
 VERIFIED
