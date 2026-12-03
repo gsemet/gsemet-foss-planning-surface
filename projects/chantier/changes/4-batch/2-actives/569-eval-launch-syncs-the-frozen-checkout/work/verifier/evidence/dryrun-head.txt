@@ -1,0 +1,6 @@
+## HEAD 44ad9b166e349a1fb4912dffb4aff7640bea65d4, clean: 0 changes
+### dry_run.py --case audit-cost-no-uv
+ok audit-cost-no-uv: README and runbooks at the head: the two audit commands, the launch step, $30/$45, `one hour`, no `gh workflow run`; `uv sync --locked --check` exit 0; the cost call's argv, recorded in this process, runs no `uv`; a `uv` shim first on PATH and a held venv executable: claude exit 0, t3code exit 0, a figure each; planted: `not measured (C:\Users\<user>\AppData\Local\Temp\chantier-dry-run-q9b3_23z\…)`; copilot: today's `uv run --locked` call
+(took 125 s)
+dry run: 1 of 1 cases as expected
+rc=0
