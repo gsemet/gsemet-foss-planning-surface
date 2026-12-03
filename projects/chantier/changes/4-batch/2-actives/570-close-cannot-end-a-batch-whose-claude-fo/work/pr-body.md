@@ -64,6 +64,7 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 - On Claude Code the line for a Driver whose calls are in no file reads `Driver not read with its workers`: awkward wording.
 - The refusal words naming `pause` before the printed commands have no test.
 - No real batch was closed this way: the proof is on made-up transcripts.
+- The end-to-end scenario ran on Windows and Linux; macOS is covered by `just check` in CI alone.
 
 <details>
 <summary>Details</summary>
@@ -88,11 +89,11 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_close_stopped_unreadable.py`; at `4e5c55f` 18 of its cases fail and the one control passes, 19 pass with the change
-- [x] Local gates at `de5c09e` (Windows): `just check` 3722 passed, 39 skipped; `just eval-dry-run` 34 of 34
+- [x] Local gates at `de5c09e` (Windows): `just check` 3722 passed, 39 skipped; `just eval-dry-run` 34 of 34; `just scenario` passed
 - [x] Evidence: before at `4e5c55f`, after at `de5c09e` (carried from `d0170fd`): `close` run on made-up batches for Claude Code, T3 Code and Copilot
 - [x] Review: approved at `de5c09e` (carried from `d0170fd`)
 - [ ] Verified at the pushed head
-- [ ] CI green at the pushed head
+- [x] CI green at `de5c09e`
 
 ## Internal references
 
