@@ -6,11 +6,11 @@ Studio draws draw.io diagrams and Excalidraw drawings kept in their own files, b
 
 The clip, filmed with extension 1.14.1 installed from the Marketplace:
 
-![A Markdown document in the text editor beside Studio: two directives name two files, Studio draws the flow and the hand-drawn sketch, and when the draw.io file is saved again with a Review step the flow is drawn again](https://github.com/gsemet/markdown-okf-schema-studio/raw/@HEAD@/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.gif)
+![A Markdown document in the text editor beside Studio: two directives name two files, Studio draws the flow and the hand-drawn sketch, and when the draw.io file is saved again with a Review step the flow is drawn again](https://github.com/gsemet/markdown-okf-schema-studio/raw/c2e6f23a0ae5f71d92a6b9dec0fe52de5881e35d/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.gif)
 
-- MP4: https://github.com/gsemet/markdown-okf-schema-studio/raw/@HEAD@/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.mp4
-- WebM: https://github.com/gsemet/markdown-okf-schema-studio/raw/@HEAD@/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm
-- Storyboard: [clip.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/@HEAD@/docs/demo-video/clips/drawio-excalidraw-files/clip.md)
+- MP4: https://github.com/gsemet/markdown-okf-schema-studio/raw/c2e6f23a0ae5f71d92a6b9dec0fe52de5881e35d/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.mp4
+- WebM: https://github.com/gsemet/markdown-okf-schema-studio/raw/c2e6f23a0ae5f71d92a6b9dec0fe52de5881e35d/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm
+- Storyboard: [clip.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/c2e6f23a0ae5f71d92a6b9dec0fe52de5881e35d/docs/demo-video/clips/drawio-excalidraw-files/clip.md)
 
 | Time | Caption | What shows |
 | --- | --- | --- |
@@ -34,11 +34,11 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
-- [ ] Changelog: No user-facing change (no `feat` or `fix` commit)
-- [ ] Local gates
-- [ ] Review
+- [x] New or changed tests at `c2e6f23` (storyboard, stage, check and site tests; they fail without the shipped clip files)
+- [x] Requirements at `c2e6f23`: No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
+- [x] Changelog at `c2e6f23`: No user-facing change (no `feat` or `fix` commit)
+- [x] Local gates at `c2e6f23`: `just preflight` passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 58; security scan 0 blocking findings
+- [x] Review at `a24b009` (the same change before its commit, committed as `c2e6f23`): an independent review approved it
 - [ ] CI green
 
 ## What the clip proves
