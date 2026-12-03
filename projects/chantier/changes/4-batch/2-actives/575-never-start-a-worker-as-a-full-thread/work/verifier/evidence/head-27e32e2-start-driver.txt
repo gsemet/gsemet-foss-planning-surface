@@ -1,0 +1,14 @@
+host: t3code (this session)
+start-driver: Start a Driver or a worker (proved)
+  A Driver, from the steering session: `delegate_task` with `task: <prompt>`, `mode: "async"`, `isolation: "shared"`, `title`, `role`.
+  Pass it `target: {providerInstanceId, model}` when its role sets a non-`inherit` model; keep the returned `taskId` and `childThreadId`.
+  A worker, its brief's prompt unchanged (a Driver's coder, inspector, verifier, investigator, debugger, conflict resolver; the demo explorer): the ways below.
+  On a provider with no `chantier:<role>` type: its own native subagent tool (never tried here), else `delegate_task`; say which in your note.
+  way: Agent (proved)
+    Every worker but the next way's: `subagent_type: "chantier:<role>"`, also for a bare role name or no agent printed, `run_in_background: false`.
+    An agent the user named is passed as printed; a printed model that `Agent`'s `model` offers goes there (see `model-at-start`).
+    No model printed, or `inherit`: no `model`, and the agent file's model runs, not the parent's.
+  way: delegate_task (untested)
+    A worker only for another provider's model, an id that no listed `Agent` alias names, or a provider with no native subagent tool.
+    `target` with that exact model, `mode: "wait"` or `"async"`, `isolation: "shared"`; say why in the Driver's note.
+    This path was never tried for real here.

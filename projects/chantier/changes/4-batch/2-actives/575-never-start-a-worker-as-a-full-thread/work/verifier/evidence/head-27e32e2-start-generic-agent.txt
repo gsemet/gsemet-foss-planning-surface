@@ -1,0 +1,5 @@
+host: t3code (this session)
+start-generic-agent: Start a generic agent (untested)
+  A generic worker: `Agent` with `subagent_type: "general-purpose"` on the Claude provider, `run_in_background: false`, the brief's prompt unchanged.
+  A `delegate_task` child has no wrapper agent file; its tools follow the target provider and the thread's `runtimeMode`.
+  This path was never tried for real here.
