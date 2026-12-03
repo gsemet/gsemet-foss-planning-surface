@@ -17,5 +17,10 @@ The owner's direction for the whole program (2026-12-03): « trouver les leviers
 
 cost-eval-Q7 (from that direction): the scorecard shows the quality verdicts (audit, judge, inspection rounds, NOT VERIFIED) and the wall-clock time beside the cost, so a saving that lost precision is seen.
 
+The writer's questions, 2026-12-03, taken for the owner:
+cost-eval-Q8: the Driver's "about 40" model calls is checked as at most 45.
+cost-eval-Q9: every closing eval is compared with run 8 (the fixed reference) and, once there is one, with the previous batch's closing eval.
+cost-eval-Q10: the characters read are compared with run 7 as the request says (the stricter figure), its stale CLI build said beside it.
+
 Spec critic: yes, it fixes how every later cost change is judged and spans the eval kit and the project's rules
 Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.
