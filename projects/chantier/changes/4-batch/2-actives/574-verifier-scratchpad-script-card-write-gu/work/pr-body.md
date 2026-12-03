@@ -10,6 +10,7 @@ The rule: a script an agent writes, and any file it keeps, belongs in the change
 |---|---|---|---|---|
 | log, page, command output | passes | passes | fails | passes |
 | script (`.py .sh .ps1 .js .mjs .cjs .ts .rb .pl .bat .cmd`) | passes | refused | fails | fails |
+| copy a script into a scratchpad folder | passes | refused | not seen | not seen |
 | delete a script, or move it out | passes | passes | passes | passes |
 
 The refusal names the folders the agent may write in.
@@ -23,11 +24,14 @@ Grade: 1
 ## Autonomous decisions
 
 - In the shell, deleting a script and moving one out of the scratchpad are not refused: neither creates a script there.
+- A destination is taken for a folder when it ends with a slash, has several sources or has no extension.
 - The refusal names the agent's writable folders rather than a fixed sub-folder: the guard does not know a change folder's layout.
 
 ## Known gaps
 
-- A shell copy whose destination is a folder (`cp x.py <scratchpad>/`) is not refused: the guard judges the destination path, which has no script extension.
+- A copy of a script into a folder whose name has a dot, written without a trailing slash and with one source, is read as a file and passes; so do `cp -t <folder>` and a copy of a whole directory holding scripts.
+- A script copied to a scratchpad name with no extension is refused even when that name is meant as a file: the guard reads no disk and takes it for a folder.
+- The audit does not see `cp`.
 - The audit does not read notebook edits (unchanged).
 - Windows spellings with a trailing dot or space, or an alternate data stream, are not matched by the extension test.
 
