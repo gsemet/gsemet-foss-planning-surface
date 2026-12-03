@@ -49,6 +49,10 @@ The line is printed by several commands (`open`, `seat`, `status`, `next`, `take
 - A record that already holds the bare id is left as it is when the same value is given again: correcting it would hit the "already run by" refusal.
 - The project's rules say the line also goes to a run with no session id, which keeps what it printed before.
 - The new tests of the seat cases are in a test file of their own, so that no file grows too long.
+- With no seat recorded, every session but the Foreman reads the "take the seat first" line, a backlog or implementation session too: the CLI cannot tell which session will be the Chief of Staff.
+- When the seat cannot be told, the line gives no command that takes it: another session may hold it, so only the user's word allows that.
+- The evaluation audit also finds a claim typed with the bare id, so that a run that types it is still read right.
+- A reload with a free or untold seat only reports it: a reload takes no seat and starts no watcher.
 
 ## Known gaps
 
@@ -56,6 +60,9 @@ The line is printed by several commands (`open`, `seat`, `status`, `next`, `take
 - The card of the switch to direct mode still says to start the printed command as it is, and does not say to take the seat first when the line asks for it. It was left because the change's file list does not include it; one clause there would close it.
 - The "seat cannot be told" line points to `help seat`, whose text says nothing about repairing `seat.json`; the repair words are in the watcher help topic only. One sentence in the seat topic would close it.
 - A recorded Foreman id that is wrong in another way than a missing prefix is neither corrected nor warned about; such a session gets no line while another session holds the seat.
+- The surface writer's failure line still points at the command of the `watch: not running` line, which a session facing another session's seat no longer prints. It was left as outside this change.
+- No test asserts the printed line when no host is told; a test with no session id covers that case on one host only.
+- The help topic for a Foreman's start says the line is followed also after a batch opened paused, but an `open` with no change request prints no such line; `status` does. Unchanged here.
 
 <details>
 <summary>Details</summary>
