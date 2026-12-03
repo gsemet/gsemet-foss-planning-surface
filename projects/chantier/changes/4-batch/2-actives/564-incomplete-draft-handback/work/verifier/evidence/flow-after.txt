@@ -1,0 +1,25 @@
+CR-564, run 7's CR-104 shape, real `chantier` command, code at 3964965854f22564d949b5efc48bad84abad5023
+code loaded: <plugin>\skills\chantier\scripts\cli\src\chantier\__init__.py
+setup: stack of two CRs; real ship (fake glab on PATH), gate and verdict at the head
+recorded: pr=https://gitlab.example.com/acme/demo/-/merge_requests/7 pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
+default branch: main; lower CR's branch: chantier/batch-01/cr-101-cr-a
+work/pr-body.md Known gaps: - No Linux run: none at hand.
+
+record: CR-102 status=working lease={'n': 1, 'taken': '2026-12-03T09:32:57Z', 'renewed': '2026-12-03T09:33:03Z', 'expires': '2026-12-03T09:43:03Z', 'ended': None}
+handback events: 0
+
+$ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
+stderr: error: refused: https://gitlab.example.com/acme/demo/-/merge_requests/7 is a draft on chantier/batch-01/cr-101-cr-a: the hand-back text names it: handback CR-102 ready https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for <what>
+stderr: refused: work/pr-body.md's Known gaps is not "None": the hand-back text ends with gaps: <gap>; <gap> (each bullet's first sentence, in order)
+exit: 2
+record: CR-102 status=working lease={'n': 1, 'taken': '2026-12-03T09:32:57Z', 'renewed': '2026-12-03T09:33:03Z', 'expires': '2026-12-03T09:43:03Z', 'ended': None}
+handback events: 0
+planning files changed by that call: none (of 24 hashed)
+
+$ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for CR-101; gaps: No Linux run: none at hand." --lease 1
+stdout: [driver CR-102→foreman] hand-back PR in draft https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for CR-101; gaps: No Linux run: none at hand.
+stdout: CR-102 PR in draft: its PR https://gitlab.example.com/acme/demo/-/merge_requests/7 is a draft on the forge; it waits on CR-101 (https://gitlab.example.com/acme/demo/-/merge_requests/6)
+stdout: next: send the hand-back line above to the Foreman; nothing else is due from you
+exit: 0
+record: CR-102 status=ready lease={'n': 1, 'taken': '2026-12-03T09:32:57Z', 'renewed': '2026-12-03T09:33:05Z', 'expires': '2026-12-03T09:43:05Z', 'ended': '2026-12-03T09:33:05Z'}
+handback events: 1; note: https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for CR-101; gaps: No Linux run: none at hand.
