@@ -27,7 +27,7 @@ How to leave `blocked (unmerged)`:
 - a file the writer publishes: resolve it, then `git add` it;
 - any other file of the surface: resolve it, `git add` it, then `git restore --staged` it, so the edit stays in the working tree and is not committed.
 
-Shown at `6aad16b` on Windows with git 2.56, on throwaway planning folders:
+Shown on Windows with git 2.56, on throwaway planning folders, before the restack onto CR-570 (the same two patches):
 
 | Check | Before | After |
 |---|---|---|
@@ -78,12 +78,12 @@ A writer that meets an unmerged file now stays blocked until someone resolves it
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): 8 fail on the base `96d1a29` and pass at `6aad16b`
-- [x] Local gates at `6aad16b`: `just check` (3711 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
-- [x] Evidence: before at `96d1a29`, after at `6aad16b`; the repeated-run count before was taken at `4e5c55f` and alone does not prove the fix
-- [x] Review: approved at `6aad16b` (carried from `5b0b942`)
-- [x] Verified at `6aad16b`
-- [x] CI green at `6aad16b`
+- [x] New or changed tests (they fail on the previous code): 8 fail on `96d1a29` and passed with this change before the restack onto CR-570
+- [x] Local gates before that restack, not run again since: `just check` (3711 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
+- [x] Evidence: before at `96d1a29`, after with this change before the restack; the repeated-run count before was taken at `4e5c55f` and alone does not prove the fix
+- [x] Review: approved, carried to `b0ee214` (clean restack, patches unchanged)
+- [x] Verified before the restack, carried to `b0ee214`; the local long gate is carried too
+- [x] CI green at `b0ee214`
 
 ## Internal references
 
