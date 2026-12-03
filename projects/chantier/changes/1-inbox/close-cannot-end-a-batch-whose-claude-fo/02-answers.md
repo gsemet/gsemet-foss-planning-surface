@@ -13,3 +13,6 @@ Destination: running batch batch-33.
 Spec critic: yes (it loosens a safety check).
 
 Grilled enough: yes.
+- Q7 (taken for the owner) Today's `--stopped` naming an agent whose transcript reads as running stays: it is the user's declaration, and without it an agent cut by an app restart has no way out. Q6's "running agent still refused" means: refused without `--stopped` naming that agent.
+- Q8 (taken for the owner) For a transcript that cannot be read, a live lease counts as chantier seeing the agent run (Q2). The refusal says when the lease expires, so the way out is known.
+- Q9 (taken for the owner, from the owner's word « il faut un force pour clore quand même ») An unreadable `.meta.json` beside a subagent's transcript is in scope: without a flag `close` still stops as CR-565 does; with `--unpriced` on the user's yes it closes.
