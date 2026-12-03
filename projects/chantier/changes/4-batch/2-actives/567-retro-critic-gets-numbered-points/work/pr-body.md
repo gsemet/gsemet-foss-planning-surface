@@ -26,6 +26,25 @@ flowchart LR
 | Called with nothing to judge | a brief with no point | refused, no brief written, no prompt printed |
 | Reading a path a point cites | no planning folder named | the facts name the `planning folder:` |
 
+From a two-point file, run with this code on a scratch project (`df020da`), the brief holds:
+
+```text
+=== points
+1. [chantier] the retro critic was given no point: pass the points file to brief
+  evidence: `4-batch/events.jsonl`
+  home: skills/chantier/scripts/cli
+  count: 2
+2. [project] two colour tests fail with NO_COLOR set: unset it in the test
+  evidence: `4-batch/STATUS.md`
+  count: 1
+```
+
+With no `--points` (exit code 2, nothing printed on standard output, no brief written):
+
+```text
+error: brief: retro-critic: no point to judge (no --points <file>); start no critic: help retro-critic
+```
+
 The file's form is the one the retrospective already uses: a point is a `- ` line plus the indented lines after it; blank lines, `#` headings and one-line comments are skipped; any other line is refused, so nothing is dropped in silence. A bare `- ` line with no text is no point. CRLF and a byte-order mark are accepted.
 
 ## Blast radius
@@ -50,6 +69,7 @@ Grade: 1
 
 ## Known gaps
 
+- No real retro critic has judged the numbered points yet. The brief it would read is proven; a real run was left to the next evaluation.
 - `chantier retro draft` is unchanged: its output still offers to append the draft to `retro.md`, although the instructions now send drafted points to the points file first. Its output is outside this change.
 
 <details>
@@ -73,11 +93,11 @@ No visual change. A session starting the retro critic now writes its points to a
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (9 of them fail on the previous code, `0abd626`; all pass at `df020da`)
 - [x] Local gates at `df020da` (Windows): `just check` (3593 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases), `just scenario` (pass)
-- [ ] Evidence: after at `df020da`
+- [x] Evidence: before at `0abd626` (no `=== points` section and no option to give one), after at `df020da` (shown in Deliverables)
 - [x] Review: approved at `df020da`
-- [ ] Verified at `df020da`
+- [x] Verified at `df020da` (a real critic judging the points was not run)
 - [x] CI green at `df020da` (`just check` on Linux, macOS and Windows; `just eval-dry-run` and `just scenario` on Linux)
 
 ## Internal references
