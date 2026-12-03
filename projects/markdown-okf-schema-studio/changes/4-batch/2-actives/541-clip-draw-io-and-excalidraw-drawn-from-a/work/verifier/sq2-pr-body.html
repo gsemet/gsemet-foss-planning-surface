@@ -1,0 +1,101 @@
+<h2 dir="auto">Summary</h2>
+<p dir="auto">Studio draws draw.io diagrams and Excalidraw drawings kept in their own files, but the two documentation pages that explain it show nothing in motion. This adds a 6.8 second feature clip: a Markdown document includes a draw.io file and an Excalidraw file with the <code class="notranslate">{drawio}</code> and <code class="notranslate">{excalidraw}</code> directives, Studio draws both, and when the draw.io file is saved again the flow is drawn again with its new step.</p>
+<h2 dir="auto">Deliverables</h2>
+<p dir="auto">The clip, filmed with extension 1.14.1 installed from the Marketplace:</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.gif"><img src="https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.gif" alt="A Markdown document in the text editor beside Studio: the drawio and excalidraw directives each name a file, Studio draws the flow and the hand-drawn sketch, and when the draw.io file is saved again with a Review step the flow is drawn again" data-animated-image="" style="max-width: 100%;"></a></p>
+<ul dir="auto">
+<li>MP4: <a href="https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.mp4">https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.mp4</a></li>
+<li>WebM: <a href="https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm">https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm</a></li>
+<li>Storyboard: <a href="https://github.com/gsemet/markdown-okf-schema-studio/blob/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/clip.md">clip.md</a></li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Time</th>
+<th>Caption</th>
+<th>What shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 2.8 s</td>
+<td>Include <strong>Excalidraw</strong> and <strong>draw.io</strong> from external files</td>
+<td>the whole window for a quarter of a second, then a close view of the text; the two directive blocks are outlined; from 2.4 s the view moves to Studio</td>
+</tr>
+<tr>
+<td>2.8 to 6.8 s</td>
+<td>Agent or human edit files, they are <strong>rendered directly</strong> in your Markdown</td>
+<td>the two drawings in Studio; the draw.io file is saved again, the flow is drawn again with its Review step (4.1 s) and is outlined until 6.0 s</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li><code class="notranslate">docs/demo-video/clips/drawio-excalidraw-files/</code>: the stage, the storyboard, the scenario, and the rendered MP4, WebM, GIF, poster, contact sheet, key frames and <code class="notranslate">check.json</code> (MP4 and WebM at 1280x720 and 24 fps, GIF at 960 px and 12 fps, binaries in Git LFS).</li>
+<li><code class="notranslate">docs/user/drawio.md</code> and <code class="notranslate">docs/user/excalidraw.md</code>: the clip's GIF under the example of a drawing kept in its own file.</li>
+<li>Tests: the shipped storyboard, stage texts and scenario checks in the clip kit, and one site test per page that plays the clip.</li>
+</ul>
+<h2 dir="auto">Impacts</h2>
+<p dir="auto">No visual change in the extension (no <code class="notranslate">src/</code> or <code class="notranslate">sphinx/</code> file changes). The draw.io and Excalidraw pages of the user docs gain the clip shown in Deliverables.</p>
+<h2 dir="auto">Blast radius</h2>
+<p dir="auto">Grade: 1. Documentation, clip kit tests and site tests only; a plain <code class="notranslate">git revert</code> restores the previous state.</p>
+<h2 dir="auto">Test plan</h2>
+<p dir="auto">The branch is one commit, <code class="notranslate">146e768</code>. Its earlier commits were squashed into it without changing a file, so a check marked "carried" ran on the same files before the squash.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> New or changed tests (storyboard, stage, check and site tests): pass at <code class="notranslate">146e768</code>; that they fail without the shipped clip files was shown at <code class="notranslate">146e768</code> (carried from <code class="notranslate">4cd2203</code>)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Requirements at <code class="notranslate">146e768</code>: No behaviour change (two added test markers on <code class="notranslate">SwRS-MDOKFSTUDIO-CORE-095</code>)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Changelog at <code class="notranslate">146e768</code>: No user-facing change (no <code class="notranslate">feat</code> or <code class="notranslate">fix</code> commit)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Local gates at <code class="notranslate">146e768</code>: <code class="notranslate">just preflight</code> passes on Windows (static and security stages): unit 5881 pass, 8 skipped, 0 fail; clip kit 70; security scan 0 blocking findings</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Review at <code class="notranslate">146e768</code> (carried from <code class="notranslate">4cd2203</code>): an independent review approved it</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> CI green at <code class="notranslate">146e768</code> (<code class="notranslate">checks</code>, <code class="notranslate">static</code>, <code class="notranslate">static-windows</code>, <code class="notranslate">security</code>, <code class="notranslate">viewer-graph</code>; the visual and real VS Code window jobs did not run)</li>
+</ul>
+<h2 dir="auto">What the clip proves</h2>
+<p dir="auto">Proved by the take in a real VS Code 1.147.0 window, with its results committed at <code class="notranslate">146e768</code> (<code class="notranslate">check.json</code>: passed, all 20 lines): the text editor and Studio are side by side, each half the width; both files are drawn in the Cream theme; after the saved version of the draw.io file is written, that drawing is drawn again with a new picture (seen 705 ms after the write), while the document and the Excalidraw drawing are unchanged. A second, separate take of the committed clip folder at <code class="notranslate">146e768</code> (carried from <code class="notranslate">4cd2203</code>) also drew both files and drew the draw.io file again (767 ms after the write). The edit in draw.io itself is not filmed: the take writes the saved file.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Host</th>
+<th>VS Code</th>
+<th>Extension</th>
+<th>Expected</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>1.147.0</td>
+<td>Marketplace 1.14.1</td>
+<td>side by side; both drawn in Cream; the changed file drawn again; check passes</td>
+<td>the take and its <code class="notranslate">check.json</code> at <code class="notranslate">146e768</code> (carried from <code class="notranslate">4cd2203</code>)</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>1.147.0</td>
+<td>Marketplace 1.14.x</td>
+<td>the same</td>
+<td>not proved</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>1.147.0</td>
+<td>Marketplace 1.14.x</td>
+<td>the same</td>
+<td>not proved</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">Known gaps</h2>
+<ul dir="auto">
+<li>macOS and Linux are not proved: the clip was filmed and checked on Windows only.</li>
+<li>Motion, rhythm and the loop as watched are not checked by the take: they are judged by watching.</li>
+</ul>
+<h2 dir="auto">Autonomous decisions</h2>
+<ul dir="auto">
+<li>One clip covers both directives, with neutral demo files: a draw.io flow and a hand-drawn Excalidraw sketch. The change filmed is a violet Review step added to the draw.io flow; the sketch does not change.</li>
+<li>The clip is filmed with the extension installed from the Marketplace, not with a build of this branch.</li>
+<li>Studio's page scrollbar is made transparent for the take only, with no layout change; a reader's preview shows it.</li>
+<li>Its GIF goes on the two documentation pages, under the example of a drawing kept in its own file.</li>
+<li>No requirement is added or changed, as no behaviour changes.</li>
+<li>The clip's script writes out the demo file texts, so that a test compares them with the files.</li>
+</ul>

@@ -48,7 +48,7 @@ Proved by the take in a real VS Code 1.147.0 window, with its results committed 
 
 | Host | VS Code | Extension | Expected | Proof |
 | --- | --- | --- | --- | --- |
-| Windows | 1.147.0 | Marketplace 1.14.1 | side by side; both drawn in Cream; the changed file drawn again; check passes | the take and `check.json` at `146e768` |
+| Windows | 1.147.0 | Marketplace 1.14.1 | side by side; both drawn in Cream; the changed file drawn again; check passes | the take and its `check.json` at `146e768` (carried from `4cd2203`) |
 | macOS | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 | Linux | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 
