@@ -57,6 +57,7 @@ The line is printed by several commands (`open`, `seat`, `status`, `next`, `take
 ## Known gaps
 
 - Not proved: that a real T3 Code Foreman keeps its watcher running. Only a real run shows it.
+- The full end-to-end scenario was not run on Windows for this change, only its `direct` and `surface-board` units: the pipeline's Linux job is its long gate, and the Windows run belongs to the top change of the pull request stack.
 - The card of the switch to direct mode still says to start the printed command as it is, and does not say to take the seat first when the line asks for it. It was left because the change's file list does not include it; one clause there would close it.
 - The "seat cannot be told" line points to `help seat`, whose text says nothing about repairing `seat.json`; the repair words are in the watcher help topic only. One sentence in the seat topic would close it.
 - A recorded Foreman id that is wrong in another way than a missing prefix is neither corrected nor warned about; such a session gets no line while another session holds the seat.
@@ -88,12 +89,12 @@ With no seat, the line says to take it first. With another session's seat, a ses
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates:
-- [ ] Evidence: before at the base, after at the head
-- [ ] Review:
-- [ ] Verified:
-- [ ] CI green:
+- [x] New or changed tests (they fail on the previous code) at `ef8263c` (carried from `42f623d`): in the three test files of this change, 14 fail and 77 pass with the source of the base, 91 pass with this change
+- [x] Local gates at `ef8263c`, Windows only: `just check` (3702 passed, 39 skipped), `just eval-dry-run` (34 of 34); at `ef8263c` (carried from `42f623d`): the scenario units `direct` (106 of 106) and `surface-board` (395 of 395)
+- [x] Evidence: before at the base `9eabadb` (carried from `7831e88`), after at `ef8263c` (carried from `42f623d`): each case of the table above run through the command line against throwaway projects, with made-up session ids
+- [x] Review: approved at `ef8263c` (carried from `42f623d`)
+- [ ] Verified at the pushed head
+- [ ] CI green at the pushed head
 
 ## Internal references
 

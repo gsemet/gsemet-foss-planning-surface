@@ -1,0 +1,15 @@
+## head 44ad9b1: git diff --quiet 882959a 55ae4bba -- skills/chantier/scripts/cli/src
+exit=0
+882959a2 commit 2026-12-02T16:22:23+01:00 feat(order): edit what a release waits for until it has acted
+55ae4bba commit 2026-12-02T18:40:51+01:00 feat(order): edit what a release waits for until it has acted
+36f7d4b7 commit 2026-12-03T01:22:09+01:00 feat(evals): audit and price a T3 Code run with no uv rebuild, and open it with the budget it needs
+55ae4bba ancestor of 36f7d4b: exit 0
+882959a ancestor of 36f7d4b: exit 1
+## run 7 server.json (workspace real-foreman-2026-12-03-run7/.git/chantier/server.json): server.source = hub.source = <uv cache>/archive-v0/jLWl60LX7XcfxHue/Lib/site-packages/chantier
+## that folder, read only, compared with git (CRLF normalised)
+package folder made 2026-12-02T15:59+00:00
+882959a files differing: 0 []
+55ae4bba files differing: 0 []
+36f7d4b files differing: 25 ['cli.py', 'commands/agents.py', 'commands/batch_status.py', 'commands/closing.py']
+## report diff
+5	0	evals/results/real-foreman-2026-12-03-run7.md
