@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Measure what a native background agent saves on T3 Code",
+  "summary": "Run one real task with the Driver started by delegate_task and by a native background Agent; compare dollars and quality verdicts.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "d343e0977935404376b89e8945e040b26753383f91a0bf8f26ee8bc7fdd58309"
+  },
+  "summarized": "2026-12-03T18:51:28Z"
+}
