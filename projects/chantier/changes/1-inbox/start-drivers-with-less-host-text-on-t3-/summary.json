@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Start Drivers with less host text on T3 Code",
+  "summary": "A T3 Code Driver starts at about 52k tokens against 21k on Desktop: find and apply a proved means to start it lighter, or document that none exists.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "439f9ce6c1c492b5b38524f0a73f8d94ecf2fe5de310b81fe1475adcec87b401"
+  },
+  "summarized": "2026-12-03T18:19:45Z"
+}

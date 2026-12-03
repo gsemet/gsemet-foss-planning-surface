@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "End every batch with an eval that measures cost",
+  "summary": "The eval kit prints a cost scorecard (start tokens, card and help characters, commands, errors, dollars) against a baseline; each batch ends with that eval.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/cost-study-2026-12-03.md": "c363ece3af66b08d8e1e0bdbc51a680b60515570d78cca2c58709dcdb6b98fd8",
+    "intake/request.md": "54321899428750484a1d242e547878263400392915423a32c7a9a9759f96538f"
+  },
+  "summarized": "2026-12-03T18:19:47Z"
+}
