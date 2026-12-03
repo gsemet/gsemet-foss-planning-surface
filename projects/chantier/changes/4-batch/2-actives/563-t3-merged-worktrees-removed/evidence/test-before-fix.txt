@@ -1,0 +1,111 @@
+CR-563: the new test on the unfixed CLI (base 0abd6260, test added only). Command: uv run --locked --group dev pytest -q skills/chantier/scripts/cli/tests/test_batch_end_routes.py -k t3_stack ; exit 1
+
+Using CPython 3.15.2
+Creating virtual environment at: .venv
+   Building chantier @ file:///<home>/Projets/chantier.worktrees/batch-33-CR-563
+      Built chantier @ file:///<home>/Projets/chantier.worktrees/batch-33-CR-563
+Installed 33 packages in 281ms
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[paused] _
+
+repo = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-29953/test_a_t3_stack_leaves_no_work0/proj')
+chantier = <function chantier.<locals>.run at 0x000001AA749F96F0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AA749F42B0>
+count = 2
+
+    @pytest.mark.parametrize("count", [2, 1], ids=["paused", "running"])
+    def test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing(
+        repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch, count: int
+    ) -> None:
+        """A stack on T3 Code, steered by a Foreman: every Driver handed back, the stack driver
+        cleared, then the Chief of Staff's `order merged`, bottom first, of the first `count` CRs."""
+        ids = started(repo, chantier, monkeypatch, 2, 2, *STACK)
+        write_record(repo, {**record(repo), "host": "t3code"})
+        host(monkeypatch, "t3code")
+        assert chantier("agents", "set", "stack", "stack-1", "--epoch", 1)[0] == 0
+        for cr_id in ids:
+            agent = f"thread:delegated-task:command%3Amcp%3A{cr_id}"
+            assert chantier("agents", "set", cr_id, agent, "--epoch", 1)[0] == 0
+            handed_back(repo, cr_id)
+            patch(repo, cr_id, status="ready")
+        assert chantier("agents", "set", "stack", "-", "--epoch", 1)[0] == 0
+        merged, out = ids[:count], []
+        for cr_id in merged:
+            code, lines, err = merge(chantier, cr_id, own=False)
+            assert code == 0, err
+            out += lines
+        assert [cr(repo, c)["agent"] for c in merged] == [None] * count
+        assert record(repo)["status"] == ("paused" if merged == ids else "running")
+        if merged == ids:
+            assert [exists(repo, c) for c in ids] == [(False, False)] * len(ids), out
+            assert not any("kept:" in line or "still held" in line for line in out)
+    
+        def state() -> list[bytes]:
+            return [(changes(repo) / "4-batch" / f).read_bytes() for f in ("batch.json", "events.jsonl")]
+    
+        before = state()
+        for cr_id in merged:
+            for own in (False, True):
+                code, lines, err = merge(chantier, cr_id, own)
+                assert code == 0, err
+>               assert lines[0] == f"{cr_id} already merged"
+E               AssertionError: assert '[chief-of-st...merged CR-101' == 'CR-101 already merged'
+E                 
+E                 - CR-101 already merged
+E                 + [chief-of-staff→foreman] order O-3: merged CR-101
+
+<home>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\tests\test_batch_end_routes.py:118: AssertionError
+_ test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[running] _
+
+repo = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-29953/test_a_t3_stack_leaves_no_work1/proj')
+chantier = <function chantier.<locals>.run at 0x000001AA74E28F60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AA74377950>
+count = 1
+
+    @pytest.mark.parametrize("count", [2, 1], ids=["paused", "running"])
+    def test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing(
+        repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch, count: int
+    ) -> None:
+        """A stack on T3 Code, steered by a Foreman: every Driver handed back, the stack driver
+        cleared, then the Chief of Staff's `order merged`, bottom first, of the first `count` CRs."""
+        ids = started(repo, chantier, monkeypatch, 2, 2, *STACK)
+        write_record(repo, {**record(repo), "host": "t3code"})
+        host(monkeypatch, "t3code")
+        assert chantier("agents", "set", "stack", "stack-1", "--epoch", 1)[0] == 0
+        for cr_id in ids:
+            agent = f"thread:delegated-task:command%3Amcp%3A{cr_id}"
+            assert chantier("agents", "set", cr_id, agent, "--epoch", 1)[0] == 0
+            handed_back(repo, cr_id)
+            patch(repo, cr_id, status="ready")
+        assert chantier("agents", "set", "stack", "-", "--epoch", 1)[0] == 0
+        merged, out = ids[:count], []
+        for cr_id in merged:
+            code, lines, err = merge(chantier, cr_id, own=False)
+            assert code == 0, err
+            out += lines
+        assert [cr(repo, c)["agent"] for c in merged] == [None] * count
+        assert record(repo)["status"] == ("paused" if merged == ids else "running")
+        if merged == ids:
+            assert [exists(repo, c) for c in ids] == [(False, False)] * len(ids), out
+            assert not any("kept:" in line or "still held" in line for line in out)
+    
+        def state() -> list[bytes]:
+            return [(changes(repo) / "4-batch" / f).read_bytes() for f in ("batch.json", "events.jsonl")]
+    
+        before = state()
+        for cr_id in merged:
+            for own in (False, True):
+                code, lines, err = merge(chantier, cr_id, own)
+                assert code == 0, err
+>               assert lines[0] == f"{cr_id} already merged"
+E               AssertionError: assert '[chief-of-st...merged CR-101' == 'CR-101 already merged'
+E                 
+E                 - CR-101 already merged
+E                 + [chief-of-staff→foreman] order O-2: merged CR-101
+
+<home>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\tests\test_batch_end_routes.py:118: AssertionError
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[paused]
+FAILED skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[running]
+2 failed, 13 deselected in 2.96s

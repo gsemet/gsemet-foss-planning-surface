@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "T3 Code prices the batch, and close refuses an unknown final cost",
-  "summary": "Specified: the Foreman's thread id is recorded whole and a bare id still finds T3 Code's mcp: thread; close refuses a final cost it cannot price on every host, and close --unpriced, on the user's yes, closes anyway and records it.",
+  "summary": "Specified: a bare Foreman id still finds T3 Code's mcp: thread and the id is asked for whole; close refuses a final cost it cannot price on every host; close --unpriced, on the user's yes, closes anyway, records it and marks archived CR costs as not final.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "87d2a6d3188e12d87ce5ff862b5927e2322024215449dd7350c6f88433026c76",
-    "02-answers.md": "a1e5b91b73748d020e429dd4d51336f6eb2a2d22e8b04b1d945e6e2f2bb72e29",
-    "03-change-spec.md": "04dea40eb5cb49e40f5012d71024f3706607e8fb111beae32e3a7c35f373ab26",
+    "02-answers.md": "7de0f1a9537a52031fd70ef0f9c8af7556b40659d0dd1e85f7f7706c34a50fc5",
+    "03-change-spec.md": "880dc6a5e1c14fb5f4330fc5809dfb29c6d00727cf6947212df30efb1ff7264d",
     "intake/request.md": "87d2a6d3188e12d87ce5ff862b5927e2322024215449dd7350c6f88433026c76"
   },
-  "summarized": "2026-12-03T06:54:47Z"
+  "summarized": "2026-12-03T07:02:54Z"
 }

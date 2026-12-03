@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "The printed watcher line fits its session and names the seat first",
-  "summary": "Specified. The watch line reads the seat (names seat take first; none for another session), and foreman transcript records a T3 Code thread's id whole, so the Foreman gets its own line. Two questions, with defaults: overlap with the T3 batch cost CR; any session sees the line with no seat.",
+  "summary": "Specified. The watch line reads the seat: take it first, say it cannot be told, or none for another session. foreman transcript records a T3 Code id whole, so the Foreman gets its own line; the eval audit follows. Runs after t3-batch-cost. One question, with a default.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "365c68e32676a4c4f46d4437867b340d3e7313a9e856b88227e54f3950c718f8",
-    "02-answers.md": "ea6ba2933bb6386b3d45711aed7f86a10085464959546386f46f30ba3af7c90e",
-    "03-change-spec.md": "611afbda08bab89df7f746ec4b856713aaa1f8cc97913c973c676db5fc5e2b3b",
+    "02-answers.md": "6554b377c8c3e71e1cd53a0513038c1eedf88a50ecc95f97fe1af0edfed98153",
+    "03-change-spec.md": "f37b494f62fbb849e0e3f6c88384e8569b403a87881b2cf980cc1184181bee19",
     "intake/request.md": "365c68e32676a4c4f46d4437867b340d3e7313a9e856b88227e54f3950c718f8"
   },
-  "summarized": "2026-12-03T06:54:54Z"
+  "summarized": "2026-12-03T07:03:16Z"
 }
