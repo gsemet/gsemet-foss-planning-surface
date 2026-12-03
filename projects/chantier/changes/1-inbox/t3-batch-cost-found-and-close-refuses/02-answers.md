@@ -11,3 +11,5 @@ Destination: running batch batch-33.
 Spec critic: yes (a CLI refusal and what the user sees).
 
 Grilled enough: yes.
+
+- Q3 confirmed by the owner (2026-12-03): « Ok pour l’option explicite. » The refusal with one explicit way to close anyway is their decision, no longer a default taken for them.
