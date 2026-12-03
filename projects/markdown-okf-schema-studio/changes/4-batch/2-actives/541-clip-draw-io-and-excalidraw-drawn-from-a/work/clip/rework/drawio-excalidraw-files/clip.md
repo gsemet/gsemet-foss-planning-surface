@@ -136,4 +136,4 @@ Expected result, the scenario's check (read from the preview and from disk):
 ### Not checked by the author
 
 Motion, rhythm, reading time and the loop as watched: still frames and measurements only. Reading time
-available: caption 1 is on screen about 2.8 s for 7 words, caption 2 about 4.0 s for 13 words.
+available: caption 1 is on screen about 2.8 s for 7 words, caption 2 about 4.0 s for 12 words.
