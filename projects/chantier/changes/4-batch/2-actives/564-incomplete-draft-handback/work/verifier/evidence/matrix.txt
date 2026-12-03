@@ -1,0 +1,45 @@
+CR-564: the 35 inputs of test_handback_text.CASES, and 2 for a configured
+default branch, each through the real `chantier handback <cr> ready` command
+base 0abd6260f56d0dfb950978a7dd407309fe5732a6  head 3964965854f22564d949b5efc48bad84abad5023
+columns: case | wanted causes | base: exit, causes | head: exit, causes, status, events
+
+draft, link only | ['draft'] | 0 [] | 2 ['draft'] working 0
+draft, empty what | ['draft'] | 0 [] | 2 ['draft'] working 0
+draft, `;` for what | ['draft'] | 0 [] | 2 ['draft'] working 0
+draft, `gaps:` for what | ['draft'] | 0 [] | 2 ['draft'] working 0
+draft, empty base | ['draft'] | 0 [] | 2 ['draft'] working 0
+gap, link only | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, empty `gaps:` | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, other markers | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, plus | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, numbered | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, indented under prose | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, a None with more | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, heading in capitals | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, to the file's end | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, not UTF-8 | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+gap, a fix CR | ['gaps'] | 0 [] | 2 ['gaps'] working 0
+run 7's CR-104: both | ['draft', 'gaps'] | 0 [] | 2 ['draft', 'gaps'] working 0
+complete | [] | 0 [] | 0 [] ready 1
+gaps sent, none listed | [] | 0 [] | 0 [] ready 1
+out of draft | [] | 0 [] | 0 [] ready 1
+a draft on the default branch | [] | 0 [] | 0 [] ready 1
+base not recorded | [] | 0 [] | 0 [] ready 1
+draft state not recorded | [] | 0 [] | 0 [] ready 1
+None | [] | 0 [] | 0 [] ready 1
+None. as a bullet | [] | 0 [] | 0 [] ready 1
+None, then thematic breaks | [] | 0 [] | 0 [] ready 1
+comment only | [] | 0 [] | 0 [] ready 1
+prose only | [] | 0 [] | 0 [] ready 1
+no heading | [] | 0 [] | 0 [] ready 1
+no file | [] | 0 [] | 0 [] ready 1
+bullets after the next heading | [] | 0 [] | 0 [] ready 1
+bullets in a one-line fold | [] | 0 [] | 0 [] ready 1
+bullets after the fold | [] | 0 [] | 0 [] ready 1
+release, a draft | ['draft'] | 0 [] | 2 ['draft'] working 0
+release, a gap in its body | [] | 0 [] | 0 [] ready 1
+configured default develop: a release draft on main | ['draft'] | 0 [] | 2 ['draft'] working 0
+configured default develop: a release draft on develop | [] | 0 [] | 0 [] ready 1
+
+cases: 37; refusal cases: 19; refusal cases the base accepted (exit 0): 19
+head differs from wanted, or base refused: none
