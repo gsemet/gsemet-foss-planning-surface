@@ -1,0 +1,11 @@
+## HEAD's tests and dry_run.py on the BASE 33a8fb0f documents
+FAIL audit-cost-no-uv: evals/README.md holds ['**The checkout synced, its served build checked.**', 'uvx --from "<this checkout>" python -P -c', 'sys.exit(bool(d))" "<this checkout>"', 'the operator does not start', '$30', '$45', 'one hour'] and none of ['uv run --locked --project <this checkout> python evals/kit/audit.py', 'gh workflow run'] / missing ['**The checkout synced, its served build checked.**', 'uvx --from "<this checkout>" python -P -c', 'sys.exit(bool(d))" "<this checkout>"', 'the operator does not start'], present []
+(took 0 s)
+dry run: 0 of 1 cases as expected
+rc=1
+## each runbook's missing launch texts on the base documents
+README.md missing ['**The checkout synced, its served build checked.**', 'uvx --from "<this checkout>" python -P -c', 'sys.exit(bool(d))" "<this checkout>"', 'the operator does not start']
+full/RUNBOOK.md missing ['Before the operator starts: `uv sync --locked --check --project <this checkout>`', '`uvx --from <this checkout>` check']
+real-foreman/RUNBOOK.md missing ['Before the operator starts: `uv sync --locked --check --project <this checkout>`', '`uvx --from <this checkout>` check']
+real-direct/RUNBOOK.md missing ['Before the operator starts: `uv sync --locked --check --project <this checkout>`', '`uvx --from <this checkout>` check']
+claude-planted/RUNBOOK.md missing ['Before the operator starts: `uv sync --locked --check --project <this checkout>`', '`uvx --from <this checkout>` check']
