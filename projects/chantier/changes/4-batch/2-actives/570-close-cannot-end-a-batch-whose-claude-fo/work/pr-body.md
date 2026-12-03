@@ -58,7 +58,7 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 - A held Driver cleared with `agents set` leaves its missing calls out of the total with no `at least` mark, as before.
 - An emptied Foreman transcript on a batch with several steering sessions prices as no calls, as before.
 - An unreadable `.meta.json` still stops `pause` and the budget check, so a batch not yet paused cannot reach `close --unpriced`.
-- `close` with no flag on that file still stops on a Python error that names neither the file nor a command.
+- `close` with no flag on that file still stops on a Python error that names no command, and names the file only when the file cannot be opened.
 - No test covers `pause` printing `Spent: unknown` on a Copilot `events.jsonl` that cannot be decoded.
 - With `--unpriced` already given and a held Driver's transcript gone, the refusal offers that flag with the preview command, which then refuses because the batch can be priced and names the right command.
 - On Claude Code the line for a Driver whose calls are in no file reads `Driver not read with its workers`: awkward wording.
@@ -92,7 +92,7 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 - [x] Local gates at `de5c09e` (Windows): `just check` 3722 passed, 39 skipped; `just eval-dry-run` 34 of 34; `just scenario` passed
 - [x] Evidence: before at `4e5c55f`, after at `de5c09e` (carried from `d0170fd`): `close` run on made-up batches for Claude Code, T3 Code and Copilot
 - [x] Review: approved at `de5c09e` (carried from `d0170fd`)
-- [ ] Verified at the pushed head
+- [x] Verified at `de5c09e`
 - [x] CI green at `de5c09e`
 
 ## Internal references
