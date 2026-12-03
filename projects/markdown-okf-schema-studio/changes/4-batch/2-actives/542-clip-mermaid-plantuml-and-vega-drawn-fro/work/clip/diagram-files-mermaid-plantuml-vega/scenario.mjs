@@ -71,6 +71,7 @@ const CONTENT = "#sphinx-myst-preview-content";
 const EDIT_TOGGLE = "[data-sphinx-preview-edit-toggle]";
 const THEME_TOGGLE = "[data-sphinx-preview-theme-toggle]";
 const ANCHOR_BUTTON = "[data-sphinx-preview-anchor]";
+const TOOLBAR_TOGGLE = "[data-sphinx-preview-toolbar-collapse]";
 const DIRECTIVES = STAGE.split("\n").filter((line) => /^```\{(mermaid|uml|vega-lite)\} /u.test(line));
 const CAPTIONS = STAGE.split("\n").filter((line) => line.startsWith(":caption: ")).map((line) => line.slice(":caption: ".length));
 
@@ -346,6 +347,8 @@ export async function setup(t) {
 
   // 1. The document is open in the text editor: split it to the right, work in the left group.
   await page.locator(".monaco-editor").first().click();
+  // The cursor on the heading line, so the current line highlight stays clear of the directive blocks.
+  await page.keyboard.press("ControlOrMeta+Home");
   await step(t, "Split Editor Right", () => page.keyboard.press("ControlOrMeta+Backslash"), async () => (await editorCount()) >= 2);
   await step(t, "Focus the left group", () => page.keyboard.press("ControlOrMeta+1"), async () => (await groups(page)).groups[0]?.active === true);
   await t.sleep(400);
@@ -407,8 +410,19 @@ export async function setup(t) {
   // The preview unanchored from the text editor with the toolbar's anchor button: by default the editor follows a scroll
   // of Studio, and in this clip the text editor does not scroll. No setting changes.
   const anchor = () => state.frame.locator(ANCHOR_BUTTON).first().getAttribute("data-anchor-mode");
-  if ((await anchor()) === "on") await state.frame.locator(ANCHOR_BUTTON).first().click();
-  for (let attempt = 0; attempt < 20 && (await anchor()) !== "off"; attempt++) await t.sleep(250);
+  // The button is in the folded rows of the toolbar: unfold them, click it, fold them again.
+  if ((await anchor()) === "on") {
+    const toggle = state.frame.locator(TOOLBAR_TOGGLE).first();
+    const folded = async () => (await toggle.getAttribute("aria-expanded")) === "false";
+    await t.sleep(1200);
+    if (await folded()) await toggle.click();
+    await t.sleep(500);
+    await state.frame.locator(ANCHOR_BUTTON).first().click();
+    for (let attempt = 0; attempt < 20 && (await anchor()) !== "off"; attempt++) await t.sleep(250);
+    if (!(await folded())) await toggle.click();
+    await t.sleep(500);
+    if (!(await folded())) throw new Error("the toolbar did not fold again");
+  }
   const anchorMode = await anchor();
   t.record("anchorMode", anchorMode);
   if (anchorMode !== "off") throw new Error(`the preview stays anchored to the text editor (data-anchor-mode is ${anchorMode})`);
