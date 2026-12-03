@@ -123,11 +123,11 @@ Users of a stack batch no longer clean merged worktrees by hand with `--force`; 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_batch_end_routes.py` (new), the rewritten held-agent case in `test_batch_end.py`
-- [x] Local gates at `4fd8da4`: `just check` pass (3590 passed, 39 skipped), `just eval-dry-run` pass (33 of 33); the `scenario` long gate is still to run at this head (it passed at `a4fdd58` before the rebase onto CR-560; two earlier runs failed only on `surface-board`'s "seat take ends A's watcher" check, a load-dependent race in code this change does not touch)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Local gates at `4fd8da4`: `just check` pass (3590 passed, 39 skipped), `just eval-dry-run` pass (33 of 33), the `scenario` long gate pass (6 units; earlier runs at `a4fdd58`: two failed only on `surface-board`'s "seat take ends A's watcher" check, a load-dependent race in code this change does not touch, then passed)
+- [x] Evidence: before at `a9707e0` (the base), after at `4fd8da4`: text captures in the Verifier's `work/verifier/evidence/` (the new tests fail on the base and pass at the head; the stack flow, `pause` refusals, `order merged`, the Verifier brief rows)
 - [x] Review: rounds 1 to 4 approved at `e3954e6` and `a4fdd58`; the move `a4fdd58..4fd8da4` (conflict, the rebase onto CR-560) approved at `4fd8da4`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `4fd8da4`
+- [x] CI green at `4fd8da4`: `gh pr checks 546`: just check macOS, Ubuntu, Windows, eval-dry-run, scenario (Ubuntu) pass
 
 ## Internal references
 
