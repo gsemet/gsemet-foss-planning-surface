@@ -400,3 +400,31 @@ Default matrix (`markdownOkfSchemaStudio.preview.showComments`, shipped default 
 
 None. Question A is closed by the owner's agreement (answer 21); B to J by the rulings (answers 12
 to 20).
+
+## Amendment 1: inline markers in tables, lists and admonitions (owner, 2026-12-04)
+
+This section wins over any statement above that disagrees ("Where the markers go", the page section,
+the tests, the acceptance criteria). Source: `02-answers.md`, Amendment 1.
+
+- Only code (fences, code blocks), diagrams, figures and math are anchored around the whole block.
+  A table is **not**: this replaces "a table selection is anchored around the whole table".
+- A selection in any of these takes inline markers around exactly the selected text, and the thread
+  block goes after the enclosing top-level block: a table cell (pipe table, `{list-table}`, other
+  table directives with text cells), a list item, a list inside a table cell, an admonition or
+  alert, a nested admonition, a list or a table inside an admonition.
+- The highlight covers exactly the selected text, in the page, in every case above. A selection over
+  several cells or items highlights that range, not the whole table or list.
+- This includes a selection that starts at the first character of a list item, a table cell or a
+  line of an admonition. A `<!--` that opens a line's content starts an HTML block and breaks the
+  render, so the marker must go somewhere safe that still highlights exactly the selection. The
+  render of the page without the markers' hidden elements stays unchanged (`REVIEW-226`), also in
+  an ordinary Markdown reader. If a case cannot meet both, hand back blocked naming the case and its
+  source text; do not widen it silently.
+- Table edits made by Studio (cell editor, row and column insert, move, delete) keep the markers of a
+  cell's text with that text. A thread whose markers a table edit removes is listed as orphaned,
+  never lost.
+- `REVIEW-226` (and any other requirement that says a table is anchored whole), the user doc, the
+  writing skill and the PR body change with it.
+- Tests: for each container above, the written source, the unchanged render and the highlighted text,
+  including the first-character case; one real VS Code or Chromium proof of a comment on text in a
+  table cell. The feature clip shows the highlight on the cell's text only.

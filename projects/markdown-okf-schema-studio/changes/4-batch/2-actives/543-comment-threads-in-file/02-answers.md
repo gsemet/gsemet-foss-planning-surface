@@ -53,3 +53,9 @@ Destination: running batch batch-11.
 25. Spec-critic 7, one CR or two: one CR. Why: the owner asked to implement issue 604 directly.
 Applied without a ruling: "Reply, Resolve or Reopen" in answer 14's case (spec-critic 2); the claim on renderers narrowed to those that pass HTML comments through (5); backlog item `comment-failure-messages-and-lost-drafts` named under Out of scope (6).
 26. Replaces answer 23 (2026-12-03, Chief of Staff): a comment is still refused on an untitled (never saved) document, with today's text "save the document first." and today's file-only checks; StRS-MDOKFSTUDIO-REVIEW-003 keeps "a document that is not saved yet" in its list; the host test asserts the refusal. Why: it keeps the list the owner approved and today's behaviour, so the owner is not asked again.
+
+## Amendment 1 (owner, 2026-12-04, review of PR 606)
+
+Verbatim: "ah non, pour un tableau on peut selectionner un texte dans une cellule. c'est dans un code que l'on ne peut pas alterer, ou dans une figure, diagramme. mais les admonitions, list, nested admonition, cellule, liste dans une cellule on peut mettre les delimiteurs sans casser la syntaxe, et le fil est mis dans un block top-level. c'etait peut etre un raté de le la spec. on peut faire quoi, un amendement a la spec pour specifier ca. donc le surlignage doit couvrir ce que je t'ai décrit c'etait justement pour etre sur que ce soit bien fait."
+
+This replaces the table part of answer 4 and every statement that a table is anchored or highlighted as a whole.
