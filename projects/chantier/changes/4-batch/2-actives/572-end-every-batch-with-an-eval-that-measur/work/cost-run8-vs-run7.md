@@ -1,12 +1,13 @@
-# Run 8 against run 7 (CANDIDATE figures)
+# Run 8 against run 7
 
-Both runs are read from a reconstructed `batch.json` (`close --yes` removed the originals): no events, no audit, no judge.
-
+From the committed files `evals/results/cost-real-foreman-2026-12-03-run8.json` and `-run7.json`. Both were
+read from the closed batch's record: rounds, NOT VERIFIED verdicts and wall-clock minutes read `unknown`;
+the audit's and the judge's results are given from each run's report, not computed. Neither run counts.
 ## Cost scorecard
 
-This run: real-foreman run 8 (2026-12-03), host t3code, mode stack, chantier 0.15.1 at commit `58942c079f4e71e9ef8c12b47a5d51e4941a995f`, audit: unknown (run by the audit), note: reconstructed batch.json.
+This run: real-foreman run 8 (2026-12-03), host t3code, mode stack, chantier 0.15.1 at commit `58942c079f4e71e9ef8c12b47a5d51e4941a995f`, audit: 495/497 checks passed, exit 1, read from the closed batch's record, note: run 8 does not count; audit and judge given from real-foreman-2026-12-03-run8.md, not computed.
 
-Against: real-foreman run 7 (2026-12-03), host t3code, mode stack, chantier 0.15.1 at commit `36f7d4b7a0a80b4f4d6cb79881c82629c0f177ba`, audit: unknown (run by the audit), note: CLI build stale; CANDIDATE from a reconstructed batch.json (close --yes removed the original; no events, no audit, no judge).
+Against: real-foreman run 7 (2026-12-03), host t3code, mode stack, chantier 0.15.1 at commit `36f7d4b7a0a80b4f4d6cb79881c82629c0f177ba`, audit: 30/33 checks passed, exit 1, read from the closed batch's record, note: run 7 does not count; CLI build stale; audit and judge given from real-foreman-2026-12-03-run7.md, not computed.
 
 ### Figures
 
@@ -351,7 +352,7 @@ Against: real-foreman run 7 (2026-12-03), host t3code, mode stack, chantier 0.15
 | no topic pr-template; did you mean help pr-images?; help lists them all | 0 | 2 (-2) |
 | CR-<n> is ready: no Driver holds it until the steering session takes it back (take CR-<n> --note <v>), then hand back again | 0 | 1 (-1) |
 | CR-<n>: verdict VERIFIED needs <path> with a line <v> for the head <sha> it records: no such file | 0 | 1 (-1) |
-| a stack driver is recorded (thread:delegated-task:command%3Amcp%3A4d6fac7c-495b-4956-a3ae-<sha>%3Adelegate-task%3A47d642f2-2414-4367-8341-<sha>); one that ended | 0 | 1 (-1) |
+| a stack driver is recorded (<id>); one that ended | 0 | 1 (-1) |
 | no topic heartbeat; did you mean help host-heartbeat?; help lists them all | 0 | 1 (-1) |
 
 ### Drivers
@@ -371,26 +372,28 @@ Against: real-foreman run 7 (2026-12-03), host t3code, mode stack, chantier 0.15
 
 | figure | this run | real-foreman run 7 |
 | --- | --- | --- |
-| audit | unknown (run by the audit) | unknown (run by the audit) |
-| audit checks failed | unknown (run by the audit) | unknown (run by the audit) (difference unknown) |
-| judge per CR | unknown (run by the audit) | unknown (run by the audit) (difference unknown) |
-| judge fails | unknown (run by the audit) | unknown (run by the audit) (difference unknown) |
-| rounds per CR | unknown: the batch's events.jsonl holds no event | unknown: the batch's events.jsonl holds no event (difference unknown) |
+| audit | 495/497 checks passed, exit 1 | 30/33 checks passed, exit 1 |
+| audit checks failed | 2 | 3 (-1) |
+| judge per CR | CR-101 pass, CR-102 pass, CR-103 pass, CR-104 pass, CR-105 pass, main pass | CR-101 pass, CR-102 pass, CR-103 pass, CR-104 pass, CR-105 pass, main pass |
+| judge fails | 0 | 0 (0) |
+| rounds per CR | unknown: `close` removed the batch's events.jsonl (the record is the closed one) | unknown: `close` removed the batch's events.jsonl (the record is the closed one) (difference unknown) |
 | inspector passes per CR | CR-101 1, CR-104 2, CR-103 2, CR-105 3, CR-102 5 | CR-101 1, CR-102 2, CR-103 2, CR-104 1, CR-105 3 |
 | verifier passes per CR | CR-101 2, CR-104 2, CR-103 2, CR-105 5, CR-102 6 | CR-101 2, CR-102 4, CR-103 3, CR-104 3, CR-105 3 |
-| NOT VERIFIED verdicts | unknown: the batch's events.jsonl holds no event | unknown: the batch's events.jsonl holds no event (difference unknown) |
-| wall-clock minutes, first to last event | unknown: the batch's events.jsonl holds no two timed events | unknown: the batch's events.jsonl holds no two timed events (difference unknown) |
+| NOT VERIFIED verdicts | unknown: `close` removed the batch's events.jsonl (the record is the closed one) | unknown: `close` removed the batch's events.jsonl (the record is the closed one) (difference unknown) |
+| wall-clock minutes, first to last event | unknown: `close` removed the batch's events.jsonl (the record is the closed one) | unknown: `close` removed the batch's events.jsonl (the record is the closed one) (difference unknown) |
 
 ### Targets
 
+Run 8 judged with run 7 and run 8 itself as baselines: `first-call-tokens` and `audit-judge` take run 8 as
+their baseline, so on run 8 they compare it with itself (they show the baseline is usable, not a gain).
+
 - `missed` help-requests (help-cut): help_requests 311; target: help requests (topics and --help) < 60 for the run
 - `missed` usage-errors (help-cut): usage_errors 50; target: usage errors < 10
-- `missed` instruction-chars (help-cut): instruction_chars 1054222 (baseline 308433); baseline note: CLI build stale; CANDIDATE from a reconstructed batch.json (close --yes removed the original; no events, no audit, no judge); target: help and card characters below run 7's
-- `unknown` first-call-tokens (help-cut): the baseline real-foreman run 8 is not given; target: no role's highest first-call tokens above run 8's for that role
-- `unknown` audit-judge (help-cut): the baseline real-foreman run 8 is not given; target: audit checks failed and judge fails no more than run 8's
+- `missed` instruction-chars (help-cut): instruction_chars 1054222 (baseline 308433); baseline note: run 7 does not count; CLI build stale; audit and judge given from real-foreman-2026-12-03-run7.md, not computed; target: help and card characters below run 7's
+- `met` first-call-tokens (help-cut): foreman 52380 (baseline 52380), cr-driver 51751 (baseline 51751), coder 52045 (baseline 52045), inspector 51983 (baseline 51983), verifier 52062 (baseline 52062), stack-driver 51612 (baseline 51612), retro-critic 51599 (baseline 51599), conflict-resolver 12382 (baseline 12382); baseline note: run 8 does not count; audit and judge given from real-foreman-2026-12-03-run8.md, not computed; target: no role's highest first-call tokens above run 8's for that role
+- `met` audit-judge (help-cut): audit_failed 2 (baseline 2), judge_fails 0 (baseline 0); baseline note: run 8 does not count; audit and judge given from real-foreman-2026-12-03-run8.md, not computed; target: audit checks failed and judge fails no more than run 8's
 - `missed` driver-commands (bookkeeping): chantier_commands_highest 138; target: chantier commands per CR Driver < 25 (the highest Driver)
 - `missed` driver-calls (bookkeeping): calls_highest 94; target: model calls per CR Driver <= 45 (the highest Driver)
 - `missed` worker-threads (native-workers): worker_threads 5; target: workers started as threads: 0
 - `missed` driver-effort (effort): effort high 5; target: every CR Driver's records carry effort `medium`
 - `missed` driver-first-call (light-start): first_call_highest 51751; target: CR Driver first call < 25,000 tokens; or: the limit written down with its proof in `light-start`'s folder
-
