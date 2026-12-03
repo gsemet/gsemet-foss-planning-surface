@@ -1,0 +1,7 @@
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\575-never-start-a-worker-as-a-full-thread\work\scratch\base\skills\chantier\scripts\cli\src\chantier\__init__.py
+host: t3code (this session)
+fallback-start: Start the next model of the user's fallback list (untested)
+  A limit reads in the refusal or the provider's error: a usage, weekly or rate limit, a quota; no wording of it was observed here.
+  `delegate_task` with the next entry of the `fallback:` line as `target.model`, or `providerInstanceId` and `model` (see `model-at-start`).
+  The Foreman: `t3_thread_launch` with the next model of the list in `modelSelection` (see `start-foreman`).
+  This path was never tried for real here.
