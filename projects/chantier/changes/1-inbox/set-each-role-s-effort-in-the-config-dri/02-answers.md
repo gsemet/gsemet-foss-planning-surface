@@ -29,6 +29,10 @@ Spec-critic fixes to apply (next writer run):
 - Remove the questions section (settled by effort-Q7, Q8, Q9) and reword the Copilot bullet: refused, no trial in this CR or before the release.
 - Evidence 3: a batch opened before the change prints no effort; one opened under a config with `effort` keeps it after the config changes.
 
+The second writer run's question, 2026-12-03, taken for the owner:
+effort-Q12: if a worker inherits its Driver's effort, the "host's default" the Driver passes is the value recorded in the `effort-at-start` row of the host file, taken from the inheritance run; no effort per model or per worker role is shipped in the defaults (effort-Q2).
+Next writer run: apply effort-Q12 only and remove the questions section.
+
 Spec critic: yes, a configuration the user sees and a host behaviour at every Driver's start
 The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
 Destination: running batch batch-33.

@@ -113,9 +113,10 @@ none passed (but for the inheritance case, section 5).
 - If a worker does not inherit: nothing more; section 4 stands.
 - If it inherits, on a host: that host's `effort-at-start` row says that a Driver passes each
   worker its role's effort explicitly, the host's default included, and the Driver card's worker
-  start (`concepts.md`, "Starting an agent") says so in the same clause. The host's default is the
-  value the host lists for the worker's model (on T3 Code, `orchestrator_capabilities`); see the
-  question below for a host that lists none.
+  start (`concepts.md`, "Starting an agent") says so in the same clause. The host's default the
+  Driver passes is the value that host's `effort-at-start` row records, taken from the
+  inheritance run (effort-Q12). No effort per model or per worker role is shipped in
+  `config/chantier.defaults.yml`: only the four Drivers carry one (effort-Q2).
 
 ### 6. `/chantier:configure` (effort-Q3)
 
@@ -181,11 +182,3 @@ eval report names with its line:
   `orchestrator_capabilities`'s options), equal to the five the check accepts.
 
 Until then the `effort-at-start` rows stay `untested`.
-
-## Questions for the Chief of Staff
-
-1. Section 5, if a native worker inherits its Driver's effort on Claude Code: Claude Code lists
-   no default effort per model (no tool like `orchestrator_capabilities`). Where does the Driver
-   take "the host's default" it must pass explicitly: a value the `effort-at-start` row of
-   `claude-code.json` records from the inheritance run, or a value shipped per model in
-   `config/chantier.defaults.yml` (which would give every worker role an effort on Claude Code)?

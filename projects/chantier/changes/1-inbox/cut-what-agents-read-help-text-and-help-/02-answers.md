@@ -18,6 +18,14 @@ help-cut-Q5: yes, a guard so the saving is not lost again: a test holds each hel
 help-cut-Q6: "help requests under 60" counts `help` calls and `--help` calls together (297 in run 8).
 help-cut-Q7: `inspector-audit` may move into the inspector's card, only if that card's start text does not grow overall and no check of the audit is lost.
 
+The spec critic, 2026-12-03, its questions taken for the owner:
+help-cut-Q8: as Q5 says: one test with a figure for every topic of `topics.json`, at its size at this CR's head.
+help-cut-Q9: one CR, not split (a second CR costs another Driver and its checks); this specification lists run 8's usage-error forms now, each with its count and what happens to it, before any coding.
+Spec-critic fixes to apply (next writer run):
+- The destination is the running batch batch-33, one stack with the other seven CRs of that day, ending with the cost eval.
+- Remove the questions section; cite help-cut-Q6 and Q7 where they apply; remove the out-of-scope line on a general cap.
+- Full test paths: `skills/chantier/scripts/cli/tests/...`.
+
 Spec critic: yes, role contracts and CLI behaviour across all roles
 The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
 Destination: running batch batch-33.
