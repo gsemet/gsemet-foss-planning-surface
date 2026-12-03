@@ -1,0 +1,205 @@
+== head: CLI of batch-33-CR-563 at 5f9ac1c1ad8ca04c0cd253566c5329c6c3d4dc43
+setup: batch batch-01, parallel, host t3code; CR-101 CR-102 CR-104 taken with real worktrees, CR-103 queued
+$ chantier order drop CR-103 --note trash --batch batch-01
+  | [chief-of-staff→foreman] order O-1: drop CR-103 6-trash
+  | dropped CR-103: 6-trash/261203-0820-103-cut
+  exit 0
+  batch=running orders=1 events=10 CR-101=working CR-102=working CR-103=cancelled CR-104=working
+
+-- first `order merged` (Chief of Staff form), batch running
+$ chantier order merged CR-101 --batch batch-01
+  | [chief-of-staff→foreman] order O-2: merged CR-101
+  | merged CR-101: moved to 3-done
+  exit 0
+  4-batch/batch.json: sha256 e88cc0fb5341 -> 2cad1d01513e CHANGED
+  4-batch/events.jsonl: sha256 1bfb76120e2f -> 0348fd7f1ddd CHANGED
+  files of the planning folder changed: ['4-batch/2-actives/101-alpha/03-change-spec.md', '4-batch/2-actives/101-alpha/STATUS.json', '4-batch/2-actives/101-alpha/STATUS.md', '4-batch/2-actives/101-alpha/intake/request.md', '4-batch/2-actives/102-bravo/STATUS.json', '4-batch/2-actives/104-delta/STATUS.json', '4-batch/3-done/101-alpha/03-change-spec.md', '4-batch/3-done/101-alpha/STATUS.json', '4-batch/3-done/101-alpha/STATUS.md', '4-batch/3-done/101-alpha/intake/request.md', '4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json', '4-batch/events.jsonl', '6-trash/261203-0820-103-cut/STATUS.json', 'STATUS.json', 'STATUS.md']
+  batch=running orders=2 events=11 CR-101=merged CR-102=working CR-103=cancelled CR-104=working
+
+-- repeats, batch running
+$ chantier order merged CR-101 --batch batch-01
+  | CR-101 already merged
+  exit 0
+  4-batch/batch.json: sha256 2cad1d01513e -> 2cad1d01513e identical
+  4-batch/events.jsonl: sha256 0348fd7f1ddd -> 0348fd7f1ddd identical
+  files of the planning folder changed: none
+  batch=running orders=2 events=11 CR-101=merged CR-102=working CR-103=cancelled CR-104=working
+$ chantier order merged CR-101 --epoch 1 --batch batch-01
+  | CR-101 already merged
+  | next: order O-1 drop CR-103 6-trash: the CLI applied it; `order done O-1 --epoch 1` (+1 more: `next --epoch 1`)
+  exit 0
+  4-batch/batch.json: sha256 2cad1d01513e -> 2cad1d01513e identical
+  4-batch/events.jsonl: sha256 0348fd7f1ddd -> 0348fd7f1ddd identical
+  files of the planning folder changed: none
+  batch=running orders=2 events=11 CR-101=merged CR-102=working CR-103=cancelled CR-104=working
+
+-- first `order merged --epoch` (Foreman form), batch running
+$ chantier order merged CR-102 --epoch 1 --batch batch-01
+  | merged CR-102: moved to 3-done
+  | next: order O-1 drop CR-103 6-trash: the CLI applied it; `order done O-1 --epoch 1` (+1 more: `next --epoch 1`)
+  exit 0
+  4-batch/batch.json: sha256 2cad1d01513e -> d34573298599 CHANGED
+  4-batch/events.jsonl: sha256 0348fd7f1ddd -> 801ea7eb9ebb CHANGED
+  files of the planning folder changed: ['4-batch/2-actives/102-bravo/03-change-spec.md', '4-batch/2-actives/102-bravo/STATUS.json', '4-batch/2-actives/102-bravo/STATUS.md', '4-batch/2-actives/102-bravo/intake/request.md', '4-batch/2-actives/104-delta/STATUS.json', '4-batch/3-done/101-alpha/STATUS.json', '4-batch/3-done/102-bravo/03-change-spec.md', '4-batch/3-done/102-bravo/STATUS.json', '4-batch/3-done/102-bravo/STATUS.md', '4-batch/3-done/102-bravo/intake/request.md', '4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json', '4-batch/events.jsonl', '6-trash/261203-0820-103-cut/STATUS.json', 'STATUS.json', 'STATUS.md']
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+
+-- repeats, batch running
+$ chantier order merged CR-102 --batch batch-01
+  | CR-102 already merged
+  exit 0
+  4-batch/batch.json: sha256 d34573298599 -> d34573298599 identical
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> 801ea7eb9ebb identical
+  files of the planning folder changed: none
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+$ chantier order merged CR-102 --epoch 1 --batch batch-01
+  | CR-102 already merged
+  | next: order O-1 drop CR-103 6-trash: the CLI applied it; `order done O-1 --epoch 1` (+1 more: `next --epoch 1`)
+  exit 0
+  4-batch/batch.json: sha256 d34573298599 -> d34573298599 identical
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> 801ea7eb9ebb identical
+  files of the planning folder changed: none
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+
+-- refusals, batch running
+$ chantier order merged CR-101 --epoch 99 --batch batch-01
+  ! error: stale Foreman: Foreman n°99 of batch-01, which is now at Foreman n°1; stop now
+  exit 3
+  4-batch/batch.json: sha256 d34573298599 -> d34573298599 identical
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> 801ea7eb9ebb identical
+  files of the planning folder changed: none
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+$ chantier order merged CR-999 --batch batch-01
+  ! error: unknown CR CR-999 in batch batch-01
+  exit 1
+  4-batch/batch.json: sha256 d34573298599 -> d34573298599 identical
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> 801ea7eb9ebb identical
+  files of the planning folder changed: none
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+$ chantier order merged CR-103 --batch batch-01
+  ! error: cannot mark cancelled CR-103 merged
+  exit 2
+  4-batch/batch.json: sha256 d34573298599 -> d34573298599 identical
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> 801ea7eb9ebb identical
+  files of the planning folder changed: none
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+$ chantier order merged CR-103 --epoch 1 --batch batch-01
+  ! error: cannot mark cancelled CR-103 merged
+  exit 2
+  4-batch/batch.json: sha256 d34573298599 -> d34573298599 identical
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> 801ea7eb9ebb identical
+  files of the planning folder changed: none
+  batch=running orders=3 events=12 CR-101=merged CR-102=merged CR-103=cancelled CR-104=working
+
+-- last `order merged`: the batch ends
+$ chantier order merged CR-104 --batch batch-01
+  | [chief-of-staff→foreman] order O-4: merged CR-104
+  | merged CR-104: moved to 3-done
+  | cleanup: CR-101 worktree <scratch>\phead.worktrees\batch-01-CR-101 and branch chantier/batch-01/cr-101-alpha removed
+  | cleanup: CR-102 worktree <scratch>\phead.worktrees\batch-01-CR-102 and branch chantier/batch-01/cr-102-bravo removed
+  | cleanup: CR-104 worktree <scratch>\phead.worktrees\batch-01-CR-104 and branch chantier/batch-01/cr-104-delta removed
+  | paused batch-01: every CR is merged or cancelled; cost to date below
+  | report: <scratch>\phead\.agents\changes\4-batch\STATUS.md
+  | Spent: unknown (no Foreman transcript recorded)
+  | next: the retro (with its critic), then offer the close (`chantier close`, then `close --yes` on the user's yes)
+  exit 0
+  4-batch/batch.json: sha256 d34573298599 -> e544ad66f9cc CHANGED
+  4-batch/events.jsonl: sha256 801ea7eb9ebb -> b0b19fe0c3a8 CHANGED
+  files of the planning folder changed: ['4-batch/2-actives/104-delta/03-change-spec.md', '4-batch/2-actives/104-delta/STATUS.json', '4-batch/2-actives/104-delta/STATUS.md', '4-batch/2-actives/104-delta/intake/request.md', '4-batch/3-done/101-alpha/STATUS.json', '4-batch/3-done/102-bravo/STATUS.json', '4-batch/3-done/104-delta/03-change-spec.md', '4-batch/3-done/104-delta/STATUS.json', '4-batch/3-done/104-delta/STATUS.md', '4-batch/3-done/104-delta/intake/request.md', '4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json', '4-batch/events.jsonl', '6-trash/261203-0820-103-cut/STATUS.json', 'STATUS.json', 'STATUS.md']
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+  worktrees left: none; chantier branches left: none
+
+-- repeats, batch paused
+$ chantier order merged CR-101 --batch batch-01
+  | CR-101 already merged
+  exit 0
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-101 --epoch 1 --batch batch-01
+  | CR-101 already merged
+  | next: nothing due: wait
+  exit 0
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-102 --batch batch-01
+  | CR-102 already merged
+  exit 0
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-102 --epoch 1 --batch batch-01
+  | CR-102 already merged
+  | next: nothing due: wait
+  exit 0
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-104 --batch batch-01
+  | CR-104 already merged
+  exit 0
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-104 --epoch 1 --batch batch-01
+  | CR-104 already merged
+  | next: nothing due: wait
+  exit 0
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+
+-- repeats, batch paused, no --batch and no CHANTIER_BATCH
+$ chantier order merged CR-104
+  ! error: no running batch; paused: batch-01: pass `--batch batch-01`
+  exit 2
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+
+-- refusals, batch paused
+$ chantier order merged CR-101 --epoch 99 --batch batch-01
+  ! error: stale Foreman: Foreman n°99 of batch-01, which is now at Foreman n°1; stop now
+  exit 3
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-999 --batch batch-01
+  ! error: unknown CR CR-999 in batch batch-01
+  exit 1
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-103 --batch batch-01
+  ! error: cannot mark cancelled CR-103 merged
+  exit 2
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+$ chantier order merged CR-103 --epoch 1 --batch batch-01
+  ! error: cannot mark cancelled CR-103 merged
+  exit 2
+  4-batch/batch.json: sha256 e544ad66f9cc -> e544ad66f9cc identical
+  4-batch/events.jsonl: sha256 b0b19fe0c3a8 -> b0b19fe0c3a8 identical
+  files of the planning folder changed: none
+  batch=paused orders=4 events=17 CR-101=merged CR-102=merged CR-103=cancelled CR-104=merged
+
+-- orders in the record
+  O-1 drop CR-103 done
+  O-2 merged CR-101 done
+  O-3 merged CR-102 done
+  O-4 merged CR-104 done
+-- `order` events with kind merged
+  chief-of-staff CR-101 O-2
+  foreman CR-102 O-3
+  chief-of-staff CR-104 O-4
