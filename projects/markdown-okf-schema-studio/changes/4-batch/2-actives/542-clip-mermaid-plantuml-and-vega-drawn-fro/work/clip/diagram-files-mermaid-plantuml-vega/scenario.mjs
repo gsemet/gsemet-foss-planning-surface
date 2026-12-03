@@ -73,6 +73,7 @@ const THEME_TOGGLE = "[data-sphinx-preview-theme-toggle]";
 const ANCHOR_BUTTON = "[data-sphinx-preview-anchor]";
 const TOOLBAR_TOGGLE = "[data-sphinx-preview-toolbar-collapse]";
 const DIRECTIVES = STAGE.split("\n").filter((line) => /^```\{(mermaid|uml|vega-lite)\} /u.test(line));
+const SENTENCE = STAGE.split("\n")[2];
 const CAPTIONS = STAGE.split("\n").filter((line) => line.startsWith(":caption: ")).map((line) => line.slice(":caption: ".length));
 
 /** The three drawings: their block, the drawn element in it, the file they name. */
@@ -252,7 +253,7 @@ async function drawingRects(t) {
   const frame = await t.frameOf();
   const offset = await (await frame.frameElement()).boundingBox();
   const found = await frame.evaluate(
-    ([drawings, content]) => {
+    ([drawings, content, sentence]) => {
       const rectOf = (r) => ({ x: r.left, y: r.top, w: r.width, h: r.height });
       const one = (spec) => {
         const block = document.querySelector(spec.block);
@@ -269,10 +270,11 @@ async function drawingRects(t) {
       return {
         drawings: Object.fromEntries(Object.entries(drawings).map(([key, spec]) => [key, one(spec)])),
         content: rectOf(document.querySelector(content).getBoundingClientRect()),
+        sentence: rectOf([...document.querySelectorAll(`${content} p`)].find((p) => p.textContent.trim() === sentence).getBoundingClientRect()),
         scroll: { top: element.scrollTop, max: element.scrollHeight - element.clientHeight },
       };
     },
-    [DRAWINGS, CONTENT],
+    [DRAWINGS, CONTENT, SENTENCE],
   );
   const move = (r) => ({ x: r.x + offset.x, y: r.y + offset.y, w: r.w, h: r.h });
   const drawings = {};
@@ -282,7 +284,7 @@ async function drawingRects(t) {
     const caption = move(drawing.caption);
     drawings[key] = { picture, caption, all: union([picture, caption]) };
   }
-  return { drawings, content: move(found.content), frame: { x: offset.x, y: offset.y, w: offset.width, h: offset.height }, scroll: found.scroll };
+  return { drawings, sentence: move(found.sentence), content: move(found.content), frame: { x: offset.x, y: offset.y, w: offset.width, h: offset.height }, scroll: found.scroll };
 }
 
 /**
@@ -422,6 +424,11 @@ export async function setup(t) {
     if (!(await folded())) await toggle.click();
     await t.sleep(500);
     if (!(await folded())) throw new Error("the toolbar did not fold again");
+    // The pointer moved to the empty left margin of the page and the focus dropped, so the toolbar keeps no hover and
+    // shows no tooltip.
+    await state.frame.evaluate(() => document.activeElement?.blur());
+    await t.moveTo(24, 420, 0.2);
+    await t.sleep(600);
   }
   const anchorMode = await anchor();
   t.record("anchorMode", anchorMode);
@@ -444,6 +451,13 @@ export async function setup(t) {
   await t.moveTo(windowWidth + 40, windowHeight / 2, 0.1);
   await toTop(await t.frameOf());
   await t.sleep(1200);
+  const touched = await (await t.frameOf()).evaluate(
+    (toolbar) => [...document.querySelectorAll(`${toolbar} button`)]
+      .filter((button) => button.matches(":hover, :focus"))
+      .map((button) => button.getAttribute("aria-label")),
+    "[data-sphinx-preview-toolbar]",
+  );
+  if (touched.length > 0) throw new Error(`the toolbar keeps a hover or the focus (a tooltip would be filmed): ${JSON.stringify(touched)}`);
 
   // 7. The text editor shows the whole document, unwrapped, at the top; Studio at the top; no dirty tab.
   const { viewport, lines } = await editorLines(page);
@@ -489,14 +503,19 @@ export async function run(t) {
   await assertDrawn(t, "before mark 2");
   const top = await drawingRects(t);
   const sankey = top.drawings.mermaid.all;
+  const mark2 = air(sankey);
+  // Across: centred on the Sankey, inside the window. Down: the visible part starts halfway between the sentence above
+  // the Sankey and mark 2, so the view cuts no line of text at its top.
   const zoomRect = zoomRectFor(sankey, cw, ch);
+  const wantedTop = (top.sentence.y + top.sentence.h + mark2.y) / 2;
+  zoomRect.y = clamp(wantedTop - (zoomRect.h - zoomView(zoomRect, cw, ch).visible.h) / 2, 0, ch - zoomRect.h);
   const view = zoomView(zoomRect, cw, ch);
+  t.record("sentenceBottom", Math.round((top.sentence.y + top.sentence.h) * 10) / 10);
   if (Math.abs(view.scale - ZOOM_TARGET) > 0.01) throw new Error(`the zoom scale is ${view.scale.toFixed(3)}, not ${ZOOM_TARGET}`);
   const safe = air(view.visible, -VIEW_MARGIN, -VIEW_MARGIN);
   const inView = (name, rect) => {
     if (!inside(rect, safe)) throw new Error(`mark ${name} is not in the visible part of the zoomed view: mark ${rectText(rect)}, visible ${rectText(view.visible)} (above the caption band)`);
   };
-  const mark2 = air(sankey);
   inView("2", mark2);
   // The scroll that puts the PlantUML and Vega-Lite drawings, with their captions, in the middle of the zoomed view.
   const others = union([top.drawings.plantuml.all, top.drawings.vegaLite.all]);
