@@ -26,6 +26,10 @@ const GIT = process.env.PROBE_GIT || "";
 const QUIET_MS = 1500;
 // PROBE_WARM=1: one unmeasured word edit in a far paragraph before the measured action (cases a, c, chead only).
 const WARM = process.env.PROBE_WARM === "1";
+// PROBE_VARIANT=attribute|both, a cause check only (head page bundle changed in memory, no file written):
+// the width verdicts ignore the root's data-okf-incoming-changes (attribute), and also the blocks'
+// data-sphinx-preview-changed (both).
+const VARIANT = process.env.PROBE_VARIANT || "";
 // "auto" (the shipped restyle test and the earlier figures of this CR) or "default" (the product's: margin)
 const WIDTH = process.env.PROBE_WIDTH || "auto";
 const VIEWPORT = { width: 670, height: 800 };
@@ -45,7 +49,21 @@ async function tree(root) {
   const out = (p) => require(path.join(root, "out", p));
   const { pageBundleOptions } = await import(pathToFileURL(path.join(root, "scripts", "page-bundle.mjs")).href);
   const { highlightLanguageNames } = out("src/core/render/highlight");
-  const bundle = await esbuild.build({ ...pageBundleOptions({ highlightLanguages: highlightLanguageNames(), minify: true }),
+  const edits = [['"data-sphinx-preview-motion", "data-sphinx-preview-sticky-headings-active",',
+    '"data-sphinx-preview-motion", "data-sphinx-preview-sticky-headings-active", "data-okf-incoming-changes",']];
+  if (VARIANT === "both") edits.push(["[...SOURCE_POSITION_ATTRIBUTES, BADGED]",
+    '[...SOURCE_POSITION_ATTRIBUTES, BADGED, "data-sphinx-preview-changed"]']);
+  const plugins = !VARIANT || root !== HEAD ? [] : [{ name: "variant", setup(build) {
+    build.onLoad({ filter: /widthVerdicts[.]ts$/ }, (args) => {
+      let contents = fs.readFileSync(args.path, "utf8");
+      for (const [from, to] of edits) {
+        if (!contents.includes(from)) throw new Error("the variant finds nothing to replace");
+        contents = contents.replace(from, to);
+      }
+      return { contents, loader: "ts" };
+    });
+  } }];
+  const bundle = await esbuild.build({ plugins, ...pageBundleOptions({ highlightLanguages: highlightLanguageNames(), minify: true }),
     absWorkingDir: root, write: false, logLevel: "silent" });
   const value = {
     bundle: bundle.outputFiles[0].text,
@@ -327,7 +345,7 @@ async function measure(browser, kind, mode) {
     // At the base the create handler posts the threads itself: the post is a thread read, not part of the write.
     const write = save ? Math.max(0, get("create") - (kind === "b" ? get("threads") : 0)) : 0;
     return {
-      kind, mode, git: GIT, warm: WARM, width: WIDTH, cpuBusy: Math.round(cpuBusy * 100) / 100,
+      kind, mode, git: GIT, warm: WARM, variant: VARIANT, width: WIDTH, cpuBusy: Math.round(cpuBusy * 100) / 100,
       elements: passes.reduce((sum, p) => sum + count(p), 0), passes: passes.length, largest: Math.max(0, ...passes.map(count)), byMessage,
       pageMs: ms(tasks), styleMs: ms(complete.filter((e) => e.name === "UpdateLayoutTree")), layoutMs: ms(complete.filter((e) => e.name === "Layout")),
       renderMs: get("render") + get("show"), threadsMs: get("threads"), writeMs: write,
