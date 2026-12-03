@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Add a timeline view of agents and steps to the Batch page",
+  "summary": "One lane per agent, blocks per step on a time axis, start and return curves, as in the owner's picture.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "957f2b718503e23aac7df197a7872d30a9cd4a749565423ef4d6514fdfdb7127"
+  },
+  "summarized": "2026-12-03T21:51:46Z"
+}

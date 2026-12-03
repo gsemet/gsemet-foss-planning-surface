@@ -8,8 +8,8 @@ The rule: a script an agent writes, and any file it keeps, belongs in the change
 
 | A write in the session's scratchpad | Guard before | Guard now | Audit before (read-only or driving agents) | Audit now |
 |---|---|---|---|---|
-| log, page, command output | passes | passes | fails | passes |
-| script (`.py .sh .ps1 .js .mjs .cjs .ts .rb .pl .bat .cmd`) | passes | refused | fails | fails |
+| log, page, command output | passes | passes | fails by file edit, passes by shell | passes |
+| script (`.py .sh .ps1 .js .mjs .cjs .ts .rb .pl .bat .cmd`) | passes | refused | fails by file edit, passes by shell | fails |
 | copy a script into a scratchpad folder | passes | refused | not seen | not seen |
 | delete a script, or move it out | passes | passes | passes | passes |
 
@@ -34,6 +34,7 @@ Grade: 1
 - A script copied to a scratchpad name with no extension is refused even when that name is meant as a file: the guard reads no disk and takes it for a folder.
 - The audit does not see `cp`.
 - The audit does not read notebook edits (unchanged).
+- The guard was exercised through the plugin's test engine, not in a live agent session.
 - Windows spellings with a trailing dot or space, or an alternate data stream, are not matched by the extension test.
 
 <details>
@@ -57,12 +58,12 @@ No visual change. An agent that tries to write a script in its scratchpad is now
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `hooks/register.test.tsx`, `tests/test_eval_audit_readers.py`
+- [x] New or changed tests (they fail on the previous code) at `12e930c`: `hooks/register.test.tsx`, `tests/test_eval_audit_readers.py`
 - [x] Local gates at `12e930c`: `just check` (3740 passed, 39 skipped), `just mod` (132 pass), `just eval-dry-run` (35 of 35)
-- [ ] Evidence: before at `6152bb7`, after at `12e930c`
+- [x] Evidence: before at `6152bb7`, after at `12e930c` (guard calls and audit checks run on both)
 - [x] Review: approved at `12e930c` (carried from `3d22ef8`)
-- [ ] Verified at `-`
-- [ ] CI green at `-`
+- [x] Verified at `12e930c`
+- [x] CI green at `12e930c`
 
 ## Internal references
 

@@ -69,7 +69,7 @@ Workers on T3 Code run as native subagents, with their agent file's tools, conte
 - [x] Evidence: before at `181d203`, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts recorded in the host's proof notes (made before this commit)
 - [x] Review: approved at `181d203` (carried to `b1dc84e` by a clean rebase)
 - [ ] Verified: not verified at `b1dc84e` (the two proof-note wording gaps above)
-- [ ] CI green: not yet
+- [x] CI green at `b1dc84e`
 
 ## Internal references
 

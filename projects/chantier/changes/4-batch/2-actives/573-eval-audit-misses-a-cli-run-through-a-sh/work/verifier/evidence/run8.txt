@@ -1,0 +1,8 @@
+shell commands in the transcript: 81
+before: J14 FAIL (0 command(s) read the rules)
+before: C9 (foreman regex) PASS: 12 command(s) owe an epoch, 0 without
+before: C9 (direct regex) PASS: 12 command(s) owe an epoch, 0 without
+after: J14 PASS (1 command(s) read the rules)
+after: C9 (foreman regex) PASS: 19 command(s) owe an epoch, 0 without
+after: C9 (direct regex) PASS: 18 command(s) owe an epoch, 0 without
+commands with followed lines added: 62 | lines added: 175 | every output starts with its input: True
