@@ -70,10 +70,10 @@ A writer that meets an unmerged file now stays blocked until someone resolves it
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code): the first-round tests failed on the base `4e5c55f`; the later ones each fail with their fix taken out
+- [x] Local gates at `6aad16b`: `just check` (3711 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
 - [ ] Evidence: the writer's scenario case, with forced delays and repeated runs
-- [ ] Review
+- [x] Review: approved at `6aad16b` (carried from `5b0b942`)
 - [ ] Verified
 - [ ] CI green
 

@@ -6,6 +6,8 @@
 
 No new flag: `--stopped <name>` (the user's word that the agent is stopped) now passes the end check over a transcript that cannot be read, and `--unpriced` passes the unknown cost.
 
+Two roles of a batch appear below, because `close` treats their transcripts differently: the Chief of Staff is the session the user talks to, and a Driver is the agent that carries one change request (a QA driver, one quality check).
+
 | Case | Before | After |
 | --- | --- | --- |
 | Current Foreman's transcript gone or unreadable (Claude Code) | refused with every flag | refused, naming `--stopped <session id>`; then closes, with `--unpriced` if it cannot be priced |
