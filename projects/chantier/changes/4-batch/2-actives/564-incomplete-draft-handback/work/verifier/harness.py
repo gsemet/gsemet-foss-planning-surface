@@ -407,10 +407,12 @@ def variants() -> None:
              before=lambda: (w.wt[b] / "stray.txt").write_text("x\n", encoding="utf-8"))
         (w.wt[b] / "stray.txt").unlink(missing_ok=True)
         case("a blocked CR's Driver hands back ready directly", b, on_a, body(GAP),
-             before=lambda: w.cli("handback", b, "blocked", "infra: x", "--lease", w.lease[b]),
+             before=lambda: (
+                 w.say("agents set: " + w.cli("agents", "set", b, "agent-v", "--epoch", "1").strip()),
+                 w.say("blocked first: " + w.cli("handback", b, "blocked", "infra: x",
+                                                 "--lease", w.lease[b]).splitlines()[0]),
+             ),
              then=f"{draft_text}; gaps: x")
-        case("a blocked hand-back is not checked", b, on_a, body(GAP), said=None,
-             before=None) if False else None
         w.restore()
         w.set_body(b, body(GAP))
         done = w.run("handback", b, "blocked", "infra: x", "--lease", w.lease[b])
