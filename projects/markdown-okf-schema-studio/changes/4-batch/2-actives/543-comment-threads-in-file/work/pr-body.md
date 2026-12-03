@@ -154,13 +154,10 @@ Requirements and tests:
 
 - `SwRS-MDOKFSTUDIO-REVIEW-225` to `-230` are new (proposed); `-119` is rewritten (a save never
   writes a comments file); `-219` and `-227` criteria and links
-  follow; `SwRS-MDOKFSTUDIO-TRUST-005`, the comparison page and the README are updated too. Two
-  scenarios of the CI-only tests are covered in part: resolving with an invalid comments file, and
-  reopening a thread moved from one.
+  follow; `SwRS-MDOKFSTUDIO-TRUST-005`, the comparison page and the README are updated too.
 - `StRS-MDOKFSTUDIO-REVIEW-015` gains a third scenario and `-003` one more refusal bullet.
-- Scenario ids are never reused: a scenario keeps its id while its situation is the same, even with
-  a new outcome or title, and one with another subject is retired (`SwRS-MDOKFSTUDIO-PALETTE-114` S2,
-  `-REVIEW-119` S2, S4 and S7).
+- Requirement scenario numbers are never reused: a scenario keeps its number while its situation is
+  the same, even with a new outcome or title, and one with another subject is retired.
 - Unused anchor and thread helpers are removed, with the three tests of writes on save, so
   `SwRS-MDOKFSTUDIO-REVIEW-119` loses scenarios; the table-comment undo scenario now also covers a
   thread orphaned by removing its row.
@@ -175,6 +172,9 @@ Requirements and tests:
   again: copy the text, close the box and select again.
 - A browser hover or sibling style that changes a table's natural width without changing its boxes
   is picked up only at the next other change.
+- The real VS Code tests cover two cases only in part: resolving or creating a comment while a
+  comments file is invalid, and reopening a thread moved from a comments file (both are covered by
+  the host tests).
 - **UNVERIFIED:** the real VS Code tests and the visual tests of this change have not run yet.
 
 <details>
@@ -226,6 +226,43 @@ Requirements and tests:
 - [ ] Review
 - [ ] Verified
 - [ ] CI green
+
+Requirements added or changed, with their source and test files. Stakeholder requirements
+`StRS-MDOKFSTUDIO-REVIEW-001`, `-003`, `-008`, `-012` and `-015` are covered through the software
+requirements below (`SwRS-MDOKFSTUDIO-<id>`). Files this change touches are named; the others are
+counted.
+
+| Requirement | Source | Tests |
+| --- | --- | --- |
+| BLOCK-266 | `blankRuns.ts`, `editModeStyles.ts`, `mystRenderer.ts` (+10 unchanged) | `blankRuns.test.ts`, `pageToHost.test.ts` (+10 unchanged) |
+| LAYOUT-007 | `contentLayoutStyles.ts` | `previewStylesGutter.test.ts`, `firstBlockInChromium.test.ts` (+1) |
+| LAYOUT-023 | `widthMode.ts`, `widthVerdicts.ts` (+1) | `previewStylesGutter.test.ts`, `widthVerdictsInChromium.test.ts` (+9) |
+| LIFE-069 | `contentMorph.ts`, `rendering.ts` (+5) | `contentPatchInChromium.test.ts`, `contentMorph.test.ts` (+6) |
+| PALETTE-114 | `blockSourceEditor.ts`, `commentCompose.ts`, `editPalette.ts`, `inlineEditActions.ts` | `commentThreadActionInChromium.test.ts`, `editActions.test.ts`, `threadWholeBlock.test.ts` |
+| REVIEW-001 | `commentModel.ts`, `commentThreadData.ts` | `commentModel.holes.test.ts`, `reviewComments.test.ts`, `commentThreads.test.ts` (+1) |
+| REVIEW-004 | `commentModel.ts`, `comments.ts` (+1) | `commentEditing.test.ts`, `commentModel.holes.test.ts`, `commentWrite.test.ts`, `reviewComments.test.ts`, `documentComments.requirements.test.ts` (+1) |
+| REVIEW-012 | `comments.ts`, `rendering.ts` | `coreReq.requirements.test.ts`, `commentAnchors.test.ts`, `commentWrite.test.ts`, `reviewComments.test.ts`, `documentComments.requirements.test.ts`, `reviewReqComments.requirements.test.ts` |
+| REVIEW-028 | `commentPlacements.ts` (+1) | `previewStylesGutter.test.ts`, `commentDocumentThreads.test.ts`, `commentThreads.test.ts` (+1) |
+| REVIEW-038 | `commentCompose.ts` (+1) | `commentCompose.test.ts` (+2) |
+| REVIEW-049 | `commentCompose.ts` | `commentCompose.test.ts` |
+| REVIEW-054 | `inFilePlacement.ts`, `pageToHost.ts`, `comments.ts` (+2) | `commentEditing.test.ts`, `pageToHost.test.ts`, `commentWrite.test.ts`, `documentComments.requirements.test.ts`, `reviewReqComments.requirements.test.ts` (+3) |
+| REVIEW-074 | `commentModel.ts`, `pageToHost.ts`, `comments.ts` | `commentEditing.test.ts`, `pageToHost.test.ts`, `commentWrite.test.ts`, `documentComments.requirements.test.ts` |
+| REVIEW-094 | `comments.ts` (+1) | `commentAnchors.test.ts`, `reviewReqComments.requirements.test.ts` (+1) |
+| REVIEW-100, -107 | scope narrowed to comments-file threads, files unchanged | unchanged |
+| REVIEW-119 | `comments.ts` | `commentAnchors.test.ts`, `documentComments.requirements.test.ts`, `reviewReqComments.requirements.test.ts` |
+| REVIEW-133 | `commentMarkers.ts`, `mystGridToctree.ts` | `commentMarkers.test.ts` (+1) |
+| REVIEW-152 | `settingsRegistry.ts`, `hostHandlers.ts`, `commentThreads.ts` (+4) | `previewStylesGutter.test.ts`, `commentThreads.test.ts`, `reviewReqIncoming.requirements.test.ts`, `scenarioDefinitions2.ts` (+6) |
+| REVIEW-186 | `inlineThread.ts`, `pageToHost.ts`, `sourceEdits.ts` | `pageToHost.test.ts`, `reviewReqThreads.requirements.test.ts` (+4) |
+| REVIEW-192 | `inlineThread.ts`, `pageToHost.ts` | `pageToHost.test.ts` (+3) |
+| REVIEW-219 | `comments.ts` | `tableCommentUndo.ts`, `reviewReqComments.requirements.test.ts` |
+| REVIEW-223 | `contentLayoutStyles.ts`, `contentMorph.ts`, `widthVerdicts.ts` | `previewStylesRestyle.test.ts`, `commentRestyle.test.ts`, `contentPatchInChromium.test.ts`, `widthVerdictsInChromium.test.ts` |
+| REVIEW-225 (new) | `inFileFormat.ts`, `inFileSource.ts`, `inFileThreads.ts` | `inFileThreads.test.ts`, `editActions.test.ts` |
+| REVIEW-226 (new) | `inFilePlacement.ts`, `inFileThreads.ts`, `contentLayoutStyles.ts`, `commentMarkers.ts`, `firstBlockMark.ts` | `inFilePlacement.test.ts`, `commentMarkers.test.ts`, `firstBlockInChromium.test.ts`, `commentCompose.test.ts`, `firstBlockMark.test.ts` |
+| REVIEW-227 (new) | `inFileThreads.ts`, `commentPlacements.ts`, `commentPlan.ts`, `documentComments.ts` | `inFileThreads.test.ts`, `tableCommentUndo.ts`, `commentDocumentThreads.test.ts`, `documentComments.requirements.test.ts`, `scenarioDefinitions2.ts` |
+| REVIEW-228 (new) | `inFileThreads.ts`, `documentComments.ts` | `inFileThreads.test.ts`, `commentWrite.test.ts`, `reviewComments.test.ts`, `documentComments.requirements.test.ts` |
+| REVIEW-229 (new) | `inFileMove.ts`, `comments.ts` | `inFilePlacement.test.ts`, `commentWrite.test.ts`, `documentComments.requirements.test.ts` |
+| REVIEW-230 (new) | `settingsRegistry.ts`, `hostHandlers.ts`, `commentCompose.ts`, `editActions.ts`, `comments.ts`, `sourceEdits.ts` | `reviewComments.test.ts`, `commentCompose.test.ts`, `editActions.test.ts`, `documentComments.requirements.test.ts` |
+| TRUST-005 | `sourceEdits.ts`, `pageMessages.ts` (+5) | `commentWrite.test.ts`, `reviewReqComments.requirements.test.ts`, `reviewReqThreads.requirements.test.ts` (+14) |
 
 ## Internal references
 
