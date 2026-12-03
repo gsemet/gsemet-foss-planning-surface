@@ -1,6 +1,6 @@
 ## Summary
 
-`close` refuses while something may still run, and refuses a final cost it cannot price. A transcript that could only not be read (gone, cut, or undecodable) could therefore leave a batch with no way to close at all, the current Foreman's (the session that steers the batch) first. On the user's explicit yes such a batch can now be closed, and an agent seen running is refused as before.
+`close` refuses while something may still run, and refuses a final cost it cannot price. A transcript that merely could not be read (gone, cut, or undecodable) could therefore leave a batch with no way to close at all, the current Foreman's (the session that steers the batch) first. On the user's explicit yes such a batch can now be closed, and an agent seen running is refused as before.
 
 ## Deliverables
 
@@ -87,12 +87,12 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_close_stopped_unreadable.py`
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_close_stopped_unreadable.py`; at `4e5c55f` 18 of its cases fail and the one control passes, 19 pass with the change
+- [x] Local gates at `de5c09e` (Windows): `just check` 3722 passed, 39 skipped; `just eval-dry-run` 34 of 34
+- [x] Evidence: before at `4e5c55f`, after at `de5c09e` (carried from `d0170fd`): `close` run on made-up batches for Claude Code, T3 Code and Copilot
+- [x] Review: approved at `de5c09e` (carried from `d0170fd`)
+- [ ] Verified at the pushed head
+- [ ] CI green at the pushed head
 
 ## Internal references
 
