@@ -1,0 +1,67 @@
+
+=== 8. `brief verifier CR-101` on host claude: the rows of the brief
+$ brief verifier CR-101   -> exit 0
+   chantier verifier for CR-101 "End 0" of batch batch-01, in the project <tmp>/proj.
+   writes: <tmp>/proj.worktrees/batch-01-CR-101; <tmp>/proj/.agents/changes/4-batch/2-actives/101-end-0
+   worktree: <tmp>/proj.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-end-0 base origin/main
+   brief files found: 1
+   --- host rows section ---
+   | === host rows: claude
+   | stop-own-background-task: Stop a background task of one's own (untested)
+   |   `TaskStop` with the id the start returned (`Bash` or `PowerShell` with `run_in_background: true`, or `Monitor`).
+   |   The Driver agents and the Verifier list `TaskStop` in their tools for it.
+   |   This path was never tried for real here.
+   | 
+   | end-turn-background: End a subagent's turn with nothing running in the background (proved)
+   |   The host asks a subagent for its hand-back at once (`[handback-send-enforce] Your report has not been delivered. Call SubagentHandback…`).
+   |   It asks before a resumed worker's reply arrives; a background shell's end wakes the subagent (the CI wait of `driver.md`).
+   | 
+   | `$CHANTIER next` says what is due; `$CHANTIER help <topic>` when a line names one.
+   brief bytes: 7204
+   card line present: True
+
+=== 8. `brief verifier CR-101` on host t3code: the rows of the brief
+$ brief verifier CR-101   -> exit 0
+   chantier verifier for CR-101 "End 0" of batch batch-01, in the project <tmp>/proj.
+   writes: <tmp>/proj.worktrees/batch-01-CR-101; <tmp>/proj/.agents/changes/4-batch/2-actives/101-end-0
+   worktree: <tmp>/proj.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-end-0 base origin/main
+   brief files found: 1
+   --- host rows section ---
+   | === host rows: t3code
+   | stop-own-background-task: Stop a background task of one's own (untested)
+   |   A child whose provider is Claude stops a background `Bash` or `PowerShell` task, or a `Monitor`, with `TaskStop` and the id the start returned.
+   |   On another provider, use its own background-task stop tool (e.g. `manage_task` `kill` on Antigravity).
+   |   The Verifier stops its probe app before its verdict; a Driver stops its CI watch before its hand-back.
+   |   This path was never tried for real here.
+   | 
+   | end-turn-background: End a subagent's turn with nothing running in the background (untested)
+   |   A thread that completed is not woken by its background task: the command's end and its printed lines reach no one.
+   |   Never end the turn on a background wait: wait inside it with a bounded poll (`help ci`); stop your own background tasks before the final answer.
+   |   Follow `delegate_task`'s completion notice instead of polling with `task_status`.
+   |   This path was never tried for real here.
+   | 
+   | `$CHANTIER next` says what is due; `$CHANTIER help <topic>` when a line names one.
+   brief bytes: 7486
+   card line present: True
+
+=== 8. `brief verifier CR-101` on host copilot: the rows of the brief
+$ brief verifier CR-101   -> exit 0
+   chantier verifier for CR-101 "End 0" of batch batch-01, in the project <tmp>/proj.
+   writes: <tmp>/proj.worktrees/batch-01-CR-101; <tmp>/proj/.agents/changes/4-batch/2-actives/101-end-0
+   worktree: <tmp>/proj.worktrees/batch-01-CR-101 branch chantier/batch-01/cr-101-end-0 base origin/main
+   brief files found: 1
+   --- host rows section ---
+   | === host rows: copilot
+   | stop-own-background-task: Stop a background task of one's own (untested)
+   |   The host's stop of a background shell, within the agent's `execute` tool set.
+   |   A Driver stops its CI watch before its hand-back; the Verifier stops its probe app before its verdict.
+   |   This path was never tried for real here.
+   | 
+   | end-turn-background: End a subagent's turn with nothing running in the background (untested)
+   |   Not recorded on this host: how a subagent's turn ends with nothing running in the background.
+   |   A Driver's final answer is its hand-back (see `driver-hand-back`).
+   |   This path was never tried for real here.
+   | 
+   | `$CHANTIER next` says what is due; `$CHANTIER help <topic>` when a line names one.
+   brief bytes: 7229
+   card line present: True

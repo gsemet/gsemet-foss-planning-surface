@@ -1,0 +1,27 @@
+$ git diff --stat a9707e08 4fd8da4 -- agents com.github.copilot
+ agents/verifier.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git diff a9707e08 4fd8da4 -- agents/verifier.md
+diff --git a/agents/verifier.md b/agents/verifier.md
+index 6c148dcc..3f1ee1b4 100644
+--- a/agents/verifier.md
++++ b/agents/verifier.md
+@@ -3,7 +3,7 @@ name: verifier
+ description: 'Proves at the pushed head that a chantier CR does what its specification says. Started by a Driver. Prompt starts with: `chantier verifier for <cr> "<title>" of batch <batch>, in the project <root>.`'
+ model: claude-sonnet-5-5
+ autoCompactWindow: 200000
+-tools: Bash, PowerShell, Read, Write, Grep, Glob
++tools: Bash, PowerShell, Read, Write, Grep, Glob, TaskStop
+ ---
+ # chantier-agent: 0.15.1
+ 
+
+$ diff of the two wrappers bodies (after the front matter)
+bodies identical
+
+ skills/chantier/references/hosts/claude-code.json | 5 +++--
+ skills/chantier/references/hosts/copilot.json     | 5 +++--
+ skills/chantier/references/hosts/t3code.json      | 8 +++++---
+ skills/chantier/roles.yaml                        | 4 ++--
+ 4 files changed, 13 insertions(+), 9 deletions(-)

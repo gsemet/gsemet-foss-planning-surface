@@ -1,0 +1,4 @@
+$ just roles
+uv run --locked python scripts/roles_check.py 
+roles: 18 roles, 15 wrappers on 2 hosts agree
+exit 0
