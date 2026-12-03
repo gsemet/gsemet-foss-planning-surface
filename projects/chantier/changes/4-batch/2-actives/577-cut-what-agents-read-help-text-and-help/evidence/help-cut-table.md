@@ -92,10 +92,10 @@ up to the next 100; none is above its 58942c0 value.
 
 Where the bytes went:
 
-- The closing line is per role and shorter: the role's runnable `next` form (`next <cr> --lease
+- The closing line is per role: the role's runnable `next` form (`next <cr> --lease
   <n>`, `next stack --lease <n>`, `next --epoch <n>`, `next`), then "`help <topic>...`: several in
   one call."; a worker's closing is that last part alone (it has no `next` form to run). Old: "`$CHANTIER
-  next` says what is due; `$CHANTIER help <topic>` when a line names one." (86 bytes).
+  next` says what is due; `$CHANTIER help <topic>` when a line names one." (82 bytes).
 - The Drivers' and the Foreman's cards gain the full forms of section D (`note`, `gate --first`,
   `next stack`) and lose the long `session-shell` trigger.
 - Each worker card's `Shell:` line holds the every-call rules: `$CHANTIER` whole, one command per
@@ -148,3 +148,5 @@ Where the bytes went:
   Evidence). The specification calls that code `EXIT_USAGE`, but that constant is exit 1 in
   `core/errors.py`. The constant whose value is 2 is `EXIT_PRECONDITION`, and it is used for this
   refusal only. `help <topic> --for <role>` and an unknown role still exit 1 (`EXIT_USAGE`).
+
+After the rebase onto main at ef3a5868 (head 6ed73ca) every brief measure above was taken again at both commits: all 18 are unchanged and none grew.
