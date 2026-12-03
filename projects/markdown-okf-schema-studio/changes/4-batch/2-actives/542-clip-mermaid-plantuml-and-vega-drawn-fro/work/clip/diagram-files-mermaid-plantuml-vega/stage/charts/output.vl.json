@@ -1,6 +1,6 @@
 {
   "width": 360,
-  "height": 90,
+  "height": 66,
   "data": {
     "values": [
       { "source": "Solar", "output": 40 },
