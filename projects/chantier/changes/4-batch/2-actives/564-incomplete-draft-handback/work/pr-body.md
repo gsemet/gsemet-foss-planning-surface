@@ -2,6 +2,8 @@
 
 A hand-back is the command (`handback <cr> ready`) by which the CR Driver, the agent that delivers one change request, declares its pull request ready. The Driver's instructions require two texts in it in some cases, but the CLI never looked: an incomplete hand-back was accepted, and the corrected one was then refused as already handed back. The CLI now refuses the incomplete one at the first try, names what is missing, and records nothing.
 
+This branch sits on top of #556, which sits on #553. Until they are merged, the diff against `main` also shows their commits; only the last commit is this change.
+
 ## Deliverables
 
 What `handback ready` does with a pull request left a draft on another branch, whose description lists one known gap, when the text is only the link:
@@ -72,12 +74,12 @@ A ready hand-back that lacks a required text is refused with the part to add. A 
 
 ## Test plan
 
-- [x] New or changed tests: the refused inputs are accepted by the previous code and refused here, at `3964965`
-- [x] Local gates at `3964965`: `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
-- [x] Evidence: before at `0abd626`, after at `3964965`: the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
-- [x] Review: approved at `3964965`
+- [x] New or changed tests: the refused inputs are accepted by the previous code and refused here, at `9581e0e` (carried from `3964965`)
+- [x] Local gates at `9581e0e` (carried from `3964965`): `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
+- [x] Evidence: before at `0abd626`, after at `9581e0e` (carried from `3964965`): the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
+- [x] Review: approved at `9581e0e` (carried from `3964965`)
 - [ ] Verified
-- [x] CI green at `3964965`
+- [x] CI green at `9581e0e`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
