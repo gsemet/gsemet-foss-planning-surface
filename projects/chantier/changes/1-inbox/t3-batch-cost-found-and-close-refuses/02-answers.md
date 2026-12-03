@@ -13,3 +13,6 @@ Spec critic: yes (a CLI refusal and what the user sees).
 Grilled enough: yes.
 
 - Q3 confirmed by the owner (2026-12-03): « Ok pour l’option explicite. » The refusal with one explicit way to close anyway is their decision, no longer a default taken for them.
+- Q5 (taken for the owner) A T3 Code steering thread on a provider other than Claude can never be priced: its close now needs `--unpriced` and the user’s yes, like every unpriced close.
+- Q6 (taken for the owner) `--unpriced` is refused on a batch that can be priced.
+- Q7 (taken for the owner) `foreman transcript` does not refuse or rewrite a bare id in this CR.

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "handback ready refuses a hand-back with a required text missing",
+  "summary": "Specified: handback ready refuses, before recording anything, a draft on another base with no 'draft on <base>: waits for' text, and a PR body with known gaps and no 'gaps:' text. Presence only. For batch-33; spec critic wanted.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6c10ff2eba549bc1e10b3d41d98b55fc0ff85a697f871ed36f3113baf0c48369",
+    "02-answers.md": "f5604b0d66262dd771965384ce16e07bf8971ea3c2447bf150e4b921e5203591",
+    "03-change-spec.md": "44aab0f8c03b63e85ce24cfbebb143fea489525b04283ed61b595d569fbae779",
+    "intake/request.md": "6c10ff2eba549bc1e10b3d41d98b55fc0ff85a697f871ed36f3113baf0c48369"
+  },
+  "summarized": "2026-12-03T06:53:43Z"
+}

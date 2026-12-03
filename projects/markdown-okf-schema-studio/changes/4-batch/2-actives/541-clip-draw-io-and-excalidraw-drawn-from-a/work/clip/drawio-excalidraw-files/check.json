@@ -1,31 +1,31 @@
 {
   "clip": "drawio-excalidraw-files",
   "passed": true,
-  "length": 8.5,
+  "length": 7.4,
   "mp4": {
-    "seconds": 8.5,
+    "seconds": 7.417,
     "width": 1280,
     "height": 720,
     "fps": 24,
     "codec": "h264",
     "pixFmt": "yuv420p",
     "audioStreams": 0,
-    "bytes": 484727,
+    "bytes": 491089,
     "crf": "master (crf 18)"
   },
   "webm": {
-    "seconds": 8.5,
+    "seconds": 7.417,
     "width": 1280,
     "height": 720,
     "fps": 24,
     "codec": "vp9",
     "audioStreams": 0,
-    "bytes": 350184
+    "bytes": 360885
   },
   "gif": {
     "width": 960,
     "fps": 12,
-    "bytes": 1431478,
+    "bytes": 1419005,
     "loopCount": 0,
     "ladderStep": 0,
     "colors": 128,
@@ -36,11 +36,11 @@
       "colors": 128
     }
   },
-  "loopSeamSsim": 0.995409,
+  "loopSeamSsim": 0.995406,
   "take": {
-    "rawFps": 0.2,
+    "rawFps": 0.3,
     "screencastFrames": 2,
-    "filmedSeconds": 8.55,
+    "filmedSeconds": 7.441,
     "playbackRate": 1.006,
     "checks": {
       "editMode": "off",
@@ -65,13 +65,13 @@
     {
       "name": "mp4 duration within 5 to 30 s",
       "ok": true,
-      "value": "8.500 s",
+      "value": "7.417 s",
       "detail": ""
     },
     {
       "name": "mp4 duration equals Length within one frame",
       "ok": true,
-      "value": "8.500 s vs 8.5 s",
+      "value": "7.417 s vs 7.4 s",
       "detail": ""
     },
     {
@@ -107,7 +107,7 @@
     {
       "name": "mp4 at most 10 MB",
       "ok": true,
-      "value": "0.46 MB",
+      "value": "0.47 MB",
       "detail": "crf master (crf 18)"
     },
     {
@@ -119,7 +119,7 @@
     {
       "name": "webm same size, fps and duration",
       "ok": true,
-      "value": "1280x720 24/1 8.500 s",
+      "value": "1280x720 24/1 7.417 s",
       "detail": ""
     },
     {
@@ -131,7 +131,7 @@
     {
       "name": "webm at most 3 MB",
       "ok": true,
-      "value": "0.33 MB",
+      "value": "0.34 MB",
       "detail": ""
     },
     {
@@ -143,7 +143,7 @@
     {
       "name": "gif at most 3 MB",
       "ok": true,
-      "value": "1.37 MB",
+      "value": "1.35 MB",
       "detail": ""
     },
     {
@@ -174,7 +174,7 @@
       "name": "screencast at least the storyboard's frame rate after retiming",
       "ok": true,
       "value": "30 (retimed by ffmpeg)",
-      "detail": "raw 0.2 fps, storyboard 24 fps"
+      "detail": "raw 0.3 fps, storyboard 24 fps"
     },
     {
       "name": "playback rate inside 0.77 to 1.3",

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "T3 Code leaves no merged worktree; a repeated merge records nothing",
+  "summary": "Specified. Run 7 kept the worktrees because uvx ran a cached build older than CR-561, not through a cleanup defect. The change: a repeated order merged records nothing, and a test holds run 7's record shape. Four questions for the Chief of Staff, one before any eval re-run.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "9f23b1eb91c54ac3a6e01876c0902863191a13c287548e05e36d38a8cfcd00d5",
+    "02-answers.md": "f60db157463b3acc977c8d2ee88c2ed3163dc378c6e559a18724e2d464dd91e0",
+    "03-change-spec.md": "d35009243c2a6b5374e0392086eec90eb5f6fe2a93f0ff224b3515adcb36bb87",
+    "intake/request.md": "9f23b1eb91c54ac3a6e01876c0902863191a13c287548e05e36d38a8cfcd00d5"
+  },
+  "summarized": "2026-12-03T06:55:30Z"
+}
