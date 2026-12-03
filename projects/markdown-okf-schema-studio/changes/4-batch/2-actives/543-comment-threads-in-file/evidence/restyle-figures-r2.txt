@@ -1,0 +1,28 @@
+CR-543 round 2, SwRS-MDOKFSTUDIO-REVIEW-223: elements restyled (Chromium UpdateLayoutTree elementCount), 2026-12-03.
+Head 8a9df92f plus the uncommitted change. perf547 document, viewport 670x800.
+Run from the worktree after `fnm exec -- npm run compile`:
+  PROBE_TMP=<scratch folder> fnm exec -- node --import ./scripts/register-myst-patches.mjs <CR>/work/debugger/probe.cjs "$PWD" <scenarios>
+  (PROBE_EDIT=1 for edit mode; PROBE_DOM=<folder> dumps the final DOM)
+
+Shipped test, edit mode off (test/page/commentRestyle.test.ts, plays the real save)
+  restyled 74 elements in 9 style passes (largest 29); the page has 3076 elements
+  the same test with contentMorph.ts and widthMode.ts of origin/main: 23,973 (fails)
+
+Probe, edit mode off
+  save, content patch then threads    74
+  save, threads then content patch    57
+  identical content patch             20
+  one-word edit                       23
+  one added paragraph                 37
+
+Probe, edit mode on (the limit of 100 does not hold)
+  save, content patch then threads    3,187 (same over 3 runs)
+  save, threads then content patch    3,478
+  identical content patch             1,348
+  one-word edit                       1,860
+  one added paragraph                 1,876
+  save, insert-point hover rules removed (variant nohoversibling)    1,673
+
+Final page with and without the width cache (work/scratch/nocache.cjs turns it off in memory):
+  0 differing lines in save-patch-first, save-post-first, edit-word and edit-addline, edit mode off and on.
+Line attributes of the new render missing from the live page after the patch: 0 in every case.
