@@ -57,6 +57,7 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 - On Claude Code, a batch whose current Foreman's transcript file is gone still cannot be closed: the "something still runs" check refuses before pricing, and `--unpriced` does not pass it.
 - A priced close whose Chief of Staff session (the user-facing session) cannot be read still prints and records that error's raw text, which can hold a transcript's path; unchanged by this change.
 - With `close --stopped`, the record still keeps the full transcript path of an agent declared stopped, an unpriced close included; unchanged by this change.
+- The first line of the closed batch's Markdown record reads `final cost <cause>` for an unknown cost, with no word saying "unknown" before the cause; the line under Cost says it in full. Wording only, left as it was.
 - No real T3 Code batch was closed end to end with this build.
 
 <details>
@@ -67,7 +68,7 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 - Foreman card and T3 Code host row: the id is `$T3CODE_THREAD_ID` exactly as printed; the `foreman transcript` usage texts say `<transcript id>`.
 - T3 Code store lookup: exact thread id, then Claude session uuid, then `mcp:` followed by the id.
 - `close`: one refusal for every pricing error, the `--unpriced` flag, `closed_unpriced` in the record.
-- Pricing errors: a public wording beside the full one.
+- Pricing errors: a public wording beside the full one; transcript read errors move to their own module (`costs/transcript_errors.py`). An unreadable subagent metadata file or events file is now a named error instead of a crash.
 - Status pages: `final_cost_unknown`.
 - The Chief of Staff's cost reading moves to its own module (`commands/cost/chief.py`) to keep files under the size limit.
 - Close card, Chief of Staff card, protective rules, use cases, planning-folder and cost docs, scorecard, scenario and tests follow.
