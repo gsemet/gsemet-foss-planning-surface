@@ -21,6 +21,26 @@ flowchart TD
 | `git+https://…` / `git+file://…` (a checkout inside uv's cache) | a copy | a copy |
 | The checkout's own development environment (editable install) | a path to its source | unchanged |
 
+A printed line edited in a throwaway clone, with no version change, in a throwaway uv cache. `help` stands for `uvx --from <clone> chantier --skill <clone>/skills/chantier help`, first line only:
+
+```text
+# before, at c584454
+$ help      topics: 193; …
+# edit the line to "topics one:"
+$ help      topics: 193; …          <- the OLD line
+
+# after, at 33a8fb0
+$ help      topics: 193; …
+# edit the line to "topics one:"
+$ help      topics one: 193; …      <- the NEW line
+$ uv sync --locked --project <clone>                 -> exit 0
+# edit the line to "topics twice:"
+$ uv sync --locked --check --project <clone>         Would make no changes -> exit 0
+$ help      topics twice: 193; …
+$ git -C <clone> status --short
+  M skills/chantier/scripts/cli/src/chantier/commands/help.py
+```
+
 The heart of the build hook (an excerpt; the copy branch is left out):
 
 ```python
@@ -46,6 +66,7 @@ Grade: 2
 - Only uv is supported: a wheel built directly from a git checkout holds only a path, which works only on that machine while the checkout stays there.
 - The `.pth` file uses an `import` line, which reads any path (accents included) on Python 3.11, although Python 3.15 deprecates such lines (see Known gaps).
 - The copy is filled file by file, so that no bytecode is copied.
+- One text the specification did not list, the row describing the Claude Code allow rule for `uvx`, was updated because the change made it wrong.
 - The new scenario case downloads packages into its own empty uv cache; it asks `git+file://` for the exact commit, because a shallow clone (as in CI) has no default branch.
 
 ## Known gaps
@@ -53,7 +74,8 @@ Grade: 2
 - Python's `site.py` as of 3.15 says `import` lines in `.pth` files are deprecated and ignored from Python 3.18: a checkout's plugin build would then fail to import there. A plain path line, or a later change of mechanism, would close it.
 - A copy built from a folder with no `.git` no longer applies `.gitignore` or the build tool's default exclusions under the package folder: a stray ignored file there would now be copied (bytecode is still left out). A clean folder gives the same wheel as before.
 - `pip` and `pipx` installs from a git URL were not tried and may not import.
-- macOS was not tried; Linux is covered by CI alone.
+- The end-to-end scenario ran on Linux (in CI) only, not on Windows, at this head. The full Windows run is left to the top of the stack of pull requests.
+- macOS was not tried by hand; it is covered by the CI `just check` job alone.
 
 <details>
 <summary>Details</summary>
@@ -80,12 +102,80 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests at `33a8fb0`: the test of the texts fails over the base's texts (1 failed, 5 passed); the new scenario case passes in CI's `parallel` unit (319 of 319 checks, 311 on the base), and the behaviour it checks fails on the base (Deliverables, "before")
 - [x] Local gates at `33a8fb0` (carried from `fb9e342`): `just check` pass (3592 passed, 39 skipped), Windows
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `c584454`, after at `33a8fb0` (Deliverables, and the cases below)
 - [x] Review: approved at `33a8fb0` (carried from `fb9e342`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `33a8fb0`
+- [x] CI green at `33a8fb0`: `just check` (Linux, macOS, Windows), `just scenario` and `just eval-dry-run` (Linux)
+
+The other cases, at `33a8fb0`, run on Windows 11 with uv 0.13.6, in throwaway uv caches and clones (`<v>`, `<w>`: throwaway folders; `help x` is the call above on the clone `<v>/x`):
+
+```text
+# the wheel of a copy with no .git
+$ uv build --wheel <head copy, no .git>     -> 586 files
+$ uv build --wheel <base copy, no .git>     -> 586 files
+only in one: none; different content (RECORD aside): none; .pth files: none
+
+# linked worktree <v>/w (.git is a file)
+$ help w                      topics: 193; …
+# edit
+$ help w                      topics one: 193; …
+
+# two checkouts <v>/x and <v>/y, each edited
+$ help x                      topics first: 193; …
+$ help y                      topics second: 193; …
+$ help x                      topics first: 193; …
+
+# transition: clone <v>/t at c584454
+$ help t                      topics: 193; …
+# edit: "topics one:"
+$ help t                      topics: 193; …            <- stale
+$ uv sync --locked --project <v>/t                      -> exit 0
+$ git -C <v>/t checkout --detach 33a8fb0f
+$ uv sync --locked --check --project <v>/t              The environment is outdated -> exit 1
+$ uv sync --locked --project <v>/t                      -> exit 0
+$ uv sync --locked --check --project <v>/t              Would make no changes -> exit 0
+$ help t                      topics one: 193; …        <- the old build is replaced
+# edit: "topics twice:"
+$ help t                      topics twice: 193; …
+
+# added dependency, clone <v>/d
+$ uvx --from <v>/d python -c "import six, …"            ModuleNotFoundError -> exit 1
+# add "six==1.17.0" to the dependencies of <v>/d/pyproject.toml
+$ uvx --from <v>/d python -c "import six, …"            Built chantier @ file:///<v>/d … six 1.17.0
+# edit: "topics one:"
+$ help d                      topics one: 193; …
+```
+
+A path with a space and an accent, and `git+` sources. The folder is deep, so git was allowed long paths by each command's environment only (`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.longpaths GIT_CONFIG_VALUE_0=true`):
+
+```text
+# checkout <w>/é c
+$ uvx --from "<w>/é c" chantier --skill "<w>/é c/skills/chantier" help
+  topics: 193; …
+# edit: "topics one:" (no version change)
+$ same call
+  topics one: 193; …                                     <- NEW line
+$ uvx --from "<w>/é c" python -c <print the .pth>
+  ascii: True | import sys; sys.path.append('<w>\\\xe9 c\\skills\\chantier\\scripts\\cli\\src')
+$ same help call with --python 3.11                      topics one: 193; …
+# edit: "topics twice:"
+$ same help call with --python 3.11                      topics twice: 193; …
+$ git -C "<w>/é c" status --short
+  M skills/chantier/scripts/cli/src/chantier/commands/help.py
+
+# <probe> prints: the folder holding the imported package, the number of
+# _chantier_checkout.pth files on the path, the number of files in the package
+$ uvx --from git+file:///<w>/k@33a8fb0f69a05d7b5b9686a47a96272c65476974 python -c <probe>
+  in site-packages
+  checkout_pth 0
+  files 581
+$ uvx --from git+https://github.com/gsemet/chantier@33a8fb0f69a05d7b5b9686a47a96272c65476974 python -c <probe>
+  in site-packages
+  checkout_pth 0
+  files 581
+```
 
 ## Internal references
 

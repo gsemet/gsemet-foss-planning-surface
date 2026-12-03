@@ -9,21 +9,18 @@ throwaway clones under `<v>` (= `work/scratch/v`, removed at the end), without `
 `verifier/ev2.py`. Full outputs: `verifier/*.log`. Quotable: `verifier/evidence/before-after.md`.
 All claims judged at 33a8fb0 unless said.
 
-## Not captured (the Driver marks these in the PR body)
+A short supplementary pass at the same head captured the two items the first pass could not (claims
+6 and 11; the first pass stopped on git's `Filename too long`). There `<w>` = `work/scratch/w`
+(removed at the end), uv cache `<w>/u`, new and empty; `PYTHONPATH`, `CHANTIER_SKILL_DIR`,
+`VIRTUAL_ENV` unset. Long paths were allowed to git for these throwaway calls only, in the child
+processes' environment: `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.longpaths
+GIT_CONFIG_VALUE_0=true`; no git config was written (`git config --get core.longpaths`: nothing,
+global, system, both clones and the worktree). Windows' `LongPathsEnabled` was already 1 (read
+only). Script `verifier/ev3.py`; outputs `verifier/supp_accent.log`, `verifier/supp_git.log`.
 
-1. A checkout in a path with a space and an accent (spec "Evidence"; task item 3). Stop: path too
-   long. `git clone --quiet <worktree> <v>\é c`, exit 128:
-   `error: unable to create file docs/demo/projects/mobile-app/changes/5-archives/260612-1030-34-accessible-buttons/03-change-spec.md: Filename too long`
-   `fatal: unable to checkout working tree`
-   `warning: Clone succeeded, but checkout failed.`
-   Not retried with another path or a git setting.
-2. `git+file://` and `git+https://` builds on this machine (task item 4). Same stop, in uv's git
-   checkout inside `<v>/u`, both exit 1:
-   `fatal: failed to unlink '<v>\u\git-v1\checkouts\fb4653279450bb42\33a8fb0f/.git/objects/pack/pack-e2f4ea53bb23a52b9331755f424bef1609afe854.idx': Filename too long`
-   (git+https: the same, `...\9ac20759fae183c6\...pack-e8ff9ccbcc1566b4fb08b5830618684cb7dc3666.idx`).
-   It fails in git's clone, before the build hook. `git+file://` is covered on Linux by claim 11;
-   `git+https://` was run nowhere by me.
-3. macOS: not tried. Linux: CI only.
+## Not captured
+
+1. macOS: not tried. Linux: CI only.
 
 ## Claims
 
@@ -45,10 +42,14 @@ All claims judged at 33a8fb0 unless said.
 5. Linked worktree serves its edit. PASS. `.git in the worktree is a file: True`;
    `topics: 193` then `topics one: 193`. (The worktree was of a throwaway clone, as the task
    asked; removed with `git worktree remove`.)
-6. Path with space and accent. NOT CAPTURED (above). Mechanism only: `.pth` line
-   `import sys; sys.path.append('<v>\\\xe9 b')` read by
-   `uv run --no-project --python 3.11 python -I -c "… site.addsitedir …"`: `3.11.18 read`. This
-   supports the PR's sentence on `import` lines and accents; it is not a checkout run.
+6. A checkout in a path with a space and an accent serves its edit, no version change. PASS
+   (supplementary pass, long paths for git as above). `git clone --quiet <worktree> <w>\é c`, then
+   `checkout --detach 33a8fb0f…`: exit 0, `status --short` empty.
+   `uvx --from "<w>/é c" chantier --skill "<w>/é c/skills/chantier" help`: `topics: 193; …`; edit;
+   same call: `topics one: 193; …`. Imported from `<w>/é c/skills/chantier/scripts/cli/src/chantier`,
+   by `ascii: True | import sys; sys.path.append('<w>\\\xe9 c\\skills\\chantier\\scripts\\cli\\src')`
+   (Python 3.15.2). With `--python 3.11`: `topics one:`, edit, `topics twice:`.
+   `git status --short`: ` M skills/chantier/scripts/cli/src/chantier/commands/help.py` only.
 7. Two checkouts side by side, each its own code. PASS. `topics first:` / `topics second:` /
    `topics first:`; `chantier.__file__` under `<v>/x` and `<v>/y`.
 8. Transition. PASS. At c584454 stale (`topics: 193` after an edit); checkout 33a8fb0 in the same
@@ -58,12 +59,25 @@ All claims judged at 33a8fb0 unless said.
 9. Added dependency rebuilds and installs. PASS. Before: `ModuleNotFoundError: No module named
    'six'`; after adding it: `Built chantier @ file:///<v>/d`, `six 1.17.0`; edits still served.
 10. A copy with no `.git` stays stale. PASS. `topics: 193` before and after the edit of `<v>/n`.
-11. A git source stays a copy. PASS on Linux by the head's long gate, plus the hook's condition
-    run here. CI run 47079856569 (head_sha 33a8fb0, success), job `just scenario
+11. A git source stays a copy. PASS here on Windows (supplementary pass, long paths for git as
+    above), on Linux by the head's long gate, and by the hook's condition run here.
+    `uvx --from git+file:///<w>/k@33a8fb0f69a05d7b5b9686a47a96272c65476974 python -c <probe>`
+    (`<w>/k`: a clone at the head): `Built chantier @ git+file://…`, `in site-packages`,
+    `checkout_pth 0`, `files 581`, exit 0.
+    `uvx --from git+https://github.com/gsemet/chantier@33a8fb0f69a05d7b5b9686a47a96272c65476974
+    python -c <probe>`: the same three lines, exit 0. `git ls-files` counts 581 files in the package
+    at the head. Cache: `CACHEDIR.TAG` at its root; the two checkouts under `git-v1/checkouts` each
+    hold `.git` (the other two entries are uv's `.ok` files), so the cache condition is what made
+    the copy.
+    `git+file://…@33a8fb0f… chantier --skill <w>/k/skills/chantier help`: `topics: 193; …`, exit 0.
+    The two `FAIL: that build runs help` lines in `supp_git.log` are my probe's omission of
+    `--skill` (`error: cannot find the chantier skill folder: pass --skill <the skill's folder>`,
+    exit 2); the base's build (`@c5844541`, `git+file://`) answers the same, so not the CR's.
+    CI run 47079856569 (head_sha 33a8fb0, success), job `just scenario
     (ubuntu-latest)`: `ok  parallel (github): 319/319 checks, 127.6 s`; the base's CI:
     `311/311`; the 8 more are `checkout_build`'s, `git+file://` included. Here: `CACHEDIR.TAG` on
     the root of a clone with `.git`, then above it: `uv build --wheel` gives `package files: 581;
-    .pth files: []` both times; tag removed: the `.pth` again. See "Not captured" 2.
+    .pth files: []` both times; tag removed: the `.pth` again.
 12. Pointed folder gone: import fails, no older copy. PASS. Source folder renamed:
     `ModuleNotFoundError: No module named 'chantier'`, exit 1.
 13. No rebuild but for `pyproject.toml`; the builds write no file git sees. PASS. Edited
@@ -98,9 +112,11 @@ All claims judged at 33a8fb0 unless said.
     Test plan: "Local gates" holds (`just-check-fb9e342.log`: `3592 passed, 39 skipped`;
     `git range-diff` fb9e342 / 33a8fb0: `1: fb9e3425 = 1: 33a8fb0f`); "Review" holds (note `r2
     approved at 5f9ac1c…, committed as fb9e342…`); CI green at 33a8fb0 (`gh pr checks 556`: five
-    jobs `pass`). Its `git+https://` table cell rests on claim 11, not on a run of that form. Its
-    rendering was read from the source, not viewed. Still to do by the Driver: fill the Evidence,
-    Verified and CI boxes, and add a Known gaps bullet for "Not captured" 1 and 2.
+    jobs `pass`). Its `git+https://` / `git+file://` table cell is now run in both forms (claim 11).
+    Its rendering was read from the source, not viewed. Still to do by the Driver: fill the
+    Evidence, Verified and CI boxes. No Known gaps bullet is owed for claims 6 and 11; the body
+    read again in the supplementary pass (head 33a8fb0) has none, and its `macOS was not tried`
+    bullet stays true.
 
 Long gate: the CI job of claim 11 (the project's long gate). `gate` was not run, as told.
 
@@ -113,5 +129,16 @@ Long gate: the CI job of claim 11 (the project's long gate). `gate` was not run,
 - A command holding `rm` on a variable path was refused by the harness's removal check and did not
   run; run again without any removal.
 - No background task was started; no tracked file or branch of the project was changed.
+
+Supplementary pass:
+
+- Its first shell call changed folder into the CR folder (the task forbids it); the next call went
+  back to the project root.
+- The accented-path case ran twice: the first log cut long lines before the folders were replaced,
+  so the throwaway folder was emptied and both cases ran again; the claims quote that run.
+- The side probes of claim 11 (`--skill`, base control, cache entries): `verifier/ev3_probe.py`,
+  output quoted there; no log file.
+- `gate` was not run; no background task was started; `<w>` was removed (`verifier/ev3_clean.py`);
+  `git status --short` of the worktree and the main checkout: empty.
 
 VERIFIED

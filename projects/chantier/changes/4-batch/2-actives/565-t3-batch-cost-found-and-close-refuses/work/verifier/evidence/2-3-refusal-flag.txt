@@ -1,0 +1,148 @@
+
+########## case: thread-gone
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="the Foreman's thread: not in T3 Code's store"
+$ [head] chantier close  -> exit 2
+  err| error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store). Nothing was deleted.
+  err| Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+$ [head] chantier close --yes  -> exit 2
+  err| error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store). Nothing was deleted.
+  err| Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: the Foreman's thread: not in T3 Code's store"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: the Foreman's thread: not in T3 Code's store
+[head]   cost_usd=None cost_cause="the Foreman's thread: not in T3 Code's store"
+[head]   closed_unpriced={'cause': "the Foreman's thread: not in T3 Code's store", 'declared': '2026-12-03T10:14:21Z'}
+[head]   cost_receipt.unknown=["the Foreman's thread: not in T3 Code's store"]
+[head]   batch-01.md first line: # batch-01
+[head]   batch-01.md Cost section:
+- Spent: unknown: the Foreman's thread: not in T3 Code's store
+- Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+- Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+- Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+- Closed with its final cost unknown, on the user's word: the Foreman's thread: not in T3 Code's store
+[head]   receipt: {'steering': {'label': 'Foreman', 'usd': None, 'calls': 0, 'unpriced': {}, 'wakes': 0, 'context_avg': None, 'none': "the Foreman's thread: not in T3 Code's store"}, 'drivers': [], 'split': [], 'models': [], 'outside': {'grill': {'usd': 0.0, 'calls': 0, 'unpriced': {}}, 'steering': {'usd': None, 'calls': 0, 'unpriced': {}, 'unknown': 'calls without a time'}}, 'unknown': ["the Foreman's thread: not in T3 Code's store"]}
+
+########## case: provider
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="the Foreman's thread: provider codex: no transcript chantier reads"
+$ [head] chantier close  -> exit 2
+  err| error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: provider codex: no transcript chantier reads). Nothing was deleted.
+  err| Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+$ [head] chantier close --yes  -> exit 2
+  err| error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: provider codex: no transcript chantier reads). Nothing was deleted.
+  err| Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: the Foreman's thread: provider codex: no transcript chantier reads"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: the Foreman's thread: provider codex: no transcript chantier reads
+[head]   cost_usd=None cost_cause="the Foreman's thread: provider codex: no transcript chantier reads"
+[head]   closed_unpriced={'cause': "the Foreman's thread: provider codex: no transcript chantier reads", 'declared': '2026-12-03T10:14:33Z'}
+[head]   cost_receipt.unknown=["the Foreman's thread: provider codex: no transcript chantier reads"]
+[head]   batch-01.md first line: # batch-01
+[head]   batch-01.md Cost section:
+- Spent: unknown: the Foreman's thread: provider codex: no transcript chantier reads
+- Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)
+- Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)
+- Chief of Staff, whole session: $0.01, context 22,010 tokens; compactions: not measured on this host
+- Closed with its final cost unknown, on the user's word: the Foreman's thread: provider codex: no transcript chantier reads
+[head]   receipt: {'steering': {'label': 'Foreman', 'usd': None, 'calls': 0, 'unpriced': {}, 'wakes': 0, 'context_avg': None, 'none': "the Foreman's thread: provider codex: no transcript chantier reads"}, 'drivers': [], 'split': [], 'models': [], 'outside': {'grill': {'usd': 0.0, 'calls': 0, 'unpriced': {}}, 'steering': {'usd': None, 'calls': 0, 'unpriced': {}, 'unknown': 'calls without a time'}}, 'unknown': ["the Foreman's thread: provider codex: no transcript chantier reads"]}
+
+########## case: store-missing
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)"
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)). Nothing was deleted.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)). Nothing was deleted.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)
+[head]   cost_usd=None cost_cause="T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)"
+[head]   closed_unpriced={'cause': "T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)", 'declared': '2026-12-03T10:14:43Z'}
+[head]   cost_receipt.unknown=["T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)"]
+[head]   line under Cost: ["- Closed with its final cost unknown, on the user's word: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)"]
+
+########## case: not-as-read
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads"
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads). Nothing was deleted.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads). Nothing was deleted.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads
+[head]   cost_usd=None cost_cause="T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads"
+[head]   closed_unpriced={'cause': "T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads", 'declared': '2026-12-03T10:14:53Z'}
+[head]   cost_receipt.unknown=["T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads"]
+[head]   line under Cost: ["- Closed with its final cost unknown, on the user's word: T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads"]
+
+########## case: transcript-gone
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="the Foreman's thread: its Claude transcript is gone"
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: its Claude transcript is gone). Nothing was deleted.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: its Claude transcript is gone). Nothing was deleted.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: the Foreman's thread: its Claude transcript is gone"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: the Foreman's thread: its Claude transcript is gone
+[head]   cost_usd=None cost_cause="the Foreman's thread: its Claude transcript is gone"
+[head]   closed_unpriced={'cause': "the Foreman's thread: its Claude transcript is gone", 'declared': '2026-12-03T10:15:03Z'}
+[head]   cost_receipt.unknown=["the Foreman's thread: its Claude transcript is gone"]
+[head]   line under Cost: ["- Closed with its final cost unknown, on the user's word: the Foreman's thread: its Claude transcript is gone"]
+
+########## case: locked
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="T3 Code's store is locked"
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: T3 Code's store is locked). Nothing was deleted.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: T3 Code's store is locked). Nothing was deleted.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: T3 Code's store is locked"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: T3 Code's store is locked
+[head]   cost_usd=None cost_cause="T3 Code's store is locked"
+[head]   closed_unpriced={'cause': "T3 Code's store is locked", 'declared': '2026-12-03T10:15:38Z'}
+[head]   cost_receipt.unknown=["T3 Code's store is locked"]
+[head]   line under Cost: ["- Closed with its final cost unknown, on the user's word: T3 Code's store is locked"]
+
+########## case: replaced-foreman
+[base] close --yes -> exit 0; closed=True; cost_usd=None cost_cause="the Foreman's thread: not in T3 Code's store"
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store). Nothing was deleted.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in the Foreman transcripts: the Foreman's thread: not in T3 Code's store). Nothing was deleted.
+[head] both commands in the refusal: True; 'run `chantier close` again': True; 'Nothing was deleted': True
+[head] after close and close --yes: files unchanged=True (21 files), folders unchanged=True
+[head] close --unpriced -> exit 0; ["Spent: unknown: the Foreman's thread: not in T3 Code's store"]; last line: 'ask the user, then `chantier close --unpriced --yes`'
+[head]   files unchanged=True, folders unchanged=True
+[head] close --unpriced --yes -> exit 0; last line: Closed with its final cost unknown, on the user's word: the Foreman's thread: not in T3 Code's store
+[head]   cost_usd=None cost_cause="the Foreman's thread: not in T3 Code's store"
+[head]   closed_unpriced={'cause': "the Foreman's thread: not in T3 Code's store", 'declared': '2026-12-03T10:15:47Z'}
+[head]   cost_receipt.unknown=["the Foreman's thread: not in T3 Code's store"]
+[head]   line under Cost: ["- Closed with its final cost unknown, on the user's word: the Foreman's thread: not in T3 Code's store"]
+
+########## base: the flag does not exist
+$ [base] chantier close --unpriced  -> exit 2
+  err| usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  err|                 [--skill SKILL]
+  err|                 <command> ...
+  err| chantier: error: unrecognized arguments: --unpriced
+
+########## head: close --help names the flag
+usage: chantier close [-h] [--batch BATCH] [--yes] [--stopped NAME]
+                      [--unpriced]
+
+options:
+  -h, --help      show this help message and exit
+  --batch BATCH   batch number, 4 or batch-04 (default: $CHANTIER_BATCH, else
+                  the only running one)
+  --yes           on the user's word
+  --stopped NAME  (repeatable) an agent the batch holds (`agents set`, or the
+                  current Foreman's session id) that the user declares
+                  stopped: its transcript reads as running but it ended
+                  without its hand-back; on the user's word only, recorded in
+                  the batch's record; it never passes a recorded stack agent,
+                  which always refuses: clear it with `agents set stack -`
+  --unpriced      on the user's word only: close a batch whose final cost
+                  cannot be priced with its cost unknown, kept in the batch's
+                  record (`closed_unpriced`); without --yes it shows what
+                  goes; refused on a batch whose cost can be priced, a floor
+                  included
