@@ -182,8 +182,7 @@ allows (short temporary folders).
 - The PR shows steps 1 to 3 run on the base (without the remedy): step 3 prints the **old** line;
   and on the head: it prints the new one (Q6).
 - The wheel built from a copy of the head with no `.git` and the wheel built from the base list the
-  same files with the same content (`uv build --wheel`, `RECORD` aside), the edited files of this
-  CR not being part of either.
+  same files with the same content (`uv build --wheel`, `RECORD` aside).
 - `just check` passes; the long gate `scenario` is green at the PR's head, and the batch's Windows
   run is made as the project's rules ask. `just eval-dry-run` is not owed (nothing under the CLI's
   `src/` or `evals/kit/` changes).

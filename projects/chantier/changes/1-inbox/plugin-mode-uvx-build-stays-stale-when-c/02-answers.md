@@ -14,3 +14,9 @@ Destination: running batch batch-33.
 Spec critic: yes (it changes how every plugin-mode project runs the CLI).
 
 Grilled enough: yes.
+- Q8 (taken for the owner) A board, writer, hub or watcher started in plugin mode from a checkout reads the live checkout; no new notice, no automatic restart.
+- Q9 (taken for the owner) A plugin-mode run and a dev run of one checkout count as the same build.
+- Q10 (taken for the owner) Plugin-mode runs write gitignored `__pycache__` folders in the checkout, as dev runs do.
+- Q11 (taken for the owner) `.git` is the mark of a checkout.
+- Q12 (taken for the owner) The new scenario step stays, with its download.
+- The effect the owner is told: every project that runs chantier from this checkout runs its code as it stands, as it already reads its cards.
