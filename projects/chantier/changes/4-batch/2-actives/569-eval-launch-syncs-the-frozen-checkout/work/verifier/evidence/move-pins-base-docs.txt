@@ -1,0 +1,20 @@
+## HEAD 7803b548dd7a016b1ed4ae5e15eebdd61847a39c with the documents of 4e5c55f; changed: 12 files
+M  AGENTS.md
+M  CONTRIBUTING.md
+M  evals/README.md
+M  evals/claude-planted/RUNBOOK.md
+M  evals/full/RUNBOOK.md
+M  evals/real-direct/RUNBOOK.md
+M  evals/real-foreman/RUNBOOK.md
+M  evals/ticket-summary/RUNBOOK.md
+M  skills/chantier/references/chief-of-staff.md
+M  skills/chantier/references/hosts/claude-code.md
+M  skills/chantier/references/sync-checkout.md
+M  skills/chantier/references/topics/main-checkout.md
+### pytest (HEAD's tests)
+            "and before an eval's launch; there a pending or failed sync means the operator does not "
+E       assert "and before an eval's launch; there a pending or failed sync means the operator does not start" in "# Sync the checkout\n\nRead before the first sync of a dev-mode session, by the session that syncs (the `
+FAILED skills/chantier/scripts/cli/tests/test_card_homes.py::test_the_main_checkout_step_is_a_duty_after_every_merge
+FAILED skills/chantier/scripts/cli/tests/test_card_homes.py::test_an_eval_launch_is_a_sync_moment_and_its_build_check_the_one_uvx_exception
+2 failed, 63 passed in 15.74s
+rc=1
