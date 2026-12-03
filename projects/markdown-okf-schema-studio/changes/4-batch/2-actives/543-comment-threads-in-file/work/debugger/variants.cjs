@@ -42,6 +42,11 @@ module.exports = (must) => ({
     },
   },
   css: {
+    // Bisection of the edit-mode invalidation of the move buttons: switch one selector group off (not a fix).
+    nomovehover: (html) => html.replace(/\[data-sphinx-source-(?:line|file)\]:hover \+ \.sphinx-preview-insert-point button\.sphinx-preview-move:disabled,/u, ""),
+    nomovekeyboard: (html) => html.split('[data-sphinx-actions-shown="true"] button.sphinx-preview-move:disabled').join("[data-x-none] .x-none"),
+    nomoveediting: (html) => html.split(".sphinx-preview-insert-point .sphinx-preview-move {").join(".x-none .x-none {"),
+    nomoveany: (html) => html.split(".sphinx-preview-move:").join(".x-none:").split(".sphinx-preview-move {").join(".x-none {").split(".sphinx-preview-move--").join(".x-none--"),
     // C5: no style rule keyed on a source-line attribute (stand-in: the constant source-file attribute)
     nolinecss: (html) => {
       if (!html.includes("[data-sphinx-source-line]")) throw new Error("no line selector found");
