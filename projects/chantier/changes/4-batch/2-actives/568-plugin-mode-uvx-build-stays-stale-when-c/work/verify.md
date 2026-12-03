@@ -118,6 +118,24 @@ only). Script `verifier/ev3.py`; outputs `verifier/supp_accent.log`, `verifier/s
     read again in the supplementary pass (head 33a8fb0) has none, and its `macOS was not tried`
     bullet stays true.
 
+21. The posted description, final form (a description-only pass at 33a8fb0). PASS.
+    `pull_request_read` 556 (`body`, `checks`): head `33a8fb0f69a05d7b5b9686a47a96272c65476974`,
+    draft, base CR-567's branch, 5 checks passed, 0 failed (`just check` ubuntu, macos, windows;
+    `just scenario` and `just eval-dry-run` ubuntu). The body reads as `work/pr-body.md`.
+    Form (read from the source, not viewed): the template's sections in order, one fold, nothing
+    after `</details>`, no image, no `STALE`, no `UNVERIFIED` (before-after.md names no pair as not
+    captured), no local username or home folder (the one handle is in the repository's public URL),
+    no CR name outside Internal references, no role as doer.
+    `git diff HEAD~1..HEAD --stat`: the 9 files that "Changes" names; the hook excerpt matches
+    `scripts/hatch_build.py`. The command blocks match `verifier/evidence/before-after.md`.
+    `just-check-fb9e342.log`: `All checks passed!`, `3592 passed, 39 skipped`.
+    `git range-diff 0abd6260..fb9e342 c5844541..33a8fb0f`: `2: fb9e3425 = 1: 33a8fb0f` (the
+    other entry is the old base's commit), so "carried from `fb9e342`" holds, in the template's form.
+    `handoff`: long gate box unticked, last log `result: stopped at fb9e342…: no pass`; the body
+    claims no local scenario pass, and its Known gaps says Linux (CI) only. All six Test plan boxes
+    are ticked and backed (CI above; claims 1, 11, 17; the CR's note `r2 approved`).
+    Human decisions matches `02-answers.md`'s owner order.
+
 Long gate: the CI job of claim 11 (the project's long gate). `gate` was not run, as told.
 
 ## Deviations of this run
