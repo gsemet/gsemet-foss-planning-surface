@@ -107,4 +107,21 @@ pass; `just scenario (ubuntu-latest)` pass. No local `just scenario` owed (CRs s
 The local `just check` at this head covers Windows (claim 8). The cost-eval targets are the batch's end's, not
 judged here. No background task started.
 
+## 10. Description pass, body posted again (6ed73ca)
+
+Code not judged again; claims 1 to 8 are `carried from 6ed73ca: same head`. This replaces "unchecked" in
+claim 9 and "windows pending" below it.
+
+- `git rev-parse HEAD` and `gh pr view 572 --json headRefOid`: both `6ed73ca81e794be2f9e6e25c88fd20c64acc003f`.
+- Posted body (`gh pr view 572 --json body`) against `work/pr-body.md`, `diff`: one trailing empty line only.
+  Sections and the fold in order, no image, no `STALE` or `UNVERIFIED` mark.
+- "Verified at 6ed73ca": `log CR-577`: `verdict result=VERIFIED head=6ed73ca81e79...`.
+- "CI green at 6ed73ca": `gh pr checks 572`: `just check` ubuntu, macos, windows pass; `just eval-dry-run` pass;
+  `just scenario (ubuntu-latest)` pass.
+- "Long run at 6ed73ca": the same ubuntu `just scenario` pass. "No local Windows run ... only of the top":
+  `stack`: `CR-575 -> CR-576 -> CR-577 -> CR-578 -> CR-579`, CR-578 based on CR-577's branch (queued), so
+  CR-577 is not the recorded top.
+- "Local gates": `work/scratch/check-head.log` `3787 passed, 39 skipped`; `dry-run-head.log`
+  `dry run: 35 of 35 cases as expected`.
+
 VERIFIED
