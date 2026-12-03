@@ -24,6 +24,8 @@ const TMP = process.env.PROBE_TMP || os.tmpdir();
 // uncommitted word, in its last paragraph of that kind. The host then posts incoming-change marks.
 const GIT = process.env.PROBE_GIT || "";
 const QUIET_MS = 1500;
+// PROBE_WARM=1: one unmeasured word edit in a far paragraph before the measured action (cases a, c, chead only).
+const WARM = process.env.PROBE_WARM === "1";
 // "auto" (the shipped restyle test and the earlier figures of this CR) or "default" (the product's: margin)
 const WIDTH = process.env.PROBE_WIDTH || "auto";
 const VIEWPORT = { width: 670, height: 800 };
@@ -240,6 +242,12 @@ async function measure(browser, kind, mode) {
       return /marker\d+alpha/.exec(paragraph.textContent)?.[0];
     });
     if (!marker) throw new Error("the paragraph holds no marker");
+    if (WARM) {
+      const far = s.markdown.lastIndexOf(" closes this part", s.markdown.lastIndexOf(" closes this part") - 1);
+      await s.store.applyEdits(s.document, [{ start: far, end: far + " closes this part".length, text: " ceases this part" }]);
+      await sleep(300);
+      await s.settle();
+    }
     const save = kind === "a" || kind === "b";
     if (save) {
       await page.click("[data-okf-comment-create]", { timeout: 30000 });
@@ -319,7 +327,7 @@ async function measure(browser, kind, mode) {
     // At the base the create handler posts the threads itself: the post is a thread read, not part of the write.
     const write = save ? Math.max(0, get("create") - (kind === "b" ? get("threads") : 0)) : 0;
     return {
-      kind, mode, git: GIT, width: WIDTH, cpuBusy: Math.round(cpuBusy * 100) / 100,
+      kind, mode, git: GIT, warm: WARM, width: WIDTH, cpuBusy: Math.round(cpuBusy * 100) / 100,
       elements: passes.reduce((sum, p) => sum + count(p), 0), passes: passes.length, largest: Math.max(0, ...passes.map(count)), byMessage,
       pageMs: ms(tasks), styleMs: ms(complete.filter((e) => e.name === "UpdateLayoutTree")), layoutMs: ms(complete.filter((e) => e.name === "Layout")),
       renderMs: get("render") + get("show"), threadsMs: get("threads"), writeMs: write,
