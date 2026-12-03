@@ -1,8 +1,0 @@
-@startuml
-hide footbox
-participant Solar
-participant Grid
-participant Homes
-Solar -> Grid : 40 units
-Grid -> Homes : 45 units
-@enduml

@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
-const WT = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-542";
+const WT = "<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-542";
 const { interpolate, Easing } = createRequire(join(tmpdir(), "okfclip/remotion/package.json"))("remotion");
 const load = (p) => import(pathToFileURL(`${WT}/${p}`).href);
 const { cameraAt } = await load("docs/demo-video/clip-kit/remotion/src/camera.mjs");
