@@ -14,8 +14,8 @@ flowchart LR
 | worker's configured model | before | after |
 | --- | --- | --- |
 | none, or `inherit` | thread on the parent's model | native, on the agent file's model |
-| one an `Agent` alias names exactly (`claude-opus-5-5` is `opus`) | thread | native, `model` passed |
-| another provider's, or an id no alias names | thread | thread, with that model, said in the Driver's note |
+| an alias `Agent` lists, or an id the tool's or the session's model list names for one | thread | native, `model` passed |
+| another provider's, or an id no listed alias names | thread | thread, with that model, said in the Driver's note |
 
 ## Blast radius
 
@@ -27,11 +27,13 @@ Grade: 1
 
 - With no configured model or `inherit`, a worker now runs its agent file's model, not the parent's: the native tool has no "inherit the parent" for a plugin agent, and the instructions say so.
 - A model of the same provider that no native alias names exactly starts the worker as a thread with that model, rather than running another version of it.
+- A Driver on a provider with no `chantier:<role>` agent type uses that provider's own subagent tool with the same prompt, else a thread, and says which.
+- Where an alias's exact version is not shown by a model list, no alias is passed: the instructions fix no alias-to-version table.
 - The native way is marked proved only for the two starts that were made; the other paths are marked or described as not tried.
 
 ## Known gaps
 
-- Not tried for real on this host: a generic worker, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, and a worker's fallback model.
+- Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, and a worker's fallback model.
 - That `opus` names `claude-opus-5-5` rests on one start's transcript, not on a read of the alias table.
 - **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The two native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
 
