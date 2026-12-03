@@ -378,6 +378,25 @@ async function run(browser, scenario, env) {
     for (const [key, n] of want) missing += Math.max(0, n - (got.get(key) ?? 0));
     return missing;
   }, lastContentHtml);
+  // PROBE_DOM=<folder>: the final content as one line per node (attributes sorted), to compare variants.
+  if (process.env.PROBE_DOM) {
+    const dom = await page.evaluate(() => {
+      const main = document.getElementById("sphinx-myst-preview-content");
+      main.normalize();
+      const out = [];
+      const walk = (node, depth) => {
+        if (node.nodeType === 3) { if (node.textContent.trim() !== "") out.push(`${depth} #text ${node.textContent.trim().slice(0, 80)}`); return; }
+        if (node.nodeType !== 1) return;
+        out.push(`${depth} ${node.tagName} ${[...node.attributes].map((a) => `${a.name}=${a.value.replace(/page-[A-Za-z0-9]+/g, "page-X").slice(0, 120)}`).sort().join(" | ")}`);
+        for (const child of node.childNodes) walk(child, depth + 1);
+      };
+      walk(main, 0);
+      if (main.nextElementSibling) walk(main.nextElementSibling, 0);
+      return out.join("
+");
+    });
+    fs.writeFileSync(path.join(process.env.PROBE_DOM, `${scenario}${process.env.PROBE_EDIT ? "-edit" : ""}.${VARIANTS.join("+")}.txt`), dom);
+  }
   info.elements = await page.evaluate(() => document.getElementsByTagName("*").length);
   info.marks = await page.evaluate(() => document.querySelectorAll("mark[data-okf-comment-thread]").length);
   if (errors.length) info.errors = errors;
