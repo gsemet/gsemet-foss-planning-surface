@@ -3,7 +3,7 @@ code loaded: <plugin>\skills\chantier\scripts\cli\src\chantier\__init__.py
 CR-101: bottom of the stack; CR-102: on chantier/batch-01/cr-101-cr-a; default branch main
 
 === draft cause alone
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: (no file)
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
@@ -14,7 +14,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === draft cause alone, empty <what> before gaps
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- No Linux run: none at hand.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</detai'
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for ; gaps: x" --lease 1
@@ -25,7 +25,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === gaps cause alone, on the default branch
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=main
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- No Linux run: none at hand.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</detai'
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -36,7 +36,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === gaps cause alone, PR out of draft on another base
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, out of draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, out of draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- No Linux run: none at hand.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</detai'
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
@@ -47,7 +47,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: draft on the default branch
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=True pr_base=main
 pr-body.md Known gaps: (no file)
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -58,7 +58,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: pr_draft false on another base
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, out of draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, out of draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: (no file)
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
@@ -69,7 +69,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: out of draft on main, Known gaps None.
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=main
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\nNone.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</details>\n'
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -80,7 +80,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: Known gaps None as a bullet
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=main
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- None.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</details>\n'
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -91,7 +91,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: no pr-body.md
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=main
 pr-body.md Known gaps: (no file)
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -102,7 +102,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: the shipped PR template untouched
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=main
 pr-body.md Known gaps: '<!-- Title and body in English, for a reader outside the team: no internal ids (CR, batch,\nround, .agents/changes/ paths), no agent role as '
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -113,7 +113,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === the shipped PR template with one gap bullet
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 86d632d, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/6 (base main, head 220ecb0, out of draft) | next: `round CR-101 --lease 1` before the round's Coder
 record: pr_draft=False pr_base=main
 pr-body.md Known gaps: '<!-- Title and body in English, for a reader outside the team: no internal ids (CR, batch,\nround, .agents/changes/ paths), no agent role as '
 $ chantier handback CR-101 ready "https://gitlab.example.com/acme/demo/-/merge_requests/6" --lease 1
@@ -124,7 +124,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === nothing: ship could not read the forge (after an earlier read of a draft)
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base ? (not read from https://gitlab.example.com/acme/demo/-/merge_requests/7: glab api projects/acme%2Fdemo/merge_requests/7: 403 Forbidden: cannot read the merge request), head 520d625, draft not read) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base ? (not read from https://gitlab.example.com/acme/demo/-/merge_requests/7: glab api projects/acme%2Fdemo/merge_requests/7: 403 Forbidden: cannot read the merge request), head a4e99a9, draft not read) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=None pr_base=None
 pr-body.md Known gaps: (no file)
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
@@ -135,7 +135,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === --no-gate changes nothing
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- No Linux run: none at hand.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</detai'
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1 --no-gate 'a rule'
@@ -146,7 +146,7 @@ exit: 0
 status=ready handback events=1 planning folder changed=True
 
 === with another cause (dirty tree): one line each
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- No Linux run: none at hand.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</detai'
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
@@ -155,17 +155,17 @@ exit: 2
 status=working handback events=0 planning folder changed=False
 
 === a blocked CR's Driver hands back ready directly
-ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head 520d625, draft) | next: `round CR-102 --lease 1` before the round's Coder
+ship: recorded https://gitlab.example.com/acme/demo/-/merge_requests/7 (base chantier/batch-01/cr-101-cr-a, head a4e99a9, draft) | next: `round CR-102 --lease 1` before the round's Coder
 record: pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
 pr-body.md Known gaps: '## Summary\n\n- A change.\n\n## Known gaps\n\n- No Linux run: none at hand.\n\n<details>\n<summary>Details</summary>\n\n## Test plan\n\n- [ ] CI\n\n</detai'
+agents set: CR-102 → agent-v
+blocked first: [driver CR-102→foreman] hand-back blocked infra: x
 $ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
-stderr: error: CR-102 is blocked: no Driver holds it until the steering session takes it back (take CR-102 --note "<why>"), then hand back again
-exit: 2
-status=blocked handback events=1 planning folder changed=False
-$ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for CR-101; gaps: x" --lease 1
-stderr: error: CR-102 is blocked: no Driver holds it until the steering session takes it back (take CR-102 --note "<why>"), then hand back again
-exit: 2
-status=blocked handback events=1
+stdout: [driver CR-102→foreman] hand-back PR in draft https://gitlab.example.com/acme/demo/-/merge_requests/7
+stdout: CR-102 PR in draft: its PR https://gitlab.example.com/acme/demo/-/merge_requests/7 is a draft on the forge; it waits on CR-101 (https://gitlab.example.com/acme/demo/-/merge_requests/6); it was blocked: infra: x
+stdout: next: send the hand-back line above to the Foreman; nothing else is due from you
+exit: 0
+status=ready handback events=2 planning folder changed=True
 
 === summary
 draft cause alone: exit 0 causes [] status ready wrote True
@@ -182,5 +182,5 @@ the shipped PR template with one gap bullet: exit 0 causes [] status ready wrote
 nothing: ship could not read the forge (after an earlier read of a draft): exit 0 causes [] status ready wrote True
 --no-gate changes nothing: exit 0 causes [] status ready wrote True
 with another cause (dirty tree): one line each: exit 2 causes ['dirty'] status working wrote False
-a blocked CR's Driver hands back ready directly: exit 2 causes [] status blocked wrote False | complete text: exit 2 status blocked
+a blocked CR's Driver hands back ready directly: exit 0 causes [] status ready wrote True
 a blocked hand-back is not checked: exit 0 status blocked
