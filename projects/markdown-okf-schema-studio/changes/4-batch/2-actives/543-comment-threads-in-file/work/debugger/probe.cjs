@@ -272,6 +272,10 @@ async function run(browser, scenario, env) {
 
   const info = {};
   let lastContentHtml;
+  if (process.env.PROBE_DOM && process.env.PROBE_EDIT) {
+    const handles = await page.evaluate(() => `tables ${document.querySelectorAll("#sphinx-myst-preview-content table").length} rowShift ${document.querySelectorAll("table[data-okf-row-shift]").length}`);
+    info.beforeAction = handles;
+  }
   await browser.startTracing(page, { categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "blink.user_timing",
     ...(WHY ? ["disabled-by-default-devtools.timeline.invalidationTracking", "disabled-by-default-devtools.timeline.stack"] : [])] });
   let trace;
@@ -392,13 +396,13 @@ async function run(browser, scenario, env) {
       };
       walk(main, 0);
       if (main.nextElementSibling) walk(main.nextElementSibling, 0);
-      return out.join("
-");
+      return out.join(String.fromCharCode(10));
     });
     fs.writeFileSync(path.join(process.env.PROBE_DOM, `${scenario}${process.env.PROBE_EDIT ? "-edit" : ""}.${VARIANTS.join("+")}.txt`), dom);
   }
   info.elements = await page.evaluate(() => document.getElementsByTagName("*").length);
   info.marks = await page.evaluate(() => document.querySelectorAll("mark[data-okf-comment-thread]").length);
+  if (process.env.PROBE_EDIT) info.rowShift = await page.evaluate(() => document.querySelectorAll("table[data-okf-row-shift]").length);
   if (errors.length) info.errors = errors;
   console.log(`\n=== ${path.basename(ROOT)} | ${scenario} | ${VARIANTS.join("+")}${STEPS ? " | steps(flushed)" : ""} => total ${total} in ${passes.length} passes; largest ${Math.max(0, ...passes.map(count))}`);
   console.log("passes: " + passes.map(count).join(", "));
