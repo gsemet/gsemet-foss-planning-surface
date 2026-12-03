@@ -2,17 +2,18 @@
 
 Head: 4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661
 
-Base: origin/main 7b3a39948fe9d2e5df7d4d83a010cdd2296401d0. PR #598 (draft). This is the judgment of
-the reworked 6.8 s clip; every claim below is judged again at 4cd2203, nothing is carried. The earlier
-judgments (of the rejected 7.4 s clip) are kept in `work/verifier/verify-fea10a4.md` and
-`verify-c2e6f23.md`. Commands ran from the worktree (`<worktree>`). `<CR>` is the CR folder, `C` is
-`docs/demo-video/clips/drawio-excalidraw-files`, `T` is the approved trial
-`<CR>/work/clip/rework/drawio-excalidraw-files`, `V` is `<CR>/work/verifier`.
+Base: origin/main 7b3a39948fe9d2e5df7d4d83a010cdd2296401d0. PR #598 (draft). Short second pass at
+the same head, on the posted PR description alone. Claim 7 is judged again, whole, on the edited
+body. Claims 1 to 6 and 8 are carried from the first judgment at 4cd2203
+(`work/verifier/verify-4cd2203-first.md`): no take, test or gate was run again. `<worktree>` is the
+CR worktree, `<CR>` the CR folder, `C` is `docs/demo-video/clips/drawio-excalidraw-files`, `T` is
+the approved trial `<CR>/work/clip/rework/drawio-excalidraw-files`, `V` is `<CR>/work/verifier`.
 
-Result: the clip, the take, the tests and CR-542's files pass. One claim fails: the posted PR
-description (claim 7), on one point that needs no code change.
+Result: every claim passes.
 
 ## 1. The shipped clip against the approved trial: pass @ 4cd2203
+
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
 
 - `C/clip.md`: Length 6.8 s, 1280x720, 24 fps, captions word for word "Include **Excalidraw** and
   **draw.io** from external files" (0 to 2.8 s) and "Agent or human edit files, they are **rendered
@@ -43,6 +44,8 @@ description (claim 7), on one point that needs no code change.
 
 ## 2. No scrollbar at Studio's right edge: pass @ 4cd2203
 
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
+
 - `r7-crop.py`: the right-edge strip of every mp4, webm and gif frame of the head, opened: no thumb,
   no arrows. Reference strips trial | head: `V/evidence/r7-mp4-right-ref.png`,
   `r7-webm-right-ref.png`, `r7-gif-right-ref.png` (a dark bar in the trial strips where Studio's edge
@@ -54,6 +57,8 @@ description (claim 7), on one point that needs no code change.
 
 ## 3. No username or home folder: pass @ 4cd2203
 
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
+
 - Pictures looked at (claims 1 and 2): the title bar reads "design-notes.md - workspace - Visual
   Studio Code"; no user name, no path.
 - `grep -IniE` for the user's names, `C:\Users`, `/Users/`, `/home/`, `AppData` over the 25 changed
@@ -63,6 +68,8 @@ description (claim 7), on one point that needs no code change.
   replaced by `<home>`.
 
 ## 4. A take of the committed clip folder from the head: pass @ 4cd2203
+
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
 
 - Not a separate detached worktree: the kit ran from the clean CR worktree at 4cd2203, on a copy of
   `C` in `<CR>/work/scratch/verify-take-r7/` (`diff -r` identical before the take),
@@ -88,6 +95,8 @@ description (claim 7), on one point that needs no code change.
   `C/clip.md`, "Review notes", already says to look at frame 98 and take again.
 
 ## 5. Tests: pass @ 4cd2203
+
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
 
 - `just clip-kit-test` -> exit 0, tests 70, pass 70, fail 0 (`V/logs/r7-clip-kit-test.log`).
 - `just compile` -> exit 0; `fnm exec -- node scripts/node-test.mjs unit
@@ -116,6 +125,8 @@ description (claim 7), on one point that needs no code change.
 
 ## 6. CR-542's clip unchanged, main contained, commits: pass @ 4cd2203
 
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
+
 - `git diff --name-only origin/main HEAD -- docs/demo-video/clips/diagram-files-mermaid-plantuml-vega
   | wc -l` -> 0; `git rev-parse <both>:<that folder>` -> 01f0e72e2d1f01e5f4b67257b231af5add4e487a
   twice. The hunks of the three shared test files only add or extend this change's lines; CR-542's
@@ -127,51 +138,66 @@ description (claim 7), on one point that needs no code change.
 - `git log --format=%s origin/main..HEAD` lengths 50, 69, 55; each commit has `Assisted-by:
   Claude:Sonnet-5.5`; none has "Generated with Claude Code".
 
-## 7. PR #598 and its description: FAIL @ 4cd2203
+## 7. PR #598 and its description: pass @ 4cd2203 (judged again, whole)
 
-### What fails
+Head and branch:
 
-"What the clip proves" states proofs and names no SHA, neither in its paragraph ("Proved by the take
-... (`check.json`: passed, all 20 lines)") nor in the host table's Windows Proof cell ("the take and
-`check.json`").
+- `gh pr view 598 --json ...` -> OPEN, draft, base main, headRefOid 4cd2203f..., MERGEABLE, CLEAN,
+  updatedAt 2026-12-03T13:49:39Z.
+- `git rev-parse HEAD` = `git ls-remote origin 'refs/heads/chantier/batch-11/cr-541*'` ->
+  4cd2203f...; after `git fetch origin main`, `merge-base --is-ancestor origin/main HEAD` ->
+  contains-main (7b3a3994); `git status --porcelain | wc -l` -> 0.
 
-- `gh pr view 598 --json body --jq .body > V/r7-pr-body-posted.md`; then
-  `awk '/^## What the clip proves/{p=1} /^## Known gaps/{p=0} p' V/r7-pr-body-posted.md | grep -cE
-  '\b[0-9a-f]{7,40}\b'` -> 0 (the section is 10 lines); no "carried from" either.
-- `help verifier-description`: the description fails when "a proof does not name its SHA: the head,
-  or `carried from <sha7>` with its reason".
-- The same section failed on this point at c2e6f23 and was fixed at fea10a4
-  (`V/verify-c2e6f23.md`, `V/verify-fea10a4.md`); the rewritten body lost it.
-- Fix: name 4cd2203 in that paragraph and in the Windows Proof cell (the figures themselves are true,
-  below). Body only; no new commit or take.
+The point that failed, now fixed:
 
-### What passes
+- `gh pr view 598 --json body --jq .body > V/r7-pr-body-posted2.md`;
+  `diff V/r7-pr-body-posted.md V/r7-pr-body-posted2.md` -> two lines changed, both in "What the clip
+  proves": the paragraph now says "with its results committed at `4cd2203`" and adds the second take
+  "at `4cd2203`"; the Windows Proof cell reads "the take and `check.json` at `4cd2203`".
+- The added sentence, "A second, separate take ... also drew both files and drew the draw.io file
+  again (767 ms after the write)": `V/evidence/r7-take-verify.json` -> passed true, setupDrawings
+  drawio and excalidraw "rendered", drawioAfter differs from drawioBefore, excalidraw signature
+  unchanged, redrawMs 767. The copy filmed was identical to `C` at 4cd2203 (claim 4).
 
-- `gh pr view 598 --json ...` -> OPEN, draft, base main, head 4cd2203f..., MERGEABLE, CLEAN. Posted
-  text equals `<CR>/work/pr-body.md` but one trailing blank line.
-- `body_html` -> 9 h2, 1 img (the GIF at the head), 2 tables, 6 checkboxes, all checked.
-- `curl -sL <url> | sha256sum` -> gif a3f3f89ea33b... (1780374 B), mp4 bf2f26d09d2a... (640672 B),
-  webm 309be5962945... (427475 B), each equal to the LFS oid of `git cat-file -p HEAD:<f>`;
-  storyboard link -> 200.
-- The table's captions and times match `C/clip.md` and claim 1 (Review step 4.1 s, outline to 6.0 s).
-- No "rejected" line; no "Generated with Claude Code"; no CR id, batch or role name; no local user
-  name or path.
-- Changes, Impacts, Blast radius: `git diff --name-status origin/main HEAD` -> the clip folder, the
-  two docs pages (one image line each), three test files; nothing under `src/` or `sphinx/`. The clip
-  binaries are `filter: lfs`. The two added markers are `@tests_req SwRS-MDOKFSTUDIO-CORE-095#S1`.
-- Test plan: tests fail without the clip files, and the local gate counts: claim 5. Review box: `chantier
-  log CR-541` -> "r7 inspector approved at 77a68d6...", "r7 approved at 77a68d6..., committed as
-  4cd2203f...": proved. CI box: `gh pr checks 598` -> checks, static, static-windows, security,
-  viewer-graph, visual-scope pass; visual, visual-2, integration, acceptance, stress skipping;
-  `gh run view 47115095641` -> headSha 4cd2203f..., success, attempt 1.
-- "seen 705 ms after the write": the round's take data
-  `<tmp>/okfclip/drawio-excalidraw-files/take/verify.json` -> passed true, redrawMs 705; also
-  `C/clip.md`. `C/check.json` -> passed true, 20 ok, VS Code 1.147.0, extension 1.14.1, marketplace.
-- Autonomous decisions: scrollbar transparent for the take only with no layout change (claim 4); GIF
-  on the two pages under the file example (`git diff origin/main HEAD -- docs/user`); Marketplace
-  install (`check.json`); stage texts exported and compared (claim 5); no requirement changed.
+Rendering:
+
+- `gh api .../pulls/598 -H "Accept: application/vnd.github.full+json" --jq .body_html >
+  V/r7-pr-body2.html` -> 9 h2, 1 img, 2 tables, 6 checkboxes all checked, no stray `<br>`.
+- `curl -sL <raw url> | sha256sum` -> gif a3f3f89e..., mp4 bf2f26d0..., webm 309be596..., each equal
+  to the LFS oid of `git cat-file -p HEAD:<file>`; the storyboard link -> 200. The GIF is the file
+  looked at in claims 1 to 3 (no username or home folder).
+
+Against the diff and the proofs:
+
+- `git diff --name-status origin/main HEAD` -> the clip folder, `docs/user/drawio.md` and
+  `excalidraw.md`, `check.test.mjs`, `storyboard.test.mjs`, `test/site/siteClips.test.ts`; nothing
+  under `src/` or `sphinx/`. Changes, Impacts and Blast radius say this and no more. The GIF line in
+  each docs page follows the "kept in its own file" example (Grep of the two pages).
+- Table captions and times: equal to `C/clip.md` at the head.
+- "What the clip proves": `C/check.json` -> passed true, 20 checks all ok, VS Code 1.147.0, extension
+  1.14.1, marketplace, win32. Half widths, Cream and both drawings drawn are refusals of
+  `C/scenario.mjs` (lines 677, 695, 704) with `verifyPassed` true; "705 ms" is in `C/clip.md`,
+  "Review notes".
+- Test plan, each box naming 4cd2203: tests fail without the clip files and counts (claim 5); gate
+  `head -1 <CR>/work/gates/preflight-4cd2203f.log` -> 4cd2203f..., then "check: passed",
+  "security-scan: passed ... (blocking findings 0, failures 0)", "exit 0 after 574 s"; commits are
+  docs, test, docs (no feat or fix).
+- Review box: `chantier log CR-541` -> "r7 inspector approved at 77a68d6...", "r7 approved at
+  77a68d6..., committed as 4cd2203f..." (`help verifier-review-box`: the round's `committed as`).
+- CI box: `gh pr checks 598` -> checks, static, static-windows, security, viewer-graph, visual-scope
+  pass; visual, visual-2, integration, acceptance, stress skipping.
+- Host matrix and Known gaps: Windows proved; macOS and Linux "not proved" in both places. No
+  `UNVERIFIED` mark, no `before-after.md` pair, no failed claim left accepted.
+- Autonomous decisions: each matches a ruling not made by the user (`02-answers.md` A1, A2, A4, A6)
+  or the diff and claim 4 (scrollbar).
+- `grep -noE` over the posted body for `STALE`, `UNVERIFIED`, CR ids, batch, role names, "rejected",
+  "Generated with" -> no hit. No `issue:` line in the intent, so no `Fixes #N`.
+- The sections follow `.github/PULL_REQUEST_TEMPLATE.md`, which ranks above chantier's template (no
+  fold in it).
 
 ## 8. Host matrix: pass @ 4cd2203
+
+Carried from 4cd2203: same pushed head, no new commit; no take, test or gate run again in this pass.
 
 - Windows proved: claim 4 (own take) and `C/check.json` (`platform: win32`).
 - macOS and Linux: not proved here; the posted body's host table says "not proved" for both and
@@ -180,7 +206,8 @@ description (claim 7), on one point that needs no code change.
 ## Not claimed
 
 Motion, rhythm, reading time and the loop as watched were not judged: still frames and measurements
-only. The loop's cross-fade shows two pictures over each other, as `C/clip.md` says and as the
-approved trial did. Nothing was posted or edited on the forge; no commit, push or merge.
+only (first judgment). The loop's cross-fade shows two pictures over each other, as `C/clip.md` says
+and as the approved trial did. Nothing was posted or edited on the forge; no commit, push or merge;
+no background task or process started in this pass.
 
-NOT VERIFIED
+VERIFIED
