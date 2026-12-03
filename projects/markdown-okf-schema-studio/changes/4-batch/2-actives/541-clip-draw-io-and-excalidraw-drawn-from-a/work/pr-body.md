@@ -38,7 +38,7 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 - [x] Changelog at `4cd2203`: No user-facing change (no `feat` or `fix` commit)
 - [x] Local gates at `4cd2203`: `just preflight` passes on Windows (static and security stages): unit 5881 pass, 8 skipped, 0 fail; clip kit 70; security scan 0 blocking findings
 - [x] Review at `4cd2203`: an independent review approved it
-- [ ] CI green
+- [x] CI green at `4cd2203` (`checks`, `static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
 
 ## What the clip proves
 
