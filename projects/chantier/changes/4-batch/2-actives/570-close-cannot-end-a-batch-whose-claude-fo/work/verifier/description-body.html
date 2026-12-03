@@ -1,0 +1,155 @@
+<h2 dir="auto">Summary</h2>
+<p dir="auto"><code class="notranslate">close</code> refuses while something may still run, and refuses a final cost it cannot price. A transcript that merely could not be read (gone, cut, or undecodable) could therefore leave a batch with no way to close at all, the current Foreman's (the session that steers the batch) first. On the user's explicit yes such a batch can now be closed, and an agent seen running is refused as before.</p>
+<h2 dir="auto">Deliverables</h2>
+<p dir="auto">No new flag: <code class="notranslate">--stopped &lt;name&gt;</code> (the user's word that the agent is stopped) now passes the end check over a transcript that cannot be read, and <code class="notranslate">--unpriced</code> passes the unknown cost.</p>
+<p dir="auto">Two roles of a batch appear below, because <code class="notranslate">close</code> treats their transcripts differently: the Chief of Staff is the session the user talks to, and a Driver is the agent that carries one change request (a QA driver, one quality check).</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Case</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current Foreman's transcript gone or unreadable (Claude Code)</td>
+<td>refused with every flag</td>
+<td>refused, naming <code class="notranslate">--stopped &lt;session id&gt;</code>; then closes, with <code class="notranslate">--unpriced</code> if it cannot be priced</td>
+</tr>
+<tr>
+<td>A held agent's transcript cannot be read, no live lease</td>
+<td>refused; <code class="notranslate">--stopped</code> refused</td>
+<td><code class="notranslate">--stopped &lt;name&gt;</code> passes</td>
+</tr>
+<tr>
+<td>The same, while the agent's unit holds a live lease</td>
+<td>refused</td>
+<td>refused with every flag; the refusal says when the lease ends</td>
+</tr>
+<tr>
+<td>A held agent that reads as running</td>
+<td>passed only by <code class="notranslate">--stopped</code> with its own name</td>
+<td>the same; the name now covers every file of that agent that has not ended</td>
+</tr>
+<tr>
+<td>A declared Driver whose calls are in no file</td>
+<td>refused</td>
+<td>closes; the total reads <code class="notranslate">at least</code> and names the Driver</td>
+</tr>
+<tr>
+<td>Unreadable subagent <code class="notranslate">.meta.json</code> (Claude Code, T3 Code)</td>
+<td>Python error, no way out</td>
+<td>unchanged with no flag; <code class="notranslate">close --unpriced --yes</code> closes</td>
+</tr>
+<tr>
+<td>The same file beside a Chief of Staff subagent only, cost priceable</td>
+<td>Python error, <code class="notranslate">--unpriced</code> refused</td>
+<td><code class="notranslate">--unpriced</code> keeps the total and marks that line unknown</td>
+</tr>
+<tr>
+<td>Copilot <code class="notranslate">events.jsonl</code> that cannot be decoded</td>
+<td>Python error</td>
+<td>a pricing refusal that <code class="notranslate">--unpriced</code> passes</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<section class="js-render-needs-enrichment render-needs-enrichment position-relative" data-identity="12a6c872-bb9a-48a0-8dc4-9a79523ed048" data-host="https://viewscreen.githubusercontent.com" data-src="https://viewscreen.githubusercontent.com/markdown/mermaid?docs_host=https%3A%2F%2Fdocs.github.com" data-type="mermaid" aria-label="mermaid rendered output container">
+  <div class="js-render-enrichment-target" data-json="{&quot;data&quot;:&quot;flowchart TD\n    c[close] --&gt; a{an agent reads as running?}\n    a -- \&quot;yes, not named by --stopped\&quot; --&gt; r[refused]\n    a -- no --&gt; b{unreadable transcript?}\n    b -- \&quot;live lease on its unit\&quot; --&gt; r\n    b -- \&quot;not named by --stopped\&quot; --&gt; w[refused, prints the command to run]\n    b -- \&quot;named, or none unreadable\&quot; --&gt; p{cost can be priced?}\n    p -- \&quot;no, without --unpriced\&quot; --&gt; w2[refused, flags kept in the printed command]\n    p -- \&quot;yes, or --unpriced\&quot; --&gt; y{--yes?}\n    y -- no --&gt; preview[shows what goes]\n    y -- yes --&gt; closed[closed]\n&quot;}" data-plain="flowchart TD
+    c[close] --&gt; a{an agent reads as running?}
+    a -- &quot;yes, not named by --stopped&quot; --&gt; r[refused]
+    a -- no --&gt; b{unreadable transcript?}
+    b -- &quot;live lease on its unit&quot; --&gt; r
+    b -- &quot;not named by --stopped&quot; --&gt; w[refused, prints the command to run]
+    b -- &quot;named, or none unreadable&quot; --&gt; p{cost can be priced?}
+    p -- &quot;no, without --unpriced&quot; --&gt; w2[refused, flags kept in the printed command]
+    p -- &quot;yes, or --unpriced&quot; --&gt; y{--yes?}
+    y -- no --&gt; preview[shows what goes]
+    y -- yes --&gt; closed[closed]
+" dir="auto">
+    <div class="render-plaintext-hidden" dir="auto">
+      <pre lang="mermaid" aria-label="Raw mermaid code" class="notranslate">flowchart TD
+    c[close] --&gt; a{an agent reads as running?}
+    a -- "yes, not named by --stopped" --&gt; r[refused]
+    a -- no --&gt; b{unreadable transcript?}
+    b -- "live lease on its unit" --&gt; r
+    b -- "not named by --stopped" --&gt; w[refused, prints the command to run]
+    b -- "named, or none unreadable" --&gt; p{cost can be priced?}
+    p -- "no, without --unpriced" --&gt; w2[refused, flags kept in the printed command]
+    p -- "yes, or --unpriced" --&gt; y{--yes?}
+    y -- no --&gt; preview[shows what goes]
+    y -- yes --&gt; closed[closed]
+</pre>
+    </div>
+  </div>
+  <span class="js-render-enrichment-loader d-flex flex-justify-center flex-items-center width-full" style="min-height:100px" role="presentation">
+    <span data-view-component="true">
+  <svg style="box-sizing: content-box; color: var(--color-icon-primary);" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-view-component="true" class="octospinner mx-auto tmp-mx-auto anim-rotate">
+    <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"></circle>
+    <path d="M15 8a7.002 7.002 0 00-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>    <span class="sr-only">Loading</span>
+</span>
+  </span>
+</section>
+
+<p dir="auto">A record of a close that only this change makes possible (past an unreadable transcript or <code class="notranslate">.meta.json</code>, or one <code class="notranslate">--stopped</code> name covering several running files of an agent) holds no transcript path, session id or error text: the current Foreman is named <code class="notranslate">the current Foreman</code>, and the cause of an unreadable transcript is one of fixed wordings. When something else named in a refusal would still block the printed commands, the refusal says to settle it first.</p>
+<h2 dir="auto">Blast radius</h2>
+<p dir="auto">Grade: 2. <code class="notranslate">close</code> loosens a safety check on every host, on the user's word only, and the batch record's wording changes in that case; a plain revert restores the previous behaviour.</p>
+<h2 dir="auto">Autonomous decisions</h2>
+<ul dir="auto">
+<li>No new flag: <code class="notranslate">--stopped</code> and <code class="notranslate">--unpriced</code> carry the force, so the command the user already knows is the one named.</li>
+<li>A forced close never passes an agent seen running; for a transcript that cannot be read, a live lease counts as seeing it run.</li>
+<li>Today's <code class="notranslate">--stopped</code> naming an agent that reads as running stays: without it an agent cut by an app restart has no way out.</li>
+<li><code class="notranslate">pause</code> and the budget check are left as they are on an unreadable <code class="notranslate">.meta.json</code>; only <code class="notranslate">close</code> changes.</li>
+<li><code class="notranslate">close</code> with no flag keeps stopping as before on that file; only the help topics name <code class="notranslate">--unpriced</code> for it.</li>
+<li><code class="notranslate">--unpriced</code> is accepted whenever the Chief of Staff's read stops on a <code class="notranslate">.meta.json</code>, a batch with nothing to price included: refusing it there would leave no way to close.</li>
+<li>The "no transcript by that name" refusal lists every unreadable name, one under a live lease too (the flag then refuses it, naming the lease).</li>
+<li>The close help topic keeps <code class="notranslate">agents set &lt;cr&gt; -</code> as a second way for a missing transcript, and says its calls are then in no total.</li>
+<li>When a close declares an unreadable transcript, identical <code class="notranslate">stopped_agents</code> entries are kept once.</li>
+<li>The record keeps no path for every close that only this change makes possible, running agents included; a close that was already possible records what it recorded before.</li>
+<li>One <code class="notranslate">--stopped</code> name now covers every file of that agent that has not ended, where it passed only the first before.</li>
+</ul>
+<h2 dir="auto">Known gaps</h2>
+<ul dir="auto">
+<li>A held Driver cleared with <code class="notranslate">agents set</code> leaves its missing calls out of the total with no <code class="notranslate">at least</code> mark, as before.</li>
+<li>An emptied Foreman transcript on a batch with several steering sessions prices as no calls, as before.</li>
+<li>An unreadable <code class="notranslate">.meta.json</code> still stops <code class="notranslate">pause</code> and the budget check, so a batch not yet paused cannot reach <code class="notranslate">close --unpriced</code>.</li>
+<li><code class="notranslate">close</code> with no flag on that file still stops on a Python error that names no command, and names the file only when the file cannot be opened.</li>
+<li>No test covers <code class="notranslate">pause</code> printing <code class="notranslate">Spent: unknown</code> on a Copilot <code class="notranslate">events.jsonl</code> that cannot be decoded.</li>
+<li>With <code class="notranslate">--unpriced</code> already given and a held Driver's transcript gone, the refusal offers that flag with the preview command, which then refuses because the batch can be priced and names the right command.</li>
+<li>On Claude Code the line for a Driver whose calls are in no file reads <code class="notranslate">Driver not read with its workers</code>: awkward wording.</li>
+<li>The refusal words naming <code class="notranslate">pause</code> before the printed commands have no test.</li>
+<li>No real batch was closed this way: the proof is on made-up transcripts.</li>
+<li>The end-to-end scenario ran on Windows and Linux; macOS is covered by <code class="notranslate">just check</code> in CI alone.</li>
+</ul>
+<details>
+<summary>Details</summary>
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li>End check (<code class="notranslate">rails_idle.py</code>, <code class="notranslate">costs/endings.py</code>): <code class="notranslate">--stopped</code> takes a transcript that cannot be read; running agents and live leases are refused; refusals print the command with real names.</li>
+<li>Final cost (new <code class="notranslate">commands/close_cost.py</code>, <code class="notranslate">commands/close_archive.py</code>, <code class="notranslate">commands/closing.py</code>): printed commands keep <code class="notranslate">--stopped</code> and <code class="notranslate">--unpriced</code>; an unreadable <code class="notranslate">.meta.json</code> passes with <code class="notranslate">--unpriced</code>; a declared Driver with no calls makes the total a floor.</li>
+<li>Record (<code class="notranslate">history.py</code>): no path, <code class="notranslate">the current Foreman</code>, fixed causes.</li>
+<li><code class="notranslate">costs/transcript_errors.py</code>, <code class="notranslate">costs/sessions.py</code>: the <code class="notranslate">.meta.json</code> error is marked so <code class="notranslate">close</code> can tell it apart; same type and exit for other commands.</li>
+<li><code class="notranslate">costs/copilot.py</code>: an undecodable <code class="notranslate">events.jsonl</code> is a pricing error.</li>
+<li>Help text, the close help topics, docs, scenario and tests follow.</li>
+</ul>
+<h2 dir="auto">Human decisions</h2>
+<ul dir="auto">
+<li><code class="notranslate">close</code> keeps refusing to close without a cost, but there must be a force to close anyway.</li>
+</ul>
+<h2 dir="auto">Impacts</h2>
+<ul dir="auto">
+<li>A batch that could not be closed over an unreadable file can now be closed, on the user's yes. No visual change.</li>
+</ul>
+<h2 dir="auto">Test plan</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> New or changed tests (they fail on the previous code): <code class="notranslate">test_close_stopped_unreadable.py</code>; at <code class="notranslate">4e5c55f</code> 18 of its cases fail and the one control passes, 19 pass with the change</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Local gates at <code class="notranslate">de5c09e</code> (Windows): <code class="notranslate">just check</code> 3722 passed, 39 skipped; <code class="notranslate">just eval-dry-run</code> 34 of 34; <code class="notranslate">just scenario</code> passed</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Evidence: before at <code class="notranslate">4e5c55f</code>, after at <code class="notranslate">de5c09e</code> (carried from <code class="notranslate">d0170fd</code>): <code class="notranslate">close</code> run on made-up batches for Claude Code, T3 Code and Copilot</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Review: approved at <code class="notranslate">de5c09e</code> (carried from <code class="notranslate">d0170fd</code>)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Verified at <code class="notranslate">de5c09e</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> CI green at <code class="notranslate">de5c09e</code></li>
+</ul>
+<h2 dir="auto">Internal references</h2>
+<p dir="auto">CR-570 close-cannot-end-a-batch-whose-claude-fo</p>
+</details>

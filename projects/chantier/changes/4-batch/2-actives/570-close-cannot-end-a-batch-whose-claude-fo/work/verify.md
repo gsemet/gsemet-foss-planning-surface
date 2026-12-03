@@ -67,4 +67,13 @@ Commands: `probe_extra.py` (outputs `verifier/extra.log`, `extra2.log`) and `pro
 - `<work folder>/scratch/e3` and `e3b` (made-up repositories from my own setup mistake; unpublished). Their removal was refused and not retried. Exact text, in `verifier/refused-removal.log`; here with the home path replaced: "Claude Code's removal safety check denied this command; the user did not reject it. The command did not run. Do not bypass the check by splitting the removal, putting it in a script, or using another tool or shell. If the warning below supplies a safe rewrite, use it and let the same check evaluate it. Otherwise continue the rest of the task without the removal and tell the user what you needed to delete and why. Warning: Dangerous rm operation on a Windows path this check cannot place: <work folder>/verifier/../scratch/e3"
 - No background task of mine is running.
 
+## Description-only pass (posted body, de5c09e)
+
+Given the description alone: no gate, probe or `close` run again; the claims above are kept.
+
+- PASS (de5c09e) Changes since the previous pass: `gh api graphql` `pullRequest(564){headRefOid userContentEdits}` → head de5c09ec...; the last edit (2026-12-03T14:58:15Z) against the one before changes two lines only: the Known gaps bullet on `close` with no flag, and `[ ] Verified at the pushed head` → `[x] Verified at `de5c09e``.
+- PASS (de5c09e) Reworded gap, "stops on a Python error that names no command, and names the file only when the file cannot be opened": carried from de5c09e: same head, `verifier/cell-5.log` (cells 5a-5d). `close` and `close --yes` → exit 1; not JSON and not decodable end `JSONDecodeError` / `UnicodeDecodeError` with no path or command in the last line; a folder in its place ends `PermissionError ... agent-other.meta.json`. The logs keep each traceback's tail only. This settles the overstatement noted under Observations.
+- PASS (de5c09e) "Verified at `de5c09e`": this file's `Head:` and verdict are at that SHA.
+- PASS (de5c09e) Renders: `gh api repos/gsemet/chantier/pulls/564 -H "Accept: application/vnd.github.full+json" -q .body_html` → one table, one `<details>` fold closed, mermaid block present, 6 task boxes, the bullet and the checked box as written, no `<img>`, no `STALE`.
+
 VERIFIED
