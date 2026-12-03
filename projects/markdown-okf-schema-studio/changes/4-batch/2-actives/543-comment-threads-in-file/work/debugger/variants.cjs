@@ -42,6 +42,12 @@ module.exports = (must) => ({
     },
   },
   css: {
+    // Switches off the "block:hover + insert point button" sibling rules (a test of their cost, not a fix).
+    nohoversibling: (html) => {
+      const out = html.replace(/\[data-sphinx-source-(?:line|file)\]:hover\s*\+\s*\.sphinx-preview-insert-point/gu, ".x-never .sphinx-preview-insert-point");
+      if (out === html) throw new Error("no hover sibling rule found");
+      return out;
+    },
     // Bisection of the edit-mode invalidation of the move buttons: switch one selector group off (not a fix).
     nomovehover: (html) => html.replace(/\[data-sphinx-source-(?:line|file)\]:hover \+ \.sphinx-preview-insert-point button\.sphinx-preview-move:disabled,/u, ""),
     nomovekeyboard: (html) => html.split('[data-sphinx-actions-shown="true"] button.sphinx-preview-move:disabled').join("[data-x-none] .x-none"),
