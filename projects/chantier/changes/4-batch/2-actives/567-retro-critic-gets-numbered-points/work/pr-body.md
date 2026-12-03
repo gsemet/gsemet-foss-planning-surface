@@ -74,11 +74,11 @@ No visual change. A session starting the retro critic now writes its points to a
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `df020da` (Windows): `just check` (3593 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases), `just scenario` (pass)
+- [ ] Evidence: after at `df020da`
+- [x] Review: approved at `df020da`
+- [ ] Verified at `df020da`
+- [ ] CI green at `df020da`
 
 ## Internal references
 

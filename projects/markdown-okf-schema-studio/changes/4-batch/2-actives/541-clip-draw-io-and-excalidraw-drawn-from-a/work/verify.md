@@ -8,6 +8,7 @@ the worktree (`<worktree>`) unless said. `<CR>` is the CR folder, `C` is
 (the approved draft). Second pass, after the move c2e6f23..fea10a4. The first judgment is kept in
 `work/verifier/verify-c2e6f23.md`. Claims 1 and 7 are judged again at fea10a4; claims 2 to 6 are
 carried. No new take and no preflight run.
+Later passes: section 8, then section 9 (the description as reposted, current).
 
 Result: the two claims that failed now pass, and the carried ones hold.
 
@@ -201,5 +202,44 @@ The description alone, read from the forge. No take, no test or gate run.
   newFlowUnmarkedSeconds 0.525; beat times equal `git show HEAD:<C>/clip.md`.
 - `gh pr checks 598` -> security and viewer-graph and visual-scope pass; static and static-windows
   pending. CI is not claimed by the body nor by this verdict.
+
+## 9. Short pass on the reposted description: pass @ fea10a4
+
+The description alone (posted 2026-12-03T08:59:25Z). Supersedes what sections 7 and 8 say about the
+unchecked "CI green" box, the carried "Local gates" box and the pending checks. No test, build,
+preflight or take run; nothing posted or edited on the forge.
+
+- Head: `git rev-parse HEAD` and `gh pr view 598 --json headRefOid` ->
+  fea10a482f46d895c870955c84de86594ddb4c71; `git status --porcelain | wc -l` -> 0;
+  `git merge-base --is-ancestor origin/main HEAD` (origin/main a24b009b, just fetched) -> exit 0;
+  PR OPEN, draft, base main, mergeStateStatus CLEAN.
+- Posted text equals `work/pr-body.md`: `gh pr view 598 --json body --jq .body`, CR stripped from
+  both, `diff` -> only `67a68`, one trailing blank line (5925 against 5924 bytes).
+- Changes since the version of section 8: GraphQL `userContentEdits`, 08:29:36Z against 08:59:25Z
+  -> only the "Local gates" line, the "CI green" line, and the removed "Generated with Claude Code"
+  footer (removed on purpose, by instruction: not a finding). All other text is unchanged, so the
+  judgments of sections 7 and 8 on it hold: carried from fea10a4: same head, same text.
+- "Local gates" box, `just preflight` run at fea10a4: `head -1 work/gates/preflight-fea10a48.log` ->
+  fea10a482f46d895c870955c84de86594ddb4c71; line 2 "direct run of 'just preflight' ..., not
+  'chantier gate' (chantier.yaml names no long gate)"; "check: passed", "ci-static: passed",
+  "security-scan: passed for commit fea10a48... (blocking findings 0, failures 0)",
+  "ci-security: passed", "preflight: visual, viewer-graph, integration, acceptance, report and
+  gallery stages skipped on Windows; CI runs them", "head after the run: fea10a48...; tracked or
+  untracked changes: 0", "exit 0 after 849 s".
+- Its counts, from the step logs that run left in the worktree: `out/reports/check/unit.log` ->
+  tests 5887, pass 5879, fail 0, skipped 8; `out/reports/check/clip-kit-test.log` -> tests 58,
+  pass 58, fail 0. The log's semgrep listing prints "14 blocking" for its WARNING rules; the scan's
+  own verdict is "0 ERROR, 14 WARNING" and "blocking findings 0", as the box says.
+- "CI green" box: `gh pr checks 598` -> static, static-windows, security, viewer-graph pass (also
+  visual-scope and checks); visual, visual-2, integration, acceptance, stress, report, gallery
+  skipping. `gh run view 47066946321 --json headSha,conclusion,attempt` -> headSha fea10a48...,
+  success, attempt 1.
+- Rendering: `body_html` -> 9 h2, 1 img, 2 tables, 6 checkboxes, 6 checked. `curl -sL` of the gif,
+  mp4, webm and storyboard links at fea10a4 -> http 200; media sizes 1426162, 514636, 359766 bytes,
+  equal to claim 3.
+- PR rules: `grep -niE` for CR ids, batch, role names, STALE, UNVERIFIED, user name, local paths on
+  the posted body -> no line. Sections follow `.github/PULL_REQUEST_TEMPLATE.md`; "Deliverables",
+  "Impacts" (no visual change, with its reason) and "Autonomous decisions" are as
+  `pull-request.guidelines.md` asks. Both changed boxes name fea10a4.
 
 VERIFIED
