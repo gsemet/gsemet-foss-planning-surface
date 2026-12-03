@@ -1,0 +1,51 @@
+ M skills/chantier/scripts/cli/src/chantier/cli.py
+== c-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['cli.py']
+   exit=1
+== d-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c/skills/chantier/scripts/cli/src
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['cli.py']
+   exit=1
+== c-ps [ps] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['cli.py']
+   exit=1
+== d-ps [ps] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c/skills/chantier/scripts/cli/src
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['cli.py']
+   exit=1
+--- control: the same command WITHOUT -P, from the clone source folder (not the shipped command)
+C:\Users\<user>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\c\skills\chantier\scripts\cli\src\chantier
+served code is the checkout source
+exit=0
+--- back to equal
+== eq-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+served copy matches the checkout
+   exit=0
+--- one extra file in the installed package in the throwaway cache
+== e-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['zz_verifier_extra.py']
+   exit=1
+== e-ps [ps] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['zz_verifier_extra.py']
+   exit=1
+--- one file missing from the installed package
+== f-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+['rails.py']
+   exit=1
+== eq2-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+served copy matches the checkout
+   exit=0
