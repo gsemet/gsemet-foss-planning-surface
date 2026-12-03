@@ -37,9 +37,9 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 - [x] New or changed tests at `fea10a4` (carried from `c2e6f23`: same files, only a commit title differs) (storyboard, stage, check and site tests; they fail without the shipped clip files)
 - [x] Requirements at `fea10a4` (carried from `c2e6f23`: same files, only a commit title differs): No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
 - [x] Changelog at `fea10a4` (carried from `c2e6f23`: same files, only a commit title differs): No user-facing change (no `feat` or `fix` commit)
-- [x] Local gates at `fea10a4` (carried from `c2e6f23`: same files, only a commit title differs): `just preflight` passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 58; security scan 0 blocking findings
+- [x] Local gates at `fea10a4`: `just preflight` run at this commit passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 58; security scan 0 blocking findings
 - [x] Review at `fea10a4` (carried from `a24b009`: the same change before it was committed): an independent review approved it
-- [ ] CI green
+- [x] CI green at `fea10a4` (`static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
 
 ## What the clip proves
 
@@ -65,5 +65,3 @@ Proved by the take in a real VS Code 1.147.0 window, with its results committed 
 - No requirement is added or changed, as no behaviour changes.
 - The clip's script writes out the demo file texts, so that a test compares them with the files.
 - The title of the test commit is shorter than first planned, to stay within the project's 71 characters.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
