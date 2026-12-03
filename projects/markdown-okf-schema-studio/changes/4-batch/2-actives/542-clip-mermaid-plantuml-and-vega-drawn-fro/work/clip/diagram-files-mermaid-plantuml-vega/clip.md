@@ -151,4 +151,14 @@ This clip writes no file, so nothing is drawn again on screen.
 
 Measured by trial take 2 (2026-12-03):
 
-- MEASURED
+- Extension 1.14.1 from the Marketplace (`extensionSource` marketplace), VS Code 1.147.0, device
+  scale 1.75, window 1169 by 660.
+- Groups 579 and 581 px in an editor area of 1161 px, before and after "View: Reset Editor Group
+  Sizes".
+- Zoom rect 668 by 324 px at x 0, y 192; scale 1.75; Studio scrolls 288 px. Pan rect: the same size
+  at x 501, y 119, the same scale. At rest the view shows x 501 to 1169 and y 120 to 443 above the
+  caption band; the directive lines span x 652 to 1021 and y 139 to 405, clear of the logo.
+- Filmed 9.10 s, 37 screencast frames (all during the scroll), playback rate 1.011.
+- `check` passes every line: MP4 0.88 MB, WebM 0.54 MB, GIF 2.50 MB of 3 MB (960 px, 12 fps), loop
+  seam SSIM 0.988 (0.98 or more, below 1.0).
+- In the 960 px GIF the directive lines read and the end caption fits on one line.
