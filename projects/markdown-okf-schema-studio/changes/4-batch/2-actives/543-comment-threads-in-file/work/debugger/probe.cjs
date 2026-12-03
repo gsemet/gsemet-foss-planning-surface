@@ -118,12 +118,13 @@ function pageBundle() {
           const name = path.basename(args.path);
           let source = fs.readFileSync(args.path, "utf8").replace(/\r\n/g, "\n");
           let changed = false;
+          // step marks first: their anchors are lines a variant may rewrite
+          if (STEPS && MARKS[name]) { source = MARKS[name](source, name); changed = true; }
           for (const variant of VARIANTS) {
             const t = VARIANT_TRANSFORMS[variant];
             if (!t) { if (!CSS_VARIANTS[variant]) throw new Error("unknown variant " + variant); continue; }
             if (t[name]) { source = t[name](source, name); changed = true; }
           }
-          if (STEPS && MARKS[name]) { source = MARKS[name](source, name); changed = true; }
           return changed ? { contents: source, loader: "ts" } : undefined;
         });
       },
@@ -262,9 +263,11 @@ async function run(browser, scenario, env) {
     await send({ type: "previewContentPatch", next: { revision: nextRevision, requestId: nextRevision }, contentHtml: prepared.contentHtml,
       status: "success", label: "Up to date", diagnostics: [] });
     shown = { revision: nextRevision, requestId: nextRevision, html: prepared.html, text: prepared.text };
+    lastContentHtml = prepared.contentHtml;
   };
 
   const info = {};
+  let lastContentHtml;
   await browser.startTracing(page, { categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "blink.user_timing",
     ...(WHY ? ["disabled-by-default-devtools.timeline.invalidationTracking", "disabled-by-default-devtools.timeline.stack"] : [])] });
   let trace;
@@ -351,6 +354,26 @@ async function run(browser, scenario, env) {
   const total = passes.reduce((s, e) => s + count(e), 0);
   const calls = await page.evaluate(() => window.__calls);
   if (calls) info.calls = calls;
+  // A kept block must carry the line numbers of the new render: compare them after the patch.
+  if (lastContentHtml !== undefined) info.staleLineAttributes = await page.evaluate((html) => {
+    const names = ["data-line", "data-end-line", "data-okf-marker-line", "data-okf-marker-end-line", "data-okf-line", "data-okf-end-line", "data-okf-label-line",
+      "data-okf-definition-line", "data-okf-footnote-line", "data-myst-checkbox-line", "data-myst-radio-line", "data-sphinx-source-line", "data-sphinx-source-end-line"];
+    const values = (root) => {
+      const seen = new Map();
+      for (const element of root.querySelectorAll("*")) for (const name of names) {
+        const value = element.getAttribute(name);
+        if (value !== null) seen.set(`${element.tagName} ${name}=${value}`, (seen.get(`${element.tagName} ${name}=${value}`) ?? 0) + 1);
+      }
+      return seen;
+    };
+    const template = document.createElement("template");
+    template.innerHTML = html;
+    const want = values(template.content);
+    const got = values(document.getElementById("sphinx-myst-preview-content"));
+    let missing = 0;
+    for (const [key, n] of want) missing += Math.max(0, n - (got.get(key) ?? 0));
+    return missing;
+  }, lastContentHtml);
   info.elements = await page.evaluate(() => document.getElementsByTagName("*").length);
   info.marks = await page.evaluate(() => document.querySelectorAll("mark[data-okf-comment-thread]").length);
   if (errors.length) info.errors = errors;

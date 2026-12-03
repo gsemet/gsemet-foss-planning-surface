@@ -14,6 +14,13 @@ module.exports = (must) => ({
     endline: {
       "contentMorph.ts": (s, f) => must(s, lines('"data-sphinx-preview-block",', "] as const;"), lines('"data-sphinx-preview-block",', '    "data-end-line",', "] as const;"), f),
     },
+    // C1b: every attribute that only says a source line leaves the morph key
+    alllines: {
+      "contentMorph.ts": (s, f) => must(s, lines('"data-sphinx-preview-block",', "] as const;"), lines('"data-sphinx-preview-block",',
+        '    ...["data-end-line", "data-okf-marker-line", "data-okf-marker-end-line", "data-okf-line", "data-okf-end-line", "data-okf-label-line",',
+        '    "data-okf-definition-line", "data-okf-footnote-line", "data-okf-frontmatter-end-line", "data-myst-checkbox-line", "data-myst-radio-line"],',
+        "] as const;"), f),
+    },
     // C3: a wide candidate whose content did not change keeps its verdict (prototype signature)
     widthheld: {
       "widthMode.ts": (s, f) => {
