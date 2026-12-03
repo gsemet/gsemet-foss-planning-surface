@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Cut what agents read: help text and help round trips",
-  "summary": "Run 8 read 858k chars of help in 297 requests. Cut the five most asked topics to what each role needs, CLI lines say the rule, help takes --batch and several topics, one-meaning usage errors accepted; no brief grows. Cost eval: help under 60, usage errors under 10.",
+  "summary": "Run 8 read 858k chars of help in 297 requests. Cut the five most asked topics, CLI lines say the rule, help takes --batch and several topics, run 8's usage-error forms fixed or made clear, a size cap per topic; no brief grows. Cost eval: help under 60, errors under 10.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "e3f5d9374ce3640ee76e2f8705b6d89d257b92153dc323e8da52434d06360c41",
-    "03-change-spec.md": "12be4513ccb75aaf51a18e699157f435284ce8b398a206e9e0711b8049f106df",
+    "02-answers.md": "a706dff67cceb43dabb811cd70efa9fbee722704cb3ada336fba3184e44ee684",
+    "03-change-spec.md": "ec9e47919b57b90606cda8f64614365cbb860a995dcbb2ca3aea18400979fca7",
     "intake/request.md": "ba806a5686df8e3bcc7f2cc2d9cc2632dad6e5a8f4e5d684b991433fc5c48805"
   },
-  "summarized": "2026-12-03T18:39:45Z"
+  "summarized": "2026-12-03T18:45:35Z"
 }
