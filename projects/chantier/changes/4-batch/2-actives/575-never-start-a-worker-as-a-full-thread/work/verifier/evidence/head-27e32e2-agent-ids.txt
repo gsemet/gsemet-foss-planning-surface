@@ -1,0 +1,5 @@
+host: t3code (this session)
+agent-ids: Agent ids of the project (untested)
+  A worker runs as the plugin's agent type `chantier:<role>` (`Agent`); a Driver through `delegate_task`, with no agent file.
+  Role names in `hosts.t3code.roles` come from `skills/chantier/roles.yaml`; each role's default agent label is its role name.
+  This path was never tried for real here.

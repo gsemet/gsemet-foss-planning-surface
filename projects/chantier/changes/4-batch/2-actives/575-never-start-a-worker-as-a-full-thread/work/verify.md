@@ -1,70 +1,66 @@
 # CR-575 verification
 
-Head: b1dc84e6a882690bf513519c1a6684149df0a39a
+Head: 27e32e2bdfdc1c20ca7a08703a94c66c048d42d8
 
-All claims judged at b1dc84e. Base: 6152bb78. Evidence files are in `verifier/evidence/`.
-`<sub>` = the main checkout's Claude project folder, session `085e058f-...`, `subagents/`.
+Previous judgment: b1dc84e, NOT VERIFIED on claims 8 and 9. Move since: one wording commit in `docs/proofs/t3code.md`,
+then a clean rebase onto f7d54c28 (CR-574, with c0f6675a). CR-575's commits: `f7d54c28..27e32e2`.
+Evidence: `verifier/evidence/` (`head-27e32e2-*`). `<sub>` = a session's `subagents/` folder in the Claude project folder.
+
+## The move
+
+- At 27e32e2. `git patch-id --stable` of `git show e5cc027f` and `git show 27e32e2`: both `252d3c74...`.
+  `git range-diff 6152bb78..e5cc027f f7d54c28..985bd731`: `b1dc84e6 = 985bd731`.
+- At 27e32e2. `git diff --name-only 6152bb78 f7d54c28 -- <hosts rows> <cli src> <test_host_rows.py> <host-sessions-t3code.md>`: empty.
 
 ## Claims
 
-1. PASS. Item 1, Driver and worker told apart in `start-driver`.
-   Command: `CHANTIER_HOST=t3code uv run --no-sync --project <worktree> chantier host start-driver` (`after-start-driver.txt`).
-   Output: "A Driver, from the steering session: `delegate_task` ..."; way `Agent` (proved): `subagent_type: "chantier:<role>"`,
-   `run_in_background: false`; way `delegate_task` (untested): only another provider's model, an id no alias names, or no native tool; "say why in the Driver's note".
-   Before (base source via `git archive 6152bb78`, `before-start-driver.txt`): one `delegate_task` mean for Drivers and workers.
-   The id-with-no-alias and no-native-tool cases go beyond the spec's "only another provider's model"; the PR states the first two choices.
+1. PASS, at 27e32e2. Driver and worker told apart.
+   `CHANTIER_HOST=t3code ... chantier host start-driver`: "A Driver, from the steering session: `delegate_task` ...";
+   way `Agent (proved)`: `subagent_type: "chantier:<role>"`, `run_in_background: false`; way `delegate_task (untested)`.
 
-2. PASS. Item 2, the other rows. Commands: `host model-at-start|start-generic-agent|fallback-start|agent-ids|models` (`after-*.txt`, `before-*.txt`).
-   Workers go to `Agent` in each; before, each sent them to `delegate_task` or said "inherits the active thread".
-   A scan of `t3code.json` for rows naming `delegate_task`/`task_*`/`t3_thread*` shows the rest serve Drivers, the Foreman,
-   the Spec-writer, Spec critic or Retro critic (started by steering sessions), not a Driver's worker.
+2. PASS, at 27e32e2. `host model-at-start|start-generic-agent|fallback-start|agent-ids|models` send workers to `Agent`
+   (`head-27e32e2-*.txt`). The scan of the other rows: carried from b1dc84e: rows file unchanged by the move.
 
-3. PASS. Item 3. `git diff 6152bb78..HEAD`: the one card touched is `topics/host-sessions-t3code.md` (host-specific), now native `Agent`.
-   `cr-workers.md` and `agents/` unchanged (`git diff --stat 6152bb78..HEAD -- agents .../cr-workers.md`: empty).
+3. PASS, at 27e32e2. `git diff --stat f7d54c28..HEAD -- agents com.github.copilot .../cr-workers.md`: empty.
+   The one card in CR-575's diff is `topics/host-sessions-t3code.md`.
 
-4. PASS. Item 5, no audit rule change: `git diff --stat 6152bb78..HEAD -- evals`: empty.
+4. PASS, at 27e32e2. `git diff --stat f7d54c28..HEAD -- evals`: empty (the `evals/` changes are the base's).
 
-5. PASS. Cause confirmed from runs 6 and 8 (spot check of the transcripts of 03f17eb8, cdbb7d0a, a58a1a80):
-   each reads a start row before its first `delegate_task` (4, 8 and 5 delegations). Counts match `investigator/investigation.md`.
+5. PASS, carried from b1dc84e: cause read from the transcripts of runs 6 and 8; the move changes none of them.
 
-6. PASS. The new test fails on the base's rows and passes at head.
-   Base: head's `test_host_rows.py` over the base source, `pytest -k t3code_driver_starts`: `1 failed`,
-   AssertionError on `start.means[0].startswith("A Driver, from the steering session: ...")`.
-   Head: `pytest skills/chantier/scripts/cli/tests/test_host_rows.py -q`: `31 passed`.
+6. PASS, at 27e32e2. `pytest .../test_host_rows.py -q`: `31 passed`. Same test over `git archive f7d54c28`:
+   `1 failed, 30 passed` (`test_the_t3code_driver_starts_by_delegate_task_and_its_worker_by_agent`, AssertionError).
 
-7. PASS. Spec evidence, a real native start with a chantier agent type reading its brief.
-   `<sub>/agent-a06e80bfadf841004` meta: `chantier:investigator`, `foreground`, `claude-sonnet-5-5`, `modelNotNamed: true`;
-   first call `Read .../CR-575-investigator.md`, result not an error (starts "# Investigator").
-   `<sub>/agent-a26ea7239e82083dd`: `chantier:coder`, `foreground`, `model: opus`, 59 replies all `claude-opus-5-5`; first call reads the coder brief, no error.
-   The Driver's `Agent` calls pass `run_in_background: False` (`driver-agent-calls.txt`). This Verifier run is one more
-   (`agent-a4339c45efbf542a0`, `chantier:verifier`, foreground, `native-workers.txt`).
-   The Driver session's agent listing names `general-purpose` among its types: listed, still never started.
+7. PASS, at 27e32e2 (`head-27e32e2-transcripts.txt`). Session `085e058f`:
+   `agent-a06e80bfadf841004` meta `chantier:investigator`, `foreground`, `claude-sonnet-5-5`, `modelNotNamed: true`,
+   parent call `Agent` with `run_in_background: False`, no `model`; first call reads `CR-575-investigator.md`.
+   `agent-a26ea7239e82083dd` meta `chantier:coder`, `foreground`, `model: opus`; replies `claude-opus-5-5` (59); reads the coder brief.
+   Parent replies all `claude-sonnet-5-5`; entrypoint `t3-code`.
 
-8. FAIL. `docs/proofs/t3code.md`, `## start-driver`: `model: "claude-sonnet-5-5"` "(the agent file's, not the parent's)".
-   The cited start cannot show "not the parent's": the parent Driver also ran `claude-sonnet-5-5`.
-   Command: count of `message.model` in `085e058f-....jsonl`: `Counter({'claude-sonnet-5-5': 99})`;
-   `agents/investigator.md`: `model: claude-sonnet-5-5`; `agents/cr-driver.md`: the same.
-   `## model-at-start` rests the "no `model`" case on the same start ("see `start-driver`").
-   The behaviour itself is true, shown elsewhere on T3 Code (entrypoint `t3-code`): session `41d73ddb`,
-   `agent-ad9fdb1e6401a1b51`, `chantier:retro-critic`, `modelNotNamed: true`, parent `claude-sonnet-5-5`,
-   child `claude-opus-5-5` = `agents/retro-critic.md`'s model (`model-without-name.txt`). The proof does not cite it.
+8. PASS (failed at b1dc84e), at 27e32e2. The proof no longer rests "not the parent's" on the investigator start, and says that
+   its model is also the parent's. It cites session `41d73ddb`, `agent-ad9fdb1e6401a1b51`; meta and transcript read:
+   `chantier:retro-critic`, `foreground`, `claude-opus-5-5`, `modelNotNamed: true`, 18 child replies `claude-opus-5-5`,
+   parent `Counter({'claude-sonnet-5-5': 260})`, call `Agent` without `model`, `run_in_background: False`,
+   entrypoint `t3-code`, 2026-12-01. `grep ^model agents/retro-critic.md`: `claude-opus-5-5`.
 
-9. FAIL. Item 4, "`proved` only for what was tried for real; otherwise say what was not".
-   - Way `Agent`, marked proved, says "An agent the user named is passed as printed". Neither start used a user-named agent
-     (both `chantier:<role>`, `native-workers.txt`), and `grep -n "user named|as printed|named agent" docs/proofs/t3code.md`: no match.
-     The PR's "Not tried" list omits it too.
-   - Row `models`, marked proved, gained the `<provider>/<model>` native route. `## models` still reads only
-     "Proved (2026-11-29, macOS, T3 Code): `orchestrator_capabilities` returned ..."; `grep -n "<provider>"`: no match.
-     The PR's Known gaps admits it; the row and the proof file do not.
+9. PASS (failed at b1dc84e), at 27e32e2. `host start-driver|models` read against `docs/proofs/t3code.md`:
+   - `Agent` way: `chantier:<role>`, foreground, a printed `opus`, no `model`: cited (claims 7, 8).
+   - user-named agent: "Not tried: passing an agent the user named, as printed."
+   - other provider's own subagent tool; `delegate_task` worker way: "never tried" / "untested".
+   - `models`, `<provider>/<model>` on the parent's provider: "Not tried (CR-575, 2026-12-03)" under `## models`.
+   - other aliases, explicit `inherit`, id with no alias, the model-list rule: listed under `## model-at-start`.
+   - generic worker and fallback model: listed under their sections.
+   The row marks stay `proved`; the untried parts are said in the proof file, as spec item 4 allows.
 
-10. PASS. PR description, apart from claim 9: `gh pr view 568`: head `b1dc84e6`, base `6152bb78`; summary, table and test claim match claims 1, 2, 6.
+10. PASS, at 27e32e2. PR description: `gh pr view 568 --json body,headRefOid,baseRefName`: head `27e32e2`, base `main`,
+    body equal to `work/pr-body.md`. Table, files, one test and Known gaps agree with the diff and claims 1 to 9.
+    "approved ... carried from e5cc027": same patch-id (above). Gate line: `work/gates/check-27e32e2b.log`,
+    `3773 passed, 39 skipped`. The "Every Driver seen..." sentence: carried from b1dc84e: claim 5.
 
-11. CI, read with `gh pr view 568` at b1dc84e: `just scenario (ubuntu-latest)`, `just check (ubuntu-latest)`,
-    `just eval-dry-run (ubuntu-latest)` SUCCESS; `just check` macos and windows IN_PROGRESS then. No gate run by the Verifier.
+11. PASS, at 27e32e2. `gh pr checks 568`: `just check` (ubuntu, macos, windows), `just scenario (ubuntu-latest)`,
+    `just eval-dry-run (ubuntu-latest)`: pass. No gate run by the Verifier; no local Windows scenario at this head
+    (stack batch, owed by the top of the stack; the PR's Known gaps says so).
 
-Not provable before merge: that a Driver reading the new rows starts natively (the batch's closing cost eval).
+Not provable before merge: that a Driver reading the new rows starts natively (the PR marks it UNVERIFIED).
 
-Fix for 8 and 9, wording only in `docs/proofs/t3code.md`: drop "not the parent's" or cite the `41d73ddb` start;
-say that a user-named agent and the same-provider `<provider>/<model>` route were not tried.
-
-NOT VERIFIED
+VERIFIED

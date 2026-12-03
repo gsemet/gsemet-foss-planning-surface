@@ -35,7 +35,7 @@ Grade: 1
 
 - The scenario suite was not run on Windows for this change: it runs once, on the top of the stack of changes it belongs to.
 - The agents-and-models page names Drivers and workers on T3 Code but no longer says that the specification writer, specification critic and retrospective critic still start as threads, as their own instructions say.
-- Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, a worker's fallback model, an agent the user named (passed as printed), and a `<provider>/<model>` setting of the parent's own provider.
+- Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, an explicit `inherit`, a worker's fallback model, an agent the user named (passed as printed), and a `<provider>/<model>` setting of the parent's own provider.
 - That `opus` names `claude-opus-5-5` rests on one start's transcript, not on a read of the alias table.
 - **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
 
@@ -44,7 +44,7 @@ Grade: 1
 
 ## Changes
 
-- `skills/chantier/references/hosts/t3code.json`: the `start-driver` row splits Driver and worker, with an `Agent` way and a `delegate_task` way; `model-at-start`, `start-generic-agent`, `fallback-start`, `agent-ids` and `end-turn-background` follow.
+- `skills/chantier/references/hosts/t3code.json`: the `start-driver` row splits Driver and worker, with an `Agent` way and a `delegate_task` way; `model-at-start`, `start-generic-agent`, `fallback-start`, `agent-ids`, `models` and `end-turn-background` follow; `models` now also says how a worker's `<provider>/<model>` on the parent's own provider is passed.
 - `skills/chantier/references/topics/host-sessions-t3code.md`, `docs/hosts.md`, `docs/agents-and-models.md`: the same split.
 - `docs/proofs/t3code.md`: the two native starts, and what was not tried.
 - `skills/chantier/scripts/cli/tests/test_host_rows.py`: one test of the T3 Code start rows.
@@ -61,12 +61,12 @@ Workers on T3 Code run as native subagents, with their agent file's tools, conte
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): one test of the T3 Code start rows, at `27e32e2`
-- [x] Local gates at `27e32e2`: `just check` pass (3773 passed, 39 skipped), Windows
-- [x] Evidence: before the change, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts by this delivery's Driver and one earlier native start with no model named, recorded in the host's proof notes
-- [x] Review: approved at `27e32e2` (carried from `e5cc027`)
-- [ ] Verified at `27e32e2`
-- [x] CI green at `27e32e2`
+- [x] New or changed tests (they fail on the previous code): one test of the T3 Code start rows, at `4c771a7`
+- [x] Local gates at `4c771a7`: `just check` pass (3773 passed, 39 skipped), Windows
+- [x] Evidence: before, at `181d203`, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts made with the new behaviour on 2026-12-03, recorded in the host's proof notes at `4c771a7`. Those notes also record an earlier start (2026-12-01, before this change) showing which model a worker runs when none is named
+- [x] Review: approved at `4c771a7` (carried from `e5cc027`)
+- [x] Verified at `4c771a7` (carried from `27e32e2`)
+- [ ] CI green at `4c771a7`
 
 ## Internal references
 
