@@ -72,13 +72,42 @@ $ uvx --from <v>/d python -c "import six, …"            Built chantier @ file:
 $ help d                      topics one: 193; …
 ```
 
-**Not captured: a checkout in a path with a space and an accent.** `git clone` into `<v>/é c`
-failed on Windows' path length, before any build:
+## 4. A path with a space and an accent, and `git+` sources, at the head
+
+A supplementary run at `33a8fb0f`. `<w>` is a new throwaway folder, the uv cache `<w>/u` (new and
+empty). The folder is deep, so git was allowed long paths for these throwaway calls only, by the
+environment of each command (no git config written):
 
 ```text
-error: unable to create file docs/demo/projects/mobile-app/changes/5-archives/260612-1030-34-accessible-buttons/03-change-spec.md: Filename too long
-fatal: unable to checkout working tree
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.longpaths GIT_CONFIG_VALUE_0=true
 ```
 
-Only the mechanism was tried, apart from any checkout: an `import` line in the hook's own format,
-pointing at a folder `é b`, read by Python 3.11.18.
+```text
+# checkout <w>/é c at 33a8fb0f
+$ uvx --from "<w>/é c" chantier --skill "<w>/é c/skills/chantier" help
+  topics: 193; …
+# edit: "topics one:" (no version change)
+$ same call
+  topics one: 193; …                                     <- NEW line
+$ uvx --from "<w>/é c" python -c <print the .pth>
+  ascii: True | import sys; sys.path.append('<w>\\\xe9 c\\skills\\chantier\\scripts\\cli\\src')
+$ same help call with --python 3.11                      topics one: 193; …
+# edit: "topics twice:"
+$ same help call with --python 3.11                      topics twice: 193; …
+$ git -C "<w>/é c" status --short
+  M skills/chantier/scripts/cli/src/chantier/commands/help.py
+
+# git+ sources stay copies (<w>/k: a clone at the head)
+# <probe> prints: the folder holding the imported package, the number of
+# _chantier_checkout.pth files on the path, the number of files in the package
+$ uvx --from git+file:///<w>/k@33a8fb0f69a05d7b5b9686a47a96272c65476974 python -c <probe>
+  in site-packages
+  checkout_pth 0
+  files 581
+$ uvx --from git+https://github.com/gsemet/chantier@33a8fb0f69a05d7b5b9686a47a96272c65476974 python -c <probe>
+  in site-packages
+  checkout_pth 0
+  files 581
+```
+
+581 is the number of files git tracks in the package at the head.

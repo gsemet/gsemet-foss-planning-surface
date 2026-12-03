@@ -1,0 +1,59 @@
+--- priced batch (T3 Code)
+[priced] close --unpriced -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[priced] close --unpriced --yes -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[priced] files unchanged=True, folders unchanged=True
+[priced] close --yes -> exit 0; cost_usd=0.0651; closed_unpriced in record: False; 'unknown, on the user' in md: False
+    ['Total: $0.07, no budget']
+
+--- floor: a Driver's thread that cannot be read
+["batch-01: at least $0.065 over 5 priced model calls; unknown: an agent's thread: not in T3 Code's store", 'Foreman: $0.065 (5 calls, share not measured)', "Driver T3 Code task: unknown (unknown: an agent's thread: not in T3 Code's store)", 'Orchestration (steering + Drivers): not measured (no parent link on this host)']
+[floor-driver] close --unpriced -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[floor-driver] close --unpriced --yes -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[floor-driver] files unchanged=True, folders unchanged=True
+[floor-driver] close --yes -> exit 0; cost_usd=0.0651; closed_unpriced in record: False; 'unknown, on the user' in md: False
+    ["Total: at least $0.07, no budget; unknown: an agent's thread: not in T3 Code's store"]
+
+--- floor: calls of a model with no price (T3 Code)
+[floor-model] close --unpriced -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[floor-model] close --unpriced --yes -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[floor-model] files unchanged=True, folders unchanged=True
+[floor-model] close --yes -> exit 0; cost_usd=0.013; closed_unpriced in record: False; 'unknown, on the user' in md: False
+    ['Total: at least $0.01, no budget; 1 calls of mystery-model not priced']
+
+--- never steered (empty batch, no session)
+[never-steered] close --unpriced -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[never-steered] close --unpriced --yes -> exit 2: error: cannot close batch-01 with --unpriced: the flag covers only a batch whose final cost cannot be priced, and this one's can (or it has nothing to price); run `chantier close` without it. Nothing was deleted.
+[never-steered] files unchanged=True, folders unchanged=True
+[never-steered] close --yes -> exit 0; cost_usd=None; closed_unpriced in record: False; 'unknown, on the user' in md: False
+    ['Total: none: no session steered it']
+
+--- Claude Code, unpriceable, a held agent's transcript still running
+[running] close -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore agent-drv still runs: its last call stopped on null (<world>\cp\p\uuid-fore\subagents\agent-drv.jsonl). Nothing was deleted. Run `close` again once none of these runs. an agent stopped without its hand-back (an app restart, the user's stop) passes only on t
+[running] close --unpriced -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore agent-drv still runs: its last call stopped on null (<world>\cp\p\uuid-fore\subagents\agent-drv.jsonl). Nothing was deleted. Run `close` again once none of these runs. an agent stopped without its hand-back (an app restart, the user's stop) passes only on t
+[running] close --unpriced --yes -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore agent-drv still runs: its last call stopped on null (<world>\cp\p\uuid-fore\subagents\agent-drv.jsonl). Nothing was deleted. Run `close` again once none of these runs. an agent stopped without its hand-back (an app restart, the user's stop) passes only on t
+[running] files unchanged: True
+[running] close --stopped agent-drv --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+[running] close --stopped agent-drv --unpriced -> exit 0: close batch-01 deletes its files in .agents/changes/4-batch: .lock, batch.json, brief.md, events.jsonl, STATUS.json, STATUS.md ... last: ask the user, then `chantier close --unpriced --yes`
+[running] close --stopped agent-drv --unpriced --yes -> exit 0: closed batch-01: its files are deleted, 1 CRs archived ... last: Closed with its final cost unknown, on the user's word: no priced calls in the Foreman transcript
+[running] closed_unpriced: {'cause': 'no priced calls in the Foreman transcript', 'declared': '2026-12-03T10:16:51Z'}
+[running] stopped_agents transcript recorded as: ['<world>\\cp\\p\\uuid-fore\\subagents\\agent-drv.jsonl']
+
+--- stack agent recorded, unpriceable
+[stack-agent] close --unpriced -> exit 2: error: cannot close batch-01, something still runs: stack agent agent-stack-made-up is recorded. Nothing was deleted. Run `close` again once none of these runs.
+[stack-agent] close --unpriced --yes -> exit 2: error: cannot close batch-01, something still runs: stack agent agent-stack-made-up is recorded. Nothing was deleted. Run `close` again once none of these runs.
+[stack-agent] files unchanged=True, folders unchanged=True
+
+--- batch not paused
+[not-paused] close --unpriced -> exit 2: error: cannot close batch-01: it is running, not paused; `pause --epoch <n>` comes first. Nothing was deleted.
+[not-paused] close --unpriced --yes -> exit 2: error: cannot close batch-01: it is running, not paused; `pause --epoch <n>` comes first. Nothing was deleted.
+[not-paused] files unchanged=True, folders unchanged=True
+
+--- a CR still held (2-actives)
+[held] close --unpriced -> exit 2: error: cannot close batch-01, something still runs: CR-101 is queued, not merged or cancelled. Nothing was deleted. Run `close` again once none of these runs.
+[held] close --unpriced --yes -> exit 2: error: cannot close batch-01, something still runs: CR-101 is queued, not merged or cancelled. Nothing was deleted. Run `close` again once none of these runs.
+[held] files unchanged=True, folders unchanged=True
+
+--- Claude Code: current Foreman's transcript file gone (Known gap 1)
+[current-gone] close -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore cannot be read: the file is missing (<world>\cp\<world>-slug-r\uuid-fore.jsonl). Nothing was deleted. Run `close` again once none of these runs.
+[current-gone] close --yes -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore cannot be read: the file is missing (<world>\cp\<world>-slug-r\uuid-fore.jsonl). Nothing was deleted. Run `close` again once none of these runs.
+[current-gone] close --unpriced --yes -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore cannot be read: the file is missing (<world>\cp\<world>-slug-r\uuid-fore.jsonl). Nothing was deleted. Run `close` again once none of these runs.
