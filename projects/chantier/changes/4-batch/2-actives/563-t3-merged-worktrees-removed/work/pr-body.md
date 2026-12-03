@@ -69,15 +69,17 @@ A repeated `order merged` prints no relay line, since there is no order to name.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the new test fails before the fix on the repeated-merge assertions, and passes with it
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: before at `0abd626`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): the new test fails before the fix on the repeated-merge assertions, and passes with it
+- [x] Local gates at `5f9ac1c`: `just check` (3592 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
+- [x] Evidence: before at `0abd626` (the new test, 2 failed), after at `5f9ac1c` (passes within `just check`)
+- [x] Review: approved at `5f9ac1c`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
 ## Internal references
 
 CR-563 563-t3-merged-worktrees-removed.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>
