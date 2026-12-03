@@ -1,0 +1,43 @@
+// Candidate changes for probe.cjs (PROBE_VARIANTS_FILE). Prototypes, applied in memory only: not a fix.
+const NL = String.fromCharCode(10);
+const lines = (...parts) => parts.join(NL);
+const log = (expr) => `;((window as any).__calls ??= []).push(${expr});`;
+module.exports = (must) => ({
+  transforms: {
+    // who calls the layout pass and the width measure; what the morph rebuilds
+    who: {
+      "scrollCore.ts": (s, f) => must(s, "function stabilizeLayout(): void {", "function stabilizeLayout(): void {" + log('performance.now().toFixed(0) + " stabilizeLayout"'), f),
+      "widthMode.ts": (s, f) => must(s, "const update = (): void => {", "const update = (): void => {" + log('performance.now().toFixed(0) + " widthMode.update"'), f),
+      "contentMorph.ts": (s, f) => must(s, "return { kept, inserted: fresh };", log('"morph kept " + kept + " inserted " + fresh + " of which elements " + nodes.filter((n: any) => n.nodeType === 1 && incoming.includes(n)).length') + "return { kept, inserted: fresh };", f),
+    },
+    // C1: data-end-line is a source position too, so it leaves the morph key
+    endline: {
+      "contentMorph.ts": (s, f) => must(s, lines('"data-sphinx-preview-block",', "] as const;"), lines('"data-sphinx-preview-block",', '    "data-end-line",', "] as const;"), f),
+    },
+    // C3: a wide candidate whose content did not change keeps its verdict (prototype signature)
+    widthheld: {
+      "widthMode.ts": (s, f) => {
+        s = must(s, "const measureWide = (): void => {", lines(
+          "const verdictOf = new WeakMap<Element, string>();",
+          '  const signature = (w: Element): string => (w.textContent ?? "") + "|" + [w, ...Array.from(w.querySelectorAll("img"))].map((i: any) => i.naturalWidth ?? "").join(",");',
+          "  const measureWide = (): void => {"), f);
+        s = must(s, "clear(held);", lines(
+          'for (const w of mode === "auto" ? wrappers ?? [] : []) if (decided.has(w) && verdictOf.get(w) === signature(w)) held.add(w);',
+          "    clear(held);"), f);
+        return must(s, "restoreScroll(scrolled);", lines("for (const w of measured) verdictOf.set(w, signature(w));", "    restoreScroll(scrolled);"), f);
+      },
+    },
+    // C4: apply() keeps the placements that are already in place
+    keepplaced: {
+      "commentThreads.ts": (s, f) => must(s, "if (afresh) placements.update([]);", "", f),
+    },
+  },
+  css: {
+    // test of the CR's new first-block rule
+    nofirstrule: (html) => {
+      const out = html.replace(/#sphinx-myst-preview-content > :nth-child\(1 of[^{]*\{[^}]*\}/u, "");
+      if (out === html) throw new Error("first-child rule not found");
+      return out;
+    },
+  },
+});
