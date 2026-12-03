@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "title": "Review comment threads stored in the Markdown file",
+  "summary": "Grilled (issue 604) and specified: hidden COMMENT markers and a thread block in the Markdown replace new .comments.json threads, which stay read-only and move on first action; preview.showComments switches the whole feature. Gaps ruled; open: owner agreement on 4 approved StRS.",
+  "origin": {
+    "kind": "github",
+    "ref": "#604",
+    "url": "https://github.com/gsemet/markdown-okf-schema-studio/issues/604"
+  },
+  "sources": {
+    "01-intent.md": "e5c67cdf10a3e54c8bf20940c19b755d859cbc291d6a7a7945856d7911964126",
+    "02-answers.md": "59cb068119b70f2cf39046678bbb32d7c6c92e8291939cd47cdc26184b245446",
+    "03-change-spec.md": "efd52a41ab4c994ddb788b7bd8a8df0eff8fc8c080ee491580c5433a55067e6c",
+    "intake/request.md": "899cbfaa202cab9c4724d7da5bc5f10321bfb8335bfb797c814b6a7c45210f55"
+  },
+  "summarized": "2026-12-03T15:54:55Z"
+}

@@ -26,3 +26,17 @@ Destination: running batch batch-11.
 ## After series 3 (2026-12-03)
 
 11. The owner, verbatim: "Plus de question. Lance les 2 dev". No further question to the owner on the grill: any gap the specification finds is ruled by the Chief of Staff, recorded here with its reason.
+
+## Rulings of the Chief of Staff on the specification's gaps (2026-12-03, under answer 11)
+
+12. comments-in-file-B, the Thread button and `/thread`: block markers around the block after which the thread is inserted, thread block below. Why: every thread keeps a range, so one format covers both (answer 2).
+13. comments-in-file-C, existing `<!-- THREAD`: Reply and Delete thread keep working in the old format, no conversion. Why: a THREAD has no range to convert, and answer 2 keeps it readable.
+14. comments-in-file-D, first Reply or Resolve on an orphaned JSON thread: its thread block is appended at the end of the document without markers (orphaned, "both markers are missing") and it leaves the JSON file. Why: answer 6 moves it, and the issue forbids guessing an anchor.
+15. comments-in-file-E, a JSON file whose last thread leaves: kept, with an empty list. Why: today's rule for a delete, and the issue forbids removing a sidecar silently.
+16. comments-in-file-F, rename of a document with a JSON file: the file is still moved and renamed with it, as today. Why: its threads stay displayed; the move adds no thread.
+17. comments-in-file-G, a selection boundary that cannot take an inline marker: the range widens to the whole top-level block. Why: the only placement that cannot change the render.
+18. comments-in-file-H, Comment button over code, diagrams and math: stays absent as today; only tables become whole-block ranges. Why: comments on parts of code and diagrams are the separate item of answer 4.
+19. comments-in-file-I, format details: confirmed as the specification fixes them (` resolved` on the header line, entity escaping of bodies and attributes, the ID form, ISO UTC dates). Why: they follow the issue's example and today's IDs and dates.
+20. comments-in-file-J, Undo after a JSON thread was moved: accepted (Redo brings it back). Why: the Undo is the user's own act and the thread stays in the file's history.
+
+Still open: comments-in-file-A, the owner's agreement to change the approved StRS-MDOKFSTUDIO-REVIEW-001, -003, -012 and -015 (only the owner gives it).
