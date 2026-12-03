@@ -42,11 +42,11 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 
 ## What the clip proves
 
-Proved by the take in a real VS Code 1.147.0 window (`check.json`: passed, all 20 lines): the text editor and Studio are side by side, each half the width; both files are drawn in the Cream theme; after the saved version of the draw.io file is written, that drawing is drawn again with a new picture (seen 705 ms after the write), while the document and the Excalidraw drawing are unchanged. The edit in draw.io itself is not filmed: the take writes the saved file.
+Proved by the take in a real VS Code 1.147.0 window, with its results committed at `4cd2203` (`check.json`: passed, all 20 lines): the text editor and Studio are side by side, each half the width; both files are drawn in the Cream theme; after the saved version of the draw.io file is written, that drawing is drawn again with a new picture (seen 705 ms after the write), while the document and the Excalidraw drawing are unchanged. A second, separate take of the committed clip folder at `4cd2203` also drew both files and drew the draw.io file again (767 ms after the write). The edit in draw.io itself is not filmed: the take writes the saved file.
 
 | Host | VS Code | Extension | Expected | Proof |
 | --- | --- | --- | --- | --- |
-| Windows | 1.147.0 | Marketplace 1.14.1 | side by side; both drawn in Cream; the changed file drawn again; check passes | the take and `check.json` |
+| Windows | 1.147.0 | Marketplace 1.14.1 | side by side; both drawn in Cream; the changed file drawn again; check passes | the take and `check.json` at `4cd2203` |
 | macOS | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 | Linux | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 

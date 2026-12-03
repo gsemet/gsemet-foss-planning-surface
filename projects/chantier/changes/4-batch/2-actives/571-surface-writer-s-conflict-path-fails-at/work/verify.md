@@ -58,7 +58,9 @@ Command: `uv run --locked python repeat.py head_plain.py <runs> <jobs> <label>` 
 - Stash conflict made by the writer itself (cycle by cycle, `probe-cycles.txt`): cycle 1 `blocked (git-error)`, then `blocked (unmerged)` with no second line.
 - No new git command: `Git.unmerged` runs the same `diff --name-only --diff-filter=U`, now `-z` and raising on failure (diff). `docs/planning-modes.md` holds the specified sentence (diff).
 
-## 7. PR #563 description: consistent (6aad16b)
+## 7. PR #563 description, first pass: consistent (6aad16b)
+
+Judged on the description as posted before the edit; its last two lines are superseded by claim 8.
 
 `gh pr view 563 --json headRefOid` gives the head; `gh api ... pulls/563` body_html renders 9 headings, the table, the mermaid block, the fold and the task list. No image, no role name.
 
@@ -69,11 +71,26 @@ Command: `uv run --locked python repeat.py head_plain.py <runs> <jobs> <label>` 
 - Test plan, local gates at 6aad16b: `handoff CR-571` notes `just check: pass (3711 passed, 39 skipped)` and `just eval-dry-run: pass (34 of 34 cases)`. Cited, not re-run here.
 - Test plan, review carried from 5b0b942: `git range-diff 4e5c55ff..5b0b9423 96d1a294..6aad16b9` shows both commits `=`.
 - Known gaps: the restart bullet reproduced (`RESTART-A`: a second `sync-blocked`; `RESTART-B`: `synced` with no `sync-resumed`). The second bullet says itself it is not reproduced; not reproduced here either.
-- The Evidence, Verified and CI boxes are unchecked.
+- The Evidence, Verified and CI boxes were unchecked.
 - Remark, not a failure: the diagram's "rebase or merge in progress? -> git-busy" is true of a merge; a rebase in progress is reported `not-a-branch`, as on the base.
+
+## 8. PR #563 description as edited and posted: consistent (6aad16b)
+
+- `gh pr view 563 --json headRefOid,body,isDraft`: head `6aad16b9ce100fb58b15258f9cf1dd3020a4200b`, draft; the body equals `work/pr-body.md` (`diff` with CR stripped: one trailing blank line only). `git diff --stat origin/main...HEAD`: the same 9 files, 2 commits, `origin/main` still `96d1a29`.
+- `gh api repos/gsemet/chantier/pulls/563` (full media type), body_html: 9 headings, both tables, the mermaid block, the fold, 6 checked task items. No image. A case-insensitive search of the body for role names, `STALE`, `UNVERIFIED` and user paths finds nothing (`grep exit 1`).
+- New evidence table, row 1 (markers reach the remote / blocked, nothing published): claim 1, `base-writer-tests.txt` (the three cases fail with markers on the origin at 96d1a29) and `24 passed` at the head.
+- Row 2 (`fatal: no rebase in progress` / passes): claim 2, `scenario-forced-sleep.txt`: base `rebase --continue` exit 128, head 9/9. That file does not hold git's text; the specification's study does, and in a throwaway repository on git 2.56.0.windows.4 `git rebase --continue` with no rebase printed `fatal: no rebase in progress`, `exit 128` (folder removed, worktree clean).
+- Row 3 (0 of 60 / 0 of 68): after, claim 3, `scenario-repeats.txt` (20 + 48, 0 failed); before, the specification's study at 4e5c55ff, which the Test plan names as that SHA (not re-run).
+- Remark, not a failure: row 3's label gives the mix of the after runs; the 60 runs before were 12 one at a time and 48 six at a time (specification). Both cells' counts are right.
+- Diagram "blocked, as before": true of a merge (`git-busy`) and of a rebase in progress (`not-a-branch`), claim 6. This settles claim 7's remark.
+- Test plan, tests and local gates: as claim 7. Evidence box: `verifier/evidence/before-after.md` names 96d1a29 and 6aad16b.
+- Review box `approved at 6aad16b (carried from 5b0b942)`: `log CR-571` holds `r2 approved at 4e5c55ff..., committed as 5b0b9423...`; `git range-diff 4e5c55ff..5b0b9423 96d1a294..6aad16b9` gives `1: b6cbb71a = 1: 2c90b8ad` and `2: 5b0b9423 = 2: 6aad16b9`.
+- Verified box: `log CR-571` holds `verdict result=VERIFIED head=6aad16b9...` (13:48:25Z).
+- CI box: `gh pr checks 563` at this head: `just check` (ubuntu, macos, windows), `just eval-dry-run`, `just scenario (ubuntu-latest)` all `pass`.
+- Known gaps: unchanged bullets (claim 7); `before-after.md` lists no pair left uncaptured, and no claim failed.
 
 ## Not judged here
 
-- CI: `gh pr checks 563` at the time of reading showed the 5 jobs `pass`, `just scenario (ubuntu-latest)` included; not waited for and not part of this verdict. No `gate` run.
+- No `gate` run: this pass judges the description only. CI is cited in claim 8 for the description's box.
 
 VERIFIED
