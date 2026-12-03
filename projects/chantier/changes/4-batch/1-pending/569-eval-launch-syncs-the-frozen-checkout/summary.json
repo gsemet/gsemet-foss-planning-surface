@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "An eval launch syncs the frozen checkout and names which one is frozen",
+  "summary": "Specified, no open question. Before the operator starts: sync the checkout and check that uvx serves its source or an identical copy. The frozen-checkout line means chantier's own. AGENTS.md names that check as its uvx exception. Run 7 report gets a note. Docs, cards, text pins. Runs after CR-568.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "50208b5ee8e54d0dcc485d4d911edcb59c2501f9eaccb3ba961833970513c10c",
+    "02-answers.md": "b5f5054a2bb1539d562ed698e3453d02da12365106be3663ebe9d8288777f25d",
+    "03-change-spec.md": "58baa44879bfd5c0fd64fdd36736707b9b0cb9ade23c100a21685a495153113f",
+    "intake/request.md": "50208b5ee8e54d0dcc485d4d911edcb59c2501f9eaccb3ba961833970513c10c"
+  },
+  "summarized": "2026-12-03T07:22:54Z"
+}
