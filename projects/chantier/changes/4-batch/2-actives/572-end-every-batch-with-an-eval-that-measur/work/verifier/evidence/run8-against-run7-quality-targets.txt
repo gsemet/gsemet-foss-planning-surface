@@ -1,0 +1,27 @@
+### Quality and time
+
+| figure | this run | real-foreman run 7 |
+| --- | --- | --- |
+| audit | unknown: not given (the audit cannot run on a closed batch) | 30/33 checks passed, exit 1 |
+| audit checks failed | unknown: not given (the audit cannot run on a closed batch) | 3 (difference unknown) |
+| judge per CR | unknown: not given (the audit cannot run on a closed batch) | CR-101 pass, CR-102 pass, CR-103 pass, CR-104 pass, CR-105 pass, main pass |
+| judge fails | unknown: not given (the audit cannot run on a closed batch) | 0 (difference unknown) |
+| rounds per CR | unknown: `close` removed the batch's events.jsonl (the record is the closed one) | unknown: `close` removed the batch's events.jsonl (the record is the closed one) (difference unknown) |
+| inspector passes per CR | CR-101 1, CR-104 2, CR-103 2, CR-105 3, CR-102 5 | CR-101 1, CR-102 2, CR-103 2, CR-104 1, CR-105 3 |
+| verifier passes per CR | CR-101 2, CR-104 2, CR-103 2, CR-105 5, CR-102 6 | CR-101 2, CR-102 4, CR-103 3, CR-104 3, CR-105 3 |
+| NOT VERIFIED verdicts | unknown: `close` removed the batch's events.jsonl (the record is the closed one) | unknown: `close` removed the batch's events.jsonl (the record is the closed one) (difference unknown) |
+| wall-clock minutes, first to last event | unknown: `close` removed the batch's events.jsonl (the record is the closed one) | unknown: `close` removed the batch's events.jsonl (the record is the closed one) (difference unknown) |
+
+### Targets
+
+- `missed` help-requests (help-cut): help_requests 311; target: help requests (topics and --help) < 60 for the run
+- `missed` usage-errors (help-cut): usage_errors 50; target: usage errors < 10
+- `missed` instruction-chars (help-cut): instruction_chars 1054222 (baseline 308433); baseline note: run 7 does not count; CLI build stale; audit and judge given from real-foreman-2026-12-03-run7.md, not computed; target: help and card characters below run 7's
+- `unknown` first-call-tokens (help-cut): the baseline real-foreman run 8 is not given; target: no role's highest first-call tokens above run 8's for that role
+- `unknown` audit-judge (help-cut): the baseline real-foreman run 8 is not given; target: audit checks failed and judge fails no more than run 8's
+- `missed` driver-commands (bookkeeping): chantier_commands_highest 138; target: chantier commands per CR Driver < 25 (the highest Driver)
+- `missed` driver-calls (bookkeeping): calls_highest 94; target: model calls per CR Driver <= 45 (the highest Driver)
+- `missed` worker-threads (native-workers): worker_threads 5; target: workers started as threads: 0
+- `missed` driver-effort (effort): effort high 5; target: every CR Driver's records carry effort `medium`
+- `missed` driver-first-call (light-start): first_call_highest 51751; target: CR Driver first call < 25,000 tokens; or: the limit written down with its proof in `light-start`'s folder
+
