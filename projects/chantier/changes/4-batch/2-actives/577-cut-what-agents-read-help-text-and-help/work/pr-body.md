@@ -152,9 +152,9 @@ Agents and users can pass `--batch` to `help` and ask several topics at once. No
 - [x] Local gates at `6ed73ca`: `just check` (3787 passed, 39 skipped), `just eval-dry-run` (35 of 35)
 - [x] Evidence: start-text sizes before at `ef3a586`, after at `6ed73ca`
 - [x] Review: approved at `6ed73ca` (carried from 446f628)
-- [ ] Verified
-- [ ] Long run (`just scenario`): the pipeline's ubuntu job; no local Windows run, which the project rules ask only of the top of this stack
-- [ ] CI green
+- [x] Verified at `6ed73ca`
+- [x] Long run at `6ed73ca`: `just scenario` green in the pipeline's ubuntu job; no local Windows run, which the project rules ask only of the top of this stack
+- [x] CI green at `6ed73ca`
 
 ## Internal references
 
