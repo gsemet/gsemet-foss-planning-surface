@@ -53,9 +53,20 @@ carried from 12e930c: the 11 files are the same blobs and the base changed none 
 - `uvx ruff@0.17.5 format --check skills scripts`: `866 files already formatted`; `ruff check`: `All checks passed!` (the resolver's unfolded format fix is in the commit).
 - CI run 47217815194, `headSha` f7d54c2, conclusion success: `just check` ubuntu and macos `3740 passed, 71 skipped`, windows `3772 passed, 39 skipped`; `just eval-dry-run` `dry run: 35 of 35 cases as expected`; `just scenario (ubuntu-latest)` pass.
 
-## 8. PR description: NOT judged at f7d54c2
+## 8. PR description, as posted again (f7d54c2)
 
-`gh pr view 569 --json body`: lines 63-68 of the posted body still name `12e930c` and `6152bb7` (tests, local gates with `3740 passed, 39 skipped`, evidence, review, Verified, CI). It was passed at 12e930c only (previous note, section 11). It owes new proofs at f7d54c2, a new post and a description pass before the PR is called ready. Sources for them: sections 0-7 here; review: `move 12e930c..f7d54c2 (conflict) inspector approved at f7d54c2` (batch log); claims 1-3 and 6 are `carried from 12e930c`.
+Command: `gh pr view 569 --json headRefOid,body,baseRefName` (head f7d54c2892644a382a557b6c77b8769cd48036ca, base main); `gh pr view 569 --json body -q .body | diff --strip-trailing-cr - work/pr-body.md` (one trailing blank line only); `help verifier-description`.
+
+- Renders (sections, table, fold); no image; no STALE or UNVERIFIED mark; role names only as what the change affects.
+- Against the diff: the patch is the one passed at 12e930c (claim 0). What CR-573 added to `evals/kit/audit.py` touches neither `SHELL_WRITES` nor the release-driver filter (`git diff 6152bb78 c0f6675 -- evals/kit/audit.py | grep` finds neither), so the audit gaps in Known gaps still hold.
+- Test plan, new tests: `git rev-parse 12e930c:<f>` equals `f7d54c2:<f>` for `hooks/register.tsx` (shown by `git diff --stat 12e930c f7d54c2`: audit.py and its test only) and `register.test.tsx` (fb248be6 / 29a324fb pairs identical); audit tests at f7d54c2: claim 5.
+- Local gates at f7d54c2: claim 7 (`132 pass`; gate log `result: pass`).
+- Evidence line: claims 4 (c0f6675, f7d54c2) and 1-2 (carried from 12e930c).
+- Review: r2 approval carried to 12e930c (previous note section 8); `move 12e930c..f7d54c2 (conflict) inspector approved at f7d54c2...` (STATUS.md line 37).
+- Verified: verdict VERIFIED at f7d54c2 (STATUS.md).
+- CI: `gh pr checks 569`: five jobs pass; `gh run view 47217815194 --json headSha,conclusion`: f7d54c2, success; log: `dry run: 35 of 35 cases as expected`.
+
+The description passes at f7d54c2.
 
 ## Not covered
 
