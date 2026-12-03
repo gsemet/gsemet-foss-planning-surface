@@ -47,7 +47,7 @@ Each role's start text, in bytes: none grows. "Before" is measured at 6152bb7, t
 | griller | 5,638 | 5,700 | 5,630 | 5,700 |
 | foreman | 6,969 | 7,000 | 6,969 | 7,000 |
 
-The usage-error forms counted in the measured run, and what became of each:
+The usage-error forms of the measured run, and what became of each. These counts are error lines printed, so a shell call that ran several `help --batch` counts each; the 68 in the summary counts calls:
 
 | Form | Count | Fate at this head |
 | --- | --- | --- |
@@ -81,9 +81,9 @@ Each line cut from a topic, and where it is now:
 | session-shell | "Read a file before you overwrite it, and edit rather than rewrite a part. UTF-8, no BOM; a file that already has one keeps it: add none, strip none." (workers) | `worker-shell`, the same ("already" dropped) |
 | session-shell | raw log in `*.log` or `work/gates/`, never published "(reports and evidence are)" (workers) | `worker-shell`, word for word |
 | session-shell | "A multi-line forge text (PR body, comment, notes) is a file written with the host's Write tool, … `--body-file` or `--notes-file` …" (workers) | removed for workers: a worker posts no forge text (the Driver owns `pr-body.md`, the forge and the PR, `cr-driver.md`); kept in `session-shell` |
-| session-shell | "A CR's `01-intent.md`, `02-answers.md`, `03-change-spec.md` and `work/specifying` are written with the Write or Edit tool, never by a shell command: the CLI recognises grill work only by that write." (workers) | `worker-shell`, word for word; and `spec-writer.md` (the one worker that writes one, every time): "You own `03-change-spec.md` (Write or Edit tool only: the CLI counts grill work by it)". `worker-shell`'s trigger names "a change-request file to write (the CLI counts grill work by the Write tool)" |
+| session-shell | "A CR's `01-intent.md`, `02-answers.md`, `03-change-spec.md` and `work/specifying` are written with the Write or Edit tool, never by a shell command: the CLI recognises grill work only by that write." (workers) | `worker-shell`, word for word; and `spec-writer.md` (the one worker that writes one, every time): "You own `03-change-spec.md` (Write or Edit tool only: the CLI counts grill work by it)". `worker-shell`'s trigger names "a CR file to write (the CLI counts grill work by the Write tool)" |
 | session-shell | "A step that is the user's is one block: …" (workers) | removed for workers: a worker's reply goes to its Driver or its starter, never to the user; kept in `session-shell` |
-| session-shell | trigger "a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the forge; a step that is the user's" | Drivers and steering: "a wait or a background task; a file write; a text for the forge; a step that is the user's" (chaining, assigning and a folder change are on their every-call lines). Workers: `worker-shell`'s trigger "a wait or a background task, a gate to stop; a file to overwrite, a raw log, a change-request file to write (the CLI counts grill work by the Write tool); a target to name; a text not in English" |
+| session-shell | trigger "a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the forge; a step that is the user's" | Drivers and steering: "a wait or a background task; a file write; a text for the forge; a step that is the user's" (the trigger no longer names chaining, assigning or a folder change; the rules stay in the topic, but no Driver or steering card states "one command per call" or "no `X=1 cmd`" itself). Workers: `worker-shell`'s trigger "a wait or a background task, a gate to stop; a file to overwrite, a raw log, a CR file to write (the CLI counts grill work by the Write tool); a target to name; a text not in English" |
 | inspector-audit | "The pr-body, a host and default matrix, and a move's carry." (intro) | removed: the bullets name the same three things |
 | inspector-audit | the three bullets (pr-body audit, matrix, carry) | kept, shorter wording; no check lost (the pr-body audit "on a CR's round" with its template, rules and `02-answers.md`, `blocking` and its `pr-body.md: <section>:` form, the matrix cell test and the hand-built record, the carry's `range-diff` and resolved-conflict diff) |
 | inspector-audit | "Say in `minor` what you carried unchanged." | removed: `inspector.md` already says it |
@@ -97,7 +97,7 @@ Each line cut from a topic, and where it is now:
 | pr-extras | "`archive: not in the PR` means no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`." | CLI line: a Driver's facts print `archive rule: no archive in the worktree, no \`.agents/changes/\` path in the diff, no \`delivery.md\`` right under `archive: not in the PR` |
 | pr-extras | "The project ignores `.agents/changes/`: `note` it, hand back the PR as it is (no `git add -f`)." | kept in the topic (a rare case), and also said on `ship`'s `archive missing` line |
 | pr-extras | prototype sizes, images pass the look, the taken-back `evidence:` image, an image found after a move, "A Driver never opens an image file" | kept (the rare cases; the last is A18's home in `docs/protective-rules.md`); the look bullet now covers an image attached to the PR too, the taken-back and the late one named: "Each image you add to the archive or attach to the PR (the two cases below included) passes the look first (`help pr-images`)" |
-| pr-extras | `topics/pr-images.md` printed with it | removed from `pr-extras`' readings: `pr-images` is its own topic. No Driver's card names it: the Drivers' cards (`cr-driver.md`, `stack-driver.md`, `release-driver.md`) send "an image to attach" to `pr-extras`, whose look bullet names `help pr-images` for each image a Driver adds to the archive or attaches to the PR, the taken-back and the late one included (one more request, against 3,964 printed bytes on every `pr-extras` call before). The verifier's cards name it directly (`verifier.md`, `verifier-description.md`, `verifier-scratch.md`, `verifier-before-after.md`). Test: `test_a_driver_attaching_an_image_is_sent_to_pr_images` |
+| pr-extras | `topics/pr-images.md` printed with it | removed from `pr-extras`' readings: `pr-images` is its own topic. No card of a Driver that opens or updates a PR names it (only the QA driver's does): the Drivers' cards (`cr-driver.md`, `stack-driver.md`, `release-driver.md`) send "an image to attach" to `pr-extras`, whose look bullet names `help pr-images` for each image a Driver adds to the archive or attaches to the PR, the taken-back and the late one included (one more request, against 3,964 printed bytes on every `pr-extras` call before). The verifier's cards name it directly (`verifier.md`, `verifier-description.md`, `verifier-scratch.md`, `verifier-before-after.md`). Test: `test_a_driver_attaching_an_image_is_sent_to_pr_images` |
 
 ## Blast radius
 
@@ -112,12 +112,12 @@ Grade: 2
 - `session-shell` is split in two so a worker reads no line only a Driver or a steering session needs.
 - The `archive rule:` line is printed in a Driver's facts only, so workers' start text does not grow.
 - An unknown topic now exits 2, as the specification states.
-- The closing line of a start text now names the role's own command form. For the Drivers of a change, a release or a stack and for the Foreman that one line is 4 to 10 characters longer than before; every role's whole start text is still no larger than before (table above), because the same change cuts more elsewhere.
+- The closing line of a start text now names the role's own command form for the roles that have one (the Drivers of a change, a release or a stack, the two steering roles and the Griller); every other role's closing line only says how to ask help topics. For the Drivers of a change, a release or a stack and for the Foreman that one line is 4 to 10 characters longer than before; every role's whole start text is still no larger than before (table above), because the same change cuts more elsewhere.
 - `pr-extras` no longer prints `pr-images`, so a Driver attaching an image now asks `help` a second time; in exchange every other `pr-extras` request is much shorter.
 
 ## Known gaps
 
-None
+- The "one command per call" and "no leading assignment" rules reach a Driver or a steering session only through the `session-shell` topic, whose one-line trigger no longer names chaining or assigning, and their cards do not state them: such a session may not ask for the topic on that account. A card line (within the start-text budget) or the old trigger words would close it.
 
 <details>
 <summary>Details</summary>
