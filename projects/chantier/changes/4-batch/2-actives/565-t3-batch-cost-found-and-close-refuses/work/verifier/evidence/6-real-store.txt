@@ -1,0 +1,12 @@
+Real T3 Code store on this machine, read-only (the head's open_store, mode=ro). Head 7831e885. Yes/no and counts only.
+threads in the store matching the page's Foreman id prefix: 1
+rows with the bare id as thread id: 0
+bare id is a Claude session uuid of some thread: no
+head thread_of(bare) is the mcp: thread: yes
+head parts(bare) == parts(full): yes; parts: 1; Claude parts: 1
+tasks the thread started: 9
+Claude transcript on disk: yes
+priced: yes; rows (main + subagents): 1; priced calls: 89; unpriced calls: 0; figure above zero: yes
+task threads with a Claude part: 9; transcripts on disk: 9
+--- base 0abd6260, same store, same bare id
+base parts(bare) empty: yes; base parts(full): 1
