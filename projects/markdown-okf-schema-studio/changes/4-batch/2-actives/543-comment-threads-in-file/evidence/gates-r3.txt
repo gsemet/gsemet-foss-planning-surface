@@ -1,0 +1,17 @@
+CR-543, round 3, worktree batch-11-CR-543 (HEAD 8a9df92f plus uncommitted changes), Windows, 2026-12-03
+
+just requirements-update      pass: 0 indexes updated, 0 requirement OKF projections updated
+just ci-static                pass: check-no-merge-commits (0 commits since origin/main), format check,
+                              check (15 steps, 261.4 s), audit (1 moderate: dompurify < 3.4.18, lock
+                              file unchanged by this CR), sphinx-check (4 passed), requirements-report
+                              (1256 requirements, 0 errors)
+just check                    pass: 15 steps, 399.9 s
+just requirements-lint        pass: run as a step of both runs above
+visual (9 scenarios of fixture 45: v17 v18 v19 v23 v24 v25 v29 v30 v37)   pass
+
+Security scan of HEAD plus the uncommitted changes (work/scratch/scan-uncommitted.sh):
+detect-secrets 1.5.0: 11 high (new 0, allowed 11, stale allowances 0)
+semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1479 files scanned, scan warnings: 7
+plugin-scanner 3.61.0: 0 critical, 5 high, 0 medium, 0 low, 0 info (new 0, allowed 5, stale allowances 0)
+plugin manifest check: passed
+security-scan: passed for commit HEAD-plus-uncommitted (blocking findings 0, failures 0)
