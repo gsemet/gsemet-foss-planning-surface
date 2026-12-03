@@ -1,0 +1,18 @@
+# Retro, dropped points: batch-33
+
+## 2026-12-03: CR-516, CR-517, CR-518, CR-519, CR-520, CR-521, CR-524, CR-527, CR-528, CR-529, CR-530, CR-531, CR-532, CR-533, CR-534, CR-535, CR-536, CR-537, CR-538, CR-539, CR-540, CR-541, CR-542, CR-543, CR-544, CR-545, CR-546, CR-547, CR-548, CR-549, CR-550, CR-551, CR-552, CR-553, CR-554, CR-555, CR-556, CR-557, CR-558, CR-559, CR-560, CR-561, CR-562
+
+- [chantier] 75 lease-late events: Drivers' leases lapse during long checks, gates and CI waits, and the Foreman then checks a live Driver.
+  - critic, drop: `help lease` says a late lease is no failure and a running or queued gate already keeps it live; most lapses followed round, note or worker events, and the one reclaim (CR-516) was of a Driver that had ended.
+- [chantier] The stack driver moved a working CR's base during its round, each move restarting the review (CR-548).
+  - critic, drop: one CR, its $27.31 is not shown to come from the moves (it also had large scope), and `retake.md` already folds rebase notes into one rebase before the next push.
+- [chantier] Two specifications stopped their Driver on a claim not checked before the go (CR-562, CR-557).
+  - critic, drop: covered by the open item `spec-critic-does-not-check-that-a-stated`.
+- [chantier] CR-537's commits reached the default branch through another PR's rebase merge while its own PR stayed open.
+  - critic, drop: the stack driver reported all five open PRs after the merge (events line 1354) and four were recorded from that, so a status line would not have removed the ask to close #519.
+- [chantier] After the stack-ready ask was recorded as free text, `next` kept saying no ask yet.
+  - critic, drop: one occurrence with no measured cost; the recorded ask began `stack-ready-to-merge:` (with a colon), which the CLI does not recognise, and no event shows a wrong action from it.
+- [chantier] While the batch only waited, the Foreman kept waking (394 wakes, $31).
+  - critic, drop: covered by the open item `foreman-idle-wakes`.
+- [chantier] The pause cleanup kept CR-527's and CR-528's worktrees although both Drivers' tasks had completed.
+  - critic, drop: covered by the open item `t3-merged-worktrees-removed`.
