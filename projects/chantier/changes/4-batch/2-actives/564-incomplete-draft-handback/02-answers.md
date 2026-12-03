@@ -15,3 +15,4 @@ Grilled enough: yes.
 - Spec-critic fix to apply: the draft check's "When" is the record's current `pr_draft` (written by `ship` and by `stack --draft` / `--out-of-draft`) with its `pr_base` as read by the last `ship`.
 - Fold these answers into the decisions and drop the questions section.
 - Fact (Chief of Staff, 2026-12-03, read from the machine's uv cache): eval run 7 ran a cached `uvx` build of `55ae4bba` (built 2026-12-02T15:59Z), not `36f7d4b`; only the cards were read at `36f7d4b`. Where the specification cites run 7 it says so, and every behaviour it relies on is checked in the current code.
+- Precision (2026-12-03, checked): that cached build was made at 15:59Z from run 6's head `882959a`, whose CLI source is identical to `55ae4bba` (the same change before its rebase merge on `main`, hence the later commit date).
