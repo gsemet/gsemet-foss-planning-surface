@@ -206,7 +206,7 @@ class Rig:
         keys = ("status", "stopped_agents", "closed_unpriced", "cost_usd", "cost_receipt")
         self.say(f"{path.name}: " + json.dumps({k: data[k] for k in keys if k in data}))
         self.say(f"{path.name} crs: " + json.dumps(
-            [{k: c.get(k) for k in ("id", "status", "cost_usd")} for c in data["crs"]]))
+            data["crs"]))
         for ln in page.splitlines():
             if re.search(r"(?i)declared|unknown|at least|spent|total|\$", ln):
                 self.say(f"  md| {ln}")

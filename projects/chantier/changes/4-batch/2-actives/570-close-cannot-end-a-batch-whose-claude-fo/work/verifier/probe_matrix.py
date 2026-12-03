@@ -182,10 +182,8 @@ def cell4(out: list[str]) -> None:
 
     def start_gate(cr: str) -> None:
         cr_seen.append(cr)
-        d = r.record()
-        c = d["crs"][0]
-        tree = r.root / "wt"
-        r.git("worktree", "add", "-q", str(tree), "-b", c.get("branch") or "chantier/x/held")
+        tree = r.root / "r.worktrees" / f"batch-01-{cr}"
+        r.git("worktree", "add", "-q", "-b", f"chantier/batch-01/{cr.lower()}-held", str(tree), "main")
         sink = logs.open("w", encoding="utf-8")
         procs.append(
             subprocess.Popen(
@@ -193,13 +191,20 @@ def cell4(out: list[str]) -> None:
                 cwd=tree, env={**r.env, **SHORT}, stdout=sink, stderr=subprocess.STDOUT,
             )
         )
+        lock = r.changes / ".long-gate.lock"
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
             assert procs[0].poll() is None, logs.read_text("utf-8")
-            if any(p.is_file() and cr in p.read_text("utf-8", "replace")
-                   for p in (r.repo / ".git" / "chantier").rglob("*gate*") if p.is_file()):
+            try:
+                with lock.open("rb") as f:
+                    f.seek(1)  # byte 0 is the lock itself
+                    text = f.read().decode()
+            except OSError:
+                text = ""
+            if cr in text and " pg" in text:
                 return
             time.sleep(0.5)
+        raise AssertionError("the gate never took its slot")
 
     try:
         held(r, lease_env=SHORT, before_merge=start_gate)
