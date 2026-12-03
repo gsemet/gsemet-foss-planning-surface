@@ -29,7 +29,8 @@ Grade: 1
 
 ## Known gaps
 
-- A copy of a script into a folder whose name has a dot, written without a trailing slash and with one source, is read as a file and passes; so do `cp -t <folder>` and a copy of a whole directory holding scripts.
+- A copy of a script into a folder whose name has a dot, written without a trailing slash and with one source, is read as a file and passes; so do `cp -t <folder>`, `mv -t <folder>` and a copy of a whole directory holding scripts.
+- `New-Item -Path <scratchpad> -Name a.py` passes: the `-Name` value is not read.
 - A script copied to a scratchpad name with no extension is refused even when that name is meant as a file: the guard reads no disk and takes it for a folder.
 - The audit does not see `cp`.
 - The audit does not read notebook edits (unchanged).
