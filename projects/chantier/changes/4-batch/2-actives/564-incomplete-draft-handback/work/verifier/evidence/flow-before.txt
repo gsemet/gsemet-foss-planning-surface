@@ -1,0 +1,25 @@
+CR-564, run 7's CR-104 shape, real `chantier` command, code at 0abd6260f56d0dfb950978a7dd407309fe5732a6
+code loaded: <plugin>\skills\chantier\scripts\cli\src\chantier\__init__.py
+setup: stack of two CRs; real ship (fake glab on PATH), gate and verdict at the head
+recorded: pr=https://gitlab.example.com/acme/demo/-/merge_requests/7 pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
+default branch: main; lower CR's branch: chantier/batch-01/cr-101-cr-a
+work/pr-body.md Known gaps: - No Linux run: none at hand.
+
+record: CR-102 status=working lease={'n': 1, 'taken': '2026-12-03T09:32:39Z', 'renewed': '2026-12-03T09:32:48Z', 'expires': '2026-12-03T09:42:48Z', 'ended': None}
+handback events: 0
+
+$ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7" --lease 1
+stdout: [driver CR-102→foreman] hand-back PR in draft https://gitlab.example.com/acme/demo/-/merge_requests/7
+stdout: CR-102 PR in draft: its PR https://gitlab.example.com/acme/demo/-/merge_requests/7 is a draft on the forge; it waits on CR-101 (https://gitlab.example.com/acme/demo/-/merge_requests/6)
+stdout: next: send the hand-back line above to the Foreman; nothing else is due from you
+exit: 0
+record: CR-102 status=ready lease={'n': 1, 'taken': '2026-12-03T09:32:39Z', 'renewed': '2026-12-03T09:32:51Z', 'expires': '2026-12-03T09:42:51Z', 'ended': '2026-12-03T09:32:51Z'}
+handback events: 1; note: https://gitlab.example.com/acme/demo/-/merge_requests/7
+planning files changed by that call: ['4-batch/2-actives/101-cr-a/STATUS.json', '4-batch/2-actives/102-cr-b/STATUS.json', '4-batch/2-actives/102-cr-b/STATUS.md', '4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json', '4-batch/events.jsonl', 'STATUS.json', 'STATUS.md'] (of 24 hashed)
+
+the corrected text, after the accepted incomplete one:
+$ chantier handback CR-102 ready "https://gitlab.example.com/acme/demo/-/merge_requests/7 draft on chantier/batch-01/cr-101-cr-a: waits for CR-101; gaps: No Linux run: none at hand." --lease 1
+stderr: error: CR-102 is ready: no Driver holds it until the steering session takes it back (take CR-102 --note "<why>"), then hand back again
+exit: 2
+record: CR-102 status=ready lease={'n': 1, 'taken': '2026-12-03T09:32:39Z', 'renewed': '2026-12-03T09:32:51Z', 'expires': '2026-12-03T09:42:51Z', 'ended': '2026-12-03T09:32:51Z'}
+handback events: 1; note: https://gitlab.example.com/acme/demo/-/merge_requests/7
