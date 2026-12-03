@@ -24,7 +24,7 @@ flowchart LR
 - It holds with and without `--epoch`, on a running and on a paused batch. The existing refusals (stale epoch, unknown, cancelled or abandoned CR) are unchanged, and so is a first `order merged`.
 - A new test builds the shape of that run (a stack batch on T3 Code, every agent handed back, the stack's agent cleared, then the merges): every merged worktree and branch is gone and the batch pauses; the repeated merges then leave `batch.json` and `events.jsonl` byte for byte as they were.
 
-**Why the evaluation run kept its worktrees.** The run did not execute the code under test: on that machine `uvx --from <checkout>` served a build cached from an older commit (`55ae4bb`), made before the change that clears a finished agent at merge existed. That run's record lacks the event this change logs, and the cached build lacks the cleanup command. With only that clearing removed from today's code, the new test fails the same way (run once, not committed):
+**Why the evaluation run kept its worktrees.** The run did not execute the code under test: on that machine `uvx --from <checkout>` served a build cached from an older commit (`55ae4bb`), made before the change that clears a finished agent at merge existed. That run's record lacks the event this change logs, and the cached build lacks the cleanup command. With only that clearing removed from today's code, the new test fails because the merged CRs' agents stay held; it stops there, before its worktree assertions (run once, not committed):
 
 ```text
 >       assert [cr(repo, c)["agent"] for c in merged] == [None] * count
@@ -40,6 +40,9 @@ Local to `order merged` on a CR already merged; a plain `git revert` restores th
 
 ## Autonomous decisions
 
+- A repeated `order merged` exits 0 with its usual line and records nothing, rather than being refused: a repeat is harmless.
+- A release change queued again after its release PR merged is left out, to be filed on its own.
+- The cleanup keeps its rules unchanged (no `--force`, an unfinished or dirty worktree is kept and named); removing the clearing once, uncommitted, is taken as enough proof for the cleanup half.
 - The order handler marks that it changed nothing, and the command then returns before recording, so no other order kind is affected.
 - The test also covers a batch still running (only the first CR merged), besides the ended and paused one.
 - The setup of one cost-report test was changed: it marked a CR merged by hand and then relied on the repeated `order merged` to log an event. The order now does the merge itself; its assertions are unchanged.
