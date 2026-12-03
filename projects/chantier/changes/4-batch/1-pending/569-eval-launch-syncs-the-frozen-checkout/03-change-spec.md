@@ -20,9 +20,13 @@ Docs, runbooks, cards, and the text pins that guard them. No CLI code (Q1).
 
 ## Order
 
-This CR runs after `plugin-mode-uvx-build-stays-stale-when-c` (`order after`, Q6). Write against
-the head that holds it. If that CR documents a way to rebuild a stale build, the new launch step
-names that way. If it documents none, the step names none.
+This CR runs after CR-568 `plugin-mode-uvx-build-stays-stale-when-c` (`order after`, Q6). Write
+against the head that holds it.
+
+With CR-568, the plugin build of a git checkout holds no copy of the code, only a `.pth` file that
+points at the checkout's `skills/chantier/scripts/cli/src`. The installed `chantier` package then
+lies in the checkout, not in uv's cache. CR-568 documents no rebuild step, so the launch step
+names none.
 
 ## What changes
 
@@ -47,23 +51,32 @@ The launch goes on only when all of it passes.
    stop, that session starts its board and watcher again, as `sync-checkout.md` says, whatever
    the sync's result. The launch has no rule of its own for when the stop is offered (Q9): it
    waits as `sync-checkout.md` says.
-4. **The served build** (Q4). The build that `uvx --from <this checkout>` serves must be the
-   head under test. The check is an inline `python -c` command in the README (Q7), no script.
-   Run it with `<this checkout>` spelled with forward slashes both times, as the plugin form of
-   the launch spells it (`launch.py`, `plugin_launch`):
+4. **The served build** (Q4, Q11). The code that `uvx --from <this checkout>` serves must be that
+   of the head under test. It passes in two cases only: the served `chantier` package folder is
+   the checkout's own source folder (what CR-568's build gives), or it is a copy whose files are
+   equal to the checkout's byte for byte. Any other folder stops the launch. The check is an
+   inline `python -c` command in the README (Q7), no script. Run it with `<this checkout>` spelled
+   with forward slashes both times, as the plugin form of the launch spells it (`launch.py`,
+   `plugin_launch`):
 
    ```bash
-   uvx --from <this checkout> python -c "import chantier,pathlib,subprocess,sys; c=pathlib.Path(sys.argv[1])/'skills/chantier/scripts/cli/src/chantier'; b=pathlib.Path(chantier.__file__).parent; s=set(subprocess.check_output(['git','-C',str(c),'ls-files'],encoding='utf-8').splitlines()); i={p.relative_to(b).as_posix() for p in b.rglob('*') if p.is_file() and '__pycache__' not in p.parts}; d=sorted(n for n in s|i if n not in s&i or (c/n).read_bytes()!=(b/n).read_bytes()); print(b); print(d[:20] or 'served build matches the checkout'); sys.exit(bool(d))" <this checkout>
+   uvx --from <this checkout> python -P -c "import chantier,pathlib,subprocess,sys; c=pathlib.Path(sys.argv[1])/'skills/chantier/scripts/cli/src/chantier'; b=pathlib.Path(chantier.__file__).parent; own=b.samefile(c); s=set() if own else set(subprocess.check_output(['git','-C',str(c),'ls-files'],encoding='utf-8').splitlines()); i=set() if own else {p.relative_to(b).as_posix() for p in b.rglob('*') if p.is_file() and '__pycache__' not in p.parts}; d=sorted(n for n in s|i if n not in s&i or (c/n).read_bytes()!=(b/n).read_bytes()); print(b); print(d[:20] or ('served code is the checkout source' if own else 'served copy matches the checkout')); sys.exit(bool(d))" <this checkout>
    ```
 
-   It compares every file of the installed `chantier` package with the files git tracks in the
-   checkout's package, byte for byte, both ways (a file missing on either side counts). Exit 0
-   goes on. Any other exit stops the launch: the operator does not start, and the user is told
-   the folder and the files printed. chantier never cleans the user's uv cache, and no other way
-   to run the CLI is tried. The README says what the check does not cover: the build's
-   dependency list. The first line printed is the installed package's folder. It must be in
-   uv's cache, not in the checkout: a folder in the checkout means nothing was compared, and the
-   launch stops.
+   - The first line printed is the served package's folder.
+   - The checkout's own source folder (the same folder on disk): exit 0.
+   - Any other folder: every file in it is compared with the files git tracks in the checkout's
+     package, byte for byte, both ways (a file missing on either side counts). Exit 0 only when
+     none differs.
+   - `-P` keeps the working directory off Python's path. Without it, a run from a source folder
+     would import that folder instead of the served build and pass.
+
+   Exit 0 goes on. Any other exit, an import failure included, stops the launch: the operator does
+   not start, and the user is told what was printed. chantier never cleans the user's uv cache,
+   and no other way to run the CLI is tried. The README says what the check does not cover: the
+   build's dependency list, a process already running (it keeps the modules it loaded), and, when
+   the served folder is the checkout's own source, an untracked file there (step 1 does not list
+   untracked files).
 
    The rule is fixed; the command's wording may change if the Driver's proof shows that it does
    not run as written (see Evidence). It stays an inline `python -c`.
@@ -126,9 +139,10 @@ common text; add a pointer only if a runbook lists its own preparation.
   - the sentence "chantier's own sessions never run `uvx --from <checkout>`" names its one
     exception (Q10): the build check before an eval's launch, which runs no chantier command,
     only `python` in the served build. No other exception.
-- `CONTRIBUTING.md` repeats both rules (the dev mode paragraphs). Its copies say the same
-  moment and the same exception, so the two files do not disagree. The paragraph pinned by
-  `STALE_BUILD` (`test_launch_modes.py`) is not part of this change.
+- `CONTRIBUTING.md` repeats both rules (the dev mode paragraphs; the "never run" sentence stands
+  twice there). Each copy says the same moment and the same exception, so the two files do not
+  disagree. The texts that CR-568 rewrites about the plugin build of a checkout are not part of
+  this change.
 
 ### 5. The run 7 report (Q5)
 
@@ -158,6 +172,7 @@ other claim.
 | Q8: the text pins may go into `evals/kit/dry_run.py` and `test_card_homes.py` | Evidence |
 | Q9: `sync-checkout.md`'s rule on offering a stop stays; no special rule for an eval launch | 1, step 3; 4 |
 | Q10: `AGENTS.md`'s "never run `uvx --from <checkout>`" names the build check as its one exception | 4 |
+| Q11: the check passes on the checkout's own source or on a copy equal to it byte for byte; any other folder stops the launch; no rule that the folder is in uv's cache | 1, step 4; Evidence |
 
 ## Out of scope
 
@@ -182,13 +197,21 @@ other claim.
     for the README and the four runbooks (the `uvx --from <this checkout>` check among them).
   - The existing pins on these files (`test_launch_modes.py`, `STALE_BUILD` among them) stay
     green.
-- **The build check, proven by running it**, in a throwaway uv cache (`UV_CACHE_DIR`) and a
-  throwaway clone of the head, on the uv version of the machine, from a bash shell and from
-  PowerShell. The user's shared cache is not cleaned. The command is the one copied from the
-  shipped README, with only the placeholder filled in.
-  - A fresh build: exit 0, and the folder printed is inside the throwaway cache.
-  - One file of the installed package edited in that cache: non-zero, and the file named.
-  - One extra file put in the installed package in that cache: non-zero, and the file named.
+- **The build check, proven by running it**, in a throwaway uv cache (`UV_CACHE_DIR`), on the uv
+  version of the machine, from a bash shell and from PowerShell. It uses a throwaway clone of the
+  head (which holds CR-568) and a throwaway export of the same head with no `.git`, whose build is
+  a copy. The user's shared cache is not cleaned. The command is the one copied from the shipped
+  README, with only the placeholders filled in (`--from` and the argument differ in the copy
+  cases).
+  - `--from` the clone, argument the clone: exit 0, and the folder printed is the clone's source.
+  - `--from` the export, argument the clone: exit 0, and the folder printed is inside the
+    throwaway cache.
+  - Then one tracked source file edited in the clone, the same call: non-zero, the file named (a
+    stale copy).
+  - That stale call run again from inside a source folder of the clone: still non-zero.
+  - Back to equal, then one extra file put in the installed package in the cache: non-zero, the
+    file named.
+  - Nothing the PR shows holds a username or a home folder.
 - **The report's note:** `git diff --quiet 882959a 55ae4bba -- skills/chantier/scripts/cli/src`
   exits 0.
 - **Read by the Inspector:** each decision above against the diff; the new step never has a
