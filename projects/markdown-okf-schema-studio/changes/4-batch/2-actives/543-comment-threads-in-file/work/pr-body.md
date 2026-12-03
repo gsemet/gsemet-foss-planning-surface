@@ -153,11 +153,17 @@ Page updates:
 Requirements and tests:
 
 - `SwRS-MDOKFSTUDIO-REVIEW-225` to `-230` are new (proposed); `-119` is rewritten (a save never
-  writes a comments file), so two scenario tags are gone; `-219` and `-227` criteria and links
-  follow; `SwRS-MDOKFSTUDIO-TRUST-005`, the comparison page and the README are updated too.
+  writes a comments file); `-219` and `-227` criteria and links
+  follow; `SwRS-MDOKFSTUDIO-TRUST-005`, the comparison page and the README are updated too. Two
+  scenarios of the CI-only tests are covered in part: resolving with an invalid comments file, and
+  reopening a thread moved from one.
 - `StRS-MDOKFSTUDIO-REVIEW-015` gains a third scenario and `-003` one more refusal bullet.
-- Unused anchor and thread helpers are removed, with the three tests of writes on save; the
-  table-comment undo scenario now also covers a thread orphaned by removing its row.
+- Scenario ids are never reused: a scenario keeps its id while its situation is the same, even with
+  a new outcome or title, and one with another subject is retired (`SwRS-MDOKFSTUDIO-PALETTE-114` S2,
+  `-REVIEW-119` S2, S4 and S7).
+- Unused anchor and thread helpers are removed, with the three tests of writes on save, so
+  `SwRS-MDOKFSTUDIO-REVIEW-119` loses scenarios; the table-comment undo scenario now also covers a
+  thread orphaned by removing its row.
 - The writing skill's `THREAD` example is replaced by a `COMMENT` one.
 
 ## Known gaps
@@ -214,8 +220,9 @@ Requirements and tests:
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` (15 steps) and the Chromium page tests (2587 of 2587) passed before
-      commit
+- [ ] Local gates before commit: `just check` (15 steps), `just ci-static`, the Chromium page tests
+      (2587 of 2587), the 9 visual scenarios of the review fixture; the security scanners on the
+      working tree (no blocking finding)
 - [ ] Review
 - [ ] Verified
 - [ ] CI green

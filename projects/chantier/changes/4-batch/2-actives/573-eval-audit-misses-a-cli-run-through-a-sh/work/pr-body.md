@@ -24,6 +24,9 @@ Grade: 1
 
 - A function or alias is followed only when it runs the CLI and passes the arguments on, with at most global options before them: one that fixes the command (`… chantier status "$@"`) is not the CLI under another name.
 - The latest definition of a name before its use decides.
+- A help call (`--help`, `-h`) through a followed name does not count: it runs nothing, and counting it would still fail the run that showed the defect.
+- A body that runs the CLI through `eval` or `timeout <n>` is followed.
+- Shell comments are not read as commands.
 - A use inside `"$(…)"` counts, because it runs; other quoted text does not.
 - The epoch check still looks for `--epoch` in the command as typed, so every command that failed before still fails.
 
@@ -31,7 +34,8 @@ Grade: 1
 
 - A definition made in an earlier shell call is not followed: the hosts keep no shell state between calls.
 - A `$(…)` in single quotes nested inside double quotes is read as if it ran.
-- An apostrophe in a shell comment can hide a later definition.
+- A body that runs the CLI through `env`, `nohup`, `bash -c`, `timeout --signal …`, or an `eval` string with escaped inner quotes is not followed.
+- A use right after `elif`, `while` or `until` is not seen.
 - The epoch check asks for `--epoch` anywhere in the shell command, not per call, as before.
 - A CLI typed directly as `chantier --project … rules`, with no launcher, is still not matched, as before.
 
