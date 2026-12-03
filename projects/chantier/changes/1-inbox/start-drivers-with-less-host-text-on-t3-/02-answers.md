@@ -13,6 +13,12 @@ The items below without the owner's words are cautious defaults taken for the ow
 
 The owner's direction for the whole program (2026-12-03): « trouver les leviers pour minimiser les coûts sans perdre en précision. Je peux admettre un temps d'exécution un peu plus long. » A saving that loses precision (verification, review, audit, a rule) is not one; a longer run is acceptable when it costs less.
 
+The writer's questions, 2026-12-03, taken for the owner:
+light-start-Q5: a native background `Agent` start is not applied: it goes against T3 Code's own instruction. Its trial result goes in the ask to T3 Code, with the saving measured.
+light-start-Q6: if chantier's own skill and agent-type entries are a large share of the prefix, the CR writes the follow-up request in its folder for the Chief of Staff to file; it shortens nothing itself.
+light-start-Q7: this CR sits above the effort CR in the stack; a means it applies carries the effort.
+Next writer run: apply Q5 to Q7 and remove the questions section.
+
 Spec critic: no, a study whose change, if any, is proved by the eval
 The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
 Destination: running batch batch-33.
