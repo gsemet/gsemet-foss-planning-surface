@@ -36,6 +36,10 @@ Grade: 1
 
 ## Autonomous decisions
 
+- The scope is this one defect: the cause is proved first, and whether it is the same on every host (it is, by the code: no host branch gave the brief any point).
+- The critic's brief carries the retrospective's points, numbered, and with no point to judge no critic is started; its criteria and the form of its verdict do not change.
+- A bare `- ` line with no text is no point, so a file of such lines cannot start a critic with nothing to judge.
+- The batch's points file is written anew at each pause, so an earlier pause's points are not judged again.
 - The points reach the brief through a file the session names, rather than the command reading `retro.md`, which also holds the kept points of earlier pauses.
 - `brief retro-critic` with no `--points` is refused rather than writing a brief with no point, so a critic cannot be started with nothing to judge.
 - Parsing choices the specification left open: a heading is 1 to 6 `#` followed by a space or the end of the line; a heading ends the current point, a blank line or a comment does not; lines are split on line feeds only, so other characters stay as written.
@@ -61,9 +65,7 @@ Grade: 1
 
 ## Human decisions
 
-- The scope is this one defect from the evaluation run: prove the cause first, and whether it is the same on every host.
-- The critic's brief carries the retrospective's points, numbered; with no point to judge, the CLI or the instructions say so and no critic is started.
-- The critic's criteria and the form of its verdict do not change.
+- The owner asked for this defect to be fixed after the failed evaluation run, with every open point decided by the cautious default and no further questions.
 
 ## Impacts
 
@@ -81,5 +83,7 @@ No visual change. A session starting the retro critic now writes its points to a
 ## Internal references
 
 CR-567 retro-critic-gets-numbered-points; finding 5 of `evals/results/real-foreman-2026-12-03-run7.md` (PR #552).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>
