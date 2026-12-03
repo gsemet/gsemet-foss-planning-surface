@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The retro critic's brief carries the retro's points, numbered",
+  "summary": "Specified: brief retro-critic reads no point on any host, so the critic judges nothing (run 7). It gets --points <file>, numbers the points in its brief, and refuses with no point so no critic starts.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "bc813fb84abf7077dbf1bdcdb6c94dcd2b7921dece7e775b8de34057cfbf8536",
+    "02-answers.md": "602a4ade4796a1e04a110326a3a988e4c46c216e66f18601ccbe3a74c168573d",
+    "03-change-spec.md": "694759951d38c33d2ef933753be3a7fa3bd262dab534cabb1d6b7a2ba69ee348",
+    "intake/request.md": "bc813fb84abf7077dbf1bdcdb6c94dcd2b7921dece7e775b8de34057cfbf8536"
+  },
+  "summarized": "2026-12-03T07:08:44Z"
+}
