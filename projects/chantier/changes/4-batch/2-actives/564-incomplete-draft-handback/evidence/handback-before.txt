@@ -1,0 +1,19 @@
+CR-564 evidence: run 7's CR-104 shape through the real command, code of 0abd6260 (before)
+code loaded: <plugin>\skills\chantier\scripts\cli\src\chantier\__init__.py
+
+Setup (throwaway repository, stack of two CRs): `ship` run with the forge read
+replaced (draft, on the lower CR's branch); gate pass and verdict VERIFIED recorded
+at the head as the tests do. The hand-back below is the unmodified command.
+recorded: pr=https://github.com/acme/demo/pull/7 pr_draft=True pr_base=chantier/batch-01/cr-101-cr-a
+default branch: main; lower CR's branch: chantier/batch-01/cr-101-cr-a
+work/pr-body.md, Known gaps: - No Linux run: none at hand.
+record: CR-102 status=working lease={'n': 1, 'taken': '2026-12-03T07:39:14Z', 'renewed': '2026-12-03T07:39:17Z', 'expires': '2026-12-03T07:49:17Z', 'ended': None}
+handback events: 0
+
+$ chantier handback CR-102 ready "https://github.com/acme/demo/pull/7" --lease 1
+stdout: [driver CR-102→foreman] hand-back PR in draft https://github.com/acme/demo/pull/7
+stdout: CR-102 PR in draft: its PR https://github.com/acme/demo/pull/7 is a draft on the forge; it waits on CR-101 (no PR yet)
+stdout: next: send the hand-back line above to the Foreman; nothing else is due from you
+exit: 0
+record: CR-102 status=ready lease={'n': 1, 'taken': '2026-12-03T07:39:14Z', 'renewed': '2026-12-03T07:39:19Z', 'expires': '2026-12-03T07:49:19Z', 'ended': '2026-12-03T07:39:19Z'}
+handback events: 1; note: https://github.com/acme/demo/pull/7
