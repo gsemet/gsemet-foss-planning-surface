@@ -20,7 +20,9 @@ const OUT = path.resolve(process.argv[3]);
 const CASES = (process.argv[4] || "a,b,c,chead,idle").split(",");
 const MODES = (process.argv[5] || "off,on").split(",");
 const TMP = process.env.PROBE_TMP || os.tmpdir();
-const GIT = process.env.PROBE_GIT === "1"; // the document is committed: the host posts incoming-change marks
+// PROBE_GIT=1: the document is tracked by git and clean when opened; PROBE_GIT=dirty: it already holds one
+// uncommitted word, in its last paragraph of that kind. The host then posts incoming-change marks.
+const GIT = process.env.PROBE_GIT || "";
 const QUIET_MS = 1500;
 // "auto" (the shipped restyle test and the earlier figures of this CR) or "default" (the product's: margin)
 const WIDTH = process.env.PROBE_WIDTH || "auto";
@@ -79,6 +81,8 @@ async function session(browser, root, errors) {
   const document = store.add(documentId, markdown, documentPath);
   const folder = { path: workspace, name: "ws", id: pathToFileURL(workspace).toString() };
   const anything = () => new Proxy({}, { get: (_t, name) => (name === "then" ? undefined : () => Promise.resolve(undefined)) });
+  const at = markdown.lastIndexOf(" closes this part");
+  const committed = GIT === "dirty" ? markdown.slice(0, at) + " ended this part" + markdown.slice(at + " closes this part".length) : markdown;
   const host = {
     capabilities: { undo: true, save: true, processes: false, watch: true, editorPairing: false, trust: true },
     documents: store,
@@ -90,7 +94,7 @@ async function session(browser, root, errors) {
     settings: { section: () => ({ get: (_key, fallback) => fallback }), onDidChange: noEvent },
     workspace: { trusted: true, folders: () => [folder] },
     ui: anything(),
-    vcs: { headText: async () => (GIT ? { commit: "0000000000000000000000000000000000000001", text: markdown } : undefined),
+    vcs: { headText: async () => (GIT ? { commit: "0000000000000000000000000000000000000001", text: committed } : undefined),
       userName: async () => "Ada", watchHead: () => (GIT ? noEvent() : undefined) },
     diagnostics: { create: () => ({ set() {}, has: () => false, delete() {}, dispose() {} }) },
     logger: { error: (...a) => errors.push(a.map(String).join(" ")), warn() {}, info() {} },
