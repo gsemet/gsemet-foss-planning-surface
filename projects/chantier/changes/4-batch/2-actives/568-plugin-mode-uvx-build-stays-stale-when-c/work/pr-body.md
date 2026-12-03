@@ -21,11 +21,12 @@ flowchart TD
 | `git+https://…` / `git+file://…` (a checkout inside uv's cache) | a copy | a copy |
 | The checkout's own development environment (editable install) | a path to its source | unchanged |
 
-The whole hook, as written in the wheel:
+The heart of the build hook (an excerpt; the copy branch is left out):
 
 ```python
 cached = any((folder / "CACHEDIR.TAG").exists() for folder in (root, *root.parents))
 if (root / ".git").exists() and not cached:
+    # pth: a temporary file, added to the wheel as _chantier_checkout.pth
     pth.write_text(f"import sys; sys.path.append({str(source)!a})\n", encoding="ascii")
 ```
 
