@@ -1,0 +1,7 @@
+docs: remake the draw.io and Excalidraw files clip
+
+Readers of the draw.io and Excalidraw pages see a shorter clip that reads at
+a glance: close up, the two directives that include the files, then one file
+saved again and drawn again in the preview.
+
+Assisted-by: Claude:Sonnet-5.5
