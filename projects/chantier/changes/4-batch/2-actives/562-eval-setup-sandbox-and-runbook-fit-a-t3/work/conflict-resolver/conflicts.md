@@ -1,26 +1,34 @@
-# Conflicts: CR-562 rebased onto CR-561's head (e3954e6e)
+# Conflicts: CR-562 rebased onto CR-561's head 4fd8da4
 
-Rebase `--onto origin/chantier/batch-33/cr-561-end-of-batch-cleanup-runs-from-pause-and 3ea99091`, one commit (ae0e70f9, now b9f95b2b). Only `evals/kit/dry_run.py` conflicted; the other seven files applied cleanly.
+Rebase `git rebase --onto 4fd8da44 e3954e6e`: CR-562's own commit b9f95b2 replayed as 36f7d4b on 4fd8da4.
+Only `evals/kit/dry_run.py` conflicted; the other seven files (README, the runbooks, `audit.py`, `setup.py`)
+merged cleanly. Git merged `audit_documented` (CR-562's `uv sync --locked --check` then `uv run --no-sync`)
+and the `CASES` and `FUNCTIONS` lists (CR-561's `audit-stack-merge` and `audit-cleanup`, CR-562's
+`audit-cost-no-uv`) without a conflict.
 
-The old base held CR-557's work; the new base does not, and this CR does not bring it in.
+## Hunk 1: the module docstring's `t3code-setup` and `t3code-clean` lines
 
-## evals/kit/dry_run.py
+- `t3code-setup`: CR-562's line kept (HEAD's line plus `through start, CHANTIER = and chantier init with
+  uv run --no-sync, --budget 30 for real-foreman and real-direct`); HEAD had nothing else.
+- `t3code-clean`: the two lines merged into one: CR-561's (HEAD's) checks kept (the `thread:`/`node:` task keys,
+  the CR Driver's brief line with no final period, no `name no agent` line, a task left out of the store
+  fails the found check), with CR-562's audit command (`uv sync --locked --check --project`, exit 0, then
+  `uv run --no-sync --project`) in place of `uv run --locked --project`.
 
-1. Docstring, `t3code-setup` and `t3code-clean` lines (lines 37-43). HEAD's wording kept, with this CR's own additions only: `; through start, CHANTIER = and chantier init with uv run --no-sync, --budget 30 for real-foreman and real-direct` on `t3code-setup`; the audit named as `uv sync --locked --check --project`, exit 0, then `uv run --no-sync --project` on `t3code-clean`. CR-557's additions (`thread:delegated-task`/`node:` keys, the brief line with no final period, `name no agent`, the left-out task) dropped.
-2. End of `case_t3code_clean` (lines 2289-2392). HEAD's return shape kept (no `gone` block, no tasks-left-out check, no `thread:`/`node:`/brief-line text), with the return string naming the audit as `uv sync --locked --check`, exit 0, then `uv run --no-sync --project`. `case_audit_stack_merge` and `case_audit_cleanup` (CR-557's) dropped.
+## Hunk 2: the end of `case_t3code_clean`, and the two new cases after it
 
-The conflict markers sat on CR-557-touched lines, so I did not pick a side: I rebuilt the file by a three-way text merge of this CR's original commit 701db8ef (made on a tree without CR-557) against its own parent 701db8ef^ and CR-561's head e3954e6e (`git merge-file`, no conflict), and wrote the result to the file. Every other hunk, including the CASES entry `audit-cost-no-uv`, `audit_documented` as two commands, the setup-case assertions (`setup_started`/`setup_checks`, `OPEN_BUDGETS`, the `CHANTIER =` and `chantier init` checks) and the `RECORDER`/shim code, comes through that merge unchanged from 701db8ef.
+- HEAD's side kept whole: the missing-from-store check at the end of `case_t3code_clean`, and CR-561's
+  `case_audit_stack_merge` and `case_audit_cleanup`, which the merged `FUNCTIONS` names.
+- In the return line, the audit command is CR-562's wording: `audit (uv sync --locked --check, exit 0,
+  then uv run --no-sync --project)` in place of `audit (uv run --locked --project)`, since the case now calls
+  the merged `audit_documented`, which runs those two commands. The rest of HEAD's line (the `thread:`/`node:`
+  keys, the brief line, the task left out) stays.
+- CR-562's shorter return line dropped: HEAD's longer one already says everything it said.
 
-Checks of the resolution:
-- No `audit-stack-merge`, `audit-cleanup`, `case_audit_stack_merge`, `case_audit_cleanup`, `gone` block, `name no agent` or `thread:delegated-task` in the file.
-- `git diff 701db8ef -- evals/kit/dry_run.py` shows only CR-561's lines (the cleanup harness changes).
-- `git diff --stat origin/chantier/batch-33/cr-561-end-of-batch-cleanup-runs-from-pause-and HEAD`: the same 8 files (README, 4 runbooks, audit.py, dry_run.py, setup.py), 353 insertions, 60 deletions, the same figures as 701db8ef's own diff; no CR-557 text in audit.py, README, the runbooks or setup.py.
-- The file has no BOM and LF endings, as before.
+The file kept its encoding (no BOM, as before the conflict); it compiles (`python -m py_compile`).
 
-## Fast gate
+## Fast gate, in the worktree at 36f7d4b
 
-Command, in the worktree, NO_COLOR unset: `uv run --locked python evals/kit/dry_run.py`
-
-Result: exit 0, `dry run: 32 of 32 cases as expected` (took 343 s); no failing lines. This base's list is 32 cases (CR-557's two are not in it).
-
-`just check` was not run here (the task named the dry run as the fast gate); the Driver's pre-push `just check` and `just eval-dry-run` at the rebased head still owe their run.
+- `just check`: pass (exit 0; 3590 passed, 39 skipped; release notes ok). Log: work/scratch/cr-check-36f7d4b.log
+- `just eval-dry-run`: pass (exit 0; dry run: 34 of 34 cases as expected, `t3code-clean`, `audit-stack-merge`,
+  `audit-cleanup` and `audit-cost-no-uv` included). Log: work/scratch/cr-eval-dry-run-36f7d4b.log
