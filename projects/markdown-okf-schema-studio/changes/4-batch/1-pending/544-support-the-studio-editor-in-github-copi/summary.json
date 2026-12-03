@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "title": "Edit a workspace Markdown file with Studio in a Copilot App canvas",
+  "summary": "Windows Copilot App canvas runs Studio on a workspace .md by path: guarded writes, refresh, folder trust, @copilot notice and deduped reply by 604 IDs; install to ~/.copilot/extensions; Chromium job canvas in visual scope, required by checks; VSIX unchanged. All ruled.",
+  "origin": {
+    "kind": "github",
+    "ref": "#605",
+    "url": "https://github.com/gsemet/markdown-okf-schema-studio/issues/605"
+  },
+  "sources": {
+    "01-intent.md": "d83b5a81a2227d8c82bf18357af37bb1d741de6a10392b941cc2c0983ce2b773",
+    "02-answers.md": "88e93aa2fe921583999a9ebf06b13ea8649122a67bc9d6ac01b1c0e60be1f24a",
+    "03-change-spec.md": "e1c8ff4466ae159a4ee256a550e74e00159a7c982c7a8b2aab7275285cb79b55",
+    "intake/request.md": "fcd9608e432f6e854fe660e11818393fb6ec5ef44188d83de1ef3aa7e1c94777"
+  },
+  "summarized": "2026-12-03T16:21:57Z"
+}

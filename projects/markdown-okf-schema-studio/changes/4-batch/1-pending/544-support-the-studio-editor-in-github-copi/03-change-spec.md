@@ -9,11 +9,12 @@ editor in Copilot Canvas", every file under `prototypes/copilot-canvas/`). The p
 above this specification: `AGENTS.md`, `.agents/constitution.md`, `.agents/guidelines/ci.guidelines.md`
 (cited as "CI rule N"), `.agents/guidelines/pull-request.guidelines.md`, the requirements guidelines
 (`requirements/guidelines/requirements.guidelines.md`, `requirements/guidelines/project.guidelines.md`,
-"During a change"). When this text and a rule conflict, the rule wins and the conflict is reported.
+"During a change" and "Benches"). When this text and a rule conflict, the rule wins and the
+conflict is reported.
 
 Answers cited as `copilot-canvas-A<n>` are the numbered points of [02-answers.md](02-answers.md):
-Chief of Staff rulings (A1 to A5 before the specification, A6 to A12 on its questions), open to the
-owner's change at review.
+Chief of Staff rulings (A1 to A5 before the specification, A6 to A12 on its questions, A13 to A19
+on the spec-critic's findings; A15 replaces A8), open to the owner's change at review.
 
 ## 1. Goal
 
@@ -37,13 +38,15 @@ HTML export. After this change:
 4. A review comment saved from the canvas notifies the owning Copilot conversation. When the comment
    mentions `@copilot`, Copilot reads the thread and may answer in the same thread, the reply
    attributed to `Copilot` (copilot-canvas-A5). Comment text and author labels are treated as
-   untrusted data; a comment is delivered once and Copilot never answers itself.
+   untrusted data; a comment is delivered once, Copilot never answers itself, and the page cannot
+   write a comment as `Copilot` (copilot-canvas-A17).
 5. Comments use the Markdown in-file storage of `comment-threads-in-file` (issue 604), which merges
-   first (copilot-canvas-A1), and its thread and message IDs (copilot-canvas-A10).
+   first (copilot-canvas-A1, A19), and its thread and message IDs (copilot-canvas-A10).
 6. Windows is the supported platform; macOS and Linux are stated as not supported, and the
    installer refuses them. The minimum Copilot App and SDK versions are those this change verifies
    (copilot-canvas-A4).
 7. The documentation states the first version's limitations before the pull request is marked ready.
+8. The VS Code extension and its VSIX are unchanged (copilot-canvas-A13).
 
 ## 2. Out of scope
 
@@ -60,17 +63,18 @@ HTML export. After this change:
   which carry no IDs, are shown and edited as Studio does, but produce no notification and cannot
   be the target of the `reply` action.
 - The VS Code extension's behaviour: nothing in `src/host-vscode/`, `src/extension.ts` or the
-  settings changes; the VSIX content is unchanged (`.vscodeignore` already keeps `src/**`,
-  `**/*.ts`, `**/*.mjs` and `prototypes/**` out).
-- In the canvas, first version (documented as limitations, section 4.8): OKF schema discovery and
-  validation, opening another document from a link (Back/Next across documents), native file and
-  save pickers (image pick, Export to HTML), the clipboard of the host, external processes (Sphinx
-  build, PlantUML JAR; the built-in PlantUML engine works), editor pairing and scroll sync, the
-  host's undo history, diagnostics in a Problems panel, the incoming-changes baseline of git.
+  settings changes; `esbuild.mjs` and the files of `out/bundle/` are unchanged, and the VSIX holds
+  no canvas file (section 4.3, proved by test 10).
+- In the canvas, first version (documented as limitations, section 4.8): VS Code settings (every
+  setting takes its default; `preview.showComments` is on), OKF schema discovery and validation,
+  opening another document from a link (Back/Next across documents), native file and save pickers
+  (image pick, Export to HTML), the clipboard of the host, external processes (Sphinx build,
+  PlantUML JAR, Git; the built-in PlantUML engine works), editor pairing and scroll sync, the host's
+  undo history, diagnostics in a Problems panel, the incoming-changes baseline of git.
 - The writing skill `skills/writing-for-markdown-okf-schema-studio/` and a feature clip: no rendered
   syntax changes.
-- Release tagging: the new heavy job (section 4.6) is not added to `tag-release`'s needs; CI rule 14
-  is unchanged.
+- `tag-release`'s own `needs`: unchanged (CI rule 14); the `canvas` job reaches it through `checks`
+  (section 4.6).
 - The browser-capable host of issue 413 (`1-inbox/browser-capable-host`): separate; this change does
   not make `core` or `session` Node-free.
 
@@ -168,20 +172,41 @@ Read under `%LOCALAPPDATA%\copilot\pkg\win32-x64\1.0.107\copilot-sdk\` (types an
   (`src/host-api/previewPanel.ts`, `src/host-api/assetResolver.ts`).
 - The page CSP (`src/core/security/csp.ts`): `img-src <cspSource> data:`, `connect-src 'none'`: the
   page loads no remote resource.
-- Unit tests: `npm run test:unit` globs `out/test/{build,core,host,host-memory,host-vscode,node-services,page,session,site}/**/*.test.js`.
+- The author of a new comment: `resolveAuthor` (`src/core/comments/author.ts`,
+  SwRS-MDOKFSTUDIO-REVIEW-065): the `comments.authorName` setting, else Git `user.name`, else the
+  operating system user name, else "Anonymous", cleaned and cut at 100 characters. Called from
+  `src/session/features/comments.ts`, `sourceEdits.ts` and `workspaceChoices.ts` with sources the
+  host gives. `preview.showComments` (`src/core/configuration/settingsRegistry.ts`,
+  SwRS-MDOKFSTUDIO-REVIEW-152) defaults to `true`.
+- The VSIX: `.vscodeignore` keeps `src/**`, `scripts/**`, `**/*.ts`, `**/*.mjs`, `prototypes/**`,
+  `out/src/**`, `out/test/**`, `out/reports/**` out, and ships the rest of `out/`, `out/bundle/`
+  included. `test/security/builtPackage.test.ts` runs the bundle step in a temp directory and asks
+  the packaging tool which files the VSIX would hold.
+- Unit tests: `npm run test:unit` globs
+  `out/test/{build,core,host,host-memory,host-vscode,node-services,page,session,site}/**/*.test.js`.
   Platform skips with a reason are the precedent (`test/node-services/processRunner.test.ts`,
   `test/build/hangWatchdog.test.ts`).
 - Chromium tests use `test/page/chromiumPage.ts` (skip when no Chromium starts, unless
   `STUDIO_REQUIRE_CHROMIUM=1`).
 - CI (`.github/workflows/ci.yml`): `static` (ubuntu) and `static-windows` (windows-latest) run
-  `just dev-ci` then `just ci-static`, no Chromium. The heavy jobs `integration`, `acceptance`,
-  `stress` run on ubuntu-latest, `needs: release-check`, with
-  `if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success') }}`:
-  every push to `main` and a `heavy=true` dispatch, never a pull request. No heavy job runs on
-  Windows today. `just dev-ci visual` installs Chromium with `playwright install --with-deps
-  chromium` plus PlantUML and Graphviz through the Linux package cache.
+  `just dev-ci` then `just ci-static`, no Chromium. `visual-scope` prints `visual=true|false` from
+  `scripts/visual-scope-paths.txt` (always `true` on a push to `main` and a dispatch); `visual` and
+  `visual-2` need it and run when it is `true`. `checks` needs `static, static-windows, security,
+  visual-scope, visual, visual-2, viewer-graph, report` and accepts exactly three skips (`visual`,
+  `visual-2`, `report`) when the scope is `false`. The real VS Code jobs `integration`,
+  `acceptance`, `stress` run on pushes to `main` and `heavy=true` dispatches only (CI rule 13).
+  `test/build/visualScope.test.ts` bundles every entry of the visual stage and fails on an imported
+  file no entry of the list covers.
 - `just preflight`: `ci-static`, `ci-security`, then on Windows it stops ("visual, viewer-graph,
   integration, acceptance, report and gallery stages skipped on Windows; CI runs them").
+- Benches (`requirements/guidelines/project.guidelines.md`): a StRS path is accepted in real VS
+  Code (`@accepts_req` under `test/integration/`), except the StRS whose product is not the editor
+  (CORE-007, CORE-008, TRUST-014), accepted on the closest test under `test/build`,
+  `test/security`, `test/site` or `test/core`. `scripts/check-marker-companions.mjs` holds the
+  exceptions (`ACCEPTANCE_OUTSIDE_VSCODE`, `ACCEPTANCE_OUTSIDE_DIRS`, the `accepts-placement`
+  message and the header comment); `test/build/checkMarkers.test.ts` tests it;
+  `docs/how-we-test.md` names them (its levels table and the "product that is not the editor"
+  paragraph).
 - `playwright-core` and `esbuild` are already devDependencies: the change adds no dependency.
 - `.agents/guidelines/git-commit-allowed-scopes.md` lists `vscode`, `render`, `editor`,
   `frontmatter`; none names the canvas.
@@ -191,8 +216,9 @@ Read under `%LOCALAPPDATA%\copilot\pkg\win32-x64\1.0.107\copilot-sdk\` (types an
 ### 4.1 Starting point and order
 
 - The CR's branch starts after `comment-threads-in-file` is merged (or stacked on its branch when the
-  batch stacks them), then takes the prototype's work from 5209792e. The prototype's files move to
-  the locations below; `prototypes/copilot-canvas/` does not remain.
+  batch stacks them; the Chief of Staff orders 604 first, copilot-canvas-A19), then takes the
+  prototype's work from 5209792e. The prototype's files move to the locations below;
+  `prototypes/copilot-canvas/` does not remain.
 - Comment reading, writing and detection use `comment-threads-in-file`'s parser and edit functions
   (section 3.3), never the JSON sidecar format the prototype writes (copilot-canvas-A1).
 
@@ -240,6 +266,11 @@ Each file stays under 800 lines (constitution, section 2). Generalised from the 
     guarded write against the bytes last read (as the prototype's `rename` does).
   No other path is written; a write elsewhere fails with "The canvas writes only the open
   document." Each edit is written at once (no unsaved buffer in the canvas).
+- **Settings and author (copilot-canvas-A18).** The canvas has no VS Code settings: its
+  configuration port returns every setting's registry default (so `preview.showComments` is on).
+  The author of a comment written from the page is `resolveAuthor` with no `setting` and no
+  `gitName` (the canvas runs no process) and `osUserName` from `os.userInfo().username`; so the
+  operating system user name, else "Anonymous".
 - **Trust (copilot-canvas-A7).** `workspace.trusted` is Copilot's folder trust of the session's
   working directory when the SDK exposes it to the extension, read at `open`; otherwise `false`.
   `capabilities.trust` is `false`. The Driver records in proof 6 which case applies on the verified
@@ -275,21 +306,26 @@ members it uses), so `tsc` and `not-to-unresolvable` need no SDK typings. No exc
 (constitution, section 2); if `just check-boundaries` refuses the layout, the Driver stops and
 reports the exact text. `CONTRIBUTING.md`, "Architecture": one table row for the new folder.
 
-### 4.3 The page bridge: `src/page/canvasBridge.ts`
+### 4.3 The page bridge: `src/page/canvasBridge.ts` (copilot-canvas-A13)
 
-The prototype's `bridge.js` in TypeScript, bundled by `esbuild.mjs` as a classic script
-`out/bundle/canvasBridge.js`, served by the canvas server at `bridge.js` and never loaded by the
-VS Code host. Behaviour unchanged: queue until the event stream opens, reload on a second open
-(the server restarted), the notice banner (`#canvas-host-notice`, `role="alert"`), page state in
-`sessionStorage`.
+The prototype's `bridge.js` in TypeScript. Behaviour unchanged: queue until the event stream opens,
+reload on a second open (the server restarted), the notice banner (`#canvas-host-notice`,
+`role="alert"`), page state in `sessionStorage`.
+
+It is not built by `esbuild.mjs` and never written under `out/bundle/` (which the VSIX ships). The
+canvas build (section 4.4) bundles it, as a classic script, into its own output folder, next to
+`host.cjs`: `<out>/bridge.js`. The default build output inside the repository is
+`out/copilot-canvas/`, and `.vscodeignore` gains `out/copilot-canvas/**`. The canvas server serves
+it at `bridge.js`; the VS Code host never loads it. Proved by test 10.
 
 ### 4.4 Build, install and uninstall (copilot-canvas-A2, A6)
 
-- `scripts/copilot-canvas.mjs build <out>`: esbuild bundles `src/host-copilot-canvas/` into
-  `<out>/host.cjs` (as `build.mjs` does: Node 24, CommonJS, `mystPatchPlugin`, the `js-yaml` shim)
-  and writes `<out>/extension.mjs`, the only file that imports the SDK (`import { joinSession,
+- `scripts/copilot-canvas.mjs build [<out>]` (default `out/copilot-canvas/`): esbuild bundles
+  `src/host-copilot-canvas/` into `<out>/host.cjs` (as `build.mjs` does: Node 24, CommonJS,
+  `mystPatchPlugin`, the `js-yaml` shim) and `src/page/canvasBridge.ts` into `<out>/bridge.js`,
+  writes `<out>/extension.mjs`, the only file that imports the SDK (`import { joinSession,
   createCanvas, CanvasError } from "<specifier>"`, the specifier the live run verifies, section
-  3.2) and hands them to `canvasProvider`. It copies `out/bundle/` to `<out>/assets/`.
+  3.2) and hands them to `canvasProvider`, and copies `out/bundle/` to `<out>/assets/`.
 - `scripts/copilot-canvas.mjs install`: refuses any platform but `win32` with "The Studio canvas is
   supported on Windows only." (copilot-canvas-A4); builds into
   `<copilot config folder>/extensions/studio-canvas/`, the user's extensions folder
@@ -310,7 +346,7 @@ VS Code host. Behaviour unchanged: queue until the event stream opens, reload on
   file in the Studio editor."; actions `status`, `comments`, `reply` keep their names; their input
   schemas use the IDs of section 4.5.
 
-### 4.5 Comment notification and reply (copilot-canvas-A5, A10)
+### 4.5 Comment notification and reply (copilot-canvas-A5, A10, A17)
 
 IDs are those of `comment-threads-in-file` (section 3.3): `threadId` is the `<thread-id>` of the
 `<!-- COMMENT:<thread-id>:thread` block, `commentId` the `id` attribute of a `<comment>` element,
@@ -321,6 +357,13 @@ and also check the parser's form `[A-Za-z0-9_-]{1,64}`.
   the reviewer) produces one notification per new message, after the write succeeded. New messages
   are found by comparing the `(threadId, commentId)` pairs parsed from the Markdown before and after
   the page message.
+- **The `Copilot` label (copilot-canvas-A17).** A page message that would write a comment or reply
+  whose resolved author (section 4.2, after `resolveAuthor`'s cleaning) is `Copilot`, compared
+  without case, is refused before any write, with "A comment from the page cannot be signed
+  Copilot." in the notice banner; nothing is written and nothing is sent. Only the `reply` action
+  writes the `Copilot` label. The label check of the `reply` action stays (a `Copilot` target is
+  refused). A `Copilot` label written into the file by another program is not detected: listed
+  under Limitations (section 4.8).
 - Notifications are on only when the canvas was opened with `notifyComments: true`, as the
   prototype. The message is the prototype's (section 3.1): `instanceId`, `threadId`, `commentId`
   and the mention flag, never the body or the author; the `@copilot` test is the prototype's
@@ -340,9 +383,10 @@ and also check the parser's form `[A-Za-z0-9_-]{1,64}`.
 - Comment bodies and author labels reach the model only through the `comments` action, as data (a
   JSON result), never inserted in the notification prompt.
 
-### 4.6 Tests (constitution, section 3: each fails on the previous code)
+### 4.6 Tests and CI (constitution, section 3: each fails on the previous code)
 
-New folder `test/host-copilot-canvas/`, added to the `test:unit` glob of `package.json`:
+Unit tests in a new folder `test/host-copilot-canvas/`, added to the `test:unit` glob of
+`package.json`:
 
 1. `workspaceFiles.test.ts` (all platforms): a path with `..`, an absolute path, a path outside the
    root, a symbolic link, a hard link, a directory, a non-`.md` file, a file over 512 KiB: refused
@@ -357,13 +401,16 @@ New folder `test/host-copilot-canvas/`, added to the `test:unit` glob of `packag
    action; no `@copilot`: the "do not read or reply" text.
 4. `canvasComments.test.ts` (all platforms; the write goes through an injected writer on
    non-Windows so the comment logic runs everywhere): a thread created by a page message gives one
-   notification with its `t_`/`c_` IDs as written in the Markdown; a reply gives one; an external
-   edit adding a thread gives none; a legacy `<!-- THREAD` reply gives none; `reply` writes a
-   `Copilot` `<comment>` in the same thread block, unresolved; a second `reply` to the same target,
-   also after a new `canvasHost` on the same file, returns `alreadyReplied: true` and the file is
-   unchanged; `reply` to a `Copilot` message, a missing one, an ID outside the parser's form or a
-   resolved thread is refused; the reply produces no notification; opened without
-   `notifyComments`, nothing is sent.
+   notification with its `t_`/`c_` IDs as written in the Markdown; a reply gives one; its author is
+   the injected operating system user name, and "Anonymous" when that is empty; an external edit
+   adding a thread gives none; a legacy `<!-- THREAD` reply gives none; a page comment or reply
+   whose resolved author is `Copilot` (or `copilot`) is refused, the file is unchanged and nothing
+   is sent; `reply` writes a `Copilot` `<comment>` in the same thread block, unresolved; a second
+   `reply` to the same target, also after a new `canvasHost` on the same file, returns
+   `alreadyReplied: true` and the file is unchanged; `reply` to a `Copilot` message, a missing one,
+   an ID outside the parser's form or a resolved thread is refused; the reply produces no
+   notification; opened without `notifyComments`, nothing is sent; the configuration port gives
+   `showComments: true`.
 5. `canvasProvider.test.ts` (all platforms, with a fake `CanvasSdk`): a second `open` with another
    `instanceId` fails with `already_open`; the same `instanceId` returns the same URL; `onClose`
    stops the server; trust is `false` when the fake SDK exposes no folder trust, and follows it when
@@ -371,7 +418,11 @@ New folder `test/host-copilot-canvas/`, added to the `test:unit` glob of `packag
 6. `copilotCanvasScript.test.ts` (all platforms, in `test/build/`): `install` with the platform
    injected as `linux` or `darwin` is refused with the message of section 4.4; `install` into a temp
    config folder writes only `extensions/studio-canvas/` (with `installation.json`); a second
-   `install` is refused; `uninstall` removes it, and refuses a directory without the marker.
+   `install` is refused; `uninstall` removes it, and refuses a directory without the marker; `build`
+   into a temp folder writes `bridge.js` there and nothing under that checkout's `out/bundle/`.
+   It also reads `package.json` and checks that the folder list of `test:unit` names
+   `host-copilot-canvas` and not `copilot-canvas`, and that `test:canvas` runs
+   `out/test/copilot-canvas/` only (copilot-canvas-A14).
 7. `docsCopilotCanvas.test.ts` (all platforms, in `test/site/` or next to the existing docs tests):
    reads `docs/user/copilot-canvas.md` at the head under test and fails on `session-state`,
    `C:\Users\`, `/Users/`, `/home/`, `.github/extensions`.
@@ -379,8 +430,13 @@ New folder `test/host-copilot-canvas/`, added to the `test:unit` glob of `packag
    Windows file handle"): a write on unchanged bytes succeeds; a write after an external save fails
    with "changed externally" and the file keeps the external text; a file held open by another
    writer is retried then written.
-9. `canvasChromium.test.ts` (Windows and Chromium; `chromiumPage.ts`'s skip rule, required by
-   `STUDIO_REQUIRE_CHROMIUM=1` in CI): the prototype's smoke test on a temp copy of
+
+The Chromium test, in its own folder `test/copilot-canvas/`, which no folder of the `test:unit`
+glob matches (copilot-canvas-A14; test 6 holds it):
+
+9. `test/copilot-canvas/canvasChromium.test.ts` (Windows and Chromium; `chromiumPage.ts`'s skip
+   rule, required by `STUDIO_REQUIRE_CHROMIUM=1` in CI): the prototype's smoke test, on the canvas
+   build of section 4.4 written to a temp folder, over a temp copy of
    `test/fixtures/copilot-canvas/` (the prototype's `demo/`, moved: `index.md`, `bars.vl.json`,
    `architecture.drawio`), opened by the relative path `index.md`: the page renders the two Vega
    charts, the draw.io and Mermaid diagrams, the toolbar and the cream theme; an external atomic save
@@ -388,31 +444,59 @@ New folder `test/host-copilot-canvas/`, added to the `test:unit` glob of `packag
    the page; a block edit in the page is on disk; a review comment with `@copilot` made in the page
    is a `COMMENT` thread block in the file and gives one notification without its body; the
    `reply` action's answer is in the same thread block, attributed to `Copilot`, and shows in the
-   page; an edit after an external save is refused and the external text stays. Run by
-   `npm run test:canvas` and excluded from `test:unit`.
+   page; an edit after an external save is refused and the external text stays. It carries
+   `@accepts_req <the new StRS>#S1` (section 4.7) and the `@tests_req` of the SwRS it walks. Run by
+   `npm run test:canvas` (`node scripts/node-test.mjs canvas "out/test/copilot-canvas/**/*.test.js"`).
+   CI rule 12: every wait is on a state the product reports (the page's render echo, the server's
+   event, the write acknowledgment before the disk read, the notification call of the stubbed SDK),
+   never a sleep, a poll for time or a retry; a failed wait reports the page's state and its event
+   trace.
 
-CI and local runs (copilot-canvas-A8):
+The VSIX (copilot-canvas-A13):
 
-- `just ci-canvas`: on Windows, compiles, bundles and runs `npm run test:canvas` with
-  `STUDIO_REQUIRE_CHROMIUM=1`, reports under `out/reports/canvas/`, and ends with
+10. `test/security/builtPackage.test.ts` gains a case: in its temp directory it also runs
+    `scripts/copilot-canvas.mjs build` (default output), then asks the packaging tool for the VSIX
+    files: no listed path is under `out/copilot-canvas/`, none is named `bridge.js`, `host.cjs` or
+    `canvasBridge.*`, and the listed `out/bundle/` files are those the build of `main` lists (the
+    test's existing list of the files the preview loads holds, with nothing added).
+
+CI and local runs (copilot-canvas-A15, which replaces A8; CI rules 4, 6, 7, 8, 11, 12, 13, 16):
+
+- `just ci-canvas`: on Windows, compiles, bundles, builds the canvas and runs `npm run test:canvas`
+  with `STUDIO_REQUIRE_CHROMIUM=1`, reports under `out/reports/canvas/`, and ends with
   `ci-canvas: passed` or `ci-canvas: FAILED` (CI rules 1, 2, 8); elsewhere it prints
   `ci-canvas: skipped, the Studio canvas is Windows only` and exits 0.
 - `just dev-ci canvas`: a new stage that installs only what `ci-canvas` uses (the JavaScript
   dependencies and Playwright Chromium, no PlantUML or Graphviz) (CI rule 4).
-- `.github/workflows/ci.yml`: a new job `canvas`, `runs-on: windows-latest`, `needs: release-check`,
-  the heavy jobs' `if:` (every push to `main` and a `heavy=true` dispatch, never a pull request),
-  `timeout-minutes: 15` (CI rule 11), steps: checkout (with LFS and long paths, as
-  `static-windows`), the toolchain setup of `static-windows`, `just dev-ci canvas`,
-  `just ci-canvas`, and an `if: always()` upload of `out/reports/` named
-  `reports-canvas-attempt-${{ github.run_attempt }}`. It is not in `checks` (pull request jobs) and
-  not in `tag-release`'s needs (section 2).
-- `just preflight`: on Windows, runs `just ci-canvas` after `ci-security` and before its "skipped on
-  Windows" line, so the local gate runs what CI runs (CI rule 7); on Linux it runs it too (the
-  skip line).
+- `.github/workflows/ci.yml`: a new job `canvas`, `runs-on: windows-latest`, `needs: visual-scope`,
+  `if: needs.visual-scope.outputs.visual == 'true'` (as `visual` and `visual-2`: a plain `if`, so a
+  failed `visual-scope` skips it and `checks` fails on it), so it runs on a pull request in the
+  visual scope, on every push to `main` and on a dispatch (CI rule 13: a Chromium test against a
+  simulated host, not a real VS Code window). `timeout-minutes: 15` (CI rule 11). Steps: checkout
+  (with LFS and long paths, as `static-windows`), the toolchain setup of `static-windows`,
+  `just dev-ci canvas`, `just ci-canvas`, and an `if: always()` upload of `out/reports/` named
+  `reports-canvas-attempt-${{ github.run_attempt }}`.
+- `checks` (CI rule 6): `needs` gains `canvas`; the skip rule accepts exactly four skips (`visual`,
+  `visual-2`, `report`, `canvas`) when the scope is `false`, its comment and the
+  `VISUAL_RESULTS`-style line naming the four. `tag-release` needs `checks`, so a red `canvas`
+  blocks a version tag with no change to its own `needs`.
+- `scripts/visual-scope-paths.txt`: a commented block "The Studio canvas (job `canvas`,
+  `just ci-canvas`)" with `src/host-copilot-canvas/`, `test/host-copilot-canvas/`,
+  `test/copilot-canvas/`, `test/fixtures/copilot-canvas/`, `scripts/copilot-canvas.mjs`; the header
+  names the `canvas` job next to `visual` and `visual-2`. `src/page/` and the rest of the source
+  the canvas bundles are already listed. `test/build/visualScope.test.ts` also bundles the canvas
+  build's entries (`src/host-copilot-canvas/` and `src/page/canvasBridge.ts`) and fails on an
+  imported file no entry covers.
+- `.agents/guidelines/ci.guidelines.md`, rule 13: its sentence "Otherwise `visual`, `visual-2` and
+  `report` are skipped" names `canvas` too, and the rule says the `canvas` job runs on Windows.
+  `AGENTS.md`, "CI jobs": `just ci-canvas` (job `canvas`, in the visual scope).
+- `just preflight`: runs `just ci-canvas` after `ci-security`, before its "skipped on Windows" line,
+  so the local gate runs what CI runs on Windows (CI rule 7); on Linux it prints the skip line.
 - `docs/how-we-test.md` (CI rule 16): the levels table gains the canvas row (command
-  `just ci-canvas`, job `canvas`, push to `main` and heavy dispatch, Windows), and its sections and
-  diagram name the job and `test/host-copilot-canvas/`; `test/site/howWeTest.test.ts` passes.
-- Locally, test 9 is part of this CR's proof (section 7, proof 2).
+  `just ci-canvas`, job `canvas`, pull requests in the visual scope, pushes to `main` and
+  dispatches, Windows, marker `@tests_req <SwRS-ID>#S<n>` and `@accepts_req` for the new StRS), and
+  its sections and diagram name the job, `test/host-copilot-canvas/` and `test/copilot-canvas/`;
+  `test/site/howWeTest.test.ts` passes.
 
 The `@copilot` notification through the real app cannot run unattended: it is proved by the live
 run of section 7, proof 6.
@@ -421,21 +505,59 @@ run of section 7, proof 6.
 
 Run as `uv run --no-sync --group requirements okfreq`, per project.guidelines "During a change":
 
-- A new StRS in scope `lifecycle-sync`, `--lifecycle proposed`, next free LIFE id: "A writer edits a
-  workspace Markdown file with Studio inside a Copilot App canvas and discusses it with Copilot".
-  No approved requirement is changed by this change.
+- A new StRS in scope `lifecycle-sync`, `--lifecycle proposed`, the next free LIFE id (written
+  below as LIFE-NNN): "A writer edits a workspace Markdown file with Studio inside a Copilot App
+  canvas and discusses it with Copilot". No approved requirement is changed by this change. Its
+  `scenarios:` holds one entry, `S1`, title "Edit and discuss a file in the Copilot canvas", and
+  its main path is:
+
+  ```markdown
+  #### Path S1: Edit and discuss a file in the Copilot canvas
+
+  1. The writer asked Copilot to open a workspace Markdown file in the Studio canvas
+     - SwRS (open by relative path): the canvas shows the file in the Studio editor
+     - Option SwRS (open by relative path) (refusal): a path outside the workspace or not `.md`
+     - Option SwRS (one canvas at a time) (refusal): a second canvas is refused
+  2. The file is open in the Studio canvas
+     - SwRS (edits written): the writer edits a block and it is in the file
+  3. The edit is in the file
+     - SwRS (external saves refresh): another program saves the file and the canvas shows it
+     - Option SwRS (edit on a changed file refused) (refusal): the edit is refused, the external
+       text stays
+  4. The canvas shows the saved file
+     - SwRS (notification without the text): the writer saves a comment mentioning @copilot
+  5. Copilot was told of the comment
+     - SwRS (Copilot reply, deduplicated): Copilot answers in the same thread
+  6. Copilot's reply is in the same thread, in the file
+  ```
+
+  Each "SwRS (...)" is the ID okfreq assigns to the SwRS of that name below.
+- Its acceptance (copilot-canvas-A16): the canvas is not the VS Code editor, so the path cannot be
+  walked in real VS Code; LIFE-NNN joins the StRS "whose product is not the editor". Test 9 carries
+  `@accepts_req StRS-MDOKFSTUDIO-LIFE-NNN#S1`. Changed together:
+  - `scripts/check-marker-companions.mjs`: `ACCEPTANCE_OUTSIDE_VSCODE` gains `LIFE-NNN`;
+    `ACCEPTANCE_OUTSIDE_DIRS` gains `test/copilot-canvas`; the `accepts-placement` message and the
+    header comment name both.
+  - `test/build/checkMarkers.test.ts`: an `@accepts_req` of LIFE-NNN under `test/copilot-canvas/`
+    passes; the same marker of another StRS there fails `accepts-placement`.
+  - `requirements/guidelines/project.guidelines.md`, "Benches": the exceptions bullet names
+    LIFE-NNN (the Copilot canvas, accepted on the Chromium test under `test/copilot-canvas`).
+  - `docs/how-we-test.md`: the canvas row (section 4.6) and the "product that is not the editor"
+    paragraph name LIFE-NNN.
 - New SwRS, `proposed`, deriving from it, each with `@implements_req` at the code and `@tests_req`
   at each test of section 4.6 (at most three IDs per marker block):
   - `lifecycle-sync`: opening a workspace Markdown file by relative path (refusals included); one
     canvas at a time; edits written to the file; external saves of the file and of its diagram and
     chart files refresh the canvas; an edit on a changed file is refused and the external text is
-    kept; install and uninstall into the user's extensions folder, refused on other platforms.
+    kept; install and uninstall into the user's extensions folder, refused on other platforms; the
+    canvas build stays out of the VSIX.
   - `trust-security`: reads and served resources limited to the workspace root; trust from
     Copilot's folder trust, untrusted when not exposed; page messages checked before use; the
     loopback server's request checks.
   - `review-annotations`: one notification per comment saved from the canvas, without its text,
     with the in-file thread and message IDs; the `Copilot` reply in the same thread, deduplicated
-    from the file, never to itself.
+    from the file, never to itself; a page comment signed `Copilot` refused; the author from the
+    operating system user name, else "Anonymous".
 - Then `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
 ### 4.8 Documentation and guidelines
@@ -454,9 +576,12 @@ Run as `uv run --no-sync --group requirements okfreq`, per project.guidelines "D
   "Trust" section: the canvas follows Copilot's folder trust, or treats the workspace as untrusted
   (which of the two applies on the verified version, from proof 6), and what untrusted restricts. A
   "Limitations" section: Windows only; the canvas SDK is experimental; the guarded write is not
-  crash-atomic; unsaved buffers of other editors are not seen; one canvas at a time; legacy
-  `<!-- THREAD` comments are not delivered to Copilot; the list of section 2; not a sandbox against
-  hostile local processes.
+  crash-atomic; unsaved buffers of other editors are not seen; one canvas at a time; VS Code
+  settings do not apply (defaults; comments shown); the comment author is the operating system user
+  name, not `comments.authorName` or Git `user.name`; a `Copilot` label written into the file by
+  another program is not told apart from Copilot's own replies (the canvas only refuses it from its
+  page); legacy `<!-- THREAD` comments are not delivered to Copilot; the list of section 2; not a
+  sandbox against hostile local processes.
 - `docs/known-limitations.md`: one entry pointing to that section.
 - `.agents/guidelines/git-commit-allowed-scopes.md`: a new scope line, "`canvas`: for the Studio
   editor in a Copilot App canvas (`src/host-copilot-canvas/`, its build and install)"
@@ -480,32 +605,34 @@ Run as `uv run --no-sync --group requirements okfreq`, per project.guidelines "D
 ## 6. Host and default matrix
 
 The behaviour depends on the platform, on `notifyComments` (default off), on the folder trust the
-SDK exposes, and on Chromium being present.
+SDK exposes, on settings (none: defaults) and on Chromium being present.
 
 | Cell | Result | Proved by |
 | --- | --- | --- |
 | Windows, `notifyComments` absent (default) | edit, sync, comment saved; no conversation message | test 4, proof 6 |
 | Windows, `notifyComments: true`, comment with `@copilot` | one message; Copilot replies in the thread | tests 4 and 9, proof 6 |
 | Windows, `notifyComments: true`, comment without `@copilot` | one message saying not to read or reply | test 3, proof 6 |
+| Page comment whose resolved author is `Copilot` | refused, nothing written or sent | test 4 |
+| No settings | defaults: comments shown; author = OS user name, else "Anonymous" | test 4 |
 | Folder trust exposed by the SDK | `workspace.trusted` follows it | test 5 (fake SDK), proof 6 if the verified version exposes it |
 | Folder trust not exposed | untrusted: restricted reads, edits still written | test 5, proof 6 |
 | macOS or Linux, install | refused with the message of section 4.4 | test 6 |
-| Pull request CI (`static`, `static-windows`) | tests 1 to 7 run; 8 runs on Windows only; 9 is not run | the pull request's CI |
-| Heavy run (`canvas` job, windows-latest) | test 9 runs with Chromium required | the first push to `main` or a `heavy=true` dispatch on the branch |
+| Pull request outside the visual scope | tests 1 to 7 and 10 run; 8 on Windows only; `canvas` skipped, `checks` accepts it | the pull request's CI |
+| Pull request in the visual scope, push to `main`, dispatch | also test 9 in job `canvas` (windows-latest, Chromium required); `checks` needs it | the pull request's CI |
+| VSIX | no canvas file, `out/bundle/` unchanged | test 10 |
 
 ## 7. Proof (the evidence the Verifier checks)
 
-1. Tests 1 to 8 fail on `main` (no canvas host) and, where they differ from the prototype (the
-   durable deduplication, the general workspace reads, the path input, the in-file IDs, the
-   install target), on the prototype's code; they pass at the head.
+1. Tests 1 to 8 and 10 fail on `main` (no canvas host, no canvas build) and, where they differ from
+   the prototype (the durable deduplication, the general workspace reads, the path input, the
+   in-file IDs, the `Copilot` label refusal, the install target), on the prototype's code; they
+   pass at the head.
 2. `npm run test:canvas` (and `just ci-canvas`) passes on Windows with Chromium at the head (log).
 3. `just check` passes: boundaries with the new rules and no new exception, file sizes, unused
-   exports, markers.
+   exports, markers (with the new acceptance exception).
 4. `just requirements-update` committed; `okfreq validate --check-links --project-root .` passes.
 5. `just preflight` passes on Windows (static, security and canvas stages); CI green on the pull
-   request; a `gh workflow run ci.yml --ref <branch> -f heavy=true` run is green on the `canvas` job
-   before the pull request is marked ready (the job's first run: what it alone proves is Chromium
-   on windows-latest through `just dev-ci canvas`, and the Windows runner's `fs.watch` timing).
+   request, the `canvas` job included (the change touches the visual scope), and `checks` green.
 6. A live run in the Copilot App on Windows, from a clean `just copilot-canvas-install` into the
    user's extensions folder, in a session opened on a test workspace (not a private document): open
    a nested Markdown file by path; a second `open` is refused; edit a block; save the file from VS
@@ -529,5 +656,6 @@ three, the Driver stops and the failure is reported to the owner; no workaround 
 
 ## 8. Questions for the Chief of Staff
 
-None: the six questions of the first version of this specification are ruled in
-[02-answers.md](02-answers.md), copilot-canvas-A6 to A12.
+None: the questions of the first version of this specification are ruled in
+[02-answers.md](02-answers.md) (copilot-canvas-A6 to A12), and the spec-critic's findings in
+copilot-canvas-A13 to A19.
