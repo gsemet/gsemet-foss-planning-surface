@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Eval audit misses a CLI run through a shell function",
+  "summary": "The audit does not see chantier run through a shell function: false J14 failure and a partial C9 check in run 8.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "4d1b5effc5524fb7f3c10661fe9172040c47e5172d87f6f5627aa4530ba17619"
+  },
+  "summarized": "2026-12-03T18:19:47Z"
+}

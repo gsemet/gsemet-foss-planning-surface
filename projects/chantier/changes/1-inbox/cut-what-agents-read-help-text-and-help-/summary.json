@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Cut what agents read: help text and help round trips",
+  "summary": "Run 8 read 858k characters of help in 297 requests: shorten the most asked topics, say the needed line in the CLI, remove usage errors; start text does not grow.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "ba806a5686df8e3bcc7f2cc2d9cc2632dad6e5a8f4e5d684b991433fc5c48805"
+  },
+  "summarized": "2026-12-03T18:19:46Z"
+}

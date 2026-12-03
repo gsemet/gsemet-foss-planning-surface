@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Never start a worker as a full thread",
+  "summary": "A worker started as a thread costs about twice a native subagent: find why Drivers did it, and make host rows and Driver cards rule it out.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "2ecc4bca75a742c0993af834c6f9e06e2d4f325d65fcbf948b18489e4b323092"
+  },
+  "summarized": "2026-12-03T18:19:45Z"
+}

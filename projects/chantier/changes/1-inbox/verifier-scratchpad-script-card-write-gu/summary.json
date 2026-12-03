@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Verifier scratchpad script: card, write guard and audit disagree",
+  "summary": "A verifier wrote a script in its scratchpad: the card forbids it, the write guard allows it. Choose one rule for card, guard and audit.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "e07d786705728982958d3f5505bfc5a6f577a89e118ad33cb8c871f4053c8024"
+  },
+  "summarized": "2026-12-03T18:19:48Z"
+}

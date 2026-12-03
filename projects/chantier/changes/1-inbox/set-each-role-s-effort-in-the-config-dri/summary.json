@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Set each role's effort in the config; Drivers at medium",
+  "summary": "An effort setting per role and host beside the model, applied at an agent's start; the four Driver roles ship at medium, the others unchanged.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "14f49c6be079c3c2db0df4e75134453bfae19e3e00d855edb54db4caad9c077d"
+  },
+  "summarized": "2026-12-03T18:19:44Z"
+}
