@@ -207,8 +207,10 @@ def cell4(out: list[str]) -> None:
         raise AssertionError("the gate never took its slot")
 
     try:
-        held(r, lease_env=SHORT, before_merge=start_gate)
+        start_gate(held(r, lease_env=SHORT))
         time.sleep(3)
+        for ln in logs.read_text("utf-8", "replace").splitlines()[-12:]:
+            r.say(f"  gate| {ln}")
         r.say("## cell 4b: held Driver, no file, lease past its expiry, kept by a running long gate")
         r.say(f"gate process alive: {procs[0].poll() is None}; now {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}")
         r.state()
