@@ -1,0 +1,32 @@
+_ test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path[meta-foreman-runs] _
+    def test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path(
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-32152/test_a_running_agent_passed_be0/proj')
+tmp_path = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-32152/test_a_running_agent_passed_be0')
+E           AssertionError: C:\\Users\\gaeta\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-32152\\test_a_running_agent_passed_be0
+E           assert 'C:\\\\Users...t_passed_be0' not in '{\n  "schem...s written.\n'
+E             'C:\\\\Users\\\\gae...ng_agent_passed_be0' is contained here:
+E               script": "C:\\Users\\gaeta\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-32152\\test_a_running_agent_passed_be0\\claude-projects\\C--Users-gaeta-AppData-Local-Temp-pytest-of-gaeta-pytest-32152-test-a-running-agent-passed-be0-proj\\uuid-now.jsonl",
+_ test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path[meta-driver-runs] _
+    def test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path(
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-32152/test_a_running_agent_passed_be1/proj')
+tmp_path = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-32152/test_a_running_agent_passed_be1')
+E           AssertionError: C:\\Users\\gaeta\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-32152\\test_a_running_agent_passed_be1
+E           assert 'C:\\\\Users...t_passed_be1' not in '{\n  "schem...s written.\n'
+E             'C:\\\\Users\\\\gae...ng_agent_passed_be1' is contained here:
+E               script": "C:\\Users\\gaeta\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-32152\\test_a_running_agent_passed_be1\\claude-projects\\C--Users-gaeta-AppData-Local-Temp-pytest-of-gaeta-pytest-32152-test-a-running-agent-passed-be1-proj\\uuid-now\\subagents\\agent-held-1.jsonl",
+_ test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path[chief-meta-driver-runs] _
+    def test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path(
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-32152/test_a_running_agent_passed_be2/proj')
+tmp_path = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-32152/test_a_running_agent_passed_be2')
+E           AssertionError: C:\\Users\\gaeta\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-32152\\test_a_running_agent_passed_be2
+E           assert 'C:\\\\Users...t_passed_be2' not in '{\n  "schem...s written.\n'
+E             'C:\\\\Users\\\\gae...ng_agent_passed_be2' is contained here:
+E               script": "C:\\Users\\gaeta\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-32152\\test_a_running_agent_passed_be2\\claude-projects\\C--Users-gaeta-AppData-Local-Temp-pytest-of-gaeta-pytest-32152-test-a-running-agent-passed-be2-proj\\uuid-now\\subagents\\agent-held-1.jsonl",
+_____ test_two_running_files_of_one_agent_passed_by_its_name_keep_no_path _____
+    def test_two_running_files_of_one_agent_passed_by_its_name_keep_no_path(world: World) -> None:
+FAILED skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py::test_no_flag_passes_a_running_agent_or_the_stack_agent
+FAILED skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py::test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path[meta-foreman-runs]
+FAILED skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py::test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path[meta-driver-runs]
+FAILED skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py::test_a_running_agent_passed_beside_an_unread_meta_json_keeps_no_path[chief-meta-driver-runs]
+FAILED skills/chantier/scripts/cli/tests/test_close_stopped_unreadable.py::test_two_running_files_of_one_agent_passed_by_its_name_keep_no_path
+5 failed, 14 passed in 10.58s
