@@ -1,0 +1,16 @@
+agent-a06e80bfadf841004.meta.json 2026-12-03T20:40:08.935Z {'agentType': 'chantier:investigator', 'requestShape': 'foreground', 'model': 'claude-sonnet-5-5', 'modelNotNamed': True, 'toolUseId': 'toolu_01DwPEjQKQt3JWB9r14b2w2N'} {'claude-sonnet-5-5': 47} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning 
+agent-a744489a2efd8e01d.meta.json 2026-12-03T20:58:43.611Z {'agentType': 'chantier:inspector', 'requestShape': 'foreground', 'model': 'claude-sonnet-5-5', 'modelNotNamed': True, 'toolUseId': 'toolu_01JRFeB7nrviRHvXfpZ8L3BZ'} {'claude-sonnet-5-5': 14} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-su 
+agent-a26ea7239e82083dd.meta.json 2026-12-03T20:45:39.497Z {'agentType': 'chantier:coder', 'requestShape': 'foreground', 'model': 'opus', 'modelNotNamed': None, 'toolUseId': 'toolu_01L1HsBGMPhpJEQzhgShYWtq'} {'claude-opus-5-5': 59} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-surfac 
+agent-aa693fe17e4d65e5e.meta.json 2026-12-03T21:00:04.725Z {'agentType': 'chantier:coder', 'requestShape': 'foreground', 'model': 'opus', 'modelNotNamed': None, 'toolUseId': 'toolu_01UR4zJXNahFVxK146ZY1276'} {'claude-opus-5-5': 23} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-surfac 
+agent-aebffef2f11337af4.meta.json 2026-12-03T21:08:18.485Z {'agentType': 'chantier:inspector', 'requestShape': 'foreground', 'model': 'claude-sonnet-5-5', 'modelNotNamed': True, 'toolUseId': 'toolu_015akSG3KLUpQSYEmoyXvQxC'} {'claude-sonnet-5-5': 15} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-su 
+agent-a660d6eee219a0d59.meta.json 2026-12-03T21:19:51.182Z {'agentType': 'chantier:coder', 'requestShape': 'foreground', 'model': 'opus', 'modelNotNamed': None, 'toolUseId': 'toolu_01VJkQ4GsKdMfWoRUWW9XFtC'} {'claude-opus-5-5': 31} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-surfac 
+agent-a400c65dfb657a383.meta.json 2026-12-03T21:25:18.378Z {'agentType': 'chantier:inspector', 'requestShape': 'foreground', 'model': 'claude-sonnet-5-5', 'modelNotNamed': True, 'toolUseId': 'toolu_015M3EEnPSGFrX5ipG5kwQLC'} {'claude-sonnet-5-5': 19} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-su 
+agent-a4339c45efbf542a0.meta.json 2026-12-03T21:44:37.547Z {'agentType': 'chantier:verifier', 'requestShape': 'foreground', 'model': 'claude-sonnet-5-5', 'modelNotNamed': True, 'toolUseId': 'toolu_01ASP9SjFDEGuGC15dWF3uBd'} {'claude-sonnet-5-5': 25} 
+writes: C:/Users/gaeta/Projets/chantier.worktrees/batch-33-CR-575; C:/Users/gaeta/Projets/gsemet-foss-planning-sur 

@@ -1,4 +1,3 @@
-C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\575-never-start-a-worker-as-a-full-thread\work\scratch\base\skills\chantier\scripts\cli\src\chantier\__init__.py
 host: t3code (this session)
 start-generic-agent: Start a generic agent (untested)
   `delegate_task` starts every child directly from its `task` prompt with no wrapper agent file (see `start-driver`).
