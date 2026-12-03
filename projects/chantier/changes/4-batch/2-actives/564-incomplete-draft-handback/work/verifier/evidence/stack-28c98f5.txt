@@ -1,0 +1,19 @@
+The stack under PR 555, read at head 28c98f5
+
+$ git log --format="%h %s" origin/main..HEAD
+28c98f51 fix(cli): refuse a ready hand-back that lacks the draft or gaps text
+33a8fb0f fix(build): a checkout's plugin build runs the code the checkout holds
+c5844541 fix(brief): give the retro critic the retro's points, numbered
+5f9ac1c1 fix(cli): a repeated `order merged` records nothing
+
+$ gh pr view <n> --json number,state,baseRefName,headRefName,headRefOid
+#553 OPEN head 5f9ac1c chantier/batch-33/cr-563-t3-code-leaves-no-merged-worktree-a-repe -> base main
+#554 OPEN head c584454 chantier/batch-33/cr-567-the-retro-critic-s-brief-carries-the-ret -> base chantier/batch-33/cr-563-t3-code-leaves-no-merged-worktree-a-repe
+#556 OPEN head 33a8fb0 chantier/batch-33/cr-568-a-plugin-mode-call-from-a-checkout-runs- -> base chantier/batch-33/cr-567-the-retro-critic-s-brief-carries-the-ret
+
+$ gh api repos/gsemet/chantier/issues/556/timeline (base and head events)
+base_ref_changed	2026-12-03T09:49:17Z
+head_ref_force_pushed	2026-12-03T09:49:23Z
+
+$ gh pr view 555 --json body: the sentence under Summary
+This branch sits on top of #556, which sits on #553. Until they are merged, the diff against `main` also shows their commits; only the last commit is this change.
