@@ -1,0 +1,16 @@
+E         
+E         Right contains one more item: 'c:/users/u/appdata/local/temp/claude/slug/5f0c2d4e/scratchpad/a.py'
+E         Use -v to get more diff
+
+skills\chantier\scripts\cli\tests\test_eval_audit_readers.py:237: AssertionError
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[C:/Users/u/AppData/Local/Temp/claude/slug/5f0c2d4e/scratchpad/run.log-True]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[C:\\Users\\u\\AppData\\Local\\Temp\\claude\\slug\\5f0c2d4e\\scratchpad\\page.html-True]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[/tmp/claude-1000/slug/5f0c2d4e/scratchpad/out.txt-True]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[C:/Users/u/AppData/Local/Temp/claude/slug/5f0c2d4e/scratchpad/scripts/fetch_images.py-False]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[C:/Users/u/AppData/Local/Temp/claude/slug/5f0c2d4e/scratchpad/work/probe.SH-False]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[C:/Users/u/AppData/Local/Temp/claude/slug/5f0c2d4e/scratchpad/../out.txt-False]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[/repo/cr/work/scratch/probe.py-True]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_scratchpad_write_passes_unless_it_is_a_script[/repo/src/a.log-False]
+FAILED skills/chantier/scripts/cli/tests/test_eval_audit_readers.py::test_a_shell_write_of_a_script_in_a_scratchpad_is_seen[a.py-True]
+9 failed, 60 passed in 0.92s
