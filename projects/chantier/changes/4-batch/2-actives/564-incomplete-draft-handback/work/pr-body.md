@@ -48,6 +48,7 @@ Grade: 2
 - Presence only. A text cut at `;` by an unquoted shell call is accepted when what is left is not empty.
 - A gap written as prose under Known gaps is not seen. The template asks for one bullet per gap.
 - No run with real agents has yet shown one reading the new refusals. An evaluation run would close this.
+- The long test scenario was not run in full on Windows for this change. The pipeline runs it on Linux.
 
 <details>
 <summary>Details</summary>
@@ -72,11 +73,13 @@ A ready hand-back that lacks a required text is refused with the part to add. A 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] Local gates at `3964965`: `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
 - [ ] Evidence: before and after
-- [ ] Review
+- [x] Review: approved at `3964965`
 - [ ] Verified
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ## Internal references
 
