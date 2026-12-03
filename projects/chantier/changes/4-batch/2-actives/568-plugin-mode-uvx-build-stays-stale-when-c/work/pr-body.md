@@ -63,6 +63,7 @@ Grade: 2
 - `pyproject.toml`: the wheel no longer selects the package; it sets `bypass-selection`, `dev-mode-dirs` and a custom build hook.
 - `scripts/hatch_build.py` (new): the build hook.
 - `AGENTS.md`, `CONTRIBUTING.md`, `skills/chantier/references/topics/board-restart.md`: the texts that stated the cached build now state the live checkout.
+- `skills/chantier/references/hosts/claude-code.md`: the row of the `uvx` allow rule now says that, for a checkout, the rule lets through the checkout's code as it stands at each call.
 - `skills/chantier/scripts/cli/tests/test_launch_modes.py`: the test of those texts follows them.
 - `scenario/run_scenario.py`, `scenario/README.md`: one new case, `checkout_build`, in the `parallel` unit.
 
