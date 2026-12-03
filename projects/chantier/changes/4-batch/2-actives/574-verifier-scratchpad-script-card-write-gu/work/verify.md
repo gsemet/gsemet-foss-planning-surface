@@ -109,3 +109,15 @@ Remark, not a failure: the first table row's "Audit before: fails by file edit" 
 The code claims 1-6 stand as judged at 12e930c.
 
 NOT VERIFIED
+
+## 11. Fourth description pass, on the body posted again (12e930c)
+
+Command: `gh pr view 569 --json headRefOid,body` (head 12e930ccc71d2ee4e149fb47805c560cad6bd2de), `gh pr view 569 --json body -q .body | diff --strip-trailing-cr - work/pr-body.md` (one trailing blank line only), `gh pr checks 569`, `help verifier-description`. No code probe, no gate rerun.
+
+- The failure of section 10 is fixed: Impacts reads "On Claude Code, a worker or CR Driver that tries to write a script in its scratchpad is now refused"; the first Known gaps bullet limits the guard to Claude Code, the workers and the CR Driver, and names T3 Code, Copilot, the release, stack and QA drivers and the main session. This agrees with the `write-guard` rows cited in section 10. The Summary and the table's "Guard now" column are read with that bullet.
+- The audit gaps of sections 8 and 9 remain in Known gaps. The remark of section 10 (release driver in "Audit before") is covered by the known gap marked "(unchanged)".
+- `gh pr checks 569`: just check (ubuntu, macos, windows), just eval-dry-run and just scenario (ubuntu) pass at this head.
+- Review, gates and test boxes as in section 8. No image, no STALE mark; role names appear only as what the change affects.
+- Claims 1-6 carried from 12e930c: same head, nothing moved.
+
+VERIFIED
