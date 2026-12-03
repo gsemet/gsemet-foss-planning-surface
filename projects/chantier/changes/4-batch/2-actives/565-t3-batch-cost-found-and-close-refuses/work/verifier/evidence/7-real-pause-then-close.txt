@@ -1,0 +1,18 @@
+[base] no-priced-call: pause -> exit 0; recorded batch.json summary: ['Spent: unknown (no priced calls in Foreman transcript: <world>\\cp\\p\\uuid-fore.jsonl)']
+[base]   close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+[base]   archived files scanned: 1; with private strings: {}
+[head] no-priced-call: pause -> exit 0; recorded batch.json summary: ['Spent: unknown (no priced calls in Foreman transcript: <world>\\cp\\p\\uuid-fore.jsonl)']
+[head]   close --unpriced --yes -> exit 0: closed batch-01: its files are deleted, 0 CRs archived
+[head]   archived files scanned: 2; with private strings: {}
+[base] gone: pause -> exit 0; recorded batch.json summary: ['Spent: unknown (Foreman transcript not found: <world>\\cp\\<world>-slug-r\\uuid-fore.jsonl)']
+[base]   close --yes -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore cannot be read: the file is missing (<world>\cp\<world>-slug-r\uuid-fore.jsonl). Nothin
+[base]   archived files scanned: 1; with private strings: {}
+[head] gone: pause -> exit 0; recorded batch.json summary: ['Spent: unknown (Foreman transcript not found: <world>\\cp\\<world>-slug-r\\uuid-fore.jsonl)']
+[head]   close --unpriced --yes -> exit 2: error: cannot close batch-01, something still runs: transcript uuid-fore cannot be read: the file is missing (<world>\cp\<world>-slug-r\uuid-fore.jsonl). Nothin
+[head]   archived files scanned: 1; with private strings: {}
+[base] none-recorded: pause -> exit 0; recorded batch.json summary: ['Spent: unknown (no Foreman transcript recorded)']
+[base]   close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no Foreman transcript recorded). Nothing was deleted.
+[base]   archived files scanned: 1; with private strings: {}
+[head] none-recorded: pause -> exit 0; recorded batch.json summary: ['Spent: unknown (no Foreman transcript recorded)']
+[head]   close --unpriced --yes -> exit 0: closed batch-01: its files are deleted, 0 CRs archived
+[head]   archived files scanned: 2; with private strings: {}

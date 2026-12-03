@@ -1,0 +1,5 @@
+[head] close --unpriced --yes -> exit 0; closed_unpriced in record: True
+[base after revert] status -> exit 2: error: no running batch: run `chantier open` first; last closed: batch-01
+[base after revert] validate -> exit 0: no error, no gap (1 CRs)
+[base after revert] cost --batch batch-01 -> exit 2: error: unknown batch batch-01
+[base after revert] open --default-branch main --mode parallel -> exit 0: opened batch-02 on claude: no CR, paused, 4 slots, parallel, steering foreman

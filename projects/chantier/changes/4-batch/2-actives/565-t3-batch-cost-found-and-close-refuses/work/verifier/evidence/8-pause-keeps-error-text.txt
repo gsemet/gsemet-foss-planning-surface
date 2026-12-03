@@ -1,0 +1,8 @@
+[base] pause -> exit 0; planning files holding the transcript's full path: ['4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json']
+[base]   batch.json summary[0]: Spent: unknown (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl)
+[base] status --refresh -> exit 4; files holding it: []; summary: None
+[base]   printed: ['spend not updated: no priced calls in Foreman transcript: <world>\\cp\\p\\uuid-fore.jsonl']
+[head] pause -> exit 0; planning files holding the transcript's full path: ['4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json']
+[head]   batch.json summary[0]: Spent: unknown (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl)
+[head] status --refresh -> exit 4; files holding it: []; summary: None
+[head]   printed: ['spend not updated: no priced calls in Foreman transcript: <world>\\cp\\p\\uuid-fore.jsonl']
