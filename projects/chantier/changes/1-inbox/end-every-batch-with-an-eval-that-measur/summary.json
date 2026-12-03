@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "End every batch with an eval that measures cost",
-  "summary": "The eval kit prints a cost scorecard from a run's transcripts (first-call tokens, effort, card/brief/help characters, help requests, commands, errors, calls and dollars per role and CR, worker threads) against baseline run 8, with the batch's targets; every chantier batch ends with that eval.",
+  "summary": "The eval kit prints a cost scorecard from a run's transcripts (first-call tokens, effort, card/brief/help text, help requests, commands, errors, calls and dollars per role and CR, worker threads, quality verdicts, wall time) against run 8, with the batch's targets; every batch ends with it.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "7a64acb560c3d252b9dab4288e22c4a03f6fd2d02d846fcf3db172e6ee959c6a",
-    "03-change-spec.md": "9586e42dce60282e64e136cbb758449d36503f9096fe10e65797329daaa51611",
+    "02-answers.md": "5d63bcc3bdae024f35f4bca17acdc4d3fc69595ab5907b76901f43c8a0e7fcb0",
+    "03-change-spec.md": "20024a8d4040bd6fc10006186b61dcfc51116b28404c7229666f0e672666a068",
     "intake/cost-study-2026-12-03.md": "c363ece3af66b08d8e1e0bdbc51a680b60515570d78cca2c58709dcdb6b98fd8",
     "intake/request.md": "54321899428750484a1d242e547878263400392915423a32c7a9a9759f96538f"
   },
-  "summarized": "2026-12-03T18:38:19Z"
+  "summarized": "2026-12-03T18:43:42Z"
 }

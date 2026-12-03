@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Set each role's effort in the config; Drivers at medium",
-  "summary": "A per-role, per-host effort key beside the model in chantier.yaml, printed by playbook and team lines, set by /chantier:configure, applied at start by Claude Code and T3 Code, refused on Copilot; the four Driver roles ship at medium, others unchanged.",
+  "summary": "A per-role, per-host effort key beside the model in chantier.yaml, printed by playbook, set by /chantier:configure, passed at start on Claude Code and T3 Code, refused on Copilot; the four Drivers ship at medium from config only; workers keep their host's default.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "bf714f3e55de1bfde6a543d8d4d1c0e211c7dc249b4e580951449531231747bc",
-    "03-change-spec.md": "2db571962c966df2c7976f7294a22835f6528a0a7871eaac389d1c70c011de7e",
+    "02-answers.md": "80b51b6a13e66055faee7ca33de950c04f94727485efa0b102f10036311af38d",
+    "03-change-spec.md": "a7ba9486f7a770f1abeb8699ff7590d142c20cd814dc6b9ccd8cc11dcb4dc9c0",
     "intake/request.md": "14f49c6be079c3c2db0df4e75134453bfae19e3e00d855edb54db4caad9c077d"
   },
-  "summarized": "2026-12-03T18:38:11Z"
+  "summarized": "2026-12-03T18:42:51Z"
 }
