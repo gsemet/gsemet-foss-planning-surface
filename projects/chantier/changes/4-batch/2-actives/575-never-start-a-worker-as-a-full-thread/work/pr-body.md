@@ -1,6 +1,6 @@
 ## Summary
 
-On T3 Code, the host instructions gave one way to start both a Driver (the agent that takes one change to a pull request) and its workers (coder, inspector, verifier and others): `delegate_task`, which opens a full T3 thread. Every agent seen starting workers as threads had read this line (others read it and still started them natively), and a worker thread costs about twice as much as a native subagent. The instructions now tell the two apart: Drivers stay threads, workers are native `Agent` subagents.
+On T3 Code, the host instructions gave one way to start both a Driver (the agent that takes one change to a pull request) and its workers (coder, inspector, verifier and others): `delegate_task`, which opens a full T3 thread. Every Driver seen starting workers as threads had read this line (others read it and still started them natively), and a worker thread costs about twice as much as a native subagent. The instructions now tell the two apart: Drivers stay threads, workers are native `Agent` subagents.
 
 ## Deliverables
 
@@ -33,6 +33,7 @@ Grade: 1
 
 ## Known gaps
 
+- The scenario suite was not run on Windows for this change: it runs once, on the top of the stack of changes it belongs to.
 - The row of models that is marked proved now also states how a `<provider>/<model>` setting of the parent's own provider is passed natively; that route was not tried, and the proof notes of that row do not say so.
 - The agents-and-models page names Drivers and workers on T3 Code but no longer says that the specification writer, specification critic and retrospective critic still start as threads, as their own instructions say.
 - Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, and a worker's fallback model.
@@ -61,10 +62,10 @@ Workers on T3 Code run as native subagents, with their agent file's tools, conte
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: not run yet
-- [ ] Evidence: not captured yet
-- [ ] Review: not approved yet
+- [x] New or changed tests (they fail on the previous code): one test of the T3 Code start rows at `b1dc84e`
+- [x] Local gates at `b1dc84e`: `just check` pass (3731 passed, 39 skipped), Windows
+- [x] Evidence: before at `181d203`, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts recorded in the host's proof notes (made before this commit)
+- [x] Review: approved at `181d203` (carried to `b1dc84e` by a clean rebase)
 - [ ] Verified: not yet
 - [ ] CI green: not yet
 
