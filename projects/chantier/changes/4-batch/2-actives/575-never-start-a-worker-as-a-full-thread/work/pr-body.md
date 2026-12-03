@@ -33,12 +33,9 @@ Grade: 1
 
 ## Known gaps
 
-- The independent verification did not pass: the host's proof notes say the no-model native start ran "the agent file's model, not the parent's", but the parent ran the same model in that start. The behaviour holds in another recorded start that the notes do not cite.
-- The instructions marked proved also say an agent the user named is passed as printed; that was not tried, and the proof notes do not say so.
 - The scenario suite was not run on Windows for this change: it runs once, on the top of the stack of changes it belongs to.
-- The row of models that is marked proved now also states how a `<provider>/<model>` setting of the parent's own provider is passed natively; that route was not tried, and the proof notes of that row do not say so.
 - The agents-and-models page names Drivers and workers on T3 Code but no longer says that the specification writer, specification critic and retrospective critic still start as threads, as their own instructions say.
-- Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, and a worker's fallback model.
+- Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, a worker's fallback model, an agent the user named (passed as printed), and a `<provider>/<model>` setting of the parent's own provider.
 - That `opus` names `claude-opus-5-5` rests on one start's transcript, not on a read of the alias table.
 - **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The two native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
 
