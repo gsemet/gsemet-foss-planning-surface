@@ -1,0 +1,47 @@
+# Retro points: batch-33, CR-563 to CR-571
+
+- [chantier] A stack top whose local long gate was only carried from a head without the CR below was shown `passed`, and the stack-ready ask went out on it although the project's AGENTS.md asks a real run at the top's head: when a project rule asks the top a local run, `status` and `next` say it is still owed while the pass is carried across a new CR below.
+  - evidence: events.jsonl 3490 (ask A-19), 3491 (take stack 19), 3494 (gate CR-571 pass b0ee214); 3-done/571-*/work/gates/20261203-162208.log
+  - home: next: or state line
+  - count: 1 ask held by the Chief of Staff, 1 extra stack driver and gate run
+  - why not code: it is code
+- [chantier] Drivers hand back with `--no-gate`, citing AGENTS.md's sentence on the pipeline job, for a CR that owes the local Windows run, or on CRs "to stack above" that never did: CR-571 was taken back for a second Driver, and CR-566 merged with no full local Windows long gate. `handback` and `judge` say the local run is owed unless a CR stands above it in a forge stack.
+  - evidence: events.jsonl 3399 (CR-571 hand-back), 3405 (take CR-571); STATUS.md and `status`, CR-566 line (long gate exempt)
+  - home: refusal
+  - count: 2 CRs
+  - why not code: it is code
+- [chantier] `next stack --lease <n>`, which the stack-driver card writes, answers `error: unknown CR stack in batch batch-33`: the command accepts `stack`, or the card drops it.
+  - evidence: events.jsonl 3348, 3499
+  - home: CLI
+  - count: 2 stack drivers reported it (leases 17 and 19)
+  - why not code: it is code
+- [chantier] A stack driver passes its stack lease to a CR's `ship` or `gate`, is told `claim lost … stop now`, and goes on after judging by itself that its own lease is live: the refusal says the lease number is the stack's and names the form to run.
+  - evidence: events.jsonl 2952, 3487, 3499
+  - home: refusal
+  - count: 3 times (leases 13, 18, 19)
+  - why not code: it is code
+- [chantier] An ended stack driver stays recorded and `next` says nothing due while `forge-stack show` fails its checks: `next` asks for `agents set stack -` once the stack driver has handed back.
+  - evidence: events.jsonl 3055 (take stack 14: check 2, missing #556 #555)
+  - home: next: or state line
+  - count: 1 stall seen
+  - why not code: it is code
+- [chantier] After a stack merged whole, `order merged` of the bottom CR says `restack owed` for the CR above, which the forge had already shown merged with it: no restack line for a CR the forge journal holds merged.
+  - evidence: forge-journal.jsonl (CR-571 landed with CR-570 at 2026-12-03T15:32:18Z); events.jsonl, `order merged` of CR-570 then CR-571
+  - home: next: or state line
+  - count: 1 stack merge
+  - why not code: it is code
+- [chantier] `help ci` tells a Driver to wait with `gh pr checks --watch`, which T3 Code forbids a delegated child: CR-566's Driver recorded a pipeline wait and ended, and the Foreman had to wake it. The T3 Code host row says how a Driver waits for CI.
+  - evidence: events.jsonl 3245, 3285 (wait w1 on CR-566)
+  - home: help topic
+  - count: 1 CR
+  - why not code: the host's wait rule is text the Driver reads
+- [chantier] refused `rm -rf "$B/$T"` and another `rm` on a variable path (Claude Code's removal safety check): the Verifier card says to remove scratch folders only by a literal absolute path, or not at all.
+  - evidence: 3-done/566-*/work/verifier/verify-ef8263c.md; 3-done/568-*/work (Verifier's report)
+  - home: card line
+  - count: 2 CRs
+  - why not code: the host refuses; the agent writes the command
+- [chantier] refused `rm -rf <work>/verifier/../scratch/e3` (Claude Code's removal safety check): scratch paths the CLI and cards give carry no `..`, and leftovers are left to the end of the CR.
+  - evidence: 3-done/570-*/work/verifier/refused-removal.log; events.jsonl 3453
+  - home: card line
+  - count: 1 CR; scratch/e3 and e3b left
+  - why not code: the host refuses; the agent writes the command
