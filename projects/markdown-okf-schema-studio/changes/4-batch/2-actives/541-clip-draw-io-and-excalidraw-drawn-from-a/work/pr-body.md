@@ -6,11 +6,11 @@ Studio draws draw.io diagrams and Excalidraw drawings kept in their own files, b
 
 The clip, filmed with extension 1.14.1 installed from the Marketplace:
 
-![A Markdown document in the text editor beside Studio: the drawio and excalidraw directives each name a file, Studio draws the flow and the hand-drawn sketch, and when the draw.io file is saved again with a Review step the flow is drawn again](https://github.com/gsemet/markdown-okf-schema-studio/raw/4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.gif)
+![A Markdown document in the text editor beside Studio: the drawio and excalidraw directives each name a file, Studio draws the flow and the hand-drawn sketch, and when the draw.io file is saved again with a Review step the flow is drawn again](https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.gif)
 
-- MP4: https://github.com/gsemet/markdown-okf-schema-studio/raw/4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.mp4
-- WebM: https://github.com/gsemet/markdown-okf-schema-studio/raw/4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm
-- Storyboard: [clip.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661/docs/demo-video/clips/drawio-excalidraw-files/clip.md)
+- MP4: https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.mp4
+- WebM: https://github.com/gsemet/markdown-okf-schema-studio/raw/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/drawio-excalidraw-files.webm
+- Storyboard: [clip.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/146e768040e1accf25f223c748bb8f94fdb82c15/docs/demo-video/clips/drawio-excalidraw-files/clip.md)
 
 | Time | Caption | What shows |
 | --- | --- | --- |
@@ -33,20 +33,22 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 
 ## Test plan
 
-- [x] New or changed tests at `4cd2203` (storyboard, stage, check and site tests; they fail without the shipped clip files)
-- [x] Requirements at `4cd2203`: No behaviour change (two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
-- [x] Changelog at `4cd2203`: No user-facing change (no `feat` or `fix` commit)
-- [x] Local gates at `4cd2203`: `just preflight` passes on Windows (static and security stages): unit 5881 pass, 8 skipped, 0 fail; clip kit 70; security scan 0 blocking findings
-- [x] Review at `4cd2203`: an independent review approved it
-- [x] CI green at `4cd2203` (`checks`, `static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
+The branch is one commit, `146e768`. Its earlier commits were squashed into it without changing a file, so a check marked "carried" ran on the same files before the squash.
+
+- [x] New or changed tests (storyboard, stage, check and site tests): pass at `146e768`; that they fail without the shipped clip files was shown at `146e768` (carried from `4cd2203`)
+- [x] Requirements at `146e768`: No behaviour change (two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
+- [x] Changelog at `146e768`: No user-facing change (no `feat` or `fix` commit)
+- [x] Local gates at `146e768`: `just preflight` passes on Windows (static and security stages): unit 5881 pass, 8 skipped, 0 fail; clip kit 70; security scan 0 blocking findings
+- [x] Review at `146e768` (carried from `4cd2203`): an independent review approved it
+- [x] CI green at `146e768` (`checks`, `static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
 
 ## What the clip proves
 
-Proved by the take in a real VS Code 1.147.0 window, with its results committed at `4cd2203` (`check.json`: passed, all 20 lines): the text editor and Studio are side by side, each half the width; both files are drawn in the Cream theme; after the saved version of the draw.io file is written, that drawing is drawn again with a new picture (seen 705 ms after the write), while the document and the Excalidraw drawing are unchanged. A second, separate take of the committed clip folder at `4cd2203` also drew both files and drew the draw.io file again (767 ms after the write). The edit in draw.io itself is not filmed: the take writes the saved file.
+Proved by the take in a real VS Code 1.147.0 window, with its results committed at `146e768` (`check.json`: passed, all 20 lines): the text editor and Studio are side by side, each half the width; both files are drawn in the Cream theme; after the saved version of the draw.io file is written, that drawing is drawn again with a new picture (seen 705 ms after the write), while the document and the Excalidraw drawing are unchanged. A second, separate take of the committed clip folder at `146e768` (carried from `4cd2203`) also drew both files and drew the draw.io file again (767 ms after the write). The edit in draw.io itself is not filmed: the take writes the saved file.
 
 | Host | VS Code | Extension | Expected | Proof |
 | --- | --- | --- | --- | --- |
-| Windows | 1.147.0 | Marketplace 1.14.1 | side by side; both drawn in Cream; the changed file drawn again; check passes | the take and `check.json` at `4cd2203` |
+| Windows | 1.147.0 | Marketplace 1.14.1 | side by side; both drawn in Cream; the changed file drawn again; check passes | the take and `check.json` at `146e768` |
 | macOS | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 | Linux | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 
