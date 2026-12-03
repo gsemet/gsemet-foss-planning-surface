@@ -13,8 +13,8 @@ Eval run 7 (real-foreman, T3 Code, Windows, 2026-12-03) shows three traps:
 - The operator told the sandbox's Foreman "The main checkout must not move for the run's
   length". That sentence is meant for chantier's own checkout. The Foreman never
   fast-forwarded the sandbox (rail J26).
-- `uvx --from <checkout>` served a cached build of `55ae4bba` while the head under test was
-  `36f7d4b`. The run's CLI was old.
+- `uvx --from <checkout>` served a stale cached build while the head under test was `36f7d4b`.
+  The run's CLI was old.
 
 Docs, runbooks, cards, and the text pins that guard them. No CLI code (Q1).
 
@@ -45,10 +45,12 @@ The launch goes on only when all of it passes.
    `sync-checkout.md` says (when, what the offer says, how to stop them). The yes to launch the
    run does not cover this stop. Any other holder is named to the user and waited on. After a
    stop, that session starts its board and watcher again, as `sync-checkout.md` says, whatever
-   the sync's result.
+   the sync's result. The launch has no rule of its own for when the stop is offered (Q9): it
+   waits as `sync-checkout.md` says.
 4. **The served build** (Q4). The build that `uvx --from <this checkout>` serves must be the
-   head under test. Run this, with `<this checkout>` spelled with forward slashes both times, as
-   the plugin form of the launch spells it (`launch.py`, `plugin_launch`):
+   head under test. The check is an inline `python -c` command in the README (Q7), no script.
+   Run it with `<this checkout>` spelled with forward slashes both times, as the plugin form of
+   the launch spells it (`launch.py`, `plugin_launch`):
 
    ```bash
    uvx --from <this checkout> python -c "import chantier,pathlib,subprocess,sys; c=pathlib.Path(sys.argv[1])/'skills/chantier/scripts/cli/src/chantier'; b=pathlib.Path(chantier.__file__).parent; s=set(subprocess.check_output(['git','-C',str(c),'ls-files'],encoding='utf-8').splitlines()); i={p.relative_to(b).as_posix() for p in b.rglob('*') if p.is_file() and '__pycache__' not in p.parts}; d=sorted(n for n in s|i if n not in s&i or (c/n).read_bytes()!=(b/n).read_bytes()); print(b); print(d[:20] or 'served build matches the checkout'); sys.exit(bool(d))" <this checkout>
@@ -64,7 +66,7 @@ The launch goes on only when all of it passes.
    launch stops.
 
    The rule is fixed; the command's wording may change if the Driver's proof shows that it does
-   not run as written (see Evidence).
+   not run as written (see Evidence). It stays an inline `python -c`.
 
 In the same section and in "Prerequisites":
 
@@ -112,20 +114,35 @@ common text; add a pointer only if a runbook lists its own preparation.
 - `evals/README.md`, "A merge": add that the operator never tells its Foreman to hold the
   workspace's checkout still.
 
-### 4. The sync moment
+### 4. The sync moment and the build check's exception
 
-- `sync-checkout.md`, first paragraph: add "before an eval's launch" to the moments a sync runs,
-  and say that a failed or pending sync there means the operator does not start.
-- `AGENTS.md`, the launcher bullet: add the same moment to "(a session's start, a batch's start,
-  after a merge that changes `uv.lock`)".
+- `skills/chantier/references/sync-checkout.md`, first paragraph: add "before an eval's launch"
+  to the moments a sync runs, and say that a failed or pending sync there means the operator
+  does not start. Its rule on when one's own board may be offered a stop stays as it is, with
+  no special rule for an eval launch (Q9).
+- `AGENTS.md`, the launcher bullet:
+  - add the same moment to "(a session's start, a batch's start, after a merge that changes
+    `uv.lock`)";
+  - the sentence "chantier's own sessions never run `uvx --from <checkout>`" names its one
+    exception (Q10): the build check before an eval's launch, which runs no chantier command,
+    only `python` in the served build. No other exception.
+- `CONTRIBUTING.md` repeats both rules (the dev mode paragraphs). Its copies say the same
+  moment and the same exception, so the two files do not disagree. The paragraph pinned by
+  `STALE_BUILD` (`test_launch_modes.py`) is not part of this change.
 
 ### 5. The run 7 report (Q5)
 
 `evals/results/real-foreman-2026-12-03-run7.md`: add a correction note just after the verdict,
-dated 2026-12-03. It says that the run's CLI was a cached `uvx` build of `55ae4bba` while the
-head under test was `36f7d4b`, so the run exercised none of the CLI changes after `55ae4bba`.
-The rest of the report, its figures, scorecard and verdict, stays as written. The claim is the
-one recorded in Q4 and Q5; the note adds no other.
+dated 2026-12-03. It says:
+
+- the run's CLI was a stale cached `uvx` build, made at 15:59Z from run 6's head `882959a`;
+- that head's CLI source is identical to that of `55ae4bba` (the same change before its rebase
+  merge, hence the later commit date);
+- the head under test was `36f7d4b`, so the run exercised none of the CLI changes after
+  `55ae4bba`.
+
+The rest of the report, its figures, scorecard and verdict, stays as written. The note adds no
+other claim.
 
 ## The decisions
 
@@ -135,13 +152,19 @@ one recorded in Q4 and Q5; the note adds no other.
 | Q2: sync after the head is in place and before the operator; go on only on exit 0; stop a process only on the user's yes, by the session that started it; start the board and watchers again | 1 |
 | Q3: the line means chantier's own checkout; a sandbox's is still fast-forwarded | 3 |
 | Q4: check the build `uvx --from <checkout>` serves; do not start otherwise | 1, step 4 |
-| Q5: correction note on the run 7 report | 5 |
+| Q5: correction note on the run 7 report, worded as the recorded precision says | 5 |
 | Q6: after `plugin-mode-uvx-build-stays-stale-when-c` | Order |
+| Q7: the build check is an inline `python -c` command in the README | 1, step 4 |
+| Q8: the text pins may go into `evals/kit/dry_run.py` and `test_card_homes.py` | Evidence |
+| Q9: `sync-checkout.md`'s rule on offering a stop stays; no special rule for an eval launch | 1, step 3; 4 |
+| Q10: `AGENTS.md`'s "never run `uvx --from <checkout>`" names the build check as its one exception | 4 |
 
 ## Out of scope
 
 - Any change to the CLI's code, the launcher, `evals/kit/audit.py` or `evals/kit/setup.py`.
+- A script for the build check (Q7).
 - Making a stale `uvx` build rebuild: that is the CR this one runs after.
+- Changing when `sync-checkout.md` offers to stop one's own board (Q9).
 - The other findings of run 7 (2 to 10, 12, 13).
 - A separate checkout dedicated to evals.
 - `skills/chantier/references/hosts/t3code.json` and the report's host rows.
@@ -149,13 +172,16 @@ one recorded in Q4 and Q5; the note adds no other.
 
 ## Evidence
 
-- **Text pins read the shipped files at the head.**
+- **Text pins read the shipped files at the head** (Q8).
   - `skills/chantier/scripts/cli/tests/test_card_homes.py`: `MAIN_CHECKOUT` today pins
     `"the main checkout must not move for the run's length"` in `chief-of-staff.md`. Pin the new
     sentence, and pin in `topics/main-checkout.md` that it stops only chantier's own checkout.
-    Pin the new moment in `sync-checkout.md` in the same file's style.
+    Pin in the same file's style the new moment in `sync-checkout.md`, and the exception in
+    `AGENTS.md` and `CONTRIBUTING.md`.
   - `evals/kit/dry_run.py`, `DOC_CHECKS` (case `audit-cost-no-uv`): add the launch step's texts
     for the README and the four runbooks (the `uvx --from <this checkout>` check among them).
+  - The existing pins on these files (`test_launch_modes.py`, `STALE_BUILD` among them) stay
+    green.
 - **The build check, proven by running it**, in a throwaway uv cache (`UV_CACHE_DIR`) and a
   throwaway clone of the head, on the uv version of the machine, from a bash shell and from
   PowerShell. The user's shared cache is not cleaned. The command is the one copied from the
@@ -163,20 +189,10 @@ one recorded in Q4 and Q5; the note adds no other.
   - A fresh build: exit 0, and the folder printed is inside the throwaway cache.
   - One file of the installed package edited in that cache: non-zero, and the file named.
   - One extra file put in the installed package in that cache: non-zero, and the file named.
+- **The report's note:** `git diff --quiet 882959a 55ae4bba -- skills/chantier/scripts/cli/src`
+  exits 0.
 - **Read by the Inspector:** each decision above against the diff; the new step never has a
   session stop a process it did not start, or stop one without a yes.
 - `just check` on the rebased head; `just eval-dry-run` (the eval kit changes); the pipeline's
   `just scenario (ubuntu-latest)` job green at the PR's head (cards change); the local Windows
   long gate as the batch's mode owes it (`AGENTS.md`).
-
-## Questions for the Chief of Staff
-
-Each has a default that this specification already applies.
-
-1. The build check is an inline `python -c` command in the README, because Q1 allows no code. A
-   small script in `evals/kit/` would be easier to read and to test. Default: inline.
-2. Adding the launch texts to `DOC_CHECKS` and `test_card_homes.py` touches test files. Default:
-   allowed, as the checks of the docs change.
-3. Under `sync-checkout.md` as it stands, the offer to stop one's own board comes no sooner than
-   3 minutes after the first try, and not while another holder is listed. A launch waits that
-   long. Default: kept as is, no special rule for an eval launch (Q2).
