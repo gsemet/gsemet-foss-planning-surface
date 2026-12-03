@@ -81,9 +81,9 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `fb9e342`: `just check` pass (3592 passed, 39 skipped), Windows
+- [x] Local gates at `33a8fb0` (carried from `fb9e342`): `just check` pass (3592 passed, 39 skipped), Windows
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `fb9e342`
+- [x] Review: approved at `33a8fb0` (carried from `fb9e342`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

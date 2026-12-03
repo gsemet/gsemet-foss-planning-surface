@@ -41,7 +41,7 @@ await t.pan("raw", rect);             // new scenario helper
 
 No visual change in the extension (no `src/` or `sphinx/` file changes). The Mermaid and charts pages of the user docs gain the clip shown in Deliverables. Clips without a `Pan` row are framed as before.
 
-Whoever merges second, this pull request or #598 (the draw.io and Excalidraw clip), rebases onto the other: both add tests to `storyboard.test.mjs`, `check.test.mjs` and `siteClips.test.ts`. A trial three-way merge of those three files, made before commit, had no conflict.
+This pull request and #598 (the draw.io and Excalidraw clip) both add tests to `storyboard.test.mjs`, `check.test.mjs` and `siteClips.test.ts`. No conflict is expected: a trial merge of this head (`51fb773`) with #598's head `fea10a4` is clean. Whoever merges second rebases onto the other.
 
 ## Blast radius
 
@@ -58,11 +58,11 @@ Grade: 2. The clip kit's framing code is shared by every clip's render. It does 
 
 ## What the clip proves
 
-Proved by the take in a real VS Code 1.147.0 window, with its results in `check.json` (every line passes): Studio in reading mode and the text editor side by side, each half the width; the Mermaid file drawn as a Sankey in the theme's chart colours; the PlantUML file drawn with no error; the Vega-Lite file drawn as a live chart; each with its caption; the three directive lines on screen; no stage file changed.
+Proved by the take in a real VS Code 1.147.0 window, with its results in `check.json` (every line passes): Studio in reading mode and the text editor side by side, each half the width; the Mermaid file drawn as a Sankey in the theme's chart colours; the PlantUML file drawn with no error; the Vega-Lite file drawn as a live chart; each with its caption; the three directive lines on screen; no stage file changed. A second, separate take of the committed clip folder at `51fb773` also passes every check line.
 
 | Host | VS Code | Extension | Expected | Proof |
 | --- | --- | --- | --- | --- |
-| Windows | 1.147.0 | Marketplace 1.14.1 | three files drawn beside their directives; check passes | the take and `check.json` |
+| Windows | 1.147.0 | Marketplace 1.14.1 | three files drawn beside their directives; check passes | the take and `check.json`; a second take at `51fb773` |
 | macOS | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 | Linux | 1.147.0 | Marketplace 1.14.x | the same | not proved |
 
