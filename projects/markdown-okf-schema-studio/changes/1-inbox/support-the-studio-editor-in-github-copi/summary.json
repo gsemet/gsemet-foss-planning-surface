@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Edit a workspace Markdown file with Studio in a Copilot App canvas",
-  "summary": "Specified from the owner's prototype: Windows-only canvas host in src/host-copilot-canvas, any workspace .md by path, guarded writes, @copilot notify and reply on in-file threads (after comment-threads-in-file). Six questions open: install target, trust, CI Chromium, instances, IDs, scope.",
+  "summary": "Windows-only Copilot App canvas runs the Studio editor on a workspace .md by path: guarded writes, external-save refresh, folder trust, @copilot comment notice and deduped reply by 604 IDs; install to ~/.copilot/extensions; Windows heavy CI job. All questions ruled.",
   "origin": {
     "kind": "github",
     "ref": "#605",
@@ -9,9 +9,9 @@
   },
   "sources": {
     "01-intent.md": "d83b5a81a2227d8c82bf18357af37bb1d741de6a10392b941cc2c0983ce2b773",
-    "02-answers.md": "1dc8409fd7c73cd5b4dee5f66fc222e9a4c86010dbd66ba62cc60779c9489f91",
-    "03-change-spec.md": "3171dfb20e01c695d7ef1e1d59be4d04bdfb68acdf9f85a1330f704970ae8a16",
+    "02-answers.md": "309d5c7379998b9a68fe8b210b26ade77d91958239752b70c55ee3b9a9e18131",
+    "03-change-spec.md": "311fc0883643c8fa13169ca18100a8b0ae5ea5bdf22f105db642acf597481294",
     "intake/request.md": "fcd9608e432f6e854fe660e11818393fb6ec5ef44188d83de1ef3aa7e1c94777"
   },
-  "summarized": "2026-12-03T15:53:59Z"
+  "summarized": "2026-12-03T15:58:10Z"
 }
