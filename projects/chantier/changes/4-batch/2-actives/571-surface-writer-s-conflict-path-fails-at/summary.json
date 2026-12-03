@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Writer never commits conflict markers; its conflict case stops racing",
+  "summary": "The surface_writer conflict case fails at random because it races the live writer. The same race, or a conflicting git stash pop, lets the writer commit and push conflict markers. Block on unmerged files, say how to get out, and make the case's setup independent of timing.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "22358d2414b7fa2704295a253edd6a9ebbcdbbf6499c7b0b706a4718e9213e12",
+    "02-answers.md": "fe4a4adb888a78ec9914099932104db51364465338d1386b8a88015eabb78520",
+    "03-change-spec.md": "db7cc37c59510f1e01fff57a7b2dbb435827ebcd03ea215de7bb3d1f7ae386a4",
+    "intake/request.md": "d5e4f373ab3a4b8cfc27e13f69d57d6a48abe8cfc0b1116ee03aeb49c645f3df"
+  },
+  "summarized": "2026-12-03T12:19:36Z"
+}
