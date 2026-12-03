@@ -10,3 +10,6 @@ Destination: running batch batch-33.
 Spec critic: no (docs and card wording).
 
 Grilled enough: yes.
+- Q4 (taken for the owner) The launch also checks that the build `uvx --from <checkout>` serves is the head under test, and does not start otherwise. Run 7 ran a cached build of `55ae4bba` while the head under test was `36f7d4b`.
+- Q5 (taken for the owner) The run 7 report gets a correction note: its CLI was that stale build, so the run exercised none of the CLI changes after `55ae4bba`.
+- Q6 This CR runs after `plugin-mode-uvx-build-stays-stale-when-c` (`order after`).
