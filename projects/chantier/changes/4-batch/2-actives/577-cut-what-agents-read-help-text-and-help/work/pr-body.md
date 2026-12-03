@@ -24,7 +24,7 @@ Bytes of the most asked topics (before: 58942c0):
 | `verifier-description` + `verifier-review-box` (merged into the first) | 1,319 + 461 | 1,449 | 1,434 + 570 | 1,583 |
 | `pr-extras` (printed `pr-extras.md` and `pr-images.md`; now its own file only) | 1,896 + 1,882 | 1,529 | 3,964 | 1,723 |
 
-Each role's start text, in bytes: none grows.
+Each role's start text, in bytes: none grows. "Before" is measured at 6152bb7, the base of this change.
 
 | Role | Before (measure) | Before (figure) | Now (measure) | Now (figure) |
 | --- | --- | --- | --- | --- |
@@ -112,7 +112,8 @@ Grade: 2
 - `session-shell` is split in two so a worker reads no line only a Driver or a steering session needs.
 - The `archive rule:` line is printed in a Driver's facts only, so workers' start text does not grow.
 - An unknown topic now exits 2, as the specification states.
-- Each role's closing line was shortened so that no start text grows.
+- The closing line of a start text now names the role's own command form. For the Drivers of a change, a release or a stack and for the Foreman that one line is 4 to 10 characters longer than before; every role's whole start text is still no larger than before (table above), because the same change cuts more elsewhere.
+- `pr-extras` no longer prints `pr-images`, so a Driver attaching an image now asks `help` a second time; in exchange every other `pr-extras` request is much shorter.
 
 ## Known gaps
 
@@ -125,7 +126,7 @@ None
 
 - `declare/help.py`, `commands/help.py`: several topics, `--batch` accepted and ignored, one unknown name refuses the whole call, `help topics`.
 - `declare/next.py`, `commands/next_advice.py`: `next stack --lease <n>`.
-- `commands/brief_closing.py` (new): each role's brief closes with its own runnable `next` form.
+- `commands/brief_closing.py` (new): the closing line of a start brief. Drivers of a change, a release or a stack, the two steering roles and the Griller get their runnable `next` form; every other role gets only the line on asking help topics.
 - `commands/facts.py`, `commands/delivery.py`: the archive lines.
 - Role cards, `topics.json` and the topics above.
 - `evals/kit/behaviour.py`: a call naming several topics is one help request, each topic counted; `help --batch` is no usage error.
