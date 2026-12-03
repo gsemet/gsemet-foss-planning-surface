@@ -43,7 +43,7 @@ Grade: 1
 - The step about a board left from an earlier run gives the stop command itself, for the user to run by hand: the sync instructions give it for one kind of board only.
 - The list of what the check does not cover also names a host that runs a copy of the plugin, which the check does not look at.
 - The correction on the run report says "the CLI the run's sessions and board ran": the run's own setup and audit tools ran from the checkout. It also dates the stale build (15:59Z on 2026-12-02), so that the time is not read as the day of the correction.
-- The size cap that a test puts on the Chief of Staff's start brief goes from 9,400 to 9,500 bytes, to hold the longer sentence.
+- The size cap that a test puts on the start brief of the Chief of Staff (the agent that keeps the backlog and launches the work) goes from 9,400 to 9,500 bytes, to hold the longer sentence.
 
 ## Known gaps
 
