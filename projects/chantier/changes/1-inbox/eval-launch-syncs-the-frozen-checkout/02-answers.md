@@ -13,3 +13,9 @@ Grilled enough: yes.
 - Q4 (taken for the owner) The launch also checks that the build `uvx --from <checkout>` serves is the head under test, and does not start otherwise. Run 7 ran a cached build of `55ae4bba` while the head under test was `36f7d4b`.
 - Q5 (taken for the owner) The run 7 report gets a correction note: its CLI was that stale build, so the run exercised none of the CLI changes after `55ae4bba`.
 - Q6 This CR runs after `plugin-mode-uvx-build-stays-stale-when-c` (`order after`).
+- Q7 (taken for the owner) The build check is an inline `python -c` command in the README.
+- Q8 (taken for the owner) The text pins may go into `evals/kit/dry_run.py` and `test_card_homes.py`.
+- Q9 (taken for the owner) `sync-checkout.md`'s rule on when one's own board may be offered a stop stays as it is; no special rule for an eval launch.
+- Q10 (taken for the owner, from the Chief of Staff's review) `AGENTS.md` says chantier's own sessions never run `uvx --from <checkout>`, and the launch's build check is run by one. That sentence names this one exception: the check runs no chantier command, only `python` in the served build, before an eval's launch.
+- Precision (2026-12-03, checked): the stale build of run 7 was made at 15:59Z from run 6's head `882959a`, whose CLI source is identical to `55ae4bba` (the same change before its rebase merge, hence the later commit date). The correction note says it that way.
+- Fold these answers into the decisions and drop the questions section.

@@ -2,9 +2,9 @@
 // the left, in reading mode and in Cream, with a Mermaid Sankey, a PlantUML sequence and a Vega-Lite chart drawn from
 // their own files; the built-in text editor on the right, with the three directive lines. Mark 1 outlines the three
 // directive blocks (at 1x); then one zoom (scale about 1.75) on the Sankey in Studio; mark 2 outlines it; Studio then
-// scrolls under the held zoom to the PlantUML and Vega-Lite drawings, which mark 3 outlines; the page scrolls back to
-// the top while the zoom goes out. No file is written. The text of every caption is in clip.md; the times of the action
-// are in AT below and equal clip.md's.
+// scrolls under the held zoom to the PlantUML and Vega-Lite drawings, which mark 3 outlines; the camera then pans, at the
+// same zoom, to the directive lines in the text editor, which mark 4 outlines, and the clip ends there. No file is
+// written. The text of every caption is in clip.md; the times of the action are in AT below and equal clip.md's.
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -26,16 +26,19 @@ export const open = ["energy-note.md"];
 export const settings = { "workbench.editor.editorActionsLocation": "hidden" };
 
 /**
- * The times of the action, in seconds from the start of run: the same as clip.md's Zoom and Mark rows, the Text rows'
- * beats and Length. Mark 1 plays at 1x, before the zoom; the page scrolls at `scroll` (SCROLL_SECONDS long) under the held
- * zoom, and back to the top at `zoomOut`, with the zoom going out; every mark ends at or before the zoom's hold end.
+ * The times of the action, in seconds from the start of run: the same as clip.md's Zoom, Pan and Mark rows, the Text
+ * rows' beats and Length. Mark 1 plays at 1x, before the zoom; the page scrolls at `scroll` (SCROLL_SECONDS long) under
+ * the held zoom; the camera pans over `pan` to the text editor and rests there to the end, the zoom still held; every
+ * mark ends at or before the zoom's hold end, which is the end of the clip.
  */
-export const AT = { mark1: [0.3, 1.7], zoom: 1.7, mark2: [2.4, 3.9], scroll: 4.0, mark3: [4.9, 6.4], zoomOut: 6.5, end: 7.8 };
+export const AT = { mark1: [0.3, 1.7], zoom: 1.7, mark2: [2.4, 3.9], scroll: 4.0, mark3: [4.9, 6.4], pan: [6.5, 7.4], mark4: [7.4, 9.0], end: 9.0 };
 
-/** How long each of the two scrolls takes, in seconds. */
-const SCROLL_SECONDS = { down: 0.7, back: 0.6 };
-/** The clip's size (clip.md `Size`) and the kit's zoom rules (Clip.tsx: CLEAR, MAX_ZOOM). */
+/** How long the scroll takes, in seconds. */
+const SCROLL_SECONDS = 0.7;
+/** The clip's size (clip.md `Size`) and the kit's zoom rules (camera.mjs: CLEAR, MAX_ZOOM). */
 const OUTPUT = { w: 1280, h: 720 };
+/** The logo the kit draws at the top right (Clip.tsx: 56 px wide, 24 px from the edges, of a 1920 px wide frame). */
+const LOGO = { x: OUTPUT.w - (80 * OUTPUT.w) / 1920, y: (24 * OUTPUT.w) / 1920, w: (56 * OUTPUT.w) / 1920, h: (56 * OUTPUT.w) / 1920 };
 const CLEAR = 0.86;
 const MAX_ZOOM = 2;
 /** The scale of the one zoom. */
@@ -100,8 +103,9 @@ const round2 = (value) => Math.round(value * 100) / 100;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
 /**
- * The zoom as Clip.tsx draws it, for a window of cw x ch CSS pixels: the scale, and the part of the window (CSS pixels)
- * that shows above the caption band (the bottom 14%) once the zoom is held. Same formulas as Clip.tsx.
+ * The zoom as the kit draws it, for a window of cw x ch CSS pixels: the scale, the part of the window (CSS pixels) that
+ * shows above the caption band (the bottom 14%) once the zoom is held or panned there, and the part the logo covers.
+ * Same formulas as camera.mjs.
  */
 function zoomView(zoom, cw, ch) {
   const k = OUTPUT.w / cw;
@@ -109,8 +113,32 @@ function zoomView(zoom, cw, ch) {
   const fx = Math.min(0, Math.max(OUTPUT.w - OUTPUT.w * scale, OUTPUT.w / 2 - (zoom.x + zoom.w / 2) * k * scale));
   const fy = Math.min(0, Math.max(OUTPUT.h - OUTPUT.h * scale, (OUTPUT.h * CLEAR) / 2 - (zoom.y + zoom.h / 2) * k * scale));
   const unit = k * scale;
-  return { scale, visible: { x: -fx / unit, y: -fy / unit, w: OUTPUT.w / unit, h: (OUTPUT.h * CLEAR) / unit } };
+  const visible = { x: -fx / unit, y: -fy / unit, w: OUTPUT.w / unit, h: (OUTPUT.h * CLEAR) / unit };
+  return { scale, visible, logo: { x: visible.x + LOGO.x / unit, y: visible.y + LOGO.y / unit, w: LOGO.w / unit, h: LOGO.h / unit } };
 }
+
+const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** The lines of the three directive blocks, from the first opening fence to the last closing fence, blank ones left out. */
+function directiveLines(lines) {
+  const texts = lines.map((line) => line.text.trimEnd());
+  const first = texts.indexOf(DIRECTIVES[0]);
+  const last = texts.indexOf("```", texts.indexOf(DIRECTIVES.at(-1)));
+  if (first < 0 || last < 0 || !DIRECTIVES.every((line) => texts.includes(line))) throw new Error(`the text editor shows no directive line: ${JSON.stringify(texts)}`);
+  return { before: lines[first - 1], blocks: lines.slice(first, last + 1).filter((line) => line.text.trim() !== "") };
+}
+
+/** Why a line or a mark does not read in the view the clip ends on, or an empty list. */
+function endViewProblems(view, named) {
+  const safe = air(view.visible, -VIEW_MARGIN, -VIEW_MARGIN);
+  return named.flatMap(([name, rect]) => [
+    ...(inside(rect, safe) ? [] : [`${name} is not wholly in the visible part of the panned view: ${rectText(rect)}, visible ${rectText(view.visible)} (above the caption band)`]),
+    ...(overlaps(rect, view.logo) ? [`${name} is under the logo: ${rectText(rect)}, logo ${rectText(view.logo)}`] : []),
+  ]);
+}
+
+/** The view the clip ends on, set by run and read again by verify. */
+let endView = null;
 
 /** The zoom rect of the scale ZOOM_TARGET centred on `rect`, moved (never resized) to lie inside the window. */
 function zoomRectFor(rect, cw, ch) {
@@ -489,11 +517,7 @@ export async function run(t) {
   // Mark 1: the three directive blocks whole, from the first opening fence to the last closing fence, each line measured
   // by a Range over its text, so the right edge follows the longest line.
   const { lines } = await editorLines(page);
-  const texts = lines.map((line) => line.text.trimEnd());
-  const first = texts.indexOf(DIRECTIVES[0]);
-  const last = texts.indexOf("```", texts.indexOf(DIRECTIVES.at(-1)));
-  if (first < 0 || last < 0 || !DIRECTIVES.every((line) => texts.includes(line))) throw new Error(`the text editor shows no directive line: ${JSON.stringify(texts)}`);
-  const blocks = lines.slice(first, last + 1).filter((line) => line.text.trim() !== "");
+  const { before, blocks } = directiveLines(lines);
   const mark1 = air(union(blocks));
   if (!inside(mark1, windowRect)) throw new Error(`mark 1 is outside the window: ${rectText(mark1)}`);
   await until(AT.mark1[0]);
@@ -544,9 +568,9 @@ export async function run(t) {
 
   // The scroll under the held zoom.
   await until(AT.scroll);
-  await startScroll(t, scrollTo, SCROLL_SECONDS.down);
+  await startScroll(t, scrollTo, SCROLL_SECONDS);
   t.record("scrollAt", seconds());
-  await until(AT.scroll + SCROLL_SECONDS.down + 0.05);
+  await until(AT.scroll + SCROLL_SECONDS + 0.05);
   await assertDrawn(t, "before mark 3");
   const scrolled = await drawingRects(t);
   if (Math.abs(scrolled.scroll.top - scrollTo) > 1) throw new Error(`Studio scrolled to ${scrolled.scroll.top}, expected ${scrollTo}`);
@@ -563,21 +587,34 @@ export async function run(t) {
   await until(AT.mark3[1]);
   t.unmark("3");
 
-  // Back to the top while the zoom goes out.
-  await until(AT.zoomOut);
-  t.unzoom("drawings");
-  await startScroll(t, 0, SCROLL_SECONDS.back);
-  t.record("zoomOutAt", seconds());
-  await until(AT.zoomOut + SCROLL_SECONDS.back + 0.1);
-  const back = await drawingRects(t);
-  t.record("backAt", { seconds: seconds(), top: back.scroll.top });
-  if (back.scroll.top !== 0) throw new Error(`Studio is not back at the top at ${seconds()} s: scrollTop ${back.scroll.top}`);
+  // The pan, at the zoom's scale, to the directive lines in the text editor. The rectangle is the zoom's size, against
+  // the right edge of the window; the visible part starts at the top of the blank line above the first fence, so the view
+  // cuts no line of the editor at its top.
+  const panRect = { x: cw - zoomRect.w, y: 0, w: zoomRect.w, h: zoomRect.h };
+  panRect.y = clamp(before.y - (zoomRect.h - view.visible.h) / 2, 0, ch - zoomRect.h);
+  endView = zoomView(panRect, cw, ch);
+  const mark4 = mark1;
+  const named = [...blocks.map((line) => [`the line ${JSON.stringify(line.text.trimEnd())}`, line]), ["mark 4", mark4]];
+  const unread = endViewProblems(endView, named);
+  if (unread.length > 0) throw new Error(unread.join("; "));
+  t.record("pan", { rect: round1(panRect), visible: round1(endView.visible), logo: round1(endView.logo), lines: round1(union(blocks)) });
+  await until(AT.pan[0]);
+  t.pan("raw", panRect);
+  t.record("panAt", seconds());
+  await until(mid(AT.pan));
+  t.keyFrame("panning");
+
+  // The camera at rest on the three directive blocks, to the end of the clip.
+  await until(AT.mark4[0]);
+  t.mark("4", mark4);
+  t.record("mark4At", seconds());
+  await until(mid(AT.mark4));
+  t.keyFrame("raw");
   const editorEnd = (await editorLines(page)).lines;
   if (Math.abs(editorEnd[0].y - lines[0].y) > 0.5 || editorEnd[0].text !== lines[0].text) throw new Error("the text editor is not at the top at the end");
-  const drift = Math.abs(back.drawings.mermaid.picture.y - top.drawings.mermaid.picture.y);
-  if (drift > 0.5) throw new Error(`the Sankey is ${drift} px off its frame 0 place after the scroll back`);
   await until(AT.end);
-  t.record("marks", { 1: round1(mark1), 2: round1(mark2), 3: round1(mark3) });
+  t.unmark("4");
+  t.record("marks", { 1: round1(mark1), 2: round1(mark2), 3: round1(mark3), 4: round1(mark4) });
   t.record("rects", Object.fromEntries(Object.entries(top.drawings).map(([key, drawing]) => [key, round1(drawing.all)])));
 }
 
@@ -589,8 +626,8 @@ const filesOf = (root, folder = root) =>
 
 /**
  * The workspace holds the stage files and nothing else, each byte for byte its stage copy; the three drawings are drawn
- * with their captions; one text editor beside Studio shows the three directive lines. A result that differs is a
- * finding against the feature, never fixed here.
+ * with their captions; one text editor beside Studio shows the three directive lines, every line of the three blocks
+ * where the view the clip ends on reads it. A result that differs is a finding against the feature, never fixed here.
  */
 export async function verify(t) {
   const problems = [];
@@ -602,8 +639,11 @@ export async function verify(t) {
   problems.push(...drawingProblems(await readDrawings(t)));
   const editors = await t.page.locator(".monaco-editor .view-lines").count();
   if (editors !== 1) problems.push(`${editors} text editors beside Studio, expected 1`);
-  const shown = (await editorLines(t.page)).lines.map((line) => line.text.trimEnd());
+  const { lines } = await editorLines(t.page);
+  const shown = lines.map((line) => line.text.trimEnd());
   for (const line of DIRECTIVES) if (!shown.includes(line)) problems.push(`the text editor does not show ${JSON.stringify(line)}`);
+  if (endView === null) problems.push("the run set no end view");
+  else problems.push(...endViewProblems(endView, directiveLines(lines).blocks.map((line) => [`the line ${JSON.stringify(line.text.trimEnd())}`, line])));
   const dirty = await t.page.locator(".tabs-container .tab.dirty").count();
   if (dirty !== 0) problems.push(`${dirty} dirty tab(s) in the window`);
   if (problems.length > 0) throw new Error(problems.join("; "));

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "An eval launch syncs the frozen checkout and names which one is frozen",
+  "summary": "Specified. Before the operator starts: sync the checkout, check the uvx build matches the head. The frozen-checkout line means chantier's own. Run 7 report gets a correction note. Docs and cards only. Runs after the stale-uvx-build CR. Three questions, with defaults.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "50208b5ee8e54d0dcc485d4d911edcb59c2501f9eaccb3ba961833970513c10c",
+    "02-answers.md": "98c8e94a9b82e27c381f35ae21421c2a312ff01c8053506fa44277bbad4faaea",
+    "03-change-spec.md": "d4b8ff65b82e9577e7ebec0a522e488d5ea78f33e63b6c8f76e8e485764976da",
+    "intake/request.md": "50208b5ee8e54d0dcc485d4d911edcb59c2501f9eaccb3ba961833970513c10c"
+  },
+  "summarized": "2026-12-03T07:07:47Z"
+}
