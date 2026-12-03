@@ -13,7 +13,7 @@ Two roles of a batch appear below, because `close` treats their transcripts diff
 | Current Foreman's transcript gone or unreadable (Claude Code) | refused with every flag | refused, naming `--stopped <session id>`; then closes, with `--unpriced` if it cannot be priced |
 | A held agent's transcript cannot be read, no live lease | refused; `--stopped` refused | `--stopped <name>` passes |
 | The same, while the agent's unit holds a live lease | refused | refused with every flag; the refusal says when the lease ends |
-| A held agent that reads as running | passed only by `--stopped` with its own name | unchanged |
+| A held agent that reads as running | passed only by `--stopped` with its own name | the same; the name now covers every file of that agent that has not ended |
 | A declared Driver whose calls are in no file | refused | closes; the total reads `at least` and names the Driver |
 | Unreadable subagent `.meta.json` (Claude Code, T3 Code) | Python error, no way out | unchanged with no flag; `close --unpriced --yes` closes |
 | The same file beside a Chief of Staff subagent only, cost priceable | Python error, `--unpriced` refused | `--unpriced` keeps the total and marks that line unknown |
@@ -60,6 +60,9 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 - An unreadable `.meta.json` still stops `pause` and the budget check, so a batch not yet paused cannot reach `close --unpriced`.
 - `close` with no flag on that file still stops on a Python error that names neither the file nor a command.
 - No test covers `pause` printing `Spent: unknown` on a Copilot `events.jsonl` that cannot be decoded.
+- With `--unpriced` already given and a held Driver's transcript gone, the refusal offers that flag with the preview command, which then refuses because the batch can be priced and names the right command.
+- On Claude Code the line for a Driver whose calls are in no file reads `Driver not read with its workers`: awkward wording.
+- The refusal words naming `pause` before the printed commands have no test.
 - No real batch was closed this way: the proof is on made-up transcripts.
 
 <details>
