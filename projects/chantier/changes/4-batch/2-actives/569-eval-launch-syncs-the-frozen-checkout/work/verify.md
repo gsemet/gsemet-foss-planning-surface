@@ -95,4 +95,31 @@ Read with `pull_request_read` at head `44ad9b1`; same body at the start and the 
 - The throwaway clones, export and caches under `work/scratch/verifier/` were removed after the runs.
 - Worktree at `44ad9b1`, clean; main checkout at `0abd626`, clean.
 
+## 6. Description pass on the posted body (PASS), at `44ad9b1`
+
+Section 5 judged the body as it stood at the first pass; this section judges the body posted since. Sections 1 to 4 are carried from `44ad9b1`: same head, nothing rerun.
+
+| Claim | Command | Output |
+| --- | --- | --- |
+| Judged body, head, draft | `gh pr view 561 --repo gsemet/chantier --json title,body,headRefOid,isDraft` ; `diff` with `scratch/driver/posted-body.md` (CR stripped) | head `44ad9b166e349a1fb4912dffb4aff7640bea65d4`, draft; `SAME` |
+| "Changes" covers the diff; "No CLI code changes" | `git diff --stat 33a8fb0f 44ad9b1` | 16 files, each named or covered; under `scripts/cli/` only the two test files, nothing under `src/` |
+| Summary: 5 hours, older cached CLI, sandbox never fast-forwarded | `grep` of the run 7 report; `verifier/evidence/run7-note.txt` | findings 1 and 11, "5 commits behind"; 25 files differ from `36f7d4b` |
+| "setup and audit tools ran from the checkout" | the report, "For maintainers" and `evals/kit/setup.py:480` | "`36f7d4b…` (setup and audit)"; `uv run --no-sync --project` |
+| No permission rule proposed covers the check | `grep -rn 'python -P' skills/chantier/references` | no hit (rc=1) |
+| A watcher-started board runs detached | read `hub/feed.py` `serve_argv`, `spawn` (not run) | "Start the board detached, never waited on: it outlives the watcher" |
+| Review box `approved at 44ad9b1` | `chantier log CR-569 --batch batch-33` | `r2 approved at 33a8fb0f…, committed as 44ad9b166e349a1fb4912dffb4aff7640bea65d4` |
+| Verified box | same log | `verdict result=VERIFIED head=44ad9b166e…` |
+| Local gates box | tails of `scratch/driver/just-check-44ad9b1.log`, `eval-dry-run-44ad9b1.log` | `3596 passed, 39 skipped`; `dry run: 34 of 34 cases as expected` |
+| Tests box; Evidence box | sections 1 and 2; `coder/r1.md` "The new pins fail on the base" | pins red on `33a8fb0f`, green at the head; shipped check passes on clone and export, fails stale and on an extra file, bash and PowerShell |
+| Human and Autonomous decisions | `02-answers.md`, `investigator/investigation.md`, `coder/r1.md`, `r2.md` | match; nothing invented |
+| Form | read of the markdown source against `pr-template.md` (rendering not seen on the forge's page) | order and fold right, nothing after `</details>`; no image; no STALE; internal references only in the last section; role names are defined product terms |
+
+Remarks, not failures:
+- Known gaps, watcher-started board: "Nothing is stopped then" is true of that board, the subject of the bullet. In preparation step 3 the session's own watcher, which is a background task, would still be stopped and started again.
+- `coder/r2.md` left `docs/proofs/claude-code.md`'s quote of the allow-rule row with its old moments, and Known gaps does not list it. The page calls itself a record of trials "copied from the host card", so I do not count it as a gap of the change.
+
+CI box: unchecked, rightly. `gh pr checks 561`, read once: `just check (ubuntu-latest)` pass, `just check (macos-latest)` pass, `just check (windows-latest)` pending, `just eval-dry-run (ubuntu-latest)` pass, `just scenario (ubuntu-latest)` pass.
+
+No background task or probe started in this pass.
+
 VERIFIED
