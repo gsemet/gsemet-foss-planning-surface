@@ -24,7 +24,7 @@ flowchart LR
 - It holds with and without `--epoch`, on a running and on a paused batch. The existing refusals (stale epoch, unknown, cancelled or abandoned CR) are unchanged, and so is a first `order merged`.
 - A new test builds the shape of that run (a stack batch on T3 Code, every agent handed back, the stack's agent cleared, then the merges): every merged worktree and branch is gone and the batch pauses; the repeated merges then leave `batch.json` and `events.jsonl` byte for byte as they were.
 
-**Why the evaluation run kept its worktrees.** The run did not execute the code under test: on that machine `uvx --from <checkout>` served a build cached from an older commit (`55ae4bb`), made before the change that clears a finished agent at merge existed. That run's record lacks the event this change logs, and the cached build lacks the cleanup command. With only that clearing removed from today's code, the new test fails because the merged CRs' agents stay held; it stops there, before its worktree assertions (run once, not committed):
+**Why the evaluation run kept its worktrees.** The run did not execute the code under test: on that machine `uvx --from <checkout>` served a build cached from an older commit (`55ae4bb`), made before the change that clears a finished agent at merge existed. Its end-of-batch cleanup therefore found every agent still held and kept the worktrees, and the run's record lacks the event that clearing logs. With only that clearing removed from today's code, the new test fails because the merged CRs' agents stay held; it stops there, before its worktree assertions (run once, not committed):
 
 ```text
 >       assert [cr(repo, c)["agent"] for c in merged] == [None] * count
@@ -52,7 +52,8 @@ Local to `order merged` on a CR already merged; a plain `git revert` restores th
 - The stale cached build behind the evaluation run is not fixed here: until it is, another run from the same checkout can execute old code.
 - A release change that is queued again after its release PR merged still records a second `order merged`.
 - Orders already recorded by repeats are not repaired.
-- On Windows with git 2.56, the scenario unit that holds the edited check fails two checks of the planning surface's writer (`git rebase --continue` exits 128). This change does not touch the writer; it was not run on the base, so it is not shown to be older.
+- On Windows with git 2.56, the scenario steps of the planning surface's writer fail intermittently (`git rebase --continue` exits 128), on the base commit too. This change does not touch the writer.
+- The long scenario ran at this head on Linux in CI only. On Windows only the unit that holds the edited check was run, on the same changes before they were committed, with the failure above.
 
 <details>
 <summary>Details</summary>
@@ -73,8 +74,8 @@ A repeated `order merged` prints no relay line, since there is no order to name.
 - [x] Local gates at `5f9ac1c`: `just check` (3592 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
 - [x] Evidence: before at `0abd626` (the new test, 2 failed), after at `5f9ac1c` (passes within `just check`)
 - [x] Review: approved at `5f9ac1c`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `5f9ac1c`
+- [x] CI green at `5f9ac1c`: `just check` (ubuntu, macos, windows), `just eval-dry-run (ubuntu-latest)`, `just scenario (ubuntu-latest)`
 
 ## Internal references
 
