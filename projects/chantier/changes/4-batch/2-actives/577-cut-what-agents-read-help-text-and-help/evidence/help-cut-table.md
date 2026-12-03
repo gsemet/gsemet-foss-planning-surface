@@ -18,7 +18,7 @@ only for a wait, a background task or a file it overwrites. Its every-call rules
 line. A verifier's description pass used to take two requests (2,004 bytes); now it takes one
 (1,509). A verifier's look at an image goes to `pr-images` and no longer prints `pr-extras.md`.
 
-The guard in `tests/test_help_cut.py` (`TOPIC_BYTES`) holds every topic's printed size at this
+The guard in `tests/test_help_topics.py` (`TOPIC_BYTES`) holds every topic's printed size at this
 head (`help <topic> --host claude`). Each of these five is below its 58942c0 figure (`CUT_FROM`).
 
 ## Each line cut from a topic, and where it went
@@ -88,7 +88,7 @@ rules they used to fetch.
 | `next --lease <n>` without the CR | 2 | kept refusal, which prints `next <cr> --lease <n>`; the Drivers' brief closing now gives `$CHANTIER next <cr> --lease <n>`. Test: `test_a_kept_refusal_prints_the_form_to_run_and_no_epoch` |
 | `inbox` without `--epoch` | 3 | kept refusal (`inbox --epoch <n>: the steering session's command …`), no current number printed; `foreman.md` already gives `inbox --epoch <n>`. Test: same |
 | `msg steering …` without `--lease` | 1 | kept refusal, which prints `needs --lease <n> (the number take printed)`; the `steering-messages` topic gives the full form with `--cr <unit> --lease <n>`. Test: same |
-| `help <name>` of no topic | 5 | kept refusal with its near match. Every unknown name of a call is named, and nothing is printed; `help topics` runs as `help`. Tests: `test_one_unknown_topic_refuses_the_whole_call_naming_each`, `test_help_topics_lists_them_as_help_does` |
+| `help <name>` of no topic | 5 | kept refusal with its near match, now exit 2. Every unknown name of a call is named, and nothing is printed; `help topics` runs as `help`. Tests: `test_one_unknown_topic_refuses_the_whole_call_naming_each`, `test_help_topics_lists_them_as_help_does` |
 | `claim --help` | 1 | kept refusal (argparse's invalid choice). Test: `test_claim_help_stays_refused` |
 
 ## `--help` calls asked twice or more: the line that now gives the full form
@@ -119,6 +119,7 @@ rules they used to fetch.
 - The archive rule is printed only in a Driver's facts (`cr_facts`), on its own `archive rule:`
   line under the unchanged `archive: …` fact. A worker's brief does not grow, and the parsers that
   read `archive: in the PR at <path>` (tests, scenario) are untouched.
-- Exit code of an unknown topic: `EXIT_USAGE`, which is exit 1 in `core/errors.py`. The
-  specification says "exit 2 (`EXIT_USAGE`)"; this head keeps `EXIT_USAGE` (exit 1, as the
-  refusal of an unknown topic always was). This is an open point for the Driver.
+- Exit code of an unknown topic: exit 2, as the specification says twice (section D and
+  Evidence). The specification calls that code `EXIT_USAGE`, but that constant is exit 1 in
+  `core/errors.py`. The constant whose value is 2 is `EXIT_PRECONDITION`, and it is used for this
+  refusal only. `help <topic> --for <role>` and an unknown role still exit 1 (`EXIT_USAGE`).
