@@ -121,7 +121,11 @@ The end and the loop:
 
 - The clip ends zoomed on the directive lines. There is no return to the whole window and no scroll
   back: the last 0.25 s cross-fade to frame 0, as in every clip of the kit (nothing added for this).
-- The caption of beat 3 is kept; the end caption has its own beat (4).
+- The caption of beat 3 is kept; the end caption has its own beat (4). It comes up as the pan
+  starts, while the drawings are still on screen.
+- The camera rests 1.6 s on the lines, only so that they read. Shorter or longer is a new take.
+- Mark 4 was not asked for: it follows the clip's one mark per beat. Say if you do not want it.
+- During the 0.25 s cross-fade the end view and frame 0 show over each other, both captions too.
 
 Choices for you at this storyboard hand-back:
 
@@ -135,7 +139,8 @@ Choices for you at this storyboard hand-back:
 3. **Frame 0 shows two of the three drawings**: the chart is below the fold and shows in beat 3.
 4. **Each zoomed half shows a strip of the other.** In beats 2 and 3 a strip of about 84 px of the
    text editor shows at the right edge (line numbers and a character or two). At the end, a strip of
-   about the same width of Studio shows at the left edge.
+   about the same width of Studio shows at the left edge, with a small olive sliver of the
+   Sankey at the top.
 5. **The chart is flat** (360 by 66) and the Sankey is 430 by 240 (set in the `.mmd` file's own
    front matter), so each zoomed view holds its drawings.
 
