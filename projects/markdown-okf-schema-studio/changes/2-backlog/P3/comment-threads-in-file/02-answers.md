@@ -39,4 +39,7 @@ Destination: running batch batch-11.
 19. comments-in-file-I, format details: confirmed as the specification fixes them (` resolved` on the header line, entity escaping of bodies and attributes, the ID form, ISO UTC dates). Why: they follow the issue's example and today's IDs and dates.
 20. comments-in-file-J, Undo after a JSON thread was moved: accepted (Redo brings it back). Why: the Undo is the user's own act and the thread stays in the file's history.
 
-Still open: comments-in-file-A, the owner's agreement to change the approved StRS-MDOKFSTUDIO-REVIEW-001, -003, -012 and -015 (only the owner gives it).
+
+## Owner's agreement on the approved requirements (2026-12-03, Chief of Staff session)
+
+21. comments-in-file-A, question asked, verbatim: "#604: approuvez-vous la modification des 4 exigences REVIEW-001, -003, -012 et -015 telle que décrite dans le tableau ci-dessus?" The table held, per requirement, the before/after lines of the specification's "Requirements" section (REVIEW-015: "Insère un fil au nouveau format COMMENT autour du bloc. Les <!-- THREAD existants restent affichés, répondables et supprimables."). Answer, verbatim: "Oui, j'approuve". This is the owner's agreement required by the "Approved requirements" rule for StRS-MDOKFSTUDIO-REVIEW-001, -003, -012 and -015.

@@ -60,6 +60,11 @@ Rulings of the Chief of Staff on this specification's gaps (answers 12 to 20):
 20. J: Undo after a JSON thread was moved removes it from the document while its JSON entry is gone
     (Redo brings it back); accepted.
 
+The owner's agreement on the approved requirements (answer 21, 2026-12-03): asked "#604:
+approuvez-vous la modification des 4 exigences REVIEW-001, -003, -012 et -015 telle que décrite dans
+le tableau ci-dessus?" over the before/after lines of "Requirements" below, the owner answered
+"Oui, j'approuve".
+
 The rest of the issue's expected behaviour stands: orphaned threads with a reason and never
 re-attached silently; message text that can neither close the thread block nor render as HTML;
 edits of only the relevant source ranges that never overwrite a concurrent external save.
@@ -253,10 +258,11 @@ change") first.
 - Approved StRS the change alters, owner `gaetan@xeberon.net`: `StRS-MDOKFSTUDIO-REVIEW-001`
   (threads in a file next to the document), `-003` (changes saved in the comments file, the file
   created when missing), `-012` (the setting hides chips; now also blocks creation), `-015` (the
-  inline thread format). The rule "Approved requirements" needs the owner's explicit agreement,
-  recorded in this specification, before they are changed (question A). With it: `approved_by`,
-  `approved_at`, and the PR body lists them under "Approved requirements changed". Without it,
-  the change does not touch them. What changes in each, in its normative statement:
+  inline thread format). The owner's agreement the rule "Approved requirements" needs is recorded
+  above (answer 21, "Oui, j'approuve", 2026-12-03). So the change sets `approved_by` to
+  `gaetan@xeberon.net` and `approved_at` to the time of the change with its UTC offset, the PR body
+  lists the four under "Approved requirements changed", and the agent that opens the PR requests
+  the owner's review on it. What changes in each, in its normative statement, as approved:
   - `StRS-MDOKFSTUDIO-REVIEW-001`. Before: when a document has a review comments file next to it,
     the Studio highlights each thread's quoted text and lists a thread whose text cannot be found
     with confidence as orphaned, keeping it in the file. After: when a document holds review
@@ -363,7 +369,5 @@ Default matrix (`markdownOkfSchemaStudio.preview.showComments`, shipped default 
 
 ## Questions for the Chief of Staff
 
-A. Approved requirements: `StRS-MDOKFSTUDIO-REVIEW-001`, `-003`, `-012` and `-015` are `approved`
-   by the owner (`gaetan@xeberon.net`). The project rule needs the owner's explicit agreement to the
-   before/after lines of "Requirements" above, recorded here, before they are changed. Only the
-   owner gives it; until then the change does not touch them.
+None. Question A is closed by the owner's agreement (answer 21); B to J by the rulings (answers 12
+to 20).
