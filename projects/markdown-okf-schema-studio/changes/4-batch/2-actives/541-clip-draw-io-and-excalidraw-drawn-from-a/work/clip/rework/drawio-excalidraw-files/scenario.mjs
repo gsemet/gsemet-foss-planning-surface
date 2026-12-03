@@ -21,14 +21,14 @@ export const open = ["design-notes.md"];
  * No Studio setting (every Studio setting at its default, Cream is the default theme), no editor association. VS Code
  * settings of the throwaway profile only: the editor actions of the tab bar are hidden, so the logo the kit pins at the
  * top right of the frame sits over a bare tab bar; the text editor's vertical scrollbar is hidden, with the cursor mark
- * and the border of the overview ruler that are drawn in the same strip; the text editor's font is 16 (the kit's is 14).
+ * and the border of the overview ruler that are drawn in the same strip. The font stays at the kit's 14: at 16 the
+ * sentence of the document wraps in half the window.
  */
 export const settings = {
   "workbench.editor.editorActionsLocation": "hidden",
   "editor.scrollbar.vertical": "hidden",
   "editor.hideCursorInOverviewRuler": true,
   "editor.overviewRulerBorder": false,
-  "editor.fontSize": 16,
 };
 
 /**
