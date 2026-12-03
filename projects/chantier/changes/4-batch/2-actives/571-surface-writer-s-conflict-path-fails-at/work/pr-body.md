@@ -47,6 +47,7 @@ Grade: 2
 ## Known gaps
 
 - An edit made while git is integrating can still leave a file unmerged: the writer now blocks on it and publishes nothing, but does not prevent it.
+- A writer restarted in the middle of such an episode can write a second blocked line, or leave one without its resumed line: the writer keeps its episodes in memory only, as it already does for a failed step.
 
 <details>
 <summary>Details</summary>
@@ -55,11 +56,12 @@ Grade: 2
 
 - `writer/blocking.py`: a new blocked reason `unmerged`, checked right after "a rebase or merge is in progress"; its text names at most three paths.
 - `writer/git_ops.py`: the list of unmerged paths is read NUL-separated; a failed read is a failed step, never "nothing unmerged".
-- `writer/cycle.py`: the commit step does nothing while a path is unmerged; a failed read during a rebase conflict still aborts the rebase; a stash conflict followed by `unmerged` is one journal episode.
+- `writer/cycle.py`: the commit step does nothing while a path is unmerged; a failed read during a rebase conflict still aborts the rebase; an unmerged path never counts as a staged one.
+- `writer/episode.py` (new, the episode lines moved out of `cycle.py`): the stash conflict's own failed step and the `unmerged` state that follows it are one journal episode, and an `unmerged` episode is told resumed only once a cycle completes. The other blocked reasons keep today's lines.
 - `hub/sync_text.py`: the way out for `unmerged`, and an added sentence for `git-error`.
 - `docs/planning-modes.md`: one sentence in the writer section.
 - `scenario/run_scenario.py`: the writer case blocks the push (`remote.origin.pushurl` set to a missing path) until the writer has committed its side, so the conflict no longer depends on timing; a rebase that does not stop is reported as a failed check holding git's exit code and text.
-- Tests: three ways to an unmerged file, the failed read during a rebase conflict, and the existing stash test carried through to resolution.
+- Tests: three ways to an unmerged file, a push refused right after one, the journal lines around a hand `git stash pop`, the failed read during a rebase conflict, and the existing stash test carried through to resolution.
 
 ## Impacts
 
