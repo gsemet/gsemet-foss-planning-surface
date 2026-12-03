@@ -1,0 +1,17 @@
+new test of head 5f9ac1c against the CLI source of the main checkout at 0abd6260f56d0dfb950978a7dd407309fe5732a6 (PYTHONPATH)
+chantier imported from C:\Users\<user>\Projets\chantier\skills\chantier\scripts\cli\src\chantier\__init__.py
+>               assert lines[0] == f"{cr_id} already merged"
+E               AssertionError: assert '[chief-of-st...merged CR-101' == 'CR-101 already merged'
+E                 
+E                 - CR-101 already merged
+E                 + [chief-of-staff→foreman] order O-3: merged CR-101
+C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\tests\test_batch_end_routes.py:120: AssertionError
+>               assert lines[0] == f"{cr_id} already merged"
+E               AssertionError: assert '[chief-of-st...merged CR-101' == 'CR-101 already merged'
+E                 
+E                 - CR-101 already merged
+E                 + [chief-of-staff→foreman] order O-2: merged CR-101
+C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\tests\test_batch_end_routes.py:120: AssertionError
+FAILED skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[paused]
+FAILED skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[running]
+2 failed, 13 deselected in 5.74s

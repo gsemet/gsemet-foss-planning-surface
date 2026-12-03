@@ -1,0 +1,17 @@
+new test of head 5f9ac1c against a scratch copy of the head CLI source with merge_done's agent clearing removed
+chantier imported from C:\Users\<user>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\563-t3-merged-worktrees-removed\work\scratch\s\chantier\__init__.py
+>       assert [cr(repo, c)["agent"] for c in merged] == [None] * count
+E       AssertionError: assert ['thread:dele...mcp%3ACR-102'] == [None, None]
+E         
+E         At index 0 diff: 'thread:delegated-task:command%3Amcp%3ACR-101' != None
+E         Use -v to get more diff
+C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\tests\test_batch_end_routes.py:104: AssertionError
+>       assert [cr(repo, c)["agent"] for c in merged] == [None] * count
+E       AssertionError: assert ['thread:dele...mcp%3ACR-101'] == [None]
+E         
+E         At index 0 diff: 'thread:delegated-task:command%3Amcp%3ACR-101' != None
+E         Use -v to get more diff
+C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\tests\test_batch_end_routes.py:104: AssertionError
+FAILED skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[paused]
+FAILED skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_t3_stack_leaves_no_worktree_and_a_repeated_order_merged_records_nothing[running]
+2 failed, 13 deselected in 2.66s
