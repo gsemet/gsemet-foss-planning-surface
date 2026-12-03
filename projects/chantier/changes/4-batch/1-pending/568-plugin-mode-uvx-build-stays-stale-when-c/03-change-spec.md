@@ -11,8 +11,11 @@ cards are read live while the CLI stays old. Eval run 7 (real-foreman, T3 Code, 
 2026-12-03) ran a build of `55ae4bba` while the head under test was `36f7d4b`, so none of that
 head's CLI fixes ran; eval run 6 met a stale build too.
 
+The effect the owner is told: every project that runs chantier from this checkout runs its code
+as it stands, as it already reads its cards.
+
 The owner's order (2026-12-03): « Ok corrige ». For open points: « Stop les questions », each
-decided with the cautious default.
+decided with the cautious default, taken for the owner.
 
 ## What the study found
 
@@ -50,13 +53,19 @@ start. The wheel built from anything else is the same copy as today.
 
 A "checkout of chantier" for the build is a source root that:
 
-- holds `.git` (a folder, or a linked worktree's file), the project's existing rule for its own
-  checkout; and
+- holds `.git` (a folder, or a linked worktree's file), the project's existing mark of its own
+  checkout (Q11); and
 - is not inside a cache folder: neither the root nor any parent of it holds `CACHEDIR.TAG`.
 
 The second condition is needed: `uvx --from git+https://…@v<version> chantier` builds from a git
 checkout inside uv's cache, which holds `.git`. Without the condition the wheel points into the
 cache; with it, the study showed a copy, as today.
+
+Only uv is supported (`AGENTS.md`: one method, `uvx --from <source> chantier`; Q13). So **any**
+wheel built from a git checkout outside a cache folder holds only a path, `uv build --wheel` and
+`uv tool install` on a checkout included: such a wheel works only on that machine, while the
+checkout stays where it is. `pip` and `pipx` installs from a git URL were not tried and may not
+import.
 
 ## What changes
 
@@ -72,7 +81,7 @@ No dependency, version, script entry or `tool.uv` setting changes, no `cache-key
 
 ### 2. `scripts/hatch_build.py` (new)
 
-A hatchling build hook, with no dependency beyond the build backend:
+A hatchling build hook, with no dependency beyond the build backend, clean under `just lint`:
 
 - it acts on the `standard` wheel only, never the `editable` one;
 - for a checkout (the two conditions above), it adds to the wheel one file,
@@ -89,14 +98,16 @@ no older copy is installed that could run in its place.
 ### 3. Texts that state the cached build
 
 - `AGENTS.md` (the CLI bullet, from "Another project runs chantier from its checkout" to the end
-  of that passage) and `CONTRIBUTING.md` (the same paragraph under "In this checkout" 's section):
-  replace "a build uv caches by version: it changes at each version bump" and what follows from
-  it. The new text, identical in both files, says:
+  of that passage) and `CONTRIBUTING.md` (the same paragraph before "Daily work"): replace "a
+  build uv caches by version: it changes at each version bump" and what follows from it. The new
+  text, identical in both files, says:
   - another project runs chantier from its checkout in plugin mode, a build that points at the
     checkout's source, so each new process runs the code the checkout holds, with no version bump;
     uv builds again only when `pyproject.toml` changes;
-  - a board, writer or forge hub already running keeps the modules it loaded until it is replaced
-    (`serve --restart` on the user's yes), with no notice at equal versions;
+  - a process already running (a board, its writer, the forge hub, a watcher) keeps the modules it
+    has loaded until it is replaced (for the board, `serve --restart` on the user's yes), and
+    anything it loads or serves later (a module, a card, a web client file) comes from the
+    checkout as it then stands, with no notice at equal versions;
   - while a chantier dev session holds its seat, watchers of **another** build (a plugin copy,
     another checkout) start no board, and a board of another build is replaced by
     `serve --restart` on the user's yes; a plugin-mode session of the same checkout is the same
@@ -107,19 +118,28 @@ no older copy is installed that could run in its place.
   version, so even with `--refresh` it can serve an older build (…)" and say instead that the
   plugin build of a checkout points at its source (`scripts/hatch_build.py`), while a host's plugin
   copy is a copy that changes with its version.
+- `CONTRIBUTING.md`, the layout tree: the `scripts/` line ("version tooling, run by `just`") also
+  names the wheel's build hook, `hatch_build.py`.
 - `skills/chantier/references/topics/board-restart.md`: the line "A board started from another
   project's session runs that build for every project, chantier too, with no notice at equal
-  versions." now says that such a board keeps the code it loaded until restarted.
+  versions." becomes one that says: such a board runs that session's build for every project,
+  chantier too, with no notice at equal versions; a plugin copy's build stays as built; a
+  checkout's build keeps the modules already loaded until restarted, and what it loads or serves
+  later comes from the checkout as it then stands.
 - `skills/chantier/scripts/cli/tests/test_launch_modes.py`: `STALE_BUILD`, the test that reads it
-  and the asserted `board-restart.md` sentence follow the new texts.
+  (with its docstring and name, which speak of an accepted stale build) and the asserted
+  `board-restart.md` sentence follow the new texts.
 
 `docs/web-board.md` and `docs/planning-modes.md` (the `git+https` start) stay true and unchanged.
+The dated proof row of `docs/proofs/claude-code.md` stays.
 
-### 4. `scenario/run_scenario.py`: one new step
+### 4. The scenario: one new case in the `parallel` unit
 
-The step guards the shipped `pyproject.toml` and `scripts/hatch_build.py` of the head under test.
-With its own throwaway `UV_CACHE_DIR` (never the user's cache) and a throwaway `git clone` of the
-head:
+A new case in `scenario/run_scenario.py`, listed in `UNITS["parallel"]` beside `launcher_modes`
+and in `CASES`; no new unit. `launcher_modes` stays offline. The case guards the shipped
+`pyproject.toml` and `scripts/hatch_build.py` of the head under test. It uses its own throwaway
+`UV_CACHE_DIR` (never the user's cache) and a throwaway `git clone` of the head, outside that
+cache:
 
 1. `uvx --from <clone> chantier --skill <clone>/skills/chantier help`;
 2. edit a printed line in the clone's source, with no version change;
@@ -128,25 +148,49 @@ head:
    `uv sync --locked --check --project <clone>` exits 0, and the `uvx` call prints the newest line;
 5. `git -C <clone> status --short` lists only the edited source file;
 6. on a second copy with no `.git`, the same prime, edit and call still print the old line: a
-   plugin copy keeps today's behaviour, and the check can tell a stale build from a fresh one.
+   plugin copy keeps today's behaviour, and the check can tell a stale build from a fresh one;
+7. a build from `git+file://<clone>` in the throwaway cache holds the package copy
+   (`chantier` in the environment's site-packages) and no `_chantier_checkout.pth` file.
 
-The step needs the network once to fill its empty cache, and runs on the paths a Windows machine
+The case needs the network once to fill its empty cache, and runs on the paths a Windows machine
 allows (short temporary folders).
+
+With it:
+
+- `scenario/README.md`, "Coverage": one bullet for the case (a checkout's plugin build serves an
+  edit with no version bump, the dev check stays green, a copy with no `.git` and a `git+file://`
+  source stay copies), marked `(unit: parallel)`.
+- The `parallel` unit's budget (its literal in `UNITS`, and the README's budget table) is raised
+  only if the unit's measured run with the case is over it, by the README's own rule.
 
 ## Decisions of the answers, and where they are met
 
 - Q1, scope: the stale plugin-mode `uvx` build of a checkout. Nothing else changes.
 - Q2, study first, on uv 0.13.6 and the current uv, `cache-keys` first, each claim from a run
   command, in a throwaway cache and copy: the table above.
-- Q3, no repository file written at run time: nothing writes a tracked file (Python bytecode in
-  the gitignored `__pycache__` aside, as a dev run does); the dev check stays green after a code
-  change; no staleness is hidden; no fallback is added.
+- Q3, no repository file written at run time: nothing writes a tracked file; the dev check stays
+  green after a code change that touches no dependency; no staleness is hidden; no fallback is
+  added.
 - Q4, the user's shared uv cache is never cleaned: no command of chantier or of this change cleans
   or refreshes it.
 - Q5, a host's plugin copy keeps working as today: with no `.git` the wheel holds the same files
   with the same content as today's.
 - Q6, evidence: below.
 - Q7, no working remedy: not the case.
+- Q8, a board, writer, hub or watcher started in plugin mode from a checkout reads the live
+  checkout; no new notice, no automatic restart.
+- Q9, a plugin-mode run and a dev run of one checkout count as the same build (they report the
+  same build `source`): another project's watcher on that checkout is not held back by the dev
+  seat, and no "another build" line names its board.
+- Q10, plugin-mode runs write gitignored `__pycache__` folders in the checkout, as dev runs do.
+- Q11, `.git` is the mark of a checkout, so a host copy that did hold `.git` would follow its own
+  folder. Beside it, the `CACHEDIR.TAG` condition: a git checkout inside a cache folder is not a
+  checkout for the build.
+- Q12, the new scenario check stays, with its download.
+- Q13, only uv is supported: any wheel built from a git checkout outside a cache folder holds only
+  a path; `pip` and `pipx` installs from a git URL were not tried and may not import ("The
+  remedy").
+- Destination: running batch batch-33. Spec critic: yes.
 
 ## Effects after the merge
 
@@ -163,45 +207,35 @@ allows (short temporary folders).
 
 - Reloading a process already running, or a new notice for it.
 - The staleness of a host's installed plugin copy, which changes with its version.
-- `uvx --from git+…` and other builds from uv's cache or from an sdist: copies, as today.
+- `uvx --from git+…` and other builds from uv's cache or from an sdist unpacked outside a git
+  checkout: copies, as today.
+- Installers other than uv.
 - Any uv cache command, any version bump, the eval kit and the eval reports.
 
 ## Limits of what was tried
 
-- Windows only. Linux is proved by the new scenario step in the pipeline; macOS by no run.
+- Windows only. Linux is proved by the new scenario case in the pipeline; macOS by no run.
 - The five Claude Code plugin copies on this machine hold no `.git`. Copilot copies and installs
   from a git marketplace were not checked.
 - The transition, two checkouts side by side, a linked worktree, a path with a space and an accent
   and the added dependency were tried on uv 0.13.6 only, before the `CACHEDIR.TAG` condition was
-  added. That condition was then tried on both versions on a local checkout, a folder with no
-  `.git` and a `git+file://` source.
+  added: the PR runs them again ("Evidence"). That condition was then tried on both versions on a
+  local checkout, a folder with no `.git` and a `git+file://` source.
+- `pip` and `pipx` were not tried.
 
 ## Evidence
 
-- The scenario step above is green at the PR's head.
+- The scenario case above is green at the PR's head.
 - The PR shows steps 1 to 3 run on the base (without the remedy): step 3 prints the **old** line;
   and on the head: it prints the new one (Q6).
 - The wheel built from a copy of the head with no `.git` and the wheel built from the base list the
   same files with the same content (`uv build --wheel`, `RECORD` aside).
+- With the final hook at the PR's head, in a throwaway uv cache and throwaway copies, the cases so
+  far tried only before it are run again: a linked worktree; a path with a space and an accent;
+  two checkouts side by side, each serving its own code; the transition (an old stale build
+  replaced at the next call); an added dependency (rebuilt). The PR holds their commands and
+  output.
+- Nothing the PR shows holds a username or a home folder.
 - `just check` passes; the long gate `scenario` is green at the PR's head, and the batch's Windows
   run is made as the project's rules ask. `just eval-dry-run` is not owed (nothing under the CLI's
   `src/` or `evals/kit/` changes).
-
-## Questions for the Chief of Staff
-
-The specification takes the default named in each; say if one is to change.
-
-1. A board, writer, hub or watcher started in plugin mode from a checkout now reads the live
-   checkout: a module or a web client file it has not loaded yet comes from the new code while the
-   rest is old, as a dev-mode board already does. Today it runs a frozen copy. Default: accept,
-   with no new notice and no automatic restart.
-2. A plugin-mode run and a dev run of one checkout now report the same build `source`, so another
-   project's watcher on that checkout is no longer held back by the dev seat, and no "another
-   build" line names its board. Default: accept, since it is the same code.
-3. Plugin-mode runs now write gitignored `__pycache__` folders in the checkout's source, as dev
-   runs do. Default: accept.
-4. The build takes `.git` as the mark of a checkout, so a host copy that did hold `.git` would
-   follow its own folder rather than a frozen copy. Default: accept, the one rule the project
-   already uses.
-5. The new scenario step downloads the CLI's packages into its empty cache on every run. Default:
-   keep it, as the only guard that reads the shipped build at the head.
