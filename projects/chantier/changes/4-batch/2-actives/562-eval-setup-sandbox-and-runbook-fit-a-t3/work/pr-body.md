@@ -26,8 +26,8 @@ Choices: the audit's cost call is a child process of its own interpreter, not a 
 
 Proofs on a Windows machine (uv 0.13.6):
 
-- `uv sync --locked --check --project <checkout>` exits 0 on a synced checkout (at `b9f95b2`) and exits 1 on one made outdated by a changed pin in a scratch copy (on the head before the restack, carried: the restack touches neither the lock nor the check).
-- The two documented audit commands, with the environment's `chantier.exe` held open by another process (a no-sharing open from a second process was refused), print a `## Cost` figure at `b9f95b2`; on the head before the restack the old one-command form failed with `os error 32` in the same setup (carried).
+- `uv sync --locked --check --project <checkout>` exits 0 on a synced checkout (at `36f7d4b`: `Would make no changes`, `exit=0`, work/verifier/evidence/proof-b-run-36f7d4b.txt) and exits 1 on one made outdated by a changed pin in a scratch copy (carried from `b9f95b2`, on the head before the restack: the restack touches neither the lock nor the check).
+- The two documented audit commands, with the environment's `chantier.exe` held open by another process (a no-sharing open from a second process was refused), print a `## Cost` figure at `36f7d4b` (work/verifier/evidence/proof-b-run-36f7d4b.txt: `exit=0`, `batch-01: $0.001 over 90 model calls`); on the head before the restack the old one-command form failed with `os error 32` in the same setup (carried from `b9f95b2`: the move did not touch that half).
 
 ## Blast radius
 
@@ -63,12 +63,12 @@ The audit's start is two commands on Claude and T3 Code; the T3 Code opening bud
 
 ## Test plan
 
-- [x] New or changed tests: `audit-cost-no-uv` and the extended setup and `t3code-clean` cases of the eval dry run pass at `b9f95b2`; the argument check of `audit-cost-no-uv` was shown to fail on a `uv run` cost call (a temporary change of `cost_call`, on the head before the restack, carried)
-- [x] Local gates at `b9f95b2`: `just check` pass, `just eval-dry-run` pass (32 of 32 cases)
-- [x] Evidence: the two proofs above, on a Windows machine, at `b9f95b2` (the failing-environment half carried from the head before the restack)
-- [x] Review: approved at `b9f95b2`
-- [x] Verified at `b9f95b2`
-- [ ] CI green at `b9f95b2`: four checks pass (`just check` on ubuntu, macos and windows, `just eval-dry-run`); `just scenario (ubuntu-latest)` is red in its `direct` unit only (see Known gaps), so CI is not green
+- [x] New or changed tests: `audit-cost-no-uv` and the extended setup and `t3code-clean` cases of the eval dry run pass at `36f7d4b` (work/verifier/evidence/eval-dry-run-36f7d4b.txt); the argument check of `audit-cost-no-uv` was shown to fail on a `uv run` cost call (a temporary change of `cost_call`, on the head before the restack, carried from `b9f95b2`: the move kept the CR's lines of `cost_call` and of that check)
+- [x] Local gates at `36f7d4b`: `just check` pass (work/scratch/cr-check-36f7d4b.log), `just eval-dry-run` pass (34 of 34 cases, work/scratch/cr-eval-dry-run-36f7d4b.log)
+- [x] Evidence: the two proofs above, on a Windows machine, at `36f7d4b` (the failing-environment half carried from `b9f95b2`, the head before the restack)
+- [x] Review: approved at `36f7d4b` (the move b9f95b2..36f7d4b, conflict, inspector approved)
+- [x] Verified at `36f7d4b` (work/verify.md)
+- [ ] CI green at `36f7d4b`: CI at `36f7d4b` has not run yet (its five checks are in progress, no result); carried from `b9f95b2`: four checks passed there (`just check` on ubuntu, macos and windows, `just eval-dry-run`) and `just scenario (ubuntu-latest)` was red in its `direct` unit only (see Known gaps), so CI is not green
 
 ## Internal references
 
