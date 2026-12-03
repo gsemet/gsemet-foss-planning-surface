@@ -106,9 +106,22 @@ panes. One zoom rect, scale 1.75; the page scrolls under it for beat 3. This cli
 nothing is drawn again on screen.
 
 - No `!include` in the PlantUML file: its source is never on screen, so it would show nothing.
+- At 1x the caption pill covers the bottom of the sequence diagram and its caption in Studio.
 - While the zoom goes out and the page scrolls back, Studio's sticky heading may show for a few
   frames.
 - The kit's `03-zoomed` picture falls at the first frames of the scroll.
 - Not filmed: the layout, the anchor button, the files themselves.
 - Cream only: no theme switch, no Dark.
 - Not checked by the author: motion, rhythm, the loop as watched.
+
+Measured by the trial take (2026-12-03):
+
+- Extension 1.14.1 from the Marketplace (`extensionSource` marketplace; the Marketplace's latest at
+  that time was 1.14.1), VS Code 1.147.0, device scale 1.75, window 1169 by 660.
+- Groups 579 and 581 px in an editor area of 1161 px, before and after "View: Reset Editor Group
+  Sizes".
+- Zoom rect 668 by 324 px at x 0, y 192; scale 1.75. Studio scrolls 288 px and is back at the top at
+  7.21 s.
+- Filmed 7.85 s, 68 screencast frames, playback rate 1.007.
+- `check` passes every line: MP4 0.78 MB, WebM 0.44 MB, GIF 1.83 MB (960 px, 12 fps), loop seam
+  SSIM 0.994. The directive lines and the Sankey's labels read in the 960 px GIF.
