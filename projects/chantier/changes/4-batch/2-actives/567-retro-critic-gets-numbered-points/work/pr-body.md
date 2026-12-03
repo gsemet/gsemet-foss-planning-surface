@@ -78,7 +78,7 @@ No visual change. A session starting the retro critic now writes its points to a
 - [ ] Evidence: after at `df020da`
 - [x] Review: approved at `df020da`
 - [ ] Verified at `df020da`
-- [ ] CI green at `df020da`
+- [x] CI green at `df020da` (`just check` on Linux, macOS and Windows; `just eval-dry-run` and `just scenario` on Linux)
 
 ## Internal references
 
