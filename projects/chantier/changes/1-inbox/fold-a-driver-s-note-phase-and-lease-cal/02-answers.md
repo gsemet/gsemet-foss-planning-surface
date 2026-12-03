@@ -17,5 +17,14 @@ The writer's questions, 2026-12-03, taken for the owner:
 bookkeeping-Q5: `gate` records the phase when the run is queued, as specified.
 bookkeeping-Q6: `verdict` stays unchanged.
 
+The spec critic, 2026-12-03, its questions taken for the owner:
+bookkeeping-Q7: the QA driver keeps "renew at each wake" (its only context reading); the CR, release and stack Drivers change as specified.
+bookkeeping-Q8: `push` records `pr` once the lease claim passes, before git runs, as the Driver records it today.
+Spec-critic fixes to apply (next writer run):
+- The `gate` line in `cr-prompt.md` and `cr-ship.md` always carries `--lease <n>`; a test checks it.
+- Say the stack order: this CR sits above `cut-what-agents-read-help-text-and-help-`, which edits the same `cr-driver.md` line; give the card's size on top of that version.
+- Drop the host-row bullet that points at no text, or name the row.
+
 Spec critic: yes, CLI behaviour and the lease
-Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.
+The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
+Destination: running batch batch-33.

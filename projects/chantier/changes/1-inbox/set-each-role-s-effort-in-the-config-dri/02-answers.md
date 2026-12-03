@@ -20,5 +20,15 @@ effort-Q7: Copilot stays refused; no trial in this CR or before the release.
 effort-Q8: only an option named `effort`; mapping onto another provider's option is out of scope.
 effort-Q9: an escalated or fallback model keeps the role's effort, as specified.
 
+The spec critic, 2026-12-03, its questions taken for the owner:
+effort-Q10: establish in a real run, before the change ships, whether a Driver at `medium` passes its effort to its native workers; if it does, the Driver passes each worker its role's effort, the host's default included, explicitly. The closing eval reads one verifier's and one inspector's effort from their transcripts.
+effort-Q11: on Claude Code the Drivers' `medium` comes only from the configuration, passed through the `Agent` tool's `effort` parameter; agent files carry no effort, so a reset really resets.
+Spec-critic fixes to apply (next writer run):
+- `effort-at-start` on t3code names both ways: `delegate_task` `target.options.effort` for a Driver, `Agent`'s `effort` for a native worker; say the spec's place in the stack: after `never-start-a-worker-as-a-full-thread`, which rewrites the same `start-driver` row.
+- Mark as unproved that Claude Code reads a subagent's effort from its definition and that both hosts list the same five values; cite where each comes from; add them to what the closing eval proves.
+- Remove the questions section (settled by effort-Q7, Q8, Q9) and reword the Copilot bullet: refused, no trial in this CR or before the release.
+- Evidence 3: a batch opened before the change prints no effort; one opened under a config with `effort` keeps it after the config changes.
+
 Spec critic: yes, a configuration the user sees and a host behaviour at every Driver's start
-Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.
+The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
+Destination: running batch batch-33.
