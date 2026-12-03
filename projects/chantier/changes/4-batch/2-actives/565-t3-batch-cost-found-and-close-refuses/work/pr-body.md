@@ -58,6 +58,8 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 - A priced close whose Chief of Staff session (the user-facing session) cannot be read still prints and records that error's raw text, which can hold a transcript's path; unchanged by this change.
 - With `close --stopped`, the record still keeps the full transcript path of an agent declared stopped, an unpriced close included; unchanged by this change.
 - The first line of the closed batch's Markdown record reads `final cost <cause>` for an unknown cost, with no word saying "unknown" before the cause; the line under Cost says it in full. Wording only, left as it was.
+- A subagent's metadata file that is valid JSON but not an object, beside an unreadable subagent transcript, now stops the command with a Python error instead of the transcript's message; an edge case left as it is.
+- A published cause that names a subagent whose type starts with a vowel reads "a Explore subagent's transcript". Wording only.
 - No real T3 Code batch was closed end to end with this build.
 
 <details>
