@@ -74,12 +74,12 @@ A ready hand-back that lacks a required text is refused with the part to add. A 
 
 ## Test plan
 
-- [x] New or changed tests: the refused inputs are accepted by the previous code and refused here, at `9581e0e` (carried from `3964965`)
-- [x] Local gates at `9581e0e` (carried from `3964965`): `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
-- [x] Evidence: before at `0abd626`, after at `9581e0e` (carried from `3964965`): the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
-- [x] Review: approved at `9581e0e` (carried from `3964965`)
+- [x] New or changed tests: the refused inputs are accepted by the previous code and refused here, at `28c98f5` (carried from `3964965`)
+- [x] Local gates at `28c98f5` (carried from `3964965`): `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
+- [x] Evidence: before at `0abd626`, after at `28c98f5` (carried from `3964965`): the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
+- [x] Review: approved at `28c98f5` (carried from `3964965`)
 - [ ] Verified
-- [x] CI green at `9581e0e`
+- [ ] CI green at `28c98f5`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
