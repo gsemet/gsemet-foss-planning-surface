@@ -29,6 +29,7 @@ Grade: 1
 
 ## Known gaps
 
+- The write guard runs on Claude Code only, for the workers and the CR Driver. On T3 Code (where the evaluation run found the case) and Copilot, and for the release, stack and QA drivers and the main session, only the card's rule applies.
 - A copy of a script into a folder whose name has a dot, written without a trailing slash and with one source, is read as a file and passes; so do `cp -t <folder>`, `mv -t <folder>` and a copy of a whole directory holding scripts.
 - `New-Item -Path <scratchpad> -Name a.py` passes: the `-Name` value is not read.
 - A script copied to a scratchpad name with no extension is refused even when that name is meant as a file: the guard reads no disk and takes it for a folder.
@@ -55,7 +56,7 @@ Grade: 1
 
 ## Impacts
 
-No visual change. An agent that tries to write a script in its scratchpad is now refused and told where to write.
+No visual change. On Claude Code, a worker or CR Driver that tries to write a script in its scratchpad is now refused and told where to write.
 
 ## Test plan
 

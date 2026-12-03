@@ -90,3 +90,22 @@ Fails:
 The code claims 1-6 stand as judged at 12e930c.
 
 NOT VERIFIED
+
+## 10. Third description pass, whole body (12e930c)
+
+Command: `gh pr view 569 --json headRefOid,body` (head 12e930ccc71d2ee4e149fb47805c560cad6bd2de, base main), `git diff origin/main...HEAD`, the `write-guard` row of `skills/chantier/references/hosts/{claude-code,t3code,copilot}.json`, `grep -n "name:\|writes:" skills/chantier/roles.yaml`, `evals/results/real-foreman-2026-12-03-run8.md` lines 1 and 105-111. No code probe, no gate rerun.
+
+Holds: the audit gaps of sections 8 and 9 are now in Known gaps; extension list, shell forms, Autonomous decisions, Known gaps, Blast radius, Changes, Human decisions and Test plan agree with the diff and claims 1-6.
+
+Fails (one defect, three places): the write guard's reach is overstated.
+- Impacts says "An agent that tries to write a script in its scratchpad is now refused and told where to write." Summary and the "Guard now: refused" column carry no limit, and Known gaps names none.
+- `t3code.json` write-guard: "T3 Code has no chantier PreToolUse hook: no guard refuses a write outside the `writes:` folders." `copilot.json`: "Copilot has no hook".
+- `claude-code.json`: "Not guarded: the main session, the Release, stack and QA drivers, the Spec agents, the Griller, the Demo explorer, any agent with no `writes:` line." roles.yaml gives `writes: none` to the release, stack and QA drivers and the demo explorer, whose cards (but the main session's) this PR changes or whose scratchpad writes the audit reads.
+- The defect's own case, run 8, ran on T3 Code: there this change's guard refuses nothing.
+Fix (description only): Impacts: "On Claude Code, a worker or CR Driver that tries to write a script in its scratchpad is now refused and told where to write." Known gaps: "The write guard runs on Claude Code only, for the workers and the CR Driver: on T3 Code (where run 8 found the case) and Copilot, and for the release, stack and QA drivers and the main session, only the card's rule applies."
+
+Remark, not a failure: the first table row's "Audit before: fails by file edit" does not hold for the release driver outside `src/` and `tests/` (same `release-driver` filter as the known gap).
+
+The code claims 1-6 stand as judged at 12e930c.
+
+NOT VERIFIED
