@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Start Drivers with less host text on T3 Code",
-  "summary": "A T3 Code Driver starts at about 52k tokens against 21k on Desktop: try delegate_task's settings and a native background Agent for real, apply only a proved means keeping all a Driver does, else record the limit and what to ask T3 Code.",
+  "summary": "A T3 Code Driver starts at about 52k tokens against 21k on Desktop: try delegate_task's settings for real and apply only a proved one; a native background Agent is measured, never applied; else record the limit and what to ask T3 Code.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "5176b18fe41fd55dc5ca1e4f19d92bced4a09d3c9171242debea21d77d1bf3d8",
-    "03-change-spec.md": "79a4598113e8caf4fa966611520521a3df2fec432a98bb49768b28de99b8bd27",
+    "02-answers.md": "02eda6c259540017f3383e9726a49b8a31afb5f1fdb7b368ab3562d1f48b7d33",
+    "03-change-spec.md": "b807bf7a46a669b5fc7052bce4e453df43a95466ba6ffb82e8175f27ee7d0ddc",
     "intake/request.md": "439f9ce6c1c492b5b38524f0a73f8d94ecf2fe5de310b81fe1475adcec87b401"
   },
-  "summarized": "2026-12-03T18:46:00Z"
+  "summarized": "2026-12-03T18:47:05Z"
 }
