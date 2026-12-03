@@ -1,0 +1,17 @@
+# Answers
+
+Short name: `help-cut`
+
+The owner's words, 2026-12-03 (French): « Ah oui l'effort doit être réglable dans la config et on peut mettre médium dans les drivers. Pour le texte des cartes oui ce n'est pas normal le but du rework a été de diminuer les cartes lue au démarrage et de profiter au maximum du progressive disclosure et des tools en CLI. Donc on va faire 1 à 5. Pas de run desktop. Mais un eval pour comparer avant après. Il faut vraiment maintenant faire un focus sur les coûts [...] finir chaque batch par un eval qui se concentre sur les couts d'initialisation et de taille des cartes et efficacité générale. » Then, after the restatement: « On spécifie les 8 dans le batch dans un stacks et tu lance un nouvel eval pour vérifier que ça consomme moins. »
+
+The items below without the owner's words are cautious defaults taken for the owner (their standing word « Stop les questions »).
+
+1. help-cut-Q1 (owner): this much card text is not normal; fewer cards read at start, progressive disclosure and the CLI's tools used to the full.
+2. help-cut-Q2: what an agent reads must go down, not move: no role's start text grows. Putting a topic in a brief is allowed only when the role's start text still does not grow.
+3. help-cut-Q3: no rule is dropped silently: a rule cut from a topic is either said by the CLI at the moment it matters, enforced by a CLI refusal, or listed in the PR as removed with why.
+4. help-cut-Q4: the targets of the request are measured by the cost eval on its 5 CRs; the eval's audit and judge must not get worse.
+
+The owner's direction for the whole program (2026-12-03): « trouver les leviers pour minimiser les coûts sans perdre en précision. Je peux admettre un temps d'exécution un peu plus long. » A saving that loses precision (verification, review, audit, a rule) is not one; a longer run is acceptable when it costs less.
+
+Spec critic: yes, role contracts and CLI behaviour across all roles
+Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.

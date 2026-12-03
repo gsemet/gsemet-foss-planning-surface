@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "Fold a Driver's note, phase and lease calls into other commands",
-  "summary": "A Driver spends about 19 of 61 model calls on note, phase and lease: record phase and renew the lease inside commands it already runs.",
+  "summary": "gate, push and ship record the Driver's phase; phase takes --note to carry a note and phase and ship take --hold to hold the lease; lease renew only at a wake that runs no command with --lease. Same record, same lease checks; goal: a Driver under 25 commands.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "b5b2d230a757ae6776e76c913747040c7d81fbeb66518f0abdf9ebd34934748c",
+    "03-change-spec.md": "11e7b2b2a594df6024f080bb1fd5cd8188007cc96547a5517844b9b836487fcb",
     "intake/request.md": "4649e314a07287f1d467ab465267a40d1eaf3b30e0917698adf0aa66a67beaf0"
   },
-  "summarized": "2026-12-03T18:19:46Z"
+  "summarized": "2026-12-03T18:38:21Z"
 }
