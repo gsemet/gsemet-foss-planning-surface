@@ -29,6 +29,9 @@ Grade: 1
 - A model of the same provider that no native alias names exactly starts the worker as a thread with that model, rather than running another version of it.
 - A Driver on a provider with no `chantier:<role>` agent type uses that provider's own subagent tool with the same prompt, else a thread, and says which.
 - Where an alias's exact version is not shown by a model list, no alias is passed: the instructions fix no alias-to-version table.
+- Workers are native subagents wherever the host has one.
+- Where a needed setting (a model, an effort) has no native means, the instructions say which wins, never silently.
+- How Drivers themselves are started is not part of this change.
 - The native way is marked proved only for the two starts that were made; the other paths are marked or described as not tried.
 
 ## Known gaps
@@ -37,7 +40,7 @@ Grade: 1
 - The agents-and-models page names Drivers and workers on T3 Code but no longer says that the specification writer, specification critic and retrospective critic still start as threads, as their own instructions say.
 - Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, an explicit `inherit`, a worker's fallback model, an agent the user named (passed as printed), and a `<provider>/<model>` setting of the parent's own provider.
 - That `opus` names `claude-opus-5-5` rests on one start's transcript, not on a read of the alias table.
-- **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
+- **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The native starts recorded were made before the new instructions were written; the cost evaluation that ends this series of changes is what will show it.
 
 <details>
 <summary>Details</summary>
@@ -51,19 +54,17 @@ Grade: 1
 
 ## Human decisions
 
-- Workers are native subagents wherever the host has one.
-- Where a needed setting (a model, an effort) has no native means, the instructions say which wins, never silently.
-- How Drivers themselves are started is not part of this change.
+- Stop starting workers as full threads, one of the cost-study changes chosen to lower cost.
 
 ## Impacts
 
-Workers on T3 Code run as native subagents, with their agent file's tools, context limit and, unless a model is configured, model. No visual change.
+Workers on T3 Code run as native subagents and, unless a model is configured, on their agent file's model. No visual change.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): one test of the T3 Code start rows, at `4c771a7`
 - [x] Local gates at `4c771a7`: `just check` pass (3773 passed, 39 skipped), Windows
-- [x] Evidence: before, at `181d203`, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts made with the new behaviour on 2026-12-03, recorded in the host's proof notes at `4c771a7`. Those notes also record an earlier start (2026-12-01, before this change) showing which model a worker runs when none is named
+- [x] Evidence: before, at `181d203`, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, the host's proof notes at `4c771a7` record two native worker starts made on 2026-12-03, before the new instructions were written: they show only that the native start works. Those notes also record an earlier start (2026-12-01, before this change) showing which model a worker runs when none is named
 - [x] Review: approved at `4c771a7` (carried from `e5cc027`)
 - [x] Verified at `4c771a7` (carried from `27e32e2`)
 - [x] CI green at `4c771a7`
