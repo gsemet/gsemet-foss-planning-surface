@@ -66,13 +66,13 @@ file in draw.io is not filmed: the scenario writes the saved file, as a save fro
 
 ![The zoomed view with the flow redrawn, its new Review step in; the sketch and the text unchanged](frames/redrawn.png)
 
-![The held zoom at about 4.15 s, with no mark: the flow just before or just after its redraw](frames/03-zoomed.png)
+![The held zoom at about 4.15 s: the flow already redrawn, with its Review step, and no mark yet](frames/03-zoomed.png)
 
 ![Mark 3: an orange outline around the flow, redrawn with its new Review step](frames/06-mark-3.png)
 
 | Field | Content |
 | --- | --- |
-| Time | 3.6 to 7.4 s (the new drawing shows when Studio has drawn it, expected between about 3.9 and 4.4 s; mark 3 from 4.4 to 5.8 s; the zoom starts back at 6.0 s and takes 0.6 s; 6.6 to 7.4 s at 1x for the loop) |
+| Time | 3.6 to 7.4 s (the new drawing shows when Studio has drawn it, at 3.83 s in take 4; mark 3 from 4.4 to 5.8 s; the zoom starts back at 6.0 s and takes 0.6 s; 6.6 to 7.4 s at 1x for the loop) |
 | Shot *(filmed)* | The scenario writes the saved version of `flow.drawio` into the workspace at 3.2 s: a step "Review" is added in the flow. Studio draws the file again: the flow has one more box and arrow; the Excalidraw sketch and the text do not change. From 6.0 s the view goes back to the whole window. |
 | Text 3 *(on screen)* | Save the file: it is **drawn again** |
 | Mark 3 *(on screen)* | Orange outline around the flow, redrawn with its new step, 4.4 to 5.8 s |
@@ -92,8 +92,8 @@ never changed but the one that is saved again):
 
 ## Review notes
 
-This is the storyboard of trial take 4. Until take 4 is filmed and rendered, the pictures above and
-the videos in this folder are take 3's.
+This is the storyboard of trial take 4. The take is filmed, rendered and checked: the pictures above
+and the videos in this folder are take 4's.
 
 ### What changed against take 3
 
@@ -104,8 +104,8 @@ You asked for the pacing recommendations to be applied ("Applique les reco"):
 - **Caption 2 waits for the zoom**: it comes in at 2.3 s, when the zoom has landed (it came in at
   2.0 s, just before the landing).
 - **Mark 2**: still 0.9 s long, 2.4 to 3.3 s (was 2.2 to 3.1 s).
-- **Mark 3**: 4.4 to 5.8 s (was 4.6 to 6.9 s). It fades in near the redraw and no longer sits for
-  2.3 s on a still picture.
+- **Mark 3**: 4.4 to 5.8 s (was 4.6 to 6.9 s). It no longer sits for 2.3 s on a still picture, but it
+  does not land exactly on the redraw (see below).
 - **Earlier way out**: the zoom holds to 6.0 s (was 7.1 s); the whole window is back from 6.6 s,
   0.8 s before the loop.
 - **Shorter**: 7.4 s (was 8.5 s). Beats: 0 to 2.3, 2.3 to 3.6, 3.6 to 7.4 s.
@@ -116,65 +116,57 @@ You asked for the file write to move 0.2 s later, with marks 2 and 3. **It does 
 still written at 3.2 s, not at 3.4 s.** Mark 3 now starts at 4.4 s; a write at 3.4 s would leave
 Studio 1.0 s to draw, and it has taken up to 1.16 s. Your list also asks to write the file early
 enough for mark 3 (or to accept that slow takes are refused). A write at 3.2 s leaves 1.2 s. So the
-write now happens just before mark 2 ends (3.3 s); nothing changes on screen at that moment.
+write now happens just before mark 2 ends (3.3 s); nothing changes on screen at that moment. Take 4
+measured: new drawing seen at 3.76 s (`redrawnAt`), mark 3 logged at 4.41 s (`mark3At`).
 
 ### Where the redraw lands against mark 3
 
-A mark has a fixed time, a redraw does not: it cannot land exactly on every take. The figures below
-are computed from redraw times of earlier takes, with the write at 3.2 s; they are not take 4's.
+**Mark 3's fade-in does not land on the redraw (your point 5).** In the final MP4 the new flow first
+appears at 3.83 s and mark 3 starts at 4.4 s: the new flow stands unmarked for about 0.57 s. The
+redraw of take 4 was the fastest so far, 0.56 s (`redrawMs`). By the scenario's own clock the lead
+was 0.64 s (`redrawLead`).
 
-- Fast redraw (0.66 to 0.72 s, takes 1 to 3): the new flow shows at about 3.9 s, about 0.5 s before
-  mark 3 starts to fade in (4.4 to 4.6 s). The new flow stands unmarked for that half second.
-- Slow redraw (1.0 s and 1.16 s, two attempts of take 3 that the guard of that day refused): the new
-  flow shows at about 4.2 to 4.4 s, about 0.2 to 0.04 s before mark 3 starts. The 1.16 s case passes
-  with very little margin.
-- Slower than about 1.2 s: the scenario fails the take, as a finding against the feature, because
-  mark 3 would outline the old picture; the take is done again.
+A mark has a fixed time, a redraw does not. With the times as they are, a slower redraw leaves a
+shorter gap (up to 1.16 s has been seen); a redraw slower than about 1.2 s fails the take, because
+mark 3 would outline the old picture, and the take is done again.
 
-Take 4: redraw time (`redrawMs`) (to fill: take 4); new drawing seen at (`redrawnAt`)
-(to fill: take 4); mark 3 logged at (`mark3At`) (to fill: take 4); the redraw landed
-(to fill: take 4) s before mark 3 started (`redrawLead`).
+**Your option: start mark 3 earlier, at about 3.9 s.**
+
+- On this trial footage it needs no new take: edit the "Mark 3" row, then render and check.
+- For the real take, the guard in `scenario.mjs` must move to 3.9 s too (it stays at 4.4 s if only
+  the row changes, and a slow take could then pass with mark 3 around the old flow). The guard would
+  then refuse any redraw slower than about 0.7 s, so slower takes are done again. Of the six redraw
+  times seen so far (0.56, 0.66, 0.72, 0.72, 1.0 and 1.16 s), only the first two would pass.
 
 ### The zoom and the marks
 
-- **The zoom (expected for take 4, not measured)**: one rect, `drawings`, the two drawings and their
-  captions in Studio (the rect of mark 2) expanded about its centre so the kit's scale is 1.75, then
-  moved to lie inside the window. The kit's scale is min(2, window width / rect width, 0.86 x window
-  height / rect height); mark 2's rect alone would give 2, the cap. Computed from the rects take 3
-  measured (window 1169 x 660 CSS px, mark 2 455 x 256): zoom rect about 577 x 324, scale 1.75. The
-  view crops the left pane but for a strip of about 80 CSS px of the text editor (about 170 in take
-  3). The scenario fails the take if the scale is not within 0.1 of 1.75. Mark 1, on the text editor,
-  plays at 1x, before the zoom, because the zoomed view would cut it. To zoom more or less, change
-  `ZOOM_TARGET` in `scenario.mjs`: a new take.
-- **Marks 2 and 3 in the view**: the scenario computes the part of the window the zoomed view shows
-  above the caption band with the kit's formulas, and the take fails if mark 2 or mark 3 is not
-  inside it. With take 3's rects both fit; the margin above and below mark 2 is about 34 CSS px.
+- **The zoom**: one rect, `drawings`, the two drawings and their captions in Studio (the rect of
+  mark 2) widened about its centre to give a scale of 1.75. Mark 1, on the text editor, plays at 1x,
+  before the zoom, because the zoomed view would cut it. The view crops the left pane but for a blank
+  strip of the text editor at the left, about 160 px of the 1280 px frame, with no text in it. To
+  zoom more or less, change `ZOOM_TARGET` in `scenario.mjs`: a new take.
+- **Marks 2 and 3 in the view**: both fit whole in the zoomed view (see `05-mark-2` and `06-mark-3`).
 - **Pictures**: `start`; `directives` and `04-mark-1` (the same moment, 1.0 s); `drawn` and
   `05-mark-2` (2.85 s); `redrawn` and `06-mark-3` (5.1 s). `03-zoomed` is the middle of the held
-  zoom, from its landing (2.3 s) to the hold end (6.0 s): about 4.15 s. That is inside the window
-  where the redraw happens, so it may show the flow before or after it, and it has no mark.
-
-### Kept from take 3 (to be proved again by take 4)
-
-- **Marketplace install**: `setup` with no `--vsix` installed extension 1.14.1 (`extensionSource`
-  `marketplace`), VS Code 1.147.0 (pinned), device scale 1.75. Take 4: (to fill: take 4).
-- **Half-width layout**: the two editor groups were 579 and 581 CSS px wide in an editor area of
-  1161 px, before and after "View: Reset Editor Group Sizes". Take 4: (to fill: take 4).
-- **Frame rate**: take 3's screencast gave 2 frames (0.2 raw fps: the picture is still but for the
+  zoom, about 4.15 s: it shows the redrawn flow, with its Review step, and no mark.
+- **Frame rate**: the screencast gave 2 frames (0.3 raw fps: the picture is still but for the
   redraw); the kit retimes them to 30 fps, so the storyboard's 24 fps holds. The redraw is a cut
   between two frames, not an animation; the zoom and the marks are drawn by the render, at 24 fps.
-- **Logo and pointer**: with the editor actions hidden, the logo sat clear of the tab bar's icons in
-  take 3, and frame 0 showed no pointer. Take 4: (to fill: take 4).
 
 ### Measured by take 4
 
-- Zoom rect (to fill: take 4); scale (to fill: take 4); visible part of the zoomed view
-  (to fill: take 4).
-- `redrawMs`, `redrawnAt`, `mark3At`, `redrawLead`: see "Where the redraw lands against mark 3".
-- File written at (`writtenAt`) (to fill: take 4); mark 2 ended at (`mark2EndAt`) (to fill: take 4).
-- What `03-zoomed` shows, the old or the new flow: (to fill: take 4).
-- `check` results (every line, file sizes, loop seam SSIM): (to fill: take 4).
-- Playback rate (to fill: take 4).
+- **Install**: extension 1.14.1 from the Marketplace (no `--vsix`; the version the Marketplace served
+  on 2026-12-03), VS Code 1.147.0 (pinned), device scale 1.75.
+- **Half-width layout**: editor groups 579 and 581 CSS px wide in an editor area of 1161 px, before
+  and after "View: Reset Editor Group Sizes".
+- **Logo and pointer**: frame 0 shows no pointer and no mark; the logo sits clear of Studio's tab bar
+  and toolbar.
+- **Zoom** (CSS px, window 1169 x 660): rect 577 x 324 at (579, 163); scale 1.75; visible part
+  x 501 to 1169, y 164 to 487. About 34 px free above and below mark 2.
+- **Action**: file written at 3.2 s (`writtenAt`), mark 2 ended at 3.3 s (`mark2EndAt`). Redraw
+  figures: see "Where the redraw lands against mark 3".
+- **Check**: passed, all 20 lines ok. MP4 7.417 s, 0.47 MB; WebM 0.34 MB; GIF 960 px, 1.35 MB; loop
+  seam SSIM 0.995 (0.98 or more asked); playback rate 1.006.
 
 ### Other notes
 

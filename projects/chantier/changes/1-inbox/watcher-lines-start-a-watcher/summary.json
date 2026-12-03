@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "The printed watcher line fits its session and names the seat first",
+  "summary": "Specified. The watch line reads the seat (names seat take first; none for another session), and foreman transcript records a T3 Code thread's id whole, so the Foreman gets its own line. Two questions, with defaults: overlap with the T3 batch cost CR; any session sees the line with no seat.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "365c68e32676a4c4f46d4437867b340d3e7313a9e856b88227e54f3950c718f8",
+    "02-answers.md": "ea6ba2933bb6386b3d45711aed7f86a10085464959546386f46f30ba3af7c90e",
+    "03-change-spec.md": "611afbda08bab89df7f746ec4b856713aaa1f8cc97913c973c676db5fc5e2b3b",
+    "intake/request.md": "365c68e32676a4c4f46d4437867b340d3e7313a9e856b88227e54f3950c718f8"
+  },
+  "summarized": "2026-12-03T06:54:54Z"
+}

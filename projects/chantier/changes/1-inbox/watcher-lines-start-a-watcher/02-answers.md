@@ -10,3 +10,5 @@ Destination: running batch batch-33.
 Spec critic: yes (host behaviour and several areas).
 
 Grilled enough: yes.
+- Q4 (taken for the owner) This CR makes the `foreman transcript` correction (the own id recorded whole); `t3-batch-cost-found-and-close-refuses` keeps the card and host-row wording and the cost lookup. This CR runs after that one (`order after`).
+- Q5 (taken for the owner) With no seat recorded, any session but the Foreman reads the "take the seat first" line, a Griller too.
