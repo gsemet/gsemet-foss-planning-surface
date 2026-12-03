@@ -9,7 +9,7 @@ The rule: a script an agent writes, and any file it keeps, belongs in the change
 | A write in the session's scratchpad | Guard before | Guard now | Audit before (read-only or driving agents) | Audit now |
 |---|---|---|---|---|
 | log, page, command output | passes | passes | fails by file edit, passes by shell | passes |
-| script (`.py .sh .ps1 .js .mjs .cjs .ts .rb .pl .bat .cmd`) | passes | refused | fails by file edit, passes by shell | fails |
+| script (`.py .sh .ps1 .js .mjs .cjs .ts .rb .pl .bat .cmd`) | passes | refused | fails by file edit, passes by shell | fails by file edit and by the shell writes the audit sees (see Known gaps) |
 | copy a script into a scratchpad folder | passes | refused | not seen | not seen |
 | delete a script, or move it out | passes | passes | passes | passes |
 
@@ -32,7 +32,7 @@ Grade: 1
 - A copy of a script into a folder whose name has a dot, written without a trailing slash and with one source, is read as a file and passes; so do `cp -t <folder>`, `mv -t <folder>` and a copy of a whole directory holding scripts.
 - `New-Item -Path <scratchpad> -Name a.py` passes: the `-Name` value is not read.
 - A script copied to a scratchpad name with no extension is refused even when that name is meant as a file: the guard reads no disk and takes it for a folder.
-- The audit does not see `cp`.
+- In the shell, the audit sees only `>`/`>>`, `Set-Content`, `Add-Content`, `Out-File` and `[IO.File]` writes: a script made by `cp`, `mv`, `tee`, `sed -i`, `Copy-Item`, `Move-Item`, `Rename-Item` or `New-Item` is not seen.
 - The audit does not read notebook edits (unchanged).
 - The guard was exercised through the plugin's test engine, not in a live agent session.
 - Windows spellings with a trailing dot or space, or an alternate data stream, are not matched by the extension test.
@@ -43,7 +43,7 @@ Grade: 1
 ## Changes
 
 - `hooks/register.tsx`: the scratchpad pass no longer covers a script file, for file edits and for the shell write forms the guard reads.
-- `evals/kit/audit.py`: in a session scratchpad, a non-script write passes for agents that write no code; a script fails, shell writes included.
+- `evals/kit/audit.py`: in a session scratchpad, a non-script write passes for agents that write no code; a script fails, by file edit or by those shell writes the audit sees.
 - `skills/chantier/references/`: the concepts page states the rule; the worker and driver cards' scratchpad line says it. No file grows.
 - Tests: `hooks/register.test.tsx`, `tests/test_eval_audit_readers.py`.
 

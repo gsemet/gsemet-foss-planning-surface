@@ -56,4 +56,37 @@ Remark, not a failure: in its table the "Audit before: fails" cells hold for Wri
 
 The gaps listed in the PR's Known gaps were not probed. No live agent session was run: the guard was driven through its test engine.
 
-VERIFIED
+## 8. Description pass on the body as posted (12e930c)
+
+Command: `gh pr view 569 --json headRefOid,body` (head 12e930c), against `git diff origin/main...HEAD`, claims 1-7, `$CHANTIER log CR-574` and `help verifier-description`. No code probe, no gate rerun.
+
+Holds:
+- Review box: log note `r2 approved at 181d203c, committed as 3d22ef86`; `git range-diff 3d22ef86~1..3d22ef86 12e930c~1..12e930c` prints `1: 3d22ef86 = 1: 12e930cc`.
+- `just check` 3740 passed, 39 skipped: `gh run view 47208403757 --log`, `just check (windows-latest)` prints that line. `just mod` 132 pass: `work/mod.log`. Dry run 35 of 35: `work/eval-dry-run.log`.
+- CI green: `gh pr checks 569`, five jobs pass.
+- Audit tests fail on the previous code: `git grep -c allowed_write 6152bb78 -- evals/kit/audit.py` finds nothing (exit 1), and the new tests call it or expect the new shell sighting (read, not run).
+- Table cells "Audit before" are now narrowed (the remark of claim 7). No image; no STALE mark.
+
+Fails:
+- The audit's reach is overstated. The table row "script ... Audit now: fails" and Changes "a script fails, shell writes included" are unqualified; Known gaps names only `cp`. Command: `sed -n 251,262p evals/kit/audit.py` shows `SHELL_WRITES` holds three patterns only: `Set-Content|Add-Content|Out-File`, `[IO.File]::Write*/Append*`, and `>`/`>>`. So a scratchpad script made by `tee`, `sed -i`, `mv`, `Copy-Item`, `Move-Item`, `Rename-Item` or `New-Item`, which the guard now refuses (claim 1 and the diff's tests), is not seen by the audit. `git diff origin/main...HEAD -- evals/kit/audit.py` leaves `SHELL_WRITES` unchanged.
+- Fix (description only): replace the gap "The audit does not see `cp`." with "In the shell, the audit sees only `>`/`>>`, `Set-Content`, `Add-Content`, `Out-File` and `[IO.File]` writes: a script made by `cp`, `mv`, `tee`, `sed -i`, `Copy-Item`, `Move-Item`, `Rename-Item` or `New-Item` is not seen", and say "those shell writes" under Changes.
+
+The code claims 1-6 stand as judged at 12e930c.
+
+NOT VERIFIED
+
+## 9. Second description pass, on the body posted again (12e930c)
+
+Command: `gh pr view 569 --json headRefOid,body` (head 12e930ccc71d2ee4e149fb47805c560cad6bd2de), `gh pr checks 569`, `sed -n 905,940p evals/kit/audit.py`. No code probe, no gate rerun.
+
+Holds:
+- The failure of section 8 is fixed: the table says "by the shell writes the audit sees (see Known gaps)", Known gaps names the three shell forms the audit sees and those it misses, Changes says "those shell writes".
+- `gh pr checks 569`: five jobs pass. Review, gates and test boxes as in section 8. The CI and Verified boxes are ticked; Verified rests on this pass.
+
+Fails:
+- The audit's reach is still overstated for one driving agent. The table is headed "Audit before/now (read-only or driving agents)" and says a scratchpad script fails by file edit. `DRIVERS` includes `release-driver` (line 135), and the "writes no code itself" check keeps a release-driver's write only when `re.search(r"[/\](src|tests)[/\]", w)` matches (line 931). `release-driver` is not in `READ_ONLY | reviews` (lines 136, 853). So a release-driver's scratchpad script (`.../scratchpad/fetch.py`) passes the audit, before and now. Claim 4 probed verifier, inspector and cr-driver only. Judged by reading the source.
+- Fix (description only): add to Known gaps "The audit does not flag a Release driver's scratchpad script unless its path holds `src/` or `tests/` (unchanged)".
+
+The code claims 1-6 stand as judged at 12e930c.
+
+NOT VERIFIED
