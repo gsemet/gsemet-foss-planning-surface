@@ -68,7 +68,9 @@ const textEdit = tryOut("src/core/edits/textEdit");
   const b = await split(plan.contentHtml, false);
   await browser.close();
   fs.rmSync(root, { recursive: true, force: true });
-  const key = morph.morphKey;
+  // EXTRA_ATTRS: attributes also left out of the key, to see what still differs after a candidate
+  const extra = (process.env.EXTRA_ATTRS ?? "").split(",").filter(Boolean);
+  const key = (h) => extra.reduce((t, n) => t.replace(new RegExp(` ${n}="[^"]*"`, "gu"), ""), morph.morphKey(h));
   const available = new Map();
   a.forEach((h) => available.set(key(h), (available.get(key(h)) ?? 0) + 1));
   const rebuilt = [];
