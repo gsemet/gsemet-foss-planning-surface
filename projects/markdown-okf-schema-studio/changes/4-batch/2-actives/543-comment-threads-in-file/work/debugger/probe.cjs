@@ -7,7 +7,8 @@ const path = require("node:path");
 const { createRequire } = require("node:module");
 const { pathToFileURL } = require("node:url");
 
-const WT = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-543";
+// playwright-core and esbuild come from the node_modules of the folder the probe runs in
+const WT = process.cwd();
 const ROOT = path.resolve(process.argv[2]);
 const SCENARIOS = process.argv[3].split(",");
 const VARIANTS = (process.argv[4] && !process.argv[4].startsWith("--") ? process.argv[4] : "none").split(",");

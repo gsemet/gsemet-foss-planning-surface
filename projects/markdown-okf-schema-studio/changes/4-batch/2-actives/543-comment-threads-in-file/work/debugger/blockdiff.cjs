@@ -5,7 +5,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createRequire } = require("node:module");
 const ROOT = path.resolve(process.argv[2]);
-const WT = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-543";
+// playwright-core and esbuild come from the node_modules of the folder the probe runs in
+const WT = process.cwd();
 const req = createRequire(WT + "/package.json");
 const { chromium } = req("playwright-core");
 const out = (p) => require(path.join(ROOT, "out", p));
