@@ -33,4 +33,4 @@ date: 2026-12-03
 | Time | 2.8 to 6.8 s |
 | Text 2 *(on screen)* | Agent or human edit files, they are **rendered directly** in your Markdown |
 | Pan *(on screen)* | studio, 2.4 to 3.2 s |
-| Mark 2 *(on screen)* | Orange outline around the redrawn draw.io flow, 4.6 to 6.0 s |
+| Mark 2 *(on screen)* | Orange outline around the redrawn draw.io flow, 4.1 to 6.0 s |
