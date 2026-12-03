@@ -163,8 +163,14 @@ class Rig:
         return self.projects / slug / f"{name}.jsonl"
 
     def snapshot(self) -> dict[str, str]:
+        def digest(p: Path) -> str:
+            try:
+                return hashlib.sha256(p.read_bytes()).hexdigest()
+            except PermissionError:  # a running gate's lock file: its byte 0 is the lock
+                return "locked"
+
         return {
-            str(p.relative_to(self.changes)): hashlib.sha256(p.read_bytes()).hexdigest()
+            str(p.relative_to(self.changes)): digest(p)
             for p in self.changes.rglob("*")
             if p.is_file()
         }
@@ -202,6 +208,14 @@ class Rig:
             hits = [k for k, v in secrets.items() if v in body]
             self.say(f"scan {fname} for {len(secrets)} strings (paths, slug, user, {list(sessions)}): "
                      f"found {hits or 'none'}")
+        every = [f for f in self.changes.rglob("*") if f.is_file()]
+        leaks = sorted(
+            f"{f.relative_to(self.changes).as_posix()}: {k}"
+            for f in every
+            for k, v in secrets.items()
+            if k != "'.jsonl'" and v in f.read_text("utf-8", "replace")
+        )
+        self.say(f"same scan over all {len(every)} files left in the planning folder: {leaks or 'none'}")
         data = json.loads(kept)
         keys = ("status", "stopped_agents", "closed_unpriced", "cost_usd", "cost_receipt")
         self.say(f"{path.name}: " + json.dumps({k: data[k] for k in keys if k in data}))
