@@ -44,3 +44,13 @@ of `03-change-spec.md`, each open to the owner's change at review.
 12. Live-run points: a failure of the SDK import name, the workspace root source or the minimum
     versions in the live run is a stop reported to the owner, with no fallback. Why: each is a fact
     of an experimental host that only the owner can accept a workaround for.
+
+## Rulings on the spec-critic's findings (2026-12-03, the Chief of Staff)
+
+13. The page bridge is built outside `out/bundle/` (which ships in the VSIX) and the VSIX content stays unchanged, proved by a test. Why: the canvas is not part of the VS Code extension and must not grow its package.
+14. The Chromium canvas test sits outside the `test:unit` glob, in its own folder, and a test proves it. Why: the unit run has no Chromium and must not depend on it.
+15. Ruling A8 is replaced: the project's CI rules win (ci.guidelines rules 6, 12, 13). The `canvas` Chromium job runs on pull requests through `visual-scope` (the canvas paths join `scripts/visual-scope-paths.txt`) and `checks` depends on it. Why: a Chromium test against a simulated host is a pull-request test under rule 13, and rule 6 makes `checks` depend on every check job.
+16. The new StRS names its main path and its accepting test; that test is an exception of `ACCEPTANCE_OUTSIDE_VSCODE` (and `ACCEPTANCE_OUTSIDE_DIRS`), and the "Benches" section and `docs/how-we-test.md` change with it. Why: the canvas is not the VS Code editor, so its use case cannot be accepted in real VS Code, and the bench rules change together.
+17. Option a: keep the author-label check; a comment from the page whose resolved author is `Copilot` is refused; forging the `Copilot` label by editing the file is listed under Limitations. Why: the page cannot pose as Copilot, and a file edit is outside what the canvas can check.
+18. Option a: the author comes from `resolveAuthor` with no setting and no Git process (the operating system user name, else "Anonymous"); `preview.showComments` takes its default, on. Why: the canvas has no VS Code settings and runs no process.
+19. The order with 604 is handled by the Chief of Staff (604 enters batch-11 first). Why: batch order is the Chief of Staff's.

@@ -32,6 +32,7 @@ Destination: running batch batch-11.
 12. comments-in-file-B, the Thread button and `/thread`: block markers around the block after which the thread is inserted, thread block below. Why: every thread keeps a range, so one format covers both (answer 2).
 13. comments-in-file-C, existing `<!-- THREAD`: Reply and Delete thread keep working in the old format, no conversion. Why: a THREAD has no range to convert, and answer 2 keeps it readable.
 14. comments-in-file-D, first Reply or Resolve on an orphaned JSON thread: its thread block is appended at the end of the document without markers (orphaned, "both markers are missing") and it leaves the JSON file. Why: answer 6 moves it, and the issue forbids guessing an anchor.
+    Note (2026-12-03, spec-critic 2): Reopen is included, as Reply and Resolve.
 15. comments-in-file-E, a JSON file whose last thread leaves: kept, with an empty list. Why: today's rule for a delete, and the issue forbids removing a sidecar silently.
 16. comments-in-file-F, rename of a document with a JSON file: the file is still moved and renamed with it, as today. Why: its threads stay displayed; the move adds no thread.
 17. comments-in-file-G, a selection boundary that cannot take an inline marker: the range widens to the whole top-level block. Why: the only placement that cannot change the render.
@@ -43,3 +44,12 @@ Destination: running batch batch-11.
 ## Owner's agreement on the approved requirements (2026-12-03, Chief of Staff session)
 
 21. comments-in-file-A, question asked, verbatim: "#604: approuvez-vous la modification des 4 exigences REVIEW-001, -003, -012 et -015 telle que décrite dans le tableau ci-dessus?" The table held, per requirement, the before/after lines of the specification's "Requirements" section (REVIEW-015: "Insère un fil au nouveau format COMMENT autour du bloc. Les <!-- THREAD existants restent affichés, répondables et supprimables."). Answer, verbatim: "Oui, j'approuve". This is the owner's agreement required by the "Approved requirements" rule for StRS-MDOKFSTUDIO-REVIEW-001, -003, -012 and -015.
+
+## Rulings of the Chief of Staff on the spec-critic's points (2026-12-03, under answer 11)
+
+22. Spec-critic 1, `preview.showComments` off: the gray chips of ordinary HTML comments stay hidden as today, with the review threads; REVIEW-012's other clauses (chips, TODO toggle) are unchanged. Why: the owner approved the change as shown, so no clause they did not see removed may go.
+23. Spec-critic 3, an untitled document: a comment can be written in it, as any buffer edit, and it is tested. Why: answer 5 makes a comment an edit of the open document; the "save the document first" refusal only served the comments file.
+24. Spec-critic 4, an external save while a comment is unsaved: proved by a real VS Code test (save and autosave), which also states the assumption that VS Code reports the conflict and never overwrites silently. Why: the issue forbids overwriting a concurrent external save.
+25. Spec-critic 7, one CR or two: one CR. Why: the owner asked to implement issue 604 directly.
+Applied without a ruling: "Reply, Resolve or Reopen" in answer 14's case (spec-critic 2); the claim on renderers narrowed to those that pass HTML comments through (5); backlog item `comment-failure-messages-and-lost-drafts` named under Out of scope (6).
+26. Replaces answer 23 (2026-12-03, Chief of Staff): a comment is still refused on an untitled (never saved) document, with today's text "save the document first." and today's file-only checks; StRS-MDOKFSTUDIO-REVIEW-003 keeps "a document that is not saved yet" in its list; the host test asserts the refusal. Why: it keeps the list the owner approved and today's behaviour, so the owner is not asked again.
