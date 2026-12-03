@@ -37,7 +37,7 @@ Grade: 1
 - The agents-and-models page names Drivers and workers on T3 Code but no longer says that the specification writer, specification critic and retrospective critic still start as threads, as their own instructions say.
 - Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, a worker's fallback model, an agent the user named (passed as printed), and a `<provider>/<model>` setting of the parent's own provider.
 - That `opus` names `claude-opus-5-5` rests on one start's transcript, not on a read of the alias table.
-- **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The two native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
+- **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
 
 <details>
 <summary>Details</summary>
@@ -61,12 +61,12 @@ Workers on T3 Code run as native subagents, with their agent file's tools, conte
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): one test of the T3 Code start rows at `b1dc84e`
-- [x] Local gates at `b1dc84e`: `just check` pass (3731 passed, 39 skipped), Windows
-- [x] Evidence: before at `181d203`, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts recorded in the host's proof notes (made before this commit)
-- [x] Review: approved at `181d203` (carried to `b1dc84e` by a clean rebase)
-- [ ] Verified: not verified at `b1dc84e` (the two proof-note wording gaps above)
-- [x] CI green at `b1dc84e`
+- [x] New or changed tests (they fail on the previous code): one test of the T3 Code start rows, at `27e32e2`
+- [x] Local gates at `27e32e2`: `just check` pass (3773 passed, 39 skipped), Windows
+- [x] Evidence: before the change, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts by this delivery's Driver and one earlier native start with no model named, recorded in the host's proof notes
+- [x] Review: approved at `27e32e2` (carried from `e5cc027`)
+- [ ] Verified at `27e32e2`
+- [ ] CI green at `27e32e2`
 
 ## Internal references
 
