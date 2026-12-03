@@ -62,10 +62,10 @@ No visual change. A recorded eval run that wraps the CLI in a function or alias 
 
 - [x] New or changed tests (they fail on the previous code, which does not follow a function or alias)
 - [x] Local gates at `b203573`: `just check` (3762 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases)
-- [ ] Evidence: before at `6152bb7`, after at `b203573`
+- [x] Evidence: before at `6152bb7`, after at `b203573`: the audit's own checks on prepared commands, and on the failed run's transcript the rules check goes from failing to passing, with the epoch check still passing
 - [x] Review: approved at `b203573` (the reviewed changes, committed and rebased without conflict)
-- [ ] Verified at `b203573`
-- [ ] CI green at `b203573`
+- [x] Verified at `b203573`
+- [x] CI green at `b203573`
 
 ## Internal references
 
