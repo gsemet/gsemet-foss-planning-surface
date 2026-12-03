@@ -4,6 +4,8 @@
 // Run from the CR's worktree, after `npm run compile` there and in the base export:
 //   node --import ./scripts/register-myst-patches.mjs <this file> <reps> <out.jsonl> [cases] [modes]
 // BASE=<built export of origin/main below the worktree> (default out/base-8a9df92f), PROBE_TMP=<scratch>.
+// PROBE_FIRST=<n> numbers the first repetition (a series split over several runs keeps rotating the case order).
+// Each row carries cpuBusy, the share of all processors busy during its traced window (this probe included).
 "use strict";
 const fs = require("node:fs");
 const os = require("node:os");
@@ -203,6 +205,9 @@ function union(intervals) {
   return total;
 }
 
+const cpuTimes = () => os.cpus().reduce((sum, c) => ({ idle: sum.idle + c.times.idle,
+  all: sum.all + c.times.user + c.times.nice + c.times.sys + c.times.idle + c.times.irq }), { idle: 0, all: 0 });
+
 async function measure(browser, kind, mode) {
   const errors = [];
   const s = await session(browser, TREE[kind], errors);
@@ -242,6 +247,7 @@ async function measure(browser, kind, mode) {
     const marksBefore = await page.evaluate(() => document.querySelectorAll("mark[data-okf-comment-thread]").length);
     const loadsBefore = state.loads;
 
+    const cpuBefore = cpuTimes();
     await browser.startTracing(page, { categories: ["toplevel", "devtools.timeline", "disabled-by-default-devtools.timeline", "blink.user_timing"] });
     let buffer;
     try {
@@ -261,6 +267,9 @@ async function measure(browser, kind, mode) {
       state.recording = false;
       buffer = await browser.stopTracing();
     }
+
+    const cpuAfter = cpuTimes();
+    const cpuBusy = 1 - (cpuAfter.idle - cpuBefore.idle) / Math.max(1, cpuAfter.all - cpuBefore.all);
 
     // checks: the action did what it names
     const marksAfter = await page.evaluate(() => document.querySelectorAll("mark[data-okf-comment-thread]").length);
@@ -306,7 +315,7 @@ async function measure(browser, kind, mode) {
     // At the base the create handler posts the threads itself: the post is a thread read, not part of the write.
     const write = save ? Math.max(0, get("create") - (kind === "b" ? get("threads") : 0)) : 0;
     return {
-      kind, mode, git: GIT, width: WIDTH,
+      kind, mode, git: GIT, width: WIDTH, cpuBusy: Math.round(cpuBusy * 100) / 100,
       elements: passes.reduce((sum, p) => sum + count(p), 0), passes: passes.length, largest: Math.max(0, ...passes.map(count)), byMessage,
       pageMs: ms(tasks), styleMs: ms(complete.filter((e) => e.name === "UpdateLayoutTree")), layoutMs: ms(complete.filter((e) => e.name === "Layout")),
       renderMs: get("render") + get("show"), threadsMs: get("threads"), writeMs: write,
@@ -323,13 +332,14 @@ async function main() {
   try {
     // warm-up, discarded: module loading, JIT and the renderer's caches of both trees
     for (const kind of CASES) await measure(browser, kind, MODES[0]);
-    for (let rep = 0; rep < REPS; rep += 1) {
+    const first = Number(process.env.PROBE_FIRST || 0);
+    for (let rep = first; rep < first + REPS; rep += 1) {
       for (const mode of MODES) {
         const order = CASES.map((_, i) => CASES[(i + rep) % CASES.length]);
         for (const kind of order) {
           const row = await measure(browser, kind, mode);
           fs.appendFileSync(OUT, JSON.stringify({ rep, ...row }) + "\n");
-          console.log(`rep ${rep} ${mode.padEnd(3)} ${kind.padEnd(5)} elements ${String(row.elements).padStart(6)} page ${row.pageMs.toFixed(1)} ms host render ${row.renderMs.toFixed(1)} threads ${row.threadsMs.toFixed(1)} write ${row.writeMs.toFixed(1)}`);
+          console.log(`rep ${rep} ${mode.padEnd(3)} ${kind.padEnd(5)} elements ${String(row.elements).padStart(6)} page ${row.pageMs.toFixed(1)} ms host render ${row.renderMs.toFixed(1)} threads ${row.threadsMs.toFixed(1)} write ${row.writeMs.toFixed(1)} cpu ${row.cpuBusy}`);
         }
       }
     }
