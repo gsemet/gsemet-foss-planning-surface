@@ -1,10 +1,10 @@
 // The scenario of the clip: one Markdown document open twice, side by side, each half the width of the window: the
 // built-in text editor on the left (its two directives, {drawio} and {excalidraw}, each naming a file), Studio on the
 // right, in reading mode and in Cream, with the two drawings drawn from those files as saved. Mark 1 outlines the two
-// directive blocks (at 1x); then one zoom (scale about 1.55), on the two drawings in Studio, pans from the whole window toward Studio;
-// mark 2 outlines the two drawings; then the scenario writes the saved version of the draw.io file into the workspace
-// (a step "Review" is added in the flow), as a save from draw.io would, and Studio draws the file again: mark 3
-// outlines the redrawn flow. The text of every caption is in clip.md; the times of the action are in AT below and
+// directive blocks (at 1x); then one zoom (scale about 1.75), on the two drawings in Studio, pans from the whole window toward Studio;
+// mark 2 outlines the two drawings; just before it ends, the scenario writes the saved version of the draw.io file into
+// the workspace (a step "Review" is added in the flow), as a save from draw.io would, and Studio draws the file again:
+// mark 3 outlines the redrawn flow. The text of every caption is in clip.md; the times of the action are in AT below and
 // equal clip.md's (a gate compares them).
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,17 +27,18 @@ export const settings = { "workbench.editor.editorActionsLocation": "hidden" };
 
 /**
  * The times of the action, in seconds from the start of run: the same as clip.md's Zoom and Mark rows, the Text rows' beats
- * and Length. Mark 1 plays at 1x, before the zoom; the redraw (written at `write`; 0.7 s to draw in take 2, 1.0 to 1.2 s in take 3) must show before
- * mark 3 starts; every mark ends at or before the zoom's hold end (`zoomOut`).
+ * and Length. Mark 1 plays at 1x, before the zoom; the file is written (at `write`) just before mark 2 ends, and the redraw
+ * (0.66 to 1.16 s in the takes so far) must show before mark 3 starts; every mark ends at or before the zoom's hold end
+ * (`zoomOut`).
  */
-export const AT = { mark1: [0.3, 1.5], zoom: 1.5, mark2: [2.2, 3.1], write: 3.2, mark3: [4.6, 6.9], zoomOut: 7.1, end: 8.5 };
+export const AT = { mark1: [0.3, 1.7], zoom: 1.7, mark2: [2.4, 3.3], write: 3.2, mark3: [4.4, 5.8], zoomOut: 6.0, end: 7.4 };
 
 /** The clip's size (clip.md `Size`) and the kit's zoom rules (Clip.tsx: CLEAR, MAX_ZOOM). */
 const OUTPUT = { w: 1280, h: 720 };
 const CLEAR = 0.86;
 const MAX_ZOOM = 2;
 /** The scale the zoom aims at (a bit of zoom, not the kit's cap of 2), and how far the computed scale may be from it. */
-const ZOOM_TARGET = 1.55;
+const ZOOM_TARGET = 1.75;
 const ZOOM_TOLERANCE = 0.1;
 /** How far inside the visible part of the zoomed view a mark must lie, in CSS pixels (its border is drawn outside its rect). */
 const VIEW_MARGIN = 4;
@@ -229,6 +230,26 @@ async function drawingRects(t) {
   const result = { drawio: place(found.drawio), excalidraw: place(found.excalidraw), heading: move(found.heading) };
   if (!result.drawio || !result.excalidraw || !result.heading) throw new Error(`the page lacks a drawing or its heading: ${JSON.stringify(found)}`);
   return result;
+}
+
+/**
+ * Polls the preview after the write until the draw.io drawing is rendered with a new picture, for at most 5 s. Returns
+ * { after (the drawings then, null when the new picture never came), redrawMs, redrawnAt }, both times taken when the poll
+ * saw it, not when the caller awaits the result: it runs beside the timeline.
+ */
+async function waitForRedraw(t, oldSig, writtenAt, seconds) {
+  const deadline = writtenAt + 5000;
+  let after = null;
+  for (;;) {
+    const found = await readDrawings(t);
+    if (found?.drawio?.state === "rendered" && found.drawio.loaded && found.drawio.sig !== oldSig) {
+      after = found;
+      break;
+    }
+    if (Date.now() > deadline) break;
+    await t.sleep(40);
+  }
+  return { after, redrawMs: Date.now() - writtenAt, redrawnAt: seconds() };
 }
 
 /** The pieces a mark or a pad is made of, for one drawing. */
@@ -425,31 +446,24 @@ export async function run(t) {
   t.record("mark2At", seconds());
   await until(mid(AT.mark2));
   t.keyFrame("drawn");
-  await until(AT.mark2[1]);
-  t.unmark("2");
-
-  // The file is saved again: the saved version of flow.drawio replaces the file, as a save from draw.io would.
+  // The file is saved again, just before mark 2 ends: the saved version of flow.drawio replaces the file, as a save from
+  // draw.io would. The poll for the new picture runs beside the timeline, so mark 2 still ends at its time.
   await until(AT.write);
   const writtenAt = Date.now();
   writeFileSync(join(t.workspace, "diagrams", "flow.drawio"), CHANGED);
-  const deadline = writtenAt + 5000;
-  let after = null;
-  for (;;) {
-    const found = await readDrawings(t);
-    if (found?.drawio?.state === "rendered" && found.drawio.loaded && found.drawio.sig !== before.drawio.sig) {
-      after = found;
-      break;
-    }
-    if (Date.now() > deadline) break;
-    await t.sleep(40);
-  }
-  const redrawMs = Date.now() - writtenAt;
+  t.record("writtenAt", round2((writtenAt - start) / 1000));
+  const redraw = waitForRedraw(t, before.drawio.sig, writtenAt, seconds);
+  await until(AT.mark2[1]);
+  t.unmark("2");
+  t.record("mark2EndAt", seconds());
+
+  const { after, redrawMs, redrawnAt } = await redraw;
   t.record("redrawMs", redrawMs);
   if (!after) {
     throw new Error(`the draw.io drawing was not drawn again within 5 s of the write (a finding against the feature): ${JSON.stringify(await readDrawings(t))}`);
   }
-  const redrawnAt = seconds();
   t.record("redrawnAt", redrawnAt);
+  t.record("redrawLead", round2(AT.mark3[0] - redrawnAt));
   if (redrawnAt > AT.mark3[0]) {
     throw new Error(`the draw.io drawing was drawn again ${redrawMs} ms after the write, at ${redrawnAt} s: after mark 3 starts at ${AT.mark3[0]} s, so mark 3 would outline the old picture (a finding against the feature)`);
   }

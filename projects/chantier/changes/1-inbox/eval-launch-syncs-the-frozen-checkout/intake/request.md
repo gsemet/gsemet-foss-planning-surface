@@ -1,0 +1,7 @@
+# An eval launch syncs the frozen checkout and names which one is frozen
+
+An eval launch on T3 Code leaves two traps. First, the audit starts with `uv sync --locked --check`; after the frozen checkout was moved to the head under test the check was red ("The environment is outdated") and the sync was blocked (os error 32 on `.venv/Scripts/chantier.exe`) by a board and watchers running from that checkout, so the run waited 5 hours and could not finish unattended (finding 1; run 6 met the same os error 32). Second, the operator told the sandbox's Foreman "The main checkout must not move for the run's length", a line of the Chief of Staff card that is about chantier's own checkout, so the Foreman never fast-forwarded the sandbox (finding 11, rail J26).
+
+Fix (docs, runbooks and cards): the launch steps sync the frozen checkout and prove the check green before the operator starts, with what to do about processes running from it (floor: none is stopped without the user's yes); the line about the main checkout says which checkout it means.
+
+Source: eval run 7 (real-foreman, T3 Code, Windows, 2026-12-03, chantier at 36f7d4b), report `evals/results/real-foreman-2026-12-03-run7.md` (PR #552; copy in `C:/Users/gaeta/Projets/chantier/.claude/worktrees/eval-real-foreman-run7-report/evals/results/`). Run record: `C:/Users/gaeta/Projets/chantier-eval/real-foreman-2026-12-03-run7/.agents/changes/5-archives/batches/`.
