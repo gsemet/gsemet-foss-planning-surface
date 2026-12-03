@@ -49,13 +49,14 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 - `--unpriced` is refused on a batch whose cost can be priced, a floor (`at least $x`) included.
 - `foreman transcript` records and refuses what it did before: only the texts that ask for the id change.
 - After an unpriced close, the archived pages keep the last recorded figure, marked as not final.
-- Each pricing error carries a second, public wording with no path, id or helper output; that wording is what gets recorded and published, never the error's own text.
+- What gets recorded and published is a pricing error's second, public wording, with no path, id or helper output, never the error's own text.
 - With the current Claude Code Foreman's transcript gone, the existing "something still runs" check keeps refusing, with or without the flag: the flag passes the pricing refusal and nothing else.
 
 ## Known gaps
 
 - On Claude Code, a batch whose current Foreman's transcript file is gone still cannot be closed: the "something still runs" check refuses before pricing, and `--unpriced` does not pass it.
 - A priced close whose Chief of Staff session (the user-facing session) cannot be read still prints and records that error's raw text, which can hold a transcript's path; unchanged by this change.
+- With `close --stopped`, the record still keeps the full transcript path of an agent declared stopped, an unpriced close included; unchanged by this change.
 - No real T3 Code batch was closed end to end with this build.
 
 <details>
@@ -78,7 +79,7 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 ## Impacts
 
 - A batch that closed silently with an unknown cost on T3 Code now needs the user's yes.
-- A script that ran `close --yes` on a batch that cannot be priced now gets exit 2 on every host.
+- On T3 Code, a script that ran `close --yes` on a batch with an unreadable steering thread now gets exit 2; Claude Code and Copilot already refused such a batch.
 - No visual change.
 
 ## Test plan
