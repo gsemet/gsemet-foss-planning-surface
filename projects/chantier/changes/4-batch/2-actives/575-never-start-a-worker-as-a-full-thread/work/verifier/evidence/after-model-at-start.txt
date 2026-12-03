@@ -1,0 +1,7 @@
+host: t3code (this session)
+model-at-start: Models at an agent's start (untested)
+  A worker's `Agent` `model`: an alias it lists; for an id, the alias only when `Agent`'s or the session's own model list names that id for it.
+  A worker with no model or `inherit`: no `model`, the agent file's model runs; an id no listed alias names goes by `delegate_task` (`start-driver`).
+  Before the first `delegate_task`, `orchestrator_capabilities` once per thread; there `inherit` omits `target`, `<provider>/<model>` sets both fields.
+  If the requested provider or model is disabled or absent, stop and report it with its exact text.
+  This path was never tried for real here.

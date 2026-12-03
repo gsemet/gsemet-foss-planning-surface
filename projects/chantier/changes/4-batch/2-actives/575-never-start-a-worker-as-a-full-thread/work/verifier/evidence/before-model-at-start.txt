@@ -1,0 +1,7 @@
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\575-never-start-a-worker-as-a-full-thread\work\scratch\base\skills\chantier\scripts\cli\src\chantier\__init__.py
+host: t3code (this session)
+model-at-start: Models at an agent's start (untested)
+  Call `orchestrator_capabilities` once per thread before the first `delegate_task` to read enabled `providerInstanceId` and `model` identifiers.
+  `inherit` omits `target` to inherit the parent; `<model>` sets `target.model`; `<provider>/<model>` sets `providerInstanceId` and `model`.
+  If the requested provider or model is disabled or absent, stop and report it with its exact text.
+  This path was never tried for real here.

@@ -1,0 +1,6 @@
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\575-never-start-a-worker-as-a-full-thread\work\scratch\base\skills\chantier\scripts\cli\src\chantier\__init__.py
+host: t3code (this session)
+models: Models (proved)
+  `orchestrator_capabilities` lists enabled providers (`providerInstanceId`), their `models` and `options`, plus the inherited provider and model.
+  `config/chantier.defaults.yml` sets `model: inherit` for all `t3code` roles so zero-configuration inherits the active thread.
+  In `chantier.yaml`, `hosts.t3code.roles.<role>.model` and `escalation` accept `inherit`, `<model>` or `<provider>/<model>`.

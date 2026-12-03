@@ -1,0 +1,6 @@
+host: t3code (this session)
+fallback-start: Start the next model of the user's fallback list (untested)
+  A limit reads in the refusal or the provider's error: a usage, weekly or rate limit, a quota; no wording of it was observed here.
+  The next entry of the `fallback:` line: a worker's as `Agent`'s `model`; a Driver's or another provider's by `delegate_task` (see `model-at-start`).
+  The Foreman: `t3_thread_launch` with the next model of the list in `modelSelection` (see `start-foreman`).
+  This path was never tried for real here.

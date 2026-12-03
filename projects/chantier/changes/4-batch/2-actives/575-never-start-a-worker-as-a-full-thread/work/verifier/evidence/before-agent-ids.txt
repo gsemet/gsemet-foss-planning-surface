@@ -1,0 +1,6 @@
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\575-never-start-a-worker-as-a-full-thread\work\scratch\base\skills\chantier\scripts\cli\src\chantier\__init__.py
+host: t3code (this session)
+agent-ids: Agent ids of the project (untested)
+  T3 Code launches roles through `delegate_task` with no wrapper `.agent.md` directory.
+  Role names in `hosts.t3code.roles` come from `skills/chantier/roles.yaml`; each role's default agent label is its role name.
+  This path was never tried for real here.
