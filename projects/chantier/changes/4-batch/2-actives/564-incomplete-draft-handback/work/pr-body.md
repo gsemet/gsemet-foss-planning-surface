@@ -36,6 +36,8 @@ Grade: 2
 - No draft check when the base or the draft state of the pull request is not recorded: nothing to judge from.
 - Only list items under Known gaps count: the template asks for one bullet per gap.
 - An empty list item is not a gap: it names nothing.
+- A separator line (`* * *`, `- - -`) under Known gaps is not a gap: it is not a list item.
+- The refusal lines follow the specification's examples, with the recorded pull request link filled in: the reader can copy the part to add.
 - A release is not asked for a `gaps:` text: no instruction asks one of it.
 - A description that is not valid UTF-8 is still read, with replacement characters: a hand-back never ends in a traceback for it.
 - The Known gaps section also ends at a line that starts with `<details` or `</details>`: a one-line fold would otherwise count its bullets as gaps.
