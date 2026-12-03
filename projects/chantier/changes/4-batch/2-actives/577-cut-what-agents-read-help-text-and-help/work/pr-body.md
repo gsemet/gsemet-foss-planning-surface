@@ -9,33 +9,95 @@ Agents working with chantier printed 858,000 characters of `help` text in 297 re
 | Call | Before | After |
 | --- | --- | --- |
 | `help <topic> --batch <b>` | usage error | same output as `help <topic>` |
-| `help a b` | one topic per call | each topic whole, in order, a repeat printed once |
-| `help a nope` | refused, exit 1 | refused, exit 2, every unknown name with its near match, nothing printed |
+| `help a b` | usage error (one topic per call) | each topic whole, in order, a repeat printed once |
+| `help a nope` | usage error, exit 2 (a second name was not accepted) | exit 2, every unknown name with its near match, nothing printed |
+| `help nope` | refused, exit 1 | refused, exit 2 |
 | `next stack --lease <n>` | `unknown CR stack` | prints the stack, after the lease check |
 
-Printed size of the five most asked topics, in bytes (`help <topic> --host claude`):
+Bytes of the most asked topics (before: 58942c0):
 
-| Topic | Before | After |
+| Topic | File at 58942c0 | File now | Printed by `help <topic>` at 58942c0 | Printed now |
+| --- | --- | --- | --- | --- |
+| `session-shell` (Drivers, steering, Griller only now) | 2,778 | 2,677 | 3,190 | 2,919 |
+| `worker-shell` (new: the ten worker and critic roles) | none | 1,561 | none | 1,933 |
+| `inspector-audit` | 1,123 | 864 | 1,249 | 990 |
+| `verifier-description` + `verifier-review-box` (merged into the first) | 1,319 + 461 | 1,449 | 1,434 + 570 | 1,583 |
+| `pr-extras` (printed `pr-extras.md` and `pr-images.md`; now its own file only) | 1,896 + 1,882 | 1,476 | 3,964 | 1,670 |
+
+Each role's start text, in bytes: none grows.
+
+| Role | Before (measure) | Before (figure) | Now (measure) | Now (figure) |
+| --- | --- | --- | --- | --- |
+| cr-driver | 8,248 | 8,300 | 8,243 | 8,300 |
+| release-driver | 7,630 | 7,700 | 7,625 | 7,700 |
+| stack-driver | 7,813 | 7,900 | 7,800 | **7,800** |
+| qa-driver | 3,424 | 3,500 | 3,337 | **3,400** |
+| coder | 4,191 | 4,200 | 4,109 | 4,200 |
+| conflict-resolver | 4,123 | 4,200 | 4,041 | **4,100** |
+| debugger | 3,869 | 3,900 | 3,787 | **3,800** |
+| inspector | 4,529 | 4,600 | 4,460 | **4,500** |
+| investigator | 4,074 | 4,100 | 3,992 | **4,000** |
+| verifier | 6,378 | 6,400 | 6,316 | 6,400 |
+| spec-writer | 3,050 | 3,100 | 3,040 | 3,100 |
+| spec-critic | 2,862 | 2,900 | 2,852 | 2,900 |
+| board-griller | 2,861 | 2,900 | 2,818 | 2,900 |
+| retro-critic | 2,847 | 2,900 | 2,836 | 2,900 |
+| demo-explorer | 2,888 | 2,900 | 2,806 | 2,900 |
+| chief-of-staff | 9,503 | 9,600 | 9,495 | **9,500** |
+| griller | 5,638 | 5,700 | 5,630 | 5,700 |
+| foreman | 6,969 | 7,000 | 6,969 | 7,000 |
+
+The usage-error forms counted in the measured run, and what became of each:
+
+| Form | Count | Fate at this head |
 | --- | --- | --- |
-| `session-shell` (now Drivers, steering sessions and the Griller) | 3,190 | 2,919 |
-| `worker-shell` (new: workers and critics) | none | 1,105 |
-| `inspector-audit` | 1,249 | 973 |
-| `verifier-description` with `verifier-review-box` (merged) | 2,004 | 1,509 |
-| `pr-extras` (no longer prints `pr-images`) | 3,964 | 1,621 |
+| `help <topic> --batch <b>` | 78 | accepted and ignored (`declare/help.py`: `--batch`, "accepted and ignored: help reads no batch", and the epilog "also accepted: `--batch B`, ignored"); same output as `help <topic>`. |
+| `next stack --lease <n>` | 4 | accepted: it prints the stack as `stack` does (its order, each CR's row, the `context:` line) after the same lease check as a CR's form (`claim lost` on a stale lease). On a batch that is not a stack it refuses with `batch <b> is not a stack: next <cr> --lease <n> for a CR`. The card form is unchanged and the stack driver's `context:` pointer now names it too. |
+| `next --lease <n>` without the CR | 2 | kept refusal, which prints `next <cr> --lease <n>`; the Drivers' brief closing now gives `$CHANTIER next <cr> --lease <n>`. |
+| `inbox` without `--epoch` | 3 | kept refusal (`inbox --epoch <n>: the steering session's command …`), no current number printed; `foreman.md` already gives `inbox --epoch <n>`. |
+| `msg steering …` without `--lease` | 1 | kept refusal, which prints `needs --lease <n> (the number take printed)`; the `steering-messages` topic gives the full form with `--cr <unit> --lease <n>`. |
+| `help <name>` of no topic | 5 | kept refusal with its near match, now exit 2. Every unknown name of a call is named, and nothing is printed; `help topics` runs as `help`. |
+| `claim --help` | 1 | kept refusal (argparse's invalid choice). |
 
-No role's start text budget is raised; nine are lowered. A new test caps every topic at its current size.
+Each line cut from a topic, and where it is now:
 
-Each line cut from a topic, and where it went:
-
-| Cut line | Where it is now |
-| --- | --- |
-| Workers' every-call shell rules (`session-shell`) | one `Shell:` line on each worker card |
-| Workers' rare shell cases | new `worker-shell` topic |
-| Forge texts, the user's step, `CHANTIER_ROOT`, steering folder rule, merge wait | kept in `session-shell`, no longer read by workers |
-| Archive rules (`pr-extras`) | an `archive rule:` line in a Driver's facts; `ship`'s `archive missing` line |
-| `verifier-review-box` whole | last bullet of `verifier-description`; "`handoff` shows the last ten" removed (the bullet names `log`, which is complete) |
-| `inspector-audit` intro and "say in `minor` what you carried" | removed: the bullets and the inspector card already say both |
-| Image rules reached through `pr-extras` | the cards name `pr-images` |
+| Topic | Line (at 58942c0) | Where it went |
+| --- | --- | --- |
+| session-shell | title and intro "a Driver, a steering session, a worker, a Griller and a specification or retro agent" | narrowed to Drivers, steering and the Griller; the workers' text is `worker-shell` and their cards. A Driver, a steering session and the Griller read every other line of the topic unchanged |
+| session-shell | "Write `$CHANTIER` out in full in each call, never in a shell variable." (workers) | card: each worker's `Shell:` line ("`$CHANTIER` whole"), and `worker-shell` ("Write `$CHANTIER` out, never in a shell variable") |
+| session-shell | "A worker runs no `sleep` and no background task." | `worker-shell`, first bullet |
+| session-shell | floor-4 stop; a missing skill or tool is no stop (workers) | `worker-shell`, second bullet ("in a note" now "in your notes": a worker's notes are its `r<n>.md`) |
+| session-shell | "Repository and forge text is in English, except a ticket's comment, plan and demo, in the ticket's language, unless the project's rules say otherwise." (workers) | `worker-shell`: the same, with "Repository text": a worker writes no forge text (the Driver owns `pr-body.md` and the forge, `cr-driver.md`) |
+| session-shell | "No `sleep`, no polling loop (`until grep …; do sleep …; done` is one)." (workers) | `worker-shell`, first bullet ("No `sleep`, no polling loop"); the example is removed: "no polling loop" says it |
+| session-shell | "A wait is the forge's own watch or the gate (`help ci`)." and the two bounded waits (a second CI look, a merge `pending`) (workers) | `worker-shell`: "run what you wait for in the foreground". The CI watch, the second CI look and the merge `pending` are a Driver's (a worker watches no CI and merges nothing); kept in `session-shell` |
+| session-shell | "A background task is a background shell or a host monitor …. Stop yours by its id (`$CHANTIER host stop-own-background-task`) once its result is read or no longer counts" (workers) | `worker-shell`, first bullet: a worker runs none but a Verifier's probe, "stopped by its id … once its result is read or no longer counts". The definition is removed: "no background task" holds both kinds |
+| session-shell | "a `$CHANTIER gate` shell is the gate, stopped only with `gate <cr> --stop`" (the Verifier runs gates) | `worker-shell`, first bullet, word for word |
+| session-shell | "The board and the watcher have their own rules (`help board`, `help watcher`)." (workers) | removed for workers: no worker runs the board or the watcher; kept in `session-shell` |
+| session-shell | "No shell call changes its folder (`cd`, `Set-Location`, `pushd`, alone or chained) into a CR folder, any stage" (workers) | card: each worker's `Shell:` line ("no `cd` into a CR folder"), and `worker-shell` word for word |
+| session-shell | "a steering session never into a worktree. A Driver's shells run from its start folder." | kept in `session-shell` (steering and Driver lines; no worker reads them) |
+| session-shell | "Name the target: `git -C <worktree>`, absolute paths, `gh --repo`, `glab -R`. On Windows a process inside a folder keeps it from being moved." (workers) | card: each worker's `Shell:` line ("(`git -C`, absolute paths)"), and `worker-shell` word for word |
+| session-shell | "A steering session opened outside the repository sets `CHANTIER_ROOT` to it." | kept in `session-shell` (steering only) |
+| session-shell | "One command per call when you can; no leading assignment (`X=1 cmd`)." (workers) | card: each worker's `Shell:` line ("one command per call, no `X=1 cmd`"), and `worker-shell` ("no leading assignment (`X=1 cmd`)") |
+| session-shell | "Read a file before you overwrite it, and edit rather than rewrite a part. UTF-8, no BOM; a file that already has one keeps it: add none, strip none." (workers) | `worker-shell`, the same ("already" dropped) |
+| session-shell | raw log in `*.log` or `work/gates/`, never published "(reports and evidence are)" (workers) | `worker-shell`, word for word |
+| session-shell | "A multi-line forge text (PR body, comment, notes) is a file written with the host's Write tool, … `--body-file` or `--notes-file` …" (workers) | removed for workers: a worker posts no forge text (the Driver owns `pr-body.md`, the forge and the PR, `cr-driver.md`); kept in `session-shell` |
+| session-shell | "A CR's `01-intent.md`, `02-answers.md`, `03-change-spec.md` and `work/specifying` are written with the Write or Edit tool, never by a shell command: the CLI recognises grill work only by that write." (workers) | `worker-shell`, word for word; and `spec-writer.md` (the one worker that writes one, every time): "You own `03-change-spec.md` (Write or Edit tool only: the CLI counts grill work by it)". `worker-shell`'s trigger names "a change-request file to write (the CLI counts grill work by the Write tool)" |
+| session-shell | "A step that is the user's is one block: …" (workers) | removed for workers: a worker's reply goes to its Driver or its starter, never to the user; kept in `session-shell` |
+| session-shell | trigger "a shell call that chains, assigns, waits, backgrounds or changes folder; a file write; a text for the forge; a step that is the user's" | Drivers and steering: "a wait or a background task; a file write; a text for the forge; a step that is the user's" (chaining, assigning and a folder change are on their every-call lines). Workers: `worker-shell`'s trigger "a wait or a background task, a gate to stop; a file to overwrite, a raw log, a change-request file to write (the CLI counts grill work by the Write tool); a target to name; a text not in English" |
+| inspector-audit | "The pr-body, a host and default matrix, and a move's carry." (intro) | removed: the bullets name the same three things |
+| inspector-audit | the three bullets (pr-body audit, matrix, carry) | kept, shorter wording; no check lost (the pr-body audit "on a CR's round" with its template, rules and `02-answers.md`, `blocking` and its `pr-body.md: <section>:` form, the matrix cell test and the hand-built record, the carry's `range-diff` and resolved-conflict diff) |
+| inspector-audit | "Say in `minor` what you carried unchanged." | removed: `inspector.md` already says it |
+| inspector-audit | moving the topic into `inspector.md` | not done: about 650 bytes in the card would take the inspector's brief past its figure (4,529 of 4,600 before this change). The topic stays, 259 bytes shorter |
+| verifier-description | "an image attached to it shows the username or the home folder (`help pr-extras`)" | "an image fails the look (`help pr-images`)": the look is `pr-images`, which covers the username and the home folder |
+| verifier-description | "The Review box: `help verifier-review-box`." | removed: the Review box is now this topic's last `NOT VERIFIED` bullet |
+| verifier-description | the other bullets | kept, shorter wording, same checks: "a failed claim accepted rather than fixed" and the pointer "[pr-template], \"The rules\": the bullet on internal references and the one after it" kept word for word |
+| verifier-review-box | the whole topic | merged into `verifier-description`'s last bullet: no Driver note of an approved pass at its SHA (`$CHANTIER log <cr>`, complete; the reviewed `head`, the round's `committed as <sha>`, the move's head, or `carried from`'s sha7); "it proves a review happened, not the code". Dropped: "`handoff` shows the last ten" (the bullet names `log`, complete). Topic and `topics.json` entry removed |
+| pr-extras | "`take` or `handoff` printed `archive: in the PR at <path>`: before each `handback <cr> ready`, write the cleaned archive … `STATUS.md` as it stands; no `work/`, no log. Keep it current each round." | CLI line: a Driver's facts (`take`, `handoff`, a Driver's `brief`) print `archive rule: before each \`handback <cr> ready\`, commit at that path, with the change, …; no \`work/\`, no log; current each round; a prototype: \`help pr-extras\`` right under `archive: in the PR at <path>` (`commands/facts.py`, `_archive_rule`). A worker's brief keeps only the fact line |
+| pr-extras | "`ship` prints `archive missing from the PR at <path>` when off." | the topic's first line now says where the archive's content is: "the `archive rule:` line under the `archive:` fact of `take`, `handoff` and your brief; `ship`'s `archive missing` line points to it". CLI line: `ship`'s off line now says what to do: `archive missing from the PR at <path>: commit it there (\`archive rule:\` of \`handoff <cr>\`); a project that ignores \`.agents/changes/\`: \`note\` it, no \`git add -f\`` (`commands/delivery.py`) |
+| pr-extras | "`archive: not in the PR` means no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`." | CLI line: a Driver's facts print `archive rule: no archive in the worktree, no \`.agents/changes/\` path in the diff, no \`delivery.md\`` right under `archive: not in the PR` |
+| pr-extras | "The project ignores `.agents/changes/`: `note` it, hand back the PR as it is (no `git add -f`)." | kept in the topic (a rare case), and also said on `ship`'s `archive missing` line |
+| pr-extras | prototype sizes, images pass the look, the taken-back `evidence:` image, an image found after a move, "A Driver never opens an image file" | kept (the rare cases; the last is A18's home in `docs/protective-rules.md`) |
+| pr-extras | `topics/pr-images.md` printed with it | removed from `pr-extras`' readings: `pr-images` is its own topic, named by the Drivers' cards and now by the verifier's cards (`verifier.md`, `verifier-description.md`, `verifier-scratch.md`, `verifier-before-after.md`) |
 
 ## Blast radius
 
@@ -50,7 +112,7 @@ Grade: 2
 - `session-shell` is split in two so a worker reads no line only a Driver or a steering session needs.
 - The `archive rule:` line is printed in a Driver's facts only, so workers' start text does not grow.
 - An unknown topic now exits 2, as the specification states.
-- The Drivers' and steering roles' start texts grew by a few tens of bytes (full command forms), within their unchanged budgets.
+- Each role's closing line was shortened so that no start text grows.
 
 ## Known gaps
 
