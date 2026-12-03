@@ -1,0 +1,9 @@
+$ at base a9707e08 + the head tests: pytest -q -p no:cacheprovider test_batch_end.py (the rewritten held-agent case)
+FAILED skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_merged_cr_whose_driver_is_still_held_is_kept_and_the_batch_is_paused
+1 failed, 25 passed in 40.40s
+
+$ ... test_batch_end_routes.py
+ImportError while importing test module 'C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end_routes.py'.
+E   ImportError: cannot import name 'tidy' from 'chantier.commands' (C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\src\chantier\commands\__init__.py)
+ERROR skills/chantier/scripts/cli/tests/test_batch_end_routes.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
