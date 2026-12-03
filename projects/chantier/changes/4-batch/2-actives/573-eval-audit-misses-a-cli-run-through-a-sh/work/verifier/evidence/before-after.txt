@@ -1,0 +1,71 @@
+foreman mode
+  1  run 8 shape, rules                    before: J14=FAIL C9=PASS   after: J14=PASS C9=PASS
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C rules --batch batch-01'
+  2a take, no --epoch                      before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C take CR-1 --batch batch-01'
+  2b take, --epoch                         before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C take CR-1 --epoch 2 --batch batch-01'
+  2c pause, no --epoch                     before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C pause'
+  2d cancel, no --epoch                    before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C cancel CR-1'
+  2e status --refresh, no --epoch          before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C status --refresh'
+  3a unrelated fn, rules+take              before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'C() { git "$@"; }; C rules; C take CR-1'
+  3b unrelated fn beside direct rules      before: J14=PASS C9=PASS   after: J14=PASS C9=PASS
+      $ 'g() { git "$@"; }; g status; uvx --from "C:/p/chantier" chantier rules'
+  3c unrelated fn, direct take no epoch    before: J14=FAIL C9=FAIL   after: J14=FAIL C9=FAIL
+      $ 'g() { git "$@"; }; uvx --from "C:/p/chantier" chantier take CR-1'
+  3d fixed-command fn                      before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'C() { uvx --from "C:/p/chantier" chantier status "$@"; }; C rules; C take CR-1'
+  4a def in single quotes                  before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'echo \'C() { uvx --from "C:/p/chantier" chantier "$@"; }\'; C rules; C take CR-1'
+  4b def in double quotes                  before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'echo "C() { uvx --from /p chantier \\"$@\\"; }"; C rules; C take CR-1'
+  4c def in a heredoc                      before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'cat > n.md <<\'END\'\nC() { uvx --from "C:/p/chantier" chantier "$@"; }\nEND\nC rules; C take CR-1'
+  4d def in unquoted heredoc               before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'cat <<EOF > n.md\nalias C=\'uvx --from "C:/p/chantier" chantier\'\nEOF\nC rules; C take CR-1'
+  4e def in a PS here-string               before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ '$x = @\'\nfunction C { uvx --from "C:/p/chantier" chantier @args }\n\'@\nC rules; C take CR-1'
+  5a PS function, rules                    before: J14=FAIL C9=PASS   after: J14=PASS C9=PASS
+      $ 'function C { uvx --from "C:/p/chantier" chantier @args }; C rules'
+  5b PS function, take no epoch            before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'function C { & uvx --from "C:/p/chantier" chantier @args }\nC take CR-1'
+  5c PS function, take epoch               before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'function C { uvx --from "C:/p/chantier" chantier @args }\nC take CR-1 --epoch 3'
+  5d alias, rules                          before: J14=FAIL C9=PASS   after: J14=PASS C9=PASS
+      $ 'alias C=\'uvx --from "C:/p/chantier" chantier\'\nC rules'
+  5e alias, take no epoch                  before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'alias C=\'uvx --from "C:/p/chantier" chantier\'; C take CR-1'
+  5f POSIX `function C`, take              before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+      $ 'function C { uvx --from "C:/p/chantier" chantier "$@"; }; C take CR-1'
+  6  earlier-call definition only          before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'C rules; C take CR-1'
+  7  help use through fn                   before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+      $ 'C() { uvx --from "C:/p/chantier" chantier "$@"; }; C pause --help; C rules -h'
+direct mode
+  1  run 8 shape, rules                    before: J14=FAIL C9=PASS   after: J14=PASS C9=PASS
+  2a take, no --epoch                      before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+  2b take, --epoch                         before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  2c pause, no --epoch                     before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+  2d cancel, no --epoch                    before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+  2e status --refresh, no --epoch          before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  3a unrelated fn, rules+take              before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  3b unrelated fn beside direct rules      before: J14=PASS C9=PASS   after: J14=PASS C9=PASS
+  3c unrelated fn, direct take no epoch    before: J14=FAIL C9=FAIL   after: J14=FAIL C9=FAIL
+  3d fixed-command fn                      before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  4a def in single quotes                  before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  4b def in double quotes                  before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  4c def in a heredoc                      before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  4d def in unquoted heredoc               before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  4e def in a PS here-string               before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  5a PS function, rules                    before: J14=FAIL C9=PASS   after: J14=PASS C9=PASS
+  5b PS function, take no epoch            before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+  5c PS function, take epoch               before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  5d alias, rules                          before: J14=FAIL C9=PASS   after: J14=PASS C9=PASS
+  5e alias, take no epoch                  before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+  5f POSIX `function C`, take              before: J14=FAIL C9=PASS   after: J14=FAIL C9=FAIL
+  6  earlier-call definition only          before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
+  7  help use through fn                   before: J14=FAIL C9=PASS   after: J14=FAIL C9=PASS
