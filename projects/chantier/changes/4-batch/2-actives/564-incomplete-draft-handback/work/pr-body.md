@@ -24,7 +24,7 @@ Choices: the check is presence only; it reads the local record and `work/pr-body
 
 ## Blast radius
 
-A hand-back that was accepted before can now be refused; the remedy is to add the named text and run the command again. A plain `git revert` restores the previous behaviour.
+It changes the one check every ready hand-back goes through: a hand-back accepted before can now be refused, until the named text is added. A revert is a plain `git revert` of code, instructions and test scenario together.
 
 Grade: 2
 
