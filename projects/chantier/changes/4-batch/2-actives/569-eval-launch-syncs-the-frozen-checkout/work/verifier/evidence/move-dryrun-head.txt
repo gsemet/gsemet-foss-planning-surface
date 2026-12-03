@@ -16,3 +16,12 @@ hint: Packages were unavailable because the network was disabled. When the netwo
 rc=4
 ## HEAD 7803b548dd7a016b1ed4ae5e15eebdd61847a39c, tracked changes: 0
 ### dry_run.py --case audit-cost-no-uv (rerun, throwaway cache primed with the sandbox's packages)
+dry_run.py: `uv lock --offline` exited 1: Using CPython 3.12.10
+error: No solution found when resolving dependencies
+  cause: Because pytest was not found in the cache and shelf:dev depends on pytest>=8, we can conclude that shelf:dev's requirements are unsatisfiable.
+         And because your project requires shelf:dev, we can conclude that your project's requirements are unsatisfiable.
+
+hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.
+(took 78 s)
+rc=4
+### dry_run.py --case audit-cost-no-uv (second rerun, the index metadata fetched into the throwaway cache)
