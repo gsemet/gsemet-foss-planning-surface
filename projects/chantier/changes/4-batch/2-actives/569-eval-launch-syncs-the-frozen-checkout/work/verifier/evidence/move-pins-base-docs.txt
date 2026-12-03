@@ -18,3 +18,5 @@ FAILED skills/chantier/scripts/cli/tests/test_card_homes.py::test_the_main_check
 FAILED skills/chantier/scripts/cli/tests/test_card_homes.py::test_an_eval_launch_is_a_sync_moment_and_its_build_check_the_one_uvx_exception
 2 failed, 63 passed in 15.74s
 rc=1
+brief-bytes role=chief-of-staff bytes=9394
+1 passed, 19 deselected in 1.19s
