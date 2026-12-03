@@ -52,9 +52,9 @@ Grade: 2. The clip kit's framing code is shared by every clip's render. It does 
 - [x] New or changed tests at `51fb773`: the camera, the `Pan` row, the shipped storyboard, stage texts and checks, and one site test per page (they fail without the kit change and the clip files)
 - [x] Requirements at `51fb773`: No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
 - [x] Changelog at `51fb773`: No user-facing change (no `feat` or `fix` commit)
-- [ ] Local gates: `just check` passes at `51fb773` on Windows; `just preflight` not run yet
+- [x] Local gates at `51fb773`: `just preflight` passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 68; security scan 0 blocking findings
 - [x] Review at `51fb773` (the reviewed changes, committed unchanged): an independent review approved them
-- [ ] CI green
+- [x] CI green at `51fb773` (`static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
 
 ## What the clip proves
 
