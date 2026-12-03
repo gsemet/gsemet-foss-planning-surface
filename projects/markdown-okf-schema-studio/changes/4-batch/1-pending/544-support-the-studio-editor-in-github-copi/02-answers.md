@@ -56,3 +56,9 @@ of `03-change-spec.md`, each open to the owner's change at review.
 19. The order with 604 is handled by the Chief of Staff (604 enters batch-11 first). Why: batch order is the Chief of Staff's.
 
 20. Confirmed by the Chief of Staff: the change also updates the sentence of rule 13 in `.agents/guidelines/ci.guidelines.md` so its list of skipped jobs names `canvas`, and the pull request body says so. Why: the guideline must describe the workflow the change ships; the owner reviews and merges it.
+
+## Owner order, 2026-12-04: autonomy
+
+Verbatim: "tu est en autonomie. tu me livres une stack tous ces changements sans me poser de nouvelle question"
+
+Recorded by the Chief of Staff: this change is delivered in a stack (CR-543 below, CR-544 above), ready and not merged. The Chief of Staff decides the open points, the clip storyboard approval included, and reports them at delivery. Merges stay with the owner.

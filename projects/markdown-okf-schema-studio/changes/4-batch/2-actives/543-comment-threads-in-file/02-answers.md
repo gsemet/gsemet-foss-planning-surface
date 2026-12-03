@@ -59,3 +59,9 @@ Applied without a ruling: "Reply, Resolve or Reopen" in answer 14's case (spec-c
 Verbatim: "ah non, pour un tableau on peut selectionner un texte dans une cellule. c'est dans un code que l'on ne peut pas alterer, ou dans une figure, diagramme. mais les admonitions, list, nested admonition, cellule, liste dans une cellule on peut mettre les delimiteurs sans casser la syntaxe, et le fil est mis dans un block top-level. c'etait peut etre un raté de le la spec. on peut faire quoi, un amendement a la spec pour specifier ca. donc le surlignage doit couvrir ce que je t'ai décrit c'etait justement pour etre sur que ce soit bien fait."
 
 This replaces the table part of answer 4 and every statement that a table is anchored or highlighted as a whole.
+
+## Owner order, 2026-12-04: autonomy
+
+Verbatim: "tu est en autonomie. tu me livres une stack tous ces changements sans me poser de nouvelle question"
+
+Recorded by the Chief of Staff: this change is delivered in a stack (CR-543 below, CR-544 above), ready and not merged. The Chief of Staff decides the open points, the clip storyboard approval included, and reports them at delivery. Merges stay with the owner.
