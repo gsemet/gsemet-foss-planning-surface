@@ -413,6 +413,7 @@ export async function setup(t) {
   // of Studio, and in this clip the text editor does not scroll. No setting changes.
   const anchor = () => state.frame.locator(ANCHOR_BUTTON).first().getAttribute("data-anchor-mode");
   // The button is in the folded rows of the toolbar: unfold them, click it, fold them again.
+  t.record("anchorBefore", await anchor());
   if ((await anchor()) === "on") {
     const toggle = state.frame.locator(TOOLBAR_TOGGLE).first();
     const folded = async () => (await toggle.getAttribute("aria-expanded")) === "false";
