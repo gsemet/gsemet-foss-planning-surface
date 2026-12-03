@@ -52,6 +52,7 @@ Grade: 1
 - Whether a host asks the user before running the check command is not known: no permission rule that chantier proposes covers it. A refusal stops the launch.
 - A board that the launching session's watcher started runs detached, so stopping a background task does not stop it, although the instructions name that means (the sync instructions word it the same way). Nothing is stopped then, and the launch waits.
 - One sentence of the step about an earlier board reads badly ("as `sync-checkout.md` says how"): a wording defect, left as it is.
+- In the correction on the run report, the parenthesis about the two commits keeps the agreed wording, which can be read the wrong way round: `882959a` is the commit before the rebase merge, and `55ae4bba` is the merged one.
 
 <details>
 <summary>Details</summary>
@@ -77,9 +78,9 @@ Whoever launches an evaluation does one more step before the operator starts, an
 
 - [x] New or changed tests (they fail on the previous code): new text checks in `test_card_homes.py` and in the eval kit's dry run, run against the previous documents at `33a8fb0`, where they fail
 - [x] Local gates at `44ad9b1`: `just check` (3596 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
-- [ ] Evidence: the build check run in a throwaway uv cache on a clone and on an export, at `44ad9b1`
+- [x] Evidence: the build check as shipped, in a throwaway uv cache on a clone and on an export, in bash and PowerShell, at `44ad9b1`: it passes on both, and fails on a stale copy and on an extra file; before, at `33a8fb0`, the launch had no such step and the new text checks fail
 - [x] Review: approved at `44ad9b1`
-- [ ] Verified at `44ad9b1`
+- [x] Verified at `44ad9b1`
 - [ ] CI green at `44ad9b1`
 
 ## Internal references
