@@ -1,6 +1,6 @@
 ## Summary
 
-On T3 Code, the host instructions gave one way to start both a Driver (the agent that takes one change to a pull request) and its workers (coder, inspector, verifier and others): `delegate_task`, which opens a full T3 thread. Agents that read this line started workers as threads, which cost about twice as much as native subagents. The instructions now tell the two apart: Drivers stay threads, workers are native `Agent` subagents.
+On T3 Code, the host instructions gave one way to start both a Driver (the agent that takes one change to a pull request) and its workers (coder, inspector, verifier and others): `delegate_task`, which opens a full T3 thread. Every agent seen starting workers as threads had read this line (others read it and still started them natively), and a worker thread costs about twice as much as a native subagent. The instructions now tell the two apart: Drivers stay threads, workers are native `Agent` subagents.
 
 ## Deliverables
 
@@ -33,6 +33,8 @@ Grade: 1
 
 ## Known gaps
 
+- The row of models that is marked proved now also states how a `<provider>/<model>` setting of the parent's own provider is passed natively; that route was not tried, and the proof notes of that row do not say so.
+- The agents-and-models page names Drivers and workers on T3 Code but no longer says that the specification writer, specification critic and retrospective critic still start as threads, as their own instructions say.
 - Not tried for real on this host: a generic worker (its `general-purpose` type included), a Driver on a provider other than Claude, the model-list rule for aliases, another provider's model, an id no alias names, the `sonnet`, `haiku` and `fable` aliases, and a worker's fallback model.
 - That `opus` names `claude-opus-5-5` rests on one start's transcript, not on a read of the alias table.
 - **UNVERIFIED:** that a Driver reading the new instructions picks the native start. The two native starts recorded were made before the change was merged; the cost evaluation that ends this series of changes is what will show it.
