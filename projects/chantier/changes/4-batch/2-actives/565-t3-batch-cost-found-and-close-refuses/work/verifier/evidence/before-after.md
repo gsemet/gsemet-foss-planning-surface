@@ -20,6 +20,7 @@
 | [6-real-store.txt](6-real-store.txt) | This machine's T3 Code store, read-only: run 7's bare id, base against head | `rig/real.py` |
 | [7-real-pause-then-close.txt](7-real-pause-then-close.txt) | Batch paused by the CLI itself, then closed: nothing private archived | `rig/e8.py` |
 | [8-pause-keeps-error-text.txt](8-pause-keeps-error-text.txt) | `pause` records the error's own text, base and head alike | `rig/e9.py` |
+| [11-pause-files-are-local.txt](11-pause-files-are-local.txt) | Head only: the files holding that text are git-ignored, never published | `rig/e11.py` |
 | [9-tests.txt](9-tests.txt) | The changed test files: head all pass, base fails | pytest, command in the file |
 | [10-base-reads-head-records.txt](10-base-reads-head-records.txt) | The base code reads a folder the head closed with `--unpriced` | `rig/e10.py` |
 

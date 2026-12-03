@@ -22,7 +22,7 @@ def holders(w):
                   if f.is_file() and any(x in f.read_text("utf-8", "replace") for x in forms))
 
 
-for side in ("base", "head"):
+for side in ("base", "head") if __name__ == "__main__" else ():
     w = world(side, "i-pause")
     code, out, err = w.drop_all()
     print(f"[{side}] pause -> exit {code}; planning files holding the transcript's full path: {holders(w)}")

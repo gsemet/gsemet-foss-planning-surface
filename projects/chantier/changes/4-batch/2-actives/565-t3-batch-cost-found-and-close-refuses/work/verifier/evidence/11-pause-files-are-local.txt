@@ -1,0 +1,3 @@
+[head] 4-batch/STATUS.json: git-ignored=True
+[head] 4-batch/STATUS.md: git-ignored=True
+[head] 4-batch/batch.json: git-ignored=True
