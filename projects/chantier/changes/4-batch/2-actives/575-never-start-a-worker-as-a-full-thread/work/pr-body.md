@@ -66,7 +66,7 @@ Workers on T3 Code run as native subagents, with their agent file's tools, conte
 - [x] Evidence: before the change, one delivery had read the single `delegate_task` instruction before each of its worker threads; after, two native worker starts by this delivery's Driver and one earlier native start with no model named, recorded in the host's proof notes
 - [x] Review: approved at `27e32e2` (carried from `e5cc027`)
 - [ ] Verified at `27e32e2`
-- [ ] CI green at `27e32e2`
+- [x] CI green at `27e32e2`
 
 ## Internal references
 
