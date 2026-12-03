@@ -76,12 +76,12 @@ Whoever launches an evaluation does one more step before the operator starts, an
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): new text checks in `test_card_homes.py` and in the eval kit's dry run, run against the previous documents at `33a8fb0`, where they fail
-- [x] Local gates at `44ad9b1`: `just check` (3596 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
-- [x] Evidence: the build check as shipped, in a throwaway uv cache on a clone and on an export, in bash and PowerShell, at `44ad9b1`: it passes on both, and fails on a stale copy and on an extra file; before, at `33a8fb0`, the launch had no such step and the new text checks fail
-- [x] Review: approved at `44ad9b1`
-- [x] Verified at `44ad9b1`
-- [x] CI green at `44ad9b1`
+- [x] New or changed tests (they fail on the previous code): new text checks in `test_card_homes.py` and in the eval kit's dry run, run against the previous documents at `4e5c55f`, where they fail
+- [x] Local gates at `7803b54`: `just check` (3676 passed, 39 skipped) and the long `scenario` gate on Windows pass; `just eval-dry-run` passed (34 of 34 cases) just before the last change, which touches one test file
+- [x] Evidence: the build check as shipped, in a throwaway uv cache on a clone and on an export, in bash and PowerShell, at `7803b54`: it passes on both, and fails on a stale copy and on an extra file; before, at `4e5c55f`, the launch had no such step and the new text checks fail
+- [x] Review: approved at `7803b54`
+- [x] Verified at `7803b54`
+- [x] CI green at `7803b54`
 
 ## Internal references
 

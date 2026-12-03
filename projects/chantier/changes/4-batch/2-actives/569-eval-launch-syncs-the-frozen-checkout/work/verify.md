@@ -1,6 +1,8 @@
 # Verification of CR-569
 
-Head: 44ad9b166e349a1fb4912dffb4aff7640bea65d4
+Head: 7803b548dd7a016b1ed4ae5e15eebdd61847a39c
+
+Latest judgment: section 7, at the end. Sections 1 to 6 below are the history of the judgments at `44ad9b1`.
 
 PR https://github.com/gsemet/chantier/pull/561 (draft), base the CR-568 branch at `33a8fb0f`. No earlier `verify.md`. Windows, uv 0.13.6, Git Bash and Windows PowerShell 5.1. Every claim below was judged at `44ad9b1`. Logs are in `verifier/evidence/`, home folder and username masked.
 
@@ -121,5 +123,79 @@ Remarks, not failures:
 CI box: unchecked, rightly. `gh pr checks 561`, read once: `just check (ubuntu-latest)` pass, `just check (macos-latest)` pass, `just check (windows-latest)` pending, `just eval-dry-run (ubuntu-latest)` pass, `just scenario (ubuntu-latest)` pass.
 
 No background task or probe started in this pass.
+
+VERIFIED
+
+(The `VERIFIED` above closed the judgments at `44ad9b1`.)
+
+## 7. Judgment at `7803b54`, after the move
+
+Head judged: `7803b548dd7a016b1ed4ae5e15eebdd61847a39c`, the PR's head and the remote branch's (`git ls-remote`). Move: `44ad9b1..7803b54`, old base `33a8fb0f`, new base `origin/main` `4e5c55ff`. Windows, uv 0.13.6, Git Bash and Windows PowerShell 5.1. Same method as sections 1 and 2: a throwaway clone and export under `work/scratch/verifier/`, new `UV_CACHE_DIR`s (`uc` for the tests, `uc2` for the build check). Logs: `verifier/evidence/move-*.txt`.
+
+### 7.1 The move (PASS), at `7803b54`
+
+Log: `move-main.txt`.
+- `git range-diff 33a8fb0..44ad9b1 4e5c55f..a800006`: `=` (a clean rebase).
+- The three commits under the old base against their merged form: `git range-diff 5f9ac1c1~1..33a8fb0f ed517e63~1..e5d9eab8`: three `=`, so CR-568's build behaviour, which the launch step relies on, is the one judged before.
+- `git diff --numstat a800006 7803b54`: `4 3 .../tests/test_brief_bytes.py`, nothing else. One commit on the base.
+- Paths changed both by `main` since `33a8fb0` and by the CR: `skills/chantier/references/chief-of-staff.md` only.
+
+### 7.2 The brief cap and the card as merged (PASS), at `7803b54`
+
+- `git diff origin/main HEAD -- .../chief-of-staff.md`: one line, the eval sentence. The card holds both `` `--unpriced` `` (from `main`) and the new sentence, once each; neither says anything against the other.
+- `pytest -s test_brief_bytes.py -k chief-of-staff`: `brief-bytes role=chief-of-staff bytes=9503` at the head (`move-pins-head.txt`); `bytes=9394` with the documents of `4e5c55f` (`move-pins-base-docs.txt`). So `main`'s card is under its cap of 9,400, the CR's sentence adds 109, the old figure 9,500 is too low (9503) and 9,600 is the next hundred, as the table's rule says.
+- `git show <rev>:.../test_brief_bytes.py`: `33a8fb0` 9_400, `4e5c55f` 9_400, `a800006` 9_500, `7803b54` 9_600. The docstring's added words (a card that also asks before `close --unpriced`) match the card.
+
+### 7.3 The text checks fail on the new base's documents and pass at the head (PASS), at `7803b54`
+
+Documents of `4e5c55f`: `git checkout 4e5c55f -- AGENTS.md CONTRIBUTING.md evals/README.md <5 runbooks> skills/chantier/references` in the throwaway clone (12 files differ), restored after.
+- `pytest -q test_card_homes.py test_brief_bytes.py test_launch_modes.py`: head `65 passed`, rc=0; base documents `2 failed, 63 passed`, rc=1: `test_the_main_checkout_step_is_a_duty_after_every_merge`, `test_an_eval_launch_is_a_sync_moment_and_its_build_check_the_one_uvx_exception`.
+- `python evals/kit/dry_run.py --case audit-cost-no-uv`: base documents `FAIL ... evals/README.md ... missing [4 launch texts]`, `0 of 1`, rc=1; head `ok audit-cost-no-uv: ... the launch step ...`, `dry run: 1 of 1 cases as expected`, rc=0.
+- The kit's `DOC_CHECKS` file by file (`verifier/docchecks.py`): base documents, the README lacks its 4 launch texts and each of the 4 runbooks lacks both of its own; head, `missing []` for all five.
+- In `move-dryrun-head.txt` the first two dry runs stopped with rc=4: my new cache lacked `pytest`'s index data for the kit's offline `uv lock`. The third, after fetching it, is the proof.
+
+### 7.4 The build check as shipped (PASS), at `7803b54`
+
+Log: `move-build-check.txt`. `verifier/run_check.py` runs the one `python -P -c` block of the head's `evals/README.md`, placeholders filled. `git diff 44ad9b1 7803b54 -- evals/README.md` is empty, and `cmp_command.py` still finds the spec's command once the two quote pairs are removed.
+
+| Case | `--from` / argument | bash | PowerShell | Printed |
+| --- | --- | --- | --- | --- |
+| a | clone / clone | exit 0 | exit 0 | the clone's source, `served code is the checkout source` |
+| b | export / clone | exit 0 | exit 0 | `...\uc2\archive-v0\<id>\Lib\site-packages\chantier`, `served copy matches the checkout` |
+| c: `cli.py` edited in the clone | export / clone | exit 1 | exit 1 | `['cli.py']` |
+| d: c, run from `.../cli/src` of the clone | export / clone | exit 1 | exit 1 | `['cli.py']` |
+| back to equal | export / clone | exit 0 | not run | `served copy matches the checkout` |
+| e: one extra file in the installed package | export / clone | exit 1 | exit 1 | `['zz_verifier_extra.py']` |
+| extra file removed | export / clone | exit 0 | not run | `served copy matches the checkout` |
+
+Path with a space, and the two controls (without `-P`, without quotes): carried from `44ad9b1`: the command is byte for byte the same.
+
+### 7.5 `main`'s newer commits make no text of the CR false (PASS), at `7803b54`
+
+Log: `move-main.txt`.
+- Lines `main` added since `33a8fb0`, outside the CLI's `src/` and `tests/`, that name `uvx`, a sync, an eval or the main checkout: `0`.
+- `git grep "the main checkout must not move"`: no hit (rc=1). `git grep "python -P" -- skills/chantier/references`: no hit, so no proposed permission rule covers the check, still.
+- The "never run `uvx --from <checkout>`" sentence stands once in `AGENTS.md` and twice in `CONTRIBUTING.md`, each with the exception (pinned by the test of 7.3).
+- The CR changes no file of the CLI's `src/`, the launcher, `audit.py`, `setup.py` or `hosts/t3code.json` (0 files).
+- Run report note: `git diff --quiet 882959a 55ae4bba -- skills/chantier/scripts/cli/src` exit 0; `git diff --numstat 4e5c55f HEAD -- evals/results/`: `5 0 ...run7.md`.
+
+Carried claims:
+- Section 3 (the note's build date and origin): carried from `44ad9b1`: the file is unchanged by the move.
+- Section 4 (each decision against the diff, no stop without a yes): carried from `44ad9b1`: range-diff equal, then only the test file amended; the one shared card is judged in 7.2.
+
+### 7.6 `work/pr-body.md` (PASS); the posted body is behind it
+
+- `work/pr-body.md`, the cap sentence (9,400 to 9,600, "together with the words that `main` added to the same card meanwhile"): true, 7.2. "No CLI code changes": true, 7.5. "Changes" still covers the diff: the same 16 files (`git diff --stat origin/main HEAD`). The rest is carried from `44ad9b1` (sections 5 and 6): unchanged text, and 7.5 finds nothing that `main` made false.
+- Not judged as a failure, on the Driver's word that they are updated after this verdict: the Test plan's SHA marks and counts (`44ad9b1`, `33a8fb0`, `3596 passed`).
+- **The body posted on PR 561 is not `work/pr-body.md` yet** (`gh pr view 561 --json body`, then `diff`): it still says the cap goes "from 9,400 to 9,500 bytes", which is false at this head. Its Review, Verified and CI boxes still name `44ad9b1`. It must be posted again before the PR is called ready, then the description pass run on it.
+
+### Gates and CI, at `7803b54`
+
+- Long gate, not rerun: `work/gates/20261203-131554.log` first line `gate CR-569 branch chantier/batch-33/cr-569-an-eval-launch-syncs-the-frozen-checkout head 7803b548dd7a016b1ed4ae5e15eebdd61847a39c`, `result: pass at 7803b548...`; `handoff CR-569`: `[x] long gate passed`, `head 7803b54`.
+- `just check`, not rerun: the Driver's `scratch/driver/just-check-7803b54.log`: `3676 passed, 39 skipped`.
+- `just eval-dry-run`: the Driver's run is at `a800006` (`eval-dry-run-a800006.log`: `dry run: 34 of 34 cases as expected`), only a test file of the CLI changed since; CI ran it at the head.
+- CI (`pull_request_read` of PR 561, head `7803b548...`): 5 passed, 0 pending, 0 failed: `just check` (ubuntu, macos, windows), `just scenario (ubuntu-latest)`, `just eval-dry-run (ubuntu-latest)`. PR mergeable, `behindBy: 0`, draft.
+
+No background task or probe server started in this pass; no process query hit my scratch folder at the end. No `uv sync` in the main checkout, no cache cleaned; my own throwaway clone, export and caches were removed. Worktree and main checkout clean.
 
 VERIFIED
