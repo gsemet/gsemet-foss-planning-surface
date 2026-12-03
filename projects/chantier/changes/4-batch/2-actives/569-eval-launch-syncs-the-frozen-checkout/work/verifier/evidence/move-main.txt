@@ -1,0 +1,36 @@
+## HEAD 7803b548dd7a016b1ed4ae5e15eebdd61847a39c
+### the three commits under the old base against their merged form
+1:  5f9ac1c1 = 1:  ed517e63 fix(cli): a repeated `order merged` records nothing
+2:  c5844541 = 2:  df519e82 fix(brief): give the retro critic the retro's points, numbered
+3:  33a8fb0f = 3:  e5d9eab8 fix(build): a checkout's plugin build runs the code the checkout holds
+### range-diff, the CR commit 33a8fb0..44ad9b1 against 4e5c55f..a800006
+1:  44ad9b16 = 1:  a800006f docs(evals): sync the checkout and check the served build before an eval launch
+### a800006..7803b54
+4	3	skills/chantier/scripts/cli/tests/test_brief_bytes.py
+commits on the base: 1
+### paths main changed since 33a8fb0 that the CR also changes
+skills/chantier/references/chief-of-staff.md
+### lines main added since 33a8fb0 outside the CLI's src and tests that name uvx, a sync, an eval or the main checkout
+0
+### git grep 'the main checkout must not move'
+rc=1
+### git grep 'python -P' in the references
+rc=1
+### git grep: every 'never run `uvx --from' sentence
+HEAD:AGENTS.md:362:  simplify-cards-Q18 and Q22); chantier's own sessions never run `uvx --from <checkout>`, with one
+HEAD:CONTRIBUTING.md:86:   sessions never run `uvx --from <checkout>`, with one exception: the build check before an
+HEAD:CONTRIBUTING.md:271:but its own board and watcher on the user's yes; chantier's own sessions never run `uvx --from <checkout>`,
+### CLI source and launcher in the CR
+0
+### the run report note
+exit=0
+5	0	evals/results/real-foreman-2026-12-03-run7.md
+### chief-of-staff card as merged
+1	1	skills/chantier/references/chief-of-staff.md
+1
+1
+### brief cap
+33a8fb0     "chief-of-staff": 9_400,
+4e5c55f     "chief-of-staff": 9_400,
+a800006     "chief-of-staff": 9_500,
+7803b54     "chief-of-staff": 9_600,

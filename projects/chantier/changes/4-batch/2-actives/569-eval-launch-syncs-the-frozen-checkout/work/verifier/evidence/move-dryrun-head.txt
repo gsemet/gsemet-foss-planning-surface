@@ -25,3 +25,7 @@ hint: Packages were unavailable because the network was disabled. When the netwo
 (took 78 s)
 rc=4
 ### dry_run.py --case audit-cost-no-uv (second rerun, the index metadata fetched into the throwaway cache)
+ok audit-cost-no-uv: README and runbooks at the head: the two audit commands, the launch step, $30/$45, `one hour`, no `gh workflow run`; `uv sync --locked --check` exit 0; the cost call's argv, recorded in this process, runs no `uv`; a `uv` shim first on PATH and a held venv executable: claude exit 0, t3code exit 0, a figure each; planted: `not measured (<home>\AppData\Local\Temp\chantier-dry-run-fsz7bo2w\…)`; copilot: today's `uv run --locked` call
+(took 501 s)
+dry run: 1 of 1 cases as expected
+rc=0
