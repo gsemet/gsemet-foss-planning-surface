@@ -1,0 +1,80 @@
+## Summary
+
+Telling chantier a second time that a pull request merged answered `already merged`, yet still added a numbered order, logged an event and printed a line to relay to the session that steers the batch. A repeated `order merged` now records nothing.
+
+A real end-to-end evaluation run on T3 Code (`evals/results/real-foreman-2026-12-03-run7.md`) also ended with its merged worktrees and branches left in place. That is **not** a defect this PR fixes: the cleanup on `main` already handles that run's shape. This PR adds the test that holds it.
+
+## Deliverables
+
+A second `order merged <cr>` on a CR already merged:
+
+```text
+before                                         after
+[chief-of-staff→foreman] order O-6: merged …   CR-101 already merged
+CR-101 already merged                          (exit 0; no order, no event, batch.json unchanged)
+```
+
+```mermaid
+flowchart LR
+  A["order merged"] --> B{"CR already merged?"}
+  B -- yes --> C["print 'already merged'; record nothing"]
+  B -- no --> D["merge recorded, order added, batch may end"]
+```
+
+- It holds with and without `--epoch`, on a running and on a paused batch. The existing refusals (stale epoch, unknown, cancelled or abandoned CR) are unchanged, and so is a first `order merged`.
+- A new test builds the shape of that run (a stack batch on T3 Code, every agent handed back, the stack's agent cleared, then the merges): every merged worktree and branch is gone and the batch pauses; the repeated merges then leave `batch.json` and `events.jsonl` byte for byte as they were.
+
+**Why the evaluation run kept its worktrees.** The run did not execute the code under test: on that machine `uvx --from <checkout>` served a build cached from an older commit (`55ae4bb`), made before the change that clears a finished agent at merge existed. That run's record lacks the event this change logs, and the cached build lacks the cleanup command. With only that clearing removed from today's code, the new test fails the same way (run once, not committed):
+
+```text
+>       assert [cr(repo, c)["agent"] for c in merged] == [None] * count
+E       AssertionError: assert ['thread:dele...mcp%3ACR-101'] == [None]
+2 failed, 13 deselected
+```
+
+## Blast radius
+
+Grade: 1
+
+Local to `order merged` on a CR already merged; a plain `git revert` restores the previous behaviour.
+
+## Autonomous decisions
+
+- The order handler marks that it changed nothing, and the command then returns before recording, so no other order kind is affected.
+- The test also covers a batch still running (only the first CR merged), besides the ended and paused one.
+- The setup of one cost-report test was changed: it marked a CR merged by hand and then relied on the repeated `order merged` to log an event. The order now does the merge itself; its assertions are unchanged.
+
+## Known gaps
+
+- The stale cached build behind the evaluation run is not fixed here: until it is, another run from the same checkout can execute old code.
+- A release change that is queued again after its release PR merged still records a second `order merged`.
+- Orders already recorded by repeats are not repaired.
+- On Windows with git 2.56, the scenario unit that holds the edited check fails two checks of the planning surface's writer (`git rebase --continue` exits 128). This change does not touch the writer; it was not run on the base, so it is not shown to be older.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `commands/orders_word.py`, `orders_apply.py`, `orders.py`: a repeated `order merged` returns its line and records nothing.
+- The orders card line for `order merged`, and the scenario's check and its README line.
+- Tests: `test_batch_end_routes.py` (new), `test_cost_reading.py` (setup only).
+
+## Impacts
+
+A repeated `order merged` prints no relay line, since there is no order to name. No visual change.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): the new test fails before the fix on the repeated-merge assertions, and passes with it
+- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [ ] Evidence: before at `0abd626`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-563 563-t3-merged-worktrees-removed.
+
+</details>
