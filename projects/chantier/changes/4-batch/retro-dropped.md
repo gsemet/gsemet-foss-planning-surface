@@ -16,3 +16,16 @@
   - critic, drop: covered by the open item `foreman-idle-wakes`.
 - [chantier] The pause cleanup kept CR-527's and CR-528's worktrees although both Drivers' tasks had completed.
   - critic, drop: covered by the open item `t3-merged-worktrees-removed`.
+
+## 2026-12-03: CR-563, CR-564, CR-565, CR-566, CR-567, CR-568, CR-569, CR-570, CR-571
+
+- [chantier] `next stack --lease <n>`, which the stack-driver card writes, answers `error: unknown CR stack`.
+  - critic, drop: covered by the open item `next-stack-refused-stack-driver`.
+- [chantier] An ended stack driver stays recorded and `next` says nothing due while `forge-stack show` fails its checks.
+  - critic, drop: no stall is shown; CR-568 and CR-564 were handed back at 10:20 and 10:23, and `take stack` followed at 10:24.
+- [chantier] After a stack merged whole, `order merged` of the bottom CR says `restack owed` for the CR above, already merged.
+  - critic, drop: a single stack merge, with no cost or action following from the `restack owed` line in the events.
+- [chantier] refused `rm -rf "$B/$T"` and another `rm` on a variable path (Claude Code's removal safety check).
+  - critic, drop: the refused commands cost no ask, round or defect, and the refusal text already says how to proceed.
+- [chantier] refused `rm -rf <work>/verifier/../scratch/e3` (Claude Code's removal safety check).
+  - critic, drop: one CR, and the only effect is scratch folders left in its unpublished work folder.
