@@ -1,0 +1,4 @@
+base docs/user/mermaid.md video of the diagram files clip: false
+head docs/user/mermaid.md video of the diagram files clip: true
+base docs/user/charts.md video of the diagram files clip: false
+head docs/user/charts.md video of the diagram files clip: true
