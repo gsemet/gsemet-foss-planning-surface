@@ -24,7 +24,7 @@ Bytes of the most asked topics (before: 58942c0):
 | `verifier-description` + `verifier-review-box` (merged into the first) | 1,319 + 461 | 1,449 | 1,434 + 570 | 1,583 |
 | `pr-extras` (printed `pr-extras.md` and `pr-images.md`; now its own file only) | 1,896 + 1,882 | 1,529 | 3,964 | 1,723 |
 
-Each role's start text, in bytes: none grows. "Before" is measured at 6152bb7, the base of this change.
+Each role's start text, in bytes: none grows. "Before" is measured at ef3a586, the base of this change.
 
 | Role | Before (measure) | Before (figure) | Now (measure) | Now (figure) |
 | --- | --- | --- | --- | --- |
@@ -148,11 +148,12 @@ Agents and users can pass `--batch` to `help` and ask several topics at once. No
 
 ## Test plan
 
-- [ ] New or changed tests (`test_help_topics.py`, `test_help_pages.py`, `test_usage_forms.py`, `test_brief_bytes.py`)
-- [ ] Local gates: `just check`, `just eval-dry-run`
-- [ ] Evidence
-- [ ] Review
+- [x] New or changed tests (`test_help_topics.py`, `test_help_pages.py`, `test_usage_forms.py`, `test_external_archive.py`, `test_brief_bytes.py`)
+- [x] Local gates at `6ed73ca`: `just check` (3787 passed, 39 skipped), `just eval-dry-run` (35 of 35)
+- [x] Evidence: start-text sizes before at `ef3a586`, after at `6ed73ca`
+- [x] Review: approved at `6ed73ca` (carried from 446f628)
 - [ ] Verified
+- [ ] Long run (`just scenario`): the pipeline's ubuntu job; no local Windows run, which the project rules ask only of the top of this stack
 - [ ] CI green
 
 ## Internal references
