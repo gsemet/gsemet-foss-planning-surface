@@ -1,0 +1,3 @@
+surface_writer alone, repeated at base 0abd6260f56d0dfb950978a7dd407309fe5732a6
+run 1: SUMMARY: 8/8 checks passed 
+run 2: SUMMARY: 5/6 checks passed RAISED CalledProcessError: Command ['git', '-c', 'core.editor=true', 'rebase', '--continue'] returned non-zero exit status 128.

@@ -1,2 +1,10 @@
 surface_writer alone, checkout at 5f9ac1c1ad8ca04c0cd253566c5329c6c3d4dc43, git version 2.56.0.windows.4
-SUMMARY: 8/8 checks passed
+RAISED CalledProcessError: Command ['git', '-c', 'core.editor=true', 'rebase', '--continue'] returned non-zero exit status 128.
+SUMMARY: 5/6 checks passed
+SUMMARY failed: a conflicting change on both sides yields the conflict line in `seat` and the journal
+SUMMARY check ok: a board started with `--seat` on the surface prints its file-watch line, then its `writer:` line
+SUMMARY check ok: `file` then `triage` reach the bare origin within the shortened bound
+SUMMARY check ok: `seat` prints `writer: synced`
+SUMMARY check ok: a commit pushed from a second clone of the surface is integrated
+SUMMARY check ok: the CR that commit brought into `1-inbox` is told once, as `arrived@1` via `pull`
+SUMMARY check F: a conflicting change on both sides yields the conflict line in `seat` and the journal
