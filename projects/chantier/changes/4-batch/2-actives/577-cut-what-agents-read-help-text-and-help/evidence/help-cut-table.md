@@ -1,6 +1,6 @@
 # help-cut: what was cut, where it went (section E)
 
-Measured in the worktree at round 2, before any commit (base 4f6c355b; the topic baseline is
+Measured in the worktree at round 3, before any commit (base 4f6c355b; the topic baseline is
 58942c0). Sizes are bytes with LF line endings.
 
 ## The five topics' bytes
@@ -11,7 +11,7 @@ Measured in the worktree at round 2, before any commit (base 4f6c355b; the topic
 | `worker-shell` (new: the ten worker and critic roles) | none | 1,561 | none | 1,933 |
 | `inspector-audit` | 1,123 | 864 | 1,249 | 990 |
 | `verifier-description` + `verifier-review-box` (merged into the first) | 1,319 + 461 | 1,449 | 1,434 + 570 | 1,583 |
-| `pr-extras` (printed `pr-extras.md` and `pr-images.md`; now its own file only) | 1,896 + 1,882 | 1,476 | 3,964 | 1,670 |
+| `pr-extras` (printed `pr-extras.md` and `pr-images.md`; now its own file only) | 1,896 + 1,882 | 1,529 | 3,964 | 1,723 |
 
 A worker used to fetch `session-shell` (3,190 printed bytes); it now fetches `worker-shell` (1,933)
 only for its trigger's cases: a wait or a background task, a gate to stop, a file to overwrite, a
@@ -60,8 +60,8 @@ head (`help <topic> --host claude`). Each of these five is below its 58942c0 fig
 | pr-extras | "`ship` prints `archive missing from the PR at <path>` when off." | the topic's first line now says where the archive's content is: "the `archive rule:` line under the `archive:` fact of `take`, `handoff` and your brief; `ship`'s `archive missing` line points to it". CLI line: `ship`'s off line now says what to do: `archive missing from the PR at <path>: commit it there (\`archive rule:\` of \`handoff <cr>\`); a project that ignores \`.agents/changes/\`: \`note\` it, no \`git add -f\`` (`commands/delivery.py`) |
 | pr-extras | "`archive: not in the PR` means no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`." | CLI line: a Driver's facts print `archive rule: no archive in the worktree, no \`.agents/changes/\` path in the diff, no \`delivery.md\`` right under `archive: not in the PR` |
 | pr-extras | "The project ignores `.agents/changes/`: `note` it, hand back the PR as it is (no `git add -f`)." | kept in the topic (a rare case), and also said on `ship`'s `archive missing` line |
-| pr-extras | prototype sizes, images pass the look, the taken-back `evidence:` image, an image found after a move, "A Driver never opens an image file" | kept (the rare cases; the last is A18's home in `docs/protective-rules.md`) |
-| pr-extras | `topics/pr-images.md` printed with it | removed from `pr-extras`' readings: `pr-images` is its own topic, named by the Drivers' cards and now by the verifier's cards (`verifier.md`, `verifier-description.md`, `verifier-scratch.md`, `verifier-before-after.md`) |
+| pr-extras | prototype sizes, images pass the look, the taken-back `evidence:` image, an image found after a move, "A Driver never opens an image file" | kept (the rare cases; the last is A18's home in `docs/protective-rules.md`); the look bullet now covers an image attached to the PR too, the taken-back and the late one named: "Each image you add to the archive or attach to the PR (the two cases below included) passes the look first (`help pr-images`)" |
+| pr-extras | `topics/pr-images.md` printed with it | removed from `pr-extras`' readings: `pr-images` is its own topic. No Driver's card names it: the Drivers' cards (`cr-driver.md`, `stack-driver.md`, `release-driver.md`) send "an image to attach" to `pr-extras`, whose look bullet names `help pr-images` for each image a Driver adds to the archive or attaches to the PR, the taken-back and the late one included (one more request, against 3,964 printed bytes on every `pr-extras` call before). The verifier's cards name it directly (`verifier.md`, `verifier-description.md`, `verifier-scratch.md`, `verifier-before-after.md`). Test: `test_a_driver_attaching_an_image_is_sent_to_pr_images` |
 
 ## Brief figures (`tests/test_brief_bytes.py`, claude host)
 
