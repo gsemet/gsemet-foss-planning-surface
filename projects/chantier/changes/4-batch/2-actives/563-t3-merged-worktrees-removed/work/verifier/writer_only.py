@@ -42,3 +42,5 @@ bad = [label for label, ok in results if not ok]
 print(f"SUMMARY: {len(results) - len(bad)}/{len(results)} checks passed")
 for label in bad:
     print(f"SUMMARY failed: {label}")
+for label, ok in results:
+    print(f"SUMMARY check {chr(111)+chr(107) if ok else chr(70)}: {label}")
