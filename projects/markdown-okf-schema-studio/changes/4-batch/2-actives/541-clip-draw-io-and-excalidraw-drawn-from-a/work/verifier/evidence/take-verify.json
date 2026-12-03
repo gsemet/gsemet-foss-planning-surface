@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "checks": {
+    "editMode": "off",
+    "paste": false
+  },
+  "outcome": {
+    "redrawMs": 682,
+    "unchanged": [
+      "design-notes.md",
+      "diagrams/flow.excalidraw"
+    ],
+    "changed": [
+      "diagrams/flow.drawio"
+    ]
+  },
+  "notes": {
+    "groupWidthsBefore": {
+      "area": 1161,
+      "groups": [
+        {
+          "x": 4.5,
+          "w": 579
+        },
+        {
+          "x": 583.5,
+          "w": 581
+        }
+      ]
+    },
+    "groupWidthsAfter": {
+      "area": 1161,
+      "groups": [
+        {
+          "x": 4.5,
+          "w": 579
+        },
+        {
+          "x": 583.5,
+          "w": 581
+        }
+      ]
+    },
+    "readingMode": "off",
+    "setupDrawings": {
+      "drawio": {
+        "state": "rendered",
+        "file": "diagrams/flow.drawio",
+        "loaded": true,
+        "sig": "7540:1166866272"
+      },
+      "excalidraw": {
+        "state": "rendered",
+        "file": "diagrams/flow.excalidraw",
+        "loaded": true,
+        "sig": "101964:1997131905"
+      }
+    },
+    "mark1Lines": [
+      "```{drawio} diagrams/flow.drawio",
+      ":caption: The release flow, from a draw.io file",
+      ":width: 100%",
+      "```",
+      "```{excalidraw} diagrams/flow.excalidraw",
+      ":caption: A sketch, from an Excalidraw file",
+      ":width: 60%",
+      "```"
+    ],
+    "mark1At": 0.31,
+    "drawioBefore": "7540:1166866272",
+    "excalidrawBefore": "101964:1997131905",
+    "zoom": {
+      "rect": {
+        "x": 579.2671663954143,
+        "y": 163.01847087315147,
+        "w": 576.5562738986246,
+        "h": 324.3428571428572
+      },
+      "expandedBy": 1.27,
+      "scale": 1.75,
+      "window": {
+        "w": 1169,
+        "h": 660
+      },
+      "visible": {
+        "x": 500.99999999999983,
+        "y": 163.61739944458,
+        "w": 668.0000000000001,
+        "h": 323.14500000000004
+      }
+    },
+    "zoomAt": 1.71,
+    "mark2At": 2.41,
+    "writtenAt": 3.21,
+    "mark2EndAt": 3.31,
+    "redrawMs": 682,
+    "redrawnAt": 3.9,
+    "redrawLead": 0.5,
+    "drawioAfter": "10255:1128441921",
+    "excalidrawAfter": "101964:1997131905",
+    "redrawnDrawingsInView": true,
+    "mark3At": 4.41,
+    "mark3Drift": 0,
+    "marks": {
+      "1": {
+        "x": 64.5080337524414,
+        "y": 133.5037078857422,
+        "w": 377.659912109375,
+        "h": 181.0002899169922
+      },
+      "2": {
+        "x": 640.0293426513672,
+        "y": 197.2003517150879,
+        "w": 455.03192138671875,
+        "h": 255.97909545898438
+      },
+      "3": {
+        "x": 640.0293426513672,
+        "y": 197.2003517150879,
+        "w": 455.03192138671875,
+        "h": 74.20367431640625
+      }
+    }
+  }
+}
