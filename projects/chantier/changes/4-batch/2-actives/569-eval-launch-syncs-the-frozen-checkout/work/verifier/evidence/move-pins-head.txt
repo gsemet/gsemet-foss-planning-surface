@@ -1,0 +1,14 @@
+## HEAD 7803b548dd7a016b1ed4ae5e15eebdd61847a39c, tracked changes: 0
+### pytest test_card_homes + test_brief_bytes + test_launch_modes
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+ Downloaded pygments
+      Built chantier @ file:///C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/c
+Installed 33 packages in 500ms
+.................................................................        [100%]
+65 passed in 17.60s
+rc=0
+### chief-of-staff brief bytes
+brief-bytes role=chief-of-staff bytes=9503
+1 passed, 19 deselected in 1.45s

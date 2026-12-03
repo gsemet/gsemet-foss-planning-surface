@@ -1,0 +1,38 @@
+base: 4e5c55ffeb7202136933147a34b50a6f94ca02ee (src from git archive HEAD, PYTHONPATH=work/base-proof/.../src); tests: the worktree's test_writer_cycle.py
+E       AssertionError: assert ('synced', '') == ('blocked', 'unmerged')
+E         At index 0 diff: 'synced' != 'blocked'
+E         Use -v to get more diff
+E       AssertionError: assert '<<<<<<<' not in '<<<<<<< Upd...shed changes'
+E         '<<<<<<<' is contained here:
+E           <<<<<<< Updated upstream
+E         ? +++++++
+E           theirs
+E           =======
+E           mine
+E           >>>>>>> Stashed changes
+E       AssertionError: assert '<<<<<<<' not in '<<<<<<< Upd...shed changes'
+E         '<<<<<<<' is contained here:
+E           <<<<<<< Updated upstream
+E         ? +++++++
+E           theirs
+E           =======
+E           mine
+E           >>>>>>> Stashed changes
+E       AssertionError: assert '<<<<<<<' not in '<<<<<<< Upd...shed changes'
+E         '<<<<<<<' is contained here:
+E           <<<<<<< Updated upstream
+E         ? +++++++
+E           by hand
+E           =======
+E           stashed
+E           >>>>>>> Stashed changes
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = ((WindowsPath('<pytest tmp>/test_a_failed_read_of_the_unme0/surface') / '.git') / 'rebase-merge').exists
+E        +      where WindowsPath('<pytest tmp>/test_a_failed_read_of_the_unme0/surface') = <writer_rig.Rig object at 0x000002A17BAA9A70>.root
+FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_a_stash_git_cannot_reapply_blocks_at_once_and_is_never_touched
+FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_before_merge]
+FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_before_rebase]
+FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_stash_pop]
+FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_a_failed_read_of_the_unmerged_paths_aborts_the_rebase_and_fails_the_step
+5 failed, 16 deselected in 13.25s
