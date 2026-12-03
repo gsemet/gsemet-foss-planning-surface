@@ -22,11 +22,11 @@ flowchart LR
 | | Before | After |
 |---|---|---|
 | Points in the critic's brief | none | a `=== points` section, numbered `1.`, `2.`, … in the file's order |
-| Where the session drafts them | straight into `retro.md` | a points file first (`4-batch/retro-points.md` for a batch's retrospective); `retro.md` gets the kept points afterwards |
+| Where the session drafts them | no file: the instructions said to draft them without writing them | a points file (`4-batch/retro-points.md` for a batch's retrospective, written anew at each pause); `retro.md` gets the kept points afterwards |
 | Called with nothing to judge | a brief with no point | refused, no brief written, no prompt printed |
 | Reading a path a point cites | no planning folder named | the facts name the `planning folder:` |
 
-The file's form is the one the retrospective already uses: a point is a `- ` line plus the indented lines after it; blank lines, `#` headings and one-line comments are skipped; any other line is refused, so nothing is dropped in silence. CRLF and a byte-order mark are accepted.
+The file's form is the one the retrospective already uses: a point is a `- ` line plus the indented lines after it; blank lines, `#` headings and one-line comments are skipped; any other line is refused, so nothing is dropped in silence. A bare `- ` line with no text is no point. CRLF and a byte-order mark are accepted.
 
 ## Blast radius
 
@@ -46,7 +46,7 @@ Grade: 1
 
 ## Known gaps
 
-None
+- `chantier retro draft` is unchanged: its output still offers to append the draft to `retro.md`, although the instructions now send drafted points to the points file first. Its output is outside this change.
 
 <details>
 <summary>Details</summary>

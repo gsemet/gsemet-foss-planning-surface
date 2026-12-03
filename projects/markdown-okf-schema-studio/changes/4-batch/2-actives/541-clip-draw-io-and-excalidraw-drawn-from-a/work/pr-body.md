@@ -34,7 +34,7 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 
 ## Test plan
 
-- [ ] New or changed tests
+- [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
 - [ ] Changelog: No user-facing change (no `feat` or `fix` commit)
 - [ ] Local gates
