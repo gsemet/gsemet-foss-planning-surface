@@ -43,6 +43,15 @@ flowchart LR
 | `preview.showComments` off | chips and marks hidden | no threads shown and none created |
 | Thread button and `/thread` | `<!-- THREAD` comment | the new format around the block |
 
+Because a comment now edits the document, the page redraws after each save. So that this stays cheap
+on a large document, the page now keeps unchanged blocks in place on every update. Elements restyled
+when one comment is saved on the 464-line test document (the limit is 100):
+
+| | Without these page changes | With them |
+| --- | --- | --- |
+| Edit mode off | 23,973 | 74 |
+| Edit mode on | about 28,700 | about 3,200 |
+
 ## Approved requirements changed
 
 The maintainer agreed to these changes before the work; this pull request requests their review.
@@ -59,13 +68,14 @@ The maintainer agreed to these changes before the work; this pull request reques
 
 ## Blast radius
 
-Grade: **3**. It changes where review data is written (into users' Markdown files). A revert
-restores the old code, but threads already written into documents would then show as nothing (they
-are HTML comments) and threads moved out of a JSON file would not return to it.
+Grade: **3**. It changes where review data is written (into users' Markdown files) and how the
+preview applies every live update. A revert restores the old code, but threads already written into
+documents would then show as nothing (they are HTML comments) and threads moved out of a JSON file
+would not return to it.
 
 ## Autonomous decisions
 
-Rules of the format and of the gaps in the specification:
+Format and gaps of the specification:
 
 - The Thread button puts markers around the block and the thread block below, so one format covers
   every thread.
@@ -82,43 +92,81 @@ Rules of the format and of the gaps in the specification:
 - A comment is still refused on a never-saved document.
 - With the setting off, the gray chips of ordinary comments stay hidden as before.
 
-Implementation:
+Placement and actions:
 
 - The selection is mapped to source offsets with the rendered-to-source alignment used by "Copy as
-  Markdown", not the find-and-replace mapping, which cannot cross formatting.
+  Markdown", not the find-and-replace mapping, which cannot cross formatting; the Markdown parser
+  decides what counts as HTML.
+- A boundary takes its exact source offset or widens; when the two edges are in different blocks,
+  only the failing one widens; blank lines at the end of a block range are ignored; markers on their
+  own lines get blank lines around tables, HTML and indented text.
+- A new thread block goes after the thread blocks and stand-alone end markers that follow its block;
+  inside a raw `<details>` it stays inside.
+- A comment whose box was opened before the document changed is written only when the selected text
+  is at its lines and appears nowhere else; a whole-block one is then always refused.
 - On an orphaned thread of the document, reply, resolve, reopen and delete work on your act; a
   thread block with a duplicated ID or that cannot be parsed refuses all four.
-- Thread on a nested block (list item, cell) wraps the whole top-level block; on an unchanged
-  nested editor the comment box takes the first message; it is not offered with nothing to wrap.
-- Text typed in an inserted thread block is escaped on save, so a typed literal `&amp;` reads as `&`.
-- When the two selection edges are in different blocks, only the failing edge widens; blank lines
-  at the end of a block range are ignored; inside a raw `<details>` the thread block stays inside.
-- A new thread block goes after the thread blocks and stand-alone end markers that follow its block.
-- The 1000-thread limit is refused with "the document holds too many threads.".
-- A comments-file quote that is not found or is ambiguous in its block takes the whole block; an
-  anchor that cannot be placed refuses the move; an ID already used or outside the accepted form is
-  replaced; offset dates are converted to UTC.
+- The 1000-thread limit is refused with "the document holds too many threads."; refusals keep the
+  "The comment was not saved: ..." warning.
+- The page generates new IDs; a duplicated thread ID is keyed `id#2` on the page.
+
+Comments files:
+
+- A quote that is not found or is ambiguous in its block takes the whole block; an anchor that
+  cannot be placed refuses the move; an ID already used or outside the accepted form is replaced;
+  offset dates are converted to UTC.
 - Delete of a comments-file thread is not refused by an open Markdown edit.
-- An unreadable comments file keeps the last read threads; with the setting off it is not read.
-- Every change of the shown document posts its threads again.
-- The page generates the new IDs; a duplicated thread ID is keyed `id#2` on the page.
-- Document threads claim highlighted text before comments-file threads; a range with no text shows
-  a badge on its first block; an orphan entry shows its reason in place of the quote.
-- The comment box stays open when the setting is turned off while it is open.
+- An unreadable comments file keeps the last read threads; with the setting off it is neither read
+  nor watched.
+- Requirements about moved lines now apply to comments-file threads only.
 
-Tests and requirements:
+Preview and editor:
 
-- Requirements `SwRS-MDOKFSTUDIO-REVIEW-225` to `-230` are new (proposed);
-  `SwRS-MDOKFSTUDIO-REVIEW-119` is rewritten (a save never writes a comments file), so two of its
-  scenario tags are gone; `SwRS-MDOKFSTUDIO-TRUST-005` and the comparison page are updated too.
-- Three tests of writes on save are removed with that behaviour; the existing table-comment undo
-  scenario now also covers a document thread orphaned by removing its row.
+- Threads are posted only when the page shows the text they were read from; after a failed render
+  they are posted on the old page. Every change of the shown document posts them again.
+- Document threads claim highlighted text before comments-file threads; a range with no text shows a
+  badge on its first block; an orphan entry shows its reason in place of the quote; marker elements
+  do not split quoted text.
+- Selection edges are read when the comment box opens, falling back to block lines; a whole-table
+  comment needs both ends in the same table; the box stays open if the setting is turned off.
+- Thread surrounds the whole text of a top-level block editor. On a labelled or nested block, a
+  directive part, a footnote definition or the properties, it opens the comment box for the whole
+  block instead (a changed editor must be saved first). It is not offered with nothing to wrap, with
+  an unclosed fence, math, comment, `pre`, `script`, `style` or `textarea`, in a table cell, or with
+  the setting off. Its button has no colour swatch.
+- Text typed in an inserted thread block is escaped on save, so a typed literal `&amp;` reads as
+  `&`; a thread block inserted this way may precede later thread blocks.
+- No "Blank line" row is offered inside a thread block.
+- The first-block spacing rule is now an attribute set by the page.
+
+Page updates:
+
+- Unchanged blocks are kept and only new or moved ones inserted; a block whose line numbers cannot be
+  matched safely is rebuilt (radio buttons and tab sets still are).
+- A wide table or diagram is measured again only when its content, size or surroundings change
+  (`SwRS-MDOKFSTUDIO-LAYOUT-023`, one scenario changed).
+- `SwRS-MDOKFSTUDIO-REVIEW-223` is narrowed to "with edit mode off", with the edit-mode figure as a
+  known issue.
+
+Requirements and tests:
+
+- `SwRS-MDOKFSTUDIO-REVIEW-225` to `-230` are new (proposed); `-119` is rewritten (a save never
+  writes a comments file), so two scenario tags are gone; `-219` and `-227` criteria and links
+  follow; `SwRS-MDOKFSTUDIO-TRUST-005`, the comparison page and the README are updated too.
+- `StRS-MDOKFSTUDIO-REVIEW-015` gains a third scenario and `-003` one more refusal bullet.
+- Unused anchor and thread helpers are removed, with the three tests of writes on save; the
+  table-comment undo scenario now also covers a thread orphaned by removing its row.
+- The writing skill's `THREAD` example is replaced by a `COMMENT` one.
 
 ## Known gaps
 
-- **UNVERIFIED:** a one-comment save on a large document restyles few elements. The new test covers
-  the thread update only; the whole save, with the document edit, restyled about 24,000 elements
-  against a limit of 100.
+- With edit mode on, saving one comment on a large document still restyles about 3,200 elements
+  (limit 100): the insert-point hover rules and the table row and column handles would need a
+  redesign.
+- After a "The document changed meanwhile. Try again." refusal, Save from the same box is refused
+  again: copy the text, close the box and select again.
+- A browser hover or sibling style that changes a table's natural width without changing its boxes
+  is picked up only at the next other change.
 - **UNVERIFIED:** the real VS Code tests and the visual tests of this change have not run yet.
 
 <details>
@@ -134,7 +182,8 @@ Tests and requirements:
   every change, merged with read-only comments-file threads; actions edit the buffer only. Saving a
   document no longer writes the comments file.
 - `src/page/`: highlight between the markers, orphan reasons, Comment button rules, whole-table
-  comment, new Thread action.
+  comment, new Thread action; content updates keep unchanged blocks; width verdicts are cached
+  (`widthVerdicts.ts`).
 - User documentation, README, writing skill, glossary, `preview.showComments` description,
   CHANGELOG.
 
@@ -155,14 +204,16 @@ Tests and requirements:
 - New threads appear as hidden comments in the Markdown source and in Git diffs; a renderer that
   escapes raw HTML shows them as text.
 - Commenting makes the document dirty; no `.comments.json` is created.
-- Screenshots: not attached yet.
+- Live updates of the preview redraw less on large documents.
+- Screenshots: added after verification.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
+- [ ] Local gates: `just check` (15 steps) and the Chromium page tests (2587 of 2587) passed before
+      commit
 - [ ] Review
 - [ ] Verified
 - [ ] CI green
