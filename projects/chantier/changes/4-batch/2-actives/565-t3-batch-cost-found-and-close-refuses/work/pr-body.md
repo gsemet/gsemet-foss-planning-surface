@@ -40,7 +40,7 @@ flowchart LR
 
 ## Blast radius
 
-Grade: 2. `close` changes for every host and the batch record gains one key; a revert restores the previous behaviour, and a record already closed with `closed_unpriced` stays readable.
+Grade: 2. `close` changes for every host and the batch record gains one key; a plain revert restores the previous behaviour.
 
 ## Autonomous decisions
 
@@ -88,11 +88,11 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `7831e88` (Windows): `just check` (3629 passed, 39 skipped), `just eval-dry-run` (34 of 34); `just scenario` passed on the same file contents before the commit
+- [ ] Evidence: before at `0abd626`, after at `7831e88`
+- [x] Review: approved at `7831e88`
+- [ ] Verified at `7831e88`
+- [ ] CI green at `7831e88`
 
 ## Internal references
 
