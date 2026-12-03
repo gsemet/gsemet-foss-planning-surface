@@ -88,3 +88,5 @@ Whoever launches an evaluation does one more step before the operator starts, an
 - CR-569 eval-launch-syncs-the-frozen-checkout
 
 </details>
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
