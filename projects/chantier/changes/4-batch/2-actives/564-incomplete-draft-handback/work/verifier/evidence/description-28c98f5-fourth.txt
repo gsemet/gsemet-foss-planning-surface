@@ -1,0 +1,24 @@
+PR 555, fourth judgment (description only), head 28c98f51e5e050a9f44d46738b1bc4be18947623
+
+$ git rev-parse HEAD ; git status --short          (worktree)
+28c98f51e5e050a9f44d46738b1bc4be18947623          (status empty)
+
+$ gh pr view 555 --json headRefOid,baseRefName,isDraft,state,updatedAt,body
+head 28c98f51e5e050a9f44d46738b1bc4be18947623, base main, draft, OPEN, updated 2026-12-03T10:21:22Z
+posted body against work/pr-body.md (line ends normalised): identical
+
+$ gh api graphql ... pullRequest(number:555){userContentEdits{createdAt diff}}
+latest edit 2026-12-03T10:21:22Z equals the posted body; against the version judged third (10:19:26Z), the only changed line:
+-- [ ] Verified
++- [x] Verified at `28c98f5`
+
+$ chantier log CR-564 --batch batch-33
+2026-12-03T10:21:04Z driver verdict result=VERIFIED head=28c98f51e5e050a9f44d46738b1bc4be18947623 base=33a8fb0f69a05d7b5b9686a47a96272c65476974
+
+GitHub's rendered HTML (gh api repos/gsemet/chantier/pulls/555, application/vnd.github.full+json):
+<h2 10, <table 1, <details 1, </details> 1, data-type="mermaid" 1, task-list-item-checkbox 6 (6 checked), <img 0,
+STALE 0; links to pull 553, 554, 556.
+<li class="task-list-item"><input type="checkbox" disabled checked aria-label="Completed task"> Verified at <code>28c98f5</code></li>
+
+$ gh pr checks 555        (exit 0)
+just check (macos, ubuntu, windows), just eval-dry-run, just scenario (ubuntu): pass (run 47081656777)
