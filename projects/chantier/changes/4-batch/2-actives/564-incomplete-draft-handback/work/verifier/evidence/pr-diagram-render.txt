@@ -1,0 +1,10 @@
+The posted description's Mermaid diagram, PR 555 at head 3964965854f22564d949b5efc48bad84abad5023,
+rendered with Mermaid 11.17.2 (securityLevel "strict") in headless Chrome. Not GitHub's own renderer.
+
+Source line:
+  T --> D["draft on another base: needs 'draft on <base>: waits for <what>'"]
+Rendered node text:
+  draft on another base: needs 'draft on : waits for '
+
+Same page with the two placeholders written as #lt;base#gt; and #lt;what#gt;:
+  draft on another base: needs 'draft on <base>: waits for <what>'
