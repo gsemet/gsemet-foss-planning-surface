@@ -1,0 +1,9 @@
+Agent toolu_01DwPEjQKQt3JWB9r14b2w2N {'description': 'Investigate CR-575 worker starts', 'subagent_type': 'chantier:investigator', 'run_in_background': False}
+Agent toolu_01L1HsBGMPhpJEQzhgShYWtq {'description': 'Coder round 1 CR-575', 'subagent_type': 'chantier:coder', 'run_in_background': False, 'model': 'opus'}
+Agent toolu_01JRFeB7nrviRHvXfpZ8L3BZ {'description': 'Inspect CR-575 round 1', 'subagent_type': 'chantier:inspector', 'run_in_background': False}
+Agent toolu_01UR4zJXNahFVxK146ZY1276 {'description': 'Coder round 2 CR-575', 'subagent_type': 'chantier:coder', 'run_in_background': False, 'model': 'opus'}
+Agent toolu_015akSG3KLUpQSYEmoyXvQxC {'description': 'Inspect CR-575 round 2', 'subagent_type': 'chantier:inspector', 'run_in_background': False}
+Agent toolu_01VJkQ4GsKdMfWoRUWW9XFtC {'description': 'Coder round 3 CR-575', 'subagent_type': 'chantier:coder', 'run_in_background': False, 'model': 'opus'}
+Agent toolu_015M3EEnPSGFrX5ipG5kwQLC {'description': 'Inspect CR-575 round 3', 'subagent_type': 'chantier:inspector', 'run_in_background': False}
+Agent toolu_01ASP9SjFDEGuGC15dWF3uBd {'description': 'Verify CR-575 at pushed head', 'subagent_type': 'chantier:verifier', 'run_in_background': False}
+Counter({'claude-sonnet-5-5': 99})

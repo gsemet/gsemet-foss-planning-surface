@@ -1,0 +1,2 @@
+Counter({('claude-sonnet-5-5', 'claude-sonnet-5-5'): 246, ('claude-sonnet-5-5', 'claude-opus-5-5'): 2, ('claude-opus-5-5', 'claude-opus-5-5'): 2})
+{('claude-sonnet-5-5', 'claude-opus-5-5'): ('41d73ddb-6656-45e5-b4de-55a1dbef6d18', 'agent-ad9fdb1e6401a1b51.meta.json', 'chantier:retro-critic', 1796147248.0334194)}
