@@ -1,0 +1,43 @@
+PR 555, third judgment, head 28c98f51e5e050a9f44d46738b1bc4be18947623
+
+$ gh pr view 555 --json headRefOid,baseRefName,isDraft,state,updatedAt,body
+head 28c98f51e5e050a9f44d46738b1bc4be18947623, base main, draft, OPEN, updated 2026-12-03T10:19:26Z
+posted body against work/pr-body.md (line ends normalised): identical
+
+$ gh api graphql ... pullRequest(number:555){userContentEdits{createdAt diff}}   (last two versions compared)
+2026-12-03T10:00:43Z (the one judged second) -> 2026-12-03T10:19:26Z (posted now), the only changed lines:
+-This branch sits on top of #556, which sits on #553. Until they are merged, the diff against `main` also shows their commits; only the last commit is this change.
++This branch sits on top of #556, which sits on #554, which sits on #553. Until they are merged, the diff against `main` also shows their commits; only the last commit is this change.
+-- [ ] CI green at `28c98f5`
++- [x] CI green at `28c98f5`
+
+$ git log --format="%h %p %s" origin/main..HEAD        (git ls-remote origin refs/heads/main = origin/main = 0abd6260)
+28c98f51 33a8fb0f fix(cli): refuse a ready hand-back that lacks the draft or gaps text
+33a8fb0f c5844541 fix(build): a checkout's plugin build runs the code the checkout holds
+c5844541 5f9ac1c1 fix(brief): give the retro critic the retro's points, numbered
+5f9ac1c1 0abd6260 fix(cli): a repeated `order merged` records nothing
+
+$ gh pr view <n> --json number,state,isDraft,headRefOid,headRefName,baseRefName,mergedAt
+#553 OPEN head 5f9ac1c ...cr-563... -> base main                not merged
+#554 OPEN head c584454 ...cr-567... -> base ...cr-563...        not merged
+#556 OPEN head 33a8fb0 ...cr-568... -> base ...cr-567... draft  not merged
+#555 OPEN head 28c98f5 ...cr-564... -> base main         draft  not merged
+
+$ gh pr checks 555        (exit 0)
+just check (macos-latest)        pass  18m31s
+just check (ubuntu-latest)       pass  3m5s
+just check (windows-latest)      pass  13m35s
+just eval-dry-run (ubuntu-latest) pass 2m6s
+just scenario (ubuntu-latest)    pass  7m29s
+(run 47081656777; statusCheckRollup: five COMPLETED SUCCESS, the last at 2026-12-03T10:18:48Z, before the
+body was reposted at 10:19:26Z)
+
+GitHub's rendered HTML (gh api, application/vnd.github.full+json): <h2 10, <table 1, <details> 1,
+</details> 1, data-type="mermaid" 1, task-list-item-checkbox 6 (5 checked), <img 0; links to pull 556, 554, 553.
+
+$ chantier log CR-564        (the note that proves the Review box)
+2026-12-03T09:03:06Z driver note: r2 approved at 0abd6260f56d0dfb950978a7dd407309fe5732a6, committed as 3964965854f22564d949b5efc48bad84abad5023
+
+$ tail work/just-check.log, work/eval-dry-run.log
+3631 passed, 39 skipped in 185.00s (0:03:04)
+dry run: 34 of 34 cases as expected

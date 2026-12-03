@@ -2,7 +2,7 @@
 
 A hand-back is the command (`handback <cr> ready`) by which the CR Driver, the agent that delivers one change request, declares its pull request ready. The Driver's instructions require two texts in it in some cases, but the CLI never looked: an incomplete hand-back was accepted, and the corrected one was then refused as already handed back. The CLI now refuses the incomplete one at the first try, names what is missing, and records nothing.
 
-This branch sits on top of #556, which sits on #553. Until they are merged, the diff against `main` also shows their commits; only the last commit is this change.
+This branch sits on top of #556, which sits on #554, which sits on #553. Until they are merged, the diff against `main` also shows their commits; only the last commit is this change.
 
 ## Deliverables
 
@@ -79,7 +79,7 @@ A ready hand-back that lacks a required text is refused with the part to add. A 
 - [x] Evidence: before at `0abd626`, after at `28c98f5` (carried from `3964965`): the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
 - [x] Review: approved at `28c98f5` (carried from `3964965`)
 - [ ] Verified
-- [ ] CI green at `28c98f5`
+- [x] CI green at `28c98f5`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

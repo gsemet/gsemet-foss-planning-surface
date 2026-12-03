@@ -1,0 +1,238 @@
+
+########## Claude Code: no-transcript
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no Foreman transcript recorded). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no Foreman transcript recorded). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no Foreman transcript recorded). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no Foreman transcript recorded). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: no Foreman transcript recorded', 'Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)', 'Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)', 'Chief of Staff, whole session: $0.01, context 22,010 tokens; not counted: 0 compactions since the batch opened, which leave no record (about $0.12 each)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: no Foreman transcript recorded
+[head]   cost_usd=None cost_cause='no Foreman transcript recorded'
+[head]   closed_unpriced={'cause': 'no Foreman transcript recorded', 'declared': '2026-12-03T10:18:09Z'}
+[head]   cost_receipt outside_unknown=None
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:07Z, closed 2026-12-03T10:18:09Z, parallel, steered by Foreman, no budget, final cost no Foreman transcript recorded. [batch-01.json](batch-01.json)', '- Spent: unknown: no Foreman transcript recorded', '- Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)', "- Closed with its final cost unknown, on the user's word: no Foreman transcript recorded"]
+
+########## Claude Code: replaced-gone
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (Foreman transcript not found: <world>\cp\<world>-slug-r\uuid-gone.jsonl). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (Foreman transcript not found: <world>\cp\<world>-slug-r\uuid-gone.jsonl). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (Foreman transcript not found: <world>\cp\<world>-slug-r\uuid-gone.jsonl). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (Foreman transcript not found: <world>\cp\<world>-slug-r\uuid-gone.jsonl). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: the Foreman transcript is not found', 'Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)', 'Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)', 'Chief of Staff, whole session: $0.01, context 22,010 tokens; not counted: 0 compactions since the batch opened, which leave no record (about $0.12 each)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: the Foreman transcript is not found
+[head]   cost_usd=None cost_cause='the Foreman transcript is not found'
+[head]   closed_unpriced={'cause': 'the Foreman transcript is not found', 'declared': '2026-12-03T10:18:15Z'}
+[head]   cost_receipt outside_unknown=None
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:13Z, closed 2026-12-03T10:18:15Z, parallel, steered by Foreman, no budget, final cost the Foreman transcript is not found. [batch-01.json](batch-01.json)', '- Spent: unknown: the Foreman transcript is not found', '- Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)', "- Closed with its final cost unknown, on the user's word: the Foreman transcript is not found"]
+
+########## Claude Code: direct-gone
+  (direct record: steering=direct foreman_transcripts=[] chief=['uuid-direct'])
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+  (direct record: steering=direct foreman_transcripts=[] chief=['uuid-direct'])
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: no steering transcript recorded', 'Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)', 'Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: no steering transcript recorded
+[head]   cost_usd=None cost_cause='no steering transcript recorded'
+[head]   closed_unpriced={'cause': 'no steering transcript recorded', 'declared': '2026-12-03T10:18:21Z'}
+[head]   cost_receipt outside_unknown='the Chief of Staff transcript is not found'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:19Z, closed 2026-12-03T10:18:21Z, series, steered by direct (the Chief of Staff), no budget, final cost no steering transcript recorded. [batch-01.json](batch-01.json)', '- Spent: unknown: no steering transcript recorded', '- Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)', '- Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)', "- Closed with its final cost unknown, on the user's word: no steering transcript recorded"]
+
+########## Claude Code: direct-recorded-gone
+  (base foreman transcript on a direct batch -> exit 3 error: stale Foreman: Foreman n°1 of batch-01, which is now at Foreman n°0; stop now; record []; its file is never written)
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+  (head foreman transcript on a direct batch -> exit 3 error: stale Foreman: Foreman n°1 of batch-01, which is now at Foreman n°0; stop now; record []; its file is never written)
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no steering transcript recorded). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: no steering transcript recorded', 'Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)', 'Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: no steering transcript recorded
+[head]   cost_usd=None cost_cause='no steering transcript recorded'
+[head]   closed_unpriced={'cause': 'no steering transcript recorded', 'declared': '2026-12-03T10:18:27Z'}
+[head]   cost_receipt outside_unknown='the Chief of Staff transcript is not found'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:25Z, closed 2026-12-03T10:18:27Z, series, steered by direct (the Chief of Staff), no budget, final cost no steering transcript recorded. [batch-01.json](batch-01.json)', '- Spent: unknown: no steering transcript recorded', '- Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)', '- Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)', "- Closed with its final cost unknown, on the user's word: no steering transcript recorded"]
+
+########## Claude Code: foreman-corrupt
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore.jsonl:1). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore.jsonl:1). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore.jsonl:1). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore.jsonl:1). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: the Foreman transcript has an unreadable record', 'Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)', 'Chief of Staff, grill and specifications with the user (outside the budget): $0.00 since the batch opened (0 calls, 0 spec-writers, 0 spec critics)', 'Chief of Staff, whole session: $0.01, context 22,010 tokens; not counted: 0 compactions since the batch opened, which leave no record (about $0.12 each)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: the Foreman transcript has an unreadable record
+[head]   cost_usd=None cost_cause='the Foreman transcript has an unreadable record'
+[head]   closed_unpriced={'cause': 'the Foreman transcript has an unreadable record', 'declared': '2026-12-03T10:18:33Z'}
+[head]   cost_receipt outside_unknown=None
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:31Z, closed 2026-12-03T10:18:33Z, parallel, steered by Foreman, no budget, final cost the Foreman transcript has an unreadable record. [batch-01.json](batch-01.json)', '- Spent: unknown: the Foreman transcript has an unreadable record', '- Chief of Staff, steering the batch (outside the budget): unknown (1 calls without a time, not placed)', "- Closed with its final cost unknown, on the user's word: the Foreman transcript has an unreadable record"]
+
+########## Claude Code: chief-gone-too
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: no priced calls in the Foreman transcript', 'Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)', 'Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: no priced calls in the Foreman transcript
+[head]   cost_usd=None cost_cause='no priced calls in the Foreman transcript'
+[head]   closed_unpriced={'cause': 'no priced calls in the Foreman transcript', 'declared': '2026-12-03T10:18:40Z'}
+[head]   cost_receipt outside_unknown='the Chief of Staff transcript is not found'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:38Z, closed 2026-12-03T10:18:40Z, parallel, steered by Foreman, no budget, final cost no priced calls in the Foreman transcript. [batch-01.json](batch-01.json)', '- Spent: unknown: no priced calls in the Foreman transcript', '- Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)', '- Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)', "- Closed with its final cost unknown, on the user's word: no priced calls in the Foreman transcript"]
+
+########## Claude Code: chief-corrupt-too
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: no priced calls in the Foreman transcript', 'Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript has an unreadable record)', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript has an unreadable record)', 'Chief of Staff, whole session: unknown (the Chief of Staff transcript has an unreadable record)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: no priced calls in the Foreman transcript
+[head]   cost_usd=None cost_cause='no priced calls in the Foreman transcript'
+[head]   closed_unpriced={'cause': 'no priced calls in the Foreman transcript', 'declared': '2026-12-03T10:18:46Z'}
+[head]   cost_receipt outside_unknown='the Chief of Staff transcript has an unreadable record'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:44Z, closed 2026-12-03T10:18:46Z, parallel, steered by Foreman, no budget, final cost no priced calls in the Foreman transcript. [batch-01.json](batch-01.json)', '- Spent: unknown: no priced calls in the Foreman transcript', '- Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript has an unreadable record)', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript has an unreadable record)', '- Chief of Staff, whole session: unknown (the Chief of Staff transcript has an unreadable record)', "- Closed with its final cost unknown, on the user's word: no priced calls in the Foreman transcript"]
+
+########## Claude Code: bad-yaml
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (chantier.yaml is not valid, the prices cannot be read:
+chantier.yaml:2: prices: "mystery-model": missing cache_write_5m, cache_write_1h, cache_read, output (all five prices are required, none is de
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (chantier.yaml is not valid, the prices cannot be read:
+chantier.yaml:2: prices: "mystery-model": missing cache_write_5m, cache_write_1h, cache_read, output (all five prices are required, none is de
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (chantier.yaml is not valid, the prices cannot be read:
+chantier.yaml:2: prices: "mystery-model": missing cache_write_5m, cache_write_1h, cache_read, output (all five prices are required, none is derived from another)
+run `$CHANTIER playbook`). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (chantier.yaml is not valid, the prices cannot be read:
+chantier.yaml:2: prices: "mystery-model": missing cache_write_5m, cache_write_1h, cache_read, output (all five prices are required, none is derived from another)
+run `$CHANTIER playbook`). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: chantier.yaml is not valid, the prices cannot be read', 'Chief of Staff, steering the batch (outside the budget): unknown (chantier.yaml is not valid, the prices cannot be read)', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown (chantier.yaml is not valid, the prices cannot be read)', 'Chief of Staff, whole session: unknown (chantier.yaml is not valid, the prices cannot be read)']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: chantier.yaml is not valid, the prices cannot be read
+[head]   cost_usd=None cost_cause='chantier.yaml is not valid, the prices cannot be read'
+[head]   closed_unpriced={'cause': 'chantier.yaml is not valid, the prices cannot be read', 'declared': '2026-12-03T10:18:52Z'}
+[head]   cost_receipt outside_unknown='chantier.yaml is not valid, the prices cannot be read'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:50Z, closed 2026-12-03T10:18:52Z, parallel, steered by Foreman, no budget, final cost chantier.yaml is not valid, the prices cannot be read. [batch-01.json](batch-01.json)', '- Spent: unknown: chantier.yaml is not valid, the prices cannot be read', '- Chief of Staff, steering the batch (outside the budget): unknown (chantier.yaml is not valid, the prices cannot be read)', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown (chantier.yaml is not valid, the prices cannot be read)', '- Chief of Staff, whole session: unknown (chantier.yaml is not valid, the prices cannot be read)', "- Closed with its final cost unknown, on the user's word: chantier.yaml is not valid, the prices cannot be read"]
+
+########## Copilot: helper-fails
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage failed (3): SECRETHELPER C:/Users/x/f cp-sess-made-up). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage failed (3): SECRETHELPER C:/Users/x/f cp-sess-made-up). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage failed (3): SECRETHELPER C:/Users/x/f cp-sess-made-up). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage failed (3): SECRETHELPER C:/Users/x/f cp-sess-made-up). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: copilot-session-usage failed on a steering session', 'Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', 'Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: copilot-session-usage failed on a steering session
+[head]   cost_usd=None cost_cause='copilot-session-usage failed on a steering session'
+[head]   closed_unpriced={'cause': 'copilot-session-usage failed on a steering session', 'declared': '2026-12-03T10:18:58Z'}
+[head]   cost_receipt outside_unknown='not measured on this host'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:18:56Z, closed 2026-12-03T10:18:58Z, parallel, steered by Foreman, no budget, final cost copilot-session-usage failed on a steering session. [batch-01.json](batch-01.json)', '- Spent: unknown: copilot-session-usage failed on a steering session', '- Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', '- Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host', "- Closed with its final cost unknown, on the user's word: copilot-session-usage failed on a steering session"]
+
+########## Copilot: helper-garbage
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: unreadable record: SECRETHELPER cp-sess-made-up). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: unreadable record: SECRETHELPER cp-sess-made-up). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: unreadable record: SECRETHELPER cp-sess-made-up). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: unreadable record: SECRETHELPER cp-sess-made-up). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: copilot-session-usage printed a record chantier cannot read', 'Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', 'Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: copilot-session-usage printed a record chantier cannot read
+[head]   cost_usd=None cost_cause='copilot-session-usage printed a record chantier cannot read'
+[head]   closed_unpriced={'cause': 'copilot-session-usage printed a record chantier cannot read', 'declared': '2026-12-03T10:19:04Z'}
+[head]   cost_receipt outside_unknown='not measured on this host'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:19:02Z, closed 2026-12-03T10:19:04Z, parallel, steered by Foreman, no budget, final cost copilot-session-usage printed a record chantier cannot read. [batch-01.json](batch-01.json)', '- Spent: unknown: copilot-session-usage printed a record chantier cannot read', '- Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', '- Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host', "- Closed with its final cost unknown, on the user's word: copilot-session-usage printed a record chantier cannot read"]
+
+########## Copilot: call-no-price
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: a call has no price (model SECRETHELPER)). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: a call has no price (model SECRETHELPER)). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: a call has no price (model SECRETHELPER)). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage: a call has no price (model SECRETHELPER)). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: copilot-session-usage: a call of a steering session has no price', 'Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', 'Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: copilot-session-usage: a call of a steering session has no price
+[head]   cost_usd=None cost_cause='copilot-session-usage: a call of a steering session has no price'
+[head]   closed_unpriced={'cause': 'copilot-session-usage: a call of a steering session has no price', 'declared': '2026-12-03T10:19:10Z'}
+[head]   cost_receipt outside_unknown='not measured on this host'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:19:08Z, closed 2026-12-03T10:19:10Z, parallel, steered by Foreman, no budget, final cost copilot-session-usage: a call of a steering session has no price. [batch-01.json](batch-01.json)', '- Spent: unknown: copilot-session-usage: a call of a steering session has no price', '- Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', '- Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host', "- Closed with its final cost unknown, on the user's word: copilot-session-usage: a call of a steering session has no price"]
+
+########## Copilot: no-call
+[base] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage found no priced call for session cp-sess-made-up). Nothing was deleted.
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage found no priced call for session cp-sess-made-up). Nothing was deleted.
+[head] close -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage found no priced call for session cp-sess-made-up). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (copilot-session-usage found no priced call for session cp-sess-made-up). Nothing was deleted.
+Fix that cause and run `chantier close` again. Only on the user's yes, close it with its cost unknown: `chantier close --unpriced` shows what goes, then `chantier close --unpriced --yes`.
+[head] files unchanged after the two refusals: True
+[head] close --unpriced -> exit 0; files unchanged: True
+    ['Spent: unknown: copilot-session-usage found no priced call in a steering session', 'Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', 'Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', 'Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host']
+[head]   private strings in the Spent/Chief lines: []
+[head] close --unpriced --yes -> exit 0; last: Closed with its final cost unknown, on the user's word: copilot-session-usage found no priced call in a steering session
+[head]   cost_usd=None cost_cause='copilot-session-usage found no priced call in a steering session'
+[head]   closed_unpriced={'cause': 'copilot-session-usage found no priced call in a steering session', 'declared': '2026-12-03T10:19:16Z'}
+[head]   cost_receipt outside_unknown='not measured on this host'
+[head]   private strings in batch-01.json: []
+[head]   private strings in batch-01.md: []
+[head]   md lines naming the cost: ['Opened 2026-12-03T10:19:14Z, closed 2026-12-03T10:19:16Z, parallel, steered by Foreman, no budget, final cost copilot-session-usage found no priced call in a steering session. [batch-01.json](batch-01.json)', '- Spent: unknown: copilot-session-usage found no priced call in a steering session', '- Chief of Staff, steering the batch (outside the budget): unknown: not measured on this host', '- Chief of Staff, grill and specifications with the user (outside the budget): unknown: not measured on this host', '- Chief of Staff, whole session: unknown: not measured on this host; compactions: not measured on this host', "- Closed with its final cost unknown, on the user's word: copilot-session-usage found no priced call in a steering session"]
