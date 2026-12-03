@@ -124,7 +124,8 @@ measured: new drawing seen at 3.76 s (`redrawnAt`), mark 3 logged at 4.41 s (`ma
 **Mark 3's fade-in does not land on the redraw (your point 5).** In the final MP4 the new flow first
 appears at 3.83 s and mark 3 starts at 4.4 s: the new flow stands unmarked for about 0.57 s. The
 redraw of take 4 was the fastest so far, 0.56 s (`redrawMs`). By the scenario's own clock the lead
-was 0.64 s (`redrawLead`).
+was 0.64 s (`redrawLead`). The contact sheet's time labels are not exact: its tile labelled 3.700
+already shows the new flow.
 
 A mark has a fixed time, a redraw does not. With the times as they are, a slower redraw leaves a
 shorter gap (up to 1.16 s has been seen); a redraw slower than about 1.2 s fails the take, because
