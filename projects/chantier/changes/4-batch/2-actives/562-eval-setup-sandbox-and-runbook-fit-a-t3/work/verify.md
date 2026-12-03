@@ -1,31 +1,37 @@
-Head: b9f95b2b67ad8ca6225179b2a94a7cdb7ef24d5f
+Head: 36f7d4b7a0a80b4f4d6cb79881c82629c0f177ba
 
-Verifier of CR-562, judged at b9f95b2 (all claims). Evidence copies in `work/verifier/evidence/`. `just scenario` not run (red at the base e3954e6e, CR-561's own head, by the brief). Windows, uv 0.13.6, run from the worktree.
+Verifier of CR-562 after a move (not a round). Windows, uv 0.13.6, run from the worktree at 36f7d4b (local, not pushed). Evidence in `work/verifier/evidence/`. The long gate `scenario` is not run here: the stack driver runs it at the stack's top.
 
-## 1. The docs at the head (b9f95b2)
-Commands: `grep` over evals/README.md, evals/*/RUNBOOK.md, evals/kit/audit.py, setup.py; `git diff e3954e6e..HEAD -- evals/copilot/RUNBOOK.md | wc -c`.
-- Two audit commands: `uv sync --locked --check --project` / `uv run --no-sync --project ... evals/kit/audit.py` counts: README 3/3, full 1/1, real-foreman 1/1, real-direct 1/1, claude-planted 1/1, audit.py docstring 2/2. PASS
-- Old form `uv run --locked --project <this checkout> python evals/kit/audit.py`: none. The only `uv run --locked --project` left (README:561, audit.py:14) is the Copilot-recorded batch's `chantier cost` call, as the spec (Q9/Q14) keeps it. PASS
-- evals/copilot/RUNBOOK.md: diff against e3954e6e is empty (0 bytes). PASS
-- T3 Code budget: README:58,59,262-263 ($20 beside T3 Code $30, "one raise to $45, then the trash"); real-foreman RUNBOOK lines 17,20,104-106 ($30, `order budget --note 45`, `order drop CR-<n> --note trash`); real-direct RUNBOOK lines 14,65-67 (same). Other hosts' figures kept ($20, `$30`). PASS
-- `one hour`: README:248, full:100, real-foreman:109, real-direct:70, one each; `gh workflow run`: grep finds nothing (rc 1) in README and all runbooks. PASS
-- No refresh: grep `refreshes|uvx` over README, runbooks, setup.py finds nothing; `git diff e3954e6e..HEAD | grep 'uvx --refresh|refreshed'` finds nothing. The PR body (gh pr view 549) mentions uvx only in its "Known gaps" bullet (stale uvx build remains, not fixed here). PASS
-- setup.py: `CHANTIER = uv run --no-sync --project`, `chantier init` with `uv run --no-sync` (git diff of setup.py). README:204 and :401 say the same. PASS
+## The move
+- Old head b9f95b2 on old base e3954e6 (CR-561's old head); new head 36f7d4b on new base 4fd8da4 (CR-561's new head). Kind: conflict resolution (`git rebase --onto 4fd8da44 e3954e6e`; `evals/kit/dry_run.py` conflicted, resolved by the conflict-resolver, `work/conflict-resolver/conflicts.md`).
+- Command: `git range-diff e3954e6e..b9f95b2 4fd8da44..36f7d4b`, and a per-file `git patch-id --stable` of `git diff e3954e6e b9f95b2 -- <f>` against `git diff 4fd8da44 36f7d4b -- <f>`. Output: same patch for evals/README.md, evals/claude-planted/RUNBOOK.md, evals/full/RUNBOOK.md, evals/real-direct/RUNBOOK.md, evals/real-foreman/RUNBOOK.md, evals/kit/setup.py; DIFF for evals/kit/audit.py (range-diff: hunk context only, `import os` now beside the CR's `import shutil`, the CR's lines unchanged) and evals/kit/dry_run.py (the docstring's `t3code-clean` line and `case_t3code_clean`'s return line merged with CR-561's text; `CASES`/`FUNCTIONS` hold both CRs' cases).
+- `git diff --name-only e3954e6e 4fd8da44`: the base brought, among others, evals/kit/audit.py, evals/kit/dry_run.py and evals/SCORECARD.md, which the dry-run cases and the audit proof run: claims 2 and 3 are touched and judged again; claim 1's audit.py counts re-run too.
+- `git grep -n -E '^(<<<<<<<|=======$|>>>>>>>)' -- evals` at 36f7d4b: no output. `python -m py_compile evals/kit/dry_run.py evals/kit/audit.py`: `compiled`.
 
-## 2. The audit's cost call, real flow (b9f95b2)
-Command: `uv sync --locked --check --project <worktree>` then `uv run --no-sync --project <worktree> python work/proof-b.py <worktree> <scratch>` (output: evidence/proof-b-run.txt).
-- `uv sync --locked --check`: "Would make no changes", exit 0 (standalone and inside the harness).
-- Holder (PID 23060) held the venv's `.venv/Scripts/chantier.exe` with no sharing: another-process open gave `[Errno 13] Permission denied`, so the exe was really held.
-- Under the hold the documented audit exited 0 (12 s); its `## Cost` section printed `batch-01: $0.001 over 90 model calls`, Foreman $0.000 / Driver $0.001 / Worker $0.000, no `not measured (...)` on the batch line (the `not measured` on the orchestration line is "no parent link on this host", a normal cost line). `os error 32` appears only in the scorecard's C21 row text, not as an error. PASS
-- The harness's bonus old-form run: it needs a scratch git worktree with a synced venv; I may not create one, so it ran against an empty folder and failed at "Unable to find lockfile" (not an old-form result). Optional per the brief; not claimed.
+## 1. The docs (36f7d4b)
+- Re-run at 36f7d4b: `grep -c 'uv sync --locked --check --project'` README 3, full 1, real-foreman 1, real-direct 1, claude-planted 1, audit.py 2; `grep -c` of the old form `uv run --locked --project <this checkout> python evals/kit/audit.py`: 0 in all six; the only `uv run --locked --project` left is README:561 and audit.py:14 (the Copilot batch's cost call, kept by the spec). `git diff 4fd8da44..HEAD -- evals/copilot/RUNBOOK.md | wc -c`: 0. `grep -n 'gh workflow run'` over README and runbooks: rc 1. `git diff 4fd8da44..HEAD | grep -E 'uvx --refresh|refreshed'`: rc 1. PASS
+- Budget figures ($30 / raise to $45 / trash for T3 Code), `one hour` lines, setup.py's `CHANTIER = uv run --no-sync --project` and `chantier init`: carried from b9f95b2: the README, runbook and setup.py patches are identical by patch-id and the base did not touch those files. PASS
 
-## 3. Dry-run cases (b9f95b2), `uv run --locked python evals/kit/dry_run.py --case <name>`
-- audit-cost-no-uv: `ok` (131 s): two audit commands, $30/$45, `one hour`, no `gh workflow run`; `uv sync --locked --check` exit 0; cost call argv runs no `uv`; uv shim first on PATH + held venv exe: claude exit 0, t3code exit 0, a figure each; planted failure prints `not measured (...)`; copilot: today's `uv run --locked` call. PASS
-- t3code-setup: `ok` (8 s): `--budget 30` for the real campaigns on t3code, `CHANTIER =` and `chantier init` with `uv run --no-sync`; dry_run.py:1477-1480 also asserts `--budget 20` for real-foreman and real-direct on claude. PASS
-- t3code-clean: `ok` (56 s): audit via sync check exit 0 then `uv run --no-sync --project`, exit 0, no failed check, 3 Driver tasks found. PASS
-Outputs: evidence/case-audit-cost-no-uv.txt, case-t3code-setup.txt, case-t3code-clean.txt.
+## 2. The audit's cost call, real flow (36f7d4b)
+Command: `uv run --no-sync --project . python work/proof-b.py . work/verifier/empty` (empty folder removed afterwards). Output: evidence/proof-b-run-36f7d4b.txt.
+- Holder PID 28876 held `.venv/Scripts/chantier.exe`; another-process open: `[Errno 13] Permission denied`.
+- `uv sync --locked --check`: `Would make no changes`, `exit=0`.
+- Under the hold the documented audit: `exit=0 (11 s)`; `## Cost`: `batch-01: $0.001 over 90 model calls`, no `not measured` on the batch line. PASS
+- The bonus old-form run failed against the empty folder (no lockfile), as at b9f95b2: not claimed.
 
-## 4. Diff scope (b9f95b2)
-`git diff e3954e6e..HEAD --name-only`: evals/README.md, evals/claude-planted/RUNBOOK.md, evals/full/RUNBOOK.md, evals/kit/audit.py, evals/kit/dry_run.py, evals/kit/setup.py, evals/real-direct/RUNBOOK.md, evals/real-foreman/RUNBOOK.md: exactly the eight; no CLI source, card or version. PASS
+## 3. Dry-run cases and `just eval-dry-run` (36f7d4b)
+Command: `just eval-dry-run` (evidence/eval-dry-run-36f7d4b.txt): `dry run: 34 of 34 cases as expected`, `exit 0` (333 s).
+- t3code-setup: `ok`: `--budget 30` for the real campaigns, `CHANTIER =` and `chantier init` with `uv run --no-sync`. PASS
+- t3code-clean: `ok: audit (uv sync --locked --check, exit 0, then uv run --no-sync --project) exit 0, no failed check, ... 3 Driver tasks (thread: in the log, node: in the store, ...) ... a task left out of the store fails the found check`: CR-562's audit commands and CR-561's checks both hold after the merge. PASS
+- audit-stack-merge, audit-cleanup (CR-561's, kept by the resolution): `ok`. PASS
+- audit-cost-no-uv: `ok` in the full run. Command `uv run --locked python evals/kit/dry_run.py --case audit-cost-no-uv` (evidence/case-audit-cost-no-uv-36f7d4b.txt): `ok ... claude exit 0, t3code exit 0, a figure each; planted: not measured (...); copilot: today's uv run --locked call`, `1 of 1`, exit 0. PASS
+- Observation, not a failure: in the full run the same case reports `claude exit 1` (the case asserts the cost figure, not that exit code). It runs after CR-561's `audit-cleanup` on the shared clean world; alone it reports `claude exit 0`. That ordering effect comes from CR-561's case's restore on the shared world, not from CR-562's patch; noted for CR-561.
+
+## 4. Diff scope (36f7d4b)
+`git diff --name-only 4fd8da44..HEAD`: the same eight files as at b9f95b2 (evals/README.md, the four Claude runbooks, evals/kit/audit.py, dry_run.py, setup.py); no CLI source, card or version. PASS
+
+## Carried
+- The PR description pass: carried from b9f95b2: description VERIFIED there; the move does not change what it claims (the CR's patch is the same but the merged dry_run.py lines). It still names b9f95b2 as head until the push.
+- `just check`: not re-run by me; the conflict-resolver's run at 36f7d4b passed (work/scratch/cr-check-36f7d4b.log, cited, not claimed by me).
 
 VERIFIED
