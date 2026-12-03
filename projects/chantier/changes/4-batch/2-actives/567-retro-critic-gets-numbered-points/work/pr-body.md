@@ -1,0 +1,85 @@
+## Summary
+
+chantier ends a batch of changes with a retrospective, and a read-only "retro critic" agent judges its points before they are written. The critic's start brief, written by `chantier brief retro-critic`, never held any point: the command had no way to receive one, and the session starting the critic may not edit the brief or its prompt. In a real evaluation run the critic got nothing to judge and the retrospective was written as "retro not checked". The command now takes the points from a file and numbers them in the brief, and with no point it refuses, so no critic is started.
+
+## Deliverables
+
+The new interface:
+
+```text
+chantier brief retro-critic --points <file> [--batch <batch>]
+```
+
+```mermaid
+flowchart LR
+  S[session writes the points file] --> C["brief retro-critic --points"]
+  C --> P["brief_points.py: read, check, number"]
+  P --> B["brief: facts, === points, host rows"]
+  P -->|no file or no point| R[refusal: start no critic]
+  B --> A[retro critic judges the points]
+```
+
+| | Before | After |
+|---|---|---|
+| Points in the critic's brief | none | a `=== points` section, numbered `1.`, `2.`, … in the file's order |
+| Where the session drafts them | straight into `retro.md` | a points file first (`4-batch/retro-points.md` for a batch's retrospective); `retro.md` gets the kept points afterwards |
+| Called with nothing to judge | a brief with no point | refused, no brief written, no prompt printed |
+| Reading a path a point cites | no planning folder named | the facts name the `planning folder:` |
+
+The file's form is the one the retrospective already uses: a point is a `- ` line plus the indented lines after it; blank lines, `#` headings and one-line comments are skipped; any other line is refused, so nothing is dropped in silence. CRLF and a byte-order mark are accepted.
+
+## Blast radius
+
+One command's behaviour for one role, and the texts that tell sessions how to call it; a plain `git revert` restores the previous behaviour. One edge: a running session that still calls `brief retro-critic` with no `--points` is refused once this code is live.
+
+Grade: 1
+
+## Autonomous decisions
+
+- The points reach the brief through a file the session names, rather than the command reading `retro.md`, which also holds the kept points of earlier pauses.
+- `brief retro-critic` with no `--points` is refused rather than writing a brief with no point, so a critic cannot be started with nothing to judge.
+- Parsing choices the specification left open: a heading is 1 to 6 `#` followed by a space or the end of the line; a heading ends the current point, a blank line or a comment does not; lines are split on line feeds only, so other characters stay as written.
+- The reader is its own module (`brief_points.py`), and its tests their own file: the two existing files were at the project's 400-line limit.
+- The planning-folder documentation gains the `retro-points.md` line.
+- One T3 Code host row's wording is shortened to stay within its length limit; how the agent is started does not change.
+- The evaluation kit's role quiz also boots the retro critic, so it now passes a staged points file.
+
+## Known gaps
+
+None
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `brief` gains `--points <file>`, for the retro critic only. A relative path is looked for in the planning folder, then in the working folder.
+- `commands/brief_points.py` (new): the refusals, the file's form, the numbering. `commands/brief.py` adds the `=== points` section between the facts and the host rows, and the `planning folder:` fact for this role.
+- The retrospective's instruction pages and the three hosts' `start-retro-critic` rows say to write the points file and pass `--points`.
+- `AGENTS.md` says `brief` also reads that file; the planning-folder documentation lists it.
+- Tests and the evaluation kit pass a points file wherever they call `brief retro-critic`; one new parametrized test covers the behaviour and each refusal on each host.
+
+## Human decisions
+
+- The scope is this one defect from the evaluation run: prove the cause first, and whether it is the same on every host.
+- The critic's brief carries the retrospective's points, numbered; with no point to judge, the CLI or the instructions say so and no critic is started.
+- The critic's criteria and the form of its verdict do not change.
+
+## Impacts
+
+No visual change. A session starting the retro critic now writes its points to a file first and passes it; without one the command prints why and what to do. The brief file's name and place and the printed short prompt are unchanged. Through a remote profile, the file is read on the machine that runs the command.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [ ] Evidence: after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-567 retro-critic-gets-numbered-points; finding 5 of `evals/results/real-foreman-2026-12-03-run7.md` (PR #552).
+
+</details>
