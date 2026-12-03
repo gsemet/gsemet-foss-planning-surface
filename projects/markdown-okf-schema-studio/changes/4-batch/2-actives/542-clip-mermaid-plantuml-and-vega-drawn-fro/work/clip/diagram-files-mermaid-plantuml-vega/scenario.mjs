@@ -1,0 +1,565 @@
+// The scenario of the clip: one Markdown document open twice, side by side, each half the width of the window: Studio on
+// the left, in reading mode and in Cream, with a Mermaid Sankey, a PlantUML sequence and a Vega-Lite chart drawn from
+// their own files; the built-in text editor on the right, with the three directive lines. Mark 1 outlines the three
+// directive blocks (at 1x); then one zoom (scale about 1.75) on the Sankey in Studio; mark 2 outlines it; Studio then
+// scrolls under the held zoom to the PlantUML and Vega-Lite drawings, which mark 3 outlines; the page scrolls back to
+// the top while the zoom goes out. No file is written. The text of every caption is in clip.md; the times of the action
+// are in AT below and equal clip.md's.
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
+
+/** Clip-relative file to workspace-relative file. */
+export const stage = {
+  "stage/energy-note.md": "energy-note.md",
+  "stage/diagrams": "diagrams",
+  "stage/charts": "charts",
+};
+
+/** Opened with the window as the built-in text editor (Studio has priority "option"); setup puts Studio on its left. */
+export const open = ["energy-note.md"];
+
+/**
+ * No Studio setting (every Studio setting at its default, Cream is the default theme), no editor association. One VS Code
+ * window setting: the editor actions of the tab bar are hidden, so the logo the kit pins at the top right of the frame
+ * sits over a bare tab bar, not over the icons of the right editor group.
+ */
+export const settings = { "workbench.editor.editorActionsLocation": "hidden" };
+
+/**
+ * The times of the action, in seconds from the start of run: the same as clip.md's Zoom and Mark rows, the Text rows'
+ * beats and Length. Mark 1 plays at 1x, before the zoom; the page scrolls at `scroll` (SCROLL_SECONDS long) under the held
+ * zoom, and back to the top at `zoomOut`, with the zoom going out; every mark ends at or before the zoom's hold end.
+ */
+export const AT = { mark1: [0.3, 1.7], zoom: 1.7, mark2: [2.4, 3.9], scroll: 4.0, mark3: [4.9, 6.4], zoomOut: 6.5, end: 7.8 };
+
+/** How long each of the two scrolls takes, in seconds. */
+const SCROLL_SECONDS = { down: 0.7, back: 0.6 };
+/** The clip's size (clip.md `Size`) and the kit's zoom rules (Clip.tsx: CLEAR, MAX_ZOOM). */
+const OUTPUT = { w: 1280, h: 720 };
+const CLEAR = 0.86;
+const MAX_ZOOM = 2;
+/** The scale of the one zoom. */
+const ZOOM_TARGET = 1.75;
+/** How far inside the visible part of the zoomed view a mark must lie, in CSS pixels. */
+const VIEW_MARGIN = 4;
+/** The air of a mark around what it outlines, in CSS pixels (Clip.tsx insets the border by 2 px on each side). */
+const AIR = { x: 8, y: 5 };
+/** The most the two editor groups may differ from half the editor area's width, in pixels. */
+const HALF_TOLERANCE = 4;
+
+/** A reading mode clip with no paste: check.json holds no paste-options line and wants reading mode at the start. */
+export const checks = { editMode: "off", paste: false };
+
+const STAGE_DIRECTORY = new URL("stage/", import.meta.url);
+const read = (name) => readFileSync(new URL(name, STAGE_DIRECTORY), "utf8");
+
+/** The stage files, character for character, read from the clip folder (a test compares them with the constants). */
+export const STAGE = read("energy-note.md");
+export const MMD = read("diagrams/energy.mmd");
+export const PUML = read("diagrams/supply.puml");
+export const VEGA_LITE = read("charts/output.vl.json");
+
+/** The workspace files and what each holds: the stage, and nothing else. */
+const FILES = {
+  "charts/output.vl.json": VEGA_LITE,
+  "diagrams/energy.mmd": MMD,
+  "diagrams/supply.puml": PUML,
+  "energy-note.md": STAGE,
+};
+
+const CONTENT = "#sphinx-myst-preview-content";
+const EDIT_TOGGLE = "[data-sphinx-preview-edit-toggle]";
+const THEME_TOGGLE = "[data-sphinx-preview-theme-toggle]";
+const DIRECTIVES = STAGE.split("\n").filter((line) => /^```\{(mermaid|uml|vega-lite)\} /u.test(line));
+const CAPTIONS = STAGE.split("\n").filter((line) => line.startsWith(":caption: ")).map((line) => line.slice(":caption: ".length));
+
+/** The three drawings: their block, the drawn element in it, the file they name. */
+const DRAWINGS = {
+  mermaid: { block: ".myst-mermaid-diagram", drawn: "img.myst-mermaid-image", file: "diagrams/energy.mmd", caption: CAPTIONS[0] },
+  plantuml: { block: ".myst-plantuml-diagram", drawn: "img.myst-plantuml-image", file: "diagrams/supply.puml", caption: CAPTIONS[1] },
+  vegaLite: { block: '.myst-vega-diagram[data-myst-chart-kind="vega-lite"]', drawn: ".myst-vega-view > svg", file: "charts/output.vl.json", caption: CAPTIONS[2] },
+};
+
+/** d3's Tableau10, the colours Mermaid's Sankey draws with when nothing recolours it (test/page/chartCsp.test.ts). */
+const TABLEAU10 = ["#4e79a7", "#f28e2c", "#e15759", "#76b7b2", "#59a14f", "#edc949", "#af7aa1", "#ff9da7", "#9c755f", "#bab0ab"];
+
+const air = (r, x = AIR.x, y = AIR.y) => ({ x: r.x - x, y: r.y - y, w: r.w + 2 * x, h: r.h + 2 * y });
+const union = (rects) => {
+  const x = Math.min(...rects.map((r) => r.x));
+  const y = Math.min(...rects.map((r) => r.y));
+  return { x, y, w: Math.max(...rects.map((r) => r.x + r.w)) - x, h: Math.max(...rects.map((r) => r.y + r.h)) - y };
+};
+const inside = (inner, outer) => inner.x >= outer.x - 0.5 && inner.y >= outer.y - 0.5 && inner.x + inner.w <= outer.x + outer.w + 0.5 && inner.y + inner.h <= outer.y + outer.h + 0.5;
+const rectText = (r) => `{x ${r.x.toFixed(1)}, y ${r.y.toFixed(1)}, w ${r.w.toFixed(1)}, h ${r.h.toFixed(1)}}`;
+const round1 = (r) => Object.fromEntries(Object.entries(r).map(([key, value]) => [key, Math.round(value * 10) / 10]));
+const mid = ([from, to]) => Math.round(((from + to) / 2) * 100) / 100;
+const round2 = (value) => Math.round(value * 100) / 100;
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+/**
+ * The zoom as Clip.tsx draws it, for a window of cw x ch CSS pixels: the scale, and the part of the window (CSS pixels)
+ * that shows above the caption band (the bottom 14%) once the zoom is held. Same formulas as Clip.tsx.
+ */
+function zoomView(zoom, cw, ch) {
+  const k = OUTPUT.w / cw;
+  const scale = Math.min(MAX_ZOOM, cw / zoom.w, (CLEAR * ch) / zoom.h);
+  const fx = Math.min(0, Math.max(OUTPUT.w - OUTPUT.w * scale, OUTPUT.w / 2 - (zoom.x + zoom.w / 2) * k * scale));
+  const fy = Math.min(0, Math.max(OUTPUT.h - OUTPUT.h * scale, (OUTPUT.h * CLEAR) / 2 - (zoom.y + zoom.h / 2) * k * scale));
+  const unit = k * scale;
+  return { scale, visible: { x: -fx / unit, y: -fy / unit, w: OUTPUT.w / unit, h: (OUTPUT.h * CLEAR) / unit } };
+}
+
+/** The zoom rect of the scale ZOOM_TARGET centred on `rect`, moved (never resized) to lie inside the window. */
+function zoomRectFor(rect, cw, ch) {
+  const w = cw / ZOOM_TARGET;
+  const h = (CLEAR * ch) / ZOOM_TARGET;
+  return { x: clamp(rect.x + rect.w / 2 - w / 2, 0, cw - w), y: clamp(rect.y + rect.h / 2 - h / 2, 0, ch - h), w, h };
+}
+
+/** The editor groups, left to right: { x, w, text, tabs, active } each, and the editor area's width. */
+async function groups(page) {
+  return page.evaluate(() => {
+    const found = [...document.querySelectorAll(".editor-group-container")]
+      .map((group) => {
+        const rect = group.getBoundingClientRect();
+        return {
+          x: Math.round(rect.x * 10) / 10,
+          w: Math.round(rect.width * 10) / 10,
+          text: group.querySelectorAll(".monaco-editor .view-lines").length,
+          tabs: group.querySelectorAll(".tab").length,
+          active: group.classList.contains("active"),
+        };
+      })
+      .sort((a, b) => a.x - b.x);
+    const area = document.querySelector(".part.editor")?.getBoundingClientRect();
+    return { area: area ? Math.round(area.width * 10) / 10 : 0, groups: found };
+  });
+}
+
+const evenProblem = (found) => {
+  if (found.groups.length !== 2) return `${found.groups.length} editor groups, expected 2`;
+  const off = found.groups.map((group) => Math.abs(group.w - found.area / 2));
+  return off.every((value) => value <= HALF_TOLERANCE) ? null : `the groups are ${found.groups.map((group) => group.w).join(" and ")} px wide in an editor area of ${found.area} px`;
+};
+
+/** The viewport of the text editor and every line of it, top to bottom: the text and the rectangle of its characters. */
+async function editorLines(page) {
+  return page.evaluate(() => {
+    const editor = [...document.querySelectorAll(".monaco-editor")].find((candidate) => candidate.querySelector(".view-lines"));
+    if (!editor) return { viewport: null, lines: [] };
+    const guard = editor.querySelector(".overflow-guard").getBoundingClientRect();
+    const lines = [...editor.querySelectorAll(".view-lines .view-line")]
+      .sort((a, b) => a.getBoundingClientRect().y - b.getBoundingClientRect().y)
+      .map((line) => {
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const text = line.textContent.replaceAll(" ", " ");
+        const rect = text.trim() ? range.getBoundingClientRect() : line.getBoundingClientRect();
+        return { text, x: rect.x, y: rect.y, w: text.trim() ? rect.width : 0, h: rect.height };
+      });
+    return { viewport: { x: guard.x, y: guard.y, w: guard.width, h: guard.height }, lines };
+  });
+}
+
+/** A step of the layout: its result is checked, else it throws, naming the step. */
+async function step(t, name, action, done) {
+  await action();
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (await done()) return;
+    await t.sleep(250);
+  }
+  const quickText = await t.page.locator(".quick-input-widget").innerText().catch(() => "(no quick input)");
+  throw new Error(`layout step "${name}" did not give its result (quick input: ${JSON.stringify(quickText)})`);
+}
+
+/** Runs a command of the Command Palette by the text of its row. */
+async function paletteCommand(t, typed, rowText) {
+  const quick = t.page.locator(".quick-input-widget");
+  const row = quick.locator(".quick-input-list .monaco-list-row", { hasText: rowText });
+  await step(t, `Command Palette (${rowText})`, () => t.page.keyboard.press("F1"), async () => (await quick.isVisible()) && (await quick.locator(".quick-input-list .monaco-list-row").count()) > 0);
+  await t.page.keyboard.type(typed, { delay: 30 });
+  await step(t, `${rowText} (command)`, () => t.sleep(500), async () => (await row.count()) > 0);
+  await row.first().click();
+  return quick;
+}
+
+/** The state of the three drawings in a fresh preview frame (the webview reloads while the layout changes), or null. */
+async function readDrawings(t) {
+  try {
+    const frame = await t.frameOf();
+    return await frame.evaluate(
+      ([drawings, tableau]) => {
+        const one = (spec) => {
+          const block = document.querySelector(spec.block);
+          if (!block) return null;
+          const drawn = block.querySelector(spec.drawn);
+          const caption = block.closest("figure")?.querySelector("figcaption")?.textContent?.replace(/\s+/gu, " ").trim() ?? "";
+          return {
+            state: block.getAttribute("data-render-state"),
+            file: block.getAttribute("data-diagram-file"),
+            drawn: drawn !== null && (drawn.tagName.toLowerCase() !== "img" || (drawn.complete && drawn.naturalWidth > 0)),
+            caption,
+          };
+        };
+        const src = document.querySelector(`${drawings.mermaid.block} ${drawings.mermaid.drawn}`)?.getAttribute("src") ?? "";
+        const svg = src.startsWith("data:image/svg+xml") ? decodeURIComponent(src.slice(src.indexOf(",") + 1)) : "";
+        return {
+          ...Object.fromEntries(Object.entries(drawings).map(([key, spec]) => [key, one(spec)])),
+          sankey: /<svg\b[^>]*aria-roledescription="sankey"/u.test(svg),
+          tableau: tableau.filter((colour) => svg.toLowerCase().includes(colour)),
+          errors: [...document.querySelectorAll(".myst-plantuml-error, .myst-mermaid-error, .myst-vega-error, .myst-diagram-file-error")]
+            .map((element) => element.textContent?.trim()),
+        };
+      },
+      [DRAWINGS, TABLEAU10],
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** Why the drawings are not the expected result, or an empty list. */
+function drawingProblems(found) {
+  if (found === null) return ["the preview frame could not be read"];
+  const problems = [];
+  for (const [key, spec] of Object.entries(DRAWINGS)) {
+    const one = found[key];
+    if (!one) problems.push(`no ${key} block`);
+    else {
+      if (one.state !== "rendered" || !one.drawn) problems.push(`${key} is not drawn (state ${one.state}, drawn ${one.drawn})`);
+      if (one.file !== spec.file) problems.push(`${key} names ${one.file}, expected ${spec.file}`);
+      if (!one.caption.includes(spec.caption)) problems.push(`${key} shows the caption ${JSON.stringify(one.caption)}, expected ${JSON.stringify(spec.caption)}`);
+    }
+  }
+  if (!found.sankey) problems.push("the Mermaid picture is not a Sankey");
+  if (found.tableau.length > 0) problems.push(`the Sankey holds Tableau10 colours: ${found.tableau.join(", ")}`);
+  if (found.errors.length > 0) problems.push(`the page shows errors: ${JSON.stringify(found.errors)}`);
+  return problems;
+}
+
+async function assertDrawn(t, label) {
+  const problems = drawingProblems(await readDrawings(t));
+  if (problems.length > 0) throw new Error(`${label}: ${problems.join("; ")} (a finding against the feature)`);
+}
+
+/**
+ * The rectangles, in page coordinates, of each drawing (its picture and the text of its caption, with their union),
+ * and the scroll of the preview.
+ */
+async function drawingRects(t) {
+  const frame = await t.frameOf();
+  const offset = await (await frame.frameElement()).boundingBox();
+  const found = await frame.evaluate(
+    ([drawings, content]) => {
+      const rectOf = (r) => ({ x: r.left, y: r.top, w: r.width, h: r.height });
+      const one = (spec) => {
+        const block = document.querySelector(spec.block);
+        const drawn = block?.querySelector(spec.drawn);
+        const caption = block?.closest("figure")?.querySelector("figcaption");
+        if (!drawn || !caption) return null;
+        const range = document.createRange();
+        range.selectNodeContents(caption);
+        return { picture: rectOf(drawn.getBoundingClientRect()), caption: rectOf(range.getBoundingClientRect()) };
+      };
+      let scroller = document.querySelector(content);
+      while (scroller && !(scroller.scrollHeight > scroller.clientHeight + 1 && /auto|scroll/u.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+      const element = scroller ?? document.scrollingElement;
+      return {
+        drawings: Object.fromEntries(Object.entries(drawings).map(([key, spec]) => [key, one(spec)])),
+        content: rectOf(document.querySelector(content).getBoundingClientRect()),
+        scroll: { top: element.scrollTop, max: element.scrollHeight - element.clientHeight },
+      };
+    },
+    [DRAWINGS, CONTENT],
+  );
+  const move = (r) => ({ x: r.x + offset.x, y: r.y + offset.y, w: r.w, h: r.h });
+  const drawings = {};
+  for (const [key, drawing] of Object.entries(found.drawings)) {
+    if (!drawing) throw new Error(`the page lacks the ${key} drawing or its caption`);
+    const picture = move(drawing.picture);
+    const caption = move(drawing.caption);
+    drawings[key] = { picture, caption, all: union([picture, caption]) };
+  }
+  return { drawings, content: move(found.content), frame: { x: offset.x, y: offset.y, w: offset.width, h: offset.height }, scroll: found.scroll };
+}
+
+/**
+ * Scrolls the preview to `top` with an eased animation of `seconds`, one step per painted frame, in the page itself.
+ * Does not wait for the end of the animation.
+ */
+async function startScroll(t, top, seconds) {
+  const frame = await t.frameOf();
+  await frame.evaluate(
+    ([content, target, duration]) => {
+      let scroller = document.querySelector(content);
+      while (scroller && !(scroller.scrollHeight > scroller.clientHeight + 1 && /auto|scroll/u.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+      const element = scroller ?? document.scrollingElement;
+      const from = element.scrollTop;
+      const start = performance.now();
+      const ease = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
+      const stepOnce = (now) => {
+        const k = Math.min(1, Math.max(0, (now - start) / duration));
+        element.scrollTo({ top: from + (target - from) * ease(k), behavior: "instant" });
+        if (k < 1) requestAnimationFrame(stepOnce);
+      };
+      requestAnimationFrame(stepOnce);
+    },
+    [CONTENT, top, seconds * 1000],
+  );
+}
+
+/** The edit-mode attribute and the theme, read from a fresh preview frame; null while the webview reloads. */
+async function pageState(t) {
+  try {
+    const frame = await t.frameOf();
+    return {
+      frame,
+      mode: await frame.evaluate(() => document.documentElement.getAttribute("data-sphinx-preview-edit-mode")),
+      theme: await frame.evaluate(() => document.documentElement.getAttribute("data-sphinx-preview-theme-mode")),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Puts the preview back at the top, whatever element scrolls it. */
+async function toTop(frame) {
+  await frame.evaluate((content) => {
+    let element = document.querySelector(content);
+    while (element) {
+      element.scrollTop = 0;
+      element = element.parentElement;
+    }
+    document.scrollingElement.scrollTop = 0;
+  }, CONTENT);
+}
+
+/**
+ * Off camera: Studio on the left, the document as text on the right (Split Editor Right, then the left group reopened
+ * with Studio), the two groups equal halves, Studio in reading mode and in Cream, the three drawings drawn, both panes
+ * at the top, no dirty tab, the pointer parked off the window.
+ */
+export async function setup(t) {
+  const { page } = t;
+  const editorCount = () => page.locator(".monaco-editor .view-lines").count();
+
+  // 1. The document is open in the text editor: split it to the right, work in the left group.
+  await page.locator(".monaco-editor").first().click();
+  await step(t, "Split Editor Right", () => page.keyboard.press("ControlOrMeta+Backslash"), async () => (await editorCount()) >= 2);
+  await step(t, "Focus the left group", () => page.keyboard.press("ControlOrMeta+1"), async () => (await groups(page)).groups[0]?.active === true);
+  await t.sleep(400);
+
+  // 2. The left group reopened with Studio ("Reopen Editor With..." then the editor's name).
+  const quick = await paletteCommand(t, "Reopen Editor With...", "With...");
+  await step(t, "Reopen Editor With (editor list)", () => t.sleep(500), async () => (await quick.locator(".quick-input-list .monaco-list-row", { hasText: "Markdown OKF-Schema Studio" }).count()) > 0);
+  await page.keyboard.type("Markdown OKF-Schema Studio", { delay: 30 });
+  await t.sleep(600);
+  await page.keyboard.press("Enter");
+  try {
+    await t.frameOf();
+  } catch (error) {
+    throw new Error(`layout step "Reopen Editor With Studio" gave no preview frame: ${error.message}`);
+  }
+  await t.sleep(1500);
+  if ((await editorCount()) !== 1) throw new Error(`layout: expected one text editor beside Studio, found ${await editorCount()}`);
+  const sides = (await groups(page)).groups;
+  if (sides.length !== 2 || sides[0].text !== 0 || sides[1].text !== 1) {
+    throw new Error(`layout: Studio must be in the left group and the text editor in the right one: ${JSON.stringify(sides)}`);
+  }
+
+  // 3. The two groups each half the editor area. "View: Reset Editor Group Sizes" runs once even when they are already
+  // even, and the widths are measured again.
+  const before = await groups(page);
+  t.record("groupWidthsBefore", before);
+  await paletteCommand(t, "Reset Editor Group Sizes", "Reset Editor Group Sizes");
+  await step(t, "Reset Editor Group Sizes (palette closed)", () => t.sleep(500), async () => !(await page.locator(".quick-input-widget").isVisible()));
+  await t.sleep(800);
+  const after = await groups(page);
+  t.record("groupWidthsAfter", after);
+  console.log("groups", JSON.stringify({ before, after }));
+  const uneven = evenProblem(after);
+  if (uneven) throw new Error(`layout: after "Reset Editor Group Sizes", ${uneven} (before it: ${JSON.stringify(before)})`);
+
+  // 4. Studio in reading mode and in Cream.
+  let state = null;
+  for (let attempt = 0; attempt < 40 && state === null; attempt++) {
+    state = await pageState(t);
+    if (state === null) await t.sleep(250);
+  }
+  if (state === null) throw new Error("the preview frame never settled");
+  if (state.mode === "on") {
+    await state.frame.locator(EDIT_TOGGLE).first().click();
+    for (let attempt = 0; attempt < 40 && state?.mode !== "off"; attempt++) {
+      await t.sleep(250);
+      state = (await pageState(t)) ?? state;
+    }
+  }
+  t.record("readingMode", state.mode);
+  if (state.mode !== "off") throw new Error(`Studio is not in reading mode (data-sphinx-preview-edit-mode is ${state.mode})`);
+  for (let clicks = 0; clicks < 4 && state.theme !== "cream"; clicks++) {
+    await state.frame.locator(THEME_TOGGLE).first().click();
+    await t.sleep(1200);
+    state = (await pageState(t)) ?? state;
+  }
+  if (state.theme !== "cream") throw new Error(`the page is not in the Cream theme (data-sphinx-preview-theme-mode is ${state.theme})`);
+
+  // 5. The three drawings drawn.
+  const limit = Date.now() + 30000;
+  let found = await readDrawings(t);
+  while (drawingProblems(found).length > 0 && Date.now() < limit) {
+    await t.sleep(250);
+    found = await readDrawings(t);
+  }
+  console.log("drawings", JSON.stringify(found));
+  const problems = drawingProblems(found);
+  if (problems.length > 0) throw new Error(`after 30 s: ${problems.join("; ")} (a finding against the feature)`);
+  t.record("drawings", found);
+
+  // 6. The pointer parked off the window, 40 px past its right edge at mid height: no hover, and no pointer in the frame.
+  const [windowWidth, windowHeight] = await page.evaluate(() => [innerWidth, innerHeight]);
+  await t.moveTo(windowWidth + 40, windowHeight / 2, 0.1);
+  await toTop(await t.frameOf());
+  await t.sleep(1200);
+
+  // 7. The text editor shows the whole document, unwrapped, at the top; Studio at the top; no dirty tab.
+  const { viewport, lines } = await editorLines(page);
+  if (!viewport) throw new Error("the text editor has no viewport");
+  const expected = STAGE.split("\n");
+  const shown = lines.map((line) => line.text.trimEnd());
+  if (JSON.stringify(shown) !== JSON.stringify(expected)) throw new Error(`the text editor does not show the document line for line (scrolled, wrapped or cut): ${JSON.stringify(shown)}`);
+  const clipped = lines.filter((line) => line.y < viewport.y - 0.5 || line.y + line.h > viewport.y + viewport.h + 0.5 || line.x + line.w > viewport.x + viewport.w + 0.5);
+  if (clipped.length > 0) throw new Error(`the text editor is scrolled or too small: ${clipped.length} lines are out of its viewport ${rectText(viewport)}`);
+  const rects = await drawingRects(t);
+  console.log("geometry", JSON.stringify({ window: [windowWidth, windowHeight], frame: rects.frame, content: rects.content, scroll: rects.scroll, drawings: rects.drawings }));
+  if (rects.scroll.top !== 0) throw new Error(`Studio is not at the top: scrollTop ${rects.scroll.top}`);
+  const dirty = await page.locator(".tabs-container .tab.dirty").count();
+  if (dirty !== 0) throw new Error(`${dirty} dirty tab(s) in the window`);
+}
+
+/** The filmed action, at the times of AT (clip.md). */
+export async function run(t) {
+  const { page } = t;
+  const start = Date.now();
+  const seconds = () => round2((Date.now() - start) / 1000);
+  const until = (target) => t.sleep(Math.max(0, start + target * 1000 - Date.now()));
+  t.keyFrame("start");
+
+  const [cw, ch] = await page.evaluate(() => [innerWidth, innerHeight]);
+  const windowRect = { x: 0, y: 0, w: cw, h: ch };
+
+  // Mark 1: the three directive blocks whole, from the first opening fence to the last closing fence, each line measured
+  // by a Range over its text, so the right edge follows the longest line.
+  const { lines } = await editorLines(page);
+  const texts = lines.map((line) => line.text.trimEnd());
+  const first = texts.indexOf(DIRECTIVES[0]);
+  const last = texts.indexOf("```", texts.indexOf(DIRECTIVES.at(-1)));
+  if (first < 0 || last < 0 || !DIRECTIVES.every((line) => texts.includes(line))) throw new Error(`the text editor shows no directive line: ${JSON.stringify(texts)}`);
+  const blocks = lines.slice(first, last + 1).filter((line) => line.text.trim() !== "");
+  const mark1 = air(union(blocks));
+  if (!inside(mark1, windowRect)) throw new Error(`mark 1 is outside the window: ${rectText(mark1)}`);
+  await until(AT.mark1[0]);
+  t.mark("1", mark1);
+  t.record("mark1At", seconds());
+
+  // The rest of the measures, while mark 1 plays: the zoom on the Sankey, mark 2 and the scroll.
+  await assertDrawn(t, "before mark 2");
+  const top = await drawingRects(t);
+  const sankey = top.drawings.mermaid.all;
+  const zoomRect = zoomRectFor(sankey, cw, ch);
+  const view = zoomView(zoomRect, cw, ch);
+  if (Math.abs(view.scale - ZOOM_TARGET) > 0.01) throw new Error(`the zoom scale is ${view.scale.toFixed(3)}, not ${ZOOM_TARGET}`);
+  const safe = air(view.visible, -VIEW_MARGIN, -VIEW_MARGIN);
+  const inView = (name, rect) => {
+    if (!inside(rect, safe)) throw new Error(`mark ${name} is not in the visible part of the zoomed view: mark ${rectText(rect)}, visible ${rectText(view.visible)} (above the caption band)`);
+  };
+  const mark2 = air(sankey);
+  inView("2", mark2);
+  // The scroll that puts the PlantUML and Vega-Lite drawings, with their captions, in the middle of the zoomed view.
+  const others = union([top.drawings.plantuml.all, top.drawings.vegaLite.all]);
+  const wanted = others.y + others.h / 2 - (view.visible.y + view.visible.h / 2);
+  const scrollTo = Math.round(clamp(wanted, 0, top.scroll.max));
+  inView("3 (as predicted)", air({ ...others, y: others.y - scrollTo }));
+  t.record("zoom", { rect: round1(zoomRect), scale: round2(view.scale), window: { w: round2(cw), h: round2(ch) }, visible: round1(view.visible) });
+  t.record("scroll", { wanted: Math.round(wanted), to: scrollTo, max: top.scroll.max });
+
+  await until(mid(AT.mark1));
+  t.keyFrame("directives");
+  await until(AT.mark1[1]);
+  t.unmark("1");
+  await until(AT.zoom);
+  t.zoom("drawings", zoomRect);
+  t.record("zoomAt", seconds());
+
+  await until(AT.mark2[0]);
+  t.mark("2", mark2);
+  t.record("mark2At", seconds());
+  await until(mid(AT.mark2));
+  t.keyFrame("sankey");
+  await until(AT.mark2[1]);
+  t.unmark("2");
+
+  // The scroll under the held zoom.
+  await until(AT.scroll);
+  await startScroll(t, scrollTo, SCROLL_SECONDS.down);
+  t.record("scrollAt", seconds());
+  await until(AT.scroll + SCROLL_SECONDS.down + 0.05);
+  await assertDrawn(t, "before mark 3");
+  const scrolled = await drawingRects(t);
+  if (Math.abs(scrolled.scroll.top - scrollTo) > 1) throw new Error(`Studio scrolled to ${scrolled.scroll.top}, expected ${scrollTo}`);
+  t.record("scrolledTop", scrolled.scroll.top);
+  const mark3 = air(union([scrolled.drawings.plantuml.all, scrolled.drawings.vegaLite.all]));
+  inView("3", mark3);
+  const editorAfter = (await editorLines(page)).lines;
+  if (Math.abs(editorAfter[0].y - lines[0].y) > 0.5 || editorAfter[0].text !== lines[0].text) throw new Error("the text editor scrolled with Studio");
+  await until(AT.mark3[0]);
+  t.mark("3", mark3);
+  t.record("mark3At", seconds());
+  await until(mid(AT.mark3));
+  t.keyFrame("others");
+  await until(AT.mark3[1]);
+  t.unmark("3");
+
+  // Back to the top while the zoom goes out.
+  await until(AT.zoomOut);
+  t.unzoom("drawings");
+  await startScroll(t, 0, SCROLL_SECONDS.back);
+  t.record("zoomOutAt", seconds());
+  await until(AT.zoomOut + SCROLL_SECONDS.back + 0.1);
+  const back = await drawingRects(t);
+  t.record("backAt", { seconds: seconds(), top: back.scroll.top });
+  if (back.scroll.top !== 0) throw new Error(`Studio is not back at the top at ${seconds()} s: scrollTop ${back.scroll.top}`);
+  const drift = Math.abs(back.drawings.mermaid.picture.y - top.drawings.mermaid.picture.y);
+  if (drift > 0.5) throw new Error(`the Sankey is ${drift} px off its frame 0 place after the scroll back`);
+  await until(AT.end);
+  t.record("marks", { 1: round1(mark1), 2: round1(mark2), 3: round1(mark3) });
+  t.record("rects", Object.fromEntries(Object.entries(top.drawings).map(([key, drawing]) => [key, round1(drawing.all)])));
+}
+
+/** Every file of a folder, as paths relative to it with forward slashes, sorted. */
+const filesOf = (root, folder = root) =>
+  readdirSync(folder, { withFileTypes: true })
+    .flatMap((entry) => (entry.isDirectory() ? filesOf(root, join(folder, entry.name)) : [relative(root, join(folder, entry.name)).replaceAll("\\", "/")]))
+    .sort();
+
+/**
+ * The workspace holds the stage files and nothing else, each byte for byte its stage copy; the three drawings are drawn
+ * with their captions; one text editor beside Studio shows the three directive lines. A result that differs is a
+ * finding against the feature, never fixed here.
+ */
+export async function verify(t) {
+  const problems = [];
+  const files = filesOf(t.workspace);
+  if (JSON.stringify(files) !== JSON.stringify(Object.keys(FILES).sort())) problems.push(`the workspace holds ${JSON.stringify(files)} instead of the stage files alone`);
+  for (const [name, expected] of Object.entries(FILES)) {
+    if (!readFileSync(join(t.workspace, name)).equals(Buffer.from(expected, "utf8"))) problems.push(`${name} on disk is not its stage copy`);
+  }
+  problems.push(...drawingProblems(await readDrawings(t)));
+  const editors = await t.page.locator(".monaco-editor .view-lines").count();
+  if (editors !== 1) problems.push(`${editors} text editors beside Studio, expected 1`);
+  const shown = (await editorLines(t.page)).lines.map((line) => line.text.trimEnd());
+  for (const line of DIRECTIVES) if (!shown.includes(line)) problems.push(`the text editor does not show ${JSON.stringify(line)}`);
+  const dirty = await t.page.locator(".tabs-container .tab.dirty").count();
+  if (dirty !== 0) problems.push(`${dirty} dirty tab(s) in the window`);
+  if (problems.length > 0) throw new Error(problems.join("; "));
+  return { unchanged: files, directives: DIRECTIVES };
+}
