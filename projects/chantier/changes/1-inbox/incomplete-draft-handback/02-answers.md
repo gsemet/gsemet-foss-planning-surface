@@ -10,3 +10,8 @@ Destination: running batch batch-33.
 Spec critic: yes (a CLI refusal).
 
 Grilled enough: yes.
+- Q4 (taken for the owner) The check is presence only: no comparison of the texts with the body or the record; the `next:` line is unchanged; when `ship` could not read the base or the draft state, no draft check.
+- Q5 (taken for the owner, from the spec-critic) Only list items under Known gaps count; a gap written as prose is not checked. "Out of scope" says so, since the template asks for one bullet per gap.
+- Spec-critic fix to apply: the draft check's "When" is the record's current `pr_draft` (written by `ship` and by `stack --draft` / `--out-of-draft`) with its `pr_base` as read by the last `ship`.
+- Fold these answers into the decisions and drop the questions section.
+- Fact (Chief of Staff, 2026-12-03, read from the machine's uv cache): eval run 7 ran a cached `uvx` build of `55ae4bba` (built 2026-12-02T15:59Z), not `36f7d4b`; only the cards were read at `36f7d4b`. Where the specification cites run 7 it says so, and every behaviour it relies on is checked in the current code.

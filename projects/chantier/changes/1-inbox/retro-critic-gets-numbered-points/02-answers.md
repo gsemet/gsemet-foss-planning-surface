@@ -10,3 +10,4 @@ Destination: running batch batch-33.
 Spec critic: no (a small fix of one brief; wrong, it costs little).
 
 Grilled enough: yes.
+- Fact (Chief of Staff, 2026-12-03): batch-33's Foreman, on current code, also found that the retro critic's brief holds no points. Run 7's CLI was a stale cached build, so prove the cause in the current code.

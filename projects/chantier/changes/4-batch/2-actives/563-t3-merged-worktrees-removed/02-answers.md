@@ -11,3 +11,8 @@ Destination: running batch batch-33.
 Spec critic: yes (removes worktrees and branches).
 
 Grilled enough: yes.
+- Q5 (taken for the owner) `plugin-mode-uvx-build-stays-stale-when-c` goes into batch-33; the check at launch that the build `uvx` serves is the head under test goes to `eval-launch-syncs-the-frozen-checkout`.
+- Q6 (taken for the owner) Yes: each CR filed from run 7 is checked against `main` before it is built.
+- Q7 (taken for the owner) A release CR's second `order merged` is left out here and filed as its own item.
+- Q8 (taken for the owner) Yes: the once-only removal of `merge_done`'s clearing lines is enough proof for the cleanup half.
+- Spec critic: no, in place of the yes above (the cleanup is unchanged; the change is that a repeated `order merged` records nothing).
