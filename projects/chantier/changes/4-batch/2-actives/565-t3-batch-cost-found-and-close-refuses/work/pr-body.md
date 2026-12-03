@@ -40,7 +40,7 @@ flowchart LR
     c -- yes --> t
 ```
 
-The table was run on made-up batches, before at `0abd626` and after at `7831e88`. The lookup was also run, read only, on a real T3 Code store, with a steering thread id taken without its `mcp:` prefix: at `0abd626` it matched nothing; at `7831e88` it finds the thread and prices it (89 model calls, none unpriced, and the 9 tasks the thread started).
+The table was run on made-up batches, before at `0abd626` and after at `7831e88`. The lookup was also run, read only, on a real T3 Code store, with a steering thread id taken without its `mcp:` prefix: at `0abd626` it matched nothing; at `7831e88` it finds the thread and prices its own transcript (89 model calls, none unpriced). It also finds the 9 tasks the thread started, their transcripts on disk; their cost was not priced in this check.
 
 ## Blast radius
 
@@ -65,7 +65,7 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a p
 - A subagent's metadata file that is valid JSON but not an object, beside an unreadable subagent transcript, now stops the command with a Python error instead of the transcript's message. An edge case left as it is.
 - A published cause that names a subagent whose type starts with a vowel reads "a Explore subagent's transcript". Wording only.
 - No real T3 Code batch was closed end to end with this build.
-- A docstring in `evals/kit/audit.py` still writes the command as `foreman transcript <uuid>`. Wording only, outside what this change touches.
+- Two docstrings in `evals/kit/audit.py` still write the command as `foreman transcript <uuid>`. Wording only, outside what this change touches.
 
 <details>
 <summary>Details</summary>
