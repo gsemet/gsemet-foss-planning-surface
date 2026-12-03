@@ -14,3 +14,11 @@ Spec critic: yes (the writer publishes every project's planning folder).
 Grilled enough: yes.
 - Q6 (taken for the owner) No second listing just before the merge: the new guard already ends such a late edit as `unmerged`, with nothing lost and nothing published.
 - Q7 (taken for the owner) Checking or repairing published files stays out of this CR. The Chief of Staff ran the read-only check on the real surface on 2026-12-03: no commit of its 5085 (all refs) adds or removes a line starting with `<<<<<<< ` or `>>>>>>> `, no file is unmerged, and the stash list is empty. Nothing to repair.
+- Q8 (taken for the owner, critic 1) For a resolved file the writer does not publish (outside its paths), the way out is `git add` then `git restore --staged`, so the resolved edit stays in the working tree for its owner and the writer does not turn `blocked (staged)`. A file in the writer's paths keeps "resolve, then `git add`".
+- Q9 (taken for the owner, critic 2) The cycle that makes the stash conflict stays `blocked (git-error)`; the way out shown for it also says to resolve any unmerged file and `git add` it (or Q8's two commands), so the episode's one journal line leads out.
+
+## Spec critic fixes (all accepted, 2026-12-03)
+
+1. See Q8; the test resolves such a file by hand too.
+2. See Q9.
+3. In the rebase-conflict path the rebase is still aborted when the read of unmerged paths fails.

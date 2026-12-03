@@ -41,7 +41,7 @@ Grade: 1. Documentation, clip kit tests and site tests only; a plain `git revert
 - [x] Changelog at `77a68d6` (carried from `fea10a4`, clean rebase onto `main`): No user-facing change (no `feat` or `fix` commit)
 - [x] Local gates at `77a68d6` (carried from `fea10a4`, clean rebase onto `main`): `just preflight` run at `fea10a4` passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 58; security scan 0 blocking findings
 - [x] Review at `77a68d6` (carried from `fea10a4`, clean rebase onto `main`): an independent review approved it
-- [ ] CI at `77a68d6` (after the rebase onto `main`; it was green at `fea10a4`)
+- [x] CI green at `77a68d6` (`static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
 
 ## What the clip proves
 
