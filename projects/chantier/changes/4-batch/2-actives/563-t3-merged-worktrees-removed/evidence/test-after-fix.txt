@@ -1,4 +1,4 @@
-CR-563: the new test and the batch-end tests with the CLI fix. Command: uv run --locked --group dev pytest -v skills/chantier/scripts/cli/tests/test_batch_end_routes.py skills/chantier/scripts/cli/tests/test_batch_end.py -p no:cacheprovider ; exit 0
+CR-563: the new test and the batch-end tests with the CLI fix (final worktree files). Command: uv run --locked --group dev pytest -v skills/chantier/scripts/cli/tests/test_batch_end_routes.py skills/chantier/scripts/cli/tests/test_batch_end.py -p no:cacheprovider ; exit 0
 
 ============================= test session starts =============================
 platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- <home>\Projets\chantier.worktrees\batch-33-CR-563\.venv\Scripts\python.exe
@@ -49,4 +49,4 @@ skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_remov
 skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[released-any-True] PASSED [ 97%]
 skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[abandon-any-True] PASSED [100%]
 
-============================= 41 passed in 40.17s =============================
+============================= 41 passed in 54.86s =============================
