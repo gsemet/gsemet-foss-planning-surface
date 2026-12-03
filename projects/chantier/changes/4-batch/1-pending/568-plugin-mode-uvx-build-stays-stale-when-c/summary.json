@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A plugin-mode call from a checkout runs the code the checkout holds",
+  "summary": "Specified: a checkout's plugin build points at its source (a build hook) instead of copying it, so no version bump is needed; host copies and git+ installs stay copies. cache-keys was tried and breaks the dev mode's sync check. Defaults and spec-critic fixes folded in; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "0b21b982f630ae1a35ac616b97b35b9de5bdd21f71ee7ebf89bc1aa75a3000fd",
+    "02-answers.md": "0b4484801b4da80ce6a69d21aae52353057cfdd677b45f9d455146effdec772a",
+    "03-change-spec.md": "47d1b8653b7c870584d604afd3729fa85312c0708eaa531dd26c4733e2b797bb",
+    "intake/request.md": "a4c3be0838b1344b5db11238c5ef7cab1ba8347ad3ba1d016fd58af33444c63c"
+  },
+  "summarized": "2026-12-03T07:20:42Z"
+}
