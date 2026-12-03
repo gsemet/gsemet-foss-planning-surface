@@ -156,7 +156,7 @@ async function editorLines(page) {
       .map((line) => {
         const range = document.createRange();
         range.selectNodeContents(line);
-        const text = line.textContent.replaceAll(" ", " ");
+        const text = line.textContent.replaceAll("\u00a0", " ");
         const rect = text.trim() ? range.getBoundingClientRect() : line.getBoundingClientRect();
         return { text, x: rect.x, y: rect.y, w: text.trim() ? rect.width : 0, h: rect.height };
       });
