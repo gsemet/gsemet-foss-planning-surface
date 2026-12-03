@@ -1,0 +1,41 @@
+$ git stash push -q -- outside.md
+
+$ git commit -qm by hand -- outside.md
+
+-- before the pop: writer state=synced reason='' text=''
+   journal: []
+$ git stash pop
+Auto-merging outside.md
+CONFLICT (content): Merge conflict in outside.md
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   outside.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+-- after 8 s of cycles: writer state=blocked reason='unmerged' text='outside.md'
+   journal: ['sync-blocked@1 reason=unmerged after=-']
+$ git status --porcelain -uall
+UU outside.md
+?? projects/demo/changes/pending-while-blocked.md
+$ git stash list
+stash@{0}: WIP on main: 2015cd4 chantier: demo: 1 files
+   HEAD unmoved: True | origin/main ref unmoved (no fetch): True | origin main is the second clone's only: True
+   markers in the origin's whole history: False
+   seat's writer line: writer: blocked (unmerged): outside.md; for the Chief of Staff: resolve each file, then `git add` it (a file the writer does not publish: then `git restore --staged` it); edits git set aside are in `git stash list`: tell the user where they are
+   journal text: outside.md
+$ git add outside.md
+
+$ git restore --staged outside.md
+
+-- after resolve + git add + git restore --staged, 6 s later: writer state=synced reason='' text=''
+   journal: ['sync-blocked@1 reason=unmerged after=-', 'sync-resumed@1 reason=- after=blocked']
+$ git status --porcelain -uall
+ M outside.md
+$ git stash list
+stash@{0}: WIP on main: 2015cd4 chantier: demo: 1 files
+   working tree: 'resolved\n' | HEAD holds: 'by hand' | origin holds: 'by hand' | stash untouched: True | pending file pushed: pending

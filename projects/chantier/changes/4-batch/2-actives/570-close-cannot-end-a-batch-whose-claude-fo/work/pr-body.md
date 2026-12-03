@@ -33,7 +33,7 @@ flowchart TD
     y -- yes --> closed[closed]
 ```
 
-A record closed past an unreadable transcript holds no transcript path, session id or error text: the current Foreman is named `the current Foreman` and each cause is one of fixed wordings.
+A record of a close that only this change makes possible (past an unreadable transcript or `.meta.json`, or one `--stopped` name covering several running files of an agent) holds no transcript path, session id or error text: the current Foreman is named `the current Foreman`, and the cause of an unreadable transcript is one of fixed wordings. When something else named in a refusal would still block the printed commands, the refusal says to settle it first.
 
 ## Blast radius
 
@@ -50,6 +50,8 @@ Grade: 2. `close` loosens a safety check on every host, on the user's word only,
 - The "no transcript by that name" refusal lists every unreadable name, one under a live lease too (the flag then refuses it, naming the lease).
 - The close help topic keeps `agents set <cr> -` as a second way for a missing transcript, and says its calls are then in no total.
 - When a close declares an unreadable transcript, identical `stopped_agents` entries are kept once.
+- The record keeps no path for every close that only this change makes possible, running agents included; a close that was already possible records what it recorded before.
+- One `--stopped` name now covers every file of that agent that has not ended, where it passed only the first before.
 
 ## Known gaps
 

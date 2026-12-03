@@ -1,0 +1,17 @@
+join too broad: exit 1
+    FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_hand_pop_after_an_unrelated_failed_step_tells_its_own_episode
+    1 failed in 5.15s
+resumed told at precondition end: exit 1
+    FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_resolved_hand_pop_is_told_resumed_only_once_a_cycle_completes
+    1 failed in 4.83s
+no commit guard: exit 1
+    FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_push_refused_after_the_stash_conflict_commits_nothing_unmerged
+    1 failed in 4.09s
+unmerged counted as staged: exit 1
+    FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_a_stash_git_cannot_reapply_blocks_at_once_and_is_never_touched
+    1 failed in 2.96s
+no precondition: exit 1
+    FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_before_merge]
+    FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_before_rebase]
+    FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_stash_pop]
+    3 failed in 8.11s

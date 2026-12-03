@@ -1,0 +1,41 @@
+$ git stash push -q -- projects/demo/changes/notes.md
+
+$ git commit -qm by hand -- projects/demo/changes/notes.md
+
+-- before the pop: writer state=synced reason='' text=''
+   journal: []
+$ git stash pop
+Auto-merging projects/demo/changes/notes.md
+CONFLICT (content): Merge conflict in projects/demo/changes/notes.md
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   projects/demo/changes/notes.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+-- after 8 s of cycles: writer state=blocked reason='unmerged' text='projects/demo/changes/notes.md'
+   journal: ['sync-blocked@1 reason=unmerged after=-']
+$ git status --porcelain -uall
+UU projects/demo/changes/notes.md
+?? projects/demo/changes/pending-while-blocked.md
+$ git stash list
+stash@{0}: WIP on main: f5ca205 chantier: demo: 1 files
+   HEAD unmoved: True | origin/main ref unmoved (no fetch): True | origin main is the second clone's only: True
+   markers in the origin's whole history: False
+   seat's writer line: writer: blocked (unmerged): projects/demo/changes/notes.md; for the Chief of Staff: resolve each file, then `git add` it (a file the writer does not publish: then `git restore --staged` it); edits git set aside are in `git stash list`: tell the user where they are
+   journal text: projects/demo/changes/notes.md
+$ git add projects/demo/changes/notes.md
+
+-- after resolve + git add: writer state=synced reason='' text=''
+   journal: ['sync-blocked@1 reason=unmerged after=-', 'sync-resumed@1 reason=- after=blocked']
+   origin holds: 'resolved' | markers in history: False | pending file pushed: pending | stash untouched: True
+   writer's commits: verifier chantier: demo: 2 files
+second from the second clone
+verifier by hand
+verifier chantier: demo: 1 files
+verifier chantier: demo: 1 files
+verifier init
