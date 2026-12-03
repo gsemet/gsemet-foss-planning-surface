@@ -20,6 +20,8 @@ const MODES = (process.argv[5] || "off,on").split(",");
 const TMP = process.env.PROBE_TMP || os.tmpdir();
 const GIT = process.env.PROBE_GIT === "1"; // the document is committed: the host posts incoming-change marks
 const QUIET_MS = 1500;
+// "auto" (the shipped restyle test and the earlier figures of this CR) or "default" (the product's: margin)
+const WIDTH = process.env.PROBE_WIDTH || "auto";
 const VIEWPORT = { width: 670, height: 800 };
 // a: save at head; b: save at base; c: one-word edit at base; chead: one-word edit at head; idle: nothing
 const TREE = { a: HEAD, b: BASE, c: BASE, chead: HEAD, idle: HEAD };
@@ -160,6 +162,9 @@ async function session(browser, root, errors) {
   clock(manager.comments, "post", "threads");
   clock(manager.comments, "handleCreate", "create");
 
+  if (WIDTH === "auto") {
+    for (const [key, value] of [["widthMode", "auto"], ["toc", false], ["toolbarCollapsed", true]]) manager.choices.setViewPreference(key, value);
+  }
   const preview = manager.createSession(panel, document, folder);
   await manager.requestDocument(preview, document);
 
@@ -201,7 +206,7 @@ async function measure(browser, kind, mode) {
   const s = await session(browser, TREE[kind], errors);
   const { page, state } = s;
   try {
-    await page.waitForFunction(() => document.documentElement.getAttribute("data-sphinx-preview-width") === "auto", undefined, { timeout: 60000 });
+    await page.waitForFunction((w) => document.documentElement.getAttribute("data-sphinx-preview-width") === w, WIDTH === "auto" ? "auto" : "margin", { timeout: 60000 });
     await page.waitForFunction(() => [...document.images].every((i) => i.complete), undefined, { timeout: 60000 });
     await page.waitForFunction((w) => document.querySelectorAll("mark[data-okf-comment-thread]").length >= w, s.t.PERF547_SHAPE.threads, { timeout: 60000 });
     await s.settle();
@@ -299,7 +304,7 @@ async function measure(browser, kind, mode) {
     // At the base the create handler posts the threads itself: the post is a thread read, not part of the write.
     const write = save ? Math.max(0, get("create") - (kind === "b" ? get("threads") : 0)) : 0;
     return {
-      kind, mode, git: GIT,
+      kind, mode, git: GIT, width: WIDTH,
       elements: passes.reduce((sum, p) => sum + count(p), 0), passes: passes.length, largest: Math.max(0, ...passes.map(count)), byMessage,
       pageMs: ms(tasks), styleMs: ms(complete.filter((e) => e.name === "UpdateLayoutTree")), layoutMs: ms(complete.filter((e) => e.name === "Layout")),
       renderMs: get("render") + get("show"), threadsMs: get("threads"), writeMs: write,
