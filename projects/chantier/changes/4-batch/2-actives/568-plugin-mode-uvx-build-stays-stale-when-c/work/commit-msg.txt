@@ -1,0 +1,9 @@
+fix(build): a checkout's plugin build runs the code the checkout holds
+
+uv caches the wheel it builds from a local source until pyproject.toml
+changes, so a plugin-mode call from a checkout of chantier could run old
+code beside cards read live. The wheel of a git checkout outside a cache
+folder now holds one .pth file that points at the checkout's source
+(scripts/hatch_build.py); any other source gets a copy, as before.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
