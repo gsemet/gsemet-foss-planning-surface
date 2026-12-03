@@ -1,0 +1,23 @@
+== rel: CLI of batch-33-CR-563 at 5f9ac1c1ad8ca04c0cd253566c5329c6c3d4dc43
+setup: CR-101 a change, CR-102 kind release
+$ chantier order merged CR-101 --batch batch-01
+  | [chief-of-staff→foreman] order O-1: merged CR-101
+  | merged CR-101: moved to 3-done
+  exit 0
+  4-batch/batch.json: sha256 775f6025b1bf -> 902704b21955 CHANGED
+  4-batch/events.jsonl: sha256 172696463564 -> 984f940bc00c CHANGED
+  batch=running orders=1 events=4 CR-101=merged CR-102=queued
+$ chantier order merged CR-102 --batch batch-01
+  | [chief-of-staff→foreman] order O-2: merged CR-102
+  | merged CR-102: the procedure goes on with a new Release driver
+  exit 0
+  4-batch/batch.json: sha256 902704b21955 -> 1d1f61e8955a CHANGED
+  4-batch/events.jsonl: sha256 984f940bc00c -> a2f9494e4569 CHANGED
+  batch=running orders=2 events=5 CR-101=merged CR-102=queued
+$ chantier order merged CR-102 --batch batch-01
+  | [chief-of-staff→foreman] order O-3: merged CR-102
+  | merged CR-102: the procedure goes on with a new Release driver
+  exit 0
+  4-batch/batch.json: sha256 1d1f61e8955a -> ac4b58f02999 CHANGED
+  4-batch/events.jsonl: sha256 a2f9494e4569 -> af3a42561107 CHANGED
+  batch=running orders=3 events=6 CR-101=merged CR-102=queued
