@@ -1,0 +1,11 @@
+CR-542 round 2: the take-1 draft (no Pan row) rendered from the same take, md5 of the framemd5 lines of every video frame
+mp4 take1-before frames=187 d8ce581d03f693e98087948d216cc246
+mp4 take1-oldkit frames=187 d8ce581d03f693e98087948d216cc246
+mp4 take1-newkit frames=187 d8ce581d03f693e98087948d216cc246
+webm take1-before frames=187 01bfb8b809bf16911579e98f4c3d258a
+webm take1-oldkit frames=187 01bfb8b809bf16911579e98f4c3d258a
+webm take1-newkit frames=187 01bfb8b809bf16911579e98f4c3d258a
+gif take1-before frames=94 142c78363bc22b89cddfa12cc66b57e0
+gif take1-oldkit frames=94 142c78363bc22b89cddfa12cc66b57e0
+gif take1-newkit frames=94 142c78363bc22b89cddfa12cc66b57e0
+take1-before = first trial outputs; take1-oldkit = re-rendered with the unchanged kit; take1-newkit = re-rendered with the changed kit
