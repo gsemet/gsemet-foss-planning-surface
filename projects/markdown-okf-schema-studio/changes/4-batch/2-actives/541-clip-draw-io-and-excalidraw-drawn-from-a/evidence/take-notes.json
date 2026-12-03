@@ -1,0 +1,59 @@
+{
+  "clip": "drawio-excalidraw-files",
+  "passed": true,
+  "writtenAt": 3.21,
+  "mark2EndAt": 3.3,
+  "redrawMs": 609,
+  "redrawnAt": 3.82,
+  "redrawLead": 0.58,
+  "mark3At": 4.41,
+  "mark3Drift": 0,
+  "zoom": {
+    "rect": {
+      "x": 579.2671663954143,
+      "y": 163.01847087315147,
+      "w": 576.5562738986246,
+      "h": 324.3428571428572
+    },
+    "scale": 1.75,
+    "window": {
+      "w": 1169,
+      "h": 660
+    },
+    "visible": {
+      "x": 500.99999999999983,
+      "y": 163.61739944458,
+      "w": 668.0000000000001,
+      "h": 323.14500000000004
+    }
+  },
+  "editorGroupWidthsBefore": {
+    "area": 1161,
+    "groups": [
+      {
+        "x": 4.5,
+        "w": 579
+      },
+      {
+        "x": 583.5,
+        "w": 581
+      }
+    ]
+  },
+  "editorGroupWidthsAfter": {
+    "area": 1161,
+    "groups": [
+      {
+        "x": 4.5,
+        "w": 579
+      },
+      {
+        "x": 583.5,
+        "w": 581
+      }
+    ]
+  },
+  "newFlowFirstFrameInFinalMp4Seconds": 3.875,
+  "mark3FromSeconds": 4.4,
+  "newFlowUnmarkedSeconds": 0.525
+}
