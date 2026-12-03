@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "close takes --stopped for a transcript that cannot be read",
-  "summary": "Specified: on the user's yes after the refusal, --stopped also passes a held transcript that is gone or unreadable, a Claude Foreman's included, with --unpriced when the cost is unknown; no new flag; running agents stay refused. Three questions open for the Chief of Staff.",
+  "title": "close can be forced past an unreadable transcript, on the user's yes",
+  "summary": "Specified: on the user's yes, --stopped also passes a held transcript that is gone or unreadable, and --unpriced a subagent's unreadable metadata; no new flag; running agents and live leases stay refused. Two open points: pause still stops on that metadata, and close's stop names no command.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "97298174c45d0f4b9d086a2dc5ec586e84f3270fcec9d94ff97c8d05ea1d6a8c",
-    "02-answers.md": "d1cf5bb4169818ce8f8bf8dbc3ba564bd7829f18bb2f30905ed3fc05c626d1ce",
-    "03-change-spec.md": "bb043358fbda00d5ddc7dd89eca5b79a3ae936b140fa233a4887e54eff840966",
+    "02-answers.md": "9228140bcaab1ff818e8ca4f8417ada9c5022e21dc4975867432d27c58c29674",
+    "03-change-spec.md": "ce926a53a8260a2860c50b1e04567e71cf8ee92828e815d79997e264fd4e79fd",
     "intake/request.md": "0c3bc0672787646a08ecf4a07a6ad465980c9110bcc7987c536611bb159aefc4"
   },
-  "summarized": "2026-12-03T12:00:56Z"
+  "summarized": "2026-12-03T12:08:34Z"
 }
