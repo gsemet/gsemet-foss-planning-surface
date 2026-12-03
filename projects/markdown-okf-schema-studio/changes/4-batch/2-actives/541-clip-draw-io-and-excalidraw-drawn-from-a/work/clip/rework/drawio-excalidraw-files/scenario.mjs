@@ -4,7 +4,7 @@
 // moment; a zoom of 2 onto the text editor, where mark 1 outlines the two directive blocks; the camera pans, at the same
 // zoom, to Studio; the scenario writes the saved version of the draw.io file into the workspace (a step "Review" is added
 // in the flow), as a save from draw.io would, Studio draws the file again, and mark 2 outlines the redrawn flow. The clip
-// ends zoomed on it. The text of every caption is in clip.md; the times of the action are in AT below and equal clip.md's.
+// ends zoomed on it. The text of every caption is in clip.md; the times of the action are in AT below.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -32,12 +32,14 @@ export const settings = {
 };
 
 /**
- * The times of the action, in seconds from the start of run: the same as clip.md's Zoom, Pan and Mark rows and Length.
- * `zoom` onto the text editor (the kit takes 0.6 s); mark 1; the pan to Studio; the file written at `write`; the new
- * flow must be drawn by `redrawLimit`, else the take fails; mark 2 from `mark2Lead` after the redraw to `mark2End`;
- * the zoom held to the end.
+ * The times of the action, in seconds from the start of run. The take's clock, which the render follows, starts with
+ * the first screencast frame, about LEAD s before run: `zoom`, `write`, `redrawLimit` and `end` are the clip's times
+ * (0.3, 3.4, 4.6, 6.8 s) less LEAD. The marks and the pan are drawn at clip.md's times. `zoom` onto the text editor
+ * (the kit takes 0.6 s); mark 1; the pan to Studio; the file written at `write`; the new flow must be drawn by
+ * `redrawLimit`, else the take fails; mark 2 from `mark2Lead` after the redraw to `mark2End`; the zoom held to the end.
  */
-export const AT = { zoom: 0.3, mark1: [1.0, 2.2], pan: [2.4, 3.2], write: 3.4, redrawLimit: 4.6, mark2Lead: 0.1, mark2End: 6.0, end: 6.8 };
+const LEAD = 0.1;
+export const AT = { zoom: 0.3 - LEAD, mark1: [1.0, 2.2], pan: [2.4, 3.2], write: 3.4 - LEAD, redrawLimit: 4.6 - LEAD, mark2Lead: 0.1, mark2End: 6.0, end: 6.8 - LEAD };
 
 /** The clip's size (clip.md `Size`) and the kit's zoom rules (camera.mjs: CLEAR, MAX_ZOOM). */
 const OUTPUT = { w: 1280, h: 720 };
@@ -709,8 +711,8 @@ export async function run(t) {
   const [cw, ch] = await page.evaluate(() => [innerWidth, innerHeight]);
   const windowRect = { x: 0, y: 0, w: cw, h: ch };
 
-  // The text editor: line 1 and the tab bar out of the zoomed view, which starts in the middle of the blank line under
-  // the heading; lines 3 to 13 whole in it.
+  // The text editor: line 1 and the tab bar out of the zoomed view, which starts at the top of the blank line under the
+  // heading, so that its line number is whole; lines 3 to 13 whole in it.
   const { lines } = await editorLines(page);
   const [heading, ...rest] = lines;
   const drawioLine = lines.find((line) => line.text.trim().startsWith("```{drawio}"));
@@ -722,7 +724,7 @@ export async function run(t) {
   const mark1 = air(union(directiveBlocks), 8, 5);
   t.record("mark1Lines", directiveBlocks.map((line) => line.text));
   const tabsBottom = await page.evaluate(() => Math.max(...[...document.querySelectorAll(".editor-group-container .title")].map((title) => title.getBoundingClientRect().bottom)));
-  const editorTop = (heading.y + heading.h + rest[0].y) / 2;
+  const editorTop = heading.y + heading.h + 0.5;
   const zoomRect = rectAt(0, editorTop, cw, ch);
   const view = zoomView(zoomRect, cw, ch);
   t.record("zoom", { rect: round1(zoomRect), scale: round2(view.scale), window: { w: round2(cw), h: round2(ch) }, screen: round1(view.screen), visible: round1(view.visible), logo: round1(view.logo), tabsBottom: round2(tabsBottom), headingBottom: round2(heading.y + heading.h), firstShownLineTop: round2(rest[0].y), lastLineBottom: round2(lines.at(-1).y + lines.at(-1).h) });
