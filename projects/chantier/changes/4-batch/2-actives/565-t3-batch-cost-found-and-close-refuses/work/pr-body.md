@@ -68,7 +68,7 @@ Grade: 2. `close` changes for every host and the batch record gains one key; a r
 - Foreman card and T3 Code host row: the id is `$T3CODE_THREAD_ID` exactly as printed; the `foreman transcript` usage texts say `<transcript id>`.
 - T3 Code store lookup: exact thread id, then Claude session uuid, then `mcp:` followed by the id.
 - `close`: one refusal for every pricing error, the `--unpriced` flag, `closed_unpriced` in the record.
-- Pricing errors: a public wording beside the full one; transcript read errors move to their own module (`costs/transcript_errors.py`). An unreadable subagent metadata file or events file is now a named error instead of a crash.
+- Pricing errors: a public wording beside the full one; transcript read errors move to their own module (`costs/transcript_errors.py`).
 - Status pages: `final_cost_unknown`.
 - The Chief of Staff's cost reading moves to its own module (`commands/cost/chief.py`) to keep files under the size limit.
 - Close card, Chief of Staff card, protective rules, use cases, planning-folder and cost docs, scorecard, scenario and tests follow.
