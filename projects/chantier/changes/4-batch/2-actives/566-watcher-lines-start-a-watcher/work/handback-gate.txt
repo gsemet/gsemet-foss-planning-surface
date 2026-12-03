@@ -1,0 +1,1 @@
+AGENTS.md: "The long gate is the pipeline's `just scenario (ubuntu-latest)` job, green at the PR's head" (green at 708831c); the local Windows run is not this CR's: "In a stack batch only the CR on top of the stack owes it", and CR-569 and CR-570 stack above CR-566
