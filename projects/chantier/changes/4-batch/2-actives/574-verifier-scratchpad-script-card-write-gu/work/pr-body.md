@@ -33,6 +33,7 @@ Grade: 1
 - `New-Item -Path <scratchpad> -Name a.py` passes: the `-Name` value is not read.
 - A script copied to a scratchpad name with no extension is refused even when that name is meant as a file: the guard reads no disk and takes it for a folder.
 - In the shell, the audit sees only `>`/`>>`, `Set-Content`, `Add-Content`, `Out-File` and `[IO.File]` writes: a script made by `cp`, `mv`, `tee`, `sed -i`, `Copy-Item`, `Move-Item`, `Rename-Item` or `New-Item` is not seen.
+- The audit does not flag a scratchpad script of the agent that runs a release unless its path holds `src/` or `tests/` (unchanged).
 - The audit does not read notebook edits (unchanged).
 - The guard was exercised through the plugin's test engine, not in a live agent session.
 - Windows spellings with a trailing dot or space, or an alternate data stream, are not matched by the extension test.
