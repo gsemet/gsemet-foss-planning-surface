@@ -24,3 +24,28 @@
   - why not code: which units a change touches is a judgement
 
 (critic: kept 5, dropped 7)
+
+## 2026-12-03: CR-563, CR-564, CR-565, CR-566, CR-567, CR-568, CR-569, CR-570, CR-571
+
+- [chantier] A stack top whose local long gate was only carried from a head without the CR below was shown `passed`, and the stack-ready ask went out on it although the project's AGENTS.md asks a real run at the top's head: when a project rule asks the top a local run, `status` and `next` say it is still owed while the pass is carried across a new CR below.
+  - evidence: events.jsonl 3490 (ask A-19), 3491 (take stack 19), 3494 (gate CR-571 pass b0ee214); 3-done/571-*/work/gates/20261203-162208.log
+  - home: next: or state line
+  - count: 1 ask held by the Chief of Staff, 1 extra stack driver and gate run
+  - why not code: it is code
+- [chantier] Drivers hand back with `--no-gate`, citing AGENTS.md's sentence on the pipeline job, for a CR that owes the local Windows run, or on CRs "to stack above" that never did: CR-571 was taken back for a second Driver, and CR-566 merged with no full local Windows long gate. `handback` and `judge` say the local run is owed unless a CR stands above it in a forge stack.
+  - evidence: events.jsonl 3399 (CR-571 hand-back), 3405 (take CR-571); STATUS.md and `status`, CR-566 line (long gate exempt)
+  - home: refusal
+  - count: 2 CRs
+  - why not code: it is code
+- [chantier] A stack driver passes its stack lease to a CR's `ship` or `gate`, is told `claim lost … stop now`, and goes on after judging by itself that its own lease is live: the refusal says the lease number is the stack's and names the form to run.
+  - evidence: events.jsonl 2952, 3487, 3499
+  - home: refusal
+  - count: 3 times (leases 13, 18, 19)
+  - why not code: it is code
+- [chantier] `help ci` tells a Driver to wait with `gh pr checks --watch`, which T3 Code forbids a delegated child: CR-566's Driver recorded a pipeline wait and ended, and the Foreman had to wake it. The T3 Code host row says how a Driver waits for CI.
+  - evidence: events.jsonl 3245, 3285 (wait w1 on CR-566)
+  - home: help topic
+  - count: 1 CR
+  - why not code: the host's wait rule is text the Driver reads
+
+(critic: kept 4, dropped 5)
