@@ -1,0 +1,66 @@
+## Summary
+
+An agent could write a script in its session scratchpad: the write guard let it through, while the role cards forbade it and the evaluation audit then failed the run for it. The cards, the guard and the audit now apply one rule.
+
+## Deliverables
+
+The rule: a script an agent writes, and any file it keeps, belongs in the change's folder. Output that is read and dropped (a log, a downloaded page, a command's output) may go in the session's scratchpad.
+
+| A write in the session's scratchpad | Guard before | Guard now | Audit before (read-only or driving agents) | Audit now |
+|---|---|---|---|---|
+| log, page, command output | passes | passes | fails | passes |
+| script (`.py .sh .ps1 .js .mjs .cjs .ts .rb .pl .bat .cmd`) | passes | refused | fails | fails |
+| delete a script, or move it out | passes | passes | passes | passes |
+
+The refusal names the folders the agent may write in.
+
+## Blast radius
+
+The write guard and the evaluation audit change; a plain `git revert` restores the previous behaviour. The risk is a refusal of a write that used to pass, limited to script extensions in the scratchpad.
+
+Grade: 1
+
+## Autonomous decisions
+
+- In the shell, deleting a script and moving one out of the scratchpad are not refused: neither creates a script there.
+- The refusal names the agent's writable folders rather than a fixed sub-folder: the guard does not know a change folder's layout.
+
+## Known gaps
+
+- A shell copy whose destination is a folder (`cp x.py <scratchpad>/`) is not refused: the guard judges the destination path, which has no script extension.
+- The audit does not read notebook edits (unchanged).
+- Windows spellings with a trailing dot or space, or an alternate data stream, are not matched by the extension test.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `hooks/register.tsx`: the scratchpad pass no longer covers a script file, for file edits and for the shell write forms the guard reads.
+- `evals/kit/audit.py`: in a session scratchpad, a non-script write passes for agents that write no code; a script fails, shell writes included.
+- `skills/chantier/references/`: the concepts page states the rule; the worker and driver cards' scratchpad line says it. No file grows.
+- Tests: `hooks/register.test.tsx`, `tests/test_eval_audit_readers.py`.
+
+## Human decisions
+
+- Work on a change never lives in a scratchpad or temp folder.
+- Throwaway files that are not work on the change stay allowed, keeping the earlier relief from needless refusals.
+
+## Impacts
+
+No visual change. An agent that tries to write a script in its scratchpad is now refused and told where to write.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `-`: `just check`, `just mod`, `just eval-dry-run`
+- [ ] Evidence: before at `-`, after at `-`
+- [ ] Review: approved at `-`
+- [ ] Verified at `-`
+- [ ] CI green at `-`
+
+## Internal references
+
+CR-574 one-rule-for-the-scratchpad
+
+</details>
