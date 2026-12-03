@@ -1,12 +1,16 @@
 # CR-566 verification at the pushed head
 
-Head: ef8263c1095972a88956ab3f4cf243985332df78
-Base: 9eabadb9c3de8dd6039a041e9c91a0ff88dd7c51
+Head: 708831c198a33eb5e3a266f5f2530aefd2427c9f
+Base: 4e5c55ffeb7202136933147a34b50a6f94ca02ee (main)
 PR: https://github.com/gsemet/chantier/pull/562
 
 Previous judgment: `verifier/matrix-r1.md` (VERIFIED at 42f623d). The move is a clean rebase (`git range-diff 7831e885..42f623d 9eabadb9..ef8263c1` -> `1: 42f623d1 = 1: ef8263c1`), but the new base changed things the proofs run (`pyproject.toml`, `scripts/hatch_build.py`, `scenario/`, test helpers, host rows). So every claim below was judged again at ef8263c1. None is carried.
 
-## How it was run
+## The move ef8263c..708831c
+
+Description pass only: no test, scenario or gate run. `git rev-parse 'ef8263c1^{tree}' 'HEAD^{tree}'` -> `3fe26187...` twice; `git range-diff ef8263c1^..ef8263c1 HEAD^..HEAD` -> `1: ef8263c1 = 1: 708831c1`; `git status --porcelain` -> 0 lines. So claims 1-6 are carried. The full record of the pass at ef8263c is `verifier/verify-ef8263c.md`.
+
+## How it was run (at ef8263c1)
 
 - `<wt>` is the CR's worktree, `E` is `verifier/evidence/`. `git rev-parse HEAD` in `<wt>` -> ef8263c1..., `git status --porcelain` -> 0 lines before and after.
 - `uv run --no-sync --project <wt> python -c "import chantier; print(chantier.__file__)"` -> `<wt>\skills\chantier\scripts\cli\src\chantier\__init__.py`.
@@ -14,7 +18,7 @@ Previous judgment: `verifier/matrix-r1.md` (VERIFIED at 42f623d). The move is a 
 - No `uvx` build was run. The live flows use scratch repositories whose plugin manifest is named `chantier` (dev mode), so the printed commands, run verbatim, and the board the watcher starts run `<wt>`'s code (`server.json` source: `<wt>/skills/chantier/scripts/cli/src/chantier`). In the table cells the printed lines read `uvx --from "<wt>"`; those printed commands were not run.
 - No scenario and no `chantier gate` run. CI not read (the Driver's).
 
-## Claim 1: the line per row of area 2's table (Evidence 1) - PASS at ef8263c1
+## Claim 1: the line per row of area 2's table (Evidence 1) - PASS at ef8263c1 (carried from ef8263c: clean rebase, same tree at 708831c)
 
 Command: `python E/matrix-probe.py <wt> <scratch> 1 2 3 4 5 6 7`; output `E/cells-1-7-ef8263c1.log`. `status --batch batch-01` and `next`, session `s-me`.
 
@@ -32,7 +36,7 @@ Command: `python E/matrix-probe.py <wt> <scratch> 1 2 3 4 5 6 7`; output `E/cell
 
 `open` over a `{not json` seat.json: exit 0, last line is the "cannot be told" line. The `read error` row (an `OSError` from the read) is the test case `read-error` (Claim 5), passed.
 
-## Claim 2: finding 8 followed to the end (Evidence 2) - PASS at ef8263c1
+## Claim 2: finding 8 followed to the end (Evidence 2) - PASS at ef8263c1 (carried from ef8263c: clean rebase, same tree at 708831c)
 
 Command: `python E/live-probe-ef8263c1.py <wt> <scratch> 8`; output `E/live-finding-8-ef8263c1.log`.
 
@@ -41,7 +45,7 @@ Command: `python E/live-probe-ef8263c1.py <wt> <scratch> 8`; output `E/live-find
 - `seat take s-me`, then the same watch command: `watch: f8 from cursor 1 for project, session:s-me; started the board (PID 30084)` / `board: watches the planning files`; still running 25 s later, lock `watch-f8/s-me.lock`; output holds `no seat`: False. The watcher started the board itself (no fake).
 - It ended only when another session took the seat (`the seat of f8 is another session's now; ended`).
 
-## Claim 3: finding 7 followed to the end (Evidence 3) - PASS at ef8263c1
+## Claim 3: finding 7 followed to the end (Evidence 3) - PASS at ef8263c1 (carried from ef8263c: clean rebase, same tree at 708831c)
 
 Command: `python E/live-probe-ef8263c1.py <wt> <scratch> 7a 7b`; output `E/live-finding-7-ef8263c1.log`. The Chief of Staff's thread holds the seat and its watcher, started by the printed command, started the board. 7a: Foreman `mcp:<uuid>`, `CHANTIER_HOST=t3code`. 7b: `mcp:launch:<hex>`, `CHANTIER_HOST` not set.
 
@@ -56,11 +60,11 @@ Other cells (`E/cells-1-7-ef8263c1.log`): whole `mcp:`, `mcp:launch:` and delega
 
 Steering switch (area 1): `python E/direct-switch-ef8263c1.py <wt> <scratch>`; `E/direct-switch-ef8263c1.log`: the Chief of Staff `mcp:<uuid>` claims with `<uuid>` -> `transcript mcp:<uuid>`, `steering direct: ...`, record `steering=direct`, `foreman_transcript='mcp:<uuid>'`.
 
-## Claim 4: the audit's claim match (Evidence 4) - PASS at ef8263c1
+## Claim 4: the audit's claim match (Evidence 4) - PASS at ef8263c1 (carried from ef8263c: clean rebase, same tree at 708831c)
 
 Command: `pytest test_eval_audit_readers.py -k claim_call -v` (in `E/tests-head-ef8263c1.log`): 6 passed: `mcp:<uuid>` with `<uuid>` and with the whole id found; `mcp:launch:<hex>` with `<hex>` and whole found; `s-unrelated` against `mcp:<uuid>` and against `<uuid>` not found. The test imports the checkout's `evals/kit/audit.py`. `git diff 9eabadb9 ef8263c1 -- evals/kit/audit.py` changes `claim_call` only.
 
-## Claim 5: tests (Evidence 5) - PASS at ef8263c1
+## Claim 5: tests (Evidence 5) - PASS at ef8263c1 (carried from ef8263c: clean rebase, same tree at 708831c)
 
 `E/tests-head-ef8263c1.log`:
 - `test_watcher_line_seat.py test_watcher_autostart.py test_eval_audit_readers.py -n auto` -> `91 passed`.
@@ -70,7 +74,7 @@ Before (`E/tests-before-base-9eabadb9.log`): the head's tests over `git archive 
 
 `git diff 9eabadb9 ef8263c1 -- .../test_watcher_autostart.py`: records a seat where the case needs one, and expects `take the seat first` where none is recorded; nothing else.
 
-## Claim 6: the area 3 cards at the head (Evidence 6) - PASS at ef8263c1
+## Claim 6: the area 3 cards at the head (Evidence 6) - PASS at ef8263c1 (carried from ef8263c: clean rebase, same tree at 708831c)
 
 `git show ef8263c1:<card>`:
 - `skills/chief-of-staff/SKILL.md`: "A line that says to take the seat first: take it, then start the watcher. A line that says the seat cannot be told: repair or take it first, another session's only on the user's word. At a reload, either one is only reported (the free or untold seat): nothing taken or started. A line `for the Foreman` is only a Foreman's."
@@ -79,22 +83,21 @@ Before (`E/tests-before-base-9eabadb9.log`): the head's tests over `git archive 
 - `topics/watcher-lines.md`, `topics/foreman-start.md` step 5, `references/foreman.md` "Heartbeat and watcher": as the specification's area 3 says (`git diff 9eabadb9 ef8263c1 -- skills/chantier/references`).
 - Not in the diff: `references/hosts/*.json`, the Griller's card, `hub/watch.py`, `watch_seat.py`, `watch_reads.py`, `watch_lines.py`.
 
-## Claim 7: the PR description as posted - PASS at ef8263c1
+## Claim 7: the PR description as posted - PASS at 708831c1
 
-Command: `pull_request_read` gsemet/chantier#562, `include: body`; head ef8263c1.
-- Sections, fold, tables, code block well formed; mermaid source follows `not_running_line`'s case order (rendering on the forge not viewed); no image.
-- Deliverables, Changes and Impacts agree with `git diff --stat 9eabadb9 ef8263c1` (18 files).
-- Test plan: 14/77 and 91 reproduced (Claim 5). `just check` 3702 passed, 39 skipped: `work/gates/check-ef8263c.log`; `just eval-dry-run` 34 of 34: `work/gates/dry-ef8263c.log`; both noted `pass` at ef8263c by `handoff` (these logs' first lines are the commands, not a SHA). Units `direct` 106/106 and `surface-board` 395/395: `work/coder/direct.log`, `surface.log`, carried from 42f623d as the description says.
-- Review box: `log CR-566`: `r1 approved at 7831e885..., committed as 42f623d...`, carried by the clean rebase.
-- Known gaps checked: `topics/direct-mode-switch.md` step 7 has no seat wording; `topics/seat.md` has no repair wording; `writer/lines.py:17` points at the `watch: not running` line's command; no test asserts the line with no host; `open` with no CR prints no such line and `status` does (`E/open-paused-ef8263c1.log`).
+Command: `pull_request_read` gsemet/chantier#562, `include: body, checks`; headSha 708831c198a33eb5e3a266f5f2530aefd2427c9f, base `main`, behindBy 0.
+- The posted body reads the same as `work/pr-body.md`. Sections, fold, tables, code block and mermaid source well formed (rendering on the forge not viewed); no image; no `STALE` or `UNVERIFIED` mark; role names outside Internal references are product terms of the change.
+- `git diff --stat origin/main...HEAD` (18 files) and the source, card and scenario diff agree with Deliverables, Changes and Impacts; the two printed line forms match `hub/autostart.py` (`TAKE_SEAT_FIRST`, `SEAT_UNTOLD`).
+- New Known gaps bullet (Windows scenario): `work/coder/direct.log` (106/106) and `surface.log` (395/395) are `--unit` runs; `work/gates/` holds no full Windows scenario; CI `just scenario (ubuntu-latest)` success; the Windows run as the stack top's is `AGENTS.md`'s stack rule and the steering note (CR-569).
+- Test plan SHAs: all `708831c`, each carried one with its source SHA; valid after the clean rebase above. Gate figures: `work/gates/check-ef8263c.log` (3702 passed, 39 skipped), `dry-ef8263c.log` (34 of 34). Review: `r1 approved at 7831e885, committed as 42f623d`.
+- Verified box: claims 1-6 carried, this claim judged at 708831c.
+- CI box: `checks` -> passed 5, pending 0, failed none: `just check` (ubuntu, macos, windows), `just scenario (ubuntu-latest)`, `just eval-dry-run (ubuntu-latest)`.
+- Known gaps' other bullets: as checked at ef8263c (carried from ef8263c: same tree).
 
 ## For the Driver (not failures)
 
-- The PR's base on the forge is now `main` (`behindBy 5`, draft). `git cherry origin/main ef8263c1`: the five base commits are already there as rebased copies (`-`), only ef8263c1 is new (`+`); the merge base is 0abd6260, so the branch wants its restack onto `main`. Not judged here.
-- `seat take` can print an arrival note (`another session wrote 1-inbox/...`) after the watch line, so the line is then not the last of that output. The CR does not touch the code that prints the note.
-- Boards started by the scratch watchers (the flow under test; detached, not host background tasks): 127.0.0.1:8766, PIDs 30084, 29984, 7696. Each stopped by itself when its seat left; PID gone and port silent. Watchers PIDs 7412, 26428, 21460, 7124, 23628: gone.
-- One of my commands was refused and did not run: "Claude Code's removal safety check denied this command; the user did not reject it. ... Dangerous rm operation on possibly-empty variable path: "$B/$T" in `rm -rf "$B/$T"`". It would have removed the tests folder of the scratch base copy before copying the head's tests over it; the removal was not needed and the command was rerun without it. My scratch folder `work/scratch/v566b` was removed at the end by its literal path.
-- One call of mine left the shell in a scratch folder under the CR folder (against `help session-shell`); the next call left it.
+- The PR is still a draft on the forge at the time of this read.
+- The notes of the pass at ef8263c are in `verifier/verify-ef8263c.md`; its note about the restack onto `main` is done.
 - Not proved: that a real T3 Code Foreman keeps its watcher running (the specification says so).
 
 VERIFIED

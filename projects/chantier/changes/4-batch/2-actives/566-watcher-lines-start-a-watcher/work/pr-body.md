@@ -94,7 +94,7 @@ With no seat, the line says to take it first. With another session's seat, a ses
 - [x] Evidence at `708831c` (carried from `ef8263c`): before with the source of the base, after with this change; each case of the table above run through the command line against throwaway projects, with made-up session ids
 - [x] Review: approved at `708831c` (carried from `42f623d`)
 - [x] Verified at `708831c` (carried from `ef8263c`)
-- [ ] CI green at the pushed head
+- [x] CI green at `708831c`: the five checks (`just check` on Linux, macOS and Windows, `just scenario` and `just eval-dry-run` on Linux)
 
 ## Internal references
 

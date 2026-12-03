@@ -41,7 +41,7 @@ The cause in the code: `writer/blocking.py` checks for a rebase, merge, cherry-p
 
 The edit made before the cycle (the control run) behaves as designed: `conflict`, `sync-conflict@1`, nothing published.
 
-The user's real planning surface was not read or touched.
+The study did not read or touch the user's real planning surface. Apart from it, the Chief of Staff ran a read-only check of the real surface on 2026-12-03: no commit of its 5085 (all refs) adds or removes a line starting with `<<<<<<< ` or `>>>>>>> `, no file is unmerged and the stash list is empty. There is nothing to repair there.
 
 ## What changes
 
@@ -50,18 +50,27 @@ The user's real planning surface was not read or touched.
 - **New blocked reason `unmerged`.** While the surface's index holds any unmerged path, inside or outside the writer's paths, a cycle is `blocked (unmerged)`: it adds, commits, fetches, integrates and pushes nothing. The text names at most three of the paths, as `staged` does.
   - The check sits in `blocking.py`, after `git-busy`: a rebase or merge in progress keeps today's reason.
   - It uses the read the writer already has, `git diff --name-only --diff-filter=U` (`Git.unmerged`), read NUL-separated so that no path is quoted. A failed read is a failed step, never "nothing unmerged".
+  - In the rebase-conflict path (`Writer._integrate`), the rebase is still aborted when this read fails; the failure is then raised, so no rebase is left in progress.
 - **`_commit` (`cycle.py`) stages and commits nothing while a path is unmerged.** This covers the same cycle that produced the stash conflict, for instance when its push is refused and the loop integrates again.
-- **Unchanged:** the cycle that makes the stash conflict still ends `blocked (git-error)` with `stash@{n}: …`, and the stash is never popped, applied or dropped.
+- **Unchanged:** the cycle that makes the stash conflict still ends `blocked (git-error)` with `stash@{n}: …`, and the stash is never popped, applied or dropped. Only the way out it shows changes (below).
 - **One episode, two lines.** From the stash conflict (or from the first cycle that sees unmerged paths) until the paths are resolved: exactly one `sync-blocked@1`, and exactly one `sync-resumed@1`, told only once nothing is unmerged and a cycle completes. No `sync-resumed@1` one cycle after the block, as today.
-- **Way out:** once the user or the Chief of Staff has resolved each file and run `git add` on it, the next cycle commits and pushes as usual.
+  - A failed step (`Failing.told`, `_finish`) and a precondition (`Writer.episode`, `_preconditions`) each tell their own pair of lines today. A stash conflict passes from the first to the second, so the two are joined: `unmerged` after that `git-error` tells no second `sync-blocked@1`, and its end tells one `sync-resumed@1`, not two.
+- **Way out**, by the user or the Chief of Staff, by where the file is:
+  - a file the writer publishes (`projects/`, the root configuration file, outside the project's checkout folders): resolve it, then `git add` it; the next cycle commits and pushes as usual;
+  - any other file of the surface: resolve it, `git add` it, then `git restore --staged` it. The resolved edit stays in the working tree for its owner, the writer does not commit it and does not turn `blocked (staged)`. Tried on git 2.56 in a throwaway repository: after the two commands the file is modified and unstaged with the resolved text, and the stash is still listed.
 
 ### The sentence (`hub/sync_text.py`)
 
-`WAY_OUT["unmerged"]`, shown on the `writer:` line and in the journal line, in substance: "resolve each file, then `git add` it; edits git set aside are in `git stash list`: tell the user where they are". No new journal type or field: `sync-blocked@1` already carries a free `reason`.
+Both are shown on the `writer:` line and in the journal line.
+
+- New `WAY_OUT["unmerged"]`, in substance: "resolve each file, then `git add` it (a file the writer does not publish: then `git restore --staged` it); edits git set aside are in `git stash list`: tell the user where they are".
+- `WAY_OUT["git-error"]` keeps what it says and also says, in substance: "resolve any unmerged file and `git add` it (a file the writer does not publish: then `git restore --staged` it)". The stash conflict's episode has one journal line, written with this reason, so that line must lead out.
+
+No new journal type or field: `sync-blocked@1` already carries a free `reason`.
 
 ### The doc (`docs/planning-modes.md`, the writer's section)
 
-One sentence: the writer never commits a file git holds unmerged; it is blocked until the file is resolved and added.
+One sentence: the writer never commits a file git holds unmerged; it is blocked until the file is resolved and added (a file it does not publish: added, then unstaged).
 
 ### The scenario case (`surface_writer` in `scenario/run_scenario.py`)
 
@@ -73,19 +82,27 @@ This setup was prototyped on a copy of the scenario: 3 runs of 3 passed 8/8 with
 
 ### Tests (`skills/chantier/scripts/cli/tests/`)
 
-One parametrized test beside the writer's cycle tests, on the existing rig (`writer_rig.py`), with the three ways to an unmerged file: an edit just before `merge_ff`, an edit just before `rebase`, and a hand `git stash pop` that conflicts. For each, after further cycles: the origin holds no marker and no new commit of that file; the state is `blocked`; the journal holds one `sync-blocked@1` and no `sync-resumed@1`; the stash is still there. After resolving and `git add`: the resolution is pushed and exactly one `sync-resumed@1` follows. The existing stash test (a file outside the writer's paths) still passes.
+One parametrized test beside the writer's cycle tests, on the existing rig (`writer_rig.py`), with the three ways to an unmerged file: an edit just before `merge_ff`, an edit just before `rebase`, and a hand `git stash pop` that conflicts. For each, after further cycles: the origin holds no marker and no new commit of that file; the state is `blocked`; the journal holds one `sync-blocked@1` and no `sync-resumed@1`; the stash is still there. After resolving and `git add`: the resolution is pushed and exactly one `sync-resumed@1` follows.
+
+The existing stash test (`test_a_stash_git_cannot_reapply_blocks_at_once_and_is_never_touched`, a file outside the writer's paths) goes on to resolve that file by hand with `git add` then `git restore --staged`: the writer is not blocked (neither `unmerged` nor `staged`), the resolved edit is still in the working tree and not committed, the stash is untouched, and the journal holds one `sync-blocked@1` and one `sync-resumed@1`.
+
+A case for the failed read: when the read of unmerged paths fails during a rebase conflict, the rebase is aborted and the cycle is a failed step.
 
 ## Decisions from the grill
 
 - Scope: this intermittent failure only (Q1). The writer change is in scope because ordering 2, the one CR-563's report shows, is a product defect on that path (Q2, Q3).
 - Fix where the cause is (Q3): both places have one. The case's ordering makes it fail; the writer's handling of what then happens publishes markers. No forced push, no `--no-verify`, no lost commit or change of the user's, no fallback.
-- No git command the writer does not already run is added, so `AGENTS.md`'s list of its commands does not change (Q3). The `pushurl` setting is the scenario's, on its own throwaway surface.
+- No git command the writer does not already run is added, so `AGENTS.md`'s list of its commands does not change (Q3): `git restore --staged` is typed by the user or the Chief of Staff, never run by the writer. The `pushurl` setting is the scenario's, on its own throwaway surface.
 - The failure was reproduced by forcing it, so Q4's fallback (only keep git's error text) does not apply; the scenario keeps git's error text anyway.
 - Evidence is repeated runs on Windows with git 2.56, with counts before and after (Q5).
+- No second listing of the changes just before the merge: the new guard ends such a late edit as `unmerged`, with nothing lost and nothing published (Q6). The cycle in which it happens is still `blocked (git-error)` (Q9).
+- Checking or repairing published files stays out of this CR; the Chief of Staff's check found nothing to repair (Q7).
+- A resolved file the writer does not publish leaves by `git add` then `git restore --staged`; a file in its paths keeps "resolve, then `git add`" (Q8).
+- The cycle that makes the stash conflict stays `blocked (git-error)`, and its way out also says to resolve and add any unmerged file (Q9).
 
 ## Out of scope
 
-- Narrowing the window in which an edit can land during an integration (for example, listing the changes again just before the merge). With this change the window ends in `blocked`, with nothing lost and nothing published.
+- Narrowing the window in which an edit can land during an integration (for example, listing the changes again just before the merge) (Q6). With this change the window ends in `blocked`, with nothing lost and nothing published.
 - Removing `--autostash`, or any other change to how the writer integrates.
 - Popping, applying or dropping a stash for the user.
 - Checking or repairing files already published with markers in a real surface.
