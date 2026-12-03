@@ -1,0 +1,146 @@
+## claude: no effort set (base)
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's)
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's)
+release-driver: agent=chantier:release-driver model=(its file's)
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's)
+verifier: agent=chantier:verifier model=(its file's)
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+On Claude Code this value acts only through your own Driver agent's file; the plugin's Drivers carry the shipped value.
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
+escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (claude-opus-5-5, Claude Opus 5.5); debugger opus (claude-opus-5-5, Claude Opus 5.5)
+fallback: (none)
+
+## claude: no effort set (head)
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+On Claude Code this value acts only through your own Driver agent's file; the plugin's Drivers carry the shipped value.
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
+escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (claude-opus-5-5, Claude Opus 5.5); debugger opus (claude-opus-5-5, Claude Opus 5.5)
+fallback: (none)
+
+## claude: coder effort low (head)
+exit 0
+playbook: chantier.yaml, chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) effort=low [surface project] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+On Claude Code this value acts only through your own Driver agent's file; the plugin's Drivers carry the shipped value.
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
+escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (claude-opus-5-5, Claude Opus 5.5); debugger opus (claude-opus-5-5, Claude Opus 5.5)
+fallback: (none)
+
+## claude: cr-driver effort default (taken back) (head)
+exit 0
+playbook: chantier.yaml, chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in surface project]
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+On Claude Code this value acts only through your own Driver agent's file; the plugin's Drivers carry the shipped value.
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
+escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (claude-opus-5-5, Claude Opus 5.5); debugger opus (claude-opus-5-5, Claude Opus 5.5)
+fallback: (none)
+
+## claude: effort not in the list (head)
+exit 2
+playbook: the configuration (chantier.yaml, chantier.yaml) is not valid (2 problems)
+chantier.yaml:6: role "coder": effort "huge" is not one of low, medium, high, xhigh, max
+chantier.yaml:6: role "coder": effort "huge" is not one of low, medium, high, xhigh, max
+
+## claude: control: an unknown model, same file (base)
+exit 2
+playbook: the configuration (chantier.yaml, chantier.yaml) is not valid (2 problems)
+chantier.yaml:6: role "coder": model "nope" is unknown on Claude Code; known: claude-opus-5-5 (Claude Opus 5.5), claude-sonnet-5-5 (Claude Sonnet 5.5), claude-haiku-5-5 (Claude Haiku 5.5)
+chantier.yaml:6: role "coder": model "nope" is unknown on Claude Code; known: claude-opus-5-5 (Claude Opus 5.5), claude-sonnet-5-5 (Claude Sonnet 5.5), claude-haiku-5-5 (Claude Haiku 5.5)
+
+## claude: control: an unknown model, same file (head)
+exit 2
+playbook: the configuration (chantier.yaml, chantier.yaml) is not valid (2 problems)
+chantier.yaml:6: role "coder": model "nope" is unknown on Claude Code; known: claude-opus-5-5 (Claude Opus 5.5), claude-sonnet-5-5 (Claude Sonnet 5.5), claude-haiku-5-5 (Claude Haiku 5.5)
+chantier.yaml:6: role "coder": model "nope" is unknown on Claude Code; known: claude-opus-5-5 (Claude Opus 5.5), claude-sonnet-5-5 (Claude Sonnet 5.5), claude-haiku-5-5 (Claude Haiku 5.5)
+
+## copilot: an effort on Copilot (head)
+exit 2
+playbook: the configuration (chantier.yaml, chantier.yaml) is not valid (1 problems)
+chantier.yaml:6: role "coder": Copilot cannot start an agent with an effort (references/hosts/copilot.json, row "effort-at-start"): remove "effort" for coder under hosts.copilot.roles
