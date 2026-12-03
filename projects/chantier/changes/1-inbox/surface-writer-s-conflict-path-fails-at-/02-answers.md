@@ -12,3 +12,5 @@ Destination: running batch batch-33.
 Spec critic: yes (the writer publishes every project's planning folder).
 
 Grilled enough: yes.
+- Q6 (taken for the owner) No second listing just before the merge: the new guard already ends such a late edit as `unmerged`, with nothing lost and nothing published.
+- Q7 (taken for the owner) Checking or repairing published files stays out of this CR. The Chief of Staff ran the read-only check on the real surface on 2026-12-03: no commit of its 5085 (all refs) adds or removes a line starting with `<<<<<<< ` or `>>>>>>> `, no file is unmerged, and the stash list is empty. Nothing to repair.
