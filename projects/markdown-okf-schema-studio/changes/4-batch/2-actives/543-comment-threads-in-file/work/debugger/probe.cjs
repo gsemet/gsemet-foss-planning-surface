@@ -238,6 +238,10 @@ async function run(browser, scenario, env) {
     await send({ type: "previewComments", threads: threads0 });
     await page.waitForFunction((w) => document.querySelectorAll("mark[data-okf-comment-thread]").length >= w, PERF547_SHAPE.threads, { timeout: TIMEOUT });
   }
+  if (process.env.PROBE_EDIT) {
+    await page.evaluate(() => document.querySelector("[data-sphinx-preview-edit-toggle]").click());
+    await page.waitForFunction(() => document.documentElement.getAttribute("data-sphinx-preview-edit-mode") === "on", undefined, { timeout: TIMEOUT });
+  }
   await atRest(page);
 
   const isSave = scenario.startsWith("save") || scenario === "shipped";
