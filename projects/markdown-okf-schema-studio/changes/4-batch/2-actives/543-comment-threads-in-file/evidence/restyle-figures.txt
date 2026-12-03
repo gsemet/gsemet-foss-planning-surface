@@ -1,0 +1,156 @@
+CR-543, SwRS-MDOKFSTUDIO-REVIEW-223: elements restyled (Chromium UpdateLayoutTree elementCount), 2026-12-03.
+Head 8a9df92f plus the uncommitted change; origin/main 8a9df92f. perf547 document, viewport 670x800.
+Prototypes are applied in memory by work/debugger/variants.cjs; no project file is changed.
+Reproduce: work/debugger/figures.sh (see work/debugger/diagnosis.md).
+
+## current change, read mode (shipped = what test/page/commentRestyle.test.ts plays)
+shipped | none => total 9 in 7 passes
+save-patch-first | none => total 24341 in 194 passes
+save-post-first | none => total 24197 in 194 passes
+save-patch-only | none => total 18594 in 147 passes
+identical | none => total 8677 in 48 passes
+edit-word | none => total 8676 in 48 passes
+edit-addline | none => total 18453 in 141 passes
+## current change, edit mode
+save-patch-first | none => total 28733 in 202 passes
+save-post-first | none => total 28607 in 203 passes
+save-patch-only | none => total 22242 in 155 passes
+identical | none => total 10877 in 50 passes
+edit-word | none => total 10876 in 50 passes
+edit-addline | none => total 21659 in 145 passes
+## each prototype alone, read mode
+save-patch-first | endline => total 18866 in 148 passes
+edit-word | endline => total 8676 in 48 passes
+edit-addline | endline => total 12961 in 95 passes
+save-patch-first | alllines => total 20130 in 147 passes
+edit-word | alllines => total 8676 in 48 passes
+edit-addline | alllines => total 14205 in 94 passes
+save-patch-first | inplace => total 24197 in 194 passes
+edit-word | inplace => total 5743 in 48 passes
+edit-addline | inplace => total 18311 in 141 passes
+save-patch-first | widthheld => total 7555 in 54 passes
+edit-word | widthheld => total 3161 in 2 passes
+edit-addline | widthheld => total 7166 in 47 passes
+save-patch-first | nofirstrule => total 23973 in 194 passes
+edit-word | nofirstrule => total 8652 in 48 passes
+edit-addline | nofirstrule => total 18433 in 141 passes
+save-patch-first | nolinecss => total 24341 in 194 passes
+edit-word | nolinecss => total 8676 in 48 passes
+edit-addline | nolinecss => total 18453 in 141 passes
+save-patch-first | keepplaced => total 24335 in 194 passes
+edit-word | keepplaced => total 8637 in 48 passes
+edit-addline | keepplaced => total 18447 in 141 passes
+## five prototypes, read mode
+shipped | alllines+inplace+widthheld+nofirstrule+nolinecss => total 9 in 7 passes
+save-patch-first | alllines+inplace+widthheld+nofirstrule+nolinecss => total 74 in 9 passes
+save-post-first | alllines+inplace+widthheld+nofirstrule+nolinecss => total 57 in 9 passes
+save-patch-only | alllines+inplace+widthheld+nofirstrule+nolinecss => total 46 in 8 passes
+identical | alllines+inplace+widthheld+nofirstrule+nolinecss => total 20 in 2 passes
+edit-word | alllines+inplace+widthheld+nofirstrule+nolinecss => total 23 in 2 passes
+edit-addline | alllines+inplace+widthheld+nofirstrule+nolinecss => total 37 in 2 passes
+## five prototypes, one left out, read mode
+save-patch-first | inplace+widthheld+nofirstrule+nolinecss => total 7032 in 54 passes
+save-post-first | inplace+widthheld+nofirstrule+nolinecss => total 7023 in 54 passes
+edit-word | inplace+widthheld+nofirstrule+nolinecss => total 23 in 2 passes
+save-patch-first | alllines+widthheld+nofirstrule+nolinecss => total 3185 in 9 passes
+save-post-first | alllines+widthheld+nofirstrule+nolinecss => total 3162 in 9 passes
+edit-word | alllines+widthheld+nofirstrule+nolinecss => total 3137 in 2 passes
+save-patch-first | alllines+inplace+nofirstrule+nolinecss => total 16611 in 147 passes
+save-post-first | alllines+inplace+nofirstrule+nolinecss => total 16594 in 147 passes
+edit-word | alllines+inplace+nofirstrule+nolinecss => total 5538 in 48 passes
+save-patch-first | alllines+inplace+widthheld+nolinecss => total 659 in 9 passes
+save-post-first | alllines+inplace+widthheld+nolinecss => total 455 in 9 passes
+edit-word | alllines+inplace+widthheld+nolinecss => total 228 in 2 passes
+save-patch-first | alllines+inplace+widthheld+nofirstrule => total 385 in 9 passes
+save-post-first | alllines+inplace+widthheld+nofirstrule => total 368 in 9 passes
+edit-word | alllines+inplace+widthheld+nofirstrule => total 23 in 2 passes
+## five prototypes, edit mode
+save-patch-first | alllines+inplace+widthheld+nofirstrule+nolinecss => total 3182 in 14 passes
+save-post-first | alllines+inplace+widthheld+nofirstrule+nolinecss => total 2978 in 14 passes
+save-patch-only | alllines+inplace+widthheld+nofirstrule+nolinecss => total 2519 in 12 passes
+identical | alllines+inplace+widthheld+nofirstrule+nolinecss => total 1348 in 4 passes
+edit-word | alllines+inplace+widthheld+nofirstrule+nolinecss => total 1860 in 4 passes
+edit-addline | alllines+inplace+widthheld+nofirstrule+nolinecss => total 1876 in 4 passes
+## six prototypes (and the hover sibling rules off), edit mode
+save-patch-first | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 1672 in 14 passes
+save-post-first | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 1990 in 14 passes
+save-patch-only | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 1517 in 12 passes
+identical | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 1348 in 4 passes
+edit-word | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 1366 in 4 passes
+edit-addline | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 1378 in 4 passes
+## six prototypes, read mode
+save-patch-first | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 74 in 9 passes
+save-post-first | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 57 in 9 passes
+save-patch-only | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 46 in 8 passes
+identical | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 20 in 2 passes
+edit-word | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 23 in 2 passes
+edit-addline | alllines+inplace+widthheld+nofirstrule+nolinecss+nohoversibling => total 37 in 2 passes
+## steps of one save, current change, read mode (style flushed after each step)
+       5  click Save (box sends)
+       1  result (box closes)
+    3010  morph: swap children
+       2  statusRegion
+     606  markWideTables
+    3711  widthMode
+      60  headingFold
+       5  threads: remove all
+     205  threads: place all
+    5507  content patch (rest)
+    5507  settle after patch
+     232  threads: place all
+    5515  settle
+## steps of one save, five prototypes, read mode
+       5  click Save (box sends)
+       1  result (box closes)
+       9  morph: swap children
+       2  statusRegion
+       9  threads: remove all
+      21  threads: place all
+      28  threads: place all
+## steps of one save, six prototypes, edit mode
+       5  click Save (box sends)
+       1  result (box closes)
+       7  morph: swap children
+       2  statusRegion
+     680  applyEditMode
+     660  widthMode
+       3  blankLines
+       9  threads: remove all
+      21  threads: place all
+     129  content patch (rest)
+      28  threads: place all
+     128  settle
+## ordering: the thread post before the content patch (state of the new thread at that moment)
+"renderMs":77
+"afterEarlyPost":{"mark":0,"badge":1,"orphan":0}
+## line attributes of the new render missing from the live page after the patch (0 = none)
+none: "staleLineAttributes":0
+none edit: "staleLineAttributes":0
+alllines,inplace,widthheld,nofirstrule,nolinecss: "staleLineAttributes":0
+alllines,inplace,widthheld,nofirstrule,nolinecss edit: "staleLineAttributes":0
+## final page content: lines differing between current and five prototypes (every element and attribute)
+edit-addline-edit: 0 of 7232
+edit-addline: 0 of 6185
+edit-word-edit: 0 of 7229
+edit-word: 0 of 6191
+identical-edit: 0 of 7229
+identical: 0 of 6191
+save-patch-first-edit: 0 of 7234
+save-patch-first: 0 of 6196
+save-patch-only-edit: 2 of 7221
+save-patch-only: 0 of 6183
+save-post-first-edit: 2 of 7234
+save-post-first: 0 of 6196
+## origin/main, read mode
+identical | none => total 8653 in 48 passes
+edit-word | none => total 8652 in 48 passes
+edit-word-nothreads | none => total 8616 in 47 passes
+edit-addline | none => total 18433 in 141 passes
+## origin/main, edit mode
+identical | none => total 10556 in 50 passes
+edit-word | none => total 10555 in 50 passes
+edit-addline | none => total 21361 in 145 passes
+## shipped test
+ℹ restyled 8 elements in 7 style passes (largest 2); the page has 3072 elements
+ℹ pass 1
+ℹ fail 0

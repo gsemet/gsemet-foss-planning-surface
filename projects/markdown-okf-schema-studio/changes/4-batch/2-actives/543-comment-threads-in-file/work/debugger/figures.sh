@@ -43,4 +43,4 @@ if [ -n "${BASE:-}" ]; then
   (cd "$BASE" && PROBE_EDIT=1 fnm exec --version-file-strategy recursive -- node --import ./scripts/register-myst-patches.mjs "$D/probe.cjs" "$BASE" identical,edit-word,edit-addline 2>&1) | grep -E '^===|rror' | sed -E 's/^=== [^|]*\| //; s/; largest [0-9]+//'
 fi
 echo "## shipped test"
-STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node scripts/node-test.mjs unit "out/test/page/commentRestyle.test.js" 2>&1 | grep -E 'restyled|^. (pass|fail) '
+STUDIO_REQUIRE_CHROMIUM=1 fnm exec -- node scripts/node-test.mjs unit "out/test/page/commentRestyle.test.js" 2>&1 | grep -E 'restyled|(pass|fail) [0-9]'
