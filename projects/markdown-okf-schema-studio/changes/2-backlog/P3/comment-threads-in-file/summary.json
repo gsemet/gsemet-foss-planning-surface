@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Review comment threads stored in the Markdown file",
-  "summary": "Grilled (issue 604) and specified: hidden COMMENT markers and a thread block in the Markdown replace new .comments.json threads, which stay read-only and move on first action; preview.showComments switches the whole feature. Gaps ruled; open: owner agreement on 4 approved StRS.",
+  "summary": "Grilled (issue 604) and specified, no open question: hidden COMMENT markers and a thread block in the Markdown replace new .comments.json threads, which stay read-only and move on first action; preview.showComments switches the whole feature; owner approved the 4 StRS changes.",
   "origin": {
     "kind": "github",
     "ref": "#604",
@@ -9,9 +9,9 @@
   },
   "sources": {
     "01-intent.md": "e5c67cdf10a3e54c8bf20940c19b755d859cbc291d6a7a7945856d7911964126",
-    "02-answers.md": "59cb068119b70f2cf39046678bbb32d7c6c92e8291939cd47cdc26184b245446",
-    "03-change-spec.md": "efd52a41ab4c994ddb788b7bd8a8df0eff8fc8c080ee491580c5433a55067e6c",
+    "02-answers.md": "f68be1c98e5e1bd543c7ce87b99f7f07c38b1e981c2160f33c150ecf126b6282",
+    "03-change-spec.md": "48ddf6057468b8bfe42b3f9cb3cdc229bd80982cfa7c69faea61148a0fcda30e",
     "intake/request.md": "899cbfaa202cab9c4724d7da5bc5f10321bfb8335bfb797c814b6a7c45210f55"
   },
-  "summarized": "2026-12-03T15:54:55Z"
+  "summarized": "2026-12-03T16:16:35Z"
 }
