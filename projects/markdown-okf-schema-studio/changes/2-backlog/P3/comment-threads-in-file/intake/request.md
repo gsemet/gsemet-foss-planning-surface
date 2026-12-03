@@ -1,4 +1,5 @@
 # Review comment threads stored in the document as HTML comments
+issue: https://github.com/gsemet/markdown-okf-schema-studio/issues/604
 
 Store the review comment threads in the Markdown file, as HTML comments, in place of the
 `.comments.json` file beside it. The owner calls it an important change of requirements. To grill.
@@ -66,3 +67,37 @@ runs, not made yet. So this change is not added to batch-09.
 - Existing `.comments.json` files: no migration (owner, above). To confirm: no longer read at all.
 - What the setting switches (the whole thread feature, or the storage), and its default: on.
 - The writing skill, the user documentation and the requirements to change.
+
+## GitHub issue 604 (2026-12-03)
+
+The owner, 2026-12-03, verbatim: "J'ai ouvert 2 tickets: 605 et 604. On va les griller pour les implémenter directement." The issue, verbatim:
+
+> ## Problem
+> 
+> Review threads created from a selection live in `<name>.comments.json`. Studio can relocate many anchors using the quote, context and old line numbers, but the Markdown and the sidecar can drift apart when a plain editor or an agent rewrites the document. Repeated text can also make a quote ambiguous.
+> 
+> ## Proposal
+> 
+> Make the Markdown file the source of truth for new review threads. Two hidden markers with the same stable thread ID delimit the selected range. A separate top-level HTML comment below the passage holds the thread, its resolution state and its messages (stable IDs, authors, timestamps and bodies). Ordinary Markdown readers should not display these markers or the thread metadata. Example, not a fixed grammar:
+> 
+> ```markdown
+> Select a sentence, then click **Comment**.
+> <!-- COMMENT:t1:start -->This passage is under review.<!-- COMMENT:t1:end -->
+> 
+> <!-- COMMENT:t1:thread
+> <comment id="c1" name="Ada" date="2026-12-03T13:00:00Z">
+> Can we clarify this passage?
+> </comment>
+> -->
+> ```
+> 
+> Studio already supports `<!-- THREAD ... -->` discussions at a single point ([Editing guide](https://github.com/gsemet/markdown-okf-schema-studio/blob/main/docs/user/editing.md)). Reuse the existing machinery where appropriate and define how the formats coexist.
+> 
+> ## Expected behavior
+> 
+> - Moving or rewriting the selected passage in any editor keeps the thread attached when both markers and the thread block are preserved. No sidecar or Studio-specific save event is required for the new format.
+> - If a thread remains but its anchors are missing, malformed, duplicated or ambiguous, preserve its messages and show the thread as orphaned with a diagnostic. Do not silently attach it elsewhere. If a rewrite deletes both markers and the thread block, recovery requires version history or a backup.
+> - Use safe block-level anchors for fenced code, diagrams and tables rather than inserting markers into syntax that would change the render. Ensure message text (including `-->`) cannot close the metadata block early or become rendered HTML.
+> - Creation, reply and resolve edit only the relevant source ranges and must not overwrite concurrent external saves. Keeping everything in one file makes Git changes reviewable, but does not eliminate merge conflicts.
+> - Provide a migration path for existing `.comments.json` threads that preserves IDs, authors, timestamps, messages, resolution state and orphaned threads. Do not guess missing anchors or silently remove sidecars.
+> 

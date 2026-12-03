@@ -1,0 +1,36 @@
+new head: 146e768040e1accf25f223c748bb8f94fdb82c15
+new tree:      b81326487beaaf181f88a59e648832d53fe8fadb
+4cd2203f tree: b81326487beaaf181f88a59e648832d53fe8fadb
+parent: 7b3a39948fe9d2e5df7d4d83a010cdd2296401d0
+origin/main: 7b3a39948fe9d2e5df7d4d83a010cdd2296401d0
+commits in origin/main..HEAD: 1
+diff 4cd2203f HEAD (files): 0
+LFS objects the new commit adds: 13
+rejected-clip oids (differ from the final ones): 13
+LFS oids in the new commit's whole tree: 332
+rejected oids referenced by the new commit's tree: 0
+rejected oids among the objects it adds: 0
+--- rejected oids:
+0387047707628c8e159ee1c5eacecdd184f12db2dd923551537814cbcd7c88e5
+1d033f0627e0cf83004b592a33972d4b20d84cbd9e76056f0d84f6d8a25c60d5
+427191801ca2408efd09ff6e0773ff3a13874aa038590026a26857886c6f3e1c
+4a257ee3e27ba3aa0af3a6b2b63e69aeb3589097c70d02c299e9242b28bef405
+4c155460337c5369abb6917105610f3115acadd07906444b728e13d4c6432b4f
+83822e49728eda978f0efe6fc83d66ce7298f99caf927cd5b0fa7d277222eded
+88b232f0b11c553af52d87d9a9da845e2e2cda7f476bf4c685bf415bb77d1cc9
+966686105343b3d0b1503814efffbad052224beef81267342cb180273eb415ea
+9ae3a76ad0752df93cf70c7a397ed418895e0b0d48603cd120395467601d63b7
+ad42c4005b775432b41504abef4309b4c5b47ee122fee69780cf42e537715db9
+b81c4f8fe8a82de2b9297351d2227b1a7a3b98512203ddb5668d1dcf1bf6b8a3
+d7ce988c1151ea6bdfb94636856270370eec51883b6992cbddbd152947080fdd
+f6b464c21f362bfcac9d0bf55c8e546adce47b312ba8a847be022892143dc74f
+--- git log
+146e768040e1accf25f223c748bb8f94fdb82c15 Gaetan SEMET 
+docs: add the draw.io and Excalidraw files feature clip
+
+Readers of the draw.io and Excalidraw pages see in a few seconds, close up,
+the two directives that include the files, Studio drawing both, and one file
+saved again and drawn again in the preview.
+
+Assisted-by: Claude:Sonnet-5.5
+

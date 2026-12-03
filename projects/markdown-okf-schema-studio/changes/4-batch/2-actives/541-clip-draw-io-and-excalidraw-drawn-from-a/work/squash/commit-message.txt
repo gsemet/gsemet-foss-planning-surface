@@ -1,0 +1,7 @@
+docs: add the draw.io and Excalidraw files feature clip
+
+Readers of the draw.io and Excalidraw pages see in a few seconds, close up,
+the two directives that include the files, Studio drawing both, and one file
+saved again and drawn again in the preview.
+
+Assisted-by: Claude:Sonnet-5.5
