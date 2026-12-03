@@ -42,7 +42,7 @@ Grade: 1
 - The command quotes the checkout path in both places: unquoted, it fails on a path with a space.
 - The step about a board left from an earlier run gives the stop command itself, for the user to run by hand: the sync instructions give it for one kind of board only.
 - The list of what the check does not cover also names a host that runs a copy of the plugin, which the check does not look at.
-- The correction on the run report says "the CLI the run's sessions and board ran": the run's own setup and audit tools ran from the checkout.
+- The correction on the run report says "the CLI the run's sessions and board ran": the run's own setup and audit tools ran from the checkout. It also dates the stale build (15:59Z on 2026-12-02), so that the time is not read as the day of the correction.
 - The size cap that a test puts on the Chief of Staff's start brief goes from 9,400 to 9,500 bytes, to hold the longer sentence.
 
 ## Known gaps
@@ -58,7 +58,7 @@ Grade: 1
 
 - `evals/README.md`: the new preparation step (head, sync, processes, served build), the reworded "no board left running" step, the T3 Code launch, the staged campaign, and the operator's rule at a merge.
 - The `real-foreman`, `real-direct`, `full`, `claude-planted` and `ticket-summary` runbooks point at the step.
-- Cards: the Chief of Staff's sentence for an eval, the main-checkout steps, and the sync moments.
+- Cards: the Chief of Staff's sentence for an eval, the main-checkout steps, and the sync moments (also in the Claude Code host page's row for the sync's permission rule).
 - `AGENTS.md` and `CONTRIBUTING.md`: the new sync moment and the one exception.
 - `evals/results/real-foreman-2026-12-03-run7.md`: a dated correction note.
 - Text checks: `test_card_homes.py`, the eval kit's `dry_run.py`, and the brief size cap in `test_brief_bytes.py`.
