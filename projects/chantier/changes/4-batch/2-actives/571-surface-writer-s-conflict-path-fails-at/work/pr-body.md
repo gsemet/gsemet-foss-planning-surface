@@ -16,7 +16,7 @@ The writer now refuses to commit anything while git holds a file unmerged, and s
 ```mermaid
 flowchart LR
   A[cycle] --> B{rebase or merge in progress?}
-  B -- yes --> C[blocked: git-busy]
+  B -- yes --> C[blocked, as before]
   B -- no --> D{any unmerged path?}
   D -- yes --> E[blocked: unmerged]
   D -- no --> F[commit, fetch, integrate, push]
@@ -26,6 +26,14 @@ How to leave `blocked (unmerged)`:
 
 - a file the writer publishes: resolve it, then `git add` it;
 - any other file of the surface: resolve it, `git add` it, then `git restore --staged` it, so the edit stays in the working tree and is not committed.
+
+Shown at `6aad16b` on Windows with git 2.56, on throwaway planning folders:
+
+| Check | Before | After |
+|---|---|---|
+| Edit before the merge or the rebase, or a conflicting `git stash pop` | markers reach the remote | blocked, nothing published |
+| Scenario case with a 6 s delay forced into its setup | `fatal: no rebase in progress` | passes |
+| Scenario case repeated: 20 runs one at a time, 48 six at a time | 0 of 60 failed (rare by nature) | 0 of 68 failed |
 
 ## Blast radius
 
@@ -70,12 +78,12 @@ A writer that meets an unmerged file now stays blocked until someone resolves it
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): the first-round tests failed on the base `4e5c55f`; the later ones each fail with their fix taken out
+- [x] New or changed tests (they fail on the previous code): 8 fail on the base `96d1a29` and pass at `6aad16b`
 - [x] Local gates at `6aad16b`: `just check` (3711 passed, 39 skipped), `just eval-dry-run` (34 of 34 cases)
-- [ ] Evidence: the writer's scenario case, with forced delays and repeated runs
+- [x] Evidence: before at `96d1a29`, after at `6aad16b`; the repeated-run count before was taken at `4e5c55f` and alone does not prove the fix
 - [x] Review: approved at `6aad16b` (carried from `5b0b942`)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `6aad16b`
+- [x] CI green at `6aad16b`
 
 ## Internal references
 

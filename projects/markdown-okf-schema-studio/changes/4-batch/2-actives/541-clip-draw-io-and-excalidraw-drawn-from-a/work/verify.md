@@ -1,245 +1,186 @@
 # Verification of CR-541
 
-Head: fea10a482f46d895c870955c84de86594ddb4c71
+Head: 4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661
 
-Base: origin/main a24b009b3cce1c4f30c613544c7628f4cca151df. PR #598 (draft). Commands ran from
-the worktree (`<worktree>`) unless said. `<CR>` is the CR folder, `C` is
-`docs/demo-video/clips/drawio-excalidraw-files`, `D` is `<CR>/work/clip/drawio-excalidraw-files`
-(the approved draft). Second pass, after the move c2e6f23..fea10a4. The first judgment is kept in
-`work/verifier/verify-c2e6f23.md`. Claims 1 and 7 are judged again at fea10a4; claims 2 to 6 are
-carried. No new take and no preflight run.
-Later passes: section 8, then section 9 (the description as reposted, current).
+Base: origin/main 7b3a39948fe9d2e5df7d4d83a010cdd2296401d0. PR #598 (draft). This is the judgment of
+the reworked 6.8 s clip; every claim below is judged again at 4cd2203, nothing is carried. The earlier
+judgments (of the rejected 7.4 s clip) are kept in `work/verifier/verify-fea10a4.md` and
+`verify-c2e6f23.md`. Commands ran from the worktree (`<worktree>`). `<CR>` is the CR folder, `C` is
+`docs/demo-video/clips/drawio-excalidraw-files`, `T` is the approved trial
+`<CR>/work/clip/rework/drawio-excalidraw-files`, `V` is `<CR>/work/verifier`.
 
-Result: the two claims that failed now pass, and the carried ones hold.
+Result: the clip, the take, the tests and CR-542's files pass. One claim fails: the posted PR
+description (claim 7), on one point that needs no code change.
 
-## 1. Head, move and commits: pass @ fea10a4
+## 1. The shipped clip against the approved trial: pass @ 4cd2203
 
-- `git rev-parse HEAD` -> fea10a482f46d895c870955c84de86594ddb4c71; `git status --porcelain | wc -l`
-  -> 0; `git ls-remote origin 'refs/heads/chantier/batch-11/cr-541*'` -> fea10a48... (pushed head)
-- Move: `git rev-parse c2e6f23^{tree} fea10a4^{tree}` -> 74f0bcb48a977cdfc86f5ae6e967cb5481152f08
-  twice; `git diff --stat c2e6f23 fea10a4` -> empty; parent still 57a88c97.
-- `diff <(git log -1 --format=%B c2e6f23) <(git log -1 --format=%B fea10a4)` -> only line 1:
-  `< test: check the draw.io and Excalidraw clip's storyboard, stage and docs pages`,
-  `> test: check the draw.io and Excalidraw clip, its stage and docs pages`
-- Subject lengths (`git log --format=%s origin/main..HEAD`) -> 69 (test), 55 (docs): both within the
-  71 of `git-commit-message.guidelines.md` rule 1. Body lines over 79 -> 0. Trailers:
-  `Assisted-by: Claude:Sonnet-5.5` twice, no Co-Authored-By.
-- `just check-no-merge-commits` -> "passed (2 commits since origin/main, no merge commit)"
-- `git fetch origin main; git rev-parse origin/main` -> a24b009b...;
-  `git merge-base --is-ancestor origin/main HEAD` -> contains
-- The specification (4.6) still prescribes the 78-character subject: the project rule wins, and the
-  departure is now reported (CR note of 2026-12-03, and the body's "Autonomous decisions").
+- `C/clip.md`: Length 6.8 s, 1280x720, 24 fps, captions word for word "Include **Excalidraw** and
+  **draw.io** from external files" (0 to 2.8 s) and "Agent or human edit files, they are **rendered
+  directly** in your Markdown" (2.8 to 6.8 s); zoom directives held to 6.8 s; mark 1 1.0-2.2 s; pan
+  2.4-3.2 s; mark 2 4.1-6.0 s. `C/scenario.mjs`: `ZOOM_TARGET = 2`; font 14 (the kit's, unset).
+- `diff T/scenario.mjs C/scenario.mjs` -> only the scrollbar tweak (a transparent `scrollbar-color`
+  painted in `setup`, with a same-layout check, and checked again at the end).
+  `diff -r T/stage C/stage` -> same.
+- `ffprobe -count_frames` on C: mp4 `h264,1280,720,24/1,163` 6.792 s; webm `vp9,1280,720,24/1,163`
+  6.792 s; gif `960,540,12/1,82` 6.83 s.
+- Every frame of trial and head compared (`V/scripts/r7-cmp.py`, then `r7-blur.py`, 8x8 block mean,
+  left of the scrollbar strip; output in `V/logs/r7-trial-vs-head.log`):
+  - mp4: over 12 only on frames 96 and 97 (the redraw); the other 161 frames max 8.5.
+  - webm: 96 and 97; and 14-15 on 1 to 4 blocks of frames 51, 142, 157, 161 (encoder noise).
+  - gif: frame 48 (the redraw); frames 35, 36, 79, 80 differ in tint only (below).
+- Redraw jitter: new flow first at frame 98 (4.083 s) in the head, frame 96 (4.000 s) in the trial;
+  head frames 94-97 identical to each other (old flow).
+- `r7-time.py` on the head mp4: camera moves frames 7-20 (zoom 0.29-0.83 s) and 59-76 (pan 2.46-3.17
+  s), loop cross-fade from 157 (6.54 s); mark 1 full from frame 29, gone after 52; mark 2 full from
+  102 to 140, gone by 144. No mark on the old flow (no orange pixel on frames 52-100; 94-97 equal
+  frame 95, which has none).
+- Opened: `V/evidence/r7-head-sheet.png` (28 head frames), `r7-mp4-a.png`, `r7-mp4-b.png` (trial |
+  head | difference): same pictures but the strip; zoomed to the end.
+- Observation, judged not a content change: in the GIF the caption pill (frames 35, 36) and the
+  Sketch/Share overlap of the loop cross-fade (79, 80) differ slightly in shade
+  (`r7-gif-flagged.png`, `r7-gif-crops.png`). MP4 and WebM match at those times, so it is the GIF's
+  128-colour palette.
 
-## 2. Shipped storyboard, scenario and stage match the approved draft: pass @ c2e6f23
-carried from c2e6f23: tree 74f0bcb4 is identical at fea10a4, so every file compared is the same; the CR drafts did not move
+## 2. No scrollbar at Studio's right edge: pass @ 4cd2203
 
+- `r7-crop.py`: the right-edge strip of every mp4, webm and gif frame of the head, opened: no thumb,
+  no arrows. Reference strips trial | head: `V/evidence/r7-mp4-right-ref.png`,
+  `r7-webm-right-ref.png`, `r7-gif-right-ref.png` (a dark bar in the trial strips where Studio's edge
+  is in view, none in the head's).
+- `r7-arrow.py`, contrast inside the arrow boxes on whole-window frames: mp4 trial 71 and 64, head 4
+  and 11; webm trial 63 and 56, head 7-8 and 8.
+- Opened: `C/poster.png`, `contact-sheet.png`, `first-last.png`, the 7 `C/frames/*.png`
+  (`V/evidence/r7-keyframes.png`): no scrollbar.
 
-- `diff $D/clip.md $C/clip.md` -> the only changed on-screen table row is beat 3's Time cell
-  ("3.83 s in take 4" -> "3.88 s in this take"); the other hunks are the alt text of
-  `redrawn.png` and the rewritten Review notes. No text, time, zoom or mark changed.
-- `diff $D/scenario.mjs $C/scenario.mjs` -> two comments, `readFileSync` and `read` replaced by
-  literals STAGE, DRAWIO, EXCALIDRAW, CHANGED, and the unused constant `DOCUMENT_LINES` removed
-  (`grep -n DOCUMENT_LINES $D/scenario.mjs` -> only its declaration, line 59). No action differs.
-- `grep -nE '^(export )?const (AT|ZOOM_TARGET)' $C/scenario.mjs $D/scenario.mjs` -> both:
-  `AT = { mark1: [0.3, 1.7], zoom: 1.7, mark2: [2.4, 3.3], write: 3.2, mark3: [4.4, 5.8],
-  zoomOut: 6.0, end: 7.4 }`, `ZOOM_TARGET = 1.75`
-- `diff -r $D/stage $C/stage && echo STAGE_SAME` -> STAGE_SAME
+## 3. No username or home folder: pass @ 4cd2203
 
-## 3. Committed outputs: pass @ c2e6f23
-carried from c2e6f23: identical tree: same committed outputs and LFS oids
+- Pictures looked at (claims 1 and 2): the title bar reads "design-notes.md - workspace - Visual
+  Studio Code"; no user name, no path.
+- `grep -IniE` for the user's names, `C:\Users`, `/Users/`, `/home/`, `AppData` over the 25 changed
+  files -> no hit; the same over the clip binaries -> no hit. `ffprobe` format tags: encoder and
+  "Made with Remotion 4.0.539" only.
+- Every picture kept in `V/evidence/` (r7-*) was opened: none shows either. Kept logs have home paths
+  replaced by `<home>`.
 
+## 4. A take of the committed clip folder from the head: pass @ 4cd2203
 
-`stat`, `sha256sum`, `ffprobe -count_frames`, `git cat-file -p HEAD:<f> | grep oid`:
+- Not a separate detached worktree: the kit ran from the clean CR worktree at 4cd2203, on a copy of
+  `C` in `<CR>/work/scratch/verify-take-r7/` (`diff -r` identical before the take),
+  `CLIP_SCRATCH=<tmp>/okfclip-v541`, no `--vsix`. The round's take data was not touched.
+- Before the take, a read-only process list: no Code.exe, node or ffmpeg running. After: none.
+  No process stopped; no background task started.
+- `node docs/demo-video/clip-kit/clip.mjs <copy> setup` -> exit 0, "setup done: VS Code 1.147.0
+  (pinned), extension 1.14.1 from marketplace, device scale 1.75"; `take` -> exit 0 at the first
+  attempt, "filmed 6.76 s, 2 screencast frames"; `render` -> exit 0, "storyboard ok: 6.8 s, playback
+  rate 0.99"; `check` -> exit 0, 20 ok lines (loop seam 0.99101, playback 0.994). Logs in the same
+  folder.
+- `V/evidence/r7-take-verify.json`: `passed: true`, redrawMs 767, redrawnAt 4.08, mark1At 1.01, panAt
+  2.41, writtenAt 3.31, mark2At 4.18, zoom scale 2, readingMode "off", groups 579 and 581 of 1161;
+  draw.io picture signature changed, Excalidraw's unchanged.
+- The tweak took effect: `scrollbarsBefore` html gutter 13, clientWidth 568, color
+  "rgb(207, 197, 178) rgb(245, 241, 232)"; `scrollbarsHidden` same gutter and width, color
+  "rgba(0, 0, 0, 0) rgb(245, 241, 232)". No scrollbar in the render.
+- Render against the committed clip (`V/logs/r7-take-vs-committed-cmp.txt`): redraw time and GIF
+  palette noise only.
+- Observation, for a later retake (not a defect of the committed clip): in this take the new flow
+  showed at frame 100 (4.167 s), not 98, so mark 2's faint fade-in began over the old flow for about
+  two frames (`V/evidence/r7-redraw-committed-vs-take.png`), and the take and `check` still passed.
+  `C/clip.md`, "Review notes", already says to look at frame 98 and take again.
 
-| File | Probe | Duration | Bytes | sha256 (equals the LFS oid) |
-| --- | --- | --- | --- | --- |
-| mp4 | h264 yuv420p 1280x720 24/1, 178 frames, one video stream | 7.416667 | 514636 | f6b464c2... |
-| webm | vp9 1280x720 24/1, 178 frames, one video stream | 7.417 | 359766 | 9ae3a76a... |
-| gif | 960x540, r_frame_rate 12/1, 89 frames | 7.41 | 1426162 | 4a257ee3... |
+## 5. Tests: pass @ 4cd2203
 
-- GIF loop: bytes after `NETSCAPE2.0` -> `0301000000` (loop count 0).
-- Budgets 10/3/3 MB: met.
-- `C/check.json`: `passed: true`, 20 of 20 lines ok, `extensionSource` "marketplace",
-  `extensionVersion` "1.14.1", `vscodeVersion` "1.147.0" pinned, device scale 1.75, win32.
-- `grep -rniE '<user name>|C:[\\/]|/Users/|/home/' C/check.json C/clip.md C/scenario.mjs C/stage`
-  -> 0 lines.
-
-## 4. Frames and look: pass @ c2e6f23
-carried from c2e6f23: identical tree: same MP4 and GIF the frames came from
-
-
-ffmpeg frames from the committed MP4 and GIF, each opened
-(`<CR>/work/verifier/evidence/mp4-*.png`, `committed-*.png`):
-
-- 0.0 s both directives left, both drawings in Studio; 1.0 s mark 1 around both directive blocks;
-  2.85 s zoomed, mark 2 around both drawings; 3.6 s old flow, caption 3 fading in; 4.0 s the
-  Review step is there with no mark; 5.1 s mark 3 around the flow; 7.0 s whole window with Review.
-- The sketch does not change. No pointer, tooltip, dirty tab, personal name, user name or path.
-- New flow first at 3.875 s; mark 3 fades in from about 4.42 s.
-
-## 5. The real flow, run once independently: pass @ c2e6f23
-carried from c2e6f23: identical tree: same clip folder, kit and Marketplace take; no new take asked
-
-
-Copy of `C` in `<CR>/work/scratch/verify-take/drawio-excalidraw-files` (`diff -r` -> identical).
-
-- `fnm exec -- node docs/demo-video/clip-kit/clip.mjs <copy> setup` -> "setup done: VS Code 1.147.0
-  (pinned), extension 1.14.1 from marketplace, device scale 1.75", exit 0
-- `... clip.mjs <copy> take` -> exit 0 at the first attempt, "filmed 7.45 s, 2 screencast frames"
-  (logs `setup.log`, `take.log` in `work/scratch/verify-take/`, home paths replaced by `<home>`)
-- `verify.json` (copy: `work/verifier/evidence/take-verify.json`): `passed: true`, redrawMs 682,
-  mark1At 0.31, zoomAt 1.71, mark2At 2.41, writtenAt 3.21, redrawnAt 3.9, mark3At 4.41,
-  readingMode "off", editor groups 579/581 of 1161 before and after, draw.io picture signature
-  7540:1166866272 -> 10255:1128441921, Excalidraw signature 101964:1997131905 unchanged,
-  unchanged files design-notes.md and diagrams/flow.excalidraw, changed diagrams/flow.drawio.
-- Screencast frames (`take-frame1.jpg`, `take-frame2.jpg`): original flow, then Review flow.
-- `git status --porcelain` empty before and after; HEAD unchanged. No process stopped.
-- Note: this take overwrote the kit's scratch `<tmp>/okfclip/drawio-excalidraw-files`. Take again
-  before any later `render` of the shipped clip.
-
-## 6. Docs pages and tests: pass @ c2e6f23
-carried from c2e6f23: identical tree and same base a24b009: same docs, tests and their inputs
-
-
-- `git diff origin/main..HEAD -- docs/user` -> one GIF image line each in `drawio.md` and
-  `excalidraw.md` (after the directive example of a file); no other text.
-- `git diff --shortstat origin/main..HEAD` -> 26 files, 1535 insertions, 1 deletion; none under
-  `src/`, `sphinx/`, `docs/releases-notes/`, and not `CHANGELOG.md` or README (count 0).
-- `just clip-kit-test` -> tests 58, pass 58, fail 0
+- `just clip-kit-test` -> exit 0, tests 70, pass 70, fail 0 (`V/logs/r7-clip-kit-test.log`).
 - `just compile` -> exit 0; `fnm exec -- node scripts/node-test.mjs unit
-  out/test/site/siteClips.test.js` -> 25 of 25 pass, with "the shipped draw.io page plays..." and
-  "the shipped Excalidraw page plays..."
-- Fail without the shipped clip files (copy of HEAD in a temp folder, clip folder removed): the two
-  site tests -> tests 2, pass 0, fail 2 ("AssertionError: the page holds the clip's video");
-  `storyboard.test.mjs` -> ERR_MODULE_NOT_FOUND on `clips/drawio-excalidraw-files/scenario.mjs`;
-  `check.test.mjs` -> tests 7, pass 6, fail 1 (same missing module).
+  out/test/site/siteClips.test.js` -> tests 27, pass 27, with the draw.io and Excalidraw page tests
+  (`r7-siteclips.log`).
+- Updated storyboard test on a `git archive HEAD` copy: `node --test
+  --test-name-pattern="drawio-excalidraw" .../storyboard.test.mjs` -> 2 of 2 pass
+  (`r7-storyboard-copy-head.log`); with `C/clip.md` replaced by `git show 77a68d6:C/clip.md` -> exit
+  1, "the shipped drawio-excalidraw-files clip.md reads as the clip the owner reviews", `7.4 !== 6.8`
+  (`r7-storyboard-old-clipmd.log`).
+- On a copy with the clip folder removed: the two site tests (run on an ignored copy under `out/`,
+  removed after) pass with the folder, then fail 2 of 2 without it, "the page holds the clip's video"
+  (`r7-noclip-site-control.log`, `r7-noclip-site.log`); `storyboard.test.mjs` ->
+  ERR_MODULE_NOT_FOUND on `scenario.mjs`; `check.test.mjs` -> tests 8, pass 7, fail 1
+  (`r7-noclip-storyboard.log`, `r7-noclip-check.log`).
+- `git status --porcelain | wc -l` -> 0 afterwards; HEAD unchanged.
+- Gate, not run again: `head -1 <CR>/work/gates/preflight-4cd2203f.log` ->
+  4cd2203f05f0fa7b77ffad121ca6c41fbcdfe661; line 2 "direct run of 'just preflight' by the cr-driver,
+  not 'chantier gate' (chantier.yaml names no long gate)"; "check: passed", "ci-static: passed",
+  "security-scan: passed for commit 4cd2203f... (blocking findings 0, failures 0)", "ci-security:
+  passed", "head after the run: 4cd2203f...; tracked or untracked changes: 0", "exit 0 after 574 s".
+  `out/reports/check/unit.log` -> tests 5889, pass 5881, fail 0, skipped 8; `clip-kit-test.log` ->
+  70, 70, 0. `out/reports/check/requirements-lint.log` -> "0 files would change".
+- `chantier log CR-541` shows no `chantier gate` pass: the driver's note "before push at 4cd2203:
+  just preflight: pass" and the ship line "no long gate passed at 4cd2203".
 
-## 7. PR #598 and its description: pass @ fea10a4
+## 6. CR-542's clip unchanged, main contained, commits: pass @ 4cd2203
 
-### Forge state, rendering and media
+- `git diff --name-only origin/main HEAD -- docs/demo-video/clips/diagram-files-mermaid-plantuml-vega
+  | wc -l` -> 0; `git rev-parse <both>:<that folder>` -> 01f0e72e2d1f01e5f4b67257b231af5add4e487a
+  twice. The hunks of the three shared test files only add or extend this change's lines; CR-542's
+  tests pass (claim 5).
+- `git rev-parse HEAD` = `git ls-remote origin 'refs/heads/chantier/batch-11/cr-541*'` = 4cd2203f...;
+  after `git fetch origin main`, `git merge-base --is-ancestor origin/main HEAD` -> contains
+  7b3a3994.
+- `just check-no-merge-commits` -> "passed (3 commits since origin/main, no merge commit)".
+- `git log --format=%s origin/main..HEAD` lengths 50, 69, 55; each commit has `Assisted-by:
+  Claude:Sonnet-5.5`; none has "Generated with Claude Code".
 
-- `gh pr view 598 --json ...` -> draft true, OPEN, base main, head fea10a48..., MERGEABLE, title
-  "docs: add the draw.io and Excalidraw files feature clip"
-- What changed in the body: GraphQL `userContentEdits` of PR 598, diff of the 08:17:21Z and
-  08:29:36Z versions -> raw and storyboard links moved to fea10a4; the five checked Test plan lines
-  renamed to fea10a4 with their carry; SHAs added in "What the clip proves" (paragraph and Windows
-  Proof cell); one sentence on a second take; a new "Autonomous decisions" section. Nothing else.
-- `gh api ... Accept: application/vnd.github.full+json --jq .body_html` -> 9 h2 headings (Summary,
-  Deliverables, Changes, Impacts, Blast radius, Test plan, What the clip proves, Known gaps,
-  Autonomous decisions), 1 img, 2 tables, 6 checkboxes of which 5 checked.
-- `curl -L` of the gif, mp4, webm at fea10a4 -> http 200, sha256 equal to the LFS oids
-  (4a257ee3..., f6b464c2..., 9ae3a76a...); the storyboard link -> http 200.
-- `grep` of the body for CR ids, batch, role names, STALE, UNVERIFIED -> 0. Only difference with
-  `<CR>/work/pr-body.md` is a trailing blank line.
-- `gh pr checks 598` -> security and visual-scope pass; static, static-windows, viewer-graph
-  pending. The "CI green" box is unchecked: CI is not claimed.
+## 7. PR #598 and its description: FAIL @ 4cd2203
 
-### "Autonomous decisions" (was missing): present and true
+### What fails
 
-- One clip, both directives, draw.io flow and Excalidraw sketch, violet Review step, sketch
-  unchanged: `diff C/stage/diagrams/flow.drawio C/stage/changed/flow.drawio` -> adds cell "Review"
-  (fillColor #e5dbff, strokeColor #7048e8) between draft and publish; claim 5: Excalidraw signature
-  and file unchanged. Agent ruling: `<CR>/02-answers.md` A1.
-- Installed from the Marketplace: `git show HEAD:C/check.json` -> extensionSource "marketplace",
-  extensionVersion "1.14.1" (A2).
-- GIF on the two pages under the file example: `git diff origin/main..HEAD -- docs/user` -> one
-  image line in each, right after the directive example of a file (A4).
-- No requirement added or changed: `git diff --name-only origin/main..HEAD -- requirements src
-  sphinx CHANGELOG.md docs/releases-notes skills README.md | wc -l` -> 0 (A6).
-- The script writes out the demo texts for the test: `C/scenario.mjs` exports STAGE, DRAWIO,
-  EXCALIDRAW, CHANGED as literals; `storyboard.test.mjs` compares each with its stage file.
-- Test commit title shortened for the 71 characters: claim 1 (69; spec 4.6 planned 78).
+"What the clip proves" states proofs and names no SHA, neither in its paragraph ("Proved by the take
+... (`check.json`: passed, all 20 lines)") nor in the host table's Windows Proof cell ("the take and
+`check.json`").
 
-### "What the clip proves" (proofs had no SHA): named, and true
+- `gh pr view 598 --json body --jq .body > V/r7-pr-body-posted.md`; then
+  `awk '/^## What the clip proves/{p=1} /^## Known gaps/{p=0} p' V/r7-pr-body-posted.md | grep -cE
+  '\b[0-9a-f]{7,40}\b'` -> 0 (the section is 10 lines); no "carried from" either.
+- `help verifier-description`: the description fails when "a proof does not name its SHA: the head,
+  or `carried from <sha7>` with its reason".
+- The same section failed on this point at c2e6f23 and was fixed at fea10a4
+  (`V/verify-c2e6f23.md`, `V/verify-fea10a4.md`); the rewritten body lost it.
+- Fix: name 4cd2203 in that paragraph and in the Windows Proof cell (the figures themselves are true,
+  below). Body only; no new commit or take.
 
-- The section now names fea10a4 for the committed results, the second take (carried from c2e6f23,
-  identical tree: claim 1) and the Windows Proof cell. macOS and Linux say "not proved".
-- `git show HEAD:C/check.json` -> passed true, 20 checks all ok, verifyPassed true, VS Code
-  "1.147.0". `git show HEAD:C/clip.md` -> groups 579 and 581 of 1161, new picture 0.61 s after the
-  write (609 ms in `<CR>/evidence/take-notes.json`), "passed, all 20 lines ok".
-- Second take, 682 ms: `<CR>/work/verifier/evidence/take-verify.json` -> passed true, redrawMs 682,
-  drawio signature changed, excalidraw signature unchanged. It ran on a copy of C:
-  `diff` of its stage and scenario.mjs with HEAD's -> STAGE_SAME, SCENARIO_SAME.
+### What passes
 
-### Test plan boxes renamed to fea10a4: carry true
+- `gh pr view 598 --json ...` -> OPEN, draft, base main, head 4cd2203f..., MERGEABLE, CLEAN. Posted
+  text equals `<CR>/work/pr-body.md` but one trailing blank line.
+- `body_html` -> 9 h2, 1 img (the GIF at the head), 2 tables, 6 checkboxes, all checked.
+- `curl -sL <url> | sha256sum` -> gif a3f3f89ea33b... (1780374 B), mp4 bf2f26d09d2a... (640672 B),
+  webm 309be5962945... (427475 B), each equal to the LFS oid of `git cat-file -p HEAD:<f>`;
+  storyboard link -> 200.
+- The table's captions and times match `C/clip.md` and claim 1 (Review step 4.1 s, outline to 6.0 s).
+- No "rejected" line; no "Generated with Claude Code"; no CR id, batch or role name; no local user
+  name or path.
+- Changes, Impacts, Blast radius: `git diff --name-status origin/main HEAD` -> the clip folder, the
+  two docs pages (one image line each), three test files; nothing under `src/` or `sphinx/`. The clip
+  binaries are `filter: lfs`. The two added markers are `@tests_req SwRS-MDOKFSTUDIO-CORE-095#S1`.
+- Test plan: tests fail without the clip files, and the local gate counts: claim 5. Review box: `chantier
+  log CR-541` -> "r7 inspector approved at 77a68d6...", "r7 approved at 77a68d6..., committed as
+  4cd2203f...": proved. CI box: `gh pr checks 598` -> checks, static, static-windows, security,
+  viewer-graph, visual-scope pass; visual, visual-2, integration, acceptance, stress skipping;
+  `gh run view 47115095641` -> headSha 4cd2203f..., success, attempt 1.
+- "seen 705 ms after the write": the round's take data
+  `<tmp>/okfclip/drawio-excalidraw-files/take/verify.json` -> passed true, redrawMs 705; also
+  `C/clip.md`. `C/check.json` -> passed true, 20 ok, VS Code 1.147.0, extension 1.14.1, marketplace.
+- Autonomous decisions: scrollbar transparent for the take only with no layout change (claim 4); GIF
+  on the two pages under the file example (`git diff origin/main HEAD -- docs/user`); Marketplace
+  install (`check.json`); stage texts exported and compared (claim 5); no requirement changed.
 
-- "same files, only a commit title differs": claim 1 (same tree, message differs in its subject).
-- Gate, not run again (identical tree): `head -1 <CR>/work/gates/preflight-c2e6f23a.log` ->
-  c2e6f23a0ae5f71d92a6b9dec0fe52de5881e35d; "check: passed", "ci-static: passed",
-  "security-scan: passed for commit c2e6f23... (blocking findings 0, failures 0)",
-  "ci-security: passed", "exit 0 after 641 s". Unit counts 5879/8/0 and clip kit 58: read at
-  c2e6f23, carried from c2e6f23: identical tree.
-- Tests, Requirements, Changelog lines: carried from c2e6f23: identical tree (claim 6).
-- Review box (`help verifier-review-box`): `chantier log CR-541` -> 08:05:28Z "r5 inspector approved
-  at a24b009...", 08:17:11Z "r5 approved at a24b009..., committed as c2e6f23...", 08:29:35Z
-  "move c2e6f23..fea10a4 (commit message only, tree 74f0bcb4 identical) inspector approved at
-  a24b009 and preflight pass carry". The box names a24b009: proved.
+## 8. Host matrix: pass @ 4cd2203
 
-### Rest of the body
+- Windows proved: claim 4 (own take) and `C/check.json` (`platform: win32`).
+- macOS and Linux: not proved here; the posted body's host table says "not proved" for both and
+  "Known gaps" says "macOS and Linux are not proved: the clip was filmed and checked on Windows only."
 
-- Summary, Deliverables table and alt text, Changes, Impacts, Blast radius, Known gaps: text
-  unchanged between the two versions; carried from c2e6f23: identical tree (claims 2 to 6).
+## Not claimed
 
-## 8. Closing pass on the posted description: pass @ fea10a4
+Motion, rhythm, reading time and the loop as watched were not judged: still frames and measurements
+only. The loop's cross-fade shows two pictures over each other, as `C/clip.md` says and as the
+approved trial did. Nothing was posted or edited on the forge; no commit, push or merge.
 
-The description alone, read from the forge. No take, no test or gate run.
-
-- `git rev-parse HEAD` and `gh pr view 598 --json headRefOid` -> fea10a482f46d895c870955c84de86594ddb4c71;
-  `git status --porcelain` empty; `git rev-parse origin/main` -> a24b009b..., equal to the merge base.
-- `gh api graphql ... userContentEdits` -> lastEditedAt 2026-12-03T08:29:36Z, the version judged in
-  claim 7; `diff <posted body> <CR>/work/pr-body.md` -> one trailing blank line only.
-- `body_html` -> 9 h2, 1 img, 2 tables, 6 checkboxes, 5 checked; the unchecked one is "CI green".
-- `curl -sL <raw url> | sha256sum` -> gif 4a257ee3..., mp4 f6b464c2..., webm 9ae3a76a..., equal to
-  `git cat-file -p HEAD:<f>` oids (the GIF opened in claim 4 is the one shown); storyboard -> 200.
-- `grep -niE 'CR-[0-9]|batch|driver|coder|inspector|verifier|foreman|chief|STALE|UNVERIFIED|<user>'`
-  on the body -> no line.
-- Requirements box, its command: carried from c2e6f23: identical tree.
-  `work/verifier/verify-c2e6f23.md` -> `just requirements-lint` exit 0, "0 indexes would change",
-  "0 files would change", status empty after; `work/coder/r5.md` -> `just requirements-update` ran,
-  0 files updated.
-- Review box: `chantier log CR-541` -> 08:05:28Z "r5 inspector approved at a24b009...": proved.
-- Figures: `<CR>/evidence/take-notes.json` -> redrawMs 609, newFlowFirstFrameInFinalMp4Seconds 3.875,
-  newFlowUnmarkedSeconds 0.525; beat times equal `git show HEAD:<C>/clip.md`.
-- `gh pr checks 598` -> security and viewer-graph and visual-scope pass; static and static-windows
-  pending. CI is not claimed by the body nor by this verdict.
-
-## 9. Short pass on the reposted description: pass @ fea10a4
-
-The description alone (posted 2026-12-03T08:59:25Z). Supersedes what sections 7 and 8 say about the
-unchecked "CI green" box, the carried "Local gates" box and the pending checks. No test, build,
-preflight or take run; nothing posted or edited on the forge.
-
-- Head: `git rev-parse HEAD` and `gh pr view 598 --json headRefOid` ->
-  fea10a482f46d895c870955c84de86594ddb4c71; `git status --porcelain | wc -l` -> 0;
-  `git merge-base --is-ancestor origin/main HEAD` (origin/main a24b009b, just fetched) -> exit 0;
-  PR OPEN, draft, base main, mergeStateStatus CLEAN.
-- Posted text equals `work/pr-body.md`: `gh pr view 598 --json body --jq .body`, CR stripped from
-  both, `diff` -> only `67a68`, one trailing blank line (5925 against 5924 bytes).
-- Changes since the version of section 8: GraphQL `userContentEdits`, 08:29:36Z against 08:59:25Z
-  -> only the "Local gates" line, the "CI green" line, and the removed "Generated with Claude Code"
-  footer (removed on purpose, by instruction: not a finding). All other text is unchanged, so the
-  judgments of sections 7 and 8 on it hold: carried from fea10a4: same head, same text.
-- "Local gates" box, `just preflight` run at fea10a4: `head -1 work/gates/preflight-fea10a48.log` ->
-  fea10a482f46d895c870955c84de86594ddb4c71; line 2 "direct run of 'just preflight' ..., not
-  'chantier gate' (chantier.yaml names no long gate)"; "check: passed", "ci-static: passed",
-  "security-scan: passed for commit fea10a48... (blocking findings 0, failures 0)",
-  "ci-security: passed", "preflight: visual, viewer-graph, integration, acceptance, report and
-  gallery stages skipped on Windows; CI runs them", "head after the run: fea10a48...; tracked or
-  untracked changes: 0", "exit 0 after 849 s".
-- Its counts, from the step logs that run left in the worktree: `out/reports/check/unit.log` ->
-  tests 5887, pass 5879, fail 0, skipped 8; `out/reports/check/clip-kit-test.log` -> tests 58,
-  pass 58, fail 0. The log's semgrep listing prints "14 blocking" for its WARNING rules; the scan's
-  own verdict is "0 ERROR, 14 WARNING" and "blocking findings 0", as the box says.
-- "CI green" box: `gh pr checks 598` -> static, static-windows, security, viewer-graph pass (also
-  visual-scope and checks); visual, visual-2, integration, acceptance, stress, report, gallery
-  skipping. `gh run view 47066946321 --json headSha,conclusion,attempt` -> headSha fea10a48...,
-  success, attempt 1.
-- Rendering: `body_html` -> 9 h2, 1 img, 2 tables, 6 checkboxes, 6 checked. `curl -sL` of the gif,
-  mp4, webm and storyboard links at fea10a4 -> http 200; media sizes 1426162, 514636, 359766 bytes,
-  equal to claim 3.
-- PR rules: `grep -niE` for CR ids, batch, role names, STALE, UNVERIFIED, user name, local paths on
-  the posted body -> no line. Sections follow `.github/PULL_REQUEST_TEMPLATE.md`; "Deliverables",
-  "Impacts" (no visual change, with its reason) and "Autonomous decisions" are as
-  `pull-request.guidelines.md` asks. Both changed boxes name fea10a4.
-
-VERIFIED
+NOT VERIFIED
