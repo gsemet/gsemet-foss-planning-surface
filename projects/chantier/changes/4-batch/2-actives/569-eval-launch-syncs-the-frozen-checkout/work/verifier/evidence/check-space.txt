@@ -1,0 +1,29 @@
+== s-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\s p\c\skills\chantier\scripts\cli\src\chantier
+served code is the checkout source
+[stderr]    Building chantier @ file:///<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s%20p/c
+      Built chantier @ file:///<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s%20p/c
+Installed 26 packages in 483ms
+   exit=0
+== s-ps [ps] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\s p\c\skills\chantier\scripts\cli\src\chantier
+served code is the checkout source
+   exit=0
+== s-copy-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/x arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\569-eval-launch-syncs-the-frozen-checkout\work\scratch\verifier\uc\archive-v0\fUTXf8UgcxRynKwR\Lib\site-packages\chantier
+served copy matches the checkout
+   exit=0
+--- control: the same command with the quotes around the placeholder removed (not the shipped command), same spaced path
+== u-bash [bash] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+[stderr] error: Failed to resolve `--with` requirement
+  cause: Distribution not found at: file:///<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s
+   exit=1
+== u-ps [ps] from=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c arg=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s p/c
+   cwd=<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier
+[stderr] error: Failed to resolve `--with` requirement
+  cause: Distribution not found at: file:///<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/569-eval-launch-syncs-the-frozen-checkout/work/scratch/verifier/s
+   exit=1
