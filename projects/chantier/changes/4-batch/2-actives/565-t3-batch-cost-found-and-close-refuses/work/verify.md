@@ -2,33 +2,13 @@
 
 Head: 7831e8856656a8a9e3ee93d8c6b48410f4e1f9c4
 
-Base: `0abd6260`. First verification. Result: **NOT VERIFIED**, on one sentence of the PR
-description (claim D1). Every specification point that was run behaves as written at the head. No
-code change is needed for D1: narrow the sentence and add a Known gap.
+Base: `0abd6260`. First verification. Result: **VERIFIED**. Every specification point that was
+run behaves as written at the head, and no claim of the PR description failed. Two remarks, not
+failures, are under "Remarks".
 
 All claims below were judged at `7831e885`; "base" means `0abd6260`. Commands are
 `chantier <args>` through the rig of [verifier/evidence/before-after.md](verifier/evidence/before-after.md)
 (made-up batches in scratch repositories). Paths below are masked as `<world>`.
-
-## Failed
-
-### D1. "What gets recorded and published is a pricing error's second, public wording, with no path, id or helper output, never the error's own text." (PR, Autonomous decisions): FAILED as worded (7831e885)
-
-- Command: Claude Code batch whose steering transcript has no priced call; `chantier pause --epoch 1`
-  (through `order drop`, `cancel`, `order done`), then read the planning folder.
-  [8-pause-keeps-error-text.txt](verifier/evidence/8-pause-keeps-error-text.txt)
-- Output, head:
-  `pause -> exit 0; planning files holding the transcript's full path: ['4-batch/STATUS.json', '4-batch/STATUS.md', '4-batch/batch.json']`
-  `batch.json summary[0]: Spent: unknown (no priced calls in Foreman transcript: <world>\cp\p\uuid-fore.jsonl)`
-- A batch must be paused before `close --unpriced`, so this is on the flag's own path. Those files
-  are in the planning folder, which is published.
-- Base gives the same output: not introduced by this change. The specification asks for no new
-  rule on `pause`, and its public wording covers the close's record, `batch-NN.md` and `Spent:`
-  lines, which pass (S4). The sentence says more than that.
-- Known gaps names two other unchanged places that keep a path (priced close, `--stopped`), not
-  this one.
-- What fixes it: limit the sentence to what an unpriced `close` records, and add a Known gap for
-  `pause`. Worth an item of its own: the path holds the home folder and the user name.
 
 ## Specification, run
 
@@ -110,7 +90,7 @@ All claims below were judged at `7831e885`; "base" means `0abd6260`. Commands ar
 - Run 7's Foreman: `rows with the bare id as thread id: 0`; `head thread_of(bare) is the mcp:
   thread: yes`; `head parts(bare) == parts(full): yes`; `priced: yes ... priced calls: 89; unpriced
   calls: 0`; `tasks the thread started: 9`, transcripts on disk 9. Base: `parts(bare) empty: yes`.
-- No chantier command ran on a real batch; nothing was written under T3 Code's folder by this check
+- This check ran no chantier command; it wrote nothing under T3 Code's folder
   beyond what a read-only SQLite open does.
 
 ## PR description, other claims (7831e885)
@@ -124,7 +104,9 @@ All claims below were judged at `7831e885`; "base" means `0abd6260`. Commands ar
 - Lookup graph: matches `T3Store._resolve` and S1.
 - Autonomous decisions: lookup (S1), codex thread (S2), floor refused (S3), usage texts only (S7),
   last figure not final (S5), current Foreman gone still refused (3-flag-limits, `current-gone`).
-  The public-wording one fails (D1).
+  The public wording: what an unpriced close writes into the published `batch-NN.json` and
+  `batch-NN.md` holds no path, id or helper output (S4). The two published places that can still
+  hold a path (a priced close's Chief of Staff cause, `stopped_agents`) are both in Known gaps.
 - Known gaps reproduced ([3](verifier/evidence/3-flag-limits.txt),
   [5](verifier/evidence/5-pages-gaps.txt)): current Foreman gone; priced close keeps the Chief of
   Staff's path; `--stopped` keeps the full path; `final cost <cause>` first line; non-object
@@ -150,3 +132,17 @@ All claims below were judged at `7831e885`; "base" means `0abd6260`. Commands ar
 - "`just scenario` passed on the same file contents before the commit": `work/scratch/r3-scenario.exit`
   is `scenario exit 0` (written 10:52); no changed file was modified after 10:29; commit 10:58. This
   rests on file times, the log records no tree hash.
+
+## Remarks (7831e885)
+
+- `pause` still records the error's own text, with the transcript's full path, in `4-batch/batch.json`
+  and the batch's STATUS files, base and head alike ([8](verifier/evidence/8-pause-keeps-error-text.txt)).
+  Those three files are git-ignored, so never published
+  ([11](verifier/evidence/11-pause-files-are-local.txt): `git-ignored=True`, three times), and the text
+  does not reach the archives (S4). The specification asks for no new rule on `pause`. The PR's
+  sentence "What gets recorded and published is ... never the error's own text" holds for what is
+  published; "What an unpriced close records" would say it with no doubt.
+- `evals/kit/audit.py:397`: a docstring still says `foreman transcript <uuid>`. Not a card, outside
+  the specification.
+
+VERIFIED
