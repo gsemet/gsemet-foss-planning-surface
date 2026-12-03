@@ -179,4 +179,27 @@ carried from c2e6f23: identical tree and same base a24b009: same docs, tests and
 - Summary, Deliverables table and alt text, Changes, Impacts, Blast radius, Known gaps: text
   unchanged between the two versions; carried from c2e6f23: identical tree (claims 2 to 6).
 
+## 8. Closing pass on the posted description: pass @ fea10a4
+
+The description alone, read from the forge. No take, no test or gate run.
+
+- `git rev-parse HEAD` and `gh pr view 598 --json headRefOid` -> fea10a482f46d895c870955c84de86594ddb4c71;
+  `git status --porcelain` empty; `git rev-parse origin/main` -> a24b009b..., equal to the merge base.
+- `gh api graphql ... userContentEdits` -> lastEditedAt 2026-12-03T08:29:36Z, the version judged in
+  claim 7; `diff <posted body> <CR>/work/pr-body.md` -> one trailing blank line only.
+- `body_html` -> 9 h2, 1 img, 2 tables, 6 checkboxes, 5 checked; the unchecked one is "CI green".
+- `curl -sL <raw url> | sha256sum` -> gif 4a257ee3..., mp4 f6b464c2..., webm 9ae3a76a..., equal to
+  `git cat-file -p HEAD:<f>` oids (the GIF opened in claim 4 is the one shown); storyboard -> 200.
+- `grep -niE 'CR-[0-9]|batch|driver|coder|inspector|verifier|foreman|chief|STALE|UNVERIFIED|<user>'`
+  on the body -> no line.
+- Requirements box, its command: carried from c2e6f23: identical tree.
+  `work/verifier/verify-c2e6f23.md` -> `just requirements-lint` exit 0, "0 indexes would change",
+  "0 files would change", status empty after; `work/coder/r5.md` -> `just requirements-update` ran,
+  0 files updated.
+- Review box: `chantier log CR-541` -> 08:05:28Z "r5 inspector approved at a24b009...": proved.
+- Figures: `<CR>/evidence/take-notes.json` -> redrawMs 609, newFlowFirstFrameInFinalMp4Seconds 3.875,
+  newFlowUnmarkedSeconds 0.525; beat times equal `git show HEAD:<C>/clip.md`.
+- `gh pr checks 598` -> security and viewer-graph and visual-scope pass; static and static-windows
+  pending. CI is not claimed by the body nor by this verdict.
+
 VERIFIED
