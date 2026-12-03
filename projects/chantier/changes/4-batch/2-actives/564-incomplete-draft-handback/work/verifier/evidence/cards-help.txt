@@ -1,0 +1,26 @@
+`chantier help <topic>`, code and cards at 3964965854f22564d949b5efc48bad84abad5023
+
+$ chantier help cr-handback
+topic cr-handback: the ready hand-back (cr-driver)
+--- references/topics/cr-handback.md ---
+# The ready hand-back
+
+- `handback <cr> ready <link>` is refused, one line per cause, without a PR recorded, without a passed long gate and a last verdict `VERIFIED` at the PR's head, when the worktree's head is not the one `ship` recorded, when the tree is dirty or the branch not pushed at that head, and when the text lacks the draft text of a PR left a draft on another base, or `gaps:` when the body's Known gaps lists one (both below). For these two alone, complete the text and hand back again, with no new `ship`, gate or `verifier`; for any other, fix the cause, `ship`, run the missing gate or a new `verifier`, hand back again.
+- `--no-gate "<rule>"` replaces the long gate check only, never the head, clean, pushed and verdict checks, and only where the project's rules declare none, exempt this CR, or name a pipeline job as the long gate; it quotes the rule (`help handback-gate-draft`).
+- Just before it, turn the PR ready (`gh pr ready`, `glab mr update --ready`) if its base is the default branch, then `ship <cr> <link>` again. On another base it stays a draft: `handback <cr> ready <link> draft on <base>: waits for <what>`.
+- When the body's Known gaps is not "None", the text ends with `gaps: <gap>; <gap>`, each the first sentence of its bullet as written in the posted body, in order, none added, none missing: `handback <cr> ready <link> gaps: …`, or `… draft on <base>: waits for <what>; gaps: …`, or `handback <cr> ready <link> gaps: <gap> --no-gate "<rule>"`. Quote the text in the shell: it holds `;`.
+- The CLI prints the state the CR is in (ready to merge, PR in draft, ready locally).
+- Blocked: `note <cr> "…"` first when your context is ending, then `handback <cr> blocked <reason>`; the forms are in `help handback-other`. Then end: ending frees your slot.
+exit: 0
+
+$ chantier help handback-refused
+topic handback-refused: a hand-back that is refused (cr-driver, release-driver)
+--- references/topics/handback-refused.md ---
+# A hand-back that is refused
+
+- `<cr> is ready` or `<cr> is blocked` (a refusal naming `take <cr> --note`): the CR was not taken back after its earlier hand-back. Keep the commits, the gate and the verdict, which bind to the head. Pass the refused line as printed to the steering session (`[driver <cr>→foreman] …`, by the host's means: `$CHANTIER host driver-hand-back`, in direct mode `driver-messages-steering-direct`), wait for its `taken back:` note, then hand back again.
+- `the worktree's head … is not the head ship recorded`: `ship` at this head, then the long gate and a new `verifier` given the move (unless the move was a clean rebase, whose pass and verdict carry), then hand back again.
+- `<cr> is merged: no Driver to hand it back`: the user merged the PR while you finished. Push nothing, edit nothing, retarget nothing, turn nothing ready or draft. `note <cr> "merged before the hand-back; left undone: <what>"` (`none` when nothing), pass the refused line as printed to the steering session, and end.
+- `… is a draft on <base>: the hand-back text names it` or `work/pr-body.md's Known gaps is not "None"`: the text lacks that part. When no other cause is refused, add each part named to the text (quoted in the shell) and hand back again with the same lease, with no new `ship`, gate or `verifier`.
+- Any other refusal is passed as printed, never worked around.
+exit: 0
