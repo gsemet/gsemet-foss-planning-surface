@@ -70,6 +70,7 @@ const FILES = {
 const CONTENT = "#sphinx-myst-preview-content";
 const EDIT_TOGGLE = "[data-sphinx-preview-edit-toggle]";
 const THEME_TOGGLE = "[data-sphinx-preview-theme-toggle]";
+const ANCHOR_BUTTON = "[data-sphinx-preview-anchor]";
 const DIRECTIVES = STAGE.split("\n").filter((line) => /^```\{(mermaid|uml|vega-lite)\} /u.test(line));
 const CAPTIONS = STAGE.split("\n").filter((line) => line.startsWith(":caption: ")).map((line) => line.slice(":caption: ".length));
 
@@ -403,6 +404,15 @@ export async function setup(t) {
   }
   if (state.theme !== "cream") throw new Error(`the page is not in the Cream theme (data-sphinx-preview-theme-mode is ${state.theme})`);
 
+  // The preview unanchored from the text editor with the toolbar's anchor button: by default the editor follows a scroll
+  // of Studio, and in this clip the text editor does not scroll. No setting changes.
+  const anchor = () => state.frame.locator(ANCHOR_BUTTON).first().getAttribute("data-anchor-mode");
+  if ((await anchor()) === "on") await state.frame.locator(ANCHOR_BUTTON).first().click();
+  for (let attempt = 0; attempt < 20 && (await anchor()) !== "off"; attempt++) await t.sleep(250);
+  const anchorMode = await anchor();
+  t.record("anchorMode", anchorMode);
+  if (anchorMode !== "off") throw new Error(`the preview stays anchored to the text editor (data-anchor-mode is ${anchorMode})`);
+
   // 5. The three drawings drawn.
   const limit = Date.now() + 30000;
   let found = await readDrawings(t);
@@ -528,6 +538,8 @@ export async function run(t) {
   const back = await drawingRects(t);
   t.record("backAt", { seconds: seconds(), top: back.scroll.top });
   if (back.scroll.top !== 0) throw new Error(`Studio is not back at the top at ${seconds()} s: scrollTop ${back.scroll.top}`);
+  const editorEnd = (await editorLines(page)).lines;
+  if (Math.abs(editorEnd[0].y - lines[0].y) > 0.5 || editorEnd[0].text !== lines[0].text) throw new Error("the text editor is not at the top at the end");
   const drift = Math.abs(back.drawings.mermaid.picture.y - top.drawings.mermaid.picture.y);
   if (drift > 0.5) throw new Error(`the Sankey is ${drift} px off its frame 0 place after the scroll back`);
   await until(AT.end);
