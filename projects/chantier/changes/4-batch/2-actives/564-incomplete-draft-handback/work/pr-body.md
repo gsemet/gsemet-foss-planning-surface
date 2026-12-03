@@ -16,7 +16,7 @@ What `handback ready` does with a pull request left a draft on another branch, w
 flowchart LR
   H["handback ready (driver.py)"] --> R["handback_refusals (driver_checks.py)"]
   R --> T["text_missing (handback_text.py, new)"]
-  T --> D["draft on another base: needs 'draft on <base>: waits for <what>'"]
+  T --> D["draft on another base: needs 'draft on #lt;base#gt;: waits for #lt;what#gt;'"]
   T --> G["Known gaps lists one: needs 'gaps: ...'"]
 ```
 
@@ -44,7 +44,7 @@ Grade: 2
 
 ## Known gaps
 
-- The next-step line still prints the hand-back command without these texts. A CR Driver that follows it is refused once; the refusal then names what to add.
+- The next-step line still prints the hand-back command without these texts. A CR Driver that follows it is refused once; the refusal then names what to add. The last step of the closing instructions names the known gaps but not the draft text, with the same effect.
 - Presence only. A text cut at `;` by an unquoted shell call is accepted when what is left is not empty.
 - A gap written as prose under Known gaps is not seen. The template asks for one bullet per gap.
 - No run with real agents has yet shown one reading the new refusals. An evaluation run would close this.
@@ -72,12 +72,12 @@ A ready hand-back that lacks a required text is refused with the part to add. A 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests: the refused inputs are accepted by the previous code and refused here, at `3964965`
 - [x] Local gates at `3964965`: `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
-- [ ] Evidence: before and after
+- [x] Evidence: before at `0abd626`, after at `3964965`: the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
 - [x] Review: approved at `3964965`
 - [ ] Verified
-- [ ] CI green
+- [x] CI green at `3964965`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
