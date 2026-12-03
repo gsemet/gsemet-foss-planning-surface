@@ -58,7 +58,8 @@ The maintainer agreed to these changes before the work; this pull request reques
 
 - `StRS-MDOKFSTUDIO-REVIEW-001`: threads are read from the document (a comments file stays
   readable); a thread with missing, duplicated or misordered markers is listed as orphaned with its
-  reason and kept.
+  reason and kept. Its rationale also loses the bullet "Writing a new comment is refused while the
+  file is not valid.": a new comment no longer writes a comments file.
 - `StRS-MDOKFSTUDIO-REVIEW-003`: a change is written into the open document as one undo step; no
   comments file is created; a thread of one moves into the document on its first action.
 - `StRS-MDOKFSTUDIO-REVIEW-012`: the setting turns review threads off entirely; it still hides the
@@ -70,8 +71,9 @@ The maintainer agreed to these changes before the work; this pull request reques
 
 Grade: **3**. It changes where review data is written (into users' Markdown files) and how the
 preview applies every live update. A revert restores the old code, but threads already written into
-documents would then show as nothing (they are HTML comments) and threads moved out of a JSON file
-would not return to it.
+documents stay in them: the previous preview shows each as three gray "comment" chips (start, end,
+and the block with its messages), not as a thread, and threads moved out of a JSON file do not
+return to it.
 
 ## Autonomous decisions
 
