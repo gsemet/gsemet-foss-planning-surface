@@ -1,0 +1,9 @@
+base test_cost_reading.py (0abd626, main checkout) against head 5f9ac1c CLI source (PYTHONPATH)
+chantier imported from C:\Users\<user>\Projets\chantier.worktrees\batch-33-CR-563\skills\chantier\scripts\cli\src\chantier\__init__.py
+>       check_status_shares_summary_and_pages(world)
+C:\Users\<user>\Projets\chantier\skills\chantier\scripts\cli\tests\test_cost_reading.py:333: 
+>       assert f"${each:.2f} so far" in page and "(../../STATUS.md)" in page and "- [x] Merged" in page
+E       AssertionError: assert ('$0.30 so far' in '# CR-101 Cost one\n\n✅ merged · [batch-01](../../STATUS.md)\n\n**Now:** Merged: its PR/MR.\n**Next:** Nothing.\n\n## ...er: `agent-CR-101`\n\n## D
+C:\Users\<user>\Projets\chantier\skills\chantier\scripts\cli\tests\test_cost_reading.py:129: AssertionError
+FAILED skills/chantier/scripts/cli/tests/test_cost_reading.py::test_the_levels_the_pages_the_pause_and_a_relay
+1 failed, 9 passed in 6.10s
