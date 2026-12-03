@@ -1,0 +1,69 @@
+===== head: unpriced close (steering thread gone after the figures were recorded)
+[head] status --refresh -> exit 0; recorded figures: [('CR-101', 0.0391, None), ('CR-102', 0.013, {'mystery-model': 1}), ('CR-103', None, None)]
+close --unpriced --yes -> exit 0 
+[unpriced] 261203-1020-101-t3-one: final_cost=False final_cost_unknown=True cost_usd=0.0391
+        STATUS.md Cost: $0.04, the last figure recorded, not final: the final cost is unknown.
+[unpriced] 261203-1020-102-t3-two: final_cost=False final_cost_unknown=True cost_usd=0.013
+        STATUS.md Cost: at least $0.01, the last figure recorded, not final: the final cost is unknown. 1 calls of mystery-model not priced.
+[unpriced] 261203-1020-103-t3-three: final_cost=False final_cost_unknown=True cost_usd=None
+        STATUS.md Cost: The final cost is unknown; no figure was recorded.
+
+===== priced close, base and head
+[base] status --refresh -> exit 0; recorded figures: [('CR-101', 0.0391, None), ('CR-102', 0.013, {'mystery-model': 1}), ('CR-103', None, None)]
+[base] close --yes -> exit 0 
+[base] 261203-1020-101-t3-one: final_cost=True final_cost_unknown=<absent> cost_usd=0.0391
+        STATUS.md Cost: $0.04.
+[base] 261203-1020-102-t3-two: final_cost=True final_cost_unknown=<absent> cost_usd=0.013
+        STATUS.md Cost: at least $0.01. 1 calls of mystery-model not priced.
+[base] 261203-1020-103-t3-three: final_cost=True final_cost_unknown=<absent> cost_usd=None
+        STATUS.md Cost: No figure yet.
+[head] status --refresh -> exit 0; recorded figures: [('CR-101', 0.0391, None), ('CR-102', 0.013, {'mystery-model': 1}), ('CR-103', None, None)]
+[head] close --yes -> exit 0 
+[head] 261203-1020-101-t3-one: final_cost=True final_cost_unknown=<absent> cost_usd=0.0391
+        STATUS.md Cost: $0.04.
+[head] 261203-1020-102-t3-two: final_cost=True final_cost_unknown=<absent> cost_usd=0.013
+        STATUS.md Cost: at least $0.01. 1 calls of mystery-model not priced.
+[head] 261203-1020-103-t3-three: final_cost=True final_cost_unknown=<absent> cost_usd=None
+        STATUS.md Cost: No figure yet.
+priced close, base == head (times masked): pages {'101-t3-one': True, '102-t3-two': True, '103-t3-three': True} record keys True batch-01.md True
+
+===== base: unreadable steering thread, `close --yes` (the page the CR changes)
+[base] status --refresh -> exit 0; recorded figures: [('CR-101', 0.0391, None), ('CR-102', 0.013, {'mystery-model': 1}), ('CR-103', None, None)]
+[base] close --yes -> exit 0
+[base-unknown] 261203-1021-101-t3-one: final_cost=True final_cost_unknown=<absent> cost_usd=0.0391
+        STATUS.md Cost: $0.04.
+[base-unknown] 261203-1021-102-t3-two: final_cost=True final_cost_unknown=<absent> cost_usd=0.013
+        STATUS.md Cost: at least $0.01. 1 calls of mystery-model not priced.
+[base-unknown] 261203-1021-103-t3-three: final_cost=True final_cost_unknown=<absent> cost_usd=None
+        STATUS.md Cost: No figure yet.
+
+===== direct batch, recorded steering transcript gone (record edited by hand)
+[base] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (Chief of staff transcript not found: <world>\cp\<world>-slug-r\uuid-direct.jsonl). Nothing was deleted.
+[base] close --unpriced --yes -> exit 2: usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+[head] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (Chief of staff transcript not found: <world>\cp\<world>-slug-r\uuid-direct.jsonl). Nothing was deleted.
+[head] close --unpriced --yes -> exit 0: Closed with its final cost unknown, on the user's word: the Chief of Staff transcript is not found
+[head]   cost_cause='the Chief of Staff transcript is not found'; 'uuid-direct' in record or md: False; projects folder in them: False
+
+===== Known gap: priced close whose Chief of Staff transcript is gone
+[base] close --yes -> exit 0; cost_usd=0.026
+[base]   receipt outside_unknown=Chief of staff transcript not found: <world>\cp\<world>-slug-r\uuid-chief.jsonl
+[base]   md: - Chief of Staff, whole session: unknown (Chief of staff transcript not found: <world>\cp\<world>-slug-r\uuid-chief.jsonl)
+[head] close --yes -> exit 0; cost_usd=0.026
+[head]   receipt outside_unknown=Chief of staff transcript not found: <world>\cp\<world>-slug-r\uuid-chief.jsonl
+[head]   md: - Chief of Staff, whole session: unknown (Chief of staff transcript not found: <world>\cp\<world>-slug-r\uuid-chief.jsonl)
+
+===== Known gap: meta is a list [base]
+close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore\subagents\agent-x1.jsonl:1). Nothing was deleted.
+close --unpriced -> exit 2: chantier: error: unrecognized arguments: --unpriced
+
+===== Known gap: meta is a list [head]
+close --yes -> exit 1: AttributeError: 'list' object has no attribute 'get'
+close --unpriced -> exit 1: AttributeError: 'list' object has no attribute 'get'
+
+===== Known gap: agent type Explore [base]
+close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore\subagents\agent-x1.jsonl:1). Nothing was deleted.
+close --unpriced -> exit 2: chantier: error: unrecognized arguments: --unpriced
+
+===== Known gap: agent type Explore [head]
+close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-fore\subagents\agent-x1.jsonl:1). Nothing was deleted. Fix that cause and run `chantier close` again. O
+close --unpriced -> exit 0: ["Spent: unknown: a Explore subagent's transcript in the Foreman session has an unreadable record"]

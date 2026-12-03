@@ -1,14 +1,11 @@
 Head: 28c98f51e5e050a9f44d46738b1bc4be18947623
 
-# CR-564 verification, third judgment (the posted description)
+# CR-564 verification, fourth judgment (the posted description, one box)
 
 Head `28c98f51e5e050a9f44d46738b1bc4be18947623` (`git rev-parse HEAD` in the worktree, `git status --short`
-empty; `gh pr view 555 --json headRefOid` gives the same). No code or head change since the second judgment
-(`verifier/verify-28c98f5-second.md`), which failed claim 6 alone. Claims 0 to 4 are carried from it. Claims 5, 6
-and 7 are judged now.
-
-Result: every claim passes. The description now names the whole stack under this branch, and its "CI green"
-box agrees with the forge.
+empty; `gh pr view 555 --json headRefOid` gives the same). Description pass only: no test and no gate run.
+Claims 0 to 5 are carried from the third judgment (`verifier/verify-28c98f5-third.md`). Claims 6 and 7 are
+judged now.
 
 ## 0. The move left the CR's commit unchanged: PASS (28c98f5)
 
@@ -101,6 +98,8 @@ carried from 3964965: the commit is unchanged and the base changed none of these
 
 ## 5. Gates and CI: PASS (28c98f5)
 
+carried from 28c98f5: judged at this same head by the third judgment (a description pass only now).
+
 `verifier/evidence/description-28c98f5-third.txt`.
 
 - `gh pr checks 555` -> exit 0: `just check` (ubuntu, macos, windows), `just eval-dry-run` and
@@ -111,42 +110,23 @@ carried from 3964965: the commit is unchanged and the base changed none of these
 
 ## 6. PR description against the diff at the pushed head: PASS (28c98f5)
 
-`verifier/evidence/description-28c98f5-third.txt`.
+`verifier/evidence/description-28c98f5-fourth.txt`.
 
 - `gh pr view 555 --json body` against `work/pr-body.md` -> identical.
-- The edit history (`userContentEdits`) shows two lines changed since the version judged second: the stack
-  sentence and the "CI green" box. The rest is the text that judgment found to agree with the diff.
-- Stack sentence, "on top of #556, which sits on #554, which sits on #553": `git log origin/main..HEAD` ->
-  `28c98f51` on `33a8fb0f` (head of #556) on `c5844541` (head of #554) on `5f9ac1c1` (head of #553) on
-  `0abd6260` (main). `gh pr view` -> #556's base is #554's branch, #554's base is #553's, #553's is `main`; none
-  is merged. "Only the last commit is this change": true.
-- "CI green at `28c98f5`", checked: agrees with `gh pr checks 555` (claim 5).
-- "Review: approved at `28c98f5` (carried from `3964965`)": `chantier log CR-564` ->
-  `r2 approved at 0abd6260..., committed as 3964965...`; the carry is the clean rebase of claim 0. This proves a
-  review happened, not the code.
-- "Verified" is unchecked, on purpose until this pass.
-- No `STALE` mark, no image. The Known gaps bullet on the Windows long scenario still holds.
-- `git diff --stat HEAD~1 HEAD` -> the 10 files that Changes lists.
+- `userContentEdits`: since the version judged third (10:19:26Z), the posted body (10:21:22Z) changes one line,
+  `- [ ] Verified` -> ``- [x] Verified at `28c98f5` ``.
+- The box is true: `chantier log CR-564` -> `10:21:04Z driver verdict result=VERIFIED head=28c98f51...`, and the
+  head is still 28c98f5.
+- The rest of the text: carried from 28c98f5: unchanged since the third judgment, which found it to agree with
+  the diff, the stack and the CI (`verifier/verify-28c98f5-third.md`, claim 6). No `STALE` mark.
 
 ## 7. PR description renders: PASS (28c98f5)
 
 `gh api repos/gsemet/chantier/pulls/555` (`application/vnd.github.full+json`): 10 headings, 1 table, 1 fold
-opened and closed, 1 Mermaid block, 6 task boxes (5 checked), no image; the three stack numbers are links.
+opened and closed, 1 Mermaid block, 6 task boxes (6 checked), no image; the three stack numbers are links; the
+"Verified at `28c98f5`" item renders as a completed task.
 
-The Mermaid block: carried from 28c98f5, the edit history shows it unchanged since the second judgment, which
-rendered it with Mermaid 11.17.2, securityLevel `strict`, in headless Chrome (not GitHub's own renderer;
-`verifier/evidence/pr-render-28c98f5.txt`):
-
-    NODE handback ready (driver.py)
-    NODE handback_refusals (driver_checks.py)
-    NODE text_missing (handback_text.py, new)
-    NODE draft on another base: needs 'draft on <base>: waits for <what>'
-    NODE Known gaps lists one: needs 'gaps: ...'
-
-## Not a failure, for the Driver
-
-- The "Verified" box can now be checked at `28c98f5`.
-- `references/topics/closing.md` step 4 says `handback ready <pr link>` with the gaps, and does not name the
-  draft text for a PR kept a draft. The description's first Known gap says so.
+The Mermaid block: carried from 28c98f5: the one changed line is outside it; rendered by the second judgment
+(`verifier/evidence/pr-render-28c98f5.txt`; Mermaid 11.17.2 in headless Chrome, not GitHub's own renderer).
 
 VERIFIED

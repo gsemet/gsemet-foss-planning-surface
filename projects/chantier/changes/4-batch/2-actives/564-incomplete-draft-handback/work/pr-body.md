@@ -78,7 +78,7 @@ A ready hand-back that lacks a required text is refused with the part to add. A 
 - [x] Local gates at `28c98f5` (carried from `3964965`): `just check` (3631 passed, 39 skipped) and `just eval-dry-run` (34 of 34 cases) pass
 - [x] Evidence: before at `0abd626`, after at `28c98f5` (carried from `3964965`): the real command on a draft with one known gap, accepted before, refused with both lines after, then accepted with the complete text
 - [x] Review: approved at `28c98f5` (carried from `3964965`)
-- [ ] Verified
+- [x] Verified at `28c98f5`
 - [x] CI green at `28c98f5`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

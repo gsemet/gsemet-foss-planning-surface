@@ -1,0 +1,8 @@
+[steering corrupt] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-steer.jsonl:1). Nothing was deleted.
+[steering corrupt] --unpriced --yes -> exit 0; cost_cause='the Foreman transcript has an unreadable record'; outside_unknown='the Chief of Staff transcript has an unreadable record'
+[steering corrupt]   private strings in json: []; in md: []
+[a Driver's corrupt] close --yes -> exit 2: error: cannot close batch-01: its final cost cannot be priced (unreadable Claude transcript record <world>\cp\p\uuid-drv.jsonl:1). Nothing was deleted.
+[a Driver's corrupt] --unpriced --yes -> exit 0; cost_cause="an agent's transcript has an unreadable record"; outside_unknown=None
+[a Driver's corrupt]   private strings in json: []; in md: []
+--- Chief of Staff's thread unreadable on a priced T3 batch: not a refusal
+close --yes -> exit 0; cost_usd=0.0911; outside_unknown="the Chief of Staff's thread: not in T3 Code's store"
