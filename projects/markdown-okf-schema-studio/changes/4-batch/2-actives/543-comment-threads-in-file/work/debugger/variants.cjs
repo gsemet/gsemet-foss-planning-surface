@@ -21,12 +21,14 @@ module.exports = (must) => ({
         '    "data-okf-definition-line", "data-okf-footnote-line", "data-okf-frontmatter-end-line", "data-myst-checkbox-line", "data-myst-radio-line"],',
         "] as const;"), f),
     },
-    // C3: a wide candidate whose content did not change keeps its verdict (prototype signature)
+    // C3: a wide candidate keeps its verdict while its text, image sizes, row handles and the widths are unchanged
+    // (prototype signature: without the row handles and widths, edit mode kept the read-mode breakout, 75px for 39px)
     widthheld: {
       "widthMode.ts": (s, f) => {
         s = must(s, "const measureWide = (): void => {", lines(
           "const verdictOf = new WeakMap<Element, string>();",
-          '  const signature = (w: Element): string => (w.textContent ?? "") + "|" + [w, ...Array.from(w.querySelectorAll("img"))].map((i: any) => i.naturalWidth ?? "").join(",");',
+          '  const signature = (w: Element): string => [w.textContent ?? "", [w, ...Array.from(w.querySelectorAll("img"))].map((i: any) => i.naturalWidth ?? "").join(","),',
+          '    w.getAttribute("data-okf-row-handles") === "true" || w.querySelector("[data-okf-row-handles=true]") ? "handles" : "", document.getElementById(contentId)?.clientWidth, document.documentElement.clientWidth].join("|");',
           "  const measureWide = (): void => {"), f);
         s = must(s, "clear(held);", lines(
           'for (const w of mode === "auto" ? wrappers ?? [] : []) if (decided.has(w) && verdictOf.get(w) === signature(w)) held.add(w);',

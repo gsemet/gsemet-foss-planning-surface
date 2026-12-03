@@ -273,7 +273,7 @@ async function run(browser, scenario, env) {
   const info = {};
   let lastContentHtml;
   if (process.env.PROBE_DOM && process.env.PROBE_EDIT) {
-    const handles = await page.evaluate(() => `tables ${document.querySelectorAll("#sphinx-myst-preview-content table").length} rowShift ${document.querySelectorAll("table[data-okf-row-shift]").length}`);
+    const handles = await page.evaluate(() => { const t = [...document.querySelectorAll("#sphinx-myst-preview-content table")]; const w = t[0].parentElement; const had = t[0].getAttribute("data-okf-row-shift"); t[0].removeAttribute("data-okf-row-shift"); const un = `unshifted left ${Math.round(t[0].getBoundingClientRect().left)} wrapper ${w.tagName}.${w.className} left ${Math.round(w.getBoundingClientRect().left)} width ${Math.round(w.getBoundingClientRect().width)} wstyle [${w.getAttribute("style")}] tstyle [${t[0].getAttribute("style")}]`; if (had) t[0].setAttribute("data-okf-row-shift", had); return `${un}; tables ${t.length} rowShift ${t.filter((x) => x.hasAttribute("data-okf-row-shift")).length} left<32 ${t.filter((x) => x.getBoundingClientRect().left < 32).length} lefts ${[...new Set(t.map((x) => Math.round(x.getBoundingClientRect().left)))]} widths ${[...new Set(t.map((x) => Math.round(x.getBoundingClientRect().width)))]}`; });
     info.beforeAction = handles;
   }
   await browser.startTracing(page, { categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "blink.user_timing",
