@@ -1,6 +1,6 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-561\.venv\Scripts\python.exe
-rootdir: C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-561
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- <home>\Projets\chantier.worktrees\batch-33-CR-561\.venv\Scripts\python.exe
+rootdir: <home>\Projets\chantier.worktrees\batch-33-CR-561
 configfile: pyproject.toml
 plugins: anyio-4.16.0, platformdirs-4.14.8, xdist-3.8.0
 collecting ... collected 39 items
