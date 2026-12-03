@@ -45,6 +45,14 @@ module.exports = (must) => ({
       if (!html.includes("[data-sphinx-source-line]")) throw new Error("no line selector found");
       return html.split("[data-sphinx-source-line]").join("[data-sphinx-source-file]");
     },
+    // C4 alternative: keep the first-block gap behind leading markers with sibling combinators
+    siblingfirstrule: (html) => {
+      const m = "[data-okf-comment-start], [data-okf-comment-end]";
+      const rule = `#sphinx-myst-preview-content > :where(${m}):first-child + :not(${m}), #sphinx-myst-preview-content > :where(${m}):first-child + :where(${m}) + :not(${m}) { margin-top: 40px; }`;
+      const out = html.replace(/#sphinx-myst-preview-content > :nth-child\(1 of[^{]*\{[^}]*\}/u, rule);
+      if (out === html) throw new Error("first-child rule not found");
+      return out;
+    },
     // test of the CR's new first-block rule
     nofirstrule: (html) => {
       const out = html.replace(/#sphinx-myst-preview-content > :nth-child\(1 of[^{]*\{[^}]*\}/u, "");
