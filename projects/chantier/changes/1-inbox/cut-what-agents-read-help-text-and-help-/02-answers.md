@@ -13,5 +13,11 @@ The items below without the owner's words are cautious defaults taken for the ow
 
 The owner's direction for the whole program (2026-12-03): « trouver les leviers pour minimiser les coûts sans perdre en précision. Je peux admettre un temps d'exécution un peu plus long. » A saving that loses precision (verification, review, audit, a rule) is not one; a longer run is acceptable when it costs less.
 
+The writer's questions, 2026-12-03, taken for the owner:
+help-cut-Q5: yes, a guard so the saving is not lost again: a test holds each help topic's size at the head as its cap, so none grows without that figure being changed in the same PR.
+help-cut-Q6: "help requests under 60" counts `help` calls and `--help` calls together (297 in run 8).
+help-cut-Q7: `inspector-audit` may move into the inspector's card, only if that card's start text does not grow overall and no check of the audit is lost.
+
 Spec critic: yes, role contracts and CLI behaviour across all roles
-Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.
+The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
+Destination: running batch batch-33.

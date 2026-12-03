@@ -22,5 +22,17 @@ cost-eval-Q8: the Driver's "about 40" model calls is checked as at most 45.
 cost-eval-Q9: every closing eval is compared with run 8 (the fixed reference) and, once there is one, with the previous batch's closing eval.
 cost-eval-Q10: the characters read are compared with run 7 as the request says (the stricter figure), its stale CLI build said beside it.
 
+The owner, 2026-12-03: « Tant pis pour copilot. Concentre toi sur clôturer ce batch avec tout ça et trouver des solution pour baisser les coûts. »
+Spec-critic fixes to apply (next writer run), none touching behaviour:
+- Add to the figures the quality verdicts (audit, judge, inspection rounds, NOT VERIFIED) and the wall-clock time (cost-eval-Q7), and an `audit-judge` target for `help-cut`.
+- Apply cost-eval-Q8, Q9 and Q10 and remove the questions section.
+- The privacy guard exits 1; exit 2 stays for usage errors and an unreadable workspace.
+- Count `note`, `phase` and `lease` calls per Driver.
+- Per Driver, print the transcript id (never a path) and the record that holds the effort.
+- The `light-start` target also accepts the limit written down with its proof.
+- A baseline may come from a run that does not count, its audit result recorded in the file; `--save` after a closing eval is due whatever its verdict.
+- Name the effort field where the study found it (top level of the assistant record); the dry run stages the T3 Code form and a Claude form without it, which reads unknown.
+
 Spec critic: yes, it fixes how every later cost change is judged and spans the eval kit and the project's rules
-Destination: next batch (3-ready). One stack batch with the other seven CRs of 2026-12-03; the batch ends with the cost eval.
+The owner, 2026-12-03: « Non ferme pas le batch. » The eight CRs of that day join batch-33 as a stack, which ends with the cost eval.
+Destination: running batch batch-33.
