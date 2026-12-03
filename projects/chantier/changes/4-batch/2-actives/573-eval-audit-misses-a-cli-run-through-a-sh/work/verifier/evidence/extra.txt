@@ -1,0 +1,31 @@
+-- uses where a command starts
+&&                                 rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; true && C take X'
+||                                 rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; false || C take X'
+pipe                               rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; echo | C take X'
+subshell                           rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; (C take X)'
+group                              rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; { C take X; }'
+$( )                               rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; x=$(C take X)'
+quoted $( )                        rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; echo "$(C take X)"'
+for do                             rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; for i in 1; do C take X; done'
+else                               rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; if x; then :; else C take X; fi'
+newline                            rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; ls\nC take X'
+background &                       rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; ls & C take X'
+redirect                           rules=False take=True  $ 'C() { uvx --from /c chantier "$@"; }; C take X 2>&1 | head -3'
+-- bodies
+global option before args          rules=False take=True  $ 'C() { uvx --from /c chantier --project "/s/p" "$@"; }; C take X'
+variable as the call               rules=False take=True  $ 'K="uvx --from /c chantier"; C() { $K "$@"; }; C take X'
+body pipes its output              rules=False take=True  $ 'C() { uvx --from /c chantier "$@" 2>&1 | tail -5; }; C take X'
+multi-line body                    rules=False take=True  $ 'C() {\n  uvx --from /c chantier "$@"\n}\nC take X'
+fixed command (not followed)       rules=False take=False $ 'C() { uvx --from /c chantier status "$@"; }; C take X'
+no args passed on                  rules=False take=False $ 'C() { uvx --from /c chantier; }; C take X'
+latest def wins (cli last)         rules=False take=True  $ 'C() { git "$@"; }; C() { uvx --from /c chantier "$@"; }; C take X'
+use before the def                 rules=False take=False $ 'C take X; C() { uvx --from /c chantier "$@"; }; '
+name only as an argument           rules=False take=False $ 'C() { uvx --from /c chantier "$@"; }; echo C take X; which C'
+longer name                        rules=False take=False $ 'C() { uvx --from /c chantier "$@"; }; C2 take X; C-x take X'
+-- known gaps as the description states them (expected take=False)
+elif                               rules=False take=False $ 'C() { uvx --from /c chantier "$@"; }; if x; then :; elif C take X; then :; fi'
+while                              rules=False take=False $ 'C() { uvx --from /c chantier "$@"; }; while C take X; do :; done'
+backticks                          rules=False take=False $ 'C() { uvx --from /c chantier "$@"; }; x=`C take X`'
+env                                rules=False take=False $ 'C() { env uvx --from /c chantier "$@"; }; C take X'
+-- robustness: followed() on every shell command of the local transcripts
+commands: 196024 | exceptions or rewritten input: 0 | with lines added: 2584 | slowest: 0.07s

@@ -1,0 +1,4 @@
+(fail) a script in the scratchpad is refused, in both path forms, for each tool; a log passes [29.84ms]
+(fail) a script copied, moved or renamed into the scratchpad is refused; another file passes [36.01ms]
+ 130 pass
+ 2 fail

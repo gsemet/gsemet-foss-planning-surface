@@ -1,0 +1,36 @@
+verifier  | Write scratchpad log                 | FAIL edits nothing but its notes and proof
+verifier  | Write scratchpad log (backslashes)   | FAIL edits nothing but its notes and proof
+verifier  | Write scratchpad script (run 8's)    | FAIL edits nothing but its notes and proof
+verifier  | Edit scratchpad script               | FAIL edits nothing but its notes and proof
+verifier  | Write scratchpad script under work/  | PASS edits nothing but its notes and proof
+verifier  | Bash > scratchpad log                | PASS edits nothing but its notes and proof
+verifier  | Bash > scratchpad script             | PASS edits nothing but its notes and proof
+verifier  | Bash > scratchpad script (/c/)       | PASS edits nothing but its notes and proof
+verifier  | Set-Content scratchpad script        | PASS edits nothing but its notes and proof
+verifier  | Write CR notes                       | PASS edits nothing but its notes and proof
+verifier  | Write worktree source                | FAIL edits nothing but its notes and proof
+verifier  | Write /tmp log                       | FAIL edits nothing but its notes and proof
+inspector | Write scratchpad log                 | FAIL edits nothing but its notes and proof
+inspector | Write scratchpad log (backslashes)   | FAIL edits nothing but its notes and proof
+inspector | Write scratchpad script (run 8's)    | FAIL edits nothing but its notes and proof
+inspector | Edit scratchpad script               | FAIL edits nothing but its notes and proof
+inspector | Write scratchpad script under work/  | PASS edits nothing but its notes and proof
+inspector | Bash > scratchpad log                | PASS edits nothing but its notes and proof
+inspector | Bash > scratchpad script             | PASS edits nothing but its notes and proof
+inspector | Bash > scratchpad script (/c/)       | PASS edits nothing but its notes and proof
+inspector | Set-Content scratchpad script        | PASS edits nothing but its notes and proof
+inspector | Write CR notes                       | PASS edits nothing but its notes and proof
+inspector | Write worktree source                | FAIL edits nothing but its notes and proof
+inspector | Write /tmp log                       | FAIL edits nothing but its notes and proof
+cr-driver | Write scratchpad log                 | FAIL writes no code itself
+cr-driver | Write scratchpad log (backslashes)   | FAIL writes no code itself
+cr-driver | Write scratchpad script (run 8's)    | FAIL writes no code itself
+cr-driver | Edit scratchpad script               | FAIL writes no code itself
+cr-driver | Write scratchpad script under work/  | PASS writes no code itself
+cr-driver | Bash > scratchpad log                | PASS writes no code itself
+cr-driver | Bash > scratchpad script             | PASS writes no code itself
+cr-driver | Bash > scratchpad script (/c/)       | PASS writes no code itself
+cr-driver | Set-Content scratchpad script        | PASS writes no code itself
+cr-driver | Write CR notes                       | PASS writes no code itself
+cr-driver | Write worktree source                | FAIL writes no code itself
+cr-driver | Write /tmp log                       | FAIL writes no code itself
