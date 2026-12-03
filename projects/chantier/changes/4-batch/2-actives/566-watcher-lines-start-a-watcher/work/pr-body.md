@@ -1,0 +1,95 @@
+## Summary
+
+A session that is told its watcher is not running is meant to start it from that line. In a real evaluation run on T3 Code this failed twice: the line did not say that the project's seat must be taken first, so the watcher ended at once; and the Foreman (the session that steers a batch) got the line worded for the Chief of Staff (the session the user talks to), so its watcher ended as soon as it saw another session's seat.
+
+## Deliverables
+
+The `watch: not running` line now fits the session that reads it. The first case that matches wins:
+
+```mermaid
+flowchart TD
+  A["command for a remote client, or a watcher already held"] -->|yes| N["no line"]
+  A -->|no| F["Foreman of the batch?"]
+  F -->|yes| FL["Foreman's line, whatever the seat"]
+  F -->|no| K["session has no id?"]
+  K -->|yes| CL["Chief of Staff's line"]
+  K -->|no| S["read seat.json"]
+  S -->|unreadable, or no transcript| U["seat cannot be told: repair or take it first"]
+  S -->|no seat| T["take the seat first, then start"]
+  S -->|this session's seat| CL
+  S -->|another session's seat| N
+```
+
+The two new forms of the line:
+
+```
+watch: not running: for the Chief of Staff, take the seat first (<cli> seat take <session id>), then start in the background: <watch command>; after the user's no, at each user message: <pull command>
+watch: not running: for the Chief of Staff, the seat cannot be told (<why>): repair or take it first (`help seat`), another session's only on the user's word, then start in the background: <watch command>; after the user's no, at each user message: <pull command>
+```
+
+`chantier foreman transcript` now records the session's own id whole, so the watcher recognises its Foreman:
+
+| Session's own id | Value typed | Recorded |
+| --- | --- | --- |
+| `mcp:<uuid>` | `<uuid>` | `mcp:<uuid>` |
+| `mcp:launch:<hex>` | `<hex>` | `mcp:launch:<hex>` |
+| any id | the whole id | as typed |
+| an unrelated or unknown id | any | as typed |
+
+Choices made: one function still prints the line for every command; the exact-suffix match is anchored on a `:`; a `seat.json` that cannot be read never fails the command that prints the line.
+
+## Blast radius
+
+Grade: 2
+
+The line is printed by several commands (`open`, `seat`, `status`, `next`, `take`, `order qa`, the switch of steering). A plain `git revert` restores the previous behaviour; no stored format changes.
+
+## Autonomous decisions
+
+- A record that already holds the bare id is left as it is when the same value is given again: correcting it would hit the "already run by" refusal.
+- The project's rules say the line also goes to a run with no session id, which keeps what it printed before.
+- The new tests of the seat cases are in a test file of their own, so that no file grows too long.
+
+## Known gaps
+
+- Not proved: that a real T3 Code Foreman keeps its watcher running. Only a real run shows it.
+- The card of the switch to direct mode still says to start the printed command as it is, and does not say to take the seat first when the line asks for it. It was left because the change's file list does not include it; one clause there would close it.
+- The "seat cannot be told" line points to `help seat`, whose text says nothing about repairing `seat.json`; the repair words are in the watcher help topic only. One sentence in the seat topic would close it.
+- A recorded Foreman id that is wrong in another way than a missing prefix is neither corrected nor warned about; such a session gets no line while another session holds the seat.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `hub/autostart.py`, `not_running_line`: reads the seat with the watcher's own seat rule; two new line forms.
+- `commands/seat.py`, `foreman transcript`: records the session's own id whole when it ends with `:` followed by the value given.
+- `evals/kit/audit.py`, `claim_call`: finds a claim typed with the part after a `:` of the recorded id.
+- Cards: the Chief of Staff skill, the Foreman card, and the reload, watcher, watcher-lines and Foreman-start help topics.
+- `AGENTS.md`, the scenario's direct-mode check and its README, and docstrings.
+- Tests: new `test_watcher_line_seat.py`, a case in `test_eval_audit_readers.py`, and `test_watcher_autostart.py` adjusted to the seat rule.
+
+## Human decisions
+
+- The scope is the two watcher failures of that run.
+- The printed line fits the session that reads it; a session that needs no watcher of its own is not told to start one; the first turn names the seat before the watcher.
+- Who may hold the seat, and when a watcher ends, do not change.
+
+## Impacts
+
+With no seat, the line says to take it first. With another session's seat, a session that is not the Foreman gets no line. At a reload, a free or untold seat is only reported. A Foreman that types its bare id is recorded with its whole id. No visual change.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates:
+- [ ] Evidence: before at the base, after at the head
+- [ ] Review:
+- [ ] Verified:
+- [ ] CI green:
+
+## Internal references
+
+CR-566 watcher-lines-start-a-watcher
+
+</details>
