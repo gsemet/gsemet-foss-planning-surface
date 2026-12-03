@@ -1,0 +1,306 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, xdist-3.8.0
+collected 6 items
+
+. FFFFFF
+
+================================== FAILURES ===================================
+______________________________ test_1_stack_flow ______________________________
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_1_stack_flow0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79A77DD20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79A885350>
+
+    def test_1_stack_flow(repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch) -> None:
+        print("\n=== 1. stack batch, 2 CRs, stack agent recorded")
+>       ids = started(repo, chantier, monkeypatch, 2, 2, "--mode", "stack")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\561-the-end-of-batch-cleanup-runs-from-pause\work\verifier\probe_capture.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end.py:50: in started
+    crs = stack_of(Batch(name, titles, flags, took), repo, chantier, monkeypatch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:104: in stack_of
+    folder = shared_state(FACTORY[0], batch.name, build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\conftest.py:59: in shared_state
+    build(built)
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:90: in build
+    ids = open_batch(repo, chantier, monkeypatch, *batch.titles, args=batch.args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_1_stack_flow0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79A77DD20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79A885350>
+args = ('--mode', 'stack'), seat = True, titles = ('End 0', 'End 1')
+
+    def open_batch(
+        repo: Path,
+        chantier: Chantier,
+        monkeypatch: pytest.MonkeyPatch,
+        *titles: str,
+        args: tuple[object, ...] = (),
+        seat: bool = True,
+    ) -> list[str]:
+        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
+        host(monkeypatch)
+        folders = [prepared(repo, chantier, t) for t in titles]
+        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
+>       assert code == 0, err
+               ^^^^^^^^^
+E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_1_stack_flow0/proj
+
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
+___________________________ test_2_pause_uncleaned ____________________________
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_2_pause_uncleaned0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79A8250C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79AA71E00>
+
+    def test_2_pause_uncleaned(repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch) -> None:
+        print("\n=== 2. all CRs merged in the record, not cleaned; pause")
+>       ids = started(repo, chantier, monkeypatch, 2, 2)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\561-the-end-of-batch-cleanup-runs-from-pause\work\verifier\probe_capture.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end.py:50: in started
+    crs = stack_of(Batch(name, titles, flags, took), repo, chantier, monkeypatch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:104: in stack_of
+    folder = shared_state(FACTORY[0], batch.name, build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\conftest.py:59: in shared_state
+    build(built)
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:90: in build
+    ids = open_batch(repo, chantier, monkeypatch, *batch.titles, args=batch.args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_2_pause_uncleaned0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79A8250C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79AA71E00>
+args = (), seat = True, titles = ('End 0', 'End 1')
+
+    def open_batch(
+        repo: Path,
+        chantier: Chantier,
+        monkeypatch: pytest.MonkeyPatch,
+        *titles: str,
+        args: tuple[object, ...] = (),
+        seat: bool = True,
+    ) -> list[str]:
+        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
+        host(monkeypatch)
+        folders = [prepared(repo, chantier, t) for t in titles]
+        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
+>       assert code == 0, err
+               ^^^^^^^^^
+E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_2_pause_uncleaned0/proj
+
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
+____________________________ test_3_pause_refusals ____________________________
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_3_pause_refusals0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79AA8BAB0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79AB09910>
+
+    def test_3_pause_refusals(repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch) -> None:
+        print("\n=== 3. pause refused: one CR not merged / stack driver recorded")
+>       ids = started(repo, chantier, monkeypatch, 2, 2)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\561-the-end-of-batch-cleanup-runs-from-pause\work\verifier\probe_capture.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end.py:50: in started
+    crs = stack_of(Batch(name, titles, flags, took), repo, chantier, monkeypatch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:104: in stack_of
+    folder = shared_state(FACTORY[0], batch.name, build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\conftest.py:59: in shared_state
+    build(built)
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:90: in build
+    ids = open_batch(repo, chantier, monkeypatch, *batch.titles, args=batch.args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_3_pause_refusals0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79AA8BAB0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79AB09910>
+args = (), seat = True, titles = ('End 0', 'End 1')
+
+    def open_batch(
+        repo: Path,
+        chantier: Chantier,
+        monkeypatch: pytest.MonkeyPatch,
+        *titles: str,
+        args: tuple[object, ...] = (),
+        seat: bool = True,
+    ) -> list[str]:
+        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
+        host(monkeypatch)
+        folders = [prepared(repo, chantier, t) for t in titles]
+        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
+>       assert code == 0, err
+               ^^^^^^^^^
+E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_3_pause_refusals0/proj
+
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
+__________________________ test_4_order_merged_agent __________________________
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_4_order_merged_agent0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79ADCE6C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79A775370>
+
+    def test_4_order_merged_agent(repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch) -> None:
+        print("\n=== 4. order merged: agent of a handed-back CR, of one not handed back, of a release CR")
+>       a, b, c = started(repo, chantier, monkeypatch, 3, 3)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\561-the-end-of-batch-cleanup-runs-from-pause\work\verifier\probe_capture.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end.py:50: in started
+    crs = stack_of(Batch(name, titles, flags, took), repo, chantier, monkeypatch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:104: in stack_of
+    folder = shared_state(FACTORY[0], batch.name, build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\conftest.py:59: in shared_state
+    build(built)
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:90: in build
+    ids = open_batch(repo, chantier, monkeypatch, *batch.titles, args=batch.args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_4_order_merged_agent0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79ADCE6C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79A775370>
+args = (), seat = True, titles = ('End 0', 'End 1', 'End 2')
+
+    def open_batch(
+        repo: Path,
+        chantier: Chantier,
+        monkeypatch: pytest.MonkeyPatch,
+        *titles: str,
+        args: tuple[object, ...] = (),
+        seat: bool = True,
+    ) -> list[str]:
+        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
+        host(monkeypatch)
+        folders = [prepared(repo, chantier, t) for t in titles]
+        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
+>       assert code == 0, err
+               ^^^^^^^^^
+E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_4_order_merged_agent0/proj
+
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
+________________________________ test_5_dirty _________________________________
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_5_dirty0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79AAF75E0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79A776BE0>
+
+    def test_5_dirty(repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch) -> None:
+        print("\n=== 5. dirty worktree kept, other removed, batch paused")
+>       ids = started(repo, chantier, monkeypatch, 2, 2)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\561-the-end-of-batch-cleanup-runs-from-pause\work\verifier\probe_capture.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end.py:50: in started
+    crs = stack_of(Batch(name, titles, flags, took), repo, chantier, monkeypatch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:104: in stack_of
+    folder = shared_state(FACTORY[0], batch.name, build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\conftest.py:59: in shared_state
+    build(built)
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:90: in build
+    ids = open_batch(repo, chantier, monkeypatch, *batch.titles, args=batch.args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_5_dirty0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79AAF75E0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79A776BE0>
+args = (), seat = True, titles = ('End 0', 'End 1')
+
+    def open_batch(
+        repo: Path,
+        chantier: Chantier,
+        monkeypatch: pytest.MonkeyPatch,
+        *titles: str,
+        args: tuple[object, ...] = (),
+        seat: bool = True,
+    ) -> list[str]:
+        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
+        host(monkeypatch)
+        folders = [prepared(repo, chantier, t) for t in titles]
+        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
+>       assert code == 0, err
+               ^^^^^^^^^
+E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_5_dirty0/proj
+
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
+_________________________ test_6_stack_clear_running __________________________
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_6_stack_clear_running0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79ADCF740>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79AD4FC50>
+
+    def test_6_stack_clear_running(repo: Path, chantier: Chantier, monkeypatch: pytest.MonkeyPatch) -> None:
+        print("\n=== 6. agents set stack - while a CR is not merged / an order is pending")
+>       ids = started(repo, chantier, monkeypatch, 2, 2, "--mode", "stack")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\561-the-end-of-batch-cleanup-runs-from-pause\work\verifier\probe_capture.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\test_batch_end.py:50: in started
+    crs = stack_of(Batch(name, titles, flags, took), repo, chantier, monkeypatch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:104: in stack_of
+    folder = shared_state(FACTORY[0], batch.name, build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\conftest.py:59: in shared_state
+    build(built)
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\stack_world.py:90: in build
+    ids = open_batch(repo, chantier, monkeypatch, *batch.titles, args=batch.args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_6_stack_clear_running0/proj')
+chantier = <function chantier.<locals>.run at 0x000002B79ADCF740>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002B79AD4FC50>
+args = ('--mode', 'stack'), seat = True, titles = ('End 0', 'End 1')
+
+    def open_batch(
+        repo: Path,
+        chantier: Chantier,
+        monkeypatch: pytest.MonkeyPatch,
+        *titles: str,
+        args: tuple[object, ...] = (),
+        seat: bool = True,
+    ) -> list[str]:
+        """Open a batch of the titled CRs as the Foreman; returns the CR ids."""
+        host(monkeypatch)
+        folders = [prepared(repo, chantier, t) for t in titles]
+        code, _, err = chantier("open", *map(str, folders), *FROM_AGENTS_MD, *args)
+>       assert code == 0, err
+               ^^^^^^^^^
+E       AssertionError: error: CR item must be inside the planning folder: C:/Users/gaeta/AppData/Local/Temp/pytest-of-gaeta/pytest-29518/test_6_stack_clear_running0/proj
+
+C:\Users\gaeta\Projets\chantier.worktrees\verify-561-base\skills\chantier\scripts\cli\tests\batch_helpers.py:82: AssertionError
+=========================== short test summary info ===========================
+FAILED ::test_1_stack_flow - AssertionError: error: CR item must be inside th...
+FAILED ::test_2_pause_uncleaned - AssertionError: error: CR item must be insi...
+FAILED ::test_3_pause_refusals - AssertionError: error: CR item must be insid...
+FAILED ::test_4_order_merged_agent - AssertionError: error: CR item must be i...
+FAILED ::test_5_dirty - AssertionError: error: CR item must be inside the pla...
+FAILED ::test_6_stack_clear_running - AssertionError: error: CR item must be ...
+============================== 6 failed in 2.62s ==============================
