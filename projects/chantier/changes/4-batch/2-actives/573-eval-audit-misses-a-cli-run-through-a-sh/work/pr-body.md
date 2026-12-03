@@ -60,12 +60,12 @@ No visual change. A recorded eval run that wraps the CLI in a function or alias 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: `just check`, `just eval-dry-run`
-- [ ] Evidence: the audit's checks on prepared commands
-- [ ] Review: approved
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code, which does not follow a function or alias)
+- [x] Local gates at `b203573`: `just check` (3762 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases)
+- [ ] Evidence: before at `6152bb7`, after at `b203573`
+- [x] Review: approved at `b203573` (the reviewed changes, committed and rebased without conflict)
+- [ ] Verified at `b203573`
+- [ ] CI green at `b203573`
 
 ## Internal references
 

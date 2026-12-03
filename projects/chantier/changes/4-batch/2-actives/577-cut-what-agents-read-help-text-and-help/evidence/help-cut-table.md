@@ -18,7 +18,7 @@ only for a wait, a background task or a file it overwrites. Its every-call rules
 line. A verifier's description pass used to take two requests (2,004 bytes); now it takes one
 (1,509). A verifier's look at an image goes to `pr-images` and no longer prints `pr-extras.md`.
 
-The guard in `tests/test_help_topics.py` (`TOPIC_BYTES`) holds every topic's printed size at this
+The guard in `tests/test_help_cut.py` (`TOPIC_BYTES`) holds every topic's printed size at this
 head (`help <topic> --host claude`). Each of these five is below its 58942c0 figure (`CUT_FROM`).
 
 ## Each line cut from a topic, and where it went
