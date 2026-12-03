@@ -1,0 +1,47 @@
+Move 3964965..28c98f5, judged at 28c98f51e5e050a9f44d46738b1bc4be18947623
+
+$ git range-diff 0abd6260..3964965 33a8fb0f..28c98f51
+1:  39649658 = 1:  28c98f51 fix(cli): refuse a ready hand-back that lacks the draft or gaps text
+
+$ git show <sha> | git patch-id --stable   (3964965, then 28c98f5)
+61228a0582689e17acf6337a760708773cf4fa6d 3964965854f22564d949b5efc48bad84abad5023
+61228a0582689e17acf6337a760708773cf4fa6d 28c98f51e5e050a9f44d46738b1bc4be18947623
+
+$ git diff --name-only 0abd6260 33a8fb0f
+AGENTS.md
+CONTRIBUTING.md
+docs/planning-folder.md
+evals/kit/dry_run.py
+evals/kit/quiz.py
+pyproject.toml
+scenario/README.md
+scenario/run_scenario.py
+scripts/hatch_build.py
+skills/chantier/references/hosts/claude-code.json
+skills/chantier/references/hosts/claude-code.md
+skills/chantier/references/hosts/copilot.json
+skills/chantier/references/hosts/t3code.json
+skills/chantier/references/topics/board-restart.md
+skills/chantier/references/topics/order-verbs.md
+skills/chantier/references/topics/retro-critic.md
+skills/chantier/references/topics/retro-route.md
+skills/chantier/references/topics/retro.md
+skills/chantier/scripts/cli/src/chantier/commands/brief.py
+skills/chantier/scripts/cli/src/chantier/commands/brief_points.py
+skills/chantier/scripts/cli/src/chantier/commands/orders.py
+skills/chantier/scripts/cli/src/chantier/commands/orders_apply.py
+skills/chantier/scripts/cli/src/chantier/commands/orders_word.py
+skills/chantier/scripts/cli/src/chantier/declare/brief.py
+skills/chantier/scripts/cli/tests/batch_helpers.py
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py
+skills/chantier/scripts/cli/tests/test_brief.py
+skills/chantier/scripts/cli/tests/test_brief_bytes.py
+skills/chantier/scripts/cli/tests/test_brief_points.py
+skills/chantier/scripts/cli/tests/test_cost_reading.py
+skills/chantier/scripts/cli/tests/test_launch_modes.py
+
+files changed by both the base move and this commit:
+scenario/run_scenario.py
+
+added lines naming 'handback' in the base move's scenario/ and tests/:
+0

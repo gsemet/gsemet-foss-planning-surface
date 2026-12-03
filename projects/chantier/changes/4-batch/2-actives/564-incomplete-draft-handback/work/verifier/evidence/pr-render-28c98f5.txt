@@ -1,0 +1,17 @@
+PR 555's posted description at head 28c98f5, its one Mermaid block taken from 'gh pr view 555 --json body',
+rendered with Mermaid 11.17.2 (securityLevel "strict") in headless Chrome. Not GitHub's own renderer.
+
+NODE handback ready (driver.py)
+NODE handback_refusals (driver_checks.py)
+NODE text_missing (handback_text.py, new)
+NODE draft on another base: needs 'draft on <base>: waits for <what>'
+NODE Known gaps lists one: needs 'gaps: ...'
+
+GitHub's rendered HTML (gh api, Accept: application/vnd.github.full+json), counts of:
+  <h2 : 10
+  <table : 1
+  <details> : 1
+  </details> : 1
+  data-type="mermaid" : 1
+  task-list-item-checkbox : 6
+  <img : 0

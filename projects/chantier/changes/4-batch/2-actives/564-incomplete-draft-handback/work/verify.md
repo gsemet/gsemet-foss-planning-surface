@@ -1,21 +1,39 @@
-Head: 3964965854f22564d949b5efc48bad84abad5023
+Head: 28c98f51e5e050a9f44d46738b1bc4be18947623
 
-# CR-564 verification
+# CR-564 verification, second judgment
 
-Base `0abd6260f56d0dfb950978a7dd407309fe5732a6`, head `3964965854f22564d949b5efc48bad84abad5023`
-(`git rev-parse HEAD` in the worktree; `gh pr view 555` gives the same head). All claims below were judged at 3964965.
+Head `28c98f51e5e050a9f44d46738b1bc4be18947623` (`git rev-parse HEAD` in the worktree; `gh pr view 555 --json
+headRefOid` gives the same). New base `33a8fb0f` (head of PR 556), old base `0abd6260`. Previous judgment, at
+`3964965854f22564d949b5efc48bad84abad5023`: `verifier/verify-3964965.md`.
 
-Result: the code, cards, rails list and scenario texts do what the specification says. One claim fails: the
-posted PR description's diagram does not render its two placeholders (claim 7). It needs no code change and no push.
+Result: the code, cards, rails list and scenario texts stand. The diagram now renders. One claim fails: the
+posted description names the wrong stack under this branch (claim 6). It needs no code change and no push.
 
-Method: `work/verifier/harness.py` runs the real `chantier` command (subprocess) on throwaway repositories under
-`work/scratch/v` (removed), never this batch's record. The forge is a fake `glab` on PATH; `ship`, `gate`
-(`scenario: git --version` in the throwaway), `verdict` and `handback` are the real commands. The transcripts
-check which code was loaded. Command: `.venv/Scripts/python.exe -I work/verifier/harness.py <mode>`.
+## 0. The move left the CR's commit unchanged: PASS (28c98f5)
+
+`verifier/evidence/move-28c98f5.txt`.
+
+- `git range-diff 0abd6260..3964965 33a8fb0f..28c98f51` -> `1:  39649658 = 1:  28c98f51`.
+- `git show <sha> | git patch-id --stable` -> `61228a0582689e17acf6337a760708773cf4fa6d` for both.
+- `git diff --name-only 0abd6260 33a8fb0f`: no `driver.py`, `driver_checks.py`, `handback_text.py`,
+  `cr-handback.md`, `handback-refused.md` or `SCORECARD.md`. The CLI source it changes is `brief`,
+  `brief_points`, `orders*` and `declare/brief.py`; `git grep` finds no import of them in `driver.py`,
+  `driver_checks.py` or `handback_text.py`.
+- The one file changed on both sides is `scenario/run_scenario.py`; the base's lines there add no `handback`
+  call (0 added lines naming `handback` in `scenario/` and `tests/`).
+
+So the base did not touch the hand-back code: the real-command flows are carried, not run again.
+
+Tests at 28c98f5 (`verifier/evidence/tests-28c98f5.txt`): `.venv/Scripts/python.exe -m pytest
+-p no:cacheprovider -q test_handback_text.py test_gate_waiver_handback.py test_next_advice.py
+test_batch_end_routes.py` -> `106 passed in 24.61s`; `chantier.__file__` is under the worktree's `src`.
 
 ## 1. Run 7's CR-104 shape, before and after: PASS (3964965)
 
-`harness.py flow`; `verifier/evidence/flow-before.txt` and `flow-after.txt`.
+carried from 3964965: same patch-id, and the new base touched no code the flow runs (claim 0).
+
+`.venv/Scripts/python.exe -I work/verifier/harness.py flow`; `verifier/evidence/flow-before.txt` and
+`flow-after.txt`.
 
 Before (0abd6260), link only:
 
@@ -35,11 +53,9 @@ After (3964965), link only:
 Then `<link> draft on <branch>: waits for CR-101; gaps: No Linux run: none at hand.` with `--lease 1`:
 exit 0, status ready, 1 `handback` event holding that text.
 
-The Driver's `evidence/handback-before.txt` agrees with mine on the behaviour (exit 0, one event). Its
-`evidence/handback-after.txt` is stale: made before round 2, on uncommitted changes over 0abd6260, not at this
-head. Its behaviour matches; `verifier/evidence/flow-after.txt` is the one at the pushed head.
-
 ## 2. Each cause alone, and where nothing is refused: PASS (3964965)
+
+carried from 3964965: same reason as claim 1.
 
 `harness.py variants`; summary at the end of `verifier/evidence/variants-after.txt` (base: `variants-before.txt`).
 
@@ -60,66 +76,85 @@ head. Its behaviour matches; `verifier/evidence/flow-after.txt` is the one at th
     a blocked CR's Driver hands back ready directly: exit 2 causes ['draft', 'gaps'] status blocked wrote False | complete text: exit 0 status ready
     a blocked hand-back is not checked: exit 0 status blocked
 
-The printed lines of the "nothing" cases are identical on base and head (`diff` of their stdout, stderr, exit
-and status lines: no difference).
+The printed lines of the "nothing" cases are identical on base and head.
 
 ## 3. The new refusal cases fail on the previous code, through behaviour: PASS (3964965)
 
-`harness.py matrix`; `verifier/evidence/matrix.txt`: the 35 inputs of `test_handback_text.CASES` and 2 for a
-configured default branch `develop`, each through the real `handback` command on both codes.
+carried from 3964965: same reason as claim 1; the tests of the change pass again at 28c98f5 (claim 0).
+
+`harness.py matrix`; `verifier/evidence/matrix.txt`:
 
     cases: 37; refusal cases: 19; refusal cases the base accepted (exit 0): 19
     head differs from wanted, or base refused: none
 
-At the head each refused case gives exit 2, the wanted causes, `working`, 0 events. No ImportError or
-TypeError is involved. A release is covered here by setting `kind`, `pr_draft` and `pr_base` in the throwaway record.
-
-Tests at the head: `.venv/Scripts/python.exe -m pytest -p no:cacheprovider -q test_handback_text.py
-test_gate_waiver_handback.py test_next_advice.py` -> `91 passed in 8.15s`.
-
 ## 4. Cards, rails list, scenario texts: PASS (3964965)
+
+carried from 3964965: the commit is unchanged and the base changed none of these cards or the rails list; its
+`run_scenario.py` lines add no hand-back (claim 0).
 
 - `harness.py cards`, `verifier/evidence/cards-help.txt`: `help cr-handback` names both causes and the remedy
   "no new `ship`, gate or `verifier`"; `help handback-refused` has the one bullet with both refusal texts as the
-  CLI prints them. Both match claims 1 and 2 (nothing written, same lease accepted).
-- `evals/SCORECARD.md` C7 (`git diff 0abd6260 HEAD`): draft text for a recorded draft off the default branch,
-  `gaps:` when `work/pr-body.md` lists one, never for a release. Matches `commands/handback_text.py` and the matrix
-  (`release, a draft` refused; `release, a gap in its body` accepted).
+  CLI prints them.
+- `evals/SCORECARD.md` C7 matches `commands/handback_text.py` and the matrix.
 - `scenario/run_scenario.py`: four hand-backs changed (cases 3, 9, 11, 15), each `<pr> draft on <branch>: waits
-  for <what>`, the branch being the base the case itself puts the PR on (`forge_base` or the `base=` of the PR).
-  No `check(...)` condition changed in the diff.
+  for <what>`; no `check(...)` condition changed by this commit.
 
-## 5. Gates and CI: PASS (cited, 3964965)
+## 5. Gates and CI: cited, not judged again
 
-- `gh pr view 555 --json statusCheckRollup`: `just check` (ubuntu, macos, windows), `just scenario
-  (ubuntu-latest)`, `just eval-dry-run (ubuntu-latest)`: all SUCCESS at 3964965.
-- Driver's logs: `work/just-check.log` ends `3631 passed, 39 skipped`; `work/eval-dry-run.log` ends
-  `dry run: 34 of 34 cases as expected`. Their head is the Driver's note, the logs do not name it.
-- The long gate was not run here (brief). No Windows run of `scenario` was made by me.
+- carried from 3964965 (patch unchanged): `work/just-check.log` ends `3631 passed, 39 skipped`;
+  `work/eval-dry-run.log` ends `dry run: 34 of 34 cases as expected`.
+- CI at 28c98f5 was in progress when read (`gh pr view 555 --json statusCheckRollup`: five jobs `IN_PROGRESS`);
+  not waited for, as briefed. The description leaves "Verified" and "CI green" unchecked.
+- The long gate was not run here. No Windows run of `scenario` was made by me.
 
-## 6. PR description against the diff: PASS apart from claim 7 (3964965)
+## 6. PR description against the diff at the pushed head: FAIL (28c98f5)
 
-Posted body equals `work/pr-body.md` (`diff`: only a trailing blank line). Before/after table matches claim 1;
-Changes, Autonomous decisions and Known gaps agree with the diff and claim 3. No image attached. The Test plan
-still has "tests fail on the previous code", "Evidence: before and after", "Verified" and "CI green" unchecked:
-claims 3, 1 and 5 now prove the first, second and fourth.
+The posted body equals `work/pr-body.md` (`diff`: one trailing blank line). `verifier/evidence/stack-28c98f5.txt`.
 
-## 7. PR description renders: FAIL (3964965)
+The Summary says: "This branch sits on top of #556, which sits on #553. Until they are merged, the diff against
+`main` also shows their commits; only the last commit is this change."
 
-The Deliverables diagram's node D has the source `needs 'draft on <base>: waits for <what>'`. Mermaid reads
-`<base>` and `<what>` as HTML tags and removes them. Rendered with Mermaid 11.17.2, securityLevel `strict`, in
-headless Chrome (`verifier/evidence/pr-diagram-render.txt`; not GitHub's own renderer):
+PR 554 (CR-567's) is missing. #556 does not sit on #553: its base is #554's branch, and #554's base is #553's.
 
-    NODE draft on another base: needs 'draft on : waits for '
+    $ git log --format="%h %s" origin/main..HEAD
+    28c98f51 fix(cli): refuse a ready hand-back that lacks the draft or gaps text      <- #555
+    33a8fb0f fix(build): a checkout's plugin build runs the code the checkout holds    <- #556
+    c5844541 fix(brief): give the retro critic the retro's points, numbered            <- #554, not named
+    5f9ac1c1 fix(cli): a repeated `order merged` records nothing                       <- #553
+    $ gh pr view <n>
+    #553 OPEN head 5f9ac1c ...cr-563... -> base main
+    #554 OPEN head c584454 ...cr-567... -> base ...cr-563...
+    #556 OPEN head 33a8fb0 ...cr-568... -> base ...cr-567...
 
-So the one place the description shows the required text shows it broken. Fix (description only): write them as
-`#lt;base#gt;` and `#lt;what#gt;`; the same renderer then shows `needs 'draft on <base>: waits for <what>'`.
-No code change, no push, no round of code: only the description needs judging again.
+#556 was retargeted at 2026-12-03T09:49:17Z, before the body was posted at this head. A reader would think that
+merging #553 then #556 leaves only this change, while #554's commit (`brief --points`) is in the diff too and is
+neither this change nor "theirs".
+
+Fix (description only): name the three, for example "This branch sits on top of #556, which sits on #554, which
+sits on #553." No code change, no push; only the description needs judging again.
+
+The rest agrees with the diff: the before/after table matches claim 1; Changes, Autonomous decisions and Known
+gaps agree with the unchanged commit; "two older test files follow the new signature" matches the diff stat.
+Proof marks read `at 28c98f5 (carried from 3964965)`, valid after this clean rebase (claim 0); "before at
+`0abd626`" stands, the new base not touching the hand-back code. No `STALE` mark, no image.
+
+## 7. PR description renders: PASS (28c98f5)
+
+`verifier/evidence/pr-render-28c98f5.txt`. The one Mermaid block of the posted body, rendered with Mermaid
+11.17.2, securityLevel `strict`, in headless Chrome (not GitHub's own renderer):
+
+    NODE handback ready (driver.py)
+    NODE handback_refusals (driver_checks.py)
+    NODE text_missing (handback_text.py, new)
+    NODE draft on another base: needs 'draft on <base>: waits for <what>'
+    NODE Known gaps lists one: needs 'gaps: ...'
+
+GitHub's rendered HTML (`gh api repos/gsemet/chantier/pulls/555`, `application/vnd.github.full+json`): 10
+headings, 1 table, 1 fold opened and closed, 1 Mermaid block, 6 task boxes, no image.
 
 ## Not a failure, for the Driver
 
 `references/topics/closing.md` step 4 says `handback ready <pr link>` with the gaps, and does not name the draft
-text for a PR kept a draft (its step 3). A Driver following it alone would be refused once, with the part to add.
-The specification does not ask to change that card.
+text for a PR kept a draft. The description's first Known gap says so.
 
 NOT VERIFIED
