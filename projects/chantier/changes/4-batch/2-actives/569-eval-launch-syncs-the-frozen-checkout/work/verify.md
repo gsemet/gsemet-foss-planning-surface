@@ -199,3 +199,26 @@ Carried claims:
 No background task or probe server started in this pass; no process query hit my scratch folder at the end. No `uv sync` in the main checkout, no cache cleaned; my own throwaway clone, export and caches were removed. Worktree and main checkout clean.
 
 VERIFIED
+
+## 8. Description pass on the posted body (PASS), at `7803b54`
+
+Sections 1 to 7 are carried from their SHAs: same head, no gate or earlier proof rerun. Section 7.6's "the posted body is behind" no longer holds: the body was posted again.
+
+| Claim | Command | Output |
+| --- | --- | --- |
+| Judged body, head | `gh pr view 561 --repo gsemet/chantier --json body,headRefOid,baseRefName,isDraft,commits` (`verifier/evidence/posted-body-forge.md`) | head `7803b548dd7a016b1ed4ae5e15eebdd61847a39c`, one commit, base `main`, draft |
+| Posted body is `work/pr-body.md` | `diff` of the two, CR and trailing blank lines stripped | `SAME` |
+| No username or home path | `grep -niE` for the user's names, machine name, `Users` and `/home/` paths on both files | no hit; no image in the body |
+| Deliverables, Changes, Blast radius, Autonomous decisions against the diff | read of `git diff origin/main...HEAD` (16 files) | each file named or covered, each claimed change present, nothing under the CLI's `src/` |
+| Tests box | section 7.3 | new checks fail on the documents of `4e5c55f` (`2 failed, 63 passed`; dry run case `FAIL`), pass at `7803b54` |
+| Local gates box | `work/scratch/driver/just-check-7803b54.log`, `eval-dry-run-a800006.log`; first and last line of `work/gates/20261203-131554.log`; `git diff --numstat a800006 7803b54` (7.1) | `3676 passed, 39 skipped`; `34 of 34 cases as expected` at `a800006`, then only `test_brief_bytes.py` changed, as the box says; gate head `7803b54...`, `result: pass` |
+| Evidence box | sections 7.4 and 7.3 | clone and export pass, stale copy and extra file fail, bash and PowerShell, at `7803b54`; base documents lack the launch step |
+| Review box `approved at 7803b54` | `chantier log CR-569` | `r3 approved at a800006f..., committed as 7803b548...` |
+| Verified box | same log | `verdict result=VERIFIED head=7803b548...` |
+| CI box | `gh pr view 561 --json statusCheckRollup` | `just check` ubuntu, macos, windows, `just scenario`, `just eval-dry-run`: all `SUCCESS` |
+| Known gaps still true | read of the diff and the log's notes | the "as `sync-checkout.md` says how" sentence and the run 7 parenthesis stand in the diff; no real launch and no non-Windows run of the build check is recorded |
+| Form | read of the markdown source (forge page not seen) | sections and fold in order, no `STALE`, no `UNVERIFIED`; role names are defined product terms |
+
+No background task or probe started in this pass.
+
+VERIFIED
