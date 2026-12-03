@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 from batch_helpers import changes, record, write_record
 from conftest import Chantier
+from stack_world import _remember_factory  # noqa: F401  (the autouse fixture the tests import)
 from test_batch_end import cr, exists, merge, patch, started
 
 from chantier.core.records import read_events
