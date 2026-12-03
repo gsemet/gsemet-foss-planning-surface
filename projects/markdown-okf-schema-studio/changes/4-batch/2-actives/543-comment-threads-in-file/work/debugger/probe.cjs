@@ -217,7 +217,7 @@ async function run(browser, scenario, env) {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.addInitScript((steps) => {
     const posted = [];
-    Object.assign(window, { __posted: posted, acquireVsCodeApi: () => ({ getState: () => ({}), setState: () => undefined, postMessage: (m) => { posted.push(m); } }) });
+    Object.assign(window, { __posted: posted, acquireVsCodeApi: () => ({ getState: () => ({ viewToolbarHintShown: true }), setState: () => undefined, postMessage: (m) => { posted.push(m); } }) });
     let n = 0;
     window.__stepOn = false;
     if (steps) window.__step = (name) => {
@@ -349,6 +349,8 @@ async function run(browser, scenario, env) {
   const count = (e) => e.args?.elementCount ?? e.args?.endData?.elementCount;
   const passes = mine.filter((e) => e.name === "UpdateLayoutTree" && count(e) !== undefined);
   const total = passes.reduce((s, e) => s + count(e), 0);
+  const calls = await page.evaluate(() => window.__calls);
+  if (calls) info.calls = calls;
   info.elements = await page.evaluate(() => document.getElementsByTagName("*").length);
   info.marks = await page.evaluate(() => document.querySelectorAll("mark[data-okf-comment-thread]").length);
   if (errors.length) info.errors = errors;
