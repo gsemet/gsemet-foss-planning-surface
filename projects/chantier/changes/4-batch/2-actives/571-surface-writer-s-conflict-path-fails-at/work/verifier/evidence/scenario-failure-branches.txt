@@ -1,0 +1,8 @@
+== nostop (head's case, broken on purpose)
+       FAIL  surface-board (github): 8/9 checks, 14.4 s
+FAIL surface-board (github): the scripted `git rebase origin/main` stops on the conflict
+== nocontinue (head's case, broken on purpose)
+       FAIL  surface-board (github): 8/9 checks, 14.2 s
+FAIL surface-board (github): the scripted `git rebase --continue` completes
+- [ ] the scripted `git rebase origin/main` stops on the conflict — exit 0: Current branch main is up to date.
+- [ ] the scripted `git rebase --continue` completes — exit 1: 

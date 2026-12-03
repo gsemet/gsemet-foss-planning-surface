@@ -1,0 +1,33 @@
+== base 96d1a294, 6 s sleep between the clone's push and the surface's write
+- [x] a board started with `--seat` on the surface prints its file-watch line, then its `writer:` line
+- [x] `file` then `triage` reach the bare origin within the shortened bound
+- [x] `seat` prints `writer: synced`
+- [x] a commit pushed from a second clone of the surface is integrated
+- [x] the CR that commit brought into `1-inbox` is told once, as `arrived@1` via `pull`
+- [ ] a conflicting change on both sides yields the conflict line in `seat` and the journal — writer: synced, pushed 14:30 ['arrived@1']
+- [ ] surface_writer ran to the end — CalledProcessError: Command ['git', '-c', 'core.editor=true', 'rebase', '--continue'] returned non-zero exit status 128.
+subprocess.CalledProcessError: Command ['git', '-c', 'core.editor=true', 'rebase', '--continue'] returned non-zero exit status 128.
+- [x] chantier wrote nothing outside the planning folder (`git status` shows only .agents/changes/)
+       FAIL  surface-board (github): 6/8 checks, 58.1 s
+| surface-board | github | 6/8 | 103 | 58.1 | 780 | FAIL |
+FAIL surface-board (github): a conflicting change on both sides yields the conflict line in `seat` and the journal
+FAIL surface-board (github): surface_writer ran to the end
+
+== head 6aad16b9, 6 s sleep after the surface's commit and after the clone's push
+- [x] a board started with `--seat` on the surface prints its file-watch line, then its `writer:` line
+- [x] `file` then `triage` reach the bare origin within the shortened bound
+- [x] `seat` prints `writer: synced`
+- [x] a commit pushed from a second clone of the surface is integrated
+- [x] the CR that commit brought into `1-inbox` is told once, as `arrived@1` via `pull`
+- [x] a conflicting change on both sides yields the conflict line in `seat` and the journal
+- [x] the Chief of Staff's resolution is pushed by the writer, `seat` is `synced`
+- [x] the board stopped, `file` is refused with the writer's text and the folder is unchanged
+- [x] chantier wrote nothing outside the planning folder (`git status` shows only .agents/changes/)
+         ok  surface-board (github): 9/9 checks, 29.4 s
+| surface-board | github | 9/9 | 82 | 29.4 | 780 | ok |
+
+== head, same copy, 3 more runs
+headsleep run 1: exit 0, 9/9 checks, 30.0 s
+headsleep run 2: exit 0, 9/9 checks, 30.1 s
+headsleep run 3: exit 0, 9/9 checks, 30.0 s
+headsleep: 3 runs, 3 at a time, 0 failed

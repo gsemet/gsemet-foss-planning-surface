@@ -1,0 +1,284 @@
+{
+  "passed": true,
+  "checks": {
+    "editMode": "off",
+    "paste": false
+  },
+  "outcome": {
+    "redrawMs": 767,
+    "unchanged": [
+      "design-notes.md",
+      "diagrams/flow.excalidraw"
+    ],
+    "changed": [
+      "diagrams/flow.drawio"
+    ]
+  },
+  "notes": {
+    "groupWidthsBefore": {
+      "area": 1161,
+      "groups": [
+        {
+          "x": 4.5,
+          "w": 579
+        },
+        {
+          "x": 583.5,
+          "w": 581
+        }
+      ]
+    },
+    "groupWidthsAfter": {
+      "area": 1161,
+      "groups": [
+        {
+          "x": 4.5,
+          "w": 579
+        },
+        {
+          "x": 583.5,
+          "w": 581
+        }
+      ]
+    },
+    "readingMode": "off",
+    "editorLines": [
+      {
+        "text": "# Design notes",
+        "x": 72.5,
+        "y": 62.5,
+        "w": 107.7,
+        "h": 19
+      },
+      {
+        "text": "Each drawing is kept in its own file and drawn here from it.",
+        "x": 72.5,
+        "y": 100.5,
+        "w": 461.7,
+        "h": 19
+      },
+      {
+        "text": "```{drawio} diagrams/flow.drawio",
+        "x": 72.5,
+        "y": 138.5,
+        "w": 246.2,
+        "h": 19
+      },
+      {
+        "text": ":caption: The release flow, from a draw.io file",
+        "x": 72.5,
+        "y": 157.5,
+        "w": 361.7,
+        "h": 19
+      },
+      {
+        "text": ":width: 100%",
+        "x": 72.5,
+        "y": 176.5,
+        "w": 92.3,
+        "h": 19
+      },
+      {
+        "text": "```",
+        "x": 72.5,
+        "y": 195.5,
+        "w": 23.1,
+        "h": 19
+      },
+      {
+        "text": "```{excalidraw} diagrams/flow.excalidraw",
+        "x": 72.5,
+        "y": 233.5,
+        "w": 307.8,
+        "h": 19
+      },
+      {
+        "text": ":caption: A sketch, from an Excalidraw file",
+        "x": 72.5,
+        "y": 252.5,
+        "w": 330.9,
+        "h": 19
+      },
+      {
+        "text": ":width: 60%",
+        "x": 72.5,
+        "y": 271.5,
+        "w": 84.6,
+        "h": 19
+      },
+      {
+        "text": "```",
+        "x": 72.5,
+        "y": 290.5,
+        "w": 23.1,
+        "h": 19
+      }
+    ],
+    "editorViewport": {
+      "x": 4.5,
+      "y": 62.5,
+      "w": 579,
+      "h": 592
+    },
+    "scrollbarsBefore": [
+      {
+        "tag": "html",
+        "gutter": 13,
+        "clientWidth": 568,
+        "color": "rgb(207, 197, 178) rgb(245, 241, 232)"
+      }
+    ],
+    "scrollbarsHidden": [
+      {
+        "tag": "html",
+        "gutter": 13,
+        "clientWidth": 568,
+        "color": "rgba(0, 0, 0, 0) rgb(245, 241, 232)"
+      }
+    ],
+    "setupDrawings": {
+      "drawio": {
+        "state": "rendered",
+        "file": "diagrams/flow.drawio",
+        "loaded": true,
+        "sig": "7540:1166866272"
+      },
+      "excalidraw": {
+        "state": "rendered",
+        "file": "diagrams/flow.excalidraw",
+        "loaded": true,
+        "sig": "101964:1997131905"
+      }
+    },
+    "mark1Lines": [
+      "```{drawio} diagrams/flow.drawio",
+      ":caption: The release flow, from a draw.io file",
+      ":width: 100%",
+      "```",
+      "```{excalidraw} diagrams/flow.excalidraw",
+      ":caption: A sketch, from an Excalidraw file",
+      ":width: 60%",
+      "```"
+    ],
+    "zoom": {
+      "rect": {
+        "x": 0,
+        "y": 81.5,
+        "w": 584.5,
+        "h": 283.8
+      },
+      "scale": 2,
+      "window": {
+        "w": 1169,
+        "h": 660
+      },
+      "screen": {
+        "x": 0,
+        "y": 82,
+        "w": 584.5,
+        "h": 328.8
+      },
+      "visible": {
+        "x": 0,
+        "y": 82,
+        "w": 584.5,
+        "h": 282.8
+      },
+      "logo": {
+        "x": 560.1,
+        "y": 89.3,
+        "w": 17,
+        "h": 17
+      },
+      "tabsBottom": 62.51,
+      "headingBottom": 81.51,
+      "firstShownLineTop": 100.51,
+      "lastLineBottom": 309.5
+    },
+    "zoomAt": 0.2,
+    "drawioBefore": "7540:1166866272",
+    "excalidrawBefore": "101964:1997131905",
+    "pan": {
+      "rect": {
+        "x": 584.5,
+        "y": 190.9,
+        "w": 584.5,
+        "h": 283.8
+      },
+      "screen": {
+        "x": 584.5,
+        "y": 191.4,
+        "w": 584.5,
+        "h": 328.8
+      },
+      "visible": {
+        "x": 584.5,
+        "y": 191.4,
+        "w": 584.5,
+        "h": 282.8
+      },
+      "logo": {
+        "x": 1144.6,
+        "y": 198.7,
+        "w": 17,
+        "h": 17
+      },
+      "sentenceBottom": 185.61,
+      "toolbar": {
+        "x": 1004.6,
+        "y": 74.5,
+        "w": 133,
+        "h": 37
+      },
+      "drawings": {
+        "the flow": {
+          "x": 650,
+          "y": 205.2,
+          "w": 435,
+          "h": 56.7
+        },
+        "the flow's caption": {
+          "x": 650,
+          "y": 269.4,
+          "w": 435,
+          "h": 22.4
+        },
+        "the sketch": {
+          "x": 737,
+          "y": 311.4,
+          "w": 261,
+          "h": 103.8
+        },
+        "the sketch's caption": {
+          "x": 650,
+          "y": 422.8,
+          "w": 435,
+          "h": 22.4
+        }
+      }
+    },
+    "mark1At": 1.01,
+    "panAt": 2.41,
+    "writtenAt": 3.31,
+    "redrawMs": 767,
+    "redrawnAt": 4.08,
+    "drawioAfter": "10255:1128441921",
+    "excalidrawAfter": "101964:1997131905",
+    "mark2At": 4.18,
+    "mark2Drift": 0,
+    "marks": {
+      "1": {
+        "x": 64.5,
+        "y": 133.5,
+        "w": 377.7,
+        "h": 181
+      },
+      "2": {
+        "x": 640,
+        "y": 197.2,
+        "w": 455,
+        "h": 74.2
+      }
+    }
+  }
+}

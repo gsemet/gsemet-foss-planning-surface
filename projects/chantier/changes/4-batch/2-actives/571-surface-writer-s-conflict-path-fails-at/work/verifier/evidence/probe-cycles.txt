@@ -1,0 +1,12 @@
+== at 96d1a29478ff488ab9c7098c277f5a8caa1e9621
+cycle 1: state=blocked reason='git-error' markers_on_origin=False journal=[('sync-blocked', 'git-error')]
+cycle 2: state=pending reason='' markers_on_origin=False journal=[('sync-blocked', 'git-error'), ('sync-resumed', '')]
+cycle 3: state=synced reason='' markers_on_origin=True journal=[('sync-blocked', 'git-error'), ('sync-resumed', '')]
+cycle 4: state=synced reason='' markers_on_origin=True journal=[('sync-blocked', 'git-error'), ('sync-resumed', '')]
+1 passed in 3.35s
+== at 6aad16b9ce100fb58b15258f9cf1dd3020a4200b
+cycle 1: state=blocked reason='git-error' markers_on_origin=False journal=[('sync-blocked', 'git-error')]
+cycle 2: state=blocked reason='unmerged' markers_on_origin=False journal=[('sync-blocked', 'git-error')]
+cycle 3: state=blocked reason='unmerged' markers_on_origin=False journal=[('sync-blocked', 'git-error')]
+cycle 4: state=blocked reason='unmerged' markers_on_origin=False journal=[('sync-blocked', 'git-error')]
+1 passed in 3.07s

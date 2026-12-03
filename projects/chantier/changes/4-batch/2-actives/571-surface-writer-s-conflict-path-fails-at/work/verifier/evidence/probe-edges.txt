@@ -1,0 +1,13 @@
+FOUR blocked unmerged 'projects/demo/changes/b.md, projects/demo/changes/c.md, projects/demo/changes/d.md'
+FOURLINE 'writer blocked (unmerged): projects/demo/changes/b.md, projects/demo/changes/c.md, projects/demo/changes/d.md; for the Chief of Staff: resolve each file, then `git add` it (a file the writer does not publish: then `git restore --staged` it); edits git set aside are in `git stash list`: tell the user where they are'
+RESTART-A before [('sync-blocked', 'unmerged')]
+RESTART-A after unmerged [('sync-blocked', 'unmerged'), ('sync-blocked', 'unmerged')]
+RESTART-B synced [('sync-blocked', 'unmerged')]
+BUSY blocked not-a-branch ['projects/demo/changes/n.md']
+READFAIL cycle 1 pending  1 HEAD unmoved True []
+READFAIL cycle 2 blocked git-error 2 HEAD unmoved True [('sync-blocked', 'git-error')]
+READFAILLINE writer blocked (git-error): cannot read the index; for the Chief of Staff: read the text and repair it (a stash: tell the user where the edits are, `git stash list`), and resolve any unmerged file and `git add` it (a file the writer does not publish: then `git restore --staged` it); the next cycle that completes its git steps ends it (`sync now` runs one at once)
+5 passed in 11.30s
+FOUR blocked unmerged 'projects/demo/changes/a \xe9 accent.md, projects/demo/changes/b.md, projects/demo/changes/c.md'
+MERGE blocked git-busy ['projects/demo/changes/n.md']
+3 passed, 3 deselected in 5.71s

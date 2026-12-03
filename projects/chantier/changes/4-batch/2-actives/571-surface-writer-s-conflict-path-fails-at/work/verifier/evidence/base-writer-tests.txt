@@ -1,0 +1,84 @@
+>       assert "<<<<<<<" not in r.git("show", f"main:{MARKED}", cwd=r.origin)
+E       AssertionError: assert '<<<<<<<' not in '<<<<<<< Upd...shed changes'
+E         
+E         '<<<<<<<' is contained here:
+E           <<<<<<< Updated upstream
+E         ? +++++++
+E           theirs
+E           =======
+E           mine
+E           >>>>>>> Stashed changes
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:125: AssertionError
+>       assert "<<<<<<<" not in r.git("show", f"main:{MARKED}", cwd=r.origin)
+E       AssertionError: assert '<<<<<<<' not in '<<<<<<< Upd...shed changes'
+E         
+E         '<<<<<<<' is contained here:
+E           <<<<<<< Updated upstream
+E         ? +++++++
+E           theirs
+E           =======
+E           mine
+E           >>>>>>> Stashed changes
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:125: AssertionError
+>       assert "<<<<<<<" not in r.git("show", f"main:{MARKED}", cwd=r.origin)
+E       AssertionError: assert '<<<<<<<' not in '<<<<<<< Upd...shed changes'
+E         
+E         '<<<<<<<' is contained here:
+E           <<<<<<< Updated upstream
+E         ? +++++++
+E           by hand
+E           =======
+E           stashed
+E           >>>>>>> Stashed changes
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:125: AssertionError
+____ test_a_hand_pop_after_an_unrelated_failed_step_tells_its_own_episode _____
+    def test_a_hand_pop_after_an_unrelated_failed_step_tells_its_own_episode(
+>       assert (r.tick()["state"], r.entry()["reason"]) == ("blocked", "unmerged")
+E       AssertionError: assert ('pending', '') == ('blocked', 'unmerged')
+E         
+E         At index 0 diff: 'pending' != 'blocked'
+E         Use -v to get more diff
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:150: AssertionError
+____ test_a_resolved_hand_pop_is_told_resumed_only_once_a_cycle_completes _____
+>       assert r.tick()["reason"] == "unmerged" and r.types() == ["sync-blocked@1"]
+E       AssertionError: assert ('' == 'unmerged'
+E         
+E         - unmerged)
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:165: AssertionError
+____ test_a_push_refused_after_the_stash_conflict_commits_nothing_unmerged ____
+>       assert "<<<<<<<" not in r.git("log", "-p", "main", "--", MARKED, cwd=r.origin)
+E       AssertionError: assert '<<<<<<<' not in 'commit d3fc...+1 @@\n+base'
+E         
+E         '<<<<<<<' is contained here:
+E            +1,5 @@
+E           +<<<<<<< Updated upstream
+E         ?  +++++++
+E            theirs
+E           +=======...
+E         
+E         ...Full output truncated, use '-vv' to show
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:192: AssertionError
+_ test_a_failed_read_of_the_unmerged_paths_aborts_the_rebase_and_fails_the_step _
+    def test_a_failed_read_of_the_unmerged_paths_aborts_the_rebase_and_fails_the_step(
+>       assert not (r.root / ".git" / "rebase-merge").exists()
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = ((WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-32142/test_a_failed_read_of_the_unme0/surface') / '.git') / 'rebase-merge').exists
+E        +      where WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-32142/test_a_failed_read_of_the_unme0/surface') = <writer_rig.Rig object at 0x00000142D0A685A0>.root
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_unmerged.py:221: AssertionError
+_____ test_a_stash_git_cannot_reapply_blocks_at_once_and_is_never_touched _____
+>       assert (entry["state"], entry["reason"]) == ("blocked", "unmerged")
+E       AssertionError: assert ('synced', '') == ('blocked', 'unmerged')
+E         
+E         At index 0 diff: 'synced' != 'blocked'
+E         Use -v to get more diff
+<home>\Projets\chantier.worktrees\batch-33-CR-571\.cache\vbase\skills\chantier\scripts\cli\tests\test_writer_cycle.py:263: AssertionError
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_before_merge]
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_before_rebase]
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_an_unmerged_file_is_never_published_and_blocks_until_resolved[_stash_pop]
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_hand_pop_after_an_unrelated_failed_step_tells_its_own_episode
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_resolved_hand_pop_is_told_resumed_only_once_a_cycle_completes
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_push_refused_after_the_stash_conflict_commits_nothing_unmerged
+FAILED skills/chantier/scripts/cli/tests/test_writer_unmerged.py::test_a_failed_read_of_the_unmerged_paths_aborts_the_rebase_and_fails_the_step
+FAILED skills/chantier/scripts/cli/tests/test_writer_cycle.py::test_a_stash_git_cannot_reapply_blocks_at_once_and_is_never_touched
+8 failed, 16 passed in 38.14s
