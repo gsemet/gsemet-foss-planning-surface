@@ -35,7 +35,8 @@ Grade: 1
 - A definition made in an earlier shell call is not followed: the hosts keep no shell state between calls.
 - A `$(…)` in single quotes nested inside double quotes is read as if it ran.
 - A body that runs the CLI through `env`, `nohup`, `bash -c`, `timeout --signal …`, or an `eval` string with escaped inner quotes is not followed.
-- A use right after `elif`, `while` or `until` is not seen.
+- A use right after `elif`, `while`, `until` or a `case` pattern, or inside backticks, is not seen.
+- An argument holding `$(du -h …)` or another `-h` flag in a substitution can be read as a help call, which does not count.
 - The epoch check asks for `--epoch` anywhere in the shell command, not per call, as before.
 - A CLI typed directly as `chantier --project … rules`, with no launcher, is still not matched, as before.
 
