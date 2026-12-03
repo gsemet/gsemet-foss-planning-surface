@@ -1,0 +1,25 @@
+## HEAD's tests and dry_run.py on the BASE 33a8fb0f documents:
+M  AGENTS.md
+M  CONTRIBUTING.md
+M  evals/README.md
+M  evals/claude-planted/RUNBOOK.md
+M  evals/full/RUNBOOK.md
+M  evals/real-direct/RUNBOOK.md
+M  evals/real-foreman/RUNBOOK.md
+M  evals/ticket-summary/RUNBOOK.md
+M  skills/chantier/references/chief-of-staff.md
+M  skills/chantier/references/hosts/claude-code.md
+M  skills/chantier/references/sync-checkout.md
+M  skills/chantier/references/topics/main-checkout.md
+### pytest test_card_homes.py + test_brief_bytes.py + test_launch_modes.py
+            "and before an eval's launch; there a pending or failed sync means the operator does not "
+E       assert "and before an eval's launch; there a pending or failed sync means the operator does not start" in "# Sync the checkout\n\nRead before the first sync of a dev-mode session, by the session that syncs (the `SKILL.md` 
+FAILED skills/chantier/scripts/cli/tests/test_card_homes.py::test_the_main_checkout_step_is_a_duty_after_every_merge
+FAILED skills/chantier/scripts/cli/tests/test_card_homes.py::test_an_eval_launch_is_a_sync_moment_and_its_build_check_the_one_uvx_exception
+2 failed, 63 passed in 15.26s
+rc=1
+### dry_run.py --case audit-cost-no-uv
+FAIL audit-cost-no-uv: evals/README.md holds ['**The checkout synced, its served build checked.**', 'uvx --from "<this checkout>" python -P -c', 'sys.exit(bool(d))" "<this checkout>"', 'the operator does not start', '$30', '$45', 'one hour'] and none of ['uv run --locked --project <this checkout> python evals/kit/audit.py', 'gh workflow run'] / missing ['**The checkout synced, its served build checked.**', 'uvx --from "<this checkout>" python -P -c', 'sys.exit(bool(d))" "<this checkout>"', 'the operator does not start'], present []
+(took 0 s)
+dry run: 0 of 1 cases as expected
+rc=1

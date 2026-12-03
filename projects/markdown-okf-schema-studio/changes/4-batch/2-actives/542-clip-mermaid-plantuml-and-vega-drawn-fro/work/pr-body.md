@@ -6,11 +6,11 @@ Studio draws a Mermaid diagram, a PlantUML diagram and a Vega-Lite chart kept in
 
 The clip, filmed with extension 1.14.1 installed from the Marketplace:
 
-![A note names three diagram files with three directives, shown as text beside Studio: Studio draws the Mermaid Sankey, the PlantUML sequence and the Vega-Lite bar chart from them, then the view pans from the drawings to the three directive lines](https://github.com/gsemet/markdown-okf-schema-studio/raw/fdff7a3da622a2e660a4ad40aa9aee85b95d5c28/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.gif)
+![A note names three diagram files with three directives, shown as text beside Studio: Studio draws the Mermaid Sankey, the PlantUML sequence and the Vega-Lite bar chart from them, then the view pans from the drawings to the three directive lines](https://github.com/gsemet/markdown-okf-schema-studio/raw/638cf2e2710fc43dd66a190b144f14eac1a32437/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.gif)
 
-- MP4: https://github.com/gsemet/markdown-okf-schema-studio/raw/fdff7a3da622a2e660a4ad40aa9aee85b95d5c28/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.mp4
-- WebM: https://github.com/gsemet/markdown-okf-schema-studio/raw/fdff7a3da622a2e660a4ad40aa9aee85b95d5c28/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.webm
-- Storyboard: [clip.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/fdff7a3da622a2e660a4ad40aa9aee85b95d5c28/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/clip.md)
+- MP4: https://github.com/gsemet/markdown-okf-schema-studio/raw/638cf2e2710fc43dd66a190b144f14eac1a32437/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.mp4
+- WebM: https://github.com/gsemet/markdown-okf-schema-studio/raw/638cf2e2710fc43dd66a190b144f14eac1a32437/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/diagram-files-mermaid-plantuml-vega.webm
+- Storyboard: [clip.md](https://github.com/gsemet/markdown-okf-schema-studio/blob/638cf2e2710fc43dd66a190b144f14eac1a32437/docs/demo-video/clips/diagram-files-mermaid-plantuml-vega/clip.md)
 
 | Time | Caption | What shows |
 | --- | --- | --- |
@@ -41,24 +41,22 @@ await t.pan("raw", rect);             // new scenario helper
 
 No visual change in the extension (no `src/` or `sphinx/` file changes). The Mermaid and charts pages of the user docs gain the clip shown in Deliverables. Clips without a `Pan` row are framed as before.
 
-This pull request is stacked on #598 (the draw.io and Excalidraw clip): it targets that pull request's branch and shows only its own three commits, and merging it also merges #598 below it. Both add tests to `storyboard.test.mjs`, `check.test.mjs` and `siteClips.test.ts`; the rebase onto #598's head `fea10a4` had no conflict.
-
 ## Blast radius
 
 Grade: 2. The clip kit's framing code is shared by every clip's render. It does not ship in the extension, and a plain `git revert` restores the previous state.
 
 ## Test plan
 
-- [x] New or changed tests at `fdff7a3`: the camera, the `Pan` row, the shipped storyboard, stage texts and checks, and one site test per page (they pass in the local run at this commit; that they fail without the kit change and the clip files was shown at `51fb773`, the same three commits before the rebase onto #598)
-- [x] Requirements at `fdff7a3` (carried from `51fb773`: the same three commits, rebased): No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`)
-- [x] Changelog at `fdff7a3`: No user-facing change (no `feat` or `fix` commit)
-- [x] Local gates at `fdff7a3`: `just preflight` run at this commit passes on Windows (static and security stages): unit 5881 pass, 8 skipped, 0 fail; clip kit 70; security scan 0 blocking findings
-- [x] Review at `fdff7a3` (carried from `51fb773`: the same three commits, rebased): an independent review approved them
-- [x] CI green at `fdff7a3` (`static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
+- [x] New or changed tests at `638cf2e`: the camera, the `Pan` row, the shipped storyboard, stage texts and checks, and one site test per page (they pass in the local run at this commit; that they fail without the kit change and the clip files was shown at `51fb773`, an earlier head with the same files)
+- [x] Requirements, run at `51fb773` (same files as `638cf2e`): No behaviour change (`just requirements-update` leaves nothing to change; two added test markers on `SwRS-MDOKFSTUDIO-CORE-095`); the requirements validation also passes in the local run at `638cf2e`
+- [x] Changelog at `638cf2e`: No user-facing change (no `feat` or `fix` commit)
+- [x] Local gates at `638cf2e`: `just preflight` run at this commit passes on Windows (static and security stages): unit 5879 pass, 8 skipped, 0 fail; clip kit 68; security scan 0 blocking findings
+- [x] Review, done at `51fb773` (same files as `638cf2e`): an independent review approved them
+- [x] CI green at `638cf2e` (`static`, `static-windows`, `security`, `viewer-graph`; the visual and real VS Code window jobs did not run)
 
 ## What the clip proves
 
-Proved by the take in a real VS Code 1.147.0 window, with its results in `check.json` (every line passes): Studio in reading mode and the text editor side by side, each half the width; the Mermaid file drawn as a Sankey in the theme's chart colours; the PlantUML file drawn with no error; the Vega-Lite file drawn as a live chart; each with its caption; the three directive lines on screen; no stage file changed. A second, separate take of the committed clip folder at `51fb773` also passes every check line; at `fdff7a3` the clip folder and the kit's non-test code are unchanged, and no take was made there.
+Proved by the take in a real VS Code 1.147.0 window, with its results in `check.json` (every line passes): Studio in reading mode and the text editor side by side, each half the width; the Mermaid file drawn as a Sankey in the theme's chart colours; the PlantUML file drawn with no error; the Vega-Lite file drawn as a live chart; each with its caption; the three directive lines on screen; no stage file changed. A second, separate take of the committed clip folder at `51fb773` also passes every check line; `638cf2e` holds the same files as `51fb773`, and no take was made at `638cf2e`.
 
 | Host | VS Code | Extension | Expected | Proof |
 | --- | --- | --- | --- | --- |

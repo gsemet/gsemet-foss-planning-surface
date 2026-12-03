@@ -1,0 +1,13 @@
+## HEAD 44ad9b166e349a1fb4912dffb4aff7640bea65d4, clean: 0 changes
+### pytest test_card_homes.py + test_brief_bytes.py + test_launch_modes.py
+65 passed in 16.82s
+rc=0
+### dry_run.py --case audit-cost-no-uv
+dry_run.py: `uv lock --offline` exited 1: Using CPython 3.12.10
+error: No solution found when resolving dependencies
+  cause: Because pytest was not found in the cache and shelf:dev depends on pytest>=8, we can conclude that shelf:dev's requirements are unsatisfiable.
+         And because your project requires shelf:dev, we can conclude that your project's requirements are unsatisfiable.
+
+hint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.
+(took 33 s)
+rc=4
