@@ -57,10 +57,10 @@ No visual change. An agent that tries to write a script in its scratchpad is now
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `-`: `just check`, `just mod`, `just eval-dry-run`
-- [ ] Evidence: before at `-`, after at `-`
-- [ ] Review: approved at `-`
+- [ ] New or changed tests (they fail on the previous code): `hooks/register.test.tsx`, `tests/test_eval_audit_readers.py`
+- [x] Local gates at `12e930c`: `just check` (3740 passed, 39 skipped), `just mod` (132 pass), `just eval-dry-run` (35 of 35)
+- [ ] Evidence: before at `6152bb7`, after at `12e930c`
+- [x] Review: approved at `12e930c` (carried from `3d22ef8`)
 - [ ] Verified at `-`
 - [ ] CI green at `-`
 
