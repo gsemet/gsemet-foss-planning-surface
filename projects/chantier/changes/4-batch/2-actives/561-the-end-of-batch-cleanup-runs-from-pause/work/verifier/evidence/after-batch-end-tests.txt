@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-561\.venv\Scripts\python.exe
+rootdir: C:\Users\gaeta\Projets\chantier.worktrees\batch-33-CR-561
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, xdist-3.8.0
+collecting ... collected 39 items
+
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_order_merged_clears_the_agent_of_a_cr_that_handed_back_only[handed-back] PASSED [  2%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_order_merged_clears_the_agent_of_a_cr_that_handed_back_only[not-handed-back] PASSED [  5%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_order_merged_clears_the_agent_of_a_cr_that_handed_back_only[release] PASSED [  7%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_the_stack_drivers_clear_cleans_and_pause_finds_them_gone PASSED [ 10%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_pause_cleans_the_merged_crs_outside_the_lock_before_it_pauses[clean] PASSED [ 12%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_pause_cleans_the_merged_crs_outside_the_lock_before_it_pauses[dirty] PASSED [ 15%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_pause_cleans_the_merged_crs_outside_the_lock_before_it_pauses[race] PASSED [ 17%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_refused_pause_cleans_nothing[not-merged] PASSED [ 20%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_refused_pause_cleans_nothing[order] PASSED [ 23%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_a_refused_pause_cleans_nothing[stack] PASSED [ 25%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_the_stack_drivers_clear_says_one_line_when_the_batch_has_not_ended[not-merged] PASSED [ 28%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_the_stack_drivers_clear_says_one_line_when_the_batch_has_not_ended[pending] PASSED [ 30%]
+skills/chantier/scripts/cli/tests/test_batch_end_routes.py::test_the_stack_drivers_clear_says_one_line_when_the_batch_has_not_ended[paused] PASSED [ 33%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_cleans_the_merged_crs_and_pauses_the_batch[merged-chief] PASSED [ 35%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_cleans_the_merged_crs_and_pauses_the_batch[merged-own] PASSED [ 38%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_cleans_the_merged_crs_and_pauses_the_batch[released] PASSED [ 41%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_cleans_the_merged_crs_and_pauses_the_batch[cancel] PASSED [ 43%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_cleans_the_merged_crs_and_pauses_the_batch[drop] PASSED [ 46%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_merged_cr_whose_driver_is_still_held_is_kept_and_the_batch_is_paused PASSED [ 48%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_blocked_pause_leaves_the_end_recorded_and_cleans_nothing[note] PASSED [ 51%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_blocked_pause_leaves_the_end_recorded_and_cleans_nothing[stack] PASSED [ 53%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_release_crs_order_merged_pauses_nothing_and_it_stays_in_the_batch PASSED [ 56%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_merged_release_crs_pr_stays_in_its_record[https://example.com/pr/1] PASSED [ 58%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_merged_release_crs_pr_stays_in_its_record[None] PASSED [ 61%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_release_whose_pr_is_merged_leaves_the_stacks_lines PASSED [ 64%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_worktree_git_refuses_to_remove_is_kept_with_its_branch PASSED [ 66%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_a_worktree_with_a_file_held_open_is_kept_and_the_batch_is_paused PASSED [ 69%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_close_names_the_merged_crs_leftovers_beside_the_dropped_ones PASSED [ 71%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_offers_the_retro_and_a_later_add_starts_the_batch_again[False] PASSED [ 74%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_end_of_the_last_cr_offers_the_retro_and_a_later_add_starts_the_batch_again[True] PASSED [ 76%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[merged-symlink-False] PASSED [ 79%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[merged-junction-False] PASSED [ 82%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[released-symlink-False] PASSED [ 84%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[released-junction-False] PASSED [ 87%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[abandon-symlink-False] PASSED [ 89%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[abandon-junction-False] PASSED [ 92%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[merged-any-True] PASSED [ 94%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[released-any-True] PASSED [ 97%]
+skills/chantier/scripts/cli/tests/test_batch_end.py::test_the_move_to_done_removes_the_crs_links_never_their_targets[abandon-any-True] PASSED [100%]
+
+============================= 39 passed in 36.33s =============================
+
+real	0m37.073s
+user	0m0.046s
+sys	0m0.000s
