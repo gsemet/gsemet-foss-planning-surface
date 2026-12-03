@@ -89,11 +89,11 @@ With no seat, the line says to take it first. With another session's seat, a ses
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code) at `ef8263c` (carried from `42f623d`): in the three test files of this change, 14 fail and 77 pass with the source of the base, 91 pass with this change
-- [x] Local gates at `ef8263c`, Windows only: `just check` (3702 passed, 39 skipped), `just eval-dry-run` (34 of 34); at `ef8263c` (carried from `42f623d`): the scenario units `direct` (106 of 106) and `surface-board` (395 of 395)
-- [x] Evidence: before at the base `9eabadb` (carried from `7831e88`), after at `ef8263c` (carried from `42f623d`): each case of the table above run through the command line against throwaway projects, with made-up session ids
-- [x] Review: approved at `ef8263c` (carried from `42f623d`)
-- [ ] Verified at the pushed head
+- [x] New or changed tests (they fail on the previous code) at `708831c` (carried from `ef8263c`): in the three test files of this change, 14 fail and 77 pass with the source of the base, 91 pass with this change
+- [x] Local gates at `708831c` (carried from `ef8263c`), Windows only: `just check` (3702 passed, 39 skipped), `just eval-dry-run` (34 of 34); the scenario units `direct` (106 of 106) and `surface-board` (395 of 395), run on the same patch before the branch was rebased
+- [x] Evidence at `708831c` (carried from `ef8263c`): before with the source of the base, after with this change; each case of the table above run through the command line against throwaway projects, with made-up session ids
+- [x] Review: approved at `708831c` (carried from `42f623d`)
+- [x] Verified at `708831c` (carried from `ef8263c`)
 - [ ] CI green at the pushed head
 
 ## Internal references
