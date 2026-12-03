@@ -21,6 +21,14 @@ All `probe.py` lines are from `python -B probe.py <base>/evals/kit <worktree>/ev
 11. **Local gates** (b203573, carried: the Driver's runs, not rerun here as instructed). `handoff CR-573` notes: `before first push at b203573: just check: pass`, `just eval-dry-run: pass`. `work/just-check.log`: `3762 passed, 39 skipped`; `work/dry-run.log`: `dry run: 35 of 35 cases as expected`. The logs do not name the head themselves.
 12. **Long gate**: not run. The diff is the eval kit and its test (`gh pr view 570`: `evals/kit/audit.py`, `skills/chantier/scripts/cli/tests/test_eval_audit_readers.py`); AGENTS.md asks it for a change to the CLI, the cards or the scenario.
 13. **PR description** (b203573). `gh pr view 570 --json headRefOid,body,files`: head is b203573d6e4106cf16fcbd825a102b4744a089e4; body equals `work/pr-body.md` but for a trailing blank line. Files match Changes and Blast radius (nothing under the CLI's `src/`). Table rows: claims 1 to 3. Followed forms: claim 5. Autonomous decisions and Known gaps: `extra.txt`, `gaps.txt`, and the cases of the tests in claim 10; each stated gap reproduces as stated. Review box: `git range-diff 181d203c..3025d9c0 6152bb78..b203573d` prints `3025d9c0 = b203573d`, so the rebase left the committed change identical. Evidence, Verified and CI boxes are unchecked; CI was still in progress when read. No image; no `STALE` or `UNVERIFIED` mark.
+14. **PR description, second pass** (b203573; description only, no gate and no probe run again; claims 1 to 12 stand as judged above at b203573).
+    - `gh pr view 570 --json headRefOid,body,files`: head b203573d6e4106cf16fcbd825a102b4744a089e4; body equals `work/pr-body.md` but for a trailing blank line; files `evals/kit/audit.py` and `skills/chantier/scripts/cli/tests/test_eval_audit_readers.py`, as Changes says.
+    - `gh api repos/gsemet/chantier/pulls/570` (full+json, `body_html`): sections, table, fold and checkboxes render; no image; no `STALE` or `UNVERIFIED` mark; no role named as doer.
+    - Local gates box: `work/just-check.log` `3762 passed, 39 skipped`; `work/dry-run.log` `dry run: 35 of 35 cases as expected`; `chantier log CR-573`: `before first push at b203573: just check: pass`, `just eval-dry-run: pass`.
+    - Evidence box: before 6152bb7, after b203573 (`verifier/evidence/before-after.md`); run 8 transcript J14 FAIL to PASS, C9 PASS both (claim 7).
+    - Review box: `chantier log CR-573`: `r2 approved at 181d203 (uncommitted tree), committed`; `git range-diff 181d203c..3025d9c0 6152bb78..b203573d`: `3025d9c0 = b203573d`.
+    - Verified box: `chantier log CR-573`: `verdict result=VERIFIED head=b203573d...`.
+    - CI box: `gh pr checks 570`: `just check` (ubuntu, macos, windows), `just eval-dry-run`, `just scenario (ubuntu-latest)` all `pass`.
 
 ## Notes
 
