@@ -1,4 +1,5 @@
 # Review comment threads and range anchors stored in the Markdown file
+issue: https://github.com/gsemet/markdown-okf-schema-studio/issues/604
 
 GitHub issue 604, by the owner, who asked on 2026-12-03 to grill it and implement it directly. It
 takes over this backlog item of 2026-11-27.
