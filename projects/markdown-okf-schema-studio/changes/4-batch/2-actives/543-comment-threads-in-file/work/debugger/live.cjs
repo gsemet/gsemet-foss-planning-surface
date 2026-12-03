@@ -71,6 +71,8 @@ async function session(browser, root, errors) {
   fs.mkdirSync(path.join(dir, "out", "bundle"), { recursive: true });
   fs.writeFileSync(path.join(dir, "out", "bundle", "preview.js"), t.bundle);
   const store = t.createMemoryDocumentStore();
+  // as in VS Code, the id of a path is the id of its open document (the memory store spells a Windows path otherwise)
+  store.idOf = (p) => pathToFileURL(p).toString();
   const documentId = pathToFileURL(documentPath).toString();
   const document = store.add(documentId, markdown, documentPath);
   const folder = { path: workspace, name: "ws", id: pathToFileURL(workspace).toString() };
