@@ -16,3 +16,16 @@ Grilled enough: yes.
 - Q7 (taken for the owner) Today's `--stopped` naming an agent whose transcript reads as running stays: it is the user's declaration, and without it an agent cut by an app restart has no way out. Q6's "running agent still refused" means: refused without `--stopped` naming that agent.
 - Q8 (taken for the owner) For a transcript that cannot be read, a live lease counts as chantier seeing the agent run (Q2). The refusal says when the lease expires, so the way out is known.
 - Q9 (taken for the owner, from the owner's word « il faut un force pour clore quand même ») An unreadable `.meta.json` beside a subagent's transcript is in scope: without a flag `close` still stops as CR-565 does; with `--unpriced` on the user's yes it closes.
+- Q10 (taken for the owner, critic 2) When only the Chief of Staff's own line cannot be read and the batch cost can be priced: no flag stops with an error; `--unpriced` is accepted, keeps the batch total and records only that line as unknown.
+- Q11 (taken for the owner, critic 3) While a held agent's lease is live and its transcript cannot be read, the refusal offers only the lease and the way to wait it out; no `agents set` command is printed.
+- Q12 (taken for the owner, critic 4) A Driver declared stopped whose transcript is gone: the closed record's total is marked `at least` and names that Driver as not counted, as an unreadable T3 Code thread already does.
+
+## Spec critic fixes (all accepted, 2026-12-03)
+
+1. Fold Q7–Q12 into "What changes", the study, the evidence and the answers; add Q9 for Claude Code and T3 Code, with `pause` and the budget check unchanged; remove the questions section and refresh the summary.
+2. See Q10.
+3. See Q11.
+4. See Q12.
+5. When a long gate keeps a lease live, the refusal names the gate, as `leases.line` does.
+6. §6 names the scenario step that asserts the removed refusal, and `scenario/README.md`'s list of `--stopped` refusals.
+7. "No placeholder" covers unit and agent names only; `--epoch <n>` stays.
