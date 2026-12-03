@@ -40,6 +40,11 @@ module.exports = (must) => ({
     },
   },
   css: {
+    // C5: no style rule keyed on a source-line attribute (stand-in: the constant source-file attribute)
+    nolinecss: (html) => {
+      if (!html.includes("[data-sphinx-source-line]")) throw new Error("no line selector found");
+      return html.split("[data-sphinx-source-line]").join("[data-sphinx-source-file]");
+    },
     // test of the CR's new first-block rule
     nofirstrule: (html) => {
       const out = html.replace(/#sphinx-myst-preview-content > :nth-child\(1 of[^{]*\{[^}]*\}/u, "");
