@@ -110,6 +110,18 @@ Brief size of the retro critic as that test counts it: 2762 bytes at the base, 2
 - Known gap (`retro draft` still offers `retro.md`) is true: its `next:` line says ``retro draft --write --epoch 0` appends this block to 4-batch/retro.md``.
 - Finding 5 is in `evals/results/real-foreman-2026-12-03-run7.md` at line 122.
 
+## 9. Description pass after the re-post (df020da) - PASS
+
+Claims 1 to 7 are carried from df020da: the head has not moved; nothing there was re-run. This pass replaces claim 8's first bullet.
+
+- `gh pr view 554 --json headRefOid,body`: head `df020dad3e865c126cbf4835ac9b3eeb245f2c4c`; the body equals `work/pr-body.md` but for one trailing blank line.
+- GraphQL `userContentEdits`, last edit (2026-12-03T09:25:36Z) against the one before: only the points sample and the refusal in Deliverables, one Known gaps bullet (no real critic has judged), and the Test plan boxes.
+- Points sample and refusal line: the same text as `verifier/evidence/after.md` (claims 1 and 2), with the head's SHA.
+- Test plan: "9 fail on `0abd626`" = claim 4; gate figures = claim 7 and `prepush-eval-dry-run-df020da.log`; "Evidence" = `before.md`, `after.md`; `before-after.md` names no pair as not captured; CI box: `gh pr checks 554` all five checks pass.
+- New Known gaps bullet: agrees with "Not proved" below; a new real eval is out of the specification's scope.
+- Rendered (`body_html`): sections, mermaid, table, task list and fold well formed; no image, no user name or home path, no `STALE` or `UNVERIFIED` mark.
+- The three "For the Driver" points of the earlier judgment on the body are done.
+
 ## Not proved
 
 - A real critic judging the numbered points (no model run).
