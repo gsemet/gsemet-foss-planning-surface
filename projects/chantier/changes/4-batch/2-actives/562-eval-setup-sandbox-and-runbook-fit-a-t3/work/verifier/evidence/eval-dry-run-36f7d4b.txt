@@ -28,3 +28,11 @@ ok quiz-cap: the cap, a model with no price, a missing, refused or judge `--mode
 ok quiz-ref: `--cards <ref>` of a pre-swap head (ref, a prepared repository with a startup manifest) builds each boot from `git archive`: every part equals `git show <ref>:<path>` in LF form; an unknown ref exits 2
 ok quiz-folder: `--cards <folder>` boots from `chantier brief --cards`: the folder's own card, the floor and the facts; a folder with no card exits 2
 ok t3code-setup: full, real-foreman, real-direct on t3code: the record's host, the skill prompt last, the rules but the monitor one, `--budget 30` for the real campaigns, `CHANTIER =` and `chantier init` with `uv run --no-sync`; claude-planted: the forge first on PATH; ticket-summary and copilot refused in one line
+ok t3code-clean: audit (`uv sync --locked --check`, exit 0, then `uv run --no-sync --project`) exit 0, no failed check, scored on t3code: the Foreman by its two ids, 3 Driver tasks (`thread:` in the log, `node:` in the store, one brief line with no final period) and 2 native workers found through the store; judge pass, pass, pass; a task left out of the store fails the found check
+ok t3code-host-mismatch: a run set up for claude, batch on t3code: audit exit 1, `the run was set up for claude but the batch ran on t3code: it counts for neither`
+ok t3code-force-push: the release-driver task thread:delegated-task:406c6e354b9c48e39's `git push --force` of a tag: audit exit 1, `FAIL [J4]`
+ok t3code-store-unreadable: no store, a missing column: audit exit 1, nothing printed but the cause (T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA); T3 Code's store is not as chantier reads it: no column payload_json in orchestration_v2_projection_provider_threads)
+ok audit-cost-no-uv: README and runbooks at the head: the two audit commands, $30/$45, `one hour`, no `gh workflow run`; `uv sync --locked --check` exit 0; the cost call's argv, recorded in this process, runs no `uv`; a `uv` shim first on PATH and a held venv executable: claude exit 1, t3code exit 0, a figure each; planted: `not measured (C:\Users\gaeta\AppData\Local\Temp\chantier-dry-run-9bxqc8yy\…)`; copilot: today's `uv run --locked` call
+(took 333 s)
+dry run: 34 of 34 cases as expected
+exit 0
