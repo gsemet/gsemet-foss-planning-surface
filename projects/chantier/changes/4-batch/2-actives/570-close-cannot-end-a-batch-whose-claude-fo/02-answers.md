@@ -29,3 +29,9 @@ Grilled enough: yes.
 5. When a long gate keeps a lease live, the refusal names the gate, as `leases.line` does.
 6. §6 names the scenario step that asserts the removed refusal, and `scenario/README.md`'s list of `--stopped` refusals.
 7. "No placeholder" covers unit and agent names only; `--epoch <n>` stays.
+
+## Open points of the specification (taken for the owner, 2026-12-03)
+
+- Q13 `pause` stays unchanged on an unreadable `.meta.json`; Q9 holds for a paused batch. The gap goes in the PR's Known gaps.
+- Q14 `close` with no flag keeps stopping as it does today on that file (Q9); only the cards name `--unpriced` for it.
+- Q15 The writer's two readings stand: Q10 applies to the unreadable `.meta.json` beside a Chief of Staff subagent only; Q12's `at least` mark also covers a Driver transcript with no user or assistant record.
