@@ -47,6 +47,7 @@ Grade: 2
 ## Known gaps
 
 - An edit made while git is integrating can still leave a file unmerged: the writer now blocks on it and publishes nothing, but does not prevent it.
+- If a new unmerged file appears during the very cycle that completes after a first one was resolved, the first episode can be told resumed in that cycle although a path is unmerged again; the writer still commits and publishes nothing unmerged. Found by reading the code, not reproduced.
 - A writer restarted in the middle of such an episode can write a second blocked line, or leave one without its resumed line: the writer keeps its episodes in memory only, as it already does for a failed step.
 
 <details>
