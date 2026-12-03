@@ -53,6 +53,7 @@ Grade: 1
 - A closed record names no steering session, so the script finds it from the `foreman transcript` calls in the workspace's own transcripts.
 - A task or session id inside a saved refusal or usage message is written `<id>`.
 - The full scorecard is a comment, with the run-level figures here, to keep the description readable.
+- Cautious defaults taken while the work was specified, not the user's own words: run 8 is the baseline and runs 4 and 7 further points; a figure that cannot be computed reads unknown, never estimated; no home path or user name is committed; the rule is this repository's only and the eval starts on the owner's go; the eval is the existing five-change campaign in stack mode on the batch's host, compared with run 8 and with the previous batch's closing eval; the batch's cost targets are checked and a missed one fails nothing; quality verdicts and wall-clock time sit beside the cost; model calls per CR agent at most 45; characters read are compared with run 7, its stale CLI build said beside it.
 
 ## Known gaps
 
@@ -62,6 +63,8 @@ Grade: 1
 - A closed batch steered in direct mode is refused by the scorecard.
 - A `help` call over a loop variable counts under the topic `other` (9 in run 8), and refusals include git `error:` lines printed in a call that also ran the CLI.
 - Run 4's file reads 528 model calls; its report says 526 at the audit.
+- Run 7's committed report says its cost was not measured (the steering session was not found); the scorecard finds that session another way and prices the run at 14.45 dollars.
+- In run 8's file the fifth sandbox change costs 4.72 dollars, while the run's report says at least 4.27; the run totals agree at 30.04.
 
 <details>
 <summary>Details</summary>
@@ -77,13 +80,9 @@ Grade: 1
 
 ## Human decisions
 
-- The kit prints the scorecard from a run's transcripts, and the report holds it beside the baselines' figures.
-- Run 8 is the baseline, runs 4 and 7 further points; a figure that cannot be computed reads unknown, never estimated; no home path or user name is committed.
-- Every batch of this repository ends with the eval before its release (not a rule for other projects); it starts on the owner's go.
-- The eval is the existing five-change campaign in stack mode on the batch's host; every closing eval is compared with run 8 and with the previous batch's closing eval.
-- The batch's cost targets are checked; a missed one is reported and does not fail the run.
-- Quality verdicts and wall-clock time sit beside the cost, so a saving that lost precision is seen.
-- The model calls per CR agent target is at most 45; characters read are compared with run 7, its stale CLI build said beside it.
+- Cost is now followed closely in the evals: every batch ends with an eval that concentrates on the agents' start cost, the size of the cards they read and the overall efficiency.
+- An eval compares before and after this batch's cost changes; no desktop-host run.
+- Lower the cost without losing precision; a somewhat longer run is acceptable.
 
 ## Impacts
 
