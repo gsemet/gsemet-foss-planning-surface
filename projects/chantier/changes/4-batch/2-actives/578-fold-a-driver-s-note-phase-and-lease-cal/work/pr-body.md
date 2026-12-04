@@ -25,19 +25,19 @@ Card bytes (LF), before at `6ed73ca`:
 
 | File under `skills/chantier/references/` | Before | After |
 | --- | ---: | ---: |
-| cr-driver.md | 5,163 | 5,152 |
-| concepts.md | 30,762 | 30,759 |
-| foreman.md | 5,042 | 5,043 |
+| cr-driver.md | 5,163 | 5,143 |
+| concepts.md | 30,762 | 30,757 |
+| foreman.md | 5,042 | 5,032 |
 | griller-skill.md | 4,267 | 4,260 |
-| qa-driver.md | 1,928 | 1,930 |
-| release-driver.md | 4,847 | 4,849 |
+| qa-driver.md | 1,928 | 1,923 |
+| release-driver.md | 4,847 | 4,822 |
 | stack-driver.md | 5,407 | 5,356 |
 | topics/ci-beside-gate-t3code.md | 2,461 | 2,473 |
 | topics/ci-beside-gate.md | 2,059 | 2,071 |
-| topics/ci-wait.md | 551 | 564 |
+| topics/ci-wait.md | 551 | 576 |
 | topics/cr-prompt.md | 1,393 | 1,403 |
-| topics/cr-review-step.md | 841 | 866 |
-| topics/cr-ship.md | 3,142 | 3,177 |
+| topics/cr-review-step.md | 841 | 878 |
+| topics/cr-ship.md | 3,142 | 3,201 |
 | topics/lease.md | 1,427 | 1,386 |
 
 ## Blast radius
@@ -51,11 +51,11 @@ Grade: 2
 - The QA driver's card changes only for the restored help trigger, not for its lease routine, which stays as it was.
 - The stack driver's long-wait line keeps `lease stack hold`: none of the commands it waits on takes `--hold` for the stack's claim.
 - The `session-shell` trigger words were restored and paid for by cuts in the same cards, so no start text goes past its budget.
-- The size caps of seven help topics are raised by a few bytes each, for the `--lease` and `--hold` words; the cards overall are no larger.
+- The size caps of seven help topics are raised by a few bytes each, for the `--lease` and `--hold` words; the cards together are no larger, and no agent's start text grows.
+- The gate checklist line in a driving agent's start facts now carries `--lease <n>`, so copying it records the step.
 
 ## Known gaps
 
-- The gate checklist line in a driving agent's start facts still shows `gate <cr> <name>` without `--lease`, so the start text does not grow; the `next:` lines and the cards give it with `--lease`.
 - The measure of the change (an agent under 25 chantier commands and about 40 model calls) is not proven here: it is read in the batch's closing cost eval.
 
 <details>
