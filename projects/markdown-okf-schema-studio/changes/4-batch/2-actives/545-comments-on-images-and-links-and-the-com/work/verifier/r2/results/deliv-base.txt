@@ -1,0 +1,367 @@
+## sample-cell copy="see ![load graph](load.png)" visible=0 deleteBack=true
+## sample-cell  source="Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see ![load graph](load.png) |\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | {S}see ![load graph](load.png){E} |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## sample-url copy="the notes at https://example." visible=0 deleteBack=true
+## sample-url  source="Read the notes at https://example.com/notes first.\n"
+   selected="the notes at https://example." images=0 posted=range
+   written="{S}\nRead the notes at https://example.com/notes first.\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Read the notes at ","https://example.com/notes"," first."]
+## r1-para-end copy="see ![alt](a.png)" visible=0 deleteBack=true
+## r1-para-end  source="Intro.\n\nsee ![alt](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![alt](a.png){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## r1-para-start copy="![alt](a.png) now" visible=0 deleteBack=true
+## r1-para-start  source="Intro.\n\nsee ![alt](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee {S}![alt](a.png) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## r1-item-end copy="see ![alt](a.png)" visible=0 deleteBack=true
+## r1-item-end  source="Intro.\n\n- first\n- see ![alt](a.png) now\n- last\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n- first{S}\n- see ![alt](a.png){E} now\n- last\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## r1-item-start copy="![alt](a.png) now" visible=0 deleteBack=true
+## r1-item-start  source="Intro.\n\n- first\n- see ![alt](a.png) now\n- last\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n- first\n- see {S}![alt](a.png) now{E}\n- last\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## r1-note-end copy="see ![alt](a.png)" visible=0 deleteBack=true
+## r1-note-end  source="Intro.\n\n:::{note}\nsee ![alt](a.png) now\n:::\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n:::{note}\nsee ![alt](a.png){E} now\n:::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## r1-note-start copy="![alt](a.png) now" visible=0 deleteBack=true
+## r1-note-start  source="Intro.\n\n:::{note}\nsee ![alt](a.png) now\n:::\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n:::{note}\nsee {S}![alt](a.png) now{E}\n:::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## r1-cell-end copy="see ![alt](a.png)" visible=0 deleteBack=true
+## r1-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see ![alt](a.png) now | x |\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n| A | B |\n| --- | --- |\n| {S}see ![alt](a.png){E} now | x |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## r1-cell-start copy="![alt](a.png) now" visible=0 deleteBack=true
+## r1-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see ![alt](a.png) now | x |\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n| A | B |\n| --- | --- |\n| see {S}![alt](a.png) now{E} | x |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## r1-broken-alt copy="see ![alternative words](missing.png) now" visible=0 deleteBack=true
+## r1-broken-alt  source="Intro.\n\nsee ![alternative words](missing.png) now\n"
+   selected="see  now" images=1 posted=range
+   written="Intro.{S}\n\nsee ![alternative words](missing.png) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## r2-angle-para-end copy="see <https://exam" visible=0 deleteBack=true
+## r2-angle-para-end  source="Intro.\n\nsee <https://example.com> now\n"
+   selected="see https://exam" images=0 posted=range
+   written="Intro.\n\n{S}\nsee <https://example.com> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com"," now"]
+## r2-angle-para-start copy="ple.com> now" visible=0 deleteBack=true
+## r2-angle-para-start  source="Intro.\n\nsee <https://example.com> now\n"
+   selected="ple.com now" images=0 posted=range
+   written="Intro.\n\n{S}\nsee <https://example.com> now{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com"," now"]
+## r2-angle-item-end copy="see <https://exam" visible=0 deleteBack=true
+## r2-angle-item-end  source="Intro.\n\n- first\n- see <https://example.com> now\n- last\n"
+   selected="see https://exam" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see <https://example.com> now\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","https://example.com"," now","last"]
+## r2-angle-item-start copy="ple.com> now" visible=0 deleteBack=true
+## r2-angle-item-start  source="Intro.\n\n- first\n- see <https://example.com> now\n- last\n"
+   selected="ple.com now" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see <https://example.com> now{E}\n- last\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","https://example.com"," now"]
+## r2-angle-cell-end copy="see <https://exam" visible=0 deleteBack=true
+## r2-angle-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see <https://example.com> now | x |\n"
+   selected="see https://exam" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see <https://example.com> now | x |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","https://example.com"," now","x"]
+## r2-angle-cell-start copy="ple.com> now" visible=0 deleteBack=true
+## r2-angle-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see <https://example.com> now | x |\n"
+   selected="ple.com now" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see <https://example.com> now{E} | x |\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","https://example.com"," now"]
+## r2-email-para-end copy="see <ada@" visible=0 deleteBack=true
+## r2-email-para-end  source="Intro.\n\nsee <ada@example.com> now\n"
+   selected="see ada@" images=0 posted=range
+   written="Intro.\n\n{S}\nsee <ada@example.com> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","ada@example.com"," now"]
+## r2-email-para-start copy="example.com> now" visible=0 deleteBack=true
+## r2-email-para-start  source="Intro.\n\nsee <ada@example.com> now\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n{S}\nsee <ada@example.com> now{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","ada@example.com"," now"]
+## r2-email-item-end copy="see <ada@" visible=0 deleteBack=true
+## r2-email-item-end  source="Intro.\n\n- first\n- see <ada@example.com> now\n- last\n"
+   selected="see ada@" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see <ada@example.com> now\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","ada@example.com"," now","last"]
+## r2-email-item-start copy="example.com> now" visible=0 deleteBack=true
+## r2-email-item-start  source="Intro.\n\n- first\n- see <ada@example.com> now\n- last\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see <ada@example.com> now{E}\n- last\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","ada@example.com"," now"]
+## r2-email-cell-end copy="see <ada@" visible=0 deleteBack=true
+## r2-email-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see <ada@example.com> now | x |\n"
+   selected="see ada@" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see <ada@example.com> now | x |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","ada@example.com"," now","x"]
+## r2-email-cell-start copy="example.com> now" visible=0 deleteBack=true
+## r2-email-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see <ada@example.com> now | x |\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see <ada@example.com> now{E} | x |\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","ada@example.com"," now"]
+## r2-bare-para-end copy="see https://exam" visible=0 deleteBack=true
+## r2-bare-para-end  source="Intro.\n\nsee https://example.com/x now\n"
+   selected="see https://exam" images=0 posted=range
+   written="Intro.\n\n{S}\nsee https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/x"," now"]
+## r2-bare-para-start copy="ple.com/x now" visible=0 deleteBack=true
+## r2-bare-para-start  source="Intro.\n\nsee https://example.com/x now\n"
+   selected="ple.com/x now" images=0 posted=range
+   written="Intro.\n\n{S}\nsee https://example.com/x now{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/x"," now"]
+## r2-bare-item-end copy="see https://exam" visible=0 deleteBack=true
+## r2-bare-item-end  source="Intro.\n\n- first\n- see https://example.com/x now\n- last\n"
+   selected="see https://exam" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see https://example.com/x now\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","https://example.com/x"," now","last"]
+## r2-bare-item-start copy="ple.com/x now" visible=0 deleteBack=true
+## r2-bare-item-start  source="Intro.\n\n- first\n- see https://example.com/x now\n- last\n"
+   selected="ple.com/x now" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see https://example.com/x now{E}\n- last\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","https://example.com/x"," now"]
+## r2-bare-cell-end copy="see https://exam" visible=0 deleteBack=true
+## r2-bare-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see https://example.com/x now | x |\n"
+   selected="see https://exam" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see https://example.com/x now | x |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","https://example.com/x"," now","x"]
+## r2-bare-cell-start copy="ple.com/x now" visible=0 deleteBack=true
+## r2-bare-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see https://example.com/x now | x |\n"
+   selected="ple.com/x now" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see https://example.com/x now{E} | x |\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","https://example.com/x"," now"]
+## r2-www-para-end copy="see www." visible=0 deleteBack=true
+## r2-www-para-end  source="Intro.\n\nsee www.example.com now\n"
+   selected="see www." images=0 posted=range
+   written="Intro.\n\n{S}\nsee www.example.com now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","www.example.com"," now"]
+## r2-www-para-start copy="example.com now" visible=0 deleteBack=true
+## r2-www-para-start  source="Intro.\n\nsee www.example.com now\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n{S}\nsee www.example.com now{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","www.example.com"," now"]
+## r2-www-item-end copy="see www." visible=0 deleteBack=true
+## r2-www-item-end  source="Intro.\n\n- first\n- see www.example.com now\n- last\n"
+   selected="see www." images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see www.example.com now\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","www.example.com"," now","last"]
+## r2-www-item-start copy="example.com now" visible=0 deleteBack=true
+## r2-www-item-start  source="Intro.\n\n- first\n- see www.example.com now\n- last\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n- see www.example.com now{E}\n- last\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see ","www.example.com"," now"]
+## r2-www-cell-end copy="see www." visible=0 deleteBack=true
+## r2-www-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see www.example.com now | x |\n"
+   selected="see www." images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see www.example.com now | x |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","www.example.com"," now","x"]
+## r2-www-cell-start copy="example.com now" visible=0 deleteBack=true
+## r2-www-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see www.example.com now | x |\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see www.example.com now{E} | x |\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see ","www.example.com"," now"]
+## r2-bare-email-para-end copy="see ada@" visible=0 deleteBack=true
+## r2-bare-email-para-end  source="Intro.\n\nsee ada@example.com now\n"
+   selected="see ada@" images=0 posted=range
+   written="Intro.{S}\n\nsee ada@{E}example.com now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ada@"]
+## r2-bare-email-para-start copy="example.com now" visible=0 deleteBack=true
+## r2-bare-email-para-start  source="Intro.\n\nsee ada@example.com now\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\nsee ada@{S}example.com now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["example.com now"]
+## r2-bare-email-item-end copy="see ada@" visible=0 deleteBack=true
+## r2-bare-email-item-end  source="Intro.\n\n- first\n- see ada@example.com now\n- last\n"
+   selected="see ada@" images=0 posted=range
+   written="Intro.\n\n- first{S}\n- see ada@{E}example.com now\n- last\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ada@"]
+## r2-bare-email-item-start copy="example.com now" visible=0 deleteBack=true
+## r2-bare-email-item-start  source="Intro.\n\n- first\n- see ada@example.com now\n- last\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n- first\n- see ada@{S}example.com now{E}\n- last\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["example.com now"]
+## r2-bare-email-cell-end copy="see ada@" visible=0 deleteBack=true
+## r2-bare-email-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see ada@example.com now | x |\n"
+   selected="see ada@" images=0 posted=range
+   written="Intro.\n\n| A | B |\n| --- | --- |\n| {S}see ada@{E}example.com now | x |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ada@"]
+## r2-bare-email-cell-start copy="example.com now" visible=0 deleteBack=true
+## r2-bare-email-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see ada@example.com now | x |\n"
+   selected="example.com now" images=0 posted=range
+   written="Intro.\n\n| A | B |\n| --- | --- |\n| see ada@{S}example.com now{E} | x |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["example.com now"]
+## r3-para-end copy="see <img src=\"a.png\"> now" visible=0 deleteBack=true
+## r3-para-end  source="Intro.\n\nsee <img src=\"a.png\"> now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## r3-para-start copy="see <img src=\"a.png\"> now" visible=0 deleteBack=true
+## r3-para-start  source="Intro.\n\nsee <img src=\"a.png\"> now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## r3-item-end copy="- see <img src=\"a.png\"> now" visible=0 deleteBack=true
+## r3-item-end  source="Intro.\n\n- first\n- see <img src=\"a.png\"> now\n- last\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\n- first\n- see <img src=\"a.png\"> now\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see "," now","last"]
+## r3-item-start copy="- see <img src=\"a.png\"> now" visible=0 deleteBack=true
+## r3-item-start  source="Intro.\n\n- first\n- see <img src=\"a.png\"> now\n- last\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\n- first\n- see <img src=\"a.png\"> now\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","see "," now","last"]
+## r3-note-end copy="see <img src=\"a.png\"> now" visible=0 deleteBack=true
+## r3-note-end  source="Intro.\n\n:::{note}\nsee <img src=\"a.png\"> now\n:::\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nsee <img src=\"a.png\"> now\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## r3-note-start copy="see <img src=\"a.png\"> now" visible=0 deleteBack=true
+## r3-note-start  source="Intro.\n\n:::{note}\nsee <img src=\"a.png\"> now\n:::\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nsee <img src=\"a.png\"> now\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## r3-cell-end copy="| A | B |\n| --- | --- |\n| see <img src=\"a.png\"> now | x |" visible=0 deleteBack=true
+## r3-cell-end  source="Intro.\n\n| A | B |\n| --- | --- |\n| see <img src=\"a.png\"> now | x |\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see <img src=\"a.png\"> now | x |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see "," now","x"]
+## r3-cell-start copy="| A | B |\n| --- | --- |\n| see <img src=\"a.png\"> now | x |" visible=0 deleteBack=true
+## r3-cell-start  source="Intro.\n\n| A | B |\n| --- | --- |\n| see <img src=\"a.png\"> now | x |\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| see <img src=\"a.png\"> now | x |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","see "," now","x"]
+## r4-quote copy="Intro.\n\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## r4-quote  source="Intro.\n\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## r4-quote-words copy="words first\n>\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## r4-quote-words  source="> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n"
+   selected="words first\n\n" images=1 posted=range
+   written="{S}\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["words first"]
+## r4-quote-from-image copy="> <img src=\"a.png\" alt=\"alt\">\n\nAfter" visible=0 deleteBack=true
+## r4-quote-from-image  source="> <img src=\"a.png\" alt=\"alt\">\n\nAfter words.\n"
+   selected="\nAfter" images=1 posted=range
+   written="{S}\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter{E} words.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["After"]
+## r4-note copy="Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## r4-note  source="Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="Intro.\n\nNote\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## r4-note-words copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## r4-note-words  source=":::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n"
+   selected="words first\n\n" images=1 posted=range
+   written="{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["words first"]
+## r4-list copy="first\n\n- <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## r4-list  source="Intro.\n\n- first\n\n- <img src=\"a.png\" alt=\"alt\">\n\n- last\n"
+   selected="first\n\n" images=1 posted=range
+   written="Intro.{S}\n\n- first\n\n- <img src=\"a.png\" alt=\"alt\">\n\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","last"]
+## r4-top copy="Intro.\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## r4-top  source="Intro.\n\n<img src=\"a.png\" alt=\"alt\">\n\nAfter.\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## r5-lt copy=":::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - <img src=\"a.png\" alt=\"alt\">\n:::" visible=0 deleteBack=true
+## r5-lt  source="Intro.\n\n:::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - <img src=\"a.png\" alt=\"alt\">\n:::\n"
+   selected="Weekly\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly"]
+## r5-lt-start copy=":::{list-table}\n* - Step\n  - Look\n* - <img src=\"a.png\" alt=\"alt\">\n  - Weekly words\n:::" visible=0 deleteBack=true
+## r5-lt-start  source="Intro.\n\n:::{list-table}\n* - Step\n  - Look\n* - <img src=\"a.png\" alt=\"alt\">\n  - Weekly words\n:::\n"
+   selected="\t\nWeekly" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{list-table}\n* - Step\n  - Look\n* - <img src=\"a.png\" alt=\"alt\">\n  - Weekly words\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly words"]
+## r6-underscore copy="https://e.org/x" visible=0 deleteBack=true
+## r6-underscore  source="See ab_https://e.org/x now.\n"
+   selected="https://e.org/x" images=0 posted=range
+   written="{S}\nSee ab_https://e.org/x{E} now.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["See ab_https://e.org/x"]
+## r6-word copy="https://e.org/x" visible=0 deleteBack=true
+## r6-word  source="See abhttps://e.org/x now.\n"
+   selected="https://e.org/x" images=0 posted=range
+   written="{S}\nSee abhttps://e.org/x{E} now.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["See abhttps://e.org/x"]
+## linktext-words copy="see [https" visible=0 deleteBack=true
+## linktext-words  source="see [https://e.org/path docs](b.md) now\n"
+   selected="see https" images=0 posted=range
+   written="{S}\nsee [https{E}://e.org/path docs](b.md) now\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["see ","https"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
