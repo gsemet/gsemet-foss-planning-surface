@@ -65,7 +65,7 @@ block. Studio and the text editor only react to the file.
 
 ## 3. Accept in the thread
 
-![The accepting reply is saved: it shows in the thread block of the raw text](frames/accepted.png)
+![The accepting reply is saved: it shows as the third comment of the thread (the raw text, outside the zoom, gets it too)](frames/accepted.png)
 
 | Field | Content |
 | --- | --- |
@@ -118,5 +118,12 @@ no highlight and no open thread and its cell reads "150 ms".
 - The selection starts and ends on the characters of "300 ms" (the kit's `selectText`), so the
   markers go right around the cell's text, not around the row or the table.
 - Showing the comment typed in the left editor is not filmed: the user works in Studio only.
+- The zoom covers the thread from 8.9 to 15.0 s, so the third `comment` in the raw text only
+  shows as the zoom ends (about 15 s); the scenario checks it in the raw text at 13.6 s.
+- Trial take (2026-12-04, second run): filmed 20.55 s, 124 screencast frames, 6.0 raw fps (30 after
+  retiming), playback rate 1.002; every `check` line passes (MP4 0.97 MB, WebM 0.61 MB, GIF
+  2.57 MB, loop seam SSIM 0.995). The first run's `accepted` picture caught the moment between
+  the Reply chord and the new comment being drawn (the box cleared, the comment not yet shown);
+  the scenario now names that key frame once the thread shows the third comment.
 - Draft workflow: this draft, `scenario.mjs`, `stage/`, the trial pictures and the trial video live
   in the planning folder, outside the repository, until the storyboard and the trial are approved.
