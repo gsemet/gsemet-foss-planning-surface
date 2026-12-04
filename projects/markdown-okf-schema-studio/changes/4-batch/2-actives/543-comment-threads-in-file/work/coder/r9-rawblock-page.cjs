@@ -20,6 +20,8 @@ const CASES = [
   ["Intro.\n\n<div>hello</div>\n\nAfter.\n", 3],
   ["Intro.\n\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n", 3],
   ["<div>hello</div>\n\nAfter.\n", 1],
+  ["<img src=\"a.png\" alt=\"alt\">\n\nAfter.\n", 1],
+  ["Intro.\n\n<img src=\"a.png\" alt=\"alt\">\n\nAfter.\n", 3],
 ];
 
 (async () => {
