@@ -68,3 +68,19 @@ Markdown reader shows is still worse than `main`, return to `main`'s behaviour t
 improvement is attempted. What stays unfixed is named in the PR body, in the user documentation
 where a user meets it, and listed with source text in the hand-back and in `04-leftovers.md` of this
 folder.
+
+## Accepted exception (2026-12-04, the owner)
+
+Ruling on A-43, given by the Chief of Staff in order O-127: the owner chose (a), "Merger telle
+quelle".
+
+- **Exception to "no regression against `main`":** a comment ending on an own-line `<img>` that
+  closes a directive or a GitHub alert can add 14px of preview space where an HTML comment or a `$$`
+  block is directly above it, a definition over two lines is directly above or after it, or an
+  `{index}` directive is directly after it. `main` adds none. This is accepted and ships.
+- **Wrong wording, accepted in this pull request:** the user documentation, the writing skill and
+  `SwRS-MDOKFSTUDIO-REVIEW-226` say such a passage takes the whole block; in these forms it does
+  not. It is corrected later.
+- No further round and no head move: the head stays `76bebdc4c5b70b842bd6a97f63ef2527152fa0b6`.
+- Follow-up for both: `1-inbox/own-line-img-closing-a-directive-adds-pr`.
+- The rest of this specification and its amendment stand.

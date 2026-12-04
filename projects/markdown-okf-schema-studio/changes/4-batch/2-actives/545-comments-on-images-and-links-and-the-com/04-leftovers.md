@@ -29,7 +29,7 @@ refused), and behave as on `main` (`f2fb635`).
 - A paragraph, heading or list item whose last line ends in a literal backslash
   (`some plain words here\`, then `<div>raw</div>`).
 
-## Still worse than `main` (round 8 review; no round left)
+## Still worse than `main`, accepted by the owner (2026-12-04, order O-127)
 
 - A comment ending on an `<img>` block that is last in any directive or GitHub alert can add 14px
   of preview space under it where an HTML comment (`<!-- c -->`) or a `$$` block is directly above
@@ -71,4 +71,6 @@ refused), and behave as on `main` (`f2fb635`).
 - A URL written in the text of a link (`[https://e.org/path/page docs](b.md)`) is words, not a
   whole construct. A shortcut reference text (`[URL]`) was not probed.
 
-Follow-up item: `1-inbox/comment-highlight-older-widenings-left-a`.
+Follow-up items: `1-inbox/own-line-img-closing-a-directive-adds-pr` (the 14px forms and the wrong
+wording, accepted as an exception for pull request 607);
+`1-inbox/comment-highlight-older-widenings-left-a` (the older widenings).
