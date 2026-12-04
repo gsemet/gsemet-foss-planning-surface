@@ -286,6 +286,12 @@ export async function run(t) {
   await t.press("ControlOrMeta+Enter", "reply");
   seen = await until(t, () => rawText(page), (raw) => raw.includes(ACCEPT), 4000);
   if (!seen.held) throw new Error(`the raw text does not show the accepting reply: ${JSON.stringify(seen.value)}`);
+  // The page clears the Reply box before it draws the new comment: name the key frame once the
+  // thread shows the third comment, not on the raw text alone (the first trial caught the gap).
+  const third = await until(t, async () => (await frame.locator("[data-okf-comment-popover] [data-okf-comment-body]").allTextContents()).map(normalise), (list) => list.length === 3 && list[2] === ACCEPT, 3000);
+  t.record("popoverAfterReply", third.value);
+  if (!third.held) throw new Error(`the thread does not show the accepting reply: ${JSON.stringify(third.value)}`);
+  await t.sleep(250);
   t.keyFrame("accepted");
   await at(15.0);
   t.unzoom("thread");
