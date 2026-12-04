@@ -1,0 +1,1122 @@
+diff --git a/.secrets.baseline b/.secrets.baseline
+index 6b5fb351..7cf6a893 100644
+--- a/.secrets.baseline
++++ b/.secrets.baseline
+@@ -199,12 +199,22 @@
+       {
+         "type": "Hex High Entropy String",
+         "filename": "test/core/preview/commentStyles.test.ts",
+-        "hashed_secret": "cb48768aebbb90cf111d2cd5541df21e0d1b45be",
++        "hashed_secret": "350d53f7f08fef14c709137e17cef0a60713e0fe",
+         "is_verified": false,
+         "line_number": 17,
+         "is_secret": false
+       }
+     ],
++    "test/page/commentInContainerInChromium.test.ts": [
++      {
++        "type": "Base64 High Entropy String",
++        "filename": "test/page/commentInContainerInChromium.test.ts",
++        "hashed_secret": "afba6ad7f2f2f4202c39f47d63b7c70167dad4b9",
++        "is_verified": false,
++        "line_number": 239,
++        "is_secret": false
++      }
++    ],
+     "test/site/poGallery.test.ts": [
+       {
+         "type": "Hex High Entropy String",
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2ae4a6bd..29b20399 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,7 +9,7 @@
+   (CR-543 comments-in-file, PR #606, issue #604)
+ - A comment that starts or ends on an image or a URL stays around it and highlights it, not the whole block, and
+   so do one on an `<img>` tag alone on its line and one on words of an indented later paragraph of a footnote or
+-  definition list (CR-545 comment-images, issue #604)
++  definition list (CR-545 comment-images, PR #607, issue #604)
+ - A change to a large document redraws far less of the preview: blocks that only moved stay in place, and
+   Auto width measures a wide table or image again only when it can have changed; on a 464-line test document
+   with edit mode off, writing one comment restyles 74 elements instead of 23,973
+diff --git a/docs/user/review-comments.md b/docs/user/review-comments.md
+index b9e8d4de..ba016487 100644
+--- a/docs/user/review-comments.md
++++ b/docs/user/review-comments.md
+@@ -99,8 +99,9 @@ there without changing what a Markdown viewer shows or what the preview draws:
+   read as a link definition: `[^1]: See (accessed today)`, `[^1]: See "accessed today"` or
+   `[^1]: https://e.org/x (accessed today)`.
+ - A passage that starts or ends on an image, a URL or an `<img>` tag in a later paragraph of a
+-  footnote or definition list indented four spaces or more: `    See ![alt](a.png) now`,
+-  `    See https://example.com/x now` or `    <img src="a.png">` after `[^1]: First.` or `: First.`
++  footnote or definition list indented four spaces or more, or in a table cell, a list item or a quote
++  indented that way: `    See ![alt](a.png) now`, `    See https://example.com/x now`,
++  `    | y | https://example.com/x |` or `    <img src="a.png">` after `[^1]: First.` or `: First.`
+   and a blank line. In a footnote, a comment inside such a paragraph shows a badge; a definition list
+   is highlighted whole.
+ - A passage that starts at the first character of such a later paragraph, such as
+@@ -119,6 +120,17 @@ there without changing what a Markdown viewer shows or what the preview draws:
+   `{versionchanged}`, `{deprecated}`), a quote or an alert (`:::{list-table}` under `::::{note}` or
+   `::::{dropdown}`, `> :::{list-table}`). A list table that a `{tab-item}` holds inside a note,
+   another admonition or a dropdown takes inline markers.
++- A passage that starts or ends in a table written inside a quote in a later indented part of a
++  footnote or definition list: `    > | alpha | bravo |`, or in a footnote `    > alpha | bravo`
++  above its delimiter row.
++- A passage that starts or ends in a table without outer pipes that opens a list item
++  (`- Alpha | Beta`, then `  --- | ---` and `  cell | more`), except in a later part of a definition
++  list.
++- A passage that starts or ends in a paragraph that display math follows with no blank line
++  (`plain words`, then `$$` on the next line): at top level, in a quote, in a note, or in the first
++  paragraph of a footnote or definition. The paragraph and the math are taken as one. A list item
++  outside a note (`- plain words`, then `  $$`) and a later indented paragraph of a footnote or
++  definition list take inline markers.
+ 
+ Other limits:
+ 
+@@ -132,9 +144,9 @@ Other limits:
+   also takes the underscores before it (`_https://example.com/x`), or the whole word where there is
+   none (`abhttps://example.com/x`).
+ - In a note or a list table fenced with backticks (`` ```{note} ``, `` ```{list-table} ``), and in a
+-  later paragraph of a footnote or definition list indented four spaces or more
+-  (`    Second plain words here`), the markers stay around the words: a viewer that does not know
+-  MyST shows these as code, markers included.
++  later paragraph or table of a footnote or definition list indented four spaces or more
++  (`    Second plain words here`, `    | y | plain words |`), the markers stay around the words: a
++  viewer that does not know MyST shows these as code, markers included.
+ - In a table written in HTML (`<table>`), the thread is kept but its text is not highlighted.
+ - The block editor and the table cell editor show the markers as they are written, such as
+   `<!-- COMMENT:t_1a2b3c4d:start -->week 3<!-- COMMENT:t_1a2b3c4d:end -->` in a cell.
+diff --git a/requirements/tiers/log.md b/requirements/tiers/log.md
+index 9f4a39a2..4eaac505 100644
+--- a/requirements/tiers/log.md
++++ b/requirements/tiers/log.md
+@@ -2,6 +2,25 @@
+ 
+ ## 2026-12-04
+ 
++### Further readings only after the first one, later math and headings in list items (CR-545, review of round 4)
++
++Reason: CR-545, the review of round 4: three of its further readings changed sources that already worked (a nested alert in a quote of a footnote, a `:` line in a deeper quote under a definition, a later paragraph before display math or a rule), and its display-math limit covered ordinary words where a safe place exists. No approved requirement is touched (REVIEW-226 is `proposed`).
++
++- Changed (code only): each reading of the alignment (SwRS-MDOKFSTUDIO-BLOCK-273) and of the placement added since the pushed commit applies only after the first reading has failed: a placement it gave inline stays, and a further one replaces a refusal or block markers only where it highlights less.
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: words of a later indented paragraph of a footnote or definition list that display math follows, and words under a heading that opens a list item, take markers around the selection (S1).
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: the known limit for a heading that opens a list item is gone; the display-math limit now names where it still applies: top level, a quote, a note and the first paragraph of a footnote or definition (S2).
++- Verified: test/core/comments/inFilePlacement.test.ts, test/core/mapping/rawCopy.test.ts; `just requirements-update`.
++
++### Words beside a lazy footnote text, a shown backslash and a later table (CR-545, review of round 3)
++
++Reason: CR-545, the review of round 3: a comment or Copy as Markdown on words of a deeper quote followed by a footnote-like line took the whole quote, which `main` did not; and two widenings `main` has too were named nowhere: words of a table in a later indented part of a footnote, and words of a paragraph that ends in a literal backslash directly before a block of raw HTML. No approved requirement is touched (REVIEW-226 is `proposed`).
++
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: words of a table cell in a later indented part of a footnote or definition list take markers around the selection, and a start after a table, display math or indented code there is on a line of its own (S1); the known limit of an image, a URL or an `<img>` tag there names a table cell, a list item and a quote (S2).
++- Added: SwRS-MDOKFSTUDIO-REVIEW-226: a known limit, which `main` has too, for an end in a table inside a quote of a later indented part, in a table without outer pipes that opens a list item, by a heading that opens a list item, and in a paragraph that display math follows with no blank line (S2).
++- Changed (code only): in a later indented part of a definition list, the first body word of a table without outer pipes, the first word of an alert and a later line of a list item take markers around the selection; in a later indented part of a footnote or definition list, so do the words of a heading or a list inside a quote, which Copy as Markdown maps too.
++- Changed (code only): the alignment of rendered text with its source, which Copy as Markdown shares (SwRS-MDOKFSTUDIO-BLOCK-273), reads a `[^x]:` on a line that goes on with a paragraph as text; reads a backslash as shown before every block that ends its paragraph; and reads a row that looks like a table delimiter as text where it makes no table (below a line that goes on with a quote, or opening with `- `).
++- Verified: test/core/comments/inFilePlacement.test.ts, test/core/mapping/rawCopy.test.ts; `just requirements-update`.
++
+ ### A line-break backslash stays unshown, and the containers that widen a list table (CR-545, review of round 2)
+ 
+ Reason: CR-545, the review of round 2: the reading of a literal backslash added there took a hard-break backslash for a backslash that the next line shows (in a code span, bold text, link text or after a quote prefix), so a comment there widened and Copy as Markdown lost its source; and the list of containers where a `list-table` widens left some out. No approved requirement is touched (REVIEW-226 is `proposed`).
+diff --git a/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md b/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
+index 2de5e2d5..49b2da52 100644
+--- a/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
++++ b/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
+@@ -79,9 +79,10 @@ When the extension writes a new thread, it SHALL place its two markers around th
+ | A passage that starts at the start of a later line of a paragraph | The start marker is at the end of the line before it |
+ | A passage that crosses an emphasis or strong boundary, or sits in link text, a heading, a list item, a quote or an admonition | The markers surround it and the page is unchanged |
+ | Words of a cell of a pipe table (outer pipes or none, in a quote or a `table` directive too) or of a `list-table` cell | The markers surround those words in the cell; a passage over several cells has its start in the first and its end in the last |
+-| Words of a footnote definition, or of a line after the first of a list item, a tight one included | The markers surround those words |
+-| Plain words of a later paragraph or heading of a footnote or definition list indented four spaces or more, such as `    Second plain words here` or `    ## Head title` after `[^1]: The first.` or `: First.` and a blank line, with text before the start marker | The markers surround exactly those words wherever the page is unchanged. A plain reader shows that paragraph as code, markers included (known limit) |
+-| A passage that starts at the first character of such a later paragraph | The start marker is at the end of the line of text before it. Where that line is a footnote definition whose whole text is one token, alone (`[^1]: First.`) or followed only by a title (`[^1]: See (today)`), the start widens to the top-level block, and the highlight also takes what the page shows above the definition's later words, the footnotes heading included (known limit) |
++| Words of a footnote definition, or of a line after the first of a list item, a tight one included, under a heading that opens the item too (`- ## Title` above `  alpha words`) | The markers surround those words |
++| Words of a later indented paragraph of a footnote or definition list that display math follows with no blank line (`    plain words` above `    $$`) | The markers surround those words |
++| Plain words of a later paragraph, heading or table cell of a footnote or definition list indented four spaces or more, such as `    Second plain words here`, `    ## Head title` or `    \| y \| plain words \|` after `[^1]: The first.` or `: First.` and a blank line, with text before the start marker | The markers surround exactly those words wherever the page is unchanged. A plain reader shows that part as code, markers included (known limit) |
++| A passage that starts at the first character of such a later paragraph | The start marker is at the end of the line of text before it. Where that line takes none (a table row, display math, an indented code block), the marker is on a line of its own after it, indented as the paragraph. Where that line is a footnote definition whose whole text is one token, alone (`[^1]: First.`) or followed only by a title (`[^1]: See (today)`), the start widens to the top-level block, and the highlight also takes what the page shows above the definition's later words, the footnotes heading included (known limit) |
+ | A passage that starts at the first character of a list item, a table row or the first line of an admonition or alert | The start marker is at the end of the last line of text before it, before the trailing spaces or backslash of that line (the header row for the first body row of a table, the title line of a titled admonition, the line before the container otherwise), or on a line of its own before the first block of the document or inside the item before, after its closing fence |
+ | The highlight of such a passage | It covers exactly the selected text: the line break after a start marker that ends the line before and the title the renderer makes for an untitled admonition or alert are never highlighted |
+ | Such a passage after a line that ends in a literal backslash, which the page shows: a list item (`- one\` then `- two words`) or a row or cell of a `list-table` (`  - y\` then `* - two`) | The start marker is before that backslash, and the highlight also takes it (known limit) |
+@@ -102,7 +103,8 @@ When the extension writes a new thread, it SHALL place its two markers around th
+ | An end in the label of an image of a diagram file in a sentence, which the page shows as a link | The markers surround the selected words |
+ | A highlight that covers an image, at an end or between the ends | The image, which has no text, is framed in the highlight colour (dotted when the thread is resolved), and a click or the keyboard on it opens the thread |
+ | A passage whose source offset is not found, or would fall in a link destination or in an HTML tag other than `<img>` | That end widens to its whole top-level block (the whole table, list or admonition for such an end in a cell, an item or an admonition line), and so does its highlight (known limit) |
+-| An end on an image, a URL or an `<img>` tag in a later paragraph of a footnote or definition list indented four spaces or more, such as `    See ![alt](a.png) now`, `    See https://example.com/x now` or `    <img src="a.png">` after `[^1]: First.` or `: First.` and a blank line | Block markers surround the whole top-level block (known limit): in a footnote a passage inside it shows a badge, a definition list is highlighted whole. A passage that only runs over the image or URL, with both ends in words, takes inline markers |
++| An end on an image, a URL or an `<img>` tag in a later paragraph of a footnote or definition list indented four spaces or more, or in a table cell, a list item or a quote indented that way, such as `    See ![alt](a.png) now`, `    See https://example.com/x now`, `    \| y \| https://example.com/x \|` or `    <img src="a.png">` after `[^1]: First.` or `: First.` and a blank line | Block markers surround the whole top-level block (known limit): in a footnote a passage inside it shows a badge, a definition list is highlighted whole. A passage that only runs over the image or URL, with both ends in words, takes inline markers |
++| An end in a table inside a quote of a later indented part of a footnote or definition list (`    > \| alpha \| bravo \|`, or in a footnote `    > alpha \| bravo` above its delimiter row), in a table without outer pipes that opens a list item (`- Alpha \| Beta` above `  --- \| ---`; not in a later part of a definition list), or in a paragraph that display math follows with no blank line (`plain words` above `$$`) at top level, in a quote, in a note, or as the first paragraph of a footnote or definition (a list item outside a note takes inline markers) | Block markers surround the whole top-level block (known limit) |
+ | An end in words under a tag line that opens a block of raw HTML, where the page would drop an inline marker, such as `caption words` on the line under `<img src="a.png">` or under `- <span>`, or an end on the image of such a tag line that has words under it | Block markers surround the whole top-level block, never inline markers inside the block of raw HTML (known limit) |
+ | An end in a footnote definition whose whole text is one token with no space, such as `[^1]: ![alt](a.png)`, `[^1]: <https://example.com/x>`, `[^1]: https://example.com/x`, `[^1]: <img src="a.png" alt="alt">` or `[^1]: Word.`, or one such token followed only by a title in parentheses or quotes (on its line, the next line or over two lines), such as `[^1]: See (accessed today)`, `[^1]: See "accessed today"` or `[^1]: https://e.org/x (accessed today)`, which a plain reader reads as a link reference definition: a marker beside either would change what that reader shows | Block markers surround the whole top-level block (known limit): a quote, a list or a note around the definition is taken in whole; at top level the definition, with the definition lines under it with no blank line. The definition's own text is not highlighted: with both ends in it the thread shows a badge, or in a quote, a list or a note the highlight is on that block's other content |
+ | An end on an `<img>` tag that makes an HTML block of its own, such as `<img src="a.png" alt="alt">` alone on its line at top level, in a quote (`> <img src="a.png" alt="alt">`), a note, an alert, a loose list or a `list-table` cell (`  - <img src="a.png" alt="alt">`), two such tags that the page shows in one paragraph included | Its marker goes just outside the tag, never around the whole block: a start follows the S1 rule or begins the tag's line, an end is on that line or on a line of its own after it. The highlight covers the selected content only and the page is unchanged. Not so in a later indented paragraph, with words under the tag line, or in a footnote definition that holds the tag alone (the rows above) |
+diff --git a/skills/writing-for-markdown-okf-schema-studio/references/examples.md b/skills/writing-for-markdown-okf-schema-studio/references/examples.md
+index 2feec83f..f723198e 100644
+--- a/skills/writing-for-markdown-okf-schema-studio/references/examples.md
++++ b/skills/writing-for-markdown-okf-schema-studio/references/examples.md
+@@ -212,23 +212,29 @@ around it):
+ 
+ - a footnote definition whose whole text is one token (`[^1]: ![alt](a.png)`, `[^1]: Word.`), or
+   one token followed only by a title (`[^1]: See (accessed today)`);
+-- an image, a URL or an `<img>` tag that a passage starts or ends on in a later paragraph of a
+-  footnote or definition list indented four spaces or more (`    See https://example.com/x now`
+-  after `[^1]: First.` and a blank line);
++- an image, a URL or an `<img>` tag that a passage starts or ends on in a later paragraph, table
++  cell, list item or quote of a footnote or definition list indented four spaces or more
++  (`    See https://example.com/x now` after `[^1]: First.` and a blank line);
+ - words, or the image, of a tag line that opens a block of raw HTML with words under it
+   (`<img src="a.png">` then `caption words` on the next line);
+ - a passage that ends on a literal backslash at the end of a line (`  - y\` in a list table);
+ - a list table written inside a note or another admonition, a `{dropdown}`, a version note
+   (`{versionadded}`, `{versionchanged}`, `{deprecated}`), a quote or an alert, except one that a
+-  `{tab-item}` holds inside a note, another admonition or a dropdown.
++  `{tab-item}` holds inside a note, another admonition or a dropdown;
++- a table inside a quote in such an indented later part, a table without outer pipes that opens a
++  list item (except in such a later part of a definition list), and a paragraph that display math
++  follows with no blank line, at top level, in a quote, in a note, or as the first paragraph of a
++  footnote or definition (a list item outside a note takes inline markers).
+ 
+ A web address that touches the text before it (`ab_https://example.com/x`) is not a link: put the
+ start marker before its underscores, or before the whole word, never between them and the address.
+ 
+-Plain words of such an indented later paragraph or heading take markers right around them, like any
+-words; a reader without MyST shows that paragraph as code, markers included (known limit). Put a start marker
+-for its first words at the end of the text line before it, unless that line is a footnote definition
+-of one token: then the start goes on a line of its own before the definitions (known limit).
++Plain words of such an indented later paragraph, heading or table cell take markers right around
++them, like any words; a reader without MyST shows that part as code, markers included (known limit). Put a
++start marker for its first words at the end of the text line before it. Where that line is a table
++row, display math or code, which take no marker at their end, put the marker on a line of its own
++after it, indented as the words are. Where it is a footnote definition of one token, the start goes
++on a line of its own before the definitions (known limit).
+ Bracketed words after `!` with no matching reference, such as `![citation needed]`, are text and
+ take markers like any words:
+ 
+diff --git a/src/core/comments/inFileLaterParagraphs.ts b/src/core/comments/inFileLaterParagraphs.ts
+index 955aeb79..939d0a98 100644
+--- a/src/core/comments/inFileLaterParagraphs.ts
++++ b/src/core/comments/inFileLaterParagraphs.ts
+@@ -43,8 +43,11 @@ function definitionBodies(scan: RawScan): Set<number> {
+ }
+ 
+ // @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
+-/** `plain` is the token stream of the plain reader over the source of `scan`. */
+-export function laterParagraphs(scan: RawScan, plain: readonly PlainToken[]): LaterParagraphs {
++/**
++ * `plain` is the token stream of the plain reader over the source of `scan`; `tables` takes the table
++ * rows of a footnote too.
++ */
++export function laterParagraphs(scan: RawScan, plain: readonly PlainToken[], tables: boolean): LaterParagraphs {
+   const definitions = definitionBodies(scan);
+   const lines = new Set<number>();
+   const view: LineInfo[] = [...scan.lines];
+@@ -55,8 +58,9 @@ export function laterParagraphs(scan: RawScan, plain: readonly PlainToken[]): La
+       const line = scan.lines[index]!;
+       const text = scan.source.slice(line.start, line.end);
+       if (text.replace(QUOTES, "").trim() === "") continue;
+-      // A heading there is one too.
+-      const footnote = (line.kind === "para" || line.kind === "atx") && line.chain.some(({ node }) => node.kind === "footnote" && node.firstLine < index);
++      // A heading there is one too, and so is a table row.
++      const footnote = (line.kind === "para" || line.kind === "atx" || (tables && line.kind === "table"))
++        && line.chain.some(({ node }) => node.kind === "footnote" && node.firstLine < index);
+       // The scan takes an indented line after a blank line of a definition for code.
+       const definition = definitions.has(index) && line.chain.some(({ node }) => node.kind === "icode");
+       if (!footnote && !definition) continue;
+diff --git a/src/core/comments/inFilePlacement.ts b/src/core/comments/inFilePlacement.ts
+index 45e9fc5a..c6264d23 100644
+--- a/src/core/comments/inFilePlacement.ts
++++ b/src/core/comments/inFilePlacement.ts
+@@ -8,20 +8,23 @@
+  * its own before the block.
+  * Where no such place keeps both pages, the range widens to the whole top-level block that holds
+  * that boundary; code, math, diagrams, figures and raw tables always do. Every placement is checked
+- * by reading and rendering the result before it is returned.
++ * by reading and rendering the result before it is returned: one with an inline marker is taken where
++ * the page highlights something, and nothing before the block of the selection (a literal backslash
++ * that ends the text before it excepted).
++ * The further readings and places, for later paragraphs and a few constructs, are tried only where
++ * the first ones refuse or take a block, and count only where they highlight less text.
+  */
+ 
+-import MarkdownIt from "markdown-it";
+ import { applyTextEdits, sourceLines, type TextEdit } from "../edits/textEdit";
+ import { alignRendered, buildLineTable, entityAt, renderedCharacters, type LineTable } from "../mapping/rawCopyAlignment";
+ import { regionAt } from "../mapping/rawCopyBalance";
+ import { definedReferences, imageOrAutolinkEnd } from "../mapping/rawCopyInline";
+-import { RAW_COPY_PLACEHOLDER } from "../mapping/rawCopyKinds";
+ import { enclosingNodes, RAW_DIRECTIVES, scanSource, type RawNode, type RawScan } from "../mapping/rawCopyScan";
+ import { diagramKindOfDirective } from "../render/diagramKinds";
+ import { renderMyst } from "../render/mystRenderer";
+ import type { CommentSelection, SelectionEdge, ThreadComment } from "./inFileFormat";
+ import { laterParagraphs } from "./inFileLaterParagraphs";
++import { blockStart, comparable, highlightOf, plain, plainPage, readPageText, type PageText } from "./inFilePageCheck";
+ import { readThreadSource, shownUrls, topLevelBlocks, type TopBlock } from "./inFileSource";
+ import { lineEnding, planCreate, type MarkerPlace } from "./inFileThreads";
+ 
+@@ -55,15 +58,51 @@ function paragraphEnd(scan: RawScan, line: number): number {
+ /** The links back to the references that end a footnote on the page: no source writes them. */
+ const BACK_LINKS = /(?:\s*↩︎?\d*)+\s*$/u;
+ 
+-/** The source offset of the first character of the selection (`start`) or just after its last one. */
+-function edgeOffset(source: string, scan: RawScan, table: LineTable, edge: SelectionEdge, side: "start" | "end"): number | undefined {
++/** A footnote definition behind a quote marker. */
++const NOTE_IN_QUOTE = /^[ \t]*(?:>[ \t]*)+\[\^[^\]\s]+\]:/u;
++/** A footnote definition behind a quote marker, or one whose first block is a quote. */
++const QUOTED_NOTE = /^[ \t]*(?:>.*\[\^[^\]\s]+\]:|\[\^[^\]\s]+\]:[ \t]*>)/u;
++
++/** The line that opens or closes display math. */
++const DISPLAY_MATH = /^(?:[ \t]*>)*[ \t]*\$\$/u;
++/** A list item whose first block is a heading. */
++const HEADING_ITEM = /^[ \t>]*(?:\[\^[^\]\s]+\]:[ \t]*)?(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)+(?:\[[ xX]\][ \t]+)?#{1,6}[ \t]/u;
++
++/**
++ * The [first, last] lines (1-based) that may write the text of an edge, in the order they are tried.
++ * `later`, the 0-based lines of the later paragraphs, adds those of the further readings.
++ */
++function textLines(scan: RawScan, edge: SelectionEdge, later: ReadonlySet<number> | undefined): Array<[number, number]> {
++  const { line } = edge;
+   // The paragraph of a tight list item names its first line only, however many lines it runs over.
+-  const lastLines = [Math.max(edge.line, edge.endLine), paragraphEnd(scan, edge.line)];
++  const found: Array<[number, number]> = [[line, Math.max(line, edge.endLine)], [line, paragraphEnd(scan, line)]];
++  if (!later) return found;
++  const text = (index: number): string => scan.source.slice(scan.lines[index]?.start, scan.lines[index]?.end);
++  // A later paragraph that display math follows with no blank line: the page gives it the lines of both.
++  if (later.has(line - 1)) {
++    const math = scan.lines.slice(line, edge.endLine).findIndex((_, index) => DISPLAY_MATH.test(text(line + index)));
++    if (math >= 0) found.push([line, line + math]);
++  }
++  // The text under a heading that opens a list item: the page gives it the line of the heading.
++  if (HEADING_ITEM.test(text(line - 1))) found.push([line + 1, paragraphEnd(scan, line + 1)]);
++  return found;
++}
++
++/** The source offset of the first character of the selection (`start`) or just after its last one. */
++function edgeOffset(
++  source: string,
++  scan: RawScan,
++  table: LineTable,
++  edge: SelectionEdge,
++  side: "start" | "end",
++  later: ReadonlySet<number> | undefined,
++): number | undefined {
++  const lines = textLines(scan, edge, later);
+   for (const text of [edge.text, edge.text.replace(BACK_LINKS, "")]) {
+     const rendered = renderedCharacters(text);
+     if (rendered.length === 0) return undefined;
+-    for (const lastLine of lastLines) {
+-      const spans = alignRendered(source, table, edge.line, lastLine, rendered);
++    for (const [firstLine, lastLine] of lines) {
++      const spans = alignRendered(source, table, firstLine, lastLine, rendered, later !== undefined);
+       if (!spans) continue;
+       // An end past the text, in the links back, is the end of the text.
+       const before = renderedCharacters(edge.text.slice(0, edge.offset)).length;
+@@ -93,16 +132,6 @@ export function onlyPassage(source: string, selection: CommentSelection): boolea
+   });
+ }
+ 
+-// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
+-/**
+- * Whether an inline marker at this end must be seen in the rendered page: an end found past an image,
+- * or on a later line of a tight list item, can sit in a block of raw HTML, which drops its marker.
+- */
+-function mustShow(scan: RawScan, edge: SelectionEdge, offset: number, side: "start" | "end"): boolean {
+-  return edge.text.includes(RAW_COPY_PLACEHOLDER)
+-    || lineOf(scan, side === "end" ? offset - 1 : offset) >= Math.max(edge.line, edge.endLine);
+-}
+-
+ /** The 0-based line of `offset`. */
+ function lineOf(scan: RawScan, offset: number): number {
+   let low = 0;
+@@ -115,9 +144,20 @@ function lineOf(scan: RawScan, offset: number): number {
+   return low;
+ }
+ 
++/** A delimiter row of a table, in a quote too; never a list item (`- | -`). */
++const DELIMITER_LINE = /^[ \t>]*(?!-[ \t])(?=[^|]*-)(?=.*\|)[ \t:|-]+$/u;
++
++/** The title line of an alert, such as `> [!NOTE]`. */
++const ALERT_TITLE = /^[ \t]*(?:>[ \t]*)+\[![A-Za-z]+\][ \t]*$/u;
++
++/** The quote markers and the indentation a line opens with. */
++const QUOTED_INDENT = /^(?:[ \t]{0,3}>[ \t]?)*[ \t]*/u;
+ /** Only indentation and block markers before the offset: a comment there starts an HTML block. */
+ const LINE_LEAD = /^[ \t]*(?:(?:>|[-+*](?=[ \t])|\d{1,9}[.)](?=[ \t])|#{1,6}(?=[ \t])|:(?=[ \t])|\[[ xX]\](?=[ \t])|\[\^[^\]\s]+\]:)[ \t]*)*$/u;
+ 
++/** How many non-blank lines above the one before a later paragraph may take its start. */
++const EARLIER_LINES = 4;
++
+ /** The 0-based index of the last non-blank line before `index`, or -1. */
+ function previousText(scan: RawScan, index: number): number {
+   let at = index - 1;
+@@ -298,9 +338,10 @@ function gluedAddressStarts(source: string, line: { start: number; end: number }
+ /**
+  * The inline places of a boundary, best first, or none when no inline marker fits: the offset itself,
+  * or, for a start at the beginning of a line's content, the end of the previous text line. An `<img>`
+- * alone on its line also takes a start on that line, and an end on the line after it.
++ * alone on its line also takes a start on that line, and an end on the line after it. `later` gives
++ * the further places of the later paragraphs, none when empty.
+  */
+-function inlinePlaces(source: string, scan: RawScan, offset: number, side: "start" | "end"): MarkerPlace[] {
++function inlinePlaces(source: string, scan: RawScan, later: ReadonlySet<number>, offset: number, side: "start" | "end"): MarkerPlace[] {
+   const index = lineOf(scan, offset);
+   const line = scan.lines[index]!;
+   // Text lines only (a paragraph, a list, quote or admonition line, a heading, a table row): code,
+@@ -313,7 +354,7 @@ function inlinePlaces(source: string, scan: RawScan, offset: number, side: "star
+     return [here, { kind: "inline", offset: line.end, lead: lineEnding(source) + image.indent }];
+   }
+   if (!LINE_LEAD.test(source.slice(line.start, offset))) {
+-    return [here, ...gluedAddressStarts(source, line, offset).flatMap((start) => inlinePlaces(source, scan, start, side))];
++    return [here, ...gluedAddressStarts(source, line, offset).flatMap((start) => inlinePlaces(source, scan, later, start, side))];
+   }
+   const beside = image && offset === image.from ? [here] : [];
+   // The soft line break, the item marker or the cell border before the start joins the range.
+@@ -329,7 +370,35 @@ function inlinePlaces(source: string, scan: RawScan, offset: number, side: "star
+     const indent = /^[ \t]*/u.exec(source.slice(scan.lines[previous]!.start, scan.lines[previous]!.end))![0];
+     places.push({ kind: "inline", offset: scan.lines[previous]!.end, lead: lineEnding(source) + indent });
+   } else {
+-    places.push({ kind: "inline", offset: textEnd(source, scan, previous) });
++    const end = textEnd(source, scan, previous);
++    // A marker before a literal backslash that ends that line highlights it: a line of its own after
++    // it comes first.
++    if (source[end] === "\\") {
++      const indent = QUOTED_INDENT.exec(source.slice(line.start, line.end))![0];
++      places.push({ kind: "inline", offset: scan.lines[previous]!.end, lead: lineEnding(source) + indent });
++    }
++    places.push({ kind: "inline", offset: end });
++  }
++  // The scan reads a table or an alert of a later part of a definition as indented code, each known
++  // by its line: the text end before it, tried second, as such a line the page shows takes the marker.
++  if (later.has(index) && later.has(previous)) {
++    const above = source.slice(scan.lines[previous]!.start, scan.lines[previous]!.end);
++    const before = later.has(previous - 1) && DELIMITER_LINE.test(above) ? previous - 1
++      : ALERT_TITLE.test(above) ? previousText(scan, previous) : -1;
++    if (before >= 0) places.push({ kind: "inline", offset: textEnd(source, scan, before) });
++  }
++  // Above a later indented paragraph, a block may take no marker at its end (a table, math, indented
++  // code): a line of its own after it, else the whole footnote or definition list would be taken.
++  if (later.has(index)) {
++    let above = index - 1;
++    while (above > previous && scan.lines[above]!.kind === "blank") above -= 1;
++    const indent = QUOTED_INDENT.exec(source.slice(line.start, line.end))![0];
++    places.push({ kind: "inline", offset: scan.lines[above]!.end, lead: lineEnding(source) + indent });
++    // The lines above may show nothing (a target, a `%` comment, a break, raw HTML) and take no
++    // marker: the end of a text line before them. The check of the highlight keeps the others out.
++    for (let at = previousText(scan, previous), tries = 0; at >= 0 && tries < EARLIER_LINES; at = previousText(scan, at), tries += 1) {
++      places.push({ kind: "inline", offset: textEnd(source, scan, at) });
++    }
+   }
+   // An untitled admonition, an option line or an alert title: the end of the text line before the
+   // container (a generated title is not highlighted).
+@@ -388,44 +457,19 @@ function attempts(first: Boundary, last: Boundary): Attempt[] {
+   }
+   // Boundaries of two blocks widen one at a time. In one block, a start line before the block with an
+   // inline end (the first line of an untitled admonition, whose generated title is not highlighted),
+-  // then the whole block.
+-  if (first.block.line !== last.block.line || last.inline.length === 0) {
++  // then an inline start with a line after the block (an end that takes no marker, such as a last
++  // literal backslash), then the whole block.
++  const startInline = (): void => {
+     for (const start of first.inline) for (const wide of endBlocks) list.push({ start, end: wide });
+-  }
++  };
++  const two = first.block.line !== last.block.line || last.inline.length === 0;
++  if (two) startInline();
+   for (const end of last.inline) for (const wide of startBlocks) list.push({ start: wide, end });
++  if (!two) startInline();
+   startBlocks.forEach((wide, index) => list.push({ start: wide, end: endBlocks[index]! }));
+   return list;
+ }
+ 
+-/** The rendered page without the marker elements and without the source line numbers. */
+-function comparable(html: string): string {
+-  return html
+-    .replace(/<(span|div)\b[^>]*\bdata-okf-comment-(?:start|end)="[^"]*"[^>]*><\/\1>/gu, "")
+-    .replace(/\sdata-(?:[a-z]+-)*line="[^"]*"/gu, "")
+-    // The ids of tab sets and radio groups hold their source line.
+-    .replace(/\bmyst-(tab|tabpanel|radio-group|radio)-\d+/gu, "myst-$1")
+-    .replace(/>\s+</gu, "><")
+-    .replace(/\n{2,}/gu, "\n")
+-    .trim();
+-}
+-
+-let plainReader: MarkdownIt | undefined;
+-const plain = (): MarkdownIt => plainReader ??= new MarkdownIt({ html: true });
+-
+-const MARKERS = /<!--\s*COMMENT:[^\s:]+:(?:start|end|thread)\b[\s\S]*?-->/gu;
+-
+-/**
+- * The page of a plain CommonMark reader with GitHub tables, without the thread markers and blocks.
+- * `escaped` also removes the shown markers of that thread ID: those written inside a backtick-fenced
+- * directive or a later indented paragraph of a footnote or definition list, which such a reader shows
+- * as code blocks (a known limit).
+- */
+-function plainPage(source: string, escaped?: string): string {
+-  let html = plain().render(source).replace(MARKERS, "");
+-  if (escaped) html = html.split(`&lt;!-- COMMENT:${escaped}:start --&gt;`).join("").split(`&lt;!-- COMMENT:${escaped}:end --&gt;`).join("");
+-  return html.replace(/>\s+</gu, "><").replace(/\n{2,}/gu, "\n").trim();
+-}
+-
+ /** Whether `offset` is inside a backtick-fenced directive (` ```{note} `), a code block to a plain reader. */
+ function inBacktickDirective(scan: RawScan, offset: number): boolean {
+   return enclosingNodes(scan, offset).some((node) => node.kind === "fence" && node.fenceChar === "`");
+@@ -441,6 +485,39 @@ export async function planNewThread(
+   selection: CommentSelection | SourceRange,
+   thread: NewThread,
+ ): Promise<PlacedThread> {
++  const first = await planReading(source, selection, thread, false);
++  if (selection.kind === "block" || !first.wide) return first.placed;
++  // The further reading counts only where it highlights less than the blocks of the first one, or
++  // highlights some text where they highlight none.
++  const further = await planReading(source, selection, thread, true);
++  const { shows } = further;
++  const better = shows && (!first.shows || (shows !== first.shows && first.shows.includes(shows)));
++  const chosen = better ? further : first;
++  // A highlight is never lost to the check: where the result highlights nothing, the first
++  // placement that keeps the page stands if it highlights something.
++  return !chosen.shows && first.unchecked?.shows ? first.unchecked.placed : chosen.placed;
++}
++
++interface Reading {
++  placed: PlacedThread;
++  /** Whether it refused, or took a block marker at one end at least. */
++  wide: boolean;
++  /** The text the written thread highlights on the page; absent when it refused. */
++  shows?: string;
++  /** The first placement that keeps both pages, whatever it highlights, with no marker in a later paragraph. */
++  unchecked?: Reading;
++}
++
++/**
++ * The placement of one reading. The `further` one reads more of the later paragraphs, and takes
++ * inline markers only, both on the page.
++ */
++async function planReading(
++  source: string,
++  selection: CommentSelection | SourceRange,
++  thread: NewThread,
++  further: boolean,
++): Promise<Reading> {
+   let scan = scanSource(source);
+   const table = buildLineTable(source);
+   let later: ReadonlySet<number> = new Set();
+@@ -451,15 +528,16 @@ export async function planNewThread(
+   let endOffset: number | undefined;
+   let startLine: number;
+   let endLine: number;
+-  const shown: Array<"start" | "end"> = [];
+   if (selection.kind === "block") {
+     startLine = selection.line - 1;
+     endLine = Math.max(selection.line, selection.endLine) - 1;
+   } else {
+-    startOffset = selection.kind === "offsets" ? selection.start : edgeOffset(source, scan, table, selection.start, "start");
+-    endOffset = selection.kind === "offsets" ? selection.end : edgeOffset(source, scan, table, selection.end, "end");
++    const indented = laterParagraphs(scan, plain().parse(source, {}), further);
++    // Further, the view of the later paragraphs gives their ends too, in a definition as in a footnote.
++    const [read, lines] = further ? [indented.scan, indented.lines] : [scan, undefined];
++    startOffset = selection.kind === "offsets" ? selection.start : edgeOffset(source, read, table, selection.start, "start", lines);
++    endOffset = selection.kind === "offsets" ? selection.end : edgeOffset(source, read, table, selection.end, "end", lines);
+     exact = startOffset !== undefined && endOffset !== undefined;
+-    const indented = laterParagraphs(scan, plain().parse(source, {}));
+     const addressed = [startOffset, endOffset]
+       .some((offset) => offset !== undefined && WEB_ADDRESS.test(regionAt(indented.scan, offset)?.text ?? ""));
+     const page = { urls: addressed ? await shownUrls(source) : new Set<string>(), defines: definedReferences(source) };
+@@ -473,10 +551,6 @@ export async function planNewThread(
+     if (endOffset !== undefined) endOffset = outsideConstruct(scan, endOffset, "end", page);
+     // An edge that was not found names its lines: only a selection of the page can miss one.
+     const edges = selection as Extract<CommentSelection, { kind: "range" }>;
+-    if (selection.kind === "range") {
+-      if (startOffset !== undefined && mustShow(scan, edges.start, startOffset, "start")) shown.push("start");
+-      if (endOffset !== undefined && mustShow(scan, edges.end, endOffset, "end")) shown.push("end");
+-    }
+     startLine = startOffset === undefined ? edges.start.line - 1 : lineOf(scan, startOffset);
+     endLine = endOffset === undefined
+       ? Math.max(edges.end.line, edges.end.endLine) - 1
+@@ -488,28 +562,86 @@ export async function planNewThread(
+   while (endLine > startLine && source.slice(lines.start(endLine), lines.end(endLine)).trim() === "") endLine -= 1;
+   const startBlock = blockAt(blocks, startLine);
+   const endBlock = blockAt(blocks, endLine);
+-  if (!startBlock || !endBlock || endBlock.line < startBlock.line) return { refused: CANNOT_PLACE_COMMENT, exact };
++  const refused = { placed: { refused: CANNOT_PLACE_COMMENT, exact }, wide: true };
++  if (!startBlock || !endBlock || endBlock.line < startBlock.line) return refused;
++  const places = further ? later : new Set<number>();
+   const boundary = (block: TopBlock, offset: number | undefined, side: "start" | "end"): Boundary => ({
+     block,
+-    inline: offset === undefined || wholeBlock(block.type) ? [] : inlinePlaces(source, scan, offset, side),
++    inline: offset === undefined || wholeBlock(block.type) ? [] : inlinePlaces(source, scan, places, offset, side),
+   });
+-  let before: string | undefined;
++  // The 1-based line of the block of the selection's start, as the page names it.
++  const ownLine = selection.kind === "range" ? selection.start.line : startLine + 1;
++  let before: { page: string; text: PageText } | undefined;
+   let plainBefore: string | undefined;
++  // The first placements the highlight check leaves out: one that highlights something is taken where
++  // the others highlight nothing or refuse (the first words of a footnote that the text of the page
++  // follows), one that highlights nothing rather than refusing. The first is not taken for a footnote
++  // that ends in its link back, which only a block holds then, nor for one whose first line holds a
++  // quote: the block, which highlights nothing there, is then the narrower result.
++  const linkedBack = selection.kind === "range" && [selection.start, selection.end].some((edge) => BACK_LINKS.test(edge.text));
++  const ownText = source.slice(lines.start(ownLine - 1), lines.end(ownLine - 1));
++  const quotedNote = QUOTED_NOTE.test(ownText);
++  const noteInQuote = NOTE_IN_QUOTE.test(ownText);
++  let anyway: Reading | undefined;
++  let leftOut: Reading | undefined;
++  let unchecked: Reading | undefined;
++  /** A marker in a later indented paragraph: a plain reader shows it. */
++  const inLater = ({ start, end }: Attempt): boolean => [start, end].some(
++    (place) => place.kind === "inline" && later.has(lineOf(scan, place.offset)));
+   for (const attempt of attempts(boundary(startBlock, startOffset, "start"), boundary(endBlock, endOffset, "end"))) {
++    const wide = attempt.start.kind === "block" || attempt.end.kind === "block";
++    if (further && wide) continue;
+     const edits = planCreate(source, seen, { ...attempt, after: endBlock.endLine }, thread);
+     const after = applyTextEdits(source, edits);
+-    // The plain reader first: it is the cheapest check.
+-    const shownAsCode = [attempt.start, attempt.end].some((place) => place.kind === "inline"
+-      && (inBacktickDirective(scan, place.offset) || later.has(lineOf(scan, place.offset))));
++    // The plain reader first: it is the cheapest check. A marker in a later paragraph shows there as
++    // code, which is accepted only where the selection's own end is in one too.
++    const shownAsCode = ([["start", startOffset], ["end", endOffset]] as const).filter(([side, offset]) => {
++      const place = attempt[side];
++      return place.kind === "inline" && (inBacktickDirective(scan, place.offset)
++        || (later.has(lineOf(scan, place.offset)) && offset !== undefined && later.has(lineOf(scan, offset))));
++    }).map(([side]) => side);
+     plainBefore ??= plainPage(source);
+-    if (plainPage(after, shownAsCode ? thread.id : undefined) !== plainBefore) continue;
+-    const read = await readThreadSource(after);
+-    const made = read.threads.find((found) => found.id === thread.id);
+-    if (!made || made.reason || read.threads.length !== threads.length + 1) continue;
+-    before ??= comparable((await renderMyst(source)).html);
++    if (plainPage(after, thread.id, shownAsCode) !== plainBefore) continue;
++    // The parser throws on a few documents a marker makes: such a place is no candidate.
++    const read = await readThreadSource(after).catch(() => undefined);
++    const made = read?.threads.find((found) => found.id === thread.id);
++    if (!made || made.reason || read!.threads.length !== threads.length + 1) continue;
++    if (!before) {
++      const { html } = await renderMyst(source);
++      before = { page: comparable(html), text: readPageText(html) };
++    }
+     const { html } = await renderMyst(after);
+-    const dropped = shown.some((side) => attempt[side].kind === "inline" && !html.includes(`data-okf-comment-${side}="${thread.id}"`));
+-    if (!dropped && comparable(html) === before) return { edits, exact };
++    if (comparable(html) !== before.page) continue;
++    const shows = highlightOf(readPageText(html), thread.id);
++    const reading = { placed: { edits, exact }, wide, shows: shows.text };
++    // No inline marker either on an end whose text holds a footnote's link back, nor in a footnote
++    // behind a quote marker.
++    if (!further && !(selection.kind === "range" && (["start", "end"] as const).some(
++      (side) => attempt[side].kind === "inline" && (noteInQuote || BACK_LINKS.test(selection[side].text))))
++      // In a later paragraph, only where a plain reader shows no marker outside a backtick directive.
++      && (!inLater(attempt) || plainPage(after, thread.id, (["start", "end"] as const).filter((side) => {
++        const place = attempt[side];
++        return place.kind === "inline" && inBacktickDirective(scan, place.offset);
++      })) === plainBefore)) {
++      unchecked ??= reading;
++    }
++    // An inline marker counts only where the page highlights something, and nothing before the block
++    // of the selection (before the top-level block, where a marker line before it starts the range;
++    // never so in a footnote, which the page moves).
++    const own = blockStart(before.text, ownLine);
++    // A footnote written in a quote or list moves to the end of the page: its block can start there.
++    const floor = attempt.start.kind === "inline" || own >= before.text.footnotes
++      ? own : Math.min(own, blockStart(before.text, startBlock.line + 1));
++    const inline = attempt.start.kind === "inline" || attempt.end.kind === "inline";
++    // A literal backslash that ends the text before takes no marker after it.
++    if (inline && (!shows.text || !/^\\*$/u.test(before.text.text.slice(shows.from, floor)))) {
++      if (!further && !shows.text) leftOut ??= reading;
++      // A marker in a later indented paragraph is never one.
++      else if (!further && !linkedBack && !quotedNote && !inLater(attempt)) anyway ??= reading;
++      continue;
++    }
++    const less = anyway?.shows && (!shows.text || (shows.text !== anyway.shows && shows.text.includes(anyway.shows)));
++    return { ...(less ? anyway! : reading), unchecked };
+   }
+-  return { refused: CANNOT_PLACE_COMMENT, exact };
++  return { ...(anyway ?? leftOut ?? refused), unchecked };
+ }
+diff --git a/src/core/mapping/rawCopy.ts b/src/core/mapping/rawCopy.ts
+index d7923288..4a2e02f3 100644
+--- a/src/core/mapping/rawCopy.ts
++++ b/src/core/mapping/rawCopy.ts
+@@ -64,7 +64,7 @@ function resolveFrames(source: string, frames: readonly RawCopyFrame[], table: L
+ }
+ 
+ /** Where an edge lies in the source: a clamp, a whole atomic frame, the opening line, or the aligned character. */
+-function resolveEdge(source: string, table: LineTable, edge: RawCopyEdge, side: Side): ResolvedRawEdge {
++function resolveEdge(source: string, table: LineTable, edge: RawCopyEdge, side: Side, further: boolean): ResolvedRawEdge {
+   if (edge.clamp !== undefined) {
+     return { kind: "placed", offset: edge.clamp === "start" ? 0 : source.length, frames: [] };
+   }
+@@ -79,8 +79,10 @@ function resolveEdge(source: string, table: LineTable, edge: RawCopyEdge, side:
+   }
+   const rendered = renderedCharacters(edge.text);
+   const before = renderedCharacters(edge.text.slice(0, Math.max(0, edge.offset))).length;
+-  const spans = rendered.length === 0 ? undefined : alignRendered(source, table, innermost.line, innermost.endLine, rendered);
+-  if (!spans || before > spans.length) return { kind: "unplaced", frames };
++  const spans = rendered.length === 0 ? undefined : alignRendered(source, table, innermost.line, innermost.endLine, rendered, further);
++  if (!spans || before > spans.length) {
++    return { kind: "unplaced", frames };
++  }
+   // The start edge sits on the character after it, the end edge just after the character before it.
+   const offset = side === "start"
+     ? (before < spans.length ? spans[before]!.start : spans[spans.length - 1]!.end)
+@@ -108,11 +110,15 @@ export function rawMarkdownForSelection(
+   const whole = (start.extreme === true || start.clamp === "start") && (end.extreme === true || end.clamp === "end");
+   const table = buildLineTable(source);
+   const firstBreak = /\r\n|\n|\r/u.exec(source)?.[0];
+-  return balanceRawCut({
++  const balanceEdges = options?.balanceEdges === true;
++  const cut = (further: boolean): string | undefined => balanceRawCut({
+     source,
+     lineBreak: firstBreak === "\r\n" ? "\r\n" : "\n",
+-    balanceEdges: options?.balanceEdges === true,
+-    start: resolveEdge(source, table, whole ? { ...start, clamp: "start" } : start, "start"),
+-    end: resolveEdge(source, table, whole ? { ...end, clamp: "end" } : end, "end"),
++    balanceEdges,
++    start: resolveEdge(source, table, whole ? { ...start, clamp: "start" } : start, "start", further),
++    end: resolveEdge(source, table, whole ? { ...end, clamp: "end" } : end, "end", further),
+   });
++  // The further rules of the alignment find places the balancing was not made for, so the balancing
++  // does without them; so does a copy they would cross over.
++  return balanceEdges ? cut(false) : cut(true) ?? cut(false);
+ }
+diff --git a/src/core/mapping/rawCopyAlignment.ts b/src/core/mapping/rawCopyAlignment.ts
+index 87fcc324..911ae4a9 100644
+--- a/src/core/mapping/rawCopyAlignment.ts
++++ b/src/core/mapping/rawCopyAlignment.ts
+@@ -54,6 +54,10 @@ const LITERAL_DIRECTIVES = new Set([
+ 
+ /** A line that cannot go on with the text above it: blank, a list item, a fence, a comment, an underline. */
+ const TEXT_BREAK = /^[ \t]*(?:$|(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)|`{3}|~{3}|:(?:::|[ \t])|<!--|(?:=+|-+)[ \t]*$)/u;
++/** A line that opens a block of raw HTML which ends the paragraph above it (CommonMark's kinds 1 to 6). */
++const HTML_BREAK = /^[ \t]*<(?:!--|\?|![A-Za-z]|!\[CDATA\[|(?:script|pre|style|textarea)(?=[\s>]|$)|\/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=\s|\/?>|$))/iu;
++/** A target, a `%` comment, a block break or a footnote definition: each ends the paragraph above it too. */
++const MYST_BREAK = /^[ \t]*(?:\(\S+\)=[ \t]*$|%|\+\+\+|\[\^[^\]\s]+\]:)/u;
+ const THEMATIC_BREAK = /^[ \t]{0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$|^[ \t]{0,3}=+[ \t]*$/u;
+ const DELIMITER_ROW = /^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/u;
+ const FENCE_OPEN = /^[ \t]*(`{3,}|~{3,}|:{3,})(.*)$/u;
+@@ -98,31 +102,46 @@ function closingParenthesis(line: string, open: number): number {
+   return -1;
+ }
+ 
++/** A quote marker, at the indentation of a top-level block and indented further. */
++const QUOTE_MARKER = /^[ \t]{0,3}>[ \t]?/u;
++const DEEP_QUOTE_MARKER = /^[ \t]*>[ \t]?/u;
+ /** An ATX heading opening, at the indentation of a top-level block. */
+ const HEADING = /^[ \t]{0,3}#{1,6}(?:[ \t]+|$)/u;
+ /** One indented further: a heading in a later paragraph of a footnote, a definition or a list item. */
+ const DEEP_HEADING = /^[ \t]*#{1,6}(?:[ \t]+|$)/u;
+ 
++/**
++ * How a `[^x]:` is read: the opening of a footnote definition at the start of the line only, behind a
++ * quote or list marker too, or never. It is text, shown as written, on a line that goes on with a
++ * paragraph; the line alone does not tell which, so each reading is tried in this order.
++ */
++type NoteReading = "start" | "nested" | "text";
++const NOTE_READINGS: readonly NoteReading[] = ["start", "nested", "text"];
++const FIRST_NOTE_READING: readonly NoteReading[] = ["start", "nested"];
++
+ /**
+  * Where the Markdown of a line starts (block markers skipped) and ends, or `undefined` for a line that
+  * renders no text. `next` is the next rendered character: where it is `#`, an indented `#` is shown
+  * (indented code), not a heading opening.
+  */
+-function blockContent(line: string, next: string | undefined): { from: number; to: number } | undefined {
++function blockContent(line: string, next: string | undefined, notes: NoteReading, further: boolean): { from: number; to: number } | undefined {
+   if (THEMATIC_BREAK.test(line) || /^[ \t]*(?:\(\S+\)=|%.*|\+\+\+.*)$/u.test(line)) return undefined;
+   if (/^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*\S/u.test(line) && !/^[ \t]*\[\^/u.test(line)) return undefined;
+   let from = 0;
+   let to = line.length;
+   for (let guard = 0; guard < 8; guard += 1) {
+     const rest = line.slice(from);
+-    const quote = /^[ \t]{0,3}>[ \t]?/u.exec(rest);
++    // Further: indented more, it is a quote of a later paragraph unless the page shows the character.
++    const quote = (further && next !== ">" ? DEEP_QUOTE_MARKER : QUOTE_MARKER).exec(rest);
+     if (quote) {
+       from += quote[0].length;
++      // Behind a marker indented further, what the page shows next is text, whatever it looks like.
++      if (next !== undefined && !QUOTE_MARKER.test(rest) && line.slice(from).trimStart().startsWith(next)) break;
+       if (/^\[![A-Za-z]+\][ \t]*$/u.test(line.slice(from))) return undefined;
+       continue;
+     }
+     const footnote = /^[ \t]*\[\^[^\]\n]+\]:[ \t]*/u.exec(rest);
+-    if (footnote) {
++    if (footnote && (notes === "nested" || (notes === "start" && from === 0))) {
+       from += footnote[0].length;
+       continue;
+     }
+@@ -174,7 +193,9 @@ function wrappedImageEnd(source: string, table: LineTable, from: number, number:
+ /**
+  * The span of source of every rendered character of `rendered` (see {@link renderedCharacters}),
+  * read from the lines `firstLine..lastLine` (1-based, inclusive) of `source`; `undefined` when the
+- * lines do not render exactly that text.
++ * lines do not render exactly that text. The further rules (see {@link alignReading}) are tried only
++ * where the first ones give no result, so that what aligns without them never changes; `further` as
++ * false leaves them out.
+  */
+ export function alignRendered(
+   source: string,
+@@ -182,18 +203,24 @@ export function alignRendered(
+   firstLine: number,
+   lastLine: number,
+   rendered: readonly string[],
++  further = true,
+ ): SourceSpan[] | undefined {
+-  // A line's last backslash mostly breaks the line and shows nothing. Only where the text does not
+-  // align so is one that ends its text read as shown: what aligns without that never changes.
+-  const reading = { shown: false, passed: false };
+-  const spans = alignReading(source, table, firstLine, lastLine, rendered, reading);
+-  if (spans || !reading.passed) return spans;
+-  return alignReading(source, table, firstLine, lastLine, rendered, { shown: true, passed: false });
++  for (const rules of further ? [false, true] : [false]) {
++    // A line's last backslash mostly breaks the line and shows nothing. Only where the text does not
++    // align so is one that ends its text read as shown: what aligns without that never changes.
++    const reading = { shown: false, passed: false };
++    const spans = alignReading(source, table, firstLine, lastLine, rendered, reading, rules)
++      ?? (reading.passed ? alignReading(source, table, firstLine, lastLine, rendered, { shown: true, passed: false }, rules) : undefined);
++    if (spans) return spans;
++  }
++  return undefined;
+ }
+ 
+ /**
+  * One reading of {@link alignRendered}: `shown` takes the last backslash of a line that ends its
+- * text as a rendered character; `passed` is set where a reading without it skipped one.
++ * text as a rendered character; `passed` is set where a reading without it skipped one. The
++ * `further` rules read footnote-like text on a continued line, quotes of a later paragraph,
++ * delimiter-like rows shown as text, and every block that ends the text of a line.
+  */
+ function alignReading(
+   source: string,
+@@ -202,6 +229,7 @@ function alignReading(
+   lastLine: number,
+   rendered: readonly string[],
+   backslash: { readonly shown: boolean; passed: boolean },
++  further: boolean,
+ ): SourceSpan[] | undefined {
+   if (firstLine < 1 || lastLine < firstLine || lastLine > table.starts.length) return undefined;
+   const spans: SourceSpan[] = [];
+@@ -357,12 +385,22 @@ function alignReading(
+   // A line as a table row reads it: without the markers of the quote it is in.
+   const rowAt = (number: number): string => lineAt(number).replace(/^(?:[ \t]{0,3}>[ \t]?)+/u, "");
+   const delimiter = (number: number): boolean => DELIMITER_ROW.test(rowAt(number)) && rowAt(number).includes("|");
++  // Below a line that goes on with a quote, the same characters make no table and are shown.
++  const shownRow = (number: number): boolean => {
++    const row = rowAt(number).replace(/\s+/gu, "");
++    return rendered.slice(spans.length, spans.length + row.length).join("") === row;
++  };
+   const quoteDepth = (number: number): number => lineAt(number).slice(0, lineAt(number).length - rowAt(number).length).split(">").length;
+   // Whether no text of the next line goes on from this one: the last line, a heading, a table row
+   // before another, or a next line that starts a block or a quote.
+-  const endsText = (number: number, pipes: boolean): boolean =>
+-    number === table.starts.length || HEADING.test(rowAt(number)) || TEXT_BREAK.test(rowAt(number + 1))
+-    || quoteDepth(number + 1) > quoteDepth(number) || (pipes && rowAt(number + 1).includes("|"));
++  const endsText = (number: number, pipes: boolean): boolean => {
++    if (number === table.starts.length || HEADING.test(rowAt(number))) return true;
++    const next = rowAt(number + 1);
++    return TEXT_BREAK.test(next) || quoteDepth(number + 1) > quoteDepth(number) || (pipes && next.includes("|"))
++      // Further: any other block that ends a paragraph, and the header row of a table.
++      || (further && ([HTML_BREAK, MYST_BREAK, THEMATIC_BREAK, HEADING].some((block) => block.test(next))
++        || (next.includes("|") && number + 2 <= table.starts.length && delimiter(number + 2))));
++  };
+   const columns = (row: string): number => row.trim().replace(/^\||\|$/gu, "").split(/(?<!\\)\|/u).length;
+ 
+   // A body row of a table written without outer pipes: every line above it up to the delimiter row
+@@ -383,8 +421,12 @@ function alignReading(
+   };
+ 
+   const markdownLine = (line: string, offset: number, pipes: boolean): boolean => {
+-    const content = blockContent(line, rendered[spans.length]);
+-    return content === undefined || inlineLine(line, offset, content.from, content.to, pipes);
++    const taken = spans.length;
++    return (further && line.includes("[^") ? NOTE_READINGS : FIRST_NOTE_READING).some((notes) => {
++      spans.length = taken;
++      const content = blockContent(line, rendered[taken], notes, further);
++      return content === undefined || inlineLine(line, offset, content.from, content.to, pipes);
++    });
+   };
+ 
+   for (let number = firstLine; number <= lastLine; number += 1) {
+@@ -441,8 +483,16 @@ function alignReading(
+       || (number > firstLine && delimiter(number - 1))
+       || (number < lastLine && delimiter(number + 1))
+       || bareRow(number);
+-    // The delimiter row shows nothing; one without outer pipes, below a header of as many cells.
+-    if (delimiter(number) && (pipes || (number > 1 && rowAt(number - 1).includes("|") && columns(rowAt(number - 1)) === columns(rowAt(number))))) continue;
++    // The delimiter row shows nothing: one with outer pipes, or one in a quote or below a header of
++    // as many cells unless the page shows it as text or it opens with "- ", a list item. Further, the
++    // first kind is text too where the page shows it or it opens with "- ".
++    const listItem = /^\s*-\s/u.test(rowAt(number));
++    // Nor is a list item that of a table in a deeper quote above it.
++    const outer = pipes && DELIMITER_ROW.test(line) && line.includes("|")
++      && !(listItem && number > 1 && quoteDepth(number - 1) > quoteDepth(number));
++    const bare = (): boolean => !listItem && delimiter(number)
++      && (pipes || (number > 1 && rowAt(number - 1).includes("|") && columns(rowAt(number - 1)) === columns(rowAt(number))));
++    if (outer ? !(further && (listItem || shownRow(number))) : bare() && !shownRow(number)) continue;
+     if (!markdownLine(line, offset, pipes)) return undefined;
+   }
+   return spans.length === rendered.length ? spans : undefined;
+diff --git a/src/core/mapping/rawCopyEdges.ts b/src/core/mapping/rawCopyEdges.ts
+index b943d299..151ce456 100644
+--- a/src/core/mapping/rawCopyEdges.ts
++++ b/src/core/mapping/rawCopyEdges.ts
+@@ -62,5 +62,6 @@ export function balanceRawCut(cut: RawCut): string | undefined {
+   const end = snapEdge(cut, cut.end, "end");
+   if (start > end) return undefined;
+   if (!cut.balanceEdges) return cut.source.slice(start, end);
+-  return balanceEdges(cut.source, cut.lineBreak, start, end);
++  // A cut that balancing would leave empty (literal text that reads as a marker) is copied as it is.
++  return balanceEdges(cut.source, cut.lineBreak, start, end) || cut.source.slice(start, end);
+ }
+diff --git a/test/core/comments/inFilePlacement.test.ts b/test/core/comments/inFilePlacement.test.ts
+index 5d2f55d3..05df0903 100644
+--- a/test/core/comments/inFilePlacement.test.ts
++++ b/test/core/comments/inFilePlacement.test.ts
+@@ -493,6 +493,16 @@ test("plain words of a later indented paragraph of a footnote or definition list
+   const list = `Term\n: First.\n\n    ${line}\n`;
+   const code = "Second `plain words` here";
+   const exact = `Second ${S}plain words${E} here`;
++  // A two-column table of one body row, posted by its table's lines with the page's text of it.
++  const table = (cell: string) => `\n\n\nH\nI\n\n\n\n\ny\n${cell}\n\n\n`;
++  const inTable = (words: string, cell = line): CommentSelection => {
++    const from = table(cell).indexOf(words);
++    return posted(5, 7, table(cell), from, from + words.length);
++  };
++  const grid = `x[^1]\n\n[^1]: First.\n\n    | H | I |\n    | - | - |\n    | y | ${line} |\n`;
++  // A later part of a definition, line by line, and the page's text of a table without outer pipes there.
++  const part = (...lines: string[]) => `Term\n: First.\n\n${lines.map((each) => `    ${each}\n`).join("")}`;
++  const bare = "\n\n\nAlpha\nBeta\n\n\n\n\ncell\nmore\n\n\n";
+   // [source, selection, written, highlighted]
+   const rows: Array<[string, CommentSelection, string, string]> = [
+     [foot, selected(5, line, "plain words"), `    ${exact}`, "plain words"],
+@@ -510,6 +520,30 @@ test("plain words of a later indented paragraph of a footnote or definition list
+     [`::::{grid}\n:::{grid-item}\n${list}:::\n::::\n`, selected(6, line, "plain words"), `    ${exact}`, "plain words"],
+     // The first character of such a paragraph in a definition list.
+     [list, selected(4, line, "Second"), `First.${S}\n\n    Second${E} plain`, "Second"],
++    // The cells of a table in such a part.
++    [grid, inTable("plain words"), `    | y | ${exact} |`, "plain words"],
++    [grid, inTable("H"), `    | ${S}H${E} | I |`, "H"],
++    // The first word after a block that takes no marker at its end: a start marker on its own line.
++    [`x[^1]\n\n[^1]: First.\n\n    | H |\n    | - |\n    | z |\n\n    ${line}\n`, selected(9, line, "Second"),
++      `    | z |\n    ${S}\n\n    Second${E} plain`, "Second"],
++    [`x[^1]\n\n> [^1]: First.\n>\n>     | H |\n>     | - |\n>     | z |\n>\n>     ${line}\n`, selected(9, line, "Second"),
++      `>     | z |\n>     ${S}\n>\n>     Second${E} plain`, "Second"],
++    [`x[^1]\n\n[^1]: First.\n\n    $$\n    a = b\n    $$\n\n    ${line}\n`, selected(9, line, "Second"),
++      `    $$\n    ${S}\n\n    Second${E} plain`, "Second"],
++    [`Term\n: First.\n\n    | H |\n    | - |\n    | z |\n\n    ${line}\n`, selected(8, line, "Second"),
++      `    | z |\n    ${S}\n\n    Second${E} plain`, "Second"],
++    // A table, an alert, a heading, a list and a wrapped item of a definition's later part.
++    [part("Alpha | Beta", "--- | ---", "cell | more"), posted(4, 6, bare, 18, 22),
++      `Alpha | Beta${S}\n    --- | ---\n    cell${E} | more`, "cell"],
++    // The page does not mark the alert's title, which stands between the two markers.
++    [part("> [!NOTE]", "> alpha bravo"), selected(5, "alpha bravo", "alpha"),
++      `First.${S}\n\n    > [!NOTE]\n    > alpha${E} bravo`, "Notealpha"],
++    [part("> ## alpha bravo"), selected(4, "alpha bravo", "alpha"), `First.${S}\n\n    > ## alpha${E} bravo`, "alpha"],
++    [part("> - alpha bravo"), selected(4, "alpha bravo", "alpha"), `First.${S}\n\n    > - alpha${E} bravo`, "alpha"],
++    [part("- alpha bravo", "  charlie delta"), posted(4, 4, "alpha bravo\ncharlie delta", 6, 11),
++      `    - alpha ${S}bravo${E}\n`, "bravo"],
++    [part("- alpha bravo", "  charlie delta"), posted(4, 4, "alpha bravo\ncharlie delta", 12, 19),
++      `- alpha bravo${S}\n      charlie${E} delta`, "charlie"],
+   ];
+   for (const [source, selection, written, marked] of rows) {
+     const after = await place(source, selection);
+@@ -535,13 +569,12 @@ test("in a later indented paragraph, an end on an image or a URL and a footnote
+     assert.ok(after.includes(expected), `${JSON.stringify(after)} holds ${JSON.stringify(expected)}`);
+     assert.equal(plain(after), plain(source));
+   }
+-  // The start of the paragraph after a one-token definition line, which takes no marker: the start
+-  // goes before the footnote definition.
++  // The start of the paragraph after a one-token definition line, which takes no marker: markers
++  // before the footnote definition would also highlight the text of the page, so the block stands.
+   const foot = "x[^1]\n\n[^1]: First.\n\n    Second plain words here\n";
+   const after = await place(foot, selected(5, "Second plain words here", "Second plain"));
+-  assert.ok(after.includes(`${S}\n[^1]: First.\n\n    Second plain${E} words`), after);
++  assert.ok(after.includes(`${S}\n[^1]: First.\n\n    Second plain words here\n${E}`), after);
+   assert.equal(await studio(after), await studio(foot));
+-  assert.equal(await highlighted(after), "Footnotes First. Second plain");
+ });
+ 
+ // An image is one character of the page's text: U+E000.
+@@ -689,9 +722,10 @@ test("a list-table row that ends in a literal backslash leaves the other cells t
+     assert.equal(await studio(after), await studio(source));
+     assert.equal(await highlighted(after), marked);
+   }
+-  // An end on that backslash widens (known limit).
+-  const whole = await place(source, cell(3, 5));
+-  assert.ok(whole.includes(`${S}\n:::{list-table}`) && whole.includes(`:::\n${E}`), whole);
++  // An end on that backslash widens to the end of the table (known limit).
++  const wide = await place(source, cell(3, 5));
++  assert.ok(wide.includes(`* - x${S}\n  - y`) && wide.includes(`:::\n${E}`), wide);
++  assert.equal(await studio(wide), await studio(source));
+ });
+ 
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S1
+@@ -798,3 +832,100 @@ test("words after a hard-break backslash whose next line shows a backslash take
+     await assertUnchanged(source, after);
+   }
+ });
++
++// A `[^x]:` on a line that goes on with a paragraph is text, shown as written, and so is the backslash
++// that ends the paragraph before another block.
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S1
++test("words beside a lazy footnote text or a shown backslash take inline markers", async () => {
++  const lazy = "Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n";
++  const text = "deeper words\n[^1]: like this.";
++  const html = "Intro.\n\nends with plain words\\\n<div>raw</div>\n\nAfter.\n";
++  // [source, selection, written]
++  const rows: Array<[string, CommentSelection, string]> = [
++    [lazy, selected(3, text, "deeper"), `Intro.${S}\n\n> > deeper${E} words`],
++    [lazy, selected(3, text, "words"), `> > deeper ${S}words${E}\n`],
++    [lazy, selected(3, text, "this"), `> [^1]: like ${S}this${E}.`],
++    [html, selected(3, "ends with plain words\\", "plain words"), `ends with ${S}plain words${E}\\\n`],
++    [":::{note}\nplain words\\\n<div>raw</div>\n:::\n", selected(2, "plain words\\", "words"), `plain ${S}words${E}\\\n`],
++    ["plain words\\\n# Head\n", selected(1, "plain words\\", "words"), `plain ${S}words${E}\\\n`],
++    // Below a line that goes on with a quote, a row that looks like a table delimiter is shown.
++    ["> plain words\n| Head |\n| --- |\n", selected(1, "plain words\n| Head |\n| --- |", "Head"), `| ${S}Head${E} |\n`],
++  ];
++  for (const [source, selection, written] of rows) {
++    const after = await place(source, selection);
++    assert.ok(after.includes(written), `${JSON.stringify(after)} holds ${JSON.stringify(written)}`);
++    await assertUnchanged(source, after);
++  }
++});
++
++const FOOTNOTE = "x[^1]\n\n[^1]: First note.\n\n";
++const TERM = "Term\n: First text.\n\n";
++
++// The first reading's inline markers, or its block where that highlights the same text, stay as they are.
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("a further reading never changes what the first one placed", async () => {
++  const alert = "[!NOTE]\nCheck the load.";
++  const term = "TermFirst text.\n\n: alpha\n\n";
++  const math = "alpha plain words\n";
++  const table = `${TERM}    > > | alpha | bravo |\n    > - <span>carol</span>\n`;
++  // [source, selection, written]
++  const rows: Array<[string, CommentSelection, string]> = [
++    [`${FOOTNOTE}    > Someone wrote:\n    > > [!NOTE]\n    > > Check the load.\n`, posted(6, 7, alert, 8, 13),
++      `    > > [!NOTE]${S}\n    > > Check${E} the load.\n`],
++    [`${TERM}    > > : alpha\n`, posted(1, 4, term, 0, 4), `${S}\nTerm${E}\n: First text.\n`],
++    [`${TERM}    > > : alpha\n`, selected(4, ": alpha", "alpha"), `First text.${S}\n\n    > > : alpha${E}\n`],
++    ["1.  item one\n\n    > > : alpha\n", selected(3, ": alpha", "alpha"), `item one${S}\n\n    > > : alpha${E}\n`],
++    [`${TERM}    alpha plain words\n    $$\n    x = 1\n    $$\n`, posted(4, 7, math, 12, 17), `plain ${S}words${E}\n    $$`],
++    [`${TERM}    alpha plain words\n    ---\n`, posted(4, 5, "alpha plain words", 12, 17), `plain ${S}words${E}\n    ---`],
++    // Inline markers would highlight nothing there: the block.
++    [`${FOOTNOTE}    > - +++\n`, { kind: "range", start: edge(3, "First note.", 6), end: edge(5, "+++", 3) },
++      `${S}\n[^1]: First note.\n\n    > - +++\n${E}\n`],
++    [table, { kind: "range", start: edge(4, "| alpha | bravo |", 16), end: edge(5, "carol", 5) },
++      `bravo ${S}|\n    > - <span>carol</span>\n${E}\n`],
++    // A comment chip stands between the markers there, which the page does not highlight.
++    ["Intro.\n\n:::{note}\n<!-- c -->\n|-\n:::\n", posted(5, 5, "|-", 0, 2),
++      `${S}\n:::{note}\n<!-- c -->\n|-\n:::\n${E}\n`],
++    [`${TERM}    > - alpha\n\n    > - <!-- c -->\n`,
++      { kind: "range", start: edge(2, "First text.", 6), end: edge(4, "alpha", 5) },
++      `First ${S}text.\n\n    > - alpha\n\n    > - <!-- c -->\n${E}\n`],
++  ];
++  for (const [source, selection, written] of rows) {
++    const after = await place(source, selection);
++    assert.ok(after.includes(written), `${JSON.stringify(after)} holds ${JSON.stringify(written)}`);
++  }
++});
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("words of a later paragraph that math follows, or under a heading in a list item, take inline markers", async () => {
++  const math = "alpha plain words\n";
++  const two = "alpha plain\nbravo words\n";
++  const under = "    - ## alpha bravo\n      charlie delta\n";
++  // [source, selection, written, highlighted]
++  const rows: Array<[string, CommentSelection, string, string]> = [
++    [`${FOOTNOTE}    alpha plain words\n    $$\n    x = 1\n    $$\n`, posted(5, 8, math, 12, 17),
++      `plain ${S}words${E}\n    $$`, "words"],
++    [`${FOOTNOTE}    alpha plain words\n    $$x = 1$$\n`, posted(5, 6, math, 6, 17), `alpha ${S}plain words${E}\n`,
++      "plain words"],
++    [`${FOOTNOTE}    > alpha plain words\n    > $$\n    > x = 1\n    > $$\n`, posted(5, 8, math, 12, 17),
++      `plain ${S}words${E}\n    > $$`, "words"],
++    [`${TERM}    alpha plain\n    bravo words\n    $$\n    x = 1\n    $$\n`, posted(4, 8, two, 18, 23),
++      `bravo ${S}words${E}\n`, "words"],
++    [`${FOOTNOTE}${under}`, selected(5, "charlie delta", "charlie"), `alpha bravo${S}\n      charlie${E} delta`, "charlie"],
++    [`${TERM}${under}`, selected(4, "charlie delta", "delta"), `charlie ${S}delta${E}\n`, "delta"],
++    ["- ## alpha bravo\n  charlie delta\n", selected(1, "charlie delta", "charlie"),
++      `alpha bravo${S}\n  charlie${E} delta`, "charlie"],
++    // A list item that reads like a table delimiter row.
++    ["> alpha | bravo\n> - | -\n", posted(2, 2, "| -", 2, 3), `> - | ${S}-${E}\n`, "-"],
++    // A block end marker of a footnote stands outside the footnotes, so the page showed a badge only.
++    ["x[^2]\n\n[^2]: First note\n\n    -|\n\nAfter.\n", posted(3, 5, "First note\n-|", 6, 13),
++      `First ${S}note\n\n    -|${E}\n`, "note -|"],
++  ];
++  for (const [source, selection, written, marked] of rows) {
++    const after = await place(source, selection);
++    assert.ok(after.includes(written), `${JSON.stringify(after)} holds ${JSON.stringify(written)}`);
++    assert.equal(await studio(after), await studio(source), `Studio page of ${JSON.stringify(after)}`);
++    assert.equal(await highlighted(after), marked, JSON.stringify(after));
++  }
++});
+diff --git a/test/core/mapping/rawCopy.test.ts b/test/core/mapping/rawCopy.test.ts
+index 2bd54b34..36dcfc57 100644
+--- a/test/core/mapping/rawCopy.test.ts
++++ b/test/core/mapping/rawCopy.test.ts
+@@ -155,6 +155,51 @@ test("a backslash that breaks a line stays unshown before a line that shows one
+   }
+ });
+ 
++// A `[^x]:` on a line that goes on with a paragraph is text, shown as written, and so is the backslash
++// that ends the paragraph before another block.
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-273#S1
++test("words beside a lazy footnote text, a shown backslash or in a table of a later footnote part map to their own characters", async () => {
++  const lazy = "Intro.\n\n> > deeper words\n> [^1]: like this.\n";
++  const table = "x[^1]\n\n[^1]: First note.\n\n    | H | I |\n    | - | - |\n    | y | cell plain text |\n";
++  const rows: Array<[string, string]> = [
++    [lazy, "deeper"],
++    [lazy, "this"],
++    ["Intro.\n\n> deeper words\n[^1]: like this.\n", "deeper"],
++    ["- - deeper words\n  [^1]: like this.\n", "deeper"],
++    [table, "plain"],
++    [table, "H"],
++    [":::{note}\nplain words\\\n<div>raw</div>\n:::\n", "words"],
++    // Below a line that goes on with a quote, no row is a table delimiter.
++    ["> plain words\nHead | Other\n--- | ---\n", "---"],
++    ["> plain words\n| Head |\n| --- |\n", "plain"],
++  ];
++  for (const block of ["<div>raw</div>", "<!-- c -->", "# Head", "***", "(tgt)=\n# Head", "% c", "| H |\n| - |"]) {
++    rows.push([`plain words\\\n${block}\n`, "words"]);
++  }
++  for (const [source, word] of rows) {
++    const page = await renderPage(source);
++    assert.equal(copyRaw(page, { text: word }, { text: word, offset: "end" }), word, source);
++  }
++});
++
++// A quote of a later part is indented four spaces or more; what it shows behind its marker may look
++// like a block marker.
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-273#S1
++test("words in a quote of a later part of a footnote or definition list map to their own characters", async () => {
++  const foot = (...lines: string[]) => `x[^1]\n\n[^1]: First note.\n\n${lines.map((each) => `    ${each}\n`).join("")}`;
++  const list = (...lines: string[]) => `Term\n: First.\n\n${lines.map((each) => `    ${each}\n`).join("")}`;
++  const rows: Array<[string, string]> = [
++    [foot("> ## alpha bravo"), "alpha"],
++    [list("> - alpha bravo"), "alpha"],
++    [foot("> : def words"), "def"],
++    [list("> 2) two words", "> 2) two words"), "two"],
++  ];
++  for (const [source, word] of rows) {
++    const page = await renderPage(source);
++    assert.equal(copyRaw(page, { text: word }, { text: word, offset: "end" }), word, source);
++  }
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-BLOCK-273#S1
+ test("a block inside a tab item is read through the tab item's frame", async () => {
+   const source = "::::{tab-set}\n:::{tab-item} One\nTab para **x** end.\n:::\n:::{tab-item} Two\nSecond.\n:::\n::::\n";
+@@ -327,3 +372,19 @@ test("interface chrome inside a block is not part of the text an edge is placed
+   assert.equal(copyRaw(page, { text: "world", offset: 2 }, { text: "again.", offset: "end" }), "rld again.");
+   assert.equal(copyRaw(page, { text: "C1" }, { text: "again.", offset: "end" }), "world again.");
+ });
++
++// A further reading of the lines is tried only where the first one finds no place.
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-273#S1
++test("a word keeps its own copy beside lines only a further reading takes", async () => {
++  const rows: Array<[string, string]> = [
++    ["x[^1]\n\n[^1]: First note.\n\n    > Someone wrote:\n    > > [!NOTE]\n    > > Check the load.\n", "Check"],
++    ["Term\n: First text.\n\n    > > : alpha\n", "Term"],
++    ["1.  item one\n\n    > > : alpha\n", "alpha"],
++    // A list item that reads like a table delimiter row.
++    ["alpha | bravo\n- | -\n", "-"],
++  ];
++  for (const [source, word] of rows) {
++    const page = await renderPage(source);
++    assert.equal(copyRaw(page, { text: word }, { text: word, offset: "end" }), word, source);
++  }
++});

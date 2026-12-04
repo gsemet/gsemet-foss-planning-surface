@@ -1,0 +1,108 @@
+/**
+ * What the checks of a placement read in a rendered page: the page itself, without what the markers
+ * add, and the text a thread highlights on it, as the page decides it (`page/modules/commentPlan.ts`).
+ */
+
+import MarkdownIt from "markdown-it";
+import { GENERATED_TITLE } from "./inFileFormat";
+
+/** The rendered page without the marker elements and without the source line numbers. */
+export function comparable(html: string): string {
+  return html
+    .replace(/<(span|div)\b[^>]*\bdata-okf-comment-(?:start|end)="[^"]*"[^>]*><\/\1>/gu, "")
+    .replace(/\sdata-(?:[a-z]+-)*line="[^"]*"/gu, "")
+    // The ids of tab sets and radio groups hold their source line.
+    .replace(/\bmyst-(tab|tabpanel|radio-group|radio)-\d+/gu, "myst-$1")
+    .replace(/>\s+</gu, "><")
+    .replace(/\n{2,}/gu, "\n")
+    .trim();
+}
+
+let plainReader: MarkdownIt | undefined;
+/** A plain CommonMark reader with GitHub tables. */
+export const plain = (): MarkdownIt => plainReader ??= new MarkdownIt({ html: true });
+
+const MARKERS = /<!--\s*COMMENT:[^\s:]+:(?:start|end|thread)\b[\s\S]*?-->/gu;
+
+/**
+ * The page of a plain reader, without the thread markers and blocks. `shownAsCode` also removes the
+ * shown markers of those sides of thread `id`: those written inside a backtick-fenced directive or a
+ * later indented paragraph of a footnote or definition list, which such a reader shows as code blocks
+ * (a known limit).
+ */
+export function plainPage(source: string, id?: string, shownAsCode: ReadonlyArray<"start" | "end"> = []): string {
+  let html = plain().render(source).replace(MARKERS, "");
+  for (const side of shownAsCode) html = html.split(`&lt;!-- COMMENT:${id}:${side} --&gt;`).join("");
+  return html.replace(/>\s+</gu, "><").replace(/\n{2,}/gu, "\n").trim();
+}
+
+/** A tag of the render (a quoted attribute may hold a `>`), or the text between two tags. */
+const HTML_PARTS = /<(\/?)([\w-]*)((?:[^>"]|"[^"]*")*)>|[^<]+/gu;
+/** An element whose text no highlight shows: code block, math source, diagram, comment chip, screen reader title or content the source lacks. */
+const NEVER_HIGHLIGHTED = new RegExp(
+  `^pre\\b|\\s(?:${GENERATED_TITLE}|data-okf-properties|data-sphinx-preview-included)\\b`
+  + `|\\sclass="(?:[^"]* )?(?:katex-mathml|math-display|okf-comment|okf-chip|myst-diagram-figure|sr-only)[ "]`, "u");
+const SOURCE_LINES = /\sdata-line="(\d+)"(?:[^>]*?\sdata-end-line="(\d+)")?/u;
+
+/** The text of a page that can be highlighted, and where its blocks and the markers of a thread are in it. */
+export interface PageText {
+  /** Without blanks and footnote arrows; an image is one character. */
+  readonly text: string;
+  /** The elements that carry source lines (1-based), each with where it starts in `text`. */
+  readonly blocks: ReadonlyArray<{ line: number; endLine: number; at: number }>;
+  /** Where the marker elements are in `text`. */
+  readonly markers: ReadonlyMap<string, number>;
+  /** Where the footnotes, which the page moves to its end, start in `text`. */
+  readonly footnotes: number;
+}
+
+export function readPageText(html: string): PageText {
+  let text = "";
+  const blocks: Array<{ line: number; endLine: number; at: number }> = [];
+  const markers = new Map<string, number>();
+  let footnotes = Infinity;
+  // The element left out, and how many of its name are open in it.
+  let out = "";
+  let depth = 0;
+  for (const [part, close, name, rest] of html.matchAll(HTML_PARTS)) {
+    if (depth) depth += name === out ? (close ? -1 : 1) : 0;
+    else if (name === undefined) text += part.replace(/\s+|↩︎?/gu, "");
+    else if (!close) {
+      const marker = /\sdata-okf-comment-(start|end)="([^"]*)"/u.exec(rest!);
+      if (marker) markers.set(`${marker[1]} ${marker[2]}`, text.length);
+      if (rest!.includes("data-footnotes ")) footnotes = text.length;
+      const lines = SOURCE_LINES.exec(rest!);
+      if (lines) blocks.push({ line: Number(lines[1]), endLine: Number(lines[2] ?? lines[1]), at: text.length });
+      if (NEVER_HIGHLIGHTED.test(`${name}${rest}`)) [out, depth] = [name, 1];
+      else if (name === "img") text += "￼";
+    }
+  }
+  return { text, blocks, markers, footnotes };
+}
+
+/**
+ * Where the block that holds the 1-based source `line` starts in the text of the page: the first
+ * element of that line (in the footnotes if one is there: a quote that holds a footnote stays empty
+ * in the text of the page), else the innermost one that covers it.
+ */
+export function blockStart(page: PageText, line: number): number {
+  const exact = page.blocks.filter((block) => block.line === line);
+  if (exact.length) return (exact.find((block) => block.at >= page.footnotes) ?? exact[0]!).at;
+  let at = 0;
+  let from = 0;
+  for (const block of page.blocks) {
+    if (block.line >= from && block.line <= line && line <= block.endLine) ({ line: from, at } = block);
+  }
+  return at;
+}
+
+// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
+/**
+ * What the page highlights for thread `id`: the text between its two marker elements, and where it
+ * starts. Nothing where a marker element is missing or the end comes before the start.
+ */
+export function highlightOf(page: PageText, id: string): { from: number; text: string } {
+  const from = page.markers.get(`start ${id}`);
+  const to = page.markers.get(`end ${id}`);
+  return from === undefined || to === undefined || to < from ? { from: 0, text: "" } : { from, text: page.text.slice(from, to) };
+}
