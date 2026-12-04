@@ -1,0 +1,22 @@
+CR-545 coder round 1, 2026-12-04, worktree of chantier/batch-11/cr-545 on f2fb635, uncommitted changes.
+
+just check
+  format, release-notes-check, check-limits, check-settings, check-min-vscode, check-exports,
+  check-markers, clip-kit-test, compile, contracts, check-boundaries, release-tests, security,
+  unit, requirements-lint: all passed. "check: total wall time 157.4 s / check: passed"
+
+node scripts/node-test.mjs unit out/test/page/{commentInContainerInChromium,widthVerdictsInChromium,
+  commentRestyle,commentThreadActionInChromium,firstBlockInChromium,widthModeScenarios,
+  contentPatchInChromium}.test.js
+  tests 29, pass 29, fail 0
+  restyle figures printed by the run: 74 elements (edit off), 77 elements (edit off, git-tracked)
+
+just requirements-update
+  passed; advisory warnings only (W002 EARS, W2 broken cross-link on source examples)
+
+just package
+  DONE, 260 files, "package secret scan: no finding in 260 files (223 rules)"
+
+Same new test files run on the unchanged base (f2fb635, scratch copy, removed afterwards):
+  unit files (6): tests 108, pass 93, fail 15
+  Chromium files (commentInContainerInChromium, widthVerdictsInChromium): tests 17, pass 10, fail 7
