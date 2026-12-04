@@ -1,0 +1,73 @@
+## link-words copy="docs](b.md) more" visible=0 deleteBack=true
+## link-words  source="[docs](b.md) more words now\n"
+   selected="docs more" images=0 posted=range
+   written="[{S}docs](b.md) more{E} words now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["docs"," more"]
+## link-words-end copy="see [the" visible=0 deleteBack=true
+## link-words-end  source="see [the docs](b.md) now\n"
+   selected="see the" images=0 posted=range
+   written="{S}\nsee [the{E} docs](b.md) now\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["see ","the"]
+## html-a-words copy="see <a href=\"u.md\">link words" visible=0 deleteBack=true
+## html-a-words  source="see <a href=\"u.md\">link words</a> now\n"
+   selected="see link words" images=0 posted=range
+   written="{S}\nsee <a href=\"u.md\">link words{E}</a> now\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","link words"]
+## html-a-words-block copy="Intro.\n\n<a href=\"u.md\">link words" visible=0 deleteBack=true
+## html-a-words-block  source="Intro.\n\n<a href=\"u.md\">link words</a>\n\nAfter.\n"
+   selected="Intro.\n\nlink words" images=0 posted=range
+   written="{S}\nIntro.\n\n<a href=\"u.md\">link words{E}</a>\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","link words"]
+## a-img-block-before copy="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>" visible=0 deleteBack=true
+## a-img-block-before  source="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n\nAfter.\n"
+   selected="Intro.\n\n\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## a-img-block-after copy="After" visible=0 deleteBack=true
+## a-img-block-after  source="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n\nAfter words.\n"
+   selected="After" images=0 posted=range
+   written="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>{S}\n\nAfter{E} words.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["After"]
+## a-img-inline-end copy="see <a href=\"u.md\"><img src=\"a.png\"></a> now" visible=0 deleteBack=true
+## a-img-inline-end  source="see <a href=\"u.md\"><img src=\"a.png\"></a> now\n"
+   selected="see " images=1 posted=range
+   written="{S}\nsee <a href=\"u.md\"><img src=\"a.png\"></a> now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## a-img-inline-start copy="see <a href=\"u.md\"><img src=\"a.png\"></a> now" visible=0 deleteBack=true
+## a-img-inline-start  source="see <a href=\"u.md\"><img src=\"a.png\"></a> now\n"
+   selected=" now" images=1 posted=range
+   written="{S}\nsee <a href=\"u.md\"><img src=\"a.png\"></a> now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## p-img-block-before copy="Intro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.\n" visible=0 deleteBack=true
+## p-img-block-before  source="Intro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.\n"
+   selected="Intro.\n\n\n\nAfter." images=1 posted=range
+   written="{S}\nIntro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","After."]
+## md-linked-img-end copy="see [![alt](a.png)" visible=0 deleteBack=true
+## md-linked-img-end  source="see [![alt](a.png)](u.md) now\n"
+   selected="see " images=1 posted=range
+   written="{S}\nsee [![alt](a.png){E}](u.md) now\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see"]
+## lt-across-no-img copy="cell words\n* - other" visible=0 deleteBack=true
+## lt-across-no-img  source=":::{list-table}\n* - first\n  - cell words\n* - other\n  - last\n:::\n"
+   selected="cell words\n\nother" images=0 posted=range
+   written=":::{list-table}\n* - first{S}\n  - cell words\n* - other{E}\n  - last\n:::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["cell words","other"]
+## lt-across-md-img copy="cell words\n* - other" visible=0 deleteBack=true
+## lt-across-md-img  source=":::{list-table}\n* - ![x](a.png)\n  - cell words\n* - other\n  - ![x](a.png)\n:::\n"
+   selected="cell words\n\nother" images=0 posted=range
+   written="{S}\n:::{list-table}\n* - ![x](a.png)\n  - cell words\n* - other{E}\n  - ![x](a.png)\n:::\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["cell words","other"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
