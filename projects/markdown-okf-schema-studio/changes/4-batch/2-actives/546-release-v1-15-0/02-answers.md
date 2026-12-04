@@ -24,3 +24,10 @@ knowing the merge publishes on the VS Code Marketplace, Open VSX and GitHub and 
 the owner answered: "Oui, merge et publie". Given with "Il faut finir, livrer et releaser
 rapidement". This release only. The announcement thread, the clip's drag into the GitHub release,
 issue comments and any fix stay the owner's.
+
+## A10. Release now, from main (owner, 2026-12-04)
+
+Asked how to deliver, pull request 607 being hours from mergeable while `main` is green and holds the
+comment threads, the owner chose "Release maintenant": publish 1.15.0 from `main` without 607; 607
+finishes afterwards and ships in a 1.15.1 with the clip. After "Il faut merger rapidement". A3's wait
+for CR-545 and A6's clip no longer apply. A9's grant holds for this release (1.15.0).
