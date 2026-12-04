@@ -1,0 +1,15 @@
+## p-percent-after copy="(native copy)" visible=undefined deleteBack=undefined
+## p-percent-after  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n% a comment\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=0 posted=undefined
+   ERROR page.fill: Timeout 30000ms exceeded.
+## p-percent-after-tight copy="words first\n\n<img src=\"a.png\" alt=\"alt\">\n% a comment" visible=0 deleteBack=true
+## p-percent-after-tight  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n% a comment\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n% a comment\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px","\n% a comment"]
+## p-percent-above copy="(native copy)" visible=undefined deleteBack=undefined
+## p-percent-above  source="Intro.\n\n:::{note}\nwords first\n\n% a comment\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=0 posted=undefined
+   ERROR page.fill: Timeout 30000ms exceeded.
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
