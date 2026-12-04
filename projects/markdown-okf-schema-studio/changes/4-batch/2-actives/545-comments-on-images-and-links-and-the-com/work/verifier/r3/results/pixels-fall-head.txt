@@ -1,0 +1,84 @@
+## f-note pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+## f-note-img-only pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=86.2; P y=92.1 h=22.4; P y=128.5 h=24.0; IMG y=128.5 h=24.0; P y=182.2 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=86.2; P y=92.1 h=22.4; P y=128.5 h=24.0; IMG y=128.5 h=24.0; P y=182.2 h=22.4
+## f-alert-img-only pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=73.0; P y=85.5 h=22.4; P y=121.9 h=24.0; IMG y=121.9 h=24.0; P y=169.0 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=73.0; P y=85.5 h=22.4; P y=121.9 h=24.0; IMG y=121.9 h=24.0; P y=169.0 h=22.4
+## f-alert pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=109.4; P y=85.5 h=22.4; P y=121.9 h=22.4; P y=158.3 h=24.0; IMG y=158.3 h=24.0; P y=205.4 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=109.4; P y=85.5 h=22.4; P y=121.9 h=22.4; P y=158.3 h=24.0; IMG y=158.3 h=24.0; P y=205.4 h=22.4
+## f-warning pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+## f-dropdown pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; SUMMARY y=92.1 h=22.4; P y=121.5 h=22.4; P y=157.9 h=24.0; IMG y=157.9 h=24.0; P y=211.5 h=22.4
+   written P y=40.0 h=22.4; SUMMARY y=92.1 h=22.4; P y=121.5 h=22.4; P y=157.9 h=24.0; IMG y=157.9 h=24.0; P y=211.5 h=22.4
+## f-tab pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=125.6 h=22.4; P y=162.0 h=24.0; IMG y=162.0 h=24.0; P y=215.0 h=22.4
+   written P y=40.0 h=22.4; P y=125.6 h=22.4; P y=162.0 h=24.0; IMG y=162.0 h=24.0; P y=215.0 h=22.4
+## f-card pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=90.0 h=22.4; P y=126.4 h=24.0; IMG y=126.4 h=24.0; P y=178.0 h=22.4
+   written P y=40.0 h=22.4; P y=90.0 h=22.4; P y=126.4 h=24.0; IMG y=126.4 h=24.0; P y=178.0 h=22.4
+## f-card-header pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=86.5 h=22.4; P y=122.9 h=24.0; IMG y=122.9 h=24.0; P y=164.0 h=22.4; P y=214.0 h=22.4
+   written P y=40.0 h=22.4; P y=86.5 h=22.4; P y=122.9 h=24.0; IMG y=122.9 h=24.0; P y=164.0 h=22.4; P y=214.0 h=22.4
+## f-grid-item pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=79.2 h=22.4; P y=115.6 h=24.0; IMG y=115.6 h=24.0; P y=156.4 h=22.4
+   written P y=40.0 h=22.4; P y=79.2 h=22.4; P y=115.6 h=24.0; IMG y=115.6 h=24.0; P y=156.4 h=22.4
+## x-note-more pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=159.0; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=202.9 h=22.4; P y=254.9 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=159.0; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=202.9 h=22.4; P y=254.9 h=22.4
+## x-quote-in-note pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=143.6; P y=92.1 h=22.4; P y=128.5 h=22.4; BLOCKQUOTE y=164.9 h=45.0; P y=168.4 h=24.0; IMG y=168.4 h=24.0; P y=239.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=143.6; P y=92.1 h=22.4; P y=128.5 h=22.4; BLOCKQUOTE y=164.9 h=45.0; P y=168.4 h=24.0; IMG y=168.4 h=24.0; P y=239.5 h=22.4
+## x-list-in-note pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=115.5; P y=92.1 h=22.4; UL y=128.5 h=50.6; P y=128.5 h=22.4; P y=155.0 h=24.0; IMG y=155.0 h=24.0; P y=211.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=115.5; P y=92.1 h=22.4; UL y=128.5 h=50.6; P y=128.5 h=22.4; P y=155.0 h=24.0; IMG y=155.0 h=24.0; P y=211.5 h=22.4
+## x-list-top pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; UL y=76.4 h=75.8; P y=76.4 h=22.4; P y=103.0 h=24.0; IMG y=103.0 h=24.0; P y=129.8 h=22.4; P y=166.2 h=22.4
+   written P y=40.0 h=22.4; UL y=76.4 h=75.8; P y=76.4 h=22.4; P y=103.0 h=24.0; IMG y=103.0 h=24.0; P y=129.8 h=22.4; P y=166.2 h=22.4
+## x-top pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=24.0; IMG y=112.8 h=24.0; P y=150.8 h=22.4
+   written P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=24.0; IMG y=112.8 h=24.0; P y=150.8 h=22.4
+## w-comment-above pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=145.4; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=187.7 h=24.0; IMG y=187.7 h=24.0; P y=241.4 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=159.4; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=187.7 h=24.0; IMG y=187.7 h=24.0; P y=255.4 h=22.4
+## w-math-above pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=159.0; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=201.3 h=24.0; IMG y=201.3 h=24.0; P y=254.9 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=173.0; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=201.3 h=24.0; IMG y=201.3 h=24.0; P y=268.9 h=22.4
+## w-linkdef-two-above pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=136.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=232.5 h=22.4
+## w-linkdef-title-after pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=136.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=232.5 h=22.4
+## w-footnote-two-after pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=126.2; P y=92.1 h=22.4; P y=128.5 h=26.0; P y=168.5 h=24.0; IMG y=168.5 h=24.0; P y=222.2 h=22.4; P y=325.7 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=140.2; P y=92.1 h=22.4; P y=128.5 h=26.0; P y=168.5 h=24.0; IMG y=168.5 h=24.0; P y=236.2 h=22.4; P y=339.7 h=22.4
+## c-comment-after pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=159.4; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=255.4 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=159.4; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=255.4 h=22.4
+## c-comment-after-noblank pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+## c-comment-after-alert pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=146.3; P y=85.5 h=22.4; P y=121.9 h=22.4; P y=158.3 h=24.0; IMG y=158.3 h=24.0; P y=242.2 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=146.3; P y=85.5 h=22.4; P y=121.9 h=22.4; P y=158.3 h=24.0; IMG y=158.3 h=24.0; P y=242.2 h=22.4
+## c-comment-after-card pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=90.0 h=22.4; P y=126.4 h=24.0; IMG y=126.4 h=24.0; P y=209.3 h=22.4
+   written P y=40.0 h=22.4; P y=90.0 h=22.4; P y=126.4 h=24.0; IMG y=126.4 h=24.0; P y=209.3 h=22.4
+## c-comment-above-blank pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=145.4; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=187.7 h=24.0; IMG y=187.7 h=24.0; P y=241.4 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=145.4; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=187.7 h=24.0; IMG y=187.7 h=24.0; P y=241.4 h=22.4
+## c-target-after pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=136.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=232.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=136.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=232.5 h=22.4
+## c-index-after pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=136.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=232.5 h=22.4
+## c-blockbreak-after pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=159.0; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=202.9 h=22.4; P y=254.9 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=159.0; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=202.9 h=22.4; P y=254.9 h=22.4
