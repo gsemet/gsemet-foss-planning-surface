@@ -21,17 +21,17 @@ chantier phase <cr> verifier --note "inspector APPROVE at <sha>" --hold --lease 
 - The lease lines an agent reads no longer ask for a renewal at each wake: any command with `--lease` renews it.
 - The one-line trigger of the `session-shell` help topic names command chaining and a leading assignment again.
 
-Card bytes (LF), before at `1e2d475`:
+Card bytes (LF), before at `71600ca`:
 
 | File under `skills/chantier/references/` | Before | After |
 | --- | ---: | ---: |
 | cr-driver.md | 5,163 | 5,143 |
-| concepts.md | 30,762 | 30,757 |
-| foreman.md | 5,042 | 5,032 |
+| concepts.md | 30,903 | 30,898 |
+| foreman.md | 5,050 | 5,040 |
 | griller-skill.md | 4,267 | 4,260 |
 | qa-driver.md | 1,928 | 1,923 |
 | release-driver.md | 4,847 | 4,822 |
-| stack-driver.md | 5,407 | 5,356 |
+| stack-driver.md | 5,451 | 5,400 |
 | topics/ci-beside-gate-t3code.md | 2,461 | 2,473 |
 | topics/ci-beside-gate.md | 2,059 | 2,071 |
 | topics/ci-wait.md | 551 | 576 |
@@ -90,16 +90,16 @@ Agents run fewer commands for the same record. No visual change.
 ## Test plan
 
 - [x] New or changed tests (`test_step_folds.py` and the adjusted files)
-- [x] Local gates at `b6c5fce`: `just check` (3814 passed, 39 skipped), `just eval-dry-run` (35 of 35)
-- [x] Long run at `b6c5fce`: `just scenario` passed locally on Windows
-- [x] Evidence: the same-facts tests, in `just check` at `b6c5fce`
-- [x] Review: approved at `b6c5fce`
-- [x] Verified at `b6c5fce`
-- [x] CI green at `b6c5fce`
+- [x] Local gates at `c76ed4c`: `just check` (3822 passed, 39 skipped), `just eval-dry-run` (35 of 35)
+- [x] Long run: `just scenario` passed locally on Windows at the top of the stack (CR-579), which holds this change; not run at `c76ed4c` itself
+- [x] Evidence: the same-facts tests, in `just check` at `c76ed4c`
+- [x] Review: approved at `c76ed4c` (the conflict resolution of the restack; the rest as approved before it)
+- [ ] Verified at `c76ed4c`
+- [x] CI green at `c76ed4c`
 
 ## Internal references
 
-CR-578 fold-a-driver-s-note-phase-and-lease-cal (short name: bookkeeping). Stacked above CR-577.
+CR-578 fold-a-driver-s-note-phase-and-lease-cal (short name: bookkeeping). Stacked above CR-576.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
