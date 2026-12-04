@@ -85,7 +85,7 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - A project's own review step is not a role: no effort is printed for it.
 - **UNVERIFIED:** the five accepted values against each host. T3 Code also lists `ultrathink`, which the check refuses.
 - On T3 Code a Driver passes `high` to a worker with no effort of its own, also for a model whose listed default is `medium` (an escalated Claude Opus 5.5): one value per host is recorded.
-- The time budget of the test suite is not established: the tests of the final code ran in 174 s on the machine used, and the previous code was not timed.
+- The time budget of the test suite is not established: the tests of the final code ran in 188 s on the machine used, and the previous code was not timed.
 - The long scenario was not run on Windows at `302a676` (it passed there at `71600ca`); the pipeline's Ubuntu scenario job covers it.
 - The web board's Configuration page neither shows nor edits `effort`, and does not show Copilot's refusal.
 
@@ -124,8 +124,8 @@ Users see `effort=` in the playbook and can set it per role. Drivers write less 
 - [x] Local gates at `302a676`: `just check` (3803 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases)
 - [x] Evidence: `playbook` output, before at `1e2d475`, after at `71600ca` (the `playbook` command is untouched since): no effort before; after, `effort=medium` on the four Driver lines only; a set, reset and refused value as described
 - [x] Review: approved at `302a676`
-- [ ] Verified at the pushed head
-- [ ] CI green at the pushed head
+- [x] Verified at `302a676`: the `Team:` line per host with and without a configured team, a batch without effort, the three links; what is not proven is under Known gaps
+- [x] CI green at `302a676`: `just check` (Linux, macOS, Windows), `just eval-dry-run`, `just scenario` (Ubuntu)
 
 ## Internal references
 
