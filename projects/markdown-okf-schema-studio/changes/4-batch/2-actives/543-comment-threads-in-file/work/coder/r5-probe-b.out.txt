@@ -1,0 +1,331 @@
+
+=== B list backslash  selection="Two"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      - one\
+      - Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="one\\|Two"
+  exact inline:
+      Intro.
+      
+      - one\
+      - <!-- COMMENT:t_probe001:start -->Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <p>Intro.</p><ul><li>one\</li><li>Two words</li></ul>
+      md after : <p>Intro.</p><ul><li>one\</li><li>
+Two words
+</li></ul>
+      studio differs at: "<p>Intro.</p><ul><li><p>one\\</p></li><li><p>Two words</p></li></ul>"
+                vs: "<p>Intro.</p><ul><li><p>one\\</p></li><li><p></p></li></ul>"
+  start at end of previous line:
+      Intro.
+      
+      - one\<!-- COMMENT:t_probe001:start -->
+      - Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><ul><li>one\</li><li>Two words</li></ul>
+      md after : <p>Intro.</p><ul><li>one&lt;!-- COMMENT:t_probe001:start --&gt;</li><li>Two words</li></ul>
+      studio differs at: "<p>Intro.</p><ul><li><p>one\\</p></li><li><p>Two words</p></li></ul>"
+                vs: "<p>Intro.</p><ul><li><p>one&#x3C;!-- COMMENT:t_probe001:start --></p></li><li><p>Two words</p></li></ul>"
+  alt before backslash:
+      Intro.
+      
+      - one<!-- COMMENT:t_probe001:start -->\
+      - Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="\\|Two"
+  alt indented own line:
+      Intro.
+      
+      - one\
+        <!-- COMMENT:t_probe001:start -->
+      - Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=same highlight="Two"
+      md before: <p>Intro.</p><ul><li>one\</li><li>Two words</li></ul>
+      md after : <p>Intro.</p><ul><li>one\
+</li><li>Two words</li></ul>
+
+=== B para backslash  selection="Second"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      First line\
+      Second<!-- COMMENT:t_probe001:end --> line.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First line|\nSecond"
+  exact inline:
+      Intro.
+      
+      First line\
+      <!-- COMMENT:t_probe001:start -->Second<!-- COMMENT:t_probe001:end --> line.
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>First line<br>
+Second line.</p>
+      md after : <p>Intro.</p><p>First line\</p>
+Second line.
+      studio differs at: "<p>Intro.</p><p>First line<br>\nSecond line.</p>"
+                vs: "<p>Intro.</p><p>First line\\</p>"
+  start at end of previous line:
+      Intro.
+      
+      First line\<!-- COMMENT:t_probe001:start -->
+      Second<!-- COMMENT:t_probe001:end --> line.
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>First line<br>
+Second line.</p>
+      md after : <p>Intro.</p><p>First line&lt;!-- COMMENT:t_probe001:start --&gt;
+Second line.</p>
+      studio differs at: "<p>Intro.</p><p>First line<br>\nSecond line.</p>"
+                vs: "<p>Intro.</p><p>First line&#x3C;!-- COMMENT:t_probe001:start -->\nSecond line.</p>"
+  alt before backslash:
+      Intro.
+      
+      First line<!-- COMMENT:t_probe001:start -->\
+      Second<!-- COMMENT:t_probe001:end --> line.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second"
+
+=== B bare header backslash  selection="Backend"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      Step | Time\
+      --- | ---
+      Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Step|Time\\|Backend"
+  exact inline:
+      Intro.
+      
+      Step | Time\
+      --- | ---
+      <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><table><thead><tr><th>Step</th><th>Time\</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>
+      md after : <p>Intro.</p><table><thead><tr><th>Step</th><th>Time\</th></tr></thead></table>
+Backend | 120 ms
+      studio differs at: "><table><thead><tr><th>Step</th><th>Time\\</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>"
+                vs: "><table><thead><tr><th>Step</th><th>Time\\</th></tr></thead></table>"
+  start at end of previous line:
+      Intro.
+      
+      Step | Time\
+      --- | ---<!-- COMMENT:t_probe001:start -->
+      Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="Backend"
+      md before: <p>Intro.</p><table><thead><tr><th>Step</th><th>Time\</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>
+      md after : <p>Intro.</p><p>Step | Time<br>
+--- | ---
+Backend | 120 ms</p>
+      studio differs at: "<p>Intro.</p><table><thead><tr><th>Step</th><th>Time\\</th></tr></thead><tbody><tr><td>Backend<"
+                vs: "<p>Intro.</p><p>Step | Time<br>\n--- | ---\nBackend | 120 ms</p>"
+  alt before backslash:
+      Intro.
+      
+      Step | Time<!-- COMMENT:t_probe001:start -->\
+      --- | ---
+      Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="\\|Backend"
+
+=== B list-table backslash  selection="120 ms"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      :::{list-table}
+      * - Backend\
+        - 120 ms<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Backend\\|120 ms"
+  exact inline:
+      Intro.
+      
+      :::{list-table}
+      * - Backend\
+        - <!-- COMMENT:t_probe001:start -->120 ms<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{list-table}</p><ul><li><ul><li>Backend\</li><li>120 ms
+:::</li></ul></li></ul>
+      md after : <p>Intro.</p><p>:::{list-table}</p><ul><li><ul><li>Backend\</li><li>
+120 ms
+</li></ul></li></ul><p>:::</p>
+      studio differs at: "\"numbered\"><table><tbody><tr><td><p>Backend\\</p></td><td><p>120 ms</p></td></tr></tbody></table></figure>"
+                vs: "\"numbered\"><table><tbody><tr><td><p>Backend\\</p></td><td><p></p></td></tr></tbody></table></figure>"
+  start at end of previous line:
+      Intro.
+      
+      :::{list-table}
+      * - Backend\<!-- COMMENT:t_probe001:start -->
+        - 120 ms<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{list-table}</p><ul><li><ul><li>Backend\</li><li>120 ms
+:::</li></ul></li></ul>
+      md after : <p>Intro.</p><p>:::{list-table}</p><ul><li><ul><li>Backend&lt;!-- COMMENT:t_probe001:start --&gt;</li><li>120 ms
+:::</li></ul></li></ul>
+      studio differs at: "/p><figure class=\"numbered\"><table><tbody><tr><td><p>Backend\\</p></td><td><p>120 ms</p></td></tr></tbody></table></figure>"
+                vs: "/p><figure class=\"numbered\"><table><tbody><tr><td><p>Backend&lt;!-- COMMENT:t_probe001:start --&gt;</p></td><td><p>120 ms</p></td></tr></tbo"
+  alt before backslash:
+      Intro.
+      
+      :::{list-table}
+      * - Backend<!-- COMMENT:t_probe001:start -->\
+        - 120 ms<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="\\|120 ms"
+
+=== B list double backslash  selection="Two"
+  today writes:
+      Intro.
+      
+      - one\\<!-- COMMENT:t_probe001:start -->
+      - Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Two"
+  exact inline:
+      Intro.
+      
+      - one\\
+      - <!-- COMMENT:t_probe001:start -->Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <p>Intro.</p><ul><li>one\</li><li>Two words</li></ul>
+      md after : <p>Intro.</p><ul><li>one\</li><li>
+Two words
+</li></ul>
+      studio differs at: "<p>Intro.</p><ul><li><p>one\\</p></li><li><p>Two words</p></li></ul>"
+                vs: "<p>Intro.</p><ul><li><p>one\\</p></li><li><p></p></li></ul>"
+  start at end of previous line:
+      Intro.
+      
+      - one\\<!-- COMMENT:t_probe001:start -->
+      - Two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Two"
+
+=== B note line backslash  selection="Second"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      :::{note} T
+      First line.\
+      Second<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="T|First line.|\nSecond"
+  exact inline:
+      Intro.
+      
+      :::{note} T
+      First line.\
+      <!-- COMMENT:t_probe001:start -->Second<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{note} T
+First line.<br>
+Second line.
+:::</p>
+      md after : <p>Intro.</p><p>:::{note} T
+First line.\</p>
+Second line.
+<p>:::</p>
+      studio differs at: "nition note\"><p class=\"admonition-title\">T</p><p>First line.<br>\nSecond line.</p></aside>"
+                vs: "nition note\"><p class=\"admonition-title\">T</p><p>First line.\\</p></aside>"
+  start at end of previous line:
+      Intro.
+      
+      :::{note} T
+      First line.\<!-- COMMENT:t_probe001:start -->
+      Second<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{note} T
+First line.<br>
+Second line.
+:::</p>
+      md after : <p>Intro.</p><p>:::{note} T
+First line.&lt;!-- COMMENT:t_probe001:start --&gt;
+Second line.
+:::</p>
+      studio differs at: "nition note\"><p class=\"admonition-title\">T</p><p>First line.<br>\nSecond line.</p></aside>"
+                vs: "nition note\"><p class=\"admonition-title\">T</p><p>First line.&#x3C;!-- COMMENT:t_probe001:start -->\nSecond line.</p></aside>"
+  alt before backslash:
+      Intro.
+      
+      :::{note} T
+      First line.<!-- COMMENT:t_probe001:start -->\
+      Second<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second"
+
+=== B title backslash  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{note} My title\
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="My title\\|First"
+  exact inline:
+      Intro.
+      
+      :::{note} My title\
+      <!-- COMMENT:t_probe001:start -->First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{note} My title<br>
+First line.
+:::</p>
+      md after : <p>Intro.</p><p>:::{note} My title\</p>
+First line.
+<p>:::</p>
+      studio differs at: "\"admonition note\"><p class=\"admonition-title\">My title\\</p><p>First line.</p></aside>"
+                vs: "\"admonition note\"><p class=\"admonition-title\">My title\\</p></aside>"
+  start at end of previous line:
+      Intro.
+      
+      :::{note} My title\<!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{note} My title<br>
+First line.
+:::</p>
+      md after : <p>Intro.</p><p>:::{note} My title&lt;!-- COMMENT:t_probe001:start --&gt;
+First line.
+:::</p>
+      studio differs at: "class=\"admonition note\"><p class=\"admonition-title\">My title\\</p><p>First line.</p></aside>"
+                vs: "class=\"admonition note\"><p class=\"admonition-title\">My title&#x3C;!-- COMMENT:t_probe001:start --></p><p>First line.</p></aside>"
+  alt before backslash:
+      Intro.
+      
+      :::{note} My title<!-- COMMENT:t_probe001:start -->\
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="\\|First"
