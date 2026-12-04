@@ -47,6 +47,7 @@ async function run(cases) {
       const h = await page.waitForFunction(() => window.__posted.find((m) => m.type === "previewCommentCreate"));
       const selection = (await h.jsonValue()).selection;
       const placed = await planNewThread(source, selection, THREAD);
+      if (process.env.SEL) console.log(name, JSON.stringify(selection), "exact", placed.exact);
       await page.close();
       if (!("edits" in placed)) { console.log(name, "REFUSED", JSON.stringify(placed)); continue; }
       const written = applyTextEdits(source, placed.edits);
