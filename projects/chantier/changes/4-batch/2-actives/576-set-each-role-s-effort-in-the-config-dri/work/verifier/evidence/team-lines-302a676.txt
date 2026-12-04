@@ -10,8 +10,10 @@ $ [302a676, host claude] chantier take CR-101 --note why --epoch 1 --batch batch
 brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host claude] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host claude] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/c1-cl-none/.git/chantier/briefs/c1-cl-none/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  Team: the plugin's agents, effort=medium
 $ [302a676, host claude] chantier handoff CR-101 --batch batch-01  (exit 0)
 
 ## c2-cl-team: host claude, chantier.yaml: "hosts:\n  claude:\n    roles:\n      coder:\n        skills: [jira]\n"
@@ -26,8 +28,11 @@ brief: `brief <role> <cr>` gives each role its card, the floor and its facts; th
 team: coder effort=medium skills=jira [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host claude] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host claude] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/c2-cl-team/.git/chantier/briefs/c2-cl-team/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder effort=medium skills=jira [repository]
+  Team: coder effort=medium skills=jira [repository]; other workers effort=medium
 $ [302a676, host claude] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder effort=medium skills=jira [repository]
 
@@ -42,8 +47,10 @@ $ [302a676, host t3code] chantier take CR-101 --note why --epoch 1 --batch batch
 brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/c3-t3-none/.git/chantier/briefs/c3-t3-none/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  Team: the plugin's agents, effort=high
 $ [302a676, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 
 ## c4-t3-team: host t3code, chantier.yaml: "hosts:\n  t3code:\n    roles:\n      coder:\n        skills: [jira]\n"
@@ -58,8 +65,11 @@ brief: `brief <role> <cr>` gives each role its card, the floor and its facts; th
 team: coder effort=high skills=jira [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/c4-t3-team/.git/chantier/briefs/c4-t3-team/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder effort=high skills=jira [repository]
+  Team: coder effort=high skills=jira [repository]; other workers effort=high
 $ [302a676, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder effort=high skills=jira [repository]
 
@@ -74,8 +84,10 @@ $ [302a676, host copilot] chantier take CR-101 --note why --epoch 1 --batch batc
 brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host copilot] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host copilot] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/c5-co-none/.git/chantier/briefs/c5-co-none/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  Team: the plugin's agents
 $ [302a676, host copilot] chantier handoff CR-101 --batch batch-01  (exit 0)
 
 ## c6-co-team: host copilot, chantier.yaml: "hosts:\n  copilot:\n    roles:\n      coder:\n        skills: [jira]\n"
@@ -90,8 +102,11 @@ brief: `brief <role> <cr>` gives each role its card, the floor and its facts; th
 team: coder skills=jira [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host copilot] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host copilot] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/c6-co-team/.git/chantier/briefs/c6-co-team/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder skills=jira [repository]
+  Team: coder skills=jira [repository]
 $ [302a676, host copilot] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder skills=jira [repository]
 
@@ -108,8 +123,12 @@ team: coder effort=low [repository]
 team: verifier effort=xhigh [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host claude] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host claude] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/own-cl/.git/chantier/briefs/own-cl/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder effort=low [repository]
+  team: verifier effort=xhigh [repository]
+  Team: coder effort=low [repository]; verifier effort=xhigh [repository]; other workers effort=medium
 $ [302a676, host claude] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder effort=low [repository]
 team: verifier effort=xhigh [repository]
@@ -127,8 +146,12 @@ team: coder effort=low [repository]
 team: verifier effort=xhigh [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [302a676, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/own-t3/.git/chantier/briefs/own-t3/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder effort=low [repository]
+  team: verifier effort=xhigh [repository]
+  Team: coder effort=low [repository]; verifier effort=xhigh [repository]; other workers effort=high
 $ [302a676, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder effort=low [repository]
 team: verifier effort=xhigh [repository]
@@ -142,8 +165,9 @@ record host=t3code effort={"cr-driver": {"value": "medium"}, "qa-driver": {"valu
 $ [302a676, host t3code] chantier foreman set local_foreman_t --epoch 1 --batch batch-01  (exit 0)
 $ [302a676, host t3code] chantier take stack --note why --epoch 1 --batch batch-01  (exit 0)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief stack-driver stack --lease 1 --batch batch-01
-$ [302a676, host t3code] chantier brief stack-driver stack --batch batch-01  (exit 2)
-error: brief: stack-driver stack needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host t3code] chantier brief stack-driver stack --lease 1 --batch batch-01  (exit 0)
+chantier stack-driver for the stack of batch batch-01, in the project <scratch>/stk.
+Read <scratch>/stk/.git/chantier/briefs/stk/batch-01/stack-stack-driver.md whole, first.
 
 ## old-n: host t3code, chantier.yaml: ""
 $ [302a676, host t3code] chantier file E  (exit 0)
@@ -157,8 +181,10 @@ brief: `brief <role> <cr>` gives each role its card, the floor and its facts; th
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
 (`effort` removed from batch.json by hand)
-$ [302a676, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/old-n/.git/chantier/briefs/old-n/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  Team: the plugin's agents
 $ [302a676, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 
 ## old-t: host t3code, chantier.yaml: "hosts:\n  t3code:\n    roles:\n      coder:\n        skills: [jira]\n"
@@ -174,8 +200,11 @@ team: coder effort=high skills=jira [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
 (`effort` removed from batch.json by hand)
-$ [302a676, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [302a676, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/old-t/.git/chantier/briefs/old-t/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder skills=jira [repository]
+  Team: coder skills=jira [repository]
 $ [302a676, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder skills=jira [repository]
 
@@ -190,8 +219,10 @@ $ [71600ca, host t3code] chantier take CR-101 --note why --epoch 1 --batch batch
 brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/v2/old" chantier --skill "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/v2/old/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [71600ca, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [71600ca, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/b-n/.git/chantier/briefs/b-n/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  Team: the plugin's agents
 $ [71600ca, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 
 ## b-t: host t3code, chantier.yaml: "hosts:\n  t3code:\n    roles:\n      coder:\n        skills: [jira]\n"
@@ -206,7 +237,10 @@ brief: `brief <role> <cr>` gives each role its card, the floor and its facts; th
 team: coder skills=jira [repository]
 workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
 brief: uvx --from "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/v2/old" chantier --skill "<home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/v2/old/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
-$ [71600ca, host t3code] chantier brief cr-driver CR-101 --batch batch-01  (exit 2)
-error: brief: cr-driver CR-101 needs --lease <n>, the Driver's lease on its unit
+$ [71600ca, host t3code] chantier brief cr-driver CR-101 --lease 1 --batch batch-01  (exit 0)
+Read <scratch>/b-t/.git/chantier/briefs/b-t/batch-01/CR-101-cr-driver.md whole, first.
+  in the brief file:
+  team: coder skills=jira [repository]
+  Team: coder skills=jira [repository]
 $ [71600ca, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder skills=jira [repository]

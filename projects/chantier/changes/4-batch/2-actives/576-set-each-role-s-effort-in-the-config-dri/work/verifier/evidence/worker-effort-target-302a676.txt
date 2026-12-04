@@ -1,0 +1,9 @@
+run9.json t3code driver-effort met effort medium 6
+run9.json t3code worker-effort missed verifier high 2, medium 14, inspector high 4, medium 7, coder high 2, medium 4, conflict-resolver medium 3
+cost-real-foreman-2026-12-03-run8.json t3code driver-effort missed effort high 5
+cost-real-foreman-2026-12-03-run8.json t3code worker-effort met coder high 6, inspector high 13, verifier high 17, conflict-resolver high 6
+planted claude medium met coder medium 2
+planted claude high missed coder high 2
+planted t3code high met coder high 2
+planted t3code medium missed coder medium 2
+planted copilot medium unknown coder medium 2
