@@ -78,4 +78,4 @@
    written="Intro.\n\nsee ![load graph](a.png) {S}now{E}\n"
    domSame=true pixelsSame=true plainSame=true
    marks=["now"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base

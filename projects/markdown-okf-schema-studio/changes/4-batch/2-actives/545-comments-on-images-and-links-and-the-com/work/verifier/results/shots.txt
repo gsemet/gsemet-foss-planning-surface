@@ -1,0 +1,12 @@
+before white: selected="see  at https://example"
+   highlighted=["MARK Step","MARK Look","MARK Weekly","MARK see","MARK at","MARK https://example.com/notes","MARK today","MARK Daily","MARK nothing to check"] popover after a click on the image=0
+   written row="| Weekly | see ![load graph](a.png) at https://example.com/notes today |"
+before dark: selected="see  at https://example"
+   highlighted=["MARK Step","MARK Look","MARK Weekly","MARK see","MARK at","MARK https://example.com/notes","MARK today","MARK Daily","MARK nothing to check"] popover after a click on the image=0
+   written row="| Weekly | see ![load graph](a.png) at https://example.com/notes today |"
+after white: selected="see  at https://example"
+   highlighted=["MARK see","IMG solid","MARK at","MARK https://example.com/notes"] popover after a click on the image=1
+   written row="| Weekly | <!-- COMMENT:t_1:start -->see ![load graph](a.png) at https://example.com/notes<!-- COMMENT:t_1:end --> today |"
+after dark: selected="see  at https://example"
+   highlighted=["MARK see","IMG solid","MARK at","MARK https://example.com/notes"] popover after a click on the image=1
+   written row="| Weekly | <!-- COMMENT:t_1:start -->see ![load graph](a.png) at https://example.com/notes<!-- COMMENT:t_1:end --> today |"
