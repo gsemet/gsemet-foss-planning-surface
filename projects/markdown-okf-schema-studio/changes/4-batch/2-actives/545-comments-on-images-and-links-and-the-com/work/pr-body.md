@@ -3,18 +3,19 @@
 Review comment threads are stored in the Markdown file, between two hidden markers. A selection that
 started or ended on an image or a URL could still take the whole paragraph's block, table or list,
 and so could one on an `<img>` tag alone on its line, or on words of an indented later paragraph of a
-footnote or a definition list. The comment now stays around what was selected, and the highlight
-covers it.
+footnote or a definition list. The same happened for an `<img>` tag alone in a `{list-table}` cell,
+for a heading in a later footnote paragraph, and in a `{list-table}` with a row ending in a
+backslash. The comment now stays around what was selected, and the highlight covers it.
 
 Follow-up of #606. Refs #604.
 
 ## Deliverables
 
-The markers go just outside an image or a URL, never inside, and the highlight covers the whole
-construct (an image, which has no text, gets a frame):
+A passage that holds words and an image or a URL has its markers just outside the whole construct,
+never inside, and the highlight covers it (an image, which has no text, gets a frame):
 
 ```markdown
-| Report | <!-- COMMENT:t_1a2b3c4d:start -->![load graph](load.png)<!-- COMMENT:t_1a2b3c4d:end --> |
+| Weekly | <!-- COMMENT:t_1a2b3c4d:start -->see ![load graph](load.png)<!-- COMMENT:t_1a2b3c4d:end --> |
 
 Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!-- COMMENT:t_9c0d1e2f:end --> first.
 ```
@@ -26,6 +27,10 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
 | an inline `<img>` tag | whole block | the image, framed |
 | an `<img>` tag that is an HTML block of its own (`> <img src="a.png" alt="alt">`) | whole quote, note or list | the image, framed |
 | plain words of a later indented paragraph of a footnote or definition list | whole block | those words |
+| an `<img>` tag alone in a `{list-table}` cell | whole table | the image, framed |
+| words of a heading in a footnote definition (`    ## Head title`) | whole definition, shown as a badge | those words |
+| words of a `{list-table}` with a row ending in `\` | whole table | those words |
+| `https://e.org/x` in `ab_https://e.org/x`, which the preview does not link | also the text before it | `_https://e.org/x` |
 
 ## Changes
 
@@ -33,8 +38,10 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
   the markers go for these constructs.
 - `src/core/mapping/rawCopyAlignment.ts`, `rawCopyInline.ts`: the selection is found in the source
   for images, labels, titles and `<img>` tags that wrap over lines, tables in a quote or without
-  outer pipes, and footnote definitions ("Copy as Markdown" uses the same alignment).
-- `src/core/render/`: markers around raw `<img>` tags leave the rendered page unchanged.
+  outer pipes, footnote definitions, a backslash shown at the end of a line and a heading indented
+  four spaces or more ("Copy as Markdown" uses the same alignment).
+- `src/core/render/`: markers around raw `<img>` tags leave the rendered page unchanged, and an
+  `<img>` in a list inside an alert keeps its source line.
 - `src/page/modules/`: an image under a highlight is framed and opens its thread; Auto width does not
   measure a table again for it. `src/core/export/exportContent.ts`: the HTML export drops the button
   role of a framed image.
@@ -46,6 +53,8 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
 - Words of a footnote definition, of a later line of a tight list item and of tables in a quote or
   without outer pipes also take exact markers.
 - `![citation needed]` with no such reference is text and takes markers around the selected words.
+- "Copy as Markdown" is also exact for a backslash shown at a line end and for a heading indented
+  four spaces or more.
 - Screenshots and a clip of a comment thread: added after verification.
 
 ## Blast radius
@@ -74,6 +83,8 @@ placement; markers already written stay valid.
   can be commented.
 - To comment on an image, the selection must hold some text with it: an image selected alone shows no
   Comment button, as before.
+- A web address that touches the text before it (`ab_https://e.org/x`) takes its underscores, or the
+  whole word where there is none: a marker right beside it would turn it into a link.
 
 ## Known gaps
 
@@ -95,6 +106,9 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
   on the next line), or the image of that line.
 - An end inside a block of raw HTML outside any quote, list or note (`<div>hello world</div>`,
   `<p align="center">` around `<img>`): there can be no highlight, and the thread shows a badge.
+- An end on a literal backslash (`  - y\` at the end of a `{list-table}` row).
+- Any words of a `{list-table}` written inside a note, another admonition, a quote or an alert, as
+  before this change.
 
 Other limits:
 
@@ -109,7 +123,8 @@ Other limits:
 - A thread inside an HTML `<table>` is kept but shows no highlight.
 - The block editor and the table cell editor show the raw markers
   (`<!-- COMMENT:t_1a2b3c4d:start -->week 3<!-- COMMENT:t_1a2b3c4d:end -->`).
-- A URL inside underscores that the preview does not link (`ab_https://e.org/x`) widens.
+- A web address that touches the text before it (`ab_https://e.org/x`) also highlights the
+  underscores before it, or the whole word where there is none (`abhttps://e.org/x`).
 - Performance has not been measured on this change yet.
 
 <details>
