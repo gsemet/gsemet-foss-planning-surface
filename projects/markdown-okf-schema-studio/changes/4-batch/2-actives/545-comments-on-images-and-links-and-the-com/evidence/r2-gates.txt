@@ -1,0 +1,11 @@
+CR-545, round 2 gates (2026-12-04, worktree batch-11-CR-545, uncommitted on f2fb635), after Part A.
+
+just requirements-update: pass (0 indexes updated, 0 requirement OKF projections updated; W2 broken cross-link warnings on link-like text in code spans)
+just check: pass
+  format, release-notes-check, check-limits, check-settings, check-min-vscode, check-exports, check-markers,
+  clip-kit-test, compile, contracts, check-boundaries, release-tests, security, unit, requirements-lint: all passed
+  total wall time 162.8 s
+node scripts/node-test.mjs unit out/test/page/{commentInContainerInChromium,widthVerdictsInChromium,commentRestyle,commentThreadActionInChromium,firstBlockInChromium,widthModeScenarios,contentPatchInChromium}.test.js: pass (tests 30, pass 30, fail 0, skipped 0)
+just package: pass (out/reports/package/markdown-okf-schema-studio.vsix, 260 files, 13.75 MB; package secret scan: no finding in 260 files)
+
+Not run (as asked): just preflight.
