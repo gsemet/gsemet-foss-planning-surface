@@ -1,0 +1,25 @@
+CR-545, round 3: alignRendered, base f2fb635 against the worktree (final source of this round).
+"Unmapped" counts the calls on an element's own lines that return undefined.
+
+1. Every call the compiled unit tests make (preload scratch/r3-both.cjs over out/test/{build,core,host,
+   host-memory,host-vscode,node-services,page,session,site}/**/*.test.js, run exit 0):
+   947 calls, 107 differ, 50 distinct, all "base undefined, worktree maps".
+   49 proved by the oracle; 1 listed for inspection: an angle autolink (see below).
+2. Generated forms (13 first-line endings x 23 next lines x about 45 containers, every line window):
+   12584 sources, 81744 calls, 8543 differences, all "base undefined, worktree maps".
+   Own element unmapped: base 7080, worktree 2670.
+3. A hard break and a literal backslash in one source (same sweep, BOTH=1):
+   2002 sources, 8866 calls, 3188 differences, all "base undefined, worktree maps".
+   Own element unmapped: base 1763, worktree 448.
+4. The repository's Markdown files (git ls-files *.md):
+   1621 sources, 436232 calls, 49 differences, all "base undefined, worktree maps", all proved.
+   Own element unmapped: base 4584, worktree 4563.
+
+No call where the base maps and the worktree does not; none where both map differently.
+
+Oracle (scratch/r3-oracle.cjs): each returned span is the rendered character (or its escape or entity),
+spans are in order, and replacing a span in the source with a sentinel and rendering again moves exactly
+that character on the page.
+Listed for inspection: 1016 rows in 2, 390 in 3, 1 in 1. Each is inside an angle autolink
+(<https://...>), where putting the sentinel into the source breaks the autolink, so the render proof
+cannot apply; the character and order checks pass there.
