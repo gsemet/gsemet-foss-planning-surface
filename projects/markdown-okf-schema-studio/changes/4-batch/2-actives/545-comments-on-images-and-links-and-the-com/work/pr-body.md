@@ -121,6 +121,9 @@ Other limits:
 - After a line that ends in a literal backslash (`- one\` then `- two words`; `  - y\` then
   `* - two` in a `{list-table}`), a passage starting on the next item, row or cell also highlights
   that backslash.
+- In a quote, a line such as `> [^1]: like this.` that only continues the paragraph of a deeper quote
+  (`> > deeper words` above it) now makes "Copy as Markdown" and a comment take the whole quote,
+  where the words alone were taken before.
 - A thread inside an HTML `<table>` is kept but shows no highlight.
 - The block editor and the table cell editor show the raw markers
   (`<!-- COMMENT:t_1a2b3c4d:start -->week 3<!-- COMMENT:t_1a2b3c4d:end -->`).
