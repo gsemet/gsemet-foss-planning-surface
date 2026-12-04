@@ -1,0 +1,56 @@
+CR-545 round 8, worktree on a37d67c (uncommitted), 2026-12-04
+
+Part 1 (code and docs)
+
+just requirements-update
+  pass: advisory W2 broken-cross-link warnings only
+
+just check
+  pass: all steps, total wall time 152.8 s
+
+fnm exec -- npm run bundle; just compile
+  pass
+
+node --env-file=<coder>/r4-chromium.env scripts/node-test.mjs r8-chromium
+  "out/test/page/{commentInContainerInChromium,widthVerdictsInChromium,commentRestyle,
+  commentThreadActionInChromium,firstBlockInChromium,widthModeScenarios,contentPatchInChromium}.test.js"
+  pass: tests 30, pass 30, fail 0, skipped 0 (Chromium required)
+
+placement tests
+  29 pass, 0 fail; with the new rule disabled: 28 pass, 1 fail (the new test); rule restored
+
+just package
+  pass: out/reports/package/markdown-okf-schema-studio.vsix (260 files, 13.75 MB);
+  package secret scan: no finding in 260 files (223 rules); from out/ only out/bundle/
+
+Part 2 (feature clip comment-thread-in-file)
+
+just clip comment-thread-in-file doctor
+  pass: every line ok (VS Code 1.147.0, device scale 1.75)
+
+just clip comment-thread-in-file all --vsix out/reports/package/markdown-okf-schema-studio.vsix
+  pass: one take (extension 1.15.0 from the VSIX), render, every check line ok
+
+just clip comment-thread-in-file check
+  pass: 20 of 20 lines ok; run again after the last edit of clip.md: pass
+  MP4 17.533 s, 1280x720, 15 fps, 978256 bytes; WebM 625679 bytes; GIF 960 px, 12 fps,
+  2582054 bytes, loop 0; loop seam SSIM 0.99458; raw 7 fps, 123 frames; playback rate 1.003
+
+just clip-kit-test
+  pass: tests 70, pass 70, fail 0
+
+just check (clip files in the tree)
+  pass: format, release-tests, compile, requirements-lint, check-min-vscode, check-boundaries,
+  check-limits, check-exports, check-markers, check-settings, clip-kit-test, release-notes-check,
+  unit, contracts, security; total wall time 151.3 s
+
+work/coder/r8-clip-scan.cjs on the clip folder (bytes and media tags)
+  pass: 20 files, no account name, host name, home folder or path
+
+work/coder/r8-clip-ssim.cjs (approved trial against the real take)
+  poster 0.9998, contact sheet 0.9949, first-last 0.9988, named frames 0.9854 to 0.9994
+
+git check-attr filter on the media
+  filter: lfs on the media asked (mp4, webm, gif, poster, contact sheet, first-last, a frame)
+
+Not run: just preflight, just security-scan (after the commit), real VS Code tests, any sweep.
