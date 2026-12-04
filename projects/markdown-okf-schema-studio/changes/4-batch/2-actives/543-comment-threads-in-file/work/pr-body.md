@@ -63,6 +63,22 @@ when one comment is saved on the 464-line test document (the limit is 100):
 The figures "with them" hold with the default (Margin) width and with Auto width, whether Git tracks
 the document or not.
 
+Compared with a one-word edit on the previous version, on the same document (medians; "time" is the
+page's work plus the host's re-render and thread read):
+
+| Setup | Edit mode | Comment save: elements, time, file write | One-word edit before: elements, time |
+| --- | --- | --- | --- |
+| Margin width, Git | off | 75, 302 ms, 262 ms | 3,076, 288 ms |
+| Margin width, Git | on | 3,194, 371 ms, 291 ms | 4,981, 336 ms |
+| Auto width, no Git | off | 74, 407 ms, 259 ms | 8,654, 396 ms |
+| Auto width, no Git | on | 3,193, 472 ms, 301 ms | 10,559, 455 ms |
+| Auto width, Git | off | 77, 330 ms, 253 ms | 8,657, 305 ms |
+| Auto width, Git | on | 3,196, 413 ms, 231 ms | 10,562, 406 ms |
+
+The file write is the host's work before the redraw: it parses the document, tries marker placements,
+renders each candidate to check that the page does not change, and applies the edit. A one-word edit
+typed in the editor has no such step.
+
 ## Approved requirements changed
 
 The maintainer agreed to these changes before the work; this pull request requests their review.
@@ -188,6 +204,8 @@ Requirements and tests:
 - With edit mode on, saving one comment on a large document still restyles about 3,200 elements
   (limit 100): the insert-point hover rules and the table row and column handles would need a
   redesign.
+- A comment save takes about as long to redraw as a one-word edit did (2 to 10% more with edit mode
+  on), and about 0.25 s more before the redraw for the file write.
 - After a "The document changed meanwhile. Try again." refusal, Save from the same box is refused
   again: copy the text, close the box and select again.
 - A browser hover or sibling style that changes a table's natural width without changing its boxes

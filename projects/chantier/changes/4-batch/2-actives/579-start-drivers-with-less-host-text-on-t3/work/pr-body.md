@@ -62,14 +62,16 @@ Readers of the T3 Code host file see the limit. No visual change.
 ## Test plan
 
 - [x] No behaviour change
-- [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: the trial figures in the proof page, read from the trial sessions' transcripts
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `ee2b8a6`: `just check` (3796 passed, 39 skipped)
+- [x] Evidence: the trial figures in the proof page, read from the trial sessions' transcripts, measured on the main branch at `b3ac827` (the figures are the host's, not this change's)
+- [x] Review: approved at `71600ca` plus the changes committed as `ee2b8a6`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
 ## Internal references
 
 - CR-579 light-start. Trials: `work/light-start/trials.md`; the draft request: `work/light-start/ask-t3code.md`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>

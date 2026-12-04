@@ -13,6 +13,10 @@ replied `chantier 0.15.1`). Each ran with `mode: "async"`, `isolation: "shared"`
 `target: {providerInstanceId: "claudeAgent", model: "claude-sonnet-5-5", options: {effort:
 "medium"}}` unless said. Each ended by itself before the trials ended; none had to be cancelled.
 
+The trials ran from the main checkout (at `b3ac8275`), not this CR's worktree as the
+specification says: a `delegate_task` child runs in its parent's checkout. Nothing was changed
+there.
+
 ## T0 and T1: `delegate_task`
 
 | Trial | Setting | First call (tokens) | Cache write / read | Tools | Tool chars | Session |
