@@ -1,0 +1,598 @@
+
+=== pipe cell middle  selection="120"
+  today writes:
+      Intro.
+      
+      | Step | Time |
+      | --- | --- |
+      | Backend | <!-- COMMENT:t_probe001:start -->120<!-- COMMENT:t_probe001:end --> ms |
+      | Frontend | 80 ms |
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="120"
+
+=== pipe cell whole (first char of cell)  selection="120 ms"
+  today writes:
+      Intro.
+      
+      | Step | Time |
+      | --- | --- |
+      | Backend | <!-- COMMENT:t_probe001:start -->120 ms<!-- COMMENT:t_probe001:end --> |
+      | Frontend | 80 ms |
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="120 ms"
+
+=== pipe first cell of row  selection="Backend"
+  today writes:
+      Intro.
+      
+      | Step | Time |
+      | --- | --- |
+      | <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms |
+      | Frontend | 80 ms |
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Backend"
+
+=== pipe across cells  selection="120 ms |\n| Frontend"
+  today writes:
+      Intro.
+      
+      | Step | Time |
+      | --- | --- |
+      | Backend | <!-- COMMENT:t_probe001:start -->120 ms |
+      | Frontend<!-- COMMENT:t_probe001:end --> | 80 ms |
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="120 ms|Frontend"
+
+=== bare-pipe body row first char  selection="Frontend"
+  today writes:
+      Intro.
+      
+      Step | Time
+      --- | ---
+      Backend | 120 ms<!-- COMMENT:t_probe001:start -->
+      Frontend<!-- COMMENT:t_probe001:end --> | 80 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Frontend"
+
+=== bare-pipe header first char  selection="Step"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      Step<!-- COMMENT:t_probe001:end --> | Time
+      --- | ---
+      Backend | 120 ms
+      Frontend | 80 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Step"
+
+=== list-table cell middle  selection="ms"
+  today writes:
+      Intro.
+      
+      ```{list-table}
+      :header-rows: 1
+      
+      * - Step
+        - Time
+      * - Backend
+        - 120 <!-- COMMENT:t_probe001:start -->ms<!-- COMMENT:t_probe001:end -->
+      ```
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="ms"
+      md before: <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
+
+* - Step
+  - Time
+* - Backend
+  - 120 ms
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
+
+* - Step
+  - Time
+* - Backend
+  - 120 &lt;!-- COMMENT:t_probe001:start --&gt;ms&lt;!-- COMMENT:t_probe001:end --&gt;
+</code></pre>
+
+=== list-table cell first char  selection="120 ms"
+  today writes:
+      Intro.
+      
+      ```{list-table}
+      :header-rows: 1
+      
+      * - Step
+        - Time
+      * - Backend<!-- COMMENT:t_probe001:start -->
+        - 120 ms<!-- COMMENT:t_probe001:end -->
+      ```
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="120 ms"
+      md before: <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
+
+* - Step
+  - Time
+* - Backend
+  - 120 ms
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
+
+* - Step
+  - Time
+* - Backend&lt;!-- COMMENT:t_probe001:start --&gt;
+  - 120 ms&lt;!-- COMMENT:t_probe001:end --&gt;
+</code></pre>
+
+=== colon list-table cell first char  selection="120 ms"
+  today writes:
+      Intro.
+      
+      :::{list-table}
+      :header-rows: 1
+      
+      * - Step
+        - Time
+      * - Backend<!-- COMMENT:t_probe001:start -->
+        - 120 ms<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="120 ms"
+
+=== colon list-table cell middle  selection="ms"
+  today writes:
+      Intro.
+      
+      :::{list-table}
+      :header-rows: 1
+      
+      * - Step
+        - Time
+      * - Backend
+        - 120 <!-- COMMENT:t_probe001:start -->ms<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="ms"
+
+=== colon list-table across rows  selection="Time\n* - Backend"
+  today writes:
+      Intro.
+      
+      :::{list-table}
+      :header-rows: 1
+      
+      * - Step<!-- COMMENT:t_probe001:start -->
+        - Time
+      * - Backend<!-- COMMENT:t_probe001:end -->
+        - 120 ms
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Time|Backend"
+
+=== table directive cell  selection="120"
+  today writes:
+      Intro.
+      
+      :::{table} Timings
+      | Step | Time |
+      | --- | --- |
+      | Backend | <!-- COMMENT:t_probe001:start -->120<!-- COMMENT:t_probe001:end --> ms |
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="120"
+
+=== table directive first cell  selection="Backend"
+  today writes:
+      Intro.
+      
+      :::{table} Timings
+      | Step | Time |
+      | --- | --- |
+      | <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms |
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Backend"
+
+=== csv-table cell  selection="120"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      ```{csv-table}
+      :header: Step, Time
+      
+      Backend, 120 ms
+      ```
+      <!-- COMMENT:t_probe001:end -->
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms"
+
+=== list item middle  selection="item text"
+  today writes:
+      Intro.
+      
+      - First item
+      - Second <!-- COMMENT:t_probe001:start -->item text<!-- COMMENT:t_probe001:end -->
+      - Third
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="item text"
+
+=== list item first char  selection="Second"
+  today writes:
+      Intro.
+      
+      - First item<!-- COMMENT:t_probe001:start -->
+      - Second<!-- COMMENT:t_probe001:end --> item text
+      - Third
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second"
+
+=== list across items  selection="item text\n- Third"
+  today writes:
+      Intro.
+      
+      - First item
+      - Second <!-- COMMENT:t_probe001:start -->item text
+      - Third<!-- COMMENT:t_probe001:end -->
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="item text|Third"
+
+=== list across items from first char  selection="Second item text\n- Third"
+  today writes:
+      Intro.
+      
+      - First item<!-- COMMENT:t_probe001:start -->
+      - Second item text
+      - Third<!-- COMMENT:t_probe001:end -->
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second item text|Third"
+
+=== loose ordered item first char  selection="Beta"
+  today writes:
+      Intro.
+      
+      1. Alpha<!-- COMMENT:t_probe001:start -->
+      
+      2. Beta<!-- COMMENT:t_probe001:end --> gamma
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Beta"
+
+=== nested item first char  selection="nested"
+  today writes:
+      Intro.
+      
+      - Outer<!-- COMMENT:t_probe001:start -->
+        - nested<!-- COMMENT:t_probe001:end --> item
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="nested"
+
+=== list in list-table cell first char  selection="inner two"
+  today writes:
+      Intro.
+      
+      :::{list-table}
+      * - Cell
+          - inner one<!-- COMMENT:t_probe001:start -->
+          - inner two<!-- COMMENT:t_probe001:end -->
+        - Other
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="inner two"
+
+=== list in list-table cell middle  selection="two"
+  today writes:
+      Intro.
+      
+      :::{list-table}
+      * - Cell
+          - inner one
+          - inner <!-- COMMENT:t_probe001:start -->two<!-- COMMENT:t_probe001:end -->
+        - Other
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="two"
+
+=== note middle  selection="line of"
+  today writes:
+      Intro.
+      
+      :::{note}
+      First <!-- COMMENT:t_probe001:start -->line of<!-- COMMENT:t_probe001:end --> note.
+      Second line.
+      
+      Next paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="line of"
+
+=== note first char of first line  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{note}
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      Second line.
+      
+      Next paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+
+=== note first char of later line  selection="Second"
+  today writes:
+      Intro.
+      
+      :::{note}
+      First line of note.<!-- COMMENT:t_probe001:start -->
+      Second<!-- COMMENT:t_probe001:end --> line.
+      
+      Next paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second"
+
+=== note first char of second paragraph  selection="Next"
+  today writes:
+      Intro.
+      
+      :::{note}
+      First line of note.
+      Second line.<!-- COMMENT:t_probe001:start -->
+      
+      Next<!-- COMMENT:t_probe001:end --> paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Next"
+
+=== backtick note middle  selection="text"
+  today writes:
+      Intro.
+      
+      ```{warning}
+      Body <!-- COMMENT:t_probe001:start -->text<!-- COMMENT:t_probe001:end --> here.
+      ```
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="text"
+      md before: <p>Intro.</p><pre><code class="language-{warning}">Body text here.
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{warning}">Body &lt;!-- COMMENT:t_probe001:start --&gt;text&lt;!-- COMMENT:t_probe001:end --&gt; here.
+</code></pre>
+
+=== alert middle  selection="body"
+  today writes:
+      Intro.
+      
+      > [!NOTE]
+      > Alert <!-- COMMENT:t_probe001:start -->body<!-- COMMENT:t_probe001:end --> text.
+      > More text.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="body"
+
+=== alert first char  selection="Alert"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      > [!NOTE]
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+      > More text.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Alert"
+
+=== nested note inner middle  selection="text"
+  today writes:
+      Intro.
+      
+      ::::{note}
+      Outer text.
+      :::{tip}
+      Inner <!-- COMMENT:t_probe001:start -->text<!-- COMMENT:t_probe001:end -->.
+      :::
+      ::::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="text"
+
+=== nested note inner first char  selection="Inner"
+  today writes:
+      Intro.
+      
+      ::::{note}
+      Outer text.<!-- COMMENT:t_probe001:start -->
+      :::{tip}
+      Inner<!-- COMMENT:t_probe001:end --> text.
+      :::
+      ::::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Inner"
+
+=== list in note item middle  selection="two"
+  today writes:
+      Intro.
+      
+      :::{note}
+      - item one
+      - item <!-- COMMENT:t_probe001:start -->two<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="two"
+
+=== list in note item first char  selection="item two"
+  today writes:
+      Intro.
+      
+      :::{note}
+      - item one<!-- COMMENT:t_probe001:start -->
+      - item two<!-- COMMENT:t_probe001:end -->
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="item two"
+
+=== table in note cell  selection="y1"
+  today writes:
+      Intro.
+      
+      :::{note}
+      | A | B |
+      | --- | --- |
+      | x1 | <!-- COMMENT:t_probe001:start -->y1<!-- COMMENT:t_probe001:end --> |
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="y1"
+
+=== top paragraph first char partial  selection="Second"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      Second<!-- COMMENT:t_probe001:end --> paragraph here.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second"
+
+=== first block of the document, first char  selection="Only"
+  today writes:
+      <!-- COMMENT:t_probe001:start -->
+      - Only<!-- COMMENT:t_probe001:end --> item text
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Only"
+
+=== item after an item ending in a fence, first char  selection="two"
+  today writes:
+      Intro.
+      
+      - one
+      
+        ```
+        code
+        ```
+        <!-- COMMENT:t_probe001:start -->
+      - two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="two"
+
+=== item starting with strong, first char  selection="Bold"
+  today writes:
+      Intro.
+      
+      - **<!-- COMMENT:t_probe001:start -->Bold<!-- COMMENT:t_probe001:end -->** text
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Bold"
+
+=== bare-pipe first body row first char  selection="Backend"
+  today writes:
+      Intro.
+      
+      Step | Time<!-- COMMENT:t_probe001:start -->
+      --- | ---
+      Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Backend"
+
+=== backtick note first char  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      ```{note}
+      First<!-- COMMENT:t_probe001:end --> line.
+      ```
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="First"
+      md before: <p>Intro.</p><pre><code class="language-{note}">First line.
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{note}">First&lt;!-- COMMENT:t_probe001:end --&gt; line.
+</code></pre>
+
+=== P2 note first line: block marker before the directive  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{note}
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      Second line.
+      
+      Next paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+
+=== P2 titled note first line  selection="First"
+  today writes:
+      Intro.
+      
+      :::{note} My title<!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+
+=== P2 note with blank line after opening  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{note}
+      
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+
+=== P2 note with an option line  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{note}
+      :class: dropdown
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+
+=== P2 note first block of document  selection="First"
+  today writes:
+      <!-- COMMENT:t_probe001:start -->
+      :::{note}
+      First<!-- COMMENT:t_probe001:end --> line.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+
+=== P2 alert first char  selection="Alert"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      > [!NOTE]
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+      > More text.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Alert"
+
+=== P2 list-table first cell  selection="Step"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{list-table}
+      * - Step<!-- COMMENT:t_probe001:end -->
+        - Time
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Step"
+
+=== P2 titled list-table first cell  selection="Step"
+  today writes:
+      Intro.
+      
+      :::{list-table} Timings<!-- COMMENT:t_probe001:start -->
+      * - Step<!-- COMMENT:t_probe001:end -->
+        - Time
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Step"
+
+=== P2 nested note inner first char  selection="Inner"
+  today writes:
+      Intro.
+      
+      ::::{note}
+      Outer text.<!-- COMMENT:t_probe001:start -->
+      :::{tip}
+      Inner<!-- COMMENT:t_probe001:end --> text.
+      :::
+      ::::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Inner"
