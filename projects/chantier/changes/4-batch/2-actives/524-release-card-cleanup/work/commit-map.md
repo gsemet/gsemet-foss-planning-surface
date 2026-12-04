@@ -86,3 +86,36 @@ Counted on the release branch before the version commit. Each commit appears onc
 | d6c4d07e | fix(board): make the web board usable on a phone | Fix: board |
 | 979bf2c3 | feat(hub): wake the steering session when a batch PR turns conflicting | Smaller: the Foreman's watcher |
 | c1bd6e2a | feat(drivers): autocompact and maximum context settings replace the fixed hand-back figures | Changed: Driver context settings |
+| 8a052bbc | feat(evals): run the eval campaigns from T3 Code | Contributors: eval kit |
+| 0061e560 | feat(status): state the main checkout's lag behind its remote and name the post-merge step | Smaller: the record shows more |
+| 55ae4bba | feat(order): edit what a release waits for until it has acted | Smaller: a release's waits |
+| 0881a301 | fix(status): say that a running release does not wait for a held change request, and the command that fixes it | Fix: stacks and orders |
+| c223dc49 | feat(stack): keep a stack batch's stack up to date as change requests turn ready | Smaller: a stack keeps itself up to date |
+| 6280d72c | feat(watch): the Chief of Staff's watcher tells a stack left overdue | Smaller: a stack keeps itself up to date |
+| bcf3f141 | fix(hub): start the board with no live parent on Windows so a host's Monitor expiry does not take it down | Fix: hub and board |
+| b1961880 | feat(cards): every agent gets its brief unchanged from its starter, and the facts name the work folder | Highlight: less for each agent |
+| 518a4eb9 | feat(evals): read a T3 Code run, a stack merge and the cleanup right in the audit | Contributors: eval kit |
+| b07c3d3f | feat(status): name a missing verdict at a ready CR's head and cut once per head after a conflict | Smaller: the record shows more |
+| d625d8e1 | feat(hosts): T3 Code waits inside its turn, one bounded poll at a time | Highlight: T3 Code |
+| 5b0fd124 | feat(hosts): wake a T3 Code steering session every 30 minutes and explain a stack of one in help stack | Changed: steering wake |
+| 309b2113 | feat(batch): clean merged worktrees from pause and from the stack agent's clear | Changed: cleanup at pause |
+| 1b0771ab | fix(evals): the harnesses accept the CLI's own cleanup of merged worktrees | Fix: cards, evals and tests |
+| e54593d2 | fix(scenario): the direct unit holds its Driver's agent again before closing | Fix: cards, evals and tests |
+| f5ba36d7 | feat(evals): audit and price a T3 Code run with no uv rebuild, and open it with the budget it needs | Contributors: eval kit |
+| ed517e63 | fix(cli): a repeated `order merged` records nothing | Fix: stacks and orders |
+| df519e82 | fix(brief): give the retro critic the retro's points, numbered | Fix: agents and briefs |
+| e5d9eab8 | fix(build): a checkout's plugin build runs the code the checkout holds | Fix: builds |
+| e83ee5e1 | fix(cli): refuse a ready hand-back that lacks the draft or gaps text | Fix: agents and briefs; Changed: handback ready |
+| 4e5c55ff | fix(costs): price a T3 Code batch and refuse to close one whose cost is unknown | Fix: cost and close; Changed: close |
+| 4ec1e8d1 | fix(watch): print a watcher line that fits its session and names the seat first | Fix: Foreman and watcher |
+| f79cdb25 | fix(close): let the user's yes close past a transcript that cannot be read | Fix: cost and close |
+| e62e524e | fix(writer): never commit a file git holds unmerged | Fix: writer |
+| 6152bb78 | feat(evals): print a cost scorecard of a run and end every batch with it | Contributors: cost scorecard |
+| c0f6675a | fix(evals): read a chantier command run through a shell function or alias | Fix: cards, evals and tests |
+| ef3a5868 | fix: one rule for scripts in the scratchpad, in the cards, the write guard and the audit | Fix: cards, evals and tests; Changed: scratchpad |
+| 9716cdee | fix(hosts): start T3 Code workers as native subagents, not threads | Highlight: less for each agent |
+| 0064db61 | feat(help): cut what agents read in help text and help round trips | Highlight: less for each agent |
+| ba45fa26 | feat: set each role's effort in the config, Drivers at medium | Highlight: less for each agent |
+| 5a7f1a10 | fix(cards): keep the effort wording within the brief and topic byte figures | Fix: cards, evals and tests |
+| 628dd2e2 | fix: print each worker's effort for its Driver, and check it in the cost scorecard | Fix: agents and briefs |
+| 22706692 | feat(cli): record phase, hold the lease and carry a note in commands a Driver already runs | Highlight: less for each agent |
