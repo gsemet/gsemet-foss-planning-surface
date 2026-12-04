@@ -31,12 +31,13 @@ refused), and behave as on `main` (`f2fb635`).
 
 ## Still worse than `main` (round 8 review; no round left)
 
-- A comment ending on a note's or alert's last `<img>` adds 14px of preview space under it when
-  `<!-- c -->` or a `$$` block is directly above the image, or a two-line link definition (`[l]:`,
-  `b.md`) follows it (`src/core/comments/inFilePlacement.ts`, rule `endsContainerImage`, about
-  line 297). `docs/user/review-comments.md` (about line 122), the writing skill
-  (`references/examples.md`, about line 253) and the REVIEW-226 row say such a passage widens: not
-  so in these forms (a two-line definition for the SwRS row).
+- A comment ending on an `<img>` block that is last in any directive or GitHub alert can add 14px
+  of preview space under it where an HTML comment (`<!-- c -->`) or a `$$` block is directly above
+  the image, or a definition over two lines is directly above or after it (`[l]:` then `b.md`;
+  `[l]: b.md` then `"title"`; `[^1]: first` then `    second`). There may be other neighbours
+  (`src/core/comments/inFilePlacement.ts`, rule `endsContainerImage`, about line 297).
+  `docs/user/review-comments.md` (about line 122), the writing skill (`references/examples.md`,
+  about line 253) and the REVIEW-226 row say such a passage widens: not so in these forms.
 - The image-only note and alert forms have no test row of their own.
 
 ## Limits kept from before the cut (also on `main`)
