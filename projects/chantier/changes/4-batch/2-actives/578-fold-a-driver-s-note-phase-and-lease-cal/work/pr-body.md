@@ -70,6 +70,7 @@ Grade: 2
 - `core/leases.py`, `commands/driver.py`: the lease lines.
 - `playbook/context.py`: `phase --note` listed among the commands that print the context line.
 - Role cards and help topics, `topics.json`.
+- `scenario/run_scenario.py`: the board's read-data check expects phase `CI` after `ship`.
 - Tests: `test_step_folds.py` (new), `test_leases.py`, `test_context_limits.py`, `test_help_topics.py`.
 
 ## Human decisions
