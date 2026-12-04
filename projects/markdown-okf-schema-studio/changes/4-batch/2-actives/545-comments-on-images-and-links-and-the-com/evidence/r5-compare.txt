@@ -1,0 +1,50 @@
+CR-545 round 5: e315377 (committed head) compared with the worktree, final source.
+
+Method (work/coder/r5-compare.cjs, r5-lib.cjs, r5-judge.cjs): the same selection is posted to
+planNewThread and to Copy as Markdown (both balance settings) in both compiled trees. A comment
+difference is judged by the text the page highlights between the two marker elements (code blocks,
+display math, diagrams, comment chips and generated titles left out, as the page does), and also by
+every text between them. E315-EXACT-DIFFERS = e315377 was exact by either measure and the worktree
+differs. OTHER = neither narrower nor exact.
+
+Command, from the worktree root:
+node --import ./scripts/register-myst-patches.mjs <CR>/work/coder/r5-compare.cjs 14
+
+set             sources  selections  comment differences                        copy differences
+backslash          2517       11996  exact-now 3                                narrower 28, exact-now 44
+backslash-both     1001        4976  none                                       none
+cases               305        4911  narrower 39, exact-now 923,                OTHER 8, narrower 188,
+                                     refused-before-exact-now 1                 exact-now 668
+corpus             1621       39328  exact-now 3                                none
+deep               1671        9372  narrower 4, exact-now 186                  narrower 166, exact-now 235
+forms                24         417  exact-now 58                               exact-now 1
+r4                 2356       13338  narrower 195, exact-now 2468               OTHER 10, narrower 1297,
+                                                                                exact-now 4819, blanks 17
+random             5718       40478  narrower 59, exact-now 1882,               narrower 1537, exact-now 2255,
+                                     refused-before-exact-now 20                blanks 102
+random-dl          1998       15896  narrower 24, exact-now 1377                OTHER 2, narrower 803,
+                                                                                exact-now 1323, blanks 122
+random-fn          1633        9219  narrower 13, exact-now 696,                narrower 334, exact-now 415,
+                                     refused-before-exact-now 23,               blanks 17
+                                     refused-before-placed-now 1
+
+Total: 18,844 sources, 149,931 selections.
+E315-EXACT-DIFFERS: comment 0, copy 0. LOST (refused or error where e315377 placed): 0.
+Comment OTHER: 0.
+
+"blanks": e315377 returned the whole line, indentation included; the worktree returns the same
+characters without it (the line did not map in e315377).
+
+Copy OTHER (20 entries, 12 distinct sources, e315377 exact in none):
+- balance setting on, a lazy `[^1]:` line under a quote in a list item: e315377 returned the whole
+  item, the worktree returns the words with an added list marker line ("this.\n- \nAfter.").
+- one selection of a comment chip's label in a definition's later part: the worktree returns nothing
+  (the copy stays native), e315377 returned the whole block.
+
+Alignment sweeps (work/coder/r5-sweep.cjs; one element's rendered text aligned against its lines):
+mode     sources  calls   differences  e315377 aligned and the worktree differs
+r4          2356   56021         1392  0
+deep        1671   46393          448  0
+md          1621  436352            3  0
+default    12584   81744          220  0
+both        2002    8866            0  0
