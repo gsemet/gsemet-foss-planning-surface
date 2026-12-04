@@ -94,8 +94,9 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
   (`> | alpha | bravo |`).
 - A paragraph that display math follows with no blank line (`plain words`, then `$$`), at top level,
   in a quote, a note, a dropdown, a footnote or a definition list, in a loose list or in a list
-  item's second paragraph. The first paragraph of an item of a tight list takes exact markers
-  (`- words` then `  $$`, `> - words` then `>   $$`).
+  item's second paragraph. The first paragraph of an
+  item of a tight list, at top level, nested or in a quote, takes exact markers (`- words` then
+  `  $$`, `> - words` then `>   $$`).
 - An indented heading after a list item (`    ## Head title` under `1. item`).
 - A footnote definition of one token with no space (`[^1]: ![alt](a.png)`,
   `[^1]: https://example.com/x`, `[^1]: Word.`), or one such token followed only by a title
