@@ -54,4 +54,4 @@
    written="{S}\nIntro.\n\n> [!TIP]\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
    domSame=false (ignoring space false) pixelsSame=true plainSame=true
    marks=["Intro.","IMG(alt) solid 4px"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545

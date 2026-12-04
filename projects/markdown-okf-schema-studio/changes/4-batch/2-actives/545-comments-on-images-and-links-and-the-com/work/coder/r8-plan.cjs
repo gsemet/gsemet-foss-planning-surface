@@ -1,8 +1,8 @@
 // Round 8: the planners of main and of the worktree on the same posted selections (those the head's page
-// posts). node --import <wt>/scripts/register-myst-patches.mjs r8-plan.cjs <sel.json>...
+// posts). From a tree root: node --import ./scripts/register-myst-patches.mjs r8-plan.cjs <sel.json>...
 "use strict";
 const path = require("node:path");
-const WT = "C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees";
+const WT = path.resolve("..");
 const tree = (name) => {
   const out = (p) => require(path.join(WT, name, "out/src/core", p));
   return { plan: out("comments/inFilePlacement").planNewThread, apply: out("edits/textEdit").applyTextEdits };

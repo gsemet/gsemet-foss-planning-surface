@@ -12,4 +12,4 @@
 ## p-percent-above  source="Intro.\n\n:::{note}\nwords first\n\n% a comment\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
    selected="words first\n\n" images=0 posted=undefined
    ERROR page.fill: Timeout 30000ms exceeded.
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
