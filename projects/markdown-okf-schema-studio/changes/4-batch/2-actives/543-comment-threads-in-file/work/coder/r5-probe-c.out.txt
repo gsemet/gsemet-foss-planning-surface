@@ -1,0 +1,149 @@
+
+=== C note own line  selection="First"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      :::{note}
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+  exact inline:
+      Intro.
+      
+      :::{note}
+      <!-- COMMENT:t_probe001:start -->First<!-- COMMENT:t_probe001:end --> line of note.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <p>Intro.</p><p>:::{note}
+First line of note.
+:::</p>
+      md after : <p>Intro.</p><p>:::{note}</p>
+First line of note.
+<p>:::</p>
+      studio differs at: "ass=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>First line of note.</p></aside>"
+                vs: "ass=\"admonition-title\" data-okf-generated-title=\"\">Note</p></aside>"
+  start at end of previous line:
+      Intro.
+      
+      :::{note}<!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="First"
+      studio differs at: "p><aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>First line of note.</p></aside>"
+                vs: "p><aside class=\"admonition note\"><p class=\"admonition-title\"></p><p>First line of note.</p></aside>"
+  alt own line before:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      :::{note}
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="First"
+  alt after the opening (wrong):
+      Intro.
+      
+      :::{note}<!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="First"
+      studio differs at: "p><aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>First line of note.</p></aside>"
+                vs: "p><aside class=\"admonition note\"><p class=\"admonition-title\"></p><p>First line of note.</p></aside>"
+
+=== C alert own line  selection="Alert"
+  today writes:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      > [!NOTE]
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Alert"
+  exact inline:
+      Intro.
+      
+      > [!NOTE]
+      > <!-- COMMENT:t_probe001:start -->Alert<!-- COMMENT:t_probe001:end --> body text.
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <p>Intro.</p><blockquote><p>[!NOTE]
+Alert body text.</p></blockquote>
+      md after : <p>Intro.</p><blockquote><p>[!NOTE]</p>
+Alert body text.
+</blockquote>
+      studio differs at: "ass=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>Alert body text.</p></aside>"
+                vs: "ass=\"admonition-title\" data-okf-generated-title=\"\">Note</p></aside>"
+  start at end of previous line:
+      Intro.
+      
+      > [!NOTE]<!-- COMMENT:t_probe001:start -->
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="Alert"
+      studio differs at: "<p>Intro.</p><aside class=\"admonition note simple\" data-okf-github-alert=\"true\"><p class=\"admo"
+                vs: "<p>Intro.</p><blockquote><p>[!NOTE]\nAlert body text.</p></blockquote>"
+  alt own line before:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      > [!NOTE]
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Alert"
+  alt after the opening (wrong):
+      Intro.
+      
+      > [!NOTE]<!-- COMMENT:t_probe001:start -->
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="Alert"
+      studio differs at: "<p>Intro.</p><aside class=\"admonition note simple\" data-okf-github-alert=\"true\"><p class=\"admo"
+                vs: "<p>Intro.</p><blockquote><p>[!NOTE]\nAlert body text.</p></blockquote>"
+
+=== C note after list own line  selection="Freeze"
+  today writes:
+      - Second item<!-- COMMENT:t_probe001:start -->
+      
+      :::{note}
+      Freeze<!-- COMMENT:t_probe001:end --> the schema.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Freeze"
+  exact inline:
+      - Second item
+      
+      :::{note}
+      <!-- COMMENT:t_probe001:start -->Freeze<!-- COMMENT:t_probe001:end --> the schema.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <ul><li>Second item</li></ul><p>:::{note}
+Freeze the schema.
+:::</p>
+      md after : <ul><li>Second item</li></ul><p>:::{note}</p>
+Freeze the schema.
+<p>:::</p>
+      studio differs at: "ass=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>Freeze the schema.</p></aside>"
+                vs: "ass=\"admonition-title\" data-okf-generated-title=\"\">Note</p></aside>"
+  start at end of previous line:
+      - Second item
+      
+      :::{note}<!-- COMMENT:t_probe001:start -->
+      Freeze<!-- COMMENT:t_probe001:end --> the schema.
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="Freeze"
+      studio differs at: "l><aside class=\"admonition note\"><p class=\"admonition-title\" data-okf-generated-title=\"\">Note</p><p>Freeze the schema.</p></aside>"
+                vs: "l><aside class=\"admonition note\"><p class=\"admonition-title\"></p><p>Freeze the schema.</p></aside>"
+  alt own line before:
+      - Second item
+      
+      <!-- COMMENT:t_probe001:start -->
+      :::{note}
+      Freeze<!-- COMMENT:t_probe001:end --> the schema.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Freeze"

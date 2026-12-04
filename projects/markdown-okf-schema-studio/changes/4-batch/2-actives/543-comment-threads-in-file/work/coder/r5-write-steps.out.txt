@@ -1,0 +1,11 @@
+total planNewThread (host count check included)          median  208.6 ms  (141.1-276.0), n=12
+1 thread read of the text (host count check, cold)       median    0.0 ms  (0.0-0.1), n=12
+2 line scan and line table                               median    0.3 ms  (0.2-0.5), n=12
+3 top-level blocks                                       median   22.3 ms  (14.8-27.9), n=12
+4 thread read again (planner, cached)                    median    0.0 ms  (0.0-0.0), n=12
+5 marker edits and their text                            median    0.1 ms  (0.1-0.2), n=12
+6 plain reader check (markdown-it, before and after)     median    8.1 ms  (4.8-11.4), n=12
+7 thread read of the written text                        median   24.1 ms  (15.6-34.9), n=12
+8 Studio render check (renderMyst, before and after)     median  163.3 ms  (106.4-213.0), n=12
+sum of steps 1-8                                                 218.2 ms
+document: 64579 characters, 465 lines
