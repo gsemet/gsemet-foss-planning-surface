@@ -59,10 +59,28 @@ async function point(page, spec) {
   }, spec);
 }
 
-async function select(page, from, to) {
+async function select(page, from, to, prog) {
   const a = await point(page, from);
   const b = await point(page, to);
   if (a.error || b.error) throw new Error(a.error || b.error);
+  if (prog) {
+    await page.evaluate(([from, to]) => {
+      const end = (spec) => {
+        const walker = document.createTreeWalker(document.querySelector("#sphinx-myst-preview-content"), NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.data.includes(spec.t)) return [node, node.data.indexOf(spec.t) + spec.o];
+        }
+        return null;
+      };
+      const range = document.createRange();
+      range.setStart(...end(from));
+      range.setEnd(...end(to));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    }, [from, to]);
+    await drawn(page);
+    return page.evaluate(() => ({ text: window.getSelection().toString(), images: 0, byScript: true }));
+  }
   // Drag from an end that is plain text: a drag that starts on a link or an image drags the object.
   const [start, end] = a.safe ? [a, b] : [b, a];
   await page.mouse.move(start.x, start.y);
@@ -111,7 +129,9 @@ const highlights = async (page, written) => {
     }
     if (e.tagName === "MARK") return e.textContent;
     return `${e.tagName}[${[...e.attributes].map((a) => a.name).filter((n) => n.startsWith("data-okf-comment")).join(",")}] ${(e.textContent || "").trim().slice(0, 60)}`;
-  }).filter((x) => x.trim() !== ""));
+  }).filter((x) => x.trim() !== "").concat(
+    [...document.querySelectorAll("[data-okf-comment-badge]")].map((e) => "BADGE(" + (e.closest("[data-okf-comment-badged]")?.tagName ?? e.parentElement.tagName) + ")"),
+    [...document.querySelectorAll("[data-okf-comment-orphan]")].map(() => "ORPHAN")));
 };
 
 async function run(browser, c) {
@@ -126,7 +146,7 @@ async function run(browser, c) {
     await drawn(page);
     // Some blocks (an admonition) take a drag only once the page has been at rest for a moment.
     await page.waitForTimeout(900);
-    result.selected = await select(page, c.from, c.to);
+    result.selected = await select(page, c.from, c.to, c.prog);
     try {
       await page.click("[data-okf-comment-create]", { timeout: 4000 });
     } catch {

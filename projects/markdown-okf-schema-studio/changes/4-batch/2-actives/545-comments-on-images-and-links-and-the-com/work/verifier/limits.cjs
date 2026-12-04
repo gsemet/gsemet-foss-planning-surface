@@ -71,4 +71,18 @@ forms.push(c("O5-html-table", "Intro.\n\n<table><tr><td>alpha beta</td></tr></ta
 // the PR body's last limit: a footnote-like line that continues the paragraph of a deeper quote
 forms.push(c("Q-deeper-quote", "Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n", { t: "like this.", o: 0 }, { t: "like this.", o: 4 }));
 forms.push(c("Q-deeper-quote-first", "Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n", { t: "deeper words", o: 0 }, { t: "deeper words", o: 6 }));
+// ends a drag cannot reach (inside links), by script
+for (const [k, body] of [["angle", "<https://example.com/x>"], ["bare", "https://example.com/x"]]) {
+  forms.push({ ...c(`P-L1-${k}-alone`, ref(`[^1]: ${body}`), { t: "example.com/x", o: 0 }, { t: "example.com/x", o: 13 }), prog: true });
+}
+forms.push({ ...c("P-L1-img-words-before", ref("[^1]: ![alt](a.png)"), { t: "Middle text.", o: 0 }, { t: "Footnotes", o: 9 }) });
+forms.push({ ...c("P-L3-dl-htmlimg", `Middle text.
+
+Term
+: First.
+
+    <img src="a.png">
+`, { t: "Middle text.", o: 0 }, { t: "First.", o: 6 }), prog: true });
+forms.push(c("P-fn-twotoken-img", ref("[^1]: see ![alt](a.png) here"), { t: "see ", o: 0 }, { img: 0, side: "after" }));
+forms.push({ ...c("P-fn-twotoken-url", ref("[^1]: see https://example.com/x here"), { t: "see ", o: 0 }, { t: "example.com/x", o: 13 }) });
 module.exports = forms;
