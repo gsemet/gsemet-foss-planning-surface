@@ -35,7 +35,7 @@ async function point(page, spec) {
       const image = scopes.flatMap((s) => [...s.querySelectorAll("img")])[spec.img];
       if (!image) return { error: "no image" };
       const r = image.getBoundingClientRect();
-      return { x: spec.side === "before" ? r.left + 2 : r.right - 1, y: r.top + r.height / 2, safe: false };
+      return { x: spec.side === "before" ? r.left - 1 : r.right + 1, y: r.top + r.height / 2, safe: false };
     }
     let seen = 0;
     for (const scope of scopes) {
@@ -123,6 +123,8 @@ async function run(browser, c) {
     await page.setViewportSize({ width: 900, height: 1400 });
     await page.waitForFunction(() => [...document.images].every((i) => i.complete));
     await drawn(page);
+    // Some blocks (an admonition) take a drag only once the page has been at rest for a moment.
+    await page.waitForTimeout(900);
     result.selected = await select(page, c.from, c.to);
     try {
       await page.click("[data-okf-comment-create]", { timeout: 4000 });
@@ -196,6 +198,6 @@ async function run(browser, c) {
       console.log(`   marks=${JSON.stringify(r.marks)}`);
     }
   }
-  console.log("chromium " + browser.version());
+  console.log("chromium; tree " + ROOT);
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });
