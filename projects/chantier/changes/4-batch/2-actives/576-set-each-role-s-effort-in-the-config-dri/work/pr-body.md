@@ -72,6 +72,11 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 
 ## Autonomous decisions
 
+- Only the four Driver roles ship an effort; reviewers and every other role keep the host's default.
+- The key is per role and per host, overridable by the project's file, set by the configuration chat; the web board is out of scope.
+- It is applied on every host that has a means, and said in one line where it has none, never by switching model or agent. Copilot stays refused.
+- Escalation and fallback keep their meaning; an escalated model keeps the role's effort.
+- A Driver must not silently lower its workers.
 - `effort: default` on a role gives no effort, even over the shipped `medium`; resetting a whole role or all roles brings the shipped value back, as for the escalation model.
 - A batch opened before this change gets no effort: there is no fallback to the shipped values.
 - The `Team:` line does not name each unconfigured worker: one `other workers effort=…` clause covers them, to keep what agents read small.
@@ -88,6 +93,8 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - The time budget of the test suite is not established: the tests of the final code ran in 188 s on the machine used, and the previous code was not timed.
 - The long scenario was not run on Windows at `302a676` (it passed there at `71600ca`); the pipeline's Ubuntu scenario job covers it.
 - The web board's Configuration page neither shows nor edits `effort`, and does not show Copilot's refusal.
+- On Copilot, the test's check of `handoff` is weaker than its check of the brief: it would not catch an effort printed in another form.
+- Some help topics for starting the demo explorer, the specification agents and the retro critic still say "agent and model" and no effort: an effort set on those roles may not be passed.
 
 <details>
 <summary>Details</summary>
@@ -108,11 +115,6 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 ## Human decisions
 
 - Effort is settable in the configuration and Drivers run at `medium`.
-- Only the four Driver roles ship an effort; reviewers and every other role keep the host's default.
-- Per role and per host, overridable by the project's file, set by the configuration chat; the web board is out of scope.
-- Applied on every host that has a means, said in one line where it has none, never by switching model or agent. Copilot stays refused.
-- Escalation and fallback keep their meaning; an escalated model keeps the role's effort.
-- A Driver must not silently lower its workers.
 
 ## Impacts
 
