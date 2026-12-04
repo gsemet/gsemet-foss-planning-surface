@@ -51,12 +51,13 @@ Grade: 2
 - The QA driver's card changes only for the restored help trigger and the words cut to pay for it (its screenshot rule reworded); its lease routine stays as it was.
 - The stack driver's long-wait line keeps `lease stack hold`: none of the commands it waits on takes `--hold` for the stack's claim.
 - The `session-shell` trigger words were restored and paid for by cuts in the same cards, so no start text goes past its budget.
-- The size caps of seven help topics are raised by a few bytes each, for the `--lease` and `--hold` words; the cards together are no larger, and no agent's start text grows.
+- The size caps of seven help topics are raised by a few bytes each, for the `--lease`, `--hold` and restored trigger words; the cards together are no larger, and no agent's start text grows.
 - The gate checklist line in a driving agent's start facts now carries `--lease <n>`, so copying it records the step.
 
 ## Known gaps
 
 - The measure of the change (an agent under 25 chantier commands and about 40 model calls) is not proven here: it is read in the cost eval run that follows this set of changes.
+- One line of the shipping help topic still shows `ship <cr> <pr link>` without `--lease`; copied as is on a claimed change, the command is refused, so nothing is lost silently.
 
 <details>
 <summary>Details</summary>
@@ -93,8 +94,8 @@ Agents run fewer commands for the same record. No visual change.
 - [x] Long run at `b6c5fce`: `just scenario` passed locally on Windows
 - [x] Evidence: the same-facts tests, in `just check` at `b6c5fce`
 - [x] Review: approved at `b6c5fce`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `b6c5fce`
+- [x] CI green at `b6c5fce`
 
 ## Internal references
 
