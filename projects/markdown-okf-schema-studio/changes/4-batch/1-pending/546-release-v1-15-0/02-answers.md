@@ -16,3 +16,11 @@ points. None of them grants an irreversible action.
 - A7. Issue comments: the Driver posts none. A "Released in" comment for the comment-threads issue is
   proposed to the owner and posted only with their approved text.
 - A8. Performance: no performance claim in the notes. This release holds no performance fix.
+
+## A9. The grant (owner, 2026-12-04)
+
+Replaces A4. Asked whether the steering session merges the version pull request itself once ready,
+knowing the merge publishes on the VS Code Marketplace, Open VSX and GitHub and cannot be undone,
+the owner answered: "Oui, merge et publie". Given with "Il faut finir, livrer et releaser
+rapidement". This release only. The announcement thread, the clip's drag into the GitHub release,
+issue comments and any fix stay the owner's.
