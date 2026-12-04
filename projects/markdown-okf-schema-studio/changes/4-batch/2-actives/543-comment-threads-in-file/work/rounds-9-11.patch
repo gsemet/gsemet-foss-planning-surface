@@ -1,0 +1,1729 @@
+diff --git a/docs/user/review-comments.md b/docs/user/review-comments.md
+index ec196bc6..68dc900c 100644
+--- a/docs/user/review-comments.md
++++ b/docs/user/review-comments.md
+@@ -58,13 +58,55 @@ in a paragraph, a heading, a table cell, a list item, a quote or a note. A passa
+ the start of a line has its start marker at the end of the line before (for the first line of a note
+ or alert with no title, the last line of text before it); where there is no line before, or it
+ cannot take the marker (as at the start of the document or after a fenced code block), the start
+-marker gets a line of its own before the block. A passage that starts or ends inside a code span, a
+-role or inline math, even one that wraps over several lines, takes that whole construct: its marker
+-goes just outside it, never inside, and the highlight covers the whole construct. Elsewhere (inside
+-a link address, an image's alternative text or an autolink, a fenced code block, a figure, a
+-`csv-table` or a diagram) the range widens to the whole block, with each marker on its own line. In
+-a note or a list table fenced with backticks (`` ```{note} ``), the markers stay around the words;
+-this is a known limit: a viewer that does not know MyST shows such a fence as code, markers
++marker gets a line of its own before the block.
++
++A passage that starts or ends inside a code span, a role or inline math, even one that wraps over
++several lines, takes that whole construct: its marker goes just outside it, never inside, and the
++highlight covers the whole construct. An image, an `<img>` tag and a URL written as `<...>` or bare
++are taken whole in the same way. An image has no text to highlight, so it gets a frame. To comment
++on an image, select it with some of the text before or after it: a selection that holds no text
++shows no **Comment** button.
++
++Elsewhere (inside a link address, a fenced code block, a figure, a `csv-table` or a diagram) the
++range widens to the whole block, with each marker on its own line.
++
++Known limits, where no marker fits beside an image or a URL without changing what a Markdown viewer
++shows, or where the Studio keeps to the whole block, so the range widens there too:
++
++- A footnote definition whose whole text is one token with no space, such as `[^1]: ![alt](a.png)`,
++  `[^1]: <https://example.com/x>`, `[^1]: https://example.com/x`,
++  `[^1]: <img src="a.png" alt="alt">` or `[^1]: Word.`. A quote, list or note around the definition
++  is taken in whole; at top level, the definition and the definition lines under it with no blank
++  line. The footnote's own text is not highlighted; a comment on it alone shows a badge when it is at
++  top level.
++- An `<img>` tag that is a block of raw HTML of its own: alone on its line at top level, in a quote
++  (`> <img src="a.png" alt="alt">`), a note, an alert or a loose list, with any lines of the same
++  paragraph under it. The whole quote, note, alert or loose list is taken in and highlighted. At top
++  level, a passage that ends on an image alone in its block has no highlight: its thread shows a
++  badge. Where the tag is all its tight list item holds, the markers stay around the tag.
++- An image or a URL in a later paragraph of a footnote or definition list indented four spaces or
++  more, which other viewers show as code: `    See ![alt](a.png) now` or
++  `    See https://example.com/x now` after `[^1]: First.` or `: First.` and a blank line. In a
++  footnote, a comment inside such a paragraph shows a badge; a definition list is highlighted whole.
++
++Two current behaviours still await a decision:
++
++- Plain words in such an indented later paragraph, such as `    Second plain words here`, widen in
++  the same way.
++- A footnote definition made of one token with no space followed only by a title in parentheses or
++  quotes, such as `[^1]: See (accessed today)` or `[^1]: https://e.org/x (accessed today)`, is read
++  by other viewers as a link definition with a title: a comment on its words widens as in the first
++  limit above.
++
++Words under a tag line that opens a block of raw HTML, such as `caption words` on the line under
++`<img src="a.png">`, take the whole block too. A passage that starts at the first character of a
++footnote also highlights what the preview shows between the text before it and the footnotes. A
++passage that ends inside a block of raw HTML outside any quote, list or note, such as
++`<div>hello world</div>`, can have no highlight: its thread then shows a badge. One that runs from
++the text before such a block to the text after it highlights the block.
++
++In a note or a list table fenced with backticks (`` ```{note} ``), the markers stay around the
++words; this is a known limit: a viewer that does not know MyST shows such a fence as code, markers
+ included. In a table written in HTML (`<table>`), the thread is kept but its text is not
+ highlighted. The Comment button is not shown while a block editor is open, or over code blocks,
+ diagrams, display math or the properties table.
+diff --git a/requirements/tiers/log.md b/requirements/tiers/log.md
+index ba213c9d..abb1872c 100644
+--- a/requirements/tiers/log.md
++++ b/requirements/tiers/log.md
+@@ -2,6 +2,26 @@
+ 
+ ## 2026-12-04
+ 
++### Words under a raw HTML tag line, bracketed words after `!` and the remaining limits (CR-543)
++
++Reason: CR-543, review of round 10 and ruling O-108: words under an `<img>` line took markers the page dropped, and some limits were missing or stated too widely. No approved requirement is touched (REVIEW-226 is `proposed`).
++
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: an end in words under a tag line that opens a block of raw HTML widens to the top-level block where the page would drop its inline marker; `![label]` with no such reference defined is text and takes markers around the selected words (S2).
++- Known limit (ruling O-108), named with its source text in S2: an image or a URL in a later paragraph of a footnote or definition list indented four spaces or more widens to its top-level block.
++- Current behaviour awaiting a ruling, not accepted limits: plain words in such a later paragraph (S2), and a footnote definition that a plain reader reads as a link reference definition with a title, such as `[^1]: See (accessed today)` (S1), both widen to the top-level block.
++- Verified: test/core/comments/inFilePlacement.test.ts, test/page/commentInContainerInChromium.test.ts; `just requirements-update`.
++
++### A comment that ends in an image or a URL stays around it (CR-543)
++
++Reason: CR-543, order O-105: a passage that ended in an image's alternative text or an autolink was widened to the whole block, table or list; ruling 2 of the specification (a marker just outside the whole construct) now covers them. No approved requirement is touched (REVIEW-226 is `proposed`).
++
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: an end in an image, an autolink, a bare or `www.` URL, an email autolink or an inline `<img>` tag takes its marker just outside it, never inside, and the highlight covers it (description, S2); an image under a highlight is framed and opens the thread (S2); a link destination, an HTML tag other than `<img>` and an offset that is not found still widen to the top-level block (S2).
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: the same holds after other markup of the block (a link, another image, a `<br>`, a character reference, a hard break), for an image label, title or `<img>` tag over several lines, an uppercase `<IMG>`, and a URL before a hard break, a code span, a role, math or a footnote reference, or inside underscore emphasis; a table whose cell holds an image takes inline markers around the words of any cell (S2).
++- Changed: SwRS-MDOKFSTUDIO-REVIEW-226: words of a footnote definition, of a later line of a tight list item, of a table without outer pipes or in a quote, and of the label of a diagram image in a sentence take inline markers (S1, S2); the two table forms also map in Copy as Markdown (SwRS-MDOKFSTUDIO-BLOCK-273). A passage that starts at the first character of a footnote definition also highlights what the page shows between the line before it and the footnotes (known limit, S1).
++- Known limits (order O-107), named with their source text and extent in S2: a footnote definition whose whole text is one token with no space (`[^1]: ![alt](a.png)`), and an `<img>` tag that is an HTML block of its own (`> <img src="a.png" alt="alt">`); each widens to its top-level block, a surrounding quote, note, alert or loose list included.
++- Changed (code only): the comment placement and the alignment of rendered text with its source, which Copy as Markdown also uses, share one reading of an image and its destination, nested brackets, parentheses in the address and `>` inside an `<img>` attribute included (the edge balancing of a raw copy still reads images its own way); the HTML export drops the button role of a framed image with its highlight; Auto width does not measure a table again for the highlight of its image, and a framed image alone in its paragraph stays a centred figure.
++- Verified: test/core/comments/inFilePlacement.test.ts, test/core/render/commentMarkers.test.ts, test/core/mapping/rawCopy.test.ts, test/core/export/htmlExport.test.ts, test/page/modules/commentDocumentThreads.test.ts, test/page/commentInContainerInChromium.test.ts (selections made and posted by the page), test/page/widthVerdictsInChromium.test.ts; `just requirements-update`.
++
+ ### Comment markers inside tables, lists and admonitions (CR-543, Amendment 1)
+ 
+ Reason: CR-543, Amendment 1: a comment on words of a table cell, a list item or an admonition was widened to the whole table or block. The markers now go around the selected words there too, and the highlight covers exactly them. No approved requirement is touched (REVIEW-226 and REVIEW-049 are `proposed`, PALETTE-114 is unchanged).
+diff --git a/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md b/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
+index 7e7b6287..c9c2ae73 100644
+--- a/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
++++ b/requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
+@@ -8,9 +8,9 @@ description: When the extension writes a new thread, it SHALL place its two
+   markers around the passage, a table cell, a list item and an admonition line
+   included, and its thread block below the top-level block so that the rendered
+   page differs only by the hidden marker elements, writing an end inside a code
+-  span, a role or inline math just outside that construct, widening an end to
+-  its whole top-level block where no inline marker fits, and refuse when no
+-  placement keeps the page.
++  span, a role, inline math, an image or an autolink just outside that
++  construct, widening an end to its whole top-level block where no inline marker
++  fits, and refuse when no placement keeps the page.
+ project: markdown-okf-schema-studio
+ scope: review-annotations
+ req_lifecycle: proposed
+@@ -40,10 +40,14 @@ exemption_reason:
+ derived_by: []
+ implemented_in_files:
+ - src/core/comments/inFilePlacement.ts
++- src/core/comments/inFileSource.ts
+ - src/core/comments/inFileThreads.ts
++- src/core/mapping/rawCopyAlignment.ts
++- src/core/mapping/rawCopyInline.ts
+ - src/core/preview/styles/contentLayoutStyles.ts
+ - src/core/render/commentMarkers.ts
+ - src/core/render/mystNormalize.ts
++- src/page/modules/commentPlacements.ts
+ - src/page/modules/commentPlan.ts
+ - src/page/modules/firstBlockMark.ts
+ tested_in_files:
+@@ -62,7 +66,7 @@ default_owner_email: gaetan@xeberon.net
+ 
+ ### Normative behavior
+ 
+-When the extension writes a new thread, it SHALL place its two markers around the passage, a table cell, a list item and an admonition line included, and its thread block below the top-level block so that the rendered page differs only by the hidden marker elements, writing an end inside a code span, a role or inline math just outside that construct, widening an end to its whole top-level block where no inline marker fits, and refuse when no placement keeps the page.
++When the extension writes a new thread, it SHALL place its two markers around the passage, a table cell, a list item and an admonition line included, and its thread block below the top-level block so that the rendered page differs only by the hidden marker elements, writing an end inside a code span, a role, inline math, an image or an autolink just outside that construct, widening an end to its whole top-level block where no inline marker fits, and refuse when no placement keeps the page.
+ 
+ ### Scenario S1 (nominal): Inline markers around a passage
+ 
+@@ -72,10 +76,12 @@ When the extension writes a new thread, it SHALL place its two markers around th
+ | The start of a paragraph | The paragraph still renders as a paragraph and both markers are written |
+ | A passage that starts at the start of a later line of a paragraph | The start marker is at the end of the line before it |
+ | A passage that crosses an emphasis or strong boundary, or sits in link text, a heading, a list item, a quote or an admonition | The markers surround it and the page is unchanged |
+-| Words of a cell of a pipe table (outer pipes or none, in a `table` directive too) or of a `list-table` cell | The markers surround those words in the cell; a passage over several cells has its start in the first and its end in the last |
++| Words of a cell of a pipe table (outer pipes or none, in a quote or a `table` directive too) or of a `list-table` cell | The markers surround those words in the cell; a passage over several cells has its start in the first and its end in the last |
++| Words of a footnote definition, or of a line after the first of a list item, a tight one included | The markers surround those words. Current behaviour, awaiting a ruling: where a plain reader reads the definition line as a link reference definition with a title (one token with no space, then only a title in parentheses or quotes, also on the next line or over two lines), such as `[^1]: See (accessed today)` or `[^1]: https://e.org/x (accessed today)`, an end in the definition widens as in the one-token row of S2 |
+ | A passage that starts at the first character of a list item, a table row or the first line of an admonition or alert | The start marker is at the end of the last line of text before it, before the trailing spaces or backslash of that line (the header row for the first body row of a table, the title line of a titled admonition, the line before the container otherwise), or on a line of its own before the first block of the document or inside the item before, after its closing fence |
+ | The highlight of such a passage | It covers exactly the selected text: the line break after a start marker that ends the line before and the title the renderer makes for an untitled admonition or alert are never highlighted |
+ | Such a passage after a line that ends in a literal backslash (the end of a list item, a table row or a cell, which shows the backslash) | The start marker is before that backslash, and the highlight also takes it (known limit) |
++| A passage that starts at the first character of a footnote definition | The start marker is at the end of the line of text before the definition. The page shows definitions below the text, so the highlight also takes what it shows from there to the footnotes, their heading included (known limit) |
+ 
+ ### Scenario S2 (boundary): An end in a construct, or that takes no inline marker
+ 
+@@ -83,7 +89,19 @@ When the extension writes a new thread, it SHALL place its two markers around th
+ | --- | --- |
+ | Lines of a fenced code block or a math block, a Mermaid or another diagram directive, a `figure` or a `csv-table` | Block markers surround the whole block |
+ | An end inside a code span, a role or inline math, in a paragraph, a heading, a table cell, a list item or an admonition line, also when the construct wraps over several lines of a paragraph, a list item, a quote or an admonition | Its marker goes just outside the whole construct, never inside it (a start that this puts at the start of a line follows the S1 rule), and the highlight covers the whole construct |
+-| A passage whose source offset is not found, or would fall in a link destination, an HTML tag, an image's alternative text or an autolink | That end widens to its whole top-level block (the whole table, list or admonition for such an end in a cell, an item or an admonition line), and so does its highlight (known limit) |
++| An end in the alternative text of an image, in an autolink (`<https://example.com>` or an email address), in a bare or `www.` URL or in an inline `<img>` tag, in the same places, at the first character of a line, a list item or a cell too | Its marker goes just outside the whole image, URL or tag, never inside it (for an image that is a link, inside the link text, outside the image; a start at the start of a line follows the S1 rule), and the highlight covers it |
++| Such an end after other markup of its block (a link, another image, a `<br>`, a character reference, a hard break); an image label, an image title or an `<img>` tag over several lines; an `<IMG>` tag in uppercase | The same: the marker goes just outside the whole image or tag |
++| A URL before a hard break, a code span, a role, math, a footnote reference or other markup, or inside underscore emphasis (`_https://example.com_`) | The same, around the URL alone: nothing after it is taken |
++| Other words of a table that holds an image or an `<img>` tag, at the start of a cell too | The markers surround those words |
++| An end between the brackets of `![label]` or `![label][]` where the document defines no such reference, such as `Really![citation needed] ok.` | It is text, not an image: the markers surround the selected words |
++| An end in the label of an image of a diagram file in a sentence, which the page shows as a link | The markers surround the selected words |
++| A highlight that covers an image, at an end or between the ends | The image, which has no text, is framed in the highlight colour (dotted when the thread is resolved), and a click or the keyboard on it opens the thread |
++| A passage whose source offset is not found, or would fall in a link destination or in an HTML tag other than `<img>` | That end widens to its whole top-level block (the whole table, list or admonition for such an end in a cell, an item or an admonition line), and so does its highlight (known limit) |
++| An image or a URL in a later paragraph of a footnote or definition list indented four spaces or more, which a plain reader shows as code, such as `    See ![alt](a.png) now` or `    See https://example.com/x now` after `[^1]: First.` or `: First.` and a blank line | Block markers surround the whole top-level block (known limit): in a footnote a passage inside it shows a badge, a definition list is highlighted whole |
++| Plain words in such a later paragraph, such as `    Second plain words here` | Current behaviour, awaiting a ruling: the same as for an image or a URL there |
++| An end in words under a tag line that opens a block of raw HTML, where the page would drop an inline marker, such as `caption words` on the line under `<img src="a.png">` or under `- <span>` | Block markers surround the whole top-level block, never inline markers inside the block of raw HTML |
++| An end in a footnote definition whose whole text is one token with no space, such as `[^1]: ![alt](a.png)`, `[^1]: <https://example.com/x>`, `[^1]: https://example.com/x`, `[^1]: <img src="a.png" alt="alt">` or `[^1]: Word.`: a marker beside it would change what a plain reader shows | Block markers surround the whole top-level block (known limit): a quote, a list or a note around the definition is taken in whole; at top level the definition, with the definition lines under it with no blank line. The definition's own text is not highlighted: with both ends in it the thread shows a badge, or in a quote, a list or a note the highlight is on that block's other content |
++| An end in an `<img>` tag that makes an HTML block of its own, such as `<img src="a.png" alt="alt">` alone on its line at top level, in a quote (`> <img src="a.png" alt="alt">`), a note, an alert or a loose list; lines of the same paragraph under the tag belong to that block | Block markers surround the whole top-level block (known limit): a quote, a note, an alert or a loose list around the tag is taken in whole and highlighted. At top level, a passage that ends on an image alone in its block has no highlight: the thread shows a badge. A tag that is all its tight list item holds takes inline markers |
+ | Any end | No marker is written in the front matter, nor before the content of a line that starts a block |
+ 
+ ### Scenario S3 (nominal): Several blocks and the place of the thread block
+@@ -137,7 +155,7 @@ When the extension writes a new thread, it SHALL place its two markers around th
+ 
+ ### Verification notes
+ 
+-- Method: test/core/comments/inFilePlacement.test.ts, test/core/render/commentMarkers.test.ts, test/page/modules/commentCompose.test.ts, test/page/modules/markdownTable.test.ts (markers kept by the table editor) and test/page/commentInContainerInChromium.test.ts (a selection in a pipe cell, over two cells, at the first word of a note and of a list item, after a hard break, inside a code span, a role or inline math, written and highlighted in Chromium).
++- Method: test/core/comments/inFilePlacement.test.ts, test/core/render/commentMarkers.test.ts, test/page/modules/commentCompose.test.ts, test/page/modules/markdownTable.test.ts (markers kept by the table editor) and test/page/commentInContainerInChromium.test.ts (a selection in a pipe cell, over two cells, at the first word of a note and of a list item, after a hard break, inside a code span, a role or inline math, around an image in a cell, alone in a list item, linked or centred, around an autolink and a bare URL, after other markup, in a wrapped tight item, a table without outer pipes, a quoted table, a footnote definition and words under a tag line that opens a block of raw HTML, written and highlighted in Chromium), test/page/modules/commentDocumentThreads.test.ts (the highlight of an image).
+ - Criteria: Each placement matches its row, and the rendered HTML without marker elements is equal before and after.
+ 
+ <!-- okf:links:start -->
+diff --git a/requirements/tiers/swrs/review-annotations/index.md b/requirements/tiers/swrs/review-annotations/index.md
+index a362c563..8b1bee5d 100644
+--- a/requirements/tiers/swrs/review-annotations/index.md
++++ b/requirements/tiers/swrs/review-annotations/index.md
+@@ -64,7 +64,7 @@
+ - [SwRS-MDOKFSTUDIO-REVIEW-223 — Saving one comment restyles few elements of a large document](SwRS-MDOKFSTUDIO-REVIEW-223.md) — When a reader saves one comment on a large document with edit mode off, the page SHALL recompute the style of at most 100 elements from the Save click until the highlight of the new comment is drawn.
+ - [SwRS-MDOKFSTUDIO-REVIEW-224 — A posted thread list changes only the elements of the threads that differ](SwRS-MDOKFSTUDIO-REVIEW-224.md) — When the page receives the comment threads again, it SHALL change only the highlights, badges and orphan entries whose thread has another place or shown state than before, and measure its source positions again only when a block of the content can have moved, with the same result as placing every thread from nothing unless an earlier highlight started or ended where two text nodes of the content touch.
+ - [SwRS-MDOKFSTUDIO-REVIEW-225 — Review threads in a Markdown source are read from markers and a thread block](SwRS-MDOKFSTUDIO-REVIEW-225.md) — When the extension reads or writes a review thread of a Markdown source, it SHALL take as the thread each COMMENT:<id>:thread comment that the Markdown parser sees as HTML, with its resolved word, its comment elements and the start and end markers of the same ID, and SHALL write message text and author names so that they can end neither the comment nor the message.
+-- [SwRS-MDOKFSTUDIO-REVIEW-226 — A new thread is written around its passage without changing the rendered page](SwRS-MDOKFSTUDIO-REVIEW-226.md) — When the extension writes a new thread, it SHALL place its two markers around the passage, a table cell, a list item and an admonition line included, and its thread block below the top-level block so that the rendered page differs only by the hidden marker elements, writing an end inside a code span, a role or inline math just outside that construct, widening an end to its whole top-level block where no inline marker fits, and refuse when no placement keeps the page.
++- [SwRS-MDOKFSTUDIO-REVIEW-226 — A new thread is written around its passage without changing the rendered page](SwRS-MDOKFSTUDIO-REVIEW-226.md) — When the extension writes a new thread, it SHALL place its two markers around the passage, a table cell, a list item and an admonition line included, and its thread block below the top-level block so that the rendered page differs only by the hidden marker elements, writing an end inside a code span, a role, inline math, an image or an autolink just outside that construct, widening an end to its whole top-level block where no inline marker fits, and refuse when no placement keeps the page.
+ - [SwRS-MDOKFSTUDIO-REVIEW-227 — A thread of the document is posted anchored or orphaned with its reason](SwRS-MDOKFSTUDIO-REVIEW-227.md) — When a shown document holds thread blocks, the extension SHALL post each thread as anchored, to be highlighted between its two markers, or as orphaned with one reason, to be listed in the Orphaned comments box, and SHALL keep it in the document in both cases.
+ - [SwRS-MDOKFSTUDIO-REVIEW-228 — A comment action edits the open document as one undo step and writes no file](SwRS-MDOKFSTUDIO-REVIEW-228.md) — When the host handles a create, reply, resolve, reopen or delete for a thread of the document, the extension SHALL apply only the ranges of that action to the open document as one undo step, leave the document unsaved and write no file, and refuse with its reason an action it cannot apply, changing nothing.
+ - [SwRS-MDOKFSTUDIO-REVIEW-229 — A thread of a comments file moves into the document on its first reply or state change](SwRS-MDOKFSTUDIO-REVIEW-229.md) — When the host handles the first reply, resolve or reopen of a thread read from a comments file, the extension SHALL write the thread with that change into the open document and remove it from the comments file only once that edit is applied, and SHALL remove a deleted thread from the comments file only.
+diff --git a/skills/writing-for-markdown-okf-schema-studio/SKILL.md b/skills/writing-for-markdown-okf-schema-studio/SKILL.md
+index 18af5c71..f4ac0c7f 100644
+--- a/skills/writing-for-markdown-okf-schema-studio/SKILL.md
++++ b/skills/writing-for-markdown-okf-schema-studio/SKILL.md
+@@ -124,7 +124,7 @@ Costly, fast.
+ 
+ ## Review threads
+ 
+-The markers and the thread block share the thread ID (`t_` and 8 hex); each message is a `comment` element (`id` `c_` and 8 hex, `name`, UTC `date`); a reply is one more `comment` before `-->`. Markers go around words in a paragraph, a table cell, a list item or an admonition; a start marker never begins a line of text: put it at the end of the line before, or, for the first line of a note or alert with no title, on its own line before the container (never after `:::{note}` or `> [!NOTE]`). A marker never goes inside a code span, a role or inline math: put it just outside the whole construct. Rules: [references/examples.md](references/examples.md).
++The markers and the thread block share the thread ID (`t_` and 8 hex); each message is a `comment` element (`id` `c_` and 8 hex, `name`, UTC `date`); a reply is one more `comment` before `-->`. Markers go around words in a paragraph, a table cell, a list item or an admonition; a start marker never begins a line of text: put it at the end of the line before, or, for the first line of a note or alert with no title, on its own line before the container (never after `:::{note}` or `> [!NOTE]`). A marker never goes inside a code span, a role, inline math, an image, a URL or an `<img>` tag: put it just outside the whole construct. Rules: [references/examples.md](references/examples.md).
+ 
+ ````markdown
+ The export ships <!-- COMMENT:t_1a2b3c4d:start -->in week 3<!-- COMMENT:t_1a2b3c4d:end --> after review.
+diff --git a/skills/writing-for-markdown-okf-schema-studio/references/examples.md b/skills/writing-for-markdown-okf-schema-studio/references/examples.md
+index a7e0596e..87eb15c2 100644
+--- a/skills/writing-for-markdown-okf-schema-studio/references/examples.md
++++ b/skills/writing-for-markdown-okf-schema-studio/references/examples.md
+@@ -194,13 +194,23 @@ marker at the end of the line of text before it, before any trailing spaces or b
+ header row for the first body row of a table. The first line of a note or an alert with no title is
+ the exception: its start marker goes on a line of its own just before the container, never after
+ `:::{note}` or `> [!NOTE]`, where it would take the place of the title or stop the alert. A marker
+-never goes inside a code span, a role or inline math: a passage that starts or ends in one takes the
+-whole construct, with its marker just outside it: before the opening backtick, the `{role}` or the
+-`$`, or after the closing one. Inside a note or a list table fenced with backticks, the
+-markers stay around the words, but a reader without MyST shows that fence as code, markers included
+-(known limit): prefer colon fences. A marker never goes in a link address, and for a code block,
+-math, a diagram, a figure or a `csv-table`, put each marker on a line of its own before and after the
+-whole block:
++never goes inside a code span, a role, inline math, an image, a URL (`<https://...>`, bare or an
++email address) or an `<img>` tag: a passage that starts or ends in one takes the whole construct,
++with its marker just outside it: before the first character of the construct (the opening backtick,
++the `{role}`, the `$`, the `![`, the `<` or the URL) or after its last one. Inside a note or a list
++table fenced with backticks, the markers stay around the words, but a reader without MyST shows that
++fence as code, markers included (known limit): prefer colon fences. A marker never goes in a link
++address. For a code block, math, a diagram, a figure or a `csv-table`, put each marker on a line of
++its own before and after the whole block. Do the same, around the whole top-level block (the whole
++quote, note or list around it), for an image or a URL in a footnote definition whose whole text is
++that one token, for an image or a URL in a later paragraph of a footnote or definition list
++indented four spaces or more (such as `    See https://example.com/x now` after `[^1]: First.` and a
++blank line), in an `<img>` tag that is a raw HTML block of its own (alone on its line, outside a
++tight list item), and around words under a tag line that opens a block of raw HTML. Two cases widen
++the same way today and still await a decision: plain words in such an indented later paragraph, and
++a footnote definition of one token with no space followed only by a title in parentheses or quotes,
++such as `[^1]: See (accessed today)`. Bracketed words after `!` with no matching reference, such as
++`![citation needed]`, are text and take markers like any words:
+ 
+ ````markdown
+ | Step | Time |
+diff --git a/src/core/comments/inFilePlacement.ts b/src/core/comments/inFilePlacement.ts
+index a0a411d0..d784fb36 100644
+--- a/src/core/comments/inFilePlacement.ts
++++ b/src/core/comments/inFilePlacement.ts
+@@ -13,13 +13,15 @@
+ 
+ import MarkdownIt from "markdown-it";
+ import { applyTextEdits, sourceLines, type TextEdit } from "../edits/textEdit";
+-import { alignRendered, buildLineTable, renderedCharacters, type LineTable } from "../mapping/rawCopyAlignment";
++import { alignRendered, buildLineTable, entityAt, renderedCharacters, type LineTable } from "../mapping/rawCopyAlignment";
+ import { regionAt } from "../mapping/rawCopyBalance";
++import { definedReferences, imageOrAutolinkEnd } from "../mapping/rawCopyInline";
++import { RAW_COPY_PLACEHOLDER } from "../mapping/rawCopyKinds";
+ import { enclosingNodes, RAW_DIRECTIVES, scanSource, type RawNode, type RawScan } from "../mapping/rawCopyScan";
+ import { diagramKindOfDirective } from "../render/diagramKinds";
+ import { renderMyst } from "../render/mystRenderer";
+ import type { CommentSelection, SelectionEdge, ThreadComment } from "./inFileFormat";
+-import { readThreadSource, topLevelBlocks, type TopBlock } from "./inFileSource";
++import { readThreadSource, shownUrls, topLevelBlocks, type TopBlock } from "./inFileSource";
+ import { lineEnding, planCreate, type MarkerPlace } from "./inFileThreads";
+ 
+ export const CANNOT_PLACE_COMMENT = "The comment cannot be placed here.";
+@@ -40,14 +42,34 @@ export interface NewThread {
+ /** The edits of a new thread, and whether both ends of the selection were found in the source. */
+ export type PlacedThread = { edits: TextEdit[]; exact: boolean } | { refused: string; exact: boolean };
+ 
++/** The 1-based last line of the paragraph that holds the 1-based `line`, or `line` outside one. */
++function paragraphEnd(scan: RawScan, line: number): number {
++  const first = scan.lines[line - 1];
++  if (first?.kind !== "para") return line;
++  let last = line;
++  while (scan.lines[last]?.kind === "para" && scan.lines[last]!.para === first.para) last += 1;
++  return last;
++}
++
++/** The links back to the references that end a footnote on the page: no source writes them. */
++const BACK_LINKS = /(?:\s*↩︎?\d*)+\s*$/u;
++
+ /** The source offset of the first character of the selection (`start`) or just after its last one. */
+-function edgeOffset(source: string, table: LineTable, edge: SelectionEdge, side: "start" | "end"): number | undefined {
+-  const rendered = renderedCharacters(edge.text);
+-  if (rendered.length === 0) return undefined;
+-  const spans = alignRendered(source, table, edge.line, Math.max(edge.line, edge.endLine), rendered);
+-  if (!spans) return undefined;
+-  const before = renderedCharacters(edge.text.slice(0, edge.offset)).length;
+-  return side === "start" ? spans[before]?.start : spans[before - 1]?.end;
++function edgeOffset(source: string, scan: RawScan, table: LineTable, edge: SelectionEdge, side: "start" | "end"): number | undefined {
++  // The paragraph of a tight list item names its first line only, however many lines it runs over.
++  const lastLines = [Math.max(edge.line, edge.endLine), paragraphEnd(scan, edge.line)];
++  for (const text of [edge.text, edge.text.replace(BACK_LINKS, "")]) {
++    const rendered = renderedCharacters(text);
++    if (rendered.length === 0) return undefined;
++    for (const lastLine of lastLines) {
++      const spans = alignRendered(source, table, edge.line, lastLine, rendered);
++      if (!spans) continue;
++      // An end past the text, in the links back, is the end of the text.
++      const before = renderedCharacters(edge.text.slice(0, edge.offset)).length;
++      return side === "start" ? spans[before]?.start : spans[Math.min(before, spans.length) - 1]?.end;
++    }
++  }
++  return undefined;
+ }
+ 
+ // @implements_req SwRS-MDOKFSTUDIO-REVIEW-054
+@@ -70,6 +92,16 @@ export function onlyPassage(source: string, selection: CommentSelection): boolea
+   });
+ }
+ 
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++/**
++ * Whether an inline marker at this end must be seen in the rendered page: an end found past an image,
++ * or on a later line of a tight list item, can sit in a block of raw HTML, which drops its marker.
++ */
++function mustShow(scan: RawScan, edge: SelectionEdge, offset: number, side: "start" | "end"): boolean {
++  return edge.text.includes(RAW_COPY_PLACEHOLDER)
++    || lineOf(scan, side === "end" ? offset - 1 : offset) >= Math.max(edge.line, edge.endLine);
++}
++
+ /** The 0-based line of `offset`. */
+ function lineOf(scan: RawScan, offset: number): number {
+   let low = 0;
+@@ -106,19 +138,67 @@ function textEnd(source: string, scan: RawScan, index: number): number {
+   return slashes % 2 === 1 ? end - 1 : end;
+ }
+ 
++/** Whether a text can hold a bare web address. */
++const WEB_ADDRESS = /https?:\/\/|www\./iu;
++/** Where one can start as written; `_` before it can open emphasis, as in `_https://x_`. */
++const URL_START = /(?<![\p{L}\p{N}@/.-])(?<![\p{L}\p{N}]_+)(?:https?:\/\/|www\.)/giu;
++
++/** The index just after the Markdown that writes `url` at `at` (escapes and entities included), or -1. */
++function writtenEnd(text: string, at: number, url: string): number {
++  let index = at;
++  for (let shown = 0; shown < url.length;) {
++    const entity = entityAt(text, index);
++    if (entity && url.startsWith(entity.shown, shown)) {
++      index += entity.length;
++      shown += entity.shown.length;
++      continue;
++    }
++    if (text[index] === "\\" && text[index + 1] === url[shown]) index += 1;
++    if (text[index] !== url[shown]) return -1;
++    index += 1;
++    shown += 1;
++  }
++  return index;
++}
++
++/** What the whole document tells about a block: the URLs it shows, the reference labels it defines. */
++interface PageReferences {
++  readonly urls: ReadonlySet<string>;
++  readonly defines: (label: string) => boolean;
++}
++
++/** The index just after each bare URL of `text` that the page shows as one of `urls`, by its start. */
++function urlSpans(text: string, urls: ReadonlySet<string>): Map<number, number> {
++  const spans = new Map<number, number>();
++  if (urls.size === 0) return spans;
++  for (const { index } of text.matchAll(URL_START)) {
++    const end = Math.max(-1, ...[...urls].map((url) => writtenEnd(text, index, url)));
++    if (end > index) spans.set(index, end);
++  }
++  return spans;
++}
++
+ /**
+- * The [start, end) spans of the code spans (with the `{name}` of a role before one) and the inline
+- * math (`$...$`, `$$...$$`) of an inline text: a table cell, a heading, or the lines of one paragraph
+- * joined by line breaks (a construct can wrap over them). A marker never goes inside one.
++ * The [start, end) spans of the images, the autolinks, the bare URLs, the code spans (with the
++ * `{name}` of a role before one) and the inline math (`$...$`, `$$...$$`) of an inline text: a table
++ * cell, a heading, or the lines of one paragraph joined by line breaks (a construct can wrap over
++ * them). A marker never goes inside one.
+  */
+-function inlineConstructs(text: string): Array<[number, number]> {
++function inlineConstructs(text: string, page: PageReferences): Array<[number, number]> {
+   const found: Array<[number, number]> = [];
++  const addresses = urlSpans(text, page.urls);
+   for (let index = 0; index < text.length;) {
+     const char = text[index];
+     if (char === "\\") {
+       index += 2;
+       continue;
+     }
++    const link = addresses.get(index) ?? imageOrAutolinkEnd(text, index, page.defines);
++    if (link > index) {
++      found.push([index, link]);
++      index = link;
++      continue;
++    }
+     if (char === "`") {
+       let run = 1;
+       while (text[index + run] === "`") run += 1;
+@@ -151,16 +231,16 @@ function inlineConstructs(text: string): Array<[number, number]> {
+ 
+ // @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
+ /**
+- * An offset inside a code span, a role or inline math moves just outside that whole construct, also
+- * when the construct wraps over several lines of its paragraph (their container prefixes, `>` or the
+- * indentation of a list item, are not part of its text).
++ * An offset inside an image, an autolink, a bare URL, a code span, a role or inline math moves just
++ * outside that whole construct, also when the construct wraps over several lines of its paragraph
++ * (their container prefixes, `>` or the indentation of a list item, are not part of its text).
+  */
+-function outsideConstruct(scan: RawScan, offset: number, side: "start" | "end"): number {
++function outsideConstruct(scan: RawScan, offset: number, side: "start" | "end", page: PageReferences): number {
+   const line = scan.lines[lineOf(scan, offset)]!;
+   if (line.kind !== "para" && line.kind !== "atx" && line.kind !== "table") return offset;
+   const region = regionAt(scan, offset);
+   if (!region) return offset;
+-  const around = inlineConstructs(region.text)
++  const around = inlineConstructs(region.text, page)
+     .map(([start, end]) => [region.map[start]!, region.map[end]!] as const)
+     .find(([start, end]) => start < offset && offset < end);
+   return !around ? offset : side === "start" ? around[0] : around[1];
+@@ -263,8 +343,7 @@ function attempts(first: Boundary, last: Boundary): Attempt[] {
+ }
+ 
+ /** The rendered page without the marker elements and without the source line numbers. */
+-async function comparable(source: string): Promise<string> {
+-  const { html } = await renderMyst(source);
++function comparable(html: string): string {
+   return html
+     .replace(/<(span|div)\b[^>]*\bdata-okf-comment-(?:start|end)="[^"]*"[^>]*><\/\1>/gu, "")
+     .replace(/\sdata-(?:[a-z]+-)*line="[^"]*"/gu, "")
+@@ -315,17 +394,25 @@ export async function planNewThread(
+   let endOffset: number | undefined;
+   let startLine: number;
+   let endLine: number;
++  const shown: Array<"start" | "end"> = [];
+   if (selection.kind === "block") {
+     startLine = selection.line - 1;
+     endLine = Math.max(selection.line, selection.endLine) - 1;
+   } else {
+-    startOffset = selection.kind === "offsets" ? selection.start : edgeOffset(source, table, selection.start, "start");
+-    endOffset = selection.kind === "offsets" ? selection.end : edgeOffset(source, table, selection.end, "end");
++    startOffset = selection.kind === "offsets" ? selection.start : edgeOffset(source, scan, table, selection.start, "start");
++    endOffset = selection.kind === "offsets" ? selection.end : edgeOffset(source, scan, table, selection.end, "end");
+     exact = startOffset !== undefined && endOffset !== undefined;
+-    if (startOffset !== undefined) startOffset = outsideConstruct(scan, startOffset, "start");
+-    if (endOffset !== undefined) endOffset = outsideConstruct(scan, endOffset, "end");
++    const addressed = [startOffset, endOffset]
++      .some((offset) => offset !== undefined && WEB_ADDRESS.test(regionAt(scan, offset)?.text ?? ""));
++    const page = { urls: addressed ? await shownUrls(source) : new Set<string>(), defines: definedReferences(source) };
++    if (startOffset !== undefined) startOffset = outsideConstruct(scan, startOffset, "start", page);
++    if (endOffset !== undefined) endOffset = outsideConstruct(scan, endOffset, "end", page);
+     // An edge that was not found names its lines: only a selection of the page can miss one.
+     const edges = selection as Extract<CommentSelection, { kind: "range" }>;
++    if (selection.kind === "range") {
++      if (startOffset !== undefined && mustShow(scan, edges.start, startOffset, "start")) shown.push("start");
++      if (endOffset !== undefined && mustShow(scan, edges.end, endOffset, "end")) shown.push("end");
++    }
+     startLine = startOffset === undefined ? edges.start.line - 1 : lineOf(scan, startOffset);
+     endLine = endOffset === undefined
+       ? Math.max(edges.end.line, edges.end.endLine) - 1
+@@ -354,8 +441,10 @@ export async function planNewThread(
+     const read = await readThreadSource(after);
+     const made = read.threads.find((found) => found.id === thread.id);
+     if (!made || made.reason || read.threads.length !== threads.length + 1) continue;
+-    before ??= await comparable(source);
+-    if (await comparable(after) === before) return { edits, exact };
++    before ??= comparable((await renderMyst(source)).html);
++    const { html } = await renderMyst(after);
++    const dropped = shown.some((side) => attempt[side].kind === "inline" && !html.includes(`data-okf-comment-${side}="${thread.id}"`));
++    if (!dropped && comparable(html) === before) return { edits, exact };
+   }
+   return { refused: CANNOT_PLACE_COMMENT, exact };
+ }
+diff --git a/src/core/comments/inFileSource.ts b/src/core/comments/inFileSource.ts
+index 8905d73c..a095e7df 100644
+--- a/src/core/comments/inFileSource.ts
++++ b/src/core/comments/inFileSource.ts
+@@ -7,7 +7,7 @@
+ import { matchFrontmatterBlock } from "../frontmatter/frontmatterParse";
+ import { RAW_DIRECTIVES, scanSource } from "../mapping/rawCopyScan";
+ import { loadEngine, MYST_PARSE_OPTIONS, type MystEngine } from "../render/mystEngine";
+-import { prepareDollarAmounts } from "../render/mystInlineTransforms";
++import { bareUrls, prepareDollarAmounts } from "../render/mystInlineTransforms";
+ import type { MystNode } from "../render/mystNode";
+ import { findThreadComments, readThreads, type DocumentThread, type SeenComment, type SourceComment } from "./inFileThreads";
+ 
+@@ -111,6 +111,21 @@ async function parseThreadSource(source: string): Promise<ThreadSource> {
+   return { seen, threads: readThreads(source, seen) };
+ }
+ 
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++/** The bare addresses of the text of `source`, as the page shows them. */
++export async function shownUrls(source: string): Promise<Set<string>> {
++  const engine = await loadEngine();
++  const found = new Set<string>();
++  const visit = (node: MystNode, depth: number): void => {
++    if (node.type === "text") for (const url of bareUrls(node.value ?? "")) found.add(url.text);
++    const raw = node.type === "mystDirective" && !node.children?.length && !RAW_DIRECTIVES.has(node.name ?? "");
++    if (raw && node.value && depth < 8) visit(engine.mystParse(node.value, MYST_PARSE_OPTIONS), depth + 1);
++    for (const child of node.children ?? []) visit(child, depth);
++  };
++  visit(engine.mystParse(parserText(source).text, MYST_PARSE_OPTIONS), 0);
++  return found;
++}
++
+ /** The root's children, with the children of the `+++` wrapper in its place. */
+ function flatChildren(node: MystNode): MystNode[] {
+   return (node.children ?? []).flatMap((child) => child.type === "block" ? flatChildren(child) : [child]);
+diff --git a/src/core/export/exportContent.ts b/src/core/export/exportContent.ts
+index f7007e57..6ec950e0 100644
+--- a/src/core/export/exportContent.ts
++++ b/src/core/export/exportContent.ts
+@@ -178,6 +178,10 @@ function removeChrome(root: HtmlParent): void {
+       unwrap(element);
+       return;
+     }
++    // A comment highlight frames an image by attributes on the image itself: its button role goes too.
++    if (element.tagName === "img" && hasAnyAttribute(element, COMMENT_MARKS.slice(0, 1))) {
++      element.attrs = element.attrs.filter((entry) => entry.name !== "role" && entry.name !== "aria-haspopup");
++    }
+     stripAttributes(element);
+   });
+ }
+diff --git a/src/core/mapping/rawCopyAlignment.ts b/src/core/mapping/rawCopyAlignment.ts
+index de86cc2e..33f18bb4 100644
+--- a/src/core/mapping/rawCopyAlignment.ts
++++ b/src/core/mapping/rawCopyAlignment.ts
+@@ -9,6 +9,7 @@
+  */
+ 
+ import { diagramKindOfDirective } from "../render/diagramKinds";
++import { imageOrAutolinkEnd } from "./rawCopyInline";
+ import { RAW_COPY_PLACEHOLDER } from "./rawCopyKinds";
+ 
+ /** The source characters `start..end` (UTF-16 offsets, end excluded) a rendered character was written as. */
+@@ -61,7 +62,6 @@ const NAMED_ENTITIES: Readonly<Record<string, string>> = {
+   mdash: "—", ndash: "–",
+ };
+ const ATOMIC_INLINE_PATTERNS = [
+-  /^!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])/u,
+   /^\[\^[^\]\s]+\]/u,
+   /^\$[^$\n]+\$/u,
+   /^\{[\w:.+-]+\}(`+)(?:(?!\1)[^])+?\1(?!`)/u,
+@@ -78,6 +78,13 @@ function decodeEntity(entity: string): string | undefined {
+   return Number.isSafeInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : undefined;
+ }
+ 
++/** The entity written at `index`, as the text it shows and its source length, if there is one. */
++export function entityAt(text: string, index: number): { shown: string; length: number } | undefined {
++  const entity = ENTITY.exec(text.slice(index));
++  const shown = entity ? decodeEntity(entity[1]!) : undefined;
++  return entity && shown !== undefined ? { shown, length: entity[0].length } : undefined;
++}
++
+ /** The index just after the `)` that closes the `(` at `open`, or -1. */
+ function closingParenthesis(line: string, open: number): number {
+   let depth = 0;
+@@ -95,8 +102,6 @@ function blockContent(line: string): { from: number; to: number } | undefined {
+   if (/^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*\S/u.test(line) && !/^[ \t]*\[\^/u.test(line)) return undefined;
+   let from = 0;
+   let to = line.length;
+-  const footnote = /^[ \t]*\[\^[^\]\n]+\]:[ \t]*/u.exec(line);
+-  if (footnote) from = footnote[0].length;
+   for (let guard = 0; guard < 8; guard += 1) {
+     const rest = line.slice(from);
+     const quote = /^[ \t]{0,3}>[ \t]?/u.exec(rest);
+@@ -105,6 +110,11 @@ function blockContent(line: string): { from: number; to: number } | undefined {
+       if (/^\[![A-Za-z]+\][ \t]*$/u.test(line.slice(from))) return undefined;
+       continue;
+     }
++    const footnote = /^[ \t]*\[\^[^\]\n]+\]:[ \t]*/u.exec(rest);
++    if (footnote) {
++      from += footnote[0].length;
++      continue;
++    }
+     const list = /^[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)(?:\[[ xX]\](?:[ \t]+|$))?/u.exec(rest);
+     if (list) {
+       from += list[0].length;
+@@ -123,6 +133,33 @@ function blockContent(line: string): { from: number; to: number } | undefined {
+   return { from, to: Math.max(from, to) };
+ }
+ 
++/** Where an image starts: `![` or an `<img>` tag, in any case. */
++const IMAGE_OPEN = /^(?:!\[|<img(?=[\s/>]|$))/iu;
++
++/**
++ * The end offset of the image or `<img>` tag that starts at `from`, on the 1-based line `number`,
++ * and closes on a later line of its paragraph (their quote markers and indentation are not part of
++ * it), or -1.
++ */
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++function wrappedImageEnd(source: string, table: LineTable, from: number, number: number, lastLine: number): number {
++  let joined = source.slice(from, table.ends[number - 1]);
++  const lines = [{ at: 0, offset: from }];
++  for (let next = number + 1; next <= lastLine; next += 1) {
++    const text = source.slice(table.starts[next - 1], table.ends[next - 1]);
++    const prefix = /^(?:[ \t]*>)*[ \t]*/u.exec(text)![0].length;
++    if (prefix === text.length) break;
++    lines.push({ at: joined.length + 1, offset: table.starts[next - 1]! + prefix });
++    joined += `\n${text.slice(prefix)}`;
++    const end = imageOrAutolinkEnd(joined, 0);
++    if (end > 0) {
++      const line = [...lines].reverse().find((candidate) => candidate.at < end)!;
++      return line.offset + end - line.at;
++    }
++  }
++  return -1;
++}
++
+ /**
+  * The span of source of every rendered character of `rendered` (see {@link renderedCharacters}),
+  * read from the lines `firstLine..lastLine` (1-based, inclusive) of `source`; `undefined` when the
+@@ -140,6 +177,9 @@ export function alignRendered(
+   const fences: Fence[] = [];
+   let inComment = false;
+   let options: "none" | "lines" | "yaml" = "none";
++  // The 1-based line being read, and the offset an image that wraps over lines was read to.
++  let current = firstLine;
++  let resume = 0;
+   const lineAt = (number: number): string => source.slice(table.starts[number - 1], table.ends[number - 1]);
+ 
+   const take = (offset: number, length: number): void => {
+@@ -178,16 +218,24 @@ export function alignRendered(
+       }
+       if (want === RAW_COPY_PLACEHOLDER) {
+         const rest = line.slice(index, to);
+-        const construct = ATOMIC_INLINE_PATTERNS.map((pattern) => pattern.exec(rest)).find((match) => match !== null);
+-        if (construct) {
+-          take(offset + index, construct[0].length);
+-          index += construct[0].length;
+-        } else if ("*_~[]".includes(char) || char === "]") {
+-          index += 1;
+-        } else {
+-          return false;
++        // An image (nested brackets, parentheses in its URL, an `<img>` tag), else one of the patterns.
++        const opensImage = IMAGE_OPEN.test(rest);
++        const image = opensImage ? imageOrAutolinkEnd(rest, 0) : -1;
++        const length = image > 0 ? image
++          : ATOMIC_INLINE_PATTERNS.map((pattern) => pattern.exec(rest)).find((match) => match !== null)?.[0].length;
++        if (length) {
++          take(offset + index, length);
++          index += length;
++          continue;
+         }
+-        continue;
++        const wrapped = opensImage && !pipes ? wrappedImageEnd(source, table, offset + index, current, lastLine) : -1;
++        if (wrapped > 0) {
++          take(offset + index, wrapped - offset - index);
++          resume = wrapped;
++          return true;
++        }
++        // Else the syntax before the construct (a link's end, a tag, an entity, a cell border) is
++        // skipped below, as before any other character.
+       }
+       if (char === "`") {
+         let run = 1;
+@@ -260,7 +308,8 @@ export function alignRendered(
+         index += role[0].length;
+         continue;
+       }
+-      if ("*_~[]>".includes(char) || (pipes && char === "|")) {
++      // `!` opens an image shown as its text: a diagram file inside a sentence is a link.
++      if ("*_~[]>".includes(char) || (pipes && char === "|") || (want !== RAW_COPY_PLACEHOLDER && line.startsWith("![", index))) {
+         index += 1;
+         continue;
+       }
+@@ -269,6 +318,11 @@ export function alignRendered(
+     return true;
+   };
+ 
++  // A line as a table row reads it: without the markers of the quote it is in.
++  const rowAt = (number: number): string => lineAt(number).replace(/^(?:[ \t]{0,3}>[ \t]?)+/u, "");
++  const delimiter = (number: number): boolean => DELIMITER_ROW.test(rowAt(number)) && rowAt(number).includes("|");
++  const columns = (row: string): number => row.trim().replace(/^\||\|$/gu, "").split(/(?<!\\)\|/u).length;
++
+   // A body row of a table written without outer pipes: every line above it up to the delimiter row
+   // holds a pipe. Read from the source, so a frame of one row is enough.
+   const rows = new Map<number, boolean>();
+@@ -279,9 +333,8 @@ export function alignRendered(
+       found = rows.get(at);
+       if (found !== undefined) break;
+       walked.push(at);
+-      const above = at > 1 ? lineAt(at - 1) : "";
+-      if (!lineAt(at).includes("|") || !above.includes("|")) found = false;
+-      else if (DELIMITER_ROW.test(above)) found = true;
++      if (at === 1 || !rowAt(at).includes("|") || !rowAt(at - 1).includes("|")) found = false;
++      else if (delimiter(at - 1)) found = true;
+     }
+     for (const at of walked) rows.set(at, found);
+     return found;
+@@ -296,6 +349,11 @@ export function alignRendered(
+     const line = lineAt(number);
+     const offset = table.starts[number - 1]!;
+     let from = 0;
++    current = number;
++    if (resume > offset) {
++      if (resume < table.ends[number - 1]! && !inlineLine(line, offset, resume - offset, line.length, false)) return undefined;
++      continue;
++    }
+     if (inComment) {
+       const close = line.indexOf("-->");
+       if (close < 0) continue;
+@@ -337,11 +395,12 @@ export function alignRendered(
+       options = name === undefined && open[1]![0] !== ":" ? "none" : "lines";
+       continue;
+     }
+-    const pipes = /^[ \t]*\|/u.test(line) || /\|[ \t]*$/u.test(line)
+-      || (number > firstLine && DELIMITER_ROW.test(lineAt(number - 1)) && lineAt(number - 1).includes("|"))
+-      || (number < lastLine && DELIMITER_ROW.test(lineAt(number + 1)) && lineAt(number + 1).includes("|"))
++    const pipes = /^[ \t]*\|/u.test(rowAt(number)) || /\|[ \t]*$/u.test(line)
++      || (number > firstLine && delimiter(number - 1))
++      || (number < lastLine && delimiter(number + 1))
+       || bareRow(number);
+-    if (pipes && DELIMITER_ROW.test(line) && line.includes("|")) continue;
++    // The delimiter row shows nothing; one without outer pipes, below a header of as many cells.
++    if (delimiter(number) && (pipes || (number > 1 && rowAt(number - 1).includes("|") && columns(rowAt(number - 1)) === columns(rowAt(number))))) continue;
+     if (!markdownLine(line, offset, pipes)) return undefined;
+   }
+   return spans.length === rendered.length ? spans : undefined;
+diff --git a/src/core/mapping/rawCopyInline.ts b/src/core/mapping/rawCopyInline.ts
+index 339efd21..8243ec1a 100644
+--- a/src/core/mapping/rawCopyInline.ts
++++ b/src/core/mapping/rawCopyInline.ts
+@@ -67,6 +67,61 @@ function findClosing(text: string, open: number, to: number, opener: string, clo
+   return -1;
+ }
+ 
++/** The index just after the `)` that closes the link destination opened at `open`, or -1. */
++function destinationEnd(text: string, open: number): number {
++  let depth = 0;
++  for (let index = open; index < text.length; index += 1) {
++    const character = text[index]!;
++    // A quoted title and an angle destination can hold a parenthesis of their own.
++    const closer = (character === "\"" || character === "'") && isWhitespace(text[index - 1]) ? character
++      : character === "<" && index === open + 1 ? ">" : "";
++    if (character === "\\") index += 1;
++    else if (closer) {
++      const end = text.indexOf(closer, index + 1);
++      if (end < 0) return -1;
++      index = end;
++    } else if (character === "(") depth += 1;
++    else if (character === ")" && --depth === 0) return index + 1;
++  }
++  return -1;
++}
++
++const IMG_TAG = /^<img(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>/iu;
++
++/** A line that defines `[label]: target`, in a quote or on the line of a list item too. */
++const DEFINITION = /^[ \t>]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)?\[(?!\^)((?:\\.|[^\]\\])+)\]:/gmu;
++
++const referenceLabel = (label: string): string => label.trim().replace(/\s+/gu, " ").toLowerCase().toUpperCase();
++
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++/** Whether `source` defines a reference label, which makes `![label]` an image rather than text. */
++export function definedReferences(source: string): (label: string) => boolean {
++  const labels = new Set(Array.from(source.matchAll(DEFINITION), (match) => referenceLabel(match[1]!)));
++  return (label) => labels.has(referenceLabel(label));
++}
++
++/**
++ * The end of the image (`![alt](url)`, `![alt][label]`, `![label]`, `<img …>`) or the angle-bracket
++ * autolink that starts at `index`, or -1. A reference image is one only where `defines` its label.
++ */
++export function imageOrAutolinkEnd(text: string, index: number, defines: (label: string) => boolean = () => true): number {
++  if (text[index] === "<") {
++    const rest = text.slice(index);
++    const match = AUTOLINK.exec(rest) ?? IMG_TAG.exec(rest);
++    return match ? index + match[0].length : -1;
++  }
++  if (text[index] !== "!" || text[index + 1] !== "[") return -1;
++  const close = findClosing(text, index + 1, text.length, "[", "]");
++  if (close < 0) return -1;
++  if (text[close + 1] === "(") return destinationEnd(text, close + 1);
++  const second = text[close + 1] === "[" ? findClosing(text, close + 1, text.length, "[", "]") : -1;
++  if (text[close + 1] === "[" && second < 0) return -1;
++  // `![alt][label]` names its label second; `![label]` and `![label][]` in the first brackets.
++  const label = second > close + 2 ? text.slice(close + 2, second) : text.slice(index + 2, close);
++  if (!defines(label)) return -1;
++  return (second < 0 ? close : second) + 1;
++}
++
+ /** The end of an inline construct that is whole and adds nothing (math, image, autolink), or -1. */
+ function wholeConstructEnd(text: string, index: number, to: number): number {
+   const character = text[index];
+diff --git a/src/core/preview/styles/commentStyles.ts b/src/core/preview/styles/commentStyles.ts
+index 97f99344..365025a3 100644
+--- a/src/core/preview/styles/commentStyles.ts
++++ b/src/core/preview/styles/commentStyles.ts
+@@ -414,6 +414,21 @@ const COMMENT_REVIEW_POPOVER_CSS = `/* Review comments: a highlighted quote (or
+   text-decoration-color: var(--studio-descriptionForeground, currentColor);
+ }
+ 
++/* An image of the quoted passage has no text to color: an outline, which moves nothing, frames it. */
++#sphinx-myst-preview-content img[data-okf-comment-thread] {
++  outline: 4px solid var(--studio-editor-findMatchHighlightBackground, rgba(234, 92, 0, 0.33));
++  outline-offset: 1px;
++  cursor: pointer;
++}
++
++#sphinx-myst-preview-content img[data-okf-comment-thread][data-okf-comment-resolved="true"] {
++  outline: 2px dotted var(--studio-descriptionForeground, currentColor);
++}
++
++#sphinx-myst-preview-content img[data-okf-comment-thread]:focus-visible {
++  outline: 2px solid var(--studio-focusBorder, Highlight);
++}
++
+ #sphinx-myst-preview-content [data-okf-comment-badged] {
+   position: relative;
+ }
+@@ -730,6 +745,12 @@ html[data-okf-show-comments="false"] #sphinx-myst-preview-content .okf-comment[d
+   display: none;
+ }
+ 
++html[data-sphinx-preview-comments="off"] #sphinx-myst-preview-content img[data-okf-comment-thread],
++html[data-okf-show-comments="false"] #sphinx-myst-preview-content img[data-okf-comment-thread] {
++  outline: none;
++  cursor: inherit;
++}
++
+ /* Comments hidden (the Comments button off, or preview.showComments off): every review mark goes.
+    A highlight keeps its quoted text as plain text; badges and the Orphaned comments box are not
+    shown. The page script lets clicks and keys on them through and takes highlights out of the Tab
+diff --git a/src/core/render/commentMarkers.ts b/src/core/render/commentMarkers.ts
+index 1a43774d..42fba5cc 100644
+--- a/src/core/render/commentMarkers.ts
++++ b/src/core/render/commentMarkers.ts
+@@ -250,6 +250,19 @@ function markersOnly(paragraph: CommentMarkerNode): CommentMarkerNode[] | undefi
+   return markers;
+ }
+ 
++/**
++ * The image and the thread markers of a paragraph that holds nothing else, as blocks, else undefined.
++ * The parser lifts a paragraph that holds only an image to the bare image, which a marker beside the
++ * image prevents. The paragraphs of the document itself stay: the render wraps their images back.
++ */
++function imageAndMarkers(paragraph: CommentMarkerNode): CommentMarkerNode[] | undefined {
++  const children = paragraph.children ?? [];
++  const rest = children.filter((child) => !isThreadMarker(child));
++  if (rest.length !== 1 || rest[0].type !== "image" || children.length === 1) return undefined;
++  for (const marker of children.filter(isThreadMarker)) marker.data = { ...marker.data, hName: "div" };
++  return children;
++}
++
+ // @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
+ /**
+  * Review threads stored in the file: each marker becomes an empty hidden element that carries the
+@@ -262,7 +275,8 @@ export function convertThreadMarkers(node: CommentMarkerNode): void {
+   node.children = node.children.flatMap((child): CommentMarkerNode[] => {
+     if (child.type !== "html") {
+       convertThreadMarkers(child);
+-      return child.type === "paragraph" ? markersOnly(child) ?? [child] : [child];
++      if (child.type !== "paragraph") return [child];
++      return markersOnly(child) ?? (node.type === "root" ? undefined : imageAndMarkers(child)) ?? [child];
+     }
+     const single = commentText(child.value);
+     const bodies = single === undefined ? commentBodies(child.value) : [single];
+diff --git a/src/core/render/mystInlineTransforms.ts b/src/core/render/mystInlineTransforms.ts
+index 557a4fcf..ddcd65ef 100644
+--- a/src/core/render/mystInlineTransforms.ts
++++ b/src/core/render/mystInlineTransforms.ts
+@@ -175,6 +175,18 @@ function trimBareUrl(url: string): string {
+   return url.slice(0, end);
+ }
+ 
++/** The bare URLs of a text that {@link autolinkBareUrls} links, with their offsets. */
++export function bareUrls(value: string): Array<{ index: number; text: string }> {
++  const found: Array<{ index: number; text: string }> = [];
++  for (const match of value.matchAll(BARE_URL)) {
++    const before = match.index > 0 ? value[match.index - 1] : "";
++    if (before && /[\p{L}\p{N}_@/.-]/u.test(before)) continue;
++    const text = trimBareUrl(match[0]);
++    if (BARE_URL_HOST.test(text)) found.push({ index: match.index, text });
++  }
++  return found;
++}
++
+ // @implements_req SwRS-MDOKFSTUDIO-GFM-001
+ /**
+  * Links bare `http(s)://` and `www.` URLs in text, except inside links, references, code, math,
+@@ -190,18 +202,14 @@ export function autolinkBareUrls(node: MystNode): void {
+     const value = child.value;
+     const fragments: MystNode[] = [];
+     let offset = 0;
+-    for (const match of value.matchAll(BARE_URL)) {
+-      const before = match.index > 0 ? value[match.index - 1] : "";
+-      if (before && /[\p{L}\p{N}_@/.-]/u.test(before)) continue;
+-      const text = trimBareUrl(match[0]);
+-      if (!BARE_URL_HOST.test(text)) continue;
+-      if (match.index > offset) fragments.push({ type: "text", value: value.slice(offset, match.index) });
++    for (const { index, text } of bareUrls(value)) {
++      if (index > offset) fragments.push({ type: "text", value: value.slice(offset, index) });
+       fragments.push({
+         type: "link",
+         url: /^www\./iu.test(text) ? `https://${text}` : text,
+         children: [{ type: "text", value: text }],
+       });
+-      offset = match.index + text.length;
++      offset = index + text.length;
+     }
+     if (!fragments.length) return [child];
+     if (offset < value.length) fragments.push({ type: "text", value: value.slice(offset) });
+diff --git a/src/page/modules/commentPlacements.ts b/src/page/modules/commentPlacements.ts
+index b324696b..c9becba6 100644
+--- a/src/page/modules/commentPlacements.ts
++++ b/src/page/modules/commentPlacements.ts
+@@ -70,6 +70,7 @@ export function createCommentPlacements(
+ } {
+   // What the updates added, so removing it never searches the page (and works after a patch).
+   let marks: Element[] = [];
++  let images: Element[] = []; // carry the highlight as attributes
+   let badges: Element[] = [];
+   let badgedBlocks = new Set<Element>();
+   let orphans: { box: Element; title: Element; entries: OrphanEntry[] } | undefined;
+@@ -162,6 +163,26 @@ export function createCommentPlacements(
+     return changed;
+   };
+ 
++  // @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++  // An image is never wrapped: the attributes of a highlight go on it, and the stylesheet draws its
++  // frame as an outline, which moves nothing.
++  const updateImages = (threads: readonly PageCommentThread[], places: ThreadPlace[]): void => {
++    const wanted = new Map<Element, PageCommentThread>();
++    places.forEach((place, index) => {
++      if (place.kind === "mark") for (const image of place.images ?? []) wanted.set(image, threads[index]!);
++    });
++    for (const image of images) {
++      if (wanted.has(image)) continue;
++      for (const name of [MARK, RESOLVED, "tabindex", "role", "aria-haspopup"]) image.removeAttribute(name);
++    }
++    images = [...wanted.keys()];
++    for (const [image, thread] of wanted) {
++      paintAttribute(image, MARK, thread.id);
++      paintResolved(image, thread.resolved);
++      paintMark(image);
++    }
++  };
++
+   // A badge has no text, so a block keeps its text content (headings, edit offsets); the stylesheet
+   // draws it.
+   const newBadge = (id: string, after: boolean): Element => {
+@@ -303,11 +324,12 @@ export function createCommentPlacements(
+     update(threads) {
+       const places = planThreads(document, threads, new Set<Node>(marks));
+       const marked = updateMarks(threads, places);
++      updateImages(threads, places);
+       const badged = updateBadges(threads, places);
+       updateOrphans(threads.filter((_thread, index) => places[index]!.kind === "orphan"));
+       return marked || badged;
+     },
+-    marks: () => marks,
+-    holders: () => [...marks, ...badges, ...(orphans?.entries.map((entry) => entry.element) ?? [])],
++    marks: () => [...marks, ...images],
++    holders: () => [...marks, ...images, ...badges, ...(orphans?.entries.map((entry) => entry.element) ?? [])],
+   };
+ }
+diff --git a/src/page/modules/commentPlan.ts b/src/page/modules/commentPlan.ts
+index d764ac9b..7803cd15 100644
+--- a/src/page/modules/commentPlan.ts
++++ b/src/page/modules/commentPlan.ts
+@@ -18,6 +18,8 @@ export const ORPHAN = "data-okf-comment-orphan";
+ export const POPOVER = "data-okf-comment-popover";
+ /** The attributes of the hidden elements the render makes of the markers of a thread. */
+ const MARKER_ATTRIBUTES = [["start", "data-okf-comment-start"], ["end", "data-okf-comment-end"]] as const;
++/** Matches the hidden element of a marker. */
++export const MARKER_ELEMENTS = MARKER_ATTRIBUTES.map(([, attribute]) => `[${attribute}]`).join(", ");
+ 
+ const SKIP = "pre, code, script, style, textarea, svg, .katex, .math, .math-inline, .math-display, "
+   + ".myst-mermaid-figure, .myst-plantuml-figure, .myst-vega-figure, .myst-diagram-figure, [data-okf-properties], "
+@@ -69,7 +71,8 @@ export interface MarkPiece {
+ }
+ 
+ export type ThreadPlace =
+-  | { kind: "mark"; pieces: MarkPiece[] }
++  /** `images` take the highlight themselves: they hold no text to wrap. */
++  | { kind: "mark"; pieces: MarkPiece[]; images?: Element[] }
+   | { kind: "badge"; block: Element; after: boolean }
+   | { kind: "orphan" };
+ 
+@@ -113,13 +116,21 @@ const markerOf = (node: Node): { end: "start" | "end"; id: string } | undefined
+   return undefined;
+ };
+ 
+-/** Where a marker sits among the runs of a walk: the run, and the offset in its text. */
++/** Where a marker sits in a walk: the run, the offset in its text, and its turn among markers and images. */
+ interface MarkerPosition {
+   run: number;
+   offset: number;
++  order: number;
+ }
+ type Markers = Map<string, MarkerPosition>;
+ 
++/** What a walk of the content hears of besides its text. */
++interface Found {
++  starts: Markers;
++  ends: Markers;
++  images: Array<{ element: Element; order: number }>;
++}
++
+ const runOf = (members: Node[], breaks: number[]): TextRun => {
+   const offsets = new Map<Node, number>();
+   let text = "";
+@@ -174,9 +185,10 @@ export function planThreads(
+ 
+   const known = new Map<Node, TextRun>(); // by first node: nested blocks share their runs
+   const walked = new Map<Element, TextRun[]>();
+-  /** The runs of a block in document order; `markers` also hears where each marker element sits. */
+-  const walkRuns = (block: Element, markers?: { starts: Markers; ends: Markers }): TextRun[] => {
++  /** The runs of a block in document order; `markers` also hears where each marker and image sits. */
++  const walkRuns = (block: Element, markers?: Found): TextRun[] => {
+     const found: TextRun[] = [];
++    let order = 0;
+     const skipped = (element: Element): boolean => markers ? skippedBetweenMarkers(element) : element.matches(SKIP);
+     const walk = (node: Node): void => {
+       let members: Node[] = [];
+@@ -198,7 +210,7 @@ export function planThreads(
+         if (marker) {
+           const positions = marker.end === "start" ? markers?.starts : markers?.ends;
+           if (positions && !positions.has(marker.id) && !(child as Element).closest("[data-okf-sbs-card]")) {
+-            positions.set(marker.id, { run: found.length, offset: length });
++            positions.set(marker.id, { run: found.length, offset: length, order: order++ });
+           }
+           if (members.length > 0) breaks.push(length);
+           bridged = members.length > 0;
+@@ -212,7 +224,10 @@ export function planThreads(
+         } else {
+           end();
+           bridged = false;
+-          if (child.nodeType === 1 && !skipped(child as Element)) walk(child);
++          if (child.nodeType !== 1) continue;
++          if (markers && (child as Element).tagName.toUpperCase() === "IMG") {
++            markers.images.push({ element: child as Element, order: order++ });
++          } else if (!skipped(child as Element)) walk(child);
+         }
+       }
+       end();
+@@ -228,10 +243,10 @@ export function planThreads(
+     return found;
+   };
+ 
+-  let content: { runs: TextRun[]; starts: Markers; ends: Markers } | undefined;
++  let content: (Found & { runs: TextRun[] }) | undefined;
+   const readContent = (): NonNullable<typeof content> => {
+     if (content) return content;
+-    const markers = { starts: new Map<string, MarkerPosition>(), ends: new Map<string, MarkerPosition>() };
++    const markers: Found = { starts: new Map(), ends: new Map(), images: [] };
+     const root = document.getElementById?.("sphinx-myst-preview-content") ?? document.body;
+     content = { runs: walkRuns(root, markers), ...markers };
+     return content;
+@@ -269,10 +284,12 @@ export function planThreads(
+     return out;
+   };
+ 
++  const taken = new Set<Element>(); // images an earlier thread highlights
++
+   // @implements_req SwRS-MDOKFSTUDIO-REVIEW-227
+-  /** The text between the two marker elements of a thread of the document. */
++  /** The text and the images between the two marker elements of a thread of the document. */
+   const between = (thread: PageCommentThread): ThreadPlace | undefined => {
+-    const { runs, starts, ends } = readContent();
++    const { runs, starts, ends, images } = readContent();
+     const start = starts.get(thread.id);
+     const stop = ends.get(thread.id);
+     if (!start || !stop) return undefined;
+@@ -292,7 +309,12 @@ export function planThreads(
+     }
+     pieces = trimmed(pieces);
+     for (const piece of pieces) claim(piece.run, piece.offset, piece.offset + piece.length);
+-    return pieces.length > 0 ? { kind: "mark", pieces } : undefined;
++    // @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++    const pictures = images
++      .filter(({ element, order }) => order > start.order && order < stop.order && !taken.has(element))
++      .map(({ element }) => element);
++    for (const picture of pictures) taken.add(picture);
++    return pieces.length + pictures.length > 0 ? { kind: "mark", pieces, images: pictures } : undefined;
+   };
+ 
+   // @implements_req SwRS-MDOKFSTUDIO-REVIEW-017
+diff --git a/src/page/modules/widthMode.ts b/src/page/modules/widthMode.ts
+index bfff82d5..66f7b6c9 100644
+--- a/src/page/modules/widthMode.ts
++++ b/src/page/modules/widthMode.ts
+@@ -1,3 +1,4 @@
++import { MARKER_ELEMENTS } from "./commentPlan";
+ import { createWidthVerdicts } from "./widthVerdicts";
+ 
+ export interface WidthModeContext {
+@@ -279,8 +280,10 @@ export function installWidthMode(
+     // document is cheap and causes no attribute churn.
+     const holders = new Set<Element>();
+     for (const child of Array.from(content.children)) {
+-      const only = child.childElementCount === 1 ? child.firstElementChild : null;
+-      if (child.tagName === "P" && only && only.tagName === "IMG" && (child.textContent ?? "").trim() === "") {
++      // The hidden elements of comment markers beside the image are not part of the paragraph.
++      const shown = Array.from(child.children ?? []).filter((element) => !element.matches?.(MARKER_ELEMENTS));
++      const only = shown.length === 1 ? shown[0] : undefined;
++      if (child.tagName === "P" && only?.tagName === "IMG" && (child.textContent ?? "").trim() === "") {
+         holders.add(child);
+       }
+     }
+diff --git a/src/page/modules/widthVerdicts.ts b/src/page/modules/widthVerdicts.ts
+index 0832ed31..8a9ae97d 100644
+--- a/src/page/modules/widthVerdicts.ts
++++ b/src/page/modules/widthVerdicts.ts
+@@ -36,6 +36,8 @@ const FLOAT_HEIGHT = "--sphinx-preview-toolbar-float-height";
+  * the mark of a block an incoming change meets (no style rule reads it).
+  */
+ const NOT_CONTENT = new Set<string>([...SOURCE_POSITION_ATTRIBUTES, BADGED, "data-sphinx-preview-changed"]);
++/** What a comment highlight writes on an image it frames (commentPlacements.ts): it sizes nothing. */
++const IMAGE_MARK = new Set<string>([MARK, "data-okf-comment-resolved", "tabindex", "role", "aria-haspopup"]);
+ 
+ export interface WidthVerdicts {
+   /** Of `wrappers`, those whose verdict of the last measure still holds. */
+@@ -54,8 +56,9 @@ const contentOf = (node: Node): string => {
+   const inner = (): string => Array.from(element.childNodes ?? [], contentOf).join("");
+   if (element.tagName === "MARK" && element.hasAttribute(MARK)) return inner();
+   if (element.tagName === "BUTTON" && element.hasAttribute(BADGE) && !element.hasAttribute(BADGE_AFTER)) return "";
++  const marked = element.tagName === "IMG" && element.hasAttribute(MARK);
+   const attributes = Array.from(element.attributes ?? [])
+-    .filter((attribute) => !NOT_CONTENT.has(attribute.name))
++    .filter((attribute) => !NOT_CONTENT.has(attribute.name) && !(marked && IMAGE_MARK.has(attribute.name)))
+     .map((attribute) => ` ${attribute.name}=${JSON.stringify(attribute.value)}`);
+   return `<${element.tagName}${attributes.join("")}>${inner()}</>`;
+ };
+diff --git a/test/core/comments/inFilePlacement.test.ts b/test/core/comments/inFilePlacement.test.ts
+index f3aad740..cb0a63f1 100644
+--- a/test/core/comments/inFilePlacement.test.ts
++++ b/test/core/comments/inFilePlacement.test.ts
+@@ -294,6 +294,179 @@ test("a code span, a role or inline math wrapped over two lines also takes its m
+   }
+ });
+ 
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("an end inside an image, an autolink or a bare URL goes just outside all of it, in any container", async () => {
++  const forms = [
++    "![alt text](a.png)", "![alt [two] text](a_(1).png \"T (x)\")", "![alt text][pic]", "![alt\ntext](a.png)",
++    "<https://example.com/x>", "<ada@example.com>", "https://example.com/x", "www.example.com/x",
++    "<img src=\"a.png\" alt=\"alt text\">",
++  ];
++  const definitions = "\n[pic]: a.png\n";
++  for (const whole of forms) {
++    // A point in the middle of the construct, found whatever its form.
++    const inside = /text|example/u.exec(whole)![0];
++    const contexts = [`Intro.\n\nSee ${whole} now.\n`, `Intro.\n\n- see ${whole} now\n- other\n`];
++    // A construct over two lines fits no table cell.
++    if (!whole.includes("\n")) contexts.push(`Intro.\n\n| A | B |\n| --- | --- |\n| x ${whole} y | z |\n`);
++    contexts.push(`Intro.\n\n:::{note}\nSee ${whole} now.\n:::\n`);
++    for (const context of contexts) {
++      const source = context + (whole.includes("[pic]") ? definitions : "");
++      const at = source.indexOf(whole);
++      const middle = at + whole.indexOf(inside) + 2;
++      const ending = await place(source, { kind: "offsets", start: at - 2, end: middle });
++      assert.ok(ending.includes(`${whole}${E}`), `${JSON.stringify(ending)}: the end is after ${whole}`);
++      await assertUnchanged(source, ending);
++      const starting = await place(source, { kind: "offsets", start: middle, end: at + whole.length + 2 });
++      assert.ok(starting.includes(`${S}${whole}`), `${JSON.stringify(starting)}: the start is before ${whole}`);
++      await assertUnchanged(source, starting);
++    }
++  }
++});
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("a reference image is one only where its label is defined: other bracketed words stay words", async () => {
++  const rows: Array<[string, string, string, string]> = [
++    ["Really![citation needed] ok.\n", "Really", "needed", "[citation needed" + E + "] ok."],
++    ["Wow![sic][] more.\n", "Wow", "sic", "![sic" + E + "][]"],
++    ["See ![the pic] now.\n\n[The  Pic]: a.png\n", "See", "the", "![the pic]" + E + " now."],
++    ["See ![a plan][pic] now.\n\n> [pic]: a.png\n", "See", "plan", "![a plan][pic]" + E + " now."],
++  ];
++  for (const [source, from, to, expected] of rows) {
++    const after = await place(source, around(source, from, to));
++    assert.ok(after.includes(expected), `${JSON.stringify(after)} holds ${JSON.stringify(expected)}`);
++    await assertUnchanged(source, after);
++  }
++});
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("an image or a link that opens a line, a cell or a link, or fills its block, still takes inline markers", async () => {
++  const cell = (body: string) => `Intro.\n\n| A | B |\n| --- | --- |\n| ${body} | z |\n`;
++  const rows: Array<[string, string, string]> = [
++    [cell("![alt](a.png)"), "![alt](a.png)", `| ${S}![alt](a.png)${E} |`],
++    [cell("<https://example.com/x> y"), "<https://example.com/x>", `| ${S}<https://example.com/x>${E} y |`],
++    ["- one\n- ![alt](a.png)\n", "![alt](a.png)", `- one${S}\n- ![alt](a.png)${E}`],
++    ["Intro.\n\n![alt](a.png)\n\nAfter.\n", "![alt](a.png)", `Intro.${S}\n\n![alt](a.png)${E}`],
++    ["Intro.\n\n> ![alt](a.png)\n", "![alt](a.png)", `Intro.${S}\n\n> ![alt](a.png)${E}`],
++    ["Intro.\n\n:::{note}\n![alt](a.png)\n:::\n", "![alt](a.png)", `Intro.${S}\n\n:::{note}\n![alt](a.png)${E}`],
++    ["Intro.\n\nSee [![alt](a.png)](b.md) now.\n", "![alt](a.png)", `See [${S}![alt](a.png)${E}](b.md) now.`],
++    ["See [go https://example.com/x](b.md) now.\n", "https://example.com/x", `go ${S}https://example.com/x${E}](b.md)`],
++  ];
++  for (const [source, whole, expected] of rows) {
++    const after = await place(source, around(source, whole));
++    assert.ok(after.includes(expected), `${JSON.stringify(after)} holds ${JSON.stringify(expected)}`);
++    await assertUnchanged(source, after);
++  }
++});
++
++/** A range as the page posts it: both ends in the element of `line`..`endLine` whose text is `text`. */
++const posted = (line: number, endLine: number, text: string, start: number, end: number): CommentSelection =>
++  ({ kind: "range", start: edge(line, text, start, endLine), end: edge(line, text, end, endLine) });
++
++// The texts and offsets are those the preview posts; U+E000 stands for an image or another atomic inline.
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("a page selection beside an image, a URL, a wrapped item, a table or a footnote takes inline markers", async () => {
++  const para = (written: string) => `Intro.\n\nSee ${written} now.\n`;
++  const seeing = (written: string, text: string, end: number, expected = `${written}${E}`, endLine = 3): [string, CommentSelection, string] =>
++    [para(written), posted(3, endLine, text, 0, end), expected];
++  const grid = (first: string, second: string) => `\n\n\nStep\nLook\n\n\n\n\n${first}\n${second}\n\n\n`;
++  const cells = grid("Login", "here now");
++  const rows: Array<[string, CommentSelection, string]> = [
++    // Another cell of the table starts with an image.
++    ["Intro.\n\n| Step | Look |\n| --- | --- |\n| Login | ![alt](a.png) |\n", posted(3, 5, grid("Login", ""), 17, 22),
++      `| ${S}Login${E} | ![alt](a.png) |`],
++    // Markup before the image.
++    seeing("[docs](b.md) ![i](a.png)", "See docs  now.", 10),
++    seeing("[![i](a.png)](b.md) [![j](a.png)](c.md)", "See   now.", 7, `[![j](a.png)${E}](c.md)`),
++    seeing("<a href=b.md><img src=a.png alt=i></a>", "See  now.", 5, `<img src=a.png alt=i>${E}</a>`),
++    seeing("x<br>![i](a.png)", "See x now.", 6),
++    seeing("&nbsp;![i](a.png)", "See   now.", 6),
++    seeing("x\\\n![i](a.png)", "See x\n now.", 7, `![i](a.png)${E}`, 4),
++    // An <img> in uppercase or over two lines, an image label over two lines.
++    seeing("<IMG SRC=\"a.png\" ALT=\"alt\">", "See  now.", 5),
++    seeing("<img src=\"a.png\"\nalt=\"alt\">", "See  now.", 5, undefined, 4),
++    seeing("![alt\ntext](a.png)", "See  now.", 5, undefined, 4),
++    // A URL before what ends it, and inside underscore emphasis.
++    seeing("https://e.org/x\\\nnext", "See https://e.org/x\nnext now.", 19, `https://e.org/x${E}\\`, 4),
++    seeing("_https://e.org/x_", "See https://e.org/x now.", 15, `_https://e.org/x${E}_`),
++    ["See https://e.org/x[^1] now.\n\n[^1]: The note.\n", posted(1, 1, "See https://e.org/x now.", 0, 19),
++      `https://e.org/x${E}[^1] now.`],
++    // A diagram image in a sentence is shown as a link with the image's label.
++    ["Intro.\n\nSee ![alt text](d.mmd) now.\n", posted(3, 3, "See alt text now.", 0, 16), `![alt text](d.mmd) now${E}.`],
++    // The page names a tight list item by its first line.
++    ["Intro.\n\n- see this\n  more words\n- other\n", posted(3, 3, "see this\nmore words", 9, 19),
++      `- see this${S}\n  more words${E}\n- other`],
++    // A table without outer pipes, and a table in a quote.
++    ["Intro.\n\nStep | Look\n--- | ---\nLogin | here now\n", posted(3, 5, cells, 23, 31), `Login | ${S}here now${E}`],
++    ["Intro.\n\n> | Step | Look |\n> | --- | --- |\n> | Login | here now |\n", posted(3, 5, cells, 23, 31),
++      `> | Login | ${S}here now${E} |`],
++    // A footnote definition: the page posts its back link with its text.
++    ["Intro.\n\nx[^1]\n\n[^1]: see here now\n", posted(5, 5, "see here now ↩", 4, 12), `[^1]: see ${S}here now${E}`],
++    ["Intro.\n\nx[^1]\n\n[^1]: see ![alt](a.png)\n", posted(5, 5, "see  ↩", 0, 5), `see ![alt](a.png)${E}`],
++    ["Intro.\n\n> x[^1]\n>\n> [^1]: see <https://e.org/x>\n", posted(5, 5, "see https://e.org/x ↩", 0, 17),
++      `see <https://e.org/x>${E}`],
++  ];
++  for (const [source, selection, expected] of rows) {
++    const after = await place(source, selection);
++    assert.ok(after.includes(expected), `${JSON.stringify(after)} holds ${JSON.stringify(expected)}`);
++    await assertUnchanged(source, after);
++  }
++});
++
++// A block of raw HTML drops the marker elements inside it: such a marker would leave no highlight.
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("words under a tag line that opens a block of raw HTML widen around it, never markers inside it", async () => {
++  const under = "\ncaption words";
++  const rows: Array<[string, CommentSelection, string]> = [
++    ["Intro.\n\n<img src=\"a.png\">\ncaption words\n\nAfter.\n", posted(3, 4, under, 10, 15),
++      `${S}\n\n<img src="a.png">\ncaption words\n\n${E}`],
++    ["Intro.\n\n> <img src=\"a.png\">\n> caption words\n\nAfter.\n", posted(3, 4, under, 2, 15),
++      `${S}\n> <img src="a.png">\n> caption words\n${E}`],
++    ["Intro.\n\n- <img src=\"a.png\">\n  caption words\n\n- two\n", posted(3, 3, under, 2, 15),
++      `${S}\n- <img src="a.png">\n  caption words\n\n- two\n${E}`],
++    // The page names a tight list item by its first line.
++    ["Intro.\n\n- <img src=\"a.png\">\n  caption words\n- two\n", posted(3, 3, under, 2, 9),
++      `${S}\n- <img src="a.png">\n  caption words\n- two\n${E}`],
++    ["Intro.\n\n- <span>\n  caption words\n- two\n", posted(3, 3, "\ncaption words", 1, 8),
++      `${S}\n- <span>\n  caption words\n- two\n${E}`],
++  ];
++  // A plain reader keeps the blank lines around a block of raw HTML, which show nothing.
++  const lines = (html: string): string => html.replace(/\n{2,}/gu, "\n");
++  for (const [source, selection, expected] of rows) {
++    const after = await place(source, selection);
++    assert.ok(after.includes(expected), `${JSON.stringify(after)} holds ${JSON.stringify(expected)}`);
++    assert.equal(await studio(after), await studio(source), `Studio page of ${JSON.stringify(after)}`);
++    assert.equal(lines(plain(after)), lines(plain(source)), `CommonMark page of ${JSON.stringify(after)}`);
++  }
++});
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("a footnote of one word or one image, and an img tag that is a block of its own, widen (known limit)", async () => {
++  // A plain CommonMark reader takes such a footnote line for a link reference definition, and an
++  // HTML block keeps its lines as they are: no marker fits beside either.
++  const rows: Array<[string, string, string]> = [
++    ["x[^1]\n\n[^1]: ![alt](a.png)\n", "alt", `${S}\n[^1]: ![alt](a.png)\n${E}`],
++    ["x[^1]\n\n[^1]: <https://example.com/x>\n", "example", `${S}\n[^1]: <https://example.com/x>\n${E}`],
++    ["x[^1]\n\n[^1]: Word.\n", "Word", `${S}\n[^1]: Word.\n${E}`],
++    ["Intro.\n\n> <img src=\"a.png\" alt=\"alt\">\n", "alt", `${S}\n> <img src="a.png" alt="alt">\n${E}`],
++    // The widening takes in the whole quote, note or loose list around the definition or the tag.
++    ["> x[^1]\n>\n> [^1]: <https://example.com/x>\n", "example", `${S}\n> x[^1]\n>\n> [^1]: <https://example.com/x>\n${E}`],
++    ["Intro.\n\n:::{note}\nbefore\n\n<img src=\"a.png\" alt=\"alt\">\n\nbehind\n:::\n", "alt",
++      `${S}\n:::{note}\nbefore\n\n<img src="a.png" alt="alt">\n\nbehind\n:::\n${E}`],
++    ["Intro.\n\n- one\n\n  <img src=\"a.png\" alt=\"alt\">\n\n- three\n", "alt",
++      `${S}\n- one\n\n  <img src="a.png" alt="alt">\n\n- three\n${E}`],
++  ];
++  for (const [source, from, expected] of rows) {
++    const after = await place(source, around(source, from));
++    assert.ok(after.includes(expected), `${JSON.stringify(after)} holds ${JSON.stringify(expected)}`);
++    assert.equal(plain(after), plain(source));
++  }
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S3
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
+ test("a passage over several blocks puts its thread block below the last one and the thread blocks there", async () => {
+diff --git a/test/core/export/htmlExport.test.ts b/test/core/export/htmlExport.test.ts
+index 204726f5..4e358349 100644
+--- a/test/core/export/htmlExport.test.ts
++++ b/test/core/export/htmlExport.test.ts
+@@ -313,6 +313,18 @@ test("a THREAD chip with its popover, a TODO chip, source-mapping attributes and
+   assert.doesNotMatch(body, /data-sphinx-source|data-sphinx-preview-block|tabindex|TODO|popover|<button|fold<|data-okf-comment/u);
+ });
+ 
++// @tests_req SwRS-MDOKFSTUDIO-TOOLBAR-137#S1
++test("an image framed by a comment highlight is exported without the highlight and its button role", () => {
++  const { html } = build(
++    '<p><img src="data:image/png;base64,AAAA" alt="framed" data-okf-comment-thread="t1" data-okf-comment-resolved="true" '
++    + 'tabindex="0" role="button" aria-haspopup="dialog"><img src="data:image/png;base64,AAAA" alt="own" role="presentation"></p>',
++  );
++  const body = bodyOf(html);
++  assert.match(body, /alt="framed"/u);
++  assert.match(body, /role="presentation"/u);
++  assert.doesNotMatch(body, /data-okf-comment|tabindex|role="button"|aria-haspopup/u);
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-FMSCHEMA-091#S1
+ test("the Description column stays and the editing data goes, whatever the toggle state of the page", () => {
+   const { html } = build(
+diff --git a/test/core/mapping/rawCopy.test.ts b/test/core/mapping/rawCopy.test.ts
+index 1854272f..9909dfe7 100644
+--- a/test/core/mapping/rawCopy.test.ts
++++ b/test/core/mapping/rawCopy.test.ts
+@@ -115,6 +115,17 @@ test("a table in an admonition and an admonition in a list item map to their own
+   assert.equal(copyRaw(list, { text: "item" }, { text: "inside", offset: "end" }), "item\n\n  :::{note}\n  inside");
+ });
+ 
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-273#S1
++test("words of a table in a quote or without outer pipes map to their own characters", async () => {
++  for (const source of [
++    "> | a | b |\n> |---|---|\n> | one two | z |\n",
++    "a | b\n--- | ---\none two | z\n",
++  ]) {
++    const page = await renderPage(source);
++    assert.equal(copyRaw(page, { text: "one" }, { text: "two", offset: "end" }), "one two", source);
++  }
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-BLOCK-273#S1
+ test("a block inside a tab item is read through the tab item's frame", async () => {
+   const source = "::::{tab-set}\n:::{tab-item} One\nTab para **x** end.\n:::\n:::{tab-item} Two\nSecond.\n:::\n::::\n";
+@@ -199,6 +210,16 @@ test("an image, an inline formula and a role inside a paragraph are copied as th
+   assert.equal(copyRaw(page, { text: "target", offset: 2 }, { text: "here.", offset: "end" }), "{ref}`target` and ![alt](a.png \"t\") and $x^2$ here.");
+ });
+ 
++// @tests_req SwRS-MDOKFSTUDIO-BLOCK-274#S1
++test("an image with brackets in its text or parentheses in its address, and an img tag, are copied whole", async () => {
++  const image = (element: Parameters<typeof hasClass>[0]): boolean => element.tagName === "img";
++  for (const whole of ["![a [b] c](a_(1).png)", "<img src=\"a.png\" alt=\"x > y\">"]) {
++    const page = await renderPage(`See ${whole} here.\n`);
++    assert.equal(copyRaw(page, { element: image, at: "before" }, { text: "here.", offset: "end" }), `${whole} here.`, whole);
++    assert.equal(copyRaw(page, { text: "See" }, { element: image, at: "after" }), `See ${whole}`, whole);
++  }
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-BLOCK-274#S1
+ test("an abbreviation role is copied as its whole construct, its title included", async () => {
+   const source = "Use {abbr}`HTML (markup)` now.\n";
+diff --git a/test/core/preview/commentStyles.test.ts b/test/core/preview/commentStyles.test.ts
+index e4426329..00992ffb 100644
+--- a/test/core/preview/commentStyles.test.ts
++++ b/test/core/preview/commentStyles.test.ts
+@@ -11,9 +11,9 @@ import { COMMENT_CSS } from "../../../src/core/preview/styles/commentStyles";
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-143#S6
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-028#S2
+ test("the comment stylesheet joined from its parts equals the pinned text", () => {
+-  assert.equal(Buffer.byteLength(COMMENT_CSS, "utf8"), 24971);
++  assert.equal(Buffer.byteLength(COMMENT_CSS, "utf8"), 25817);
+   assert.equal(
+     createHash("sha256").update(COMMENT_CSS, "utf8").digest("hex"),
+-    "8e9d771a2e2b23e0ea34d30ab1d824631be8f5ce76ed5bb510b5d8f1c617a7ed",
++    "9b22f4985333e615d25b0c69075c6473edea8a7c918b4ce7d823103f1a0f7d88",
+   );
+ });
+diff --git a/test/core/render/commentMarkers.test.ts b/test/core/render/commentMarkers.test.ts
+index ad23fc0d..d87f8ca8 100644
+--- a/test/core/render/commentMarkers.test.ts
++++ b/test/core/render/commentMarkers.test.ts
+@@ -321,6 +321,32 @@ test("a THREAD without a valid message, or inside a paragraph, stays an ordinary
+   assert.equal(findElements(inline.doc, (e) => hasClass(e, "okf-chip--thread")).length, 0);
+ });
+ 
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("an image that fills its block renders the same with markers around it, in any container", async () => {
++  const start = "<!-- COMMENT:t_1:start -->";
++  const end = "<!-- COMMENT:t_1:end -->";
++  const bare = (html: string): string => html
++    .replace(/<(span|div) hidden data-okf-comment-(?:start|end)="t_1"><\/\1>/gu, "")
++    .replace(/\sdata-(?:[a-z]+-)*line="[^"]*"/gu, "")
++    .replace(/>\s+</gu, "><")
++    .trim();
++  // [before the line of the image, the start of that line, after the image]: the start marker ends
++  // the line of text before the block, as the planner writes it.
++  for (const [before, opening, after] of [
++    ["Intro.\n\n- one", "\n- ", "\n"],
++    ["Intro.", "\n\n> ", "\n"],
++    ["Intro.", "\n\n:::{note}\n", "\n:::\n"],
++    ["Term", "\n: ", "\n"],
++  ] as const) {
++    const source = `${before}${opening}![alt](a.png)${after}`;
++    const { doc, html } = await render(`${before}${start}${opening}![alt](a.png)${end}${after}`);
++    assert.equal(bare(html), bare((await render(source)).html), source);
++    for (const side of ["start", "end"]) {
++      assert.equal(findElements(doc, (e) => attribute(e, `data-okf-comment-${side}`) === "t_1").length, 1, html);
++    }
++  }
++});
++
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-133#S6
+ // @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S7
+ test("review thread markers become empty hidden elements and a thread block renders nothing", async () => {
+diff --git a/test/page/commentInContainerInChromium.test.ts b/test/page/commentInContainerInChromium.test.ts
+index c8590bcc..483384c7 100644
+--- a/test/page/commentInContainerInChromium.test.ts
++++ b/test/page/commentInContainerInChromium.test.ts
+@@ -5,6 +5,8 @@
+  * into the Markdown text), then shows the written text with its threads and reads the highlight.
+  */
+ import * as assert from "node:assert/strict";
++import * as fs from "node:fs";
++import * as path from "node:path";
+ import { test } from "node:test";
+ 
+ import type { Page } from "playwright-core";
+@@ -56,14 +58,18 @@ async function saveComment(page: Page): Promise<CommentSelection> {
+ }
+ 
+ /** The written text shown with its threads: the highlights of `t_1`, each with its text and its cell. */
+-async function highlights(page: Page, written: string): Promise<Array<{ text: string; cell: string | null }>> {
++async function highlights(
++  page: Page,
++  written: string,
++  shown = "mark[data-okf-comment-thread=t_1]",
++): Promise<Array<{ text: string; cell: string | null }>> {
+   const ready = (await page.evaluate(() => (window as unknown as { __posted: Posted[] }).__posted))
+     .find((message) => message.type === "previewReady")!;
+   await page.evaluate((data) => { window.dispatchEvent(new MessageEvent("message", { data })); }, {
+     type: "previewComments", documentId: ready.documentId, revision: ready.revision, requestId: ready.requestId,
+     threads: await postedDocumentThreads(written),
+   });
+-  await page.waitForSelector("mark[data-okf-comment-thread=t_1]", { timeout: TIMEOUT_MS });
++  await page.waitForSelector(shown, { timeout: TIMEOUT_MS });
+   await drawn(page);
+   return page.evaluate(() => [...document.querySelectorAll("mark[data-okf-comment-thread=t_1]")].map((mark) => ({
+     text: mark.textContent!,
+@@ -228,3 +234,185 @@ test("after an item ending in a literal backslash, the highlight also takes that
+     assert.ok(result.written.includes(`- one${S}\\\n- Two${E} words`), result.written);
+     assert.deepEqual(result.marks.map((mark) => mark.text), ["\\", "Two"]);
+   });
++
++/** A 40 by 24 grey picture: the images of these documents are drawn, so a highlight can frame them. */
++const PICTURE = "iVBORw0KGgoAAAANSUhEUgAAACgAAAAYCAIAAAAH5iiXAAAAJElEQVR42u3NAQkAAAwDoEVf9MU4HC1geiRisVgsFovFYvGfeGn/oEzmVAbtAAAAAElFTkSuQmCC";
++
++/** The highlights of `t_1`: wrapped text, and framed images with the outline the page draws on them. */
++const framed = (page: Page): Promise<string[]> => page.evaluate(() =>
++  [...document.querySelectorAll<HTMLElement>("#sphinx-myst-preview-content [data-okf-comment-thread=t_1]")].map((element) => {
++    if (element.tagName !== "IMG") return element.textContent!.trim();
++    const style = getComputedStyle(element);
++    return `<img ${element.getAttribute("alt")}> ${(element as HTMLImageElement).naturalWidth}px `
++      + `${style.outlineStyle} ${style.outlineWidth}`;
++  }).filter((entry) => entry !== ""));
++
++/**
++ * `commentOn` for a passage with an image or a link: the selection goes from `from` to `to`, each a
++ * point `[selector, offset]`, `offset` in the text of the element, or a child index after "before:"
++ * (the image itself has no text to start in).
++ */
++async function commentBetween(
++  t: Parameters<typeof launch>[0],
++  source: string,
++  from: Point,
++  to: Point,
++): Promise<{ written: string; marks: string[] } | undefined> {
++  const pagePath = await buildPage(source);
++  fs.writeFileSync(path.join(path.dirname(pagePath), "a.png"), Buffer.from(PICTURE, "base64"));
++  const browser = await launch(t);
++  if (!browser) return undefined;
++  try {
++    const page = await openPage(browser, pagePath);
++    await page.evaluate(([from, to]) => {
++      const point = ([selector, at]: readonly [string, number | "before" | "after"]): [Node, number] => {
++        const element = document.querySelector(`#sphinx-myst-preview-content ${selector}`)!;
++        if (typeof at === "number") return [element.firstChild!, at < 0 ? element.firstChild!.textContent!.length + 1 + at : at];
++        const index = [...element.parentNode!.childNodes].indexOf(element);
++        return [element.parentNode!, at === "before" ? index : index + 1];
++      };
++      const range = document.createRange();
++      range.setStart(...point(from));
++      range.setEnd(...point(to));
++      window.getSelection()!.removeAllRanges();
++      window.getSelection()!.addRange(range);
++    }, [from, to] as const);
++    const selection = await saveComment(page);
++    assert.equal(selection.kind, "range", "the page posts the two ends, not the whole block");
++    const placed = await planNewThread(source, selection, THREAD);
++    assert.ok("edits" in placed, JSON.stringify(placed));
++    const written = applyTextEdits(source, placed.edits);
++    const shown = await openPage(browser, await buildPage(written, undefined, pagePath));
++    await highlights(shown, written, "[data-okf-comment-thread=t_1]");
++    return { written, marks: await framed(shown) };
++  } finally {
++    await browser.close();
++  }
++}
++
++type Point = readonly [selector: string, at: number | "before" | "after"];
++/** What `framed` reports for the picture: drawn, with the outline of a highlight. */
++const IMAGE = "<img alt text> 40px solid 4px";
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("a selection that ends or starts with an image of a cell is written outside the whole image, which is framed",
++  { timeout: 120_000 }, async (t) => {
++    const source = "Intro.\n\n| A | B |\n| --- | --- |\n| x ![alt text](a.png) y | z |\n";
++    const end = await commentBetween(t, source, ["td", 0], ["td img", "after"]);
++    if (!end) return;
++    assert.ok(end.written.includes(`${S}x ![alt text](a.png)${E} y | z |`), end.written);
++    assert.deepEqual(end.marks, ["x", IMAGE]);
++    const start = await commentBetween(t, source, ["td img", "before"], ["td:last-child", 1]);
++    if (!start) return;
++    assert.ok(start.written.includes(`| x ${S}![alt text](a.png) y | z${E} |`), start.written);
++    assert.deepEqual(start.marks, [IMAGE, "y", "z"]);
++  });
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("an image alone in a list item or first on its line is framed, the markers outside it",
++  { timeout: 120_000 }, async (t) => {
++    const alone = await commentBetween(t, "Intro.\n\n- First item\n- ![alt text](a.png)\n- Third\n",
++      ["li", 0], ["li img", "after"]);
++    if (!alone) return;
++    assert.ok(alone.written.includes(`![alt text](a.png)${E}\n- Third`), alone.written);
++    assert.deepEqual(alone.marks, ["First item", IMAGE]);
++    const linked = await commentBetween(t, "Intro.\n\n- First\n- [![alt text](a.png)](b.md)\n",
++      ["li", 0], ["li a", "after"]);
++    if (!linked) return;
++    // An image inside a link: the marker is outside the image, among the text of the link.
++    assert.ok(linked.written.includes(`- [![alt text](a.png)${E}](b.md)`), linked.written);
++    assert.deepEqual(linked.marks, ["First", IMAGE]);
++  });
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S4
++test("a framed image that is alone in its paragraph stays a centred figure", { timeout: 120_000 }, async (t) => {
++  const written = `Intro.${S}\n\n![alt text](a.png)${E}\n\n<!-- COMMENT:t_1:thread\n`
++    + `<comment id="c_1" name="Ada" date="2026-12-04T00:00:00.000Z">\nAbout this.\n</comment>\n-->\n`;
++  const pagePath = await buildPage("Intro.\n");
++  fs.writeFileSync(path.join(path.dirname(pagePath), "a.png"), Buffer.from(PICTURE, "base64"));
++  const browser = await launch(t);
++  if (!browser) return;
++  try {
++    const page = await openPage(browser, await buildPage(written, undefined, pagePath));
++    await highlights(page, written, "[data-okf-comment-thread=t_1]");
++    assert.deepEqual(await framed(page), [IMAGE]);
++    assert.equal(await page.evaluate(() => document
++      .querySelector("#sphinx-myst-preview-content img")!.parentElement!.hasAttribute("data-sphinx-preview-figure")), true);
++  } finally {
++    await browser.close();
++  }
++});
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("a selection that ends or starts inside an autolink or a bare URL is written and highlighted around all of it",
++  { timeout: 120_000 }, async (t) => {
++    for (const url of ["<https://example.com/x>", "https://example.com/x"]) {
++      const source = `Intro.\n\n| A | B |\n| --- | --- |\n| x ${url} y | z |\n`;
++      const end = await commentBetween(t, source, ["td", 0], ["td a", 8]);
++      if (!end) return;
++      assert.ok(end.written.includes(`${S}x ${url}${E} y | z |`), end.written);
++      assert.deepEqual(end.marks, ["x", "https://example.com/x"]);
++      const start = await commentBetween(t, source, ["td a", 8], ["td:last-child", 1]);
++      if (!start) return;
++      assert.ok(start.written.includes(`| x ${S}${url} y | z${E} |`), start.written);
++      assert.deepEqual(start.marks, ["https://example.com/x", "y", "z"]);
++    }
++  });
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("words under a tag line that opens a block of raw HTML are highlighted by markers around the block",
++  { timeout: 120_000 }, async (t) => {
++    const rows: Array<[source: string, written: string]> = [
++      ["Intro.\n\n<img src=\"a.png\" alt=\"alt text\">\ncaption words\n\nAfter.\n", `${S}\n\n<img src="a.png"`],
++      ["Intro.\n\n- <span>\n  caption words\n- two\n\nAfter.\n", `${S}\n- <span>\n  caption words\n- two\n${E}`],
++    ];
++    for (const [source, written] of rows) {
++      const result = await commentOn(t, source, (page) => page.evaluate(() => {
++        const walker = document.createTreeWalker(document.querySelector("#sphinx-myst-preview-content")!, NodeFilter.SHOW_TEXT);
++        let node = walker.nextNode()!;
++        while (!node.textContent!.includes("caption")) node = walker.nextNode()!;
++        const range = document.createRange();
++        range.setStart(node, node.textContent!.indexOf("caption"));
++        range.setEnd(node, node.textContent!.indexOf("caption") + "caption".length);
++        window.getSelection()!.removeAllRanges();
++        window.getSelection()!.addRange(range);
++      }));
++      if (!result) return;
++      assert.ok(result.written.includes(written), JSON.stringify(result.written));
++      assert.ok(result.marks.some((mark) => mark.text.includes("caption words")), JSON.stringify(result.marks));
++    }
++  });
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S1
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-049#S1
++test("a selection beside an image, a URL, a wrapped item, a table or a footnote is written and highlighted on it",
++  { timeout: 240_000 }, async (t) => {
++    const url = "https://example.com/x";
++    const table = "Step | Look\n--- | ---\nLogin | here now\n";
++    const rows: Array<[source: string, from: Point, to: Point, written: string, marks: string[]]> = [
++      // A cell of the table starts with an image; the words of another cell are selected.
++      ["Intro.\n\n| Step | Look |\n| --- | --- |\n| Login | ![alt text](a.png) |\n", ["td", 0], ["td", 5],
++        `| ${S}Login${E} | ![alt text](a.png) |`, ["Login"]],
++      // Markup before the image.
++      ["Intro.\n\nSee [docs](b.md) ![alt text](a.png) now.\n", ["p + p", 0], ["p + p img", "after"],
++        `![alt text](a.png)${E} now.`, ["See", "docs", IMAGE]],
++      // A URL before a backslash hard break, and a URL inside underscore emphasis.
++      [`Intro.\n\nSee ${url}\\\nnext end.\n`, ["p + p", 0], ["p + p a", -1], `See ${url}${E}\\`, ["See", url]],
++      [`Intro.\n\nSee _${url}_ now.\n`, ["p + p", 0], ["p + p a", 8], `See _${url}${E}_ now.`, ["See", url]],
++      ["Intro.\n\n- see this\n  more words\n- other\n", ["li p", 9], ["li p", 19],
++        `- see this${S}\n  more words${E}\n- other`, ["more words"]],
++      [`Intro.\n\n${table}`, ["td:last-child", 0], ["td:last-child", 8], `Login | ${S}here now${E}`, ["here now"]],
++      [`Intro.\n\n> ${table.trimEnd().replaceAll("\n", "\n> ")}\n`, ["td:last-child", 0], ["td:last-child", 8],
++        `> Login | ${S}here now${E}`, ["here now"]],
++      // A footnote definition; the page shows its heading between the marker and the definition.
++      ["Intro.\n\nx[^1]\n\n[^1]: see ![alt text](a.png)\n", ["li p", 0], ["li img", "after"],
++        `[^1]: see ![alt text](a.png)${E}`, ["Footnotes", "see", IMAGE]],
++    ];
++    for (const [source, from, to, written, marks] of rows) {
++      const result = await commentBetween(t, source, from, to);
++      if (!result) return;
++      assert.ok(result.written.includes(written), `${JSON.stringify(result.written)} holds ${JSON.stringify(written)}`);
++      assert.deepEqual(result.marks, marks, source);
++    }
++  });
+diff --git a/test/page/modules/commentDocumentThreads.test.ts b/test/page/modules/commentDocumentThreads.test.ts
+index f985acda..21eed8ed 100644
+--- a/test/page/modules/commentDocumentThreads.test.ts
++++ b/test/page/modules/commentDocumentThreads.test.ts
+@@ -148,3 +148,56 @@ test("a marker element does not turn the quote of a comments file thread into a
+   assert.deepEqual(marks(document).map((mark) => mark.textContent), ["nee", "dle"]);
+   assert.equal(badges(document).length, 0);
+ });
++
++const MARKED = ["data-okf-comment-thread", "data-okf-comment-resolved", "tabindex", "role", "aria-haspopup"];
++const markedWith = (element: FakeElement): Array<string | null> => MARKED.map((name) => element.getAttribute(name));
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-227#S1
++test("an image between the markers takes the highlight itself, opens the thread, and loses it with the thread", () => {
++  const { document, comments } = setup();
++  const paragraph = document.add("p", { "data-line": "1" }, document.content);
++  document.add("img", { src: "before.png" }, paragraph);
++  marker(document, paragraph, "start");
++  const image = document.add("img", { src: "a.png", alt: "alt" }, paragraph);
++  marker(document, paragraph, "end");
++  document.add("img", { src: "after.png" }, paragraph);
++
++  comments.setThreads([thread()]);
++
++  assert.deepEqual(marks(document), [image], "only the image of the passage, never wrapped");
++  assert.equal(image.parentNode, paragraph);
++  assert.deepEqual(markedWith(image), ["t_1", null, "0", "button", "dialog"]);
++  assert.equal(badges(document).length + orphans(document).length, 0);
++
++  image.fire("click");
++  assert.ok(document.querySelector("[data-okf-comment-popover]"), "the image opens its thread");
++
++  comments.setThreads([thread({ resolved: true })]);
++  assert.equal(image.getAttribute("data-okf-comment-resolved"), "true");
++
++  comments.setThreads([]);
++  assert.deepEqual(markedWith(image), [null, null, null, null, null]);
++  assert.equal(image.parentNode, paragraph);
++});
++
++// @tests_req SwRS-MDOKFSTUDIO-REVIEW-226#S2
++test("text and a linked image of one passage are highlighted together; two threads on one image take one", () => {
++  const { document, comments } = setup();
++  const paragraph = document.add("p", { "data-line": "1" }, document.content);
++  marker(document, paragraph, "start", "t_1");
++  marker(document, paragraph, "start", "t_2");
++  text(document, paragraph, "see ");
++  const link = document.add("a", { href: "b.md" }, paragraph);
++  const image = document.add("img", { src: "a.png" }, link);
++  marker(document, paragraph, "end", "t_1");
++  marker(document, paragraph, "end", "t_2");
++
++  comments.setThreads([thread(), thread({ id: "t_2" })]);
++
++  assert.deepEqual(marks(document).map((mark) => [mark.tagName, mark.getAttribute("data-okf-comment-thread")]), [
++    ["mark", "t_1"],
++    ["img", "t_1"],
++  ]);
++  assert.equal(image.parentNode, link);
++});
+diff --git a/test/page/widthVerdictsInChromium.test.ts b/test/page/widthVerdictsInChromium.test.ts
+index 3478001b..6baaaa6e 100644
+--- a/test/page/widthVerdictsInChromium.test.ts
++++ b/test/page/widthVerdictsInChromium.test.ts
+@@ -111,6 +111,20 @@ test("Auto measures again only what a content update changed, and everything whe
+       await rest(page);
+       assert.deepEqual(await measured(page), [0], "only the table whose text changed");
+ 
++      // An image takes its comment highlight as attributes on itself: still the same content.
++      await page.evaluate(() => { document.querySelector("#sphinx-myst-preview-content td")!.append(document.createElement("img")); });
++      await grow();
++      await rest(page);
++      assert.deepEqual(await measured(page), [0], "an added image");
++      await page.evaluate(() => {
++        const image = document.querySelector("#sphinx-myst-preview-content td img")!;
++        for (const [name, value] of [["data-okf-comment-thread", "t_00000001"], ["data-okf-comment-resolved", "true"],
++          ["tabindex", "0"], ["role", "button"], ["aria-haspopup", "dialog"]]) image.setAttribute(name!, value!);
++      });
++      await grow();
++      await rest(page);
++      assert.deepEqual(await measured(page), [], "a highlighted image");
++
+       // A style sheet added to the head, as a theme does: nothing is kept.
+       await page.evaluate(() => {
+         const style = document.createElement("style");
