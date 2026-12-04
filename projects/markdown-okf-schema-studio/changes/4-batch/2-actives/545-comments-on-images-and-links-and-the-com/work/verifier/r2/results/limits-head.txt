@@ -346,4 +346,4 @@
    written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see https://example.com/x here\n{E}\n"
    domSame=false (ignoring space true) pixelsSame=true plainSame=true
    marks=["BADGE(P)"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545

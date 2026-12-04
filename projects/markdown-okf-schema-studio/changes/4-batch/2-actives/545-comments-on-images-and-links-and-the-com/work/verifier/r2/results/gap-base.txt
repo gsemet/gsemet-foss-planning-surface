@@ -68,4 +68,4 @@
    written="{S}\n> <img src=\"a.png\" alt=\"alt\">\n>\n> After{E} words.\n"
    domSame=false (ignoring space false) pixelsSame=false plainSame=true
    marks=["After"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base

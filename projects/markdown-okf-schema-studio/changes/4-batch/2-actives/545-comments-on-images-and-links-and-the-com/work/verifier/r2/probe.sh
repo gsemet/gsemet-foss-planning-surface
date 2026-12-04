@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CR-545 Verifier, second pass. usage: probe.sh <head|base> <cases file> [name filter]
 V="$(cd "$(dirname "$0")" && pwd -W)"
-WT="C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees"
+WT="<home>/Projets/markdown-okf-schema-studio.worktrees"
 if [ "$1" = head ]; then ROOT="$WT/batch-11-CR-545"; else ROOT="$WT/verify-545-base"; fi
 mkdir -p "$WT/batch-11-CR-545/out/verifier-pages" "$V/results"
 export TEMP="$WT/batch-11-CR-545/out/verifier-pages" TMP="$WT/batch-11-CR-545/out/verifier-pages"

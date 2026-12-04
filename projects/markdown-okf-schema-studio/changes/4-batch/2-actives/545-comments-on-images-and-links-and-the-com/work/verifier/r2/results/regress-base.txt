@@ -1056,4 +1056,4 @@
    written="{S}\n> | A | B |\n> | --- | --- |\n> | see https://e.org/x | cell words |\n{E}\n"
    domSame=false (ignoring space false) pixelsSame=true plainSame=true
    marks=["A","B","see ","https://e.org/x","cell words"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base

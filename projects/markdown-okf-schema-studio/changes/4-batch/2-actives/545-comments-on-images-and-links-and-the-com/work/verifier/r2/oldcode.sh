@@ -3,7 +3,7 @@
 # (usage: oldcode.sh head) or in out/verifier-oldcode (oldcode.sh old): f2fb635's sources and compiled
 # out/src, with the head's compiled out/test.
 V="$(cd "$(dirname "$0")" && pwd -W)"
-HEAD_TREE="C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545"
+HEAD_TREE="<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545"
 if [ "$1" = old ]; then RUN="$HEAD_TREE/out/verifier-oldcode"; else RUN="$HEAD_TREE"; fi
 mkdir -p "$HEAD_TREE/out/verifier-pages" "$V/results"
 export TEMP="$HEAD_TREE/out/verifier-pages" TMP="$HEAD_TREE/out/verifier-pages" STUDIO_REQUIRE_CHROMIUM=1

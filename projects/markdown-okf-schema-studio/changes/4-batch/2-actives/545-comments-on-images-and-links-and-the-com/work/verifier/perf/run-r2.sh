@@ -4,8 +4,8 @@
 # usage: run-r2.sh <margin-git|auto-nogit|auto-git>
 set -u
 V="$(cd "$(dirname "$0")" && pwd -W)"
-HEAD_TREE="C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545"
-BASEWT="C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base"
+HEAD_TREE="<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545"
+BASEWT="<home>/Projets/markdown-okf-schema-studio.worktrees/verify-545-base"
 export BASE="$BASEWT/out/base-8a9df92f"
 export BASE2="$BASEWT"
 export PROBE_TMP="$HEAD_TREE/out/verifier-tmp"

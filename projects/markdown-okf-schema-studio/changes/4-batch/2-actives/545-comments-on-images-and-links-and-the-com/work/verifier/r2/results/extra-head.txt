@@ -10,7 +10,7 @@ B two-img-block {"selected":"Intro words.\n\n ","button":true}
 B two-img-block written="<!-- COMMENT:t_1:start -->\nIntro words.\n\n<img src=\"a.png\" alt=\"one\"> <img src=\"a.png\" alt=\"two\"><!-- COMMENT:t_1:end -->\n\nAfter.\n"
 B two-img-block marked=["MARK:Intro words.","IMG:one","IMG:two"]
 C two-img-block popoversBeforeClick=0 after=[{"shown":true,"text":true}]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
 ℹ tests 0
 ℹ suites 0
 ℹ pass 0

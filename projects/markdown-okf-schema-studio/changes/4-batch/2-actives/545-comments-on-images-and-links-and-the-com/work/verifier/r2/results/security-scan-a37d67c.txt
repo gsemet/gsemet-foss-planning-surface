@@ -107,11 +107,11 @@ Ran 9 rules on 1480 files: 14 findings.
                                                                                           
           297┆ icon.innerHTML = entry.icon;
 
-Report written to C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/reports/security/plugin-scanner.json
-Report written to C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/reports/security/plugin-scanner.sarif
+Report written to <home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/reports/security/plugin-scanner.json
+Report written to <home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/reports/security/plugin-scanner.sarif
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
-rootdir: C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+rootdir: <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
 configfile: pyproject.toml
 plugins: anyio-4.16.0
 collected 43 items
