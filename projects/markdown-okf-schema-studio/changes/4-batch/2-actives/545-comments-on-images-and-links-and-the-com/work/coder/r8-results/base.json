@@ -1,0 +1,1160 @@
+[
+ {
+  "name": "w-note",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZDYTgZ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-warning-img-only",
+  "source": "Intro.\n\n:::{warning}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\nWarning\n\n",
+   "images": 1
+  },
+  "copy": "Intro.\n\n:::{warning}\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\nIntro.\n\n:::{warning}\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition warning\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Warning</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<aside class=\"admonition warning\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Warning</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ApbWLZ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro."
+  ]
+ },
+ {
+  "name": "w-dropdown",
+  "source": "Intro.\n\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<details class=\"admonition dropdown\" open=\"\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><summary class=\"admonition-title\">Open</summary><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/a.png\" alt=\"alt\"></p></details>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<details class=\"admonition dropdown\" open=\"\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><summary class=\"admonition-title\">Open</summary><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/a.png\" alt=\"alt\"></p></details>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rbDpUc/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Open",
+   "words first"
+  ]
+ },
+ {
+  "name": "w-tab",
+  "source": "Intro.\n\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": ":::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-tab-set\" data-myst-tab-group=\"tab\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-tab-list\" role=\"tablist\"><button class=\"myst-tab\" type=\"button\" role=\"tab\" id=\"myst-tab-3-0\" aria-controls=\"myst-tabpanel-3-0\" aria-selected=\"true\" tabindex=\"0\">One</button></div><div class=\"myst-tab-panel\" role=\"tabpanel\" id=\"myst-tabpanel-3-0\" aria-labelledby=\"myst-tab-3-0\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/a.png\" alt=\"alt\"></p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-tab-set\" data-myst-tab-group=\"tab\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-tab-list\" role=\"tablist\"><button class=\"myst-tab\" type=\"button\" role=\"tab\" id=\"myst-tab-4-0\" aria-controls=\"myst-tabpanel-4-0\" aria-selected=\"true\" tabindex=\"0\">One</button></div><div class=\"myst-tab-panel\" role=\"tabpanel\" id=\"myst-tabpanel-4-0\" aria-labelledby=\"myst-tab-4-0\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/a.png\" alt=\"alt\"></p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-pzN4v3/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "One",
+   "words first"
+  ]
+ },
+ {
+  "name": "w-card",
+  "source": "Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/a.png\" alt=\"alt\"></p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/a.png\" alt=\"alt\"></p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-xncQP4/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-card-footer",
+  "source": "Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n+++\nFoot words\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n+++\nFoot words\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/a.png\" alt=\"alt\"></p></div><div class=\"myst-grid-card-footer\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">Foot words</p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/a.png\" alt=\"alt\"></p></div><div class=\"myst-grid-card-footer\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">Foot words</p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-QDFVA2/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "Foot words"
+  ]
+ },
+ {
+  "name": "w-card-header",
+  "source": "Intro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody words\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\n",
+   "images": 1
+  },
+  "copy": "Intro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\nIntro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody words\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-header\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/a.png\" alt=\"alt\"></p></div><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">Body words</p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-header\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/a.png\" alt=\"alt\"></p></div><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">Body words</p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tb9OAn/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro.",
+   "Body words"
+  ]
+ },
+ {
+  "name": "w-card-footer-img",
+  "source": "Intro.\n\n:::{card}\nBody words\n+++\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\nBody words\n\n",
+   "images": 1
+  },
+  "copy": "Intro.\n\n:::{card}\nBody words\n+++\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\nIntro.\n\n:::{card}\nBody words\n+++\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Body words</p></div><div class=\"myst-grid-card-footer\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/a.png\" alt=\"alt\"></p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Body words</p></div><div class=\"myst-grid-card-footer\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/a.png\" alt=\"alt\"></p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KK3uGU/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro.",
+   "Body words"
+  ]
+ },
+ {
+  "name": "w-grid-card",
+  "source": "Intro.\n\n::::{grid}\n:::{grid-item-card} Title\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{grid}\n:::{grid-item-card} Title\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-grid\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-row myst-grid-xs-1 myst-grid-sm-1 myst-grid-md-1 myst-grid-lg-1\"><div class=\"myst-grid-item myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><div class=\"myst-grid-card-title\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">Title</div><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/a.png\" alt=\"alt\"></p></div></div></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-grid\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-row myst-grid-xs-1 myst-grid-sm-1 myst-grid-md-1 myst-grid-lg-1\"><div class=\"myst-grid-item myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><div class=\"myst-grid-card-title\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">Title</div><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/a.png\" alt=\"alt\"></p></div></div></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-TyBAjg/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Title",
+   "words first"
+  ]
+ },
+ {
+  "name": "w-grid-item",
+  "source": "Intro.\n\n::::{grid}\n:::{grid-item}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{grid}\n:::{grid-item}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-grid\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-row myst-grid-xs-1 myst-grid-sm-1 myst-grid-md-1 myst-grid-lg-1\"><div class=\"myst-grid-item\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/a.png\" alt=\"alt\"></p></div></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-grid\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-row myst-grid-xs-1 myst-grid-sm-1 myst-grid-md-1 myst-grid-lg-1\"><div class=\"myst-grid-item\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/a.png\" alt=\"alt\"></p></div></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-BHqvk3/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-admonition",
+  "source": "Intro.\n\n:::{admonition} Mine\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n:::{admonition} Mine{S}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" dir=\"auto\">Mine</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" dir=\"auto\">Mine</p><p dir=\"auto\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-XmrX1c/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-versionadded",
+  "source": "Intro.\n\n:::{versionadded} 1.0\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{versionadded} 1.0\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition versionadded\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" dir=\"auto\">Added in version 1.0</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition versionadded\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" dir=\"auto\">Added in version 1.0</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-wOjTeu/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Added in version 1.0",
+   "words first"
+  ]
+ },
+ {
+  "name": "w-sidebar",
+  "source": "Intro.\n\n:::{sidebar} Side\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n:::{sidebar} Side{S}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div><p class=\"admonition-title\" dir=\"auto\">Side</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/a.png\" alt=\"alt\"></p></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div><p class=\"admonition-title\" dir=\"auto\">Side</p><p dir=\"auto\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/a.png\" alt=\"alt\"></p></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Wd612C/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-margin",
+  "source": "Intro.\n\n:::{margin}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{margin}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/a.png\" alt=\"alt\"></p></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/a.png\" alt=\"alt\"></p></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ooPhtr/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-div",
+  "source": "Intro.\n\n:::{div}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{div}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/a.png\" alt=\"alt\"></p></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/a.png\" alt=\"alt\"></p></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-heJ0Vs/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-backtick-note",
+  "source": "Intro.\n\n```{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n```\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n```{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n```\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Ti1BeL/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-backtick-dropdown",
+  "source": "Intro.\n\n```{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n```\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n```{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n```\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<details class=\"admonition dropdown\" open=\"\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><summary class=\"admonition-title\">Open</summary><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/a.png\" alt=\"alt\"></p></details>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<details class=\"admonition dropdown\" open=\"\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><summary class=\"admonition-title\">Open</summary><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/a.png\" alt=\"alt\"></p></details>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Tn15FK/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Open",
+   "words first"
+  ]
+ },
+ {
+  "name": "w-nested-inner",
+  "source": "Intro.\n\n::::{note}\n:::{tip}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{note}\n:::{tip}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/a.png\" alt=\"alt\"></p></aside></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/a.png\" alt=\"alt\"></p></aside></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-8YOjta/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-nested-outer",
+  "source": "Intro.\n\n::::{note}\n:::{tip}\nwords first\n:::\n\n<img src=\"a.png\" alt=\"alt\">\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n:::\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{note}\n:::{tip}\nwords first\n:::\n\n<img src=\"a.png\" alt=\"alt\">\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p></aside><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p></aside><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-eavgdH/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-note-crlf",
+  "source": "Intro.\r\n\r\n:::{note}\r\nwords first\r\n\r\n<img src=\"a.png\" alt=\"alt\">\r\n:::\r\n\r\nAfter.\r\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\r\n\r\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\r\n\r\n{S}\r\n:::{note}\r\nwords first\r\n\r\n<img src=\"a.png\" alt=\"alt\">\r\n:::\r\n{E}\r\n\r\n\r\n\r\nAfter.\r\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KxkbsX/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-note-blank-before-close",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOeJtF/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-unclosed",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "refused": "The comment cannot be placed here."
+ },
+ {
+  "name": "w-note-in-item",
+  "source": "Intro.\n\n- :::{note}\n  words first\n\n  <img src=\"a.png\" alt=\"alt\">\n  :::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n  <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n- :::{note}\n  words first\n\n  <img src=\"a.png\" alt=\"alt\">\n  :::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/a.png\" alt=\"alt\"></p></aside>\n</li>\n</ul>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/a.png\" alt=\"alt\"></p></aside>\n</li>\n</ul>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ULtSRd/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-note-in-quote",
+  "source": "Intro.\n\n> :::{note}\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n> :::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n>\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n> :::{note}\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n> :::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/a.png\" alt=\"alt\"></p></aside>\n</blockquote>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/a.png\" alt=\"alt\"></p></aside>\n</blockquote>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-5ZJUQq/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-two-own-img",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n<img src=\"a.png\" alt=\"two\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 2
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">\n<img src=\"a.png\" alt=\"two\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n<img src=\"a.png\" alt=\"two\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/a.png\" alt=\"alt\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/a.png\" alt=\"two\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/a.png\" alt=\"alt\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/a.png\" alt=\"two\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-tpqJtr/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "w-then-comment",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n% a comment\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "(native copy)",
+  "error": "page.fill: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "w-then-definition",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[r]: b.md\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[r]: b.md\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rgYgEU/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-more-words",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nmore words\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nmore words\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">more words</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">more words</p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gPlmDH/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "more words"
+  ]
+ },
+ {
+  "name": "x-then-nested",
+  "source": "Intro.\n\n::::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::{tip}\ninner words\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::{tip}\ninner words\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/a.png\" alt=\"alt\"></p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">inner words</p></aside></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/a.png\" alt=\"alt\"></p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">inner words</p></aside></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vfjas1/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "inner words"
+  ]
+ },
+ {
+  "name": "x-then-directive-backtick",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n```{tip}\ninner words\n```\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n```{tip}\ninner words\n```\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/a.png\" alt=\"alt\"></p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">inner words</p></aside></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/a.png\" alt=\"alt\"></p><aside class=\"admonition tip\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Tip</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">inner words</p></aside></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-C8qcj0/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "inner words"
+  ]
+ },
+ {
+  "name": "x-quote-in-note",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/a.png\" alt=\"alt\"></p>\n</blockquote></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/a.png\" alt=\"alt\"></p>\n</blockquote></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-3t7X37/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-item-in-note",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n- <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n- <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n- <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/a.png\" alt=\"alt\"></p>\n</li>\n</ul></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/a.png\" alt=\"alt\"></p>\n</li>\n</ul></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RRslr8/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-item-continuation",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n- item\n\n  <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\nitem\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n- item\n\n  <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n- item\n\n  <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">item</p>\n<p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/a.png\" alt=\"alt\"></p>\n</li>\n</ul></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">item</p>\n<p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/a.png\" alt=\"alt\"></p>\n</li>\n</ul></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gMDawT/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "item"
+  ]
+ },
+ {
+  "name": "x-list-table",
+  "source": "Intro.\n\n:::{list-table}\n* - words first\n  - <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": ":::{list-table}\n* - words first\n  - <img src=\"a.png\" alt=\"alt\">\n:::",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{list-table}\n* - words first\n  - <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\"><p dir=\"auto\">words first</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/a.png\" alt=\"alt\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\"><p dir=\"auto\">words first</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/a.png\" alt=\"alt\"></p></td>\n</tr></tbody></table></figure>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RQxwyV/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-top",
+  "source": "Intro.\n\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "BADGE(P)"
+  ]
+ },
+ {
+  "name": "x-quote-top",
+  "source": "Intro.\n\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n>\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/a.png\" alt=\"alt\"></p>\n</blockquote>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/a.png\" alt=\"alt\"></p>\n</blockquote>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-RWUkzo/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-inline-after-words",
+  "source": "Intro.\n\n:::{note}\nwords first\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first ",
+   "images": 1
+  },
+  "copy": "words first\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first\n<img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first\n<img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-I8S0Mn/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-inline-same-line",
+  "source": "Intro.\n\n:::{note}\nwords first <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first ",
+   "images": 1
+  },
+  "copy": "words first <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first <img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first <img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-gQYKGg/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-two-img-one-line",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\"><img src=\"a.png\" alt=\"two\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 2
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\"><img src=\"a.png\" alt=\"two\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\"><img src=\"a.png\" alt=\"two\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/a.png\" alt=\"alt\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/a.png\" alt=\"two\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/a.png\" alt=\"alt\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/a.png\" alt=\"two\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-uOHUlh/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-markdown-image",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n![alt](a.png)\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n![alt](a.png)",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n![alt](a.png)\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/a.png\" alt=\"alt\"></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/a.png\" alt=\"alt\"></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-229dsR/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "x-card-footer-follows-words",
+  "source": "Intro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n\nmore words\n+++\nFoot\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\n",
+   "images": 1
+  },
+  "copy": "Intro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\nIntro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n\nmore words\n+++\nFoot\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">more words</p></div><div class=\"myst-grid-card-footer\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">Foot</p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">more words</p></div><div class=\"myst-grid-card-footer\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">Foot</p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-KItUE0/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro.",
+   "more words",
+   "Foot"
+  ]
+ },
+ {
+  "name": "x-plus-in-note",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n+++\n\nmore words\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n+++\n\nmore words\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">+++</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">more words</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">+++</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">more words</p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-vgHICj/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "+++",
+   "more words"
+  ]
+ },
+ {
+  "name": "o-alert",
+  "source": "Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n>\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note simple\" data-okf-github-alert=\"true\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note simple\" data-okf-github-alert=\"true\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-7saeKe/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "o-footnote",
+  "source": "Intro.\n\nText[^1].\n\n[^1]: words first\n\n    <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n    <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\nText[^1].{S}\n\n[^1]: words first\n\n    <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">Text<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup>.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/a.png\" alt=\"alt\"> <a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a></p>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">Text<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup>.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-oIYqKv/a.png\" alt=\"alt\"> <a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a></p>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "BADGE(P)"
+  ]
+ },
+ {
+  "name": "o-definition",
+  "source": "Intro.\n\nTerm\n: words first\n\n  <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n  <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\nTerm{S}\n: words first\n\n  <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/a.png\" alt=\"alt\"></p></dd></dl>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/a.png\" alt=\"alt\"></p></dd></dl>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-1f3zAk/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first"
+  ]
+ },
+ {
+  "name": "s-first-in-note",
+  "source": "Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n\nwords last\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "\nwords last",
+   "images": 1
+  },
+  "copy": "<img src=\"a.png\" alt=\"alt\">\n\nwords last",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n\nwords last{E}\n:::\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words last</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words last</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sQJNfB/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words last"
+  ]
+ },
+ {
+  "name": "s-first-in-card",
+  "source": "Intro.\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n\nwords last\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "\nwords last",
+   "images": 1
+  },
+  "copy": "<img src=\"a.png\" alt=\"alt\">\n\nwords last",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n\nwords last{E}\n:::\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words last</p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/a.png\" alt=\"alt\"></p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words last</p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-ZzfkKW/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words last"
+  ]
+ }
+]
