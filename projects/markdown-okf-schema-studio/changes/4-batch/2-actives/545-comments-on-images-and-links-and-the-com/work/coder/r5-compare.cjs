@@ -46,6 +46,20 @@ function selections(count, limit) {
 
 const strip = (text) => String(text).replace(/\s+|↩︎?/gu, "");
 
+/** The non-whitespace characters of the source before each marker of a written result. */
+function range(written) {
+  const text = written.replace("[T]", "");
+  const count = (part) => strip(part.split("{S}").join("").split("{E}").join("")).replace(/>/gu, "").length;
+  return { s: count(text.slice(0, text.indexOf("{S}"))), e: count(text.slice(0, text.indexOf("{E}"))) };
+}
+
+/** Whether every character of `part` is found in `whole`, in order. */
+function within(part, whole) {
+  let at = 0;
+  for (const char of strip(whole)) if (char === strip(part)[at]) at += 1;
+  return at === strip(part).length;
+}
+
 /** The text between the two marker elements of the rendered result. */
 async function highlight(source, written) {
   const { renderMyst } = require(path.join(root, "out/src/core/render/mystRenderer.js"));
@@ -93,9 +107,9 @@ async function shard(index, count) {
         else {
           const old = await highlight(source, before);
           const now = await highlight(source, after);
+          const [a, b] = [range(before), range(after)];
           if (old === wanted) kind = "E315-EXACT-DIFFERS";
-          else if (now === wanted) kind = "narrower, exact now";
-          else if (old.includes(now) && now.length < old.length) kind = "narrower";
+          else if (b.s >= a.s && b.e <= a.e) kind = now === wanted ? "narrower, exact now" : "narrower";
           else kind = "OTHER";
           Object.assign(record, { old, now });
         }
@@ -111,7 +125,7 @@ async function shard(index, count) {
         let kind;
         if (old === wanted) kind = "E315-EXACT-DIFFERS";
         else if (now === wanted) kind = "narrower, exact now";
-        else if (String(copyBefore[k]).includes(String(copyAfter[k]).trim())) kind = "narrower";
+        else if (within(String(copyAfter[k]), String(copyBefore[k]))) kind = "narrower";
         else kind = "OTHER";
         bump(`${set} copy: ${kind}`);
         lines.push({ ...record, op: `copy${k}`, kind, wanted, before: copyBefore[k], after: copyAfter[k] });
