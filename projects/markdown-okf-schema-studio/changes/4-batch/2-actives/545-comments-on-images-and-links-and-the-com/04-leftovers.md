@@ -21,6 +21,24 @@ refused), and behave as on `main` (`f2fb635`).
 - "Copy as Markdown": a literal backslash that ends its text and a heading indented four spaces or
   more are copied as on `main`.
 
+- A selection that ends on an `<img>` tag that is a block of its own and is the last content of a
+  directive or a GitHub alert (`:::{note}`, `words first`, a blank line,
+  `<img src="a.png" alt="alt">`, `:::`): round 8, verifier claim S1.
+- A table in a later indented part of a footnote or definition list
+  (`    | cell words | y |` after `[^1]: First.` and a blank line).
+- A paragraph, heading or list item whose last line ends in a literal backslash
+  (`some plain words here\`, then `<div>raw</div>`).
+
+## Still worse than `main` (round 8 review; no round left)
+
+- A comment ending on a note's or alert's last `<img>` adds 14px of preview space under it when
+  `<!-- c -->` or a `$$` block is directly above the image, or a two-line link definition (`[l]:`,
+  `b.md`) follows it (`src/core/comments/inFilePlacement.ts`, rule `endsContainerImage`, about
+  line 297). `docs/user/review-comments.md` (about line 122), the writing skill
+  (`references/examples.md`, about line 253) and the REVIEW-226 row say such a passage widens: not
+  so in these forms (a two-line definition for the SwRS row).
+- The image-only note and alert forms have no test row of their own.
+
 ## Limits kept from before the cut (also on `main`)
 
 - A footnote definition of one token (`[^1]: ![alt](a.png)`, `[^1]: Word.`), or one token followed
