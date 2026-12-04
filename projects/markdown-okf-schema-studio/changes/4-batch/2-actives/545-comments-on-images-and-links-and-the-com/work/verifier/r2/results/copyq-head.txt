@@ -70,4 +70,4 @@
    written=":::{list-table}\n* - ![x](a.png){S}\n  - cell words\n* - other{E}\n  - ![x](a.png)\n:::\n"
    domSame=true pixelsSame=true plainSame=true
    marks=["cell words","other"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545

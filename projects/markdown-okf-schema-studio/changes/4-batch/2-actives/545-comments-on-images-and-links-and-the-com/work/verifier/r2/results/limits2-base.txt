@@ -202,4 +202,4 @@
    written="Intro.\n\n{S}\n<table><tr><td>alpha beta</td></tr></table>\n{E}\n\nAfter.\n"
    domSame=false (ignoring space true) pixelsSame=true plainSame=true
    marks=["BADGE(DIV)"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base

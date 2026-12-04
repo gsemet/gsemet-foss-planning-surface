@@ -70,4 +70,4 @@
    written="{S}\n:::{list-table}\n* - ![x](a.png)\n  - cell words\n* - other{E}\n  - ![x](a.png)\n:::\n"
    domSame=false (ignoring space false) pixelsSame=true plainSame=true
    marks=["cell words","other"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base

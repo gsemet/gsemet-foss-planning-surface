@@ -364,4 +364,4 @@
    written="{S}\nsee [https{E}://e.org/path docs](b.md) now\n"
    domSame=false (ignoring space false) pixelsSame=false plainSame=true
    marks=["see ","https"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545

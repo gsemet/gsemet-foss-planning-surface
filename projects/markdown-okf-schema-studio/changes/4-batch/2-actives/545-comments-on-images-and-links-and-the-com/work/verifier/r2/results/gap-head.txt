@@ -68,4 +68,4 @@
    written="> {S}<img src=\"a.png\" alt=\"alt\">\n>\n> After{E} words.\n"
    domSame=false (ignoring space true) pixelsSame=false plainSame=true
    marks=["IMG(alt) solid 4px","After"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
