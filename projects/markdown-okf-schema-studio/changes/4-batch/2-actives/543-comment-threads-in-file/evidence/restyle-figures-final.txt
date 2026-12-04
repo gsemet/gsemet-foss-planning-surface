@@ -4,9 +4,11 @@ Large perf547 document, viewport 670x800, headless Chromium 159.0.8154.6, Node 2
 elements = sum of UpdateLayoutTree elementCount. page ms = renderer main-thread task time. render ms, threads ms,
 write ms = host wall time. SUM = page + render + threads. Cases: a = comment save, head; b = comment save,
 origin/main; c = one-word edit, origin/main; chead = one-word edit, head. Method: work/debugger/o94.md.
+width=default is Margin width, the product default; width=auto is Auto width. git=false: document not tracked;
+git=1: tracked and clean when opened.
 
 ==============================================================================================
-1. PRIMARY: document not tracked by git, width auto (setup of the shipped restyle test)
+1. Auto width, document not tracked by git (setup of the shipped restyle test)
 ==============================================================================================
 75 of 140 rows kept (MAXCPU 0.5); width=auto git=false; median (min to max)
 left out (mode:repetition): off:3 on:3 on:4 on:5 off:6 on:6 off:7 on:7 off:8 on:8 off:9 on:9 off:10
@@ -323,7 +325,300 @@ conditions (judged on medians)
   FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 242.9 (177.4 to 314.9); (a) <= (c) in 0 of 7]: 570.8 ms against 329.0 ms
 
 ==============================================================================================
-2. Document tracked by git and clean when opened (the page then gets incoming-change marks)
+2. Margin width (product default), document tracked by git
+==============================================================================================
+57 of 180 rows kept (MAXCPU 0.5); width=default git=1; median (min to max)
+left out (mode:repetition): on:0 off:1 on:1 off:2 on:2 off:3 on:3 off:4 on:4 off:5 on:5 on:7 off:8 on:8 off:9 on:9 off:10 on:10 off:11 on:11 off:12 on:12 off:13 off:14 on:14 off:15 on:15 off:16 on:16 off:17 on:17 off:22 on:22 off:23 on:23 off:24 on:24 off:25 on:25 off:26 on:26
+
+edit mode off
+  (a) save, head, n=10
+    elements                     75 (75 to 75)
+    page ms                      70.4 (57.4 to 76.9)
+    of which style ms            1.4 (1.1 to 1.6)
+    of which layout ms           4.2 (2.9 to 4.8)
+    host render ms               195.0 (147.4 to 229.5)
+    host threads ms              24.5 (20.1 to 32.0)
+    SUM page+render+threads ms   290.2 (226.6 to 325.1)
+    host write ms (apart)        224.2 (180.6 to 264.8)
+    SUM with write ms            513.9 (474.6 to 542.7)
+    cpu busy share               0.21 (0.09 to 0.26)
+    elements by last message     {"(before any host message)":6,"previewContentPatch":38,"previewIncomingChanges":3,"previewComments":28}
+  (b) save, origin/main, n=10
+    elements                     8 (8 to 8)
+    page ms                      16.2 (12.7 to 17.1)
+    of which style ms            0.3 (0.2 to 0.3)
+    of which layout ms           0.4 (0.3 to 0.4)
+    host render ms               0.0 (0.0 to 0.0)
+    host threads ms              7.2 (6.1 to 9.2)
+    SUM page+render+threads ms   23.1 (19.7 to 26.2)
+    host write ms (apart)        2.4 (2.1 to 3.3)
+    SUM with write ms            25.6 (22.2 to 29.4)
+    cpu busy share               0.18 (0.05 to 0.37)
+    elements by last message     {"(before any host message)":5,"previewComments":3}
+  (c) word edit, origin/main, n=10
+    elements                     3076 (3076 to 3076)
+    page ms                      66.0 (47.4 to 80.1)
+    of which style ms            11.0 (8.8 to 17.0)
+    of which layout ms           19.2 (13.7 to 24.5)
+    host render ms               196.9 (141.8 to 246.8)
+    host threads ms              1.5 (1.4 to 1.8)
+    SUM page+render+threads ms   271.7 (190.6 to 316.0)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            271.7 (190.6 to 316.0)
+    cpu busy share               0.24 (0.07 to 0.36)
+    elements by last message     {"previewContentPatch":3073,"previewIncomingChanges":1,"previewComments":2}
+
+edit mode on
+  (a) save, head, n=9
+    elements                     3194 (3194 to 3194)
+    page ms                      113.1 (91.6 to 126.0)
+    of which style ms            17.4 (11.8 to 20.0)
+    of which layout ms           6.3 (4.5 to 6.9)
+    host render ms               230.3 (178.7 to 246.2)
+    host threads ms              26.7 (19.5 to 29.6)
+    SUM page+render+threads ms   369.8 (300.5 to 393.4)
+    host write ms (apart)        236.6 (166.8 to 308.5)
+    SUM with write ms            599.8 (467.3 to 688.1)
+    cpu busy share               0.20 (0.12 to 0.29)
+    elements by last message     {"(before any host message)":6,"previewCommentResult":6,"previewContentPatch":2514,"previewIncomingChanges":3,"previewComments":665}
+  (b) save, origin/main, n=9
+    elements                     14 (14 to 14)
+    page ms                      20.6 (16.0 to 22.4)
+    of which style ms            0.6 (0.4 to 0.6)
+    of which layout ms           0.6 (0.4 to 0.6)
+    host render ms               0.0 (0.0 to 0.0)
+    host threads ms              7.2 (5.9 to 7.6)
+    SUM page+render+threads ms   27.3 (23.1 to 30.0)
+    host write ms (apart)        2.3 (2.2 to 2.7)
+    SUM with write ms            29.5 (25.4 to 32.3)
+    cpu busy share               0.16 (0.11 to 0.40)
+    elements by last message     {"(before any host message)":5,"previewComments":3,"previewCommentResult":6}
+  (c) word edit, origin/main, n=9
+    elements                     4981 (4981 to 4981)
+    page ms                      98.2 (77.3 to 106.0)
+    of which style ms            22.3 (13.9 to 25.3)
+    of which layout ms           24.1 (18.1 to 26.2)
+    host render ms               237.4 (177.9 to 299.7)
+    host threads ms              1.3 (1.3 to 2.0)
+    SUM page+render+threads ms   324.9 (277.6 to 395.0)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            324.9 (277.6 to 395.0)
+    cpu busy share               0.22 (0.17 to 0.27)
+    elements by last message     {"previewContentPatch":4978,"previewIncomingChanges":1,"previewComments":2}
+
+conditions (judged on medians)
+  PASS  edit off, (a) elements <= 100 (highest run 75): 75 against 100
+  PASS  edit on, (a) elements <= (c) elements: 3194 against 4981
+  FAIL  edit on, (a) <= (c), page ms [same repetition (a)-(c): 15.4 (-5.1 to 42.8); (a) <= (c) in 1 of 9]: 113.1 ms against 98.2 ms
+  PASS  edit on, (a) <= (c), host render ms [same repetition (a)-(c): -20.2 (-58.7 to 44.8); (a) <= (c) in 6 of 9]: 230.3 ms against 237.4 ms
+  FAIL  edit on, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 34.5 (-29.3 to 80.6); (a) <= (c) in 2 of 9]: 369.8 ms against 324.9 ms
+  FAIL  edit on, (a) <= (c), SUM with write ms [same repetition (a)-(c): 281.7 (169.3 to 324.2); (a) <= (c) in 0 of 9]: 599.8 ms against 324.9 ms
+  PASS  (info) edit off, (a) elements <= (c) elements: 75 against 3076
+  FAIL  (info) edit off, (a) <= (c), page ms [same repetition (a)-(c): 4.1 (-21.5 to 13.2); (a) <= (c) in 1 of 10]: 70.4 ms against 66.0 ms
+  PASS  (info) edit off, (a) <= (c), host render ms [same repetition (a)-(c): 0.6 (-52.9 to 43.0); (a) <= (c) in 4 of 10]: 195.0 ms against 196.9 ms
+  FAIL  (info) edit off, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 30.1 (-43.9 to 75.5); (a) <= (c) in 4 of 10]: 290.2 ms against 271.7 ms
+  FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 252.8 (194.5 to 300.7); (a) <= (c) in 0 of 10]: 513.9 ms against 271.7 ms
+
+every row (rep mode case elements page-ms render-ms threads-ms write-ms cpu-busy; x = left out above)
+   0 off a         75    71.0   194.8   24.1   227.5 0.22
+   0 off b          8    17.0     0.0    6.6     3.1 0.19
+   0 off c       3076    57.8   246.8    1.5     0.0 0.36
+   0 on  a       3194   121.7   207.6   23.7   193.6 0.24 x
+   0 on  b         14    24.5     0.0   10.4     3.2 0.64 x
+   0 on  c       4981   105.2   244.1    1.7     0.0 0.85 x
+   1 off b          8    17.5     0.0    7.7     3.4 0.75 x
+   1 off c       3076    83.3   369.8    9.8     0.0 0.92 x
+   1 off a         75    83.8   411.3   38.4   360.5 0.83 x
+   1 on  b         14    23.9     0.0    8.9     3.4 0.82 x
+   1 on  c       4981   110.8   260.9    1.5     0.0 0.86 x
+   1 on  a       3194   136.9   275.2   32.5   277.6 0.83 x
+   2 off c       3076    86.2   272.5    8.9     0.0 0.83 x
+   2 off a         75    78.7   244.6   28.7   274.1 0.80 x
+   2 off b          8    16.9     0.0    8.1     3.3 0.68 x
+   2 on  c       4981   106.2   316.8    1.6     0.0 0.74 x
+   2 on  a       3194   132.2   282.9   31.1   293.3 0.82 x
+   2 on  b         14    24.9     0.0    8.2     4.2 0.81 x
+   3 off a         75    79.5   298.8   33.8   293.5 0.76 x
+   3 off b          8    18.0     0.0    7.3     3.5 0.71 x
+   3 off c       3076    82.3   280.4    2.0     0.0 0.90 x
+   3 on  a       3194   136.4   325.8   33.7   323.8 0.88 x
+   3 on  b         14    23.9     0.0    9.0     3.2 0.81 x
+   3 on  c       4981   110.1   352.1   11.6     0.0 0.88 x
+   4 off b          8    18.2     0.0    8.4     3.7 0.78 x
+   4 off c       3076    80.9   332.0    1.7     0.0 0.85 x
+   4 off a         75    81.3   301.8   32.2   273.4 0.84 x
+   4 on  b         14    23.5     0.0    8.7     3.4 0.83 x
+   4 on  c       4981   111.6   325.5    2.3     0.0 0.85 x
+   4 on  a       3194   131.4   328.5   31.4   354.9 0.89 x
+   5 off c       3076    76.0   243.3    1.6     0.0 0.60 x
+   5 off a         75    65.3   198.0   24.3   224.8 0.47 x
+   5 off b          8    16.3     0.0    7.7     3.1 0.28 x
+   5 on  c       4981    91.6   256.1    1.5     0.0 0.29 x
+   5 on  a       3194   126.3   246.1   23.1   235.2 0.37 x
+   5 on  b         14    23.0     0.0    7.2     3.3 0.54 x
+   6 off a         75    69.8   195.4   27.8   225.1 0.24
+   6 off b          8    17.1     0.0    6.8     2.2 0.30
+   6 off c       3076    57.4   194.4    1.8     0.0 0.11
+   6 on  a       3194   110.0   246.2   22.2   308.5 0.12
+   6 on  b         14    20.6     0.0    7.2     2.6 0.16
+   6 on  c       4981    93.9   299.7    1.5     0.0 0.19
+   7 off b          8    17.0     0.0    9.2     3.3 0.37
+   7 off c       3076    67.3   206.4    1.5     0.0 0.16
+   7 off a         75    71.2   171.5   20.1   221.6 0.20
+   7 on  b         14    22.0     0.0    6.7     3.3 0.75 x
+   7 on  c       4981   107.8   372.5    1.9     0.0 0.85 x
+   7 on  a       3194   142.1  1056.1   34.6   445.8 0.98 x
+   8 off c       3076    84.9   465.9   46.2     0.0 0.98 x
+   8 off a         75    86.0  1074.8   58.0   426.1 0.98 x
+   8 off b          8    21.5     0.0    8.0     4.1 0.98 x
+   8 on  c       4981   116.2  1486.7   20.2     0.0 1.00 x
+   8 on  a       3194   141.3  1142.5   40.2   479.0 0.99 x
+   8 on  b         14    28.4     0.0   11.1     4.7 0.98 x
+   9 off a         75    86.6  1069.1   34.9   383.6 0.98 x
+   9 off b          8    21.0     0.0   10.1     5.3 0.99 x
+   9 off c       3076    92.0   489.8   20.2     0.0 0.99 x
+   9 on  a       3194   140.2   560.0   36.7   365.7 0.99 x
+   9 on  b         14    27.5     0.0    9.0     5.4 0.99 x
+   9 on  c       4981   114.1   407.2    9.2     0.0 0.99 x
+  10 off b          8    20.5     0.0    8.5     4.7 0.99 x
+  10 off c       3076    83.6  1376.2   12.8     0.0 0.99 x
+  10 off a         75    87.1  1007.4   41.0   359.3 0.99 x
+  10 on  b         14    28.9     0.0   12.1     4.9 1.00 x
+  10 on  c       4981   128.3  1595.8   44.6     0.0 1.00 x
+  10 on  a       3194   141.6   809.0   33.8   379.5 1.00 x
+  11 off c       3076    84.5  2068.1   29.6     0.0 1.00 x
+  11 off a         75    88.6  2220.0   47.1   375.3 1.00 x
+  11 off b          8    21.4     0.0    7.8     3.9 1.00 x
+  11 on  c       4981   112.7  1171.3   16.5     0.0 1.00 x
+  11 on  a       3194   142.3   493.6   32.8   378.8 1.00 x
+  11 on  b         14    28.8     0.0   11.2     3.7 1.00 x
+  12 off a         75    85.2   346.9   61.6   324.7 0.99 x
+  12 off b          8    21.9     0.0    9.2     5.4 0.99 x
+  12 off c       3076    84.7  1308.1   15.6     0.0 0.99 x
+  12 on  a       3194   143.4  1253.5   39.1   448.3 1.00 x
+  12 on  b         14    25.0     0.0    8.6     3.3 0.92 x
+  12 on  c       4981   118.9   417.6   30.7     0.0 0.94 x
+  13 off b          8    18.2     0.0    8.1     3.6 0.82 x
+  13 off c       3076    66.0   204.8    1.4     0.0 0.32 x
+  13 off a         75    55.0   182.2   18.1   207.6 0.26 x
+  13 on  b         14    22.4     0.0    7.6     2.3 0.12
+  13 on  c       4981    96.8   199.9    1.3     0.0 0.22
+  13 on  a       3194    91.6   182.1   26.7   166.8 0.17
+  14 off c       3076    64.2   207.2    1.3     0.0 0.24 x
+  14 off a         75    81.2   315.1   32.4   247.6 0.89 x
+  14 off b          8    20.0     0.0    8.3     3.8 0.78 x
+  14 on  c       4981   109.2   264.3    2.5     0.0 0.76 x
+  14 on  a       3194   133.0   267.4   30.2   255.7 0.74 x
+  14 on  b         14    23.8     0.0    7.1     3.4 0.81 x
+  15 off a         75    85.5   287.0   29.7   251.0 0.83 x
+  15 off b          8    18.3     0.0    8.3     3.8 0.81 x
+  15 off c       3076    81.9   293.7    2.5     0.0 0.85 x
+  15 on  a       3194   134.9   275.8   33.0   259.7 0.74 x
+  15 on  b         14    24.1     0.0    8.8     3.5 0.77 x
+  15 on  c       4981   113.4   285.9    1.7     0.0 0.73 x
+  16 off b          8    18.2     0.0    8.2     3.2 0.75 x
+  16 off c       3076    85.2   279.8    1.7     0.0 0.80 x
+  16 off a         75    82.6   308.3   33.5   382.2 0.85 x
+  16 on  b         14    26.5     0.0    9.2    50.0 0.74 x
+  16 on  c       4981   110.2   331.7    1.6     0.0 0.85 x
+  16 on  a       3194   140.3   288.2   32.8   271.9 0.87 x
+  17 off c       3076    82.8   294.3    1.7     0.0 0.80 x
+  17 off a         75    82.3   339.3   30.0   302.9 0.90 x
+  17 off b          8    18.9     0.0    8.6     4.4 0.83 x
+  17 on  c       4981   113.9   276.8    1.7     0.0 0.82 x
+  17 on  a       3194   133.1   280.8   27.6   278.9 0.88 x
+  17 on  b         14    25.7     0.0    9.2     4.4 0.94 x
+  18 off a         75    63.4   204.7   25.9   180.6 0.19
+  18 off b          8    14.8     0.0    7.8     2.4 0.15
+  18 off c       3076    55.2   161.8    1.6     0.0 0.29
+  18 on  a       3194   126.0   240.5   26.9   294.7 0.17
+  18 on  b         14    20.5     0.0    6.9     2.2 0.13
+  18 on  c       4981   101.4   270.0    1.7     0.0 0.22
+  19 off b          8    14.8     0.0    7.2     2.3 0.17
+  19 off c       3076    65.1   232.3    1.4     0.0 0.36
+  19 off a         75    67.7   195.2   20.3   214.9 0.20
+  19 on  b         14    20.7     0.0    5.9     2.7 0.28
+  19 on  c       4981    77.3   258.5    2.0     0.0 0.27
+  19 on  a       3194   120.1   238.2   24.5   236.6 0.29
+  20 off c       3076    80.1   234.4    1.5     0.0 0.27
+  20 off a         75    58.6   181.5   32.0   238.4 0.25
+  20 off b          8    13.1     0.0    7.2     3.3 0.13
+  20 on  c       4981   102.4   185.5    1.3     0.0 0.27
+  20 on  a       3194   113.0   230.3   26.5   227.0 0.20
+  20 on  b         14    16.0     0.0    7.1     2.3 0.11
+  21 off a         75    57.4   147.4   21.8   264.8 0.09
+  21 off b          8    12.7     0.0    7.0     2.5 0.05
+  21 off c       3076    47.4   141.8    1.4     0.0 0.07
+  21 on  a       3194   101.4   196.8   29.6   274.0 0.13
+  21 on  b         14    17.1     0.0    7.4     2.4 0.14
+  21 on  c       4981    98.2   177.9    1.6     0.0 0.17
+  22 off b          8    13.9     0.0    7.1     2.3 0.14 x
+  22 off c       3076    71.6   161.2    1.5     0.0 0.20 x
+  22 off a         75    73.9   209.8   27.8   219.3 0.51 x
+  22 on  b         14    24.4     0.0    7.7     3.8 0.92 x
+  22 on  c       4981   112.2   370.3    1.7     0.0 0.75 x
+  22 on  a       3194   135.0   401.2   33.4   295.7 0.86 x
+  23 off c       3076    82.4   260.3    1.6     0.0 0.78 x
+  23 off a         75    79.3   259.4   30.3   250.2 0.75 x
+  23 off b          8    18.8     0.0   10.4     3.8 0.88 x
+  23 on  c       4981   102.0   320.1    1.8     0.0 0.77 x
+  23 on  a       3194   138.6   299.0   33.3   288.3 0.75 x
+  23 on  b         14    21.2     0.0    7.4     3.2 0.67 x
+  24 off a         75    80.2   257.0   33.2   256.2 0.74 x
+  24 off b          8    17.9     0.0    8.6     3.6 0.83 x
+  24 off c       3076    84.2   261.3    1.6     0.0 0.75 x
+  24 on  a       3194   129.9   271.2   29.1   265.4 0.79 x
+  24 on  b         14    22.3     0.0    7.6     3.5 0.71 x
+  24 on  c       4981   112.8   278.2    1.6     0.0 0.86 x
+  25 off b          8    17.8     0.0   10.0     3.3 0.78 x
+  25 off c       3076    81.5   265.7    1.6     0.0 0.86 x
+  25 off a         75    81.6   276.1   31.0   266.7 0.81 x
+  25 on  b         14    24.8     0.0    6.8     3.1 0.75 x
+  25 on  c       4981   112.1   293.9    1.7     0.0 0.84 x
+  25 on  a       3194   136.1   412.2   46.1   313.2 0.92 x
+  26 off c       3076    81.0   241.2    1.6     0.0 0.75 x
+  26 off a         75    80.5   296.7   31.4   245.1 0.83 x
+  26 off b          8    18.9     0.0    9.3     3.9 0.92 x
+  26 on  c       4981   112.6   369.1   14.8     0.0 0.95 x
+  26 on  a       3194    89.3   203.5   31.6   207.2 0.21 x
+  26 on  b         14    18.9     0.0    7.7     2.2 0.20 x
+  27 off a         75    71.1   194.5   24.9   240.4 0.20
+  27 off b          8    16.2     0.0    7.8     2.1 0.17
+  27 off c       3076    66.9   187.9    1.7     0.0 0.22
+  27 on  a       3194   116.5   244.2   29.6   206.2 0.29
+  27 on  b         14    20.7     0.0    7.4     2.3 0.19
+  27 on  c       4981   101.1   222.4    1.3     0.0 0.18
+  28 off b          8    16.2     0.0    7.9     2.2 0.20
+  28 off c       3076    76.1   199.3    1.5     0.0 0.21
+  28 off a         75    76.9   199.5   26.6   223.3 0.26
+  28 on  b         14    18.8     0.0    7.4     2.3 0.18
+  28 on  c       4981    83.0   238.1    1.3     0.0 0.22
+  28 on  a       3194   113.1   216.0   27.8   242.9 0.22
+  29 off c       3076    72.3   194.5    1.4     0.0 0.26
+  29 off a         75    74.0   229.5   21.6   217.6 0.25
+  29 off b          8    16.3     0.0    6.1     2.9 0.23
+  29 on  c       4981   106.0   237.4    1.3     0.0 0.21
+  29 on  a       3194   117.2   178.7   19.5   204.3 0.25
+  29 on  b         14    20.9     0.0    6.4     2.4 0.40
+
+--- same rows, MAXCPU=1
+180 of 180 rows kept (MAXCPU 1); width=default git=1; median (min to max)
+left out (mode:repetition): none
+conditions (judged on medians)
+  PASS  edit off, (a) elements <= 100 (highest run 75): 75 against 100
+  PASS  edit on, (a) elements <= (c) elements: 3194 against 4981
+  FAIL  edit on, (a) <= (c), page ms [same repetition (a)-(c): 23.9 (-23.3 to 42.8); (a) <= (c) in 2 of 30]: 132.6 ms against 109.6 ms
+  PASS  edit on, (a) <= (c), host render ms [same repetition (a)-(c): -13.9 (-786.9 to 836.0); (a) <= (c) in 18 of 30]: 275.5 ms against 289.9 ms
+  FAIL  edit on, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 43.9 (-784.4 to 868.8); (a) <= (c) in 6 of 30]: 442.6 ms against 398.0 ms
+  FAIL  edit on, (a) <= (c), SUM with write ms [same repetition (a)-(c): 305.3 (-404.8 to 1317.1); (a) <= (c) in 2 of 30]: 711.9 ms against 398.0 ms
+  PASS  (info) edit off, (a) elements <= (c) elements: 75 against 3076
+  PASS  (info) edit off, (a) <= (c), page ms [same repetition (a)-(c): 0.7 (-21.5 to 17.0); (a) <= (c) in 11 of 30]: 79.4 ms against 81.0 ms
+  FAIL  (info) edit off, (a) <= (c), host render ms [same repetition (a)-(c): 3.3 (-961.2 to 608.9); (a) <= (c) in 13 of 30]: 258.2 ms against 253.6 ms
+  FAIL  (info) edit off, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 35.0 (-914.8 to 621.8); (a) <= (c) in 9 of 30]: 369.7 ms against 334.1 ms
+  FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 274.7 (-590.1 to 1047.9); (a) <= (c) in 1 of 30]: 626.4 ms against 334.1 ms
+
+==============================================================================================
+3. Auto width, document tracked by git
 ==============================================================================================
 54 of 96 rows kept (MAXCPU 0.5); width=auto git=1; median (min to max)
 left out (mode:repetition): off:0 on:0 off:1 on:1 off:2 on:2 off:3 on:3 off:4 off:12 on:12 off:14 off:15 on:15
@@ -532,29 +827,33 @@ conditions (judged on medians)
   FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 340.9 (105.0 to 460.2); (a) <= (c) in 0 of 16]: 659.6 ms against 355.9 ms
 
 ==============================================================================================
-3. Element counts of other setups (1 or 2 runs each; git=dirty: one uncommitted word when opened;
+4. Element counts of other setups (1 or 2 runs each; git=dirty: one uncommitted word when opened;
    warm=1: one unmeasured word edit first; cache=attribute|both: cause check, page bundle changed in memory)
 ==============================================================================================
-  width=default git=none warm=0 cache=as shipped edit=off           a 72  b 8  c 3073  chead 23
-  width=default git=none warm=0 cache=as shipped edit=on            a 3191  b 14  c 4978  chead 1862
-  width=auto git=1 warm=0 cache=as shipped edit=off                 a 5592  b 8  c 8657  chead 26
-  width=auto git=1 warm=0 cache=as shipped edit=on                  a 8711  b 16  c 10562  chead 1865
-  width=auto git=dirty warm=0 cache=as shipped edit=off             a 6095  b 8  c 8658  chead 5542
-  width=auto git=dirty warm=0 cache=as shipped edit=on              a 3700  b 16  c 10563  chead 1866
-  width=auto git=1 warm=1 cache=as shipped edit=off                 a 6095/6097  c 8658  chead 5542
-  width=auto git=1 warm=1 cache=as shipped edit=on                  a 8967/9217  c 10563  chead 7381
-  width=auto git=dirty warm=1 cache=as shipped edit=off             a 1086  c 8660  chead 29
-  width=auto git=dirty warm=1 cache=as shipped edit=on              a 4206  c 10565  chead 1868
-  width=auto git=1 warm=0 cache=attribute edit=off                  a 77
-  width=auto git=dirty warm=0 cache=attribute edit=off              a 580
-  width=auto git=dirty warm=1 cache=attribute edit=off              a 1086
-  width=auto git=1 warm=0 cache=both edit=off                       a 77
-  width=auto git=dirty warm=0 cache=both edit=off                   a 84
-  width=auto git=dirty warm=1 cache=both edit=off                   a 92
+  width=default git=none warm=0 cache=as shipped edit=off                 a 72  b 8  c 3073  chead 23
+  width=default git=none warm=0 cache=as shipped edit=on                  a 3191  b 14  c 4978  chead 1862
+  width=default git=1 warm=0 cache=as shipped edit=off                    a 75  b 8  c 3076  chead 26
+  width=default git=1 warm=0 cache=as shipped edit=on                     a 3194  b 14  c 4981  chead 1865
+  width=default git=dirty warm=0 cache=as shipped edit=off                a 82  b 8  c 3077  chead 27
+  width=default git=dirty warm=0 cache=as shipped edit=on                 a 3202  b 14  c 4982  chead 1866
+  width=auto git=1 warm=0 cache=as shipped edit=off                       a 5592  b 8  c 8657  chead 26
+  width=auto git=1 warm=0 cache=as shipped edit=on                        a 8711  b 16  c 10562  chead 1865
+  width=auto git=dirty warm=0 cache=as shipped edit=off                   a 6095  b 8  c 8658  chead 5542
+  width=auto git=dirty warm=0 cache=as shipped edit=on                    a 3700  b 16  c 10563  chead 1866
+  width=auto git=1 warm=1 cache=as shipped edit=off                       a 6095/6097  c 8658  chead 5542
+  width=auto git=1 warm=1 cache=as shipped edit=on                        a 8967/9217  c 10563  chead 7381
+  width=auto git=dirty warm=1 cache=as shipped edit=off                   a 1086  c 8660  chead 29
+  width=auto git=dirty warm=1 cache=as shipped edit=on                    a 4206  c 10565  chead 1868
+  width=auto git=1 warm=0 cache=attribute edit=off                        a 77
+  width=auto git=dirty warm=0 cache=attribute edit=off                    a 580
+  width=auto git=dirty warm=1 cache=attribute edit=off                    a 1086
+  width=auto git=1 warm=0 cache=both edit=off                             a 77
+  width=auto git=dirty warm=0 cache=both edit=off                         a 84
+  width=auto git=dirty warm=1 cache=both edit=off                         a 92
 
 ==============================================================================================
-4. Cause check: kept width verdicts at each width measure of the head, edit mode off
-   (wrappers, stored, sameContent, whether the surroundings differ and by which root attribute)
+5. Cause check, Auto width, edit mode off, head: kept width verdicts at each width measure
+   (wrappers, stored, sameContent, whether the surroundings differ and by which attribute)
 ==============================================================================================
 # PROBE_GIT=(unset) PROBE_WARM=0
 == a off git=no
