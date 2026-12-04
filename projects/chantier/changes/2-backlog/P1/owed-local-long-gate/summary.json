@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "An owed local Windows long gate is shown passed or skipped",
+  "summary": "A carried pass shows `passed` while a real local run is owed, and `--no-gate` skips an owed run.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "ff99553d86cae850ce54927a62bebcc502ac75c254ff1bfacf8853639ae060e3"
+  },
+  "summarized": "2026-12-04T11:18:49Z"
+}

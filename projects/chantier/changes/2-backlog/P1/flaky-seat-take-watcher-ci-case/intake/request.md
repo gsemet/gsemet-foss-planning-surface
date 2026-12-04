@@ -13,3 +13,7 @@ local Windows `scenario` run at head 716d79d (394 of 395 passed), during batch-3
 Cause found on 2026-12-04 by CR-579's debugger: a net request refused by the stopped board prints
 before the seat line (`hub/watch.py`, `lines(SEAT)`). A timing flake, not caused by batch-33's stack.
 Proof: CR-579's `evidence/debugger-surface-board-flakes.md` and `work/debugger/`.
+
+## Evidence from the batch-33 retro (2026-12-04)
+
+Also kept by the retro: 2 red local gates (CR-561) on an extra `forge check not made ... connection refused` line, in code the CR did not change. The check, or the watcher, should handle a stopped board.

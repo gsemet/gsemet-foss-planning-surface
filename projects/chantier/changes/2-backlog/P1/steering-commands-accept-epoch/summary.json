@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "note, log, handoff and asks refuse --epoch",
+  "summary": "Steering sessions get usage errors because some commands refuse the `--epoch` others require.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "4e58a4146ae7b200f49fb0d07f4c0858e172288193a33c5f2c6858b0eef4ae54"
+  },
+  "summarized": "2026-12-04T11:18:55Z"
+}

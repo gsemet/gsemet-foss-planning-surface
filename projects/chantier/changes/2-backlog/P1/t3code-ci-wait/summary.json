@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "help ci tells a T3 Code Driver to use a wait the host forbids",
+  "summary": "`help ci` says `gh pr checks --watch`; T3 Code forbids it for a delegated child.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "da9ab3786169d90f5c078e6062fb84132b84e2be0974a4b52c90ddae719132ae"
+  },
+  "summarized": "2026-12-04T11:19:02Z"
+}

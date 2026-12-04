@@ -2,16 +2,1206 @@
   "schema": 1,
   "batch": "batch-33",
   "number": 33,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-01T18:41:33Z",
-  "closed": null,
+  "closed": "2026-12-04T11:19:13Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 698.0461,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-518",
+      "title": "Delete the help topics that only print other topics' pages again",
+      "result": "merged",
+      "archive": "5-archives/261202-0642-518-cards-delete-aggregate-topics",
+      "pr": "https://github.com/gsemet/chantier/pull/504",
+      "rounds": 1,
+      "cost_usd": 4.8492,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-516",
+        "CR-517"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T06:42:03Z",
+      "shipped": "2026-12-01T21:47:55Z",
+      "version": null
+    },
+    {
+      "cr": "CR-527",
+      "title": "Windows long gate on main after any-cr-leaves-a-batch",
+      "result": "merged",
+      "archive": "5-archives/261201-2148-527-long-gate-after-any-cr-leaves",
+      "pr": "https://github.com/gsemet/chantier/pull/497",
+      "rounds": 1,
+      "cost_usd": 1.5644,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T21:48:00Z",
+      "shipped": "2026-12-01T20:21:52Z",
+      "version": null
+    },
+    {
+      "cr": "CR-550",
+      "title": "The main checkout's lag behind its remote is never silent",
+      "result": "merged",
+      "archive": "5-archives/261202-1741-550-the-main-checkout-falls-behind-after-mer",
+      "pr": "https://github.com/gsemet/chantier/pull/531",
+      "rounds": 1,
+      "cost_usd": 5.3943,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T17:41:25Z",
+      "shipped": "2026-12-02T14:56:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-552",
+      "title": "A held CR reads that its release does not wait for it, and the fix",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-552-reading-of-a-cr-a-running-release-does-n",
+      "pr": "https://github.com/gsemet/chantier/pull/534",
+      "rounds": 2,
+      "cost_usd": 6.5424,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-551"
+      ],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:47Z",
+      "shipped": "2026-12-02T16:25:59Z",
+      "version": null
+    },
+    {
+      "cr": "CR-563",
+      "title": "T3 Code leaves no merged worktree; a repeated merge records nothing",
+      "result": "merged",
+      "archive": "5-archives/261203-1154-563-t3-merged-worktrees-removed",
+      "pr": "https://github.com/gsemet/chantier/pull/553",
+      "rounds": 1,
+      "cost_usd": 7.7988,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T11:54:44Z",
+      "shipped": "2026-12-03T08:05:22Z",
+      "version": null
+    },
+    {
+      "cr": "CR-570",
+      "title": "close can be forced past an unreadable transcript, on the user's yes",
+      "result": "merged",
+      "archive": "5-archives/261203-1533-570-close-cannot-end-a-batch-whose-claude-fo",
+      "pr": "https://github.com/gsemet/chantier/pull/564",
+      "rounds": 2,
+      "cost_usd": 15.6936,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T15:33:00Z",
+      "shipped": "2026-12-03T14:25:07Z",
+      "version": null
+    },
+    {
+      "cr": "CR-573",
+      "title": "Eval audit reads a chantier command run through a shell function",
+      "result": "merged",
+      "archive": "5-archives/261203-2221-573-eval-audit-misses-a-cli-run-through-a-sh",
+      "pr": "https://github.com/gsemet/chantier/pull/570",
+      "rounds": 2,
+      "cost_usd": 4.9099,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T22:21:24Z",
+      "shipped": "2026-12-03T21:47:59Z",
+      "version": null
+    },
+    {
+      "cr": "CR-575",
+      "title": "Never start a worker as a full thread",
+      "result": "merged",
+      "archive": "5-archives/261203-2347-575-never-start-a-worker-as-a-full-thread",
+      "pr": "https://github.com/gsemet/chantier/pull/568",
+      "rounds": 4,
+      "cost_usd": 9.7827,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T23:47:18Z",
+      "shipped": "2026-12-03T21:34:04Z",
+      "version": null
+    },
+    {
+      "cr": "CR-577",
+      "title": "Cut what agents read: help text and help round trips",
+      "result": "merged",
+      "archive": "5-archives/261204-0702-577-cut-what-agents-read-help-text-and-help",
+      "pr": "https://github.com/gsemet/chantier/pull/572",
+      "rounds": 3,
+      "cost_usd": 20.6849,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-04T07:02:33Z",
+      "shipped": "2026-12-03T23:21:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-519",
+      "title": "Join every -pN page set into one page per theme",
+      "result": "merged",
+      "archive": "5-archives/261202-0642-519-cards-one-page-per-theme",
+      "pr": "https://github.com/gsemet/chantier/pull/508",
+      "rounds": 2,
+      "cost_usd": 5.0591,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-518"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T06:42:07Z",
+      "shipped": "2026-12-01T22:56:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-528",
+      "title": "A failing surface writer is reported as failing, never as synced",
+      "result": "merged",
+      "archive": "5-archives/261201-2148-528-writer-failing-reported-as-synced",
+      "pr": "https://github.com/gsemet/chantier/pull/498",
+      "rounds": 1,
+      "cost_usd": 4.5618,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T21:48:03Z",
+      "shipped": "2026-12-01T20:22:09Z",
+      "version": null
+    },
+    {
+      "cr": "CR-551",
+      "title": "Edit what a release waits for until it has acted, not until it starts",
+      "result": "merged",
+      "archive": "5-archives/261202-1741-551-a-cr-joining-after-a-started-release-is",
+      "pr": "https://github.com/gsemet/chantier/pull/532",
+      "rounds": 1,
+      "cost_usd": 6.6151,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T17:41:26Z",
+      "shipped": "2026-12-02T15:12:21Z",
+      "version": null
+    },
+    {
+      "cr": "CR-553",
+      "title": "A stack batch keeps its stack up to date as CRs turn ready",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-553-stack-kept-up-to-date",
+      "pr": "https://github.com/gsemet/chantier/pull/535",
+      "rounds": 2,
+      "cost_usd": 10.7077,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-550",
+        "CR-552"
+      ],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:48Z",
+      "shipped": "2026-12-02T18:17:21Z",
+      "version": null
+    },
+    {
+      "cr": "CR-567",
+      "title": "The retro critic's brief carries the retro's points, numbered",
+      "result": "merged",
+      "archive": "5-archives/261203-1154-567-retro-critic-gets-numbered-points",
+      "pr": "https://github.com/gsemet/chantier/pull/554",
+      "rounds": 2,
+      "cost_usd": 8.7326,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T11:54:46Z",
+      "shipped": "2026-12-03T09:00:45Z",
+      "version": null
+    },
+    {
+      "cr": "CR-571",
+      "title": "Writer never commits conflict markers; its conflict case stops racing",
+      "result": "merged",
+      "archive": "5-archives/261203-1533-571-surface-writer-s-conflict-path-fails-at",
+      "pr": "https://github.com/gsemet/chantier/pull/563",
+      "rounds": 2,
+      "cost_usd": 10.429,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T15:33:01Z",
+      "shipped": "2026-12-03T13:26:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-574",
+      "title": "One rule for the scratchpad: the card, the write guard and the audit",
+      "result": "merged",
+      "archive": "5-archives/261203-2254-574-verifier-scratchpad-script-card-write-gu",
+      "pr": "https://github.com/gsemet/chantier/pull/569",
+      "rounds": 2,
+      "cost_usd": 7.8407,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T22:54:33Z",
+      "shipped": "2026-12-03T21:36:45Z",
+      "version": null
+    },
+    {
+      "cr": "CR-576",
+      "title": "Set each role's effort in the config; Drivers at medium",
+      "result": "merged",
+      "archive": "5-archives/261204-0702-576-set-each-role-s-effort-in-the-config-dri",
+      "pr": "https://github.com/gsemet/chantier/pull/573",
+      "rounds": 5,
+      "cost_usd": 14.8253,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-575"
+      ],
+      "kind": "change",
+      "ended": "2026-12-04T07:02:34Z",
+      "shipped": "2026-12-04T00:42:37Z",
+      "version": null
+    },
+    {
+      "cr": "CR-516",
+      "title": "Delete the Chief of Staff side's dead help pages, rules moved first",
+      "result": "merged",
+      "archive": "5-archives/261201-2315-516-cards-delete-pages-chief",
+      "pr": "https://github.com/gsemet/chantier/pull/496",
+      "rounds": 2,
+      "cost_usd": 13.3705,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T23:15:48Z",
+      "shipped": "2026-12-01T20:21:47Z",
+      "version": null
+    },
+    {
+      "cr": "CR-529",
+      "title": "Release recipe stages the claims table with the release notes",
+      "result": "merged",
+      "archive": "5-archives/261202-0642-529-release-recipe-commits-the-files-the-rel",
+      "pr": "https://github.com/gsemet/chantier/pull/501",
+      "rounds": 1,
+      "cost_usd": 2.1691,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:42:10Z",
+      "shipped": "2026-12-01T20:48:29Z",
+      "version": null
+    },
+    {
+      "cr": "CR-554",
+      "title": "The Chief of Staff's watcher tells a stack left overdue",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-554-wake-the-chief-of-staff-when-a-stack-is",
+      "pr": "https://github.com/gsemet/chantier/pull/538",
+      "rounds": 1,
+      "cost_usd": 11.1709,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-553"
+      ],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:49Z",
+      "shipped": "2026-12-02T19:20:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-568",
+      "title": "A plugin-mode call from a checkout runs the code the checkout holds",
+      "result": "merged",
+      "archive": "5-archives/261203-1154-568-plugin-mode-uvx-build-stays-stale-when-c",
+      "pr": "https://github.com/gsemet/chantier/pull/556",
+      "rounds": 2,
+      "cost_usd": 11.6884,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T11:54:47Z",
+      "shipped": "2026-12-03T09:22:36Z",
+      "version": null
+    },
+    {
+      "cr": "CR-578",
+      "title": "Fold a Driver's note, phase and lease calls into other commands",
+      "result": "merged",
+      "archive": "5-archives/261204-0702-578-fold-a-driver-s-note-phase-and-lease-cal",
+      "pr": "https://github.com/gsemet/chantier/pull/575",
+      "rounds": 3,
+      "cost_usd": 11.3742,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-577"
+      ],
+      "kind": "change",
+      "ended": "2026-12-04T07:02:35Z",
+      "shipped": "2026-12-04T02:10:59Z",
+      "version": null
+    },
+    {
+      "cr": "CR-517",
+      "title": "Delete the dead help pages of the Foreman, Driver and host side",
+      "result": "merged",
+      "archive": "5-archives/261201-2315-517-cards-delete-pages-crew",
+      "pr": "https://github.com/gsemet/chantier/pull/499",
+      "rounds": 3,
+      "cost_usd": 17.2246,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T23:15:52Z",
+      "shipped": "2026-12-01T20:27:20Z",
+      "version": null
+    },
+    {
+      "cr": "CR-532",
+      "title": "A Verifier stops its throwaway board before it ends",
+      "result": "merged",
+      "archive": "5-archives/261202-0642-532-a-verifier-s-throwaway-board-stops-with",
+      "pr": "https://github.com/gsemet/chantier/pull/505",
+      "rounds": 1,
+      "cost_usd": 2.8173,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [
+        "CR-517"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T06:42:13Z",
+      "shipped": "2026-12-01T21:47:58Z",
+      "version": null
+    },
+    {
+      "cr": "CR-555",
+      "title": "The board and hub survive the watcher's Monitor expiry on T3 Code",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-555-the-board-and-hub-survive-the-watcher-s",
+      "pr": "https://github.com/gsemet/chantier/pull/539",
+      "rounds": 2,
+      "cost_usd": 6.6417,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:51Z",
+      "shipped": "2026-12-02T20:10:29Z",
+      "version": null
+    },
+    {
+      "cr": "CR-564",
+      "title": "`handback ready` refuses a hand-back with a required text missing",
+      "result": "merged",
+      "archive": "5-archives/261203-1154-564-incomplete-draft-handback",
+      "pr": "https://github.com/gsemet/chantier/pull/555",
+      "rounds": 2,
+      "cost_usd": 11.4613,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T11:54:49Z",
+      "shipped": "2026-12-03T09:18:42Z",
+      "version": null
+    },
+    {
+      "cr": "CR-579",
+      "title": "Start Drivers with less host text on T3 Code",
+      "result": "merged",
+      "archive": "5-archives/261204-0702-579-start-drivers-with-less-host-text-on-t3",
+      "pr": "https://github.com/gsemet/chantier/pull/576",
+      "rounds": 2,
+      "cost_usd": 10.1832,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [
+        "CR-576"
+      ],
+      "kind": "change",
+      "ended": "2026-12-04T07:02:37Z",
+      "shipped": "2026-12-04T02:19:31Z",
+      "version": null
+    },
+    {
+      "cr": "CR-537",
+      "title": "Measure and report a batch's spend on T3 Code",
+      "result": "merged",
+      "archive": "5-archives/261202-0646-537-t3-batch-budget",
+      "pr": "https://github.com/gsemet/chantier/pull/519",
+      "rounds": 3,
+      "cost_usd": 18.4495,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:46:50Z",
+      "shipped": "2026-12-02T03:01:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-556",
+      "title": "A worker gets its brief unchanged from every starter",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-556-a-worker-gets-its-brief-unchanged-from-e",
+      "pr": "https://github.com/gsemet/chantier/pull/540",
+      "rounds": 1,
+      "cost_usd": 7.6698,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:52Z",
+      "shipped": "2026-12-02T20:13:50Z",
+      "version": null
+    },
+    {
+      "cr": "CR-565",
+      "title": "T3 Code prices the batch, and close refuses an unknown final cost",
+      "result": "merged",
+      "archive": "5-archives/261203-1154-565-t3-batch-cost-found-and-close-refuses",
+      "pr": "https://github.com/gsemet/chantier/pull/558",
+      "rounds": 3,
+      "cost_usd": 26.5832,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T11:54:50Z",
+      "shipped": "2026-12-03T10:09:36Z",
+      "version": null
+    },
+    {
+      "cr": "CR-546",
+      "title": "The batch view on a phone: less vertical space, one vertical graph",
+      "result": "merged",
+      "archive": "5-archives/261202-0639-546-batch-view-on-a-phone",
+      "pr": "https://github.com/gsemet/chantier/pull/525",
+      "rounds": 2,
+      "cost_usd": 12.4529,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:39:57Z",
+      "shipped": "2026-12-02T05:11:02Z",
+      "version": null
+    },
+    {
+      "cr": "CR-557",
+      "title": "Eval audit reads a T3 Code run, a stack merge and a cleanup right",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-557-eval-audit-reads-a-t3-code-run-right-and",
+      "pr": "https://github.com/gsemet/chantier/pull/542",
+      "rounds": 1,
+      "cost_usd": 5.1844,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:53Z",
+      "shipped": "2026-12-02T20:51:03Z",
+      "version": null
+    },
+    {
+      "cr": "CR-566",
+      "title": "The printed watcher line fits its session and names the seat first",
+      "result": "merged",
+      "archive": "5-archives/261203-1247-566-watcher-lines-start-a-watcher",
+      "pr": "https://github.com/gsemet/chantier/pull/562",
+      "rounds": 1,
+      "cost_usd": 10.0628,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [
+        "CR-565"
+      ],
+      "kind": "change",
+      "ended": "2026-12-03T12:47:40Z",
+      "shipped": "2026-12-03T11:45:03Z",
+      "version": null
+    },
+    {
+      "cr": "CR-534",
+      "title": "Say `take stack` every time a stack is due, not only the first",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-534-take-stack-reminder-every-time",
+      "pr": "https://github.com/gsemet/chantier/pull/507",
+      "rounds": 1,
+      "cost_usd": 3.1084,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [
+        "CR-530"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:01Z",
+      "shipped": "2026-12-01T22:44:41Z",
+      "version": null
+    },
+    {
+      "cr": "CR-558",
+      "title": "A CR is never ready with no verdict at its head after a restack",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-558-a-cr-is-never-ready-with-no-verdict-at-i",
+      "pr": "https://github.com/gsemet/chantier/pull/541",
+      "rounds": 1,
+      "cost_usd": 5.7932,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:54Z",
+      "shipped": "2026-12-02T20:24:45Z",
+      "version": null
+    },
+    {
+      "cr": "CR-569",
+      "title": "An eval launch syncs the frozen checkout and names which one is frozen",
+      "result": "merged",
+      "archive": "5-archives/261203-1247-569-eval-launch-syncs-the-frozen-checkout",
+      "pr": "https://github.com/gsemet/chantier/pull/561",
+      "rounds": 3,
+      "cost_usd": 15.744,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [
+        "CR-568"
+      ],
+      "kind": "change",
+      "ended": "2026-12-03T12:47:42Z",
+      "shipped": "2026-12-03T11:36:40Z",
+      "version": null
+    },
+    {
+      "cr": "CR-520",
+      "title": "Brief names host rows instead of printing them, so sessions boot lighter",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-520-brief-host-row-names",
+      "pr": "https://github.com/gsemet/chantier/pull/513",
+      "rounds": 3,
+      "cost_usd": 12.9434,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [
+        "CR-519"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:02Z",
+      "shipped": "2026-12-02T01:17:47Z",
+      "version": null
+    },
+    {
+      "cr": "CR-559",
+      "title": "T3 Code: no turn ends on a background wait",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-559-t3-code-no-turn-ends-on-a-background-wai",
+      "pr": "https://github.com/gsemet/chantier/pull/544",
+      "rounds": 3,
+      "cost_usd": 5.8798,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:56Z",
+      "shipped": "2026-12-02T21:06:13Z",
+      "version": null
+    },
+    {
+      "cr": "CR-521",
+      "title": "Group chantier --help and list each role's commands in help",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-521-help-lists-role-commands",
+      "pr": "https://github.com/gsemet/chantier/pull/517",
+      "rounds": 1,
+      "cost_usd": 8.3271,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 9,
+      "after": [
+        "CR-520"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:03Z",
+      "shipped": "2026-12-02T02:58:28Z",
+      "version": null
+    },
+    {
+      "cr": "CR-560",
+      "title": "T3 steering wake is 30 minutes; help stack explains a stack of one",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-560-t3-steering-wake-is-30-minutes-help-stac",
+      "pr": "https://github.com/gsemet/chantier/pull/548",
+      "rounds": 1,
+      "cost_usd": 4.8716,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 9,
+      "after": [
+        "CR-554",
+        "CR-559"
+      ],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:57Z",
+      "shipped": "2026-12-02T22:28:29Z",
+      "version": null
+    },
+    {
+      "cr": "CR-530",
+      "title": "Any CR that leaves a batch leaves nothing behind in the stack",
+      "result": "merged",
+      "archive": "5-archives/261201-2316-530-a-dropped-cr-s-changes-stay-in-the-stack",
+      "pr": "https://github.com/gsemet/chantier/pull/503",
+      "rounds": 1,
+      "cost_usd": 10.4225,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 10,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T23:16:18Z",
+      "shipped": "2026-12-01T21:24:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-533",
+      "title": "A mini status at each wake of the Chief of Staff",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-533-a-mini-status-at-each-wake-of-the-chief",
+      "pr": "https://github.com/gsemet/chantier/pull/511",
+      "rounds": 1,
+      "cost_usd": 5.4655,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 10,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:05Z",
+      "shipped": "2026-12-02T00:11:02Z",
+      "version": null
+    },
+    {
+      "cr": "CR-561",
+      "title": "End-of-batch cleanup runs from pause and clears merged CRs' agents",
+      "result": "merged",
+      "archive": "5-archives/261203-0647-561-the-end-of-batch-cleanup-runs-from-pause",
+      "pr": "https://github.com/gsemet/chantier/pull/546",
+      "rounds": 4,
+      "cost_usd": 13.0776,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 10,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:47:58Z",
+      "shipped": "2026-12-02T21:54:30Z",
+      "version": null
+    },
+    {
+      "cr": "CR-531",
+      "title": "A link in a CR folder never stops the board; done removes links",
+      "result": "merged",
+      "archive": "5-archives/261201-2316-531-board-0-15-1-refuses-to-start-on-a-junct",
+      "pr": "https://github.com/gsemet/chantier/pull/502",
+      "rounds": 2,
+      "cost_usd": 7.8959,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 11,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T23:16:12Z",
+      "shipped": "2026-12-01T21:20:31Z",
+      "version": null
+    },
+    {
+      "cr": "CR-535",
+      "title": "Hub missed merges: find the cause, add a safety net and a status line",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-535-forge-hub-missed-a-merge-the-watcher-nev",
+      "pr": "https://github.com/gsemet/chantier/pull/514",
+      "rounds": 3,
+      "cost_usd": 20.4756,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 11,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:06Z",
+      "shipped": "2026-12-02T01:26:11Z",
+      "version": null
+    },
+    {
+      "cr": "CR-562",
+      "title": "Eval setup and runbooks fit a T3 Code run",
+      "result": "merged",
+      "archive": "5-archives/261203-0648-562-eval-setup-sandbox-and-runbook-fit-a-t3",
+      "pr": "https://github.com/gsemet/chantier/pull/549",
+      "rounds": 2,
+      "cost_usd": 16.7593,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 11,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T06:48:00Z",
+      "shipped": "2026-12-02T22:55:36Z",
+      "version": null
+    },
+    {
+      "cr": "CR-536",
+      "title": "A Griller's brief states its session title and its start steps",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-536-a-griller-s-brief-states-its-session-tit",
+      "pr": "https://github.com/gsemet/chantier/pull/512",
+      "rounds": 1,
+      "cost_usd": 6.048,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 12,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:07Z",
+      "shipped": "2026-12-02T00:15:30Z",
+      "version": null
+    },
+    {
+      "cr": "CR-538",
+      "title": "A limit switches a role to the user's own fallback model list",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-538-chantier-configure",
+      "pr": "https://github.com/gsemet/chantier/pull/515",
+      "rounds": 1,
+      "cost_usd": 13.062,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 13,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:08Z",
+      "shipped": "2026-12-02T01:27:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-539",
+      "title": "The web Configuration page shows and edits the fallback list",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-539-the-web-configuration-page-shows-and-edi",
+      "pr": "https://github.com/gsemet/chantier/pull/518",
+      "rounds": 1,
+      "cost_usd": 10.7635,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 14,
+      "after": [
+        "CR-538"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:10Z",
+      "shipped": "2026-12-02T02:58:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-540",
+      "title": "/chantier:configure: a chat sets models and fallbacks",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-540-a-chantier-configure-command-sets-models",
+      "pr": "https://github.com/gsemet/chantier/pull/516",
+      "rounds": 1,
+      "cost_usd": 5.1646,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 15,
+      "after": [
+        "CR-538"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:11Z",
+      "shipped": "2026-12-02T02:33:14Z",
+      "version": null
+    },
+    {
+      "cr": "CR-542",
+      "title": "Pane and status: the batch's merged CRs, counters and services",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-542-cr-board-pane-this-batch-s-merged-crs-bo",
+      "pr": "https://github.com/gsemet/chantier/pull/520",
+      "rounds": 1,
+      "cost_usd": 4.6513,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 16,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:12Z",
+      "shipped": "2026-12-02T03:34:18Z",
+      "version": null
+    },
+    {
+      "cr": "CR-543",
+      "title": "Board pane opens on /chantier-board only; welcome lists entry points",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-543-cr-board-pane-opens-on-demand-welcome-me",
+      "pr": "https://github.com/gsemet/chantier/pull/521",
+      "rounds": 2,
+      "cost_usd": 7.0922,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 17,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:14Z",
+      "shipped": "2026-12-02T03:35:49Z",
+      "version": null
+    },
+    {
+      "cr": "CR-544",
+      "title": "Show the project and plan paths in the pane and on the web Home",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-544-show-project-and-plan-paths",
+      "pr": "https://github.com/gsemet/chantier/pull/522",
+      "rounds": 3,
+      "cost_usd": 9.0701,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 18,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:15Z",
+      "shipped": "2026-12-02T03:54:55Z",
+      "version": null
+    },
+    {
+      "cr": "CR-545",
+      "title": "Make the web board usable on a phone: scroll, space, viewport jumps",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-545-the-web-board-is-hard-to-use-on-a-phone",
+      "pr": "https://github.com/gsemet/chantier/pull/524",
+      "rounds": 2,
+      "cost_usd": 12.7668,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 19,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:16Z",
+      "shipped": "2026-12-02T04:58:06Z",
+      "version": null
+    },
+    {
+      "cr": "CR-547",
+      "title": "Wake the steering session when a batch PR turns conflicting",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-547-wake-the-foreman-when-a-batch-pr-turns-c",
+      "pr": "https://github.com/gsemet/chantier/pull/523",
+      "rounds": 1,
+      "cost_usd": 8.5603,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 20,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:18Z",
+      "shipped": "2026-12-02T04:49:02Z",
+      "version": null
+    },
+    {
+      "cr": "CR-541",
+      "title": "Present chantier in the README and the docs, the board included",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-541-present-chantier-better",
+      "pr": "https://github.com/gsemet/chantier/pull/526",
+      "rounds": 3,
+      "cost_usd": 11.8888,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 21,
+      "after": [
+        "CR-540",
+        "CR-543",
+        "CR-544",
+        "CR-545",
+        "CR-546",
+        "CR-537",
+        "CR-539",
+        "CR-542"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:19Z",
+      "shipped": "2026-12-02T06:29:48Z",
+      "version": null
+    },
+    {
+      "cr": "CR-548",
+      "title": "Drivers autocompact at 300k; a 400k maximum ends one; both configurable",
+      "result": "merged",
+      "archive": "5-archives/261202-1058-548-context-limits-of-the-drivers-configurab",
+      "pr": "https://github.com/gsemet/chantier/pull/527",
+      "rounds": 2,
+      "cost_usd": 27.3104,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 22,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T10:58:21Z",
+      "shipped": "2026-12-02T06:46:56Z",
+      "version": null
+    },
+    {
+      "cr": "CR-549",
+      "title": "Run the eval campaigns from T3 Code, real-foreman stack first",
+      "result": "merged",
+      "archive": "5-archives/261202-1359-549-t3code-eval-campaign",
+      "pr": "https://github.com/gsemet/chantier/pull/530",
+      "rounds": 2,
+      "cost_usd": 22.5904,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 24,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T13:59:07Z",
+      "shipped": "2026-12-02T13:25:14Z",
+      "version": null
+    },
+    {
+      "cr": "CR-572",
+      "title": "End every batch with an eval that measures cost",
+      "result": "merged",
+      "archive": "5-archives/261203-2111-572-end-every-batch-with-an-eval-that-measur",
+      "pr": "https://github.com/gsemet/chantier/pull/567",
+      "rounds": 2,
+      "cost_usd": 10.1565,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 25,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T21:11:54Z",
+      "shipped": "2026-12-03T20:28:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-524",
+      "title": "Release chantier v0.16.0: the card cleanup and the live view",
+      "result": "merged",
+      "archive": "5-archives/261204-1030-524-release-card-cleanup",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": 6.2239,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 26,
+      "after": [],
+      "kind": "release",
+      "ended": "2026-12-04T10:30:48Z",
+      "shipped": "2026-12-04T08:55:12Z",
+      "version": "https://github.com/gsemet/chantier/releases/tag/v0.16.0"
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 54.31,
+      "calls": 1926,
+      "unpriced": {},
+      "wakes": 627,
+      "context_avg": 178281
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 643.7372,
+        "calls": 16068,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 54.31,
+        "calls": 1926,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 161.93,
+        "calls": 5375,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 481.81,
+        "calls": 10693,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 12293,
+        "usd": 417.24,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 5701,
+        "usd": 280.81,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 24.1074,
+        "calls": 642,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 40.8522,
+        "calls": 1291,
+        "unpriced": {}
+      }
+    }
+  },
+  "report": "batch-33.md"
 }

@@ -22,3 +22,7 @@ Material:
 - Inbox `ready-crs-sit-in-draft-with-no-ask-parti`: ready CRs left with no partial-stack ask. It
   looks like the `continuous-stack` side of the same subject.
 - Today's rules: `help stack-asks`, `help stack-deliver` (`deliver by <time>`).
+
+## Evidence from the batch-33 retro (2026-12-04)
+
+The owner's order named one whole stack ready to merge; it was asked as partial stacks four times before it was complete (A-22 to A-25), then complete twice after take-backs (A-26, A-27). In the final mode, `next` should hold the partial stack-ready ask (events.jsonl 3833, 3904, 3991, 4093).
