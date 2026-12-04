@@ -24,8 +24,11 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
 | `<https://example.com>`, an email autolink, a bare or `www.` URL | whole block, table or list | the whole URL |
 | an inline `<img>` tag | whole block | the image, framed |
 | an `<img>` tag that is an HTML block of its own (`> <img src="a.png" alt="alt">`) | whole quote, note or list | the image, framed |
-| an `<img>` tag alone in a `{list-table}` cell | whole table | the image, framed |
+| an `<img>` tag alone in a cell of a `:::{list-table}` | whole table | the image, framed |
 | `https://e.org/x` in `ab_https://e.org/x`, which the preview does not link | also the text before it | `_https://e.org/x` |
+
+These rows do not all hold in a backtick-fenced directive: see Known gaps. A URL written in the text
+of a link is words, not a whole construct.
 
 ## Changes
 
@@ -61,7 +64,7 @@ placement; markers already written stay valid.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
+- [ ] Local gates (`just preflight` at the head)
 - [ ] Review
 - [ ] Verified
 - [ ] CI green
@@ -89,7 +92,10 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
 - A list item written over two lines in a tight list, at top level or in a quote.
 - A table written without outer pipes (`Alpha | Beta`), or inside a quote or an alert
   (`> | alpha | bravo |`).
-- A paragraph that display math follows with no blank line (`plain words`, then `$$`).
+- A paragraph that display math follows with no blank line (`plain words`, then `$$`), at top level,
+  in a quote, a note, a dropdown, a footnote or a definition list, in a loose list or in a list
+  item's second paragraph. The first paragraph of an item of a tight list takes exact markers
+  (`- words` then `  $$`, `> - words` then `>   $$`).
 - An indented heading after a list item (`    ## Head title` under `1. item`).
 - A footnote definition of one token with no space (`[^1]: ![alt](a.png)`,
   `[^1]: https://example.com/x`, `[^1]: Word.`), or one such token followed only by a title
@@ -108,7 +114,13 @@ Other limits:
 
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````), a plain Markdown
   reader shows the markers as text, and an end inside an image or a URL, or beside an image that is a
-  paragraph of its own, widens to the whole block.
+  paragraph of its own, widens to the whole block. So does an end in a paragraph, list item or cell
+  there that holds an `<img>` tag (`See <img src="a.png"> now words`), `![label]`, an image with
+  brackets in its description or parentheses in its address (`![a [b] c](x.png)`,
+  `![a](x_(1).png)`), an image written over two lines or an image after a link
+  (`[docs](b.md) ![x](y.png)`), as on `main`.
+- Words under a target line inside a list item, a quote or a note (`- one`, a blank line,
+  `  (tgt)=`, `  alpha words`): the highlight also takes the text before the target.
 - After a list item that ends in a literal backslash (`- one\` then `- two words`), a passage
   starting on the next item also highlights that backslash.
 - A web address that touches the text before it (`ab_https://e.org/x`) also highlights the
