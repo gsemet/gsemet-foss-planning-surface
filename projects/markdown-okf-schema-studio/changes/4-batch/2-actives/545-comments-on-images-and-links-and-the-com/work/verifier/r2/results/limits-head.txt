@@ -1,0 +1,349 @@
+## L1-img-from-intro copy="Middle text.\n\n[^1]: ![alt](a.png)\n" visible=undefined deleteBack=undefined
+## L1-img-from-intro  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: ![alt](a.png)\n"
+   selected="Middle text.\n\nFootnotes\n" images=1 posted=undefined
+   ERROR no Comment button
+## L1-angle-from-intro copy="Middle text.\n\n[^1]: <https://example.com/x>" visible=0 deleteBack=true
+## L1-angle-from-intro  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: <https://example.com/x>\n"
+   selected="Middle text.\n\nFootnotes\nhttps://example.com/x" images=0 posted=range
+   written="Intro words[^1].{S}\n\nMiddle text.\n\n[^1]: <https://example.com/x>\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Middle text."]
+## L1-angle-alone copy="(native copy)" visible=undefined deleteBack=undefined
+## L1-angle-alone  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: <https://example.com/x>\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## L1-bare-from-intro copy="Middle text.\n\n[^1]: https://example.com/x" visible=0 deleteBack=true
+## L1-bare-from-intro  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: https://example.com/x\n"
+   selected="Middle text.\n\nFootnotes\nhttps://example.com/x" images=0 posted=range
+   written="Intro words[^1].{S}\n\nMiddle text.\n\n[^1]: https://example.com/x\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Middle text."]
+## L1-bare-alone copy="(native copy)" visible=undefined deleteBack=undefined
+## L1-bare-alone  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: https://example.com/x\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## L1-htmlimg-from-intro copy="Middle text.\n\n[^1]: <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## L1-htmlimg-from-intro  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: <img src=\"a.png\" alt=\"alt\">\n"
+   selected="Middle text.\n\nFootnotes\n" images=1 posted=range
+   written="Intro words[^1].{S}\n\nMiddle text.\n\n[^1]: <img src=\"a.png\" alt=\"alt\">\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Middle text."]
+## L1-word-from-intro copy="Middle text.\n\n[^1]: Word." visible=0 deleteBack=true
+## L1-word-from-intro  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: Word.\n"
+   selected="Middle text.\n\nFootnotes\nWord." images=0 posted=range
+   written="Intro words[^1].{S}\n\nMiddle text.\n\n[^1]: Word.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Middle text."]
+## L1-word-alone copy="[^1]: Word." visible=0 deleteBack=true
+## L1-word-alone  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: Word.\n"
+   selected="Word." images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: Word.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L1-word-two-defs copy="[^1]: Word." visible=0 deleteBack=true
+## L1-word-two-defs  source="A[^1] B[^2].\n\nMiddle text.\n\n[^1]: Word.\n[^2]: Another note here.\n"
+   selected="Word" images=0 posted=range
+   written="A[^1] B[^2].\n\nMiddle text.\n\n{S}\n[^1]: Word.\n[^2]: Another note here.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L2-paren copy="[^1]: See (accessed today)" visible=0 deleteBack=true
+## L2-paren  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: See (accessed today)\n"
+   selected="accessed" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: See (accessed today)\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L2-quote copy="[^1]: See \"accessed today\"" visible=0 deleteBack=true
+## L2-quote  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: See \"accessed today\"\n"
+   selected="accessed" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: See \"accessed today\"\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L2-url copy="[^1]: https://e.org/x (accessed today)" visible=0 deleteBack=true
+## L2-url  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: https://e.org/x (accessed today)\n"
+   selected="accessed" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: https://e.org/x (accessed today)\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L3-fn-img copy="    See ![alt](a.png) now" visible=0 deleteBack=true
+## L3-fn-img  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    See ![alt](a.png) now\n"
+   selected="See " images=1 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First.\n\n    See ![alt](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L3-fn-url copy="    See https://example.com/x now" visible=0 deleteBack=true
+## L3-fn-url  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    See https://example.com/x now\n"
+   selected="See https://example." images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First.\n\n    See https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L3-fn-url-startinside copy="    See https://example.com/x now" visible=0 deleteBack=true
+## L3-fn-url-startinside  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    See https://example.com/x now\n"
+   selected="com/x now" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First.\n\n    See https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L3-fn-htmlimg copy="First.\n\n    <img src=\"a.png\">" visible=0 deleteBack=true
+## L3-fn-htmlimg  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    <img src=\"a.png\">\n"
+   selected="First.\n\n" images=1 posted=range
+   written="x[^1]\n\nMiddle text.{S}\n\n[^1]: First.\n\n    <img src=\"a.png\">\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L3-fn-words-beside-url copy="    See https://example.com/x now please" visible=0 deleteBack=true
+## L3-fn-words-beside-url  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    See https://example.com/x now please\n"
+   selected="please" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First.\n\n    See https://example.com/x now please\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L4-fn copy="    Second plain words here" visible=0 deleteBack=true
+## L4-fn  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    Second plain words here\n"
+   selected="Second plain" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First.\n\n    Second plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L3-dl-img copy="See ![alt](a.png)" visible=0 deleteBack=true
+## L3-dl-img  source="Middle text.\n\nTerm\n: First.\n\n    See ![alt](a.png) now\n"
+   selected="See " images=1 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    See ![alt](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","See ","IMG(alt) solid 4px"," now"]
+## L3-dl-url copy="See https://example." visible=0 deleteBack=true
+## L3-dl-url  source="Middle text.\n\nTerm\n: First.\n\n    See https://example.com/x now\n"
+   selected="See https://example." images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    See https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","See ","https://example.com/x"," now"]
+## L3-dl-url-startinside copy="com/x now" visible=0 deleteBack=true
+## L3-dl-url-startinside  source="Middle text.\n\nTerm\n: First.\n\n    See https://example.com/x now\n"
+   selected="com/x now" images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    See https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","See ","https://example.com/x"," now"]
+## L3-dl-htmlimg copy="(native copy)" visible=undefined deleteBack=undefined
+## L3-dl-htmlimg  source="Middle text.\n\nTerm\n: First.\n\n    <img src=\"a.png\">\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## L3-dl-words-beside-url copy="please" visible=0 deleteBack=true
+## L3-dl-words-beside-url  source="Middle text.\n\nTerm\n: First.\n\n    See https://example.com/x now please\n"
+   selected="please" images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    See https://example.com/x now please\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","See ","https://example.com/x"," now please"]
+## L4-dl copy="Second plain" visible=0 deleteBack=true
+## L4-dl  source="Middle text.\n\nTerm\n: First.\n\n    Second plain words here\n"
+   selected="Second plain" images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    Second plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","Second plain words here"]
+## L4-fn-title copy="    Second plain words here" visible=0 deleteBack=true
+## L4-fn-title  source="x[^1]\n\nMiddle text.\n\n[^1]: See (today)\n\n    Second plain words here\n"
+   selected="Second plain" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: See (today)\n\n    Second plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L4-fn-twotoken copy="    Second plain words here" visible=0 deleteBack=true
+## L4-fn-twotoken  source="x[^1]\n\nMiddle text.\n\n[^1]: First note.\n\n    Second plain words here\n"
+   selected="Second plain" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First note.\n\n    Second plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L5-caption copy="caption" visible=0 deleteBack="Intro.\n\n\n<img src=\"a.png\">\ncaption words\n\n\nAfter.\n"
+## L5-caption  source="Intro.\n\n<img src=\"a.png\">\ncaption words\n\nAfter.\n"
+   selected="caption" images=0 posted=range
+   written="Intro.\n\n{S}\n\n<img src=\"a.png\">\ncaption words\n\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["IMG() solid 4px","caption words"]
+## L5-image copy="Intro.\n\n<img src=\"a.png\">" visible=0 deleteBack="\nIntro.\n\n<img src=\"a.png\">\ncaption words\n\n\nAfter.\n"
+## L5-image  source="Intro.\n\n<img src=\"a.png\">\ncaption words\n\nAfter.\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\n\nIntro.\n\n<img src=\"a.png\">\ncaption words\n\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG() solid 4px","\ncaption words"]
+## L6-div-alone copy="hello" visible=0 deleteBack=true
+## L6-div-alone  source="Intro.\n\n<div>hello world</div>\n\nAfter.\n"
+   selected="hello" images=0 posted=range
+   written="Intro.\n\n{S}\n<div>hello world</div>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(DIV)"]
+## L6-div-from-before copy="Intro.\n\n<div>hello" visible=0 deleteBack=true
+## L6-div-from-before  source="Intro.\n\n<div>hello world</div>\n\nAfter.\n"
+   selected="Intro.\n\nhello" images=0 posted=range
+   written="{S}\nIntro.\n\n<div>hello world</div>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## L6-div-across copy="Intro.\n\n<div>hello world</div>\n\nAfter" visible=0 deleteBack=true
+## L6-div-across  source="Intro.\n\n<div>hello world</div>\n\nAfter.\n"
+   selected="Intro.\n\nhello world\nAfter" images=0 posted=range
+   written="{S}\nIntro.\n\n<div>hello world</div>\n\nAfter{E}.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","hello world","After"]
+## L6-p-center-img copy="Intro.\n\n<p align=\"center\">\n<img src=\"a.png\">\n</p>\n\nAfter.\n" visible=0 deleteBack=true
+## L6-p-center-img  source="Intro.\n\n<p align=\"center\">\n<img src=\"a.png\">\n</p>\n\nAfter.\n"
+   selected="Intro.\n\n\n\nAfter." images=1 posted=range
+   written="{S}\nIntro.\n\n<p align=\"center\">\n<img src=\"a.png\">\n</p>\n\nAfter.{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG() solid 4px","After."]
+## L7-backslash-row copy="Intro.\n\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::" visible=0 deleteBack=true
+## L7-backslash-row  source="Intro.\n\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n"
+   selected="Intro.\n\nx\n\ny\\" images=0 posted=range
+   written="{S}\nIntro.\n\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","x","y\\","two words","z"]
+## L7-backslash-item copy="- one\\" visible=0 deleteBack=true
+## L7-backslash-item  source="- one\\\n- two words\n"
+   selected="one\\" images=0 posted=range
+   written="{S}\n- one\\\n- two words\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["one\\","two words"]
+## L8-note copy=":::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::" visible=0 deleteBack=true
+## L8-note  source="Intro.\n\n::::{note}\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{note}\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Login","here now"]
+## L8-seealso copy=":::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::" visible=0 deleteBack=true
+## L8-seealso  source="Intro.\n\n::::{seealso}\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{seealso}\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Login","here now"]
+## L8-admonition copy=":::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::" visible=0 deleteBack=true
+## L8-admonition  source="Intro.\n\n::::{admonition} T\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{admonition} T\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["T","Step","Look","Login","here now"]
+## L8-dropdown copy="(native copy)" visible=undefined deleteBack=undefined
+## L8-dropdown  source="Intro.\n\n::::{dropdown} T\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## L8-versionadded copy=":::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::" visible=0 deleteBack=true
+## L8-versionadded  source="Intro.\n\n::::{versionadded} 1.0\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{versionadded} 1.0\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Added in version 1.0","Step","Look","Login","here now"]
+## L8-versionchanged copy=":::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::" visible=0 deleteBack=true
+## L8-versionchanged  source="Intro.\n\n::::{versionchanged} 1.0\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{versionchanged} 1.0\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Changed in version 1.0","Step","Look","Login","here now"]
+## L8-deprecated copy=":::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::" visible=0 deleteBack=true
+## L8-deprecated  source="Intro.\n\n::::{deprecated} 1.0\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{deprecated} 1.0\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Deprecated since version 1.0","Step","Look","Login","here now"]
+## L8-quote copy="> :::{list-table}\n> * - Step\n>   - Look\n> * - Login\n>   - here now\n> :::" visible=0 deleteBack=true
+## L8-quote  source="Intro.\n\n> :::{list-table}\n> * - Step\n>   - Look\n> * - Login\n>   - here now\n> :::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n> :::{list-table}\n> * - Step\n>   - Look\n> * - Login\n>   - here now\n> :::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Login","here now"]
+## L8-alert copy="> :::{list-table}\n> * - Step\n>   - Look\n> * - Login\n>   - here now\n> :::" visible=0 deleteBack=true
+## L8-alert  source="Intro.\n\n> [!NOTE]\n> :::{list-table}\n> * - Step\n>   - Look\n> * - Login\n>   - here now\n> :::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n> [!NOTE]\n> :::{list-table}\n> * - Step\n>   - Look\n> * - Login\n>   - here now\n> :::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Login","here now"]
+## L8-tabitem-in-note copy="here" visible=2 deleteBack=true
+## L8-tabitem-in-note  source="Intro.\n\n:::::{note}\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n```\n:::\n::::\n:::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n:::::{note}\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n```\n:::\n::::\n:::::\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["here"]
+## O1-fn-firstchar copy="[^1]: First note words." visible=0 deleteBack=true
+## O1-fn-firstchar  source="x[^1]\n\nMiddle text.\n\n[^1]: First note words.\n"
+   selected="First" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First note words.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## O2-after-backslash-item copy="two" visible=0 deleteBack=true
+## O2-after-backslash-item  source="- one\\\n- two words\n"
+   selected="two" images=0 posted=range
+   written="- one{S}\\\n- two{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["\\","two"]
+## O2-after-backslash-row copy=":::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::" visible=0 deleteBack=true
+## O2-after-backslash-row  source=":::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n"
+   selected="two" images=0 posted=range
+   written="{S}\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["x","y\\","two words","z"]
+## O3-glued-underscore copy="https://example.com/x" visible=0 deleteBack=true
+## O3-glued-underscore  source="See ab_https://example.com/x now.\n"
+   selected="https://example.com/x" images=0 posted=range
+   written="See ab{S}_https://example.com/x{E} now.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["_https://example.com/x"]
+## O3-glued-word copy="https://example.com/x" visible=0 deleteBack=true
+## O3-glued-word  source="See abhttps://example.com/x now.\n"
+   selected="https://example.com/x" images=0 posted=range
+   written="See {S}abhttps://example.com/x{E} now.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["abhttps://example.com/x"]
+## O4-backtick-note copy="beta" visible=2 deleteBack=true
+## O4-backtick-note  source="Intro.\n\n```{note}\nalpha beta gamma\n```\n"
+   selected="beta" images=0 posted=range
+   written="Intro.\n\n```{note}\nalpha {S}beta{E} gamma\n```\n"
+   domSame=true pixelsSame=false plainSame=false
+   marks=["beta"]
+## O4-backtick-lt copy="here" visible=2 deleteBack=true
+## O4-backtick-lt  source="Intro.\n\n```{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n```\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n```{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["here"]
+## O5-html-table copy="alpha" visible=0 deleteBack=true
+## O5-html-table  source="Intro.\n\n<table><tr><td>alpha beta</td></tr></table>\n\nAfter.\n"
+   selected="alpha" images=0 posted=range
+   written="Intro.\n\n{S}\n<table><tr><td>alpha beta</td></tr></table>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(DIV)"]
+## Q-deeper-quote copy="like" visible=0 deleteBack=true
+## Q-deeper-quote  source="Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n"
+   selected="like" images=0 posted=range
+   written="Intro.\n\n> > deeper words{S}\n> [^1]: like{E} this.\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["[^1]: like"]
+## Q-deeper-quote-first copy="deeper" visible=0 deleteBack=true
+## Q-deeper-quote-first  source="Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n"
+   selected="deeper" images=0 posted=range
+   written="Intro.{S}\n\n> > deeper{E} words\n> [^1]: like this.\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["deeper"]
+## P-L1-angle-alone copy="[^1]: <https://example.com/x>" visible=0 deleteBack=true
+## P-L1-angle-alone  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: <https://example.com/x>\n"
+   selected="example.com/x" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: <https://example.com/x>\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## P-L1-bare-alone copy="[^1]: https://example.com/x" visible=0 deleteBack=true
+## P-L1-bare-alone  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: https://example.com/x\n"
+   selected="example.com/x" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: https://example.com/x\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## P-L1-img-words-before copy="Middle text.\n\n[^1]: ![alt](a.png)\n" visible=undefined deleteBack=undefined
+## P-L1-img-words-before  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: ![alt](a.png)\n"
+   selected="Middle text.\n\nFootnotes" images=0 posted=undefined
+   ERROR no Comment button
+## P-L3-dl-htmlimg copy="Middle text.\n\nTerm\n: First." visible=0 deleteBack=true
+## P-L3-dl-htmlimg  source="Middle text.\n\nTerm\n: First.\n\n    <img src=\"a.png\">\n"
+   selected="Middle text.\n\nTerm\nFirst." images=0 posted=range
+   written="{S}\nMiddle text.\n\nTerm\n: First.{E}\n\n    <img src=\"a.png\">\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Middle text.","Term","First."]
+## P-fn-twotoken-img copy="[^1]: see ![alt](a.png) here" visible=0 deleteBack=true
+## P-fn-twotoken-img  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see ![alt](a.png) here\n"
+   selected="see " images=1 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see ![alt](a.png) here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## P-fn-twotoken-url copy="[^1]: see https://example.com/x here" visible=0 deleteBack=true
+## P-fn-twotoken-url  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see https://example.com/x here\n"
+   selected="see https://example.com/x" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see https://example.com/x here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
