@@ -4,7 +4,8 @@ Review threads started in the preview were stored in `<name>.comments.json` next
 placed by line numbers and a quote. A plain editor or an agent that rewrote the text made the two
 files drift apart. Threads are now written into the Markdown file itself, in HTML comments the
 preview hides, so a thread follows its passage through any rewrite that keeps its markers. A comment
-on text in a table cell, a list item or a note highlights that text only.
+on text in a table cell, a list item or a note highlights that text only; a selection that ends inside
+inline code, a role or inline math takes that whole construct.
 
 Fixes #604
 
@@ -81,7 +82,8 @@ typed in the editor has no such step.
 
 ## Approved requirements changed
 
-The maintainer agreed to these changes before the work; this pull request requests their review.
+The maintainer agreed to these changes before the work. The request for their review was refused by
+the forge: `Review cannot be requested from pull request author.` (HTTP 422).
 
 - `StRS-MDOKFSTUDIO-REVIEW-001`: threads are read from the document (a comments file stays
   readable); a thread with missing, duplicated or misordered markers is listed as orphaned with its
@@ -116,8 +118,12 @@ Format and gaps of the specification:
 - A start that would open a line (a list item, a table cell, a line of a note) is written at the end
   of the text line before, or on its own line before the block, since a comment that opens a line
   turns it into raw HTML.
-- Code, math, diagrams, figures and `{csv-table}` (a raw body) take the whole block; so does an edge
-  for which no placement leaves the rendered page unchanged.
+- Code blocks, display math, diagrams, figures and `{csv-table}` (a raw body) take the whole block;
+  so does an edge for which no placement leaves the rendered page unchanged (a link address, an HTML
+  tag, image alternative text, an autolink).
+- A selection edge inside inline code, a role or inline math puts its marker just outside the whole
+  construct, which is then highlighted, in a cell, a list item, a note or a paragraph (decided by
+  the batch's Chief of Staff).
 - For the first line of an untitled note or alert the start marker goes before the block, and the
   highlight skips the title Studio adds.
 - The HTML table conversion keeps the markers of a cell as comments.
@@ -218,8 +224,15 @@ Requirements and tests:
   text; the preview does not.
 - A thread inside an HTML `<table>` written in the source, a converted one included, is kept but
   shows no highlight.
-- **UNVERIFIED:** the real VS Code tests and the visual tests have not run on the table, list and
-  note placement yet.
+- The table cell editor shows the markers of a cell as raw text.
+- A selection that ends inside an image's alternative text or an autolink highlights the whole block.
+- After a line that ends in a literal backslash (for example in a `{list-table}` row), a comment that
+  starts on the next line also highlights that backslash.
+- The `audit` step of `just ci-static` fails on a high advisory for `dompurify` 3.4.17 (shipped
+  through `mermaid`), as it does on `main`; this PR does not change that dependency.
+- **UNVERIFIED:** the real VS Code tests have not run on the table, list and note placement, and the
+  visual tests ran on it only for the 9 scenarios of the review fixture, before the last change at
+  inline code, roles and math.
 
 <details>
 <summary>Details</summary>
@@ -239,6 +252,8 @@ Requirements and tests:
 - `src/core/render/mystNormalize.ts` marks the titles Studio adds to notes and alerts;
   `src/core/mapping/rawCopyAlignment.ts` also aligns table rows without leading pipes;
   `package.json` and the lock declare `markdown-it`.
+- `src/core/mapping/rawCopyKinds.ts`: an abbreviation is one piece, so a selection that ends in an
+  `{abbr}` role maps to the whole role, in "Copy as Markdown" too.
 - User documentation, README, writing skill, glossary, `preview.showComments` description,
   CHANGELOG.
 
@@ -269,9 +284,8 @@ Requirements and tests:
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates before commit: `just check` (15 steps), `just ci-static`, the Chromium page tests
-      (2587 of 2587), the 9 visual scenarios of the review fixture; the security scanners on the
-      working tree (no blocking finding)
+- [ ] Local gates before commit: `just check` (15 steps), the Chromium page tests of the changed
+      behaviour, `just package`; `just ci-static` stops at `audit` (see Known gaps)
 - [ ] Review
 - [ ] Verified
 - [ ] CI green
