@@ -42,6 +42,26 @@ function round4() {
   return out;
 }
 
+/** Round 4: a `>` indented four spaces or more, a marker or shown text. */
+function deepQuotes() {
+  const out = [];
+  const lines = ["> words here", "> - item words", "> ## Head words", "> 1. one words", "> > deeper words", "> - [ ] task words", "> > - both words", "> [!NOTE]", "> | a | b |", "> `code` words", ">- tight", "> ![i](a.png) words", "> [^1]: like this.", "> : def words", "> ~~~", "> $x$ words", "> <!-- c -->", "> # ", "> -", "> 2) two words"];
+  const opens = ["", "plain words", "- item words", "> quoted words", "Term\n: def words", "[^3]: note words", "```", "<div>"];
+  const indents = ["    ", "      ", "        ", "\t"];
+  for (const line of lines) for (const indent of indents) {
+    for (const open of opens) {
+      out.push(["deep-after", `Intro[^2].\n\n${open}${open ? "\n" : ""}${indent}${line}\n${indent}more words\n\nAfter.\n`]);
+      out.push(["deep-apart", `Intro[^2].\n\n${open}\n\n${indent}${line}\n\nAfter.\n`]);
+    }
+    out.push(["deep-fn", `x[^2]\n\n[^2]: First.\n\n${indent}${line}\n${indent}${line}\n`]);
+    out.push(["deep-dl", `Term\n: First.\n\n${indent}${line}\n${indent}${line}\n`]);
+    out.push(["deep-list", `- item\n\n${indent}${line}\n${indent}more words\n`]);
+    out.push(["deep-note", `:::{note}\nwords\n\n${indent}${line}\n:::\n`]);
+    out.push(["deep-fence", `:::{note}\n\`\`\`text\n${indent}${line}\n\`\`\`\n:::\n`]);
+  }
+  return out;
+}
+
 const children = (n) => n.childNodes || [];
 /** The distinct (line, endLine, text) of the edges a selection can read on the page. */
 function edges(page) {
@@ -193,7 +213,7 @@ ${b} tail${B}
   if (mode === "md") {
     const files = execFileSync("git", ["ls-files", "-z", "*.md"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
     for (const file of files) await sweep(fs.readFileSync(path.join(root, file), "utf8").replace(/^﻿/, ""), file, false);
-  } else for (const [name, source] of mode === "r4" ? round4() : generated()) await sweep(source, name, true);
+  } else for (const [name, source] of mode === "r4" ? round4() : mode === "deep" ? deepQuotes() : generated()) await sweep(source, name, true);
   console.log(total, "own element unmapped: base", unmapped.base, "worktree", unmapped.next);
   const count = {}, odd = [], byLabel = {};
   const verdicts = new Map();
