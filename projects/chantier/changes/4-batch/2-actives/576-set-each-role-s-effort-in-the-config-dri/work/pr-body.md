@@ -82,7 +82,8 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - `board/griller_host.py`: `--effort` on the Griller's run; `AGENTS.md` says so.
 - `config/chantier.defaults.yml`: `effort: medium` on the four Drivers, Claude Code and T3 Code.
 - Host rows: a new `effort-at-start` row for each host, the start rows reworded, proof-file headings. `concepts.md`, `configure.md`, `topics/config.md`, `docs/agents-and-models.md`.
-- Tests: shipped defaults, accepted and refused values, printed lines and the frozen record, a board save keeping an `effort` line.
+- Tests: shipped defaults, accepted and refused values, printed lines and the frozen record, a board save keeping an `effort` line, the Griller's `--effort`.
+- The size budgets of the Stack Driver's and Chief of Staff's start briefs rise by 100 bytes each (the new host row's name and the effort wording).
 
 ## Human decisions
 
