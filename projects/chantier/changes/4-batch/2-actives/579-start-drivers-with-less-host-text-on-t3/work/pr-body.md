@@ -37,6 +37,7 @@ A host row's text and a proof page. A plain revert restores them.
 
 - A Driver still starts with 45,000 to 52,000 tokens of host text; the target of a first call under 25,000 tokens is not met.
 - **UNVERIFIED:** the subagent trials' parents were delegated child threads, not a top-level thread; messaging or stopping it from a later turn, and a restart of T3 Code meanwhile, were not tried.
+- The long scenario was not run on Windows for this change; it passed on the pipeline's Ubuntu job only.
 - Not tried: the plan interaction mode and narrower runtime modes (both pause for the user's approval), effort values above medium.
 - The figures were measured on Windows with one model, in this repository, whose own instructions are about 17,000 of the tokens.
 
@@ -65,8 +66,8 @@ Readers of the T3 Code host file see the limit. No visual change.
 - [x] Local gates at `ee2b8a6`: `just check` (3796 passed, 39 skipped)
 - [x] Evidence: the trial figures in the proof page, read from the trial sessions' transcripts, measured on the main branch at `b3ac827` (the figures are the host's, not this change's)
 - [x] Review: approved at `71600ca` plus the changes committed as `ee2b8a6`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `ee2b8a6`: the host command prints the limit, the figures match the trial transcripts, and no setting or home path is in the change
+- [x] CI green at `ee2b8a6`: `just check` (Linux, macOS, Windows), `just eval-dry-run`, `just scenario` (Ubuntu)
 
 ## Internal references
 
