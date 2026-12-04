@@ -1,0 +1,1600 @@
+✔ inline markers surround a passage and the rendered page does not change (489.6115ms)
+✔ a table cell, a list item and an admonition line take inline markers, their first character too (328.3943ms)
+✔ inside a backtick-fenced directive the markers stay inline, which a plain reader shows in its code block (8.9772ms)
+✔ in a backtick-fenced directive an end inside an image or a URL widens around the directive (30.8971ms)
+✔ an end that takes no inline marker widens to its whole block (333.6037ms)
+✔ an end inside a code span, a role or inline math goes just outside the whole construct, in any container (43.625ms)
+✔ a code span, a role or inline math wrapped over two lines also takes its markers just outside (81.0473ms)
+✖ an end inside an image, an autolink or a bare URL goes just outside all of it, in any container (3.5637ms)
+✖ a reference image is one only where its label is defined: other bracketed words stay words (9.3397ms)
+✖ an image or a link that opens a line, a cell or a link, or fills its block, still takes inline markers (14.2614ms)
+✖ a page selection beside an image, a URL or a table takes inline markers (3.1463ms)
+✔ words under a tag line that opens a block of raw HTML widen around it, never markers inside it (26.095ms)
+✔ a footnote definition of one token, or of one token and a title, widens around the block (known limit) (16.4072ms)
+✖ an img tag that is a block of raw HTML of its own takes markers around exactly the selection (4.9851ms)
+✔ a passage over several blocks puts its thread block below the last one and the thread blocks there (6.3965ms)
+✔ a new thread block stays outside the passage of an earlier thread of the same block (7.9677ms)
+✔ a passage with no placement is refused and a block selection ignores its blank lines (3.8102ms)
+✖ an img tag alone in a list-table cell takes its markers just outside it, not around the table (4.3585ms)
+✔ an end after an img tag written over two lines in a note stays right after it (5.7856ms)
+✖ an img tag in a list item of an alert keeps its source line (1.2889ms)
+✖ a start on a web address glued to the text before it takes in only what holds it to that text (3.9697ms)
+✔ a moved thread goes around its quote, to the end when not found, with usable IDs and UTC dates (17.1874ms)
+✔ a move into a document that would swallow the thread is refused (0.5555ms)
+✔ a tab set or a radio group below the passage does not refuse the comment (13.571ms)
+✔ words after a hard-break backslash whose next line shows a backslash take inline markers (16.9573ms)
+✔ in a backtick-fenced directive a passage beside an image only the further reading finds widens around it (96.7729ms)
+✔ a web address in the text of a link is words: part of it takes markers inside it (13.3285ms)
+✔ in a backtick-fenced note, words through an image on the next line of their paragraph stay inline (3.4324ms)
+✔ the file is one document with no script, no linked file and no import, and no vscode- name (6.2078ms)
+✔ the resolved theme tokens replace the host mapping and the theme kind class goes on the body (1.9186ms)
+✔ a local image becomes a data URI and an unreadable one is counted and loses its source (2.5176ms)
+✔ links keep external and anchor targets and unwrap the others, reporting them once (4.3499ms)
+✔ folded sections are shown and the fold attributes are gone (3.1133ms)
+✔ review comments, controls and editing chrome are left out, find marks keep their text (3.35ms)
+✔ a table cell under the cell editor is exported with its content shown and without the editor (2.9386ms)
+✔ a paragraph under the block editor is exported, its editor is not (2.0293ms)
+✔ a front matter value and a key under their editors are exported shown, without the editor (2.7528ms)
+✔ a task list checkbox stays, disabled and without its edit attributes (2.1341ms)
+✔ a tab set works without script: radios, labels, and the shown tab is the one the page showed (2.9054ms)
+✔ the line marker's attributes (marker lines, front matter end line) are left out of the export (2.3829ms)
+✔ the properties table becomes a closed details with a summary and no editing data (2.8139ms)
+✔ the title falls back to the first heading, then to the file name (3.8122ms)
+✔ the KaTeX sheet and its fonts are inline, and only for a page with math (4.5094ms)
+✔ a style value cannot close the style element and a script URL is dropped (2.1961ms)
+✔ the snapshot guard accepts the page shape and refuses a malformed one (0.144ms)
+✔ a mailto link is kept and a file: link, an invalid anchor and a query-only link are unwrapped and reported (1.9698ms)
+✔ every candidate of a srcset is embedded and an unreadable one is dropped (2.3296ms)
+✔ the width mode, the width rule and the theme mode go on the file, the zoom and clearance do not (2.2519ms)
+✔ the token rule follows the preview sheet and names every resolved token (2.0759ms)
+✔ nested tab sets get their own radio names and a dropdown keeps its open state (2.524ms)
+✔ a THREAD chip with its popover, a TODO chip, source-mapping attributes and the tabindex of mapped blocks are left out (2.3896ms)
+✖ an image framed by a comment highlight is exported without the highlight and its button role (2.3233ms)
+✔ the Description column stays and the editing data goes, whatever the toggle state of the page (1.9893ms)
+✔ a properties table without a schema keeps its two columns inside the closed details (2.2375ms)
+✔ the host's list of blank runs and a blank-line block are not exported (1.7148ms)
+✔ the page-only definition and footnote lines are not exported (1.7831ms)
+✔ a selection inside a paragraph cuts the source from the character under each edge (422.8572ms)
+✔ the seam cases pin the verbatim cut, nothing added at either edge (10.6036ms)
+✔ balanceRawCut cuts two placed edges verbatim and snaps an unplaced edge to the document side and leaves a reversed cut native (0.1617ms)
+✔ a thematic break and a table in the middle of a selection are copied verbatim (4.1273ms)
+✔ edges inside a code block inside an admonition map to the exact code characters (392.5187ms)
+✔ an edge in an admonition's title, written or default, maps to the opening line (2.9271ms)
+✔ nested containers selected from before the outer opening to after its closing are copied whole (87.4608ms)
+✔ a table in an admonition and an admonition in a list item map to their own characters (5.9066ms)
+✔ a backslash that breaks a line stays unshown before a line that shows one further on (8.0941ms)
+✔ a block inside a tab item is read through the tab item's frame (5.0074ms)
+✔ a rendered text the source does not hold copies the whole element that holds it (setting off or on) (2.0919ms)
+✔ a CR LF document is cut with its CR LF (1.0294ms)
+✔ a generated or included block is copied whole whichever part the selection touches (4.8346ms)
+✔ a registered kind's directive is copied whole and its body is read as raw text (3.2426ms)
+✔ the directive of every shipped diagram kind is copied whole, its body read as raw text (7.6732ms)
+✔ an image, an inline formula and a role inside a paragraph are copied as their whole construct (2.4071ms)
+✖ an image with brackets in its text or parentheses in its address, and an img tag, are copied whole (1.526ms)
+✔ an abbreviation role is copied as its whole construct, its title included (1.2638ms)
+✔ the properties table is copied as the whole frontmatter block, its delimiters included (0.9352ms)
+✔ selecting the whole page returns the source exactly (4.6518ms)
+✔ a real Select all of a document with a final line break and a trailing definition returns it exactly (1.5224ms)
+✔ a range that ends at the start of the next block ends at the end of the text before it (0.909ms)
+✔ an edge in no mapped element snaps to the document side, and an empty selection copies nothing (0.8429ms)
+✔ interface chrome inside a block is not part of the text an edge is placed in (0.6965ms)
+✖ the comment stylesheet joined from its parts equals the pinned text (1.1173ms)
+✔ a block comment renders as a positioned gray chip with a hidden body (427.2737ms)
+✔ a multi-line block comment spans its source lines (3.4247ms)
+✔ an inline comment renders as a chip inside its paragraph (2.3827ms)
+✔ a TODO comment is a green expandable chip (1.0952ms)
+✔ a TODO comment is detected in any case, with or without a colon, on one or several lines (9.7152ms)
+✔ a comment body carries its literal edit-mode tag as data (5.4566ms)
+✔ the word TODO in prose becomes a green chip and the rest of the sentence is unchanged (1.0118ms)
+✔ TODO in code, inline code, link text and URLs is left alone (79.5702ms)
+✔ tool comments stay hidden (2.2784ms)
+✔ context tags still produce their admonition, with and without a comment inside (4.4377ms)
+✔ a comment in a heading does not change the heading's id or attributes (5.3173ms)
+✔ data-line follows the frontmatter offset (0.7767ms)
+✔ a comment followed by markup is never rendered as HTML (0.859ms)
+✔ comment text never reaches the DOM as HTML (0.8528ms)
+✔ chip markup survives the sanitizer without event attributes (4.0382ms)
+✔ a raw HTML table next to comments is unchanged (1.259ms)
+✔ comments before and after a list each render as a real comment chip, never as a `<!--` label (1.6037ms)
+✔ comments written on one line, one after the other, are separate chips (1.1ms)
+✔ a list item can hold a comment chip between its items (1.0989ms)
+✔ a THREAD comment is a green thread chip with one entry per message (1.1369ms)
+✔ a THREAD comment with CRLF line ends and trailing spaces renders the same (0.8002ms)
+✔ a single-message thread chip shows only the author (0.6623ms)
+✔ a THREAD without a valid message, or inside a paragraph, stays an ordinary comment (1.961ms)
+✖ an image that fills its block renders the same with markers around it, in any container (3.4029ms)
+✖ a marker between two raw tags of one paragraph keeps them in that paragraph (2.0751ms)
+✔ review thread markers become empty hidden elements and a thread block renders nothing (3.4578ms)
+✔ a comment on words of a pipe table cell is written around those words and highlights only them (1443.7834ms)
+✔ a comment over two cells highlights the text of each cell between the ends (550.1039ms)
+✔ a comment on the first word of an untitled note highlights that word, not the title or the line break (554.2274ms)
+✔ a comment on the first word of a list item highlights that word only (514.1392ms)
+✔ a selection that starts inside a code span of a cell is written and highlighted around the whole code span (531.0317ms)
+✔ a selection inside a role or inline math of a list item is written and highlighted around the whole construct (1017.1913ms)
+✔ a comment on the first word of a list item after a hard break highlights that word only (516.2694ms)
+✔ a comment on a line after a backslash hard break highlights the selected word only (532.9942ms)
+✔ after an item ending in a literal backslash, the highlight also takes that backslash (known limit) (499.3549ms)
+✖ a selection that ends or starts with an image of a cell is written outside the whole image, which is framed (535.8701ms)
+✖ an image alone in a list item or first on its line is framed, the markers outside it (532.8413ms)
+✖ a framed image that is alone in its paragraph stays a centred figure (30279.0549ms)
+✖ a selection that ends or starts inside an autolink or a bare URL is written and highlighted around all of it (518.7099ms)
+✔ words under a tag line that opens a block of raw HTML are highlighted by markers around the block (1049.245ms)
+✖ a selection beside an image or a URL is written and highlighted on it (517.8306ms)
+✖ an img tag that is its own block is written and highlighted exactly (499.4517ms)
+✖ an img cell of a list-table, a glued address and a list-table in a note keep their markers (499.812ms)
+✔ of the same sentence written twice only the one between the markers is highlighted (2.6581ms)
+✔ a thread of the document over two blocks is highlighted in both, from marker to marker (0.866ms)
+✔ markers around only a code block put the badge on it, the thread not orphaned (0.4573ms)
+✔ an orphaned thread of the document shows its reason and offers the same actions (16.8433ms)
+✔ two thread blocks with one ID get an entry each, and an action names the ID they have (0.4645ms)
+✔ a marker element does not turn the quote of a comments file thread into a badge (0.4978ms)
+✖ an image between the markers takes the highlight itself, opens the thread, and loses it with the thread (10.3951ms)
+✖ text and a linked image of one passage are highlighted together; two threads on one image take one (0.6004ms)
+✖ Auto measures again only what a content update changed, and everything when its surroundings change (2573.9311ms)
+ℹ tests 133
+ℹ suites 0
+ℹ pass 110
+ℹ fail 23
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41201.4833
+
+✖ failing tests:
+
+test at out\test\core\comments\inFilePlacement.test.js:337:22
+✖ an end inside an image, an autolink or a bare URL goes just outside all of it, in any container (3.5637ms)
+  AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\nSee ![alt text](a.png) now.\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n": the end is after ![alt text](a.png)
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:357:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:367:22
+✖ a reference image is one only where its label is defined: other bracketed words stay words (9.3397ms)
+  AssertionError [ERR_ASSERTION]: "<!-- COMMENT:t_1:start -->\nSee ![the pic] now.\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n\n[The  Pic]: a.png\n" holds "![the pic]<!-- COMMENT:t_1:end --> now."
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:376:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:382:22
+✖ an image or a link that opens a line, a cell or a link, or fills its block, still takes inline markers (14.2614ms)
+  AssertionError [ERR_ASSERTION]: "<!-- COMMENT:t_1:start -->\n- one\n- ![alt](a.png)\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n" holds "- one<!-- COMMENT:t_1:start -->\n- ![alt](a.png)<!-- COMMENT:t_1:end -->"
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:396:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:406:22
+✖ a page selection beside an image, a URL or a table takes inline markers (3.1463ms)
+  AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\n| Step | Look |\n| --- | --- |\n| Login | ![alt](a.png) |\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n" holds "| <!-- COMMENT:t_1:start -->Login<!-- COMMENT:t_1:end --> | ![alt](a.png) |"
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:435:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:501:22
+✖ an img tag that is a block of raw HTML of its own takes markers around exactly the selection (4.9851ms)
+  AssertionError [ERR_ASSERTION]: "Before.\n\n<!-- COMMENT:t_1:start -->\n<img src=\"a.png\" alt=\"alt\">\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n\nAfter.\n" holds "<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt\"><!-- COMMENT:t_1:end -->"
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:531:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:588:22
+✖ an img tag alone in a list-table cell takes its markers just outside it, not around the table (4.3585ms)
+  AssertionError [ERR_ASSERTION]: Intro.
+  
+  <!-- COMMENT:t_1:start -->
+  :::{list-table}
+  * - words here
+    - B
+  * - D
+    - <img src="a.png">
+  :::
+  <!-- COMMENT:t_1:end -->
+  
+  <!-- COMMENT:t_1:thread
+  <comment id="c_1" name="Ada" date="2026-12-03T13:00:00.000Z">
+  why?
+  </comment>
+  -->
+  
+  After.
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:596:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:620:22
+✖ an img tag in a list item of an alert keeps its source line (1.2889ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<p data-line="5" data-end-line="5"><img src="a\.png"><\/p>/u. Input:
+  
+  '<p data-line="1" data-end-line="1">Intro.</p>\n' +
+    '<aside class="admonition note simple" data-okf-github-alert="true" data-line="3" data-end-line="5"><p class="admonition-title" data-okf-generated-title="">Note</p><ul data-line="4" data-end-line="5">\n' +
+    '<li data-line="4" data-end-line="4">\n' +
+    '<p data-line="4">lead</p>\n' +
+    '</li>\n' +
+    '<li data-line="5" data-end-line="5">\n' +
+    '<p data-line="5"><img src="a.png"></p>\n' +
+    '</li>\n' +
+    '</ul></aside>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:622:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<p data-line="1" data-end-line="1">Intro.</p>\n<aside class="admonition note simple" data-okf-github-alert="true" data-line="3" data-end-line="5"><p class="admonition-title" data-okf-generated-title="">Note</p><ul data-line="4" data-end-line="5">\n<li data-line="4" data-end-line="4">\n<p data-line="4">lead</p>\n</li>\n<li data-line="5" data-end-line="5">\n<p data-line="5"><img src="a.png"></p>\n</li>\n</ul></aside>',
+    expected: /<p data-line="5" data-end-line="5"><img src="a\.png"><\/p>/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\comments\inFilePlacement.test.js:626:22
+✖ a start on a web address glued to the text before it takes in only what holds it to that text (3.9697ms)
+  AssertionError [ERR_ASSERTION]: "<!-- COMMENT:t_1:start -->\nSee ab_https://e.org/x<!-- COMMENT:t_1:end --> now.\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n" holds "See ab<!-- COMMENT:t_1:start -->_https://e.org/x<!-- COMMENT:t_1:end --> now."
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\comments\inFilePlacement.test.js:638:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\export\htmlExport.test.js:262:22
+✖ an image framed by a comment highlight is exported without the highlight and its button role (2.3233ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /data-okf-comment|tabindex|role="button"|aria-haspopup/u. Input:
+  
+  '<body class="studio-kind-dark">\n' +
+    '<main id="sphinx-myst-preview-content"><p><img src="data:image/png;base64,AAAA" alt="framed" role="button" aria-haspopup="dialog"><img src="data:image/png;base64,AAAA" alt="own" role="presentation"></p></main>\n' +
+    '</body>\n' +
+    '</html>\n'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\export\htmlExport.test.js:268:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<body class="studio-kind-dark">\n<main id="sphinx-myst-preview-content"><p><img src="data:image/png;base64,AAAA" alt="framed" role="button" aria-haspopup="dialog"><img src="data:image/png;base64,AAAA" alt="own" role="presentation"></p></main>\n</body>\n</html>\n',
+    expected: /data-okf-comment|tabindex|role="button"|aria-haspopup/u,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at out\test\core\mapping\rawCopy.test.js:215:22
+✖ an image with brackets in its text or parentheses in its address, and an img tag, are copied whole (1.526ms)
+  AssertionError [ERR_ASSERTION]: ![a [b] c](a_(1).png)
+  + actual - expected
+  
+  + 'See ![a [b] c](a_(1).png) here.'
+  - '![a [b] c](a_(1).png) here.'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\mapping\rawCopy.test.js:219:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'See ![a [b] c](a_(1).png) here.',
+    expected: '![a [b] c](a_(1).png) here.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\preview\commentStyles.test.js:46:22
+✖ the comment stylesheet joined from its parts equals the pinned text (1.1173ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  24971 !== 25817
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\preview\commentStyles.test.js:47:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 24971,
+    expected: 25817,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\commentMarkers.test.js:327:22
+✖ an image that fills its block renders the same with markers around it, in any container (3.4029ms)
+  AssertionError [ERR_ASSERTION]: Intro.
+  
+  - one
+  - ![alt](a.png)
+  
+  + actual - expected
+  
+  + '<p>Intro.</p><ul><li><p>one</p></li><li><p><img src="a.png" alt="alt"></p></li></ul>'
+  - '<p>Intro.</p><ul><li><p>one</p></li><li><img src="a.png" alt="alt"></li></ul>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\render\commentMarkers.test.js:345:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<p>Intro.</p><ul><li><p>one</p></li><li><p><img src="a.png" alt="alt"></p></li></ul>',
+    expected: '<p>Intro.</p><ul><li><p>one</p></li><li><img src="a.png" alt="alt"></li></ul>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\commentMarkers.test.js:352:22
+✖ a marker between two raw tags of one paragraph keeps them in that paragraph (2.0751ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<span hidden data-okf-comment-end="t_1"><\/span>/u. Input:
+  
+  '<p data-line="1" data-end-line="1">Intro.</p>\n' +
+    '<p data-line="3" data-end-line="6"><img src="a.png" alt="alt"><img src="a.png" alt="alt"></p>'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\core\render\commentMarkers.test.js:363:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<p data-line="1" data-end-line="1">Intro.</p>\n<p data-line="3" data-end-line="6"><img src="a.png" alt="alt"><img src="a.png" alt="alt"></p>',
+    expected: /<span hidden data-okf-comment-end="t_1"><\/span>/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:301:22
+✖ a selection that ends or starts with an image of a cell is written outside the whole image, which is framed (535.8701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'x',
+  -   '<img alt text> 40px solid 4px'
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:307:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'x' ],
+    expected: [ 'x', '<img alt text> 40px solid 4px' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:315:22
+✖ an image alone in a list item or first on its line is framed, the markers outside it (532.8413ms)
+  AssertionError [ERR_ASSERTION]: Intro.
+  
+  <!-- COMMENT:t_1:start -->
+  - First item
+  - ![alt text](a.png)
+  - Third
+  <!-- COMMENT:t_1:end -->
+  
+  <!-- COMMENT:t_1:thread
+  <comment id="c_1" name="Ada" date="2026-12-04T00:00:00.000Z">
+  About this.
+  </comment>
+  -->
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:319:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:329:22
+✖ a framed image that is alone in its paragraph stays a centred figure (30279.0549ms)
+  page.waitForSelector: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('[data-okf-comment-thread=t_1]') to be visible[22m
+  
+      at highlights (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:91:16)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:339:9) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('[data-okf-comment-thread=t_1]') to be visible" ]
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:349:22
+✖ a selection that ends or starts inside an autolink or a bare URL is written and highlighted around all of it (518.7099ms)
+  AssertionError [ERR_ASSERTION]: Intro.
+  
+  <!-- COMMENT:t_1:start -->
+  | A | B |
+  | --- | --- |
+  | x <https://example.com/x> y | z |
+  <!-- COMMENT:t_1:end -->
+  
+  <!-- COMMENT:t_1:thread
+  <comment id="c_1" name="Ada" date="2026-12-04T00:00:00.000Z">
+  About this.
+  </comment>
+  -->
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:355:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:391:22
+✖ a selection beside an image or a URL is written and highlighted on it (517.8306ms)
+  AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\n| Step | Look |\n| --- | --- |\n| Login | ![alt text](a.png) |\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-04T00:00:00.000Z\">\nAbout this.\n</comment>\n-->\n" holds "| <!-- COMMENT:t_1:start -->Login<!-- COMMENT:t_1:end --> | ![alt text](a.png) |"
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:408:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:414:22
+✖ an img tag that is its own block is written and highlighted exactly (499.4517ms)
+  AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter<!-- COMMENT:t_1:end -->.\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-04T00:00:00.000Z\">\nAbout this.\n</comment>\n-->\n" holds "Intro.<!-- COMMENT:t_1:start -->\n\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter<!-- COMMENT:t_1:end -->."
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:427:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\commentInContainerInChromium.test.js:433:22
+✖ an img cell of a list-table, a glued address and a list-table in a note keep their markers (499.812ms)
+  AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\n:::{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-04T00:00:00.000Z\">\nAbout this.\n</comment>\n-->\n" holds "  - <img src=\"a.png\" alt=\"alt text\">\n    <!-- COMMENT:t_1:end -->\n:::"
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\commentInContainerInChromium.test.js:448:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\commentDocumentThreads.test.js:163:22
+✖ an image between the markers takes the highlight itself, opens the thread, and loses it with the thread (10.3951ms)
+  AssertionError [ERR_ASSERTION]: only the image of the passage, never wrapped
+  + actual - expected
+  
+  + []
+  - [
+  -   <ref *5> FakeElement {
+  -     attrs: Map(2) {
+  -       'alt' => 'alt',
+  -       'src' => 'a.png'
+  -     },
+  -     childNodes: [],
+  -     listeners: Map(0) {},
+  -     ownerDocument: <ref *2> FakeDocument {
+  -       attrs: Map(0) {},
+  -       body: <ref *1> FakeElement {
+  -         attrs: Map(0) {},
+  -         childNodes: [
+  -           <ref *3> FakeElement {
+  -             attrs: Map(0) {},
+  -             childNodes: [
+  -               <ref *4> FakeElement {
+  -                 attrs: Map(2) {
+  -                   'data-line' => '1',
+  -                   'data-okf-comment-badged' => 'true'
+  -                 },
+  -                 childNodes: [
+  -                   FakeElement {
+  -                     attrs: Map(1) {
+  -                       'src' => 'before.png'
+  -                     },
+  -                     childNodes: [],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: [Circular *2],
+  -                     parentNode: [Circular *4],
+  -                     styles: Map(0) {},
+  -                     tagName: 'img'
+  -                   },
+  -                   FakeElement {
+  -                     attrs: Map(2) {
+  -                       'data-okf-comment-start' => 't_1',
+  -                       'hidden' => ''
+  -                     },
+  -                     childNodes: [],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: [Circular *2],
+  -                     parentNode: [Circular *4],
+  -                     styles: Map(0) {},
+  -                     tagName: 'span'
+  -                   },
+  -                   [Circular *5],
+  -                   FakeElement {
+  -                     attrs: Map(2) {
+  -                       'data-okf-comment-end' => 't_1',
+  -                       'hidden' => ''
+  -                     },
+  -                     childNodes: [],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: [Circular *2],
+  -                     parentNode: [Circular *4],
+  -                     styles: Map(0) {},
+  -                     tagName: 'span'
+  -                   },
+  -                   FakeElement {
+  -                     attrs: Map(1) {
+  -                       'src' => 'after.png'
+  -                     },
+  -                     childNodes: [],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: [Circular *2],
+  -                     parentNode: [Circular *4],
+  -                     styles: Map(0) {},
+  -                     tagName: 'img'
+  -                   },
+  -                   FakeElement {
+  -                     attrs: Map(4) {
+  -                       'aria-haspopup' => 'dialog',
+  -                       'aria-label' => 'Comment thread, 1 comment',
+  -                       'data-okf-comment-badge' => 't_1',
+  -                       'type' => 'button'
+  -                     },
+  -                     childNodes: [],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: [Circular *2],
+  -                     parentNode: [Circular *4],
+  -                     styles: Map(0) {},
+  -                     tagName: 'button'
+  -                   }
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: [Circular *2],
+  -                 parentNode: [Circular *3],
+  -                 styles: Map(0) {},
+  -                 tagName: 'p'
+  -               }
+  -             ],
+  -             listeners: Map(0) {},
+  -             ownerDocument: undefined,
+  -             parentNode: [Circular *1],
+  -             styles: Map(0) {},
+  -             tagName: 'main'
+  -           }
+  -         ],
+  -         listeners: Map(0) {},
+  -         ownerDocument: undefined,
+  -         parentNode: [Circular *2],
+  -         styles: Map(0) {},
+  -         tagName: 'body'
+  -       },
+  -       childNodes: [
+  -         <ref *1> FakeElement {
+  -           attrs: Map(0) {},
+  -           childNodes: [
+  -             <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 <ref *4> FakeElement {
+  -                   attrs: Map(2) {
+  -                     'data-line' => '1',
+  -                     'data-okf-comment-badged' => 'true'
+  -                   },
+  -                   childNodes: [
+  -                     FakeElement {
+  -                       attrs: Map(1) {
+  -                         'src' => 'before.png'
+  -                       },
+  -                       childNodes: [],
+  -                       listeners: Map(0) {},
+  -                       ownerDocument: [Circular *2],
+  -                       parentNode: [Circular *4],
+  -                       styles: Map(0) {},
+  -                       tagName: 'img'
+  -                     },
+  -                     FakeElement {
+  -                       attrs: Map(2) {
+  -                         'data-okf-comment-start' => 't_1',
+  -                         'hidden' => ''
+  -                       },
+  -                       childNodes: [],
+  -                       listeners: Map(0) {},
+  -                       ownerDocument: [Circular *2],
+  -                       parentNode: [Circular *4],
+  -                       styles: Map(0) {},
+  -                       tagName: 'span'
+  -                     },
+  -                     [Circular *5],
+  -                     FakeElement {
+  -                       attrs: Map(2) {
+  -                         'data-okf-comment-end' => 't_1',
+  -                         'hidden' => ''
+  -                       },
+  -                       childNodes: [],
+  -                       listeners: Map(0) {},
+  -                       ownerDocument: [Circular *2],
+  -                       parentNode: [Circular *4],
+  -                       styles: Map(0) {},
+  -                       tagName: 'span'
+  -                     },
+  -                     FakeElement {
+  -                       attrs: Map(1) {
+  -                         'src' => 'after.png'
+  -                       },
+  -                       childNodes: [],
+  -                       listeners: Map(0) {},
+  -                       ownerDocument: [Circular *2],
+  -                       parentNode: [Circular *4],
+  -                       styles: Map(0) {},
+  -                       tagName: 'img'
+  -                     },
+  -                     FakeElement {
+  -                       attrs: Map(4) {
+  -                         'aria-haspopup' => 'dialog',
+  -                         'aria-label' => 'Comment thread, 1 comment',
+  -                         'data-okf-comment-badge' => 't_1',
+  -                         'type' => 'button'
+  -                       },
+  -                       childNodes: [],
+  -                       listeners: Map(0) {},
+  -                       ownerDocument: [Circular *2],
+  -                       parentNode: [Circular *4],
+  -                       styles: Map(0) {},
+  -                       tagName: 'button'
+  -                     }
+  -                   ],
+  -                   listeners: Map(0) {},
+  -                   ownerDocument: [Circular *2],
+  -                   parentNode: [Circular *3],
+  -                   styles: Map(0) {},
+  -                   tagName: 'p'
+  -                 }
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *1],
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             }
+  -           ],
+  -           listeners: Map(0) {},
+  -           ownerDocument: undefined,
+  -           parentNode: [Circular *2],
+  -           styles: Map(0) {},
+  -           tagName: 'body'
+  -         }
+  -       ],
+  -       content: <ref *3> FakeElement {
+  -         attrs: Map(0) {},
+  -         childNodes: [
+  -           <ref *4> FakeElement {
+  -             attrs: Map(2) {
+  -               'data-line' => '1',
+  -               'data-okf-comment-badged' => 'true'
+  -             },
+  -             childNodes: [
+  -               FakeElement {
+  -                 attrs: Map(1) {
+  -                   'src' => 'before.png'
+  -                 },
+  -                 childNodes: [],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: [Circular *2],
+  -                 parentNode: [Circular *4],
+  -                 styles: Map(0) {},
+  -                 tagName: 'img'
+  -               },
+  -               FakeElement {
+  -                 attrs: Map(2) {
+  -                   'data-okf-comment-start' => 't_1',
+  -                   'hidden' => ''
+  -                 },
+  -                 childNodes: [],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: [Circular *2],
+  -                 parentNode: [Circular *4],
+  -                 styles: Map(0) {},
+  -                 tagName: 'span'
+  -               },
+  -               [Circular *5],
+  -               FakeElement {
+  -                 attrs: Map(2) {
+  -                   'data-okf-comment-end' => 't_1',
+  -                   'hidden' => ''
+  -                 },
+  -                 childNodes: [],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: [Circular *2],
+  -                 parentNode: [Circular *4],
+  -                 styles: Map(0) {},
+  -                 tagName: 'span'
+  -               },
+  -               FakeElement {
+  -                 attrs: Map(1) {
+  -                   'src' => 'after.png'
+  -                 },
+  -                 childNodes: [],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: [Circular *2],
+  -                 parentNode: [Circular *4],
+  -                 styles: Map(0) {},
+  -                 tagName: 'img'
+  -               },
+  -               FakeElement {
+  -                 attrs: Map(4) {
+  -                   'aria-haspopup' => 'dialog',
+  -                   'aria-label' => 'Comment thread, 1 comment',
+  -                   'data-okf-comment-badge' => 't_1',
+  -                   'type' => 'button'
+  -                 },
+  -                 childNodes: [],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: [Circular *2],
+  -                 parentNode: [Circular *4],
+  -                 styles: Map(0) {},
+  -                 tagName: 'button'
+  -               }
+  -             ],
+  -             listeners: Map(0) {},
+  -             ownerDocument: [Circular *2],
+  -             parentNode: [Circular *3],
+  -             styles: Map(0) {},
+  -             tagName: 'p'
+  -           }
+  -         ],
+  -         listeners: Map(0) {},
+  -         ownerDocument: undefined,
+  -         parentNode: <ref *1> FakeElement {
+  -           attrs: Map(0) {},
+  -           childNodes: [
+  -             [Circular *3]
+  -           ],
+  -           listeners: Map(0) {},
+  -           ownerDocument: undefined,
+  -           parentNode: [Circular *2],
+  -           styles: Map(0) {},
+  -           tagName: 'body'
+  -         },
+  -         styles: Map(0) {},
+  -         tagName: 'main'
+  -       },
+  -       listeners: Map(6) {
+  -         'click' => [
+  -           [Function (anonymous)],
+  -           [Function (anonymous)],
+  -           [Function: intercept]
+  -         ],
+  -         'dblclick' => [
+  -           [Function: intercept]
+  -         ],
+  -         'keydown' => [
+  -           [Function (anonymous)]
+  -         ],
+  -         'mousedown' => [
+  -           [Function: pressOutside]
+  -         ],
+  -         'pointerdown' => [
+  -           [Function: pressOutside]
+  -         ],
+  -         'scroll' => [
+  -           [Function (anonymous)]
+  -         ]
+  -       },
+  -       ownerDocument: [Circular *2],
+  -       parentNode: null,
+  -       styles: Map(0) {},
+  -       tagName: 'html'
+  -     },
+  -     parentNode: <ref *4> FakeElement {
+  -       attrs: Map(2) {
+  -         'data-line' => '1',
+  -         'data-okf-comment-badged' => 'true'
+  -       },
+  -       childNodes: [
+  -         FakeElement {
+  -           attrs: Map(1) {
+  -             'src' => 'before.png'
+  -           },
+  -           childNodes: [],
+  -           listeners: Map(0) {},
+  -           ownerDocument: <ref *2> FakeDocument {
+  -             attrs: Map(0) {},
+  -             body: <ref *1> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 <ref *3> FakeElement {
+  -                   attrs: Map(0) {},
+  -                   childNodes: [
+  -                     [Circular *4]
+  -                   ],
+  -                   listeners: Map(0) {},
+  -                   ownerDocument: undefined,
+  -                   parentNode: [Circular *1],
+  -                   styles: Map(0) {},
+  -                   tagName: 'main'
+  -                 }
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *2],
+  -               styles: Map(0) {},
+  -               tagName: 'body'
+  -             },
+  -             childNodes: [
+  -               <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   <ref *3> FakeElement {
+  -                     attrs: Map(0) {},
+  -                     childNodes: [
+  -                       [Circular *4]
+  -                     ],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: undefined,
+  -                     parentNode: [Circular *1],
+  -                     styles: Map(0) {},
+  -                     tagName: 'main'
+  -                   }
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               }
+  -             ],
+  -             content: <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 [Circular *4]
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   [Circular *3]
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               },
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             },
+  -             listeners: Map(6) {
+  -               'click' => [
+  -                 [Function (anonymous)],
+  -                 [Function (anonymous)],
+  -                 [Function: intercept]
+  -               ],
+  -               'dblclick' => [
+  -                 [Function: intercept]
+  -               ],
+  -               'keydown' => [
+  -                 [Function (anonymous)]
+  -               ],
+  -               'mousedown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'pointerdown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'scroll' => [
+  -                 [Function (anonymous)]
+  -               ]
+  -             },
+  -             ownerDocument: [Circular *2],
+  -             parentNode: null,
+  -             styles: Map(0) {},
+  -             tagName: 'html'
+  -           },
+  -           parentNode: [Circular *4],
+  -           styles: Map(0) {},
+  -           tagName: 'img'
+  -         },
+  -         FakeElement {
+  -           attrs: Map(2) {
+  -             'data-okf-comment-start' => 't_1',
+  -             'hidden' => ''
+  -           },
+  -           childNodes: [],
+  -           listeners: Map(0) {},
+  -           ownerDocument: <ref *2> FakeDocument {
+  -             attrs: Map(0) {},
+  -             body: <ref *1> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 <ref *3> FakeElement {
+  -                   attrs: Map(0) {},
+  -                   childNodes: [
+  -                     [Circular *4]
+  -                   ],
+  -                   listeners: Map(0) {},
+  -                   ownerDocument: undefined,
+  -                   parentNode: [Circular *1],
+  -                   styles: Map(0) {},
+  -                   tagName: 'main'
+  -                 }
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *2],
+  -               styles: Map(0) {},
+  -               tagName: 'body'
+  -             },
+  -             childNodes: [
+  -               <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   <ref *3> FakeElement {
+  -                     attrs: Map(0) {},
+  -                     childNodes: [
+  -                       [Circular *4]
+  -                     ],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: undefined,
+  -                     parentNode: [Circular *1],
+  -                     styles: Map(0) {},
+  -                     tagName: 'main'
+  -                   }
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               }
+  -             ],
+  -             content: <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 [Circular *4]
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   [Circular *3]
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               },
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             },
+  -             listeners: Map(6) {
+  -               'click' => [
+  -                 [Function (anonymous)],
+  -                 [Function (anonymous)],
+  -                 [Function: intercept]
+  -               ],
+  -               'dblclick' => [
+  -                 [Function: intercept]
+  -               ],
+  -               'keydown' => [
+  -                 [Function (anonymous)]
+  -               ],
+  -               'mousedown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'pointerdown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'scroll' => [
+  -                 [Function (anonymous)]
+  -               ]
+  -             },
+  -             ownerDocument: [Circular *2],
+  -             parentNode: null,
+  -             styles: Map(0) {},
+  -             tagName: 'html'
+  -           },
+  -           parentNode: [Circular *4],
+  -           styles: Map(0) {},
+  -           tagName: 'span'
+  -         },
+  -         [Circular *5],
+  -         FakeElement {
+  -           attrs: Map(2) {
+  -             'data-okf-comment-end' => 't_1',
+  -             'hidden' => ''
+  -           },
+  -           childNodes: [],
+  -           listeners: Map(0) {},
+  -           ownerDocument: <ref *2> FakeDocument {
+  -             attrs: Map(0) {},
+  -             body: <ref *1> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 <ref *3> FakeElement {
+  -                   attrs: Map(0) {},
+  -                   childNodes: [
+  -                     [Circular *4]
+  -                   ],
+  -                   listeners: Map(0) {},
+  -                   ownerDocument: undefined,
+  -                   parentNode: [Circular *1],
+  -                   styles: Map(0) {},
+  -                   tagName: 'main'
+  -                 }
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *2],
+  -               styles: Map(0) {},
+  -               tagName: 'body'
+  -             },
+  -             childNodes: [
+  -               <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   <ref *3> FakeElement {
+  -                     attrs: Map(0) {},
+  -                     childNodes: [
+  -                       [Circular *4]
+  -                     ],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: undefined,
+  -                     parentNode: [Circular *1],
+  -                     styles: Map(0) {},
+  -                     tagName: 'main'
+  -                   }
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               }
+  -             ],
+  -             content: <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 [Circular *4]
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   [Circular *3]
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               },
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             },
+  -             listeners: Map(6) {
+  -               'click' => [
+  -                 [Function (anonymous)],
+  -                 [Function (anonymous)],
+  -                 [Function: intercept]
+  -               ],
+  -               'dblclick' => [
+  -                 [Function: intercept]
+  -               ],
+  -               'keydown' => [
+  -                 [Function (anonymous)]
+  -               ],
+  -               'mousedown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'pointerdown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'scroll' => [
+  -                 [Function (anonymous)]
+  -               ]
+  -             },
+  -             ownerDocument: [Circular *2],
+  -             parentNode: null,
+  -             styles: Map(0) {},
+  -             tagName: 'html'
+  -           },
+  -           parentNode: [Circular *4],
+  -           styles: Map(0) {},
+  -           tagName: 'span'
+  -         },
+  -         FakeElement {
+  -           attrs: Map(1) {
+  -             'src' => 'after.png'
+  -           },
+  -           childNodes: [],
+  -           listeners: Map(0) {},
+  -           ownerDocument: <ref *2> FakeDocument {
+  -             attrs: Map(0) {},
+  -             body: <ref *1> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 <ref *3> FakeElement {
+  -                   attrs: Map(0) {},
+  -                   childNodes: [
+  -                     [Circular *4]
+  -                   ],
+  -                   listeners: Map(0) {},
+  -                   ownerDocument: undefined,
+  -                   parentNode: [Circular *1],
+  -                   styles: Map(0) {},
+  -                   tagName: 'main'
+  -                 }
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *2],
+  -               styles: Map(0) {},
+  -               tagName: 'body'
+  -             },
+  -             childNodes: [
+  -               <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   <ref *3> FakeElement {
+  -                     attrs: Map(0) {},
+  -                     childNodes: [
+  -                       [Circular *4]
+  -                     ],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: undefined,
+  -                     parentNode: [Circular *1],
+  -                     styles: Map(0) {},
+  -                     tagName: 'main'
+  -                   }
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               }
+  -             ],
+  -             content: <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 [Circular *4]
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   [Circular *3]
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               },
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             },
+  -             listeners: Map(6) {
+  -               'click' => [
+  -                 [Function (anonymous)],
+  -                 [Function (anonymous)],
+  -                 [Function: intercept]
+  -               ],
+  -               'dblclick' => [
+  -                 [Function: intercept]
+  -               ],
+  -               'keydown' => [
+  -                 [Function (anonymous)]
+  -               ],
+  -               'mousedown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'pointerdown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'scroll' => [
+  -                 [Function (anonymous)]
+  -               ]
+  -             },
+  -             ownerDocument: [Circular *2],
+  -             parentNode: null,
+  -             styles: Map(0) {},
+  -             tagName: 'html'
+  -           },
+  -           parentNode: [Circular *4],
+  -           styles: Map(0) {},
+  -           tagName: 'img'
+  -         },
+  -         FakeElement {
+  -           attrs: Map(4) {
+  -             'aria-haspopup' => 'dialog',
+  -             'aria-label' => 'Comment thread, 1 comment',
+  -             'data-okf-comment-badge' => 't_1',
+  -             'type' => 'button'
+  -           },
+  -           childNodes: [],
+  -           listeners: Map(0) {},
+  -           ownerDocument: <ref *2> FakeDocument {
+  -             attrs: Map(0) {},
+  -             body: <ref *1> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 <ref *3> FakeElement {
+  -                   attrs: Map(0) {},
+  -                   childNodes: [
+  -                     [Circular *4]
+  -                   ],
+  -                   listeners: Map(0) {},
+  -                   ownerDocument: undefined,
+  -                   parentNode: [Circular *1],
+  -                   styles: Map(0) {},
+  -                   tagName: 'main'
+  -                 }
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *2],
+  -               styles: Map(0) {},
+  -               tagName: 'body'
+  -             },
+  -             childNodes: [
+  -               <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   <ref *3> FakeElement {
+  -                     attrs: Map(0) {},
+  -                     childNodes: [
+  -                       [Circular *4]
+  -                     ],
+  -                     listeners: Map(0) {},
+  -                     ownerDocument: undefined,
+  -                     parentNode: [Circular *1],
+  -                     styles: Map(0) {},
+  -                     tagName: 'main'
+  -                   }
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               }
+  -             ],
+  -             content: <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 [Circular *4]
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: <ref *1> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   [Circular *3]
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *2],
+  -                 styles: Map(0) {},
+  -                 tagName: 'body'
+  -               },
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             },
+  -             listeners: Map(6) {
+  -               'click' => [
+  -                 [Function (anonymous)],
+  -                 [Function (anonymous)],
+  -                 [Function: intercept]
+  -               ],
+  -               'dblclick' => [
+  -                 [Function: intercept]
+  -               ],
+  -               'keydown' => [
+  -                 [Function (anonymous)]
+  -               ],
+  -               'mousedown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'pointerdown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'scroll' => [
+  -                 [Function (anonymous)]
+  -               ]
+  -             },
+  -             ownerDocument: [Circular *2],
+  -             parentNode: null,
+  -             styles: Map(0) {},
+  -             tagName: 'html'
+  -           },
+  -           parentNode: [Circular *4],
+  -           styles: Map(0) {},
+  -           tagName: 'button'
+  -         }
+  -       ],
+  -       listeners: Map(0) {},
+  -       ownerDocument: <ref *2> FakeDocument {
+  -         attrs: Map(0) {},
+  -         body: <ref *1> FakeElement {
+  -           attrs: Map(0) {},
+  -           childNodes: [
+  -             <ref *3> FakeElement {
+  -               attrs: Map(0) {},
+  -               childNodes: [
+  -                 [Circular *4]
+  -               ],
+  -               listeners: Map(0) {},
+  -               ownerDocument: undefined,
+  -               parentNode: [Circular *1],
+  -               styles: Map(0) {},
+  -               tagName: 'main'
+  -             }
+  -           ],
+  -           listeners: Map(0) {},
+  -           ownerDocument: undefined,
+  -           parentNode: [Circular *2],
+  -           styles: Map(0) {},
+  -           tagName: 'body'
+  -         },
+  -         childNodes: [
+  -           <ref *1> FakeElement {
+  -             attrs: Map(0) {},
+  -             childNodes: [
+  -               <ref *3> FakeElement {
+  -                 attrs: Map(0) {},
+  -                 childNodes: [
+  -                   [Circular *4]
+  -                 ],
+  -                 listeners: Map(0) {},
+  -                 ownerDocument: undefined,
+  -                 parentNode: [Circular *1],
+  -                 styles: Map(0) {},
+  -                 tagName: 'main'
+  -               }
+  -             ],
+  -             listeners: Map(0) {},
+  -             ownerDocument: undefined,
+  -             parentNode: [Circular *2],
+  -             styles: Map(0) {},
+  -             tagName: 'body'
+  -           }
+  -         ],
+  -         content: <ref *3> FakeElement {
+  -           attrs: Map(0) {},
+  -           childNodes: [
+  -             [Circular *4]
+  -           ],
+  -           listeners: Map(0) {},
+  -           ownerDocument: undefined,
+  -           parentNode: <ref *1> FakeElement {
+  -             attrs: Map(0) {},
+  -             childNodes: [
+  -               [Circular *3]
+  -             ],
+  -             listeners: Map(0) {},
+  -             ownerDocument: undefined,
+  -             parentNode: [Circular *2],
+  -             styles: Map(0) {},
+  -             tagName: 'body'
+  -           },
+  -           styles: Map(0) {},
+  -           tagName: 'main'
+  -         },
+  -         listeners: Map(6) {
+  -           'click' => [
+  -             [Function (anonymous)],
+  -             [Function (anonymous)],
+  -             [Function: intercept]
+  -           ],
+  -           'dblclick' => [
+  -             [Function: intercept]
+  -           ],
+  -           'keydown' => [
+  -             [Function (anonymous)]
+  -           ],
+  -           'mousedown' => [
+  -             [Function: pressOutside]
+  -           ],
+  -           'pointerdown' => [
+  -             [Function: pressOutside]
+  -           ],
+  -           'scroll' => [
+  -             [Function (anonymous)]
+  -           ]
+  -         },
+  -         ownerDocument: [Circular *2],
+  -         parentNode: null,
+  -         styles: Map(0) {},
+  -         tagName: 'html'
+  -       },
+  -       parentNode: <ref *3> FakeElement {
+  -         attrs: Map(0) {},
+  -         childNodes: [
+  -           [Circular *4]
+  -         ],
+  -         listeners: Map(0) {},
+  -         ownerDocument: undefined,
+  -         parentNode: <ref *1> FakeElement {
+  -           attrs: Map(0) {},
+  -           childNodes: [
+  -             [Circular *3]
+  -           ],
+  -           listeners: Map(0) {},
+  -           ownerDocument: undefined,
+  -           parentNode: <ref *2> FakeDocument {
+  -             attrs: Map(0) {},
+  -             body: [Circular *1],
+  -             childNodes: [
+  -               [Circular *1]
+  -             ],
+  -             content: [Circular *3],
+  -             listeners: Map(6) {
+  -               'click' => [
+  -                 [Function (anonymous)],
+  -                 [Function (anonymous)],
+  -                 [Function: intercept]
+  -               ],
+  -               'dblclick' => [
+  -                 [Function: intercept]
+  -               ],
+  -               'keydown' => [
+  -                 [Function (anonymous)]
+  -               ],
+  -               'mousedown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'pointerdown' => [
+  -                 [Function: pressOutside]
+  -               ],
+  -               'scroll' => [
+  -                 [Function (anonymous)]
+  -               ]
+  -             },
+  -             ownerDocument: [Circular *2],
+  -             parentNode: null,
+  -             styles: Map(0) {},
+  -             tagName: 'html'
+  -           },
+  -           styles: Map(0) {},
+  -           tagName: 'body'
+  -         },
+  -         styles: Map(0) {},
+  -         tagName: 'main'
+  -       },
+  -       styles: Map(0) {},
+  -       tagName: 'p'
+  -     },
+  -     styles: Map(0) {},
+  -     tagName: 'img'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\modules\commentDocumentThreads.test.js:172:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\modules\commentDocumentThreads.test.js:185:22
+✖ text and a linked image of one passage are highlighted together; two threads on one image take one (0.6004ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'mark',
+        't_1'
+      ],
+  -   [
+  -     'img',
+  -     't_1'
+  -   ]
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\modules\commentDocumentThreads.test.js:196:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'mark', 't_1' ] ],
+    expected: [ [ 'mark', 't_1' ], [ 'img', 't_1' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\page\widthVerdictsInChromium.test.js:78:22
+✖ Auto measures again only what a content update changed, and everything when its surroundings change (2573.9311ms)
+  AssertionError [ERR_ASSERTION]: a highlighted image
+  + actual - expected
+  
+  + [
+  +   0
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545\out\verifier-oldcode\out\test\page\widthVerdictsInChromium.test.js:147:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0 ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
