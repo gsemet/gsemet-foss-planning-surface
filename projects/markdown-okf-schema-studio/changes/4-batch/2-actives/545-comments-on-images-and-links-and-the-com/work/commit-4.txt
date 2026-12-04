@@ -1,0 +1,6 @@
+docs: add the comment thread feature clip
+
+The clip shows a review thread kept in the Markdown file, from the comment to
+the change it asks for. The agent that answers in the clip is scripted.
+
+Assisted-by: Claude:Sonnet-5.5
