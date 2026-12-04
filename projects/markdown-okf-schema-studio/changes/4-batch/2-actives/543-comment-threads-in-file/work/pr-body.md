@@ -3,7 +3,8 @@
 Review threads started in the preview were stored in `<name>.comments.json` next to the document,
 placed by line numbers and a quote. A plain editor or an agent that rewrote the text made the two
 files drift apart. Threads are now written into the Markdown file itself, in HTML comments the
-preview hides, so a thread follows its passage through any rewrite that keeps its markers.
+preview hides, so a thread follows its passage through any rewrite that keeps its markers. A comment
+on text in a table cell, a list item or a note highlights that text only.
 
 Fixes #604
 
@@ -20,6 +21,13 @@ review.<!-- COMMENT:t_1a2b3c4d:end --> The next sentence.
 Can we clarify this passage?
 </comment>
 -->
+```
+
+In a table cell, a list item or a note the two markers sit around the selected text, and the thread
+block follows the whole table or list:
+
+```markdown
+| Backend | <!-- COMMENT:t_1a2b3c4d:start -->120<!-- COMMENT:t_1a2b3c4d:end --> ms |
 ```
 
 A comment is an ordinary edit of the open document: one undo step, saved by you or by autosave.
@@ -49,8 +57,11 @@ when one comment is saved on the 464-line test document (the limit is 100):
 
 | | Without these page changes | With them |
 | --- | --- | --- |
-| Edit mode off | 23,973 | 74 |
+| Edit mode off | 23,973 | 74 to 77 |
 | Edit mode on | about 28,700 | about 3,200 |
+
+The figures "with them" hold with the default (Margin) width and with Auto width, whether Git tracks
+the document or not.
 
 ## Approved requirements changed
 
@@ -86,9 +97,18 @@ Format and gaps of the specification:
   the document without markers: nothing is guessed.
 - A comments file whose last thread leaves is kept with an empty list; a renamed document still
   takes its comments file along.
-- A selection edge that cannot take a marker widens the thread to the whole top-level block, the
-  only placement that cannot change the rendered page.
-- No Comment button over code, diagrams and math, as before; tables get a whole-table thread.
+- A start that would open a line (a list item, a table cell, a line of a note) is written at the end
+  of the text line before, or on its own line before the block, since a comment that opens a line
+  turns it into raw HTML.
+- Code, math, diagrams, figures and `{csv-table}` (a raw body) take the whole block; so does an edge
+  for which no placement leaves the rendered page unchanged.
+- For the first line of an untitled note or alert the start marker goes before the block, and the
+  highlight skips the title Studio adds.
+- The HTML table conversion keeps the markers of a cell as comments.
+- `markdown-it`, already shipped through `myst-parser`, is now a direct dependency: it checks that a
+  placement leaves a plain Markdown reader's page unchanged.
+- The last four thread reads are kept, so a save parses each text once.
+- No Comment button over code, diagrams and math, as before.
 - Undo after a comments-file thread moved removes it from the document while the JSON entry is
   gone (Redo brings it back).
 - A comment is still refused on a never-saved document.
@@ -129,8 +149,8 @@ Preview and editor:
 - Document threads claim highlighted text before comments-file threads; a range with no text shows a
   badge on its first block; an orphan entry shows its reason in place of the quote; marker elements
   do not split quoted text.
-- Selection edges are read when the comment box opens, falling back to block lines; a whole-table
-  comment needs both ends in the same table; the box stays open if the setting is turned off.
+- Selection edges are read when the comment box opens, falling back to block lines; the box stays
+  open if the setting is turned off.
 - Thread surrounds the whole text of a top-level block editor. On a labelled or nested block, a
   directive part, a footnote definition or the properties, it opens the comment box for the whole
   block instead (a changed editor must be saved first). It is not offered with nothing to wrap, with
@@ -175,7 +195,13 @@ Requirements and tests:
 - The real VS Code tests cover two cases only in part: resolving or creating a comment while a
   comments file is invalid, and reopening a thread moved from a comments file (both are covered by
   the host tests).
-- **UNVERIFIED:** the real VS Code tests and the visual tests of this change have not run yet.
+- In backtick-fenced directives (```` ```{note} ````, ```` ```{warning} ````, ```` ```{list-table} ````,
+  the form Studio's own list-table conversion writes) a plain Markdown reader shows the markers as
+  text; the preview does not.
+- A thread inside an HTML `<table>` written in the source, a converted one included, is kept but
+  shows no highlight.
+- **UNVERIFIED:** the real VS Code tests and the visual tests have not run on the table, list and
+  note placement yet.
 
 <details>
 <summary>Details</summary>
@@ -189,9 +215,12 @@ Requirements and tests:
 - `src/session/features/comments.ts`, `documentComments.ts`: threads read from the document on
   every change, merged with read-only comments-file threads; actions edit the buffer only. Saving a
   document no longer writes the comments file.
-- `src/page/`: highlight between the markers, orphan reasons, Comment button rules, whole-table
-  comment, new Thread action; content updates keep unchanged blocks; width verdicts are cached
-  (`widthVerdicts.ts`).
+- `src/page/`: highlight between the markers, orphan reasons, Comment button rules, comments on text
+  in a table cell, new Thread action; content updates keep unchanged blocks; width verdicts are
+  cached (`widthVerdicts.ts`).
+- `src/core/render/mystNormalize.ts` marks the titles Studio adds to notes and alerts;
+  `src/core/mapping/rawCopyAlignment.ts` also aligns table rows without leading pipes;
+  `package.json` and the lock declare `markdown-it`.
 - User documentation, README, writing skill, glossary, `preview.showComments` description,
   CHANGELOG.
 
@@ -200,7 +229,9 @@ Requirements and tests:
 - Existing `.comments.json` threads are read-only: no migration command.
 - One format; old `<!-- THREAD` comments are still read.
 - `preview.showComments` turns the whole feature on or off, on by default; no more JSON storage.
-- Code blocks, diagrams and tables are anchored around the whole block for now.
+- Code blocks, diagrams, figures and math are anchored around the whole block; text in a table cell,
+  a list item or a note takes markers around exactly the selection, with the thread block after the
+  enclosing top-level block.
 - A comment is written like any edit, and saved by you or autosave.
 - The first action on a comments-file thread moves it into the Markdown and removes it from the
   JSON file.
@@ -244,7 +275,7 @@ counted.
 | REVIEW-012 | `comments.ts`, `rendering.ts` | `coreReq.requirements.test.ts`, `commentAnchors.test.ts`, `commentWrite.test.ts`, `reviewComments.test.ts`, `documentComments.requirements.test.ts`, `reviewReqComments.requirements.test.ts` |
 | REVIEW-028 | `commentPlacements.ts` (+1) | `previewStylesGutter.test.ts`, `commentDocumentThreads.test.ts`, `commentThreads.test.ts` (+1) |
 | REVIEW-038 | `commentCompose.ts` (+1) | `commentCompose.test.ts` (+2) |
-| REVIEW-049 | `commentCompose.ts` | `commentCompose.test.ts` |
+| REVIEW-049 | `commentCompose.ts` | `commentInContainerInChromium.test.ts`, `commentCompose.test.ts` |
 | REVIEW-054 | `inFilePlacement.ts`, `pageToHost.ts`, `comments.ts` (+2) | `commentEditing.test.ts`, `pageToHost.test.ts`, `commentWrite.test.ts`, `documentComments.requirements.test.ts`, `reviewReqComments.requirements.test.ts` (+3) |
 | REVIEW-074 | `commentModel.ts`, `pageToHost.ts`, `comments.ts` | `commentEditing.test.ts`, `pageToHost.test.ts`, `commentWrite.test.ts`, `documentComments.requirements.test.ts` |
 | REVIEW-094 | `comments.ts` (+1) | `commentAnchors.test.ts`, `reviewReqComments.requirements.test.ts` (+1) |
@@ -257,7 +288,7 @@ counted.
 | REVIEW-219 | `comments.ts` | `tableCommentUndo.ts`, `reviewReqComments.requirements.test.ts` |
 | REVIEW-223 | `contentLayoutStyles.ts`, `contentMorph.ts`, `widthVerdicts.ts` | `previewStylesRestyle.test.ts`, `commentRestyle.test.ts`, `contentPatchInChromium.test.ts`, `widthVerdictsInChromium.test.ts` |
 | REVIEW-225 (new) | `inFileFormat.ts`, `inFileSource.ts`, `inFileThreads.ts` | `inFileThreads.test.ts`, `editActions.test.ts` |
-| REVIEW-226 (new) | `inFilePlacement.ts`, `inFileThreads.ts`, `contentLayoutStyles.ts`, `commentMarkers.ts`, `firstBlockMark.ts` | `inFilePlacement.test.ts`, `commentMarkers.test.ts`, `firstBlockInChromium.test.ts`, `commentCompose.test.ts`, `firstBlockMark.test.ts` |
+| REVIEW-226 (new) | `inFilePlacement.ts`, `inFileThreads.ts`, `contentLayoutStyles.ts`, `commentMarkers.ts`, `mystNormalize.ts`, `commentPlan.ts`, `firstBlockMark.ts` | `inFilePlacement.test.ts`, `commentMarkers.test.ts`, `commentInContainerInChromium.test.ts`, `firstBlockInChromium.test.ts`, `commentCompose.test.ts`, `commentDocumentThreads.test.ts`, `firstBlockMark.test.ts`, `markdownTable.test.ts` |
 | REVIEW-227 (new) | `inFileThreads.ts`, `commentPlacements.ts`, `commentPlan.ts`, `documentComments.ts` | `inFileThreads.test.ts`, `tableCommentUndo.ts`, `commentDocumentThreads.test.ts`, `documentComments.requirements.test.ts`, `scenarioDefinitions2.ts` |
 | REVIEW-228 (new) | `inFileThreads.ts`, `documentComments.ts` | `inFileThreads.test.ts`, `commentWrite.test.ts`, `reviewComments.test.ts`, `documentComments.requirements.test.ts` |
 | REVIEW-229 (new) | `inFileMove.ts`, `comments.ts` | `inFilePlacement.test.ts`, `commentWrite.test.ts`, `documentComments.requirements.test.ts` |
