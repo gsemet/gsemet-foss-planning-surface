@@ -5,6 +5,9 @@ started or ended on an image or a URL could still take the whole paragraph's blo
 and so could one on an `<img>` tag alone on its line. The comment now stays around what was selected,
 and the highlight covers it.
 
+This pull request also adds the feature clip of comment threads, `comment-thread-in-file` (see
+Clip). Its agent is scripted: no real AI agent runs in the take.
+
 Follow-up of #606. Refs #604.
 
 ## Deliverables
@@ -23,12 +26,19 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
 | an image `![alt](a.png)`, or its alternative text | whole block, table or list | the image, framed |
 | `<https://example.com>`, an email autolink, a bare or `www.` URL | whole block, table or list | the whole URL |
 | an inline `<img>` tag | whole block | the image, framed |
-| an `<img>` tag that is an HTML block of its own (`> <img src="a.png" alt="alt">`) | whole quote, note or list | the image, framed |
+| an `<img>` tag that is an HTML block of its own (`> <img src="a.png" alt="alt">`), not last in a directive or alert | whole quote, note or list | the image, framed |
 | an `<img>` tag alone in a cell of a `:::{list-table}` | whole table | the image, framed |
 | `https://e.org/x` in `ab_https://e.org/x`, which the preview does not link | also the text before it | `_https://e.org/x` |
 
 These rows do not all hold in a backtick-fenced directive: see Known gaps. A URL written in the text
 of a link is words, not a whole construct.
+
+## Clip
+
+CLIP_PLACEHOLDER
+
+The agent in the clip is scripted: the scenario writes the Markdown file on disk, the way an
+external agent would. Real VS Code window, Windows, a VSIX of this branch.
 
 ## Changes
 
@@ -44,6 +54,7 @@ of a link is words, not a whole construct.
   role of a framed image.
 - `.secrets.baseline`: two audited false positives of the new tests, one stale allowance removed.
 - User documentation, writing skill, requirement `SwRS-MDOKFSTUDIO-REVIEW-226`, CHANGELOG.
+- `docs/demo-video/clips/comment-thread-in-file/`: the feature clip and its storyboard.
 
 ## Impacts
 
@@ -51,7 +62,14 @@ of a link is words, not a whole construct.
 - `![citation needed]` with no such reference is text and takes markers around the selected words.
 - "Copy as Markdown" copies the whole source of an image with brackets in its text or parentheses
   in its address, and of an `<img>` tag.
-- Screenshots and a clip of a comment thread: added after verification.
+- "Copy as Markdown" of a selection that starts or ends on an image inside a link copies the
+  selected part only, as it does for words, so it can hold half a link.
+
+A drag from `see ` into the address in a table cell, before (`main`) and after:
+
+![Before: the whole table is highlighted](verifier/evidence/before-white.png)
+
+![After: the words, the framed image and the address are highlighted](verifier/evidence/after-white.png)
 
 ## Blast radius
 
@@ -64,8 +82,8 @@ placement; markers already written stay valid.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` at `a37d67c` (on Windows: the static and security stages)
-- [x] Review: approved at `a37d67c`
+- [ ] Local gates
+- [ ] Review
 - [ ] Verified
 - [ ] CI green
 
@@ -98,6 +116,13 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
   item of a tight list, at top level, nested or in a quote, takes exact markers (`- words` then
   `  $$`, `> - words` then `>   $$`).
 - An indented heading after a list item (`    ## Head title` under `1. item`).
+- A selection that ends on an `<img>` tag that is a block of its own and is the last content of a
+  directive (a note, a warning, a dropdown, a tab item, a card) or of a GitHub alert
+  (`:::{note}`, `words first`, a blank line, `<img src="a.png" alt="alt">`, `:::`).
+- A table in a later indented part of a footnote or definition list
+  (`    | cell words | y |` after `[^1]: First.` and a blank line).
+- A paragraph, heading or list item whose last line ends in a literal backslash
+  (`some plain words here\`, then `<div>raw</div>`).
 - A footnote definition of one token with no space (`[^1]: ![alt](a.png)`,
   `[^1]: https://example.com/x`, `[^1]: Word.`), or one such token followed only by a title
   (`[^1]: See (accessed today)`).
@@ -129,7 +154,22 @@ Other limits:
 - A thread inside an HTML `<table>` is kept but shows no highlight.
 - The block editor and the table cell editor show the raw markers
   (`<!-- COMMENT:t_1a2b3c4d:start -->week 3<!-- COMMENT:t_1a2b3c4d:end -->`).
-- Performance has not been measured on this head yet.
+
+## Performance
+
+Measured at `a37d67c`, headless Chromium, 6 repetitions, against a one-word edit on `8a9df92`. Times
+leave out the file write (146 to 156 ms; with it a save takes 314 to 401 ms).
+
+| Setup | Edit mode | Comment save: elements, ms | Word edit: elements, ms | Time ratio |
+| --- | --- | --- | --- | --- |
+| Margin width, git | off | 75, 161 | 3076, 179 | 0.90 |
+| Margin width, git | on | 3194, 190 | 4981, 193 | 0.98 |
+| Auto width, no git | off | 74, 195 | 8654, 212 | 0.92 |
+| Auto width, no git | on | 3193, 241 | 10559, 257 | 0.94 |
+| Auto width, git | off | 77, 199 | 8657, 206 | 0.96 |
+| Auto width, git | on | 3196, 247 | 10562, 259 | 0.95 |
+
+The save restyles the same elements as before this change, in time ratios of 0.98 to 1.03.
 
 <details>
 <summary>Details</summary>
