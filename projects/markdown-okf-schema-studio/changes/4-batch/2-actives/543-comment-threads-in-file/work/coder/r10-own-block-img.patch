@@ -1,0 +1,245 @@
+diff --git a/src/core/comments/inFilePlacement.ts b/src/core/comments/inFilePlacement.ts
+index b81c83d4..6d63e3e2 100644
+--- a/src/core/comments/inFilePlacement.ts
++++ b/src/core/comments/inFilePlacement.ts
+@@ -215,9 +215,23 @@ function openingAt(scan: RawScan, line: number): RawNode | undefined {
+     && node.firstLine <= line && line < node.firstLine + node.openLines);
+ }
+ 
++/**
++ * The span of the `<img>` tag that is all the content of its line, and the prefix a following line
++ * needs to stay in the same quote or list item.
++ */
++function imgAlone(source: string, line: { start: number; end: number }): { from: number; to: number; indent: string } | undefined {
++  const text = source.slice(line.start, line.end);
++  const at = text.search(/<img(?=[\s/>])/iu);
++  if (at < 0 || !LINE_LEAD.test(text.slice(0, at))) return undefined;
++  const to = imageOrAutolinkEnd(text, at);
++  if (to < 0 || text.slice(to).trim() !== "") return undefined;
++  return { from: line.start + at, to: line.start + to, indent: text.slice(0, at).replace(/[^ \t>]/gu, " ") };
++}
++
+ /**
+  * The inline places of a boundary, best first, or none when no inline marker fits: the offset itself,
+- * or, for a start at the beginning of a line's content, the end of the previous text line.
++ * or, for a start at the beginning of a line's content, the end of the previous text line. An `<img>`
++ * alone on its line also takes a start on that line, and an end on the line after it.
+  */
+ function inlinePlaces(source: string, scan: RawScan, offset: number, side: "start" | "end"): MarkerPlace[] {
+   const index = lineOf(scan, offset);
+@@ -225,13 +239,20 @@ function inlinePlaces(source: string, scan: RawScan, offset: number, side: "star
+   // Text lines only (a paragraph, a list, quote or admonition line, a heading, a table row): code,
+   // fences and HTML take no marker.
+   if (line.kind !== "para" && line.kind !== "atx" && line.kind !== "table") return [];
+-  if (side === "end" || !LINE_LEAD.test(source.slice(line.start, offset))) return [{ kind: "inline", offset }];
++  const image = imgAlone(source, line);
++  const here: MarkerPlace = { kind: "inline", offset };
++  if (side === "end") {
++    if (!image || offset !== image.to) return [here];
++    return [here, { kind: "inline", offset: line.end, lead: lineEnding(source) + image.indent }];
++  }
++  if (!LINE_LEAD.test(source.slice(line.start, offset))) return [here];
++  const beside = image && offset === image.from ? [here] : [];
+   // The soft line break, the item marker or the cell border before the start joins the range.
+   let previous = previousText(scan, index);
+   // A body row of a table without outer pipes: after the header row, never after the delimiter row.
+   const table = scan.nodes.find((node) => node.kind === "table" && node.firstLine + 1 === previous);
+   if (table && line.kind === "table") previous = table.firstLine;
+-  if (previous < 0) return [];
++  if (previous < 0) return beside;
+   const places: MarkerPlace[] = [];
+   const closed = scan.nodes.find((node) => node.closeLine === previous);
+   if (closed) {
+@@ -252,7 +273,7 @@ function inlinePlaces(source: string, scan: RawScan, offset: number, side: "star
+       places.push({ kind: "inline", offset: textEnd(source, scan, before) });
+     }
+   }
+-  return places;
++  return [...places, ...beside];
+ }
+ 
+ /** The top-level block that holds the 0-based line, if any. */
+@@ -292,15 +313,17 @@ const placeOffset = (place: MarkerPlace): number => place.kind === "inline" ? pl
+ function attempts(first: Boundary, last: Boundary): Attempt[] {
+   const startBlocks: MarkerPlace[] = [false, true].map((spaced) => ({ kind: "block", line: first.block.line, spaced }));
+   const endBlocks: MarkerPlace[] = [false, true].map((spaced) => ({ kind: "block", line: last.block.endLine, spaced }));
+-  const start = first.inline[0];
+-  const end = last.inline[0];
+   const list: Attempt[] = [];
+-  if (end) for (const place of first.inline) if (placeOffset(place) < placeOffset(end)) list.push({ start: place, end });
++  for (const end of last.inline) {
++    for (const start of first.inline) if (placeOffset(start) < placeOffset(end)) list.push({ start, end });
++  }
+   // Boundaries of two blocks widen one at a time. In one block, a start line before the block with an
+   // inline end (the first line of an untitled admonition, whose generated title is not highlighted),
+   // then the whole block.
+-  if (start && (first.block.line !== last.block.line || !end)) for (const wide of endBlocks) list.push({ start, end: wide });
+-  if (end) for (const wide of startBlocks) list.push({ start: wide, end });
++  if (first.block.line !== last.block.line || last.inline.length === 0) {
++    for (const start of first.inline) for (const wide of endBlocks) list.push({ start, end: wide });
++  }
++  for (const end of last.inline) for (const wide of startBlocks) list.push({ start: wide, end });
+   startBlocks.forEach((wide, index) => list.push({ start: wide, end: endBlocks[index]! }));
+   return list;
+ }
+diff --git a/src/core/comments/inFileThreads.ts b/src/core/comments/inFileThreads.ts
+index 9abe3ccc..e50656e8 100644
+--- a/src/core/comments/inFileThreads.ts
++++ b/src/core/comments/inFileThreads.ts
+@@ -245,7 +245,10 @@ export function planDelete(source: string, thread: DocumentThread): TextEdit[] {
+   const inline: TextEdit[] = [];
+   for (const marker of [...thread.starts, ...thread.ends]) {
+     const index = lineIndexAt(lines, marker.start);
+-    const own = (source.slice(lines.start(index), marker.start) + source.slice(marker.end, lines.end(index))).trim() === "";
++    const before = source.slice(lines.start(index), marker.start);
++    // The end marker of a quoted `<img>` stands on a line of its own behind the quote prefix.
++    const quoted = /^[ \t>]*$/u.test(before) && index > 0 && /<img(?=[\s/>])/iu.test(lines.text(index - 1));
++    const own = (quoted || before.trim() === "") && source.slice(marker.end, lines.end(index)).trim() === "";
+     if (own && lineIndexAt(lines, marker.end) === index) removed.add(index);
+     else inline.push({ start: marker.start, end: marker.end, text: "" });
+   }
+@@ -351,7 +354,7 @@ export function planCreate(
+   let after = places.after;
+   let marker: TextEdit;
+   if (end.kind === "inline") {
+-    marker = { start: end.offset, end: end.offset, text: markerText(thread.id, "end") };
++    marker = { start: end.offset, end: end.offset, text: (end.lead ?? "") + markerText(thread.id, "end") };
+   } else {
+     const offset = lines.end(end.line);
+     marker = { start: offset, end: offset, text: eol + (end.spaced ? eol : "") + markerText(thread.id, "end") };
+diff --git a/src/core/render/commentMarkers.ts b/src/core/render/commentMarkers.ts
+index 42fba5cc..d10f171c 100644
+--- a/src/core/render/commentMarkers.ts
++++ b/src/core/render/commentMarkers.ts
+@@ -250,19 +250,61 @@ function markersOnly(paragraph: CommentMarkerNode): CommentMarkerNode[] | undefi
+   return markers;
+ }
+ 
++/** One `<img>` tag, as the value of an `html` node or a part of one. */
++const IMG_TAG = /<img(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>/giu;
++
++/** Whether a node is raw HTML of one `<img>` tag and nothing else. */
++function isImageTag(node: CommentMarkerNode): boolean {
++  const value = (node.value ?? "").trim();
++  return node.type === "html" && value.match(IMG_TAG)?.[0] === value;
++}
++
+ /**
+  * The image and the thread markers of a paragraph that holds nothing else, as blocks, else undefined.
+- * The parser lifts a paragraph that holds only an image to the bare image, which a marker beside the
+- * image prevents. The paragraphs of the document itself stay: the render wraps their images back.
++ * The parser lifts a paragraph that holds only an image to the bare image, and reads a line of one
++ * `<img>` tag as an HTML block; a marker beside either prevents it. The paragraphs of the document
++ * itself stay: the render wraps their images back. A list item wraps its HTML in a paragraph itself.
+  */
+-function imageAndMarkers(paragraph: CommentMarkerNode): CommentMarkerNode[] | undefined {
++function imageAndMarkers(paragraph: CommentMarkerNode, parent: string): CommentMarkerNode[] | undefined {
+   const children = paragraph.children ?? [];
+   const rest = children.filter((child) => !isThreadMarker(child));
+-  if (rest.length !== 1 || rest[0].type !== "image" || children.length === 1) return undefined;
++  if (parent === "root" || rest.length !== 1 || children.length === 1) return undefined;
++  const tag = isImageTag(rest[0]!);
++  if (tag ? parent === "listItem" : rest[0]!.type !== "image") return undefined;
+   for (const marker of children.filter(isThreadMarker)) marker.data = { ...marker.data, hName: "div" };
++  if (tag) rest[0]!.position ??= paragraph.position;
+   return children;
+ }
+ 
++/**
++ * The comments and `<img>` tags of an `html` node that holds nothing else but at least one of each,
++ * one node each, else the node's value as comments only, else undefined. Markers written on the
++ * lines of an `<img>` tag are in one HTML block with it.
++ */
++function markerParts(node: CommentMarkerNode): Array<{ body: string } | { image: string; line: number }> | undefined {
++  const value = node.value ?? "";
++  const single = commentText(value);
++  const bodies = single === undefined ? commentBodies(value) : [single];
++  if (bodies) return bodies.map((body) => ({ body }));
++  const parts: Array<{ body: string } | { image: string; line: number }> = [];
++  const token = new RegExp(`\\s+|<!--([\\s\\S]*?)-->|(${IMG_TAG.source})`, "iuy");
++  while (token.lastIndex < value.length) {
++    const from = token.lastIndex;
++    const found = token.exec(value);
++    if (!found) return undefined;
++    if (found[1] !== undefined) parts.push({ body: found[1].trim() });
++    else if (found[2] !== undefined) parts.push({ image: found[2], line: value.slice(0, from).split("\n").length - 1 });
++  }
++  return parts.some((part) => "image" in part) ? parts : undefined;
++}
++
++/** The `html` node of an `<img>` tag written `line` lines below the start of `node`. */
++function imagePart(node: CommentMarkerNode, image: string, line: number): CommentMarkerNode {
++  const first = node.position?.start?.line;
++  const start = first === undefined ? undefined : { line: first + line };
++  return { type: "html", value: image, ...(start ? { position: { start, end: start } } : {}) };
++}
++
+ // @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
+ /**
+  * Review threads stored in the file: each marker becomes an empty hidden element that carries the
+@@ -276,12 +318,13 @@ export function convertThreadMarkers(node: CommentMarkerNode): void {
+     if (child.type !== "html") {
+       convertThreadMarkers(child);
+       if (child.type !== "paragraph") return [child];
+-      return markersOnly(child) ?? (node.type === "root" ? undefined : imageAndMarkers(child)) ?? [child];
++      return markersOnly(child) ?? imageAndMarkers(child, node.type) ?? [child];
+     }
+-    const single = commentText(child.value);
+-    const bodies = single === undefined ? commentBodies(child.value) : [single];
+-    if (!bodies?.some((body) => threadTag(body))) return [child];
+-    return bodies.flatMap((body): CommentMarkerNode[] => {
++    const parts = markerParts(child);
++    if (!parts?.some((part) => "body" in part && threadTag(part.body))) return [child];
++    return parts.flatMap((part): CommentMarkerNode[] => {
++      if ("image" in part) return [imagePart(child, part.image, part.line)];
++      const { body } = part;
+       const tag = threadTag(body);
+       if (!tag) return [{ type: "html", value: `<!-- ${body} -->`, position: child.position }];
+       if (tag.kind === "thread") return [];
+diff --git a/src/core/render/mystRawHtml.ts b/src/core/render/mystRawHtml.ts
+index a0dc8dd9..9b790a70 100644
+--- a/src/core/render/mystRawHtml.ts
++++ b/src/core/render/mystRawHtml.ts
+@@ -262,6 +262,21 @@ function finishBlockLevel(kids: MystNode[]): MystNode[] {
+   return output;
+ }
+ 
++// @implements_req SwRS-MDOKFSTUDIO-REVIEW-226
++/**
++ * Gives a paragraph the parser added around the raw HTML of a list item (it has no position) the
++ * lines of that HTML, so the page names them and not the line where the item starts.
++ */
++export function positionHtmlParagraphs(node: MystNode): void {
++  const children = node.children ?? [];
++  const first = children[0];
++  if (node.type === "paragraph" && node.position === undefined && children.every((child) => child.type === "html")) {
++    const last = children.at(-1);
++    if (first?.position && last?.position) node.position = { start: first.position.start, end: last.position.end };
++  }
++  children.forEach(positionHtmlParagraphs);
++}
++
+ // @implements_req SwRS-MDOKFSTUDIO-CORE-071
+ /**
+  * Replaces the raw HTML of README-style elements by element nodes, in the children of `node` and of
+diff --git a/src/core/render/mystRenderer.ts b/src/core/render/mystRenderer.ts
+index 5932a621..279faade 100644
+--- a/src/core/render/mystRenderer.ts
++++ b/src/core/render/mystRenderer.ts
+@@ -36,7 +36,7 @@ import { htmlTagLines, type Lines, mapBoxSourceLines } from "./mystBoxLines";
+ import { normalizeContextTagContainers, repairGroupedContextTagHtml } from "./mystContextTags";
+ import { addFootnoteLines, footnoteLabelLines } from "./mystFootnotes";
+ import { showFrontmatterValues } from "./frontmatterValues";
+-import { expandRawHtmlElements } from "./mystRawHtml";
++import { expandRawHtmlElements, positionHtmlParagraphs } from "./mystRawHtml";
+ import { expandTocMarkers } from "./mystToc";
+ import { loadEngine, MYST_PARSE_OPTIONS, type MystEngine } from "./mystEngine";
+ import { neutralizeDirectiveErrors } from "./mystDirectiveErrors";
+@@ -274,6 +274,7 @@ function convertDiagramFigures(state: RenderState, root: MystNode): void {
+ /** The tree passes, in order, from the parsed tree to the tree the HTML writer reads. */
+ const TREE_PASSES: ReadonlyArray<RenderPass<RenderState>> = [
+   { name: "shift source lines", run: (state) => shiftSourcePositions(state.ast, state.lineOffset) },
++  { name: "wrapped html lines", run: (state) => positionHtmlParagraphs(state.ast) },
+   { name: "raw svg blocks", run: (state) => restoreRawSvgBlocks(state.ast, state.rawSvgBlocks, state.rawSvgToken) },
+   {
+     name: "unclosed fences",
