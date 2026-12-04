@@ -1,0 +1,121 @@
+## G-open-dropdown-img  source="Intro.\n\n:::{dropdown} T\n:open:\nsee ![alt](a.png) now\n:::\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n:::{dropdown} T\n:open:\nsee ![alt](a.png){E} now\n:::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["T","see"]
+## G-open-dropdown-url  source="Intro.\n\n:::{dropdown} T\n:open:\nsee https://example.com/x now\n:::\n"
+   selected="see https:" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{dropdown} T\n:open:\nsee https://example.com/x now\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["T","see ","https://example.com/x"," now"]
+## G-open-dropdown-lt  source="Intro.\n\n::::{dropdown} T\n:open:\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n{S}\n::::{dropdown} T\n:open:\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["T","Step","Look","Login","here now"]
+## G-open-dropdown-tabitem-lt  source="Intro.\n\n:::::{dropdown} T\n:open:\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n```\n:::\n::::\n:::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n:::::{dropdown} T\n:open:\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n```\n:::\n::::\n:::::\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["here"]
+## G-dl-htmlimg-later  source="Middle text.\n\nTerm\n: First.\n\n    <img src=\"a.png\">\n"
+   selected="Middle text.\n\nTerm\nFirst.\n\n" images=0 posted=range
+   written="{S}\nMiddle text.\n\nTerm\n: First.\n\n    <img src=\"a.png\">\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Middle text.","Term","First."]
+## G-fn-htmlimg-later  source="x[^1]\n\nMiddle text.\n\n[^1]: First.\n\n    <img src=\"a.png\">\n"
+   selected="Middle text.\n\nFootnotes\nFirst.\n\n" images=0 posted=range
+   written="x[^1]{S}\n\nMiddle text.\n\n[^1]: First.\n\n    <img src=\"a.png\">\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Middle text."]
+## G-p-center-end-inside  source="Intro.\n\n<p align=\"center\">hello world</p>\n\nAfter.\n"
+   selected="Intro.\n\nhello" images=0 posted=range
+   written="{S}\nIntro.\n\n<p align=\"center\">hello world</p>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## G-p-center-alone  source="Intro.\n\n<p align=\"center\">hello world</p>\n\nAfter.\n"
+   selected="world" images=0 posted=range
+   written="Intro.\n\n{S}\n<p align=\"center\">hello world</p>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## G-lt-topic  source="Intro.\n\n:::::{topic} T\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n:::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n:::::{topic} T\n:::{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n:::\n:::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["here"]
+## G-lt-sidebar  source="Intro.\n\n:::::{sidebar} T\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n:::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n:::::{sidebar} T\n:::{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n:::\n:::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["here"]
+## G-lt-card  source="Intro.\n\n:::::{card} T\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n:::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n:::::{card} T\n:::{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n:::\n:::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["here"]
+## G-lt-tabitem  source="Intro.\n\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n```\n:::\n::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n```\n:::\n::::\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["here"]
+## G-lt-griditem  source="Intro.\n\n:::::{grid} 1\n::::{grid-item}\n:::{list-table}\n* - Step\n  - Look\n* - Login\n  - here now\n:::\n::::\n:::::\n"
+   selected="here" images=0 posted=range
+   written="Intro.\n\n:::::{grid} 1\n::::{grid-item}\n:::{list-table}\n* - Step\n  - Look\n* - Login{S}\n  - here{E} now\n:::\n::::\n:::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["here"]
+## G-img-tabitem-second  source="Intro.\n\n::::{tab-set}\n:::{tab-item} A\nfirst words\n\nsee ![alt](a.png) now\n:::\n::::\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n::::{tab-set}\n:::{tab-item} A\nfirst words{S}\n\nsee ![alt](a.png){E} now\n:::\n::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## G-backslash-para-div  source="Intro.\n\nends with plain words\\\n<div>raw</div>\n\nAfter.\n"
+   selected="words" images=0 posted=range
+   written="Intro.\n\n{S}\nends with plain words\\\n{E}\n\n<div>raw</div>\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["ends with plain words\\"]
+## G-backslash-para  source="Intro.\n\nends with plain words\\\n\nAfter.\n"
+   selected="words" images=0 posted=range
+   written="Intro.\n\n{S}\nends with plain words\\\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["ends with plain words\\"]
+## G-para-div  source="Intro.\n\nends with plain words\n<div>raw</div>\n\nAfter.\n"
+   selected="words" images=0 posted=range
+   written="Intro.\n\nends with plain {S}words{E}\n\n<div>raw</div>\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words"]
+## G-backslash-row  source=":::{list-table}\n* - x\n  - with plain words\\\n* - two\n  - z\n:::\n"
+   selected="words" images=0 posted=range
+   written="{S}\n:::{list-table}\n* - x\n  - with plain words\\\n* - two\n  - z\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["x","with plain words\\","two","z"]
+## G-fn-later-table-mid  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    | H | I |\n    | - | - |\n    | y | cell plain words |\n"
+   selected="words" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    | H | I |\n    | - | - |\n    | y | cell plain words |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## G-fn-later-table-twotoken  source="x[^1]\n\nMiddle.\n\n[^1]: First note here.\n\n    Between.\n\n    | H | I |\n    | - | - |\n    | y | cell plain words |\n"
+   selected="words" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note here.\n\n    Between.\n\n    | H | I |\n    | - | - |\n    | y | cell plain words |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## G-fn-later-listtable  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    :::{list-table}\n    * - y\n      - cell plain words\n    :::\n"
+   selected="words" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    :::{list-table}\n    * - y\n      - cell plain words\n    :::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## G-fn-later-note  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    :::{note}\n    cell plain words\n    :::\n"
+   selected="words" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    :::{note}\n    cell plain words\n    :::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## G-fn-first-table  source="x[^1]\n\nMiddle.\n\n[^1]: | H | I |\n    | - | - |\n    | y | cell plain words |\n"
+   selected="words" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n[^1]: | H | I |\n    | - | - |\n    | y | cell plain {S}words{E} |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words"]
+## G-list-later-table  source="- item first\n\n    | H | I |\n    | - | - |\n    | y | cell plain words |\n"
+   selected="words" images=0 posted=range
+   written="- item first\n\n    | H | I |\n    | - | - |\n    | y | cell plain {S}words{E} |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
