@@ -139,11 +139,14 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
 
 Other limits:
 
-- **Worse than `main`**, not fixed: a comment ending on the `<img>` that is the last content of a
-  note or an alert adds 14px of space under the image in the preview, when an HTML comment
-  (`<!-- c -->`) or a `$$` block is directly above the image, or when a link definition written over
-  two lines (`[l]:`, then `b.md`) follows it. The user documentation says such a passage takes the
-  whole block; in these three forms it does not.
+- **Worse than `main`**, not fixed: a comment ending on an `<img>` tag that is a block of its own,
+  last in any directive (note, warning, dropdown, tab item, card and the others) or in a GitHub
+  alert, can add 14px of space under the image in the preview where something that draws no
+  paragraph sits beside the image. Seen with: an HTML comment (`<!-- c -->`) or a `$$` block
+  directly above it; a definition written over two lines directly above it or after it (a link
+  definition, `[l]:` then `b.md`, or `[l]: b.md` then `"title"`; a footnote definition,
+  `[^1]: first` then `    second`). There may be other such neighbours. The user documentation says
+  such a passage takes the whole block; in these forms it does not.
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````), a plain Markdown
   reader shows the markers as text, and an end inside an image or a URL, or beside an image that is a
   paragraph of its own, widens to the whole block. So does an end in a paragraph, list item or cell
