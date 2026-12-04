@@ -1,0 +1,34 @@
+CR-545 round 4, gates on the uncommitted worktree (HEAD e315377), 2026-12-04.
+
+just requirements-update
+  0 files updated; 0 indexes updated; 0 requirement OKF projections updated.
+  Advisory W002/W2 warnings only.
+
+just check
+  check: format, release-notes-check, check-limits, check-settings, check-min-vscode,
+  check-exports, check-markers, clip-kit-test, compile, check-boundaries, contracts,
+  release-tests, security, unit, requirements-lint: all passed
+  check: total wall time 152.1 s
+  check: passed
+
+npm run bundle
+  done, no error
+
+node --env-file=<coder folder>/r4-chromium.env (STUDIO_REQUIRE_CHROMIUM=1) scripts/node-test.mjs r4-chromium
+  out/test/page/{commentInContainerInChromium,widthVerdictsInChromium,commentRestyle,
+  commentThreadActionInChromium,firstBlockInChromium,widthModeScenarios,contentPatchInChromium}.test.js
+  tests 30, pass 30, fail 0, skipped 0
+
+just package
+  DONE  Packaged: out/reports/package/markdown-okf-schema-studio.vsix (260 files, 13.75 MB)
+  package secret scan: no finding in 260 files (223 rules)
+
+Secrets (just security-scan reads HEAD, so not run on uncommitted files)
+  Export of HEAD plus the uncommitted files, detect-secrets 1.5.0 from .venv/security, judged by
+  scripts/security_scan_summary.py detect_secrets:
+  detect-secrets 1.5.0: 12 high (new 0, allowed 12, stale allowances 0)
+  semgrep, same export: 14 WARNING, 0 ERROR
+  After the last edits: detect-secrets-hook with a copy of .secrets.baseline over the changed files
+  and the two test files: exit 0.
+
+Not run: just preflight, just security-scan, real VS Code tests.
