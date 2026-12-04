@@ -592,7 +592,7 @@ $ [head, host claude] chantier file Effort kept
 exit 0
 filed .agents/changes/1-inbox/effort-kept; write the intent and grill the CR here
 
-$ [head, host claude] chantier open C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\576-set-each-role-s-effort-in-the-config-dri\work\scratch\vp\b\.agents\changes\1-inbox\effort-kept --default-branch main
+$ [head, host claude] chantier open <scratch>\b\.agents\changes\1-inbox\effort-kept --default-branch main
 exit 0
 opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
 next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
@@ -691,7 +691,7 @@ $ [head, host claude] chantier file No file
 exit 0
 filed .agents/changes/1-inbox/no-file; write the intent and grill the CR here
 
-$ [head, host claude] chantier open C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\576-set-each-role-s-effort-in-the-config-dri\work\scratch\vp\n\.agents\changes\1-inbox\no-file --default-branch main
+$ [head, host claude] chantier open <scratch>\n\.agents\changes\1-inbox\no-file --default-branch main
 exit 0
 opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
 
