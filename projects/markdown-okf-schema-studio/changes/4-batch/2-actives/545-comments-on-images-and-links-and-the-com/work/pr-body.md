@@ -90,7 +90,7 @@ placement; markers already written stay valid.
 - [x] Local gates
 - [x] Review
 - [ ] Verified
-- [ ] CI green
+- [x] CI green
 
 ## Autonomous decisions
 
@@ -150,8 +150,9 @@ Other limits:
   paragraph sits beside the image. Seen with: an HTML comment (`<!-- c -->`) or a `$$` block
   directly above it; a definition written over two lines directly above it or after it (a link
   definition, `[l]:` then `b.md`, or `[l]: b.md` then `"title"`; a footnote definition,
-  `[^1]: first` then `    second`). There may be other such neighbours. The user documentation says
-  such a passage takes the whole block; in these forms it does not.
+  `[^1]: first` then `    second`); an `{index}` directive directly after it. There may be other such
+  neighbours. The user documentation says such a passage takes the whole block; in these forms it
+  does not.
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````), a plain Markdown
   reader shows the markers as text, and an end inside an image or a URL, or beside an image that is a
   paragraph of its own, widens to the whole block. So does an end in a paragraph, list item or cell
@@ -183,7 +184,8 @@ leave out the file write (146 to 156 ms; with it a save takes 314 to 401 ms).
 | Auto width, git | off | 77, 199 | 8657, 206 | 0.96 |
 | Auto width, git | on | 3196, 247 | 10562, 259 | 0.95 |
 
-The save restyles the same elements as before this change, in time ratios of 0.98 to 1.03.
+The save restyles the same elements as before this change, in time ratios of 0.98 to 1.03. The
+commits after `a37d67c` change no page, style or renderer file.
 
 <details>
 <summary>Details</summary>
