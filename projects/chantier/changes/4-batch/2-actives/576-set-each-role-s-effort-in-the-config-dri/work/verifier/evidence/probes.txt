@@ -599,6 +599,13 @@ next: complete the brief .agents/changes/4-batch/brief.md, then start the Forema
 CR-101 Effort kept: 1-inbox/effort-kept -> 4-batch/1-pending/101-effort-kept
 watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 1
 
+$ [head, host claude] chantier brief coder CR-101 --batch batch-01
+exit 0
+chantier coder for CR-101 "Effort kept" of batch batch-01, in the project <scratch>/b.
+writes: <scratch>/b.worktrees/batch-01-CR-101; <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept
+worktree: <scratch>\b.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-effort-kept base origin/main; not created yet: a Driver creates it first
+Read <scratch>/b/.git/chantier/briefs/b/batch-01/CR-101-coder.md whole, first.
+
 batch.json effort: {"coder": {"layer": "repository", "value": "low"}, "cr-driver": {"value": "medium"}, "qa-driver": {"value": "medium"}, "release-driver": {"value": "medium"}, "stack-driver": {"value": "medium"}}
 (b/chantier.yaml:)
   hosts:
@@ -637,9 +644,15 @@ $ [head, host claude] chantier handoff CR-101 --batch batch-01
 exit 0
 team: coder effort=low [repository]
 
-$ [head, host claude] chantier take CR-101 --epoch 1 --batch batch-01
-exit 3
-error: stale Foreman: Foreman n°1 of batch-01, which is now at Foreman n°0; stop now
+$ [head, host claude] chantier take CR-101 --epoch 0 --batch batch-01
+exit 0
+project instructions: <scratch>/b/AGENTS.md
+specification: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept/03-change-spec.md
+folder: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept (work/, evidence/)
+work: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept/work
+scratch: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept/work/scratch
+worktree: <scratch>\b.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-effort-kept base origin/main; not created yet: a Driver creates it first
+team: coder effort=low [repository]
 
 (the `effort` entry removed from batch.json: a record made before the key)
 $ [head, host claude] chantier playbook --batch batch-01
@@ -664,14 +677,66 @@ retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, i
 
 $ [head, host claude] chantier handoff CR-101 --batch batch-01
 exit 0
-CR-101 "Effort kept" (change) queued in batch batch-01 (parallel)
+CR-101 "Effort kept" (change) working in batch batch-01 (parallel)
 project instructions: <scratch>/b/AGENTS.md
-specification: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept/03-change-spec.md
-folder: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept (work/, evidence/)
-work: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept/work
-scratch: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept/work/scratch
+specification: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept/03-change-spec.md
+folder: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept (work/, evidence/)
+work: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept/work
+scratch: <scratch>/b/.agents/changes/4-batch/2-actives/101-effort-kept/work/scratch
 worktree: <scratch>\b.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-effort-kept base origin/main; not created yet: a Driver creates it first
 team: coder 
+
+## 3b. a batch opened with no chantier.yaml
+$ [head, host claude] chantier file No file
+exit 0
+filed .agents/changes/1-inbox/no-file; write the intent and grill the CR here
+
+$ [head, host claude] chantier open C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\576-set-each-role-s-effort-in-the-config-dri\work\scratch\vp\n\.agents\changes\1-inbox\no-file --default-branch main
+exit 0
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+
+$ [head, host claude] chantier playbook --batch batch-01
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/n.
+
+## 3c. a weaker layer sets cr-driver high, the project file resets the whole role or all roles
+(s/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver:
+          effort: high
+(s/projects/demo/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: low
+$ [head, host claude] chantier playbook
+exit 0
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=high [surface]
+
+(s/projects/demo/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver: default
+$ [head, host claude] chantier playbook
+exit 0
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+
+(s/projects/demo/chantier.yaml:)
+  hosts:
+    claude:
+      roles: default
+$ [head, host claude] chantier playbook
+exit 0
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
 
 ## 4. the host rows as printed
 $ [head, host claude] chantier host effort-at-start
