@@ -62,7 +62,8 @@ in it); `runtimeMode` narrower than the parent's (it pauses for the user's appro
 | of which T3 Code's orchestration text | 4,589 | 2 % |
 
 The project's instructions here are chantier's own `AGENTS.md` (42,640 characters) and the
-session's memory index (5,016): about 17,000 tokens that are the project's, not the host's.
+session's memory index (5,016): about 17,000 tokens that are the project's, not the host's, leaving about 45,000 to
+52,000 tokens of host text.
 
 chantier's own entries: 5 skills (1,806 characters) and 15 agent types (4,799), 6,605 characters,
 3.3 % of T0's first call (about 2,300 tokens). Under a tenth: no follow-up request is written
@@ -79,7 +80,7 @@ with `Agent`, `subagent_type: "chantier:cr-driver"`, `run_in_background: true`.
 | A, run 1 (refused, below) | 35,698 | 12 | 43,515 | `c6719bba-f2c4-4606-86bc-d0bb5b4c8112`, `a7534b1c6be4b2a24` |
 | A, run 2 (the abilities) | 35,848 | 12 | 43,515 | `39cd4890-ca9e-4104-bb14-fdadb9474523`, `adabf1b8ecf21ce55` |
 
-Child transcripts: `<parent session>/subagents/agent-<id>.jsonl`. Saving against a thread: 26,500
+Child transcripts: `<parent session>/subagents/agent-<id>.jsonl`. Saving against a thread: 26,300
 to 33,300 tokens on the first call. 12 tools (`Agent`, `Bash`, `PowerShell`, `Read`, `Edit`,
 `Write`, `Grep`, `Glob`, `SendMessage`, `Monitor`, `TaskStop`, `advisor`). Still above 25,000
 here, the project's instructions included.

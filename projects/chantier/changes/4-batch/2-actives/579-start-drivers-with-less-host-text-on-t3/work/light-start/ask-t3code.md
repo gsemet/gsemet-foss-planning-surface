@@ -13,14 +13,14 @@ are the project's own instructions; the rest is the host's. The child also gets 
 agent types and 107 deferred tool names. Every later call re-reads this prefix.
 
 No `delegate_task` setting changes it: each `role`, no role, `interactionMode: default`, `effort`
-and `ultracode` were tried (`ultracode: true` adds about 6,000 tokens). `orchestrator_capabilities`
+and `ultracode` were tried (`ultracode: true` adds about 6,300 tokens). `orchestrator_capabilities`
 lists no option that names an agent type, a tool list or a skill list.
 
 ## What a lighter start gives, measured
 
 The provider's own subagent, with an agent file that lists its tools (`Agent` tool,
 `subagent_type`, `run_in_background: true`), started from a delegated child thread: first call
-35,300 to 35,800 tokens, 12 tools, 43,500 characters of tool definitions. The saving is 26,500 to
+35,300 to 35,800 tokens, 12 tools, 43,500 characters of tool definitions. The saving is 26,300 to
 33,300 tokens on every call of the child.
 
 We do not use it, because T3 Code's orchestration text says "Background agent: `delegate_task`,

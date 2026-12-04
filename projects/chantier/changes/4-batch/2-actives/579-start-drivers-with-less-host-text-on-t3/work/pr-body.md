@@ -16,7 +16,7 @@ The two sizes of the first row follow whether one MCP server had connected befor
 
 ```mermaid
 flowchart LR
-  S[steering session] -->|delegate_task, kept| D[Driver thread: 45-51k tokens of host text]
+  S[steering session] -->|delegate_task, kept| D[Driver thread: 45-52k tokens of host text]
   S -.->|background Agent: measured, not applied| N[subagent: 35k tokens in all]
 ```
 
@@ -35,7 +35,7 @@ A host row's text and a proof page. A plain revert restores them.
 
 ## Known gaps
 
-- A Driver still starts with 45,000 to 51,000 tokens of host text; the target of a first call under 25,000 tokens is not met.
+- A Driver still starts with 45,000 to 52,000 tokens of host text; the target of a first call under 25,000 tokens is not met.
 - **UNVERIFIED:** the subagent trials' parents were delegated child threads, not a top-level thread; messaging or stopping it from a later turn, and a restart of T3 Code meanwhile, were not tried.
 - Not tried: the plan interaction mode and narrower runtime modes (both pause for the user's approval), effort values above medium.
 - The figures were measured on Windows with one model, in this repository, whose own instructions are about 17,000 of the tokens.
@@ -50,6 +50,7 @@ A host row's text and a proof page. A plain revert restores them.
 
 ## Human decisions
 
+- Drivers should start with less host text, one of the changes ordered to lower the cost of a run without losing precision.
 - Every means is tried for real before it is written; only a proved one is applied. If none exists, deliver the proof, the host line and the text of what to ask T3 Code.
 - No setting of the user or of T3 Code is changed and none of the user's skills or tools is disabled.
 - A Driver loses no ability.
