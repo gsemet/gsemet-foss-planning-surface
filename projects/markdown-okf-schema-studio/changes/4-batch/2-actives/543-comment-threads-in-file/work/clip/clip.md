@@ -125,5 +125,7 @@ no highlight and no open thread and its cell reads "150 ms".
   2.57 MB, loop seam SSIM 0.995). The first run's `accepted` picture caught the moment between
   the Reply chord and the new comment being drawn (the box cleared, the comment not yet shown);
   the scenario now names that key frame once the thread shows the third comment.
+- The trial was filmed with the extension built in coder round 5. The real take uses a VSIX built
+  from the pull request's head.
 - Draft workflow: this draft, `scenario.mjs`, `stage/`, the trial pictures and the trial video live
   in the planning folder, outside the repository, until the storyboard and the trial are approved.
