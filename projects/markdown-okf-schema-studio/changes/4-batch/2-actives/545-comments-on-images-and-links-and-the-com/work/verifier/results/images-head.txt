@@ -1,0 +1,81 @@
+## lineend-endsOnImage  source="Intro.\n\nsee ![load graph](a.png)\n\nAfter.\n"
+   selected="Intro.\n\nsee " images=1 posted=range
+   written="{S}\nIntro.\n\nsee ![load graph](a.png){E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","see","IMG(load graph) solid 4px"]
+## lineend-startsOnImage  source="Intro.\n\nsee ![load graph](a.png)\n\nAfter.\n"
+   selected="\nAfter" images=1 posted=range
+   written="Intro.\n\nsee {S}![load graph](a.png)\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","After"]
+## linestart-endsOnImage  source="Intro.\n\n![load graph](a.png) now\n\nAfter.\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n![load graph](a.png){E} now\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG(load graph) solid 4px"]
+## linestart-startsOnImage  source="Intro.\n\n![load graph](a.png) now\n\nAfter.\n"
+   selected=" now\n\nAfter" images=1 posted=range
+   written="Intro.{S}\n\n![load graph](a.png) now\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","now","After"]
+## alonepara-endsOnImage  source="Intro.\n\n![load graph](a.png)\n\nAfter.\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n![load graph](a.png){E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG(load graph) solid 4px"]
+## alonepara-startsOnImage  source="Intro.\n\n![load graph](a.png)\n\nAfter.\n"
+   selected="\nAfter" images=1 posted=range
+   written="Intro.{S}\n\n![load graph](a.png)\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","After"]
+## alonecell-endsOnImage  source="Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | ![load graph](a.png) |\n\nAfter.\n"
+   selected="Intro.\n\nStep\tLook\nWeekly\t" images=1 posted=range
+   written="{S}\nIntro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | ![load graph](a.png){E} |\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","Step","Look","Weekly","IMG(load graph) solid 4px"]
+## alonecell-startsOnImage  source="Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | ![load graph](a.png) |\n\nAfter.\n"
+   selected="\nAfter" images=1 posted=range
+   written="Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | {S}![load graph](a.png) |\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","After"]
+## aloneitem-endsOnImage  source="Intro.\n\n- first\n- ![load graph](a.png)\n- last\n\nAfter.\n"
+   selected="Intro.\n\nfirst\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n- first\n- ![load graph](a.png){E}\n- last\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","first","IMG(load graph) solid 4px"]
+## aloneitem-startsOnImage  source="Intro.\n\n- first\n- ![load graph](a.png)\n- last\n\nAfter.\n"
+   selected="\nlast\n\nAfter" images=1 posted=range
+   written="Intro.\n\n- first{S}\n- ![load graph](a.png)\n- last\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","last","After"]
+## alonenote-endsOnImage  source="Intro.\n\n:::{note}\n![load graph](a.png)\n:::\n\nAfter.\n"
+   selected="Intro.\n\nNote\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n:::{note}\n![load graph](a.png){E}\n:::\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG(load graph) solid 4px"]
+## alonenote-startsOnImage  source="Intro.\n\n:::{note}\n![load graph](a.png)\n:::\n\nAfter.\n"
+   selected="\nAfter" images=1 posted=range
+   written="Intro.{S}\n\n:::{note}\n![load graph](a.png)\n:::\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","After"]
+## alonequote-endsOnImage  source="Intro.\n\n> ![load graph](a.png)\n\nAfter.\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n> ![load graph](a.png){E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG(load graph) solid 4px"]
+## alonequote-startsOnImage  source="Intro.\n\n> ![load graph](a.png)\n\nAfter.\n"
+   selected="\nAfter" images=1 posted=range
+   written="Intro.{S}\n\n> ![load graph](a.png)\n\nAfter{E}.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["IMG(load graph) solid 4px","After"]
+## middle-right-end  source="Intro.\n\nsee ![load graph](a.png) now\n"
+   selected="see " images=0 posted=range
+   written="Intro.{S}\n\nsee{E} ![load graph](a.png) now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## middle-left-start  source="Intro.\n\nsee ![load graph](a.png) now\n"
+   selected=" now" images=0 posted=range
+   written="Intro.\n\nsee ![load graph](a.png) {S}now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
