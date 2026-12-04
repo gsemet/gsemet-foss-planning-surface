@@ -65,12 +65,12 @@ placement; markers already written stay valid.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates before commit: `just check`, the Chromium comment and width page tests,
-      `just package`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` at `e315377`; the Chromium comment and width page tests (30 pass)
+      and `just package` on the same files
+- [x] Review: approved, on the files committed as `e315377`
 - [ ] Verified
 - [ ] CI green
 
