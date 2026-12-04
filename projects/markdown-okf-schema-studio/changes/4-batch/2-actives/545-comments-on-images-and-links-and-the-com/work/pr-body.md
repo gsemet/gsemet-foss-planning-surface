@@ -47,7 +47,8 @@ external agent would. Real VS Code window, Windows, a VSIX of this branch.
 - `src/core/mapping/rawCopyAlignment.ts`, `rawCopyInline.ts`: the selection is found in the source
   for images (brackets in their text, parentheses in their address), reference images, `<img>` tags
   and images that wrap over lines ("Copy as Markdown" uses the same alignment).
-- `src/core/render/`: markers around raw `<img>` tags leave the rendered page unchanged, and an
+- `src/core/render/`: markers around raw `<img>` tags leave the rendered page unchanged (except as in
+  Known gaps, "Worse than `main`"), and an
   `<img>` in a list inside an alert keeps its source line.
 - `src/page/modules/`: an image under a highlight is framed and opens its thread; Auto width does not
   measure a table again for it. `src/core/export/exportContent.ts`: the HTML export drops the button
@@ -138,6 +139,11 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
 
 Other limits:
 
+- **Worse than `main`**, not fixed: a comment ending on the `<img>` that is the last content of a
+  note or an alert adds 14px of space under the image in the preview, when an HTML comment
+  (`<!-- c -->`) or a `$$` block is directly above the image, or when a link definition written over
+  two lines (`[l]:`, then `b.md`) follows it. The user documentation says such a passage takes the
+  whole block; in these three forms it does not.
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````), a plain Markdown
   reader shows the markers as text, and an end inside an image or a URL, or beside an image that is a
   paragraph of its own, widens to the whole block. So does an end in a paragraph, list item or cell
