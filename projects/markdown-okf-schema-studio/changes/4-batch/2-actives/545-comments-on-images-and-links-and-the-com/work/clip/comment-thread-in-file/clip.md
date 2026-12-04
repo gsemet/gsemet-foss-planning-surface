@@ -120,5 +120,12 @@ caption, and at the end the page has no highlight and no open thread and its cel
 - The panes are equal (50 / 50), not 58 / 42: the kit zooms at most 2x, so a zoomed view is never
   narrower than half the window; with a narrower Studio pane the zoom would show a cut sliver of the
   raw text.
+- While the view is zoomed, the popover's Reply button is partly under the caption
+  (`frames/proposal.png`). The Reply box and the typed text show, and the reply is sent by the
+  keyboard, with its badge. The camera already stops at the bottom of the window, so moving the
+  button out would take a style in the page or a change of the kit.
+- Trial take figures: all kit checks passed (`check.json`). MP4 17.53 s, 1280x720, 15 fps, 0.90 MB;
+  WebM 0.59 MB; GIF 960 px, 2.46 MB; loop seam SSIM 0.995; reading mode off.
+- The real take must be filmed with a VSIX built from the pull request's head.
 - Draft workflow: this draft, `scenario.mjs`, `stage/`, the trial pictures and the trial video live
   in the planning folder, outside the repository, until the storyboard and the trial are approved.
