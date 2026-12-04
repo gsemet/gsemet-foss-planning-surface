@@ -21,7 +21,7 @@ chantier phase <cr> verifier --note "inspector APPROVE at <sha>" --hold --lease 
 - The lease lines an agent reads no longer ask for a renewal at each wake: any command with `--lease` renews it.
 - The one-line trigger of the `session-shell` help topic names command chaining and a leading assignment again.
 
-Card bytes (LF), before at `6ed73ca`:
+Card bytes (LF), before at `1e2d475`:
 
 | File under `skills/chantier/references/` | Before | After |
 | --- | ---: | ---: |
