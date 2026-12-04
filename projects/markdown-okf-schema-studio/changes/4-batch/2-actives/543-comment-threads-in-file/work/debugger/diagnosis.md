@@ -185,3 +185,9 @@ Which of A or B is a scope decision, not mine.
 - Element counts only: no timing, no real VS Code window.
 - One document (perf547), one viewport (670x800), one comment creation. Reply, resolve and delete were
   not measured, nor SwRS-MDOKFSTUDIO-REVIEW-224, nor any project test with a prototype applied.
+
+## O-100 final measurement at 82e1868 (2026-12-04)
+
+PASS in all six cells (edit off 75/74/77 elements; edit on fewer elements than origin/main's word edit, time without write 1.04/1.02/1.07 times
+it, Margin git / Auto no git / Auto git). Quiet machine (busy share 0.07 to 0.45, every row kept). Table, write-step parts and raw rows:
+`evidence/final-o100-82e1868-figures.txt`. Commands: as `o94.md`, 6 repetitions, cases a,c; ratios by `ratio.cjs <label> <rows.jsonl>`.

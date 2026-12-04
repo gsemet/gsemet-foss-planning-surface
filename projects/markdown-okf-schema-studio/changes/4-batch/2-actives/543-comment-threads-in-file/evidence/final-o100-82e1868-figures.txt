@@ -1,0 +1,351 @@
+CR-543, order O-100, final head 82e18684848042af8e176b24d765c3590ccaffef (pushed, PR 606), base origin/main 8a9df92faf5568971161537071c5f2e3ede70622.
+Pass rule (Chief of Staff): edit off at most 100 elements in all three setups AND edit on: a comment save restyles fewer elements than a one-word
+edit on origin/main and its time without the file write is at most 1.30 times that edit's, in all three setups.
+
+VERDICT: PASS in all six cells.
+
+Same probe and method as round 4 (work/debugger/live.cjs, figures.cjs, o94.md): 6 repetitions, cases a and c, edit off and on, fresh session per
+measurement, warm-up discarded, case order rotated. Head tree built by `npm run compile` at 82e1868 (worktree clean); base export rebuilt under
+the worktree's out/base-8a9df92f as o94.md says. Ratio and verdict lines: work/debugger/ratio.cjs (new, reads the same rows).
+(a) = comment save at the head. (c) = one-word edit at origin/main. "Without write" = page + render + threads, summed per repetition, then median.
+"Write" = comments.handleCreate wall time (parse, plan, apply the edit), apart. Medians, n = 6 each.
+
+Machine load: nothing else heavy ran. Processor load 23% before the runs (desktop apps only), 15% after. Every row's busy share of all
+processors (probe included) was 0.07 to 0.45, so MAXCPU 0.5 keeps every row (round 4 was loaded, 0.18 to 0.98, with rows left out).
+Machine: Windows 11, AMD Ryzen 7 7800X3D, Node 24, headless Chromium 159.0.8154.6.
+
+| Setup              | Edit | (a) elements | (a) ms without write | (a) write ms | (a) ms with write | (c) elements | (c) ms | ratio without write | ratio with write | Verdict |
+| ------------------ | ---- | ------------ | -------------------- | ------------ | ----------------- | ------------ | ------ | ------------------- | ---------------- | ------- |
+| Margin, git        | off  | 75           | 266                  | 245          | 511               | 3,076        | 281    | 0.94                | 1.82             | PASS (75 <= 100) |
+| Margin, git        | on   | 3,194        | 317                  | 225          | 545               | 4,981        | 305    | 1.04                | 1.79             | PASS (3,194 < 4,981; 1.04 <= 1.30) |
+| Auto, no git       | off  | 74           | 292                  | 226          | 522               | 8,654        | 299    | 0.98                | 1.75             | PASS (74 <= 100) |
+| Auto, no git       | on   | 3,193        | 378                  | 244          | 623               | 10,559       | 369    | 1.02                | 1.69             | PASS (3,193 < 10,559; 1.02 <= 1.30) |
+| Auto, git          | off  | 77           | 294                  | 238          | 540               | 8,657        | 285    | 1.03                | 1.90             | PASS (77 <= 100) |
+| Auto, git          | on   | 3,196        | 374                  | 242          | 623               | 10,562       | 350    | 1.07                | 1.78             | PASS (3,196 < 10,562; 1.07 <= 1.30) |
+
+Margin of the edit-on time rule: same-repetition ratios (a)/(c) without write are 0.84 to 1.25 (Margin), 0.90 to 1.14 (Auto, no git),
+0.88 to 1.32 (Auto, git): 17 of 18 repetitions are at most 1.30; the one above is Auto with git, repetition 0, whose (a) row had the
+highest busy share of the run (0.45). The rule is judged on medians, as round 4 was. Compared with round 4 (loaded machine), elements are equal
+in all six cells; milliseconds are lower here because the machine was quiet.
+Note: figures.cjs still prints the older strict "(a) <= (c)" ms lines (FAIL/PASS below); the 1.30 rule replaces them.
+
+What the file write is made of (write-step probe work/coder/r5-write-steps.cjs, rerun at 82e1868, perf547 document, 64,579 characters,
+465 lines, medians of 12): planning the new thread takes 182 ms, of which 131 ms is the Studio render check (renderMyst, before and after),
+18 ms the read-back of the written threads, 17 ms the top-level blocks, 5 ms the plain-reader check (markdown-it, before and after); the line
+scan and the marker edits stay under 1 ms. The rest of the 225 to 245 ms measured on the host (about 45 to 60 ms) is applying the edit to the
+document and the messages to the page; in this probe the document is the in-memory store, so the real VS Code cost of applying and saving the
+edit is not in these figures.
+
+For the PR body (known gap), edit on / edit off medians: without the file write 317 / 266 ms (Margin, git), 378 / 292 ms (Auto, no git),
+374 / 294 ms (Auto, git); with the file write 545 / 511, 623 / 522, 623 / 540 ms; the one-word edit on origin/main takes 305 / 281,
+369 / 299, 350 / 285 ms.
+
+Not covered (as in round 4): a real VS Code window, the worker renderer, the real git extension, a paired text editor, the VS Code cost of
+applying and saving the edit.
+
+Raw files: work/scratch/final-82e1868/{margin-git,auto-nogit,auto-git}.jsonl, figures.out.txt, ratio.out.txt, write-steps.out.txt.
+
+=================== ratio.cjs
+margin-git | off | n=6/6 | (a) 75 el, 266 ms w/o write, 511 ms with write, write 245 ms | (c) 3076 el, 281 ms | ratio 0.94 (same-rep 0.58 to 1.54, median 0.98); with write 1.82 | cpu 0.07 to 0.45 | PASS (elements 75 <= 100)
+margin-git | on | n=6/6 | (a) 3194 el, 317 ms w/o write, 545 ms with write, write 225 ms | (c) 4981 el, 305 ms | ratio 1.04 (same-rep 0.84 to 1.25, median 1.00); with write 1.79 | cpu 0.12 to 0.36 | PASS (elements 3194 < 4981: true; ratio 1.04 <= 1.30: true)
+auto-nogit | off | n=6/6 | (a) 74 el, 292 ms w/o write, 522 ms with write, write 226 ms | (c) 8654 el, 299 ms | ratio 0.98 (same-rep 0.91 to 1.08, median 0.99); with write 1.75 | cpu 0.13 to 0.29 | PASS (elements 74 <= 100)
+auto-nogit | on | n=6/6 | (a) 3193 el, 378 ms w/o write, 623 ms with write, write 244 ms | (c) 10559 el, 369 ms | ratio 1.02 (same-rep 0.90 to 1.14, median 1.10); with write 1.69 | cpu 0.14 to 0.34 | PASS (elements 3193 < 10559: true; ratio 1.02 <= 1.30: true)
+auto-git | off | n=6/6 | (a) 77 el, 294 ms w/o write, 540 ms with write, write 238 ms | (c) 8657 el, 285 ms | ratio 1.03 (same-rep 0.85 to 1.55, median 1.03); with write 1.90 | cpu 0.11 to 0.28 | PASS (elements 77 <= 100)
+auto-git | on | n=6/6 | (a) 3196 el, 374 ms w/o write, 623 ms with write, write 242 ms | (c) 10562 el, 350 ms | ratio 1.07 (same-rep 0.88 to 1.32, median 1.10); with write 1.78 | cpu 0.11 to 0.45 | PASS (elements 3196 < 10562: true; ratio 1.07 <= 1.30: true)
+
+=================== write-steps (r5-write-steps.cjs at 82e1868)
+total planNewThread (host count check included)          median  182.1 ms  (136.8-219.3), n=12
+1 thread read of the text (host count check, cold)       median    0.0 ms  (0.0-0.1), n=12
+2 line scan and line table                               median    0.2 ms  (0.2-0.5), n=12
+3 top-level blocks                                       median   17.2 ms  (15.0-28.8), n=12
+4 thread read again (planner, cached)                    median    0.0 ms  (0.0-0.0), n=12
+5 marker edits and their text                            median    0.1 ms  (0.1-0.1), n=12
+6 plain reader check (markdown-it, before and after)     median    5.4 ms  (4.6-10.4), n=12
+7 thread read of the written text                        median   18.2 ms  (14.4-29.6), n=12
+8 Studio render check (renderMyst, before and after)     median  130.6 ms  (99.9-167.6), n=12
+sum of steps 1-8                                                 171.9 ms
+document: 64579 characters, 465 lines
+
+=================== figures.cjs (MAXCPU 0.5, every row kept)
+=================== margin-git
+24 of 24 rows kept (MAXCPU 0.5); width=default git=1; median (min to max)
+left out (mode:repetition): none
+
+edit mode off
+  (a) save, head, n=6
+    elements                     75 (75 to 75)
+    page ms                      70.2 (60.6 to 79.8)
+    of which style ms            1.3 (1.1 to 1.4)
+    of which layout ms           3.7 (2.8 to 4.3)
+    host render ms               194.4 (131.7 to 258.4)
+    host threads ms              1.8 (1.7 to 2.2)
+    SUM page+render+threads ms   265.6 (205.8 to 321.1)
+    host write ms (apart)        245.1 (213.7 to 305.8)
+    SUM with write ms            510.6 (449.4 to 604.7)
+    cpu busy share               0.20 (0.12 to 0.34)
+    elements by last message     {"(before any host message)":6,"previewContentPatch":38,"previewIncomingChanges":2,"previewComments":29}
+  (c) word edit, origin/main, n=6
+    elements                     3076 (3076 to 3076)
+    page ms                      72.5 (50.3 to 80.0)
+    of which style ms            14.8 (8.9 to 16.0)
+    of which layout ms           23.0 (13.8 to 25.8)
+    host render ms               203.2 (129.7 to 275.7)
+    host threads ms              1.6 (1.4 to 1.7)
+    SUM page+render+threads ms   281.3 (181.5 to 352.9)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            281.3 (181.5 to 352.9)
+    cpu busy share               0.27 (0.07 to 0.45)
+    elements by last message     {"previewContentPatch":3073,"previewIncomingChanges":1,"previewComments":2}
+
+edit mode on
+  (a) save, head, n=6
+    elements                     3194 (3194 to 3194)
+    page ms                      114.9 (103.4 to 123.0)
+    of which style ms            17.2 (13.9 to 19.7)
+    of which layout ms           6.1 (4.8 to 7.2)
+    host render ms               203.1 (159.9 to 258.6)
+    host threads ms              1.7 (1.5 to 2.0)
+    SUM page+render+threads ms   317.0 (276.0 to 376.0)
+    host write ms (apart)        225.4 (212.6 to 251.6)
+    SUM with write ms            545.2 (489.0 to 608.0)
+    cpu busy share               0.24 (0.15 to 0.36)
+    elements by last message     {"(before any host message)":6,"previewCommentResult":6,"previewContentPatch":2514,"previewIncomingChanges":3,"previewComments":665}
+  (c) word edit, origin/main, n=6
+    elements                     4981 (4981 to 4981)
+    page ms                      101.5 (96.6 to 102.6)
+    of which style ms            22.2 (21.4 to 25.1)
+    of which layout ms           24.8 (20.6 to 25.9)
+    host render ms               188.4 (175.2 to 235.4)
+    host threads ms              1.9 (1.4 to 77.7)
+    SUM page+render+threads ms   304.9 (274.9 to 358.9)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            304.9 (274.9 to 358.9)
+    cpu busy share               0.25 (0.12 to 0.30)
+    elements by last message     {"previewContentPatch":4978,"previewIncomingChanges":2,"previewComments":1}
+
+conditions (judged on medians)
+  PASS  edit off, (a) elements <= 100 (highest run 75): 75 against 100
+  PASS  edit on, (a) elements <= (c) elements: 3194 against 4981
+  FAIL  edit on, (a) <= (c), page ms [same repetition (a)-(c): 15.3 (3.6 to 20.6); (a) <= (c) in 0 of 6]: 114.9 ms against 101.5 ms
+  FAIL  edit on, (a) <= (c), host render ms [same repetition (a)-(c): 5.1 (-24.6 to 60.4); (a) <= (c) in 3 of 6]: 203.1 ms against 188.4 ms
+  FAIL  edit on, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 0.4 (-55.8 to 74.9); (a) <= (c) in 3 of 6]: 317.0 ms against 304.9 ms
+  FAIL  edit on, (a) <= (c), SUM with write ms [same repetition (a)-(c): 238.5 (159.0 to 306.9); (a) <= (c) in 0 of 6]: 545.2 ms against 304.9 ms
+  PASS  (info) edit off, (a) elements <= (c) elements: 75 against 3076
+  PASS  (info) edit off, (a) <= (c), page ms [same repetition (a)-(c): -1.3 (-19.4 to 20.1); (a) <= (c) in 4 of 6]: 70.2 ms against 72.5 ms
+  PASS  (info) edit off, (a) <= (c), host render ms [same repetition (a)-(c): -0.4 (-143.9 to 78.2); (a) <= (c) in 3 of 6]: 194.4 ms against 203.2 ms
+  PASS  (info) edit off, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): -6.1 (-147.1 to 98.4); (a) <= (c) in 3 of 6]: 265.6 ms against 281.3 ms
+  FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 228.6 (96.5 to 353.5); (a) <= (c) in 0 of 6]: 510.6 ms against 281.3 ms
+
+every row (rep mode case elements page-ms render-ms threads-ms write-ms cpu-busy; x = left out above)
+   0 off a         75    79.8   147.6    1.9   255.8 0.14
+   0 off c       3076    73.0   203.0    1.6     0.0 0.25
+   0 on  a       3194   114.0   159.9    2.0   251.6 0.15
+   0 on  c       4981    97.7   175.2    2.0     0.0 0.23
+   1 off c       3076    71.9   177.9    1.4     0.0 0.34
+   1 off a         75    70.1   227.0    1.8   305.8 0.20
+   1 on  c       4981   101.6   235.4    1.4     0.0 0.29
+   1 on  a       3194   118.2   210.9    1.7   232.0 0.36
+   2 off a         75    72.3   131.7    1.7   243.6 0.20
+   2 off c       3076    75.6   275.7    1.6     0.0 0.45
+   2 on  a       3194   103.4   171.3    1.7   212.6 0.32
+   2 on  c       4981    96.6   177.9    2.0     0.0 0.27
+   3 off c       3076    50.3   129.7    1.5     0.0 0.07
+   3 off a         75    70.4   207.9    1.7   244.2 0.24
+   3 on  c       4981   101.4   198.2    1.5     0.0 0.30
+   3 on  a       3194   115.8   258.6    1.6   232.0 0.28
+   4 off a         75    68.3   181.0    1.9   246.0 0.34
+   4 off c       3076    69.0   231.0    1.7     0.0 0.28
+   4 on  a       3194   106.2   195.4    1.6   214.7 0.20
+   4 on  c       4981   102.6   178.6   77.7     0.0 0.19
+   5 off c       3076    80.0   203.4    1.6     0.0 0.23
+   5 off a         75    60.6   258.4    2.2   213.7 0.12
+   5 on  c       4981   102.4   204.5    1.8     0.0 0.12
+   5 on  a       3194   123.0   243.1    1.5   218.8 0.19
+=================== auto-nogit
+24 of 24 rows kept (MAXCPU 0.5); width=auto git=; median (min to max)
+left out (mode:repetition): none
+
+edit mode off
+  (a) save, head, n=6
+    elements                     74 (74 to 74)
+    page ms                      119.7 (105.0 to 136.2)
+    of which style ms            1.3 (1.2 to 1.4)
+    of which layout ms           2.6 (1.9 to 2.9)
+    host render ms               166.5 (154.9 to 183.7)
+    host threads ms              1.9 (1.6 to 2.2)
+    SUM page+render+threads ms   292.4 (267.7 to 305.8)
+    host write ms (apart)        226.2 (194.9 to 244.0)
+    SUM with write ms            522.0 (463.5 to 534.1)
+    cpu busy share               0.23 (0.19 to 0.29)
+    elements by last message     {"(before any host message)":6,"previewContentPatch":40,"previewComments":28}
+  (c) word edit, origin/main, n=6
+    elements                     8654 (8654 to 8654)
+    page ms                      111.0 (81.3 to 120.3)
+    of which style ms            37.6 (24.7 to 41.5)
+    of which layout ms           36.5 (27.0 to 43.2)
+    host render ms               183.5 (159.6 to 215.8)
+    host threads ms              1.5 (1.2 to 1.9)
+    SUM page+render+threads ms   298.8 (247.0 to 333.0)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            298.8 (247.0 to 333.0)
+    cpu busy share               0.22 (0.13 to 0.25)
+    elements by last message     {"previewContentPatch":8654}
+
+edit mode on
+  (a) save, head, n=6
+    elements                     3193 (3193 to 3193)
+    page ms                      188.6 (142.4 to 200.2)
+    of which style ms            18.6 (13.8 to 23.4)
+    of which layout ms           6.5 (4.6 to 6.7)
+    host render ms               198.4 (180.2 to 226.3)
+    host threads ms              1.7 (1.5 to 1.8)
+    SUM page+render+threads ms   378.4 (351.0 to 428.2)
+    host write ms (apart)        243.6 (221.5 to 275.2)
+    SUM with write ms            623.3 (600.9 to 692.2)
+    cpu busy share               0.21 (0.16 to 0.33)
+    elements by last message     {"(before any host message)":6,"previewCommentResult":8,"previewContentPatch":2514,"previewComments":665}
+  (c) word edit, origin/main, n=6
+    elements                     10559 (10559 to 10559)
+    page ms                      173.5 (160.0 to 190.4)
+    of which style ms            50.6 (42.2 to 58.6)
+    of which layout ms           58.9 (50.1 to 65.6)
+    host render ms               182.9 (150.9 to 230.0)
+    host threads ms              2.4 (1.7 to 26.4)
+    SUM page+render+threads ms   369.2 (312.7 to 420.8)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            369.2 (312.7 to 420.8)
+    cpu busy share               0.19 (0.14 to 0.34)
+    elements by last message     {"previewContentPatch":10559}
+
+conditions (judged on medians)
+  PASS  edit off, (a) elements <= 100 (highest run 74): 74 against 100
+  PASS  edit on, (a) elements <= (c) elements: 3193 against 10559
+  FAIL  edit on, (a) <= (c), page ms [same repetition (a)-(c): 0.7 (-17.6 to 36.2); (a) <= (c) in 3 of 6]: 188.6 ms against 173.5 ms
+  FAIL  edit on, (a) <= (c), host render ms [same repetition (a)-(c): 23.4 (-40.2 to 56.0); (a) <= (c) in 2 of 6]: 198.4 ms against 182.9 ms
+  FAIL  edit on, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 35.0 (-41.4 to 51.2); (a) <= (c) in 2 of 6]: 378.4 ms against 369.2 ms
+  FAIL  edit on, (a) <= (c), SUM with write ms [same repetition (a)-(c): 273.9 (180.1 to 315.3); (a) <= (c) in 0 of 6]: 623.3 ms against 369.2 ms
+  PASS  (info) edit off, (a) elements <= (c) elements: 74 against 8654
+  FAIL  (info) edit off, (a) <= (c), page ms [same repetition (a)-(c): 9.1 (-1.8 to 54.9); (a) <= (c) in 2 of 6]: 119.7 ms against 111.0 ms
+  PASS  (info) edit off, (a) <= (c), host render ms [same repetition (a)-(c): -22.3 (-36.3 to 7.4); (a) <= (c) in 4 of 6]: 166.5 ms against 183.5 ms
+  PASS  (info) edit off, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): -3.9 (-30.5 to 21.1); (a) <= (c) in 3 of 6]: 292.4 ms against 298.8 ms
+  FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 226.0 (164.3 to 245.3); (a) <= (c) in 0 of 6]: 522.0 ms against 298.8 ms
+
+every row (rep mode case elements page-ms render-ms threads-ms write-ms cpu-busy; x = left out above)
+   0 off a         74   118.3   162.3    2.2   244.0 0.25
+   0 off c       8654   120.1   177.9    1.9     0.0 0.22
+   0 on  a       3193   176.5   220.6    1.7   235.0 0.18
+   0 on  c      10559   183.0   176.2    2.3     0.0 0.15
+   1 off c       8654    85.9   159.6    1.5     0.0 0.15
+   1 off a         74   105.0   161.1    1.6   195.8 0.20
+   1 on  c      10559   163.1   179.4    2.4     0.0 0.27
+   1 on  a       3193   189.4   186.3    1.7   242.9 0.33
+   2 off a         74   120.1   183.7    1.9   228.3 0.20
+   2 off c       8654   120.3   176.4    1.2     0.0 0.25
+   2 on  a       3193   187.8   189.8    1.8   221.5 0.16
+   2 on  c      10559   187.9   230.0    2.9     0.0 0.34
+   3 off c       8654    81.3   189.0    1.6     0.0 0.13
+   3 off a         74   136.2   154.9    1.9   224.2 0.19
+   3 on  c      10559   160.0   150.9    1.7     0.0 0.23
+   3 on  a       3193   142.4   206.9    1.7   275.2 0.16
+   4 off a         74   120.8   179.5    2.1   194.9 0.29
+   4 off c       8654   115.7   215.8    1.5     0.0 0.22
+   4 on  a       3193   200.2   226.3    1.7   264.0 0.25
+   4 on  c      10559   164.0   186.5   26.4     0.0 0.14
+   5 off c       8654   106.3   199.7    1.4     0.0 0.24
+   5 off a         74   119.3   170.7    1.7   240.9 0.28
+   5 on  c      10559   190.4   188.2    2.2     0.0 0.15
+   5 on  a       3193   191.9   180.2    1.5   244.4 0.24
+=================== auto-git
+24 of 24 rows kept (MAXCPU 0.5); width=auto git=1; median (min to max)
+left out (mode:repetition): none
+
+edit mode off
+  (a) save, head, n=6
+    elements                     77 (77 to 77)
+    page ms                      122.9 (98.1 to 132.0)
+    of which style ms            1.4 (1.1 to 1.6)
+    of which layout ms           3.9 (2.9 to 4.5)
+    host render ms               171.0 (160.7 to 242.4)
+    host threads ms              1.7 (1.5 to 2.3)
+    SUM page+render+threads ms   293.9 (274.9 to 352.4)
+    host write ms (apart)        238.3 (192.5 to 264.7)
+    SUM with write ms            540.5 (480.4 to 598.8)
+    cpu busy share               0.15 (0.11 to 0.19)
+    elements by last message     {"(before any host message)":6,"previewContentPatch":40,"previewIncomingChanges":3,"previewComments":28}
+  (c) word edit, origin/main, n=6
+    elements                     8657 (8657 to 8657)
+    page ms                      105.4 (81.3 to 129.9)
+    of which style ms            32.3 (25.0 to 42.9)
+    of which layout ms           36.8 (27.0 to 47.4)
+    host render ms               178.6 (144.6 to 192.6)
+    host threads ms              1.7 (1.4 to 2.2)
+    SUM page+render+threads ms   285.0 (227.4 to 324.2)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            285.0 (227.4 to 324.2)
+    cpu busy share               0.19 (0.15 to 0.28)
+    elements by last message     {"previewContentPatch":8654,"previewIncomingChanges":1,"previewComments":2}
+
+edit mode on
+  (a) save, head, n=6
+    elements                     3196 (3196 to 3196)
+    page ms                      195.6 (172.4 to 225.7)
+    of which style ms            20.3 (18.6 to 24.6)
+    of which layout ms           7.3 (5.7 to 8.9)
+    host render ms               175.4 (132.1 to 180.8)
+    host threads ms              1.8 (1.5 to 2.8)
+    SUM page+render+threads ms   373.9 (306.0 to 401.4)
+    host write ms (apart)        241.5 (214.5 to 277.1)
+    SUM with write ms            623.1 (520.5 to 662.1)
+    cpu busy share               0.22 (0.14 to 0.45)
+    elements by last message     {"(before any host message)":6,"previewCommentResult":8,"previewContentPatch":2514,"previewIncomingChanges":3,"previewComments":665}
+  (c) word edit, origin/main, n=6
+    elements                     10562 (10562 to 10562)
+    page ms                      186.8 (148.2 to 199.8)
+    of which style ms            52.9 (40.4 to 56.8)
+    of which layout ms           66.3 (52.3 to 71.4)
+    host render ms               154.7 (139.3 to 184.2)
+    host threads ms              2.2 (1.8 to 4.3)
+    SUM page+render+threads ms   349.7 (290.9 to 381.6)
+    host write ms (apart)        0.0 (0.0 to 0.0)
+    SUM with write ms            349.7 (290.9 to 381.6)
+    cpu busy share               0.15 (0.11 to 0.17)
+    elements by last message     {"previewContentPatch":10559,"previewIncomingChanges":3}
+
+conditions (judged on medians)
+  PASS  edit off, (a) elements <= 100 (highest run 77): 77 against 100
+  PASS  edit on, (a) elements <= (c) elements: 3196 against 10562
+  FAIL  edit on, (a) <= (c), page ms [same repetition (a)-(c): 16.4 (-13.4 to 53.2); (a) <= (c) in 1 of 6]: 195.6 ms against 186.8 ms
+  FAIL  edit on, (a) <= (c), host render ms [same repetition (a)-(c): 10.6 (-28.2 to 39.7); (a) <= (c) in 3 of 6]: 175.4 ms against 154.7 ms
+  FAIL  edit on, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 33.0 (-42.5 to 94.1); (a) <= (c) in 2 of 6]: 373.9 ms against 349.7 ms
+  FAIL  edit on, (a) <= (c), SUM with write ms [same repetition (a)-(c): 269.2 (172.0 to 371.2); (a) <= (c) in 0 of 6]: 623.1 ms against 349.7 ms
+  PASS  (info) edit off, (a) elements <= (c) elements: 77 against 8657
+  FAIL  (info) edit off, (a) <= (c), page ms [same repetition (a)-(c): 14.5 (-21.4 to 50.6); (a) <= (c) in 1 of 6]: 122.9 ms against 105.4 ms
+  PASS  (info) edit off, (a) <= (c), host render ms [same repetition (a)-(c): -9.2 (-27.7 to 73.6); (a) <= (c) in 4 of 6]: 171.0 ms against 178.6 ms
+  FAIL  (info) edit off, (a) <= (c), SUM page+render+threads ms [same repetition (a)-(c): 8.7 (-49.3 to 125.0); (a) <= (c) in 2 of 6]: 293.9 ms against 285.0 ms
+  FAIL  (info) edit off, (a) <= (c), SUM with write ms [same repetition (a)-(c): 253.8 (172.7 to 360.2); (a) <= (c) in 0 of 6]: 540.5 ms against 285.0 ms
+
+every row (rep mode case elements page-ms render-ms threads-ms write-ms cpu-busy; x = left out above)
+   0 off a         77   120.6   177.0    2.3   264.7 0.17
+   0 off c       8657   100.8   181.9    1.6     0.0 0.18
+   0 on  a       3196   201.4   180.8    2.8   277.1 0.45
+   0 on  c      10562   148.2   141.0    1.8     0.0 0.15
+   1 off c       8657    81.3   144.6    1.4     0.0 0.20
+   1 off a         77   132.0   218.2    2.3   235.1 0.16
+   1 on  c      10562   199.8   149.0    2.1     0.0 0.14
+   1 on  a       3196   225.7   173.7    1.9   232.9 0.27
+   2 off a         77   108.5   164.9    1.5   241.5 0.13
+   2 off c       8657   129.9   192.6    1.7     0.0 0.15
+   2 on  a       3196   172.4   132.1    1.5   214.5 0.15
+   2 on  c      10562   185.9   160.3    2.4     0.0 0.11
+   3 off c       8657   110.0   174.2    1.5     0.0 0.28
+   3 off a         77   125.1   160.7    1.7   225.4 0.19
+   3 on  c      10562   169.6   180.8    2.3     0.0 0.17
+   3 on  a       3196   192.8   177.3    1.6   236.0 0.14
+   4 off a         77   125.2   160.8    1.8   192.5 0.15
+   4 off c       8657   125.1   180.8    1.7     0.0 0.24
+   4 on  a       3196   193.9   169.3    1.8   247.0 0.22
+   4 on  c      10562   193.2   184.2    4.3     0.0 0.13
+   5 off c       8657    84.3   176.4    2.2     0.0 0.15
+   5 off a         77    98.1   242.4    1.6   256.7 0.11
+   5 on  c      10562   187.7   139.3    2.1     0.0 0.15
+   5 on  a       3196   197.3   177.1    1.8   258.1 0.22
