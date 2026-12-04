@@ -49,3 +49,18 @@
   - why not code: the host's wait rule is text the Driver reads
 
 (critic: kept 4, dropped 5)
+
+## 2026-12-04: CR-572, CR-573, CR-574, CR-575, CR-576, CR-577, CR-578, CR-579
+
+- [chantier] The owner's goal was one stack ready to merge, and the stack was asked as partial stacks four times before it was complete (A-22 to A-25), then complete twice (A-26, A-27, after take-backs): when the owner's order names one whole stack, `next` holds the partial stack-ready ask.
+  - evidence: events.jsonl 3833, 3904, 3991, 4093, 4221, 4370
+  - home: next: or state line
+  - count: 4 partial asks
+  - why not code: it is code
+- [chantier] That CR-576's effort setting did not reach the workers (they ran at medium) was found only by the closing eval after the stack had been asked ready, costing rounds 4 and 5: a CR whose goal is a start setting of a host proves it, before ready, from a real start's recorded effort.
+  - evidence: events.jsonl 4221 (A-26), 4249; PR 578 (eval run 9 report); 3-done/576-*/work
+  - home: card line
+  - count: 1 CR, 2 extra rounds
+  - why not code: what proves a setting depends on the CR
+
+(critic: kept 2, dropped 5)
