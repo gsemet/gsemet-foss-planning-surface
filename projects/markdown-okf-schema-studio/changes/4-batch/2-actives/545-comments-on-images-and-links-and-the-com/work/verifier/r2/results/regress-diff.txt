@@ -1,0 +1,257 @@
+## img-title-paren-through src="Intro.\n\nsee ![alt](a.png \"a (b\") now then\n" sel="see "
+   differs: marks
+   H "Intro.{S}\n\nsee ![alt](a.png \"a (b\"){E} now then\n" marks=["see","IMG(alt) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1
+   B "Intro.{S}\n\nsee ![alt](a.png \"a (b\"){E} now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1
+## img-title-quote-words-after src="Intro.\n\nsee ![alt](a.png 'it) is') now then\n" sel="now then"
+   differs: written,marks,dom,copy
+   H "Intro.\n\nsee ![alt](a.png 'it) is') {S}now then{E}\n" marks=["now then"] dom=1 px=1 plain=1 vis=0 del=1 copy="now then"
+   B "Intro.\n\n{S}\nsee ![alt](a.png 'it) is') now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png 'it) is') now then"
+## img-title-quote-words-before src="Intro.\n\nsee ![alt](a.png 'it) is') now then\n" sel="see"
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee{E} ![alt](a.png 'it) is') now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1 copy="see"
+   B "Intro.\n\n{S}\nsee ![alt](a.png 'it) is') now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png 'it) is') now then"
+## img-title-quote-through src="Intro.\n\nsee ![alt](a.png 'it) is') now then\n" sel="see "
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee ![alt](a.png 'it) is'){E} now then\n" marks=["see","IMG(alt) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png 'it) is')"
+   B "Intro.\n\n{S}\nsee ![alt](a.png 'it) is') now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png 'it) is') now then"
+## img-angle-dest-through src="Intro.\n\nsee ![alt](<a.png>) now then\n" sel="see "
+   differs: marks
+   H "Intro.{S}\n\nsee ![alt](<a.png>){E} now then\n" marks=["see","IMG(alt) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1
+   B "Intro.{S}\n\nsee ![alt](<a.png>){E} now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1
+## img-escaped-paren-words-after src="Intro.\n\nsee ![alt](a\\).png) now then\n" sel="now then"
+   differs: written,marks,dom,copy
+   H "Intro.\n\nsee ![alt](a\\).png) {S}now then{E}\n" marks=["now then"] dom=1 px=1 plain=1 vis=0 del=1 copy="now then"
+   B "Intro.\n\n{S}\nsee ![alt](a\\).png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a\\).png) now then"
+## img-escaped-paren-words-before src="Intro.\n\nsee ![alt](a\\).png) now then\n" sel="see"
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee{E} ![alt](a\\).png) now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1 copy="see"
+   B "Intro.\n\n{S}\nsee ![alt](a\\).png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a\\).png) now then"
+## img-escaped-paren-through src="Intro.\n\nsee ![alt](a\\).png) now then\n" sel="see "
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee ![alt](a\\).png){E} now then\n" marks=["see","IMG(alt) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1 copy="see ![alt](a\\).png)"
+   B "Intro.\n\n{S}\nsee ![alt](a\\).png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a\\).png) now then"
+## img-code-alt-words-after src="Intro.\n\nsee ![a `]` b](a.png) now then\n" sel="now then"
+   differs: written,marks,dom,copy
+   H "Intro.\n\nsee ![a `]` b](a.png) {S}now then{E}\n" marks=["now then"] dom=1 px=1 plain=1 vis=0 del=1 copy="now then"
+   B "Intro.\n\n{S}\nsee ![a `]` b](a.png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a `]` b](a.png) now then"
+## img-code-alt-words-before src="Intro.\n\nsee ![a `]` b](a.png) now then\n" sel="see"
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee{E} ![a `]` b](a.png) now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1 copy="see"
+   B "Intro.\n\n{S}\nsee ![a `]` b](a.png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a `]` b](a.png) now then"
+## img-code-alt-through src="Intro.\n\nsee ![a `]` b](a.png) now then\n" sel="see "
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee ![a `]` b](a.png){E} now then\n" marks=["see","IMG(a ] b) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1 copy="see ![a `]` b](a.png)"
+   B "Intro.\n\n{S}\nsee ![a `]` b](a.png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a `]` b](a.png) now then"
+## img-nested-words-after src="Intro.\n\nsee ![a [b] c](a.png) now then\n" sel="now then"
+   differs: written,marks,dom,copy
+   H "Intro.\n\nsee ![a [b] c](a.png) {S}now then{E}\n" marks=["now then"] dom=1 px=1 plain=1 vis=0 del=1 copy="now then"
+   B "Intro.\n\n{S}\nsee ![a [b] c](a.png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png) now then"
+## img-nested-words-before src="Intro.\n\nsee ![a [b] c](a.png) now then\n" sel="see"
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee{E} ![a [b] c](a.png) now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1 copy="see"
+   B "Intro.\n\n{S}\nsee ![a [b] c](a.png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png) now then"
+## img-nested-through src="Intro.\n\nsee ![a [b] c](a.png) now then\n" sel="see "
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee ![a [b] c](a.png){E} now then\n" marks=["see","IMG(a [b] c) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png)"
+   B "Intro.\n\n{S}\nsee ![a [b] c](a.png) now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png) now then"
+## img-math-alt-through src="Intro.\n\nsee ![$x$ a](a.png) now then\n" sel="see "
+   differs: marks
+   H "Intro.{S}\n\nsee ![$x$ a](a.png){E} now then\n" marks=["see","IMG(x a) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1
+   B "Intro.{S}\n\nsee ![$x$ a](a.png){E} now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1
+## img-entity-alt-through src="Intro.\n\nsee ![a &amp; b](a.png) now then\n" sel="see "
+   differs: marks
+   H "Intro.{S}\n\nsee ![a &amp; b](a.png){E} now then\n" marks=["see","IMG(a & b) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1
+   B "Intro.{S}\n\nsee ![a &amp; b](a.png){E} now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1
+## img-title-two-words-after src="Intro.\n\nsee ![alt](a.png\n\"two\") now then\n" sel="now then"
+   differs: written,marks,dom,copy
+   H "Intro.\n\nsee ![alt](a.png\n\"two\") {S}now then{E}\n" marks=["now then"] dom=1 px=1 plain=1 vis=0 del=1 copy="now then"
+   B "Intro.\n\n{S}\nsee ![alt](a.png\n\"two\") now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png\n\"two\") now then"
+## img-title-two-words-before src="Intro.\n\nsee ![alt](a.png\n\"two\") now then\n" sel="see"
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee{E} ![alt](a.png\n\"two\") now then\n" marks=["see"] dom=1 px=1 plain=1 vis=0 del=1 copy="see"
+   B "Intro.\n\n{S}\nsee ![alt](a.png\n\"two\") now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png\n\"two\") now then"
+## img-title-two-through src="Intro.\n\nsee ![alt](a.png\n\"two\") now then\n" sel="see "
+   differs: written,marks,dom,copy
+   H "Intro.{S}\n\nsee ![alt](a.png\n\"two\"){E} now then\n" marks=["see","IMG(alt) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png\n\"two\")"
+   B "Intro.\n\n{S}\nsee ![alt](a.png\n\"two\") now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![alt](a.png\n\"two\") now then"
+## img-linked-words-after src="Intro.\n\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n" sel="now then"
+   differs: marks
+   H "Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n" marks=["see ","IMG(alt) solid 4px"," now then"] dom=0 px=1 plain=1 vis=0 del=1
+   B "Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1
+## img-linked-words-before src="Intro.\n\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n" sel="see"
+   differs: marks
+   H "Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n" marks=["see ","IMG(alt) solid 4px"," now then"] dom=0 px=1 plain=1 vis=0 del=1
+   B "Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1
+## img-linked-through src="Intro.\n\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n" sel="see "
+   differs: marks
+   H "Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n" marks=["see ","IMG(alt) solid 4px"," now then"] dom=0 px=1 plain=1 vis=0 del=1
+   B "Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n" marks=["see "," now then"] dom=0 px=1 plain=1 vis=0 del=1
+## link-then-image src="Intro.\n\n[docs](b.md) ![x](a.png) now words\n" sel="now words"
+   differs: written,marks,dom,px,copy
+   H "Intro.\n\n[docs](b.md) ![x](a.png) {S}now words{E}\n" marks=["now words"] dom=1 px=0 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n[docs](b.md) ![x](a.png) now words\n{E}\n" marks=["docs"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="[docs](b.md) ![x](a.png) now words"
+## link-then-image-through src="Intro.\n\n[docs](b.md) ![x](a.png) now words\n" sel="docs "
+   differs: written,marks,dom,copy
+   H "Intro.\n\n[{S}docs](b.md) ![x](a.png){E} now words\n" marks=["docs","IMG(x) solid 4px"] dom=1 px=1 plain=1 vis=0 del=1 copy="docs](b.md) ![x](a.png)"
+   B "Intro.\n\n{S}\n[docs](b.md) ![x](a.png) now words\n{E}\n" marks=["docs"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="[docs](b.md) ![x](a.png) now words"
+## footnote-after-image src="Intro.\n\nsee ![x](a.png)[^1] now words\n\n[^1]: Note here.\n" sel="see 1 now words"
+   differs: marks
+   H "Intro.{S}\n\nsee ![x](a.png)[^1] now words{E}\n\n[^1]: Note here.\n" marks=["see ","IMG(x) solid 4px","1"," now words"] dom=1 px=1 plain=1 vis=0 del=1
+   B "Intro.{S}\n\nsee ![x](a.png)[^1] now words{E}\n\n[^1]: Note here.\n" marks=["see ","1"," now words"] dom=1 px=1 plain=1 vis=0 del=1
+## image-cell-pipe src="Intro.\n\n| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | cell words |\n" sel="cell words"
+   differs: written,marks,dom,copy
+   H "Intro.\n\n| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | {S}cell words{E} |\n" marks=["cell words"] dom=1 px=1 plain=1 vis=0 del=1 copy="cell words"
+   B "Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | cell words |\n{E}\n" marks=["A","B","cell words"] dom=0 px=1 plain=1 vis=0 del=1 copy="| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | cell words |"
+## url-prefix-two-in src="Intro.\n\nhttps://e.org/a and https://e.org/abc end words\n" sel="and https://e.org/a"
+   differs: written,marks,dom,px
+   H "Intro.\n\nhttps://e.org/a {S}and https://e.org/abc{E} end words\n" marks=["and ","https://e.org/abc"] dom=1 px=0 plain=1 vis=0 del=1
+   B "Intro.\n\n{S}\nhttps://e.org/a and https://e.org/abc end words\n{E}\n" marks=["https://e.org/a"," and ","https://e.org/abc"," end words"] dom=0 px=1 plain=1 vis=0 del=1
+## html-own-across src="Intro.\n\n<img src=\"a.png\">\n\nAfter words.\n" sel="Intro.\n\n\n\nAfter"
+   differs: marks
+   H "{S}\nIntro.\n\n<img src=\"a.png\">\n\nAfter{E} words.\n" marks=["Intro.","IMG() solid 4px","After"] dom=0 px=0 plain=1 vis=0 del=1
+   B "{S}\nIntro.\n\n<img src=\"a.png\">\n\nAfter{E} words.\n" marks=["Intro.","After"] dom=0 px=0 plain=1 vis=0 del=1
+## html-own-quote-words src="> <img src=\"a.png\">\n>\n> quote words here\n" sel="quote words"
+   differs: marks
+   H "{S}\n> <img src=\"a.png\">\n>\n> quote words{E} here\n" marks=["IMG() solid 4px","quote words"] dom=0 px=1 plain=1 vis=0 del=1
+   B "{S}\n> <img src=\"a.png\">\n>\n> quote words{E} here\n" marks=["quote words"] dom=0 px=1 plain=1 vis=0 del=1
+## html-item-two-paras-last src="- first words\n\n  <img src=\"a.png\">\n\n- last words\n" sel="last words"
+   differs: marks
+   H "{S}\n- first words\n\n  <img src=\"a.png\">\n\n- last words{E}\n" marks=["first words","IMG() solid 4px","last words"] dom=0 px=1 plain=1 vis=0 del=1
+   B "{S}\n- first words\n\n  <img src=\"a.png\">\n\n- last words{E}\n" marks=["first words","last words"] dom=0 px=1 plain=1 vis=0 del=1
+## html-item-img-caption src="- <img src=\"a.png\"> caption words\n- other\n" sel="caption words"
+   differs: written,marks,dom,px,copy
+   H "- <img src=\"a.png\"> {S}caption words{E}\n- other\n" marks=["caption words"] dom=1 px=0 plain=1 vis=0 del=1 copy="caption words"
+   B "{S}\n- <img src=\"a.png\"> caption words\n- other\n{E}\n" marks=["caption words","other"] dom=0 px=1 plain=1 vis=0 del=1 copy="- <img src=\"a.png\"> caption words"
+## html-item-two-tags src="- <img src=\"a.png\">\n  <img src=\"a.png\">\n- other words\n" sel="other words"
+   differs: marks
+   H "- <img src=\"a.png\">\n  <img src=\"a.png\">{S}\n- other words{E}\n" marks=["other words"] dom=1 px=1 plain=1 vis=0 del=1
+   B "- <img src=\"a.png\">\n  <img src=\"a.png\">{S}\n- other words{E}\n" marks=["BADGE(LI)"] dom=1 px=1 plain=1 vis=0 del=1
+## html-alert-list-first src="> [!NOTE]\n> intro words\n>\n> - <img src=\"a.png\"> cap words\n> - other\n" sel="cap words"
+   differs: written,marks,dom,copy
+   H "> [!NOTE]\n> intro words\n>\n> - <img src=\"a.png\"> {S}cap words{E}\n> - other\n" marks=["cap words"] dom=1 px=1 plain=1 vis=0 del=1 copy="cap words"
+   B "{S}\n> [!NOTE]\n> intro words\n>\n> - <img src=\"a.png\"> cap words\n> - other\n{E}\n" marks=["intro words"," cap words","other"] dom=0 px=1 plain=1 vis=0 del=1 copy="> - <img src=\"a.png\"> cap words"
+## html-alert-para src="> [!NOTE]\n> see <img src=\"a.png\"> now words\n" sel="now words"
+   differs: written,marks,dom,copy
+   H "> [!NOTE]\n> see <img src=\"a.png\"> {S}now words{E}\n" marks=["now words"] dom=1 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "{S}\n> [!NOTE]\n> see <img src=\"a.png\"> now words\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="> see <img src=\"a.png\"> now words"
+## html-trailing src="Intro.\n\n<img src=\"a.png\"> trailing words\n\nAfter.\n" sel="trailing words"
+   differs: written,dom,copy
+   H "Intro.\n\n<img src=\"a.png\"> {S}trailing words{E}\n\nAfter.\n" marks=["trailing words"] dom=1 px=1 plain=1 vis=0 del=1 copy="trailing words"
+   B "Intro.\n\n{S}\n<img src=\"a.png\"> trailing words\n{E}\n\nAfter.\n" marks=["trailing words"] dom=0 px=1 plain=1 vis=0 del=1 copy="<img src=\"a.png\"> trailing words"
+## html-p-center src="Intro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.\n" sel="Intro.\n\n\n\nAfter."
+   differs: marks
+   H "{S}\nIntro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.{E}\n" marks=["Intro.","IMG() solid 4px","After."] dom=0 px=1 plain=1 vis=0 del=1
+   B "{S}\nIntro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.{E}\n" marks=["Intro.","After."] dom=0 px=1 plain=1 vis=0 del=1
+## html-a-wrap src="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n\nAfter.\n" sel="Intro.\n\n\n\n"
+   differs: written,marks,copy
+   H "{S}\nIntro.\n\n<a href=\"u.md\"><img src=\"a.png\">{E}</a>\n\nAfter.\n" marks=["Intro.","IMG() solid 4px"] dom=0 px=1 plain=1 vis=0 del=1 copy="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\">"
+   B "{S}\nIntro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n{E}\n\nAfter.\n" marks=["Intro."] dom=0 px=1 plain=1 vis=0 del=1 copy="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>"
+## html-kbd src="Intro.\n\n<kbd>x</kbd> <img src=\"a.png\"> now words\n" sel="now words"
+   differs: written,marks,dom,copy
+   H "Intro.\n\n<kbd>x</kbd> <img src=\"a.png\"> {S}now words{E}\n" marks=["now words"] dom=1 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n<kbd>x</kbd> <img src=\"a.png\"> now words\n{E}\n" marks=["x"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="<kbd>x</kbd> <img src=\"a.png\"> now words"
+## html-pipe-cell src="Intro.\n\n| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | cell words |\n" sel="cell words"
+   differs: written,marks,dom,copy
+   H "Intro.\n\n| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | {S}cell words{E} |\n" marks=["cell words"] dom=1 px=1 plain=1 vis=0 del=1 copy="cell words"
+   B "Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | cell words |\n{E}\n" marks=["A","B","cell words"] dom=0 px=1 plain=1 vis=0 del=1 copy="| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | cell words |"
+## html-listtable src=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n" sel="cell words"
+   differs: written,marks,dom,copy
+   H ":::{list-table}\n* - <img src=\"a.png\">{S}\n  - cell words{E}\n* - other\n  - <img src=\"a.png\">\n:::\n" marks=["cell words"] dom=1 px=1 plain=1 vis=0 del=1 copy="cell words"
+   B "{S}\n:::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n{E}\n" marks=["cell words","other"] dom=0 px=1 plain=1 vis=0 del=1 copy=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::"
+## html-listtable-across src=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n" sel="cell words\n\nother"
+   differs: written,dom,copy
+   H ":::{list-table}\n* - <img src=\"a.png\">{S}\n  - cell words\n* - other{E}\n  - <img src=\"a.png\">\n:::\n" marks=["cell words","other"] dom=1 px=1 plain=1 vis=0 del=1 copy="cell words\n* - other"
+   B "{S}\n:::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n{E}\n" marks=["cell words","other"] dom=0 px=1 plain=1 vis=0 del=1 copy=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::"
+## html-own-crlf src="Intro.\r\n\r\n> <img src=\"a.png\">\r\n\r\nAfter.\r\n" sel="Intro.\n\n"
+   differs: written,marks
+   H "{S}\r\nIntro.\r\n\r\n> <img src=\"a.png\">\r\n> {E}\r\n\r\n\r\n\r\nAfter.\r\n" marks=["Intro.","IMG() solid 4px"] dom=0 px=1 plain=1 vis=0 del=1
+   B "{S}\r\nIntro.\r\n\r\n> <img src=\"a.png\">\r\n{E}\r\n\r\n\r\n\r\nAfter.\r\n" marks=["Intro."] dom=0 px=1 plain=1 vis=0 del=1
+## html-own-list-end src="Intro.\n\n- first\n- <img src=\"a.png\">\n- last\n" sel="first\n\n\n\n"
+   differs: written,marks,dom
+   H "Intro.{S}\n\n- first\n- <img src=\"a.png\">{E}\n- last\n" marks=["first","IMG() solid 4px"] dom=1 px=1 plain=1 vis=0 del=1
+   B "Intro.{S}\n\n- first\n- <img src=\"a.png\">\n- last\n{E}\n" marks=["first","last"] dom=0 px=1 plain=1 vis=0 del=1
+## tick-image-through src="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n" sel="see  now"
+   differs: marks
+   H "Intro.{S}\n\n```{note}\nsee ![x](a.png) now{E} words\n```\n" marks=["see ","IMG(x) solid 4px"," now"] dom=1 px=1 plain=0 vis=1 del=1
+   B "Intro.{S}\n\n```{note}\nsee ![x](a.png) now{E} words\n```\n" marks=["see "," now"] dom=1 px=1 plain=0 vis=1 del=1
+## tick-htmlimg-words src="Intro.\n\n```{note}\nsee <img src=\"a.png\"> now words\n```\n" sel="now words"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n" marks=["see ","IMG() solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see <img src=\"a.png\"> now words"
+## tick-htmlimg-through src="Intro.\n\n```{note}\nsee <img src=\"a.png\"> now words\n```\n" sel="see  now"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n" marks=["see ","IMG() solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see <img src=\"a.png\"> now"
+   B "Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see <img src=\"a.png\"> now words"
+## tick-label-words src="Intro.\n\n```{note}\nsee ![label] now words\n```\n\n[label]: a.png\n" sel="now words"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee ![label] now words\n```\n{E}\n\n[label]: a.png\n" marks=["see ","IMG(label) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n```{note}\nsee ![label] now words\n```\n{E}\n\n[label]: a.png\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![label] now words"
+## tick-label-through src="Intro.\n\n```{note}\nsee ![label] now words\n```\n\n[label]: a.png\n" sel="see  now"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee ![label] now words\n```\n{E}\n\n[label]: a.png\n" marks=["see ","IMG(label) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![label] now"
+   B "Intro.\n\n{S}\n```{note}\nsee ![label] now words\n```\n{E}\n\n[label]: a.png\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![label] now words"
+## tick-parens-words src="Intro.\n\n```{note}\nsee ![a](x_(1).png) now words\n```\n" sel="now words"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee ![a](x_(1).png) now words\n```\n{E}\n" marks=["see ","IMG(a) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n```{note}\nsee ![a](x_(1).png) now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a](x_(1).png) now words"
+## tick-parens-through src="Intro.\n\n```{note}\nsee ![a](x_(1).png) now words\n```\n" sel="see  now"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee ![a](x_(1).png) now words\n```\n{E}\n" marks=["see ","IMG(a) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a](x_(1).png) now"
+   B "Intro.\n\n{S}\n```{note}\nsee ![a](x_(1).png) now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a](x_(1).png) now words"
+## tick-nested-words src="Intro.\n\n```{note}\nsee ![a [b] c](a.png) now words\n```\n" sel="now words"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee ![a [b] c](a.png) now words\n```\n{E}\n" marks=["see ","IMG(a [b] c) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n```{note}\nsee ![a [b] c](a.png) now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png) now words"
+## tick-nested-through src="Intro.\n\n```{note}\nsee ![a [b] c](a.png) now words\n```\n" sel="see  now"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee ![a [b] c](a.png) now words\n```\n{E}\n" marks=["see ","IMG(a [b] c) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png) now"
+   B "Intro.\n\n{S}\n```{note}\nsee ![a [b] c](a.png) now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![a [b] c](a.png) now words"
+## tick-linkimg-words src="Intro.\n\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n" sel="now words"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n{E}\n" marks=["docs","IMG(x) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="now words"
+   B "Intro.\n\n{S}\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n{E}\n" marks=["docs"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="[docs](b.md) ![x](a.png) now words"
+## tick-linkimg-through src="Intro.\n\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n" sel="docs  now"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n{E}\n" marks=["docs","IMG(x) solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="docs](b.md) ![x](a.png) now"
+   B "Intro.\n\n{S}\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n{E}\n" marks=["docs"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="[docs](b.md) ![x](a.png) now words"
+## tick-image-end src="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n" sel="see "
+   differs: marks
+   H "Intro.{S}\n\n```{note}\nsee ![x](a.png){E} now words\n```\n" marks=["see","IMG(x) solid 4px"] dom=1 px=1 plain=0 vis=1 del=1
+   B "Intro.{S}\n\n```{note}\nsee ![x](a.png){E} now words\n```\n" marks=["see"] dom=1 px=1 plain=0 vis=1 del=1
+## tick-image-start src="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n" sel=" now"
+   differs: marks
+   H "Intro.\n\n```{note}\nsee {S}![x](a.png) now{E} words\n```\n" marks=["IMG(x) solid 4px","now"] dom=1 px=1 plain=0 vis=2 del=1
+   B "Intro.\n\n```{note}\nsee {S}![x](a.png) now{E} words\n```\n" marks=["now"] dom=1 px=1 plain=0 vis=2 del=1
+## tick-image-alone src="Intro.\n\n```{note}\n![x](a.png)\n```\n" sel="Intro.\n\nNote\n\n"
+   differs: marks
+   H "{S}\nIntro.\n\n```{note}\n![x](a.png)\n```\n{E}\n" marks=["Intro.","IMG(x) solid 4px"] dom=0 px=1 plain=1 vis=0 del=1
+   B "{S}\nIntro.\n\n```{note}\n![x](a.png)\n```\n{E}\n" marks=["Intro."] dom=0 px=1 plain=1 vis=0 del=1
+## tick-image-line2 src="Intro.\n\n```{note}\none words\n![x](a.png)\n```\n" sel="one words "
+   differs: marks
+   H "Intro.{S}\n\n```{note}\none words\n![x](a.png){E}\n```\n" marks=["one words","IMG(x) solid 4px"] dom=1 px=1 plain=0 vis=1 del=1
+   B "Intro.{S}\n\n```{note}\none words\n![x](a.png){E}\n```\n" marks=["one words"] dom=1 px=1 plain=0 vis=1 del=1
+## tick-htmlimg-end src="Intro.\n\n```{note}\nsee <img src=\"a.png\"> now words\n```\n" sel="see "
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n" marks=["see ","IMG() solid 4px"," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see <img src=\"a.png\">"
+   B "Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n" marks=["see "," now words"] dom=0 px=1 plain=1 vis=0 del=1 copy="see <img src=\"a.png\"> now words"
+## tick-lt-words src="Intro.\n\n```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```\n" sel="cell words"
+   differs: marks,copy
+   H "Intro.\n\n{S}\n```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```\n{E}\n" marks=["IMG() solid 4px","cell words"] dom=0 px=1 plain=1 vis=0 del=1 copy="cell words"
+   B "Intro.\n\n{S}\n```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```\n{E}\n" marks=["cell words"] dom=0 px=1 plain=1 vis=0 del=1 copy="```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```"
+## tick-lt-image src="Intro.\n\n```{list-table}\n* - words\n  - ![x](a.png)\n```\n" sel="words\n\n"
+   differs: marks
+   H "Intro.\n\n{S}\n```{list-table}\n* - words\n  - ![x](a.png)\n```\n{E}\n" marks=["words","IMG(x) solid 4px"] dom=0 px=1 plain=1 vis=0 del=1
+   B "Intro.\n\n{S}\n```{list-table}\n* - words\n  - ![x](a.png)\n```\n{E}\n" marks=["words"] dom=0 px=1 plain=1 vis=0 del=1
+## Q-wrapped-image src="> see ![load\n> graph](a.png) quote words\n" sel="quote words"
+   differs: written,marks,dom,px,copy
+   H "> see ![load\n> graph](a.png) {S}quote words{E}\n" marks=["quote words"] dom=1 px=0 plain=1 vis=0 del=1 copy="quote words"
+   B "{S}\n> see ![load\n> graph](a.png) quote words\n{E}\n" marks=["see "," quote words"] dom=0 px=1 plain=1 vis=0 del=1 copy="> see ![load\n> graph](a.png) quote words"
+## Q-wrapped-image-through src="> see ![load\n> graph](a.png) quote words\n" sel="see "
+   differs: written,marks,copy
+   H "{S}\n> see ![load\n> graph](a.png){E} quote words\n" marks=["see","IMG(loadgraph) solid 4px"] dom=0 px=1 plain=1 vis=0 del=1 copy="see ![load\n> graph](a.png)"
+   B "{S}\n> see ![load\n> graph](a.png) quote words\n{E}\n" marks=["see "," quote words"] dom=0 px=1 plain=1 vis=0 del=1 copy="> see ![load\n> graph](a.png) quote words"
+## Q-list-wrapped-image src="- see ![load\n  graph](a.png) item words\n- other\n" sel="item words"
+   differs: marks
+   H "{S}\n- see ![load\n  graph](a.png) item words\n- other\n{E}\n" marks=["see ","IMG(loadgraph) solid 4px"," item words","other"] dom=0 px=1 plain=1 vis=0 del=1
+   B "{S}\n- see ![load\n  graph](a.png) item words\n- other\n{E}\n" marks=["see "," item words","other"] dom=0 px=1 plain=1 vis=0 del=1
+cases: 177; identical on both trees: 113

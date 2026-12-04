@@ -1,0 +1,1059 @@
+## img-title-paren-words-after copy="now then" visible=0 deleteBack=true
+## img-title-paren-words-after  source="Intro.\n\nsee ![alt](a.png \"a (b\") now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\nsee ![alt](a.png \"a (b\") {S}now then{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now then"]
+## img-title-paren-words-before copy="see" visible=0 deleteBack=true
+## img-title-paren-words-before  source="Intro.\n\nsee ![alt](a.png \"a (b\") now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.{S}\n\nsee{E} ![alt](a.png \"a (b\") now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-title-paren-through copy="see ![alt](a.png \"a (b\")" visible=0 deleteBack=true
+## img-title-paren-through  source="Intro.\n\nsee ![alt](a.png \"a (b\") now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![alt](a.png \"a (b\"){E} now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-title-quote-words-after copy="see ![alt](a.png 'it) is') now then" visible=0 deleteBack=true
+## img-title-quote-words-after  source="Intro.\n\nsee ![alt](a.png 'it) is') now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png 'it) is') now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-title-quote-words-before copy="see ![alt](a.png 'it) is') now then" visible=0 deleteBack=true
+## img-title-quote-words-before  source="Intro.\n\nsee ![alt](a.png 'it) is') now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png 'it) is') now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-title-quote-through copy="see ![alt](a.png 'it) is') now then" visible=0 deleteBack=true
+## img-title-quote-through  source="Intro.\n\nsee ![alt](a.png 'it) is') now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png 'it) is') now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-angle-dest-words-after copy="now then" visible=0 deleteBack=true
+## img-angle-dest-words-after  source="Intro.\n\nsee ![alt](<a.png>) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\nsee ![alt](<a.png>) {S}now then{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now then"]
+## img-angle-dest-words-before copy="see" visible=0 deleteBack=true
+## img-angle-dest-words-before  source="Intro.\n\nsee ![alt](<a.png>) now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.{S}\n\nsee{E} ![alt](<a.png>) now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-angle-dest-through copy="see ![alt](<a.png>)" visible=0 deleteBack=true
+## img-angle-dest-through  source="Intro.\n\nsee ![alt](<a.png>) now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![alt](<a.png>){E} now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-escaped-paren-words-after copy="see ![alt](a\\).png) now then" visible=0 deleteBack=true
+## img-escaped-paren-words-after  source="Intro.\n\nsee ![alt](a\\).png) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a\\).png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-escaped-paren-words-before copy="see ![alt](a\\).png) now then" visible=0 deleteBack=true
+## img-escaped-paren-words-before  source="Intro.\n\nsee ![alt](a\\).png) now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a\\).png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-escaped-paren-through copy="see ![alt](a\\).png) now then" visible=0 deleteBack=true
+## img-escaped-paren-through  source="Intro.\n\nsee ![alt](a\\).png) now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a\\).png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-code-alt-words-after copy="see ![a `]` b](a.png) now then" visible=0 deleteBack=true
+## img-code-alt-words-after  source="Intro.\n\nsee ![a `]` b](a.png) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![a `]` b](a.png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-code-alt-words-before copy="see ![a `]` b](a.png) now then" visible=0 deleteBack=true
+## img-code-alt-words-before  source="Intro.\n\nsee ![a `]` b](a.png) now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![a `]` b](a.png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-code-alt-through copy="see ![a `]` b](a.png) now then" visible=0 deleteBack=true
+## img-code-alt-through  source="Intro.\n\nsee ![a `]` b](a.png) now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![a `]` b](a.png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-nested-words-after copy="see ![a [b] c](a.png) now then" visible=0 deleteBack=true
+## img-nested-words-after  source="Intro.\n\nsee ![a [b] c](a.png) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![a [b] c](a.png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-nested-words-before copy="see ![a [b] c](a.png) now then" visible=0 deleteBack=true
+## img-nested-words-before  source="Intro.\n\nsee ![a [b] c](a.png) now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![a [b] c](a.png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-nested-through copy="see ![a [b] c](a.png) now then" visible=0 deleteBack=true
+## img-nested-through  source="Intro.\n\nsee ![a [b] c](a.png) now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![a [b] c](a.png) now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-math-alt-words-after copy="now then" visible=0 deleteBack=true
+## img-math-alt-words-after  source="Intro.\n\nsee ![$x$ a](a.png) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\nsee ![$x$ a](a.png) {S}now then{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now then"]
+## img-math-alt-words-before copy="see" visible=0 deleteBack=true
+## img-math-alt-words-before  source="Intro.\n\nsee ![$x$ a](a.png) now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.{S}\n\nsee{E} ![$x$ a](a.png) now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-math-alt-through copy="see ![$x$ a](a.png)" visible=0 deleteBack=true
+## img-math-alt-through  source="Intro.\n\nsee ![$x$ a](a.png) now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![$x$ a](a.png){E} now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-entity-alt-words-after copy="now then" visible=0 deleteBack=true
+## img-entity-alt-words-after  source="Intro.\n\nsee ![a &amp; b](a.png) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\nsee ![a &amp; b](a.png) {S}now then{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now then"]
+## img-entity-alt-words-before copy="see" visible=0 deleteBack=true
+## img-entity-alt-words-before  source="Intro.\n\nsee ![a &amp; b](a.png) now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.{S}\n\nsee{E} ![a &amp; b](a.png) now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-entity-alt-through copy="see ![a &amp; b](a.png)" visible=0 deleteBack=true
+## img-entity-alt-through  source="Intro.\n\nsee ![a &amp; b](a.png) now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![a &amp; b](a.png){E} now then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-title-two-words-after copy="see ![alt](a.png\n\"two\") now then" visible=0 deleteBack=true
+## img-title-two-words-after  source="Intro.\n\nsee ![alt](a.png\n\"two\") now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png\n\"two\") now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-title-two-words-before copy="see ![alt](a.png\n\"two\") now then" visible=0 deleteBack=true
+## img-title-two-words-before  source="Intro.\n\nsee ![alt](a.png\n\"two\") now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png\n\"two\") now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-title-two-through copy="see ![alt](a.png\n\"two\") now then" visible=0 deleteBack=true
+## img-title-two-through  source="Intro.\n\nsee ![alt](a.png\n\"two\") now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png\n\"two\") now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-linked-words-after copy="see [![alt](a.png \"t\")](u.md \"x)y\") now then" visible=0 deleteBack=true
+## img-linked-words-after  source="Intro.\n\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-linked-words-before copy="see [![alt](a.png \"t\")](u.md \"x)y\") now then" visible=0 deleteBack=true
+## img-linked-words-before  source="Intro.\n\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n"
+   selected="see" images=0 posted=range
+   written="Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## img-linked-through copy="see [![alt](a.png \"t\")](u.md \"x)y\") now then" visible=0 deleteBack=true
+## img-linked-through  source="Intro.\n\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee [![alt](a.png \"t\")](u.md \"x)y\") now then\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now then"]
+## bang-before-image copy="now then" visible=0 deleteBack=true
+## bang-before-image  source="Intro.\n\nReally!![alt](a.png) now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\nReally!![alt](a.png) {S}now then{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now then"]
+## bang-literal-link copy="the docs](x.md) now" visible=0 deleteBack=true
+## bang-literal-link  source="Intro.\n\nWow\\![the docs](x.md) now then\n"
+   selected="the docs now" images=0 posted=range
+   written="Intro.\n\nWow\\![{S}the docs](x.md) now{E} then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["the docs"," now"]
+## bang-literal-end copy="Wow! [the docs](x.md) now!" visible=0 deleteBack=true
+## bang-literal-end  source="Intro.\n\nWow! [the docs](x.md) now! then\n"
+   selected="Wow! the docs now!" images=0 posted=range
+   written="Intro.{S}\n\nWow! [the docs](x.md) now!{E} then\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["Wow! ","the docs"," now!"]
+## undefined-ref copy="citation needed" visible=0 deleteBack=true
+## undefined-ref  source="Intro.\n\nReally![citation needed] ok then.\n"
+   selected="citation needed" images=0 posted=range
+   written="Intro.\n\nReally![{S}citation needed{E}] ok then.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["citation needed"]
+## undefined-ref-all copy="Really![citation needed] ok" visible=0 deleteBack=true
+## undefined-ref-all  source="Intro.\n\nReally![citation needed] ok then.\n"
+   selected="Really![citation needed] ok" images=0 posted=range
+   written="Intro.{S}\n\nReally![citation needed] ok{E} then.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["Really![citation needed] ok"]
+## undefined-collapsed copy="ok then" visible=0 deleteBack=true
+## undefined-collapsed  source="Intro.\n\nReally![citation needed][] ok then.\n"
+   selected="ok then" images=0 posted=range
+   written="Intro.\n\nReally![citation needed][] {S}ok then{E}.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["ok then"]
+## wiki-like copy="now then" visible=0 deleteBack=true
+## wiki-like  source="Intro.\n\nsee ![[a page]] now then\n"
+   selected="now then" images=0 posted=range
+   written="Intro.\n\nsee ![[a page]] {S}now then{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now then"]
+## two-images copy="middle words" visible=0 deleteBack=true
+## two-images  source="Intro.\n\n![a](a.png) middle words ![b](b.png) end\n"
+   selected="middle words" images=0 posted=range
+   written="Intro.\n\n![a](a.png) {S}middle words{E} ![b](b.png) end\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["middle words"]
+## code-image copy="here now" visible=0 deleteBack=true
+## code-image  source="Intro.\n\nuse `![alt](a.png)` here now\n"
+   selected="here now" images=0 posted=range
+   written="Intro.\n\nuse `![alt](a.png)` {S}here now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["here now"]
+## code-image-in copy="alt](a.png)` here" visible=0 deleteBack=true
+## code-image-in  source="Intro.\n\nuse `![alt](a.png)` here now\n"
+   selected="alt](a.png) here" images=0 posted=range
+   written="Intro.\n\nuse {S}`![alt](a.png)` here{E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["![alt](a.png)"," here"]
+## code-htmlimg copy="here now" visible=0 deleteBack=true
+## code-htmlimg  source="Intro.\n\nuse `<img src=x>` here now\n"
+   selected="here now" images=0 posted=range
+   written="Intro.\n\nuse `<img src=x>` {S}here now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["here now"]
+## code-htmlimg-in copy="img src=x>` here" visible=0 deleteBack=true
+## code-htmlimg-in  source="Intro.\n\nuse `<img src=x>` here now\n"
+   selected="img src=x> here" images=0 posted=range
+   written="Intro.\n\nuse {S}`<img src=x>` here{E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["<img src=x>"," here"]
+## comment-image copy="now words" visible=0 deleteBack=true
+## comment-image  source="Intro.\n\nsee <!-- ![x](y.png) --> now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee <!-- ![x](y.png) --> {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## comment-htmlimg copy="see <!-- <img src=a> --> now words" visible=0 deleteBack=true
+## comment-htmlimg  source="Intro.\n\nsee <!-- <img src=a> --> now words\n"
+   selected="see comment now words" images=0 posted=range
+   written="Intro.{S}\n\nsee <!-- <img src=a> --> now words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## link-then-image copy="[docs](b.md) ![x](a.png) now words" visible=0 deleteBack=true
+## link-then-image  source="Intro.\n\n[docs](b.md) ![x](a.png) now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n[docs](b.md) ![x](a.png) now words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["docs"," now words"]
+## link-then-image-through copy="[docs](b.md) ![x](a.png) now words" visible=0 deleteBack=true
+## link-then-image-through  source="Intro.\n\n[docs](b.md) ![x](a.png) now words\n"
+   selected="docs " images=1 posted=range
+   written="Intro.\n\n{S}\n[docs](b.md) ![x](a.png) now words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["docs"," now words"]
+## math-then-image copy="now words" visible=0 deleteBack=true
+## math-then-image  source="Intro.\n\nval $a$ ![x](a.png) now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nval $a$ ![x](a.png) {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## footnote-after-image copy="see ![x](a.png)[^1] now words" visible=0 deleteBack=true
+## footnote-after-image  source="Intro.\n\nsee ![x](a.png)[^1] now words\n\n[^1]: Note here.\n"
+   selected="see 1 now words" images=1 posted=range
+   written="Intro.{S}\n\nsee ![x](a.png)[^1] now words{E}\n\n[^1]: Note here.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","1"," now words"]
+## image-cell-pipe copy="| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | cell words |" visible=0 deleteBack=true
+## image-cell-pipe  source="Intro.\n\n| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | cell words |\n"
+   selected="cell words" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| ![a\\|b](a.png) | cell words |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","cell words"]
+## image-heading copy="title words" visible=0 deleteBack=true
+## image-heading  source="## see ![alt](a.png) title words\n\nBody.\n"
+   selected="title words" images=0 posted=range
+   written="## see ![alt](a.png) {S}title words{E}\n\nBody.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["title words"]
+## code-url copy="curl https://e.org/x now" visible=0 deleteBack=true
+## code-url  source="Intro.\n\nrun `curl https://e.org/x now` and https://e.org/x end\n"
+   selected="curl https://e.org/x now" images=0 posted=range
+   written="Intro.\n\nrun {S}`curl https://e.org/x now`{E} and https://e.org/x end\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["curl https://e.org/x now"]
+## code-url-words copy="and then" visible=0 deleteBack=true
+## code-url-words  source="Intro.\n\nrun `curl https://e.org/x now` and then end\n"
+   selected="and then" images=0 posted=range
+   written="Intro.\n\nrun `curl https://e.org/x now` {S}and then{E} end\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["and then"]
+## link-dest-shown copy="(native copy)" visible=undefined deleteBack=undefined
+## link-dest-shown  source="Intro.\n\n[docs](https://e.org/x) and https://e.org/x end words\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## link-dest-shown-end copy="end words" visible=0 deleteBack=true
+## link-dest-shown-end  source="Intro.\n\n[docs](https://e.org/x) and https://e.org/x end words\n"
+   selected="end words" images=0 posted=range
+   written="Intro.\n\n[docs](https://e.org/x) and https://e.org/x {S}end words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["end words"]
+## link-title-url copy="a doc](b.md \"https://e.org/x\") see" visible=0 deleteBack=true
+## link-title-url  source="Intro.\n\n[a doc](b.md \"https://e.org/x\") see https://e.org/x end\n"
+   selected="a doc see" images=0 posted=range
+   written="Intro.\n\n[{S}a doc](b.md \"https://e.org/x\") see{E} https://e.org/x end\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["a doc"," see"]
+## span-attr-url copy="words here" visible=0 deleteBack=true
+## span-attr-url  source="Intro.\n\n<span title=\"https://e.org/x\">words here</span> and https://e.org/x end\n"
+   selected="words here" images=0 posted=range
+   written="Intro.\n\n<span title=\"https://e.org/x\">{S}words here{E}</span> and https://e.org/x end\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words here"]
+## link-text-url copy="docs](b.md) now" visible=0 deleteBack=true
+## link-text-url  source="Intro.\n\n[https://e.org/x docs](b.md) now words\n"
+   selected="docs now" images=0 posted=range
+   written="Intro.\n\n[https://e.org/x {S}docs](b.md) now{E} words\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["docs"," now"]
+## link-text-url-start copy="see [https://e.org" visible=0 deleteBack=true
+## link-text-url-start  source="Intro.\n\nsee [https://e.org/x docs](b.md) now\n"
+   selected="see https://e.org" images=0 posted=range
+   written="Intro.{S}\n\nsee [https://e.org{E}/x docs](b.md) now\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["see ","https://e.org"]
+## link-self copy="see [https://e.org/x](https://e.org/x) now words" visible=0 deleteBack=true
+## link-self  source="Intro.\n\nsee [https://e.org/x](https://e.org/x) now words\n"
+   selected="see https://e.org/x now words" images=0 posted=range
+   written="Intro.{S}\n\nsee [https://e.org/x](https://e.org/x) now words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x"," now words"]
+## reflink-url-text copy="see https://e.org/x][r] now" visible=0 deleteBack=true
+## reflink-url-text  source="Intro.\n\n[see https://e.org/x][r] now words\n\n[r]: b.md\n"
+   selected="see https://e.org/x now" images=0 posted=range
+   written="Intro.\n\n[{S}see https://e.org/x][r] now{E} words\n\n[r]: b.md\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see https://e.org/x"," now"]
+## shortcut-url copy="now words" visible=0 deleteBack=true
+## shortcut-url  source="Intro.\n\n[https://e.org/x] now words\n\n[https://e.org/x]: b.md\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n[https://e.org/x] {S}now words{E}\n\n[https://e.org/x]: b.md\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## shortcut-url-in copy="go [https://e.org" visible=0 deleteBack=true
+## shortcut-url-in  source="Intro.\n\ngo [https://e.org/x] now words\n\n[https://e.org/x]: b.md\n"
+   selected="go https://e.org" images=0 posted=range
+   written="Intro.\n\n{S}\ngo [https://e.org/x] now words\n{E}\n\n[https://e.org/x]: b.md\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["go ","https://e.org/x"," now words"]
+## url-parens-words copy="now words" visible=0 deleteBack=true
+## url-parens-words  source="Intro.\n\nsee https://e.org/a_(b) now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee https://e.org/a_(b) {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-parens-through copy="see https://e.org/a_(b) now" visible=0 deleteBack=true
+## url-parens-through  source="Intro.\n\nsee https://e.org/a_(b) now words\n"
+   selected="see https://e.org/a_(b) now" images=0 posted=range
+   written="Intro.{S}\n\nsee https://e.org/a_(b) now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/a_(b)"," now"]
+## url-trail-words copy="now words" visible=0 deleteBack=true
+## url-trail-words  source="Intro.\n\nsee (https://e.org/x). now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee (https://e.org/x). {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-trail-through copy="see (https://e.org/x). now" visible=0 deleteBack=true
+## url-trail-through  source="Intro.\n\nsee (https://e.org/x). now words\n"
+   selected="see (https://e.org/x). now" images=0 posted=range
+   written="Intro.{S}\n\nsee (https://e.org/x). now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see (","https://e.org/x","). now"]
+## url-strong-words copy="now words" visible=0 deleteBack=true
+## url-strong-words  source="Intro.\n\nsee **https://e.org/x** now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee **https://e.org/x** {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-strong-through copy="see **https://e.org/x** now" visible=0 deleteBack=true
+## url-strong-through  source="Intro.\n\nsee **https://e.org/x** now words\n"
+   selected="see https://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\nsee **https://e.org/x** now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x"," now"]
+## url-strike-words copy="now words" visible=0 deleteBack=true
+## url-strike-words  source="Intro.\n\nsee ~~https://e.org/x~~ now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee ~~https://e.org/x~~ {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-strike-through copy="see ~~https://e.org/x~~ now" visible=0 deleteBack=true
+## url-strike-through  source="Intro.\n\nsee ~~https://e.org/x~~ now words\n"
+   selected="see https://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\nsee ~~https://e.org/x~~ now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x"," now"]
+## url-emph-words copy="now words" visible=0 deleteBack=true
+## url-emph-words  source="Intro.\n\nsee *see https://e.org/x* now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee *see https://e.org/x* {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-emph-through copy="see *see https://e.org/x* now" visible=0 deleteBack=true
+## url-emph-through  source="Intro.\n\nsee *see https://e.org/x* now words\n"
+   selected="see see https://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\nsee *see https://e.org/x* now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","see ","https://e.org/x"," now"]
+## url-dquote-words copy="see \"https://e.org/x\" now words" visible=0 deleteBack=true
+## url-dquote-words  source="Intro.\n\nsee \"https://e.org/x\" now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\nsee \"https://e.org/x\" now words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see “","https://e.org/x”"," now words"]
+## url-dquote-through copy="see \"https://e.org/x\" now words" visible=0 deleteBack=true
+## url-dquote-through  source="Intro.\n\nsee \"https://e.org/x\" now words\n"
+   selected="see “https://e.org/x” now" images=0 posted=range
+   written="Intro.\n\n{S}\nsee \"https://e.org/x\" now words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see “","https://e.org/x”"," now words"]
+## url-underscore-after-words copy="now words" visible=0 deleteBack=true
+## url-underscore-after-words  source="Intro.\n\nsee https://e.org/x_ now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee https://e.org/x_ {S}now words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now words"]
+## url-underscore-after-through copy="see https://e.org/x_ now" visible=0 deleteBack=true
+## url-underscore-after-through  source="Intro.\n\nsee https://e.org/x_ now words\n"
+   selected="see https://e.org/x_ now" images=0 posted=range
+   written="Intro.{S}\n\nsee https://e.org/x_ now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x","_ now"]
+## url-underscore-around-words copy="now words" visible=0 deleteBack=true
+## url-underscore-around-words  source="Intro.\n\nsee _https://e.org/x_ now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee _https://e.org/x_ {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-underscore-around-through copy="see _https://e.org/x_ now" visible=0 deleteBack=true
+## url-underscore-around-through  source="Intro.\n\nsee _https://e.org/x_ now words\n"
+   selected="see https://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\nsee _https://e.org/x_ now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x"," now"]
+## url-entity-words copy="now words" visible=0 deleteBack=true
+## url-entity-words  source="Intro.\n\nsee https://e.org/?a=1&amp;b=2 now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee https://e.org/?a=1&amp;b=2 {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-entity-through copy="see https://e.org/?a=1&amp;b=2 now" visible=0 deleteBack=true
+## url-entity-through  source="Intro.\n\nsee https://e.org/?a=1&amp;b=2 now words\n"
+   selected="see https://e.org/?a=1&b=2 now" images=0 posted=range
+   written="Intro.{S}\n\nsee https://e.org/?a=1&amp;b=2 now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/?a=1&b=2"," now"]
+## url-backslash-words copy="now words" visible=0 deleteBack=true
+## url-backslash-words  source="Intro.\n\nsee https://e.org/a\\_b now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee https://e.org/a\\_b {S}now words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now words"]
+## url-backslash-through copy="see https://e.org/a\\_b now" visible=0 deleteBack=true
+## url-backslash-through  source="Intro.\n\nsee https://e.org/a\\_b now words\n"
+   selected="see https://e.org/a_b now" images=0 posted=range
+   written="Intro.{S}\n\nsee https://e.org/a\\_b now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/a_b"," now"]
+## url-br-words copy="now words" visible=0 deleteBack=true
+## url-br-words  source="Intro.\n\nsee <br> https://e.org/x now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee <br> https://e.org/x {S}now words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["now words"]
+## url-br-through copy="see <br> https://e.org/x now" visible=0 deleteBack=true
+## url-br-through  source="Intro.\n\nsee <br> https://e.org/x now words\n"
+   selected="see\nhttps://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\nsee <br> https://e.org/x now{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x"," now"]
+## url-prefix-two copy="and https://e.org/abc end" visible=0 deleteBack=true
+## url-prefix-two  source="Intro.\n\nhttps://e.org/a and https://e.org/abc end words\n"
+   selected="and https://e.org/abc end" images=0 posted=range
+   written="Intro.\n\nhttps://e.org/a {S}and https://e.org/abc end{E} words\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["and ","https://e.org/abc"," end"]
+## url-prefix-two-in copy="and https://e.org/a" visible=0 deleteBack=true
+## url-prefix-two-in  source="Intro.\n\nhttps://e.org/a and https://e.org/abc end words\n"
+   selected="and https://e.org/a" images=0 posted=range
+   written="Intro.\n\n{S}\nhttps://e.org/a and https://e.org/abc end words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["https://e.org/a"," and ","https://e.org/abc"," end words"]
+## url-heading copy="title words" visible=0 deleteBack=true
+## url-heading  source="## see https://e.org/x title words\n\nBody.\n"
+   selected="title words" images=0 posted=range
+   written="## see https://e.org/x {S}title words{E}\n\nBody.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["title words"]
+## url-cell copy="cell words" visible=0 deleteBack=true
+## url-cell  source="Intro.\n\n| A | B |\n| --- | --- |\n| see https://e.org/x | cell words |\n"
+   selected="cell words" images=0 posted=range
+   written="Intro.\n\n| A | B |\n| --- | --- |\n| see https://e.org/x | {S}cell words{E} |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["cell words"]
+## url-cell-pipe copy="cell words" visible=0 deleteBack=true
+## url-cell-pipe  source="Intro.\n\n| A | B |\n| --- | --- |\n| https://e.org/a\\|b | cell words |\n"
+   selected="cell words" images=0 posted=range
+   written="Intro.\n\n| A | B |\n| --- | --- |\n| https://e.org/a\\|b | {S}cell words{E} |\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["cell words"]
+## url-crlf copy="now words" visible=0 deleteBack=true
+## url-crlf  source="Intro.\r\n\r\nsee https://e.org/x\r\nnow words\r\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\r\n\r\nsee https://e.org/x{S}\r\nnow words{E}\r\n\r\n\r\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now words"]
+## url-wrapped-para copy="now words and\nhttps://e.org/x end" visible=0 deleteBack=true
+## url-wrapped-para  source="Intro.\n\nsee https://e.org/x\nnow words and\nhttps://e.org/x end\n"
+   selected="now words and https://e.org/x end" images=0 posted=range
+   written="Intro.\n\nsee https://e.org/x{S}\nnow words and\nhttps://e.org/x end{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now words and\n","https://e.org/x"," end"]
+## html-own-top-after copy="After words." visible=0 deleteBack=true
+## html-own-top-after  source="Intro.\n\n<img src=\"a.png\">\n\nAfter words.\n"
+   selected="After words." images=0 posted=range
+   written="Intro.\n\n<img src=\"a.png\">\n\n{S}\nAfter words.{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["After words."]
+## html-own-top-before copy="Intro words." visible=0 deleteBack=true
+## html-own-top-before  source="Intro words.\n\n<img src=\"a.png\">\n\nAfter.\n"
+   selected="Intro words." images=0 posted=range
+   written="{S}\nIntro words.{E}\n\n<img src=\"a.png\">\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro words."]
+## html-own-across copy="Intro.\n\n<img src=\"a.png\">\n\nAfter" visible=0 deleteBack=true
+## html-own-across  source="Intro.\n\n<img src=\"a.png\">\n\nAfter words.\n"
+   selected="Intro.\n\n\n\nAfter" images=1 posted=range
+   written="{S}\nIntro.\n\n<img src=\"a.png\">\n\nAfter{E} words.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["Intro.","After"]
+## html-own-quote-words copy="quote words" visible=0 deleteBack=true
+## html-own-quote-words  source="> <img src=\"a.png\">\n>\n> quote words here\n"
+   selected="quote words" images=0 posted=range
+   written="{S}\n> <img src=\"a.png\">\n>\n> quote words{E} here\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["quote words"]
+## html-own-list-words copy="item words" visible=0 deleteBack=true
+## html-own-list-words  source="- <img src=\"a.png\">\n- item words here\n- last\n"
+   selected="item words" images=0 posted=range
+   written="- <img src=\"a.png\">{S}\n- item words{E} here\n- last\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["item words"]
+## html-item-two-paras copy="first words" visible=0 deleteBack=true
+## html-item-two-paras  source="- first words\n\n  <img src=\"a.png\">\n\n- last words\n"
+   selected="first words" images=0 posted=range
+   written="{S}\n- first words{E}\n\n  <img src=\"a.png\">\n\n- last words\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["first words"]
+## html-item-two-paras-last copy="last words" visible=0 deleteBack=true
+## html-item-two-paras-last  source="- first words\n\n  <img src=\"a.png\">\n\n- last words\n"
+   selected="last words" images=0 posted=range
+   written="{S}\n- first words\n\n  <img src=\"a.png\">\n\n- last words{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["first words","last words"]
+## html-item-img-caption copy="- <img src=\"a.png\"> caption words" visible=0 deleteBack=true
+## html-item-img-caption  source="- <img src=\"a.png\"> caption words\n- other\n"
+   selected="caption words" images=0 posted=range
+   written="{S}\n- <img src=\"a.png\"> caption words\n- other\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["caption words","other"]
+## html-item-two-tags copy="other words" visible=0 deleteBack=true
+## html-item-two-tags  source="- <img src=\"a.png\">\n  <img src=\"a.png\">\n- other words\n"
+   selected="other words" images=0 posted=range
+   written="- <img src=\"a.png\">\n  <img src=\"a.png\">{S}\n- other words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["BADGE(LI)"]
+## html-alert-list copy="item words" visible=0 deleteBack=true
+## html-alert-list  source="> [!NOTE]\n> - <img src=\"a.png\">\n> - item words here\n"
+   selected="item words" images=0 posted=range
+   written="> [!NOTE]\n> - <img src=\"a.png\">{S}\n> - item words{E} here\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["item words"]
+## html-alert-list-first copy="> - <img src=\"a.png\"> cap words" visible=0 deleteBack=true
+## html-alert-list-first  source="> [!NOTE]\n> intro words\n>\n> - <img src=\"a.png\"> cap words\n> - other\n"
+   selected="cap words" images=0 posted=range
+   written="{S}\n> [!NOTE]\n> intro words\n>\n> - <img src=\"a.png\"> cap words\n> - other\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["intro words"," cap words","other"]
+## html-alert-para copy="> see <img src=\"a.png\"> now words" visible=0 deleteBack=true
+## html-alert-para  source="> [!NOTE]\n> see <img src=\"a.png\"> now words\n"
+   selected="now words" images=0 posted=range
+   written="{S}\n> [!NOTE]\n> see <img src=\"a.png\"> now words\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## html-trailing copy="<img src=\"a.png\"> trailing words" visible=0 deleteBack=true
+## html-trailing  source="Intro.\n\n<img src=\"a.png\"> trailing words\n\nAfter.\n"
+   selected="trailing words" images=0 posted=range
+   written="Intro.\n\n{S}\n<img src=\"a.png\"> trailing words\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["trailing words"]
+## html-gt-attr copy="After words." visible=0 deleteBack=true
+## html-gt-attr  source="Intro.\n\n<img src=\"a.png\" alt=\"a > b\">\n\nAfter words.\n"
+   selected="After words." images=0 posted=range
+   written="Intro.\n\n<img src=\"a.png\" alt=\"a > b\">\n\n{S}\nAfter words.{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["After words."]
+## html-p-center copy="Intro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.\n" visible=0 deleteBack=true
+## html-p-center  source="Intro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.\n"
+   selected="Intro.\n\n\n\nAfter." images=1 posted=range
+   written="{S}\nIntro.\n\n<p align=\"center\"><img src=\"a.png\"></p>\n\nAfter.{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","After."]
+## html-a-wrap copy="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>" visible=0 deleteBack=true
+## html-a-wrap  source="Intro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n\nAfter.\n"
+   selected="Intro.\n\n\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n<a href=\"u.md\"><img src=\"a.png\"></a>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## html-kbd copy="<kbd>x</kbd> <img src=\"a.png\"> now words" visible=0 deleteBack=true
+## html-kbd  source="Intro.\n\n<kbd>x</kbd> <img src=\"a.png\"> now words\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n<kbd>x</kbd> <img src=\"a.png\"> now words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["x"," now words"]
+## html-pipe-cell copy="| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | cell words |" visible=0 deleteBack=true
+## html-pipe-cell  source="Intro.\n\n| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | cell words |\n"
+   selected="cell words" images=0 posted=range
+   written="Intro.\n\n{S}\n| A | B |\n| --- | --- |\n| <img src=\"a.png\"> | cell words |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["A","B","cell words"]
+## html-listtable copy=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::" visible=0 deleteBack=true
+## html-listtable  source=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n"
+   selected="cell words" images=0 posted=range
+   written="{S}\n:::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["cell words","other"]
+## html-listtable-across copy=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::" visible=0 deleteBack=true
+## html-listtable-across  source=":::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n"
+   selected="cell words\n\nother" images=0 posted=range
+   written="{S}\n:::{list-table}\n* - <img src=\"a.png\">\n  - cell words\n* - other\n  - <img src=\"a.png\">\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["cell words","other"]
+## html-div-block copy="After words." visible=0 deleteBack=true
+## html-div-block  source="Intro.\n\n<div>\n<img src=\"a.png\">\n</div>\n\nAfter words.\n"
+   selected="After words." images=0 posted=range
+   written="Intro.\n\n<div>\n<img src=\"a.png\">\n</div>\n{S}\n\nAfter words.{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## html-own-crlf copy="Intro.\r\n\r\n> <img src=\"a.png\">" visible=0 deleteBack=true
+## html-own-crlf  source="Intro.\r\n\r\n> <img src=\"a.png\">\r\n\r\nAfter.\r\n"
+   selected="Intro.\n\n" images=1 posted=range
+   written="{S}\r\nIntro.\r\n\r\n> <img src=\"a.png\">\r\n{E}\r\n\r\n\r\n\r\nAfter.\r\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## html-own-list-end copy="first\n- <img src=\"a.png\">" visible=0 deleteBack=true
+## html-own-list-end  source="Intro.\n\n- first\n- <img src=\"a.png\">\n- last\n"
+   selected="first\n\n\n\n" images=1 posted=range
+   written="Intro.{S}\n\n- first\n- <img src=\"a.png\">\n- last\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","last"]
+## html-own-list-start copy="last" visible=0 deleteBack=true
+## html-own-list-start  source="Intro.\n\n- first\n- <img src=\"a.png\">\n- last words\n"
+   selected="last" images=0 posted=range
+   written="Intro.\n\n- first\n- <img src=\"a.png\">{S}\n- last{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["last"]
+## html-own-nested copy="top" visible=0 deleteBack=true
+## html-own-nested  source="Intro.\n\n- top\n  - <img src=\"a.png\">\n"
+   selected="top\n\n" images=0 posted=range
+   written="Intro.{S}\n\n- top{E}\n  - <img src=\"a.png\">\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["top"]
+## tick-url-words copy="now words" visible=2 deleteBack=true
+## tick-url-words  source="Intro.\n\n```{note}\nsee https://e.org/x now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee https://e.org/x {S}now words{E}\n```\n"
+   domSame=true pixelsSame=false plainSame=false
+   marks=["now words"]
+## tick-url-through copy="see https://e.org/x now" visible=1 deleteBack=true
+## tick-url-through  source="Intro.\n\n```{note}\nsee https://e.org/x now words\n```\n"
+   selected="see https://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee https://e.org/x now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x"," now"]
+## tick-angle-words copy="now words" visible=2 deleteBack=true
+## tick-angle-words  source="Intro.\n\n```{note}\nsee <https://e.org/x> now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee <https://e.org/x> {S}now words{E}\n```\n"
+   domSame=true pixelsSame=false plainSame=false
+   marks=["now words"]
+## tick-angle-through copy="see <https://e.org/x> now" visible=1 deleteBack=true
+## tick-angle-through  source="Intro.\n\n```{note}\nsee <https://e.org/x> now words\n```\n"
+   selected="see https://e.org/x now" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee <https://e.org/x> now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x"," now"]
+## tick-image-words copy="now words" visible=2 deleteBack=true
+## tick-image-words  source="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee ![x](a.png) {S}now words{E}\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["now words"]
+## tick-image-through copy="see ![x](a.png) now" visible=1 deleteBack=true
+## tick-image-through  source="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n"
+   selected="see  now" images=1 posted=range
+   written="Intro.{S}\n\n```{note}\nsee ![x](a.png) now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see "," now"]
+## tick-htmlimg-words copy="see <img src=\"a.png\"> now words" visible=0 deleteBack=true
+## tick-htmlimg-words  source="Intro.\n\n```{note}\nsee <img src=\"a.png\"> now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-htmlimg-through copy="see <img src=\"a.png\"> now words" visible=0 deleteBack=true
+## tick-htmlimg-through  source="Intro.\n\n```{note}\nsee <img src=\"a.png\"> now words\n```\n"
+   selected="see  now" images=1 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-label-words copy="see ![label] now words" visible=0 deleteBack=true
+## tick-label-words  source="Intro.\n\n```{note}\nsee ![label] now words\n```\n\n[label]: a.png\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![label] now words\n```\n{E}\n\n[label]: a.png\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-label-through copy="see ![label] now words" visible=0 deleteBack=true
+## tick-label-through  source="Intro.\n\n```{note}\nsee ![label] now words\n```\n\n[label]: a.png\n"
+   selected="see  now" images=1 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![label] now words\n```\n{E}\n\n[label]: a.png\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-parens-words copy="see ![a](x_(1).png) now words" visible=0 deleteBack=true
+## tick-parens-words  source="Intro.\n\n```{note}\nsee ![a](x_(1).png) now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![a](x_(1).png) now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-parens-through copy="see ![a](x_(1).png) now words" visible=0 deleteBack=true
+## tick-parens-through  source="Intro.\n\n```{note}\nsee ![a](x_(1).png) now words\n```\n"
+   selected="see  now" images=1 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![a](x_(1).png) now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-nested-words copy="see ![a [b] c](a.png) now words" visible=0 deleteBack=true
+## tick-nested-words  source="Intro.\n\n```{note}\nsee ![a [b] c](a.png) now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![a [b] c](a.png) now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-nested-through copy="see ![a [b] c](a.png) now words" visible=0 deleteBack=true
+## tick-nested-through  source="Intro.\n\n```{note}\nsee ![a [b] c](a.png) now words\n```\n"
+   selected="see  now" images=1 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![a [b] c](a.png) now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-linkimg-words copy="[docs](b.md) ![x](a.png) now words" visible=0 deleteBack=true
+## tick-linkimg-words  source="Intro.\n\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["docs"," now words"]
+## tick-linkimg-through copy="[docs](b.md) ![x](a.png) now words" visible=0 deleteBack=true
+## tick-linkimg-through  source="Intro.\n\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n"
+   selected="docs  now" images=1 posted=range
+   written="Intro.\n\n{S}\n```{note}\n[docs](b.md) ![x](a.png) now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["docs"," now words"]
+## tick-code-words copy="now words" visible=2 deleteBack=true
+## tick-code-words  source="Intro.\n\n```{note}\nsee `![x](a.png)` now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee `![x](a.png)` {S}now words{E}\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["now words"]
+## tick-code-through copy="see `![x](a.png)` now" visible=1 deleteBack=true
+## tick-code-through  source="Intro.\n\n```{note}\nsee `![x](a.png)` now words\n```\n"
+   selected="see ![x](a.png) now" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee `![x](a.png)` now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","![x](a.png)"," now"]
+## tick-www-words copy="now words" visible=2 deleteBack=true
+## tick-www-words  source="Intro.\n\n```{note}\nsee www.example.com now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee www.example.com {S}now words{E}\n```\n"
+   domSame=true pixelsSame=false plainSame=false
+   marks=["now words"]
+## tick-www-through copy="see www.example.com now" visible=1 deleteBack=true
+## tick-www-through  source="Intro.\n\n```{note}\nsee www.example.com now words\n```\n"
+   selected="see www.example.com now" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee www.example.com now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","www.example.com"," now"]
+## tick-email-words copy="now words" visible=2 deleteBack=true
+## tick-email-words  source="Intro.\n\n```{note}\nsee ada@example.com now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee ada@example.com {S}now words{E}\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["now words"]
+## tick-email-through copy="see ada@example.com now" visible=1 deleteBack=true
+## tick-email-through  source="Intro.\n\n```{note}\nsee ada@example.com now words\n```\n"
+   selected="see ada@example.com now" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee ada@example.com now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ada@example.com now"]
+## tick-linktext-words copy="now words" visible=2 deleteBack=true
+## tick-linktext-words  source="Intro.\n\n```{note}\nsee [https://e.org/x docs](b.md) now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n```{note}\nsee [https://e.org/x docs](b.md) {S}now words{E}\n```\n"
+   domSame=true pixelsSame=false plainSame=false
+   marks=["now words"]
+## tick-linktext-through copy="see [https://e.org/x docs](b.md) now" visible=1 deleteBack=true
+## tick-linktext-through  source="Intro.\n\n```{note}\nsee [https://e.org/x docs](b.md) now words\n```\n"
+   selected="see https://e.org/x docs now" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee [https://e.org/x docs](b.md) now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x docs"," now"]
+## tick-url-end copy="see https://e.org/x" visible=1 deleteBack=true
+## tick-url-end  source="Intro.\n\n```{note}\nsee https://e.org/x now words\n```\n"
+   selected="see https://e.org/x" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\nsee https://e.org/x{E} now words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x"]
+## tick-url-start copy="e.org/x now" visible=1 deleteBack=true
+## tick-url-start  source="Intro.\n\n```{note}\nsee https://e.org/x now words\n```\n"
+   selected="e.org/x now" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee https://e.org/x now{E} words\n```\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x"," now"]
+## tick-image-end copy="see ![x](a.png)" visible=1 deleteBack=true
+## tick-image-end  source="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n```{note}\nsee ![x](a.png){E} now words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see"]
+## tick-image-start copy="![x](a.png) now" visible=2 deleteBack=true
+## tick-image-start  source="Intro.\n\n```{note}\nsee ![x](a.png) now words\n```\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n```{note}\nsee {S}![x](a.png) now{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["now"]
+## tick-image-alone copy="Intro.\n\n```{note}\n![x](a.png)" visible=0 deleteBack=true
+## tick-image-alone  source="Intro.\n\n```{note}\n![x](a.png)\n```\n"
+   selected="Intro.\n\nNote\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n```{note}\n![x](a.png)\n```\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## tick-image-line2 copy="one words\n![x](a.png)" visible=1 deleteBack=true
+## tick-image-line2  source="Intro.\n\n```{note}\none words\n![x](a.png)\n```\n"
+   selected="one words " images=1 posted=range
+   written="Intro.{S}\n\n```{note}\none words\n![x](a.png){E}\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["one words"]
+## tick-htmlimg-end copy="see <img src=\"a.png\"> now words" visible=0 deleteBack=true
+## tick-htmlimg-end  source="Intro.\n\n```{note}\nsee <img src=\"a.png\"> now words\n```\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee <img src=\"a.png\"> now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now words"]
+## tick-htmlimg-own copy="Intro." visible=0 deleteBack=true
+## tick-htmlimg-own  source="Intro.\n\n```{note}\n<img src=\"a.png\">\n```\n"
+   selected="Intro.\n\n" images=0 posted=range
+   written="{S}\nIntro.{E}\n\n```{note}\n<img src=\"a.png\">\n```\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## tick-htmlimg-item copy="one" visible=1 deleteBack=true
+## tick-htmlimg-item  source="Intro.\n\n```{note}\n- one\n- <img src=\"a.png\">\n```\n"
+   selected="one\n\n" images=0 posted=range
+   written="Intro.{S}\n\n```{note}\n- one{E}\n- <img src=\"a.png\">\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["one"]
+## tick-lt-url copy="see https://e.org/x\n  - cell words" visible=1 deleteBack=true
+## tick-lt-url  source="Intro.\n\n```{list-table}\n* - see https://e.org/x\n  - cell words\n```\n"
+   selected="see https://e.org/x\n\ncell words" images=0 posted=range
+   written="Intro.{S}\n\n```{list-table}\n* - see https://e.org/x\n  - cell words{E}\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x","cell words"]
+## tick-lt-words copy="```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```" visible=0 deleteBack=true
+## tick-lt-words  source="Intro.\n\n```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```\n"
+   selected="cell words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{list-table}\n* - <img src=\"a.png\">\n  - cell words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["cell words"]
+## tick-lt-image copy="words\n  - ![x](a.png)" visible=0 deleteBack=true
+## tick-lt-image  source="Intro.\n\n```{list-table}\n* - words\n  - ![x](a.png)\n```\n"
+   selected="words\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n```{list-table}\n* - words\n  - ![x](a.png)\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words"]
+## fn-words-url copy="[^1]: see https://e.org/x and more words" visible=0 deleteBack=true
+## fn-words-url  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see https://e.org/x and more words\n"
+   selected="more words" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see https://e.org/x and more words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-words-image copy="[^1]: see ![x](a.png) and more words" visible=0 deleteBack=true
+## fn-words-image  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see ![x](a.png) and more words\n"
+   selected="more words" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see ![x](a.png) and more words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-words-htmlimg copy="[^1]: see <img src=\"a.png\"> and more words" visible=0 deleteBack=true
+## fn-words-htmlimg  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see <img src=\"a.png\"> and more words\n"
+   selected="more words" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see <img src=\"a.png\"> and more words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-through-url copy="[^1]: see https://e.org/x and more words" visible=0 deleteBack=true
+## fn-through-url  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see https://e.org/x and more words\n"
+   selected="see https://e.org/x and" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see https://e.org/x and more words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-through-image copy="[^1]: see ![x](a.png) and more words" visible=0 deleteBack=true
+## fn-through-image  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: see ![x](a.png) and more words\n"
+   selected="see " images=1 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: see ![x](a.png) and more words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-plain copy="[^1]: The first note." visible=0 deleteBack=true
+## fn-plain  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: The first note.\n"
+   selected="first note" images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: The first note.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-onetoken-word copy="[^1]: Word." visible=0 deleteBack=true
+## fn-onetoken-word  source="Intro words[^1].\n\nMiddle text.\n\n[^1]: Word.\n"
+   selected="Word." images=0 posted=range
+   written="Intro words[^1].\n\nMiddle text.\n\n{S}\n[^1]: Word.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## fn-ref-in-para-url copy="now words" visible=0 deleteBack=true
+## fn-ref-in-para-url  source="Intro.\n\nsee https://e.org/x[^1] now words\n\n[^1]: Note.\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\nsee https://e.org/x[^1] {S}now words{E}\n\n[^1]: Note.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now words"]
+## fn-ref-through copy="see https://e.org/x[^1] now" visible=0 deleteBack=true
+## fn-ref-through  source="Intro.\n\nsee https://e.org/x[^1] now words\n\n[^1]: Note.\n"
+   selected="see https://e.org/x1 now" images=0 posted=range
+   written="Intro.{S}\n\nsee https://e.org/x[^1] now{E} words\n\n[^1]: Note.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x","1"," now"]
+## fn-lazy copy="para words\n[^1]: like this.\n" visible=undefined deleteBack=undefined
+## fn-lazy  source="para words\n[^1]: like this.\n"
+   selected="para words" images=0 posted=range
+   ERROR The comment cannot be placed here.
+## fn-image-label copy="    Second ![a](a.png) plain words" visible=0 deleteBack=true
+## fn-image-label  source="x[^1]\n\n[^1]: First.\n\n    Second ![a](a.png) plain words\n"
+   selected="plain words" images=0 posted=range
+   written="x[^1]\n\n{S}\n[^1]: First.\n\n    Second ![a](a.png) plain words\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## Q-deeper-first copy="deeper" visible=0 deleteBack=true
+## Q-deeper-first  source="Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n"
+   selected="deeper" images=0 posted=range
+   written="Intro.{S}\n\n> > deeper{E} words\n> [^1]: like this.\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["deeper"]
+## Q-deeper-like copy="like" visible=0 deleteBack=true
+## Q-deeper-like  source="Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n"
+   selected="like" images=0 posted=range
+   written="Intro.\n\n> > deeper words{S}\n> [^1]: like{E} this.\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["[^1]: like"]
+## Q-deeper-both copy="deeper words\n> [^1]: like this." visible=0 deleteBack=true
+## Q-deeper-both  source="Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n"
+   selected="deeper words [^1]: like this." images=0 posted=range
+   written="Intro.{S}\n\n> > deeper words\n> [^1]: like this.{E}\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["deeper words\n[^1]: like this."]
+## Q-deeper-lazy copy="lazy more" visible=0 deleteBack=true
+## Q-deeper-lazy  source="> > deeper words\n> lazy more words\n"
+   selected="lazy more" images=0 posted=range
+   written="> > deeper words{S}\n> lazy more{E} words\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["lazy more"]
+## Q-deeper-url copy="lazy more" visible=0 deleteBack=true
+## Q-deeper-url  source="> > deeper https://e.org/x words\n> lazy more words\n"
+   selected="lazy more" images=0 posted=range
+   written="> > deeper https://e.org/x words{S}\n> lazy more{E} words\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["lazy more"]
+## Q-deeper-image copy="like" visible=0 deleteBack=true
+## Q-deeper-image  source="> > deeper ![x](a.png) words\n> [^1]: like this.\n"
+   selected="like" images=0 posted=range
+   written="> > deeper ![x](a.png) words{S}\n> [^1]: like{E} this.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["[^1]: like"]
+## Q-deeper-ref copy="deeper" visible=0 deleteBack=true
+## Q-deeper-ref  source="> > deeper words\n> [r]: like this\n"
+   selected="deeper" images=0 posted=range
+   written="{S}\n> > deeper{E} words\n> [r]: like this\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["deeper"]
+## Q-url-lazy copy="words here" visible=0 deleteBack=true
+## Q-url-lazy  source="> first words\nlazy https://e.org/x words here\n"
+   selected="words here" images=0 posted=range
+   written="> first words\nlazy https://e.org/x {S}words here{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["words here"]
+## Q-image-words copy="quote words" visible=0 deleteBack=true
+## Q-image-words  source="> see ![x](a.png) quote words\n"
+   selected="quote words" images=0 posted=range
+   written="> see ![x](a.png) {S}quote words{E}\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["quote words"]
+## Q-two-lines-url copy="quote words" visible=0 deleteBack=true
+## Q-two-lines-url  source="> see https://e.org/x\n> quote words\n"
+   selected="quote words" images=0 posted=range
+   written="> see https://e.org/x{S}\n> quote words{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["quote words"]
+## Q-wrapped-image copy="> see ![load\n> graph](a.png) quote words" visible=0 deleteBack=true
+## Q-wrapped-image  source="> see ![load\n> graph](a.png) quote words\n"
+   selected="quote words" images=0 posted=range
+   written="{S}\n> see ![load\n> graph](a.png) quote words\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see "," quote words"]
+## Q-wrapped-image-through copy="> see ![load\n> graph](a.png) quote words" visible=0 deleteBack=true
+## Q-wrapped-image-through  source="> see ![load\n> graph](a.png) quote words\n"
+   selected="see " images=1 posted=range
+   written="{S}\n> see ![load\n> graph](a.png) quote words\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see "," quote words"]
+## Q-list-wrapped-image copy="- see ![load" visible=0 deleteBack=true
+## Q-list-wrapped-image  source="- see ![load\n  graph](a.png) item words\n- other\n"
+   selected="item words" images=0 posted=range
+   written="{S}\n- see ![load\n  graph](a.png) item words\n- other\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see "," item words","other"]
+## Q-table copy="> | A | B |\n> | --- | --- |\n> | see https://e.org/x | cell words |" visible=0 deleteBack=true
+## Q-table  source="> | A | B |\n> | --- | --- |\n> | see https://e.org/x | cell words |\n"
+   selected="cell words" images=0 posted=range
+   written="{S}\n> | A | B |\n> | --- | --- |\n> | see https://e.org/x | cell words |\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["A","B","see ","https://e.org/x","cell words"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
