@@ -1,0 +1,55 @@
+## sp-note copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## sp-note  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## sp-warning-img-only copy="Intro.\n\n:::{warning}\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## sp-warning-img-only  source="Intro.\n\n:::{warning}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="Intro.\n\nWarning\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n:::{warning}\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## sp-dropdown copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## sp-dropdown  source="Intro.\n\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Open","words first"]
+## sp-tab copy=":::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## sp-tab  source="Intro.\n\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["One","words first"]
+## sp-card copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## sp-card  source="Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## sp-quote-in-note copy="words first\n\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## sp-quote-in-note  source="Intro.\n\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## sp-main-note-table copy="words first\n\n| H | I |\n| - | - |\n| y | cell words" visible=0 deleteBack=true
+## sp-main-note-table  source="Intro.\n\n:::{note}\nwords first\n\n| H | I |\n| - | - |\n| y | cell words |\n:::\n\nAfter.\n"
+   selected="words first\n\nH\tI\ny\tcell words" images=0 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n| H | I |\n| - | - |\n| y | cell words{E} |\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","H","I","y","cell words"]
+## sp-main-note-quote copy="words first\n\n> quoted words" visible=0 deleteBack=true
+## sp-main-note-quote  source="Intro.\n\n:::{note}\nwords first\n\n> quoted words\n:::\n\nAfter.\n"
+   selected="words first\n\nquoted words" images=0 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n> quoted words{E}\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","quoted words"]
+## sp-main-note-heading copy="words first\n\n- item a\n\n  second part" visible=0 deleteBack=true
+## sp-main-note-heading  source="Intro.\n\n:::{note}\nwords first\n\n- item a\n\n  second part\n:::\n\nAfter.\n"
+   selected="words first\n\nitem a\n\nsecond part" images=0 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n- item a\n\n  second part{E}\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","item a","second part"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
