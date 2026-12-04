@@ -1,0 +1,57 @@
+## m-percent copy="(native copy)" visible=undefined deleteBack=undefined
+## m-percent  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n% a comment\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=undefined
+   ERROR page.fill: Timeout 30000ms exceeded.
+## m-html-comment copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-html-comment  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- hidden -->\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n<!-- hidden -->\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px"]
+## m-target copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-target  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n(tgt)=\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n(tgt)=\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px"]
+## m-target-above copy="words first\n\n(tgt)=\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-target-above  source="Intro.\n\n:::{note}\nwords first\n\n(tgt)=\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n(tgt)=\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px"]
+## m-percent-above copy="(native copy)" visible=undefined deleteBack=undefined
+## m-percent-above  source="Intro.\n\n:::{note}\nwords first\n\n% a comment\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=undefined
+   ERROR page.fill: Timeout 30000ms exceeded.
+## m-heading-above copy="words first\n\n### Title\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-heading-above  source="Intro.\n\n::::{card}\nwords first\n\n### Title\n<img src=\"a.png\" alt=\"alt\">\n::::\n\nAfter.\n"
+   selected="words first\n\nTitle\n" images=1 posted=range
+   written="Intro.\n\n{S}\n::::{card}\nwords first\n\n### Title\n<img src=\"a.png\" alt=\"alt\">\n::::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","Title","IMG(alt) solid 4px"]
+## m-option-above copy="Intro.\n\n:::{note}\n:class: tip\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-option-above  source="Intro.\n\n:::{note}\n:class: tip\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="Intro.\n\nNote\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n:::{note}\n:class: tip\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG(alt) solid 4px"]
+## m-card-header-words copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-card-header-words  source="Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody words\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody words\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px","Body words"]
+## m-alert-then-more copy="words first\n>\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-alert-then-more  source="Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n>\n> more words\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.{S}\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n> {E}\n>\n> more words\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px"]
+## m-alert-img-only copy="Intro.\n\n> [!TIP]\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-alert-img-only  source="Intro.\n\n> [!TIP]\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n"
+   selected="Intro.\n\nTip\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n> [!TIP]\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","IMG(alt) solid 4px"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
