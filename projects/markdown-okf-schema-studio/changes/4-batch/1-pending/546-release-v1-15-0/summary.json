@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release v1.15.0",
+  "summary": "Publish 1.15.0 after pull request 607: comment threads in the Markdown file, the dompurify security update and the feature clip.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a34ccdfefed1215093b7d7f42c8ae261179c45ec9a5d5e3ff207fa00a62133f1",
+    "02-answers.md": "9d94a70080af37e9b76b484204640360a408ddfc138d8f057fb2a557c43f025c",
+    "03-change-spec.md": "dfe9d4e52909b5af6466f5adc10ece744a51c967948a485e6539de4bdcaf8829",
+    "intake/request.md": "003ccc2da33c75fe2590eab97d978b289822def1749fea166073d0db050578b4"
+  },
+  "summarized": "2026-12-04T11:21:34Z"
+}
