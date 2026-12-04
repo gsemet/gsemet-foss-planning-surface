@@ -59,3 +59,12 @@ inspector-approved.
 7. The clip: all eight changes of CR-543's `work/clip-answer-1.md` are open.
 8. `main`'s push run 47280337900 failed in `integration (1)` (`checkbox-toggle`, webview timeout);
    the Chief of Staff re-ran it. If it fails again, debug it in this change.
+
+## Amendment: cut short (2026-12-04, the owner)
+
+Scope is now: the image and URL fixes, whatever else is already no worse than `main` (`f2fb635`),
+and the clip. Stop the sweep. Wherever a placement, a "Copy as Markdown" result or what a plain
+Markdown reader shows is still worse than `main`, return to `main`'s behaviour there; no further
+improvement is attempted. What stays unfixed is named in the PR body, in the user documentation
+where a user meets it, and listed with source text in the hand-back and in `04-leftovers.md` of this
+folder.

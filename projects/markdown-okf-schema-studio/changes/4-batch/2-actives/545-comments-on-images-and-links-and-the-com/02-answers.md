@@ -21,3 +21,11 @@ la release après"
    definition list, the cell editor showing raw markers.
 6. Ordinary text in such a four-space later paragraph is not an accepted limit: fix it; where no safe
    place exists, hand back blocked with the source text.
+
+## The owner cuts the work short (2026-12-04)
+
+Verbatim: "Oui coupe court, note en CR ce qui reste à fixer. Il faut finir, livrer et releaser rapidement"
+
+Given in answer to the Chief of Staff's offer: stop the comparison sweep now, return to `main`'s
+behaviour wherever a placement is still worse, keep the image and URL fixes, deliver; the highlight of
+some edge cases stays wider than the selected text, to be taken up later.
