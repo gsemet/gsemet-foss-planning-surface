@@ -1,0 +1,688 @@
+[
+ {
+  "name": "f-note",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-xaE6HJ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-note-img-only",
+  "source": "Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\nNote\n\n",
+   "images": 1
+  },
+  "copy": "Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\nIntro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-0xcpFC/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro.",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-alert-img-only",
+  "source": "Intro.\n\n> [!NOTE]\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\nNote\n\n",
+   "images": 1
+  },
+  "copy": "Intro.\n\n> [!NOTE]\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\nIntro.\n\n> [!NOTE]\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note simple\" data-okf-github-alert=\"true\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<aside class=\"admonition note simple\" data-okf-github-alert=\"true\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-O2yiQd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro.",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-alert",
+  "source": "Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n>\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note simple\" data-okf-github-alert=\"true\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note simple\" data-okf-github-alert=\"true\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-09SUTb/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-warning",
+  "source": "Intro.\n\n:::{warning}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{warning}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition warning\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Warning</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition warning\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Warning</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-JTur9s/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-dropdown",
+  "source": "Intro.\n\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<details class=\"admonition dropdown\" open=\"\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><summary class=\"admonition-title\">Open</summary><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/a.png\" alt=\"alt\"></p></details>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<details class=\"admonition dropdown\" open=\"\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><summary class=\"admonition-title\">Open</summary><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/a.png\" alt=\"alt\"></p></details>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-N1OSRd/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Open",
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-tab",
+  "source": "Intro.\n\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-tab-set\" data-myst-tab-group=\"tab\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-tab-list\" role=\"tablist\"><button class=\"myst-tab\" type=\"button\" role=\"tab\" id=\"myst-tab-3-0\" aria-controls=\"myst-tabpanel-3-0\" aria-selected=\"true\" tabindex=\"0\">One</button></div><div class=\"myst-tab-panel\" role=\"tabpanel\" id=\"myst-tabpanel-3-0\" aria-labelledby=\"myst-tab-3-0\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/a.png\" alt=\"alt\"></p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-tab-set\" data-myst-tab-group=\"tab\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-tab-list\" role=\"tablist\"><button class=\"myst-tab\" type=\"button\" role=\"tab\" id=\"myst-tab-4-0\" aria-controls=\"myst-tabpanel-4-0\" aria-selected=\"true\" tabindex=\"0\">One</button></div><div class=\"myst-tab-panel\" role=\"tabpanel\" id=\"myst-tabpanel-4-0\" aria-labelledby=\"myst-tab-4-0\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/a.png\" alt=\"alt\"></p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-PORWwH/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "One",
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-card",
+  "source": "Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/a.png\" alt=\"alt\"></p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/a.png\" alt=\"alt\"></p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-VToVxt/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "f-card-header",
+  "source": "Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-header\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/a.png\" alt=\"alt\"></p></div><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">Body</p></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-card myst-grid-card\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-card-header\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/a.png\" alt=\"alt\"></p></div><div class=\"myst-grid-card-body\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">Body</p></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-Cguzm0/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px",
+   "Body"
+  ]
+ },
+ {
+  "name": "f-grid-item",
+  "source": "Intro.\n\n::::{grid}\n:::{grid-item}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n::::{grid}\n:::{grid-item}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<div class=\"myst-grid\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-row myst-grid-xs-1 myst-grid-sm-1 myst-grid-md-1 myst-grid-lg-1\"><div class=\"myst-grid-item\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/a.png\" alt=\"alt\"></p></div></div></div>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<div class=\"myst-grid\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><div class=\"myst-grid-row myst-grid-xs-1 myst-grid-sm-1 myst-grid-md-1 myst-grid-lg-1\"><div class=\"myst-grid-item\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/a.png\" alt=\"alt\"></p></div></div></div>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-ij6ypf/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "x-note-more",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nmore\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\nmore\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "x-quote-in-note",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n> {E}\n:::\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/a.png\" alt=\"alt\"></p>\n</blockquote></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/a.png\" alt=\"alt\"></p>\n\n</blockquote></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-FZXxqz/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "x-list-in-note",
+  "source": "Intro.\n\n:::{note}\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n  <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n  {E}\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "x-list-top",
+  "source": "Intro.\n\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n\n- next\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n  <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n  {E}\n\n- next\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "x-top",
+  "source": "Intro.\n\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\" data-sphinx-preview-figure=\"\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/a.png\" alt=\"alt\"></p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">words first</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\" data-sphinx-preview-figure=\"\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/a.png\" alt=\"alt\"></p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EMd9bD/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "w-comment-above",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\ncomment\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt\">\n{E}\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "w-math-above",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n$$\na = b\n$$\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\na = b\n",
+   "images": 1
+  },
+  "copy": "words first\n\n$$\na = b\n$$\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n$$\na = b\n$$\n<img src=\"a.png\" alt=\"alt\">{E}\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "w-linkdef-two-above",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt\">\n{E}\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "w-linkdef-title-after",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[l]: b.md\n\"title\"\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n[l]: b.md\n\"title\"\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "w-footnote-two-after",
+  "source": "Intro.\n\n:::{note}\nwords first[^1]\n\n<img src=\"a.png\" alt=\"alt\">\n\n[^1]: first\n    second\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first1\n\n",
+   "images": 1
+  },
+  "copy": "words first[^1]\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first[^1]\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n[^1]: first\n    second\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "1",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-comment-after",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- c -->\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n<!-- c -->\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-comment-after-noblank",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n<!-- c -->\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n<!-- c -->\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-EXkFVQ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-comment-after-alert",
+  "source": "Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n>\n> <!-- c -->\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n>\n> <img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n> {E}\n>\n> <!-- c -->\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-comment-after-card",
+  "source": "Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- c -->\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n<!-- c -->\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-comment-above-blank",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<!-- c -->\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\ncomment\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<!-- c -->\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\n{S}\n:::{note}\nwords first\n\n<!-- c -->\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><div class=\"okf-comment\" data-okf-comment-kind=\"comment\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><span class=\"okf-chip\" role=\"button\" tabindex=\"0\" title=\"c\" aria-expanded=\"false\">comment</span><div class=\"okf-comment-body\" hidden=\"\" data-okf-tag=\"&lt;!-- --&gt;\">c</div></div><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/a.png\" alt=\"alt\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">words first</p><div class=\"okf-comment\" data-okf-comment-kind=\"comment\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><span class=\"okf-chip\" role=\"button\" tabindex=\"0\" title=\"c\" aria-expanded=\"false\">comment</span><div class=\"okf-comment-body\" hidden=\"\" data-okf-tag=\"&lt;!-- --&gt;\">c</div></div><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\"><img src=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/a.png\" alt=\"alt\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///<home>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-pages/chromium-page-7Fv3Ms/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-percent-after",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n% hidden\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "(native copy)",
+  "error": "page.fill: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "c-target-after",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n(tgt)=\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n(tgt)=\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-index-after",
+  "source": "Intro.\n\n::::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::{index} term\n:::\n::::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n::::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n:::{index} term\n:::\n::::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ },
+ {
+  "name": "c-blockbreak-after",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n+++\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "words first\n\n",
+   "images": 1
+  },
+  "copy": "words first\n\n<img src=\"a.png\" alt=\"alt\">",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n+++\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "words first",
+   "IMG(alt) solid 4px"
+  ]
+ }
+]
