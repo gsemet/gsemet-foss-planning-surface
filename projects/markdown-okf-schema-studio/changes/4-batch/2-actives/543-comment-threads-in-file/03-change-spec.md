@@ -428,3 +428,21 @@ the tests, the acceptance criteria). Source: `02-answers.md`, Amendment 1.
 - Tests: for each container above, the written source, the unchanged render and the highlighted text,
   including the first-character case; one real VS Code or Chromium proof of a comment on text in a
   table cell. The feature clip shows the highlight on the cell's text only.
+
+## Rulings of the Chief of Staff, 2026-12-04 (under the owner's autonomy order)
+
+These win over any statement above that disagrees.
+
+1. **Backtick-fenced directives** (```` ```{note} ````, ```` ```{warning} ````, ```` ```{list-table} ````):
+   the markers go inline around exactly the selection. Studio's render is unchanged and the highlight
+   is exact. A plain Markdown reader already shows such a fence as raw source, so it also shows the
+   marker text: a known limit, stated in `REVIEW-226` S4, the user doc, the writing skill and the PR
+   body. The author's fence style is never rewritten and the range is not widened.
+2. **A selection end inside a code span, a role or inline math** (code is not altered): its marker goes
+   just outside that whole construct, and the highlight covers the whole construct. This applies in
+   every container (cell, list item, admonition, paragraph) and replaces widening to the top-level
+   block there. No marker ever goes inside the construct. Where no safe place exists outside it, hand
+   back blocked with the source text. Requirement, user doc, writing skill and tests say so.
+3. **`markdown-it`** as a direct dependency (`^14.3.1`, the copy the lock file already holds through
+   `myst-parser`) is allowed by this task (constitution, section 5). The PR body names it.
+4. The cell editor showing the raw markers stays as it is: a known gap in the PR body.
