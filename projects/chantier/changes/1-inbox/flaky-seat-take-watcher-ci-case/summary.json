@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Flaky CI case: seat take ends the other watcher",
+  "summary": "A CI case on seat take failed once and passed on rerun; find the cause and make it stable.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "3a37021c2e619e5e03797e8e5493a875bc6501d505e47b84d057534988d61ce8"
+  },
+  "summarized": "2026-12-04T01:25:36Z"
+}
