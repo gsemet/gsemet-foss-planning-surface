@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Flaky scenario case: surface_entry reads server.json",
+  "summary": "The scenario reads server.json with no Windows retry, so one case can fail on timing.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "a50cc47052b9faf6056127fb739b0f626fd49441f291ff176e24ee87cbd9c7f8"
+  },
+  "summarized": "2026-12-04T06:37:18Z"
+}
