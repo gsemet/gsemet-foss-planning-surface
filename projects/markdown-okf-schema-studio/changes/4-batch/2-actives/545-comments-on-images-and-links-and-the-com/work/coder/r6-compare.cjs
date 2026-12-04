@@ -168,7 +168,10 @@ async function commentKind(source, edge, own, text, record) {
     else if (exact(B)) kind = "BASE-EXACT-LOST";
     else if (!H.text) kind = B.text ? "NOTHING-NOW" : "both nothing";
     else if (!B.text) kind = "MORE (base nothing)";
-    else if (H.before >= B.before && H.after >= B.after) kind = H.before === B.before && H.after === B.after ? "same highlight" : "narrower";
+    else if (H.before >= B.before && H.after >= B.after) {
+      kind = H.before === B.before && H.after === B.after ? "same highlight"
+        : within(text, B.text) && !within(text, H.text) ? "LOSES-SELECTION" : "narrower";
+    }
     else kind = "MORE";
     if (!failed(head) && !failed(base) && plainShowsMarker(head) && !plainShowsMarker(base)) Object.assign(record, { plain: true });
     Object.assign(record, { base, head, shows: H.text, baseShows: B.text });
@@ -190,7 +193,7 @@ function copyKind(before, after, text) {
   if (after === null) return "COPY-NULL-NOW";
   if (before === null) return "COPY-base-null";
   if (a === b) return "same characters, blanks differ";
-  if (within(after, before)) return "narrower";
+  if (within(after, before)) return within(text, before) && !within(text, after) ? "COPY-LOSES-SELECTION" : "narrower";
   if (within(before, after)) return "COPY-MORE";
   return "COPY-OTHER";
 }
