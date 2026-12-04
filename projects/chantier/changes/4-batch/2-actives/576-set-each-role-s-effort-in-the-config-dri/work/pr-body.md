@@ -85,7 +85,7 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - A project's own review step is not a role: no effort is printed for it.
 - **UNVERIFIED:** the five accepted values against each host. T3 Code also lists `ultrathink`, which the check refuses.
 - On T3 Code a Driver passes `high` to a worker with no effort of its own, also for a model whose listed default is `medium` (an escalated Claude Opus 5.5): one value per host is recorded.
-- The time budget of the test suite is not established: the tests of the final code ran in 267 s on the machine used, and the previous code was not timed.
+- The time budget of the test suite is not established: the tests of the final code ran in 174 s on the machine used, and the previous code was not timed.
 - The long scenario was not run on Windows for this change; the pipeline's Ubuntu scenario job covers it.
 - The web board's Configuration page neither shows nor edits `effort`, and does not show Copilot's refusal.
 
@@ -102,6 +102,7 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - The cards that start agents (`foreman.md`, `stack-driver.md`, `chief-of-staff.md`, `topics/cr-workers.md`) say how the effort is passed; `roles.yaml` lists the new row in the briefs that need it.
 - Tests: shipped defaults, accepted and refused values, printed lines and the frozen record, a board save keeping an `effort` line, the Griller's `--effort`.
 - `playbook/lines.py`, `driver_prompt.py`: the worker effort on the `Team:` and `team:` lines; `evals/kit`: the `worker-effort` target.
+- Tests of the `Team:` line through `take`, `brief` and `handoff` on the three hosts, and the `worker-effort` target's values checked against the code's.
 - The size budgets of the Stack Driver's and Chief of Staff's start briefs rise by 100 bytes each (the new host row's name and the effort wording).
 
 ## Human decisions
