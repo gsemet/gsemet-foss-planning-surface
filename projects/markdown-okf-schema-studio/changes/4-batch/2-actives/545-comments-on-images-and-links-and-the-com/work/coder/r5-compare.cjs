@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawn, execFileSync } = require("node:child_process");
 const lib = require("./r5-lib.cjs");
+const judge = require("./r5-judge.cjs");
 const root = process.cwd();
 const OUT = path.join(__dirname, "..", "scratch", "r5-compare");
 
@@ -109,13 +110,16 @@ async function shard(index, count) {
       if (before !== after) {
         let kind;
         if (after === "REFUSED" || after.startsWith("ERROR")) kind = "LOST";
-        else if (before === "REFUSED") kind = (await highlight(source, after)) === wanted ? "refused before, exact now" : "refused before, placed now";
+        else if (before === "REFUSED") kind = (await judge.highlight(after)) === judge.wanted(words, i, j) ? "refused before, exact now" : "refused before, placed now";
         else {
-          const old = await highlight(source, before);
-          const now = await highlight(source, after);
+          // As the page highlights, and counting every text between the markers: exact by either.
+          const seen = judge.wanted(words, i, j);
+          const old = await judge.highlight(before);
+          const now = await judge.highlight(after);
+          const exact = (seen !== "" && old === seen) || (await highlight(source, before)) === wanted;
           const [a, b] = [range(before), range(after)];
-          if (old === wanted) kind = "E315-EXACT-DIFFERS";
-          else if (b.s >= a.s && b.e <= a.e) kind = now === wanted ? "narrower, exact now" : "narrower";
+          if (exact) kind = "E315-EXACT-DIFFERS";
+          else if (b.s >= a.s && b.e <= a.e) kind = now === seen ? "narrower, exact now" : "narrower";
           else kind = "OTHER";
           Object.assign(record, { old, now });
         }
