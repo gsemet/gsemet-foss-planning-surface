@@ -1,0 +1,4 @@
+platform win32, 20 s of reads against one writer process
+scenario surface_entry: {'seen': 42264, 'server pid': 42124, 'no server pid': 499}
+  its failures by type: {'PermissionError winerror=None': 359}
+chantier hub.state.read: {'server pid': 42623}
