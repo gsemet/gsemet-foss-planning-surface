@@ -105,6 +105,23 @@ and full outputs: `verifier/verify-71600ca.md` and `verifier/evidence/probes.txt
 
 The scratch repositories (`work/scratch/v2`) were removed. No background task was started.
 
+## 6. Description pass on the reposted body (302a676): PASS
+
+Only the description was judged; sections 1 to 3 and 5 stand and no gate was run. The failed pass is kept in
+`verifier/verify-302a676-description-pass-2.md`.
+Command: `gh pr view 573 -R gsemet/chantier --json body,headRefOid` -> head 302a67621c64127c0e8907a08921bbe561ec8d59.
+`diff work/pr-body.md work/verifier/pr-body-posted-3.md` -> one trailing blank line only.
+
+- Human decisions: one bullet (settable, Drivers at `medium`), the only item `02-answers.md` marks `(owner)` (effort-Q1).
+  The decisions taken for the owner are now under Autonomous decisions (`diff pr-body-posted-2.md pr-body-posted-3.md`).
+- Known gaps, Copilot `handoff` check: bullet present. `test_driver_prompt.py`: with `effort` None the line asserts only
+  that ` effort=None` is absent, as the bullet says.
+- Known gaps, topics: bullet present. `git grep -nE "agent and model" -- skills/chantier/references` -> `demo.md`,
+  `grill-critic-steps.md`, `grill-specify.md`, `retro-critic.md`, `retro-route.md` start the roles it names with no
+  effort (`configure.md` and `batch-plan-show.md` hits start no agent).
+- `gh pr checks 573` -> `just check` (ubuntu, macos, windows), `just eval-dry-run`, `just scenario (ubuntu-latest)` all `pass`.
+- Sections, order and fold read from the source (page not viewed); no `STALE` mark; no image.
+
 ## Verdict
 
 VERIFIED
