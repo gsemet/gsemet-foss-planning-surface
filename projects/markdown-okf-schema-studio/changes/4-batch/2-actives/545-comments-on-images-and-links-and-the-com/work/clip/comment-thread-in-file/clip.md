@@ -34,7 +34,7 @@ block. Studio and the text editor only react to the file.
 | Cards | none |
 | Logo | top right |
 | Setting filmed | `markdownOkfSchemaStudio.comments.authorName`: `Reviewer` (the kit's profile) |
-| Clip-only settings | `window.zoomLevel` 1; no scrollbar and no overview ruler in the text editor; a style added at the take that hides the scrollbars of the Studio page and of the thread popover (no product change) |
+| Clip-only settings | `window.zoomLevel` 1; `editor.lineHeight` 17 (the whole thread block stays above the caption); no scrollbar and no overview ruler in the text editor; a style added at the take that hides the scrollbars of the Studio page and of the thread popover (no product change) |
 | Filmed on | Windows, VS Code 1.147.0 (the kit's pinned version), extension VSIX built from the branch |
 | Stage | `stage/checkout-timing.md`: a short spec with a table of time budgets (step, backend or frontend, budget); the text editor on the left, Studio on the right in equal panes, reading mode; no comment at frame 0 |
 

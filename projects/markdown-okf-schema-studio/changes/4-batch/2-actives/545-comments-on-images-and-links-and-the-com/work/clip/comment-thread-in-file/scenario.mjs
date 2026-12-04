@@ -16,6 +16,8 @@ export const open = ["checkout-timing.md"];
 /** Over the kit's profile: larger text, and no scrollbar or overview ruler in the text editor. */
 export const settings = {
   "window.zoomLevel": 1,
+  // The whole thread block (three comments, 27 lines with the wraps) stays above the caption.
+  "editor.lineHeight": 17,
   "editor.scrollbar.vertical": "hidden",
   "editor.scrollbar.horizontal": "hidden",
   "editor.overviewRulerBorder": false,
