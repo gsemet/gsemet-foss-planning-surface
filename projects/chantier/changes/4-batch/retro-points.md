@@ -1,47 +1,37 @@
-# Retro points: batch-33, CR-563 to CR-571
+# Retro points: batch-33, CR-572 to CR-579
 
-- [chantier] A stack top whose local long gate was only carried from a head without the CR below was shown `passed`, and the stack-ready ask went out on it although the project's AGENTS.md asks a real run at the top's head: when a project rule asks the top a local run, `status` and `next` say it is still owed while the pass is carried across a new CR below.
-  - evidence: events.jsonl 3490 (ask A-19), 3491 (take stack 19), 3494 (gate CR-571 pass b0ee214); 3-done/571-*/work/gates/20261203-162208.log
+- [chantier] The owner's goal was one stack ready to merge, and the stack was asked as partial stacks four times before it was complete (A-22 to A-25), then complete twice (A-26, A-27, after take-backs): when the owner's order names one whole stack, `next` holds the partial stack-ready ask.
+  - evidence: events.jsonl 3833, 3904, 3991, 4093, 4221, 4370
   - home: next: or state line
-  - count: 1 ask held by the Chief of Staff, 1 extra stack driver and gate run
+  - count: 4 partial asks
   - why not code: it is code
-- [chantier] Drivers hand back with `--no-gate`, citing AGENTS.md's sentence on the pipeline job, for a CR that owes the local Windows run, or on CRs "to stack above" that never did: CR-571 was taken back for a second Driver, and CR-566 merged with no full local Windows long gate. `handback` and `judge` say the local run is owed unless a CR stands above it in a forge stack.
-  - evidence: events.jsonl 3399 (CR-571 hand-back), 3405 (take CR-571); STATUS.md and `status`, CR-566 line (long gate exempt)
-  - home: refusal
-  - count: 2 CRs
-  - why not code: it is code
-- [chantier] `next stack --lease <n>`, which the stack-driver card writes, answers `error: unknown CR stack in batch batch-33`: the command accepts `stack`, or the card drops it.
-  - evidence: events.jsonl 3348, 3499
-  - home: CLI
-  - count: 2 stack drivers reported it (leases 17 and 19)
-  - why not code: it is code
-- [chantier] A stack driver passes its stack lease to a CR's `ship` or `gate`, is told `claim lost … stop now`, and goes on after judging by itself that its own lease is live: the refusal says the lease number is the stack's and names the form to run.
-  - evidence: events.jsonl 2952, 3487, 3499
-  - home: refusal
-  - count: 3 times (leases 13, 18, 19)
-  - why not code: it is code
-- [chantier] An ended stack driver stays recorded and `next` says nothing due while `forge-stack show` fails its checks: `next` asks for `agents set stack -` once the stack driver has handed back.
-  - evidence: events.jsonl 3055 (take stack 14: check 2, missing #556 #555)
-  - home: next: or state line
-  - count: 1 stall seen
-  - why not code: it is code
-- [chantier] After a stack merged whole, `order merged` of the bottom CR says `restack owed` for the CR above, which the forge had already shown merged with it: no restack line for a CR the forge journal holds merged.
-  - evidence: forge-journal.jsonl (CR-571 landed with CR-570 at 2026-12-03T15:32:18Z); events.jsonl, `order merged` of CR-570 then CR-571
-  - home: next: or state line
-  - count: 1 stack merge
-  - why not code: it is code
-- [chantier] `help ci` tells a Driver to wait with `gh pr checks --watch`, which T3 Code forbids a delegated child: CR-566's Driver recorded a pipeline wait and ended, and the Foreman had to wake it. The T3 Code host row says how a Driver waits for CI.
-  - evidence: events.jsonl 3245, 3285 (wait w1 on CR-566)
-  - home: help topic
+- [chantier] CR-575's rounds were used up with the Verifier at NOT VERIFIED on two wording gaps in a proof document only, which became a blocked hand-back and a question: a wording-only gap in docs/proofs gets a card rule that the Driver fixes it without a counted round, or ships it as a known gap.
+  - evidence: events.jsonl 3729, 3730 (ask A-21); 3-done/575-*/work
+  - home: card line
   - count: 1 CR
-  - why not code: the host's wait rule is text the Driver reads
-- [chantier] refused `rm -rf "$B/$T"` and another `rm` on a variable path (Claude Code's removal safety check): the Verifier card says to remove scratch folders only by a literal absolute path, or not at all.
-  - evidence: 3-done/566-*/work/verifier/verify-ef8263c.md; 3-done/568-*/work (Verifier's report)
+  - why not code: the judgement of a wording gap is the agent's
+- [chantier] That CR-576's effort setting did not reach the workers (they ran at medium) was found only by the closing eval after the stack had been asked ready, costing rounds 4 and 5: a CR whose goal is a start setting of a host proves it, before ready, from a real start's recorded effort.
+  - evidence: events.jsonl 4221 (A-26), 4249; PR 578 (eval run 9 report); 3-done/576-*/work
   - home: card line
-  - count: 2 CRs
-  - why not code: the host refuses; the agent writes the command
-- [chantier] refused `rm -rf <work>/verifier/../scratch/e3` (Claude Code's removal safety check): scratch paths the CLI and cards give carry no `..`, and leftovers are left to the end of the CR.
-  - evidence: 3-done/570-*/work/verifier/refused-removal.log; events.jsonl 3453
+  - count: 1 CR, 2 extra rounds
+  - why not code: what proves a setting depends on the CR
+- [chantier] CR-579 merged short of its measured goal (a Driver still starts with 45,000 to 52,000 tokens of host text, target under 25,000): a specification's token target is set from a measure of the share chantier can remove, taken before the target is written.
+  - evidence: 3-done/579-*/ (specification, evidence/, PR body's known gaps)
   - home: card line
-  - count: 1 CR; scratch/e3 and e3b left
-  - why not code: the host refuses; the agent writes the command
+  - count: 1 CR, $10.18
+  - why not code: the specification's target is written by an agent
+- [project] The surface-board scenario check "another session's `seat take` ends A's watcher" fails on timing: a refused network request of the stopped board prints before the seat line, and the check reads the first line. Fix the check or the order of the watcher's lines.
+  - evidence: 3-done/579-*/evidence/debugger-surface-board-flakes.md, part 1; events.jsonl 4320, 4329, 4342, 4346
+  - home: CLI
+  - count: seen in CR-401, CR-456, CR-561, CR-570, CR-579
+  - why not code: it is code
+- [project] The scenario's `surface_entry` reads `server.json` with no Windows retry during a replace, so "one process serves the surface" fails at random: read it with the CLI's own `hub.state.read`.
+  - evidence: 3-done/579-*/evidence/debugger-surface-board-flakes.md, part 2; scenario/run_scenario.py
+  - home: CLI
+  - count: 359 PermissionError reads in a 20 s probe
+  - why not code: it is code
+- [project] CR-578 changed what the board's read data names as the phase after `ship`, and the scenario's expectation was found out of date only by the long gate: a ten-minute red run and one more commit.
+  - evidence: events.jsonl 4046; 3-done/578-*/work/gates/20261204-020018.log; commit 316efd8
+  - home: card line
+  - count: 1 red long gate
+  - why not code: which scenario checks a change touches is judged by the agent

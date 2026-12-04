@@ -29,3 +29,11 @@
   - critic, drop: the refused commands cost no ask, round or defect, and the refusal text already says how to proceed.
 - [chantier] refused `rm -rf <work>/verifier/../scratch/e3` (Claude Code's removal safety check).
   - critic, drop: one CR, and the only effect is scratch folders left in its unpublished work folder.
+
+## 2026-12-04: CR-572, CR-573, CR-574, CR-575, CR-576, CR-577, CR-578, CR-579
+
+- dropped, CR-575's rounds used up on two wording gaps in a proof document: happened once and cost one answered question; an uncounted round would weaken the round limit.
+- dropped, CR-579 merged short of its measured goal: happened once, shipped as a known gap, no defect reached the user.
+- dropped, flaky "seat take ends A's watcher" check: covered by 1-inbox/flaky-seat-take-watcher-ci-case.
+- dropped, flaky `surface_entry` read of server.json: covered by 1-inbox/flaky-surface-entry-server-json-read.
+- dropped, CR-578's scenario expectation found out of date by the long gate: happened once, the gate caught it as designed.
