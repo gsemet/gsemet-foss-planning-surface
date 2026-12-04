@@ -34,11 +34,21 @@ refused), and behave as on `main` (`f2fb635`).
 - `ab_https://e.org/x` also highlights the underscores before the address.
 - After `- one\`, a passage starting on `- two words` also highlights the backslash.
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````) a plain Markdown
-  reader shows the markers.
+  reader shows the markers. There, as on `main`, an end widens to the whole block when it is inside
+  an image or a URL, beside an image that is a paragraph of its own, or in a paragraph, list item or
+  cell that holds an `<img>` tag (`See <img src="a.png"> now words`), `![label]`, an image with
+  brackets in its description or parentheses in its address (`![a [b] c](x.png)`,
+  `![a](x_(1).png)`), an image written over two lines or an image after a link
+  (`[docs](b.md) ![x](y.png)`). An `<img>` alone in a cell of a backtick-fenced `{list-table}`
+  still widens to the table.
 
 ## Also seen, not fixed
 
 - "Copy as Markdown" of words under a heading that opens a list item (`- ## Title`, then words), or
   of a paragraph that display math follows, takes more than the words.
+- "Copy as Markdown" (default settings) of a selection that starts inside link text and ends on an
+  image cuts the link, exactly at the selection (`[docs](b.md)` then `![x](a.png)`).
+- A URL written in the text of a link (`[https://e.org/path/page docs](b.md)`) is words, not a
+  whole construct. A shortcut reference text (`[URL]`) was not probed.
 
 Follow-up item: `1-inbox/comment-highlight-older-widenings-left-a`.
