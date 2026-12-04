@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release v1.15.1",
+  "summary": "Publish 1.15.1 after pull request 607: image and URL comment fixes and the feature clip.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6607d5e75aabf5be4922ffb8ba80b712520ede5b0eaa2861ec28b7ee11b0ae58",
+    "02-answers.md": "7c807afaddaa7a2a95dee6199851c5795eccef15dc22e1fc5ba86e97ab98197d",
+    "03-change-spec.md": "e7ee6f163ed63b871f92e2f5ca2cbb34c729d8cbed2762dce8fca85b1c4a9478",
+    "intake/request.md": "fd3d95057fe971998d836066c8f279511c3d227b495980b03dcfe3b1b57b5cc3"
+  },
+  "summarized": "2026-12-04T20:32:52Z"
+}

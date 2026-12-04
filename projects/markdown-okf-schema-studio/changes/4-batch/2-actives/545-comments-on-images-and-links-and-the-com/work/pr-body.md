@@ -151,8 +151,10 @@ Other limits:
   directly above it; a definition written over two lines directly above it or after it (a link
   definition, `[l]:` then `b.md`, or `[l]: b.md` then `"title"`; a footnote definition,
   `[^1]: first` then `    second`); an `{index}` directive directly after it. There may be other such
-  neighbours. The user documentation says such a passage takes the whole block; in these forms it
-  does not.
+  neighbours. The maintainer accepted this as an exception to "no regression against `main`", to
+  merge as is. The user documentation, the writing skill and the requirement
+  `SwRS-MDOKFSTUDIO-REVIEW-226` say such a passage takes the whole block; in these forms it does
+  not, and that wording is left for a follow-up change.
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````), a plain Markdown
   reader shows the markers as text, and an end inside an image or a URL, or beside an image that is a
   paragraph of its own, widens to the whole block. So does an end in a paragraph, list item or cell
