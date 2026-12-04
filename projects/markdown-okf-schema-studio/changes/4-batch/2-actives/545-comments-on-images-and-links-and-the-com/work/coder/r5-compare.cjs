@@ -67,16 +67,22 @@ async function highlight(source, written) {
   const full = written.split("{S}").join(lib.SM).split("{E}").join(lib.EM);
   const html = (await renderMyst(full.replace("[T]", ""))).html;
   let inside = false;
+  let reversed = false;
+  let started = false;
   let text = "";
   const visit = (node) => {
     const names = (node.attrs ?? []).map((a) => a.name);
-    if (names.includes("data-okf-comment-start")) inside = true;
-    if (names.includes("data-okf-comment-end")) inside = false;
+    if (names.includes("data-okf-comment-start")) inside = started = true;
+    if (names.includes("data-okf-comment-end")) {
+      if (!started) reversed = true;
+      inside = false;
+    }
     if (node.nodeName === "#text" && inside) text += node.value;
     for (const child of node.childNodes ?? []) visit(child);
   };
   visit(parseHtml(html));
-  return strip(text);
+  // As the page does: an end element before its start element highlights nothing, a badge only.
+  return reversed ? "" : strip(text);
 }
 
 async function shard(index, count) {
