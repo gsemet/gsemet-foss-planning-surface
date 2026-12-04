@@ -1,0 +1,110 @@
+[
+ {
+  "name": "bang-before-image",
+  "source": "Intro.\n\nReally!![alt](a.png) now then\n",
+  "selected": {
+   "text": "now then",
+   "images": 0
+  },
+  "copy": "now then",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\nReally!![alt](a.png) {S}now then{E}\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "now then"
+  ]
+ },
+ {
+  "name": "bang-literal-link",
+  "source": "Intro.\n\nWow\\![the docs](x.md) now then\n",
+  "selected": {
+   "text": "the docs now",
+   "images": 0
+  },
+  "copy": "the docs](x.md) now",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\nWow\\![{S}the docs](x.md) now{E} then\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "the docs",
+   " now"
+  ]
+ },
+ {
+  "name": "bang-literal-end",
+  "source": "Intro.\n\nWow! [the docs](x.md) now! then\n",
+  "selected": {
+   "text": "Wow! the docs now!",
+   "images": 0
+  },
+  "copy": "Wow! [the docs](x.md) now!",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.{S}\n\nWow! [the docs](x.md) now!{E} then\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "Wow! ",
+   "the docs",
+   " now!"
+  ]
+ },
+ {
+  "name": "undefined-ref",
+  "source": "Intro.\n\nReally![citation needed] ok then.\n",
+  "selected": {
+   "text": "citation needed",
+   "images": 0
+  },
+  "copy": "citation needed",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\nReally![{S}citation needed{E}] ok then.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "citation needed"
+  ]
+ },
+ {
+  "name": "code-url",
+  "source": "Intro.\n\nrun `curl https://e.org/x now` and https://e.org/x end\n",
+  "selected": {
+   "text": "curl https://e.org/x now",
+   "images": 0
+  },
+  "copy": "curl https://e.org/x now",
+  "posted": "range",
+  "exact": true,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "Intro.\n\nrun {S}`curl https://e.org/x now`{E} and https://e.org/x end\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "curl https://e.org/x now"
+  ]
+ }
+]
