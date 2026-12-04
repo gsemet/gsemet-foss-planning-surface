@@ -10,7 +10,7 @@
       | Frontend | 80 ms |
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
   exact inline:
       Intro.
       
@@ -19,7 +19,7 @@
       | Backend | <!-- COMMENT:t_probe001:start -->120<!-- COMMENT:t_probe001:end --> ms |
       | Frontend | 80 ms |
          [+ thread block after the block]
-    -> studio=same plain=same highlight="120"
+    -> studio=same plain=same plainText=same highlight="120"
 
 === pipe cell whole (first char of cell)  selection="120 ms"
   today writes:
@@ -32,7 +32,7 @@
       | Frontend | 80 ms |
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
   exact inline:
       Intro.
       
@@ -41,7 +41,7 @@
       | Backend | <!-- COMMENT:t_probe001:start -->120 ms<!-- COMMENT:t_probe001:end --> |
       | Frontend | 80 ms |
          [+ thread block after the block]
-    -> studio=same plain=same highlight="120 ms"
+    -> studio=same plain=same plainText=same highlight="120 ms"
 
 === pipe first cell of row  selection="Backend"
   today writes:
@@ -54,7 +54,7 @@
       | Frontend | 80 ms |
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
   exact inline:
       Intro.
       
@@ -63,7 +63,7 @@
       | <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms |
       | Frontend | 80 ms |
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Backend"
+    -> studio=same plain=same plainText=same highlight="Backend"
   start at end of previous line:
       Intro.
       
@@ -72,10 +72,11 @@
       | Backend<!-- COMMENT:t_probe001:end --> | 120 ms |
       | Frontend | 80 ms |
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="\n| Backend"
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="\n| Backend"
       md before: <p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr><tr><td>Frontend</td><td>80 ms</td></tr></tbody></table>
       md after : <p>Intro.</p><p>| Step | Time |
-| --- | --- || Backend | 120 ms |
+| --- | --- |
+| Backend | 120 ms |
 | Frontend | 80 ms |</p>
       studio differs at: "<p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</"
                 vs: "<p>Intro.</p><p>| Step | Time |\n| --- | --- |\n| Backend | 120 ms |\n| Frontend | 80 ms |</p>"
@@ -91,7 +92,7 @@
       | Frontend | 80 ms |
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
   exact inline:
       Intro.
       
@@ -100,7 +101,7 @@
       | Backend | <!-- COMMENT:t_probe001:start -->120 ms |
       | Frontend<!-- COMMENT:t_probe001:end --> | 80 ms |
          [+ thread block after the block]
-    -> studio=same plain=same highlight="120 ms|Frontend"
+    -> studio=same plain=same plainText=same highlight="120 ms|Frontend"
 
 === bare-pipe body row first char  selection="Frontend"
   today writes:
@@ -113,7 +114,7 @@
       Frontend | 80 ms
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
   exact inline:
       Intro.
       
@@ -122,7 +123,7 @@
       Backend | 120 ms
       <!-- COMMENT:t_probe001:start -->Frontend<!-- COMMENT:t_probe001:end --> | 80 ms
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
       md before: <p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr><tr><td>Frontend</td><td>80 ms</td></tr></tbody></table>
       md after : <p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>
 Frontend | 80 ms
@@ -136,7 +137,16 @@ Frontend | 80 ms
       Backend | 120 ms<!-- COMMENT:t_probe001:start -->
       Frontend<!-- COMMENT:t_probe001:end --> | 80 ms
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Frontend"
+    -> studio=same plain=same plainText=same highlight="Frontend"
+  alt start at end of previous row:
+      Intro.
+      
+      Step | Time
+      --- | ---
+      Backend | 120 ms<!-- COMMENT:t_probe001:start -->
+      Frontend<!-- COMMENT:t_probe001:end --> | 80 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Frontend"
   alt leading pipe added on that row:
       Intro.
       
@@ -145,7 +155,7 @@ Frontend | 80 ms
       Backend | 120 ms
       | <!-- COMMENT:t_probe001:start -->Frontend<!-- COMMENT:t_probe001:end --> | 80 ms
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Frontend"
+    -> studio=same plain=same plainText=same highlight="Frontend"
 
 === bare-pipe header first char  selection="Step"
   today writes:
@@ -158,7 +168,7 @@ Frontend | 80 ms
       Frontend | 80 ms
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms|Frontend|80 ms"
   exact inline:
       Intro.
       
@@ -167,7 +177,7 @@ Frontend | 80 ms
       Backend | 120 ms
       Frontend | 80 ms
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step"
+    -> studio=same plain=same plainText=same highlight="Step"
   start at end of previous line:
       Intro.<!-- COMMENT:t_probe001:start -->
       
@@ -176,7 +186,7 @@ Frontend | 80 ms
       Backend | 120 ms
       Frontend | 80 ms
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step"
+    -> studio=same plain=same plainText=same highlight="Step"
   alt leading pipe added on header:
       Intro.
       
@@ -185,7 +195,7 @@ Frontend | 80 ms
       Backend | 120 ms
       Frontend | 80 ms
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step"
+    -> studio=same plain=same plainText=same highlight="Step"
 
 === list-table cell middle  selection="ms"
   today writes:
@@ -200,7 +210,7 @@ Frontend | 80 ms
         - 120 <!-- COMMENT:t_probe001:start -->ms<!-- COMMENT:t_probe001:end -->
       ```
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="ms"
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="ms"
       md before: <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
 
 * - Step
@@ -227,7 +237,7 @@ Frontend | 80 ms
         - 120 <!-- COMMENT:t_probe001:start -->ms<!-- COMMENT:t_probe001:end -->
       ```
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="ms"
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="ms"
       md before: <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
 
 * - Step
@@ -258,7 +268,7 @@ Frontend | 80 ms
       ```
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms"
   exact inline:
       Intro.
       
@@ -271,7 +281,7 @@ Frontend | 80 ms
         - <!-- COMMENT:t_probe001:start -->120 ms<!-- COMMENT:t_probe001:end -->
       ```
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
       md before: <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
 
 * - Step
@@ -300,7 +310,7 @@ Frontend | 80 ms
         - 120 ms<!-- COMMENT:t_probe001:end -->
       ```
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="120 ms"
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="120 ms"
       md before: <p>Intro.</p><pre><code class="language-{list-table}">:header-rows: 1
 
 * - Step
@@ -331,7 +341,7 @@ Frontend | 80 ms
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms"
   exact inline:
       Intro.
       
@@ -344,13 +354,14 @@ Frontend | 80 ms
         - <!-- COMMENT:t_probe001:start -->120 ms<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{list-table}
 :header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms
 :::</li></ul></li></ul>
       md after : <p>Intro.</p><p>:::{list-table}
 :header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>
-120 ms</li></ul></li></ul><p>:::</p>
+120 ms
+</li></ul></li></ul><p>:::</p>
       studio differs at: "></th></tr></thead><tbody><tr><td><p>Backend</p></td><td><p>120 ms</p></td></tr></tbody></table></figure>"
                 vs: "></th></tr></thead><tbody><tr><td><p>Backend</p></td><td><p></p></td></tr></tbody></table></figure>"
   start at end of previous line:
@@ -365,12 +376,23 @@ Frontend | 80 ms
         - 120 ms<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="120 ms"
-      md before: <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms
-:::</li></ul></li></ul>
-      md after : <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms:::</li></ul></li></ul>
+    -> studio=same plain=same plainText=same highlight="120 ms"
+  alt block marker before the first cell (first cell):
+      Intro.
+      
+      :::{list-table}
+      :header-rows: 1
+      
+      <!-- COMMENT:t_probe001:start -->
+      * - Step<!-- COMMENT:t_probe001:end -->
+        - Time
+      * - Backend
+        - 120 ms
+      :::
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="[badge]"
+      studio differs at: "<p>Intro.</p><figure class=\"numbered\"><table><thead><tr><th><p>Step</p></th><th><p>Time</p></th></tr></thead><tbody><tr><td><p"
+                vs: "<p>Intro.</p><figure class=\"numbered\"><table></table></figure>"
   alt start at end of previous cell:
       Intro.
       
@@ -383,12 +405,7 @@ Frontend | 80 ms
         - 120 ms<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="120 ms"
-      md before: <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms
-:::</li></ul></li></ul>
-      md after : <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms:::</li></ul></li></ul>
+    -> studio=same plain=same plainText=same highlight="120 ms"
 
 === colon list-table cell middle  selection="ms"
   today writes:
@@ -403,12 +420,7 @@ Frontend | 80 ms
         - 120 <!-- COMMENT:t_probe001:start -->ms<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="ms"
-      md before: <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms
-:::</li></ul></li></ul>
-      md after : <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms:::</li></ul></li></ul>
+    -> studio=same plain=same plainText=same highlight="ms"
   exact inline:
       Intro.
       
@@ -421,12 +433,7 @@ Frontend | 80 ms
         - 120 <!-- COMMENT:t_probe001:start -->ms<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="ms"
-      md before: <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms
-:::</li></ul></li></ul>
-      md after : <p>Intro.</p><p>:::{list-table}
-:header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms:::</li></ul></li></ul>
+    -> studio=same plain=same plainText=same highlight="ms"
 
 === colon list-table across rows  selection="Time\n* - Backend"
   today writes:
@@ -443,7 +450,7 @@ Frontend | 80 ms
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms"
   exact inline:
       Intro.
       
@@ -456,7 +463,7 @@ Frontend | 80 ms
         - 120 ms
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{list-table}
 :header-rows: 1</p><ul><li><ul><li>Step</li><li>Time</li></ul></li><li><ul><li>Backend</li><li>120 ms
 :::</li></ul></li></ul>
@@ -479,7 +486,7 @@ Time
         - 120 ms
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Time|Backend"
+    -> studio=same plain=same plainText=same highlight="Time|Backend"
 
 === table directive cell  selection="120"
   today writes:
@@ -493,7 +500,7 @@ Time
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Timings|Step|Time|Backend|120 ms"
+    -> studio=same plain=same plainText=same highlight="Timings|Step|Time|Backend|120 ms"
   exact inline:
       Intro.
       
@@ -503,7 +510,7 @@ Time
       | Backend | <!-- COMMENT:t_probe001:start -->120<!-- COMMENT:t_probe001:end --> ms |
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="120"
+    -> studio=same plain=same plainText=same highlight="120"
 
 === table directive first cell  selection="Backend"
   today writes:
@@ -517,7 +524,7 @@ Time
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Timings|Step|Time|Backend|120 ms"
+    -> studio=same plain=same plainText=same highlight="Timings|Step|Time|Backend|120 ms"
   exact inline:
       Intro.
       
@@ -527,7 +534,7 @@ Time
       | <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms |
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Backend"
+    -> studio=same plain=same plainText=same highlight="Backend"
   start at end of previous line:
       Intro.
       
@@ -537,11 +544,12 @@ Time
       | Backend<!-- COMMENT:t_probe001:end --> | 120 ms |
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="\n| Backend"
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="\n| Backend"
       md before: <p>Intro.</p><p>:::{table} Timings</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr><tr><td>:::</td><td></td></tr></tbody></table>
       md after : <p>Intro.</p><p>:::{table} Timings
 | Step | Time |
-| --- | --- || Backend | 120 ms |
+| --- | --- |
+| Backend | 120 ms |
 :::</p>
       studio differs at: "re class=\"numbered\"><figcaption><p>Timings</p></figcaption><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</"
                 vs: "re class=\"numbered\"><figcaption><p>Timings</p></figcaption><p>| Step | Time |\n| --- | --- |\n| Backend | 120 ms |</p></figure>"
@@ -558,7 +566,7 @@ Time
       ```
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Step|Time|Backend|120 ms"
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms"
   exact inline:
       Intro.
       
@@ -568,7 +576,7 @@ Time
       Backend, <!-- COMMENT:t_probe001:start -->120<!-- COMMENT:t_probe001:end --> ms
       ```
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
       md before: <p>Intro.</p><pre><code class="language-{csv-table}">:header: Step, Time
 
 Backend, 120 ms
@@ -588,7 +596,7 @@ Backend, &lt;!-- COMMENT:t_probe001:start --&gt;120&lt;!-- COMMENT:t_probe001:en
       - Second <!-- COMMENT:t_probe001:start -->item text<!-- COMMENT:t_probe001:end -->
       - Third
          [+ thread block after the block]
-    -> studio=same plain=same highlight="item text"
+    -> studio=same plain=same plainText=same highlight="item text"
   exact inline:
       Intro.
       
@@ -596,7 +604,7 @@ Backend, &lt;!-- COMMENT:t_probe001:start --&gt;120&lt;!-- COMMENT:t_probe001:en
       - Second <!-- COMMENT:t_probe001:start -->item text<!-- COMMENT:t_probe001:end -->
       - Third
          [+ thread block after the block]
-    -> studio=same plain=same highlight="item text"
+    -> studio=same plain=same plainText=same highlight="item text"
 
 === list item first char  selection="Second"
   today writes:
@@ -608,7 +616,7 @@ Backend, &lt;!-- COMMENT:t_probe001:start --&gt;120&lt;!-- COMMENT:t_probe001:en
       - Third
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="First item|Second item text|Third"
+    -> studio=same plain=same plainText=same highlight="First item|Second item text|Third"
   exact inline:
       Intro.
       
@@ -616,7 +624,7 @@ Backend, &lt;!-- COMMENT:t_probe001:start --&gt;120&lt;!-- COMMENT:t_probe001:en
       - <!-- COMMENT:t_probe001:start -->Second<!-- COMMENT:t_probe001:end --> item text
       - Third
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><ul><li>First item</li><li>Second item text</li><li>Third</li></ul>
       md after : <p>Intro.</p><ul><li>First item</li><li>
 Second item text
@@ -630,7 +638,7 @@ Second item text
       - Second<!-- COMMENT:t_probe001:end --> item text
       - Third
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Second"
+    -> studio=same plain=same plainText=same highlight="Second"
 
 === list across items  selection="item text\n- Third"
   today writes:
@@ -640,7 +648,7 @@ Second item text
       - Second <!-- COMMENT:t_probe001:start -->item text
       - Third<!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="item text|Third"
+    -> studio=same plain=same plainText=same highlight="item text|Third"
   exact inline:
       Intro.
       
@@ -648,7 +656,7 @@ Second item text
       - Second <!-- COMMENT:t_probe001:start -->item text
       - Third<!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="item text|Third"
+    -> studio=same plain=same plainText=same highlight="item text|Third"
 
 === list across items from first char  selection="Second item text\n- Third"
   today writes:
@@ -660,7 +668,7 @@ Second item text
       - Third
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="First item|Second item text|Third"
+    -> studio=same plain=same plainText=same highlight="First item|Second item text|Third"
   exact inline:
       Intro.
       
@@ -668,7 +676,7 @@ Second item text
       - <!-- COMMENT:t_probe001:start -->Second item text
       - Third<!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><ul><li>First item</li><li>Second item text</li><li>Third</li></ul>
       md after : <p>Intro.</p><ul><li>First item</li><li>
 Second item text
@@ -682,7 +690,7 @@ Second item text
       - Second item text
       - Third<!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Second item text|Third"
+    -> studio=same plain=same plainText=same highlight="Second item text|Third"
 
 === loose ordered item first char  selection="Beta"
   today writes:
@@ -694,7 +702,7 @@ Second item text
       2. Beta gamma
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Alpha|Beta gamma"
+    -> studio=same plain=same plainText=same highlight="Alpha|Beta gamma"
   exact inline:
       Intro.
       
@@ -702,7 +710,7 @@ Second item text
       
       2. <!-- COMMENT:t_probe001:start -->Beta<!-- COMMENT:t_probe001:end --> gamma
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><ol><li><p>Alpha</p></li><li><p>Beta gamma</p></li></ol>
       md after : <p>Intro.</p><ol><li><p>Alpha</p></li><li>
 Beta gamma
@@ -716,7 +724,7 @@ Beta gamma
       
       2. Beta<!-- COMMENT:t_probe001:end --> gamma
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Beta"
+    -> studio=same plain=same plainText=same highlight="Beta"
 
 === nested item first char  selection="nested"
   today writes:
@@ -727,14 +735,14 @@ Beta gamma
         - nested item
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Outer|nested item"
+    -> studio=same plain=same plainText=same highlight="Outer|nested item"
   exact inline:
       Intro.
       
       - Outer
         - <!-- COMMENT:t_probe001:start -->nested<!-- COMMENT:t_probe001:end --> item
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><ul><li>Outer
 <ul><li>nested item</li></ul></li></ul>
       md after : <p>Intro.</p><ul><li>Outer
@@ -749,10 +757,7 @@ nested item
       - Outer<!-- COMMENT:t_probe001:start -->
         - nested<!-- COMMENT:t_probe001:end --> item
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="nested"
-      md before: <p>Intro.</p><ul><li>Outer
-<ul><li>nested item</li></ul></li></ul>
-      md after : <p>Intro.</p><ul><li>Outer<ul><li>nested item</li></ul></li></ul>
+    -> studio=same plain=same plainText=same highlight="nested"
 
 === list in list-table cell first char  selection="inner two"
   today writes:
@@ -767,7 +772,7 @@ nested item
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Cell|inner one|inner two|Other"
+    -> studio=same plain=same plainText=same highlight="Cell|inner one|inner two|Other"
   exact inline:
       Intro.
       
@@ -778,13 +783,14 @@ nested item
         - Other
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{list-table}</p><ul><li><ul><li>Cell
 <ul><li>inner one</li><li>inner two</li></ul></li><li>Other
 :::</li></ul></li></ul>
       md after : <p>Intro.</p><p>:::{list-table}</p><ul><li><ul><li>Cell
 <ul><li>inner one</li><li>
-inner two</li></ul></li><li>Other
+inner two
+</li></ul></li><li>Other
 :::</li></ul></li></ul>
       studio differs at: "body><tr><td><p>Cell</p><ul><li><p>inner one</p></li><li><p>inner two</p></li></ul></td><td><p>Other</p></td></tr></tbody></table></figure>"
                 vs: "body><tr><td><p>Cell</p><ul><li><p>inner one</p></li><li><p></p></li></ul></td><td><p>Other</p></td></tr></tbody></table></figure>"
@@ -798,7 +804,7 @@ inner two</li></ul></li><li>Other
         - Other
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="inner two"
+    -> studio=same plain=same plainText=same highlight="inner two"
 
 === list in list-table cell middle  selection="two"
   today writes:
@@ -811,7 +817,7 @@ inner two</li></ul></li><li>Other
         - Other
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="two"
+    -> studio=same plain=same plainText=same highlight="two"
   exact inline:
       Intro.
       
@@ -822,7 +828,7 @@ inner two</li></ul></li><li>Other
         - Other
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="two"
+    -> studio=same plain=same plainText=same highlight="two"
 
 === note middle  selection="line of"
   today writes:
@@ -835,7 +841,7 @@ inner two</li></ul></li><li>Other
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="line of"
+    -> studio=same plain=same plainText=same highlight="line of"
   exact inline:
       Intro.
       
@@ -846,7 +852,7 @@ inner two</li></ul></li><li>Other
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="line of"
+    -> studio=same plain=same plainText=same highlight="line of"
 
 === note first char of first line  selection="First"
   today writes:
@@ -861,7 +867,7 @@ inner two</li></ul></li><li>Other
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Note|First line of note.\nSecond line.|Next paragraph."
+    -> studio=same plain=same plainText=same highlight="Note|First line of note.\nSecond line.|Next paragraph."
   exact inline:
       Intro.
       
@@ -872,7 +878,7 @@ inner two</li></ul></li><li>Other
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{note}
 First line of note.
 Second line.</p><p>Next paragraph.
@@ -893,16 +899,28 @@ First line of note.
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="First"
+    -> studio=CHANGED plain=same plainText=same highlight="First"
+      studio differs at: "><aside class=\"admonition note\"><p class=\"admonition-title\">Note</p><p>First line of note.\nSecond line.</p><p>Next paragraph.</p></aside>"
+                vs: "><aside class=\"admonition note\"><p class=\"admonition-title\"></p><p>First line of note.\nSecond line.</p><p>Next paragraph.</p></aside>"
+  alt block marker line inside the note:
+      Intro.
+      
+      :::{note}
+      <!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line of note.
+      Second line.
+      
+      Next paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=same highlight="First"
       md before: <p>Intro.</p><p>:::{note}
 First line of note.
 Second line.</p><p>Next paragraph.
 :::</p>
-      md after : <p>Intro.</p><p>:::{note}First line of note.
+      md after : <p>Intro.</p><p>:::{note}</p><p>First line of note.
 Second line.</p><p>Next paragraph.
 :::</p>
-      studio differs at: "><aside class=\"admonition note\"><p class=\"admonition-title\">Note</p><p>First line of note.\nSecond line.</p><p>Next paragraph.</p></aside>"
-                vs: "><aside class=\"admonition note\"><p class=\"admonition-title\"></p><p>First line of note.\nSecond line.</p><p>Next paragraph.</p></aside>"
 
 === note first char of later line  selection="Second"
   today writes:
@@ -915,14 +933,7 @@ Second line.</p><p>Next paragraph.
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="\nSecond"
-      md before: <p>Intro.</p><p>:::{note}
-First line of note.
-Second line.</p><p>Next paragraph.
-:::</p>
-      md after : <p>Intro.</p><p>:::{note}
-First line of note.Second line.</p><p>Next paragraph.
-:::</p>
+    -> studio=same plain=same plainText=same highlight="\nSecond"
   exact inline:
       Intro.
       
@@ -933,7 +944,7 @@ First line of note.Second line.</p><p>Next paragraph.
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{note}
 First line of note.
 Second line.</p><p>Next paragraph.
@@ -955,14 +966,7 @@ Second line.
       Next paragraph.
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="\nSecond"
-      md before: <p>Intro.</p><p>:::{note}
-First line of note.
-Second line.</p><p>Next paragraph.
-:::</p>
-      md after : <p>Intro.</p><p>:::{note}
-First line of note.Second line.</p><p>Next paragraph.
-:::</p>
+    -> studio=same plain=same plainText=same highlight="\nSecond"
 
 === note first char of second paragraph  selection="Next"
   today writes:
@@ -977,7 +981,7 @@ First line of note.Second line.</p><p>Next paragraph.
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Note|First line of note.\nSecond line.|Next paragraph."
+    -> studio=same plain=same plainText=same highlight="Note|First line of note.\nSecond line.|Next paragraph."
   exact inline:
       Intro.
       
@@ -988,7 +992,7 @@ First line of note.Second line.</p><p>Next paragraph.
       <!-- COMMENT:t_probe001:start -->Next<!-- COMMENT:t_probe001:end --> paragraph.
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{note}
 First line of note.
 Second line.</p><p>Next paragraph.
@@ -1010,7 +1014,19 @@ Next paragraph.
       Next<!-- COMMENT:t_probe001:end --> paragraph.
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Next"
+    -> studio=same plain=same plainText=same highlight="Next"
+  alt block marker line before the paragraph:
+      Intro.
+      
+      :::{note}
+      First line of note.
+      Second line.
+      
+      <!-- COMMENT:t_probe001:start -->
+      Next<!-- COMMENT:t_probe001:end --> paragraph.
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Next"
 
 === backtick note middle  selection="text"
   today writes:
@@ -1020,7 +1036,7 @@ Next paragraph.
       Body <!-- COMMENT:t_probe001:start -->text<!-- COMMENT:t_probe001:end --> here.
       ```
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="text"
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="text"
       md before: <p>Intro.</p><pre><code class="language-{warning}">Body text here.
 </code></pre>
       md after : <p>Intro.</p><pre><code class="language-{warning}">Body &lt;!-- COMMENT:t_probe001:start --&gt;text&lt;!-- COMMENT:t_probe001:end --&gt; here.
@@ -1032,7 +1048,7 @@ Next paragraph.
       Body <!-- COMMENT:t_probe001:start -->text<!-- COMMENT:t_probe001:end --> here.
       ```
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="text"
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="text"
       md before: <p>Intro.</p><pre><code class="language-{warning}">Body text here.
 </code></pre>
       md after : <p>Intro.</p><pre><code class="language-{warning}">Body &lt;!-- COMMENT:t_probe001:start --&gt;text&lt;!-- COMMENT:t_probe001:end --&gt; here.
@@ -1046,7 +1062,7 @@ Next paragraph.
       > Alert <!-- COMMENT:t_probe001:start -->body<!-- COMMENT:t_probe001:end --> text.
       > More text.
          [+ thread block after the block]
-    -> studio=same plain=same highlight="body"
+    -> studio=same plain=same plainText=same highlight="body"
   exact inline:
       Intro.
       
@@ -1054,7 +1070,7 @@ Next paragraph.
       > Alert <!-- COMMENT:t_probe001:start -->body<!-- COMMENT:t_probe001:end --> text.
       > More text.
          [+ thread block after the block]
-    -> studio=same plain=same highlight="body"
+    -> studio=same plain=same plainText=same highlight="body"
 
 === alert first char  selection="Alert"
   today writes:
@@ -1066,7 +1082,7 @@ Next paragraph.
       > More text.
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Note|Alert body text.\nMore text."
+    -> studio=same plain=same plainText=same highlight="Note|Alert body text.\nMore text."
   exact inline:
       Intro.
       
@@ -1074,7 +1090,7 @@ Next paragraph.
       > <!-- COMMENT:t_probe001:start -->Alert<!-- COMMENT:t_probe001:end --> body text.
       > More text.
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><blockquote><p>[!NOTE]
 Alert body text.
 More text.</p></blockquote>
@@ -1090,14 +1106,23 @@ Alert body text.
       > Alert<!-- COMMENT:t_probe001:end --> body text.
       > More text.
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="\nAlert"
+    -> studio=CHANGED plain=same plainText=same highlight="\nAlert"
+      studio differs at: "<p>Intro.</p><aside class=\"admonition note simple\" data-okf-github-alert=\"true\"><p class=\"admo"
+                vs: "<p>Intro.</p><blockquote><p>[!NOTE]\nAlert body text.\nMore text.</p></blockquote>"
+  alt block marker line inside the alert:
+      Intro.
+      
+      > [!NOTE]
+      > <!-- COMMENT:t_probe001:start -->
+      > Alert<!-- COMMENT:t_probe001:end --> body text.
+      > More text.
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=same highlight="Alert"
       md before: <p>Intro.</p><blockquote><p>[!NOTE]
 Alert body text.
 More text.</p></blockquote>
-      md after : <p>Intro.</p><blockquote><p>[!NOTE]Alert body text.
+      md after : <p>Intro.</p><blockquote><p>[!NOTE]</p><p>Alert body text.
 More text.</p></blockquote>
-      studio differs at: "<p>Intro.</p><aside class=\"admonition note simple\" data-okf-github-alert=\"true\"><p class=\"admo"
-                vs: "<p>Intro.</p><blockquote><p>[!NOTE]\nAlert body text.\nMore text.</p></blockquote>"
 
 === nested note inner middle  selection="text"
   today writes:
@@ -1110,7 +1135,7 @@ More text.</p></blockquote>
       :::
       ::::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="text"
+    -> studio=same plain=same plainText=same highlight="text"
   exact inline:
       Intro.
       
@@ -1121,7 +1146,7 @@ More text.</p></blockquote>
       :::
       ::::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="text"
+    -> studio=same plain=same plainText=same highlight="text"
 
 === nested note inner first char  selection="Inner"
   today writes:
@@ -1136,7 +1161,7 @@ More text.</p></blockquote>
       ::::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Note|Outer text.|Tip|Inner text."
+    -> studio=same plain=same plainText=same highlight="Note|Outer text.|Tip|Inner text."
   exact inline:
       Intro.
       
@@ -1147,7 +1172,7 @@ More text.</p></blockquote>
       :::
       ::::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>::::{note}
 Outer text.
 :::{tip}
@@ -1172,7 +1197,21 @@ Inner text.
       :::
       ::::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="Inner"
+    -> studio=CHANGED plain=same plainText=same highlight="Inner"
+      studio differs at: "p><aside class=\"admonition tip\"><p class=\"admonition-title\">Tip</p><p>Inner text.</p></aside></aside>"
+                vs: "p><aside class=\"admonition tip\"><p class=\"admonition-title\"></p><p>Inner text.</p></aside></aside>"
+  alt block marker line inside the inner note:
+      Intro.
+      
+      ::::{note}
+      Outer text.
+      :::{tip}
+      <!-- COMMENT:t_probe001:start -->
+      Inner<!-- COMMENT:t_probe001:end --> text.
+      :::
+      ::::
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=same highlight="Inner"
       md before: <p>Intro.</p><p>::::{note}
 Outer text.
 :::{tip}
@@ -1181,11 +1220,9 @@ Inner text.
 ::::</p>
       md after : <p>Intro.</p><p>::::{note}
 Outer text.
-:::{tip}Inner text.
+:::{tip}</p><p>Inner text.
 :::
 ::::</p>
-      studio differs at: "p><aside class=\"admonition tip\"><p class=\"admonition-title\">Tip</p><p>Inner text.</p></aside></aside>"
-                vs: "p><aside class=\"admonition tip\"><p class=\"admonition-title\"></p><p>Inner text.</p></aside></aside>"
 
 === list in note item middle  selection="two"
   today writes:
@@ -1196,10 +1233,7 @@ Outer text.
       - item <!-- COMMENT:t_probe001:start -->two<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="two"
-      md before: <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two
-:::</li></ul>
-      md after : <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two:::</li></ul>
+    -> studio=same plain=same plainText=same highlight="two"
   exact inline:
       Intro.
       
@@ -1208,10 +1242,7 @@ Outer text.
       - item <!-- COMMENT:t_probe001:start -->two<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="two"
-      md before: <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two
-:::</li></ul>
-      md after : <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two:::</li></ul>
+    -> studio=same plain=same plainText=same highlight="two"
 
 === list in note item first char  selection="item two"
   today writes:
@@ -1224,7 +1255,7 @@ Outer text.
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Note|item one|item two"
+    -> studio=same plain=same plainText=same highlight="Note|item one|item two"
   exact inline:
       Intro.
       
@@ -1233,11 +1264,12 @@ Outer text.
       - <!-- COMMENT:t_probe001:start -->item two<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two
 :::</li></ul>
       md after : <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>
-item two</li></ul><p>:::</p>
+item two
+</li></ul><p>:::</p>
       studio differs at: "dmonition-title\">Note</p><ul><li><p>item one</p></li><li><p>item two</p></li></ul></aside>"
                 vs: "dmonition-title\">Note</p><ul><li><p>item one</p></li><li><p></p></li></ul></aside>"
   start at end of previous line:
@@ -1248,10 +1280,17 @@ item two</li></ul><p>:::</p>
       - item two<!-- COMMENT:t_probe001:end -->
       :::
          [+ thread block after the block]
-    -> studio=same plain=CHANGED highlight="item two"
-      md before: <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two
-:::</li></ul>
-      md after : <p>Intro.</p><p>:::{note}</p><ul><li>item one</li><li>item two:::</li></ul>
+    -> studio=same plain=same plainText=same highlight="item two"
+  alt block marker line before the first item (note body start):
+      Intro.
+      
+      :::{note}
+      <!-- COMMENT:t_probe001:start -->
+      - item one<!-- COMMENT:t_probe001:end -->
+      - item two
+      :::
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="item one"
 
 === table in note cell  selection="y1"
   today writes:
@@ -1265,7 +1304,7 @@ item two</li></ul><p>:::</p>
       :::
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Note|A|B|x1|y1"
+    -> studio=same plain=same plainText=same highlight="Note|A|B|x1|y1"
   exact inline:
       Intro.
       
@@ -1275,7 +1314,7 @@ item two</li></ul><p>:::</p>
       | x1 | <!-- COMMENT:t_probe001:start -->y1<!-- COMMENT:t_probe001:end --> |
       :::
          [+ thread block after the block]
-    -> studio=same plain=same highlight="y1"
+    -> studio=same plain=same plainText=same highlight="y1"
 
 === top paragraph first char partial  selection="Second"
   today writes:
@@ -1285,13 +1324,13 @@ item two</li></ul><p>:::</p>
       Second paragraph here.
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Second paragraph here."
+    -> studio=same plain=same plainText=same highlight="Second paragraph here."
   exact inline:
       Intro.
       
       <!-- COMMENT:t_probe001:start -->Second<!-- COMMENT:t_probe001:end --> paragraph here.
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <p>Intro.</p><p>Second paragraph here.</p>
       md after : <p>Intro.</p>
 Second paragraph here.
@@ -1302,7 +1341,14 @@ Second paragraph here.
       
       Second<!-- COMMENT:t_probe001:end --> paragraph here.
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Second"
+    -> studio=same plain=same plainText=same highlight="Second"
+  alt block marker line before the paragraph:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      Second<!-- COMMENT:t_probe001:end --> paragraph here.
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Second"
 
 === first block of the document, first char  selection="Only"
   today writes:
@@ -1310,14 +1356,232 @@ Second paragraph here.
       - Only item text
       <!-- COMMENT:t_probe001:end -->
          [+ thread block after the block]
-    -> studio=same plain=same highlight="Only item text"
+    -> studio=same plain=same plainText=same highlight="Only item text"
   exact inline:
       - <!-- COMMENT:t_probe001:start -->Only<!-- COMMENT:t_probe001:end --> item text
          [+ thread block after the block]
-    -> studio=CHANGED plain=CHANGED highlight="[badge]"
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
       md before: <ul><li>Only item text</li></ul>
       md after : <ul><li>
 Only item text
 </li></ul>
       studio differs at: "<ul><li><p>Only item text</p></li></ul>"
                 vs: "<ul><li><p></p></li></ul>"
+  alt block marker line before the list:
+      <!-- COMMENT:t_probe001:start -->
+      - Only<!-- COMMENT:t_probe001:end --> item text
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Only"
+
+=== item after an item ending in a fence, first char  selection="two"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      - one
+      
+        ```
+        code
+        ```
+      - two words
+      <!-- COMMENT:t_probe001:end -->
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="one|two words"
+  exact inline:
+      Intro.
+      
+      - one
+      
+        ```
+        code
+        ```
+      - <!-- COMMENT:t_probe001:start -->two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="[badge]"
+      md before: <p>Intro.</p><ul><li><p>one</p><pre><code>code
+</code></pre></li><li><p>two words</p></li></ul>
+      md after : <p>Intro.</p><ul><li><p>one</p><pre><code>code
+</code></pre></li><li>
+two words
+</li></ul>
+      studio differs at: "><ul><li><p>one</p><pre><code>code\n</code></pre></li><li><p>two words</p></li></ul>"
+                vs: "><ul><li><p>one</p><pre><code>code\n</code></pre></li><li><p></p></li></ul>"
+  start at end of previous line:
+      Intro.
+      
+      - one
+      
+        ```
+        code
+        ```<!-- COMMENT:t_probe001:start -->
+      - two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><ul><li><p>one</p><pre><code>code
+</code></pre></li><li><p>two words</p></li></ul>
+      md after : <p>Intro.</p><ul><li><p>one</p><pre><code>code
+```&lt;!-- COMMENT:t_probe001:start --&gt;
+</code></pre></li><li><p>two words</p></li></ul>
+      studio differs at: "<p>Intro.</p><ul><li><p>one</p><pre><code>code\n</code></pre></li><li><p>two words</p></li></ul>"
+                vs: "<p>Intro.</p><ul><li><p>one</p><pre><code data-myst-auto-numbers=\"true\"><span class=\"myst-code-line\" data-line-number=\"1\""
+  alt indented block marker inside the previous item:
+      Intro.
+      
+      - one
+      
+        ```
+        code
+        ```
+        <!-- COMMENT:t_probe001:start -->
+      - two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=same plainText=same highlight="two"
+      studio differs at: "p>Intro.</p><ul><li><p>one</p><pre><code>code\n</code></pre></li><li><p>two words</p></li></ul>"
+                vs: "p>Intro.</p><ul><li><p>one</p><pre><code>code\n</code></pre><p></p></li><li><p>two words</p></li></ul>"
+  alt block marker at column 0 between items:
+      Intro.
+      
+      - one
+      
+        ```
+        code
+        ```
+      <!-- COMMENT:t_probe001:start -->
+      - two<!-- COMMENT:t_probe001:end --> words
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=same highlight="two"
+      md before: <p>Intro.</p><ul><li><p>one</p><pre><code>code
+</code></pre></li><li><p>two words</p></li></ul>
+      md after : <p>Intro.</p><ul><li><p>one</p><pre><code>code
+</code></pre></li></ul><ul><li>two words</li></ul>
+      studio differs at: "ro.</p><ul><li><p>one</p><pre><code>code\n</code></pre></li><li><p>two words</p></li></ul>"
+                vs: "ro.</p><ul><li><p>one</p><pre><code>code\n</code></pre></li></ul><ul><li><p>two words</p></li></ul>"
+
+=== item starting with strong, first char  selection="Bold"
+  today writes:
+      Intro.
+      
+      - **<!-- COMMENT:t_probe001:start -->Bold<!-- COMMENT:t_probe001:end -->** text
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Bold"
+  exact inline:
+      Intro.
+      
+      - **<!-- COMMENT:t_probe001:start -->Bold<!-- COMMENT:t_probe001:end -->** text
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Bold"
+  start at end of previous line:
+      Intro.<!-- COMMENT:t_probe001:start -->
+      
+      - **Bold<!-- COMMENT:t_probe001:end -->** text
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Bold"
+
+=== bare-pipe first body row first char  selection="Backend"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      Step | Time
+      --- | ---
+      Backend | 120 ms
+      <!-- COMMENT:t_probe001:end -->
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Step|Time|Backend|120 ms"
+  exact inline:
+      Intro.
+      
+      Step | Time
+      --- | ---
+      <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>
+      md after : <p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead></table>
+Backend | 120 ms
+      studio differs at: "p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>"
+                vs: "p><table><thead><tr><th>Step</th><th>Time</th></tr></thead></table>"
+  start at end of previous line:
+      Intro.
+      
+      Step | Time
+      --- | ---<!-- COMMENT:t_probe001:start -->
+      Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="\nBackend"
+      md before: <p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</td><td>120 ms</td></tr></tbody></table>
+      md after : <p>Intro.</p><p>Step | Time
+--- | ---
+Backend | 120 ms</p>
+      studio differs at: "<p>Intro.</p><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>Backend</"
+                vs: "<p>Intro.</p><p>Step | Time\n--- | ---\nBackend | 120 ms</p>"
+  alt start at end of header row:
+      Intro.
+      
+      Step | Time<!-- COMMENT:t_probe001:start -->
+      --- | ---
+      Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Backend"
+  alt leading pipe added on that row:
+      Intro.
+      
+      Step | Time
+      --- | ---
+      | <!-- COMMENT:t_probe001:start -->Backend<!-- COMMENT:t_probe001:end --> | 120 ms
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Backend"
+
+=== backtick note first char  selection="First"
+  today writes:
+      Intro.
+      
+      <!-- COMMENT:t_probe001:start -->
+      ```{note}
+      First line.
+      ```
+      <!-- COMMENT:t_probe001:end -->
+         [+ thread block after the block]
+    -> studio=same plain=same plainText=same highlight="Note|First line."
+  exact inline:
+      Intro.
+      
+      ```{note}
+      <!-- COMMENT:t_probe001:start -->First<!-- COMMENT:t_probe001:end --> line.
+      ```
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="[badge]"
+      md before: <p>Intro.</p><pre><code class="language-{note}">First line.
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{note}">&lt;!-- COMMENT:t_probe001:start --&gt;First&lt;!-- COMMENT:t_probe001:end --&gt; line.
+</code></pre>
+      studio differs at: "lass=\"admonition note\"><p class=\"admonition-title\">Note</p><p>First line.</p></aside>"
+                vs: "lass=\"admonition note\"><p class=\"admonition-title\">Note</p></aside>"
+  start at end of previous line:
+      Intro.
+      
+      ```{note}<!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line.
+      ```
+         [+ thread block after the block]
+    -> studio=CHANGED plain=CHANGED plainText=CHANGED highlight="First"
+      md before: <p>Intro.</p><pre><code class="language-{note}">First line.
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{note}&lt;!--">First&lt;!-- COMMENT:t_probe001:end --&gt; line.
+</code></pre>
+      studio differs at: "><aside class=\"admonition note\"><p class=\"admonition-title\">Note</p><p>First line.</p></aside>"
+                vs: "><aside class=\"admonition note\"><p class=\"admonition-title\"></p><p>First line.</p></aside>"
+  alt block marker line inside the note:
+      Intro.
+      
+      ```{note}
+      <!-- COMMENT:t_probe001:start -->
+      First<!-- COMMENT:t_probe001:end --> line.
+      ```
+         [+ thread block after the block]
+    -> studio=same plain=CHANGED plainText=CHANGED highlight="First"
+      md before: <p>Intro.</p><pre><code class="language-{note}">First line.
+</code></pre>
+      md after : <p>Intro.</p><pre><code class="language-{note}">&lt;!-- COMMENT:t_probe001:start --&gt;
+First&lt;!-- COMMENT:t_probe001:end --&gt; line.
+</code></pre>

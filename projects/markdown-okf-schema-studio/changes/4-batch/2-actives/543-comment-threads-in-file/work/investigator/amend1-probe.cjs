@@ -24,7 +24,11 @@ const E = `<!-- COMMENT:${ID}:end -->`;
 const BLOCK = `<!-- COMMENT:${ID}:thread\n<comment id="c_probe001" name="Ada" date="2026-12-04T10:00:00.000Z">\nWhy?\n</comment>\n-->\n`;
 const md = new MarkdownIt({ html: true });
 
-const stripMd = (html) => html.replace(/<!-- COMMENT:[\s\S]*?-->\n?/gu, "").replace(/>\s+</gu, "><").trim();
+// Plain reader: drop the thread block, a marker line alone (block marker), then inline markers;
+// a block marker line keeps no trace once removed, an inline marker never takes its newline.
+const stripMd = (html) => html.replace(/<!-- COMMENT:[A-Za-z0-9_-]+:thread[\s\S]*?-->\n?/gu, "")
+  .replace(/^[ \t]*<!-- COMMENT:[A-Za-z0-9_-]+:(?:start|end) -->[ \t]*\n/gmu, "")
+  .replace(/<!-- COMMENT:[A-Za-z0-9_-]+:(?:start|end) -->/gu, "").replace(/>\s+</gu, "><").trim();
 const comparable = (html) => html
   .replace(/<(span|div)\b[^>]*\bdata-okf-comment-(?:start|end)="[^"]*"[^>]*><\/\1>/gu, "")
   .replace(/\sdata-(?:[a-z]+-)*line="[^"]*"/gu, "")
@@ -89,6 +93,16 @@ async function judge(page, original, written) {
   const studio = comparable(a.html) === comparable(b.html);
   const plain = stripMd(md.render(original)) === stripMd(md.render(written));
   const hl = await highlighted(page, b.html);
+  // The text a browser shows for the plain reader's HTML (layout whitespace collapsed).
+  const shownText = (html) => page.evaluate((h) => {
+    const box = document.createElement("div");
+    box.innerHTML = h;
+    document.body.append(box);
+    const text = box.innerText.replace(/\s+/gu, " ").trim();
+    box.remove();
+    return text;
+  }, html);
+  const plainText = (await shownText(md.render(original))) === (await shownText(md.render(written)));
   let diff = "";
   if (!plain) diff = `\n      md before: ${stripMd(md.render(original)).slice(0, 400)}\n      md after : ${stripMd(md.render(written)).slice(0, 400)}`;
   if (!studio) {
@@ -96,7 +110,7 @@ async function judge(page, original, written) {
     let i = 0; while (i < x.length && x[i] === y[i]) i += 1;
     diff += `\n      studio differs at: ${JSON.stringify(x.slice(Math.max(0, i - 60), i + 80))}\n                vs: ${JSON.stringify(y.slice(Math.max(0, i - 60), i + 80))}`;
   }
-  return `studio=${studio ? "same" : "CHANGED"} plain=${plain ? "same" : "CHANGED"} highlight=${JSON.stringify(hl)}${diff}`;
+  return `studio=${studio ? "same" : "CHANGED"} plain=${plain ? "same" : "CHANGED"} plainText=${plainText ? "same" : "CHANGED"} highlight=${JSON.stringify(hl)}${diff}`;
 }
 
 /** Only the changed region of `written` vs `original`, markers shown. */
