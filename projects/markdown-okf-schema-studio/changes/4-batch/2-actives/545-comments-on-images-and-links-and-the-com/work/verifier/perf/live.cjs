@@ -36,7 +36,7 @@ const VARIANT = process.env.PROBE_VARIANT || "";
 const WIDTH = process.env.PROBE_WIDTH || "auto";
 const VIEWPORT = { width: 670, height: 800 };
 // a: save at head; b: save at base; c: one-word edit at base; chead: one-word edit at head; idle: nothing
-const TREE = { a: HEAD, b: BASE, c: BASE, c2: BASE2, chead: HEAD, idle: HEAD };
+const TREE = { a: HEAD, a2: BASE2, b: BASE, c: BASE, c2: BASE2, chead: HEAD, idle: HEAD };
 
 const req = createRequire(HEAD + "/package.json");
 const { chromium } = req("playwright-core");
@@ -268,7 +268,7 @@ async function measure(browser, kind, mode) {
       await sleep(300);
       await s.settle();
     }
-    const save = kind === "a" || kind === "b";
+    const save = kind === "a" || kind === "a2" || kind === "b";
     if (save) {
       await page.click("[data-okf-comment-create]", { timeout: 30000 });
       await page.fill("[data-okf-comment-compose-input]", "Lorem ipsum review comment.");
@@ -314,7 +314,7 @@ async function measure(browser, kind, mode) {
     const bad = [];
     if (check.reloads !== 0) bad.push("full reload");
     if (save && (marksAfter !== marksBefore + 1 || composeOpen)) bad.push("no new highlight");
-    if (kind === "a" && !(check.documentChanged && sidecar === 9)) bad.push("head save did not write the document");
+    if ((kind === "a" || kind === "a2") && !(check.documentChanged && sidecar === 9)) bad.push("head save did not write the document");
     if (kind === "b" && !(!check.documentChanged && sidecar === 10)) bad.push("base save did not write the JSON file");
     if ((kind === "c" || kind === "c2" || kind === "chead") && !(wordShown && marksAfter === marksBefore)) bad.push("word edit not shown");
     if (bad.length || errors.length) throw new Error(`${kind} ${mode}: ${bad.concat(errors).join("; ")} ${JSON.stringify(check)}`);
