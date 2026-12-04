@@ -13,6 +13,15 @@ from pathlib import Path
 WT, BASE, SCRATCH, OUT = (Path(a).resolve() for a in sys.argv[1:5])
 lines: list[str] = []
 
+import atexit
+
+
+def save() -> None:
+    OUT.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+
+
+atexit.register(save)
+
 
 def env(host: str) -> dict[str, str]:
     drop = ("CHANTIER", "CLAUDE", "T3CODE", "COPILOT", "AI_AGENT", "VIRTUAL_ENV", "PYTHONPATH")
@@ -32,7 +41,9 @@ def clean(text: str) -> str:
 
 
 def run(source: Path, folder: Path, host: str, *args: str, keep: str | None = None) -> str:
-    argv = ["uv", "run", "--quiet", "--project", str(source), "chantier", "--project", str(folder)]
+    argv = ["uv", "run", "--quiet", "--project", str(source), "chantier"]
+    if folder.parent.name == "projects":
+        argv += ["--project", str(folder)]
     done = subprocess.run(
         [*argv, *args], env=env(host), cwd=folder, capture_output=True, encoding="utf-8", check=False
     )
@@ -70,7 +81,11 @@ def config(folder: Path, host: str, roles: str | None) -> None:
         path.unlink(missing_ok=True)
         lines.append("(no chantier.yaml)")
         return
-    body = "".join(f"      {ln}\n" for ln in roles.splitlines())
+    body = ""
+    for entry in roles.splitlines():  # `role: {key: value}`, written as a block mapping
+        role, rest = entry.split(": ", 1)
+        key, value = rest.strip("{}").split(": ")
+        body += "      " + role + ":" + chr(10) + "        " + key + ": " + value + chr(10)
     text = f"hosts:\n  {host}:\n    roles:\n{body}"
     path.write_text(text, encoding="utf-8")
     lines.append(f"({path.relative_to(SCRATCH).as_posix()}:)")
@@ -82,6 +97,20 @@ ROLE = r"^(playbook|team)|^[a-z-]+: agent=|effort"
 (SCRATCH / "home").mkdir(parents=True, exist_ok=True)
 project = SCRATCH / "p"
 repo(project)
+
+lines.append("## 0. the PR description's yaml example, written as printed there")
+pr = [
+    "hosts:",
+    "  claude:",
+    "    roles:",
+    "      cr-driver: {effort: default}   # no effort passed: the host's own default",
+    "      coder: {effort: low}           # low | medium | high | xhigh | max",
+]
+(project / "chantier.yaml").write_text(chr(10).join(pr) + chr(10), encoding="utf-8")
+lines.append("(p/chantier.yaml:)")
+lines.extend("  " + ln for ln in pr)
+run(WT, project, "claude", "playbook")
+(project / "chantier.yaml").unlink()
 
 lines.append("## 1. no effort configured: base and head")
 for host in ("claude", "t3code", "copilot"):
@@ -124,6 +153,7 @@ run(WT, demo, "claude", "playbook", keep=ROLE)
 lines.append("## 3. a batch keeps the effort it opened with")
 batch_repo = SCRATCH / "b"
 repo(batch_repo)
+git(batch_repo, "remote", "add", "origin", str(SCRATCH / "origin.git"))
 config(batch_repo, "claude", "coder: {effort: low}")
 out = run(WT, batch_repo, "claude", "file", "Effort kept")
 folder = batch_repo / out.splitlines()[0].removeprefix("filed ").split(";")[0]
@@ -138,7 +168,6 @@ run(WT, batch_repo, "claude", "playbook", keep=r"^(coder|cr-driver):")
 run(WT, batch_repo, "claude", "playbook", "--batch", batch, keep=ROLE)
 run(WT, batch_repo, "claude", "handoff", cr, "--batch", batch, keep=r"^team:")
 run(WT, batch_repo, "claude", "take", cr, "--epoch", "1", "--batch", batch, keep=r"^team:|^refus|effort")
-del record["effort"]
 record = json.loads(record_path.read_text("utf-8"))
 record.pop("effort", None)
 record_path.write_text(json.dumps(record), encoding="utf-8")

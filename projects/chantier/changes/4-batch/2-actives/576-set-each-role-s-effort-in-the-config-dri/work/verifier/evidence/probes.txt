@@ -1,0 +1,702 @@
+## 0. the PR description's yaml example, written as printed there
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver: {effort: default}   # no effort passed: the host's own default
+        coder: {effort: low}           # low | medium | high | xhigh | max
+$ [head, host claude] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:4: flow mappings (`{}`) are not accepted: use a block mapping
+
+## 1. no effort configured: base and head
+$ [base, host claude] chantier playbook
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's)
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's)
+release-driver: agent=chantier:release-driver model=(its file's)
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's)
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+$ [head, host claude] chantier playbook
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+$ [base, host t3code] chantier playbook
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=board-griller model=(its file's)
+coder: agent=coder model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+conflict-resolver: agent=conflict-resolver model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+cr-driver: agent=cr-driver model=(its file's)
+debugger: agent=debugger model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+demo-explorer: agent=demo-explorer model=(its file's)
+inspector: agent=inspector model=(its file's)
+investigator: agent=investigator model=(its file's)
+qa-driver: agent=qa-driver model=(its file's)
+release-driver: agent=release-driver model=(its file's)
+retro-critic: agent=retro-critic model=(its file's)
+spec-critic: agent=spec-critic model=(its file's)
+spec-writer: agent=spec-writer model=(its file's)
+stack-driver: agent=stack-driver model=(its file's)
+verifier: agent=verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+$ [head, host t3code] chantier playbook
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=board-griller model=(its file's)
+coder: agent=coder model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+conflict-resolver: agent=conflict-resolver model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+cr-driver: agent=cr-driver model=(its file's) effort=medium
+debugger: agent=debugger model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+demo-explorer: agent=demo-explorer model=(its file's)
+inspector: agent=inspector model=(its file's)
+investigator: agent=investigator model=(its file's)
+qa-driver: agent=qa-driver model=(its file's) effort=medium
+release-driver: agent=release-driver model=(its file's) effort=medium
+retro-critic: agent=retro-critic model=(its file's)
+spec-critic: agent=spec-critic model=(its file's)
+spec-writer: agent=spec-writer model=(its file's)
+stack-driver: agent=stack-driver model=(its file's) effort=medium
+verifier: agent=verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+$ [base, host copilot] chantier playbook
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier-board-griller model=(its file's)
+coder: agent=chantier-coder model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+conflict-resolver: agent=chantier-conflict-resolver model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+cr-driver: agent=chantier-cr-driver model=(its file's)
+debugger: agent=chantier-debugger model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+demo-explorer: agent=chantier-demo-explorer model=(its file's)
+inspector: agent=chantier-inspector model=(its file's)
+investigator: agent=chantier-investigator model=(its file's)
+qa-driver: agent=chantier-qa-driver model=(its file's)
+release-driver: agent=chantier-release-driver model=(its file's)
+retro-critic: agent=chantier-retro-critic model=(its file's)
+spec-critic: agent=chantier-spec-critic model=(its file's)
+spec-writer: agent=chantier-spec-writer model=(its file's)
+stack-driver: agent=chantier-stack-driver model=(its file's)
+verifier: agent=chantier-verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+$ [head, host copilot] chantier playbook
+exit 0
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier-board-griller model=(its file's)
+coder: agent=chantier-coder model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+conflict-resolver: agent=chantier-conflict-resolver model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+cr-driver: agent=chantier-cr-driver model=(its file's)
+debugger: agent=chantier-debugger model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+demo-explorer: agent=chantier-demo-explorer model=(its file's)
+inspector: agent=chantier-inspector model=(its file's)
+investigator: agent=chantier-investigator model=(its file's)
+qa-driver: agent=chantier-qa-driver model=(its file's)
+release-driver: agent=chantier-release-driver model=(its file's)
+retro-critic: agent=chantier-retro-critic model=(its file's)
+spec-critic: agent=chantier-spec-critic model=(its file's)
+spec-writer: agent=chantier-spec-writer model=(its file's)
+stack-driver: agent=chantier-stack-driver model=(its file's)
+verifier: agent=chantier-verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+## 2. one project file
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: low
+$ [head, host claude] chantier playbook
+exit 0
+playbook: chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver:
+          effort: default
+$ [head, host claude] chantier playbook
+exit 0
+playbook: chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in repository]
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: huge
+$ [head, host claude] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": effort "huge" is not one of low, medium, high, xhigh, max
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: low
+$ [head, host claude] chantier playbook
+exit 0
+coder: agent=chantier:coder model=(its file's) effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: medium
+$ [head, host claude] chantier playbook
+exit 0
+coder: agent=chantier:coder model=(its file's) effort=medium [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: high
+$ [head, host claude] chantier playbook
+exit 0
+coder: agent=chantier:coder model=(its file's) effort=high [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: xhigh
+$ [head, host claude] chantier playbook
+exit 0
+coder: agent=chantier:coder model=(its file's) effort=xhigh [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: max
+$ [head, host claude] chantier playbook
+exit 0
+coder: agent=chantier:coder model=(its file's) effort=max [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: ultrathink
+$ [head, host claude] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": effort "ultrathink" is not one of low, medium, high, xhigh, max
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver:
+          effort: ~
+$ [head, host claude] chantier playbook
+exit 0
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in repository]
+
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver:
+          effort: null
+$ [head, host claude] chantier playbook
+exit 0
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in repository]
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: low
+$ [head, host t3code] chantier playbook
+exit 0
+playbook: chantier.yaml, valid, host t3code
+board-griller: agent=board-griller model=(its file's)
+coder: agent=coder model=(its file's) effort=low [repository] escalation=inherit (inherit, Inherit parent thread)
+conflict-resolver: agent=conflict-resolver model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+cr-driver: agent=cr-driver model=(its file's) effort=medium
+debugger: agent=debugger model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+demo-explorer: agent=demo-explorer model=(its file's)
+inspector: agent=inspector model=(its file's)
+investigator: agent=investigator model=(its file's)
+qa-driver: agent=qa-driver model=(its file's) effort=medium
+release-driver: agent=release-driver model=(its file's) effort=medium
+retro-critic: agent=retro-critic model=(its file's)
+spec-critic: agent=spec-critic model=(its file's)
+spec-writer: agent=spec-writer model=(its file's)
+stack-driver: agent=stack-driver model=(its file's) effort=medium
+verifier: agent=verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        cr-driver:
+          effort: default
+$ [head, host t3code] chantier playbook
+exit 0
+playbook: chantier.yaml, valid, host t3code
+board-griller: agent=board-griller model=(its file's)
+coder: agent=coder model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+conflict-resolver: agent=conflict-resolver model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+cr-driver: agent=cr-driver model=(its file's) effort=(none) [reset in repository]
+debugger: agent=debugger model=(its file's) escalation=inherit (inherit, Inherit parent thread)
+demo-explorer: agent=demo-explorer model=(its file's)
+inspector: agent=inspector model=(its file's)
+investigator: agent=investigator model=(its file's)
+qa-driver: agent=qa-driver model=(its file's) effort=medium
+release-driver: agent=release-driver model=(its file's) effort=medium
+retro-critic: agent=retro-critic model=(its file's)
+spec-critic: agent=spec-critic model=(its file's)
+spec-writer: agent=spec-writer model=(its file's)
+stack-driver: agent=stack-driver model=(its file's) effort=medium
+verifier: agent=verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: huge
+$ [head, host t3code] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": effort "huge" is not one of low, medium, high, xhigh, max
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: low
+$ [head, host t3code] chantier playbook
+exit 0
+coder: agent=coder model=(its file's) effort=low [repository] escalation=inherit (inherit, Inherit parent thread)
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: medium
+$ [head, host t3code] chantier playbook
+exit 0
+coder: agent=coder model=(its file's) effort=medium [repository] escalation=inherit (inherit, Inherit parent thread)
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: high
+$ [head, host t3code] chantier playbook
+exit 0
+coder: agent=coder model=(its file's) effort=high [repository] escalation=inherit (inherit, Inherit parent thread)
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: xhigh
+$ [head, host t3code] chantier playbook
+exit 0
+coder: agent=coder model=(its file's) effort=xhigh [repository] escalation=inherit (inherit, Inherit parent thread)
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: max
+$ [head, host t3code] chantier playbook
+exit 0
+coder: agent=coder model=(its file's) effort=max [repository] escalation=inherit (inherit, Inherit parent thread)
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        coder:
+          effort: ultrathink
+$ [head, host t3code] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": effort "ultrathink" is not one of low, medium, high, xhigh, max
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        cr-driver:
+          effort: ~
+$ [head, host t3code] chantier playbook
+exit 0
+cr-driver: agent=cr-driver model=(its file's) effort=(none) [reset in repository]
+
+(p/chantier.yaml:)
+  hosts:
+    t3code:
+      roles:
+        cr-driver:
+          effort: null
+$ [head, host t3code] chantier playbook
+exit 0
+cr-driver: agent=cr-driver model=(its file's) effort=(none) [reset in repository]
+
+(p/chantier.yaml:)
+  hosts:
+    copilot:
+      roles:
+        coder:
+          effort: low
+$ [head, host copilot] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": Copilot cannot start an agent with an effort (references/hosts/copilot.json, row "effort-at-start"): remove "effort" for coder under hosts.copilot.roles
+
+(p/chantier.yaml:)
+  hosts:
+    copilot:
+      roles:
+        coder:
+          effort: medium
+$ [head, host copilot] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": Copilot cannot start an agent with an effort (references/hosts/copilot.json, row "effort-at-start"): remove "effort" for coder under hosts.copilot.roles
+
+(p/chantier.yaml:)
+  hosts:
+    copilot:
+      roles:
+        coder:
+          effort: max
+$ [head, host copilot] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": Copilot cannot start an agent with an effort (references/hosts/copilot.json, row "effort-at-start"): remove "effort" for coder under hosts.copilot.roles
+
+(p/chantier.yaml:)
+  hosts:
+    copilot:
+      roles:
+        coder:
+          effort: huge
+$ [head, host copilot] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": effort "huge" is not one of low, medium, high, xhigh, max
+
+(p/chantier.yaml:)
+  hosts:
+    copilot:
+      roles:
+        coder:
+          effort: default
+$ [head, host copilot] chantier playbook
+exit 0
+playbook: chantier.yaml, valid, host copilot
+board-griller: agent=chantier-board-griller model=(its file's)
+coder: agent=chantier-coder model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+conflict-resolver: agent=chantier-conflict-resolver model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+cr-driver: agent=chantier-cr-driver model=(its file's)
+debugger: agent=chantier-debugger model=(its file's) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+demo-explorer: agent=chantier-demo-explorer model=(its file's)
+inspector: agent=chantier-inspector model=(its file's)
+investigator: agent=chantier-investigator model=(its file's)
+qa-driver: agent=chantier-qa-driver model=(its file's)
+release-driver: agent=chantier-release-driver model=(its file's)
+retro-critic: agent=chantier-retro-critic model=(its file's)
+spec-critic: agent=chantier-spec-critic model=(its file's)
+spec-writer: agent=chantier-spec-writer model=(its file's)
+stack-driver: agent=chantier-stack-driver model=(its file's)
+verifier: agent=chantier-verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/p.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/p.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/p.
+
+(control: the base on an effort key)
+(p/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: low
+$ [base, host claude] chantier playbook
+exit 2
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": unknown key "effort": one of agent, model, escalation, skills, tools
+
+## 2b. an external planning surface: the layer's label
+(s/projects/demo/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: low
+$ [head, host claude] chantier playbook
+exit 0
+playbook: projects/demo/chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) effort=low [surface project] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/s/projects/demo/.repo.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/s/projects/demo/.repo.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/s/projects/demo/.repo.
+
+(s/projects/demo/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        cr-driver:
+          effort: default
+$ [head, host claude] chantier playbook
+exit 0
+playbook: projects/demo/chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in surface project]
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/s/projects/demo/.repo.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <scratch>/s/projects/demo/.repo.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <scratch>/s/projects/demo/.repo.
+
+## 3. a batch keeps the effort it opened with
+(b/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: low
+$ [head, host claude] chantier file Effort kept
+exit 0
+filed .agents/changes/1-inbox/effort-kept; write the intent and grill the CR here
+
+$ [head, host claude] chantier open C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\576-set-each-role-s-effort-in-the-config-dri\work\scratch\vp\b\.agents\changes\1-inbox\effort-kept --default-branch main
+exit 0
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Effort kept: 1-inbox/effort-kept -> 4-batch/1-pending/101-effort-kept
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 1
+
+batch.json effort: {"coder": {"layer": "repository", "value": "low"}, "cr-driver": {"value": "medium"}, "qa-driver": {"value": "medium"}, "release-driver": {"value": "medium"}, "stack-driver": {"value": "medium"}}
+(b/chantier.yaml:)
+  hosts:
+    claude:
+      roles:
+        coder:
+          effort: max
+        cr-driver:
+          effort: high
+$ [head, host claude] chantier playbook
+exit 0
+coder: agent=chantier:coder model=(its file's) effort=max [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=high [repository]
+
+$ [head, host claude] chantier playbook --batch batch-01
+exit 0
+playbook: chantier.yaml as batch-01 opened it, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/b.
+
+$ [head, host claude] chantier handoff CR-101 --batch batch-01
+exit 0
+team: coder effort=low [repository]
+
+$ [head, host claude] chantier take CR-101 --epoch 1 --batch batch-01
+exit 3
+error: stale Foreman: Foreman n°1 of batch-01, which is now at Foreman n°0; stop now
+
+(the `effort` entry removed from batch.json: a record made before the key)
+$ [head, host claude] chantier playbook --batch batch-01
+exit 0
+playbook: chantier.yaml as batch-01 opened it, host claude
+board-griller: agent=chantier:board-griller model=(its file's)
+coder: agent=chantier:coder model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+conflict-resolver: agent=chantier:conflict-resolver model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's)
+debugger: agent=chantier:debugger model=(its file's) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=(its file's)
+inspector: agent=chantier:inspector model=(its file's)
+investigator: agent=chantier:investigator model=(its file's)
+qa-driver: agent=chantier:qa-driver model=(its file's)
+release-driver: agent=chantier:release-driver model=(its file's)
+retro-critic: agent=chantier:retro-critic model=(its file's)
+spec-critic: agent=chantier:spec-critic model=(its file's)
+spec-writer: agent=chantier:spec-writer model=(its file's)
+stack-driver: agent=chantier:stack-driver model=(its file's)
+verifier: agent=chantier:verifier model=(its file's)
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <scratch>/b.
+
+$ [head, host claude] chantier handoff CR-101 --batch batch-01
+exit 0
+CR-101 "Effort kept" (change) queued in batch batch-01 (parallel)
+project instructions: <scratch>/b/AGENTS.md
+specification: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept/03-change-spec.md
+folder: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept (work/, evidence/)
+work: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept/work
+scratch: <scratch>/b/.agents/changes/4-batch/1-pending/101-effort-kept/work/scratch
+worktree: <scratch>\b.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-effort-kept base origin/main; not created yet: a Driver creates it first
+team: coder 
+
+## 4. the host rows as printed
+$ [head, host claude] chantier host effort-at-start
+exit 0
+host: claude (this session)
+effort-at-start: Effort at an agent's start (untested)
+  `$CHANTIER` printed `effort=<value>`: pass it as the `effort` parameter of `Agent`; none printed: none, but a Driver's worker.
+  A Driver passes each worker an effort: the role's when printed, else `medium`, the host's default; a worker given none takes the Driver's.
+  This path was never tried for real here.
+
+$ [head, host t3code] chantier host effort-at-start
+exit 0
+host: t3code (this session)
+effort-at-start: Effort at an agent's start (untested)
+  A Driver (`delegate_task`), when printed: `target.options: {"effort": "<value>"}`; with model `inherit`, `target` holds provider and options alone.
+  No `effort` option for that provider in `orchestrator_capabilities`: start without it and say one line naming role, effort and provider.
+  A Driver passes each worker an effort: the role's when printed, else `high`, the host's default; one given none takes the Driver's.
+  A worker's goes as `Agent`'s `effort`; any `delegate_task` child, of any role, gets it as `target.options`.
+  This path was never tried for real here.
+
+$ [head, host copilot] chantier host effort-at-start
+exit 0
+host: copilot (this session)
+effort-at-start: Effort at an agent's start (untested)
+  None: chantier has no means on this host to start an agent with an effort.
+  The configuration check refuses `effort` under `hosts.copilot.roles`: none is printed, none is passed.
+  This path was never tried for real here.
+
