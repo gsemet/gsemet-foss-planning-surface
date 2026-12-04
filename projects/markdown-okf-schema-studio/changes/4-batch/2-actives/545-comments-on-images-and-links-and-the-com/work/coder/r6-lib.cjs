@@ -146,7 +146,8 @@ async function shows(written) {
     for (const child of node.childNodes ?? []) visit(child);
   };
   visit(parseHtml(await render(full)));
-  if (reversed || !started) return { text: "", before: -1, after: -1 };
+  // Without an end marker element the page highlights nothing (it shows a badge).
+  if (reversed || !started || inside) return { text: "", before: -1, after: -1 };
   return { text, before: text ? before : -1, after: text ? after : -1 };
 }
 
