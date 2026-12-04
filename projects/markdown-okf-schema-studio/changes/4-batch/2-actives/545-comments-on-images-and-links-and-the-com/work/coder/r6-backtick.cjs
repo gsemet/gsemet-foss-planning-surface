@@ -22,6 +22,11 @@ const FORMS = [
   "<img src=\"a.png\">",
   "<img src=\"a.png\"\nalt=\"alt\">",
   "- see ![alt](a.png)\n- <img src=\"a.png\">",
+  "![alt](a.png)",
+  "- ![alt](a.png)\n- more",
+  "| a | b |\n|---|---|\n| x | ![alt](a.png) |",
+  "> <img src=\"a.png\">",
+  "https://example.com/x",
 ];
 const sources = FORMS.map((form) => `Intro.\n\n\`\`\`{note}\nFirst words here.\n\n${form}\n\`\`\`\n\nAfter.\n`);
 sources.push("Intro.\n\n```{list-table}\n* - words here\n  - B\n* - D\n  - <img src=\"a.png\">\n```\n\nAfter.\n");
@@ -50,20 +55,24 @@ async function plan(k, source, start, end) {
 
 (async () => {
   let total = 0;
+  let lost = 0;
   for (const source of sources) {
     const list = cuts(source);
     const more = [];
+    const wider = [];
     for (const start of list) {
       for (const end of list) {
         if (end <= start) continue;
         const head = await plan("head", source, start, end);
-        if (!visible(head)) continue;
         const base = await plan("base", source, start, end);
-        if (!visible(base)) more.push({ selected: source.slice(start, end), head, base });
+        if (visible(head) && !visible(base)) more.push({ selected: source.slice(start, end), head, base });
+        if (!visible(head) && visible(base)) wider.push({ selected: source.slice(start, end), head, base });
       }
     }
     total += more.length;
-    if (more.length) console.log(JSON.stringify(source), more.length, JSON.stringify(more.slice(0, 3)));
+    lost += wider.length;
+    if (more.length) console.log("SHOWN MORE", JSON.stringify(source), more.length, JSON.stringify(more.slice(0, 1)));
+    if (wider.length) console.log("SHOWN LESS", JSON.stringify(source), wider.length, JSON.stringify(wider.slice(0, 2)));
   }
-  console.log("TOTAL", total);
+  console.log("TOTAL shown more", total, "shown less", lost);
 })();
