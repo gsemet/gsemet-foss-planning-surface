@@ -82,7 +82,7 @@ function copy(k, source, edge) {
 
 const NEVER = new Set(["pre", "script", "style", "textarea", "svg"]);
 const CLASSES = ["katex-mathml", "math", "math-display", "myst-mermaid-figure", "myst-plantuml-figure",
-  "myst-vega-figure", "myst-diagram-figure", "okf-comment", "okf-chip"];
+  "myst-vega-figure", "myst-diagram-figure", "okf-comment", "okf-chip", "sr-only"];
 const ATTRIBUTES = ["data-okf-generated-title", "data-okf-properties", "data-sphinx-preview-included"];
 const strip = (text) => String(text).replace(/\s+|↩︎?/gu, "");
 
