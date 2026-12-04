@@ -1,0 +1,36 @@
+CR-545 round 5, gates on the uncommitted worktree (HEAD e315377), 2026-12-04.
+
+just requirements-update
+  0 files updated; 0 indexes updated; 0 requirement OKF projections updated.
+  Advisory W002/W2 warnings only.
+
+just check
+  check: format, release-notes-check, check-limits, check-settings, check-min-vscode,
+  check-exports, check-markers, compile, clip-kit-test, contracts, check-boundaries,
+  release-tests, security, unit, requirements-lint: all passed
+  check: total wall time 151.4 s
+  check: passed
+  The format step changed no source or test file (modification times are those of the edits).
+
+fnm exec -- npm run bundle
+  done, no error
+
+node --env-file=<coder folder>/r4-chromium.env (STUDIO_REQUIRE_CHROMIUM=1) scripts/node-test.mjs r5-chromium
+  out/test/page/{commentInContainerInChromium,widthVerdictsInChromium,commentRestyle,
+  commentThreadActionInChromium,firstBlockInChromium,widthModeScenarios,contentPatchInChromium}.test.js
+  tests 30, pass 30, fail 0, skipped 0
+
+just package
+  DONE  Packaged: out/reports/package/markdown-okf-schema-studio.vsix (260 files, 13.75 MB)
+  package secret scan: no finding in 260 files (223 rules)
+  The temporary comparison builds (out/r5-e315, out/r5-r4) were removed before packaging.
+
+Secrets (just security-scan reads HEAD, so not run on uncommitted files)
+  detect-secrets-hook (.venv/security) with a copy of .secrets.baseline over the changed files and
+  the two test files that hold a baseline entry: exit 0, baseline copy unchanged.
+  A first run that also named .secrets.baseline itself as a file to scan exited 1 on the baseline's
+  own hashes.
+
+Comparison with e315377: evidence/r5-compare.txt.
+
+Not run: just preflight, just security-scan, real VS Code tests.
