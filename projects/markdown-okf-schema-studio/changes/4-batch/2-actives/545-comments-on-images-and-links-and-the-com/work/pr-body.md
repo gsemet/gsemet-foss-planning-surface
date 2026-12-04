@@ -64,8 +64,8 @@ placement; markers already written stay valid.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates (`just preflight` at the head)
-- [ ] Review
+- [x] Local gates: `just preflight` at `a37d67c` (on Windows: the static and security stages)
+- [x] Review: approved at `a37d67c`
 - [ ] Verified
 - [ ] CI green
 
