@@ -1,159 +1,133 @@
-# CR-545 verification, third pass
+# CR-545 verification, fourth pass (after order O-127)
 
 Head: 76bebdc4c5b70b842bd6a97f63ef2527152fa0b6
 
-Draft PR 607 (`gh pr view 607`): that head, `MERGEABLE`, no closing issue reference, posted body equal to
-`work/pr-body.md` (a trailing blank line aside). Worktree clean at the head. Change base `f2fb635`;
-`origin/main` is `a6e8084` (release 1.15.0, same product code). Spec read with its amendment "cut short".
-Claims were judged at `76bebdc` unless they say `carried from`. No sweep, no generated comparison.
+Short pass. The head is unchanged since the third pass; since then the owner accepted its two failed items
+(A-43 (a), order O-127) and the PR body was edited. No probe, build or measurement was redone and no sweep
+was run. The third pass's note, with its NOT VERIFIED and all its commands, is kept whole in
+`work/verifier/r4/verify-pass3.md`; its failed facts are repeated below.
 
-Short names: HEAD = the CR worktree (compiled at the head), MAIN = my detached
-`.../worktrees/verify-545-base` (compiled at `f2fb635`), V = `work/verifier`, R = `V/r2`, R3 = `V/r3`.
-My scripts hold `<home>` or compute the home folder; no result file holds a user name (grep over V).
+`git -C <worktree> rev-parse HEAD` = `76bebdc4...`; `git status --porcelain` empty;
+`git ls-remote origin` gives the branch at `76bebdc4...` and `main` at `a6e80842...`;
+`git merge-base --is-ancestor origin/main HEAD` succeeds. `gh pr view 607`: draft, open, head `76bebdc4...`,
+`MERGEABLE` / `CLEAN`, no closing issue reference.
+
+Short names: W = this `work/` folder, R3 = `W/verifier/r3`, R4 = `W/verifier/r4`.
 
 ## In short
 
-- **Failed**: S1 is fixed for the forms round 7 left, not for all of them. Six probed forms are still worse
-  than `main` (preview layout only), and the documentation, skill and SwRS say those forms widen.
-- Everything else judged holds: the clip, the body's claims, tests, gates, CI, performance.
-- Round 8 of 8 is used. Whether the six forms may ship as a named limit is not mine to decide: the spec
-  amendment says return to `main`'s behaviour, and O-119/O-120 say a regression against `main` is no limit
-  and none ships. I found no acceptance of them in the CR's log. If the Chief of Staff or the owner
-  accepts them, no other claim fails; correcting the documentation wording would move the head.
+- The acceptance covers the six forms the third pass found. No other failing form is known to me.
+- The posted body names the exception and says nothing I found to be false.
+- No other claim fails. Three points of wording are listed under "For the record"; none changes the verdict.
 
-## Failed claims
+## 1. The accepted exception covers what was found (76bebdc)
 
-### S1. A comment ending on an own-block `<img>` can still be worse than main (76bebdc)
+Third pass's failed claim S1, carried from 76bebdc: same head, not re-run. Read again from
+`R3/results/pixels-fall-{head,base}.txt`; `grep -c pixelsSame=false` gives 6 on head and 0 on base
+for these cases. All are in a note; the container grows 14.0px and what follows moves down 14.0px.
 
-`bash R3/probe.sh <head|base> fall` (real drag from `words first` to the image, Comment, Save, then layout
-boxes of the source page and of the written page). Output `R3/results/pixels-fall-{head,base}.txt`.
+| Failing case (third pass) | Note height, source to written, head | Base `f2fb635` | Words in `03-change-spec.md`, "Accepted exception" |
+|-|-|-|-|
+| `w-comment-above`: `<!-- c -->` directly above | 145.4 to 159.4 | same | "an HTML comment ... directly above it" |
+| `w-math-above`: `$$` block above | 159.0 to 173.0 | same | "a `$$` block is directly above it" |
+| `w-linkdef-two-above`: `[l]:` + `b.md` above | 122.6 to 136.6 | same | "a definition over two lines is directly above or after it" |
+| `w-linkdef-title-after`: `[l]: b.md` + `"title"` after | 122.6 to 136.6 | same | the same words |
+| `w-footnote-two-after`: two-line footnote definition after | 126.2 to 140.2 | same | the same words |
+| `c-index-after`: `:::{index}` after | 122.6 to 136.6 | same | "an `{index}` directive is directly after it" |
 
-| Forms | Head | Base `f2fb635` |
-|-|-|-|
-| note, note with the image only, alert (two), warning, dropdown, tab item, card, card header, grid item | widens, same written text as base, `pixelsSame=true` | `pixelsSame=true` |
-| more content after the image, image in a quote or list in a note, list, top level | exact, `pixelsSame=true` | widens in a note, `pixelsSame=true` |
-| `<!-- c -->` directly above; `$$` block above; `[l]:` + `b.md` above; `[l]: b.md` + `"title"` after; two-line footnote definition after; `:::{index}` after | **exact, `pixelsSame=false`: container +14px** | `pixelsSame=true` |
-| HTML comment, `(tgt)=` or `+++` after the image | exact, `pixelsSame=true` | not worse |
+- The one other `pixelsSame=false` row of the third pass (`k-bracket`, words probe) is the same on head and
+  base: not a regression.
+- The acceptance's wording reaches a little past my pixel probes: it also names a footnote definition
+  above, `[l]:` + `b.md` after, and every directive and alert. Those combinations rest on the same rule
+  (**inferred**; `work/scratch/insp8b-probe.cjs` lists them, I found no saved output and did not run it).
+  It accepts no form of another kind.
+- The record: `$CHANTIER log CR-545` holds O-127 (2026-12-04T20:31:59Z) and "A-43 answered: (a)".
+  The spec, `04-leftovers.md` ("Still worse than `main`, accepted by the owner") and
+  `changes/1-inbox/own-line-img-closing-a-directive-adds-pr/intake/request.md` name the same combinations.
+  The line references in the leftovers (docs 122, skill 253, rule about 297) were checked by search.
 
-Example (`w-comment-above`): source page `ASIDE h=145.4`, following `P y=241.4`; written page `h=159.4`,
-`y=255.4`. `plainSame=true`, `visible=0` and deleting restores the source in the measured head forms.
-A `%` comment after the image was not judged: the harness times out on both trees.
+Third pass's second failed claim, now accepted: `docs/user/review-comments.md` (line 122), the skill's
+`references/examples.md` (line 253) and the `SwRS-MDOKFSTUDIO-REVIEW-226` S2 row say that a passage ending
+on an own-block `<img>` that ends a directive or alert takes the whole block; in the six forms it does not.
+Confirmed in `git diff origin/main..HEAD` on those three files. The spec records this as accepted, to be
+corrected later; the follow-up item says so.
 
-The body, "Worse than `main`", names five of the six and states them truly (14px, under the image, "the
-user documentation says such a passage takes the whole block; in these forms it does not"). `{index}`
-is covered only by its generic "something that draws no paragraph sits beside the image ... There may be
-other such neighbours". The body also says truly that the Deliverables row holds only when the tag is not
-last in a directive or alert.
+## 2. The posted PR body (76bebdc)
 
-### Documentation, skill and SwRS-MDOKFSTUDIO-REVIEW-226 against the product (76bebdc)
+`gh pr view 607 --json body` saved to `R4/body-now.md`; edit history from GraphQL `userContentEdits` saved
+to `R4/body-edits.json`; diffed with `python -I`. Output: `posted == latest edit: True`,
+`posted == work/pr-body.md: True`.
 
-Not true: `docs/user/review-comments.md` (Known limits), the skill's `references/examples.md` (known
-limits) and the REVIEW-226 row say that a passage ending on an own-block `<img>` that ends a directive or
-alert takes the whole block. It does not in the six forms above. The SwRS row even counts link and footnote
-definitions after the image as "nothing the page shows", yet the two-line forms do not widen.
+Changes since the body the third pass judged (edit of 18:48:47Z), complete:
+- 19:08:26Z: "CI green" ticked; "an `{index}` directive directly after it" added; "The commits after
+  `a37d67c` change no page, style or renderer file."
+- 20:33:29Z: the acceptance sentences in the "Worse than `main`" bullet.
 
-Minor, harmless: with an HTML comment, `(tgt)=` or `+++` after the image the page shows nothing more, yet
-the marker stays exact (SwRS wording "nothing after it that the page shows"); an image in a list or quote
-that ends a note stays exact. No layout shift in either.
+Each is true:
+- Combinations named: the six above. The bullet is under "Known gaps", says "not fixed", 14px, preview,
+  "The maintainer accepted this as an exception ... to merge as is" (O-127: "Merger telle quelle"), and
+  names the user documentation, the writing skill and `SwRS-MDOKFSTUDIO-REVIEW-226` as saying what these
+  forms do not do, left for a follow-up change (the inbox item exists).
+- "No page, style or renderer file": `git diff --name-only a37d67c..HEAD` lists the clip folder, three
+  documentation files, `requirements/tiers/log.md`, `src/core/comments/inFilePlacement.ts` and one test.
+- "CI green": `statusCheckRollup` at the head has only SUCCESS and SKIPPED; `gh run view 47401718418`:
+  `completed`, `success`, `headSha 76bebdc4...`.
+- "Local gates": `W/gates/preflight-76bebdc.log`, first line `76bebdc4...`, `security-scan: passed for
+  commit 76bebdc4...`, `ci-security: passed`, `exit 0` (static and security stages only on Windows).
+- "Review": the log has `r8 body re-inspection approved at a37d67c...; r8 diff committed as 7ffeb47e ...
+  and 76bebdc4`. The two later body edits are listed above.
+- "Verified" is unticked.
 
-## Proven
+Rules:
+- Search of the body outside "Internal references" for CR, order, question, round, lease, batch and role
+  ids and planning paths: none. Inside it: `CR-543`, `CR-545` only. `SwRS-MDOKFSTUDIO-REVIEW-226` is a
+  requirement ID of the repository, which the project guideline's list of internal references does not name.
+- Search for Copilot, Co-Authored-By, "Generated with", Claude, Assisted-by: none. The three commits
+  (`gh pr view --json commits`) carry only `Assisted-by: Claude:Sonnet-5.5`.
+- Renders (`body_html` from the forge): the sections as `h2`, one `details` block, two tables, three images.
+- The GIF, MP4 and WebM links (pinned to `76bebdc`) answer 200 with 2582054, 978256 and 625679 bytes. The
+  two pictures answer 200; their sha256 equal `W/verifier/evidence/before-white.png` and `after-white.png`,
+  which I opened: a table with example words and an example.com address, no user name or path.
+- Impacts holds a before and after; the CHANGELOG line names `PR #607` and `issue #604`.
 
-### The rest of the changed wording (76bebdc)
+## 3. No other claim fails (76bebdc)
 
-`bash R3/probe.sh <head|base> words`, output `R3/results/words-{head,base}.{txt,json}`:
+Carried from 76bebdc (third pass, same head, unchanged files): the rest of the changed wording; the rule's
+test, which fails with the rule disabled (29 pass; 28 pass and 1 fail); the clip under order O-115,
+including "VSIX of this head" as **inferred** and its frames showing no user name or path; `just
+requirements-lint` (0 errors); the follow-up of the body's other claims.
 
-- A table in a later indented part of a footnote (badge) or definition list (highlighted whole) widens,
-  as on base.
-- A paragraph (with or without a following `<div>`, backslash on a later line), heading or list item
-  (whole list) whose last line ends in a literal backslash takes the whole block, as on base. Cell and
-  paragraph controls are exact.
-- The skill's `Really![{S}citation needed{E}] ok then.` is what the product writes; page boxes unchanged.
-- An alert with more content after the image: head exact, page unchanged; base widened.
+Carried from a37d67c (through the third pass, same reasons): Deliverables table and samples; no other
+regression against `main` in placement, copied words or plain reader; image and `<img>` behaviour; Known
+gaps and limits on the items sampled; tests failing on the old code; the before and after pictures;
+performance (rule O-100: PASS).
 
-### The rule has a test that needs it (76bebdc)
+## For the record (not counted as failures)
 
-- `fnm exec -- node scripts/node-test.mjs unit "out/test/core/comments/inFilePlacement.test.js"`: 29 pass,
-  0 fail.
-- `fnm exec -- node R3/norule.cjs HEAD` (rule disabled in a copy of the compiled output): 28 pass, 1 fail,
-  "an end on an img block that is the last content of a directive or an alert widens around the block".
+1. **The acceptance sentence's reach.** The bullet says "There may be other such neighbours." and then "The
+   maintainer accepted this as an exception". O-127 accepted "the named combinations". "This" can be read as
+   covering unnamed neighbours too, and `04-leftovers.md` puts "There may be other neighbours" under its
+   "accepted by the owner" heading. No unnamed failing neighbour is known to me. A body edit such as "accepted
+   the combinations named here" would remove the doubt without moving the head.
+2. **The same over-wide sentence in two more places** than the acceptance names. Commit `7ffeb47e`: "takes
+   the whole block again, so the space under the image stays as it was." `requirements/tiers/log.md`, round 8
+   entry: an end there "goes after the whole top-level block again". Neither holds in the six forms. I read
+   them as the accepted wording repeated in history records, not as a new failing form.
+3. **The follow-up's wording scope.** The third pass also saw harmless cases where the product is exact
+   although the SwRS row says it widens (HTML comment, `(tgt)=` or `+++` after the image; an image in a list
+   or quote ending a note). No layout shift. The follow-up item does not name them.
 
-### Clip, order O-115 (76bebdc)
-
-- 20 files under `docs/demo-video/clips/comment-thread-in-file/`; media present in LFS (`git lfs ls-files`).
-- `check.json`: `passed: true`; 17.533 s, 1280x720, 15 fps, MP4 978256 B, WebM 625679 B, GIF 2582054 B,
-  extension 1.15.0 from a VSIX, VS Code 1.147.0.
-- `cmp`: committed `scenario.mjs` and `stage/checkout-timing.md` are identical to the approved trial in
-  `work/clip/`. `clip.md`: status approved, Chief of Staff approval of 2026-12-04 (O-115), the take's
-  figures, the scripted-agent statement. Real take's contact sheet against the trial's: same beats at the
-  same times; thread ids and dates differ.
-- VSIX of this head's product code: **inferred**, the VSIX is no longer on disk. `evidence/r8-gates.txt`
-  shows `just package` then `just clip ... all --vsix` on its output; no file under `src`, `vendor`,
-  `sphinx`, `package.json` or `esbuild.mjs` is newer than the MP4 except two `.pyc`; the only product
-  change of the round (`inFilePlacement.ts`, 19:05) precedes the MP4 (19:18); commit came after (19:40).
-- Posted body: its GIF, MP4 and WebM links (pinned to `76bebdc`) downloaded with HTTP 200; sizes and
-  sha256 equal the committed LFS objects.
-- Frames: I opened `poster.png`, `contact-sheet.png`, `first-last.png`, every `frames/*.png` and three
-  sheets of the downloaded MP4 at 2 frames a second. No user name, home folder or path; names shown are
-  `Reviewer` and `Agent`; the title bar reads `checkout-timing.md - workspace`.
-
-### Posted body (76bebdc)
-
-- Clip text, Changes (with its "Worse than `main`" exception), the three new Known gaps bullets: true for
-  the forms probed.
-- "Local gates": `work/gates/preflight-76bebdc.log` first line `76bebdc4c5b70b842bd6a97f63ef2527152fa0b6`,
-  `ci-static: passed`, `security-scan: passed for commit 76bebdc...`, `ci-security: passed`, `exit 0`
-  (on Windows the static and security stages only). "Review": `handoff CR-545` has
-  `r8 body re-inspection approved ...; r8 diff committed as 7ffeb47e ... and 76bebdc4`. `handoff`'s "last
-  gate log" line still names `preflight-a37d67c.log`.
-- "Verified" and "CI green" are unticked.
-- Its two pictures downloaded: sha256 equal to my `V/evidence/before-white.png` and `after-white.png`.
-- Minor: the body names no SHA for the pictures, and says "Measured at `a37d67c`" without saying why the
-  figures still hold (reason under Performance below).
-
-### Gates and CI (76bebdc)
-
-- `fnm exec -- just requirements-lint`: `1256 requirements, 0 errors, 41 warnings`, exit 0.
-- Commits `7ffeb47e` and `76bebdc4`: only trailer `Assisted-by: Claude:Sonnet-5.5`.
-- `gh pr checks 607`: static, static-windows, security, visual-scope, visual, visual-2, viewer-graph,
-  report, checks pass, the others skipped. Heavy run `gh run view 47401718418`: `completed`, `success`,
-  `headSha 76bebdc4...`. CI state stays the Driver's to judge.
-
-## Carried
-
-All `carried from a37d67c`: the only product change in `a37d67c..76bebdc` is `planNewThread`'s boundary
-choice for an end on a lone `<img>` that ends a directive or alert (it returns to the block placement of
-the base); the rest is one test file, documentation, skill, SwRS, log and clip files.
-
-- Deliverables table and both body samples (`R/results/deliv-head.txt`, `bash R/extra.sh`), with row 4 now
-  narrowed as the body says.
-- No other regression against `main` in placement, "Copy as Markdown" words or plain reader
-  (`R/results/regress-{head,base}`, `node R/diff.cjs`; sets deliv 61, regress 177, limits 60, limits2 34,
-  copyq 12, spacing 9, gap 12 cases). The half-link copy observation is now named in the body's Impacts.
-- Image alone gives no Comment button; two `<img>` commentable and framed; click opens the thread; copy
-  takes the whole image source; unmarked documents differ only in `data-line` attributes.
-- Known gaps and Known limits true on the items sampled then.
-- Tests of the change fail on the old code (`bash R/oldcode.sh head|old`: 133/133 at head, 23 fail on old
-  sources); CHANGELOG line.
-- Before and after pictures (`V/evidence/`, table-cell case, which the move does not reach).
-
-## Performance (rule O-100, base `8a9df92` per O-116): PASS, carried from a37d67c
-
-Reason: the move adds one end-side check in the placement planner, which leaves at once unless the
-innermost container is a fence or alert and the line is a lone `<img>`. No page, style or renderer file
-changed, so the elements restyled by a save cannot change. Not re-measured.
-
-At `a37d67c` (`bash V/perf/run-r2.sh <setup>`, `node V/perf/ratio.cjs`): against the same save at
-`f2fb635`, same elements in all six cells, time ratios 0.977 to 1.029.
+Also: the body's pictures carry no SHA. The project's PR template and PR guideline, which rank above the
+chantier template, ask for none; the pictures were judged as in the earlier passes.
 
 ## Refusals, slips and leftovers
 
-- No chantier CLI refusal and no write guard refusal in this pass.
-- Slips against the shell rule: some calls chained with `;` or pipes; `R3/probe.sh` changes directory
-  into HEAD or MAIN. One `ffmpeg` option error, fixed by another option.
-- No background task, no process left by me.
-- Removed: HEAD `out/verifier-pages/`, `out/verifier-tmp/`, and my `work/scratch/verifier-r3-*` folders
-  (downloads and frame sheets). HEAD is clean for git; its `out/` holds my compile and bundle output.
-- Left in place: the worktree `verify-545-base` (outside `writes:`), `worktrees/r6-probe.mjs`, temp
-  folders, the CR-543 worktree, CR-546's branch and worktree.
+- No CLI refusal and no write guard refusal.
+- Slips against the shell rule: `cd` into the CR folder and the worktree, calls chained with `;`, `&&`,
+  pipes and one loop. Nothing was written by them outside `work/verifier/r4/`.
+- No background task and no process started. No commit, push, merge, tracker post or cache clearing.
+- New files: `R4/verify-pass3.md`, `R4/body-now.md`, `R4/body-edits.json`.
+- Left as they were: the worktree `verify-545-base`, `worktrees/r6-probe.mjs`, temp folders, the other
+  worktrees.
 
-NOT VERIFIED
+VERIFIED
