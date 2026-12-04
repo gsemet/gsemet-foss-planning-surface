@@ -37,3 +37,10 @@
 - dropped, flaky "seat take ends A's watcher" check: covered by 1-inbox/flaky-seat-take-watcher-ci-case.
 - dropped, flaky `surface_entry` read of server.json: covered by 1-inbox/flaky-surface-entry-server-json-read.
 - dropped, CR-578's scenario expectation found out of date by the long gate: happened once, the gate caught it as designed.
+
+## 2026-12-04: CR-524 (release v0.16.0)
+
+- dropped (release), the release was prepared several times as the eval conditions changed: one occurrence, the cause was the owner's conditions changing.
+- dropped (release), the release CR joined before its stack was merged and `release go` refused the push: the refusal did its job; the cost falls under the Driver restarts point.
+- dropped (release), the brief lists drafts of a renamed folder: happened once, with no cost.
+- dropped (release), `release go` doubles "the release PR": wording only.

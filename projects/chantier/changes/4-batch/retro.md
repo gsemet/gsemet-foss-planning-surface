@@ -64,3 +64,18 @@
   - why not code: what proves a setting depends on the CR
 
 (critic: kept 2, dropped 5)
+
+## 2026-12-04: CR-524 (release v0.16.0)
+
+- [chantier] The release CR took seven Release driver starts (leases 2 to 8): each approval, CI wait, merge and tag ends the Driver and starts a new one that reads the CR again; on a host that can resume a subagent, a release step resumes the same Driver.
+  - evidence: events.jsonl 4405, 4426, 4450, 4461; cost of CR-524, $2.54 before this run and $6.22 or more after
+  - home: help topic
+  - count: 6 starts in this run
+  - why not code: how a host resumes a Driver is a host row and the card
+- [chantier] `note`, `log`, `handoff` and `asks` refuse `--epoch`, which the other steering commands require, so the Foreman got usage errors and one note was not recorded until run again: accept `--epoch` on every command a steering session runs.
+  - evidence: CLI usage error "unrecognized arguments: --epoch 3" in this session
+  - home: CLI
+  - count: 4 calls on 2026-12-04
+  - why not code: it is code
+
+(critic: kept 2, dropped 4)
