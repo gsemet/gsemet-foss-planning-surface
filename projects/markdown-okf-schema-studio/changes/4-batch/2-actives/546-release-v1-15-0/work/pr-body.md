@@ -28,9 +28,9 @@ Grade: 3
 - [x] New or changed tests: none, no code change
 - [x] Requirements: no behaviour change
 - [x] Changelog: the two `Unreleased` lines moved under `1.15.0`, with their commit items
-- [ ] Local gates: `just release-notes-check` ok; `just package` ok, secret scan with no finding; `just preflight` running
+- [x] Local gates at `4ae77c2c`: `just release-notes-check` ok; `just package` ok, secret scan with no finding in 260 files; `just preflight` passed (static and security stages on Windows)
 - [x] Review: the release notes self-check, ten questions, all yes (kind first in the subtitle; full version in the title; one tone; fixes start "Fixed:" (none listed); no restore; behaviour changes on `Changed:` lines; one sentence per line within budgets; consequences, no banned form; pictures within bounds with alt text; minor version matches a feature release)
-- [ ] CI green
+- [x] CI green at `4ae77c2c`: run 47372272029, every job that ran succeeded (`static`, `static-windows`, `security`, `visual`, `visual-2`, `viewer-graph`, `report`, `checks`)
 - [x] CI of the `main` commit this is based on (`f2fb635f`): run 47280337900, every job that ran succeeded, `integration (1)`, `integration (2)`, `acceptance (trust-security)`, `stress (1)` and `stress (2)` included
 
 ## Choices made in this release
