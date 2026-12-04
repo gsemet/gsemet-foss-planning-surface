@@ -1,0 +1,37 @@
+[
+ {
+  "name": "h-nothing",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n:::\n\nAfter.\n"
+ },
+ {
+  "name": "h-percent",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n% a comment\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n% a comment\n:::\n\nAfter.\n"
+ },
+ {
+  "name": "h-definition",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[r]: b.md\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n[r]: b.md\n:::\n\nAfter.\n"
+ },
+ {
+  "name": "h-html-comment",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- hidden -->\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n<!-- hidden -->\n:::\n\nAfter.\n"
+ },
+ {
+  "name": "h-target",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n(tgt)=\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n(tgt)=\n:::\n\nAfter.\n"
+ },
+ {
+  "name": "h-footnote-def",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[^n]: a note\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\n[^n]: a note\n:::\n\nAfter.\n"
+ },
+ {
+  "name": "h-percent-above",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n% a comment\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n",
+  "written": "Intro.{S}\n\n:::{note}\nwords first\n\n% a comment\n<img src=\"a.png\" alt=\"alt\">\n{E}\n:::\n\nAfter.\n"
+ }
+]
