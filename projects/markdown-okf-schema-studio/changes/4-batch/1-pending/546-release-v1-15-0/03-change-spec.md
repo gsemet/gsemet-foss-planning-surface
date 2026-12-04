@@ -52,3 +52,10 @@ The version files say 1.15.0; the CHANGELOG heading; `just release-notes-check`,
 and `just preflight` pass at the head; the CI run of `main` HEAD named with every job read; no tag
 `v1.15.0` before the merge; after it, the three channels serve 1.15.0; `04-report.md` and
 `retro.md`.
+
+## Amendment: the grant (2026-12-04)
+
+02-answers A9: the steering session merges the version pull request, by rebase, once it is ready,
+and runs the steps the procedure asks a go for, this release only. "The owner's" above no longer
+includes that merge. The pull request body states the conflict with the guideline's "the owner
+merges the version PR".
