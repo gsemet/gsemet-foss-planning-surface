@@ -1,0 +1,5 @@
+untitled note, S line before: today "Note|First" -> generated titles skipped "First"
+untitled note, S at end of Intro.: today "Note|First" -> generated titles skipped "First"
+alert, S line before: today "Note|Alert" -> generated titles skipped "Alert"
+nested tip, S at end of Outer text.: today "Tip|Inner" -> generated titles skipped "Inner"
+range from Intro into the note (title inside the range): today "tro.|Note|First" -> generated titles skipped "tro.|First"
