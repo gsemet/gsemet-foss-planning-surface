@@ -3,7 +3,6 @@
 "use strict";
 const L = require("./r6-lib.cjs");
 
-const M = (p) => `$$\n${p}x = 1\n${p}$$\n`.replace(/x = 1\n(\s*(?:>\s*)*)\$\$/u, `x = 1\n$1$$$$`);
 const math = (first, p) => `${first}\n${p}$$\n${p}x = 1\n${p}$$\n`;
 const FORMS = [
   ["top", math("plain words", "")],
