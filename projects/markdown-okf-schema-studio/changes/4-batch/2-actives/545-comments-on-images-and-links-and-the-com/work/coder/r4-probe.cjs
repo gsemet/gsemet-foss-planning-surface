@@ -1,8 +1,8 @@
 // Probe of one or more sources: for every word of the page, the comment placement on that word and
 // "Copy as Markdown" of it. Run from the worktree root:
-// node --import ./scripts/register-myst-patches.mjs <this> <cases.cjs> [name filter]
+// node --import ./scripts/register-myst-patches.mjs <this> <cases.cjs> [name filter] [other tree]
 const path = require("path");
-const root = process.cwd();
+const root = process.argv[4] || process.cwd();
 const req = (p) => require(path.join(root, "out", p));
 const { renderPage } = req("test/core/mapping/rawCopyFrames.js");
 const { planNewThread } = req("src/core/comments/inFilePlacement.js");
@@ -44,8 +44,8 @@ function textNodes(page) {
         const result = await planNewThread(source, { kind: "range", start: posted(start), end: posted(end) }, THREAD);
         if ("refused" in result) placed = result.refused;
         else {
-          let text = source;
-          for (const e of [...result.edits].sort((a, b) => b.start - a.start)) text = text.slice(0, e.start) + e.text + text.slice(e.end);
+          // The product's own applier: two insertions at one offset keep their order.
+          const text = req("src/core/edits/textEdit.js").applyTextEdits(source, result.edits);
           placed = text.replace(/<!-- COMMENT:t_1:thread[\s\S]*?-->/u, "[T]").replaceAll("<!-- COMMENT:t_1:start -->", "{S}").replaceAll("<!-- COMMENT:t_1:end -->", "{E}");
         }
       }
