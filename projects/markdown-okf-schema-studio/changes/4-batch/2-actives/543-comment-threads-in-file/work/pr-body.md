@@ -73,16 +73,19 @@ page's work plus the host's re-render and thread read):
 
 | Setup | Edit mode | Comment save: elements, time, file write | One-word edit before: elements, time |
 | --- | --- | --- | --- |
-| Margin width, Git | off | 75, 302 ms, 262 ms | 3,076, 288 ms |
-| Margin width, Git | on | 3,194, 371 ms, 291 ms | 4,981, 336 ms |
-| Auto width, no Git | off | 74, 407 ms, 259 ms | 8,654, 396 ms |
-| Auto width, no Git | on | 3,193, 472 ms, 301 ms | 10,559, 455 ms |
-| Auto width, Git | off | 77, 330 ms, 253 ms | 8,657, 305 ms |
-| Auto width, Git | on | 3,196, 413 ms, 231 ms | 10,562, 406 ms |
+| Margin width, Git | off | 75, 266 ms, 245 ms | 3,076, 281 ms |
+| Margin width, Git | on | 3,194, 317 ms, 225 ms | 4,981, 305 ms |
+| Auto width, no Git | off | 74, 292 ms, 226 ms | 8,654, 299 ms |
+| Auto width, no Git | on | 3,193, 378 ms, 244 ms | 10,559, 369 ms |
+| Auto width, Git | off | 77, 294 ms, 238 ms | 8,657, 285 ms |
+| Auto width, Git | on | 3,196, 374 ms, 242 ms | 10,562, 350 ms |
 
-The file write is the host's work before the redraw: it parses the document, tries marker placements,
-renders each candidate to check that the page does not change, and applies the edit. A one-word edit
-typed in the editor has no such step.
+The file write is the host's work before the redraw; a one-word edit typed in the editor has no such
+step. Planning the new thread takes about 180 ms of it: 131 ms to render the document before and after
+and check that the page does not change, 18 ms to read back the written threads, 17 ms to find the
+top-level blocks and 5 ms to check a plain Markdown reader's page. The other 45 to 60 ms apply the
+edit and send the messages to the page. The cost of VS Code applying the edit was not measured.
+Figures at `82e1868`, headless Chromium, 6 repetitions each.
 
 ## Approved requirements changed
 
@@ -215,8 +218,11 @@ Requirements and tests:
 - With edit mode on, saving one comment on a large document still restyles about 3,200 elements
   (limit 100): the insert-point hover rules and the table row and column handles would need a
   redesign.
-- A comment save takes about as long to redraw as a one-word edit did (2 to 10% more with edit mode
-  on), and about 0.25 s more before the redraw for the file write.
+- A comment save takes about as long to redraw as a one-word edit did, and about 0.23 to 0.25 s more
+  before the redraw for the file write. Medians for Margin width with Git, Auto width without Git and
+  Auto width with Git: with edit mode on, 317, 378 and 374 ms without the file write and 545, 623 and
+  623 ms with it; with edit mode off, 266, 292 and 294 ms without and 511, 522 and 540 ms with it. The
+  one-word edit before took 305, 369 and 350 ms (on) and 281, 299 and 285 ms (off).
 - After a "The document changed meanwhile. Try again." refusal, Save from the same box is refused
   again: copy the text, close the box and select again.
 - A browser hover or sibling style that changes a table's natural width without changing its boxes
@@ -233,9 +239,9 @@ Requirements and tests:
 - A selection that ends inside an image's alternative text or an autolink highlights the whole block.
 - After a line that ends in a literal backslash (for example in a `{list-table}` row), a comment that
   starts on the next line also highlights that backslash.
-- **UNVERIFIED:** the real VS Code tests have not run on the table, list and note placement, and the
-  visual tests ran on it only for the 9 scenarios of the review fixture, before the last change at
-  inline code, roles and math.
+- **UNVERIFIED:** no real VS Code test selects text in a table cell, a list item or a note and saves
+  a comment on it. The Node and Chromium page tests prove how those markers are written; the real VS
+  Code and visual tests only show a thread already in a cell.
 
 <details>
 <summary>Details</summary>
