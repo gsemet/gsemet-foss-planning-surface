@@ -108,8 +108,8 @@ Users see `effort=` in the playbook and can set it per role. Drivers write less 
 - [x] Local gates at `71600ca`: `just check` (3796 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases)
 - [x] Evidence: `playbook` output, before at `1e2d475`, after at `71600ca`: no effort before; after, `effort=medium` on the four Driver lines only; a set, reset and refused value as described
 - [x] Review: approved at `54dd7ab` plus the changes committed as `71600ca`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `71600ca`: the playbook output, the frozen batch record, the host rows and cards, and the cited transcript lines; what is not proven is under Known gaps
+- [x] CI green at `71600ca`: `just check` (Linux, macOS, Windows), `just eval-dry-run`, `just scenario` (Ubuntu; one timing check failed on the first run and passed on a re-run)
 
 ## Internal references
 

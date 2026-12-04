@@ -1,0 +1,18 @@
+yaml blocks: 1
+hosts:
+  claude:
+    roles:
+      cr-driver:
+        effort: default   # no effort passed: the host's own default
+      coder:
+        effort: low       # low | medium | high | xhigh | max
+exit 0
+playbook: chantier.yaml, valid, host claude
+coder: agent=chantier:coder model=(its file's) effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in repository]
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/yaml-example/repo.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/yaml-example/repo.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/yaml-example/repo.
