@@ -255,7 +255,10 @@ Requirements and tests:
   (accepted by the batch's Chief of Staff).
 - An end in a later paragraph of a footnote or definition list indented four spaces or more
   (`[^1]: First.`, blank line, `    See <https://e.org/x>`) takes the whole top-level block: other
-  viewers show that paragraph as code. Not changed by this pull request's image and URL rule.
+  viewers show that paragraph as code (accepted by the batch's Chief of Staff).
+- A selection of ordinary words in such a later paragraph (`x[^1]`, blank line, `[^1]: First.`,
+  blank line, `    Second words here.`, or the same under a definition-list term) takes the whole
+  top-level block too, for the same reason. Not yet ruled on: it is with the batch's Chief of Staff.
 - An image inside another block of raw HTML (`<p align="center">` around `<img>`) shows a badge and
   no highlight.
 - A comment that starts at the first character of a footnote also highlights what the preview shows
