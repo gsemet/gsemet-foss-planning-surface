@@ -62,11 +62,11 @@ Readers of the T3 Code host file see the limit. No visual change.
 ## Test plan
 
 - [x] No behaviour change
-- [x] Local gates: `just check` (3796 passed, 39 skipped), run before the clean restack to `0b555d9`; `just scenario` passed locally on Windows at `0b555d9`
+- [x] Local gates: `just check` (3796 passed, 39 skipped), run before the clean restack, at `716d79d` (carried from `0b555d9`); `just scenario` passed locally on Windows at `716d79d` (carried from `0b555d9`)
 - [x] Evidence: the trial figures in the proof page, read from the trial sessions' transcripts, measured on the main branch at `b3ac827` (the figures are the host's, not this change's)
-- [x] Review: approved before the restack, carried to `0b555d9` (same patch)
-- [x] Verified before the restack, carried to `0b555d9`: the host command prints the limit, the figures match the trial transcripts, and no setting or home path is in the change
-- [x] CI green at `0b555d9`: `just check` (Linux, macOS, Windows), `just eval-dry-run`, `just scenario` (Ubuntu)
+- [x] Review: approved before the restack, at `716d79d` (carried from `0b555d9`) (same patch)
+- [x] Verified before the restack, at `716d79d` (carried from `0b555d9`): the host command prints the limit, the figures match the trial transcripts, and no setting or home path is in the change
+- [x] CI green at `716d79d` (carried from `0b555d9`): `just check` (Linux, macOS, Windows), `just eval-dry-run`, `just scenario` (Ubuntu)
 
 ## Internal references
 
