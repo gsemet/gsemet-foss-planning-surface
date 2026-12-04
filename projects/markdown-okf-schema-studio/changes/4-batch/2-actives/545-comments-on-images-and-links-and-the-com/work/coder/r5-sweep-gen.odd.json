@@ -1,0 +1,464 @@
+[
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>plain words here.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\p\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\pl\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\pla\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>`\\d+` finds digits.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\`\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\`\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\`\\\\d\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>**\\\\n** is a newline.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\*\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\**\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\**\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>[\\\\n](u) link.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\[\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\[\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\[\\\\\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>\\\\host\\share is mounted.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\\\\\h\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>\\alpha letter.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\a\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\al\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>\\* star.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\*\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\*s\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>\\\\</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>*em \\_x* end.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\*\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\*e\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\*em\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>![\\\\a](a.png) pic.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\!\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\![\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\![\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div><kbd>\\</kbd> key.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\k\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\ke\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>$\\alpha$ math.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\$\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\$\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\$\\\\a\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>``\\n`` tick.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\`\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\``\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\``\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>~~\\\\s~~ struck.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\~\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\~~\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\~~\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>{kbd}`\\` role.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\{\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\{k\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\{kb\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>&#92; entity.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\e\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\en\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>a\\b inside.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\a\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\a\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\a\\\\b\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>2. \\\\two.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\2\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\2.\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\2.\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>**\\d** bold.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\*\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\**\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\**\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div>_\\\\u_ it.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\_\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\_\\\\\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\_\\\\\\\\\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div><span>\\d</span> tag.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\\\\\\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\\\\\d\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\\\\\dt\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ },
+ {
+  "kind": "worktree maps, base does not",
+  "own": true,
+  "from": "thenHtml",
+  "source": "<https://e.org/a>\\\n<div><https://e.org/\\d> auto.</div>\n",
+  "lines": [
+   1,
+   1
+  ],
+  "rendered": "https://e.org/a\\",
+  "problems": [
+   "mutation 0 h at 1: \"<Ꝙttps://e.org/a\"",
+   "mutation 1 t at 2: \"<hꝘtps://e.org/a>\"",
+   "mutation 2 t at 3: \"<htꝘps://e.org/a>\\\\\"",
+   "mutation 3 p at 4: \"<httꝘs://e.org/a>\\\\a\"",
+   "mutation 4 s at 5: \"<httpꝘ://e.org/a>\\\\au\"",
+   "mutation 5 : at 6: \"<httpsꝘ//e.org/a>\\\\aut\""
+  ],
+  "a": null,
+  "b": "h¦t¦t¦p¦s¦:¦/¦/¦e¦.¦o¦r¦g¦/¦a¦\\"
+ }
+]

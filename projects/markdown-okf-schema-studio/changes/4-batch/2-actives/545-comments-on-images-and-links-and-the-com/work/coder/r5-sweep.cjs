@@ -211,6 +211,7 @@ ${b} tail${B}
 module.exports = { round4, deepQuotes, generated };
 if (require.main === module) (async () => {
   const mode = process.argv[2];
+  if (mode === "both") process.env.BOTH = "1";
   if (mode === "md") {
     const files = execFileSync("git", ["ls-files", "-z", "*.md"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
     for (const file of files) await sweep(fs.readFileSync(path.join(root, file), "utf8").replace(/^﻿/, ""), file, false);
