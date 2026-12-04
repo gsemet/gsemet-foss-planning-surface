@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Have the Foreman read the project rules; fix the audit's --help alarm",
+  "summary": "Give the Foreman a command to copy for the rules, and make the audit ignore --help calls.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "374ff2dd2b713b08c0aa78a3f6b665ce391d71daff4bd19a4eb07790ef43c911"
+  },
+  "summarized": "2026-12-04T08:27:54Z"
+}
