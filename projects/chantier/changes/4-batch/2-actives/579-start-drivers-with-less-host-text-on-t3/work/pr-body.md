@@ -9,7 +9,7 @@ One line in the T3 Code host file states the limit, and the host's proof page ho
 | Way tried | First model call | Applied |
 | --- | --- | --- |
 | Delegated child thread, as today | 62,200 or 68,600 tokens | already in use |
-| The same with each role, interaction mode, effort and option | no smaller (one option adds about 6,300) | no |
+| The same with each role, the default interaction mode, a lower effort and each other option | no smaller (one option adds about 6,300) | no |
 | The provider's background subagent | 35,300 to 35,800 tokens | no: the host's own text forbids it |
 
 The two sizes of the first row follow whether one MCP server had connected before the first call, not any setting.
