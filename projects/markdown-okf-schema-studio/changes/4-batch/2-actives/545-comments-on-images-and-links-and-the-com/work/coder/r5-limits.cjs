@@ -23,7 +23,14 @@ const cases0 = [
   ["fn-only-heading", later(x, "- ## Title"), ["Title"]],
   ["fn-first-heading", `x[^1]\n\n[^1]: - ## Title\n      alpha bravo\n`, ["Title", "alpha", "bravo"]],
 ];
-const cases = process.argv[2] === "heading" ? cases0 : [
+const item = "- plain words\n  $$\n  x\n  $$";
+const mathPlaces = [
+  ["note-item-math", note(item), ["plain", "words"]],
+  ["quote-item-math", `${item.replace(/^/gm, "> ")}\n`, ["plain", "words"]],
+  ["fn-first-item-math", `x[^1]\n\n[^1]: First.\n\n    Middle words.\n\n    ${math.replace(/\n/g, "\n    ")}\n\n    After.\n`, ["plain", "words"]],
+  ["dl-later-quote-math", later(term, "> plain words\n> $$\n> x\n> $$"), ["plain", "words"]],
+];
+const cases = process.argv[2] === "heading" ? cases0 : process.argv[2] === "math" ? mathPlaces : [
   ["fn-quote-table", later(x, table), ["alpha", "bravo", "cell", "more"]],
   ["dl-quote-table", later(term, table), ["alpha", "bravo", "cell", "more"]],
   ["fn-quote-loose", later(x, loose), ["alpha", "bravo", "cell", "more"]],
