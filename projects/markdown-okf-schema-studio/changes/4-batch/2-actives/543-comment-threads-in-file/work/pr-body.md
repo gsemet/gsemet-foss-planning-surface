@@ -124,8 +124,9 @@ Format and gaps of the specification:
 - A selection edge inside inline code, a role or inline math puts its marker just outside the whole
   construct, which is then highlighted, in a cell, a list item, a note or a paragraph (decided by
   the batch's Chief of Staff).
-- For the first line of an untitled note or alert the start marker goes before the block, and the
-  highlight skips the title Studio adds.
+- For the first line of an untitled note or alert the start marker goes to the end of the text line
+  before the block (on a line of its own when there is none), and the highlight skips the title
+  Studio adds.
 - The HTML table conversion keeps the markers of a cell as comments.
 - `markdown-it`, already shipped through `myst-parser`, is now a direct dependency: it checks that a
   placement leaves a plain Markdown reader's page unchanged.
