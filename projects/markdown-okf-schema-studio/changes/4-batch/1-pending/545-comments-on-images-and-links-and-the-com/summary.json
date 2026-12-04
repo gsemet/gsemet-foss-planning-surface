@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Comments on images and links, and the comment thread feature clip",
+  "summary": "Second PR after 606 was merged early: exact highlight on images and automatic links (uncommitted rounds 9-11 of CR-543) and the real-take feature clip of a comment on a table cell.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a997e83b1c3e93f00f68c7a7bbb808a99e435767b5b8f04050a3c78a050755d2",
+    "02-answers.md": "d6821f1fd4af17020c8111472201cc83447e5a07167776334dbe9d8b20fe78da",
+    "03-change-spec.md": "26a46e4c067e0ad31ebfd329bdca17eb5d2eade32b683258349517ac8e346f48",
+    "intake/request.md": "a26b829ec70b8425dfe6581115213e889600421ac9f1054488e5422c5ba733b4"
+  },
+  "summarized": "2026-12-04T06:31:18Z"
+}
