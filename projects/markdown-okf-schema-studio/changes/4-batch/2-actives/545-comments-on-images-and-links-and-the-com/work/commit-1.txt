@@ -1,0 +1,12 @@
+fix(vscode): keep an image or a URL whole in a comment
+
+A comment on words with an image, a URL or an <img> tag now stays around the
+selection and highlights it, where it could take the whole block, table or
+list. An image under a comment is framed and opens its thread.
+
+The same holds for an <img> tag alone on its line or in a list-table cell, for
+words and headings of a later indented paragraph of a footnote or definition
+list, and for a list-table with a row ending in a backslash. "Copy as
+Markdown" is exact for those forms too.
+
+Assisted-by: Claude:Sonnet-5.5
