@@ -32,6 +32,9 @@ A host row's text and a proof page. A plain revert restores them.
 - No request to shorten this project's own skill and agent descriptions is written: they are 3.3 % of the first call, under the tenth set as the threshold.
 - To keep the host row at its four lines, its two lines about workers are merged into one.
 - A request to T3 Code is drafted and kept out of this change; it is posted nowhere without the owner's word.
+- Taken as a cautious default for the project's owner: every means is tried for real before it is written and only a proved one is applied; if none exists, deliver the proof, the host line and the text of what to ask T3 Code.
+- Taken as a cautious default for the project's owner: no setting of the user or of T3 Code is changed and none of the user's skills or tools is disabled.
+- Taken as a cautious default for the project's owner: a Driver loses no ability.
 
 ## Known gaps
 
@@ -52,9 +55,6 @@ A host row's text and a proof page. A plain revert restores them.
 ## Human decisions
 
 - Drivers should start with less host text, one of the changes ordered to lower the cost of a run without losing precision.
-- Every means is tried for real before it is written; only a proved one is applied. If none exists, deliver the proof, the host line and the text of what to ask T3 Code.
-- No setting of the user or of T3 Code is changed and none of the user's skills or tools is disabled.
-- A Driver loses no ability.
 
 ## Impacts
 
