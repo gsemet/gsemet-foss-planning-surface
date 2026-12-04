@@ -38,7 +38,7 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
   the markers go for these constructs.
 - `src/core/mapping/rawCopyAlignment.ts`, `rawCopyInline.ts`: the selection is found in the source
   for images, labels, titles and `<img>` tags that wrap over lines, tables in a quote or without
-  outer pipes, footnote definitions, a backslash shown at the end of a line and a heading indented
+  outer pipes, footnote definitions, a literal backslash that ends its text and a heading indented
   four spaces or more ("Copy as Markdown" uses the same alignment).
 - `src/core/render/`: markers around raw `<img>` tags leave the rendered page unchanged, and an
   `<img>` in a list inside an alert keeps its source line.
@@ -53,8 +53,8 @@ Read <!-- COMMENT:t_9c0d1e2f:start -->the notes at https://example.com/notes<!--
 - Words of a footnote definition, of a later line of a tight list item and of tables in a quote or
   without outer pipes also take exact markers.
 - `![citation needed]` with no such reference is text and takes markers around the selected words.
-- "Copy as Markdown" is also exact for a backslash shown at a line end and for a heading indented
-  four spaces or more.
+- "Copy as Markdown" is also exact for a literal backslash that ends its text (the end of a
+  `{list-table}` row, of a paragraph or of a heading) and for a heading indented four spaces or more.
 - Screenshots and a clip of a comment thread: added after verification.
 
 ## Blast radius
@@ -107,8 +107,9 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
 - An end inside a block of raw HTML outside any quote, list or note (`<div>hello world</div>`,
   `<p align="center">` around `<img>`): there can be no highlight, and the thread shows a badge.
 - An end on a literal backslash (`  - y\` at the end of a `{list-table}` row).
-- Any words of a `{list-table}` written inside a note, another admonition, a quote or an alert, as
-  before this change.
+- Any words of a `{list-table}` written inside a note or another admonition, a `{dropdown}`, a
+  version note (`{versionadded}`, `{versionchanged}`, `{deprecated}`), a quote or an alert, as before
+  this change. A table that a tab item holds inside an admonition or a dropdown is exact.
 
 Other limits:
 
