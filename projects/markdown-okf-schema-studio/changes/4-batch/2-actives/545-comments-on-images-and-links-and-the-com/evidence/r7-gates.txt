@@ -1,0 +1,29 @@
+CR-545 round 7, worktree on e315377 (uncommitted), 2026-12-04
+
+just requirements-update
+  pass: "0 indexes updated", "0 requirement OKF projections updated"; advisory W2 broken-cross-link
+  warnings only
+
+just check
+  pass: format, release-tests, compile, requirements-lint, check-min-vscode, check-boundaries,
+  check-limits, check-exports, check-markers, check-settings, clip-kit-test, release-notes-check,
+  unit, contracts, security; total wall time 155.3 s
+
+fnm exec -- npm run bundle
+  pass
+
+node --env-file=<coder>/r4-chromium.env scripts/node-test.mjs r7-chromium
+  "out/test/page/{commentInContainerInChromium,widthVerdictsInChromium,commentRestyle,
+  commentThreadActionInChromium,firstBlockInChromium,widthModeScenarios,contentPatchInChromium}.test.js"
+  (STUDIO_REQUIRE_CHROMIUM=1)
+  pass: tests 30, pass 30, fail 0, skipped 0
+
+just package
+  pass: out/reports/package/markdown-okf-schema-studio.vsix (260 files, 13.75 MB);
+  package secret scan: no finding in 260 files (223 rules)
+  (a first run held 270 files: ten round 6 scripts left in out/; moved to .artifacts/r6-out-scripts/)
+
+The three new tests with the three fallbacks disabled in the compiled file only
+  3 fail, 25 pass; after recompiling: 28 pass, 0 fail
+
+Not run: just preflight, just security-scan (after the commit), real VS Code tests, any sweep.
