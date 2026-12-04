@@ -1,0 +1,3 @@
+first   write median 214.0 ms (155.3-227.1), read median 0.10 ms (0.07-0.14), threads 1, n=12
+second  write median 217.2 ms (164.1-275.0), read median 0.10 ms (0.08-0.42), threads 2, n=12
+cell    write median 215.2 ms (161.0-236.7), read median 0.12 ms (0.09-0.14), threads 3, n=12
