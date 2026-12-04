@@ -8,8 +8,8 @@ on text in a table cell, a list item or a note highlights that text only; a sele
 inline code, a role or inline math takes that whole construct.
 
 The pull request also upgrades `dompurify` (shipped through `mermaid`) from 3.4.17 to 3.5.0, in its
-own commit: the dependency audit fails on 3.4.17 for the high advisories GHSA-qm7q-q8h9-jg8q and
-GHSA-hrxw-jjj6-2g2j, as it does on `main`.
+own commit: the dependency audit fails on 3.4.17, as it does on `main`, for the advisories
+GHSA-hrxw-jjj6-2g2j (high) and GHSA-qm7q-q8h9-jg8q (medium).
 
 Fixes #604
 
