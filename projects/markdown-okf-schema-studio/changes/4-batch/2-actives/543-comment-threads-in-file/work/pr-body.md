@@ -86,7 +86,9 @@ step. Planning the new thread takes about 180 ms of it: 131 ms to render the doc
 and check that the page does not change, 18 ms to read back the written threads, 17 ms to find the
 top-level blocks and 5 ms to check a plain Markdown reader's page. The other 45 to 60 ms apply the
 edit and send the messages to the page. The cost of VS Code applying the edit was not measured.
-Figures at `82e1868`, headless Chromium, 6 repetitions each.
+Figures at `82e1868`, headless Chromium, 6 repetitions each. The timings were not measured again
+after the later page changes; with them, the restyle tests give 74 and 77 elements with edit mode
+off (the edit-mode-on figure was not measured again).
 
 ## Approved requirements changed
 
@@ -128,7 +130,8 @@ Format and gaps of the specification:
   turns it into raw HTML.
 - Code blocks, display math, diagrams, figures and `{csv-table}` (a raw body) take the whole block;
   so does an edge for which no placement leaves the rendered page unchanged (a link address, an HTML
-  tag other than `<img>`, and the two forms under Known gaps).
+  tag other than `<img>`, and the footnote, raw-image and indented-paragraph forms under Known
+  gaps).
 - A selection edge inside inline code, a role or inline math puts its marker just outside the whole
   construct, which is then highlighted, in a cell, a list item, a note or a paragraph (decided by
   the batch's Chief of Staff). An image, an inline `<img>` tag and a URL written as `<...>` or bare
@@ -239,11 +242,24 @@ Requirements and tests:
 - A thread inside an HTML `<table>` written in the source, a converted one included, is kept but
   shows no highlight.
 - The table cell editor shows the markers of a cell as raw text.
-- No marker can sit beside an image or a URL without changing what a plain Markdown reader shows
-  in two forms, so the selection takes the whole block: a footnote definition whose whole text is
-  that one image or URL (`[^1]: ![alt](a.png)`), and an `<img>` tag that is a block of raw HTML of
-  its own, such as alone on a line of a quote or a note (`> <img src="a.png" alt="alt">`). A block
-  of raw HTML outside any quote, list or note has no highlight: its thread shows a badge.
+- A comment that starts or ends in a footnote definition whose whole text is one token with no space
+  (`[^1]: ![alt](a.png)`, `[^1]: <https://example.com/x>`, `[^1]: https://example.com/x`,
+  `[^1]: <img src="a.png" alt="alt">`, `[^1]: Word.`) takes the whole top-level block: a quote, list
+  or note around the definition is taken in whole; at top level, the definition and the definition
+  lines under it with no blank line. The footnote's own text is not highlighted, and a comment on it
+  alone at top level shows a badge (accepted by the batch's Chief of Staff).
+- An `<img>` tag that is a block of raw HTML of its own takes the whole top-level block: for
+  `> <img src="a.png" alt="alt">`, the whole quote; the same for a note, an alert or a loose list,
+  which is highlighted with its other content. At top level, a passage that ends on that image shows
+  a badge and no highlight. Alone on the line of a tight list item, the markers stay around the tag
+  (accepted by the batch's Chief of Staff).
+- An end in a later paragraph of a footnote or definition list indented four spaces or more
+  (`[^1]: First.`, blank line, `    See <https://e.org/x>`) takes the whole top-level block: other
+  viewers show that paragraph as code. Not changed by this pull request's image and URL rule.
+- An image inside another block of raw HTML (`<p align="center">` around `<img>`) shows a badge and
+  no highlight.
+- A comment that starts at the first character of a footnote also highlights what the preview shows
+  between the text before it and the footnotes.
 - An image selected alone shows no Comment button: select some text with it.
 - After a line that ends in a literal backslash (for example in a `{list-table}` row), a comment that
   starts on the next line also highlights that backslash.
@@ -272,7 +288,8 @@ Requirements and tests:
 - `src/core/mapping/rawCopyKinds.ts`: an abbreviation is one piece, so a selection that ends in an
   `{abbr}` role maps to the whole role, in "Copy as Markdown" too. That mapping also reads an image
   and its address once for both, with nested brackets, parentheses in the address and `>` in an
-  `<img>` attribute.
+  `<img>` attribute, and it now aligns tables in a quote or without outer pipes, footnote
+  definitions, and wrapped image labels, titles and `<img>` tags, in "Copy as Markdown" too.
 - User documentation, README, writing skill, glossary, `preview.showComments` description,
   CHANGELOG.
 - `package-lock.json`: `dompurify` 3.4.17 to 3.5.0, the lowest version clear of both advisories; no
@@ -318,6 +335,7 @@ counted.
 
 | Requirement | Source | Tests |
 | --- | --- | --- |
+| BLOCK-273 | `rawCopyAlignment.ts` | `rawCopy.test.ts` |
 | BLOCK-266 | `blankRuns.ts`, `editModeStyles.ts`, `mystRenderer.ts` (+10 unchanged) | `blankRuns.test.ts`, `pageToHost.test.ts` (+10 unchanged) |
 | LAYOUT-007 | `contentLayoutStyles.ts` | `previewStylesGutter.test.ts`, `firstBlockInChromium.test.ts` (+1) |
 | LAYOUT-023 | `widthMode.ts`, `widthVerdicts.ts` (+1) | `previewStylesGutter.test.ts`, `widthVerdictsInChromium.test.ts` (+9) |
