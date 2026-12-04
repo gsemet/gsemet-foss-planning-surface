@@ -73,8 +73,9 @@ async function select(page, from, to, prog) {
         return null;
       };
       const range = document.createRange();
-      range.setStart(...end(from));
-      range.setEnd(...end(to));
+      const image = (spec) => document.querySelectorAll("#sphinx-myst-preview-content img")[spec.img];
+      if (from.img !== undefined) range.setStartBefore(image(from)); else range.setStart(...end(from));
+      if (to.img !== undefined) range.setEndAfter(image(to)); else range.setEnd(...end(to));
       window.getSelection().removeAllRanges();
       window.getSelection().addRange(range);
     }, [from, to]);
