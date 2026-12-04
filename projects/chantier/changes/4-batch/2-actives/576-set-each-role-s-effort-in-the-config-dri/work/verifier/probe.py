@@ -162,18 +162,40 @@ run(WT, batch_repo, "claude", "open", str(folder), "--default-branch", "main")
 record_path = batch_repo / ".agents" / "changes" / "4-batch" / "batch.json"
 record = json.loads(record_path.read_text("utf-8"))
 batch, cr = record["id"], record["crs"][0]["id"]
+run(WT, batch_repo, "claude", "brief", "coder", cr, "--batch", batch)
 lines.append(f"batch.json effort: {json.dumps(record.get('effort'), sort_keys=True)}")
 config(batch_repo, "claude", "coder: {effort: max}\ncr-driver: {effort: high}")
 run(WT, batch_repo, "claude", "playbook", keep=r"^(coder|cr-driver):")
 run(WT, batch_repo, "claude", "playbook", "--batch", batch, keep=ROLE)
 run(WT, batch_repo, "claude", "handoff", cr, "--batch", batch, keep=r"^team:")
-run(WT, batch_repo, "claude", "take", cr, "--epoch", "1", "--batch", batch, keep=r"^team:|^refus|effort")
+run(WT, batch_repo, "claude", "take", cr, "--epoch", "0", "--batch", batch, keep=r"^team:|^refus|effort")
 record = json.loads(record_path.read_text("utf-8"))
 record.pop("effort", None)
 record_path.write_text(json.dumps(record), encoding="utf-8")
 lines.append("(the `effort` entry removed from batch.json: a record made before the key)")
 run(WT, batch_repo, "claude", "playbook", "--batch", batch, keep=ROLE)
 run(WT, batch_repo, "claude", "handoff", cr, "--batch", batch, keep=r"^team:|^CR-|effort")
+
+lines.append("## 3b. a batch opened with no chantier.yaml")
+bare = SCRATCH / "n"
+repo(bare)
+git(bare, "remote", "add", "origin", str(SCRATCH / "origin.git"))
+out = run(WT, bare, "claude", "file", "No file")
+folder = bare / out.splitlines()[0].removeprefix("filed ").split(";")[0]
+(folder / "03-change-spec.md").write_text("# No file" + chr(10) * 2 + "Do it." + chr(10), encoding="utf-8")
+run(WT, bare, "claude", "open", str(folder), "--default-branch", "main", keep=r"^opened")
+run(WT, bare, "claude", "playbook", "--batch", "batch-01", keep=r"^playbook|effort")
+
+lines.append("## 3c. a weaker layer sets cr-driver high, the project file resets the whole role or all roles")
+weak = surface / "chantier.yaml"
+config(surface, "claude", "cr-driver: {effort: high}")
+config(demo, "claude", "coder: {effort: low}")
+run(WT, demo, "claude", "playbook", keep=r"^cr-driver:")
+for text in (["hosts:", "  claude:", "    roles:", "      cr-driver: default"], ["hosts:", "  claude:", "    roles: default"]):
+    (demo / "chantier.yaml").write_text(chr(10).join(text) + chr(10), encoding="utf-8")
+    lines.append("(s/projects/demo/chantier.yaml:)")
+    lines.extend("  " + ln for ln in text)
+    run(WT, demo, "claude", "playbook", keep=r"^cr-driver:|problem|chantier.yaml:")
 
 lines.append("## 4. the host rows as printed")
 for host in ("claude", "t3code", "copilot"):
