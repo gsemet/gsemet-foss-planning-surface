@@ -123,7 +123,8 @@ async function shard(index, count) {
         const old = strip(copyBefore[k]);
         const now = strip(copyAfter[k]);
         let kind;
-        if (old === wanted) kind = "E315-EXACT-DIFFERS";
+        // The same characters with other blanks: e315377 returned the whole line, indentation included.
+        if (old === wanted) kind = old === now ? "same characters, blanks differ" : "E315-EXACT-DIFFERS";
         else if (now === wanted) kind = "narrower, exact now";
         else if (within(String(copyAfter[k]), String(copyBefore[k]))) kind = "narrower";
         else kind = "OTHER";
