@@ -151,8 +151,8 @@ const plainShowsMarker = (written) => {
   return new MarkdownIt({ html: true }).render(written.split("{S}").join(L.SM).split("{E}").join(L.EM)).includes("&lt;!-- COMMENT:");
 };
 
-async function commentKind(source, edge, text, record) {
-  const base = await L.comment("base", source, edge);
+async function commentKind(source, edge, own, text, record) {
+  const base = await L.comment("base", source, own);
   const head = await L.comment("head", source, edge);
   if (base === "NOFRAME" || head === "NOFRAME") return undefined;
   let kind;
@@ -206,22 +206,31 @@ async function shard(index, count, every) {
     let page;
     try { page = await L.tree("head").frames.renderPage(source); } catch { bump(`${set} unrendered`); continue; }
     const words = L.words(page);
+    // f2fb635 reads the selection on its own page, as its user does.
+    let main;
+    let mainWords;
+    try { main = await L.tree("base").frames.renderPage(source); mainWords = L.words(main); } catch { main = undefined; }
+    if (main && (mainWords.length !== words.length || mainWords.some((word, k) => word.w !== words[k].w))) main = undefined;
+    if (!main) bump(`${set} words differ in base`);
     bump(`${set} sources`);
     for (const [i, j, a, b] of selections(words, limit)) {
       let edge;
       try { edge = L.edges(page, words, i, j, a, b); } catch { bump(`${set} no edge`); continue; }
       if (!edge.start.frames.length || !edge.end.frames.length) continue;
+      let own = edge;
+      if (main) try { own = L.edges(main, mainWords, i, j, a, b); } catch { own = edge; }
+      if (!own.start.frames.length || !own.end.frames.length) own = edge;
       bump(`${set} selections`);
       const text = wanted(words, i, j, a, b);
       const record = { set, source, words: [words[i].w, words[j].w], sel: [i, j, a ?? null, b ?? null], wanted: text };
-      const kind = await commentKind(source, edge, text, record);
+      const kind = await commentKind(source, edge, own, text, record);
       if (kind) {
         bump(`${set} comment: ${kind}`);
         if (record.plain) bump(`${set} comment: plain reader shows a marker, base did not`);
       }
       if (record.e315Lost) bump(`${set} comment: E315-EXACT-LOST`);
       if ((kind && /[A-Z]{3}/u.test(kind)) || record.e315Lost || record.plain) lines.push({ ...record, op: "comment", kind });
-      const before = L.copy("base", source, edge);
+      const before = L.copy("base", source, own);
       const after = L.copy("head", source, edge);
       let old;
       for (const k of [0, 1]) {
