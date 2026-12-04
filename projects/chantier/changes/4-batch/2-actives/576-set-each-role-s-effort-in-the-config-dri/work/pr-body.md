@@ -37,6 +37,17 @@ flowchart LR
 | T3 Code | `delegate_task` `target.options`, or `Agent`'s `effort` | passed `high` |
 | Copilot | refused by the configuration check, in one line | none |
 
+Each worker's effort is printed in what a Driver reads before starting it, the host's default included:
+
+```text
+Team: coder effort=high escalation=…; …; other workers effort=high
+Team: the plugin's agents, effort=high
+```
+
+This was added because in evaluation run 9 ([#578](https://github.com/gsemet/chantier/pull/578), finding 1) 4 of 6 change Drivers never read the host's instruction for it and passed no effort: 28 of 36 workers ran at `medium` instead of `high`. A role with its own effort keeps it; Copilot, and a batch opened before the key, print none. The evaluation's cost scorecard gains a `worker-effort` target that compares each worker's effort with the host's value; like the Driver target, it fails no run.
+
+The same run showed reviewers asking `help pr-template`, which is not a help topic (6 refusals): the three links with that text now read as the file `pr-template.md`.
+
 A worker inherits its Driver's effort on Claude Code and on T3 Code (seen in real runs before the change, below), so lowering the Drivers would silently have lowered their reviewers. That is why a Driver now passes each worker an effort explicitly.
 
 | Real run, no effort passed to the worker | Parent | Worker |
@@ -63,12 +74,15 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 
 - `effort: default` on a role gives no effort, even over the shipped `medium`; resetting a whole role or all roles brings the shipped value back, as for the escalation model.
 - A batch opened before this change gets no effort: there is no fallback to the shipped values.
+- The `Team:` line does not name each unconfigured worker: one `other workers effort=…` clause covers them, to keep what agents read small.
 - The web board's Griller run receives a set effort (`claude -p --effort`), so the key is never silently ignored.
 - A child started by T3 Code's `delegate_task`, of any role, gets the effort in `target.options`, not only a Driver.
 
 ## Known gaps
 
-- **UNVERIFIED:** that a Driver started by these instructions really runs at `medium`, and that its reviewers keep the default; the new host rows are marked untested until a full evaluation run reads the transcripts.
+- **UNVERIFIED:** that, with the effort now printed, Drivers pass it to every worker and reviewers keep the default; no evaluation run since the change. The new host rows stay marked untested until a run reads the transcripts.
+- **UNVERIFIED:** that the new link text stops the `help pr-template` requests.
+- A project's own review step is not a role: no effort is printed for it.
 - **UNVERIFIED:** the five accepted values against each host. T3 Code also lists `ultrathink`, which the check refuses.
 - On T3 Code a Driver passes `high` to a worker with no effort of its own, also for a model whose listed default is `medium` (an escalated Claude Opus 5.5): one value per host is recorded.
 - The time budget of the test suite is not established: the tests of the final code ran in 267 s on the machine used, and the previous code was not timed.
@@ -87,6 +101,7 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - Host rows: a new `effort-at-start` row for each host, the start rows reworded, proof-file headings. `concepts.md`, `configure.md`, `topics/config.md`, `docs/agents-and-models.md`.
 - The cards that start agents (`foreman.md`, `stack-driver.md`, `chief-of-staff.md`, `topics/cr-workers.md`) say how the effort is passed; `roles.yaml` lists the new row in the briefs that need it.
 - Tests: shipped defaults, accepted and refused values, printed lines and the frozen record, a board save keeping an `effort` line, the Griller's `--effort`.
+- `playbook/lines.py`, `driver_prompt.py`: the worker effort on the `Team:` and `team:` lines; `evals/kit`: the `worker-effort` target.
 - The size budgets of the Stack Driver's and Chief of Staff's start briefs rise by 100 bytes each (the new host row's name and the effort wording).
 
 ## Human decisions
@@ -105,11 +120,11 @@ Users see `effort=` in the playbook and can set it per role. Drivers write less 
 ## Test plan
 
 - [x] New and changed tests of the key, its refusals, the printed lines, the frozen record and the Griller's flag
-- [x] Local gates at `71600ca`: `just check` (3796 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases)
+- [ ] Local gates at the new head: `just check`, `just eval-dry-run`
 - [x] Evidence: `playbook` output, before at `1e2d475`, after at `71600ca`: no effort before; after, `effort=medium` on the four Driver lines only; a set, reset and refused value as described
-- [x] Review: approved at `54dd7ab` plus the changes committed as `71600ca`
-- [x] Verified at `71600ca`: the playbook output, the frozen batch record, the host rows and cards, and the cited transcript lines; what is not proven is under Known gaps
-- [x] CI green at `71600ca`: `just check` (Linux, macOS, Windows), `just eval-dry-run`, `just scenario` (Ubuntu; one timing check failed on the first run and passed on a re-run)
+- [ ] Review: approved
+- [ ] Verified at the pushed head
+- [ ] CI green at the pushed head
 
 ## Internal references
 
