@@ -1,37 +1,16 @@
-# Retro points: batch-33, CR-572 to CR-579
+# Retro points: batch-33, CR-524 (release v0.16.0)
 
-- [chantier] The owner's goal was one stack ready to merge, and the stack was asked as partial stacks four times before it was complete (A-22 to A-25), then complete twice (A-26, A-27, after take-backs): when the owner's order names one whole stack, `next` holds the partial stack-ready ask.
-  - evidence: events.jsonl 3833, 3904, 3991, 4093, 4221, 4370
-  - home: next: or state line
-  - count: 4 partial asks
-  - why not code: it is code
-- [chantier] CR-575's rounds were used up with the Verifier at NOT VERIFIED on two wording gaps in a proof document only, which became a blocked hand-back and a question: a wording-only gap in docs/proofs gets a card rule that the Driver fixes it without a counted round, or ships it as a known gap.
-  - evidence: events.jsonl 3729, 3730 (ask A-21); 3-done/575-*/work
-  - home: card line
-  - count: 1 CR
-  - why not code: the judgement of a wording gap is the agent's
-- [chantier] That CR-576's effort setting did not reach the workers (they ran at medium) was found only by the closing eval after the stack had been asked ready, costing rounds 4 and 5: a CR whose goal is a start setting of a host proves it, before ready, from a real start's recorded effort.
-  - evidence: events.jsonl 4221 (A-26), 4249; PR 578 (eval run 9 report); 3-done/576-*/work
-  - home: card line
-  - count: 1 CR, 2 extra rounds
-  - why not code: what proves a setting depends on the CR
-- [chantier] CR-579 merged short of its measured goal (a Driver still starts with 45,000 to 52,000 tokens of host text, target under 25,000): a specification's token target is set from a measure of the share chantier can remove, taken before the target is written.
-  - evidence: 3-done/579-*/ (specification, evidence/, PR body's known gaps)
-  - home: card line
-  - count: 1 CR, $10.18
-  - why not code: the specification's target is written by an agent
-- [project] The surface-board scenario check "another session's `seat take` ends A's watcher" fails on timing: a refused network request of the stopped board prints before the seat line, and the check reads the first line. Fix the check or the order of the watcher's lines.
-  - evidence: 3-done/579-*/evidence/debugger-surface-board-flakes.md, part 1; events.jsonl 4320, 4329, 4342, 4346
+- [chantier] The release CR took seven Release driver starts (leases 2 to 8): each approval, CI wait, merge and tag ends the Driver and starts a new one that reads the CR again; on a host that can resume a subagent, a release step resumes the same Driver.
+  - evidence: events.jsonl 4405, 4426, 4450, 4461; cost of CR-524, $2.54 before this run and $6.22 or more after
+  - home: help topic
+  - count: 6 starts in this run
+  - why not code: how a host resumes a Driver is a host row and the card
+- [chantier] `note`, `log`, `handoff` and `asks` refuse `--epoch`, which the other steering commands require, so the Foreman got usage errors and one note was not recorded until run again: accept `--epoch` on every command a steering session runs.
+  - evidence: CLI usage error "unrecognized arguments: --epoch 3" in this session
   - home: CLI
-  - count: seen in CR-401, CR-456, CR-561, CR-570, CR-579
+  - count: 4 calls on 2026-12-04
   - why not code: it is code
-- [project] The scenario's `surface_entry` reads `server.json` with no Windows retry during a replace, so "one process serves the surface" fails at random: read it with the CLI's own `hub.state.read`.
-  - evidence: 3-done/579-*/evidence/debugger-surface-board-flakes.md, part 2; scenario/run_scenario.py
-  - home: CLI
-  - count: 359 PermissionError reads in a 20 s probe
-  - why not code: it is code
-- [project] CR-578 changed what the board's read data names as the phase after `ship`, and the scenario's expectation was found out of date only by the long gate: a ten-minute red run and one more commit.
-  - evidence: events.jsonl 4046; 3-done/578-*/work/gates/20261204-020018.log; commit 316efd8
-  - home: card line
-  - count: 1 red long gate
-  - why not code: which scenario checks a change touches is judged by the agent
+- [project] The release was prepared several times (renumbered bases, claims rewritten, folder renamed) while the owner's conditions on evals changed in notes over a spec of 2026-11-27: rewrite the release specification when the condition changes, and prepare the release only once its eval condition is settled.
+- [project] The release CR joined while every request under it was unmerged, so `release go` refused the push and the first preparation was redone: start the release Driver once the stack below is merged, or once the order says it may push.
+- [chantier] The brief's `drafts:` line still lists the drafts of the renamed folder `2026-12-02-v0.16.0`, which no longer exist: let a re-recorded draft replace the old one, or list only drafts whose file exists.
+- [chantier] `release go` prints "(the release PR the release PR was merged)", the words doubled: fix the message in the CLI.
