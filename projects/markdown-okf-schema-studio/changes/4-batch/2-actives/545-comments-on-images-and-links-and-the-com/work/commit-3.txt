@@ -1,0 +1,7 @@
+fix(vscode): widen a comment on an image that ends a note or alert
+
+A comment that ends on an image closing a note, another directive or an alert
+takes the whole block again, so the space under the image stays as it was. The
+user documentation names this limit and two more.
+
+Assisted-by: Claude:Sonnet-5.5
