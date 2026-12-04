@@ -69,7 +69,8 @@ Every Driver start changes, and so does the effort its workers are given. Rollin
 - **UNVERIFIED:** that a Driver started by these instructions really runs at `medium`, and that its reviewers keep the default; the new host rows are marked untested until a full evaluation run reads the transcripts.
 - **UNVERIFIED:** the five accepted values against each host. T3 Code also lists `ultrathink`, which the check refuses.
 - On T3 Code a Driver passes `high` to a worker with no effort of its own, also for a model whose listed default is `medium` (an escalated Claude Opus 5.5): one value per host is recorded.
-- The time budget of the test suite is not established: the tests ran in 183 s on the machine used, and the previous code was not timed.
+- The time budget of the test suite is not established: the tests ran in 188 s on the machine used, and the previous code was not timed.
+- The long scenario was not run on Windows for this change; the pipeline's Ubuntu scenario job covers it.
 - The web board's Configuration page neither shows nor edits `effort`, and does not show Copilot's refusal.
 
 <details>
@@ -101,10 +102,10 @@ Users see `effort=` in the playbook and can set it per role. Drivers write less 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`, long gate `just scenario`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New and changed tests of the key, its refusals, the printed lines, the frozen record and the Griller's flag
+- [x] Local gates at `71600ca`: `just check` (3796 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases)
+- [ ] Evidence: before and after `playbook` output
+- [x] Review: approved at `54dd7ab` plus the changes committed as `71600ca`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
