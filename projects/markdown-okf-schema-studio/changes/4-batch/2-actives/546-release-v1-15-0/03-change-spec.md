@@ -59,3 +59,12 @@ and `just preflight` pass at the head; the CI run of `main` HEAD named with ever
 and runs the steps the procedure asks a go for, this release only. "The owner's" above no longer
 includes that merge. The pull request body states the conflict with the guideline's "the owner
 merges the version PR".
+
+## Amendment: release from main now (2026-12-04, 02-answers A10)
+
+- Base: `origin/main` (`f2fb635` or later), not CR-545's branch. Nothing waits for CR-545.
+- No clip, no `Video:` line, no step 7; a hero image or none as the guideline says.
+- The notes describe what `main` holds only. Nothing of pull request 607 is listed. On `main`, a
+  comment on an image or a URL highlights the whole block or table: the notes claim nothing else.
+- Pull request 607 is not merged while this release is under way.
+- Be quick: no step beyond the procedure's.
