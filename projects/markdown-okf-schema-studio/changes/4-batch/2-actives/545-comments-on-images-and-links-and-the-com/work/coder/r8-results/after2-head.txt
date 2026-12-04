@@ -276,4 +276,4 @@
    written="Intro.{S}\n\n:::{card}\n<img src=\"a.png\" alt=\"alt\">\n\nwords last{E}\n:::\n\nAfter.\n"
    domSame=true pixelsSame=true plainSame=true
    marks=["IMG(alt) solid 4px","words last"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
