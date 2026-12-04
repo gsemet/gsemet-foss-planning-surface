@@ -1,0 +1,33 @@
+## t-footnote-table pixelsSame=true boxesSame=true
+   source  P y=40.0 h=26.0; P y=80.0 h=22.4; P y=183.6 h=22.4; TABLE y=225.2 h=70.2
+   written P y=40.0 h=26.0; P y=80.0 h=22.4; P y=183.6 h=22.4; TABLE y=225.2 h=70.2
+## t-deflist-table pixelsSame=true boxesSame=true
+   source  P y=66.6 h=22.4; TABLE y=108.2 h=70.2; P y=197.5 h=22.4
+   written P y=66.6 h=22.4; TABLE y=108.2 h=70.2; P y=197.5 h=22.4
+## b-para-html pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=76.4 h=22.4; P y=135.2 h=22.4
+   written P y=40.0 h=22.4; P y=76.4 h=22.4; P y=135.2 h=22.4
+## b-para pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=22.4
+   written P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=22.4
+## b-para-earlier-line pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=22.4
+   written P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=22.4
+## b-heading pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=142.1 h=22.4
+   written P y=40.0 h=22.4; P y=142.1 h=22.4
+## b-item pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; UL y=76.4 h=47.6; P y=76.4 h=22.4; P y=101.6 h=22.4; P y=138.0 h=22.4
+   written P y=40.0 h=22.4; UL y=76.4 h=47.6; P y=76.4 h=22.4; P y=101.6 h=22.4; P y=138.0 h=22.4
+## b-cell-control pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; TABLE y=81.6 h=70.2; P y=170.9 h=22.4
+   written P y=40.0 h=22.4; TABLE y=81.6 h=70.2; P y=170.9 h=22.4
+## b-para-control pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=22.4
+   written P y=40.0 h=22.4; P y=76.4 h=22.4; P y=112.8 h=22.4
+## k-bracket pixelsSame=false boxesSame=true
+   source  P y=40.0 h=22.4
+   written P y=40.0 h=22.4
+## m-alert-more pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=145.8; P y=85.5 h=22.4; P y=121.9 h=22.4; P y=158.3 h=24.0; IMG y=158.3 h=24.0; P y=196.3 h=22.4; P y=241.8 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=145.8; P y=85.5 h=22.4; P y=121.9 h=22.4; P y=158.3 h=24.0; IMG y=158.3 h=24.0; P y=196.3 h=22.4; P y=241.8 h=22.4
