@@ -85,3 +85,37 @@ module.exports = [
   { name: "backtick note first char", source: NOTE_TICK_FIRST, from: "First",
     alts: [{ name: "block marker line inside the note", text: NOTE_TICK_FIRST.replace("{note}\nFirst", "{note}\n" + S + "\nFirst" + E) }] },
 ];
+
+// Second pass: forms for the cases that the first pass left open.
+const NOTE_TITLED = "Intro.\n\n:::{note} My title\nFirst line.\n:::\n";
+const NOTE_SPACED = "Intro.\n\n:::{note}\n\nFirst line.\n:::\n";
+const NOTE_OPTION = "Intro.\n\n:::{note}\n:class: dropdown\nFirst line.\n:::\n";
+const NOTE_FIRST = ":::{note}\nFirst line.\n:::\n";
+const LT_FIRST = "Intro.\n\n:::{list-table}\n* - Step\n  - Time\n:::\n";
+const LT_TITLED = "Intro.\n\n:::{list-table} Timings\n* - Step\n  - Time\n:::\n";
+module.exports.push(
+  { name: "P2 note first line: block marker before the directive", source: NOTE, from: "First",
+    alts: [{ name: "S line before :::{note}", text: NOTE.replace(":::{note}\nFirst", S + "\n:::{note}\nFirst" + E) },
+      { name: "S at end of Intro.", text: NOTE.replace("Intro.\n\n:::{note}\nFirst", "Intro." + S + "\n\n:::{note}\nFirst" + E) },
+      { name: "S after a space at end of :::{note} line", text: NOTE.replace(":::{note}\nFirst", ":::{note} " + S + "\nFirst" + E) }] },
+  { name: "P2 titled note first line", source: NOTE_TITLED, from: "First",
+    alts: [{ name: "S at end of the title", text: NOTE_TITLED.replace("My title\nFirst", "My title" + S + "\nFirst" + E) },
+      { name: "S line inside the note", text: NOTE_TITLED.replace("My title\nFirst", "My title\n" + S + "\nFirst" + E) }] },
+  { name: "P2 note with blank line after opening", source: NOTE_SPACED, from: "First",
+    alts: [{ name: "S line after the blank line", text: NOTE_SPACED.replace("\n\nFirst", "\n\n" + S + "\nFirst" + E) }] },
+  { name: "P2 note with an option line", source: NOTE_OPTION, from: "First",
+    alts: [{ name: "S line after the option", text: NOTE_OPTION.replace("dropdown\nFirst", "dropdown\n" + S + "\nFirst" + E) },
+      { name: "S line before the directive", text: NOTE_OPTION.replace(":::{note}", S + "\n:::{note}").replace("First", "First" + E) }] },
+  { name: "P2 note first block of document", source: NOTE_FIRST, from: "First",
+    alts: [{ name: "S line before the directive", text: S + "\n" + NOTE_FIRST.replace("First", "First" + E) },
+      { name: "S line inside the note", text: NOTE_FIRST.replace("{note}\nFirst", "{note}\n" + S + "\nFirst" + E) }] },
+  { name: "P2 alert first char", source: ALERT, from: "Alert",
+    alts: [{ name: "S line before the alert", text: ALERT.replace("> [!NOTE]\n> Alert", S + "\n> [!NOTE]\n> Alert" + E) }] },
+  { name: "P2 list-table first cell", source: LT_FIRST, from: "Step",
+    alts: [{ name: "S line before the directive", text: LT_FIRST.replace(":::{list-table}\n* - Step", S + "\n:::{list-table}\n* - Step" + E) },
+      { name: "S at end of Intro.", text: LT_FIRST.replace("Intro.\n\n:::{list-table}\n* - Step", "Intro." + S + "\n\n:::{list-table}\n* - Step" + E) }] },
+  { name: "P2 titled list-table first cell", source: LT_TITLED, from: "Step",
+    alts: [{ name: "S at end of the title", text: LT_TITLED.replace("Timings\n* - Step", "Timings" + S + "\n* - Step" + E) }] },
+  { name: "P2 nested note inner first char", source: NESTED_NOTE, from: "Inner",
+    alts: [{ name: "S at end of Outer text. (before :::{tip})", text: NESTED_NOTE.replace("Outer text.\n:::{tip}\nInner", "Outer text." + S + "\n:::{tip}\nInner" + E) }] },
+);
