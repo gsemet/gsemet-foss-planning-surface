@@ -91,6 +91,7 @@ Agents run fewer commands for the same record. No visual change.
 
 - [x] New or changed tests (`test_step_folds.py` and the adjusted files)
 - [x] Local gates at `c76ed4c`: `just check` (3822 passed, 39 skipped), `just eval-dry-run` (35 of 35)
+- [x] Long run at `c76ed4c`: `just scenario` passed locally on Windows
 - [x] Evidence: the same-facts tests, in `just check` at `c76ed4c`
 - [x] Review: approved at `c76ed4c` (the conflict resolution of the restack; the rest as approved before it)
 - [x] Verified at `c76ed4c`
