@@ -72,9 +72,9 @@ external agent would. Real VS Code window, Windows, a VSIX of this branch.
 
 A drag from `see ` into the address in a table cell, before (`main`) and after:
 
-![Before: the whole table is highlighted](verifier/evidence/before-white.png)
+![Before: the whole table is highlighted](https://github.com/user-attachments/assets/17202741-cee3-485b-bc8a-3242a49732e3)
 
-![After: the words, the framed image and the address are highlighted](verifier/evidence/after-white.png)
+![After: the words, the framed image and the address are highlighted](https://github.com/user-attachments/assets/c361c8f4-00e6-4de2-8c95-39b7ba49966f)
 
 ## Blast radius
 
@@ -87,8 +87,8 @@ placement; markers already written stay valid.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
+- [x] Local gates
+- [x] Review
 - [ ] Verified
 - [ ] CI green
 
