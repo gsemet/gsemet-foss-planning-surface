@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "A stack lease passed to ship or gate gets a misleading refusal",
+  "summary": "A stack driver using its lease on `ship`/`gate` reads `claim lost ... stop now` and goes on anyway.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "8b041a5e057582dceead4ae20c8d1c8ccfa43e6dea28572db12a4afa20820417"
+  },
+  "summarized": "2026-12-04T11:18:53Z"
+}

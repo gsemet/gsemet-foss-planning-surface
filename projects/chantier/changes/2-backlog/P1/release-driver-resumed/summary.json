@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "The Release driver is restarted at each release step",
+  "summary": "CR-524 took 7 Release driver starts; each approval, CI wait, merge and tag ends it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "6f04fb3528dcc1902634fbf8e47a596bf39038eb79707e15adea54de4f2d172c"
+  },
+  "summarized": "2026-12-04T11:18:58Z"
+}
