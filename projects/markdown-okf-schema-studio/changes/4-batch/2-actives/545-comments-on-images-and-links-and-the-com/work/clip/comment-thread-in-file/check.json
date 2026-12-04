@@ -10,7 +10,7 @@
     "codec": "h264",
     "pixFmt": "yuv420p",
     "audioStreams": 0,
-    "bytes": 982556,
+    "bytes": 939228,
     "crf": "master (crf 18)"
   },
   "webm": {
@@ -20,12 +20,12 @@
     "fps": 15,
     "codec": "vp9",
     "audioStreams": 0,
-    "bytes": 623351
+    "bytes": 620822
   },
   "gif": {
     "width": 960,
     "fps": 12,
-    "bytes": 2622130,
+    "bytes": 2576094,
     "loopCount": 0,
     "ladderStep": 0,
     "colors": 128,
@@ -36,11 +36,11 @@
       "colors": 128
     }
   },
-  "loopSeamSsim": 0.994575,
+  "loopSeamSsim": 0.994649,
   "take": {
-    "rawFps": 7.1,
-    "screencastFrames": 124,
-    "filmedSeconds": 17.551,
+    "rawFps": 7.2,
+    "screencastFrames": 126,
+    "filmedSeconds": 17.547,
     "playbackRate": 1.003,
     "checks": {
       "editMode": "off",
@@ -107,7 +107,7 @@
     {
       "name": "mp4 at most 10 MB",
       "ok": true,
-      "value": "0.94 MB",
+      "value": "0.90 MB",
       "detail": "crf master (crf 18)"
     },
     {
@@ -143,7 +143,7 @@
     {
       "name": "gif at most 3 MB",
       "ok": true,
-      "value": "2.50 MB",
+      "value": "2.46 MB",
       "detail": ""
     },
     {
@@ -155,7 +155,7 @@
     {
       "name": "loop seam SSIM at least 0.98 and below 1.0",
       "ok": true,
-      "value": "0.99457",
+      "value": "0.99465",
       "detail": ""
     },
     {
@@ -174,7 +174,7 @@
       "name": "screencast at least the storyboard's frame rate after retiming",
       "ok": true,
       "value": "30 (retimed by ffmpeg)",
-      "detail": "raw 7.1 fps, storyboard 15 fps"
+      "detail": "raw 7.2 fps, storyboard 15 fps"
     },
     {
       "name": "playback rate inside 0.77 to 1.3",

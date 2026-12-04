@@ -305,7 +305,9 @@ export async function run(t) {
   const send = await t.rectOf(frame.locator("[data-okf-comment-reply-send]").first());
   const bandHeight = Math.floor((CLEAR * windowHeight) / MAX_ZOOM) - 1;
   const bandTop = Math.min(hl.y - 8, send.y + send.h + 8 - bandHeight);
-  const zoom = { x: pane.x, y: bandTop, w: pane.width, h: bandHeight };
+  // From just right of the pane's border to the window's edge (the pane plus its outer margin): no pixel of the
+  // text editor shows in the zoomed view.
+  const zoom = { x: pane.x + 1, y: bandTop, w: windowWidth - pane.x - 1, h: bandHeight };
   t.record("window", [windowWidth, windowHeight]);
   t.record("studioPane", pane);
   t.record("popover", box);
