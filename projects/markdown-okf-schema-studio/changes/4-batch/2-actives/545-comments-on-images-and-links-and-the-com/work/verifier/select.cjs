@@ -35,7 +35,8 @@ async function point(page, spec) {
       const image = scopes.flatMap((s) => [...s.querySelectorAll("img")])[spec.img];
       if (!image) return { error: "no image" };
       const r = image.getBoundingClientRect();
-      return { x: spec.side === "before" ? r.left - 1 : r.right + 1, y: r.top + r.height / 2, safe: false };
+      return { x: spec.side === "before" ? r.left - 1 : spec.side === "midright" ? r.left + r.width * 0.75
+        : spec.side === "midleft" ? r.left + r.width * 0.25 : r.right + 1, y: r.top + r.height / 2, safe: false };
     }
     let seen = 0;
     for (const scope of scopes) {

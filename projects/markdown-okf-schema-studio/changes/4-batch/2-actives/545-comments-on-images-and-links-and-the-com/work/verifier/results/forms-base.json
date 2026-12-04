@@ -1,0 +1,1315 @@
+[
+ {
+  "name": "image-end-para",
+  "source": "Intro.\n\nsee ![load graph](a.png) now\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.{S}\n\nsee ![load graph](a.png){E} now\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "see"
+  ]
+ },
+ {
+  "name": "image-start-para",
+  "source": "Intro.\n\nsee ![load graph](a.png) now\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\nsee {S}![load graph](a.png) now{E}\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "now"
+  ]
+ },
+ {
+  "name": "image-end-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see ![load graph](a.png) now |\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | {S}see ![load graph](a.png){E} now |\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "see"
+  ]
+ },
+ {
+  "name": "image-start-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see ![load graph](a.png) now |\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see {S}![load graph](a.png) now{E} |\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "now"
+  ]
+ },
+ {
+  "name": "image-end-item",
+  "source": "Intro.\n\n- first\n- see ![load graph](a.png) now\n- last\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n- first{S}\n- see ![load graph](a.png){E} now\n- last\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "see"
+  ]
+ },
+ {
+  "name": "image-start-item",
+  "source": "Intro.\n\n- first\n- see ![load graph](a.png) now\n- last\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n- first\n- see {S}![load graph](a.png) now{E}\n- last\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "now"
+  ]
+ },
+ {
+  "name": "image-end-note",
+  "source": "Intro.\n\n:::{note}\nsee ![load graph](a.png) now\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.{S}\n\n:::{note}\nsee ![load graph](a.png){E} now\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "see"
+  ]
+ },
+ {
+  "name": "image-start-note",
+  "source": "Intro.\n\n:::{note}\nsee ![load graph](a.png) now\n:::\n\nAfter.\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n:::{note}\nsee {S}![load graph](a.png) now{E}\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "now"
+  ]
+ },
+ {
+  "name": "angle-end-para",
+  "source": "Intro.\n\nsee <https://example.com/notes> now\n",
+  "selected": {
+   "text": "see https:",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee <https://example.com/notes> now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-2lxegH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-2lxegH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-2lxegH/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-2lxegH/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "angle-start-para",
+  "source": "Intro.\n\nsee <https://example.com/notes> now\n",
+  "selected": {
+   "text": "//example.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee <https://example.com/notes> now{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-DWdSR8/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-DWdSR8/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-DWdSR8/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-DWdSR8/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "angle-end-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see <https://example.com/notes> now |\n",
+  "selected": {
+   "text": "see https:",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n| Step | Look |\n| --- | --- |\n| Weekly | see <https://example.com/notes> now |\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-pKxnmn/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-pKxnmn/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-pKxnmn/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-pKxnmn/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Weekly",
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "angle-start-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see <https://example.com/notes> now |\n",
+  "selected": {
+   "text": "//example.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n| Step | Look |\n| --- | --- |\n| Weekly | see <https://example.com/notes> now{E} |\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-OLaZDz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-OLaZDz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-OLaZDz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-OLaZDz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Weekly",
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-end-para",
+  "source": "Intro.\n\nsee https://example.com/notes now\n",
+  "selected": {
+   "text": "see https:",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee https://example.com/notes now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-v3u2Pz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-v3u2Pz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-v3u2Pz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-v3u2Pz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-start-para",
+  "source": "Intro.\n\nsee https://example.com/notes now\n",
+  "selected": {
+   "text": "//example.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee https://example.com/notes now{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Oc80lQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Oc80lQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Oc80lQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Oc80lQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-end-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see https://example.com/notes now |\n",
+  "selected": {
+   "text": "see https:",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n| Step | Look |\n| --- | --- |\n| Weekly | see https://example.com/notes now |\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XJTZTp/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XJTZTp/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XJTZTp/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XJTZTp/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Weekly",
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-start-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see https://example.com/notes now |\n",
+  "selected": {
+   "text": "//example.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n| Step | Look |\n| --- | --- |\n| Weekly | see https://example.com/notes now{E} |\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1OP1yF/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1OP1yF/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1OP1yF/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1OP1yF/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Weekly",
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-end-item",
+  "source": "Intro.\n\n- first\n- see https://example.com/notes now\n- last\n",
+  "selected": {
+   "text": "see https:",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n- first\n- see https://example.com/notes now\n- last\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-vG2oGr/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "first",
+   "see ",
+   "https://example.com/notes",
+   " now",
+   "last"
+  ]
+ },
+ {
+  "name": "bare-start-item",
+  "source": "Intro.\n\n- first\n- see https://example.com/notes now\n- last\n",
+  "selected": {
+   "text": "//example.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n- first\n- see https://example.com/notes now{E}\n- last\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-f1PL36/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "first",
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-end-note",
+  "source": "Intro.\n\n:::{note}\nsee https://example.com/notes now\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "see https:",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{note}\nsee https://example.com/notes now\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ijPBlQ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "bare-start-note",
+  "source": "Intro.\n\n:::{note}\nsee https://example.com/notes now\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "//example.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{note}\nsee https://example.com/notes now{E}\n:::\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <a href=\"https://example.com/notes\" data-sphinx-preview-navigation=\"https://example.com/notes\">https://example.com/notes</a> now</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KB0kcy/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "https://example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "www-end-para",
+  "source": "Intro.\n\nsee www.example.com/notes now\n",
+  "selected": {
+   "text": "see www.ex",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee www.example.com/notes now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-m15CEC/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-m15CEC/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://www.example.com/notes\" data-sphinx-preview-navigation=\"https://www.example.com/notes\">www.example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-m15CEC/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-m15CEC/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://www.example.com/notes\" data-sphinx-preview-navigation=\"https://www.example.com/notes\">www.example.com/notes</a> now</p>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "www.example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "www-start-para",
+  "source": "Intro.\n\nsee www.example.com/notes now\n",
+  "selected": {
+   "text": "ample.com/notes now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee www.example.com/notes now{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-g1uf98/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-g1uf98/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://www.example.com/notes\" data-sphinx-preview-navigation=\"https://www.example.com/notes\">www.example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-g1uf98/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-g1uf98/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"https://www.example.com/notes\" data-sphinx-preview-navigation=\"https://www.example.com/notes\">www.example.com/notes</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "www.example.com/notes",
+   " now"
+  ]
+ },
+ {
+  "name": "email-end-para",
+  "source": "Intro.\n\nsee <ada@example.com> now\n",
+  "selected": {
+   "text": "see ada@ex",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee <ada@example.com> now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-3V3XQE/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-3V3XQE/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"mailto:ada@example.com\" data-sphinx-preview-navigation=\"mailto:ada@example.com\">ada@example.com</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-3V3XQE/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-3V3XQE/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"mailto:ada@example.com\" data-sphinx-preview-navigation=\"mailto:ada@example.com\">ada@example.com</a> now</p>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "ada@example.com",
+   " now"
+  ]
+ },
+ {
+  "name": "email-start-para",
+  "source": "Intro.\n\nsee <ada@example.com> now\n",
+  "selected": {
+   "text": "ample.com now",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee <ada@example.com> now{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-afM57w/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-afM57w/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"mailto:ada@example.com\" data-sphinx-preview-navigation=\"mailto:ada@example.com\">ada@example.com</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-afM57w/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-afM57w/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <a href=\"mailto:ada@example.com\" data-sphinx-preview-navigation=\"mailto:ada@example.com\">ada@example.com</a> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   "ada@example.com",
+   " now"
+  ]
+ },
+ {
+  "name": "inlineimg-end-para",
+  "source": "Intro.\n\nsee <img src=\"a.png\" alt=\"alt text\"> now\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee <img src=\"a.png\" alt=\"alt text\"> now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-d2Q8g4/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-d2Q8g4/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-d2Q8g4/a.png\" alt=\"alt text\"> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-d2Q8g4/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-d2Q8g4/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-d2Q8g4/a.png\" alt=\"alt text\"> now</p>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   " now"
+  ]
+ },
+ {
+  "name": "inlineimg-start-para",
+  "source": "Intro.\n\nsee <img src=\"a.png\" alt=\"alt text\"> now\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\nsee <img src=\"a.png\" alt=\"alt text\"> now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-seLPOs/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-seLPOs/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-seLPOs/a.png\" alt=\"alt text\"> now</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-seLPOs/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-seLPOs/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-seLPOs/a.png\" alt=\"alt text\"> now</p>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   " now"
+  ]
+ },
+ {
+  "name": "inlineimg-end-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see <img src=\"a.png\" alt=\"alt text\"> now |\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n| Step | Look |\n| --- | --- |\n| Weekly | see <img src=\"a.png\" alt=\"alt text\"> now |\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lpFArs/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lpFArs/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lpFArs/a.png\" alt=\"alt text\"> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lpFArs/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lpFArs/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lpFArs/a.png\" alt=\"alt text\"> now</td>\n</tr>\n</tbody>\n</table>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Weekly",
+   "see ",
+   " now"
+  ]
+ },
+ {
+  "name": "inlineimg-start-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | see <img src=\"a.png\" alt=\"alt text\"> now |\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n| Step | Look |\n| --- | --- |\n| Weekly | see <img src=\"a.png\" alt=\"alt text\"> now |\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-F6UjHZ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-F6UjHZ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-F6UjHZ/a.png\" alt=\"alt text\"> now</td>\n</tr>\n</tbody>\n</table><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-F6UjHZ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-F6UjHZ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Weekly</td>\n<td dir=\"auto\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-F6UjHZ/a.png\" alt=\"alt text\"> now</td>\n</tr>\n</tbody>\n</table>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Weekly",
+   "see ",
+   " now"
+  ]
+ },
+ {
+  "name": "inlineimg-end-item",
+  "source": "Intro.\n\n- first\n- see <img src=\"a.png\" alt=\"alt text\"> now\n- last\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n- first\n- see <img src=\"a.png\" alt=\"alt text\"> now\n- last\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/a.png\" alt=\"alt text\"> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/a.png\" alt=\"alt text\"> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-LWObYz/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "first",
+   "see ",
+   " now",
+   "last"
+  ]
+ },
+ {
+  "name": "inlineimg-start-item",
+  "source": "Intro.\n\n- first\n- see <img src=\"a.png\" alt=\"alt text\"> now\n- last\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n- first\n- see <img src=\"a.png\" alt=\"alt text\"> now\n- last\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/a.png\" alt=\"alt text\"> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/a.png\" alt=\"alt text\"> now</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-tHcfAJ/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "first",
+   "see ",
+   " now",
+   "last"
+  ]
+ },
+ {
+  "name": "inlineimg-end-note",
+  "source": "Intro.\n\n:::{note}\nsee <img src=\"a.png\" alt=\"alt text\"> now\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{note}\nsee <img src=\"a.png\" alt=\"alt text\"> now\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/a.png\" alt=\"alt text\"> now</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/a.png\" alt=\"alt text\"> now</p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-5QGJIt/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   " now"
+  ]
+ },
+ {
+  "name": "inlineimg-start-note",
+  "source": "Intro.\n\n:::{note}\nsee <img src=\"a.png\" alt=\"alt text\"> now\n:::\n\nAfter.\n",
+  "selected": {
+   "text": " now",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{note}\nsee <img src=\"a.png\" alt=\"alt text\"> now\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/a.png\" alt=\"alt text\"> now</p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">see <img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/a.png\" alt=\"alt text\"> now</p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FtGAxS/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see ",
+   " now"
+  ]
+ },
+ {
+  "name": "ownimg-quote-start",
+  "source": "Intro.\n\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": {
+   "text": "\nAfter",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter{E}.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/a.png\" alt=\"alt text\"></p>\n</blockquote>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/a.png\" alt=\"alt text\"></p>\n</blockquote>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-VbrjQP/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "After"
+  ]
+ },
+ {
+  "name": "ownimg-quote-end",
+  "source": "Intro.\n\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "{S}\nIntro.\n\n> <img src=\"a.png\" alt=\"alt text\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/a.png\" alt=\"alt text\"></p>\n</blockquote>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/a.png\" alt=\"alt text\"></p>\n</blockquote>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nr5Vvd/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Intro."
+  ]
+ },
+ {
+  "name": "ownimg-top-end",
+  "source": "Intro.\n\n<img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": {
+   "text": "Intro.\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "{S}\nIntro.\n\n<img src=\"a.png\" alt=\"alt text\">\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\" data-sphinx-preview-figure=\"\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/a.png\" alt=\"alt text\"></p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\" data-sphinx-preview-figure=\"\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/a.png\" alt=\"alt text\"></p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-naimgO/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": []
+ },
+ {
+  "name": "ownimg-note-end",
+  "source": "Intro.\n\n:::{note}\nFirst.\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "First.\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{note}\nFirst.\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">First.</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/a.png\" alt=\"alt text\"></p></aside>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<aside class=\"admonition note\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><p class=\"admonition-title\" data-okf-generated-title=\"\" dir=\"auto\">Note</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">First.</p><p class=\"okf-html-block\" data-okf-tag=\"&lt;img src=&quot;a.png&quot; alt=&quot;alt text&quot;&gt;\" dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/a.png\" alt=\"alt text\"></p></aside>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-JO9YOP/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "First."
+  ]
+ },
+ {
+  "name": "ownimg-looselist-end",
+  "source": "Intro.\n\n- first\n\n- <img src=\"a.png\" alt=\"alt text\">\n\n- last\n",
+  "selected": {
+   "text": "first\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.{S}\n\n- first\n\n- <img src=\"a.png\" alt=\"alt text\">\n\n- last\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/a.png\" alt=\"alt text\"></p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">first</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/a.png\" alt=\"alt text\"></p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-7\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-kJ6OZL/doc.md\" data-sphinx-preview-block=\"source-block-8\" tabindex=\"0\">last</p>\n</li>\n</ul>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "first",
+   "last"
+  ]
+ },
+ {
+  "name": "ltimg-end-colon",
+  "source": "Intro.\n\n:::{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "D\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n:::\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-FuprBi/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "name": "ltimg-start-colon",
+  "source": "Intro.\n\n:::{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "\nAfter",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter{E}.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Lcd4bu/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words",
+   "B",
+   "D",
+   "After"
+  ]
+ },
+ {
+  "name": "ltimg-end-backtick",
+  "source": "Intro.\n\n```{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n```\n\nAfter.\n",
+  "selected": {
+   "text": "D\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n```{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n```\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Nge0Fy/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words",
+   "B",
+   "D"
+  ]
+ },
+ {
+  "name": "ltimg-start-backtick",
+  "source": "Intro.\n\n```{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n```\n\nAfter.\n",
+  "selected": {
+   "text": "\nAfter",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n```{list-table}\n* - words\n  - B\n* - D\n  - <img src=\"a.png\" alt=\"alt text\">\n```\n\nAfter{E}.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">B</p></td>\n</tr><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">D</p></td>\n<td dir=\"auto\"><p dir=\"auto\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/a.png\" alt=\"alt text\"></p></td>\n</tr></tbody></table></figure>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-td8SuX/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "words",
+   "B",
+   "D",
+   "After"
+  ]
+ },
+ {
+  "name": "later-words-fn",
+  "source": "x[^1]\n\n[^1]: First note.\n\n    Second plain words here\n",
+  "selected": {
+   "text": "plain words",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "x[^1]\n\n{S}\n[^1]: First note.\n\n    Second plain words here\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-U4jPM8/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">x<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup></p>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-U4jPM8/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First note.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-U4jPM8/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here <a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a></p>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-U4jPM8/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">x<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup></p>\n\n\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-U4jPM8/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First note.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-U4jPM8/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here <a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a></p>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": []
+ },
+ {
+  "name": "later-firstchar-fn",
+  "source": "x[^1]\n\n[^1]: First note.\n\n    Second plain words here\n",
+  "selected": {
+   "text": "Second plain",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "x[^1]\n\n{S}\n[^1]: First note.\n\n    Second plain words here\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EFVKIS/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">x<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup></p>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EFVKIS/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First note.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EFVKIS/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here <a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a></p>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EFVKIS/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">x<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup></p>\n\n\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EFVKIS/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First note.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EFVKIS/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here <a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a></p>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": []
+ },
+ {
+  "name": "later-words-dl",
+  "source": "Term\n: First text.\n\n    Second plain words here\n",
+  "selected": {
+   "text": "plain words",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "{S}\nTerm\n: First text.\n\n    Second plain words here\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-znG9Vz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-znG9Vz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First text.</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-znG9Vz/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here</p></dd></dl><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-znG9Vz/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-znG9Vz/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First text.</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-znG9Vz/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here</p></dd></dl>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Term",
+   "First text.",
+   "Second plain words here"
+  ]
+ },
+ {
+  "name": "later-firstchar-dl",
+  "source": "Term\n: First text.\n\n    Second plain words here\n",
+  "selected": {
+   "text": "Second plain",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "{S}\nTerm\n: First text.\n\n    Second plain words here\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1Ihb0b/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1Ihb0b/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First text.</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1Ihb0b/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here</p></dd></dl><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1Ihb0b/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1Ihb0b/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First text.</p><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-1Ihb0b/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Second plain words here</p></dd></dl>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Term",
+   "First text.",
+   "Second plain words here"
+  ]
+ },
+ {
+  "name": "later-heading-fn",
+  "source": "x[^1]\n\n[^1]: First words.\n\n    ## Head title\n",
+  "selected": {
+   "text": "title",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "x[^1]\n\n{S}\n[^1]: First words.\n\n    ## Head title\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Q673LW/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">x<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup></p>\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Q673LW/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First words.</p>\n<h2 dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Q673LW/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Head title</h2>\n<a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Q673LW/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">x<sup><a href=\"#user-content-fn-1\" id=\"user-content-fnref-1\" data-footnote-ref=\"\" aria-describedby=\"footnote-label\" data-sphinx-preview-navigation=\"#user-content-fn-1\">1</a></sup></p>\n\n\n<section data-footnotes=\"\" class=\"footnotes\"><h2 class=\"sr-only\" id=\"footnote-label\" dir=\"auto\">Footnotes</h2>\n<ol>\n<li id=\"user-content-fn-1\" dir=\"auto\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Q673LW/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First words.</p>\n<h2 dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-Q673LW/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Head title</h2>\n<a href=\"#user-content-fnref-1\" data-footnote-backref=\"\" aria-label=\"Back to content\" class=\"data-footnote-backref\" data-sphinx-preview-navigation=\"#user-content-fnref-1\">↩</a>\n</li>\n</ol>\n</section><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": []
+ },
+ {
+  "name": "later-heading-dl",
+  "source": "Term\n: First text.\n\n    ## Head title\n",
+  "selected": {
+   "text": "title",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "{S}\nTerm\n: First text.\n\n    ## Head title\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XTnnWf/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XTnnWf/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First text.</p><h2 dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XTnnWf/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Head title</h2></dd></dl><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<dl data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XTnnWf/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\"><dt>Term</dt><dd><p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XTnnWf/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">First text.</p><h2 dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-XTnnWf/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">Head title</h2></dd></dl>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Term",
+   "First text.",
+   "Head title"
+  ]
+ },
+ {
+  "name": "ltslash-words-colon",
+  "source": "Intro.\n\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n",
+  "selected": {
+   "text": "words",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-YbnfVj/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-YbnfVj/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">x</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">y\\</p></td>\n</tr><tr>\n<td dir=\"auto\"><p dir=\"auto\">two words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">z</p></td>\n</tr></tbody></table></figure><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-YbnfVj/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-YbnfVj/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">x</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">y\\</p></td>\n</tr><tr>\n<td dir=\"auto\"><p dir=\"auto\">two words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">z</p></td>\n</tr></tbody></table></figure>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "x",
+   "y\\",
+   "two words",
+   "z"
+  ]
+ },
+ {
+  "name": "ltslash-words-backtick",
+  "source": "Intro.\n\n```{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n```\n",
+  "selected": {
+   "text": "words",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n```{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n```\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-RaaTik/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-RaaTik/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">x</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">y\\</p></td>\n</tr><tr>\n<td dir=\"auto\"><p dir=\"auto\">two words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">z</p></td>\n</tr></tbody></table></figure><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-RaaTik/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<figure class=\"numbered\"><table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-RaaTik/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><tbody><tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">x</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">y\\</p></td>\n</tr><tr>\n<td dir=\"auto\"><p dir=\"auto\">two words</p></td>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\"><p dir=\"auto\">z</p></td>\n</tr></tbody></table></figure>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "x",
+   "y\\",
+   "two words",
+   "z"
+  ]
+ },
+ {
+  "name": "glued-underscore",
+  "source": "See ab_https://e.org/x now.\n",
+  "selected": {
+   "text": "https://e.org/x",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "{S}\nSee ab_https://e.org/x{E} now.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": false,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lErnEL/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">See ab_https://e.org/x now.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-lErnEL/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">See ab_https://e.org/x now.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "See ab_https://e.org/x"
+  ]
+ },
+ {
+  "name": "glued-word",
+  "source": "See abhttps://e.org/x now.\n",
+  "selected": {
+   "text": "https://e.org/x",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "{S}\nSee abhttps://e.org/x{E} now.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-S30PMM/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">See abhttps://e.org/x now.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-S30PMM/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">See abhttps://e.org/x now.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "See abhttps://e.org/x"
+  ]
+ },
+ {
+  "name": "words-cell",
+  "source": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | alpha beta gamma |\n",
+  "selected": {
+   "text": "beta",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | alpha {S}beta{E} gamma |\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "beta"
+  ]
+ },
+ {
+  "name": "words-item",
+  "source": "Intro.\n\n- first\n- alpha beta gamma\n- last\n",
+  "selected": {
+   "text": "beta",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n- first\n- alpha {S}beta{E} gamma\n- last\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "beta"
+  ]
+ },
+ {
+  "name": "words-note",
+  "source": "Intro.\n\n:::{note}\nalpha beta gamma\n:::\n\nAfter.\n",
+  "selected": {
+   "text": "beta",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n:::{note}\nalpha {S}beta{E} gamma\n:::\n\nAfter.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "beta"
+  ]
+ },
+ {
+  "name": "prbody-cell",
+  "source": "| Step | Look |\n| --- | --- |\n| Weekly | see ![load graph](a.png) |\n",
+  "selected": {
+   "text": "see ",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "| Step | Look |\n| --- | --- |\n| Weekly | {S}see ![load graph](a.png){E} |\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "see"
+  ]
+ },
+ {
+  "name": "prbody-url",
+  "source": "Read the notes at https://example.com/notes first.\n",
+  "selected": {
+   "text": "the notes at https://example.com/notes",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Read {S}the notes at https://example.com/notes{E} first.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "the notes at ",
+   "https://example.com/notes"
+  ]
+ },
+ {
+  "name": "image-only",
+  "source": "Intro.\n\n![load graph](a.png)\n",
+  "selected": {
+   "text": "",
+   "images": 1
+  },
+  "error": "no Comment button"
+ },
+ {
+  "name": "citation",
+  "source": "Really![citation needed] ok.\n",
+  "selected": {
+   "text": "citation needed",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Really![{S}citation needed{E}] ok.\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": false,
+  "plainSame": true,
+  "marks": [
+   "citation needed"
+  ]
+ },
+ {
+  "name": "two-imgs",
+  "source": "Intro.\n\n<img src=\"a.png\" alt=\"alt text\">\n\n<img src=\"a.png\" alt=\"alt text\">\n",
+  "selected": {
+   "text": "Intro.\n\n",
+   "images": 2
+  },
+  "posted": "range",
+  "written": "{S}\nIntro.\n\n<img src=\"a.png\" alt=\"alt text\">\n\n<img src=\"a.png\" alt=\"alt text\">\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/a.png\" alt=\"alt text\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/a.png\" alt=\"alt text\"></p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/a.png\" alt=\"alt text\"><img src=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-KchGSc/a.png\" alt=\"alt text\"></p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": []
+ },
+ {
+  "name": "linked-image",
+  "source": "Intro.\n\n- first\n- [![load graph](a.png)](b.md) more\n- last\n",
+  "selected": {
+   "text": "first\n\n",
+   "images": 1
+  },
+  "posted": "range",
+  "written": "Intro.{S}\n\n- first\n- [![load graph](a.png){E}](b.md) more\n- last\n",
+  "domSame": true,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "plainSame": true,
+  "marks": [
+   "first"
+  ]
+ },
+ {
+  "name": "tight-later-line",
+  "source": "Intro.\n\n- see this\n  more words\n- other\n",
+  "selected": {
+   "text": "more",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n- see this\n  more words\n- other\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">see this\nmore words</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">other</p>\n</li>\n</ul><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">see this\nmore words</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-EcAO19/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">other</p>\n</li>\n</ul>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "see this\nmore words",
+   "other"
+  ]
+ },
+ {
+  "name": "bare-table-in-quote",
+  "source": "Intro.\n\n> Step | Look\n> --- | ---\n> Login | here now\n",
+  "selected": {
+   "text": "here",
+   "images": 0
+  },
+  "posted": "range",
+  "written": "Intro.\n\n{S}\n> Step | Look\n> --- | ---\n> Login | here now\n{E}\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ZNpn71/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ZNpn71/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ZNpn71/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Login</td>\n<td dir=\"auto\">here now</td>\n</tr>\n</tbody>\n</table>\n</blockquote><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ZNpn71/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<blockquote dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ZNpn71/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<table data-sphinx-preview-document=\"file:///C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/probe-pages/chromium-page-ZNpn71/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<thead>\n<tr>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Step</th>\n<th dir=\"auto\" data-sphinx-short-cell=\"true\">Look</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td dir=\"auto\" data-sphinx-short-cell=\"true\">Login</td>\n<td dir=\"auto\">here now</td>\n</tr>\n</tbody>\n</table>\n</blockquote>\n<div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "Step",
+   "Look",
+   "Login",
+   "here now"
+  ]
+ }
+]
