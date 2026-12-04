@@ -1,0 +1,104 @@
+[
+ {
+  "name": "l-backslash-tight",
+  "source": "- some plain words here\\\n- two\n\nAfter.\n",
+  "selected": {
+   "text": "plain words",
+   "images": 0
+  },
+  "copy": "- some plain words here\\",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\n- some plain words here\\\n- two\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">some plain words here\\</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">two</p>\n</li>\n</ul>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">some plain words here\\</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">two</p>\n</li>\n</ul>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-JCmLjQ/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "some plain words here\\",
+   "two"
+  ]
+ },
+ {
+  "name": "l-backslash-tight-last",
+  "source": "- one\n- some plain words here\\\n\nAfter.\n",
+  "selected": {
+   "text": "plain words",
+   "images": 0
+  },
+  "copy": "- some plain words here\\",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\n- one\n- some plain words here\\\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">one</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">some plain words here\\</p>\n</li>\n</ul>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">one</p>\n</li>\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">some plain words here\\</p>\n</li>\n</ul>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-Jwhugp/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "one",
+   "some plain words here\\"
+  ]
+ },
+ {
+  "name": "l-backslash-para-before-list",
+  "source": "Intro.\n\nsome plain words here\\\n- one\n\nAfter.\n",
+  "selected": {
+   "text": "plain words",
+   "images": 0
+  },
+  "copy": "some plain words here\\",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": "Intro.\n\nsome plain words here\\\n\n- one\n\nAfter.\n",
+  "written": "Intro.\n\n{S}\nsome plain words here\\\n{E}\n\n- one\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": true,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">some plain words here\\</p>\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">one</p>\n</li>\n</ul>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\">Intro.</p>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">some plain words here\\</p>\n\n<ul data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-3\" tabindex=\"0\">\n<li dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-4\" tabindex=\"0\">\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-5\" tabindex=\"0\">one</p>\n</li>\n</ul>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-rUrBfj/doc.md\" data-sphinx-preview-block=\"source-block-6\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "some plain words here\\"
+  ]
+ },
+ {
+  "name": "l-backslash-heading-line",
+  "source": "## some plain words here\\\n\nAfter.\n",
+  "selected": {
+   "text": "plain words",
+   "images": 0
+  },
+  "copy": "## some plain words here\\",
+  "posted": "range",
+  "exact": false,
+  "visible": 0,
+  "deleteBack": true,
+  "written": "{S}\n## some plain words here\\\n{E}\n\nAfter.\n",
+  "domSame": false,
+  "domSameIgnoringSpace": false,
+  "pixelsSame": true,
+  "domDiff": {
+   "before": "<h2 dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sPBsth/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-fold=\"open\"><button type=\"button\" data-okf-fold-toggle=\"\" contenteditable=\"false\" aria-expanded=\"true\" aria-label=\"Fold section: some plain words here\\\" title=\"Fold section\"></button>some plain words here\\</h2>\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sPBsth/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>",
+   "after": "\n<h2 dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sPBsth/doc.md\" data-sphinx-preview-block=\"source-block-1\" tabindex=\"0\" data-okf-first-block=\"\" data-okf-fold=\"open\"><button type=\"button\" data-okf-fold-toggle=\"\" contenteditable=\"false\" aria-expanded=\"true\" aria-label=\"Fold section: some plain words here\\\" title=\"Fold section\"></button>some plain words here\\</h2>\n\n<p dir=\"auto\" data-sphinx-preview-document=\"file:///C:/Users/gaeta/AppData/Local/Temp/chromium-page-sPBsth/doc.md\" data-sphinx-preview-block=\"source-block-2\" tabindex=\"0\">After.</p><div hidden=\"\" data-okf-blank-runs=\"\"></div>"
+  },
+  "plainSame": true,
+  "marks": [
+   "some plain words here\\"
+  ]
+ }
+]
