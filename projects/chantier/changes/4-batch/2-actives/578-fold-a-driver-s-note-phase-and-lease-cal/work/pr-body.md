@@ -56,7 +56,7 @@ Grade: 2
 
 ## Known gaps
 
-- The measure of the change (an agent under 25 chantier commands and about 40 model calls) is not proven here: it is read in the batch's closing cost eval.
+- The measure of the change (an agent under 25 chantier commands and about 40 model calls) is not proven here: it is read in the cost eval run that follows this set of changes.
 
 <details>
 <summary>Details</summary>
@@ -88,15 +88,18 @@ Agents run fewer commands for the same record. No visual change.
 
 ## Test plan
 
-- [ ] New or changed tests (`test_step_folds.py` and the three adjusted files)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: the same-facts tests at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (`test_step_folds.py` and the adjusted files)
+- [x] Local gates at `b6c5fce`: `just check` (3814 passed, 39 skipped), `just eval-dry-run` (35 of 35)
+- [x] Long run at `b6c5fce`: `just scenario` passed locally on Windows
+- [x] Evidence: the same-facts tests, in `just check` at `b6c5fce`
+- [x] Review: approved at `b6c5fce`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
 ## Internal references
 
 CR-578 fold-a-driver-s-note-phase-and-lease-cal (short name: bookkeeping). Stacked above CR-577.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>
