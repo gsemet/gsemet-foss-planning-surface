@@ -1,0 +1,101 @@
+## Summary
+
+A measured eval run showed the agent that drives one change spending about 19 of its 61 model calls on bookkeeping alone: writing a note, recording the step it is on, and renewing its claim on the work. Each call reads the whole context again. The commands that agent already runs now record the step and renew or extend the claim, and one call can carry a note, with the record keeping the same facts.
+
+## Deliverables
+
+| Before, one call each | Now |
+| --- | --- |
+| `phase <cr> gate <name>`, then `gate <cr> <name> --lease <n>` | `gate` records `gate <name>` when the run starts or is queued |
+| `phase <cr> pr`, then `push <cr> --lease <n>` | `push` records `pr` once the claim passes, before git runs |
+| `phase <cr> ci`, then `ship <cr> <pr> --lease <n>` | `ship` records `ci` once the PR is recorded |
+| `note <cr> "..."`, then `phase <cr> <next>` | `phase <cr> <next> --note "..."` |
+| `phase ...` or `ship ...`, then `lease <unit> hold` | `phase ... --hold [N]`, `ship ... --hold [N]` (45 minutes by default, 1 to 90) |
+
+```text
+chantier phase <cr> verifier --note "inspector APPROVE at <sha>" --hold --lease <n>
+```
+
+- Every fold goes through the same claim check as the standalone command: a stale number exits 3 `claim lost` and records nothing; `--hold` without `--lease` exits 2.
+- A phase is recorded only for the change's own claim while the change is live: stacking and QA agents' commands record none.
+- The lease lines an agent reads no longer ask for a renewal at each wake: any command with `--lease` renews it.
+- The one-line trigger of the `session-shell` help topic names command chaining and a leading assignment again.
+
+Card bytes (LF), before at `6ed73ca`:
+
+| File under `skills/chantier/references/` | Before | After |
+| --- | ---: | ---: |
+| cr-driver.md | 5,163 | 5,152 |
+| concepts.md | 30,762 | 30,759 |
+| foreman.md | 5,042 | 5,043 |
+| griller-skill.md | 4,267 | 4,260 |
+| qa-driver.md | 1,928 | 1,930 |
+| release-driver.md | 4,847 | 4,849 |
+| stack-driver.md | 5,407 | 5,356 |
+| topics/ci-beside-gate-t3code.md | 2,461 | 2,473 |
+| topics/ci-beside-gate.md | 2,059 | 2,071 |
+| topics/ci-wait.md | 551 | 564 |
+| topics/cr-prompt.md | 1,393 | 1,403 |
+| topics/cr-review-step.md | 841 | 866 |
+| topics/cr-ship.md | 3,142 | 3,177 |
+| topics/lease.md | 1,427 | 1,386 |
+
+## Blast radius
+
+The CLI commands every driving agent runs, and the cards that tell it which to run. A wrong fold would leave a step or a lease unrecorded; a plain `git revert` restores the previous behaviour.
+
+Grade: 2
+
+## Autonomous decisions
+
+- The QA driver's card changes only for the restored help trigger, not for its lease routine, which stays as it was.
+- The stack driver's long-wait line keeps `lease stack hold`: none of the commands it waits on takes `--hold` for the stack's claim.
+- The `session-shell` trigger words were restored and paid for by cuts in the same cards, so no start text goes past its budget.
+- The size caps of seven help topics are raised by a few bytes each, for the `--lease` and `--hold` words; the cards overall are no larger.
+
+## Known gaps
+
+- The gate checklist line in a driving agent's start facts still shows `gate <cr> <name>` without `--lease`, so the start text does not grow; the `next:` lines and the cards give it with `--lease`.
+- The measure of the change (an agent under 25 chantier commands and about 40 model calls) is not proven here: it is read in the batch's closing cost eval.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `commands/driver_notes.py`: one function records a command's own phase and hold; `phase` gains `--note` and `--hold`.
+- `commands/gate.py`, `commands/push.py`, `commands/delivery.py`: the folded phases; `ship` gains `--hold`.
+- `commands/leases.py`, `commands/registry.py`, `declare/driver.py`, `declare/delivery.py`, `near_misses.py`: the options and the shared refusals.
+- `core/phases.py`: the hold bounds, moved from `core/leases.py`.
+- `core/leases.py`, `commands/driver.py`: the lease lines.
+- `playbook/context.py`: `phase --note` listed among the commands that print the context line.
+- Role cards and help topics, `topics.json`.
+- Tests: `test_step_folds.py` (new), `test_leases.py`, `test_context_limits.py`, `test_help_topics.py`.
+
+## Human decisions
+
+- Fewer bookkeeping calls, by folding them into commands that already run: no new command.
+- The record keeps the same notes, phase fields and events; the board, status, cost and audit read them unchanged.
+- No safety check of the claim is weakened.
+- `gate` records its phase when the run is queued; `push` records `pr` even when git then refuses the push.
+- `verdict` stays unchanged.
+- The QA driver keeps renewing its claim at each wake.
+
+## Impacts
+
+Agents run fewer commands for the same record. No visual change.
+
+## Test plan
+
+- [ ] New or changed tests (`test_step_folds.py` and the three adjusted files)
+- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
+- [ ] Evidence: the same-facts tests at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-578 fold-a-driver-s-note-phase-and-lease-calls (short name: bookkeeping). Stacked above CR-577.
+
+</details>
