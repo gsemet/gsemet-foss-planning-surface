@@ -192,3 +192,63 @@ refused, the Griller gets the effort, the two briefs' budgets +100 bytes, web bo
 ## Verdict
 
 NOT VERIFIED
+
+---
+
+# Second pass: the posted description of PR 573 alone (71600ca)
+
+Head: 71600ca5b8a21434fa4505e347f3c36df1a3350d (`git rev-parse HEAD`; `git status --short` empty; `gh pr view 573`
+`headRefOid` the same, OPEN, draft). No gate run. Claims 1 to 6 above are carried from 71600ca: same head.
+This pass replaces the verdict above; claim 7 is judged again. Rendering judged from the source only.
+
+The posted body (`verifier/pr-body-posted-2.md`) equals `work/pr-body.md`. Its diff from the body judged before
+(`diff verifier/pr-body-posted.md verifier/pr-body-posted-2.md`) is: the yaml block, the test time, the Evidence,
+Verified and CI boxes (now ticked), and one trailing blank line. No `STALE` mark.
+
+## 8. The yaml example is accepted as written (71600ca): PASS
+
+`python verifier/yaml_example.py verifier/pr-body-posted-2.md <worktree> scratch/yaml-example` (the block taken
+from the posted body, written to a throwaway project's `chantier.yaml`, then `chantier playbook`):
+
+```
+exit 0
+playbook: chantier.yaml, valid, host claude
+coder: agent=chantier:coder model=(its file's) effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in repository]
+qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
+release-driver: agent=chantier:release-driver model=(its file's) effort=medium
+stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
+```
+
+## 9. The test time (71600ca): PASS
+
+The description says the final code's tests ran in 267 s and the previous code was not timed.
+`work/coder/r3.md:25`: `just check: pass (3796 passed, 39 skipped, tests 267 s; release-notes ok)`, run on the
+content then committed as 71600ca.
+
+## 10. The Test plan boxes (71600ca): PASS
+
+- CI: `gh pr checks 573`: `just check` (ubuntu, macos, windows), `just eval-dry-run`, `just scenario`: all `pass`,
+  run 47238733412. `gh api .../runs/47238733412/attempts/1/jobs`: `just scenario` `failure`, the four others
+  `success`, all at 71600ca; `gh api .../runs/47238733412`: `2 success 71600ca...`. The first failure
+  (`work/ci-47238733412.log:243`): `surface-board (github): another session's seat take ends A's watcher with the
+  seat line`, 394/395. The box says exactly this.
+- Evidence: `evidence/playbook-before-after.txt` was written at 00:42, before the commit 71600ca (01:29) and the
+  rebase onto 1e2d475 (01:13), and names no SHA. Reproduced by me: `verifier/evidence_run_at_head.py` (the Coder's
+  `scratch/evidence_run.py` with the base archive set to `1e2d4754`) on the worktree at 71600ca ->
+  `verifier/evidence/playbook-at-71600ca.txt`; `diff` with the evidence file: IDENTICAL. So the box's outputs are
+  those of 1e2d475 and 71600ca: base no `effort`; head `effort=medium` on the four Driver lines only; set, reset
+  and refused values as described.
+- Verified: the four things it names are claims 1 to 5 above.
+- Review and local gates: match the `handoff` notes (`r3 approved at 54dd7ab8, committed as 71600ca5`;
+  `before first push at 71600ca: just check: pass`, `just eval-dry-run: pass`).
+
+## 11. Nothing else claims more than was proved (71600ca): PASS
+
+No other line of the body changed since claim 7. One limit, as in claim 5: the T3 Code capability readings (model
+default `high`, `ultrathink`, Opus default `medium`) rest on `evidence/effort-inheritance.md`; I did not re-read
+them from the host.
+
+## Verdict
+
+VERIFIED

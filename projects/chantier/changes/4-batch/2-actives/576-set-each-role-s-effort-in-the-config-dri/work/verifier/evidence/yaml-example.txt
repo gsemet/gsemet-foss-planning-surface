@@ -13,6 +13,3 @@ cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in r
 qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
 release-driver: agent=chantier:release-driver model=(its file's) effort=medium
 stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
-retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/yaml-example/repo.
-spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/yaml-example/repo.
-spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/576-set-each-role-s-effort-in-the-config-dri/work/scratch/yaml-example/repo.
