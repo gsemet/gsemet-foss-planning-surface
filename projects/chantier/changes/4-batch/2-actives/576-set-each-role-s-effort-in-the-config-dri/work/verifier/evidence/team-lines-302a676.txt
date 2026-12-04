@@ -244,3 +244,6 @@ Read <scratch>/b-t/.git/chantier/briefs/b-t/batch-01/CR-101-cr-driver.md whole, 
   Team: coder skills=jira [repository]
 $ [71600ca, host t3code] chantier handoff CR-101 --batch batch-01  (exit 0)
 team: coder skills=jira [repository]
+
+## stk, the Team: line in the stack driver's brief file (stack-stack-driver.md)
+63:Team: the plugin's agents, effort=high
