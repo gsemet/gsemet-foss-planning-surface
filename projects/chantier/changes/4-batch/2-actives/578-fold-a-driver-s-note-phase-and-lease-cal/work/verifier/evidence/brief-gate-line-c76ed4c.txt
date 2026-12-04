@@ -1,0 +1,5 @@
+7:`verify.md` holds a `Head: <full SHA>` line (`git rev-parse HEAD` in the worktree), then each claim with the SHA it was judged at, the command and the output that prove it (also for a claim that something is refused, absent or unchanged); a claim without them is out of format. End with `VERIFIED` or `NOT VERIFIED`. A claim carried from an earlier judgment keeps its SHA and says `carried from <sha7>: <reason>`. A check red on the default branch is not the CR's.
+27:Head: <full SHA verified>
+68:gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+69:  [ ] long gate passed (gate CR-102 ok slow --lease <n>; none in the project's rules: handback CR-102 ready --no-gate "<rule>")
+72:  gate CR-102 branch chantier/batch-01/cr-102-b head 804d60a0ed7e000d5cdf25ae4777a4cf1948c702
