@@ -1,0 +1,111 @@
+selections compared: 1040; differences: 290; sources: 57
+narrower cuts that do not hold the first word or end on the last word: 3
+   fn-later Footnotes..Head head "intro[^1] words\n\n[^1]: first note.\n\n    second plain words\n\n    ## Head"
+   fn-later Head..↩ head "Head title\n"
+   fn-later title..↩ head "title\n"
+## bs-end-para source="alpha beta\\\n\nnext words\n"
+   narrower=4 other=0
+   [narrower] alpha..alpha
+      head "alpha"
+      base "alpha beta\\"
+## bs-end-heading source="## alpha beta\\\n\nnext words\n"
+   narrower=6 other=0
+   [narrower] alpha..alpha
+      head "alpha"
+      base "## alpha beta\\"
+## bs-list source="- one two\\\n- three four\n"
+   narrower=6 other=0
+   [narrower] one..one
+      head "one"
+      base "- one two\\"
+## bs-before-quote source="ends with words\\\n> quoted text\n"
+   narrower=9 other=0
+   [narrower] ends..ends
+      head "ends"
+      base "ends with words\\"
+## bs-listtable source=":::{list-table}\n* - x one\n  - y two\\\n* - three four\n  - z five\n:::\n"
+   narrower=35 other=0
+   [narrower] x..x
+      head "x"
+      base ":::{list-table}\n* - x one\n  - y two\\\n* - three four\n  - z five\n:::"
+## bs-listtable-ticks source="```{list-table}\n* - x one\n  - y two\\\n* - three four\n  - z five\n```\n"
+   narrower=35 other=0
+   [narrower] x..x
+      head "x"
+      base "```{list-table}\n* - x one\n  - y two\\\n* - three four\n  - z five\n```"
+## bs-end-of-doc source="alpha beta\\\n"
+   narrower=2 other=0
+   [narrower] alpha..alpha
+      head "alpha"
+      base "alpha beta\\"
+## bs-crlf source="alpha beta\\\r\ngamma delta\\\r\n\r\nnext words\r\n"
+   narrower=15 other=0
+   [narrower] alpha..alpha
+      head "alpha"
+      base "alpha beta\\\r\ngamma delta\\"
+## img-bracket-alt source="see ![a [b] c](a.png) now then\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see ![a [b] c](a.png) now then"
+## img-wrapped source="see ![load\ngraph](a.png \"ti\ntle\") now then\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see ![load\ngraph](a.png \"ti\ntle\") now then"
+## img-ref source="see ![alt][pic] now ![pic] then\n\n[pic]: a.png\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see ![alt][pic] now ![pic] then"
+## img-html source="see <img src=\"a.png\" alt=\"a > b\"> now then\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see <img src=\"a.png\" alt=\"a > b\"> now then"
+## img-html-wrapped source="see <img src=\"a.png\"\n  alt=\"x\"> now then\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see <img src=\"a.png\"\n  alt=\"x\"> now then"
+## img-paren-dest source="see ![alt](a.png?q=(1)) now then\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see ![alt](a.png?q=(1)) now then"
+## img-backslash-alt source="see ![a\\]b](a.png) now then\n"
+   narrower=5 other=0
+   [narrower] see..see
+      head "see"
+      base "see ![a\\]b](a.png) now then"
+## fn-later source="intro[^1] words\n\n[^1]: first note.\n\n    second plain words\n\n    ## Head title\n"
+   narrower=14 other=0
+   [narrower] intro..Head
+      head "intro[^1] words\n\n[^1]: first note.\n\n    second plain words\n\n    ## Head"
+      base "intro[^1] words\n\n[^1]: first note.\n\n    second plain words\n\n    ## Head title"
+## bare-table source="h one | h two\n--- | ---\ncell a | cell b\n"
+   narrower=35 other=0
+   [narrower] h..h
+      head "h"
+      base "h one | h two\n--- | ---\ncell a | cell b"
+## quoted-table source="> | h one | h two |\n> |---|---|\n> | cell a | cell b |\n"
+   narrower=35 other=0
+   [narrower] h..h
+      head "h"
+      base "> | h one | h two |\n> |---|---|\n> | cell a | cell b |"
+## quoted-bare-table source="> h one | h two\n> --- | ---\n> cell a | cell b\n"
+   narrower=35 other=0
+   [narrower] h..h
+      head "h"
+      base "> h one | h two\n> --- | ---\n> cell a | cell b"
+## deeper-quote source="Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n"
+   narrower=0 other=24
+   [OTHER] Intro...deeper
+      head "Intro.\n\n> > deeper words\n> [^1]: like this."
+      base "Intro.\n\n> > deeper"
+   [OTHER] Intro...words
+      head "Intro.\n\n> > deeper words\n> [^1]: like this."
+      base "Intro.\n\n> > deeper words"
+   [OTHER] Intro...[^1]:
+      head "Intro.\n\n> > deeper words\n> [^1]: like this."
+      base "Intro.\n\n> > deeper words\n> [^1]:"
