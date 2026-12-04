@@ -5,7 +5,8 @@ placed by line numbers and a quote. A plain editor or an agent that rewrote the 
 files drift apart. Threads are now written into the Markdown file itself, in HTML comments the
 preview hides, so a thread follows its passage through any rewrite that keeps its markers. A comment
 on text in a table cell, a list item or a note highlights that text only; a selection that ends inside
-inline code, a role or inline math takes that whole construct.
+inline code, a role or inline math takes that whole construct, and so does one that ends in an
+image or a URL.
 
 The pull request also upgrades `dompurify` (shipped through `mermaid`) from 3.4.17 to 3.5.0, in its
 own commit: the dependency audit fails on 3.4.17, as it does on `main`, for the advisories
@@ -127,10 +128,12 @@ Format and gaps of the specification:
   turns it into raw HTML.
 - Code blocks, display math, diagrams, figures and `{csv-table}` (a raw body) take the whole block;
   so does an edge for which no placement leaves the rendered page unchanged (a link address, an HTML
-  tag, image alternative text, an autolink).
+  tag other than `<img>`, and the two forms under Known gaps).
 - A selection edge inside inline code, a role or inline math puts its marker just outside the whole
   construct, which is then highlighted, in a cell, a list item, a note or a paragraph (decided by
-  the batch's Chief of Staff).
+  the batch's Chief of Staff). An image, an inline `<img>` tag and a URL written as `<...>` or bare
+  are taken whole in the same way (same decision). An image has no text, so the page frames it, and
+  a click or the keyboard on it opens the thread.
 - For the first line of an untitled note or alert the start marker goes to the end of the text line
   before the block (on a line of its own when there is none), and the highlight skips the title
   Studio adds.
@@ -236,7 +239,12 @@ Requirements and tests:
 - A thread inside an HTML `<table>` written in the source, a converted one included, is kept but
   shows no highlight.
 - The table cell editor shows the markers of a cell as raw text.
-- A selection that ends inside an image's alternative text or an autolink highlights the whole block.
+- No marker can sit beside an image or a URL without changing what a plain Markdown reader shows
+  in two forms, so the selection takes the whole block: a footnote definition whose whole text is
+  that one image or URL (`[^1]: ![alt](a.png)`), and an `<img>` tag that is a block of raw HTML of
+  its own, such as alone on a line of a quote or a note (`> <img src="a.png" alt="alt">`). A block
+  of raw HTML outside any quote, list or note has no highlight: its thread shows a badge.
+- An image selected alone shows no Comment button: select some text with it.
 - After a line that ends in a literal backslash (for example in a `{list-table}` row), a comment that
   starts on the next line also highlights that backslash.
 - **UNVERIFIED:** no real VS Code test selects text in a table cell, a list item or a note and saves
@@ -262,7 +270,9 @@ Requirements and tests:
   `src/core/mapping/rawCopyAlignment.ts` also aligns table rows without leading pipes;
   `package.json` and the lock declare `markdown-it`.
 - `src/core/mapping/rawCopyKinds.ts`: an abbreviation is one piece, so a selection that ends in an
-  `{abbr}` role maps to the whole role, in "Copy as Markdown" too.
+  `{abbr}` role maps to the whole role, in "Copy as Markdown" too. That mapping also reads an image
+  and its address once for both, with nested brackets, parentheses in the address and `>` in an
+  `<img>` attribute.
 - User documentation, README, writing skill, glossary, `preview.showComments` description,
   CHANGELOG.
 - `package-lock.json`: `dompurify` 3.4.17 to 3.5.0, the lowest version clear of both advisories; no
