@@ -35,7 +35,7 @@ refused), and behave as on `main` (`f2fb635`).
   of preview space under it where an HTML comment (`<!-- c -->`) or a `$$` block is directly above
   the image, or a definition over two lines is directly above or after it (`[l]:` then `b.md`;
   `[l]: b.md` then `"title"`; `[^1]: first` then `    second`), or an `{index}` directive is
-  directly after it (Verifier at `76bebdc`, `work/verify.md`). There may be other neighbours
+  directly after it (Verifier at `76bebdc`, `work/verify.md`). There may be other neighbours, not covered by the acceptance
   (`src/core/comments/inFilePlacement.ts`, rule `endsContainerImage`, about line 297).
   `docs/user/review-comments.md` (about line 122), the writing skill (`references/examples.md`,
   about line 253) and the REVIEW-226 row say such a passage widens: not so in these forms.

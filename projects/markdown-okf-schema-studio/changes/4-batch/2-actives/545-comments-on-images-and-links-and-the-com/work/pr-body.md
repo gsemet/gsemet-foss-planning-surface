@@ -89,7 +89,7 @@ placement; markers already written stay valid.
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates
 - [x] Review
-- [ ] Verified
+- [x] Verified at `76bebdc`
 - [x] CI green
 
 ## Autonomous decisions
@@ -151,8 +151,8 @@ Other limits:
   directly above it; a definition written over two lines directly above it or after it (a link
   definition, `[l]:` then `b.md`, or `[l]: b.md` then `"title"`; a footnote definition,
   `[^1]: first` then `    second`); an `{index}` directive directly after it. There may be other such
-  neighbours. The maintainer accepted this as an exception to "no regression against `main`", to
-  merge as is. The user documentation, the writing skill and the requirement
+  neighbours. The maintainer accepted the forms named here as an exception to "no regression
+  against `main`", to merge as is. The user documentation, the writing skill and the requirement
   `SwRS-MDOKFSTUDIO-REVIEW-226` say such a passage takes the whole block; in these forms it does
   not, and that wording is left for a follow-up change.
 - In a backtick-fenced directive (```` ```{note} ````, ```` ```{list-table} ````), a plain Markdown
