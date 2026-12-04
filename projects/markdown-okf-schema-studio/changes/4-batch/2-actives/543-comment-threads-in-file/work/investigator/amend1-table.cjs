@@ -49,7 +49,7 @@ async function run(name, base, edit) {
   await run("convert to HTML table (toHtmlTable)", TABLE, (m) => tools.toHtmlTable(m) + "\n");
   const lt = tools.convertTable(TABLE, "list-table");
   if (lt?.ok) {
-    const withHeader = lt.text.replace("{list-table}\n", "{list-table}\n:header-rows: 1\n");
+    const withHeader = lt.text;
     console.log(`\nlist-table source:\n${withHeader}`);
     const m = tools.parseListTable(withHeader);
     console.log(`parseListTable: ${m ? "model" : "no model (edited as text)"}`);

@@ -113,7 +113,6 @@ cell value the cell editor shows (model.rows[2][1]): "<!-- COMMENT:t_a:start -->
 list-table source:
 ```{list-table}
 :header-rows: 1
-:header-rows: 1
 
 * - Step
   - Time
@@ -123,10 +122,21 @@ list-table source:
   - 80 ms
 ```
 
-parseListTable: no model (edited as text)
---- list-table move row 1 to 2
+parseListTable: model
+--- list-table cell edit
 ```{list-table}
 :header-rows: 1
+
+* - Step
+  - Time
+* - Backend
+  - <!-- COMMENT:t_a:start -->150<!-- COMMENT:t_a:end --> ms
+* - Frontend
+  - 80 ms
+```
+  => anchored
+--- list-table move row 1 to 2
+```{list-table}
 :header-rows: 1
 
 * - Step
@@ -139,7 +149,6 @@ parseListTable: no model (edited as text)
   => anchored
 --- list-table move column 1 to 0
 ```{list-table}
-:header-rows: 1
 :header-rows: 1
 
 * - Time
