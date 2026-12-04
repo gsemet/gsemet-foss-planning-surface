@@ -1,0 +1,205 @@
+## W-later-heading-fn copy="    ## Head title" visible=0 deleteBack=true
+## W-later-heading-fn  source="x[^1]\n\nMiddle text.\n\n[^1]: First note.\n\n    ## Head title\n"
+   selected="Head title" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: First note.\n\n    ## Head title\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## W-later-heading-dl copy="    ## Head title" visible=0 deleteBack=true
+## W-later-heading-dl  source="Middle text.\n\nTerm\n: First.\n\n    ## Head title\n"
+   selected="Head title" images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    ## Head title\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","Head title"]
+## W-later-para-dl copy="plain words" visible=0 deleteBack=true
+## W-later-para-dl  source="Middle text.\n\nTerm\n: First.\n\n    Second plain words here\n"
+   selected="plain words" images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: First.\n\n    Second plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","First.","Second plain words here"]
+## W-fn-words copy="[^1]: The first note." visible=0 deleteBack=true
+## W-fn-words  source="x[^1]\n\nMiddle text.\n\n[^1]: The first note.\n"
+   selected="first note" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: The first note.\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## W-tight-two-lines copy="- first line words" visible=0 deleteBack=true
+## W-tight-two-lines  source="Intro.\n\n- first line words\n  second line words\n- other\n"
+   selected="line words" images=0 posted=range
+   written="Intro.\n\n{S}\n- first line words\n  second line words\n- other\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first line words\nsecond line words","other"]
+## W-tight-two-lines-quote copy="> - first line words" visible=0 deleteBack=true
+## W-tight-two-lines-quote  source="Intro.\n\n> - first line words\n>   second line words\n> - other\n"
+   selected="line words" images=0 posted=range
+   written="Intro.\n\n{S}\n> - first line words\n>   second line words\n> - other\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first line words\nsecond line words","other"]
+## W-table-no-pipes copy="Alpha | Beta\n--- | ---\nbravo | charlie" visible=0 deleteBack=true
+## W-table-no-pipes  source="Intro.\n\nAlpha | Beta\n--- | ---\nbravo | charlie\n"
+   selected="charlie" images=0 posted=range
+   written="Intro.\n\n{S}\nAlpha | Beta\n--- | ---\nbravo | charlie\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Alpha","Beta","bravo","charlie"]
+## W-table-quote copy="> | alpha | bravo |\n> | --- | --- |\n> | charlie | delta |" visible=0 deleteBack=true
+## W-table-quote  source="Intro.\n\n> | alpha | bravo |\n> | --- | --- |\n> | charlie | delta |\n"
+   selected="charlie" images=0 posted=range
+   written="Intro.\n\n{S}\n> | alpha | bravo |\n> | --- | --- |\n> | charlie | delta |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["alpha","bravo","charlie","delta"]
+## W-table-alert copy="> | alpha | bravo |\n> | --- | --- |\n> | charlie | delta |" visible=0 deleteBack=true
+## W-table-alert  source="Intro.\n\n> [!NOTE]\n> | alpha | bravo |\n> | --- | --- |\n> | charlie | delta |\n"
+   selected="charlie" images=0 posted=range
+   written="Intro.\n\n{S}\n> [!NOTE]\n> | alpha | bravo |\n> | --- | --- |\n> | charlie | delta |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["alpha","bravo","charlie","delta"]
+## W-math-top copy="plain words\n$$\nx = 1\n$$" visible=0 deleteBack=true
+## W-math-top  source="Intro.\n\nplain words\n$$\nx = 1\n$$\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\nplain words\n$$\nx = 1\n$$\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["plain words"]
+## W-math-quote copy="> plain words\n> $$\n> x = 1\n> $$" visible=0 deleteBack=true
+## W-math-quote  source="Intro.\n\n> plain words\n> $$\n> x = 1\n> $$\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n> plain words\n> $$\n> x = 1\n> $$\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["plain words"]
+## W-math-note copy="plain words\n$$\nx = 1\n$$" visible=0 deleteBack=true
+## W-math-note  source="Intro.\n\n:::{note}\nplain words\n$$\nx = 1\n$$\n:::\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nplain words\n$$\nx = 1\n$$\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["plain words"]
+## W-math-warning copy="plain words\n$$\nx = 1\n$$" visible=0 deleteBack=true
+## W-math-warning  source="Intro.\n\n:::{warning}\nplain words\n$$\nx = 1\n$$\n:::\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{warning}\nplain words\n$$\nx = 1\n$$\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["plain words"]
+## W-math-dropdown copy="plain words\n$$\nx = 1\n$$" visible=0 deleteBack=true
+## W-math-dropdown  source="Intro.\n\n:::{dropdown} T\n:open:\nplain words\n$$\nx = 1\n$$\n:::\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{dropdown} T\n:open:\nplain words\n$$\nx = 1\n$$\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["T","plain words"]
+## W-math-dl copy="Term\n: plain words\n  $$\n  x = 1\n  $$" visible=0 deleteBack=true
+## W-math-dl  source="Middle text.\n\nTerm\n: plain words\n  $$\n  x = 1\n  $$\n"
+   selected="plain words" images=0 posted=range
+   written="Middle text.\n\n{S}\nTerm\n: plain words\n  $$\n  x = 1\n  $$\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Term","plain words"]
+## W-math-fn copy="[^1]: plain words\n    $$\n    x = 1\n    $$" visible=0 deleteBack=true
+## W-math-fn  source="x[^1]\n\nMiddle text.\n\n[^1]: plain words\n    $$\n    x = 1\n    $$\n"
+   selected="plain words" images=0 posted=range
+   written="x[^1]\n\nMiddle text.\n\n{S}\n[^1]: plain words\n    $$\n    x = 1\n    $$\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(LI)"]
+## W-math-loose copy="- plain words\n  $$\n  x = 1\n  $$" visible=0 deleteBack=true
+## W-math-loose  source="Intro.\n\n- plain words\n  $$\n  x = 1\n  $$\n\n- other\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n- plain words\n  $$\n  x = 1\n  $$\n\n- other\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["plain words\n","other"]
+## W-math-second-para copy="  plain words\n  $$\n  x = 1\n  $$" visible=0 deleteBack=true
+## W-math-second-para  source="Intro.\n\n- first\n\n  plain words\n  $$\n  x = 1\n  $$\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n- first\n\n  plain words\n  $$\n  x = 1\n  $$\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first","plain words"]
+## E-math-tight copy="plain words" visible=0 deleteBack=true
+## E-math-tight  source="Intro.\n\n- plain words\n  $$\n  x = 1\n  $$\n- other\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.{S}\n\n- plain words{E}\n  $$\n  x = 1\n  $$\n- other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["plain words"]
+## E-math-tight-nested copy="plain words" visible=0 deleteBack=true
+## E-math-tight-nested  source="Intro.\n\n- top\n  - plain words\n    $$\n    x = 1\n    $$\n  - other\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n- top{S}\n  - plain words{E}\n    $$\n    x = 1\n    $$\n  - other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["plain words"]
+## E-math-tight-quote copy="plain words" visible=0 deleteBack=true
+## E-math-tight-quote  source="Intro.\n\n> - plain words\n>   $$\n>   x = 1\n>   $$\n> - other\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.{S}\n\n> - plain words{E}\n>   $$\n>   x = 1\n>   $$\n> - other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["plain words"]
+## W-heading-after-item copy="    ## Head title" visible=0 deleteBack=true
+## W-heading-after-item  source="Intro.\n\n1. item\n\n    ## Head title\n"
+   selected="Head title" images=0 posted=range
+   written="Intro.\n\n{S}\n1. item\n\n    ## Head title\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["item","Head title"]
+## W-target-item copy="alpha words" visible=0 deleteBack=true
+## W-target-item  source="Intro.\n\n- one\n\n  (tgt)=\n  alpha words\n"
+   selected="alpha words" images=0 posted=range
+   written="Intro.\n\n{S}\n- one\n\n  (tgt)=\n  alpha words{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["one","alpha words"]
+## W-target-quote copy="alpha words" visible=0 deleteBack=true
+## W-target-quote  source="Intro.\n\n> one\n>\n> (tgt)=\n> alpha words\n"
+   selected="alpha words" images=0 posted=range
+   written="Intro.\n\n{S}\n> one\n>\n> (tgt)=\n> alpha words{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["one","alpha words"]
+## W-target-note copy="alpha words" visible=0 deleteBack=true
+## W-target-note  source="Intro.\n\n:::{note}\none\n\n(tgt)=\nalpha words\n:::\n"
+   selected="alpha words" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{note}\none\n\n(tgt)=\nalpha words{E}\n:::\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["one","alpha words"]
+## W-backslash-line copy="plain words\\" visible=0 deleteBack=true
+## W-backslash-line  source="Intro.\n\nplain words\\\n\nAfter.\n"
+   selected="words\\" images=0 posted=range
+   written="Intro.\n\n{S}\nplain words\\\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["plain words\\"]
+## W-div-across copy="Intro.\n\n<div>hello world</div>\n\nAfter" visible=0 deleteBack=true
+## W-div-across  source="Intro.\n\n<div>hello world</div>\n\nAfter.\n"
+   selected="Intro.\n\nhello world\nAfter" images=0 posted=range
+   written="{S}\nIntro.\n\n<div>hello world</div>\n\nAfter{E}.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro.","hello world","After"]
+## W-lt-backslash-other-cell copy=":::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::" visible=0 deleteBack=true
+## W-lt-backslash-other-cell  source="Intro.\n\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n"
+   selected="two words" images=0 posted=range
+   written="Intro.\n\n{S}\n:::{list-table}\n* - x\n  - y\\\n* - two words\n  - z\n:::\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["x","y\\","two words","z"]
+## W-tick-url-inside copy="see https://" visible=0 deleteBack=true
+## W-tick-url-inside  source="Intro.\n\n```{note}\nsee https://e.org/x now words\n```\n"
+   selected="see https://" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee https://e.org/x now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","https://e.org/x"," now words"]
+## W-tick-url-from copy="e.org/x now" visible=1 deleteBack=true
+## W-tick-url-from  source="Intro.\n\n```{note}\nsee https://e.org/x now words\n```\n"
+   selected="e.org/x now" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee https://e.org/x now{E} words\n```\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=false
+   marks=["see ","https://e.org/x"," now"]
+## W-tick-img-own copy="![x](a.png)\n\nafter" visible=1 deleteBack=true
+## W-tick-img-own  source="Intro.\n\n```{note}\n![x](a.png)\n\nafter words\n```\n"
+   selected="\nafter" images=1 posted=range
+   written="Intro.{S}\n\n```{note}\n![x](a.png)\n\nafter{E} words\n```\n"
+   domSame=true pixelsSame=true plainSame=false
+   marks=["IMG(x) solid 4px","after"]
+## W-tick-img-title-wrapped copy="now words" visible=0 deleteBack=true
+## W-tick-img-title-wrapped  source="Intro.\n\n```{note}\nsee ![x](a.png\n\"t\") now words\n```\n"
+   selected="now words" images=0 posted=range
+   written="Intro.\n\n{S}\n```{note}\nsee ![x](a.png\n\"t\") now words\n```\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see ","IMG(x) solid 4px"," now words"]
+## E-tick-plain-words copy="beta" visible=2 deleteBack=true
+## E-tick-plain-words  source="Intro.\n\n```{note}\nalpha beta gamma\n```\n"
+   selected="beta" images=0 posted=range
+   written="Intro.\n\n```{note}\nalpha {S}beta{E} gamma\n```\n"
+   domSame=true pixelsSame=false plainSame=false
+   marks=["beta"]
+## W-html-table copy="alpha beta" visible=0 deleteBack=true
+## W-html-table  source="Intro.\n\n<table><tr><td>alpha beta</td></tr></table>\n\nAfter.\n"
+   selected="alpha beta" images=0 posted=range
+   written="Intro.\n\n{S}\n<table><tr><td>alpha beta</td></tr></table>\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(DIV)"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
