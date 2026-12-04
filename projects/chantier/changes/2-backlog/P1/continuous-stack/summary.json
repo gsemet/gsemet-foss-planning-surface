@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Choose how a stack is delivered: continuous-stack or final",
+  "summary": "continuous-stack asks to merge each mergeable bottom part as it grows; final asks once, when the whole stack is complete.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "intake/request.md": "86603f3dfaf575d71888a6659de75bf8be56bde5a8a74094e36cb5122431b0c6"
+  },
+  "summarized": "2026-12-04T07:15:24Z"
+}
