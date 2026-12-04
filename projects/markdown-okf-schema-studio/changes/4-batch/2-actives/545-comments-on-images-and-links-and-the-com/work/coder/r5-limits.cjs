@@ -52,31 +52,7 @@ const cases = process.argv[2] === "heading" ? cases0 : [
   ["fn-later-item-dash", later(x, "- | -"), ["|", "-"]],
 ];
 
-const path = require("node:path");
-const strip = (text) => String(text).replace(/\s+|↩︎?/gu, "");
-
-/** The text between the two marker elements, none where the end element comes first (as the page). */
-async function highlight(written) {
-  const { renderMyst } = require(path.join(process.cwd(), "out/src/core/render/mystRenderer.js"));
-  const { parseHtml } = require(path.join(process.cwd(), "out/test/core/render/dom.js"));
-  const full = written.split("{S}").join(lib.SM).split("{E}").join(lib.EM).replace("[T]", "");
-  let inside = false;
-  let started = false;
-  let reversed = false;
-  let text = "";
-  const visit = (node) => {
-    const names = (node.attrs ?? []).map((a) => a.name);
-    if (names.includes("data-okf-comment-start")) inside = started = true;
-    if (names.includes("data-okf-comment-end")) {
-      if (!started) reversed = true;
-      inside = false;
-    }
-    if (node.nodeName === "#text" && inside) text += node.value;
-    for (const child of node.childNodes ?? []) visit(child);
-  };
-  visit(parseHtml((await renderMyst(full)).html));
-  return reversed ? "" : strip(text);
-}
+const { highlight, strip } = require("./r5-judge.cjs");
 
 /** "exact" where the page highlights the word alone, else the start of what it highlights. */
 async function state(written, word) {
