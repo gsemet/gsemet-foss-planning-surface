@@ -135,6 +135,9 @@ const wanted = (words, i, j, a, b) => L.strip(words.slice(i, j + 1).map((word, k
   const to = k === all.length - 1 && b !== undefined ? b : word.w.length;
   return word.w.slice(from, to);
 }).join(""));
+/** The selected text of the page, without blanks: what Copy as Markdown is to give, code included. */
+const selected = (words, i, j, a, b) => L.strip(words.slice(i, j + 1).map((word, k, all) =>
+  word.w.slice(k === 0 && a !== undefined ? a : 0, k === all.length - 1 && b !== undefined ? b : word.w.length)).join(""));
 const failed = (written) => /^(REFUSED|ERROR|NOFRAME)/u.test(written);
 const judged = async (written) => (failed(written) ? { text: "", before: -1, after: -1 } : L.shows(written));
 
@@ -236,17 +239,18 @@ async function shard(index, count, every) {
       const before = L.copy("base", source, own);
       const after = L.copy("head", source, edge);
       let old;
+      const shown = selected(words, i, j, a, b);
       for (const k of [0, 1]) {
-        const copied = copyKind(before[k], after[k], text);
+        const copied = copyKind(before[k], after[k], shown);
         if (copied) {
           bump(`${set} copy: ${copied}`);
-          if (/[A-Z]{3}/u.test(copied)) lines.push({ set, source, words: record.words, sel: record.sel, wanted: text, op: `copy${k}`, kind: copied, base: before[k], head: after[k] });
+          if (/[A-Z]{3}/u.test(copied)) lines.push({ set, source, words: record.words, sel: record.sel, wanted: shown, op: `copy${k}`, kind: copied, base: before[k], head: after[k] });
         }
-        if (L.strip(after[k] ?? "") !== text) {
+        if (L.strip(after[k] ?? "") !== shown) {
           old ??= L.copy("e315", source, edge);
-          if (old[k] !== null && old[k] !== after[k] && L.strip(old[k]) === text) {
+          if (old[k] !== null && old[k] !== after[k] && L.strip(old[k]) === shown) {
             bump(`${set} copy: E315-EXACT-LOST`);
-            lines.push({ set, source, words: record.words, sel: record.sel, wanted: text, op: `copy${k}`, kind: "E315-EXACT-LOST", e315: old[k], head: after[k] });
+            lines.push({ set, source, words: record.words, sel: record.sel, wanted: shown, op: `copy${k}`, kind: "E315-EXACT-LOST", e315: old[k], head: after[k] });
           }
         }
       }
