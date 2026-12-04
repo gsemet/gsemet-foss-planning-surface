@@ -1,0 +1,152 @@
+cell value the cell editor shows (model.rows[2][1]): "<!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms"
+--- cell edit keeping the markers (120 -> 150)
+| Step | Time |
+| --- | --- |
+| Backend | <!-- COMMENT:t_a:start -->150<!-- COMMENT:t_a:end --> ms |
+| Frontend | 80 ms |
+  => anchored
+--- cell edit that retypes the visible text (cell = '150 ms')
+| Step | Time |
+| --- | --- |
+| Backend | 150 ms                                                   |
+| Frontend | 80 ms |
+  => orphaned: both markers are missing
+--- insert row after row 1
+| Step | Time |
+| --- | --- |
+| Backend | <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms |
+|         |                                                          |
+| Frontend | 80 ms |
+  => anchored
+--- insert row before row 1
+| Step | Time |
+| --- | --- |
+|         |                                                          |
+| Backend | <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms |
+| Frontend | 80 ms |
+  => anchored
+--- insert column after column 0
+| Step |  | Time |
+| --- | --- | --- |
+| Backend |  | <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms |
+| Frontend |  | 80 ms |
+  => anchored
+--- insert column before column 1
+| Step |  | Time |
+| --- | --- | --- |
+| Backend |  | <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms |
+| Frontend |  | 80 ms |
+  => anchored
+--- move row 1 to 2
+| Step | Time |
+| --- | --- |
+| Frontend | 80 ms |
+| Backend | <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms |
+  => anchored
+--- move column 1 to 0
+| Time | Step |
+| --- | --- |
+| <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms | Backend |
+| 80 ms | Frontend |
+  => anchored
+--- delete row 1 (holds both markers)
+| Step | Time |
+| --- | --- |
+| Frontend | 80 ms |
+  => orphaned: both markers are missing
+--- delete column 1 (holds both markers)
+| Step |
+| --- |
+| Backend |
+| Frontend |
+  => orphaned: both markers are missing
+--- range over two rows: move row 2 above row 1
+| Step | Time |
+| --- | --- |
+| Frontend<!-- COMMENT:t_a:end --> | 80 ms |
+| Backend | <!-- COMMENT:t_a:start -->120 ms |
+  => orphaned: the end marker comes before the start marker
+--- range over two rows: delete row 2 (end marker)
+| Step | Time |
+| --- | --- |
+| Backend | <!-- COMMENT:t_a:start -->120 ms |
+  => orphaned: the end marker is missing
+--- range over two rows: move column 1 to 0
+| Time | Step |
+| --- | --- |
+| <!-- COMMENT:t_a:start -->120 ms | Backend |
+| 80 ms | Frontend<!-- COMMENT:t_a:end --> |
+  => anchored
+--- convert to list-table
+```{list-table}
+:header-rows: 1
+
+* - Step
+  - Time
+* - Backend
+  - <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms
+* - Frontend
+  - 80 ms
+```
+  => anchored
+--- convert to HTML table (toHtmlTable)
+<table>
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Backend</td>
+      <td>&lt;!-- COMMENT:t_a:start --&gt;120&lt;!-- COMMENT:t_a:end --&gt; ms</td>
+    </tr>
+    <tr>
+      <td>Frontend</td>
+      <td>80 ms</td>
+    </tr>
+  </tbody>
+</table>
+  => orphaned: both markers are missing
+
+list-table source:
+```{list-table}
+:header-rows: 1
+:header-rows: 1
+
+* - Step
+  - Time
+* - Backend
+  - <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms
+* - Frontend
+  - 80 ms
+```
+
+parseListTable: no model (edited as text)
+--- list-table move row 1 to 2
+```{list-table}
+:header-rows: 1
+:header-rows: 1
+
+* - Step
+  - Time
+* - Frontend
+  - 80 ms
+* - Backend
+  - <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms
+```
+  => anchored
+--- list-table move column 1 to 0
+```{list-table}
+:header-rows: 1
+:header-rows: 1
+
+* - Time
+  - Step
+* - <!-- COMMENT:t_a:start -->120<!-- COMMENT:t_a:end --> ms
+  - Backend
+* - 80 ms
+  - Frontend
+```
+  => anchored
