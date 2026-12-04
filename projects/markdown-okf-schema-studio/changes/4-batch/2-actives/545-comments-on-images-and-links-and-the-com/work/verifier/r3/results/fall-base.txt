@@ -1,0 +1,173 @@
+## f-note copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-note  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## f-note-img-only copy="Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-note-img-only  source="Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="Intro.\n\nNote\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## f-alert-img-only copy="Intro.\n\n> [!NOTE]\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-alert-img-only  source="Intro.\n\n> [!NOTE]\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n"
+   selected="Intro.\n\nNote\n\n" images=1 posted=range
+   written="{S}\nIntro.\n\n> [!NOTE]\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Intro."]
+## f-alert copy="words first\n>\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-alert  source="Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## f-warning copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-warning  source="Intro.\n\n:::{warning}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{warning}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## f-dropdown copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-dropdown  source="Intro.\n\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{dropdown} Open\n:open:\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Open","words first"]
+## f-tab copy=":::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-tab  source="Intro.\n\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n::::{tab-set}\n:::{tab-item} One\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["One","words first"]
+## f-card copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-card  source="Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## f-card-header copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-card-header  source="Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n^^^\nBody\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","Body"]
+## f-grid-item copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## f-grid-item  source="Intro.\n\n::::{grid}\n:::{grid-item}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n::::{grid}\n:::{grid-item}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n::::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## x-note-more copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## x-note-more  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nmore\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nmore\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","more"]
+## x-quote-in-note copy="words first\n\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## x-quote-in-note  source="Intro.\n\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n> <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## x-list-in-note copy="words first\n\n  <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## x-list-in-note  source="Intro.\n\n:::{note}\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## x-list-top copy="words first" visible=0 deleteBack=true
+## x-list-top  source="Intro.\n\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n\n- next\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.{S}\n\n- words first\n\n  <img src=\"a.png\" alt=\"alt\">\n\n- next\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","next"]
+## x-top copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## x-top  source="Intro.\n\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.{S}\n\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n{E}\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## w-comment-above copy="words first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## w-comment-above  source="Intro.\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\ncomment\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## w-math-above copy="words first\n\n$$\na = b\n$$\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## w-math-above  source="Intro.\n\n:::{note}\nwords first\n\n$$\na = b\n$$\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\na = b\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n$$\na = b\n$$\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## w-linkdef-two-above copy="words first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## w-linkdef-two-above  source="Intro.\n\n:::{note}\nwords first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## w-linkdef-title-after copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## w-linkdef-title-after  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[l]: b.md\n\"title\"\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n[l]: b.md\n\"title\"\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## w-footnote-two-after copy="words first[^1]\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## w-footnote-two-after  source="Intro.\n\n:::{note}\nwords first[^1]\n\n<img src=\"a.png\" alt=\"alt\">\n\n[^1]: first\n    second\n:::\n\nAfter.\n"
+   selected="words first1\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first[^1]\n\n<img src=\"a.png\" alt=\"alt\">\n\n[^1]: first\n    second\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","1"]
+## c-comment-after copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-comment-after  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- c -->\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- c -->\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-comment-after-noblank copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-comment-after-noblank  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n<!-- c -->\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n<!-- c -->\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-comment-after-alert copy="words first\n>\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-comment-after-alert  source="Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n>\n> <!-- c -->\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n>\n> <!-- c -->\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-comment-after-card copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-comment-after-card  source="Intro.\n\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- c -->\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{card}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n<!-- c -->\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-comment-above-blank copy="words first\n\n<!-- c -->\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-comment-above-blank  source="Intro.\n\n:::{note}\nwords first\n\n<!-- c -->\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="words first\n\ncomment\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<!-- c -->\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-percent-after copy="(native copy)" visible=undefined deleteBack=undefined
+## c-percent-after  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n% hidden\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=undefined
+   ERROR page.fill: Timeout 30000ms exceeded.
+## c-target-after copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-target-after  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n(tgt)=\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n(tgt)=\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-index-after copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-index-after  source="Intro.\n\n::::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::{index} term\n:::\n::::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n::::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n:::{index} term\n:::\n::::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first"]
+## c-blockbreak-after copy="words first\n\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## c-blockbreak-after  source="Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n+++\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n\n+++\n:::\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","+++"]
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
