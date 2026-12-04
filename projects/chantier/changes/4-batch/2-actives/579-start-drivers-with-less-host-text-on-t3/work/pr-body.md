@@ -1,0 +1,74 @@
+## Summary
+
+On the T3 Code host, an agent that takes one change from specification to pull request (a Driver) starts with a very large fixed prefix: the host's tool definitions, skill and agent lists and its own text, re-read on every model call. This change looked for a way to start such an agent lighter, tried each one for real, and found none among the settings T3 Code offers. It records that limit and its proof.
+
+## Deliverables
+
+One line in the T3 Code host file states the limit, and the host's proof page holds every trial with its figures. No behaviour changes: Drivers start as before.
+
+| Way tried | First model call | Applied |
+| --- | --- | --- |
+| Delegated child thread, as today | 62,200 or 68,600 tokens | already in use |
+| The same with each role, interaction mode, effort and option | no smaller (one option adds about 6,300) | no |
+| The provider's background subagent | 35,300 to 35,800 tokens | no: the host's own text forbids it |
+
+The two sizes of the first row follow whether one MCP server had connected before the first call, not any setting.
+
+```mermaid
+flowchart LR
+  S[steering session] -->|delegate_task, kept| D[Driver thread: 45-51k tokens of host text]
+  S -.->|background Agent: measured, not applied| N[subagent: 35k tokens in all]
+```
+
+## Blast radius
+
+Grade: 1
+
+A host row's text and a proof page. A plain revert restores them.
+
+## Autonomous decisions
+
+- The background subagent is not applied, although a trial showed it starting a worker, delivering a message, waking its parent and waiting past ten minutes: T3 Code's own text says never to start one.
+- No request to shorten this project's own skill and agent descriptions is written: they are 3.3 % of the first call, under the tenth set as the threshold.
+- To keep the host row at its four lines, its two lines about workers are merged into one.
+- A request to T3 Code is drafted and kept out of this change; it is posted nowhere without the owner's word.
+
+## Known gaps
+
+- A Driver still starts with 45,000 to 51,000 tokens of host text; the target of a first call under 25,000 tokens is not met.
+- **UNVERIFIED:** the subagent trials' parents were delegated child threads, not a top-level thread; messaging or stopping it from a later turn, and a restart of T3 Code meanwhile, were not tried.
+- Not tried: the plan interaction mode and narrower runtime modes (both pause for the user's approval), effort values above medium.
+- The figures were measured on Windows with one model, in this repository, whose own instructions are about 17,000 of the tokens.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `skills/chantier/references/hosts/t3code.json`, row `start-driver`: a means line with the limit and a pointer to the proofs; the two worker lines merged.
+- `docs/proofs/t3code.md`, section `start-driver`: the baseline, the settings tried, the parts of the prefix and the subagent trial, dated.
+
+## Human decisions
+
+- Every means is tried for real before it is written; only a proved one is applied. If none exists, deliver the proof, the host line and the text of what to ask T3 Code.
+- No setting of the user or of T3 Code is changed and none of the user's skills or tools is disabled.
+- A Driver loses no ability.
+
+## Impacts
+
+Readers of the T3 Code host file see the limit. No visual change.
+
+## Test plan
+
+- [x] No behaviour change
+- [ ] Local gates at `<sha7>`: `just check`
+- [ ] Evidence: the trial figures in the proof page, read from the trial sessions' transcripts
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+- CR-579 light-start. Trials: `work/light-start/trials.md`; the draft request: `work/light-start/ask-t3code.md`.
+
+</details>
