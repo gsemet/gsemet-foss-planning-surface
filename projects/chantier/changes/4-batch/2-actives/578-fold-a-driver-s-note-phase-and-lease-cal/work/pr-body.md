@@ -48,7 +48,7 @@ Grade: 2
 
 ## Autonomous decisions
 
-- The QA driver's card changes only for the restored help trigger, not for its lease routine, which stays as it was.
+- The QA driver's card changes only for the restored help trigger and the words cut to pay for it (its screenshot rule reworded); its lease routine stays as it was.
 - The stack driver's long-wait line keeps `lease stack hold`: none of the commands it waits on takes `--hold` for the stack's claim.
 - The `session-shell` trigger words were restored and paid for by cuts in the same cards, so no start text goes past its budget.
 - The size caps of seven help topics are raised by a few bytes each, for the `--lease` and `--hold` words; the cards together are no larger, and no agent's start text grows.
@@ -96,6 +96,6 @@ Agents run fewer commands for the same record. No visual change.
 
 ## Internal references
 
-CR-578 fold-a-driver-s-note-phase-and-lease-calls (short name: bookkeeping). Stacked above CR-577.
+CR-578 fold-a-driver-s-note-phase-and-lease-cal (short name: bookkeeping). Stacked above CR-577.
 
 </details>
