@@ -4,7 +4,9 @@ Version PR for chantier v0.16.0: bumps the version to 0.16.0 (`just release mino
 
 Known issue: the Foreman may skip reading the project's rules (`chantier rules`); one of the three runs saw it.
 
-Checks at 4b0fe51 on Windows: `just check` (3829 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases).
+Checks at 4b0fe51 on Windows: `just check` (3829 passed, 39 skipped), `just eval-dry-run` (35 of 35 cases), `just scenario` (pass).
+
+CI: `gh pr checks 581` at 4b0fe51: `just check` on ubuntu, macos and windows, `just eval-dry-run` and `just scenario` on ubuntu, all pass.
 
 No tag and no GitHub release are made here; they wait for the maintainer.
 
