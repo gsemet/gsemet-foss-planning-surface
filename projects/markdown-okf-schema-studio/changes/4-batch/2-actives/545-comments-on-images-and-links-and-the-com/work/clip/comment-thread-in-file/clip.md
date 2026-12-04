@@ -71,7 +71,7 @@ block. Studio and the text editor only react to the file.
 
 | Field | Content |
 | --- | --- |
-| Time | 10.0 to 14.5 s (click in the Reply box at 11.9 s, typing 12.3 to 13.0 s, reply at 13.7 s, the zoom goes out from 13.7 to 14.3 s) |
+| Time | 10.0 to 15.0 s (click in the Reply box at 11.9 s, typing 12.3 to 13.0 s, reply at 13.7 s, the zoom goes out from 13.7 to 14.3 s) |
 | Shot *(filmed)* | The pointer clicks the Reply box; "Yes, go ahead." is typed; reply chord. The view goes back to the two panes as the reply is sent: on the left, the reply is a third `comment` in the thread block. The pointer parks beside the budget cell. |
 | Text 3 *(on screen)* | **Accept** with a reply |
 | Badge reply *(on screen)* | Ctrl+Enter / ⌘Enter |
@@ -82,7 +82,7 @@ block. Studio and the text editor only react to the file.
 
 | Field | Content |
 | --- | --- |
-| Time | 14.5 to 17.5 s (the agent writes the file at 14.9 s, then the loop goes back to the start) |
+| Time | 15.0 to 17.5 s (the agent writes the file at 14.9 s, then the loop goes back to the start) |
 | Shot *(filmed)* | The scripted agent writes the file: the cell becomes "150 ms", the two markers and the thread block are removed. On the left, the raw text is the plain table again with "150 ms"; in Studio the thread closes, the highlight is gone and the cell reads "150 ms". The pointer stays beside the cell. |
 | Text 4 *(on screen)* | The cell is **changed** and the thread is gone from the file |
 
