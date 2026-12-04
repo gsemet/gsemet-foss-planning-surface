@@ -1,0 +1,459 @@
+## img-title-end  source="Intro.\n\nsee ![alt](a.png \"A title\") now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![alt](a.png \"A title\"){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-title-start  source="Intro.\n\nsee ![alt](a.png \"A title\") now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee {S}![alt](a.png \"A title\") now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-ref-end  source="Intro.\n\nsee ![alt][pic] now\n\n[pic]: a.png\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![alt][pic]{E} now\n\n[pic]: a.png\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-ref-start  source="Intro.\n\nsee ![alt][pic] now\n\n[pic]: a.png\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee {S}![alt][pic] now{E}\n\n[pic]: a.png\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-linked-end  source="Intro.\n\nsee [![alt](a.png)](https://example.com) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee [![alt](a.png){E}](https://example.com) now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-linked-start  source="Intro.\n\nsee [![alt](a.png)](https://example.com) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee [{S}![alt](a.png)](https://example.com) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-strong-end  source="Intro.\n\nsee **![alt](a.png)** now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee **![alt](a.png){E}** now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-strong-start  source="Intro.\n\nsee **![alt](a.png)** now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee **{S}![alt](a.png)** now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-heading-end  source="## see ![alt](a.png) now\n\nText.\n"
+   selected="see " images=1 posted=range
+   written="{S}\n## see ![alt](a.png){E} now\n\nText.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see"]
+## img-heading-start  source="## see ![alt](a.png) now\n\nText.\n"
+   selected=" now" images=1 posted=range
+   written="## see {S}![alt](a.png) now{E}\n\nText.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-emptyalt-end  source="Intro.\n\nsee ![](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![](a.png){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-emptyalt-start  source="Intro.\n\nsee ![](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee {S}![](a.png) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-bracketalt-end  source="Intro.\n\nsee ![a [b] c](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![a [b] c](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## img-bracketalt-start  source="Intro.\n\nsee ![a [b] c](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![a [b] c](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## img-angledest-end  source="Intro.\n\nsee ![alt](<a.png>) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\nsee ![alt](<a.png>){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-angledest-start  source="Intro.\n\nsee ![alt](<a.png>) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\nsee {S}![alt](<a.png>) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-parendest-end  source="Intro.\n\nsee ![alt](a.png?x=(1)) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png?x=(1)) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## img-parendest-start  source="Intro.\n\nsee ![alt](a.png?x=(1)) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![alt](a.png?x=(1)) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## img-wrapped-end  source="Intro.\n\nsee ![load\ngraph](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![load\ngraph](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## img-wrapped-start  source="Intro.\n\nsee ![load\ngraph](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee ![load\ngraph](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-gt-end  source="Intro.\n\nsee <img src=\"a.png\" alt=\"a > b\"> now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\" alt=\"a > b\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-gt-start  source="Intro.\n\nsee <img src=\"a.png\" alt=\"a > b\"> now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\" alt=\"a > b\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-selfclose-end  source="Intro.\n\nsee <img src=\"a.png\" /> now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\" /> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-selfclose-start  source="Intro.\n\nsee <img src=\"a.png\" /> now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\" /> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-upper-end  source="Intro.\n\nsee <IMG SRC=\"a.png\"> now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee <IMG SRC=\"a.png\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-upper-start  source="Intro.\n\nsee <IMG SRC=\"a.png\"> now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee <IMG SRC=\"a.png\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-wrapped-end  source="Intro.\n\nsee <img src=\"a.png\"\nalt=\"x\"> now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\"\nalt=\"x\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## htmlimg-wrapped-start  source="Intro.\n\nsee <img src=\"a.png\"\nalt=\"x\"> now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nsee <img src=\"a.png\"\nalt=\"x\"> now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["see "," now"]
+## img-alert-end  source="Intro.\n\n> [!NOTE]\n> see ![alt](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n> [!NOTE]\n> see ![alt](a.png){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-alert-start  source="Intro.\n\n> [!NOTE]\n> see ![alt](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n> [!NOTE]\n> see {S}![alt](a.png) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-nestedquote-end  source="Intro.\n\n> > see ![alt](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n> > see ![alt](a.png){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-nestedquote-start  source="Intro.\n\n> > see ![alt](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n> > see {S}![alt](a.png) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-quotelist-end  source="Intro.\n\n> - see ![alt](a.png) now\n> - other\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n> - see ![alt](a.png){E} now\n> - other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-quotelist-start  source="Intro.\n\n> - see ![alt](a.png) now\n> - other\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n> - see {S}![alt](a.png) now{E}\n> - other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-nestedlist-end  source="Intro.\n\n- top\n  - see ![alt](a.png) now\n  - other\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n- top{S}\n  - see ![alt](a.png){E} now\n  - other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-nestedlist-start  source="Intro.\n\n- top\n  - see ![alt](a.png) now\n  - other\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n- top\n  - see {S}![alt](a.png) now{E}\n  - other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-tasklist-end  source="Intro.\n\n- [ ] see ![alt](a.png) now\n- [x] other\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n- [ ] see ![alt](a.png){E} now\n- [x] other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-tasklist-start  source="Intro.\n\n- [ ] see ![alt](a.png) now\n- [x] other\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n- [ ] see {S}![alt](a.png) now{E}\n- [x] other\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-dropdown-end  source="Intro.\n\n:::{dropdown} T\nsee ![alt](a.png) now\n:::\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## img-dropdown-start  source="Intro.\n\n:::{dropdown} T\nsee ![alt](a.png) now\n:::\n"
+   selected="" images=0 posted=undefined
+   ERROR no Comment button
+## img-tabitem-end  source="Intro.\n\n::::{tab-set}\n:::{tab-item} A\nsee ![alt](a.png) now\n:::\n::::\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\n\n::::{tab-set}\n:::{tab-item} A\nsee ![alt](a.png){E} now\n:::\n::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["A","see"]
+## img-tabitem-start  source="Intro.\n\n::::{tab-set}\n:::{tab-item} A\nsee ![alt](a.png) now\n:::\n::::\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n::::{tab-set}\n:::{tab-item} A\nsee {S}![alt](a.png) now{E}\n:::\n::::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-deflist-end  source="Term\n: see ![alt](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Term{S}\n: see ![alt](a.png){E} now\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-deflist-start  source="Term\n: see ![alt](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Term\n: see {S}![alt](a.png) now{E}\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-fnfirst-end  source="x[^1]\n\nMiddle.\n\n[^1]: see ![alt](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: see ![alt](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## img-fnfirst-start  source="x[^1]\n\nMiddle.\n\n[^1]: see ![alt](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: see ![alt](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## img-baretable-end  source="Intro.\n\nStep | Look\n--- | ---\nWeekly | see ![alt](a.png) now\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\nStep | Look\n--- | ---\nWeekly | see ![alt](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly","see "," now"]
+## img-baretable-start  source="Intro.\n\nStep | Look\n--- | ---\nWeekly | see ![alt](a.png) now\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\nStep | Look\n--- | ---\nWeekly | see ![alt](a.png) now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly","see "," now"]
+## img-quotedtable-end  source="Intro.\n\n> | Step | Look |\n> | --- | --- |\n> | Weekly | see ![alt](a.png) now |\n"
+   selected="see " images=1 posted=range
+   written="Intro.\n\n{S}\n> | Step | Look |\n> | --- | --- |\n> | Weekly | see ![alt](a.png) now |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly","see "," now"]
+## img-quotedtable-start  source="Intro.\n\n> | Step | Look |\n> | --- | --- |\n> | Weekly | see ![alt](a.png) now |\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\n\n{S}\n> | Step | Look |\n> | --- | --- |\n> | Weekly | see ![alt](a.png) now |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly","see "," now"]
+## img-listtable-end  source=":::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - see ![alt](a.png) now\n:::\n"
+   selected="see " images=1 posted=range
+   written=":::{list-table}\n* - Step\n  - Look\n* - Weekly{S}\n  - see ![alt](a.png){E} now\n:::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-listtable-start  source=":::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - see ![alt](a.png) now\n:::\n"
+   selected=" now" images=1 posted=range
+   written=":::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - see {S}![alt](a.png) now{E}\n:::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## img-crlf-end  source="Intro.\r\n\r\n- see ![alt](a.png) now\r\n- other\r\n"
+   selected="see " images=1 posted=range
+   written="Intro.{S}\r\n\r\n- see ![alt](a.png){E} now\r\n- other\r\n\r\n\r\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["see"]
+## img-crlf-start  source="Intro.\r\n\r\n- see ![alt](a.png) now\r\n- other\r\n"
+   selected=" now" images=1 posted=range
+   written="Intro.\r\n\r\n- see {S}![alt](a.png) now{E}\r\n- other\r\n\r\n\r\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["now"]
+## url-query-end  source="see https://example.com/a_b?x=1&y=2#z now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\nsee https://example.com/a_b?x=1&y=2#z now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/a_b?x=1&y=2#z"," now"]
+## url-period-end  source="see https://example.com/x. now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\nsee https://example.com/x. now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/x",". now"]
+## url-parens-end  source="see (https://example.com/x) now\n"
+   selected="see (https:" images=0 posted=range
+   written="{S}\nsee (https://example.com/x) now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see (","https://example.com/x",") now"]
+## url-strong-end  source="see **https://example.com/x** now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\nsee **https://example.com/x** now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/x"," now"]
+## url-linktext-end  source="see [https://example.com/x](doc.md) now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\nsee [https:{E}//example.com/x](doc.md) now\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["see ","https:"]
+## url-heading-end  source="## see https://example.com/x now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\n## see https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/x"," now"]
+## url-mailto-end  source="see <mailto:ada@example.com> now\n"
+   selected="see mailto:ada@ex" images=0 posted=range
+   written="{S}\nsee <mailto:ada@example.com> now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","mailto:ada@example.com"," now"]
+## url-bare-email-end  source="see ada@example.com now\n"
+   selected="see ada@ex" images=0 posted=range
+   written="{S}\nsee ada@ex{E}ample.com now\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ada@ex"]
+## url-www-path-end  source="see www.example.com/a_b now\n"
+   selected="see www.ex" images=0 posted=range
+   written="{S}\nsee www.example.com/a_b now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","www.example.com/a_b"," now"]
+## url-unicode-end  source="see https://example.com/café now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\nsee https://example.com/café now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["see ","https://example.com/café"," now"]
+## url-listtable-end  source=":::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - see https://example.com/x now\n:::\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\n:::{list-table}\n* - Step\n  - Look\n* - Weekly\n  - see https://example.com/x now\n:::\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly","see ","https://example.com/x"," now"]
+## url-fnfirst-end  source="x[^1]\n\nMiddle.\n\n[^1]: see https://example.com/x now\n"
+   selected="see https:" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: see https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## url-baretable-end  source="Step | Look\n--- | ---\nWeekly | see https://example.com/x now\n"
+   selected="see https:" images=0 posted=range
+   written="{S}\nStep | Look\n--- | ---\nWeekly | see https://example.com/x now\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Step","Look","Weekly","see ","https://example.com/x"," now"]
+## later-bold-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    Some **bold** and plain words here\n"
+   selected="lain " images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    Some **bold** and plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-afterlink-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    A [link](x.md) then plain words here\n"
+   selected="plain" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    A [link](x.md) then plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-code-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    A `code` then plain words here\n"
+   selected="plain" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    A `code` then plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-twolines-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    First line of it\n    again plain words here\n"
+   selected="plain" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    First line of it\n    again plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-third-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    Second one.\n\n    Third plain words here\n"
+   selected="plain" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    Second one.\n\n    Third plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-list-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    - item plain words here\n    - other\n"
+   selected="lain " images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    - item plain words here\n    - other\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-quote-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    > quote plain words here\n"
+   selected="plain" images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    > quote plain words here\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-table-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    | H | I |\n    | - | - |\n    | cell plain words here | y |\n"
+   selected="lain " images=0 posted=range
+   written="x[^1]\n\nMiddle.\n\n{S}\n[^1]: First note.\n\n    | H | I |\n    | - | - |\n    | cell plain words here | y |\n{E}\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## later-eight-fn  source="x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n        verbatim code words here\n"
+   selected="im co" images=0 posted=undefined
+   ERROR no Comment button
+## later-bold-dl  source="Term\n: First text.\n\n    Some **bold** and plain words here\n"
+   selected="lain " images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    Some **bold** and plain words here\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","Some ","bold"," and plain words here"]
+## later-afterlink-dl  source="Term\n: First text.\n\n    A [link](x.md) then plain words here\n"
+   selected="plain" images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    A [link](x.md) then plain words here\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","A ","link"," then plain words here"]
+## later-code-dl  source="Term\n: First text.\n\n    A `code` then plain words here\n"
+   selected="plain" images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    A `code` then plain words here\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","A ","code"," then plain words here"]
+## later-twolines-dl  source="Term\n: First text.\n\n    First line of it\n    again plain words here\n"
+   selected="plain" images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    First line of it\n    again plain words here\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","First line of it\nagain plain words here"]
+## later-third-dl  source="Term\n: First text.\n\n    Second one.\n\n    Third plain words here\n"
+   selected="plain" images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    Second one.\n\n    Third plain words here\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","Second one.","Third plain words here"]
+## later-list-dl  source="Term\n: First text.\n\n    - item plain words here\n    - other\n"
+   selected="lain " images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    - item plain words here\n    - other\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","item plain words here","other"]
+## later-quote-dl  source="Term\n: First text.\n\n    > quote plain words here\n"
+   selected="plain" images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    > quote plain words here\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","quote plain words here"]
+## later-table-dl  source="Term\n: First text.\n\n    | H | I |\n    | - | - |\n    | cell plain words here | y |\n"
+   selected="lain " images=0 posted=range
+   written="{S}\nTerm\n: First text.\n\n    | H | I |\n    | - | - |\n    | cell plain words here | y |\n{E}\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First text.","H","I","cell plain words here","y"]
+## later-eight-dl  source="Term\n: First text.\n\n        verbatim code words here\n"
+   selected="im co" images=0 posted=undefined
+   ERROR no Comment button
+## backslash-before-div  source="Intro.\n\nends with plain words\\\n<div>raw</div>\n\nAfter.\n"
+   selected="plain" images=0 posted=range
+   written="Intro.\n\n{S}\nends with plain words\\\n{E}\n\n<div>raw</div>\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["ends with plain words\\"]
+## csvtable  source="```{csv-table}\nplain words, b\n```\n"
+   selected="plain" images=0 posted=undefined
+   ERROR no Comment button
+## csvtable-topic  source=":::{topic} T\n```{csv-table}\nplain words, b\n```\n:::\n"
+   selected="plain" images=0 posted=undefined
+   ERROR no Comment button
+## lt-topic  source=":::::{topic} T\n:::{list-table}\n* - plain words\n  - b\n:::\n:::::\n"
+   selected="plain" images=0 posted=range
+   written="{S}\n:::::{topic} T\n:::{list-table}\n* - plain{E} words\n  - b\n:::\n:::::\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["T","plain"]
+## lt-sidebar  source=":::::{sidebar} T\n:::{list-table}\n* - plain words\n  - b\n:::\n:::::\n"
+   selected="plain" images=0 posted=range
+   written="{S}\n:::::{sidebar} T\n:::{list-table}\n* - plain{E} words\n  - b\n:::\n:::::\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["T","plain"]
+## lt-griditem  source=":::::{grid} 1\n::::{grid-item}\n:::{list-table}\n* - plain words\n  - b\n:::\n::::\n:::::\n"
+   selected="plain" images=0 posted=range
+   written="{S}\n:::::{grid} 1\n::::{grid-item}\n:::{list-table}\n* - plain{E} words\n  - b\n:::\n::::\n:::::\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["plain"]
+## lt-card  source="::::{card} T\n:::{list-table}\n* - plain words\n  - b\n:::\n::::\n"
+   selected="plain" images=0 posted=range
+   written="{S}\n::::{card} T\n:::{list-table}\n* - plain{E} words\n  - b\n:::\n::::\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["T","plain"]
+## lt-tabitem  source="::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - plain words\n  - b\n```\n:::\n::::\n"
+   selected="plain" images=0 posted=range
+   written="{S}\n::::{tab-set}\n:::{tab-item} A\n```{list-table}\n* - plain{E} words\n  - b\n```\n:::\n::::\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=false
+   marks=["A","plain"]
+## lt-inlist  source="- item\n\n  :::{list-table}\n  * - plain words\n    - b\n  :::\n"
+   selected="plain" images=0 posted=range
+   written="- item{S}\n\n  :::{list-table}\n  * - plain{E} words\n    - b\n  :::\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["plain"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
