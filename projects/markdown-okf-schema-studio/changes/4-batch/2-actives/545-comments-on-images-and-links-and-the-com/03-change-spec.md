@@ -35,3 +35,27 @@ source text, the clip. A CHANGELOG line as the project asks. No Copilot footer o
 Tests for each fixed form (written source, unchanged render, highlighted text); `just preflight`
 passes at the head; CI green, a heavy run included; the Verifier at the pushed head; the clip kit's
 check passes and no picture shows a user name, home folder or path.
+
+## Rulings of the Chief of Staff on CR-543's merged hand-back, 2026-12-04
+
+CR-543's folder is now under the batch's done folder; its `work/handback-merged.md` says what is done
+and left. Take `work/rounds-9-11.patch` there (applies on `origin/main` `f2fb635`); it is not
+inspector-approved.
+
+1. **Plain words in a later four-space paragraph of a footnote or definition list:** inline markers
+   around exactly the selection wherever the Studio render is unchanged (text precedes the start
+   marker). A plain Markdown reader showing the marker text in its code block is a known limit, as for
+   backtick-fenced directives. A start at that paragraph's first character may widen: known limit.
+2. **A one-token footnote definition followed only by a title:** no safe place, widens: known limit,
+   as (a).
+3. **(b), the `<img>` that is its own HTML block:** a safe place was found
+   (`work/coder/r10-own-block-img.patch`). Finish and test it so the highlight is exact; keep it as a
+   limit only if it proves unsafe, and say why.
+4. No "awaiting a decision" passage ships. The literal-backslash limit is added to the user doc.
+5. Performance: measure again at this change's head with CR-543's pass rule (O-100): edit off at most
+   100 elements in the three setups; edit on, fewer elements than a one-word edit on the base and at
+   most 1.30 times its time without the file write. Figures in the pull request body.
+6. The commits use the project's `Assisted-by` trailer only.
+7. The clip: all eight changes of CR-543's `work/clip-answer-1.md` are open.
+8. `main`'s push run 47280337900 failed in `integration (1)` (`checkbox-toggle`, webview timeout);
+   the Chief of Staff re-ran it. If it fails again, debug it in this change.
