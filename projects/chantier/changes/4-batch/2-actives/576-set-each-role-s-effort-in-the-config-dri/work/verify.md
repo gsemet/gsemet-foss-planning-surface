@@ -1,253 +1,109 @@
 # CR-576 verification
 
-Head: 71600ca5b8a21434fa4505e347f3c36df1a3350d
+Head: 302a67621c64127c0e8907a08921bbe561ec8d59
 
-Base: 1e2d4754a48c7ada6cb367a097e2d589ed9dfd43. PR https://github.com/gsemet/chantier/pull/573.
-Every claim below was judged at 71600ca (base outputs at 1e2d475). None is carried from an earlier judgment.
+Base of the PR: 1e2d4754a48c7ada6cb367a097e2d589ed9dfd43. PR https://github.com/gsemet/chantier/pull/573.
+Move judged: 71600ca..302a676, one added commit, no rebase (`git log --oneline`; `git status --short` empty).
+The earlier judgment is kept whole in `verifier/verify-71600ca.md`.
 
-Verdict summary: the code behaves as the evidence plan says; the PR description fails on two points (claim 7).
+## 1. The `Team:`/`team:` lines print each worker's effort, per host cell (302a676): PASS
 
-`git -C <worktree> rev-parse HEAD` -> `71600ca5b8a21434fa4505e347f3c36df1a3350d`.
+Command: `python work/verifier/team_probe.py <worktree> <71600ca copy> <scratch> work/verifier/evidence/team-lines-302a676.txt`.
+It opens one batch per cell in a throwaway git repository by the real CLI (`file`, `open`, `foreman set`,
+`take`, `brief cr-driver CR-101 --lease 1`, `handoff`). "Team:" is read from the brief file.
 
-## How the probes ran
-
-`python work/verifier/probe.py <worktree> <base copy> <scratch> work/verifier/evidence/probes.txt`: the real CLI of
-base and head (`uv run --quiet --project <source> chantier ...`) on throwaway git projects, with its own
-`CHANTIER_CONFIG_HOME`. The full commands, configuration files and outputs are in
-`verifier/evidence/probes.txt` (sections named below; paths replaced by `<scratch>`, `<worktree>`, `<home>`).
-The base copy (a `git archive` of 1e2d475) and the scratch projects were removed afterwards.
-
-## 1. With no effort configured, only the four Driver lines gain `effort=medium` (71600ca): PASS
-
-Command: `chantier playbook`, base then head, hosts claude, t3code, copilot (section 1). All exit 0.
-
-- base, all three hosts: no `effort` on any line.
-- head, claude (t3code the same, agent names without the prefix):
-
-```
-cr-driver: agent=chantier:cr-driver model=(its file's) effort=medium
-qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
-release-driver: agent=chantier:release-driver model=(its file's) effort=medium
-stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
-```
-
-  no other role line carries `effort`.
-- head, copilot: no `effort` on any line.
-
-## 2. A project file sets, resets and is refused (71600ca): PASS
-
-Command: `chantier playbook` with the file shown in probes.txt (sections 2, 2b, 3c).
-
-- `coder` effort `low` (claude, t3code): `coder: ... effort=low [repository]` for a root `chantier.yaml`;
-  `effort=low [surface project]` for `projects/demo/chantier.yaml` of a scratch external surface.
-- `cr-driver` effort `default`, `~`, `null`: `cr-driver: ... effort=(none) [reset in repository]`
-  (`[reset in surface project]` on the surface); the other three Drivers keep `effort=medium`.
-- A whole-role `cr-driver: default`, or `roles: default`, over a surface layer's `high [surface]` gives
-  `effort=medium` back.
-- `low`, `medium`, `high`, `xhigh`, `max`: exit 0, each printed, on claude and t3code.
-- Refused, exit 2:
-
-```
-chantier.yaml:5: role "coder": effort "huge" is not one of low, medium, high, xhigh, max
-chantier.yaml:5: role "coder": effort "ultrathink" is not one of low, medium, high, xhigh, max
-```
-
-- Copilot, `low`, `medium`, `max`: exit 2:
-
-```
-chantier.yaml:5: role "coder": Copilot cannot start an agent with an effort (references/hosts/copilot.json, row "effort-at-start"): remove "effort" for coder under hosts.copilot.roles
-```
-
-  `huge` on copilot: exit 2 with the five-values line; `default` accepted (exit 0).
-- Control, base 1e2d475 on the same key: exit 2,
-  `chantier.yaml:5: role "coder": unknown key "effort": one of agent, model, escalation, skills, tools`.
-
-## 3. A batch keeps the effort it opened with (71600ca): PASS
-
-Commands (section 3): `file`, `open`, change the file, `playbook`, `playbook --batch batch-01`,
-`handoff CR-101`, `take CR-101 --epoch 0`.
-
-- Opened with `coder` low; `batch.json` effort:
-  `{"coder": {"layer": "repository", "value": "low"}, "cr-driver": {"value": "medium"}, "qa-driver": {"value": "medium"}, "release-driver": {"value": "medium"}, "stack-driver": {"value": "medium"}}`.
-- File then changed to coder `max`, cr-driver `high`: live `playbook` shows `max` and `high`;
-  `playbook --batch batch-01` shows `coder ... effort=low [repository]` and `cr-driver ... effort=medium`.
-- `handoff` and `take` print `team: coder effort=low [repository]`.
-- Record with its `effort` entry removed (a record made before the key): `playbook --batch batch-01`
-  exit 0 with no `effort` on any line. (`handoff` then prints `team: coder ` with nothing after: an effect
-  of the hand edit, since a real older record cannot hold a role set by effort alone.)
-- A batch opened with no `chantier.yaml` (section 3b): `effort=medium` on the four Driver lines only.
-
-Board save keeping an `effort` line and the Griller's `--effort`, by targeted tests from the worktree:
-`uv run --no-sync python -m pytest -q -p no:cacheprovider` on `test_playbook_layers.py`,
-`test_playbook_config.py`, `test_board_config.py`, `test_board_griller.py` with
-`-k "effort or configuration_is_written or command_line_holds or valid_file or shipped"` ->
-`24 passed, 70 deselected in 11.06s`.
-
-## 4. The shipped host rows and cards say what the specification asks, sections 4 and 5 (71600ca): PASS
-
-Command: `chantier host effort-at-start` on claude, t3code, copilot (section 4), all `(untested)`:
-
-```
-claude:  pass it as the `effort` parameter of `Agent`; none printed: none, but a Driver's worker.
-         A Driver passes each worker an effort: the role's when printed, else `medium`, the host's default; a worker given none takes the Driver's.
-t3code:  A Driver (`delegate_task`), when printed: `target.options: {"effort": "<value>"}`; with model `inherit`, `target` holds provider and options alone.
-         No `effort` option for that provider in `orchestrator_capabilities`: start without it and say one line naming role, effort and provider.
-         A Driver passes each worker an effort: the role's when printed, else `high`, the host's default; one given none takes the Driver's.
-         A worker's goes as `Agent`'s `effort`; any `delegate_task` child, of any role, gets it as `target.options`.
-copilot: None: chantier has no means on this host to start an agent with an effort.
-         The configuration check refuses `effort` under `hosts.copilot.roles`: none is printed, none is passed.
-```
-
-Read in the diff `git -C <worktree> diff 1e2d4754 71600ca5`: `topics/cr-workers.md` ("Start each worker with
-the `team:` lines' agent, model and effort, as printed (... no effort: `host effort-at-start` ...)"), reached
-from `cr-driver.md` line 32 (`help cr-workers`); `concepts.md`, `foreman.md`, `stack-driver.md`,
-`chief-of-staff.md`, `configure.md`, `topics/config.md` and `roles.yaml` agree; the start rows of claude and
-t3code point to `effort-at-start`; the Copilot start rows keep "no model, no effort";
-`config/chantier.defaults.yml` ships `medium` on the four Drivers for claude and t3code only.
-No file under `agents/` or `com.github.copilot/agents/` changed.
-
-## 5. `evidence/effort-inheritance.md`: the cited transcript lines hold the efforts (71600ca): PASS
-
-Commands: `python work/verifier/transcripts.py`, `line14.py`, `calls.py`, reading `~/.claude/projects`
-read-only (`verifier/evidence/transcripts.txt`).
-
-The seven cited lines are `api-request-blob` records holding `"output_config":{"effort":...}`:
-
-| session | line | effort |
+| cell | `take` and `handoff` `team:` | brief `Team:` |
 | --- | --- | --- |
-| e4bc3800 | driver:14, worker:14 | medium, medium |
-| e69a87b3 | driver:14, worker:14 | low, low |
-| 3e7f04f5 | session:22, agent-a60ac306d5eb0951f:14 | medium, medium |
-| 922b86e2 | agent-ac38050106a2e997f:14 | medium |
+| claude, no team | none | `the plugin's agents, effort=medium` |
+| claude, coder skills | `coder effort=medium skills=jira [repository]` | the same, then `; other workers effort=medium` |
+| t3code, no team | none | `the plugin's agents, effort=high` |
+| t3code, coder skills | `coder effort=high skills=jira [repository]` | the same, then `; other workers effort=high` |
+| copilot, no team | none | `the plugin's agents` |
+| copilot, coder skills | `coder skills=jira [repository]` | `coder skills=jira [repository]` |
 
-Starts: in e4bc3800 a session at `high` started the driver with `effort: medium`; in e69a87b3 a session at
-`high` started it with `low`; both drivers' `Agent` calls for their worker passed neither `effort` nor
-`model`, and the worker ran at the driver's effort. 3e7f04f5 and 922b86e2 starts passed none and the child
-ran at the parent's `medium`. Model `claude-sonnet-5-5`, version 2.1.332.
-`claude --help` lists `(low, medium, high, xhigh, max)`.
+With no configured team, `take` and `handoff` print no `team:` line: the default is on the brief's `Team:` line only.
 
-Not re-readable by me: what the file says of T3 Code's `orchestrator_capabilities` (default `high`,
-`ultrathink`, `inheritedOptions`): UNVERIFIED.
+- A role's own effort is kept (claude and t3code; coder `low`, verifier `xhigh`, inspector `default`):
+  `Team: coder effort=low [repository]; verifier effort=xhigh [repository]; other workers effort=medium`
+  (t3code: `... other workers effort=high`). The reset inspector falls under "other workers".
+- Stack driver, t3code, no team: `brief stack-driver stack` holds `Team: the plugin's agents, effort=high`.
+- A record with `effort` removed from `batch.json` by hand (stands for a batch opened before the key), t3code:
+  `Team: the plugin's agents`; with a team, `team: coder skills=jira [repository]`. No effort.
+- Before (71600ca copy, `git archive`), t3code: `Team: the plugin's agents`; `team: coder skills=jira [repository]`.
 
-## 6. Not provable before the closing eval
+Targeted tests, from the worktree: `uv run --locked python -m pytest -q -p no:cacheprovider` on
+`test_driver_prompt.py test_host_rows.py test_playbook_config.py test_playbook_escalation.py test_playbook_layers.py`
+-> `117 passed in 38.76s`.
 
-- UNVERIFIED: that a Driver started by these cards runs at `medium` and its workers keep the default.
-- UNVERIFIED: the five values against each host.
+## 2. The `worker-effort` scorecard target (302a676): PASS
 
-The PR's Known gaps says both.
-
-## 7. The PR description (71600ca): FAIL
-
-Read: `gh pr view 573` (OPEN, draft, `headRefOid` 71600ca5..., `baseRefOid` 1e2d4754...); the posted body
-equals `work/pr-body.md` but for a trailing newline. Rendering judged from the source only: the rendered
-page was not viewed.
-
-### 7a. The Deliverables `yaml` example is refused as written: FAIL
-
-The block, written exactly as printed in the description to a project's `chantier.yaml` (section 0):
+Command: `uv run --locked python work/verifier/target_probe.py <worktree> <run 9 JSON from 4cd1c8af> evals/results/cost-real-foreman-2026-12-03-run8.json`
+-> `verifier/evidence/worker-effort-target-302a676.txt`:
 
 ```
-hosts:
-  claude:
-    roles:
-      cr-driver: {effort: default}   # no effort passed: the host's own default
-      coder: {effort: low}           # low | medium | high | xhigh | max
+run9.json t3code worker-effort missed verifier high 2, medium 14, inspector high 4, medium 7, coder high 2, medium 4, conflict-resolver medium 3
+cost-real-foreman-2026-12-03-run8.json t3code worker-effort met coder high 6, inspector high 13, verifier high 17, conflict-resolver high 6
+planted claude medium met / claude high missed / t3code high met / t3code medium missed / copilot unknown
 ```
 
-`chantier playbook` at 71600ca:
+It reads real results rightly (run 9 missed, run 8 all `high` met). `eval-dry-run` not run again: the gate log
+`work/gates/dry-302a676.log` has `ok cost-scorecard: ...` and `dry run: 35 of 35 cases as expected`.
 
-```
-exit 2
-playbook: the configuration (chantier.yaml) is not valid (1 problems)
-chantier.yaml:4: flow mappings (`{}`) are not accepted: use a block mapping
-```
+## 3. The three pr-template links (302a676): PASS
 
-A reader who copies the example gets an invalid configuration. Fix: block mappings.
+- `git grep -nE "\[pr-template[^]]*\]\(" -- skills` -> three lines, each `[pr-template.md](...)`:
+  `chief-of-staff.md:49`, `topics/inspector-audit.md:3`, `topics/verifier-description.md:10`.
+- `git grep -nE "\[pr-template\]\(" -- .` -> no match (exit 1). `ls skills/chantier/references/pr-template.md` exists.
+- `chantier help pr-template` -> still `error: no topic pr-template (did you mean pr-images?)`: no topic was made.
+  Whether the new text stops the requests is UNVERIFIED (listed in Known gaps).
 
-### 7b. Known gaps gives a stale test time: FAIL
+## 4. The posted description (302a676): PASS
 
-The description says "the tests ran in 188 s on the machine used". `grep -n "188 s\|267" work/coder/r2.md work/coder/r3.md`:
+`gh pr view 573` -> `OPEN`, not draft, `headRefOid` 302a676..., `baseRefOid` 1e2d475.... `diff` of `work/pr-body.md` and the
+posted body: one extra trailing line only. Rendering judged from the source only; the page was not viewed. No `STALE` mark.
 
-```
-r2.md:29:- `just check`: pass (3781 passed, 39 skipped, tests 188 s; release-notes ok).
-r3.md:25:- `just check`: pass (3796 passed, 39 skipped, tests 267 s; release-notes ok).
-```
+- Run 9 figures: report at 4cd1c8af (`evals/results/real-foreman-2026-12-04-run9.md`, lines 100-128): four of six CR
+  Drivers never read the row and passed nothing, 28 workers at `medium`; its effort table totals 36 workers
+  (28 medium, 8 high); finding 4 is `help pr-template` refused six times.
+- "Printed ... the host's default included", the two `Team:` examples, "A role with its own effort keeps it; Copilot,
+  and a batch opened before the key, print none": claim 1.
+- The target "fails no run": the dry run's cost-scorecard case wants exit 0 with `missed` lines, and passed.
+- Three links: claim 3.
+- Test plan counts: `work/gates/check-302a676.log` -> `3803 passed, 39 skipped in 188.10s`; dry log 35 of 35.
+- Review box: `chantier log CR-576` -> `r5 inspector approved at 71600ca`, `r5 committed as 302a676`.
+- Evidence box "the `playbook` command is untouched since": the move's `playbook/lines.py` change touches `team_lines`
+  only (called by `brief`, `driver`, `facts`), not what `playbook` prints.
+- "Long scenario not run on Windows at 302a676 (passed at 71600ca)": `work/gates/20261204-022644.log` ->
+  `head 71600ca...`, `result: pass at 71600ca...`. Ubuntu scenario at 302a676: `gh pr checks 573` -> `pass`.
+- "Tests of the final code ran in 174 s": `work/coder/r5.md:26`. The later gate run at the head took 188.10 s; the
+  bullet says the budget is not established, so this is noted, not failed.
+- The two verification and CI boxes are unticked.
 
-188 s is the run before the rebase; the later run on the final code (the 3796 count the description's own
-Test plan cites) took 267 s. The gap understates the time by about 80 s, against a project rule that
-budgets the suite's time.
+## 5. Carried claims
 
-The other statements checked agree with the diff (reset behaviour, a batch already open keeps none, Copilot
-refused, the Griller gets the effort, the two briefs' budgets +100 bytes, web board out of scope).
+Carried from 71600ca: the added commit changes none of the key's parsing, layers, frozen record, host rows, shipped
+defaults, Griller or agent files (`git diff --stat 71600ca 302a676` on those paths lists two test files only). Commands
+and full outputs: `verifier/verify-71600ca.md` and `verifier/evidence/probes.txt`.
 
-## Gates (not run again, as asked)
+- carried from 71600ca: with nothing configured, `chantier playbook` adds `effort=medium` on the four Driver lines
+  only (claude, t3code), none on copilot; base 1e2d475 prints none.
+- carried from 71600ca: set, reset (`default`, `~`, `null`) work; `effort "huge" is not one of low, medium, high,
+  xhigh, max` (exit 2); Copilot refuses the key (exit 2, row `effort-at-start`).
+- carried from 71600ca: `playbook --batch` keeps the effort the batch opened with.
+- carried from 71600ca: `chantier host effort-at-start` rows; board save and Griller `--effort` tests (24 passed).
+- carried from 71600ca: the description's `yaml` example is accepted (`playbook` exit 0).
+- carried from 71600ca: `evidence/effort-inheritance.md` Claude transcript lines hold the efforts. The T3 Code
+  capability readings were not re-read: UNVERIFIED.
 
-- `work/eval-dry-run-71600ca.log`, first line `uv run --locked python evals/kit/dry_run.py`, last line
-  `dry run: 35 of 35 cases as expected`.
-- `handoff` notes: `before first push at 71600ca: just check: pass`, `just eval-dry-run: pass`. There is no
-  `just check` log in `work/`; its counts are in `work/coder/r3.md`.
-- `gh pr checks 573`: five checks, all `pending` when last read: not judged.
-- No long gate run.
+## Not checked, UNVERIFIED
 
-## Verdict
+- UNVERIFIED: that a Driver now passes the printed effort to every worker (no eval run since the change).
+- UNVERIFIED: the five values against each host; that the new link text stops the `help pr-template` requests.
+- Not run: the long gate (as asked), `just check`, `just eval-dry-run` (logs cited), the QA and release Drivers' briefs.
+- `gh pr checks 573` when last read: `just check` ubuntu and macos, `just eval-dry-run`, `just scenario` pass;
+  `just check (windows-latest)` pending: not judged.
 
-NOT VERIFIED
-
----
-
-# Second pass: the posted description of PR 573 alone (71600ca)
-
-Head: 71600ca5b8a21434fa4505e347f3c36df1a3350d (`git rev-parse HEAD`; `git status --short` empty; `gh pr view 573`
-`headRefOid` the same, OPEN, draft). No gate run. Claims 1 to 6 above are carried from 71600ca: same head.
-This pass replaces the verdict above; claim 7 is judged again. Rendering judged from the source only.
-
-The posted body (`verifier/pr-body-posted-2.md`) equals `work/pr-body.md`. Its diff from the body judged before
-(`diff verifier/pr-body-posted.md verifier/pr-body-posted-2.md`) is: the yaml block, the test time, the Evidence,
-Verified and CI boxes (now ticked), and one trailing blank line. No `STALE` mark.
-
-## 8. The yaml example is accepted as written (71600ca): PASS
-
-`python verifier/yaml_example.py verifier/pr-body-posted-2.md <worktree> scratch/yaml-example` (the block taken
-from the posted body, written to a throwaway project's `chantier.yaml`, then `chantier playbook`):
-
-```
-exit 0
-playbook: chantier.yaml, valid, host claude
-coder: agent=chantier:coder model=(its file's) effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
-cr-driver: agent=chantier:cr-driver model=(its file's) effort=(none) [reset in repository]
-qa-driver: agent=chantier:qa-driver model=(its file's) effort=medium
-release-driver: agent=chantier:release-driver model=(its file's) effort=medium
-stack-driver: agent=chantier:stack-driver model=(its file's) effort=medium
-```
-
-## 9. The test time (71600ca): PASS
-
-The description says the final code's tests ran in 267 s and the previous code was not timed.
-`work/coder/r3.md:25`: `just check: pass (3796 passed, 39 skipped, tests 267 s; release-notes ok)`, run on the
-content then committed as 71600ca.
-
-## 10. The Test plan boxes (71600ca): PASS
-
-- CI: `gh pr checks 573`: `just check` (ubuntu, macos, windows), `just eval-dry-run`, `just scenario`: all `pass`,
-  run 47238733412. `gh api .../runs/47238733412/attempts/1/jobs`: `just scenario` `failure`, the four others
-  `success`, all at 71600ca; `gh api .../runs/47238733412`: `2 success 71600ca...`. The first failure
-  (`work/ci-47238733412.log:243`): `surface-board (github): another session's seat take ends A's watcher with the
-  seat line`, 394/395. The box says exactly this.
-- Evidence: `evidence/playbook-before-after.txt` was written at 00:42, before the commit 71600ca (01:29) and the
-  rebase onto 1e2d475 (01:13), and names no SHA. Reproduced by me: `verifier/evidence_run_at_head.py` (the Coder's
-  `scratch/evidence_run.py` with the base archive set to `1e2d4754`) on the worktree at 71600ca ->
-  `verifier/evidence/playbook-at-71600ca.txt`; `diff` with the evidence file: IDENTICAL. So the box's outputs are
-  those of 1e2d475 and 71600ca: base no `effort`; head `effort=medium` on the four Driver lines only; set, reset
-  and refused values as described.
-- Verified: the four things it names are claims 1 to 5 above.
-- Review and local gates: match the `handoff` notes (`r3 approved at 54dd7ab8, committed as 71600ca5`;
-  `before first push at 71600ca: just check: pass`, `just eval-dry-run: pass`).
-
-## 11. Nothing else claims more than was proved (71600ca): PASS
-
-No other line of the body changed since claim 7. One limit, as in claim 5: the T3 Code capability readings (model
-default `high`, `ultrathink`, Opus default `medium`) rest on `evidence/effort-inheritance.md`; I did not re-read
-them from the host.
+The scratch repositories (`work/scratch/v2`) were removed. No background task was started.
 
 ## Verdict
 
