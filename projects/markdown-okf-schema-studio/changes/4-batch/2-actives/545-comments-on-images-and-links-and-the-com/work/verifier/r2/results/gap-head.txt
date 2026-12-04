@@ -1,0 +1,71 @@
+## gap-note-code copy="words first\n\n```\ncode line here" visible=undefined deleteBack=undefined
+## gap-note-code  source="Intro.\n\n:::{note}\nwords first\n\n```\ncode line here\n```\n:::\n\nAfter.\n"
+   selected="words first\n\ncode line here" images=0 posted=undefined
+   ERROR no Comment button
+## gap-note-list copy="words first\n\n- item a\n- item b" visible=0 deleteBack=true
+## gap-note-list  source="Intro.\n\n:::{note}\nwords first\n\n- item a\n- item b\n:::\n\nAfter.\n"
+   selected="words first\n\nitem a\n\nitem b" images=0 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n- item a\n- item b{E}\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","item a","item b"]
+## gap-note-para copy="words first\n\nwords second" visible=0 deleteBack=true
+## gap-note-para  source="Intro.\n\n:::{note}\nwords first\n\nwords second\n:::\n\nAfter.\n"
+   selected="words first\n\nwords second" images=0 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\nwords second{E}\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","words second"]
+## gap-note-imgmd copy="words first\n\n![alt](a.png)" visible=0 deleteBack=true
+## gap-note-imgmd  source="Intro.\n\n:::{note}\nwords first\n\n![alt](a.png)\n:::\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.{S}\n\n:::{note}\nwords first\n\n![alt](a.png){E}\n:::\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["words first","IMG(alt) solid 4px"]
+## gap-note-img-only copy="<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter" visible=0 deleteBack=true
+## gap-note-img-only  source="Intro.\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter words.\n"
+   selected="\nAfter" images=1 posted=range
+   written="Intro.{S}\n\n:::{note}\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter{E} words.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["IMG(alt) solid 4px","After"]
+## gap-dropdown-img copy="Intro.\n\n:::{dropdown} Open\n:open:\n<img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## gap-dropdown-img  source="Intro.\n\n:::{dropdown} Open\n:open:\n<img src=\"a.png\" alt=\"alt\">\n:::\n\nAfter.\n"
+   selected="Intro.\n\nOpen\n" images=1 posted=range
+   written="{S}\nIntro.\n\n:::{dropdown} Open\n:open:\n<img src=\"a.png\" alt=\"alt\">{E}\n:::\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["Intro.","Open","IMG(alt) solid 4px"]
+## q-words-then-after copy="quoted words here\n\nAfter" visible=0 deleteBack=true
+## q-words-then-after  source="> quoted words here\n\nAfter words.\n"
+   selected="quoted words here\n\nAfter" images=0 posted=range
+   written="{S}\n> quoted words here\n\nAfter{E} words.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["quoted words here","After"]
+## q-words-mid-then-after copy="words here\n\nAfter" visible=0 deleteBack=true
+## q-words-mid-then-after  source="> quoted words here\n\nAfter words.\n"
+   selected="words here\n\nAfter" images=0 posted=range
+   written="> quoted {S}words here\n\nAfter{E} words.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["words here","After"]
+## q-img-md-then-after copy="![alt](a.png)\n\nAfter" visible=0 deleteBack=true
+## q-img-md-then-after  source="> ![alt](a.png)\n\nAfter words.\n"
+   selected="\nAfter" images=1 posted=range
+   written="{S}\n> ![alt](a.png)\n\nAfter{E} words.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["IMG(alt) solid 4px","After"]
+## q-img-inline-then-after copy="<img src=\"a.png\" alt=\"alt\"> tail\n\nAfter" visible=0 deleteBack=true
+## q-img-inline-then-after  source="> <img src=\"a.png\" alt=\"alt\"> tail\n\nAfter words.\n"
+   selected=" tail\n\nAfter" images=1 posted=range
+   written="{S}\n> <img src=\"a.png\" alt=\"alt\"> tail\n\nAfter{E} words.\n"
+   domSame=false (ignoring space false) pixelsSame=false plainSame=true
+   marks=["IMG(alt) solid 4px","tail","After"]
+## q-img-block-then-after copy="<img src=\"a.png\" alt=\"alt\">\n\nAfter" visible=0 deleteBack=true
+## q-img-block-then-after  source="> <img src=\"a.png\" alt=\"alt\">\n\nAfter words.\n"
+   selected="\nAfter" images=1 posted=range
+   written="> {S}<img src=\"a.png\" alt=\"alt\">\n\nAfter{E} words.\n"
+   domSame=false (ignoring space true) pixelsSame=false plainSame=true
+   marks=["IMG(alt) solid 4px","After"]
+## q-img-block-then-quoted copy="<img src=\"a.png\" alt=\"alt\">\n>\n> After" visible=0 deleteBack=true
+## q-img-block-then-quoted  source="> <img src=\"a.png\" alt=\"alt\">\n>\n> After words.\n"
+   selected="\nAfter" images=1 posted=range
+   written="> {S}<img src=\"a.png\" alt=\"alt\">\n>\n> After{E} words.\n"
+   domSame=false (ignoring space true) pixelsSame=false plainSame=true
+   marks=["IMG(alt) solid 4px","After"]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
