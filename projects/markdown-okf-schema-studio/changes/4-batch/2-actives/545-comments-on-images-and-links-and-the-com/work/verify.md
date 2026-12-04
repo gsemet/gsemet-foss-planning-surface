@@ -1,231 +1,281 @@
-# CR-545 verification, first pass
+# CR-545 verification, second pass
 
-Head: e31537734c643ef6fab0f69ae2c9a67bb5584956
+Head: a37d67c55b5cff00337f531f5dbd44e429e9dcf1
 
-Base of the change: `f2fb635fe870fbc6e607b2f56f7164911d48f87f`. Draft PR 607, head and body checked live
-(`gh pr view 607`). Worktree clean at the head before and after the runs.
+Draft PR 607, head and body read live (`gh pr view 607`): head `a37d67c`, `MERGEABLE`, body equal to
+`work/pr-body.md`. Worktree clean at the head (`git status --short` empty) before and after.
+Change base `f2fb635`; `origin/main` is `a6e8084` (release 1.15.0, same product code). Spec read with its
+amendment "cut short". Every claim below was judged at `a37d67c` unless it says `carried from`.
 
-Not covered by this pass: the feature clip `comment-thread-in-file` (deliverable 3), its storyboard,
-its pictures and the clip kit check on the real take. CI is the Driver's. The verdict is on the rest.
+Not covered by this pass: the feature clip (deliverable 3). No sweep, no generated comparison.
 
-Short names: HEAD = `.../worktrees/batch-11-CR-545` (compiled at the head), BASE = my detached
-`.../worktrees/verify-545-base` (compiled at `f2fb635`), V = `work/verifier` of this CR.
+Short names: HEAD = `.../worktrees/batch-11-CR-545` (compiled at the head), MAIN = my detached
+`.../worktrees/verify-545-base` (compiled at `f2fb635`), V = `work/verifier`, R = `work/verifier/r2`.
+My scripts in V and R hold `<home>` in place of the home folder (scrubbed): fill it in before a rerun.
 
-## Failed claims
+## In short
 
-### F1. "`just preflight` passes at the head": it cannot, the security stage fails (e315377)
+- To fix (regression and false claim): **S1**, one finding, preview layout only.
+- No regression against main in marker placement, "Copy as Markdown" words, or what a plain Markdown
+  reader shows, on the forms probed (one copy observation for the Chief of Staff, below).
+- F1 and F2 of the first pass are resolved. Performance passes rule O-100. CI and the heavy run are green.
 
-`fnm exec -- just security-scan` in HEAD (145 s):
+## Failed claim
+
+### S1. An own-block `<img>` at the end of a container: the page is not unchanged (a37d67c)
+
+Claims that do not hold:
+
+- PR body, Changes: "markers around raw `<img>` tags leave the rendered page unchanged".
+- Spec, Proof: "Tests for each fixed form (written source, unchanged render, highlighted text)".
+- SwRS-MDOKFSTUDIO-REVIEW-226 rows S1 and S2: "the page is unchanged" (not true to the eye).
+
+Source, selected from `words first` to the image:
 
 ```
-detect-secrets 1.5.0: 12 high (new 2, allowed 10, stale allowances 1)
-BLOCKING detect-secrets: test/core/preview/commentStyles.test.ts:17: Hex High Entropy String (not allowed)
-BLOCKING detect-secrets: test/page/commentInContainerInChromium.test.ts:239: Base64 High Entropy String (not allowed)
-security-scan: FAILED for commit e31537734c643ef6fab0f69ae2c9a67bb5584956 (blocking findings 2, failures 0)
+Intro.\n\n:::{note}\nwords first\n\n<img src="a.png" alt="alt">\n:::\n\nAfter.\n
 ```
 
-The same lines are in `work/gates/ci-47306965721-security.log`. Line 17 is the new CSS sha256 pin (the old
-allowance is now stale); line 239 is the test's PNG constant. Both look like false positives, but both
-are in files of this change. semgrep 0 ERROR (14 WARNING), plugin-scanner 0 critical (5 high, allowed),
-plugin manifest check passed.
-
-### F2. "No widening to the block ... outside the accepted limits": one new widening (e315377)
-
-Source:
+Head writes the end marker inside the note, alone on its line:
 
 ```
-Intro.\n\n> > deeper words\n> [^1]: like this.\n\nAfter.\n
+Intro.{S}\n\n:::{note}\nwords first\n\n<img src="a.png" alt="alt">\n{E}\n:::\n\nAfter.\n
 ```
 
-Real drag, `bash V/probe.sh <head|base> limits`, case `Q-deeper-quote-first` (select `deeper`) and
-`Q-deeper-quote` (select `like`); results in `V/results/limits-{head,base}.txt`:
+The hidden marker `<div>` becomes the container's `:last-child`, so the image paragraph gets its bottom
+margin back and the container grows by 14 px. This needs no posted thread: the marker in the file is
+enough.
 
-| Selection | Base `f2fb635` | Head |
+Command (real drag, then layout boxes of the source page and of the written page):
+`bash R/pixels.sh head spacing 'sp-(note$|warning|dropdown|tab|card|quote)'`, output
+`R/results/pixels-spacing-head.txt`:
+
+| Case | Source | Written |
 |-|-|-|
-| `deeper` | `> > deeper{E} words`, highlight `deeper` | block markers around the whole quote, highlight `deeper words\n[^1]: like this.` |
-| `like` | highlight `[^1]: like` | the same whole quote |
+| note | ASIDE h=122.6, following P y=218.5 | ASIDE h=136.6, following P y=232.5 |
+| warning | ASIDE h=86.2, following P y=182.2 | h=100.2, y=196.2 |
+| dropdown | following P y=211.5 | y=225.5 |
+| tab-item | following P y=215.0 | y=229.0 |
+| card | following P y=178.0 | y=192.0 |
+| quote inside a note | unchanged | unchanged |
 
-"Copy as Markdown" regresses the same way (`V/copy.cjs`, `V/results/copy.txt`, source `deeper-quote`):
-`Intro...deeper` gives `"Intro.\n\n> > deeper"` on base and the whole quote at the head (24 selections).
+`R/results/spacing-head.txt`: `pixelsSame=false` for the first five. `R/results/spacing-base.json` /
+`.txt`: main writes the markers outside the whole container, `pixelsSame=true` in all of them. So the
+shift is new with this change. Pictures: `R/evidence/note-spacing-source.png`,
+`note-spacing-written.png`.
 
-It is a regression of this change. The PR body's Known gaps names it. It is not among the accepted
-limits of `02-answers.md` or the rulings of `03-change-spec.md`, and `docs/user/review-comments.md`
-"Known limits", the requirement rows and the writing skill do not mention it (grep for `deeper`: only
-`work/pr-body.md` and a scratch script). Either fix it, or have it accepted and written in the user doc.
+Not affected: list item, `{list-table}` cell, top level, `![]()` inside a note, words, table, quote or
+list at the end of a note. The harness reports the DOM without marker elements as equal (`domSame=true`)
+for note, dropdown, tab-item and card, so SwRS S4's definition holds as written there; what differs is the
+spacing a reader sees. In the warning case (selected from `Intro.`, end marker right after the `<img>` tag,
+same shift) it reports `domSame=false`, as it does on main. The cause is in the `:last-child { margin-bottom: 0 }`
+rules of containers (for example `src/core/directives/admonition.ts:102`). Neither the PR body nor
+`docs/user/review-comments.md` names it. I did not probe whether main shows the same shift for some other
+construct that puts a marker on its own line inside a container.
 
-## Proven at e315377
+Two ways out, the Driver's or the Chief of Staff's call:
 
-### Fixed forms (real mouse drags in the shipped page, headless Chromium)
+1. Code: a hidden marker element at the end of a container does not defeat those margin rules. New head,
+   uses round 8.
+2. No code: correct the PR body sentence and name it as a limit. The head stays, and I can judge it again
+   at `a37d67c`. The amendment "cut short" also asks that what stays unfixed be named in the user
+   documentation where a user meets it: a documentation edit would change the head.
 
-Scripts `V/select.cjs` with `V/forms.cjs`, `images.cjs`, `widen.cjs`, `widen2.cjs`; run as
-`bash V/probe.sh <head|base> <cases>`; each result gives the written source (`{S}`/`{E}` for the
-markers), whether the DOM and pixels are unchanged, and the highlighted elements.
+## Proven at a37d67c
 
-| Form | Base `f2fb635` | Head |
+Real flow in all probes: the shipped page in headless Chromium, real mouse drags, Comment, Save, the host
+planner; "Copy as Markdown" is the page's copy handler; the plain reader is markdown-it with
+`html: true`. HEAD and MAIN run the same cases. Result files: `R/results/<set>-{head,base}.{txt,json}`.
+
+| Set | Cases | Identical to main |
 |-|-|-|
-| Angle, bare, www, email autolink (paragraph, cell, item, note) | whole paragraph, table, list or note | markers just outside the address, address highlighted |
-| Inline `<img>` (paragraph, cell, item, note) | whole block, image not framed | exact, image framed (solid 4px) |
-| `<img>` block of its own (quote, top, note, loose list) | block or container, image not framed | selection exact, image framed |
-| `<img>` alone in a list-table cell (colon and backtick) | whole list-table | exact, framed |
-| Markdown image in running text | source already exact, image not framed | same source, image framed |
-| Words and a heading of a later indented footnote or definition-list paragraph, and its first character | whole footnote block or definition list | inline markers (first character: the documented limit) |
-| List-table with a row ending in a literal backslash, words of the next row | whole list-table | words exact |
-| `ab_https://e.org/x`, `abhttps://e.org/x` | whole paragraph | `_https://e.org/x`, `abhttps://e.org/x` |
-| Words in a pipe cell, a list item, a note | exact | exact |
-| Tight-list later line, bare table in a quote | whole list, whole table | exact |
-| The PR body's two samples (cell with image, URL in a sentence) | cell: image not framed | exact as the body says |
+| `deliv` | 61 | 7 |
+| `regress` | 177 | 113 |
+| `limits` | 60 | 54 |
+| `limits2` | 34 | 32 |
+| `copyq` | 12 | 6 |
+| `spacing` | 9 | 3 |
+| `gap` | 12 | 5 |
 
-About 20 further image syntaxes and containers and the URL variants (`widen*.cjs`) are exact at the
-head. An image alone gives no Comment button on both. `![citation needed]` is exact on both. An open
-dropdown with an image or URL is exact. `csv-table` and an 8-space code block give no Comment button on
-both.
+In none of these does the head show more visible markers than main, differ for a plain reader where main
+does not, or fail where main does not.
 
-### Studio render unchanged apart from the markers
+### 1. Deliverables table of the PR body
 
-The DOM without marker elements is identical for the inline placements. Where a marker takes its own
-line, the only difference is a `"\n"` text node and `data-okf-first-block`; screenshots are equal, and
-the base does the same. Some cases have identical DOM and different pixels (text-node split), also on
-base. A plain Markdown reader shows marker text only in the documented cases (backtick directive, later
-four-space paragraph).
+`R/results/deliv-head.txt`, and `extra` below. Every row and both body samples: markers outside the whole
+construct, never inside; the highlight covers it; an image is framed (`IMG(alt) solid 4px`); deleting the
+thread restores the source; `visible=0`; `plainSame=true`. Main took the block there (or, for some
+`![]()` rows, the same place with no frame). Example (`sample-cell`):
 
-### Named limits
+```
+written="Intro.\n\n| Step | Look |\n| --- | --- |\n| Weekly | {S}see ![load graph](load.png){E} |\n"
+domSame=true pixelsSame=true plainSame=true   marks=["see","IMG(load graph) solid 4px"]
+```
 
-`bash V/probe.sh <head|base> limits`, `V/results/limits-*.txt`. Each sampled limit of
-`docs/user/review-comments.md` "Known limits" and of the PR body behaves as stated, not wider: one-token
-footnote definition (image, angle, bare, `<img>`, word, two definitions); token plus title; image, URL,
-`<img>` in a later paragraph; start at the first character of a later paragraph after a one-token
-definition; words and image of a tag line opening raw HTML; end inside a raw HTML block; literal
-backslash at a row's end; list-table in note, seealso, admonition, dropdown, versionadded, changed,
-deprecated, quote, alert (tab-item inside note or dropdown exact); footnote's first character; line
-after a literal backslash; glued address; backtick directive; HTML table. The deeper-quote item is F2.
+Glued addresses: `See ab{S}_https://e.org/x{E} now.` and `See {S}abhttps://e.org/x{E} now.`. A URL in the
+text of a link behaves as words. DOM without marker elements: equal for inline placements; for own-block
+cases the differences are newline text nodes and `data-okf-first-block`, which main shows too. Layout is
+equal except S1; the other pixel-only differences have identical layout boxes (text nodes split).
 
-### Unnamed widenings that the base has too (not caused by this change; reported)
+### 2. Other claims of the body
 
-- A pipe table in a later indented part of a footnote:
-  `x[^1]\n\nMiddle.\n\n[^1]: First note.\n\n    | H | I |\n    | - | - |\n    | y | cell plain words |\n`
-  gives block markers around the footnote and a badge.
-- Words of a paragraph ending in a literal backslash directly before a raw HTML block:
-  `Intro.\n\nends with plain words\\\n<div>raw</div>\n\nAfter.\n` takes the whole paragraph, the same
-  on base (without the `<div>`, the head is exact where the base takes the paragraph).
+`bash R/extra.sh <head|base>`, `R/results/extra-{head,base}.txt`:
 
-### "Copy as Markdown" against the base
+```
+A md-image {"selected":"","button":false}     (also html-img, inline-img; same on main)
+B two-img-inline written="<!-- COMMENT:t_1:start -->\nsee <img src=\"a.png\" alt=\"one\"><img src=\"a.png\" alt=\"two\"><!-- COMMENT:t_1:end --> now\n"
+B two-img-inline marked=["MARK:see","IMG:one","IMG:two"]
+C two-img-inline popoversBeforeClick=0 after=[{"shown":true,"text":true}]     (main: no popover)
+```
 
-`V/copy.cjs <HEAD> <BASE>`: 57 own sources (backslash, image, URL, table, footnote, quote), 1040
-selections, 290 differ: 266 are narrower at the head, the other 24 are F2's. The three narrower
-cuts that do not end on the selected word all involve generated footnote text ("Footnotes", the back
-arrow).
+- An image selected alone gives no Comment button, on both trees.
+- Two `<img>` in a row can be commented, both framed; a real click on a framed image opens its thread.
+- "Copy as Markdown" copies the whole source of an image with brackets or parentheses and of an `<img>`
+  (`see <img src="a.png">`).
+- `![citation needed]` with no reference is text: `Really![{S}citation needed{E}] ok then.`.
+- 18 documents without markers: 10 differ from main only in `data-line`/`data-end-line` of `<img>`-only
+  paragraphs in list items, nothing visible (`R/render.cjs`).
+- `grep` for `awaiting a decision` (and variants) in HEAD outside `out/`, `node_modules/`, archives: no
+  match (ruling 4). The literal-backslash limit is in `docs/user/review-comments.md` lines 122 and 132.
 
-### Tests and static gates
+### 3. No regression against main
 
-- `handoff CR-545`: round 3 approved at `f2fb635`, committed as `e315377`; "before first push at
-  e315377: just check: pass". `work/gates/check-e315377.log`, first line `check: format passed (0.3 s)`,
-  last `check: passed` (total 156.6 s).
-- The seven browser test files of `evidence/r3-gates.txt` with `STUDIO_REQUIRE_CHROMIUM=1`: tests 30,
-  pass 30, fail 0, skipped 0.
-- "The tests fail on previous code": `f2fb635` sources with the head's tests, 8 test files, 134 tests,
-  104 pass, 30 fail. Every test of a new fix fails there; the new tests that pass pin a limit or kept
-  behaviour.
-- At the head, all pass: `just check-no-merge-commits` ("passed (1 commits since origin/main, no merge
-  commit)"), `just --unstable --fmt --check`, `just audit` (0 vulnerabilities), `just sphinx-check`
-  (4 passed), `just requirements-report` (errors 0).
-- Not rerun by me: `just package` (r3-gates.txt: pass, secret scan no finding), `just
-  requirements-update` (r3-gates.txt: 0 updated), the real VS Code jobs, `just e2e`.
-- Commit: one trailer, `Assisted-by: Claude:Sonnet-5.5`; no Copilot footer.
+`R/results/regress-{head,base}` and `regress-diff.txt` (`node R/diff.cjs`): on images, URLs, `<img>`,
+backtick directives, link text, footnotes and quotes, every placement difference is narrower at the head.
 
-### PR body at the head
+F2 of the first pass is resolved: all `Q-deeper-*` cases are identical to main (`limits`).
 
-True at the head: the Before and After table, the Known gaps, "References #604" without closing keyword,
-the checked test-plan boxes (`just check` at `e315377`, 30 page tests pass; `just package` taken from the
-coder's record). "Verified" and "CI green" are unchecked, correctly. It says screenshots and clip come
-after verification.
+Copy observation, not counted as failed (`R/results/copyq-{head,base}.json`): a selection that ends on or
+starts on the image inside `<a href="u.md"><img src="a.png"></a>` now copies an unpaired tag where main
+copied the whole line:
 
-### Screenshots for the PR body
+```
+a-img-inline-end    head "see <a href=\"u.md\"><img src=\"a.png\">"   main "see <a href=\"u.md\"><img src=\"a.png\"></a> now"
+a-img-inline-start  head "<img src=\"a.png\"></a> now"                main "see <a href=\"u.md\"><img src=\"a.png\"></a> now"
+a-img-block-before  head "Intro.\n\n<a href=\"u.md\"><img src=\"a.png\">"  main "...<img src=\"a.png\"></a>"
+```
 
-From HEAD: `fnm exec -- node --import ./scripts/register-myst-patches.mjs V/shots.cjs <HEAD> <BASE>
-V/evidence`, output `V/results/shots.txt`. A real
-drag from `see ` into `example.com` in a pipe cell with an image and a URL:
+Main cuts pairs the same way for words (`[docs](b.md) more` copies `docs](b.md) more`; `<a href="u.md">link
+words</a>` copies without `</a>` on both), so I read this as main's general behaviour now reaching images.
+It is not named in the body. The Chief of Staff may judge it otherwise under the amendment "cut short".
 
-- `V/evidence/before-white.png`, `before-dark.png`: the whole table is highlighted, image not framed,
-  a click on the image opens nothing (popover count 0).
-- `V/evidence/after-white.png`, `after-dark.png`: `see`, the framed image, `at` and the URL only; a click
-  on the image opens the thread (popover count 1).
+### 4. Known gaps and Known limits are true
 
-Written row at the head:
+`limits`, `limits2`, `gap`: every sampled item of the body's "Known gaps" and of "Known limits" in
+`docs/user/review-comments.md` behaves as stated, and the head equals main there (apart from the added
+image frames): footnote definitions of words or one token, later paragraphs of an indented footnote or
+definition list, raw HTML tag line and block, literal backslash, list-table inside containers (tab-item
+exception exact), tight-list two-line item, table without outer pipes or in a quote, display math (and
+the tight-list exceptions exact), indented heading, backtick directive (markers visible, as documented),
+glued address, HTML table badge.
+
+Limits and observations (none asked to be fixed):
+
+- In a backtick note, a drag from the left of an own-paragraph image highlights exactly although the
+  documentation says it widens (placement as on main): the doc is cautious, not harmful.
+- A copy that starts at an image inside a quote drops the `> `, as main does for words and `![]()`.
+- carried from e315377: not re-probed, same on main, accepted by O-119. A pipe table in a later indented
+  part of a footnote widens to the footnote; words of a paragraph ending in a literal backslash directly
+  before a raw HTML block take the whole paragraph. Neither the body nor the documentation names them.
+- The block editor and cell editor raw markers are documented; not probed.
+
+### 5. F1 resolved: security stage and static gates
+
+- `fnm exec -- just security-scan` (`R/results/security-scan-a37d67c.txt`), exit 0:
+
+```
+detect-secrets 1.5.0: 12 high (new 0, allowed 12, stale allowances 0)
+semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1480 files scanned, scan warnings: 7
+plugin-scanner 3.61.0: 0 critical, 5 high, 0 medium, 0 low, 0 info (new 0, allowed 5, stale allowances 0)
+plugin manifest check: passed
+security-scan: passed for commit a37d67c55b5cff00337f531f5dbd44e429e9dcf1 (blocking findings 0, failures 0)
+```
+
+- `just preflight`: cited, not rerun. `work/gates/preflight-a37d67c.log`, first line
+  `a37d67c55b5cff00337f531f5dbd44e429e9dcf1`, last `exit 0`; on Windows it runs the static and security
+  stages only. `handoff CR-545`: `r7 inspector approved at a37d67c...`,
+  `pushed a37d67c, preflight pass, heavy run 47378210773 dispatched`.
+- `fnm exec -- just requirements-lint`: `1256 requirements, 0 errors, 41 warnings`, 99 StRS main paths
+  checked, exit 0.
+- `fnm exec -- just check-no-merge-commits`: `passed (1 commits since origin/main, no merge commit)`.
+- Commit `a37d67c5 fix(vscode): keep an image or a URL whole in a comment`, only trailer
+  `Assisted-by: Claude:Sonnet-5.5`; no Copilot footer in the body (ruling 6). CHANGELOG line under
+  `## Unreleased` with `PR #607, issue #604`. `closingIssuesReferences` empty (`Refs #604`).
+- CI: `gh pr checks 607`: static, static-windows, security, visual-scope, visual, visual-2, viewer-graph,
+  report, checks pass; the others skipped. Heavy run:
+  `gh run view 47378210773` gives `completed`, `success`, `headSha a37d67c...`.
+
+### 6. The tests fail on the previous code
+
+`bash R/oldcode.sh head` and `bash R/oldcode.sh old` (the 8 changed test files,
+`STUDIO_REQUIRE_CHROMIUM=1`; "old" = `f2fb635` sources with the head's tests):
+
+```
+head: tests 133, pass 133, fail 0, skipped 0
+old:  tests 133, pass 110, fail 23, skipped 0
+```
+
+Every failure is a test of a fix of this change.
+
+## Performance (ruling 5, rule O-100, base `8a9df92` per O-116): PASS
+
+`bash V/perf/run-r2.sh <margin-git|auto-nogit|auto-git>`, then
+`node V/perf/ratio.cjs <setup> V/perf/r2-<setup>.jsonl`. Chromium 159.0.8154.6, 6 repetitions, 36 rows
+per setup, none left out.
+
+Against the same save at `f2fb635` (case `a2`): same elements in all six cells (75, 3194, 74, 3193, 77,
+3196), time ratios 0.977 to 1.029. This change does not alter the save cost.
+
+Block to paste into the PR body, in place of "Performance has not been measured on this head yet.":
+
+```markdown
+## Performance
+
+Measured at `a37d67c`, headless Chromium, 6 repetitions, against a one-word edit on `8a9df92`. Times
+leave out the file write (146 to 156 ms; with it a save takes 314 to 401 ms).
+
+| Setup | Edit mode | Comment save: elements, ms | Word edit: elements, ms | Time ratio |
+| --- | --- | --- | --- | --- |
+| Margin width, git | off | 75, 161 | 3076, 179 | 0.90 |
+| Margin width, git | on | 3194, 190 | 4981, 193 | 0.98 |
+| Auto width, no git | off | 74, 195 | 8654, 212 | 0.92 |
+| Auto width, no git | on | 3193, 241 | 10559, 257 | 0.94 |
+| Auto width, git | off | 77, 199 | 8657, 206 | 0.96 |
+| Auto width, git | on | 3196, 247 | 10562, 259 | 0.95 |
+
+The save restyles the same elements as before this change, in time ratios of 0.98 to 1.03.
+```
+
+Not covered: a real VS Code window, the worker renderer, the real git extension, VS Code's apply and save
+cost.
+
+## Before and after pictures (a37d67c)
+
+`bash R/shots.sh` (`V/shots.cjs`), output `R/results/shots.txt`: a real drag from `see ` into the URL in a
+pipe cell with an image. `V/evidence/before-{white,dark}.png` (main): the whole table highlighted, image
+not framed, popover count 0 after a click on the image. `after-{white,dark}.png` (head): `see`, the framed
+image, `at` and the URL only, popover count 1; written row
 `| Weekly | <!-- COMMENT:t_1:start -->see ![load graph](a.png) at https://example.com/notes<!-- COMMENT:t_1:end --> today |`.
-I opened all four: synthetic content only, no user name, home folder or path. The theme was switched by
-calling the toolbar button by script (the button is folded away at that width).
+I opened all four: synthetic content, no user name, home folder or path.
 
-## Performance (ruling 5, rule O-100) at e315377
+## To do before ready (not failed claims)
 
-Method: CR-543's `live.cjs` copied to `V/perf/` (adds the base `f2fb635`), headless Chromium
-159.0.8154.6, 6 repetitions, three setups, no row left out (cpu busy share 0.05 to 0.38). Time is the
-median of page + host render + threads, without the file write. Figures:
-`node V/perf/ratio.cjs <setup> V/perf/<setup>.jsonl`.
-
-Against the one-word edit on `origin/main` `8a9df92` (the base the rule was written against). All six PASS:
-
-| Setup | Edit mode | Comment save (elements / ms) | Word edit `8a9df92` (elements / ms) | Time ratio | Rule |
-|-|-|-|-|-|-|
-| Margin width, git | off | 75 / 188 | 3076 / 166 | 1.13 | PASS (at most 100 elements) |
-| Margin width, git | on | 3194 / 191 | 4981 / 196 | 0.97 | PASS |
-| Auto width, no git | off | 74 / 195 | 8654 / 193 | 1.01 | PASS (at most 100 elements) |
-| Auto width, no git | on | 3193 / 243 | 10559 / 241 | 1.00 | PASS |
-| Auto width, git | off | 77 / 199 | 8657 / 203 | 0.98 | PASS (at most 100 elements) |
-| Auto width, git | on | 3196 / 244 | 10562 / 265 | 0.92 | PASS |
-
-File write, apart: 148 to 157 ms (with it, a comment save is 343 to 393 ms).
-
-Against the one-word edit on this change's base `f2fb635`. Edit on: all three FAIL (elements; two also
-time). Edit off: the at-most-100 rule holds as above.
-
-| Setup | Edit mode | Comment save (elements / ms) | Word edit `f2fb635` (elements / ms) | Time ratio | Rule |
-|-|-|-|-|-|-|
-| Margin width, git | on | 3194 / 191 | 1865 / 150 | 1.27 | FAIL (more elements) |
-| Auto width, no git | on | 3193 / 243 | 1862 / 181 | 1.34 | FAIL (elements and time) |
-| Auto width, git | on | 3196 / 244 | 1865 / 177 | 1.38 | FAIL (elements and time) |
-
-(Edit off, for information: word edit 26, 23, 26 elements, 152, 141, 162 ms.)
-
-This change did not move the comment save's cost: the same save measured at the head and at `f2fb635`
-(`V/perf/run-a2.sh`, `save-*.log`, 6 repetitions) restyles the same elements in all six cells (75, 3194,
-74, 3193, 77, 3196), with time ratios of medians from 0.997 to 1.027. The edit-on gap against `f2fb635`
-comes from the one-word edit being cheaper there than on `8a9df92`.
-
-I judge the rule on `8a9df92`, as the rule was written, so performance is not a failed claim. If ruling
-5's "the base" means this change's base, the edit-on half fails: the Chief of Staff's call.
-
-Not covered: a real VS Code window, the worker renderer, the real git extension, a paired editor, VS
-Code's apply and save cost.
-
-## To do before ready (not counted as failed claims)
-
-- Ruling 5 "figures in the pull request body": not there yet; the body says "Performance has not been
-  measured on this change yet", now out of date. Use the tables above.
-- The CHANGELOG line ends `(CR-545 comment-images, issue #604)`, without `PR #607`
-  (`.agents/guidelines/pull-request.guidelines.md`, "CHANGELOG line").
+- Put the performance block in the PR body (its last "Known gaps" line is out of date).
+- Tick "CI green" (CI and heavy run are green at this head).
 - Screenshots (above) and the clip are not in the body yet.
-- CI at `e315377` is red per `handoff CR-545`: security (F1) and heavy `integration (1)`
-  (reverse-migration-suite). The second is the Driver's; I did not investigate it.
 
 ## Refusals, slips and leftovers
 
-No chantier CLI refusal. The write guard refused twice; I did not work around either.
-
-1. "refused: a shell write to ../verify-545-base/out/security-scan-head.log is outside the folders this
-   agent may write in (C:/Users/<user>/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/545-comments-on-images-and-links-and-the-com; C:/Users/<user>/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545; C:/Users/<user>/AppData/Local/Temp/claude/78bc118259cc4dd6/c113ac52-5172-4983-9406-732df91d79c1/scratchpad); the shell follows the same rule as Write and Edit"
-2. At cleanup: "refused: a shell write to C:/Users/<user>/Projets/markdown-okf-schema-studio.worktrees/verify-545-base/out/base-8a9df92f is outside the folders this agent may write in (same three folders); the shell follows the same rule as Write and Edit"
-
-(`<user>` replaces the account name in the quoted text.)
-
-- Before the first refusal, my scripts and one `gh pr view` redirect had written into `BASE/out`, outside
-  my write folders.
-- Left in place because of refusal 2: the worktree `verify-545-base` (detached at `f2fb635`) and its
-  `out/` items `base-8a9df92f/`, `probe-tmp/`, `probe-pages/`, `note.png`, `pr-live.md`. Someone allowed to
-  remove the worktree can drop all of it.
-- Removed from HEAD's `out/`: `security/`, `reports/security/`, `verifier-pages/`, `verifier-tmp/`.
-- Slips against the brief's shell rule: one `cd` into CR-543's `work/debugger` folder; the inline
-  `STUDIO_REQUIRE_CHROMIUM=1 <command>` form.
-- Home folder paths in `V/results/` were replaced by `<home>`.
-- All background tasks I started have ended.
+- No chantier CLI refusal and no write guard refusal in this pass.
+- Slips against the brief's shell rule or host rules: `cd` into the CR folder (once early, once into
+  `verifier/r2`); chained commands, shell variables and env-prefix commands, `cd "$H" &&`; r2 files written
+  with a Python heredoc and bash heredocs; one `sed -i` on my own `pixels.cjs`; one foreground wait loop
+  pausing with `read -t`.
+- A first perf run was started in the background by mistake and stopped at once (TaskStop, no process
+  left). All other background tasks ended; no probe process remains.
+- Removed from HEAD's `out/`: `verifier-pages/`, `verifier-tmp/`, `verifier-oldcode/`,
+  `verifier-security-a37d67c.log`, `verifier-pr-body.md`. HEAD is clean for git.
+- Left in place: the worktree `verify-545-base` and its `out/` items from the first pass,
+  `worktrees/r6-probe.mjs`, temp folders, the CR-543 worktree.
 
 NOT VERIFIED
