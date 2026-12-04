@@ -1,0 +1,21 @@
+A md-image {"selected":"","button":false}
+A html-img {"selected":"","button":false}
+A inline-img {"selected":"","button":false}
+A url {"selected":"","button":false}
+B two-img-inline {"selected":"see ","button":true}
+B two-img-inline written="<!-- COMMENT:t_1:start -->\nsee <img src=\"a.png\" alt=\"one\"><img src=\"a.png\" alt=\"two\"> now\n<!-- COMMENT:t_1:end -->\n"
+B two-img-inline marked=["MARK:see ","MARK: now"]
+C two-img-inline popoversBeforeClick=0 after=[]
+B two-img-block {"selected":"Intro words.\n\n ","button":true}
+B two-img-block written="<!-- COMMENT:t_1:start -->\nIntro words.\n\n<img src=\"a.png\" alt=\"one\"> <img src=\"a.png\" alt=\"two\">\n<!-- COMMENT:t_1:end -->\n\nAfter.\n"
+B two-img-block marked=["MARK:Intro words."]
+C two-img-block popoversBeforeClick=0 after=[]
+chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13524.8794

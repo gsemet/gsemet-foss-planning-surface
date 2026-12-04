@@ -1,0 +1,18 @@
+## sp-note pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=122.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=218.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=136.6; P y=92.1 h=22.4; P y=128.5 h=22.4; P y=164.9 h=24.0; IMG y=164.9 h=24.0; P y=232.5 h=22.4
+## sp-warning-img-only pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=86.2; P y=92.1 h=22.4; P y=128.5 h=24.0; IMG y=128.5 h=24.0; P y=182.2 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=100.2; P y=92.1 h=22.4; P y=128.5 h=24.0; IMG y=128.5 h=24.0; P y=196.2 h=22.4
+## sp-dropdown pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; SUMMARY y=92.1 h=22.4; P y=121.5 h=22.4; P y=157.9 h=24.0; IMG y=157.9 h=24.0; P y=211.5 h=22.4
+   written P y=40.0 h=22.4; SUMMARY y=92.1 h=22.4; P y=121.5 h=22.4; P y=157.9 h=24.0; IMG y=157.9 h=24.0; P y=225.5 h=22.4
+## sp-tab pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; P y=125.6 h=22.4; P y=162.0 h=24.0; IMG y=162.0 h=24.0; P y=215.0 h=22.4
+   written P y=40.0 h=22.4; P y=125.6 h=22.4; P y=162.0 h=24.0; IMG y=162.0 h=24.0; P y=229.0 h=22.4
+## sp-card pixelsSame=false boxesSame=false
+   source  P y=40.0 h=22.4; P y=90.0 h=22.4; P y=126.4 h=24.0; IMG y=126.4 h=24.0; P y=178.0 h=22.4
+   written P y=40.0 h=22.4; P y=90.0 h=22.4; P y=126.4 h=24.0; IMG y=126.4 h=24.0; P y=192.0 h=22.4
+## sp-quote-in-note pixelsSame=true boxesSame=true
+   source  P y=40.0 h=22.4; ASIDE y=79.2 h=143.6; P y=92.1 h=22.4; P y=128.5 h=22.4; BLOCKQUOTE y=164.9 h=45.0; P y=168.4 h=24.0; IMG y=168.4 h=24.0; P y=239.5 h=22.4
+   written P y=40.0 h=22.4; ASIDE y=79.2 h=143.6; P y=92.1 h=22.4; P y=128.5 h=22.4; BLOCKQUOTE y=164.9 h=45.0; P y=168.4 h=24.0; IMG y=168.4 h=24.0; P y=239.5 h=22.4
