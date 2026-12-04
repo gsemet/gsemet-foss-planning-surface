@@ -24,7 +24,8 @@ The provider's own subagent, with an agent file that lists its tools (`Agent` to
 33,300 tokens on every call of the child.
 
 We do not use it, because T3 Code's orchestration text says "Background agent: `delegate_task`,
-never a background `Agent`". In one trial it did everything we need:
+never a background `Agent`". In two trial children (one for the message and the stop, one for the rest) it did everything we
+need:
 
 1. It started a nested subagent of its own and received its result ("trial ok: # Inspector").
 2. A command it ran to message another session was delivered ("delivered to its watcher").
