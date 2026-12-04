@@ -7,6 +7,10 @@ preview hides, so a thread follows its passage through any rewrite that keeps it
 on text in a table cell, a list item or a note highlights that text only; a selection that ends inside
 inline code, a role or inline math takes that whole construct.
 
+The pull request also upgrades `dompurify` (shipped through `mermaid`) from 3.4.17 to 3.5.0, in its
+own commit: the dependency audit fails on 3.4.17 for the high advisories GHSA-qm7q-q8h9-jg8q and
+GHSA-hrxw-jjj6-2g2j, as it does on `main`.
+
 Fixes #604
 
 ## Deliverables
@@ -229,8 +233,6 @@ Requirements and tests:
 - A selection that ends inside an image's alternative text or an autolink highlights the whole block.
 - After a line that ends in a literal backslash (for example in a `{list-table}` row), a comment that
   starts on the next line also highlights that backslash.
-- The `audit` step of `just ci-static` fails on a high advisory for `dompurify` 3.4.17 (shipped
-  through `mermaid`), as it does on `main`; this PR does not change that dependency.
 - **UNVERIFIED:** the real VS Code tests have not run on the table, list and note placement, and the
   visual tests ran on it only for the 9 scenarios of the review fixture, before the last change at
   inline code, roles and math.
@@ -257,6 +259,8 @@ Requirements and tests:
   `{abbr}` role maps to the whole role, in "Copy as Markdown" too.
 - User documentation, README, writing skill, glossary, `preview.showComments` description,
   CHANGELOG.
+- `package-lock.json`: `dompurify` 3.4.17 to 3.5.0, the lowest version clear of both advisories; no
+  other package moves.
 
 ## Human decisions
 
@@ -285,8 +289,8 @@ Requirements and tests:
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates before commit: `just check` (15 steps), the Chromium page tests of the changed
-      behaviour, `just package`; `just ci-static` stops at `audit` (see Known gaps)
+- [ ] Local gates before commit: `just check` (15 steps), `just ci-static`, the Chromium page tests
+      of the changed behaviour and of the diagrams, `just package`
 - [ ] Review
 - [ ] Verified
 - [ ] CI green
