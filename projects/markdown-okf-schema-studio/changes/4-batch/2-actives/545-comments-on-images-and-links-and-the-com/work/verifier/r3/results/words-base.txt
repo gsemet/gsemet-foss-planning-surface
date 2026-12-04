@@ -1,0 +1,67 @@
+## t-footnote-table copy="cell words" visible=0 deleteBack=true
+## t-footnote-table  source="x[^1]\n\n[^1]: First.\n\n    | A | B |\n    | - | - |\n    | cell words | y |\n\nAfter.\n"
+   selected="cell words" images=0 posted=range
+   written="x[^1]\n\n{S}\n[^1]: First.\n\n    | A | B |\n    | - | - |\n    | cell words | y |\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["BADGE(P)"]
+## t-deflist-table copy="cell words" visible=0 deleteBack=true
+## t-deflist-table  source="Term\n: First.\n\n    | A | B |\n    | - | - |\n    | cell words | y |\n\nAfter.\n"
+   selected="cell words" images=0 posted=range
+   written="{S}\nTerm\n: First.\n\n    | A | B |\n    | - | - |\n    | cell words | y |\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space false) pixelsSame=true plainSame=true
+   marks=["Term","First.","A","B","cell words","y"]
+## b-para-html copy="some plain words here\\" visible=0 deleteBack="Intro.\n\nsome plain words here\\\n\n<div>raw</div>\n\nAfter.\n"
+## b-para-html  source="Intro.\n\nsome plain words here\\\n<div>raw</div>\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\nsome plain words here\\\n{E}\n\n<div>raw</div>\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["some plain words here\\"]
+## b-para copy="some plain words here\\" visible=0 deleteBack=true
+## b-para  source="Intro.\n\nsome plain words here\\\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\nsome plain words here\\\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["some plain words here\\"]
+## b-para-earlier-line copy="some plain words\nlast line\\" visible=0 deleteBack=true
+## b-para-earlier-line  source="Intro.\n\nsome plain words\nlast line\\\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\nsome plain words\nlast line\\\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["some plain words\nlast line\\"]
+## b-heading copy="## some plain words here\\" visible=0 deleteBack=true
+## b-heading  source="Intro.\n\n## some plain words here\\\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n## some plain words here\\\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["some plain words here\\"]
+## b-item copy="- some plain words here\\" visible=0 deleteBack=true
+## b-item  source="Intro.\n\n- first item\n- some plain words here\\\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n{S}\n- first item\n- some plain words here\\\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["first item","some plain words here\\"]
+## b-cell-control copy="plain words" visible=0 deleteBack=true
+## b-cell-control  source="Intro.\n\n| A |\n| - |\n| some plain words |\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\n| A |\n| - |\n| some {S}plain words{E} |\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["plain words"]
+## b-para-control copy="plain words" visible=0 deleteBack=true
+## b-para-control  source="Intro.\n\nsome plain words here\n\nAfter.\n"
+   selected="plain words" images=0 posted=range
+   written="Intro.\n\nsome {S}plain words{E} here\n\nAfter.\n"
+   domSame=true pixelsSame=true plainSame=true
+   marks=["plain words"]
+## k-bracket copy="citation needed" visible=0 deleteBack=true
+## k-bracket  source="Really![citation needed] ok then.\n"
+   selected="citation needed" images=0 posted=range
+   written="Really![{S}citation needed{E}] ok then.\n"
+   domSame=true pixelsSame=false plainSame=true
+   marks=["citation needed"]
+## m-alert-more copy="words first\n>\n> <img src=\"a.png\" alt=\"alt\">" visible=0 deleteBack=true
+## m-alert-more  source="Intro.\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n>\n> more\n\nAfter.\n"
+   selected="words first\n\n" images=1 posted=range
+   written="Intro.\n\n{S}\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt\">\n>\n> more\n{E}\n\nAfter.\n"
+   domSame=false (ignoring space true) pixelsSame=true plainSame=true
+   marks=["words first","more"]
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
