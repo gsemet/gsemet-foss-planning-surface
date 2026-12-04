@@ -35,7 +35,11 @@ of a link is words, not a whole construct.
 
 ## Clip
 
-CLIP_PLACEHOLDER
+![Clip: a comment on a passage, the agent's reply and proposal, then the accepted change](https://github.com/gsemet/markdown-okf-schema-studio/raw/76bebdc4c5b70b842bd6a97f63ef2527152fa0b6/docs/demo-video/clips/comment-thread-in-file/comment-thread-in-file.gif)
+
+17.5 s, 1280x720:
+[MP4](https://github.com/gsemet/markdown-okf-schema-studio/raw/76bebdc4c5b70b842bd6a97f63ef2527152fa0b6/docs/demo-video/clips/comment-thread-in-file/comment-thread-in-file.mp4),
+[WebM](https://github.com/gsemet/markdown-okf-schema-studio/raw/76bebdc4c5b70b842bd6a97f63ef2527152fa0b6/docs/demo-video/clips/comment-thread-in-file/comment-thread-in-file.webm).
 
 The agent in the clip is scripted: the scenario writes the Markdown file on disk, the way an
 external agent would. Real VS Code window, Windows, a VSIX of this branch.
@@ -119,7 +123,8 @@ The comment takes the whole top-level block (the whole quote, list or note aroun
 - An indented heading after a list item (`    ## Head title` under `1. item`).
 - A selection that ends on an `<img>` tag that is a block of its own and is the last content of a
   directive (a note, a warning, a dropdown, a tab item, a card) or of a GitHub alert
-  (`:::{note}`, `words first`, a blank line, `<img src="a.png" alt="alt">`, `:::`).
+  (`:::{note}`, `words first`, a blank line, `<img src="a.png" alt="alt">`, `:::`). Some forms do
+  not widen: see "Worse than `main`" below.
 - A table in a later indented part of a footnote or definition list
   (`    | cell words | y |` after `[^1]: First.` and a blank line).
 - A paragraph, heading or list item whose last line ends in a literal backslash
