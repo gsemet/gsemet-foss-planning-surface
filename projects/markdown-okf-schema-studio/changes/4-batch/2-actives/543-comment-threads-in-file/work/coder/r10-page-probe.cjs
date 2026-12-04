@@ -105,6 +105,7 @@ async function run(browser, c) {
     await page.click("[data-okf-comment-compose-save]", { timeout: 10000 });
     const created = await page.waitForFunction(() => window.__posted.find((message) => message.type === "previewCommentCreate"), undefined, { timeout: 10000 });
     const { selection } = await created.jsonValue();
+    if (process.env.R10_DEBUG) out.push(`  selection=${JSON.stringify(selection)}`);
     const placed = await planNewThread(c.source, selection, THREAD);
     if (!("edits" in placed)) return [`  REFUSED ${placed.refused} exact=${placed.exact}`];
     const written = applyTextEdits(c.source, placed.edits);
