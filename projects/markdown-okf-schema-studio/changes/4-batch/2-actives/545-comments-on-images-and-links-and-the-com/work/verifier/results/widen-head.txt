@@ -456,4 +456,4 @@
    written="- item{S}\n\n  :::{list-table}\n  * - plain{E} words\n    - b\n  :::\n"
    domSame=true pixelsSame=true plainSame=true
    marks=["plain"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545

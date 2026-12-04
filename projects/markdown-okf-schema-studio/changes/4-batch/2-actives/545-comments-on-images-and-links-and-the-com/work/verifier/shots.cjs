@@ -28,7 +28,8 @@ async function show(browser, t, markdown, theme, beside) {
   const page = await t.openPage(browser, pagePath);
   await page.setViewportSize({ width: 900, height: 500 });
   await page.waitForFunction(() => [...document.images].every((i) => i.complete));
-  for (let i = 0; i < CLICKS[theme]; i++) await page.click("[data-sphinx-preview-theme-toggle]");
+  // The toolbar button is folded away at this width: its click handler is called by script.
+  for (let i = 0; i < CLICKS[theme]; i++) await page.evaluate(() => document.querySelector("[data-sphinx-preview-theme-toggle]").click());
   await t.drawn(page);
   await page.waitForTimeout(900);
   return { page, pagePath };

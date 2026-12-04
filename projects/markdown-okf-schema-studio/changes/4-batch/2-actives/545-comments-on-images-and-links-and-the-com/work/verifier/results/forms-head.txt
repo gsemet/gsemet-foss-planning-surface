@@ -306,4 +306,4 @@
    written="Intro.\n\n> Step | Look\n> --- | ---\n> Login | {S}here{E} now\n"
    domSame=true pixelsSame=true plainSame=true
    marks=["here"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\batch-11-CR-545

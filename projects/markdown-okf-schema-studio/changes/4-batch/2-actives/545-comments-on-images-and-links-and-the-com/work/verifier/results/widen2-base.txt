@@ -118,4 +118,4 @@
    written="- item first\n\n    | H | I |\n    | - | - |\n    | y | cell plain {S}words{E} |\n"
    domSame=true pixelsSame=true plainSame=true
    marks=["words"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base

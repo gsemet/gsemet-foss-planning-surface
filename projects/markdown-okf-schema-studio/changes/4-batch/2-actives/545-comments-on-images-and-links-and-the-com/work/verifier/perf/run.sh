@@ -5,7 +5,8 @@ V="$(cd "$(dirname "$0")" && pwd -W)"
 BASEWT="C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/verify-545-base"
 export BASE="$BASEWT/out/base-8a9df92f"
 export BASE2="$BASEWT"
-export PROBE_TMP="$BASEWT/out/probe-tmp"
+# Temporary files go under the CR worktree out/, which the Verifier may write; remove them afterwards.
+export PROBE_TMP="C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-11-CR-545/out/verifier-tmp"
 mkdir -p "$PROBE_TMP"
 run() {
   fnm exec -- node --import ./scripts/register-myst-patches.mjs "$V/live.cjs" 6 "$V/$1.jsonl" a,c,c2 > "$V/$1.log" 2>&1

@@ -306,4 +306,4 @@
    written="Intro.\n\n{S}\n> Step | Look\n> --- | ---\n> Login | here now\n{E}\n"
    domSame=false (ignoring space true) pixelsSame=true plainSame=true
    marks=["Step","Look","Login","here now"]
-chromium; tree C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
+chromium; tree <home>\Projets\markdown-okf-schema-studio.worktrees\verify-545-base
