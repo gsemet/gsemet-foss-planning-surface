@@ -9,3 +9,5 @@ prototype into the first supported version the issue describes. It starts from t
 Expected behaviour: the issue's own list ([intake/request.md](intake/request.md)). It does not
 require changing the review comment storage format; that change is issue 604
 (`comment-threads-in-file`), made first.
+
+formerly CR-544 of batch-11

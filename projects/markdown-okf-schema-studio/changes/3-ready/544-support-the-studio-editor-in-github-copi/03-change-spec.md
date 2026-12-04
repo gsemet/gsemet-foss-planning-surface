@@ -659,3 +659,15 @@ three, the Driver stops and the failure is reported to the owner; no workaround 
 None: the questions of the first version of this specification are ruled in
 [02-answers.md](02-answers.md) (copilot-canvas-A6 to A12), and the spec-critic's findings in
 copilot-canvas-A13 to A19.
+
+## Amendment 1: a dedicated requirements scope (owner, 2026-12-04)
+
+This section wins over section 4.7 and over any other statement above that places a canvas
+requirement in `lifecycle-sync`, `trust-security` or `review-annotations`.
+
+- Create a dedicated scope for the Copilot canvas in `requirements/`; the new StRS and the new SwRS
+  of this change go in it (the Chief of Staff's reading: all of them).
+- To settle before the change is taken, with the project's requirements guidelines: the scope's name
+  and ID token, and what else a scope needs here (the scopes are today the 16 e2e groups of
+  `test/shared/e2eGroups.ts`, and this StRS is accepted outside real VS Code), with the bench rules,
+  `check-marker-companions.mjs` and the documentation following.

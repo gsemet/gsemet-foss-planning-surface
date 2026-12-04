@@ -62,3 +62,18 @@ of `03-change-spec.md`, each open to the owner's change at review.
 Verbatim: "tu est en autonomie. tu me livres une stack tous ces changements sans me poser de nouvelle question"
 
 Recorded by the Chief of Staff: this change is delivered in a stack (CR-543 below, CR-544 above), ready and not merged. The Chief of Staff decides the open points, the clip storyboard approval included, and reports them at delivery. Merges stay with the owner.
+
+## Owner, 2026-12-04: out of batch-11, dedicated requirements scope
+
+Verbatim: "On va la sortir du batch. Dans la CR tu note de créer un scope dédié dans les exigences"
+
+Recorded by the Chief of Staff:
+
+21. The change leaves batch-11 and waits in `3-ready`. The autonomy and stack order above ended with
+    that: it covered the batch-11 delivery.
+22. The canvas requirements get their own dedicated scope in `requirements/` instead of being spread
+    over existing scopes.
+23. Kept from batch-11, the owner's request: no commit message and no pull request body of this
+    change, prototype commits included, carries a footer or trailer saying it was made with Copilot
+    (`Co-authored-by: Copilot`, `Assisted-by: GitHub Copilot`, "made with Copilot"). `Assisted-by`
+    naming the model stays.
