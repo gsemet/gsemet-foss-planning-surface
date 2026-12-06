@@ -33,6 +33,7 @@ public saveDocument(preview: PreviewSession): Promise<void> {
 
 ## Changes
 
+- The moved code is unchanged: `git diff --color-moved` shows it as moved lines (the state block, about 75 lines, and the seven wait methods, about 90 lines); the added lines are the new headers, the imports, the `waits` field and the seven delegates.
 - New `src/session/features/blockEditState.ts`: `ActiveBlockEdit`, `EditState` and `createEditState`, moved as is.
 - New `src/session/features/editWaits.ts`: class `EditWaits` with `deferWhileEditing`, `deferPageWork`, `watchPageEditor`, `trackPendingSave`, `settleHostEdits`, `saveDocument` and `flushPageEdits`, bodies moved unchanged.
 - `src/session/features/blockEdits.ts`: keeps the controller, holds an `EditWaits` field and delegates the seven methods to it.
@@ -53,7 +54,7 @@ Grade: **1**. The code is moved, not rewritten; a plain `git revert` restores th
 - [x] Requirements: No behaviour change; the two markers moved with the code, `just requirements-update` and `just requirements-lint` pass
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just dev`, `just requirements-update`, `just requirements-lint`, `just check` pass at the working tree of the first round
-- [ ] Review
-- [ ] CI green
+- [x] Review: inspector approved at 7b5f1c8b (working tree), committed as 18662d4; verified at 18662d4
+- [x] CI green: every non-skipped job passes at 18662d4 (the heavy real-window jobs are skipped on a pull request by design)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
