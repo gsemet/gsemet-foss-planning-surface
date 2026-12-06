@@ -92,5 +92,58 @@ No local real-window run (Windows): the real flow is CI. No background task was 
   `just preflight at f6e09fd ... pass` and `just check: pass`.
 - "Review: approved at d872373 with the changes then uncommitted, committed unchanged": the handoff notes record
   the approval and the commit; the identity of the uncommitted tree with f6e09fd was not re-checked.
+## 8. Posted PR description, pass of 2026-12-06 (f6e09fd)
+
+Claims 1 to 7 above are carried from f6e09fd: same head, no move. Posted body saved in
+`work/scratch/artifacts-verifier/pr-body-posted.md` (`gh pr view 623 --json body -q .body`).
+
+Holds:
+- Head and checks: `gh pr view 623 --json headRefOid,isDraft`: f6e09fdb..., draft; `gh pr checks 623`: every check that
+  ran passes, the others are skipping.
+- Render: `node work/verifier/render-mermaid.cjs <worktree> <posted body>`: `rendered`, both subgraphs and 8 nodes.
+  No image in the body.
+- Summary: `gh run view 45853781390`: push on main, 5f0746d, failure. `git diff --stat e2b2235 5f0746d`: 19 files,
+  styles, tests, requirements, changelog; no editor-group code or real-input test. Cause worded "most likely".
+- Deliverables, Changes, Impacts, Blast radius, Autonomous decisions bullets 1 and 3: match
+  `git diff origin/main...HEAD` (3 files, test code only; order of case (f), page lock waits, failure dump format,
+  cleanup, on-demand key; groups 2 and 3 locked at the close; column 1 asserted after it).
+- Test plan, Review box: `chantier log CR-559`: `r3 inspector approved at d87237333c4f...`, then
+  `r3 approved at d8723733, committed as f6e09fdb`. CI box: claims 2 to 4. Gates: `chantier handoff CR-559` records
+  `just check: pass` and `just preflight ... pass` at f6e09fd; requirements-update is claim 7.
+- Known gaps: both bullets are claim 5. No STALE or UNVERIFIED mark. Title and body: no CR, batch or round id, no
+  agent role. "Internal references" is optional in `.github/PULL_REQUEST_TEMPLATE.md`; its absence is allowed.
+
+Fails:
+- A. Test plan, "Local gates" box: "`just check`, `just requirements-update` and `just preflight` ... pass" names no
+  SHA (read in the posted body; the Review and CI boxes name theirs). The proof exists at f6e09fd. Fix: "Local gates
+  at f6e09fd: ...". Same pass, optional: name 5f0746d for "failed once in CI" and d872373 for the 160 repetitions.
+- B. Autonomous decisions, bullet 2: "The new order is proved by 60 repetitions of the scenario in CI, all passed."
+  Not proven: the earlier order passed 160 of 160 (runs 47698567144 and 47699732488, claim 5), so 60 green rounds do
+  not tell the two orders apart; the body's Known gaps says the cause is inferred. What claim 2 proves: the new
+  order passed 60 of 60. Fix, for example: "The new order was run 60 times in CI, all passed; this does not by itself
+  show the failure is gone, as the earlier order also passed its repetitions."
+
+The code verdict of claims 1 to 7 is unchanged; only the posted description fails.
+
+NOT VERIFIED
+
+## 9. Posted PR description, second pass of 2026-12-06 (f6e09fd)
+
+This section supersedes the verdict of section 8. Same head, no move; claims 1 to 7 carried from f6e09fd: same head.
+
+- `git rev-parse HEAD`, `git ls-remote origin <branch> main`, `git status --porcelain`: branch and HEAD f6e09fdb573c...,
+  main 319185d41273..., clean. `gh pr checks 623`: checks, report, security, static, static-windows, viewer-graph,
+  visual to visual-4, visual-scope pass; the others skipping.
+- `gh pr view 623 --json body -q .body` saved as `scratch/artifacts-verifier/pr-body-posted-2.md`; `diff` against the
+  body of section 8: two lines changed, nothing else.
+- Failed claim A, fixed: "Local gates at f6e09fd: ..." names the head. Proof: `chantier log CR-559`: `at f6e09fd: just
+  check: pass`, `just preflight at f6e09fd (Windows: static and security stages): pass`; requirements-update is claim 7.
+- Failed claim B, fixed: "The new order was repeated 60 times in CI and passed 60 of 60." states only what claim 2
+  proves (job 146248829183, 60 PASS, 0 FAIL, head f6e09fd).
+- Unchanged lines: carried from f6e09fd (section 8, "Holds"), including the mermaid render.
+- "committed unchanged as f6e09fd": `stat -c '%y'` on the three changed files: last writes 21:31:29 and 22:03:59 +0100,
+  before the round 3 coder-done note (21:07:13Z = 22:07:13 +0100) and the commit (22:07:55 +0100); `git status`
+  clean. Log: `r3 approved at d8723733, committed as f6e09fdb`.
+- `grep -n -i -E "round|inspector|coder|driver|verifier|CR-|batch|STALE|UNVERIFIED|!\[|<img"` on the new body: no match.
 
 VERIFIED
