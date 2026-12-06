@@ -50,6 +50,11 @@ It changes the CI report job and the condition under which the Pages deploy reus
 - A KPI that has no maximum yet makes the site build fail instead of showing the time alone; every KPI measured today has a maximum.
 - The published page and the reuse of a release run's reports can only be observed at the next release.
 
+## Human decisions
+
+- Each score is shown as the median time in milliseconds with its ratio to the maximum.
+- The page shows the latest run only, with no history.
+
 ## Autonomous decisions
 
 - The page also refuses a report whose header fields (commit, run id, date, machine, launch count) or a KPI's title and requirement have the wrong type, so that a broken file never renders as a half-empty page.
