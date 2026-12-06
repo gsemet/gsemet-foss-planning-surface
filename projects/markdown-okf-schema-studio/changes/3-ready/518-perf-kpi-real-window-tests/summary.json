@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "Real-window performance KPI job with maximums, also local on Windows",
-  "summary": "Batch-09, above CR-517: heavy CI perf job scores selection and comment creation on issue 547 (median ms, ratio to a SwRS max), red over a max; replaces CR-516's job; preflight compares; perf runs leave the integration report intact; perf-kpi also on Windows. No open question.",
+  "title": "Real-window performance KPI job with maximums in heavy CI",
+  "summary": "A heavy CI job, perf, runs the issue 547 real-window scenario three times and scores text selection and comment creation (median ms, ratio to a maximum). A median over its maximum turns the job red and blocks a release. Maximums: twice the median over 3 heavy runs. Preflight compares only.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "1cc4dcf830647db465bbddc59a0c2d96b7fe77fe6f33ffd3c92a06b7c34a7a2a",
-    "02-answers.md": "4474e2602dd696674b0d29a44dc900e55ae45efc86e87415ed4a50dcaaf9963a",
-    "03-change-spec.md": "f900d5e81ec017ca5646551f8fb4a73eef4d203b76d460613a79b65942237042",
+    "01-intent.md": "78d4652b96c173e05bdcd2d1ff6600adb75ca0291ded7d75e2e15011bb1e6ae7",
+    "02-answers.md": "bc4af57c34b2936ff5921f1cc489be15db1b0695af0f42b66a69bede112d2346",
+    "03-change-spec.md": "4d8fe789ae0518525fc65e6415c625629592262ecf679c0362252069bb2aadf7",
     "intake/request.md": "9a78084d1555e9ed88b322a0fc8d810d19371800101c1f723621758e4e9a4db4"
   },
-  "summarized": "2026-11-26T19:54:03Z"
+  "summarized": "2026-12-06T16:24:58Z"
 }
