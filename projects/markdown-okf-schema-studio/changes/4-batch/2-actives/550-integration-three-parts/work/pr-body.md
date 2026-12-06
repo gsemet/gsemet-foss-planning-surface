@@ -30,6 +30,15 @@ CI only. No visual change. Pages builds the site through its fallback until a th
 
 Grade: 3. CI workflow and report selection change; rolling back is a revert, but runs made in between are refused by the site selection.
 
+## Autonomous decisions
+
+- The `stress` test step is limited to 25 minutes inside the job's 30; the integration job and step limits are unchanged.
+- Runs made before the three-part split are refused, and the site is then built through the fallback.
+- The older single-artifact `e2e-integration` layout is still accepted: removing it is outside this change.
+- The hang fix is an explicit exit after the manifest, a watchdog for a vanished VS Code process and a named campaign step, because the investigated run's campaign had passed and only the runner stayed alive.
+- No cache for the VS Code download was added: it is outside this change.
+- No heavy run with the default `gallery` was made on the branch: the first heavy run on `main` after the merge is to prove the gallery and site.
+
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `integrationRunEnd.test.ts`, `runnerArgs`, `mergeIntegrationParts`, `test_ci_parts.py`, `test_select_e2e_run.py`
@@ -38,7 +47,7 @@ Grade: 3. CI workflow and report selection change; rolling back is a revert, but
 - [x] Local gates: `just check` passed at 85c757f (Windows: static and security stages only)
 - [x] Heavy dispatch at 85c757f (`-f heavy=true -f gallery=false`), run 47703676643: integration legs green (7m48, 8m25, 3m22), no `LAUNCH TIMEOUT`, part 1's trusted launch 422 s (under the 900 s deadline). `report` merged the three parts; `stress (1)`/`(2)` ran "Collect hang diagnostics" and hold the post-step dump; the `integration (2)` log has 99 `passed: real-input/<name>` lines; `perf` green. The run is red on `visual` alone.
 - [x] Repeated heavy runs, on the same two commits before the last rebase (head 4dc0835), runs 47692771922, 47692781064, 47692790566: every integration leg green, no `LAUNCH TIMEOUT`, trusted launch 423-424 s. Run 47692790566 ended red on `static-windows` alone.
-- [x] Review
+- [x] Review: approved at 4dc0835, carried over clean rebases with identical commits
 - [x] CI green at 85c757f (pull request checks)
 
 ## Known gaps
