@@ -1,0 +1,27 @@
+CR-558 round 1: forced launch timeout on Windows 11, VS Code 1.149.0 (home folder redacted)
+Base e0349df3 plus the uncommitted round 1 changes.
+
+Command (STUDIO_LAUNCH_TIMEOUT_MS=25000):
+  node out/test/integration/run-tests.js --scroll-only
+  exit 1 after 28 s
+
+LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: scroll-sync-suite, marker: step started (suite scroll-sync-suite, host pid 32324)
+HANG DUMP written: <worktree>/out/reports/e2e/hang-dumps/20261206T225754093Z-scroll-sync-suite
+
+Hang dump:
+  dump-errors.txt  none
+  ps-forest.txt    330 lines, header "PID PPID ARGS"
+  ps-vscode.txt    10 lines, the Code.exe processes of user-data directory studio-a99da7aa-d-f1plGw
+    46428 23708 ...\studio-vscode-test\vscode-win32-x64-archive-1.149.0\Code.exe --user-data-dir ...\Temp\studio-a99da7aa-d-f1plGw ...
+    45776 46428 ... --type=gpu-process ...
+    21576 46428 ... --type=utility ...
+    28596 46428 ... --type=renderer ...
+
+Afterwards, Get-CimInstance Win32_Process filtered on Code.exe and studio-a99da7aa-d-f1plGw: 0 processes.
+
+Also seen (not fixed): after the kill, the launcher's run directory removal fails and the
+user-data directory stays in %TEMP%:
+  Error: EPERM, Permission denied: '...\AppData\Local\Temp\studio-a99da7aa-d-f1plGw'
+      at Object.rmSync (node:fs)
+      at Object.dispose (out/test/shared/runIsolation.js)
+      at runScenario (out/test/integration/run-tests.js)
