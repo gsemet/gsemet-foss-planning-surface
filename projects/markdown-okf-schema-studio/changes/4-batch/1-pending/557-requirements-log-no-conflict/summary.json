@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "No merge conflict on the requirements log, no requirement id collision",
+  "summary": "merge=union on requirements/tiers/log.md plus a normaliser run by just requirements-update (--check in requirements-lint); a Git-only check in just ci-static for requirement ids also added by origin/main or origin/chantier/*. One open question: stale stacked copies.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "6f7fcc23e712e3d7a88603ebc265b197bc6ebc791f161928ff109cc9a2ad5d70",
+    "03-change-spec.md": "8c7803b3a106dfe8154e47b39c3f48f4f609b72ff7b8d313a724067d894d05fd",
+    "intake/request.md": "b1be03a5705d5f3ad1b37d0e5a5ce04366d10907a35f256d13e05a515d4e99b3"
+  },
+  "summarized": "2026-12-06T16:46:29Z"
+}

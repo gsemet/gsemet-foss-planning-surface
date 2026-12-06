@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Split blockEdits.ts by responsibility, under the line ceiling",
+  "summary": "Specified: blockEdits.ts (796 of 800 lines) splits into blockEditState.ts (edit state) and editWaits.ts (page-editor waits, flush, save), controller API kept by delegates, no behaviour or test change; LIFE-173 and TRUST-005 markers move. 3 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "c4178db4b5afde34ad6fb4ae60f821a0e5534795269f36c1695bf0b036e52ece",
+    "intake/request.md": "6a0177ce0a7f7ca6a6aa585ba113409524cf545629386f9eefd3899de504c41c"
+  },
+  "summarized": "2026-12-06T16:45:46Z"
+}

@@ -6,3 +6,7 @@
 4. It runs in `just ci-static` next to `check-no-merge-commits`, not in `just check` (keep the local check fast).
 5. Confirmed: no SwRS; these checks guard the development process.
 6. Lines edited on both branches are named as a limit in the guideline, not detected.
+
+## Second round (Chief of Staff, 2026-12-06)
+
+Q1: accept the false report for a branch stacked on an older version of this CR; the fix is to restack the upper branch. No content comparison; name it as a limit in the guideline.
