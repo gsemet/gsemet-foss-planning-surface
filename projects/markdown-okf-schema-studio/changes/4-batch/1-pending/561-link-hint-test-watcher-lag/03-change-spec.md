@@ -119,10 +119,10 @@ Recommended: force a re-render inside the `waitFor` of `scenarioLinkHintMatchesT
 
 - The predicate of `waitFor("the table to resolve the related target", ...)` keeps its check (one
   `okf-link:` anchor in the `related` row). When it is not yet true, the scenario runs
-  `vscode.commands.executeCommand("markdown-okf-schema-studio.refreshPreview")` (import
-  `REFRESH_COMMAND_ID` the way `COMMAND_ID` is reached in `harness.ts`, or a small helper
-  `refreshPreview()` in `harness.ts` if none exists), at most once a second (not on every 25 ms
-  poll), so a render can finish between two refreshes.
+  `vscode.commands.executeCommand(REFRESH_COMMAND_ID)` (exported by `test/integration/extensionApi.ts`,
+  already used this way in `test/integration/previewEditingSchemaSteps.ts` and
+  `test/integration/lifecycle.test.ts`), at most once a second (not on every 25 ms poll), so a
+  render can finish between two refreshes.
 - The `waitFor` description says why it refreshes, for example "the table to resolve the related
   target (refreshing until the stem watcher's event has landed)".
 - A comment above the write of line 298 states the race of sections 3.2 and 3.3 in two or three
@@ -171,11 +171,11 @@ One commit, type `test`, no scope (the allowed scopes are for `fix` and `feat` o
 
 ## 7. Files
 
-- Changed: `test/integration/realInput/qa210Replays.ts`; `test/integration/realInput/harness.ts`
-  only if a `refreshPreview()` helper is added there.
+- Changed: `test/integration/realInput/qa210Replays.ts`.
 - Read, unchanged: `src/core/frontmatter/stemIndex.ts`, `src/core/frontmatter/fileLinks.ts`,
   `src/session/hostEvents.ts`, `src/session/previewManager.ts`, `src/host-vscode/activation.ts`,
-  `test/integration/realInput/common.ts`, `test/integration/realInput/run.ts`.
+  `test/integration/extensionApi.ts`, `test/integration/realInput/common.ts`,
+  `test/integration/realInput/harness.ts`, `test/integration/realInput/run.ts`.
 
 ## 8. Questions for the Chief of Staff
 

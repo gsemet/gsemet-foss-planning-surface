@@ -10,8 +10,8 @@ conflict is reported.
 This CR has `01-intent.md` (filed 2026-11-01 from the CR 222 and CR 228 reviews) and no
 `02-answers.md`: no grill answer exists. The only decisions here are the words of the intent, cited
 as I1 to I3 below. Every choice the intent leaves open is a question of section 8, never a decision;
-where section 5 needs one, it gives the recommended answer marked "pending Qn", and the section
-follows the answer the Chief of Staff brings back.
+where sections 4 to 6 need one, they give the recommended answer marked "pending Qn", and they
+follow the answer the Chief of Staff brings back.
 
 ## 1. Goal
 
@@ -90,8 +90,8 @@ can also reject, but do not wait on the page.
 ### 3.3 Precedents in the tree
 
 - `acceptance/trust-security.restricted.acceptance.ts` line 67:
-  `await setEditMode(page, false).catch((error: unknown) => console.log(\`leaving edit mode failed:
-  ${String(error)}\`));` logs and swallows the cleanup error, whether the body passed or not.
+  `await setEditMode(page, false).catch((error: unknown) => console.log(...))` logs and swallows the
+  cleanup error ("leaving edit mode failed: ..."), whether the body passed or not.
 - `performanceProbe.ts` lines 253-254: `.then(undefined, () => undefined)` swallows silently.
 - No helper for this exists: no `AggregateError`, `SuppressedError`, `withCleanup` or similar in
   `test/`. `tsconfig.json` targets `ES2022` with lib `ES2022`, so `SuppressedError` and `await using`
@@ -108,14 +108,13 @@ can also reject, but do not wait on the page.
   to `main` or `gh workflow run ci.yml --ref <branch> -f heavy=true`, not on a pull request.
 - Unit tests under `test/build/**/*.test.ts` run in `just check` (`npm run test:unit`, glob
   `out/test/{build,...}/**/*.test.js`); `test/build/hangWatchdog.test.ts` already tests a helper of
-  `test/shared/` this way.
+  `test/shared/` this way. `test/build/cleanup.test.ts` already exists and tests something else, so
+  the new files need another name.
 
 ## 4. Areas the change touches
 
-- A new shared helper module, recommended `test/shared/cleanup.ts` (pending Q1, Q3), with its unit
-  test `test/build/cleanup.test.ts`... except that `test/build/cleanup.test.ts` already exists (it
-  tests something else); recommended name instead: `test/shared/finallyCleanup.ts` and
-  `test/build/finallyCleanup.test.ts`.
+- A new shared helper module, recommended `test/shared/finallyCleanup.ts` (pending Q1, Q3), and its
+  unit test `test/build/finallyCleanup.test.ts`.
 - The `finally` blocks of section 3.1, and of section 3.2 per Q2.
 - `.agents/glossary/common.md` if the helper's name becomes a shared term.
 - `CONTRIBUTING.md`, the integration-test section, one paragraph: a cleanup that waits on the page
@@ -130,7 +129,7 @@ Recommended form (I2, first option): one exported async function, for example
 
 - The body passes, the cleanup passes: returns the body's value.
 - The body passes, the cleanup throws: the cleanup's error is thrown (a failed cleanup after a pass
-  would leave the next scenarios in the wrong state, and must not be hidden).
+  would leave the next scenarios in the wrong state, and must not be hidden; pending Q1).
 - The body throws, the cleanup passes: the body's error is thrown, unchanged (same object, so stack
   and message stay).
 - The body throws, the cleanup throws: the body's error is thrown, unchanged; the cleanup's error is
@@ -156,8 +155,8 @@ its steps and its order:
   Q2 includes them (they already keep the first error, but `trust-security.restricted` also hides a
   failed cleanup after a pass, and `performanceProbe` hides it always).
 
-No other line of these scenarios changes. A file that grows past 1 500 lines is split (none is
-close today because the helper shortens each site).
+No other line of these scenarios changes. A file that would pass 1 500 lines is split (none is close
+today, and the helper shortens each site).
 
 ## 6. Evidence
 
@@ -166,9 +165,10 @@ Each check reads the files at the head under test, never a copy.
 1. `test/build/finallyCleanup.test.ts`, in `just check`, imports the shipped helper and checks the
    four cases of section 5.1 with a body and a cleanup built in the test: the first error is the same
    object as the body's rejection; the cleanup ran once; the log line names the label and the
-   cleanup's error; after a passing body, a failing cleanup's error is thrown. A cleanup that waits
-   past a short `waitFor`-like timeout stands for the real timeout. This is the "scenario that fails
-   on purpose" of I3 at unit level (pending Q4).
+   cleanup's error; after a passing body, a failing cleanup's error is thrown. A cleanup that rejects
+   after a short timeout stands for the real `waitFor` timeout. This is the "scenario that fails on
+   purpose" of I3 at unit level (pending Q4). It fails on the previous code because the helper does
+   not exist; a plain `try/finally` written in the same test shows the masking it replaces.
 2. A grep at the head under test: no `finally` of the sites chosen by Q2 still awaits a page action
    directly (the PR lists the sites changed and the ones left, with why).
 3. A real-window check (pending Q4): one run of a changed scenario with an assertion made to fail on

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Make QA replay c6-2 pass when the stem watcher event lags",
+  "summary": "Spec written, no grill answers: the stem index learns of c6-2's new target only via its watcher and nothing re-renders after. Recommended fix: refresh the preview inside the waitFor; proof is a 3 s delay patch. Open: fix choice, proof shape, product gap.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "fe0032a679572729e7570a68fe9f95580b588e61c0a80be197976d5169b819ce",
+    "03-change-spec.md": "8772ca663f8d18d06567f8d178af23fcb3b7ba4f6cc07db7c32f90d61e61d71f"
+  },
+  "summarized": "2026-12-06T16:53:06Z"
+}

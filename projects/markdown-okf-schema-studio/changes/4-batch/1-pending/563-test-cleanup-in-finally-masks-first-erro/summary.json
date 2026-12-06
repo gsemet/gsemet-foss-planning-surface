@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Keep a test's first error when its cleanup in finally also fails",
+  "summary": "Test hygiene: a cleanup that clicks and waits in finally can time out and hide the real assertion. Spec written: shared helper keeps the first error and logs the cleanup's; 4 questions open (form, reach, place, proof).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ef7b8941ae513218d592c48f27d7cd7cb55f6ecd561dde87be0b3522d7e7bf64",
+    "03-change-spec.md": "772c01a95566689d2d383693f946e0ae9aecdb033dc0b3dd7088a2aa20184e4b"
+  },
+  "summarized": "2026-12-06T16:53:42Z"
+}
