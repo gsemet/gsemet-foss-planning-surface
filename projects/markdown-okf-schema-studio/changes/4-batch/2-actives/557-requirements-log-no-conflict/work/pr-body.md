@@ -1,0 +1,53 @@
+## Summary
+
+Changes that run in parallel each add an entry to the requirements log, so every rebase of one change on another stopped on a conflict in `requirements/tiers/log.md`. Two branches also created the same requirement id, and the collision showed only at the rebase, after which one requirement had to be renumbered through 16 files. This change removes the log conflict and finds an id collision before any rebase.
+
+## Deliverables
+
+A rebase of two branches that each add a log entry no longer stops; `just requirements-update` then puts the log back in shape:
+
+```text
+git rebase            -> no conflict in requirements/tiers/log.md   (merge=union)
+just requirements-update -> repeated dates merged, dates newest first, blank lines restored
+just requirements-lint   -> scripts/requirements_log.py --check, then okfreq lint --check
+```
+
+A new check, run by `just ci-static` right after the merge-commit check, compares the requirement ids the branch adds with those added by `origin/main` and every `origin/chantier/*` branch:
+
+```text
+check-requirement-ids: SwRS-MDOKFSTUDIO-DIAG-138 is also added by origin/chantier/b/y (abc1234); renumber one side with okfreq new and follow its markers
+check-requirement-ids: FAILED
+```
+
+## Changes
+
+- `.gitattributes`: `requirements/tiers/log.md merge=union`, so a rebase keeps both sides' lines.
+- `scripts/requirements_log.py`: merges repeated `## YYYY-MM-DD` sections, orders them newest first, restores one blank line before each `##` and `###` heading; `--check` writes nothing and names the first line it would change.
+- `justfile`: `requirements-update` runs the normaliser first; `requirements-lint` runs it with `--check`; new target `requirements-ids-check`, run by `ci-static` after `check-no-merge-commits` (not by `just check`); `release-tests` lists the two new test files.
+- `scripts/check_requirement_ids.py`: Git only, reads local refs (as fresh as the last `git fetch`); skips refs already in the branch's history and commits copied from it.
+- `test/build/test_requirements_log.py`, `test/build/test_check_requirement_ids.py`: scratch repositories, a real `git rebase`, the repository's own `.gitattributes` and log.
+- Guidelines: "Log headings" of the requirements project guidelines, the stacked-PR guideline and `AGENTS.md` say how it works.
+- First run of the normaliser on the shipped log: one change, a missing blank line before `### Restricted Mode shows images` in `requirements/tiers/log.md`.
+
+## Impacts
+
+No change for users of the extension. Developers: a rebase no longer conflicts on the log, and an id collision fails `just ci-static` before the rebase.
+
+## Blast radius
+
+Grade: 1. Development tooling only: one attribute line, two scripts, justfile targets and guidelines; a plain `git revert` restores the previous behaviour.
+
+Known gaps:
+
+- A line both branches edited keeps both versions after the rebase (union) and is fixed by hand; the guideline says so.
+- A branch stacked on an earlier version of this one, whose copied commits were since changed, is not recognised as a copy and is reported as a collision; the fix is to restack the upper branch.
+- GitHub's own merge need not honour `merge=union`; local rebases do.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [x] Requirements: No behaviour change (these checks guard the development process; no SwRS)
+- [x] Changelog: No user-facing change
+- [ ] Local gates: <!-- filled before the first push -->
+- [ ] Review
+- [ ] CI green
