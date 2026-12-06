@@ -62,18 +62,20 @@ See "Out of scope" and question 3.
   `shownRequestId === requestId` and `webviewReady === true`. This is the condition of
   `showsCurrentRender` in `test/integration/acceptance/support.ts`, plus the checkbox condition.
 - Every call of `waitForCheckboxRender` in the step uses it: the first render after
-  `markdown-okf-schema-studio` opens the preview, and the renders after each click and after the
-  undo (five calls today). A render after a click can be applied as an in-place patch; the
-  wait must still hold then. The Driver checks that `webviewReady` stays true for the stage of a
-  patched render (`pageDocument.ts`, `contentPatch`), and if it does not, uses
-  `shownRequestId === requestId` alone for the later calls and says so in the PR.
+  `COMMAND_ID` opens the side preview, and the renders after the first click, the undo and the
+  table-cell click (four calls today). A render after a click can be applied as an in-place
+  content patch, and `webviewReady` reads only `page.readyRequestId`, while a patched stage is
+  recorded in `page.patchedRequestId` (`pageHasStage` in `src/session/features/pageDocument.ts`).
+  The Driver checks in the real window whether `webviewReady` becomes true for a patched render.
+  If it does not, the first call keeps the full condition and the later three use
+  `shownRequestId === requestId` without `webviewReady`; the PR says which and why.
 - The bound of the first wait: see question 2. The later waits keep the 10 s of `waitFor`.
 - When the first wait times out, its error names what the host reports, so the next failure
   tells "the page never loaded" from "the page loaded and never said ready" from "the host never
   rendered": `phase`, `status`, `documentVersion` against `document.version`, `requestId`,
   `shownRequestId`, `webviewReady`, `htmlAssignments`, `panelActive`. The shape is the one of
   `previewState()` in `test/integration/acceptance/support.ts`; the Driver reuses it if the import
-  is allowed by the import boundaries, else writes the same fields inline.
+  boundaries allow it, else writes the same fields inline.
 - The progress markers stay as they are (`waiting for the first checkbox render`, `looking for
   the first checkbox frame`): the wait is still the first render, it now means the page's.
 - `currentPreviewFrame(page)` is unchanged: once the page said ready for the current stage, the
@@ -90,8 +92,8 @@ page condition is question 1.
 A new case (in a new `test/build/checkboxToggleRenderWait.test.ts`, or an existing build test of
 the integration sources if one fits better) reads `test/integration/checkboxToggle.test.ts` at
 the head under test and fails unless the render wait of the step checks `webviewReady` and
-`shownRequestId`. It runs in `just check` (unit globs of `test/build`). Its comment names this CR
-and the two CI runs above.
+`shownRequestId`. It runs in `just check` (the `test:unit` glob of `package.json` includes
+`out/test/build/**/*.test.js`). Its comment names this CR and the two CI runs above.
 
 ### Requirements
 
@@ -101,9 +103,8 @@ and the two CI runs above.
   its runtime 10 s after the host's render was ready; the step now waits for the page to report
   ready for the current render before it looks for the frame. The paragraph says what is proven
   and what is not (the cause of the slow page load), per
-  `requirements/guidelines/requirements.guidelines.md`. If the stress evidence below holds, the
-  Known issue is closed (the line removed or turned into a verification note, whichever the
-  requirements guidelines ask for a test-only fix); the Driver says which in the PR.
+  `requirements/guidelines/requirements.guidelines.md`. Whether the Known issue is closed in this
+  CR is question 5.
 - No normative change, no new SwRS, no `@implements_req` change; the `@tests_req` markers of
   `run()` (BLOCK-058 S3, S4) stay.
 - `requirements/tiers/log.md`: a dated entry "checkbox-toggle waits for the page (CR <n>)":
@@ -122,7 +123,7 @@ failure form and this CR, in one line. The scenario stays in the default stress 
   The product already exposes the signal; this CR only waits on it.
 - Finding why one Studio webview took more than 10 s to start its runtime on that CI run (the
   second half of the intent's "or"): the dumps cannot prove it. Question 3 asks whether the owner
-  wants that probe in this CR or in a follow-up.
+  wants that measure in this CR or in a follow-up.
 - The other 39 callers of the harness `waitForRender` (question 1).
 - The step budget (180 s), the hang watchdog, the CI workflow and its jobs.
 - `open-at-line-studio` or any other predecessor step's teardown.
@@ -158,5 +159,6 @@ failure form and this CR, in one line. The scenario stays in the default stress 
    next time; or is that a follow-up CR, or not wanted?
 4. **Stress rounds.** How many rounds of `checkbox-toggle` alone make the proof: the default 11,
    or more (up to 100; one round takes about 2 s plus the window setup)?
-5. **The Known issue of BLOCK-058.** If the stress run is green, close it in this CR, or keep it
-   open until the step has stayed green on `main` for a while?
+5. **The Known issue of BLOCK-058.** If the stress run is green, close it in this CR (remove the
+   line or turn it into a verification note), or keep it open until the step has stayed green on
+   `main` for a while?
