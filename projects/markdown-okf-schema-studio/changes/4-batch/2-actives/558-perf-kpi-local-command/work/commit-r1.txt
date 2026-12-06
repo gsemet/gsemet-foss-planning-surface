@@ -1,0 +1,7 @@
+test: let the reported real-window tests pass on Windows
+
+Developers on Windows can run the acceptance tests again: the trust steps no
+longer time out, the scroll fixture supports inline edits, and a launch past
+its deadline no longer leaves its VS Code open.
+
+Assisted-by: Claude:Sonnet-5.5
