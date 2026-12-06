@@ -1,0 +1,7 @@
+ci: cancel the CI run of a superseded pull request head
+
+A new push to a pull request now stops the CI run of its older head, so
+the queue and the runners work on the result people read. Pushes to
+main and manual dispatches always run to the end.
+
+Assisted-by: Claude:Sonnet-5.5
