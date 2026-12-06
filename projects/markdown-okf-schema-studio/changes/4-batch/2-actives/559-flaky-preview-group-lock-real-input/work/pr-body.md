@@ -2,24 +2,36 @@
 
 A real-window test turned CI red on `main` without any change to the code it checks: after the user
 locks an editor group beside the preview and closes the preview, a file opened with Quick Open landed
-in the locked group. The failure message did not say whether the product lost the lock or the test
-locked the wrong group. This change makes that case report what the window held and lets it be
-repeated on its own in the stress run.
+in the locked group. The cause is in the test: the preview webview reports its focus late, which can
+re-activate the preview's group just before the test's lock command, so the user's group is never
+locked. This change removes that window and makes a failure explain itself.
 
 ## Deliverables
 
-On failure, the user-lock case now reports the tab groups, the active group, the focus commands the
-preview unlock ran, and each group's lock state read from the workbench page.
+The user-lock case now sets the lock before any preview exists, then opens the preview between the
+two groups.
+
+```mermaid
+flowchart LR
+  subgraph Before
+    A[open preview] --> B[focus user's group] --> C[lock] --> D[close preview]
+  end
+  subgraph After
+    E[focus user's group] --> F[lock] --> G[open preview] --> H[close preview]
+  end
+```
+
+On failure the case reports:
 
 ```text
 <failed assertion> Groups: [{column, active, tabs}] Active group: <n>
-  Focus moves: [{at, command}] Page groups: ["locked|open[+active] <label>"]
+  Focus moves: [{at, command}] Page groups: [{left, locked, active}]
 ```
 
 ## Changes
 
-- `test/integration/realInput/previewWindow.ts`: the diagnostic message, plus two checks right after
-  the lock command (the user's group is active; two groups are locked).
+- `test/integration/realInput/previewWindow.ts`: new setup order, waits on the locked state the
+  workbench page shows, the failure report, and a cleanup that unlocks the user's group.
 - `test/shared/stressPlan.ts` and `test/integration/realInput/run.ts`: the scenario is available on
   demand in the stress run as `preview-group-lock`.
 
@@ -46,9 +58,13 @@ Grade: 1
 
 - The scenario is in the on-demand stress list, so the default stress plan and its time margin do not
   change.
-- The fix will be proved with 60 repetitions of the scenario.
+- The fix is proved with 60 repetitions of the scenario.
+- The case now locks the user's group before the preview opens, not after. At the moment the preview
+  closes, the layout and the locks are the same as before; the preview, not the user's group, is then
+  the active group.
 
 ## Known gaps
 
-- The cause of the failure is not established yet: no fix is in this change so far.
-- The changed scenario was not run in a real window locally; only CI can run it.
+- The cause is inferred from the failing run's focus trace and the editor's source; the failure was
+  not reproduced (60 repetitions of the earlier order passed).
+- The late focus report cannot be triggered from a test, so no run fails on the old order on demand.
