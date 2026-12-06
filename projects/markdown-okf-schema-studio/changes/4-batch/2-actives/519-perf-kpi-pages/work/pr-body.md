@@ -25,27 +25,27 @@ flowchart LR
 
 Site readers see the new page and one more header link. The page shows the latest run only, with no history. A run made before the `perf` job is no longer reused by the Pages deploy: the test suite runs instead, and that site has no scores. The published site also carries the whole performance report folder, launch files included, under `reports/perf/`, since the build copies all merged reports. Because the selection now requires that artifact, `just site-from-run`, and the selection of a run by its id, now refuse a run that has no `perf` report artifact.
 
-Site header before (no Performance link):
+Site header before, at 40c9f4a (no Performance link):
 
 ![Site header before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4540d6c4c8f28f7f792c99d48c3528583864219a/before-header-1128.png)
 
-Site header after (Performance between Videos and Requirements):
+Site header after, at 60ac12b (Performance between Videos and Requirements):
 
 ![Site header after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4540d6c4c8f28f7f792c99d48c3528583864219a/after-header-1128.png)
 
-The new page, from the site built by a heavy CI run of this branch:
+The new page, from the site built by a heavy CI run of this branch at 60ac12b:
 
 ![Performance page from a heavy run](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4540d6c4c8f28f7f792c99d48c3528583864219a/after-performance-heavy-run-1128.png)
 
-The same page at 420 px: the header links wrap, and the table scrolls in its own box (the last column is partly hidden until scrolled):
+The same page at 420 px, at 60ac12b: the header links wrap, and the table scrolls in its own box (the last column is partly hidden until scrolled):
 
 ![Performance page at 420 px](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4540d6c4c8f28f7f792c99d48c3528583864219a/after-performance-heavy-run-420.png)
 
-A KPI over its maximum (prepared figures, built locally):
+A KPI over its maximum, at 60ac12b (prepared figures, built locally):
 
 ![A row over its maximum](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4540d6c4c8f28f7f792c99d48c3528583864219a/after-over-maximum-prepared-1128.png)
 
-A site built without a performance run:
+A site built without a performance run, at 60ac12b:
 
 ![Page without a performance run](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4540d6c4c8f28f7f792c99d48c3528583864219a/after-no-run-local-build-1128.png)
 
@@ -57,12 +57,12 @@ It changes the CI report job and the condition under which the Pages deploy reus
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): on the base, 19 of the 219 workflow and run-selection tests fail, as do 5 site tests, and one site test file no longer compiles; the new page tests cannot run there, since the page does not exist
-- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code), at 60ac12b: on the base at 40c9f4a, 19 of the 219 workflow and run-selection tests fail, as do 5 site tests, and one site test file no longer compiles; the new page tests cannot run there, since the page does not exist
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`, at 60ac12b
   - `SwRS-MDOKFSTUDIO-CORE-100` (new): `test/site/perfPage.ts`, `test/site/buildSite.ts`; tests `test/site/perfPage.test.ts`, `test/site/videoGalleryPage.test.ts`
   - `SwRS-MDOKFSTUDIO-CORE-076` (changed): `scripts/select_e2e_run.py`, `.github/workflows/ci.yml`, `justfile`; tests `test/build/test_select_e2e_run.py`, `test/build/test_perf_reports.py`, `test/build/test_perf_workflows.py`, `test/build/test_workflows.py`
   - `SwRS-MDOKFSTUDIO-CORE-086` (changed): `test/site/siteHeader.ts`; tests `test/site/siteTheme.test.ts`, `test/site/siteLinks.test.ts`, `test/site/requirementsViewer/write.test.ts`
-- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`, at 60ac12b
 - [x] Local gates: `just preflight` at 60ac12b on Windows (static and security stages) passed
 - [x] Review: approved, committed as 60ac12b
 - [x] CI green at 60ac12b: pull request checks (run 47714370317) and a heavy run with every job, `perf`, `report` and the site gallery included (run 47714382020)

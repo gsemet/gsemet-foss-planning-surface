@@ -213,4 +213,104 @@ about the build copying all reports; the reason is that the selection now requir
 `<work>/verifier/evidence/`, listed with captions in `before-after.md`; each was opened and shows no username
 and no home folder.
 
+## C12. The posted description (judged at 60ac12b9; supersedes C11)
+
+C1 to C10 stand, carried from 60ac12b9: same head, code not proven again. `<repo>` is `gsemet/markdown-okf-schema-studio`.
+
+### Failed: proofs that name no SHA
+
+`gh pr view 627 --repo <repo> --json title,body,headRefOid` (head 60ac12b99c8c..., draft, open). The project's template
+and PR guideline are silent on naming SHAs, so the chantier rule applies (`pr-template.md`: Test plan items and
+screenshot captions, before at the base's SHA, after at the head's; `help verifier-description`).
+
+The six screenshot captions name none:
+
+    Site header before (no Performance link):
+    Site header after (Performance between Videos and Requirements):
+    The new page, from the site built by a heavy CI run of this branch:
+    The same page at 420 px: the header links wrap, ...
+    A KPI over its maximum (prepared figures, built locally):
+    A site built without a performance run:
+
+Three Test plan items name none: "New or changed tests (they fail on the previous code): on the base, 19 of ..."
+(neither base 40c9f4a nor head 60ac12b), "Requirements: ...", "Changelog: ...". Local gates, Review and CI name 60ac12b.
+
+To fix (wording only): the "before" caption says at 40c9f4a, the five others at 60ac12b; the tests item says at
+60ac12b, failing on the base 40c9f4a; the Requirements and Changelog items say at 60ac12b.
+
+### Holds
+
+Rendering, `gh api repos/<repo>/pulls/627 -H "Accept: application/vnd.github.html+json" --jq .body_html`:
+
+    h2: Summary, Deliverables, Changes, Impacts, Blast radius, Test plan, Known gaps, Human decisions,
+        Autonomous decisions, Internal references
+    img: 6  mermaid: 1  checked: 6 of 6 checkboxes
+
+Every section of `.github/PULL_REQUEST_TEMPLATE.md` is filled; one grade (3), explained.
+
+Images: `curl` of the six raw URLs at assets commit 4540d6c4 gives HTTP 200, image/png; `sha256sum` of each equals
+the file in `verifier/evidence/`. `git ls-remote origin` has that commit at
+`refs/heads/change-requests/519-perf-kpi-pages-assets`. Each downloaded image was opened: it matches its caption
+and shows no username and no home folder. Copies: `scratch/pr627-images-60ac12b/`.
+
+Search of title and body (login name, `Users/`, `/home/`, `CR-<n>`, STALE, UNVERIFIED, role names, planning,
+scenario ids, round, batch): the only hit is "CR-519 perf-kpi-pages." under "Internal references".
+
+Against the diff and C1 to C10: Summary, Deliverables, Changes, Impacts (the sentence noted in C11 is fixed),
+Known gaps (three gaps, C4 and C6) and decisions match. "19 of the 219" and "5 site tests": C7. Local gates: C10.
+`gh pr checks 627`: no failing check, heavy jobs skipping. `gh run view 47714382020`: success at 60ac12b9;
+skipped only release-check, toc-loop, tag-release, release, pages. Review: `log CR-519` has "r3 approved at
+1c7e5f37..., committed as 60ac12b9". `just requirements-update`: `requirements-lint`, which runs
+`update-coverage --check`, passed in `preflight-60ac12b9.log`. `git diff 40c9f4a7..HEAD -- CHANGELOG.md`: one
+line under Unreleased, naming PR #627. The specification has no `issue:` line, so no `Fixes` line.
+
+Optional wording, not part of the verdict: the Local gates item gives no counts, which the template's comment asks
+for; "the change's plan" (Autonomous decisions) points at a document the reader cannot see; "heavy CI run" is not
+defined on first use.
+
+NOT VERIFIED
+
+## C13. The posted description, second pass (judged at 60ac12b9; supersedes C12's failure)
+
+Same head: C1 to C10 stand, carried from 60ac12b9: code not proven again. `<repo>` is `gsemet/markdown-okf-schema-studio`.
+
+`gh pr view 627 --repo <repo> --json title,body,headRefOid,baseRefName,isDraft`: head 60ac12b99c8c..., draft, base
+CR-557's branch. `git ls-remote origin` has that base branch at 40c9f4a7ad9b..., the SHA the body names as base.
+
+### C12's missing SHAs are there
+
+    Site header before, at 40c9f4a (no Performance link)
+    Site header after, at 60ac12b (...)
+    The new page, from the site built by a heavy CI run of this branch at 60ac12b
+    The same page at 420 px, at 60ac12b
+    A KPI over its maximum, at 60ac12b (prepared figures, built locally)
+    A site built without a performance run, at 60ac12b
+    New or changed tests (...), at 60ac12b: on the base at 40c9f4a, 19 of the 219 ... 
+    Requirements: ..., `just requirements-update`, at 60ac12b
+    Changelog: ..., at 60ac12b
+
+The SHAs agree with `verifier/evidence/before-after.md` (before at 40c9f4a7, after at 60ac12b9) and with C7.
+All six Test plan items name a SHA.
+
+### The rest of the body
+
+`gh api repos/<repo>/pulls/627 -H "Accept: application/vnd.github.html+json" --jq .body_html`:
+
+    h2: Summary, Deliverables, Changes, Impacts, Blast radius, Test plan, Known gaps, Human decisions,
+        Autonomous decisions, Internal references
+    img: 6  mermaid: 1  checkbox: 6  checked: 6
+
+The six image URLs (assets commit 4540d6c4, still at `change-requests/519-perf-kpi-pages-assets`) give HTTP 200,
+image/png; the first 16 hex digits of each sha256 equal those of the file in `verifier/evidence/`. Each of those
+files was opened again: it matches its caption and shows no username and no home folder.
+
+Search of the body (login name, `Users/`, `/home/`, `CR-<n>`, STALE, UNVERIFIED, role names, planning, batch,
+round, scenario ids): the only hit is "CR-519 perf-kpi-pages." under "Internal references".
+
+`gh pr checks 627`: no failing check, heavy jobs skipping. Runs 47714370317 and 47714382020: success at
+60ac12b99c8c...; the heavy one skips only release-check, toc-loop, tag-release, release, pages. `log CR-519`: "r3
+approved at 1c7e5f37..., committed as 60ac12b9" (Review box) and "just preflight at 60ac12b9: pass".
+`git diff --stat 40c9f4a7..HEAD`: 27 files, the changes C1 to C9 cover. Known gaps: its three bullets are the
+limits of C4, C6 and "Not shown before a release".
+
 VERIFIED
