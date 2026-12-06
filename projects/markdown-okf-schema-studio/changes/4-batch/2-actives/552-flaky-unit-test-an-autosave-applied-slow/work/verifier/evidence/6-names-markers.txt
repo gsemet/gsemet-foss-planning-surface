@@ -1,0 +1,42 @@
+90:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+91:test("CR 312: with no focused preview the save command does nothing", 
+101:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+102:test("CR 312: the save command asks the focused page, and its save request saves the document", 
+116:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+117:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+118:test("CR 312: an autosave applied slowly is in the document when the save runs, and the editor stays open", 
+131:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+132:test("CR 312: an autosave that arrives while another is applied is saved too", 
+142:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+143:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+144:test("CR 312: a frontmatter save still being applied is in the document when the save runs", 
+158:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+159:test("CR 312: a page that is not ready, or cannot be reached, has nothing to flush: the document is saved at once", 
+172:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+173:test("CR 312: a save that never reaches the document ends the wait, and the document is saved", 
+182:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+183:test("CR 312: a page that never answers: the host saves after the bounded wait", 
+196:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+197:test("CR 312: an answer in time cancels the fallback: one save only", 
+==
+108:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+109:test("CR 312: with no focused preview the save command does nothing", 
+119:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+120:test("CR 312: the save command asks the focused page, and its save request saves the document", 
+134:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+135:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+136:test("CR 312: an autosave applied slowly is in the document when the save runs, and the editor stays open", 
+156:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+157:test("CR 312: an autosave that arrives while another is applied is saved too", 
+167:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+168:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+169:test("CR 312: a frontmatter save still being applied is in the document when the save runs", 
+190:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S2
+191:test("CR 312: a page that is not ready, or cannot be reached, has nothing to flush: the document is saved at once", 
+204:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+205:test("CR 312: a save that never reaches the document ends the wait, and the document is saved", 
+214:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+215:test("CR 312: a page that never answers: the host saves after the bounded wait", 
+228:// @tests_req SwRS-MDOKFSTUDIO-LIFE-173#S1
+229:test("CR 312: an answer in time cancels the fallback: one save only", 
+==
