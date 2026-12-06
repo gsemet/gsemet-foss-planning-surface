@@ -60,5 +60,5 @@ Grade: 1. Pure code move, output proven identical; a plain `git revert` restores
       `EDIT_MODE_CSS` 21438 `8c0033986edd88bd2c4b0fd4bfdeb1d40349cebeda25f0dcffc6708fcff5f2c6`;
       `EDIT_PALETTE_CSS` 21902 `440638a4399685fe462e5d595598cb67f7460930c28c4287b42cdb13ca2f77a0`;
       `COMMENT_CSS` 25817 `9b22f4985333e615d25b0c69075c6473edea8a7c918b4ce7d823103f1a0f7d88`
-- [x] Review: approved at `439ecb28` on the round's diff, committed as `7b5f1c8b`
-- [ ] CI green
+- [x] Review: approved at `439ecb28`, committed as `7b5f1c8b`
+- [x] CI green: `gh pr checks 619` at `7b5f1c8`, static, static-windows, security, viewer-graph and visual 1-4 pass

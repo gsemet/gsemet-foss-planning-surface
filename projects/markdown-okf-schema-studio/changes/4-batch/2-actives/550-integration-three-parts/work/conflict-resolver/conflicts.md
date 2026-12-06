@@ -1,10 +1,11 @@
-# Conflicts: rebase on origin/chantier/batch-12/cr-518-... (7e4189d8)
+# CR-550 conflicts
 
-Rebased two commits, now 022d1406 and 531acfe4. No merge commit.
+Rebase: `git rebase --onto origin/chantier/batch-12/cr-518-... 7e4189d8`. New head 4dc08357 (commits 777d21eb, 4dc08357).
 
-- `.agents/guidelines/ci.guidelines.md` (rule 13 text): kept CR-518's "A red `perf` does not fail `report` or `checks`: it blocks only the tag (rule 14)" and this CR's "integration is three legs and stress two" wording.
-- `.github/workflows/ci.yml` (`heavy` input description): integration in three parts of 10 minutes at most, plus CR-518's perf job clause.
-- `test/shared/runnerArgs.ts`: kept CR-518's `PerfLaunch` type and the `perf` mode; `IntegrationPart` is "1" | "2" | "3".
-- `requirements/.../SwRS-MDOKFSTUDIO-CORE-076.md` (Verification notes): kept CR-518's S13 text and "those five" criteria; applied this CR's changes (three-leg integration matrix, three integration parts, "all three passed").
+1. `.agents/guidelines/ci.guidelines.md` (commit 1): base added the PR-concurrency sentences; CR-550 reworded "two legs" to three integration legs. Kept both: concurrency text, then the three-leg `integration` / two-leg `stress` sentence.
+2. `requirements/tiers/log.md` (commit 1): base added the "new push cancels older CI run" entry; CR-550 added its own entry. Kept both, base entry first.
+3. `SwRS-MDOKFSTUDIO-CORE-076.md` Verification notes Method (commit 2): took the base paragraph (has S14 perf and S13 concurrency text, S13 renumbering) and applied CR-550's three edits: integration three legs / stress two legs, "three integration parts together", "all three passed".
 
-Fast gate: `just check` run in the worktree: passed (all 15 steps, 163.6 s).
+No BOM changed; no conflict markers left.
+
+Fast gate: `just check` run in the worktree: passed (all 15 steps, 235 s).
