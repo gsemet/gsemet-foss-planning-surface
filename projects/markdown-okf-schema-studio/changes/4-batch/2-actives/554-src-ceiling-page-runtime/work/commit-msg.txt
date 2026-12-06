@@ -1,0 +1,6 @@
+refactor: split the page runtime contract under the file size limit
+
+The page runtime contract no longer sits at the 800-line limit, so
+the next feature can extend it without failing the file size check.
+
+Assisted-by: Claude:Sonnet-5.5
