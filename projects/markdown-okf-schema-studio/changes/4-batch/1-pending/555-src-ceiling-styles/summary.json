@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Split the three style sheets at the 800-line ceiling, output unchanged",
+  "summary": "Spec written from request.md alone (no intent/answers): 3 files in src/core/preview/styles split into 5 new siblings, same exports and byte-identical CSS (hashes before/after), markers moved, 2 SwRS prose paths fixed. 2 rounds. 3 questions: grill status, cut, headroom.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "7ecad61b5137ebba8f370a6e6d57257e48f453ffb8def2eea96a2fed38cde2a7",
+    "intake/request.md": "03c78d28241515d6e55f7da799ebc68da18bd4cd8adbd1f9e16b537a56a23666"
+  },
+  "summarized": "2026-12-06T16:42:56Z"
+}
