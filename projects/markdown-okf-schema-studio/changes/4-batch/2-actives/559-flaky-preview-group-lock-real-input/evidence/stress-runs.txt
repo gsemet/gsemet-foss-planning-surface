@@ -1,0 +1,8 @@
+run 47702288584 (head f6e09fd), job stress (1) 146248829183
+stress: 60 round(s) of preview-group-lock
+PASS stress 1/60 preview-group-lock (6822 ms)
+PASS stress 60/60 preview-group-lock (6248 ms)
+stress: 60 round(s) passed
+ci-stress: passed (60 rounds, shard 1)
+
+before, diagnostics only (head d872373): run 47698567144 60/60, run 47699732488 (100 rounds) success

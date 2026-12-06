@@ -139,3 +139,31 @@ Held:
 No background task was started by this pass.
 
 NOT VERIFIED
+
+## Second description pass on the reposted body (e0349df, supersedes the one above)
+`gh pr view 612 --json body,title,headRefOid`: headRefOid e0349df33035c778ab5921c0b019b04a5c7191a8, equal to
+`git rev-parse HEAD` and `git ls-remote origin <branch>`; `git status --porcelain` empty.
+`diff` of work/pr-body.md and the posted body: one trailing blank line only. Description only; no code evidence re-run.
+
+- D1 fixed (e0349df). Body: lines "as printed in the job log", `kpi.md` "the same figures as a table".
+  `gh run view 47699635701 --log | grep "comment-...: median"`: "comment-selection: median 17.5 ms, maximum 40 ms,
+  ratio 0.44 (met) [42 samples]", "comment-create: median 461.7 ms, maximum 1170 ms, ratio 0.39 (met) [27 samples]".
+  `cat evidence/kpi-47699635701.md`: a table with the same medians, maximums, ratios, results and sample counts.
+- D2 fixed (e0349df). Body: reports under `out/reports/perf/`, the scenario's raw report under `out/reports/probe/`.
+  test/reportPaths.ts: launch root `perf/runs/launch-<k>`, PERF547_REPORT `probe/perf-547.json`;
+  `cat evidence/perf-artifact-listing-47699635701.txt`: only `perf/...` and `probe/perf-547.json`.
+- D3 fixed (e0349df). CONTRIBUTING.md 29-31 and justfile `preflight`: real VS Code stages run on Linux and macOS only,
+  skipped on Windows. CI runs `ci-perf` (run 47699635701). Preflight comparison by stubbed test: carried from the pass
+  above. "unit tests prove that failure path": test/build/perfKpi.test.ts "--enforce fails on each KPI over its
+  maximum" asserts exit 1 and the OVER lines.
+- "No real run has exceeded a maximum" (e0349df): `gh run view` of the branch's dispatch runs: perf success at
+  d41d125, 7e4189d, b2020b7, 3fedaa5, e0349df; 8b1ae4c cancelled; the three failures at cfd1871 are the calibration
+  runs, whose log says "FAILED, comment-selection has no maximum, comment-create has no maximum", none over a maximum.
+- `gh pr checks 612` (e0349df): static, static-windows, security, viewer-graph, visual, visual-2, visual-3, visual-4,
+  visual-scope, report, checks pass; heavy jobs skipping.
+- The other statements of the body: carried from e0349df: judged "Held" in the pass above; no new unsupported claim
+  found on reading the whole body. No STALE or UNVERIFIED mark, no image, no role name as doer.
+
+No background task was started by this pass.
+
+VERIFIED
