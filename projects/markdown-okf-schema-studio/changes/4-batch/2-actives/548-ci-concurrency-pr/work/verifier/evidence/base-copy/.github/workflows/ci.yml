@@ -1,0 +1,926 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      heavy:
+        description: Also run the real VS Code jobs (integration in two parts of about 10 minutes each, acceptance in one shard per group of about 2 minutes each, and stress in two shards of about 8 minutes each)
+        type: boolean
+        default: false
+      toc_loop:
+        description: Rounds of the toc edit-toggle repro loop (real window, 0 = off, at most 40; the launch deadline is computed from the rounds and the steps, at most 30 minutes)
+        type: string
+        default: "0"
+      toc_delay_ms:
+        description: Upper bound of the random delay injected around the edit toggle in the toc loop
+        type: string
+        default: "0"
+      toc_steps:
+        description: Steps of a toc loop round, comma-separated among readme-html, toc, myst-blocks (empty means all three, in that order)
+        type: string
+        default: ""
+      toc_control:
+        description: Toc loop control, 1 closes the side bar before each step (0 or empty = off)
+        type: string
+        default: "0"
+      gallery:
+        description: Build the gallery and the site from the end-to-end reports (heavy only; false skips it)
+        type: boolean
+        default: true
+      stress_repeat:
+        description: Stress rounds per window, 1 to 100 (heavy only; empty means 11). Above about 220 scenario runs per window (rounds times scenarios), narrow stress_scenarios or the run exceeds the time limits
+        type: string
+        default: ""
+      stress_scenarios:
+        description: Comma-separated stress scenario names to loop (heavy only; empty means all)
+        type: string
+        default: ""
+      perf_547:
+        description: Measure comments on a large document in a real window (issue 547); the report is out/reports/probe/perf-547.json
+        type: boolean
+        default: false
+
+env:
+  STUDIO_NPM: npm --registry=https://registry.npmjs.org/
+  # One end-to-end campaign id per workflow run, shared by the visual, integration and acceptance
+  # jobs (visual in two parts); each job records its own real start time. The attempt number is left out on purpose: re-running
+  # only the failed jobs must keep the same id, or the report job would see two campaigns.
+  # Artifact names are the opposite: each ends with the attempt that uploaded it, because after
+  # "Re-run failed jobs" a download by a fixed name returned the attempt-1 artifact. A job whose
+  # artifact is consumed later announces the name in its `artifact` output; a job that is not
+  # re-run keeps its outputs, so a consumer always gets the newest attempt of each producer.
+  STUDIO_E2E_RUN_ID: ${{ github.run_id }}
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+          fetch-depth: 0
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      - run: just ci-static
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reports-static-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # The same static checks on Windows, so the build keeps working for Windows contributors. Its
+  # just recipes run with the Git for Windows shell of the runner (sh, bash and cygpath).
+  static-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+          fetch-depth: 0
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      - run: just ci-static
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reports-static-windows-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # The security scan of the committed files (just security-scan): detect-secrets, semgrep,
+  # plugin-scanner and the plugin manifest check, all from uv.lock. It needs no Node.js and no secret,
+  # and the export it scans holds the Git LFS pointer texts, so it fetches no LFS object.
+  security:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci security
+      - run: just ci-security
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reports-security-attempt-${{ github.run_attempt }}
+          path: out/reports/security/
+          if-no-files-found: warn
+
+  # Does this run need the visual stage? `just ci-visual-scope` prints `visual=true` or `visual=false`.
+  # A push to main and a dispatch are always `true`; a pull request is `true` only when it changes a
+  # path of scripts/visual-scope-paths.txt (what the visual stage reads). It decides and runs no check.
+  # A workflow-level `paths:` filter would report nothing for a skipped workflow and leave the required
+  # `checks` pending, so the filter is this job and `checks` accepts the skipped visual jobs. It needs
+  # only git and just, with the full history so that origin/<base> has a merge base with HEAD.
+  visual-scope:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    outputs:
+      visual: ${{ steps.scope.outputs.visual }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - id: scope
+        run: just ci-visual-scope >> "$GITHUB_OUTPUT"
+
+  # The first part of the visual stage. On a pull request it runs only in the visual scope (job "visual-scope").
+  visual:
+    needs: visual-scope
+    if: needs.visual-scope.outputs.visual == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    outputs:
+      artifact: e2e-visual-attempt-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      # Only the jobs "visual", "visual-2", "viewer-graph" and "gallery" install Ubuntu packages (just dev-ci visual);
+      # "visual" keeps their archives in a cache (the others only restore it) so a slow mirror cannot
+      # stall them. The key changes only when the package set changes.
+      # The key names the runner image (ImageOS, for example ubuntu24), so a new image release
+      # starts its own archive set. ImageOS is a runner variable, which the env context does not
+      # see until it is written to GITHUB_ENV.
+      - name: Name the runner image for the package cache
+        run: echo "RUNNER_IMAGE_OS=${ImageOS:-unknown}" >> "$GITHUB_ENV"
+      - name: Restore Ubuntu package archives
+        id: apt-archives
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/apt-archives
+          key: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}
+          restore-keys: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}-
+      - run: just dev-ci visual
+      - name: Save Ubuntu package archives
+        # Skipped when no archive was kept, or when the restored archives are exactly the ones this
+        # run used.
+        if: >-
+          hashFiles('.cache/apt-archives/*.deb') != '' &&
+          steps.apt-archives.outputs.cache-matched-key != format('apt-archives-visual-{0}-{1}-{2}-{3}',
+          runner.os, env.RUNNER_IMAGE_OS, runner.arch, hashFiles('.cache/apt-archives/*.deb'))
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/apt-archives
+          key: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}-${{ hashFiles('.cache/apt-archives/*.deb') }}
+      - run: just ci-visual 1
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e2e-visual-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # The second part of the visual stage, side by side with "visual", so that each stays inside its
+  # time budget. "report" merges the two parts. Like "visual", it runs on every push to main and every
+  # dispatch, and on a pull request only in the visual scope (job "visual-scope"); a plain `if`, so
+  # that when "visual-scope" fails both are skipped and `checks` fails on its result.
+  visual-2:
+    needs: visual-scope
+    if: needs.visual-scope.outputs.visual == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    outputs:
+      artifact: e2e-visual-2-attempt-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      # Like "gallery", this job only restores the Ubuntu package archives that the visual job saves.
+      # The key names the runner image (ImageOS, for example ubuntu24), so a new image release
+      # starts its own archive set. ImageOS is a runner variable, which the env context does not
+      # see until it is written to GITHUB_ENV.
+      - name: Name the runner image for the package cache
+        run: echo "RUNNER_IMAGE_OS=${ImageOS:-unknown}" >> "$GITHUB_ENV"
+      - name: Restore Ubuntu package archives
+        id: apt-archives
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/apt-archives
+          key: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}
+          restore-keys: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}-
+      - run: just dev-ci visual
+      - run: just ci-visual 2
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e2e-visual-2-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # The use case map overlap tests, the gallery link tests and the video gallery browser tests in Chromium:
+  # its own job, so that the visual jobs keep their time budget. Nothing consumes its reports, so it
+  # announces no artifact.
+  viewer-graph:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      # Like "gallery", this job only restores the Ubuntu package archives that the visual job saves.
+      # The key names the runner image (ImageOS, for example ubuntu24), so a new image release
+      # starts its own archive set. ImageOS is a runner variable, which the env context does not
+      # see until it is written to GITHUB_ENV.
+      - name: Name the runner image for the package cache
+        run: echo "RUNNER_IMAGE_OS=${ImageOS:-unknown}" >> "$GITHUB_ENV"
+      - name: Restore Ubuntu package archives
+        id: apt-archives
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/apt-archives
+          key: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}
+          restore-keys: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}-
+      - run: just dev-ci visual
+      - run: just ci-viewer-graph
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reports-viewer-graph-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # Does this push to main change the package version? The same test as tag-release (scripts/
+  # version.py): stress then blocks, and tag-release requires the heavy jobs to be green before it
+  # tags.
+  release-check:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    outputs:
+      bump: ${{ steps.bump.outputs.bump }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Detect a committed version change
+        id: bump
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: uv run --group release python scripts/version.py --bump-since "$BEFORE_SHA"
+
+  # Heavy: the real VS Code window tests. They run on every push to main and never on a pull
+  # request. Start them by hand on a branch with
+  # `gh workflow run ci.yml --ref <branch> -f heavy=true` (or "Run workflow" in Actions).
+  # Not part of `checks`. `!cancelled()`: release-check is skipped outside a push to main.
+  # Two parts that run side by side, `integration (1)` and `integration (2)` (`just ci-integration
+  # <part>`, about 10 minutes each): part 2 is the second launch of the trusted window, part 1 is
+  # everything else. A red part fails `needs.integration.result`, hence `report`. One job has one
+  # output for both parts, so `artifact` is a pattern; "Re-run failed jobs" re-runs the failed part
+  # only, and `report` keeps the newest attempt of each part (scripts/merge-integration-parts.mjs).
+  integration:
+    needs: release-check
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    outputs:
+      artifact: e2e-integration-*-attempt-*
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      # Below the job's 30 minutes: a hang cancels this step and the dump and upload steps still run.
+      # The X screen is wider than every emulated viewport (2400 px at most): input outside the real
+      # screen never reaches the webview (CR 326).
+      - run: xvfb-run --auto-servernum -s "-screen 0 2600x1440x24" just ci-integration "${{ matrix.part }}"
+        timeout-minutes: 20
+        env:
+          STUDIO_VIEWPORT_GUARD: strict
+      - name: Collect hang diagnostics
+        if: always()
+        run: just ci-hang-dump
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e2e-integration-${{ matrix.part }}-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # Heavy, like integration: the StRS use case paths accepted in real VS Code windows
+  # (test/integration/acceptance/), one shard per e2e group that has an acceptance file. A red or
+  # missing shard fails `report`, then `checks`. One job has one output for all its shards, so
+  # `artifact` is a pattern; "Re-run failed jobs" re-runs the failed shards only, and `report`
+  # keeps the newest attempt of each group.
+  acceptance:
+    needs: release-check
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # About twice the slowest shard's measured healthy duration (run 45766254331, trust-security:
+    # job 115 s, test step 77 s); never above 30 for the job and 20 for the test step.
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every group with an acceptance file, in the order of test/shared/e2eGroups.ts.
+        group: [trust-security]
+    outputs:
+      artifact: e2e-acceptance-*-attempt-*
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      # Below the job's 5 minutes, with the screen of the integration job (CR 326).
+      - run: xvfb-run --auto-servernum -s "-screen 0 2600x1440x24" just ci-acceptance "${{ matrix.group }}"
+        timeout-minutes: 3
+        env:
+          STUDIO_VIEWPORT_GUARD: strict
+      - name: Collect hang diagnostics
+        if: always()
+        run: just ci-hang-dump
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e2e-acceptance-${{ matrix.group }}-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # Heavy (with integration and acceptance): repeats the flake-prone and the new real-window scenarios (11
+  # rounds, in the trusted window then in the Restricted Mode window); a race that a single run
+  # passes by luck fails here. Its reports are not part of the e2e campaign.
+  # Two shards that run side by side, `stress (1)` and `stress (2)` (about 8 minutes each): they
+  # share the scenarios, never the rounds (test/shared/stressPlan.ts). A red shard fails
+  # needs.stress.result.
+  # Advisory: a red stress run flags a flake to fix (CI rule 12) but does not block merges. On a
+  # version change it blocks the release: continue-on-error is off, so the run turns red and
+  # needs.stress.result reports the failure to tag-release.
+  stress:
+    needs: release-check
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    continue-on-error: ${{ needs.release-check.outputs.bump != 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      - name: Run the stress rounds
+        env:
+          STUDIO_STRESS_REPEAT: ${{ inputs.stress_repeat || '11' }}
+          STUDIO_STRESS_SCENARIOS: ${{ inputs.stress_scenarios }}
+          STUDIO_STRESS_SHARD: ${{ matrix.shard }}
+          STUDIO_VIEWPORT_GUARD: strict
+        run: xvfb-run --auto-servernum -s "-screen 0 2600x1440x24" just ci-stress
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: stress-integration-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # Repro loop of the `toc` edit-toggle flake: `gh workflow run ci.yml --ref <branch> -f toc_loop=30
+  # [-f toc_delay_ms=300] [-f toc_steps=readme-html,toc,myst-blocks] [-f toc_control=1]`. Runs only
+  # when toc_loop > 0 (at most 40 rounds; the launch deadline is computed from the rounds and the
+  # steps, 26 minutes for 40 rounds of the three default steps, never above 30).
+  # A repro tool: it is not part of `checks` and does not gate merges. Failed rounds are counted
+  # and logged with the recorded toggle state; the job is red if any round failed.
+  toc-loop:
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.toc_loop != '' && inputs.toc_loop != '0' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      - name: Check the toc loop inputs
+        env:
+          TOC_LOOP: ${{ inputs.toc_loop }}
+          TOC_DELAY_MS: ${{ inputs.toc_delay_ms }}
+          TOC_STEPS: ${{ inputs.toc_steps }}
+          TOC_CONTROL: ${{ inputs.toc_control }}
+        run: |
+          if ! [[ "$TOC_LOOP" =~ ^[1-9][0-9]*$ ]] || (( TOC_LOOP > 40 )); then
+            echo "toc_loop must be an integer from 1 to 40 (0 = off), got '$TOC_LOOP'" >&2
+            exit 1
+          fi
+          if ! [[ "$TOC_DELAY_MS" =~ ^[0-9]+$ ]] || (( 10#$TOC_DELAY_MS > 2000 )); then
+            echo "toc_delay_ms must be an integer from 0 to 2000, got '$TOC_DELAY_MS'" >&2
+            exit 1
+          fi
+          if [[ -n "$TOC_STEPS" ]] && ! [[ "$TOC_STEPS" =~ ^(readme-html|toc|myst-blocks)(,(readme-html|toc|myst-blocks)){0,5}$ ]]; then
+            echo "toc_steps must be 1 to 6 comma-separated names among readme-html, toc, myst-blocks, got '$TOC_STEPS'" >&2
+            exit 1
+          fi
+          if [[ -n "$TOC_CONTROL" ]] && ! [[ "$TOC_CONTROL" =~ ^[01]$ ]]; then
+            echo "toc_control must be 0 or 1, got '$TOC_CONTROL'" >&2
+            exit 1
+          fi
+      # Below the job's 45 minutes, above the launch deadline (computed from the rounds and the
+      # steps, at most 30 minutes: 26 for 40 rounds of three steps): the watchdog writes its dump
+      # first, and a hang cancels this step so the dump and upload steps still run.
+      - run: xvfb-run --auto-servernum -s "-screen 0 2600x1440x24" just ci-toc-loop "$TOC_LOOP" "$TOC_DELAY_MS" "$TOC_STEPS" "${TOC_CONTROL:-0}"
+        timeout-minutes: 35
+        env:
+          STUDIO_VIEWPORT_GUARD: strict
+          TOC_LOOP: ${{ inputs.toc_loop }}
+          TOC_DELAY_MS: ${{ inputs.toc_delay_ms }}
+          TOC_STEPS: ${{ inputs.toc_steps }}
+          TOC_CONTROL: ${{ inputs.toc_control }}
+      - name: Collect hang diagnostics
+        if: always()
+        run: just ci-hang-dump
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: toc-loop-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  # Measure of comments on a large document (issue 547): `gh workflow run ci.yml --ref <branch>
+  # -f perf_547=true`. It sets no limit: the job is red only when the measure cannot be taken.
+  # It is not part of `checks` and does not gate merges.
+  perf-547:
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.perf_547 }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      # About twice a healthy run: this step took under 2 minutes and the job under 2 min 20 s (CI
+      # runs 45895473044, 45895477080, 45896724578). A hang cancels this step, below the job's 5
+      # minutes, so the dump and upload steps still run. This limit is below the 10-minute budget of
+      # the real-input step: the watchdog writes its own dump first only for a heartbeat silent for
+      # 90 seconds; another hang leaves what ci-hang-dump collects.
+      - run: xvfb-run --auto-servernum -s "-screen 0 2600x1440x24" just ci-perf-547
+        timeout-minutes: 4
+        env:
+          STUDIO_VIEWPORT_GUARD: strict
+      - name: Collect hang diagnostics
+        if: always()
+        run: just ci-hang-dump
+      - name: Publish reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: perf-547-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  report:
+    needs: [release-check, visual-scope, visual, visual-2, integration, acceptance]
+    if: ${{ !cancelled() && needs.visual-scope.outputs.visual == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    outputs:
+      artifact: studio-reports-attempt-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      - run: just dev-ci
+      # Each stage from the attempt that produced it: after "Re-run failed jobs" on integration,
+      # visual (not re-run) keeps its attempt-1 artifact and integration has a new one. `pattern`
+      # with an exact name, not `name`: a missing artifact (skipped or timed-out job) downloads
+      # nothing, and ci-report then says which stage is missing. The `if`: an empty pattern would
+      # download every artifact of the run (a job that never started has no outputs). The two visual
+      # parts merge into one tree, and ci-report merges their manifests. The integration parts are
+      # downloaded one folder per artifact, never merged, and ci-report merges them (the newest
+      # attempt of each part, scripts/merge-integration-parts.mjs).
+      - name: Download the visual stage reports
+        if: needs.visual.outputs.artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: ${{ needs.visual.outputs.artifact }}
+          path: out/reports/
+          merge-multiple: true
+      - name: Download the visual part 2 reports
+        if: needs.visual-2.outputs.artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: ${{ needs.visual-2.outputs.artifact }}
+          path: out/reports/
+          merge-multiple: true
+      - name: Download the integration stage reports
+        if: needs.integration.outputs.artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: ${{ needs.integration.outputs.artifact }}
+          path: out/ci-artifacts/integration/
+      # One folder per shard artifact, never merged: ci-report keeps the newest attempt of each
+      # group (scripts/select-acceptance-attempts.mjs).
+      - name: Download the acceptance stage reports
+        if: needs.acceptance.outputs.artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: ${{ needs.acceptance.outputs.artifact }}
+          path: out/ci-artifacts/acceptance/
+      # Without the heavy jobs the real VS Code stages are reported as skipped (visual only).
+      - run: just ci-report ${{ ((github.event_name == 'workflow_dispatch' && inputs.heavy) || needs.release-check.result == 'success') && 'all' || 'visual' }}
+      - name: Publish merged reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: studio-reports-attempt-${{ github.run_attempt }}
+          path: out/reports/
+          if-no-files-found: warn
+
+  gallery:
+    needs: [integration, report]
+    # The gallery and its README images need the real-window captures of the heavy jobs. It runs
+    # on a heavy dispatch unless `gallery` is false, and only when integration and report
+    # succeeded. `!cancelled()`: release-check, an ancestor through report, is skipped outside a
+    # push to main, and a plain `if` would inherit the implicit success() that is then false.
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.heavy && inputs.gallery && needs.integration.result == 'success' && needs.report.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - name: Fetch Git LFS objects
+        run: git lfs pull
+      - name: Verify Git LFS objects
+        run: git lfs fsck
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: 1.58.0
+      # The site build draws the social cards with Chromium, so this job sets up the visual stage.
+      # It only restores the Ubuntu package archives that the visual job saves.
+      - name: Name the runner image for the package cache
+        run: echo "RUNNER_IMAGE_OS=${ImageOS:-unknown}" >> "$GITHUB_ENV"
+      - name: Restore Ubuntu package archives
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/apt-archives
+          key: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}
+          restore-keys: apt-archives-visual-${{ runner.os }}-${{ env.RUNNER_IMAGE_OS }}-${{ runner.arch }}-
+      - run: just dev-ci visual
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.report.outputs.artifact }}
+          path: out/reports/
+      - run: just ci-gallery
+      - name: Publish gallery and site
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: studio-site-attempt-${{ github.run_attempt }}
+          path: out/site/
+          if-no-files-found: warn
+
+  # Stable aggregate name for branch protection: it depends on every required check job, the
+  # simulated ones. The real VS Code jobs are not among them, but on a push to main `report` merges
+  # the integration and acceptance stages, and on a version change tag-release requires every heavy
+  # job (CI rules 13 and 14). Every job of `needs` must succeed, with one exception: a pull request
+  # outside the visual scope (`visual-scope` says `false`) skips `visual`, `visual-2` and `report` on
+  # purpose, and then exactly those three may be `skipped`. A skip while the scope is `true`, a
+  # skipped job outside the three, and a failed `visual-scope` all fail.
+  checks:
+    needs: [static, static-windows, security, visual-scope, visual, visual-2, viewer-graph, report]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - name: Require every check job to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          VISUAL: ${{ needs.visual-scope.outputs.visual }}
+          VISUAL_RESULTS: ${{ needs.visual.result }} ${{ needs.visual-2.result }} ${{ needs.report.result }}
+        run: |
+          echo "job results: $RESULTS"
+          echo "visual jobs (visual, visual-2, report): $VISUAL_RESULTS; visual scope: ${VISUAL:-none}"
+          skipped=0
+          for result in $RESULTS; do
+            case "$result" in
+              success) ;;
+              skipped) skipped=$((skipped + 1)) ;;
+              *) exit 1 ;;
+            esac
+          done
+          [ "$skipped" = 0 ] && exit 0
+          # Skips are accepted only for a pull request out of the visual scope: the three visual jobs.
+          [ "$VISUAL" = "false" ] && [ "$VISUAL_RESULTS" = "skipped skipped skipped" ] && [ "$skipped" = 3 ] && exit 0
+          exit 1
+
+  tag-release:
+    needs: [checks, release-check, integration, acceptance, stress]
+    # `checks` runs even though the heavy jobs above it are skipped; a plain `if` carries an
+    # implicit success() that is false when any ancestor was skipped, so ask for the result.
+    # Without a version change, red checks skip this job. On a version change the job also runs when checks failed (an integration
+    # or acceptance failure fails report, then checks), so that every untagged version change says
+    # why in its summary; the tag step requires checks and every heavy job to be green.
+    if: ${{ !cancelled() && needs.release-check.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.checks.result == 'success' || needs.release-check.outputs.bump == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Refuse to tag a version change without a green heavy run
+        if: needs.release-check.outputs.bump == 'true' && !(needs.checks.result == 'success' && needs.integration.result == 'success' && needs.acceptance.result == 'success' && needs.stress.result == 'success')
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          INTEGRATION: ${{ needs.integration.result }}
+          ACCEPTANCE: ${{ needs.acceptance.result }}
+          STRESS: ${{ needs.stress.result }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "## Release not tagged"
+            echo
+            echo "This push changes the version, but the checks or the heavy run of this commit"
+            echo "were not green, so tagging was skipped (no tag, no release, no Pages deploy)."
+            echo
+            echo "- checks: $CHECKS"
+            echo "- integration: $INTEGRATION"
+            echo "- acceptance: $ACCEPTANCE"
+            echo "- stress: $STRESS"
+            echo
+            echo "Only this push can tag this version (a later push without a version change does"
+            echo "not). For a flake, re-run the failed jobs of this run (Re-run jobs > Re-run failed"
+            echo "jobs, or \`gh run rerun $RUN_ID --failed\`): this job re-runs with them and tags"
+            echo "when they pass, and Pages uses the reports of the newest attempt. If the failure is"
+            echo "a real bug, fix it and release a new version."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::Tagging skipped: checks or heavy run not green (checks: $CHECKS, integration: $INTEGRATION, acceptance: $ACCEPTANCE, stress: $STRESS)"
+          exit 1
+      - name: Tag a committed version bump
+        id: tag
+        if: needs.checks.result == 'success' && (needs.release-check.outputs.bump != 'true' || (needs.integration.result == 'success' && needs.acceptance.result == 'success' && needs.stress.result == 'success'))
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: uv run --group release python scripts/version.py --tag-before "$BEFORE_SHA"
+
+  # A dispatch, not a workflow_call: the Open VSX trusted publisher matches the token's workflow,
+  # which must be release.yml (a called workflow's token names ci.yml). A workflow_dispatch made
+  # with GITHUB_TOKEN starts a run, unlike a tag pushed with it. The same dispatch is the recovery.
+  release:
+    needs: tag-release
+    # Same reason as tag-release: do not inherit success() from the skipped heavy ancestors.
+    if: ${{ !cancelled() && needs.tag-release.result == 'success' && needs.tag-release.outputs.tag != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch Release VSIX with the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.tag-release.outputs.tag }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          gh workflow run release.yml --ref "$DEFAULT_BRANCH" -f tag="$TAG"
+          {
+            echo "## Release dispatched"
+            echo
+            echo "Release VSIX runs for $TAG on $DEFAULT_BRANCH (event workflow_dispatch):"
+            echo "$GITHUB_SERVER_URL/$GH_REPO/actions/workflows/release.yml"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Tags pushed with GITHUB_TOKEN do not trigger tag workflows, so deploy Pages from here.
+  pages:
+    # integration, acceptance and stress: to tell Pages that this run holds green heavy reports to
+    # reuse; report: the name of its merged reports artifact (newest attempt that ran report).
+    needs: [tag-release, integration, acceptance, stress, report]
+    # Same reason as tag-release: do not inherit success() from the skipped heavy ancestors.
+    if: ${{ !cancelled() && needs.tag-release.result == 'success' && needs.tag-release.outputs.tag != '' }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ needs.tag-release.outputs.tag }}
+      # A tag means a version change whose heavy jobs were green (tag-release); checked again here.
+      reports_from_caller: ${{ needs.integration.result == 'success' && needs.acceptance.result == 'success' && needs.stress.result == 'success' }}
+      reports_artifact: ${{ needs.report.outputs.artifact }}
