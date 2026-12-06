@@ -33,15 +33,17 @@ Grade: 3. CI workflow and report selection change; rolling back is a revert, but
 - [x] New or changed tests (they fail on the previous code): `integrationRunEnd.test.ts`, `runnerArgs`, `mergeIntegrationParts`, `test_ci_parts.py`, `test_select_e2e_run.py`
 - [x] Requirements: SwRS CORE-076 updated, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed at 4dc0835 (Windows: static and security stages only)
-- [x] Heavy dispatches at 4dc0835 (`-f heavy=true -f gallery=false`), runs 47692771922, 47692781064, 47692790566: every integration, stress, perf, visual and report job green, no `LAUNCH TIMEOUT`. Legs: part 1 7m59-8m12, part 2 7m53-8m52, part 3 3m21-3m31; part 1's trusted launch 423-424 s (under the 900 s deadline). Run 47692790566 ended red on `static-windows` alone (exit 1, no message in its log); that job passed in the other two runs and in the PR's own run. `report` merges the three parts; `stress (1)`/`(2)` ran "Collect hang diagnostics"; the `integration (2)` log has 99 `passed: real-input/<name>` lines.
+- [x] Local gates: `just check` passed at 85c757f (Windows: static and security stages only)
+- [x] Heavy dispatch at 85c757f (`-f heavy=true -f gallery=false`), run 47703676643: integration legs green (7m48, 8m25, 3m22), no `LAUNCH TIMEOUT`, part 1's trusted launch 422 s (under the 900 s deadline). `report` merged the three parts; `stress (1)`/`(2)` ran "Collect hang diagnostics" and hold the post-step dump; the `integration (2)` log has 99 `passed: real-input/<name>` lines; `perf` green. The run is red on `visual` alone.
+- [x] Repeated heavy runs, on the same two commits before the last rebase (head 4dc0835), runs 47692771922, 47692781064, 47692790566: every integration leg green, no `LAUNCH TIMEOUT`, trusted launch 423-424 s. Run 47692790566 ended red on `static-windows` alone.
 - [x] Review
-- [x] CI green at 4dc0835
+- [x] CI green at 85c757f (pull request checks)
 
 ## Known gaps
 
-- One heavy run ended red on `static-windows` alone, with no failure message in its log; the cause is unknown and the job passed in the other runs at this head.
+- The heavy dispatch at the current head is red on one `visual` test (a key-scroll timing assertion), not touched by this change; that job passes in the pull request checks.
+- The three repeated heavy runs were made before the last rebase; one heavy run was made at the current head.
 - The gallery and site built from three parts are not proven in CI: no heavy dispatch ran with the default `gallery`.
-- An earlier head had two red heavy runs from unrelated step timeouts (`preview-editing` relative link fragment; `checkbox-toggle` webview). They are not caused by this change and are not fixed here.
+- Other heavy runs on earlier heads were red on unrelated step failures (`preview-editing`, `checkbox-toggle`, `stock-coexistence`, one `static-windows` job with no message), not fixed here.
 - The reload-campaign hang: the original run's campaign had passed and the runner stayed alive after it, so the fix is an explicit exit after the manifest plus a root-process-gone watchdog; the leaked-download cause is inferred, not reproduced.
 - The older single-artifact `e2e-integration` run layout is still accepted by run selection.
