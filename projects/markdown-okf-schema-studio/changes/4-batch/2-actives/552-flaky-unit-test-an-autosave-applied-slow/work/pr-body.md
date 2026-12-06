@@ -25,10 +25,10 @@ Grade: 1. One test file; a `git revert` restores the previous tests.
 - [x] New or changed tests: both tests rewritten on a gate and mock timers; the previous tests failed under a stall
 - [x] Requirements: No behaviour change (`SwRS-MDOKFSTUDIO-LIFE-173#S1` and `#S2` keep the same tests and markers)
 - [x] Changelog: No user-facing change
-- [x] Race reproduced and gone (verified at 03f310f, same diff at 83caa59): two 100 ms stalls inside `settle()` make both tests fail at the base with `no save  1 !== 0` (the incident's message); with the change the same stall passes 9 of 9. Never opening the gate fails both tests on the saved-text checks, not on the "no save" assertions.
+- [x] Race reproduced and gone (verified at 03f310f, same diff at c190b7f): two 100 ms stalls inside `settle()` make both tests fail at the base with `no save  1 !== 0` (the incident's message); with the change the same stall passes 9 of 9. Never opening the gate fails both tests on the saved-text checks, not on the "no save" assertions.
 - [x] Local gates: `just check` passed (unit, requirements-lint, markers, exports, boundaries); `saveCommand.test.js` run 50 times in a row: 50 passes
-- [x] Review: inspector approved round 1 at 83caa59 (carried from 7078fc6, the same diff rebased)
-- [ ] CI green
+- [x] Review: inspector approved round 1 (at 7078fc6; the same diff, rebased to c190b7f)
+- [x] CI green: `gh pr checks 616` at c190b7f: static, static-windows, security, viewer-graph, visual-scope pass; heavy jobs skipped by design
 
 ## Known gaps
 
