@@ -1,0 +1,6 @@
+test: evaluate the CI concurrency group without dynamic execution
+
+The check that guards the pull request concurrency group no longer runs
+dynamic code, so the security scan stays green.
+
+Assisted-by: Claude:Sonnet-5.5
