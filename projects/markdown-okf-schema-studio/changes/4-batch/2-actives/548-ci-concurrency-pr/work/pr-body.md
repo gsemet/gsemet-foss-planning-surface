@@ -41,15 +41,16 @@ Grade: 3 (CI workflow). A mistake in the expression could cancel runs that must 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the new tests failed on the previous `ci.yml` (no `concurrency`) and pass now.
-- [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-076 updated (scenario S13), tests marked `@tests_req SwRS-MDOKFSTUDIO-CORE-076#S13`, `just requirements-update` run
-- [ ] Changelog: No user-facing change
-- [ ] Local gates: `just release-tests` (525 passed), `just check`, okfreq validate with `--check-links`
-- [ ] Review
-- [ ] CI green
-- [ ] On GitHub: a second push while the first run is in progress shows the first head's run `cancelled` and the second head's run completing with `checks` green (run ids to quote here)
+- [x] New or changed tests (they fail on the previous code): 8 of the 10 new tests fail on the previous `ci.yml` (no `concurrency`); the other 2 guard what must stay true and pass on both.
+- [x] Requirements: SwRS-MDOKFSTUDIO-CORE-076 updated (scenario S13), tests marked `@tests_req SwRS-MDOKFSTUDIO-CORE-076#S13`, `just requirements-update` run, `okfreq validate --check-links` passes
+- [x] Changelog: No user-facing change
+- [x] Local gates: `just check` passed at 2097059 (includes the security scan and `just release-tests`)
+- [x] Review: inspector approved the change at 4ac6ce7 (round 1) and the test fix at 4ac6ce7 plus working tree (round 2), committed as 2097059
+- [x] CI green: all checks pass or skipped by design at 2097059 (run 47679635873)
+- [ ] On GitHub, a second push while the first run is in progress shows the first head's run `cancelled`: not exercised yet (see Known gaps)
 
 ## Known gaps
 
+- Not verified: the real cancellation of a superseded run. The first run (head 4ac6ce7) had already ended when the second head was pushed, so no run shows `cancelled`. The expression and its cancel flag are proved by the tests for every case of the table; the first push to this branch while a run is in progress will show it.
 - The re-run limit above is accepted and not guarded.
-- `just preflight` is not run locally on this branch; CI runs the other stages.
+- The new tests live in `test/build/test_ci_concurrency.py`, not `test_workflows.py`, which is at the size limit.
