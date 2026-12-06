@@ -27,6 +27,7 @@ check-requirement-ids: FAILED
 - `scripts/check_requirement_ids.py`: Git only, reads local refs (as fresh as the last `git fetch`); skips refs already in the branch's history and commits copied from it.
 - `test/build/test_requirements_log.py`, `test/build/test_check_requirement_ids.py`: scratch repositories, a real `git rebase`, the repository's own `.gitattributes` and log.
 - Guidelines: "Log headings" of the requirements project guidelines, the stacked-PR guideline and `AGENTS.md` say how it works.
+- `docs/how-we-test.md` names the log check among the commands of `just requirements-lint`; `test/build/test_check_runner.py` stubs `requirements-ids-check` in its scratch project and asserts it runs right after the merge-commit check.
 - First run of the normaliser on the shipped log: one change, a missing blank line before `### Restricted Mode shows images` in `requirements/tiers/log.md`.
 
 ## Impacts
@@ -42,6 +43,15 @@ Known gaps:
 - A line both branches edited keeps both versions after the rebase (union) and is fixed by hand; the guideline says so.
 - A branch stacked on an earlier version of this one, whose copied commits were since changed, is not recognised as a copy and is reported as a collision; the fix is to restack the upper branch.
 - GitHub's own merge need not honour `merge=union`; local rebases do.
+- `docs/how-we-test.md` says the log can be left out of shape "after a merge"; branches here are updated by rebase.
+
+## Autonomous decisions
+
+- Mechanism: Git's `merge=union` on the log plus a normaliser; GitHub's own merge need not honour it.
+- The collision check reads `origin/main` and every `origin/chantier/*` branch from local refs, and runs in `just ci-static`, not in `just check`.
+- No requirement (SwRS) for these checks: they guard the development process, not a behaviour of the extension.
+- A line edited on both branches is documented as a limit, not detected.
+- A stacked branch whose copied commits were since changed may be reported as a collision: accepted, rather than comparing file contents.
 
 ## Test plan
 
