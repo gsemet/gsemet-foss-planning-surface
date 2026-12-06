@@ -1,6 +1,6 @@
-feat: refuse a performance report that lists a KPI twice
+test: keep the performance page test clear of the secret scan
 
-A broken report now stops the site build with its reason instead of
-showing only one of the two entries.
+The example commit of the test no longer reads as a leaked secret, so
+the security check passes.
 
 Assisted-by: Claude:Sonnet-5.5
