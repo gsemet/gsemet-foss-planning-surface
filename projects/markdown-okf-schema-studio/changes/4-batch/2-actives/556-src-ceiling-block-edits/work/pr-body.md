@@ -33,7 +33,7 @@ public saveDocument(preview: PreviewSession): Promise<void> {
 
 ## Changes
 
-- The moved code is unchanged: `git diff --color-moved` shows it as moved lines (the state block, about 75 lines, and the seven wait methods, about 90 lines); the added lines are the new headers, the imports, the `waits` field and the seven delegates.
+- The moved code is unchanged: `git diff --color-moved` shows it as moved lines (the state block and the seven wait methods); the added lines are the new headers, the imports, the `waits` field and the seven delegates.
 - New `src/session/features/blockEditState.ts`: `ActiveBlockEdit`, `EditState` and `createEditState`, moved as is.
 - New `src/session/features/editWaits.ts`: class `EditWaits` with `deferWhileEditing`, `deferPageWork`, `watchPageEditor`, `trackPendingSave`, `settleHostEdits`, `saveDocument` and `flushPageEdits`, bodies moved unchanged.
 - `src/session/features/blockEdits.ts`: keeps the controller, holds an `EditWaits` field and delegates the seven methods to it.
