@@ -62,10 +62,11 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check` passed (unit: 6025 tests, 0 fail, 4 skipped; release tests: 583
-      passed); `just preflight` passed (static and security stages on Windows)
-- [ ] Review
+- [x] Local gates: `just check` passed (unit: 6025 tests, 0 fail, 4 skipped; release tests: 583
+      passed); `just preflight` passed at 253ce71 (static and security stages on Windows)
+- [x] Review at cf61084 plus the changes committed as 253ce71
 - [ ] CI green
+- [ ] Linux real-window jobs (on-demand run of `ci.yml` with `heavy=true`): not run yet
 
 Windows runs, one VS Code window at a time:
 
@@ -88,3 +89,5 @@ Windows failures found on the way, not fixed here:
   remain blocked" checks prove nothing on Windows.
 - Intermittent `ENOTEMPTY` or `EPERM` when removing temporary folders.
 - The reload suite still uses `/tmp`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
