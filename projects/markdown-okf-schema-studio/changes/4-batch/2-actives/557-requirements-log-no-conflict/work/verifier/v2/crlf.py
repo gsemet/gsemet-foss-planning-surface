@@ -20,7 +20,7 @@ def run(label, data):
         after = log.read_bytes()
         crlf = after.count(b"\r\n")
         print(f"{label} {args or ['write']}: exit {p.returncode} | {(p.stdout + p.stderr).strip()} | "
-              f"written {before != after} | CRLF {crlf} bare LF {after.count(10.to_bytes(1)) - crlf} | "
+              f"written {before != after} | CRLF {crlf} bare LF {after.count(bytes([10])) - crlf} | "
               f"same text as shipped {after.replace(b'\r\n', b'\n') == shipped}")
 
 
