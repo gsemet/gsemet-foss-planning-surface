@@ -35,7 +35,7 @@ Grade: 2. CI tooling only; a plain revert restores the previous behaviour. A ste
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just release-tests` 520 passed; `just ci-static windows`; `just ci-static unknown`
+- [x] Local gates: `just release-tests` (548 passed), `just ci-static windows` passed, `just ci-static unknown` refused
 - [ ] Review
 - [ ] CI green
 
@@ -44,3 +44,5 @@ Grade: 2. CI tooling only; a plain revert restores the previous behaviour. A ste
 - CI duration figures come from the first CI run.
 - The Windows run of the Sphinx contract test never loads the source-origins map (backslashes in JSON); a separate change.
 - `timeout-minutes: 20` of `static-windows` is left as is.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
