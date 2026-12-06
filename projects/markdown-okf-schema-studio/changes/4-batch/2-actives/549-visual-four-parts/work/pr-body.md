@@ -34,7 +34,7 @@ Measured on this branch's two first runs (the pull request run, then a `workflow
 | `visual-3` | 4m52 | 4m00 |
 | `visual-4` | 5m34 | 4m53 |
 
-Capture time per part in the PR run: 156 s, 239 s, 192 s, 247 s (`report` prints four `visual part N: passed` lines). Critical path from the start of `visual-scope` to the end of `checks`: about 6m20 in the dispatch run (visual-scope 10 s, slowest part 5m19, report 45 s), against 476 to 691 s for the last 30 pull requests; the 6-minute target is a measurement, not a pass criterion. No other consecutive split has a slowest part more than 30 s smaller, so the split from run 47632307349 is kept. A heavy run made before this change holds two visual artifacts and no longer qualifies as the source of the Pages reports.
+Capture time per part in the PR run: 156 s, 239 s, 192 s, 247 s (`report` prints four `visual part N: passed` lines). Visual critical path from the start of `visual-scope` to the end of `report`: about 6m20 in the dispatch run (visual-scope 10 s, slowest part 5m19, report 45 s); `checks` then ends when `static-windows` does (about 12m in that run), which this change does not touch, against 476 to 691 s for the last 30 pull requests; the 6-minute target is a measurement, not a pass criterion. No other consecutive split has a slowest part more than 30 s smaller, so the split from run 47632307349 is kept. A heavy run made before this change holds two visual artifacts and no longer qualifies as the source of the Pages reports.
 
 ## Blast radius
 
@@ -42,9 +42,9 @@ Grade: 3 (CI). A plain revert restores two parts.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates: `just check` (15 steps), `just requirements-lint`
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS-MDOKFSTUDIO-CORE-076 updated, markers in tests, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [x] Local gates at ea90f05: `just check` (15 steps), `just requirements-lint`, `just preflight` (static and security stages on Windows)
+- [x] Review (inspector approved at 8d44f0b diff, committed as ea90f05)
+- [x] CI green at ea90f05 (pull request run and dispatch run)
