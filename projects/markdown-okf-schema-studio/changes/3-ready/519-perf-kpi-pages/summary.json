@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "title": "The site shows the performance KPI scores of the latest heavy run",
-  "summary": "Specified for batch-09 above perf-kpi-real-window-tests: perf report into studio-reports (report, ci-report), Pages reuse needs perf (pages, select_e2e_run.py), a Performance page (median ms, maximum, ratio, met) with a header link, a new CORE SwRS, CORE-076 and CORE-086. No open question.",
+  "summary": "Rewritten on main 8d44f0bf, stacked on CR-518: perf report into studio-reports (report, ci-report), Pages reuse needs perf, a Performance page (median ms, maximum, ratio, met) linked in the header, a new CORE SwRS, CORE-076 and CORE-086. 3 rounds. 3 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "92e9c40157440546d4242b04aed9d25448bb9c59cb5a005fa70ed78e70386729",
-    "02-answers.md": "8cf367f589f5514f24be06924b795d7b428319e4e10e6fc7f346a988f9e4200a",
-    "03-change-spec.md": "3051a6515e04b4bb7b753aaecb50ba25a57acbb3d0e1af22ba467b1029cb9d04",
+    "01-intent.md": "8b5e10acbed672824c0ce3618d9b67258f740a2da469fdc64db37b11c572f78e",
+    "02-answers.md": "bd015e62691ced00bafdd8347850ac70c59bf3286d797ad8b21d19def1fc8df1",
+    "03-change-spec.md": "7753faf40edc979e414fd6a0efab2aea473d17791338e18f52fb1314c799c69c",
     "intake/from-split-spec.md": "200a1c09357193dd27cb335d5ece4969190304c9153837ef087f543e9d3ddcd9",
     "intake/request.md": "7b012f4b94e2e42b5da4971fc392ed036488dad33ea152ef7e28a1ab17a8d641"
   },
-  "summarized": "2026-11-26T19:50:00Z"
+  "summarized": "2026-12-06T16:21:14Z"
 }
