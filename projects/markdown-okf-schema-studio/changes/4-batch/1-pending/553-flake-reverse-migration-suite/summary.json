@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Stabilise the reverse-migration suite, proved by stress repetition",
+  "summary": "Spec revised with the CoS answers. Only red: run 47306965721. Fix at the proved cause, preferably a test wait on VS Code config events and inspect, no src change. Proof: 30 fresh launches on demand in stress, stacked after integration-three-parts. 2 questions: which shard, time fit.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "352bffb5f60db1190aa8e38e33fa80433ee636cd34ba925564d8434cfa8b68e1",
+    "03-change-spec.md": "6277e5625111bfe7623dcb2944476c8bdee9adece2ae8aeaf190c9b35c057315",
+    "intake/request.md": "34d008e21dc5634900e6d280ab2727737894a6d74674ca236b4ce93524ec412b"
+  },
+  "summarized": "2026-12-06T16:41:30Z"
+}
