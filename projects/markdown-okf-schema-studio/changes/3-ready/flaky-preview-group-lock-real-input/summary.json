@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Fix the flaky user-lock case of the preview group lock real-input test",
+  "summary": "Specified from the intake (no grill answers): find the cause of RI-T39 case (f) failing on main (run 45853781390), fix it in the product unlock or the test, add diagnostics, prove by stress. Open: grill needed?, stress placement, round count.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "c577498e0ba165276e6b5f7fb5ca96de1b2eb98fdda061801f220fabf19bfcc8",
+    "intake/request.md": "9d45bb49204080a60ab3d1007ea662a6ea2e9311771a54707b80aac769a72756"
+  },
+  "summarized": "2026-12-06T16:49:11Z"
+}

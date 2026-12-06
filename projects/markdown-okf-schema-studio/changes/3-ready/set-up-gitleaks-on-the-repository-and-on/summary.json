@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Run gitleaks on the committed files, the bundles and the VSIX",
+  "summary": "Spec written from the request alone (no grill answers): pinned gitleaks in security-scan and the security job, on HEAD's files and the unpacked VSIX, allowances with reasons. Six open questions; Q1 blocks: no gitleaks on PyPI/npm, so a pinned binary needs a constitution exception.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "b2b2d61ceffcd7e972fc8f34842c7bc51cdcd88bf264e75417e5b2aa80d23513",
+    "intake/request.md": "cf4243f5e8b11907c047e785a08dbed132960d40e71b57b3965729508e675e02"
+  },
+  "summarized": "2026-12-06T16:48:22Z"
+}

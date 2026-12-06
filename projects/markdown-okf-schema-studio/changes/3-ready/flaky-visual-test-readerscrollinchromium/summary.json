@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Make readerScrollInChromium prove its window on every CI run",
+  "summary": "Specified: prove the one-frame window from the order of events, not from the hold (the failed CI trace hit it), and repeat a missed attempt up to 3 times inside the test; behaviour checked once. Test and verification notes only. 4 open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "d352ff1b3be89bbb8e7b8feedae1030e38185eb3f12e38108706e090e10cc7e9",
+    "intake/request.md": "15e1bcd2ca9c1d86de3ce3b4a2db78df48912fe5d269e47bf1bb8445b8ee17af"
+  },
+  "summarized": "2026-12-06T16:49:22Z"
+}

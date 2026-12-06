@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Local performance KPI command, and real-window tests on Windows",
+  "summary": "Spec written: diagnose and fix the Windows failures of npm run test:integration and test:acceptance (merged CR), then add just perf-kpi (ci-perf compare, never fails on a maximum). Based on CR-518. 3 rounds. 6 open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "7ce3186dc09ab59eb0851c008dba94e0df9b3360e14cbb1d9cada13a27d0faa5",
+    "intake/request.md": "699ae524331b910e3d3e903da63605880b29b48c93457c4db9cb5e717e432d68"
+  },
+  "summarized": "2026-12-06T16:48:10Z"
+}
