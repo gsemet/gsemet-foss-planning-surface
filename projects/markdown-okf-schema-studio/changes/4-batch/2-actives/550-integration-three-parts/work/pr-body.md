@@ -43,7 +43,7 @@ Grade: 3. The CI workflow, both test runners and the report's run selection chan
 - [x] New or changed tests at 0210e91: split and merge unit tests 36/36, `test_ci_parts.py`, `test_workflows.py` and `test_select_e2e_run.py` 199 passed (`integrationRunEnd.test.ts` covers modules new here)
 - [x] Requirements at 0210e91: SwRS CORE-076 updated, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at 0210e91: `just preflight` passed (on Windows it runs the static and security stages only)
+- [x] Local gates at 0210e91: `just preflight` passed (on Windows it runs the static and security stages only): 6013 unit tests passed, 8 skipped, 0 failed; 585 release tests passed
 - [x] Three heavy runs at 0210e91 (`-f heavy=true -f gallery=false`): no `LAUNCH TIMEOUT`; in each, `report` merged the three parts, both `stress` legs hold the post-step hang dump, and `integration (2)` logged 99 passed and 0 failed real-input lines
 
 | Run | Result | `integration` (1) / (2) / (3) | Part 1 trusted launch |
@@ -52,7 +52,7 @@ Grade: 3. The CI workflow, both test runners and the report's run selection chan
 | 47708793838 | green | 7m56 / 9m25 / 3m28 | 410 s |
 | 47708805986 | red: `acceptance (trust-security)` | 7m51 / 8m49 / 3m57 | 422 s |
 
-- [x] Review: approved at 4dc0835, carried over clean rebases with identical commits
+- [x] Review: approved at 0210e91 (carried from 4dc0835)
 - [x] CI green at 0210e91 (pull request checks)
 
 ## Known gaps

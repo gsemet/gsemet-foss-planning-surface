@@ -1,0 +1,3 @@
+# Flaky tests seen by batch-12 Drivers
+
+Seen once each by batch-12 Drivers (reported by the Foreman), not fixed: acceptance trust-001-s1-restricted-edit 'the file does not hold the edit' (run 47708805986 at 0210e91, CR-550); key-scroll or timing flakes in preview-editing, checkbox-toggle, stock-coexistence, readerScrollInChromium (CR-550; some may be covered by CR-560 and CR-564); on Windows, clip-kit makeRepository EPERM and a commentInContainerInChromium image test timeout (CR-519).

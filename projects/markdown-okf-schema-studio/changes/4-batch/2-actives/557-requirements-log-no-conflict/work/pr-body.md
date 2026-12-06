@@ -60,6 +60,6 @@ Known gaps:
 - [x] Changelog: No user-facing change
 - [x] Local gates (Windows, at cf6b9e6): `just preflight` (static and security stages; 596 release tests passed, 6008 unit tests passed, 8 skipped), `just requirements-ids-check` (passed, 0 ids added, 22 refs compared), `just requirements-update` (log unchanged)
 - [x] Review at cf6b9e6
-- [ ] CI green (the first run proves `requirements-ids-check` in the Linux and Windows static jobs)
+- [x] CI green at cf6b9e6 (`requirements-ids-check` passes in the Linux and Windows static jobs; heavy jobs skipped on a pull request)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

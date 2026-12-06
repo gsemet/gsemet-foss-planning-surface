@@ -71,6 +71,17 @@ Not run: `okfreq retire` on Linux.
    - The "CI green" box is unchecked although CI is now green at the head: to update, not a failure.
 8. "Tests fail on the previous code" for the two scripts and `ci-static`: carried from d48bfef: both scripts and the target are still absent from the base (`git diff origin/main..HEAD` adds them).
 
+## Description pass (posted body, judged at cf6b9e6)
+
+Only the posted description was checked; no test or build was run. Head unchanged: `git rev-parse HEAD` and `headRefOid` are cf6b9e6230b0226476adf1da42fcafd1c8e387a8; base origin/main 73b10426; `git status --porcelain` empty.
+
+- `diff --strip-trailing-cr verifier/evidence/v2-pr-body.md <(gh pr view 624 --json body -q .body)`: besides the saved file's title line, one line differs, the CI box: `- [x] CI green at cf6b9e6 (`requirements-ids-check` passes in the Linux and Windows static jobs; heavy jobs skipped on a pull request)`. Copy: `verifier/evidence/v3-pr-body.md`. Claim 7 above is carried for the rest: same body, same head.
+- CI box: `gh pr checks 624`: `checks`, `report`, `security`, `static`, `static-windows`, `viewer-graph`, `visual`, `visual-2`, `visual-3`, `visual-4`, `visual-scope` pass; `acceptance`, `integration`, `stress`, `perf`, `toc-loop`, release and gallery jobs skipping.
+- `gh run view --job <id> --log` for `static` (146267746786) and `static-windows` (146267747134): both `HEAD is now at d3e846a7 Merge cf6b9e62... into 73b10426...`, `check-requirement-ids: passed (0 ids added, 9 refs compared)`, `ci-static: passed`.
+- `git diff --stat origin/main..HEAD`: the same 12 files as claim 7.
+- Body grep for images, folds, `STALE`, `UNVERIFIED` and role names: no match.
+- Review box: `chantier log CR-557`: `move c684cda..cf6b9e6 (conflict) inspector approved at cf6b9e6230b0226476adf1da42fcafd1c8e387a8`.
+
 ## Open
 
 Nothing pending on the forge. Not run: heavy CI jobs (skipped on a pull request), `just requirements-report` on its own (part of the green `static` job).
