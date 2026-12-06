@@ -55,9 +55,11 @@ Known gaps:
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): `test/build/test_requirements_log.py`, `test/build/test_check_requirement_ids.py`, and the `ci-static` step order in `test/build/test_check_runner.py`
 - [x] Requirements: No behaviour change (these checks guard the development process; no SwRS)
 - [x] Changelog: No user-facing change
-- [ ] Local gates: <!-- filled before the first push -->
-- [ ] Review
-- [ ] CI green
+- [x] Local gates (Windows, at d48bfef): `just preflight` (static and security stages; 572 release tests passed, 5990 unit tests passed, 8 skipped), `just requirements-ids-check` (passed, 0 ids added, 19 refs compared), `just requirements-update` (log unchanged)
+- [x] Review at d48bfef
+- [ ] CI green (the first run proves `requirements-ids-check` in the Linux and Windows static jobs)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
