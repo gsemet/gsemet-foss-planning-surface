@@ -23,7 +23,18 @@ Figures come from run 47632307349 (the newest green push run of `main` given for
 
 ## Impacts
 
-Runner time grows by about 3 minutes per run in the visual scope; the critical path is expected near 6 minutes (measured figures to be added from the CI runs). No user-visible change.
+Runner time grows by about 3 minutes per run in the visual scope. No user-visible change.
+
+Measured on this branch's two first runs (the pull request run, then a `workflow_dispatch` run):
+
+| Job | PR run | Dispatch run |
+| --- | --- | --- |
+| `visual` (part 1) | 4m19 | 4m25 |
+| `visual-2` | 5m23 | 5m19 |
+| `visual-3` | 4m52 | 4m00 |
+| `visual-4` | 5m34 | 4m53 |
+
+Capture time per part in the PR run: 156 s, 239 s, 192 s, 247 s (`report` prints four `visual part N: passed` lines). Critical path from the start of `visual-scope` to the end of `checks`: about 6m20 in the dispatch run (visual-scope 10 s, slowest part 5m19, report 45 s), against 476 to 691 s for the last 30 pull requests; the 6-minute target is a measurement, not a pass criterion. No other consecutive split has a slowest part more than 30 s smaller, so the split from run 47632307349 is kept. A heavy run made before this change holds two visual artifacts and no longer qualifies as the source of the Pages reports.
 
 ## Blast radius
 
