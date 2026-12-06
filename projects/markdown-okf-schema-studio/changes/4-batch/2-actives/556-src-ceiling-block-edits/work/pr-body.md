@@ -55,3 +55,5 @@ Grade: **1**. The code is moved, not rewritten; a plain `git revert` restores th
 - [x] Local gates: `just dev`, `just requirements-update`, `just requirements-lint`, `just check` pass at the working tree of the first round
 - [ ] Review
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
