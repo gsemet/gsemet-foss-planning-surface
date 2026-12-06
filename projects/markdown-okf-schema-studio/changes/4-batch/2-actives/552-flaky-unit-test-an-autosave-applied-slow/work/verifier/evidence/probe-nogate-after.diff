@@ -1,0 +1,22 @@
+diff --git a/test/session/saveCommand.test.ts b/test/session/saveCommand.test.ts
+index fa92f78d..7d2dc521 100644
+--- a/test/session/saveCommand.test.ts
++++ b/test/session/saveCommand.test.ts
+@@ -143,7 +143,7 @@ test("CR 312: an autosave applied slowly is in the document when the save runs,
+   assert.equal(f.saves.length, 0, "the edit is not applied yet: no save");
+   await tickPolls(t, 10);
+   assert.equal(f.saves.length, 0, "the save waits for the edit, not for a time");
+-  editGate.open();
++  t.mock.timers.tick(2000);
+   await settle();
+   await tickPolls(t, 2);
+   await request;
+@@ -179,7 +179,7 @@ test("CR 312: a frontmatter save still being applied is in the document when the
+   assert.equal(f.saves.length, 0, "the tracked save is not applied yet: no save");
+   await tickPolls(t, 10);
+   assert.equal(f.saves.length, 0, "the save waits for the tracked save, not for a time");
+-  editGate.open();
++  t.mock.timers.tick(2000);
+   await settle();
+   await tickPolls(t, 2);
+   await request;

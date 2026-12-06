@@ -23,7 +23,7 @@ src/page/features/
 
 ## Impacts
 
-No visual change and no behaviour change; only types moved, which the bundler erases.
+No visual change and no behaviour change; only types moved, which compilation erases.
 
 ## Blast radius
 
@@ -35,5 +35,5 @@ Grade: **1**. Type-only move in three files; a plain `git revert` restores the p
 - [x] Requirements: No behaviour change (the file carries no marker)
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` (all 15 steps pass) at the pushed head; the emitted JavaScript of base and head differs only in `pageRuntime.js` (header comment) and the two new type-only modules
-- [x] Review: inspector approved round 1 at 439ecb2
+- [x] Review: inspector approved round 1 at 439ecb2 (carried from 7078fc6)
 - [ ] CI green

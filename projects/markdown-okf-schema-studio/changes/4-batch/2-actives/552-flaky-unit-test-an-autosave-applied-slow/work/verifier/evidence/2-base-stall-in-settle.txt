@@ -1,0 +1,19 @@
+✔ CR 312: with no focused preview the save command does nothing (10.2941ms)
+✔ CR 312: the save command asks the focused page, and its save request saves the document (3.5427ms)
+✖ CR 312: an autosave applied slowly is in the document when the save runs, and the editor stays open (203.6762ms)
+✔ CR 312: an autosave that arrives while another is applied is saved too (114.9912ms)
+✖ CR 312: a frontmatter save still being applied is in the document when the save runs (201.6559ms)
+✔ CR 312: a page that is not ready, or cannot be reached, has nothing to flush: the document is saved at once (0.9364ms)
+✔ CR 312: a save that never reaches the document ends the wait, and the document is saved (1501.4516ms)
+✔ CR 312: a page that never answers: the host saves after the bounded wait (1612.3892ms)
+✔ CR 312: an answer in time cancels the fallback: one save only (1614.9893ms)
+ℹ tests 9
+ℹ pass 7
+ℹ fail 2
+✖ failing tests:
+✖ CR 312: an autosave applied slowly is in the document when the save runs, and the editor stays open (203.6762ms)
+  AssertionError [ERR_ASSERTION]: the edit is not applied yet: no save
+  1 !== 0
+✖ CR 312: a frontmatter save still being applied is in the document when the save runs (201.6559ms)
+  AssertionError [ERR_ASSERTION]: the tracked save is not applied yet: no save
+  1 !== 0

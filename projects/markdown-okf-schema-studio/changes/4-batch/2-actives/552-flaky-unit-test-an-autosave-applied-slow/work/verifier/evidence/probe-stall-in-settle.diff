@@ -1,0 +1,32 @@
+diff --git a/test/session/saveCommand.test.ts b/test/session/saveCommand.test.ts
+index e3305a1f..7b3a7f6b 100644
+--- a/test/session/saveCommand.test.ts
++++ b/test/session/saveCommand.test.ts
+@@ -19,8 +19,11 @@ import { PreviewSession } from "../../src/session/previewSession";
+ const MARKDOWN = "# Title\n\nFirst paragraph.\n\nSecond paragraph.\n";
+ const delay = (ms: number): Promise<void> => new Promise<void>((resolve) => setTimeout(resolve, ms));
+ 
++let stallNext = false;
+ async function settle(): Promise<void> {
+   for (let index = 0; index < 20; index += 1) {
++    if (stallNext && (index === 1 || index === 2)) { const end = process.hrtime.bigint() + 100_000_000n; while (process.hrtime.bigint() < end) { /* probe */ } }
++    if (index === 3) stallNext = false;
+     await new Promise<void>((resolve) => setImmediate(resolve));
+   }
+ }
+@@ -119,6 +122,7 @@ test("CR 312: an autosave applied slowly is in the document when the save runs,
+   const f = fixture({ editDelayMs: 60 });
+   void f.typeInto("Second paragraph, typed.\n");
+   const request = f.send("previewSaveRequest");
++  stallNext = true;
+   await settle();
+   assert.equal(f.saves.length, 0, "the edit is not applied yet: no save");
+   await request;
+@@ -148,6 +152,7 @@ test("CR 312: a frontmatter save still being applied is in the document when the
+   });
+   f.manager.edits.trackPendingSave(f.preview, pending);
+   const request = f.send("previewSaveRequest");
++  stallNext = true;
+   await settle();
+   assert.equal(f.saves.length, 0, "the tracked save is not applied yet: no save");
+   await request;

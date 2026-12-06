@@ -1,0 +1,20 @@
+diff --git a/test/session/saveCommand.test.ts b/test/session/saveCommand.test.ts
+index fa92f78d..74e2c584 100644
+--- a/test/session/saveCommand.test.ts
++++ b/test/session/saveCommand.test.ts
+@@ -139,6 +139,7 @@ test("CR 312: an autosave applied slowly is in the document when the save runs,
+   const f = fixture({ editGate: editGate.promise });
+   void f.typeInto("Second paragraph, typed.\n");
+   const request = f.send("previewSaveRequest");
++  { const end = process.hrtime.bigint() + 100_000_000n; while (process.hrtime.bigint() < end) { /* probe */ } }
+   await settle();
+   assert.equal(f.saves.length, 0, "the edit is not applied yet: no save");
+   await tickPolls(t, 10);
+@@ -175,6 +176,7 @@ test("CR 312: a frontmatter save still being applied is in the document when the
+   });
+   f.manager.edits.trackPendingSave(f.preview, pending);
+   const request = f.send("previewSaveRequest");
++  { const end = process.hrtime.bigint() + 100_000_000n; while (process.hrtime.bigint() < end) { /* probe */ } }
+   await settle();
+   assert.equal(f.saves.length, 0, "the tracked save is not applied yet: no save");
+   await tickPolls(t, 10);
