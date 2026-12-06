@@ -33,10 +33,22 @@ Evidence: `verifier/evidence/v4-*`. Probes are the earlier ones, run again: `ver
 11. CI at 40c9f4a. `gh pr checks 624`: `static`, `static-windows`, `security`, `viewer-graph`, `visual` 1 to 4, `visual-scope`, `report`, `checks` pass; heavy, release and pages jobs skipping. Job logs of both static jobs (`v4-ci-static.log`, `v4-ci-static-windows.log`): `Merge 40c9f4a7... into 73b10426...`, `check-no-merge-commits: passed (5 commits since origin/main, no merge commit)`, `check-requirement-ids: passed (0 ids added, 8 refs compared)`, `check: passed`, `ci-static: passed`.
 12. Review: `chantier handoff CR-557` notes: `move cf6b9e6..40c9f4a (restack) inspector approved at 40c9f4a`.
 
-## Open (not failures of the CR's code)
+## Description pass (PR 624, posted body, judged at 40c9f4a)
 
-- The posted description is NOT passed at this head: `gh pr view 624 --json body` still names cf6b9e6 for "Local gates", "Review" and "CI green", with the old figures (596 release tests, 6008 unit tests, 22 refs). It needs the new SHA and figures (603, 6013 passed and 8 skipped, 20 refs; claims 6, 11, 12), then a description pass.
-- PR 624 is still based on main, so the forge shows 5 commits and 34 files, CR-550's two commits included (PR 613, head 0210e91, open). The description covers only CR-557's 12 files; this holds only once the PR is stacked on CR-550's branch or 613 is merged.
+Only the description was judged; claims 1 to 12 stand as judged above, none run again. Body judged: `verifier/evidence/v5-posted-body.md`.
+
+D1. State. `gh pr view 624 --json headRefOid,baseRefName,baseRefOid,isDraft,title`: head `40c9f4a7ad9b47db53e566c6c4cd617d3bb7fc0d`, base `chantier/batch-12/cr-550-heavy-integration-job-in-three-parts` at `0210e91d`, draft `true`, title `ci: stop requirements log conflicts and catch id collisions early`.
+D2. Renders. `gh api repos/gsemet/markdown-okf-schema-studio/pulls/624 -H "Accept: application/vnd.github.html+json" --jq .body_html`: headings, the two text blocks, lists and six checked boxes render; the SHAs link to 40c9f4a; no image, no fold (the project's template has none).
+D3. Matches the diff. `gh pr view 624 --json files,commits` and `git diff --stat 0210e91..40c9f4a`: 3 commits, 12 files, 748 insertions, 15 deletions; each file is named or covered in Changes. `git diff 0210e91..40c9f4a` on the non-script files agrees with the text, the Known gaps' "The requirements guideline does not name this limit yet" (stale copied commits) included.
+D4. Test plan figures match claims 5 and 6 (603 release tests; 6013 unit passed, 8 skipped; 0 ids added, 20 refs; log unchanged). All SHAs are 40c9f4a; no `STALE`, no `UNVERIFIED`, no older SHA.
+D5. Review box. `chantier log CR-557`: `driver note note=move cf6b9e6..40c9f4a (restack) inspector approved at 40c9f4a`.
+D6. CI box. `gh pr checks 624`: static, static-windows, security, viewer-graph, visual 1-4, visual-scope, report, checks pass; the rest skipping. `gh run list --branch <CR branch>`: run 47711157864, `headSha 40c9f4a7...`, `success`. That run started before the retarget (claim 11: merge into main 73b10426).
+D7. Sections: the project's template sections are all there, plus Autonomous decisions and Known gaps (a labelled list under Blast radius, visible). No `issue:` line in the specification, so no ticket line; `02-answers.md` holds no answer of the owner, so no Human decisions. No CR, batch or round id and no role name in title or body.
+D8. `diff --strip-trailing-cr` of the posted body and `work/pr-body.md`: one trailing blank line only.
+
+## Open (not failures)
+
 - Not run: heavy CI jobs (skipped on a pull request), `okfreq retire` on Linux.
+- The earlier two open points are closed: the body names 40c9f4a with the new figures, and the PR is based on CR-550's branch, so the forge shows only this change's 12 files.
 
 VERIFIED
