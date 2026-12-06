@@ -1,5 +1,7 @@
 ## Summary
 
+Stacked on #612 (itself stacked on #616): until they merge, the diff against `main` also shows their commits. This pull request's own commits are `5ecb8d85` and `85c757fc`; review those two, and merge it after #616 and #612.
+
 The heavy `integration` job was slow and flaky: `integration (1)` took about 621 s, and the first trusted launch (about 440 s) once went past its 900 s deadline. This splits the job into three parts that run side by side, gives the `stress` test step its own timeout and hang dump, makes the integration runner exit once its run is over, and logs one line per real-input scenario.
 
 ## Deliverables
