@@ -4,8 +4,8 @@ Version 1.15.1, a patch: a review comment that starts or ends on an image or a U
 
 ## Deliverables
 
-- The version files say 1.15.1; `CHANGELOG.md` has the heading `1.15.1 - 2026-12-04` and an empty `Unreleased`.
-- `docs/releases-notes/2026-12-04-v1.15.1/`: `release-notes.md`, `tweet.md`, one picture and the comment thread clip (GIF and MP4), shown below.
+- The version files say 1.15.1; `CHANGELOG.md` has the heading `1.15.1 - 2026-12-06` and an empty `Unreleased`.
+- `docs/releases-notes/2026-12-06-v1.15.1/`: `release-notes.md`, `tweet.md`, one picture and the comment thread clip (GIF and MP4), shown below.
 
 ## Changes
 
@@ -28,10 +28,10 @@ Grade: 3
 - [x] New or changed tests: none, no code change
 - [x] Requirements: no behaviour change
 - [x] Changelog: the `Unreleased` line moved under `1.15.1`, with its commit items
-- [ ] Local gates: @@GATES@@
+- [x] Local gates at `3e16a206`: `just release-notes-check` ok; `just package` ok, secret scan with no finding in 260 files; `just preflight` passed (static and security stages on Windows)
 - [x] Review: the release notes self-check, ten questions, all yes (kind first in the subtitle; full version in the title; one tone; the listed fixes start "Fixed:"; no restore; the behaviour change and the known issue on `Changed:` and `Known issue:` lines; one sentence per line within budgets; consequences, no banned form; the picture is the changed table before and after at 900 px, the clip GIF is exempt from the sizes, both with alt text; a patch matches a fix release)
-- [ ] CI green: @@CI@@
-- [x] CI of the `main` commit this is based on (`0e617fde`): @@MAINCI@@
+- [x] CI green at `3e16a206`: run 47631279153, every job that ran succeeded (`static`, `static-windows`, `security`, `visual`, `visual-2`, `viewer-graph`, `report`, `checks`); the heavy jobs run on the version push
+- [x] CI of the `main` commit this is based on (`0e617fde`): run 47421300083, every job that ran succeeded, `integration (1)`, `integration (2)`, `acceptance (trust-security)`, `stress (1)` and `stress (2)` included
 
 ## Choices made in this release
 
