@@ -22,11 +22,11 @@ Grade: 1. One test file; a `git revert` restores the previous tests.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests: both tests rewritten on a gate and mock timers; the previous tests failed under a stall
 - [x] Requirements: No behaviour change (`SwRS-MDOKFSTUDIO-LIFE-173#S1` and `#S2` keep the same tests and markers)
 - [x] Changelog: No user-facing change
-- [ ] Local gates: <!-- filled before the first push -->
-- [ ] Review
+- [x] Local gates: `just check` passed (unit, requirements-lint, markers, exports, boundaries); `saveCommand.test.js` run 50 times in a row: 50 passes
+- [x] Review: inspector approved round 1 at 03f310f (carried from 7078fc6, the same diff rebased onto the new base)
 - [ ] CI green
 
 ## Known gaps
