@@ -1,0 +1,19 @@
+check: requirements-lint passed (183.7 s)
+check: summary
+check:   format                 passed   0.3 s
+check:   release-tests          passed   70.7 s
+check:   compile                passed   11.3 s
+check:   requirements-lint      passed   183.7 s
+check:   check-min-vscode       passed   2.0 s
+check:   check-boundaries       passed   17.1 s
+check:   check-limits           passed   9.9 s
+check:   check-exports          passed   12.0 s
+check:   check-markers          passed   22.3 s
+check:   check-settings         passed   1.3 s
+check:   clip-kit-test          passed   5.4 s
+check:   release-notes-check    passed   0.6 s
+check:   unit                   passed   117.2 s
+check:   contracts              passed   2.1 s
+check:   security               passed   84.7 s
+check: total wall time 184.2 s
+check: passed
