@@ -41,7 +41,7 @@ Grade: 1. Development tooling only: one attribute line, two scripts, justfile ta
 Known gaps:
 
 - A line both branches edited keeps both versions after the rebase (union) and is fixed by hand; the guideline says so.
-- A branch stacked on an earlier version of this one, whose copied commits were since changed, is not recognised as a copy and is reported as a collision; the fix is to restack the upper branch.
+- A branch stacked on an earlier version of this one, whose copied commits were since changed, is not recognised as a copy and is reported as a collision; the fix is to restack the upper branch. The requirements guideline does not name this limit yet.
 - GitHub's own merge need not honour `merge=union`; local rebases do.
 - Union can also keep only one copy of identical lines that two entries add at the same place (for example the same last line), with no message: after a rebase, the new log entries are read against both branches.
 
