@@ -61,16 +61,26 @@ jobs", and a maximum is recalibrated by the procedure in the contributing guide.
 
 ## Test plan
 
+Calibration of the maximums, three runs of the `perf` job on the CI runner (`ubuntu-latest`, virtual
+screen), each a median over three window launches:
+
+| Path | Run medians (ms) | Pooled median | Maximum | Margin | Headroom over slowest run |
+| --- | --- | --- | --- | --- | --- |
+| Text selection | 17.9, 17.25, 17.75 | 17.65 ms | 40 ms | 2.27 | 2.23 |
+| Comment creation | 549.6, 868.7, 448.1 | 584.5 ms | 1170 ms | 2.00 | 1.35 |
+
+Runs 47680158592 (AMD EPYC 9V74), 47680166332 (AMD EPYC 7763), 47680174332 (AMD EPYC 9V45). The
+job took 5 to 6 minutes, so its timeouts are 13 minutes (job) and 11 (step).
+
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: No user-facing change
-- [ ] Local gates: pending
+- [ ] Local gates: `just check` (15 steps, all passed)
 - [ ] Review
 - [ ] CI green
 
 ## Known gaps
 
-- Maximums are not yet calibrated: they are `null` until the calibration runs on the CI runner.
 - Real-window `ci-perf` and `just preflight` cannot run on the Windows development machine; the
   stub-based tests and CI prove them.
 
