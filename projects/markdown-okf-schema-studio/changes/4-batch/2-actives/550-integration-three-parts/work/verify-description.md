@@ -1,30 +1,51 @@
-# Verify CR-550 PR description (posted, PR #613), pass 2
+# Verify CR-550 PR description (posted, PR #613), pass 3
 
 Head: 85c757fca7d87ca07c1b7c989f595bd5002dab8b
 
-Only the posted description was judged, at 85c757fc (`gh pr view 613 --json body,headRefOid,commits,baseRefName` -> head 85c757fc, base main, draft). The code verdict in verify.md is not reopened.
+Only the posted description was judged, at 85c757fc (`gh pr view 613 --json title,body,headRefOid,commits,baseRefName` -> head 85c757fc, base main, draft). The code verdict in verify.md is not reopened. All rules were applied in this pass; each failure below has replacement text.
 
 ## Failed
 
-1. No "Autonomous decisions" section, although decisions were taken without the owner. 85c757fc.
-   - Rule: `.agents/guidelines/pull-request.guidelines.md`, "PR body for an external reader": "A decision an agent took without the user is listed in the PR body under "Autonomous decisions"." Same in chantier `pr-template.md` (the project template is silent on it).
-   - `gh pr view 613 --json body -q .body | grep -c -i autonomous` -> `0`; same grep on work/pr-body.md -> no line.
-   - Decisions on record: `chantier log CR-550`, 16:48:09 "decisions: D4 re-scoped to runner exits after manifest + names last step + root-gone watchdog; no .vscode-test cache; Q1 keep legacy single-artifact branch; Q2 one default-gallery dispatch if cheap". `02-answers.md` (answered by an agent, not the owner): stress step timeout 25 minutes, three dispatches as proof, integration limits unchanged, pre-split runs refused; second round: legacy single artifact kept, no default-gallery run before merge.
-   - The earlier description passes, this one's predecessor included, did not check this rule.
-   - Fix: add an "Autonomous decisions" section, one bullet each with its reason, without role names or ids. For example: stress test step limited to 25 minutes inside the job's 30; integration job and step limits unchanged; runs made before the split are refused and Pages uses its fallback; the older single-artifact layout stays accepted (out of scope); the gallery and site from three parts are left to the first heavy run on `main`; the hang is fixed by an explicit runner exit plus a root-process-gone watchdog; no `.vscode-test` cache added.
+1. Blast radius, a false claim. 85c757fc.
+   - Body: "rolling back is a revert, but runs made in between are refused by the site selection."
+   - `python work/verifier/rollback_probe.py <e0349df3:scripts/select_e2e_run.py>` on the three-part run 47692771922 -> integration jobs (1), (2), (3) and artifacts `e2e-integration-1/2/3-attempt-1`; `old jobs_problem: None`; `old validate_run: (None, 'studio-reports-attempt-1')`. The selection that a revert brings back ACCEPTS such a run.
+   - Fix: "rolling back is a plain revert; the earlier selection still accepts the reports of a three-part run (it ignores the third part)."
+
+2. Test plan, repeated runs: wrong history. 85c757fc.
+   - Body: "on the same two commits before the last rebase (head 4dc0835)".
+   - `chantier log CR-550`: 20:03:53 push 4dc0835 -> b9affae; 21:24:03 push b9affae -> 85c757f. Two rebases follow 4dc0835; the head before the last one is b9affae, whose only heavy run was red (`gh run view 47695277946 --json headSha,conclusion` -> b9affae, failure).
+   - Fix: "at 85c757f (carried from 4dc0835: identical patches, two clean rebases since)". Same in Known gaps ("before the last two rebases").
+
+3. Test plan, repeated runs: leg durations missing. 85c757fc.
+   - The specification ("In CI only") requires, for each run, its id, the duration of each integration leg and of part 1's trusted launch. The body gives no leg duration for the three runs.
+   - Fix, from verify.md claim 15: 47692771922 7m59/7m53/3m31, 424 s; 47692781064 8m12/8m52/3m21, 423 s; 47692790566 7m59/8m18/3m28, 423 s (keep each trusted-launch figure with its run as verify.md lists them: 424/423/423).
+
+4. Test plan, local gates and SHAs. 85c757fc.
+   - Project template: "Local gates: targets run and their counts". No count is given.
+   - "(Windows: static and security stages only)" is the AGENTS.md note on `just preflight`, not on `just check`: `just check` at this head ran the unit tests (`out/reports/check/unit.log`: tests 6021, pass 6014, fail 0, skipped 7) and the release tests (`release-tests.log`: 585 passed). `just preflight` is not claimed and was not run at this head (coder/r1.md ran it before the first commit).
+   - The "New or changed tests" and "Requirements" boxes name no SHA.
+   - Fix: "Local gates: `just check` passed at 85c757f: 6014 unit tests passed, 7 skipped, 0 failed; 585 release tests passed. `just preflight` was not run at this head." and add "at 85c757f" to the two boxes (preflight may also go in Known gaps).
+
+5. A delivered change is not mentioned. 85c757fc.
+   - `git diff e0349df3..HEAD -- test/integration/run-tests.ts`: `mainAcceptance(...)....finally(finishProcess)`. The acceptance runner now also exits explicitly and logs leftover handles; the body speaks of the integration runner only.
+   - Fix: in Summary and Changes, "the integration and acceptance runners exit once their run is over".
+
+6. Known gaps: "unrelated" stated as fact with no proof. 85c757fc.
+   - Body: "red on unrelated step failures (`preview-editing`, `checkbox-toggle`, `stock-coexistence`, one `static-windows` job with no message)". verify.md proves no cause for any of them and says of `static-windows` "cause not proven" (claim 15).
+   - Fix: "red on other step failures whose cause is not established (...)".
+
+7. Autonomous decisions is incomplete. 85c757fc.
+   - Rule: every decision an agent took without the user. `02-answers.md` answer 2 (an agent's answer) is missing: repeated heavy runs without the gallery are the proof that the launch timeout is gone, and a red run on `main` after the merge becomes a new change.
+   - Fix: add that bullet; after the rebases, also say that one run at the current head plus the three carried runs were taken as enough.
 
 ## Holds
 
-2. Stacking, the previous failure: fixed. `gh pr list` -> #612 OPEN, head e0349df3, base the branch of #616; #616 OPEN, head 0f18d935, base main. `git log --oneline e0349df3..HEAD` -> `5ecb8d85`, `85c757fc`, the two commits the body names. The PR's 6 commits are those two plus 0f18d935 (#616) and 1193bad2, 5f833a94, e0349df3 (#612).
-3. Template: Summary, Deliverables, Changes, Impacts ("CI only. No visual change."), Blast radius (Grade 3 with reason), Test plan, Known gaps. No CR, plan or task id, no role name, no image.
-4. Summary figures (621 s, 440 s, 900 s) are the specification's "Goal" figures.
-5. Tests box: verify.md claims 3-4 pass. Failing on the previous code was not run: `integrationRunEnd.test.ts` imports modules new in this diff (carried from pass 1).
-6. Requirements and changelog boxes: `git diff --stat e0349df3..HEAD` holds CORE-076 and `requirements/tiers/log.md`, no `CHANGELOG.md`.
-7. Local gates box: `chantier log CR-550` 21:23:57 "before first push at 85c757f: just check: pass".
-8. Heavy dispatch box (47703676643): verify.md claims 6-13 match.
-9. Repeated runs box: verify.md claim 15, carried from 4dc0835; the SHA is named.
-10. CI green box: `gh pr checks 613` -> 11 pass, 10 skipping, run 47703672474 (head 85c757fc, verify.md claim 5).
-11. Review box: checked, no SHA; the project template has a bare "Review". The review happened: log 19:39:11, move approved at 4dc0835, then clean rebases with an identical patch (verify.md claim 1). Suggested, not failing: "Review: approved at 4dc0835, carried (clean rebases, identical patch)".
-12. Known gaps: visual red (claim 14), one heavy run at the head, gallery and site unproven, earlier red runs, inferred hang cause, legacy layout. No UNVERIFIED or STALE mark is left.
+- New or changed tests fail on the previous code (now run; earlier passes did not): head's tests over `git archive e0349df3` -> pytest `test_ci_parts.py`, `test_select_e2e_run.py`: 11 failed, 59 passed; `runnerArgs`: 4 of 16 fail; `mergeIntegrationParts`: 6 of 10 fail; `integrationRunEnd`: does not build (`Could not resolve "../shared/runnerExit"`, `realInputNames`).
+- Runner claims: `test/shared/runnerExit.ts`, `launchWatchdog.ts` (two polls), `reload-suite.ts` (steps), `scenarioLog.ts` (line format) match the body. `hangWatchdog.ts` is not in the diff ("No threshold is raised").
+- Report and selection bullet: matches `scripts/select_e2e_run.py` and `merge-integration-parts.mjs`. `ci.yml` and justfile bullets match the diff.
+- Heavy dispatch box (47703676643): verify.md claims 6-13. CI green box: `gh pr checks 613` -> 11 pass, 10 skipping.
+- Review box: log 19:39:11, move approved at 4dc0835; patches identical (verify.md claim 1).
+- Changelog box: no `CHANGELOG.md` in the diff. Requirements: CORE-076 and `requirements/tiers/log.md` in the diff.
+- Stacking statement: carried from pass 2 (same head). Template sections all present and filled, Autonomous decisions now present, "No visual change" with its reason, no image, no internal id or role name, title in Conventional Commit form, no UNVERIFIED or STALE mark.
 
 NOT VERIFIED

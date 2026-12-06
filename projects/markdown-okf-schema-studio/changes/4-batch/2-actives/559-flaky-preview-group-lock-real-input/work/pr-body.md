@@ -51,11 +51,12 @@ Grade: 1
       it fail on demand, see Known gaps)
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates at f6e09fd: `just check`, `just requirements-update` and `just preflight` (static and security
-      stages on Windows) pass
-- [x] Review: approved at d872373 with the changes then uncommitted, committed unchanged as f6e09fd
-- [x] CI green at f6e09fd: pull request checks, a heavy run with both integration jobs, and 60 of 60
-      repetitions of the scenario
+- [x] Local gates before the last rebase: `just check`, `just requirements-update` and
+      `just preflight` (static and security stages on Windows) pass
+- [x] Review: approved; the change is carried unchanged by a rebase without conflict
+- [x] CI green at 0c005ee: pull request checks
+- [x] Real-window runs before the last rebase: a heavy run with both integration jobs, and 60 of 60
+      repetitions of the scenario, all green; not run again since
 
 ## Autonomous decisions
 
