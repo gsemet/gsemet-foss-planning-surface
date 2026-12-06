@@ -34,6 +34,6 @@ Grade: **1**. Type-only move in three files; a plain `git revert` restores the p
 - [ ] New or changed tests (they fail on the previous code): none, no behaviour change
 - [x] Requirements: No behaviour change (the file carries no marker)
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check-limits`, `just check-boundaries`, `just check-exports`, `just check-types`
-- [ ] Review
+- [x] Local gates: `just check` (all 15 steps pass) at the pushed head; the emitted JavaScript of base and head differs only in `pageRuntime.js` (header comment) and the two new type-only modules
+- [x] Review: inspector approved round 1 at 439ecb2
 - [ ] CI green
