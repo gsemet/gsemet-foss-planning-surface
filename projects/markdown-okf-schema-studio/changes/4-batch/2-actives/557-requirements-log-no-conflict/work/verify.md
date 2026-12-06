@@ -1,91 +1,78 @@
-# CR-557 verification (first)
+# CR-557 verification (second)
 
-Head: d48bfef6072da11ba036c9dbc0e1aff94b666d9b
+Head: cf6b9e6230b0226476adf1da42fcafd1c8e387a8
 
-Base: 0f18d935. PR 624, head on the forge: the same SHA. Local host: Windows. Linux: CI job `static`.
-Probes: `verifier/flows.sh`, `verifier/shared_lines.sh`, `verifier/retire.sh`, `verifier/tails.py` (arguments: worktree, scratch folder). Outputs: `verifier/evidence/`. Scratch repositories removed.
+Base: origin/main 73b10426. PR 624 (draft, base main), head on the forge: the same SHA. Local host: Windows; Linux: CI job `static`.
+Previous judgment: `verifier/verify-d48bfef.md` (NOT VERIFIED at d48bfef, F1 and F2).
+Move judged: `git range-diff 0f18d935..d48bfef6 73b10426..cf6b9e62`: commit 1 differs only in the `release-tests` line, commit 2 `=`, commit 3 (cf6b9e62) added.
+Probes: `verifier/v2/limits.sh`, `verifier/v2/crlf.py`, `verifier/retire.sh`, `verifier/flows.sh` (arguments: worktree, scratch folder). Outputs: `verifier/evidence/v2-*`. My scratch (`work/scratch/v2`) removed.
 
-## Failed claims
+All claims below are judged at cf6b9e6 unless they say otherwise.
 
-### F1. "a rebase keeps both sides' lines" is false when two entries end with the same line (judged at d48bfef)
+## Failed claims of the previous judgment
 
-Claimed by the PR body (Changes, `.gitattributes`), the `.gitattributes` comment and `requirements/guidelines/project.guidelines.md` ("a rebase keeps both sides' lines without a conflict").
+### F1. Identical lines can be kept only once: answered by naming the limit. Holds.
 
-Command: `bash shared_lines.sh <worktree> <scratch>`, flow `shared-tail`: branches a and b each add an entry under 2099-01-02 that ends with `- No requirement changes.`; `git rebase a b` with the head's `.gitattributes` and log.
-
-Output (`evidence/shared_lines.log`, `evidence/shared_tail_raw.log`):
+`bash verifier/v2/limits.sh <worktree> <scratch>` (`evidence/v2-limits.log`), head's `.gitattributes` and log, real `git rebase`, flow `shared-tail`:
 
 ```text
 rebase exit 0
-requirements-log: fixed 0 repeated dates, 0 moved, 1 blank lines
+requirements-log: passed
 ### Split A (CR-A)
-Reason: CR-A.
 - Moved: markers of A.
-                                  <- A's "- No requirement changes." is gone
 ### Split B (CR-B)
-Reason: CR-B.
 - Moved: markers of B.
 - No requirement changes.
 ```
 
-Each branch added that line once; the result holds it once, under B. The raw rebase result already lacks it (git's union, not the normaliser). No message, and the normaliser then leaves a log that looks right. D6 and "Known gaps" name only a line both branches edited. A shared line in the middle of two entries was kept (flow `shared-middle`).
-How often: `python -I tails.py requirements/tiers/log.md`: `276 entries; 6 share their last line with another entry`.
-Possible fix: name this limit in the three texts and in Known gaps, or detect it.
+The behaviour is unchanged (spec D6: no detection). `git show cf6b9e62`: the `.gitattributes` comment and "Log headings" of `project.guidelines.md` now say identical lines "can be kept only once, with no message" and to read the new entries against both branches; the posted Known gaps has the same bullet. The "keeps both sides' lines" wording is gone from those two texts and from the body ("takes both sides' added lines ... (limits under Known gaps)").
 
-### F2. Goal 3, `okfreq retire`: on Windows `just requirements-lint` now fails after it (judged at d48bfef)
+Observation, not failed: the same probe, flow `shared-block-in-the-middle` (two entries with five identical bullets in the middle), shows the entries can also be interleaved: the common block once, under B, and A's own line `- Code: src/a.ts.` under `### Fix B`; `--check` passes. The texts do not name this move of non-identical lines; their instruction (read the new entries against both branches, fix by hand) covers finding it. Contrived input; its frequency in real entries was not measured.
 
-Command: `bash retire.sh <worktree> <scratch>` (`okfreq new swrs`, `okfreq retire`, then the checks). Output (`evidence/retire.log`):
+### F2. `okfreq retire` on Windows, then the log check: fixed. Holds.
+
+`bash verifier/retire.sh <worktree> <scratch>` (`evidence/v2-retire.log`):
 
 ```text
-== checkout of the head's log
-CRLF lines 0, bare LF lines 3104
-requirements-log: passed
-== okfreq new, then okfreq retire
 Retired SwRS-MDOKFSTUDIO-DIAG-144; its number will not be reused
-CRLF lines 3105, bare LF lines 0
-== the second step of requirements-lint (new): log --check
-requirements-log: line 1: the text differs from its normal form; run just requirements-update
-requirements-log: FAILED
-log --check exit 1
-== the check that ran before this change: okfreq lint --check
+CRLF lines 3115, bare LF lines 0
+requirements-log: passed          (--check)
 okfreq lint --check exit 0
-== the first step of requirements-update: the normaliser
-requirements-log: fixed 0 repeated dates, 0 moved, 0 blank lines
-CRLF lines 2795, bare LF lines 310
-requirements-log: passed
+requirements-log: unchanged       (write mode)
+CRLF lines 3115, bare LF lines 0
 ```
 
-`okfreq retire` rewrites the log with CRLF on Windows. `scripts/requirements_log.py` does not accept CRLF: `--check` fails naming line 1, which is not the line at fault; the write mode reports 0 changes of every kind while it rewrites the file to mixed line endings (specification: "changes no other text"). `just requirements-update` clears the failure; Git's `eol=lf` normalises at commit. Neither new test covers a CRLF log. Linux behaviour of `retire` not run.
+`python -I verifier/v2/crlf.py <worktree> <scratch>` (`evidence/v2-crlf.log`), copies of the shipped log:
+- good LF and good CRLF: `--check` `passed`, write `unchanged`, not written;
+- one missing blank line, LF and CRLF: `--check` names `line 4`, write `fixed 0 repeated dates, 0 moved, 1 blank lines`, endings kept (3114 CRLF, 0 LF for the CRLF copy), text equal to the shipped log;
+- mixed (2000 CRLF, 1113 LF) with the fault: rewritten all CRLF (the majority), as the script's docstring says.
 
-## Claims that hold
+The new tests guard it: head's `test_requirements_log.py` against d48bfef's script, `-k 'crlf or end_of_the_file'`: `4 failed, 5 deselected` (`evidence/v2-old-script-tests.log`).
+Not run: `okfreq retire` on Linux.
 
-All at d48bfef.
+## Other claims
 
-1. Goal 1, no conflict. `bash flows.sh <worktree> <scratch>` (`evidence/flows.log`), head's `.gitattributes` and `requirements/`, real `git rebase`:
-   - same new date: `rebase exit 0`, `conflict markers: 0`, one `## 2099-01-02`; `--check before exit 1`, `requirements-log: fixed 0 repeated dates, 0 moved, 1 blank lines`, `--check after exit 0`, `okfreq lint --check after exit 0`;
-   - two new dates, older first: `rebase exit 0`; `--check before exit 1`, `okfreq lint --check before exit 1`; `fixed 0 repeated dates, 2 moved, 1 blank lines`; both exit 0 after; 2099-01-03 above 2099-01-02;
-   - two new dates, newer first: `rebase exit 0`, `--check` 1 then 0.
-   - control without the attribute: `CONFLICT (content): Merge conflict in requirements/tiers/log.md`, `rebase exit 1`.
-2. Goal 2, `scripts/check_requirement_ids.py` on a scratch repository with a bare `origin` (`evidence/flows.log`):
-   - CR-528/CR-535 case: `SwRS-MDOKFSTUDIO-DIAG-138 is also added by origin/chantier/b/y (46d89f6); ...`, `FAILED`, exit 1; the same with a forge-style test merge as HEAD;
-   - different ids: `passed (1 ids added, 1 refs compared)`;
-   - stacked branch above and cherry-picked copy: `passed (1 ids added, 3 refs compared)`; from the upper branch of the stack: `passed (1 ids added, 2 refs compared)`;
-   - `origin/nowhere`: `the base 'origin/nowhere' does not resolve; fetch the base and the full history: locally 'git fetch origin'; ...`, `FAILED`, exit 1;
-   - id already on main: `is also added by origin/main (d57edac)`, exit 1.
-3. At the head, in the worktree:
-   - `just requirements-lint`: exit 0, `1256 requirements, 0 errors, 41 warnings`, `requirements-log: passed`;
-   - `just requirements-update`: exit 0, `requirements-log: unchanged`; `git hash-object requirements/tiers/log.md` 3d9581c8 before and after; `git status --porcelain` empty;
-   - `git fetch origin`, `just requirements-ids-check`: `passed (0 ids added, 19 refs compared)`, exit 0; the same with the PR's base;
-   - `okfreq validate requirements --check-links --project-root .`: `0 errors`, exit 0;
-   - `pytest -n auto test_requirements_log.py test_check_requirement_ids.py test_check_runner.py test_guideline_isolation.py`: `41 passed`.
-4. Evidence 7, CI at d48bfef (`gh pr checks 624`: `static pass`, `static-windows pass`, `security`, `viewer-graph`, `visual` 1 to 4, `visual-scope`, `report`, `checks` pass; heavy jobs skipping). Job logs (`evidence/ci-static.log`, `evidence/ci-static-windows.log`), both: `HEAD is now at 8c47e65d Merge d48bfef... into 0f18d935...`, `check-requirement-ids: passed (0 ids added, 10 refs compared)` right after `check-no-merge-commits: passed`, `ci-static: passed`.
-5. PR body against the diff: the 12 files of `git diff --stat 0f18d935..HEAD` match Changes. First run of the normaliser: on the base's log it prints `fixed 0 repeated dates, 0 moved, 1 blank lines` and gives blob 3d9581c8, the head's log. "Tests fail on the previous code": both scripts are absent at 0f18d935 and its justfile has 0 mentions of `requirements-ids-check` (checked by absence; the suite was not run at the base).
-6. Local gate: not rerun. `chantier handoff CR-557` note `before first push at d48bfef: just preflight: pass` (no `chantier gate` log exists). `out/reports/check/` agrees with the body: `572 passed` (release tests), `pass 5990`, `skipped 8` (unit).
-7. Review box: log note `move 776a367..d48bfef (conflict) inspector approved at d48bfef6072da11ba036c9dbc0e1aff94b666d9b`.
-8. The body's CI box is unchecked although CI is now green at the head: to update, not a failure.
+1. Goal 1 and its control. `bash verifier/flows.sh <worktree> <scratch>` (`evidence/v2-flows.log`): same new date and both orders of two new dates: `rebase exit 0`, `conflict markers: 0`, `--check` exit 1 before and 0 after the normaliser, `okfreq lint --check after exit 0`, `removed lines: 0`; without the attribute: `CONFLICT (content): Merge conflict in requirements/tiers/log.md`, `rebase exit 1`.
+2. Goal 2, same run: the CR-528/CR-535 case and the forge-style test merge fail naming `origin/chantier/b/y`; different ids `passed (1 ids added, 1 refs compared)`; stacked and cherry-picked `passed (1 ids added, 3 refs compared)`, upper branch `2 refs`; `origin/nowhere` fails with the fetch hint; id already on main fails naming `origin/main`.
+3. In the worktree at the head:
+   - `just requirements-lint`: exit 0, `1257 requirements, 0 errors, 41 warnings`, `requirements-log: passed`;
+   - `just requirements-update`: exit 0, `requirements-log: unchanged`; `git hash-object requirements/tiers/log.md` 94ab8b86 before and after; `git status --porcelain` empty;
+   - `git fetch origin`, `just requirements-ids-check`: `passed (0 ids added, 21 refs compared)`, exit 0;
+   - `okfreq validate requirements --check-links --project-root .`: exit 0;
+   - `pytest -n auto` on `test_requirements_log.py`, `test_check_requirement_ids.py`, `test_check_runner.py`, `test_guideline_isolation.py`, `test_perf_workflows.py`: `58 passed`.
+4. Rebase resolution: `git diff origin/main..HEAD -- justfile`: `release-tests` keeps main's list, `test_perf_workflows.py` included, and adds the two new files; `ci-static` runs `requirements-ids-check` after `check-no-merge-commits` in both scopes (full and `windows`).
+5. Evidence 7, CI at cf6b9e6: `gh pr checks 624`: `static`, `static-windows`, `security`, `viewer-graph`, `visual` 1 to 4, `visual-scope`, `report`, `checks` pass; heavy and release jobs skipping. Job logs (`evidence/v2-ci-static.log`, `v2-ci-static-windows.log`), both: `HEAD is now at d3e846a7 Merge cf6b9e62... into 73b10426...`, `check-no-merge-commits: passed (3 commits since origin/main, no merge commit)`, `check-requirement-ids: passed (0 ids added, 9 refs compared)`, `check: passed`, `ci-static: passed`.
+6. Local gate: not rerun. No `chantier gate` log exists (`chantier handoff CR-557`: `long gate passed` unchecked). The Driver's `work/preflight-main.log` (first line `rm -rf out .artifacts`; its security line names cf6b9e62...): `check: passed`, `ci-static: passed`, `security-scan: passed for commit cf6b9e6230b0226476adf1da42fcafd1c8e387a8`; `out/reports/check/`: `596 passed` (release tests), `pass 6008`, `fail 0`, `skipped 8`.
+7. Posted description (`evidence/v2-pr-body.md`) against the diff: the 12 files of `git diff --stat origin/main..HEAD` match Changes; no images; no `STALE` mark.
+   - First run of the normaliser: on origin/main's log it prints `fixed 0 repeated dates, 0 moved, 1 blank lines` and gives blob 94ab8b86, the head's log; the one added line is before `### Restricted Mode shows images`.
+   - Known gaps "the requirements guideline does not name this limit yet" (stacked-branch false report): true, the diff of `project.guidelines.md` does not name it.
+   - Test plan "22 refs compared": no log holds that run (preflight and my run print 21). It is what the ref state between 23:07:57 (cr-519's first push, reflog) and 23:08:54 (this head's push) gives, the body being written at 23:08:48. Reproduced in a scratch clone with those refs and the own remote branch at c684cda3: `passed (0 ids added, 22 refs compared)` (`evidence/v2-ids-22.log`).
+   - "Review at cf6b9e6": `chantier log CR-557`: `move c684cda..cf6b9e6 (conflict) inspector approved at cf6b9e6230b0226476adf1da42fcafd1c8e387a8`.
+   - The "CI green" box is unchecked although CI is now green at the head: to update, not a failure.
+8. "Tests fail on the previous code" for the two scripts and `ci-static`: carried from d48bfef: both scripts and the target are still absent from the base (`git diff origin/main..HEAD` adds them).
 
-## Not covered
+## Open
 
-`okfreq new` and `okfreq retire` ran; `new` leaves the log alone. `just requirements-report` was not run on its own (it is part of the green `static` job).
+Nothing pending on the forge. Not run: heavy CI jobs (skipped on a pull request), `just requirements-report` on its own (part of the green `static` job).
 
-NOT VERIFIED
+VERIFIED
