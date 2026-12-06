@@ -81,3 +81,37 @@ Escalations (one line each):
   - home: CLI
   - count: 1
 - [project] Main's classic branch protection (required `checks`, strict) was read as "no branch rules" from `rules/branches` only; during the GitHub Actions outage no pull_request run started, PR 596 and release PR 597 were BLOCKED for about 30 minutes, and a hand-dispatched run did not clear `checks`: `ci.guidelines.md` names the protection API (`gh api repos/<repo>/branches/main/protection`) as the place to read the required checks and says a dispatched run does not satisfy `checks`.
+
+## 2026-12-06: CR-540, CR-541, CR-542, CR-543, CR-544, CR-545, CR-546, CR-547 (critic: kept 10, dropped 18)
+
+- [chantier] Storyboard approvals of the clips came as eight blocked hand-backs (A-26, A-27, A-29, A-30, A-31, A-36, A-41 and the refused-limit A-28), each trial take burning a round: a clip's trial takes should not count as rounds (only code changes do), and one storyboard question should carry all open choices.
+  - evidence: events.jsonl 2080-2172, 2383, 2655; 3-done/541-clip-draw-io-and-excalidraw-drawn-from-a/work/clip
+  - home: CLI
+  - count: 8
+- [chantier] `handback --wait approval` was refused for CR-541 with "CR-541 has no recorded PR" (the storyboard comes before the PR): same refusal as the 2026-12-02 `--wait pipeline` point, so let any wait be recorded without a PR link.
+  - evidence: events.jsonl 2080
+  - home: refusal
+  - count: 1
+- [chantier] A Driver's chantier lease showed "not confirmed" while its host task was running with a worker (CR-543, CR-545 several times, CR-547 after the reboot: 2125 minutes), and `next` asked each time to check the host and offered `take --reclaim`: have `next` read the host's task state first and say "alive" instead of due.
+  - evidence: `next` output at 2026-12-04 15:28Z, 18:04Z and 2026-12-06 08:56Z; task_status of the CR-545 and CR-547 Drivers (running, pending child runs)
+  - home: next: or state line
+  - count: 4
+- [chantier] The CR-545 r6 coder's fix-and-sweep loop ran for more than two hours; order O-122 ("cut short", the owner's word) did not stop it, the owner had to order the kill of the Driver and the coder (O-125), a fresh Driver was started on the uncommitted tree, and a `just check` the old run had started kept running in the worktree after the stop: give a coder round a stop condition in its brief (no open-ended sweep) and let the Foreman stop one worker by its id with a recorded order.
+  - evidence: events.jsonl orders O-122 and O-125, CR-545 log 15:18Z and 16:00Z, 04-leftovers.md
+  - home: card line
+  - count: 1
+- [chantier] `next` kept printing "restack owed: CR-545 moved across CR-546 (`order after`)" (twice, then "stood on CR-546's branch") after the stack plan was dropped with CR-544, while no native stack existed and CR-545's live Driver held its branch: print the restack line only when a native stack or a stack Driver exists, otherwise say a rebase note to the Driver is enough.
+  - evidence: `next` output at 2026-12-04 16:00Z, 16:19Z and 2026-12-06 08:56Z; help stack-merge
+  - home: next: or state line
+  - count: 3
+- [chantier] An ask line with 3,400 characters of gaps (A-43, A-44) has to be retyped by hand into the message to the Chief of Staff, because the printed line cannot be piped into a thread send, and for CR-545 `next` asked for `stack-ready-to-merge` while `judge` printed a `ready-to-merge` ask: offer `asks --out <file>` or a send form, and make `next` and `judge` name the same ask kind.
+  - evidence: events.jsonl asks A-43, A-44 (2948, 2983); `next` and `judge CR-545` output of 2026-12-04 20:5xZ
+  - home: CLI
+  - count: 2
+- [chantier] Refused commands this batch: `refused: C:/Users/gaeta/AppData/Local/Temp/claude/…/scratchpad/r7edit.py is a script in the scratchpad, and a script is CR work; write it in a folder this agent may write in (…)` (round 7 coder, round 8 re-inspector, script in the scratchpad); `No such tool available: Edit. Edit is not among the tools available here` (the Verifier's description pass, Edit missing from its tools); `Claude V2 adapter has no active turn for this tool request.` (the old Driver's round 5 coder): name the writable folder for scripts in the worker briefs, and give the Verifier the Edit tool or tell it to use Write.
+  - evidence: CR-545 hand-back text of 2026-12-04 19:08Z and 2026-12-04 hand-back "refusals and slips" (events.jsonl 2947)
+  - home: refusal
+  - count: 3
+- (release) [project] The changelog's performance line stayed folded without figures (the spec allowed no performance claim, the guideline asks a highlight with figures): record the measured figures with a performance change when it merges, so the release can state them.
+- (release) [project] The guideline asks to poll both registries about once a minute and gives no command, while an agent may not write a sleep loop; Open VSX served 1.15.0 about 9 minutes and 1.15.1 about 13 minutes after the publish step (a 404 up to 15 minutes is normal): add the one-command form to step 6, `curl -sS -f -o /dev/null --retry 14 --retry-delay 60 --retry-all-errors <url>`, say to run it twice because the shell tool's 10 minutes cap one call, and say a 404 up to 15 minutes is normal.
+- (release) [chantier] A `gh run watch` of a CI run longer than the shell tool's 10 minutes is moved to the background or returns by timeout, where the card asks for a foreground wait, so a wait had to be stopped and started again in both releases: give the card the loop-free repeat (`lease hold`, then one bounded watch, then the list of jobs) as the wait to use when a pipeline outlasts the tool's timeout.
