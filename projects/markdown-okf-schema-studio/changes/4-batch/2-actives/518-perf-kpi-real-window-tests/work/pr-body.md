@@ -72,12 +72,24 @@ screen), each a median over three window launches:
 Runs 47680158592 (AMD EPYC 9V74), 47680166332 (AMD EPYC 7763), 47680174332 (AMD EPYC 9V45). The
 job took 5 to 6 minutes, so its timeouts are 13 minutes (job) and 11 (step).
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates: `just check` (15 steps, all passed)
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): KPI scoring and calibration, the
+      campaign script, the perf launch arguments and report paths, the workflow and justfile tests
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [x] Local gates: `just preflight` passed at e0349df (static and security stages on Windows)
+- [x] Review: approved at e0349df (last round, one requirement line); earlier rounds and the
+      rebase conflict resolutions approved
+- [x] CI green: pull request checks at e0349df (static, static-windows, security, viewer-graph,
+      four visual parts, report, checks)
+- [x] Full heavy run at e0349df (run 47699635701): `perf`, integration, acceptance and stress
+      green; `perf` ratios 0.44 (selection, 17.5 ms of 40) and 0.39 (creation, 461.7 ms of 1170);
+      its artifact holds no integration manifest
+
+## Autonomous decisions
+
+- `perf` has no `continue-on-error`, unlike `stress`: a median over its maximum shows as a red job
+  on the push that causes it.
+- Job and step timeouts are 13 and 11 minutes, about twice the calibration durations.
 
 ## Known gaps
 
