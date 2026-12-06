@@ -1,0 +1,41 @@
+# CR-557 rebase conflicts
+
+Rebase: `git rebase --onto chantier/batch-12/cr-552-make-the-slow-autosave-save-tests-determ c190b7fb`
+(new base 0f18d935). Replayed: cd63a13b -> 8df8a884, 776a3678 -> d48bfef6. Messages kept; no old base
+commit brought back.
+
+## Hunks
+
+One conflicted hunk, in commit 1; commit 2 applied cleanly (range-diff `=`).
+
+1. `justfile`, recipe `release-tests`, the pytest file list.
+   - New base: the list has no `test/build/test_perf_workflows.py` (that file is not on the new base).
+   - This change: the old base's list plus `test_requirements_log.py` and `test_check_requirement_ids.py`.
+   - Choice: the new base's list plus the two new test files. `test_perf_workflows.py` is left out: it
+     belongs to the old base only.
+   - BOM: none before, none after.
+
+The other justfile edits of the change (`requirements-lint`, `requirements-update`,
+`requirements-ids-check`, `ci-static` and its comment) merged cleanly and are present. The other nine
+files of commit 1 have the same added and removed lines (or the same new-file blob) as in cd63a13b.
+
+`just --dry-run release-tests` lists `test/build/test_requirements_log.py` and
+`test/build/test_check_requirement_ids.py`, and does not list `test_perf_workflows.py`.
+
+## Fast gate
+
+Command: `just check`, in the worktree, at d48bfef6072da11ba036c9dbc0e1aff94b666d9b.
+
+- First run: FAILED, step `unit`, 6 failures of 6018, all from stale compiled files of the old base in
+  `out/test/build/` with no source on this branch (`integrationRunEnd`, `perfKpi`, `reportPaths`):
+  - CR-550: a launch whose root process is gone on two polls is lost at once and names its last step
+  - CR-550: a root process missing on one poll only is not lost, and a deadline names the step
+  - the shipped KPIs are in order and their maximums are the numbers of the requirement
+  - with STUDIO_PERF_LAUNCH the launcher's files go under the folder of that perf launch
+  - a STUDIO_PERF_LAUNCH other than 1, 2 or 3 is refused: it would build a path
+  - the first import of the launcher sets STUDIO_PERF_LAUNCH before the report roots load
+- Then removed the ignored build output `out/test` (no tracked file touched) and ran `just check` again:
+  exit 0, `check: passed`, all 15 steps passed (release-tests, unit and requirements-lint included),
+  total 192.8 s. The worktree is clean afterwards.
+
+Not run: `just ci-static`, `just requirements-ids-check`, `just preflight`; nothing pushed.
