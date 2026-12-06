@@ -50,3 +50,7 @@ Spec critic: no (the page was in the specification the critic checked before the
    this CR leaves batch-09 for the backlog P1.
 
 Destination: backlog P1 (item 8; replaces the running batch).
+
+## Update of 2026-12-06 (owner's word: plan waves 0 to 4 approved, stack mode)
+
+`from-split-spec.md` and the specification date from batch-09: rewrite them against the current main (8d44f0bf). This CR stacks on `518-perf-kpi-real-window-tests`, whose scope is now the CI KPI job only (the local Windows command moved to `perf-kpi-local-command`): build on that job's score output. Round budget: 3 rounds, set by the specification.

@@ -1,0 +1,3 @@
+# Cancel superseded pull request CI runs
+
+Owner-approved plan of 2026-12-06 (wave 1, CI speed). .github/workflows/ci.yml has no concurrency group (only release.yml l.25 has one): a new push to a PR branch leaves the previous runs going and burns runner minutes and queue. Add a concurrency group per PR that cancels superseded runs, never on main or on a tag/release (ci.guidelines.md rule 13: main and heavy runs must always finish). Touches ci.yml first of the CI stack, so it goes first. Budget: 1 round. Update docs/how-we-test.md if the CI shape it describes changes (rule 16). Source: Fable analysis of the backlog, run 47632307349.

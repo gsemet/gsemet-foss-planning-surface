@@ -1,0 +1,3 @@
+# Slim the Windows static job
+
+Owner-approved plan of 2026-12-06 (wave 2, CI speed). static-windows takes 410 s against 233 s on Linux because ci.yml l.97-129 runs the whole ci-static (justfile l.416-420) on Windows. Keep on Windows only the steps that depend on the OS; run the OS-independent ones (requirements-lint 137.7 s, audit, sphinx-check) on Linux only. Whether each is really OS-independent is unverified: prove it from the code first, keep a step on Windows when in doubt. Budget: 2 rounds. After the other ci.yml CRs of the stack.

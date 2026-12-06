@@ -1,0 +1,3 @@
+# Stabilise the reverse-migration suite
+
+Owner-approved plan of 2026-12-06 (wave 2, stability). The reverse-migration-suite integration step flaked on main (see 4-batch/retro-points.md, and the runs 47280337900 and 46893033237 that went green only on a second attempt). No CR existed. Find the cause and fix it, proved by repetition in the stress job (ci.guidelines.md rules 9 and 12: a re-run is not a fix). Budget: 2 rounds.

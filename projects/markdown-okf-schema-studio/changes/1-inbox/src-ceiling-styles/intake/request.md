@@ -1,0 +1,3 @@
+# Split the source files at the line ceiling, styles
+
+Owner-approved plan of 2026-12-06 (wave 3, debt). Files at the 800-line limit of scripts/check-file-sizes.mjs l.23 (empty baseline): src/page editPaletteStyles.ts (800), editModeStyles.ts (800), commentStyles.ts (797). Split these three by responsibility with no behaviour change, no overlap with src-ceiling-page-runtime and src-ceiling-block-edits. Move the SwRS markers with the code (AGENTS.md, Requirements). Budget: 2 rounds.

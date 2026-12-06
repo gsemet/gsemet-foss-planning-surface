@@ -145,3 +145,12 @@ own).
     this CR leaves batch-09 for the backlog P1.
 
 Destination: backlog P1 (item 18; replaces the running batch).
+
+## Update of 2026-12-06 (owner's word: plan waves 0 to 4 approved, stack mode)
+
+The specification written on main 5f0746d is stale: main is now at 8d44f0bf, after CR-529, CR-530, CR-534 and CR-543 changed the CI and the comment code. Rewrite it against the current main.
+
+- Scope of this CR is now the CI part only: the real-window KPI job with maximums that turn the heavy job red when exceeded, the requirements that set them, and the score output the site reads. Remove the local Windows command (the spec's lines about the Windows launch): it moves to the new CR `perf-kpi-local-command`, which depends on this one.
+- Maximums on hosted runners vary: calibrate on at least three heavy runs and state the margin; say how a release is protected from a noisy red.
+- The CI stack ahead of it changes `ci.yml` (`ci-concurrency-pr`, then `visual-four-parts`, `integration-three-parts`): write the job so it does not depend on the current integration job layout; name the files it shares with them.
+- Round budget: 4 rounds, set by the specification; no open-ended hunts.

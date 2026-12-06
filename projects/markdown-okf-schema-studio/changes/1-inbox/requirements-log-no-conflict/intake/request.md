@@ -1,0 +1,3 @@
+# No more conflicts on the requirements log
+
+Owner-approved plan of 2026-12-06 (wave 2, cost). requirements/tiers/log.md (3072 lines) has no merge=union attribute in .gitattributes, so parallel CRs conflict on it every time; a DIAG-138 id collision between branches also happened (4-batch/retro.md, 2026-12-02). Make parallel appends not conflict (merge=union or one file per entry) and add a check that ids do not collide between branches. Keep the requirements tooling (okfreq, just requirements-update) working. Budget: 2 rounds.

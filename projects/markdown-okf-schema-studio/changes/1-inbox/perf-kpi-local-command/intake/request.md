@@ -1,0 +1,3 @@
+# Local command for the real-window performance KPI
+
+Owner-approved plan of 2026-12-06 (wave 3). Split from CR 518 (3-ready): the local command that runs the real-window KPI campaign on a Windows development machine for comparison (518's spec l.181-218). Merge with local-integration-acceptance-fail-on-windows, since the same real-window infrastructure must work on this machine first: diagnose that first. Budget: 3 rounds. Depends on the CI KPI job (CR 518, now CI only).

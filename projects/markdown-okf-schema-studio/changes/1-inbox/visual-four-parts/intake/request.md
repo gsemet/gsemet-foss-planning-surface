@@ -1,0 +1,3 @@
+# Visual CI job in four parts
+
+Owner-approved plan of 2026-12-06 (wave 2, CI speed). The visual jobs visual and visual-2 are the critical path of a pull request: about 448 s and 450 s of tests each in run 47632307349, then report 49-73 s; a PR takes 10 to 11 min in total (30 last PRs: 476-691 s). Split the visual run into four parts instead of two (ci.yml l.181-296; test/visual/capture.py l.446 VISUAL_PARTS), balanced by measured duration, targeting a critical path near 6 min (estimate from one run, to be measured). Keep the job named checks (rule 6) and update docs/how-we-test.md (rule 16) and scripts/visual-scope-paths.txt users. Builds on the stack after ci-concurrency-pr. Budget: 3 rounds.

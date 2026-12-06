@@ -1,0 +1,3 @@
+# Split pageRuntime at the line ceiling
+
+Owner-approved plan of 2026-12-06 (wave 3, debt). pageRuntime.ts is exactly 800 lines, the limit of scripts/check-file-sizes.mjs l.23: the next change fails the size gate and costs a round. Split it by responsibility with no behaviour change; move SwRS markers with the code. Replaces the stale backlog CR split-commentthreads-module (that file is now 581 lines). Budget: 2 rounds.
