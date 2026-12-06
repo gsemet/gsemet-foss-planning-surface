@@ -1,0 +1,61 @@
+CR-558 round 2: real-window evidence on Windows 11, VS Code 1.149.0, Node 24 (home folder shown as ~)
+Head cf61084f plus the uncommitted round 2 changes. One VS Code window at a time.
+
+1. npm run test:acceptance (exit 0)
+ACCEPTANCE passed: trust-security.acceptance (trusted) in 13 s
+ACCEPTANCE passed: trust-security.restricted.acceptance (restricted) in 5 s
+ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 29 s
+
+2. npm run test:integration (exit 1, known failure, same stop as round 1)
+PASS scroll E2E: solo-reading-anchored, solo-reading-independent, solo-editing-anchored,
+  solo-editing-independent, solo-block-anchored, solo-block-independent, paired-reading-anchored,
+  paired-reading-independent, paired-editing-anchored, paired-editing-independent
+STEP failed: scroll-sync-suite (85863 ms): source editor targets the scroll fixture
+
+3. just perf-kpi (exit 0, three launches)
+comment-selection: median 10.45 ms, maximum 40 ms, ratio 0.26 (met) [42 samples]
+comment-create: median 451.1 ms, maximum 1170 ms, ratio 0.39 (met) [27 samples]
+perf KPI: compared on this machine, the maximums hold for the CI runner
+ci-perf: passed (compared, maximums not enforced)
+perf-kpi: done
+
+out/reports/perf/kpi.json: launches 3, machine {"os":"win32","cpuModel":"AMD Ryzen 7 7800X3D 8-Core Processor","cpus":16}
+  comment-selection medianMs 10.45 maximumMs 40 ratio 0.26 met true
+  comment-create    medianMs 451.1 maximumMs 1170 ratio 0.39 met true
+
+Checksum listing of out/reports/e2e/ before the run; the listing after it is identical (cmp):
+28fb12eeecdbddad5ad6aa40e6a75e5512d4fb5545db5e652e38c9581fb197e0 *out/reports/e2e/integration-manifest.json
+5d979d7798eb0e4e5f110df6faaeece6caa99aed7418cfd2505e66e4b452d7fd *out/reports/e2e/screenshots/LATEST.md
+3b403f70f169910bc60b26a43116843d9abd2a9a805beb28faf51520686c3ac3 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/FAILED-paired-block-anchored.json
+c700e88e2bb4755cada5241441c00b67e7b07738b45948cfc0c1a6c9c7e89806 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/FAILED-paired-block-anchored.png
+a7639850c20beaacbbb1c3bc9fc345457d404a737095b985b075240bc6f6d285 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/INDEX.md
+19970cf3f36f3731bfa9c10107ae58ad46d16c61f7367719b42a409d20ff852f *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/lifecycle-sync/r10-scroll-solo-bottom.json
+20423dd096f72b9ce0e182ae81bcee8f8c5769680e5a6ed113d42facdfe0006b *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/lifecycle-sync/r10-scroll-solo-bottom.md
+4a8f1d5ab59a4bdd78a8f5b8455d3ae9b27a1c1e33bb9abef5203482fc46faa5 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/lifecycle-sync/r10-scroll-solo-bottom.png
+5f60ad710904ac068dce38b40415faab410e86a3b9c2abbb734907ce386a4042 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/lifecycle-sync/r11-scroll-return-top.json
+f827ea3f00671c98dfa50903231277a50fe7568ad341e2510d29aece84761f72 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/lifecycle-sync/r11-scroll-return-top.md
+094f1d2cc49ef78519f7f9561fd8941e6abc99830b76903d4808529d076e7d71 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/lifecycle-sync/r11-scroll-return-top.png
+457714ad3fb2031a9115743d0621a56995cae7496af3f9fb4ba2e8a3971bec89 *out/reports/e2e/screenshots/scroll-e2e-5kBz9c/manifest.json
+
+4. Forced launch timeout (STUDIO_LAUNCH_TIMEOUT_MS=25000, node out/test/integration/run-tests.js --scroll-only, exit 1)
+LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: scroll-sync-suite, marker: step started (suite scroll-sync-suite, host pid 11456)
+HANG DUMP written: <worktree>/out/reports/e2e/hang-dumps/20261206T234525854Z-scroll-sync-suite
+  dump-errors.txt  none
+  ps-forest.txt    306 lines, header "PID PPID ARGS"
+  ps-vscode.txt    10 lines: Code.exe 8228 (user-data directory studio-3abf5494-d-LsNjvx), its 7 direct
+                   children and 2 language servers under the extension host 11456
+Afterwards, Get-CimInstance Win32_Process on Code.exe with studio-3abf5494-d-LsNjvx: 0 processes.
+Still there (to file apart): removing the run directory after the kill ends with
+  Error: EPERM, Permission denied: '~\AppData\Local\Temp\studio-3abf5494-d-LsNjvx'
+
+5. Early campaign on Windows, before the perf547.ts fix (just ci-perf compare, launch 1)
+STEP failed: real-input (82061 ms): ENOTEMPTY, Directory not empty: '<worktree>\test\integration\fixtures\perf-547-d4Xdpz'
+    at Object.dispose (out\test\integration\realInput\harness.js:134)
+    at scenarioPerf547 (out\test\integration\perf547.js:158)
+ci-perf: FAILED
+The measures themselves ran: real input over CDP works on Windows.
+
+6. Unit check of the launcher's temporary root, with "/tmp" put back in run-tests.ts for one run
+✖ the launcher takes the workspace folder and the second folder from shortTemporaryRoot()
+✖ no real-window launcher or fixture of these suites names /tmp itself
+pass 7, fail 2; restored: pass 9, fail 0
