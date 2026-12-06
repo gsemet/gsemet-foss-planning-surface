@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Cancel superseded pull request CI runs",
+  "summary": "Spec written: a ci.yml concurrency group per pull request cancels the older head's run; main pushes and dispatches get a group per run id and always finish. Tests in test_workflows.py, CORE-076 S13, rule 13 note. Two open questions (how-we-test sentence, re-run limit).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "5ccaedd67baf7554efd27b92fafe62208bb3ddd91819f0f124233b48f3ba4456",
+    "intake/request.md": "1d5aa0b3e9516aae792aca2062575e7be676363d19c1cc88259278c4691dd5e9"
+  },
+  "summarized": "2026-12-06T16:19:30Z"
+}

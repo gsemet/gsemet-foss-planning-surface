@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Make the slow-autosave save test deterministic",
+  "summary": "Spec written: the CR 312 slow-autosave test in saveCommand.test.ts holds its edit on a gate the test opens and uses mock setTimeout/Date, so a stalled machine cannot save early. Test-only, no SwRS change. Two scope questions open (frontmatter sibling, other real-timer tests).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "285e4829b129fc2092659c471f9bfdedcca0defbc0b668a5cb75126d0c4ce9f1",
+    "intake/request.md": "91c1a0c9ad74db4c23676d21e06a41baff846056108d84f56e65f6cfcbc67a17"
+  },
+  "summarized": "2026-12-06T16:19:18Z"
+}
