@@ -32,7 +32,7 @@ check-requirement-ids: FAILED
 
 ## Impacts
 
-No change for users of the extension. Developers: a rebase no longer conflicts on the log, and an id collision fails `just ci-static` before the rebase.
+No visual change: only development tooling and guidelines change, nothing in the extension. Developers: a rebase no longer conflicts on the log, and an id collision fails `just ci-static` before the rebase.
 
 ## Blast radius
 
