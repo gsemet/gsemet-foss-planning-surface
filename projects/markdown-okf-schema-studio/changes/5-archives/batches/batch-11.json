@@ -2,16 +2,567 @@
   "schema": 1,
   "batch": "batch-11",
   "number": 11,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-11-27T10:47:15Z",
-  "closed": null,
+  "closed": "2026-12-06T16:31:14Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "claude",
-  "budget_usd": 50.0,
-  "cost_usd": null,
-  "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "budget_usd": 180.0,
+  "cost_usd": 88.9477,
+  "cost_unpriced": {
+    "unknown: the Driver of CR-546: its transcript cannot be read: not found": 1,
+    "unknown: the Driver of CR-547: its transcript cannot be read: not found": 1
+  },
+  "crs": [
+    {
+      "cr": "CR-521",
+      "title": "Source panels under diagrams and charts show only on a failed render",
+      "result": "merged",
+      "archive": "5-archives/261201-1344-521-remove-diagram-source-disclosure",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/553",
+      "rounds": 9,
+      "cost_usd": 23.3414,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T13:44:31Z",
+      "shipped": "2026-11-27T11:38:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-527",
+      "title": "A common diagram renderer, and Excalidraw drawn natively in the preview",
+      "result": "merged",
+      "archive": "5-archives/261202-0640-527-excalidraw-drawio-rendering",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/561",
+      "rounds": 4,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [
+        "CR-526"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T06:40:48Z",
+      "shipped": "2026-12-01T20:24:15Z",
+      "version": null
+    },
+    {
+      "cr": "CR-528",
+      "title": "One model for Mermaid, PlantUML and Vega: file directive, image link, shared options",
+      "result": "merged",
+      "archive": "5-archives/261202-1057-528-align-diagram-integration",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/573",
+      "rounds": 5,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [
+        "CR-527"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:57:02Z",
+      "shipped": "2026-12-02T04:57:37Z",
+      "version": null
+    },
+    {
+      "cr": "CR-542",
+      "title": "Clip: Mermaid, PlantUML and Vega-Lite drawn from their own files",
+      "result": "merged",
+      "archive": "5-archives/261203-1159-542-clip-mermaid-plantuml-and-vega-drawn-fro",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/602",
+      "rounds": 4,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T11:59:43Z",
+      "shipped": "2026-12-03T09:27:24Z",
+      "version": null
+    },
+    {
+      "cr": "CR-522",
+      "title": "A video gallery on the Pages site, and five clip GIFs in the README",
+      "result": "merged",
+      "archive": "5-archives/261201-0823-522-pages-video-gallery",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/555",
+      "rounds": 3,
+      "cost_usd": 14.0667,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T08:23:44Z",
+      "shipped": "2026-11-27T14:27:13Z",
+      "version": null
+    },
+    {
+      "cr": "CR-530",
+      "title": "The heavy CI finishes faster: integration and stress run in two parts",
+      "result": "merged",
+      "archive": "5-archives/261202-1057-530-split-heavy-ci-jobs",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/571",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [
+        "CR-529"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:57:03Z",
+      "shipped": "2026-12-02T03:08:01Z",
+      "version": null
+    },
+    {
+      "cr": "CR-533",
+      "title": "Move the requirements tooling to okf-schema 0.19.0",
+      "result": "merged",
+      "archive": "5-archives/261202-0640-533-update-okf-schema-release",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/562",
+      "rounds": 1,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:40:51Z",
+      "shipped": "2026-12-01T22:23:15Z",
+      "version": null
+    },
+    {
+      "cr": "CR-523",
+      "title": "Release notes: kind-first plain text, amend the guideline",
+      "result": "merged",
+      "archive": "5-archives/261127-1404-523-release-notes-kind-first-plain-text-amen",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/554",
+      "rounds": 1,
+      "cost_usd": 6.2404,
+      "cost_unpriced": {},
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-11-27T14:04:59Z",
+      "shipped": "2026-11-27T12:54:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-532",
+      "title": "The reader's scroll made just after a height change is kept and reported",
+      "result": "merged",
+      "archive": "5-archives/261202-0640-532-scroll-taken-back-after-layout",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/564",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:40:54Z",
+      "shipped": "2026-12-01T22:57:35Z",
+      "version": null
+    },
+    {
+      "cr": "CR-534",
+      "title": "Quick local checks, CI judges: parallel check, visual jobs on scope",
+      "result": "merged",
+      "archive": "5-archives/261202-1057-534-local-dev-ci-judges",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/576",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 3,
+      "after": [
+        "CR-530"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T10:57:04Z",
+      "shipped": "2026-12-02T04:57:19Z",
+      "version": null
+    },
+    {
+      "cr": "CR-524",
+      "title": "Correct SwRS DIAG-032 after CR-521's merge",
+      "result": "merged",
+      "archive": "5-archives/261201-1633-524-correct-swrs-diag-032-after-cr-521-s-mer",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/559",
+      "rounds": 1,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T16:33:10Z",
+      "shipped": "2026-12-01T15:03:08Z",
+      "version": null
+    },
+    {
+      "cr": "CR-529",
+      "title": "Fix the HOL scan findings and add a security scan job",
+      "result": "merged",
+      "archive": "5-archives/261202-0640-529-security-scan-ci-job",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/565",
+      "rounds": 2,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:40:57Z",
+      "shipped": "2026-12-01T22:57:56Z",
+      "version": null
+    },
+    {
+      "cr": "CR-525",
+      "title": "Find whether the PlantUML engine marks its error picture in its SVG",
+      "result": "dropped",
+      "archive": null,
+      "to": "2-backlog/P3",
+      "pr": null,
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T20:01:12Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-536",
+      "title": "Charts and diagrams take the theme's colours (`chart-theme`)",
+      "result": "merged",
+      "archive": "5-archives/261202-0640-536-chart-theme-colours",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/567",
+      "rounds": 4,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T06:40:59Z",
+      "shipped": "2026-12-02T00:37:44Z",
+      "version": null
+    },
+    {
+      "cr": "CR-526",
+      "title": "Fix !include in a PlantUML diagram read from a file or an included doc",
+      "result": "merged",
+      "archive": "5-archives/261201-1851-526-plantuml-include-from-file",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/560",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 6,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T18:51:52Z",
+      "shipped": "2026-12-01T17:34:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-535",
+      "title": "draw.io diagrams drawn natively in the preview, on the common diagram renderer",
+      "result": "merged",
+      "archive": "5-archives/261202-0641-535-drawio-rendering",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/570",
+      "rounds": 4,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 6,
+      "after": [
+        "CR-527"
+      ],
+      "kind": "change",
+      "ended": "2026-12-02T06:41:01Z",
+      "shipped": "2026-12-02T02:57:15Z",
+      "version": null
+    },
+    {
+      "cr": "CR-531",
+      "title": "Six site retouches: How we ship, How we test, Requirements",
+      "result": "merged",
+      "archive": "5-archives/261201-2315-531-site-retouches",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/563",
+      "rounds": 2,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 11,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-01T23:15:29Z",
+      "shipped": "2026-12-01T22:35:54Z",
+      "version": null
+    },
+    {
+      "cr": "CR-537",
+      "title": "Take the eight Dependabot updates in one change",
+      "result": "merged",
+      "archive": "5-archives/261202-1335-537-update-dependencies-from-dependabot",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/588",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 12,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T13:35:25Z",
+      "shipped": "2026-12-02T11:55:07Z",
+      "version": null
+    },
+    {
+      "cr": "CR-538",
+      "title": "Release v1.14.0",
+      "result": "abandoned",
+      "archive": "5-archives/261206-1631-538-release-v1-14-0",
+      "abandoned": {
+        "words": "user, 2026-12-02: 'Corrige et fait une release .1', then chose 'L'abandonner, la 1.14.1 la remplace' for CR-538 (v1.14.0 published except on Open VSX; v1.14.1 replaces it)",
+        "actions": [
+          "go: merge 595",
+          "go: re-run the failed Open VSX step of Release VSIX run 46906766507: gh run rerun 46906766507 --failed",
+          "go: re-run the failed job of Release VSIX run 46906766507 once (Open VSX try 3 of 4)",
+          "merged: the release PR",
+          "merged: https://github.com/gsemet/markdown-okf-schema-studio/pull/595"
+        ]
+      },
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 13,
+      "after": [],
+      "kind": "release",
+      "ended": "2026-12-02T16:18:04Z",
+      "shipped": "2026-12-02T14:21:04Z",
+      "version": null
+    },
+    {
+      "cr": "CR-539",
+      "title": "Strip Excalidraw's Firebase key and scan the VSIX for secrets",
+      "result": "merged",
+      "archive": "5-archives/261202-1828-539-open-vsx-refuses-the-vsix-a-firebase-key",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/596",
+      "rounds": 3,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 14,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-02T18:28:22Z",
+      "shipped": "2026-12-02T16:53:44Z",
+      "version": null
+    },
+    {
+      "cr": "CR-541",
+      "title": "Clip of draw.io and Excalidraw drawn from a file",
+      "result": "merged",
+      "archive": "5-archives/261203-1622-541-clip-draw-io-and-excalidraw-drawn-from-a",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/598",
+      "rounds": 7,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 15,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-03T16:22:27Z",
+      "shipped": "2026-12-03T08:17:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-540",
+      "title": "Release v1.14.1",
+      "result": "merged",
+      "archive": "5-archives/261202-1902-540-release-v1-14-1",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 16,
+      "after": [
+        "CR-539"
+      ],
+      "kind": "release",
+      "ended": "2026-12-02T19:02:17Z",
+      "shipped": null,
+      "version": "https://github.com/gsemet/markdown-okf-schema-studio/pull/597"
+    },
+    {
+      "cr": "CR-543",
+      "title": "Review comment threads stored in the Markdown file",
+      "result": "merged",
+      "archive": "5-archives/261204-0711-543-comment-threads-in-file",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/606",
+      "rounds": 11,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 17,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-04T07:11:13Z",
+      "shipped": "2026-12-03T21:54:19Z",
+      "version": null
+    },
+    {
+      "cr": "CR-544",
+      "title": "Edit a workspace Markdown file with Studio in a Copilot App canvas",
+      "result": "dropped",
+      "archive": null,
+      "to": "3-ready",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 18,
+      "after": [
+        "CR-543"
+      ],
+      "kind": "change",
+      "ended": "2026-12-04T06:18:42Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-545",
+      "title": "comments on images and links, and the comment thread feature clip",
+      "result": "merged",
+      "archive": "5-archives/261204-2042-545-comments-on-images-and-links-and-the-com",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/607",
+      "rounds": 8,
+      "cost_usd": null,
+      "cost_unpriced": {},
+      "order": 19,
+      "after": [
+        "CR-543"
+      ],
+      "kind": "change",
+      "ended": "2026-12-04T20:42:30Z",
+      "shipped": "2026-12-04T09:28:59Z",
+      "version": null
+    },
+    {
+      "cr": "CR-546",
+      "title": "Release v1.15.0",
+      "result": "merged",
+      "archive": "5-archives/261204-1644-546-release-v1-15-0",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/608",
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {
+        "unknown: the Driver of CR-546: its transcript cannot be read: not found": 1
+      },
+      "order": 20,
+      "after": [],
+      "kind": "release",
+      "ended": "2026-12-04T16:44:27Z",
+      "shipped": "2026-12-04T16:06:59Z",
+      "version": "https://github.com/gsemet/markdown-okf-schema-studio/releases/tag/v1.15.0"
+    },
+    {
+      "cr": "CR-547",
+      "title": "Release v1.15.1",
+      "result": "merged",
+      "archive": "5-archives/261206-0944-547-release-v1-15-1",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/609",
+      "rounds": 0,
+      "cost_usd": null,
+      "cost_unpriced": {
+        "unknown: the Driver of CR-547: its transcript cannot be read: not found": 1
+      },
+      "order": 21,
+      "after": [
+        "CR-545"
+      ],
+      "kind": "release",
+      "ended": "2026-12-06T09:44:58Z",
+      "shipped": "2026-12-06T09:06:01Z",
+      "version": "https://github.com/gsemet/markdown-okf-schema-studio/releases/tag/v1.15.1"
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 45.3,
+      "calls": 1417,
+      "unpriced": {},
+      "wakes": 289,
+      "context_avg": 175089
+    },
+    "drivers": [
+      {
+        "type": "chantier:cr-driver",
+        "usd": 43.6485,
+        "calls": 1043,
+        "unpriced": {}
+      },
+      {
+        "type": "not read",
+        "usd": 0.0,
+        "calls": 0,
+        "unpriced": {
+          "unknown: the Driver of CR-546: its transcript cannot be read: not found": 1,
+          "unknown: the Driver of CR-547: its transcript cannot be read: not found": 1
+        }
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 45.3,
+        "calls": 1417,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 10.41,
+        "calls": 231,
+        "unpriced": {
+          "unknown: the Driver of CR-546: its transcript cannot be read: not found": 1,
+          "unknown: the Driver of CR-547: its transcript cannot be read: not found": 1
+        }
+      },
+      {
+        "part": "workers",
+        "usd": 33.24,
+        "calls": 812,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 2332,
+        "usd": 83.46,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 128,
+        "usd": 5.49,
+        "unpriced": 0
+      }
+    ],
+    "unknown": [
+      "the Driver of CR-546: its transcript cannot be read: not found",
+      "the Driver of CR-547: its transcript cannot be read: not found"
+    ],
+    "outside": null,
+    "outside_unknown": "the Chief of Staff transcript is not found"
+  },
+  "report": "batch-11.md",
+  "stopped_agents": [
+    {
+      "agent": "node:delegated-task:command%3Amcp%3A95003cb6-814d-4535-afc7-59129a34d002%3Adelegate-task%3Abatch-11-cr-546-release-driver-lease-2",
+      "cause": "its transcript cannot be read: not found",
+      "declared": "2026-12-06T16:31:14Z"
+    },
+    {
+      "agent": "node:delegated-task:command%3Amcp%3A93da0d13-2403-433a-9c0c-c6609ec30c7c%3Adelegate-task%3Abatch-11-cr-547-release-driver-lease-2",
+      "cause": "its transcript cannot be read: not found",
+      "declared": "2026-12-06T16:31:14Z"
+    }
+  ]
 }

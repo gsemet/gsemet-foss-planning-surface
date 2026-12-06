@@ -1,3 +1,58 @@
+# batch-11
+
+Opened 2026-11-27T10:47:15Z, closed 2026-12-06T16:31:14Z, stack, steered by Foreman, budget $180, final cost at least $88.95. [batch-11.json](batch-11.json)
+
+## Completion
+
+| CR | Subject | Result | PR | Rounds | Cost |
+| --- | --- | --- | --- | ---: | ---: |
+| [CR-521](../261201-1344-521-remove-diagram-source-disclosure/) | Source panels under diagrams and charts show only on a failed render | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/553 | 9 | $23.34 |
+| [CR-527](../261202-0640-527-excalidraw-drawio-rendering/) | A common diagram renderer, and Excalidraw drawn natively in the preview | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/561 | 4 | - |
+| [CR-528](../261202-1057-528-align-diagram-integration/) | One model for Mermaid, PlantUML and Vega: file directive, image link, shared options | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/573 | 5 | - |
+| [CR-542](../261203-1159-542-clip-mermaid-plantuml-and-vega-drawn-fro/) | Clip: Mermaid, PlantUML and Vega-Lite drawn from their own files | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/602 | 4 | - |
+| [CR-522](../261201-0823-522-pages-video-gallery/) | A video gallery on the Pages site, and five clip GIFs in the README | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/555 | 3 | $14.07 |
+| [CR-530](../261202-1057-530-split-heavy-ci-jobs/) | The heavy CI finishes faster: integration and stress run in two parts | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/571 | 3 | - |
+| [CR-533](../261202-0640-533-update-okf-schema-release/) | Move the requirements tooling to okf-schema 0.19.0 | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/562 | 1 | - |
+| [CR-523](../261127-1404-523-release-notes-kind-first-plain-text-amen/) | Release notes: kind-first plain text, amend the guideline | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/554 | 1 | $6.24 |
+| [CR-532](../261202-0640-532-scroll-taken-back-after-layout/) | The reader's scroll made just after a height change is kept and reported | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/564 | 3 | - |
+| [CR-534](../261202-1057-534-local-dev-ci-judges/) | Quick local checks, CI judges: parallel check, visual jobs on scope | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/576 | 3 | - |
+| [CR-524](../261201-1633-524-correct-swrs-diag-032-after-cr-521-s-mer/) | Correct SwRS DIAG-032 after CR-521's merge | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/559 | 1 | - |
+| [CR-529](../261202-0640-529-security-scan-ci-job/) | Fix the HOL scan findings and add a security scan job | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/565 | 2 | - |
+| CR-525 | Find whether the PlantUML engine marks its error picture in its SVG | dropped | - | 3 | - |
+| [CR-536](../261202-0640-536-chart-theme-colours/) | Charts and diagrams take the theme's colours (`chart-theme`) | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/567 | 4 | - |
+| [CR-526](../261201-1851-526-plantuml-include-from-file/) | Fix !include in a PlantUML diagram read from a file or an included doc | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/560 | 3 | - |
+| [CR-535](../261202-0641-535-drawio-rendering/) | draw.io diagrams drawn natively in the preview, on the common diagram renderer | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/570 | 4 | - |
+| [CR-531](../261201-2315-531-site-retouches/) | Six site retouches: How we ship, How we test, Requirements | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/563 | 2 | - |
+| [CR-537](../261202-1335-537-update-dependencies-from-dependabot/) | Take the eight Dependabot updates in one change | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/588 | 3 | - |
+| [CR-538](../261206-1631-538-release-v1-14-0/) | Release v1.14.0 | abandoned | - | 0 | - |
+| [CR-539](../261202-1828-539-open-vsx-refuses-the-vsix-a-firebase-key/) | Strip Excalidraw's Firebase key and scan the VSIX for secrets | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/596 | 3 | - |
+| [CR-541](../261203-1622-541-clip-draw-io-and-excalidraw-drawn-from-a/) | Clip of draw.io and Excalidraw drawn from a file | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/598 | 7 | - |
+| [CR-540](../261202-1902-540-release-v1-14-1/) | Release v1.14.1 | merged | - | 0 | - |
+| [CR-543](../261204-0711-543-comment-threads-in-file/) | Review comment threads stored in the Markdown file | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/606 | 11 | - |
+| CR-544 | Edit a workspace Markdown file with Studio in a Copilot App canvas | dropped | - | 0 | - |
+| [CR-545](../261204-2042-545-comments-on-images-and-links-and-the-com/) | comments on images and links, and the comment thread feature clip | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/607 | 8 | - |
+| [CR-546](../261204-1644-546-release-v1-15-0/) | Release v1.15.0 | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/608 | 0 | - |
+| [CR-547](../261206-0944-547-release-v1-15-1/) | Release v1.15.1 | merged | https://github.com/gsemet/markdown-okf-schema-studio/pull/609 | 0 | - |
+
+- CR-538 abandoned, "user, 2026-12-02: 'Corrige et fait une release .1', then chose 'L'abandonner, la 1.14.1 la remplace' for CR-538 (v1.14.0 published except on Open VSX; v1.14.1 replaces it)". Stays done: go: merge 595; go: re-run the failed Open VSX step of Release VSIX run 46906766507: gh run rerun 46906766507 --failed; go: re-run the failed job of Release VSIX run 46906766507 once (Open VSX try 3 of 4); merged: the release PR; merged: https://github.com/gsemet/markdown-okf-schema-studio/pull/595
+
+## Cost
+
+- Total: at least $88.95 of a $180 budget; unknown: the Driver of CR-546: its transcript cannot be read: not found; unknown: the Driver of CR-547: its transcript cannot be read: not found
+- Foreman $45.30 (not measured), Drivers at least $10.41 (not measured), workers $33.24 (not measured)
+- Most: CR-521 $23.34, CR-522 $14.07, CR-523 $6.24
+- Foreman: 289 wakes, context 175,089 tokens on average, 266,781 at its peak
+- Driver chantier:cr-driver with its workers: $43.65 (1043 calls)
+- Driver not read with its workers: at least $0.00 (0 calls; unknown: the Driver of CR-546: its transcript cannot be read: not found; unknown: the Driver of CR-547: its transcript cannot be read: not found)
+- Chief of Staff, steering the batch (outside the budget): unknown (the Chief of Staff transcript is not found)
+- Chief of Staff, grill and specifications with the user (outside the budget): unknown (the Chief of Staff transcript is not found)
+- Chief of Staff, whole session: unknown (the Chief of Staff transcript is not found)
+- Not counted: compaction calls, which leave no record (about $0.12 each)
+- Declared stopped on the user's word: node:delegated-task:command%3Amcp%3A95003cb6-814d-4535-afc7-59129a34d002%3Adelegate-task%3Abatch-11-cr-546-release-driver-lease-2 (its transcript cannot be read: not found)
+- Declared stopped on the user's word: node:delegated-task:command%3Amcp%3A93da0d13-2403-433a-9c0c-c6609ec30c7c%3Adelegate-task%3Abatch-11-cr-547-release-driver-lease-2 (its transcript cannot be read: not found)
+
+## Retro
+
 ## 2026-12-01: CR-521, CR-522, CR-523 (critic: kept 13, dropped 1)
 
 - [project] CR-521 ran past its 3 rounds: from round 3 to round 6 each review ended on another unrecognised or newly broken failing-diagram case in the built-in engine's error-picture / source recognition (asks A-3 to A-6), and each time the ask's other ways out (another approach, accept the gap) lost to one more round: decide "this diagram failed" from a signal the renderer reports, or specify the finite list of supported failure cases and state the rest as a known gap in the requirement; after two rounds in a row that end on a new case of the same class, the Chief of Staff picks another approach or a known gap instead of one more round.
@@ -115,3 +170,7 @@ Escalations (one line each):
 - (release) [project] The changelog's performance line stayed folded without figures (the spec allowed no performance claim, the guideline asks a highlight with figures): record the measured figures with a performance change when it merges, so the release can state them.
 - (release) [project] The guideline asks to poll both registries about once a minute and gives no command, while an agent may not write a sleep loop; Open VSX served 1.15.0 about 9 minutes and 1.15.1 about 13 minutes after the publish step (a 404 up to 15 minutes is normal): add the one-command form to step 6, `curl -sS -f -o /dev/null --retry 14 --retry-delay 60 --retry-all-errors <url>`, say to run it twice because the shell tool's 10 minutes cap one call, and say a 404 up to 15 minutes is normal.
 - (release) [chantier] A `gh run watch` of a CI run longer than the shell tool's 10 minutes is moved to the background or returns by timeout, where the card asks for a foreground wait, so a wait had to be stopped and started again in both releases: give the card the loop-free repeat (`lease hold`, then one bounded watch, then the list of jobs) as the wait to use when a pipeline outlasts the tool's timeout.
+
+Release retro: ../261206-1631-538-release-v1-14-0/work/retro.md
+
+Release retro: ../261204-1644-546-release-v1-15-0/work/retro.md
