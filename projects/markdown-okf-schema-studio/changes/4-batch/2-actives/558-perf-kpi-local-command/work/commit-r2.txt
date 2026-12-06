@@ -1,0 +1,7 @@
+build: compare the performance KPIs locally with just perf-kpi
+
+Developers on Linux, macOS and Windows can measure the performance KPIs on
+their machine and see each score next to its CI maximum, without failing on
+one.
+
+Assisted-by: Claude:Sonnet-5.5
