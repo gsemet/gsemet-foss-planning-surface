@@ -26,7 +26,7 @@ flowchart LR
   V -->|compare mode| P[exit 0]
 ```
 
-Each score, as printed and written to `out/reports/perf/kpi.md`:
+Each score, as printed in the job log (`out/reports/perf/kpi.md` holds the same figures as a table):
 
 ```
 comment-selection: median <m> ms, maximum <M> ms, ratio <r> (met) [42 samples]
@@ -40,8 +40,9 @@ comment-create: median <m> ms, maximum <M> ms, ratio <r> (met) [27 samples]
   before any verdict, `--enforce` for CI, `calibrate` to propose a maximum from several runs.
 - `just ci-perf [enforce|compare]`: three launches, then the campaign. `just preflight` runs it in
   `compare` mode on Linux and macOS and never fails on a maximum.
-- The perf launches write under `out/reports/perf/` only, so they leave the integration, acceptance
-  and visual reports alone (`--perf-only --launch <k>`, `STUDIO_PERF_LAUNCH`).
+- The perf launches write their reports under `out/reports/perf/` (and the scenario's raw report
+  under `out/reports/probe/`), so they leave the integration, acceptance and visual reports alone
+  (`--perf-only --launch <k>`, `STUDIO_PERF_LAUNCH`).
 - CI: new heavy job `perf` (every push to `main`, heavy dispatch, never a pull request), added to
   `tag-release`'s gates, not to `checks`. The one-off `perf-547` job, its input and `ci-perf-547` are
   replaced.
@@ -93,7 +94,9 @@ job took 5 to 6 minutes, so its timeouts are 13 minutes (job) and 11 (step).
 
 ## Known gaps
 
-- Real-window `ci-perf` and `just preflight` cannot run on the Windows development machine; the
-  stub-based tests and CI prove them.
+- The real-window stages (`ci-perf`, and `just preflight`'s comparison on Linux and macOS) cannot
+  run on the Windows development machine: CI runs `ci-perf`, while the preflight comparison is
+  proved by stub-based tests only. No real run has exceeded a maximum; the unit tests prove that
+  failure path.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

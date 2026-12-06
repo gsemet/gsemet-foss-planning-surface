@@ -93,4 +93,49 @@ maximum (prepared reports and stubs only).
 
 No background task was started by this pass.
 
-VERIFIED
+(Verdict of the code pass at e0349df: VERIFIED. Superseded by the description pass below.)
+
+## Description pass on the posted body (e0349df, the closing)
+Body read with `gh pr view 612 --json body,title,headRefOid` (headRefOid e0349df33035c778ab5921c0b019b04a5c7191a8, draft).
+Description only; no code evidence re-run. It reads the body again, more strictly than "PR description (e0349df)" above.
+
+Failed claims (body edits only, no code change):
+
+- D1, Deliverables: "Each score, as printed and written to `out/reports/perf/kpi.md`:" followed by one-line scores.
+  `test/integration/perfKpiCampaign.ts`: `describe()` prints those lines; `writeScores()` writes `kpi.md` from
+  `markdownTable()`. `cat evidence/kpi-47699635701.md`: a heading, a commit/run/CPU line and a table
+  `| KPI | Path | Median (ms) | Maximum (ms) | Ratio | Result | Samples |`. The lines shown are not in `kpi.md`.
+  Fix: "as printed in the job log; `kpi.md` holds the same figures as a table".
+- D2, Changes: "The perf launches write under `out/reports/perf/` only".
+  `test/reportPaths.ts`: `PERF547_REPORT = <reports>/probe/perf-547.json`; `test/integration/perf547.ts:143` writes it;
+  justfile `ci-perf` removes it, launches, copies it to `perf/runs/run-$launch.json`;
+  `cat evidence/perf-artifact-listing-47699635701.txt` lists `probe/perf-547.json`. "only" is false.
+  Fix: "The perf launches leave the integration, acceptance and visual reports alone: their files go under
+  `out/reports/perf/`, and the measure's own report stays in `out/reports/probe/perf-547.json`".
+- D3, Known gaps: "Real-window `ci-perf` and `just preflight` cannot run on the Windows development machine".
+  `just preflight` ran and passed there at e0349df (work/gates/preflight-e0349df.log; the body's own Test plan says so);
+  only its real-window stages are skipped. "CI prove them" does not hold for the Linux/macOS preflight comparison:
+  stubbed test only (test_workflows.py), `grep -n "just preflight" .github/workflows/ci.yml` gives nothing, so no CI job runs it.
+  The earlier pass noted the first half as "not a failure"; as a stated fact it is false.
+  Fix: "The real-window stages (`ci-perf`, and `preflight`'s comparison on Linux and macOS) cannot run on the Windows
+  development machine: CI runs `ci-perf`; the preflight comparison is proved by stub-based tests only. No real run has
+  gone over a maximum: that verdict is proved on prepared reports."
+
+Held:
+- Sections of `.github/PULL_REQUEST_TEMPLATE.md` all present and in order, Deliverables with a flowchart, grade 3
+  explained, Autonomous decisions present (no continue-on-error: coder/r1.md; timeouts: ci.yml 745, 771), Claude Code
+  line last, no image, title a Conventional Commit.
+- Internal ids: none. "issue #547" is a public GitHub issue (`gh api repos/gsemet/markdown-okf-schema-studio/issues/547`:
+  closed, not a PR); run ids are forge run ids; no role name as doer.
+- Impacts: "No change for users of the extension" with the maintainer impact.
+- Calibration table and CPU models: `cat <S>/artifacts-<run>/perf/kpi.md` for 47680158592, 47680166332, 47680174332 match the body;
+  maximums 40 / 1170 and ratios in perfKpi.ts; durations carried from the sections above.
+- Heavy run 47699635701: `gh run view` headSha e0349df, success, perf, integration (1)(2), acceptance, stress (1)(2)
+  success; kpi.md 17.5/40 ratio 0.44, 461.7/1170 ratio 0.39. `gh pr checks 612`: the listed checks pass.
+- Local gates and Review box: preflight-e0349df.log; `chantier log CR-518` "r4 approved at 5f833a94..., committed as
+  e0349df3" and the conflict moves approved.
+- `tag-release` needs `perf` (ci.yml 963); `checks` needs (ci.yml 934) does not.
+
+No background task was started by this pass.
+
+NOT VERIFIED
