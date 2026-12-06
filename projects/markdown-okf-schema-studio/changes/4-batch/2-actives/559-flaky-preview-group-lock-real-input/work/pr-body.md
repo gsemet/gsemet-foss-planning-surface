@@ -11,6 +11,11 @@ repeated on its own in the stress run.
 On failure, the user-lock case now reports the tab groups, the active group, the focus commands the
 preview unlock ran, and each group's lock state read from the workbench page.
 
+```text
+<failed assertion> Groups: [{column, active, tabs}] Active group: <n>
+  Focus moves: [{at, command}] Page groups: ["locked|open[+active] <label>"]
+```
+
 ## Changes
 
 - `test/integration/realInput/previewWindow.ts`: the diagnostic message, plus two checks right after
@@ -33,9 +38,15 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: No behaviour change
 - [ ] Changelog: No user-facing change
-- [ ] Local gates:
+- [ ] Local gates: `just check` and `just requirements-update` pass
 - [ ] Review
 - [ ] CI green
+
+## Autonomous decisions
+
+- The scenario is in the on-demand stress list, so the default stress plan and its time margin do not
+  change.
+- The fix will be proved with 60 repetitions of the scenario.
 
 ## Known gaps
 
