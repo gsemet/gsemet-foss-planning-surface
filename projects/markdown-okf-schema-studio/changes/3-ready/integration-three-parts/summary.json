@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Heavy integration job in three parts",
+  "summary": "Specified: integration part 3 (scroll-sync, untrusted, standalone, reverse-migration, reload); stress step 25 min + hang dump; reload watchdog names its step; one line per real-input scenario; 3 heavy runs prove no launch timeout; pre-split runs refused. 2 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "0fd2abc1507beb4a71a9b815622409ad1d6c293dd1ab92657d3c8fae9d133dbc",
+    "03-change-spec.md": "3596928c8761ba62442c61aefcad16acc1912b3dae25ae9d30a8a5608b913e27",
+    "intake/request.md": "7062a0bd8aaa453ec3ce5f1c0e2ec31ce5bf997d0a9117f81d57c80ac622eb99"
+  },
+  "summarized": "2026-12-06T16:39:02Z"
+}

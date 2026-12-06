@@ -1,0 +1,3 @@
+# Sphinx contract test never loads its source-origins map on Windows
+
+Found by the spec of static-windows-slim (2026-12-06): on Windows the Sphinx source-mapping contract test never loads its source-origins map, because backslashes make the JSON invalid, so that test takes a different code path there. Fix the path handling so the map loads on Windows too, proved by the contract test on Windows. Backlog P3.

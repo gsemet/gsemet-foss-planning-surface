@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Visual CI stage in four parts balanced by measured duration",
+  "summary": "Spec drafted without grill answers: jobs visual-3 and visual-4, VISUAL_PARTS in four parts by measured group duration, merge_parts, ci-visual, report and checks (5 skips), Pages artifacts, docs, CORE-076. Five open questions: job shape, split order, 6 min criterion, old Pages runs, stack order.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "c6b6f494f9d68c9acd38984765415d9750ee6572cc3ff4566089a0910f7de59a",
+    "intake/request.md": "713060bc63172e2a350bedfe480a026effdeeb68e71134224c00e52f6cdd98b5"
+  },
+  "summarized": "2026-12-06T16:37:50Z"
+}

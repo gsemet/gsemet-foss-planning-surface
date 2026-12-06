@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Slim the Windows static job to the steps that depend on the OS",
+  "summary": "Specified: static-windows runs just ci-static windows, without requirements-lint, audit and requirements-report (proven OS-independent); sphinx-check stays (proven OS-dependent). Four questions open for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "1c9435900ea155003b957d82f56d35e87ccbb06885c5c125cb96d592b4c7564c",
+    "intake/request.md": "06c0e3c13b5c123ea9678762ff88d499e2d95e0bddd51758b41094d487902b2a"
+  },
+  "summarized": "2026-12-06T16:38:54Z"
+}
