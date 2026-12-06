@@ -1,0 +1,7 @@
+feat: show the performance KPI scores on the published site
+
+Readers of the published site can now see, on a Performance page linked
+from every page header, how long the preview takes to react compared
+with its maximum, as measured by the latest heavy run.
+
+Assisted-by: Claude:Sonnet-5.5
