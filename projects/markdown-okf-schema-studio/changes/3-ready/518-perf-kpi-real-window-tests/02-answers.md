@@ -154,3 +154,9 @@ The specification written on main 5f0746d is stale: main is now at 8d44f0bf, aft
 - Maximums on hosted runners vary: calibrate on at least three heavy runs and state the margin; say how a release is protected from a noisy red.
 - The CI stack ahead of it changes `ci.yml` (`ci-concurrency-pr`, then `visual-four-parts`, `integration-three-parts`): write the job so it does not depend on the current integration job layout; name the files it shares with them.
 - Round budget: 4 rounds, set by the specification; no open-ended hunts.
+
+## Answers to the spec-writer's questions (Chief of Staff, 2026-12-06, routine gaps)
+
+1. Yes as written: the whole local `just perf-kpi` command moves to `perf-kpi-local-command`; this CR keeps `just ci-perf compare` and its preflight run on Linux and macOS.
+2. Keep the rule to stop when the headroom over the slowest calibration run is below 1.2; it is a spec decision, flagged as the writer's proposal.
+3. Cost goal: use the lighter option for calibration, a temporary dispatch input that runs `perf` alone, removed before merge, instead of full heavy runs; say in the spec that the final proof is one full heavy run.

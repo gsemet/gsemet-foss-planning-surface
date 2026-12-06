@@ -54,3 +54,9 @@ Destination: backlog P1 (item 8; replaces the running batch).
 ## Update of 2026-12-06 (owner's word: plan waves 0 to 4 approved, stack mode)
 
 `from-split-spec.md` and the specification date from batch-09: rewrite them against the current main (8d44f0bf). This CR stacks on `518-perf-kpi-real-window-tests`, whose scope is now the CI KPI job only (the local Windows command moved to `perf-kpi-local-command`): build on that job's score output. Round budget: 3 rounds, set by the specification.
+
+## Answers to the spec-writer's questions (Chief of Staff, 2026-12-06, routine gaps)
+
+1. CR-518's specification is final: align names with it (job `perf`, artifact, `kpi.json`); the Driver checks them at its start.
+2. The header order Home, Contributing, How we ship, How we test, Gallery, Videos, Performance, Requirements is fine.
+3. CR-518 settles: a red `perf` blocks `tag-release` and is recovered by "Re-run failed jobs": keep "Pages reuses a run's reports only when `perf` is green".

@@ -11,8 +11,9 @@ that tags or releases always run to the end (ci.guidelines.md, rule 13: `main` a
 always finish; rule 14: a version push is the only run that can tag its version).
 
 Source: the owner-approved plan of 2026-12-06 (wave 1, CI speed), from the Fable analysis of the
-backlog (run 47632307349). Budget: 1 round. This CR touches `ci.yml` first among the CI CRs of the
-stack, so it goes at the bottom of the stack.
+backlog (run 47632307349); the Chief of Staff's answers of 2026-12-06 (`02-answers.md`). Budget:
+1 round. This CR touches `ci.yml` first among the CI CRs of the stack, so it goes at the bottom of
+the stack.
 
 ## What changes
 
@@ -37,6 +38,12 @@ version push, the only one that can tag its version (rule 14, "Recovering from a
 A group keyed by `github.run_id` holds exactly one run, so nothing is queued or cancelled. A re-run
 of a `main` run keeps its run id and finds its own group free.
 
+The group is keyed by the pull request number only, never by the head SHA (`02-answers.md`, answer
+2): a SHA key would give each push its own group and stop cancelling superseded runs. Known limit,
+accepted: "Re-run jobs" on the run of a superseded head joins `ci-pr-<n>` again and cancels the run
+of the newest head if that run is still in progress. This limit is named in S13 (section 3) and in
+rule 13 (section 4).
+
 No job gets its own `concurrency` key. The reusable `.github/workflows/pages.yml` (called by the
 `pages` job) has no `concurrency` block and must not get one that could match the caller's group.
 `release.yml` keeps its block unchanged (`release-<tag>`, `cancel-in-progress: false`).
@@ -56,6 +63,8 @@ already does:
   under a `github.event_name == 'pull_request'` condition and `github.run_id` otherwise, and whose
   `cancel-in-progress` is exactly `${{ github.event_name == 'pull_request' }}` (never a literal
   `true`).
+- The `group` expression does not read `github.sha` or `github.event.pull_request.head.sha`
+  (answer 2: no head SHA in the group).
 - No job of `ci.yml` declares its own `concurrency`.
 - `pages.yml` declares no `concurrency` (so a called run can never share the caller's group), and
   `release.yml` keeps `cancel-in-progress: false`.
@@ -74,21 +83,27 @@ already holds the CI workflow's behaviour; a CI behaviour change updates it (pro
 "During a change"). Add S13 (boundary) "Superseded pull request runs", a table of the event table
 below, and one sentence to its normative text: "A new push to a pull request SHALL cancel the CI
 run of its older head; a push to `main`, a dispatch and their re-runs SHALL never be cancelled or
-queued by another CI run." Since CORE-076 is `proposed`, no approved requirement is touched. Run
+queued by another CI run." S13 also names the known limit of answer 2, as a note under its table:
+a re-run of a superseded pull request head's run cancels the newest head's run if it is still in
+progress. Since CORE-076 is `proposed`, no approved requirement is touched. Run
 `just requirements-update`, commit its generated files, and add a dated entry to
 `requirements/tiers/log.md`.
 
 ### 4. `.agents/guidelines/ci.guidelines.md`, rule 13
 
-Add one sentence at the end of the rule's first paragraph: a new push to a pull request cancels
-the CI run of its older head (the workflow's `concurrency` block); a push to `main` and a dispatch
-each run in a group of their own and always finish.
+Add at the end of the rule's first paragraph (line 83 onward): a new push to a pull request cancels
+the CI run of its older head (the workflow's `concurrency` block, keyed by the pull request
+number); a push to `main` and a dispatch each run in a group of their own and always finish. Known
+limit: re-running the run of a superseded head cancels the newest head's run if it is still in
+progress; re-run the newest head instead.
 
 ### 5. `docs/how-we-test.md` (rule 16)
 
 No CI job, test folder, e2e group or acceptance group is added, removed or renamed, and every level
-still runs on every pull request head, so the table and the diagram do not change. See question 1
-for the one-sentence note.
+still runs on every pull request head, so the table and the diagram do not change. Per answer 1,
+add one sentence to the "Every pull request" bullet (line 39 onward), after "`checks` accepts
+that.": "A newer push to the pull request cancels the run of its older head." Nothing else on the
+page changes.
 
 ### 6. Release notes
 
@@ -97,21 +112,27 @@ release in preparation lists CI changes (the Driver follows release-process.guid
 
 ## Decisions
 
-The CR has no `01-intent.md` or `02-answers.md`; the decisions are those of the owner-approved
-request:
+From the owner-approved request (no `01-intent.md`):
 
 - D1: a concurrency group per pull request that cancels superseded runs (section 1).
 - D2: never on `main`, never on a tag or a release; heavy runs always finish (section 1: a group
   per run outside pull requests; `release.yml` unchanged; `ci.yml` has no tag trigger).
-- D3: `docs/how-we-test.md` changes only if the CI shape it describes changes (section 5,
-  question 1).
+- D3: `docs/how-we-test.md` changes only if the CI shape it describes changes (section 5).
 - D4: one round; first CR of the CI stack.
+
+From `02-answers.md` (Chief of Staff, 2026-12-06):
+
+- A1: add one sentence to the "Every pull request" bullet of `docs/how-we-test.md`: "a newer push
+  to the pull request cancels the run of its older head" (section 5).
+- A2: the re-run of a superseded head's run is a known limit, named in S13 and in rule 13 of
+  ci.guidelines.md; the head SHA is not added to the group (sections 1, 2, 3, 4).
 
 ## Out of scope
 
 - Any change to the jobs, their `if:` conditions, timeouts, matrices or the `checks` aggregate.
 - Concurrency for `release.yml` (already has one) and `pages.yml`.
 - Cancelling superseded heavy dispatches on a branch (rule 13: heavy runs always finish).
+- A guard against the re-run limit of A2 (accepted as is).
 - The other CI CRs of the inbox (`integration-three-parts`, `visual-four-parts`,
   `static-windows-slim`, ...), which stack above this one.
 
@@ -127,6 +148,7 @@ Event table (S13 and the tests of section 2), one line per case:
 | `push` to `main` (run id 100) | `ci-run-100` | no; a later push to `main` (`ci-run-101`) neither queues nor cancels it |
 | `workflow_dispatch` (heavy or not) on any branch, run id 200 | `ci-run-200` | no; a pull request run of the same branch is not cancelled by it and does not cancel it |
 | "Re-run failed jobs" of `main` run 100 | `ci-run-100` (same run id) | no |
+| "Re-run jobs" of PR 42's superseded head run (known limit, A2) | `ci-pr-42` | yes: the newest head's run, if still in progress, ends `cancelled` |
 
 Before the push (local, on the worktree after `just dev`):
 
@@ -135,6 +157,8 @@ Before the push (local, on the worktree after `just dev`):
   workflow edit.
 - `just requirements-lint` and `just requirements-update` pass; the okfreq check as CI runs it
   (`okfreq validate --check-links --project-root .`) passes.
+- The diff of `docs/how-we-test.md` is the one sentence of section 5; the diff of
+  `.agents/guidelines/ci.guidelines.md` is the addition to rule 13 of section 4.
 - `just preflight` (on Windows: the static and security stages).
 
 What only GitHub can prove (the first CI runs):
@@ -148,12 +172,4 @@ What only GitHub can prove (the first CI runs):
 
 ## Questions for the Chief of Staff
 
-1. `docs/how-we-test.md`: the levels, the table and the diagram do not change (section 5). Add
-   anyway one sentence to the "Every pull request" bullet ("a newer push to the pull request cancels
-   the run of its older head"), or leave the page untouched? Suggested: add the sentence, it keeps
-   the page exact at no cost.
-2. Re-run of an old pull request run: "Re-run jobs" on the run of a superseded head joins
-   `ci-pr-<n>` again and cancels the run of the newest head if it is still in progress. Accept this
-   as a known limit, named in S13 and in rule 13, or key the group by the head SHA as well (which
-   would stop cancelling superseded runs, since each push has a new SHA, so it defeats D1)?
-   Suggested: accept and name it.
+None: `02-answers.md` settles both questions of the previous draft.
