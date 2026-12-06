@@ -58,8 +58,8 @@ Known gaps:
 - [x] New or changed tests (they fail on the previous code): `test/build/test_requirements_log.py`, `test/build/test_check_requirement_ids.py`, and the `ci-static` step order in `test/build/test_check_runner.py`
 - [x] Requirements: No behaviour change (these checks guard the development process; no SwRS)
 - [x] Changelog: No user-facing change
-- [x] Local gates (Windows, at cf6b9e6): `just preflight` (static and security stages; 596 release tests passed, 6008 unit tests passed, 8 skipped), `just requirements-ids-check` (passed, 0 ids added, 22 refs compared), `just requirements-update` (log unchanged)
-- [x] Review at cf6b9e6
-- [x] CI green at cf6b9e6 (`requirements-ids-check` passes in the Linux and Windows static jobs; heavy jobs skipped on a pull request)
+- [x] Local gates (Windows, at 40c9f4a): `just preflight` (static and security stages; 603 release tests passed, 6013 unit tests passed, 8 skipped), `just requirements-ids-check` (passed, 0 ids added, 20 refs compared), `just requirements-update` (log unchanged)
+- [x] Review at 40c9f4a
+- [x] CI green at 40c9f4a (`requirements-ids-check` passes in the Linux and Windows static jobs; heavy jobs skipped on a pull request)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
