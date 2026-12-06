@@ -55,10 +55,10 @@ Grade: 1. Pure code move, output proven identical; a plain `git revert` restores
 - [x] Requirements: markers moved with the code, `just requirements-update` run, no behaviour change
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just compile`, `just requirements-update`, `just requirements-lint`, `just check` pass.
-      Same output: SHA-256 and length of the compiled constants, taken from `out/src/core/preview/` at base `439ecb28` and after the split, identical:
+      `just check-limits` passes (all eight files well under 800). Same output: SHA-256 and length of the four compiled constants (`node` script printing `createHash('sha256')` and length of each export of `out/src/core/preview/previewStyles.js` and `out/src/core/preview/styles/*.js`), at base `439ecb28` and at head `7b5f1c8b`, identical:
       `PREVIEW_THEME_CSS` 217158 `f82c71fb2f7fc8248a5584dcdefcd28aaa80992b2b6353b4508203459d6ac788`;
       `EDIT_MODE_CSS` 21438 `8c0033986edd88bd2c4b0fd4bfdeb1d40349cebeda25f0dcffc6708fcff5f2c6`;
       `EDIT_PALETTE_CSS` 21902 `440638a4399685fe462e5d595598cb67f7460930c28c4287b42cdb13ca2f77a0`;
       `COMMENT_CSS` 25817 `9b22f4985333e615d25b0c69075c6473edea8a7c918b4ce7d823103f1a0f7d88`
-- [ ] Review
+- [x] Review: approved at `439ecb28` on the round's diff, committed as `7b5f1c8b`
 - [ ] CI green
