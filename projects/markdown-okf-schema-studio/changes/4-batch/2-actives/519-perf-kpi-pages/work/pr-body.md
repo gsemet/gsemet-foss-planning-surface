@@ -53,6 +53,7 @@ It changes the CI report job and the condition under which the Pages deploy reus
 ## Autonomous decisions
 
 - The page also refuses a report whose header fields (commit, run id, date, machine, launch count) or a KPI's title and requirement have the wrong type, so that a broken file never renders as a half-empty page.
+- A KPI listed twice in the report is refused too, so that one of the two entries is never dropped silently.
 - Median and maximum times are shown with at most two decimals, to keep the table readable.
 - The selection of older runs that used the integration job names from before their split is kept in the code, but such a run now also needs a green `perf` job and its artifact, like any other run.
 - The CI guideline's re-run recovery step now names `perf` among the failures that re-run the report job, a step the change's plan had meant to leave alone, because the old text had become incomplete.
