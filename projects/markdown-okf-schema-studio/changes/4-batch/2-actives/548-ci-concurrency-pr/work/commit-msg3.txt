@@ -1,0 +1,6 @@
+docs: name the right test file in the requirements log entry
+
+The log entry about superseded pull request runs now points to the test
+file that holds the scenario and no longer carries an internal id.
+
+Assisted-by: Claude:Sonnet-5.5

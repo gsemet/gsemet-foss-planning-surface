@@ -26,7 +26,7 @@ Outside pull requests every run gets a group of its own, keyed by its run id. A 
 
 - `.github/workflows/ci.yml`: the block above; no job, `if:` or `concurrency` of a job changes.
 - `test/build/test_ci_concurrency.py` (new, added to `just release-tests`): reads the shipped workflows and evaluates the group for the cases of the table; checks that no head SHA is in the group, that no job has its own `concurrency`, that `pages.yml` has none and that `release.yml` keeps `cancel-in-progress: false`. It is a new file because `test_workflows.py` is at the size limit.
-- `requirements/`: scenario S13 "Superseded pull request runs" in SwRS-MDOKFSTUDIO-CORE-076, with the generated files and a log entry.
+- `requirements/`: scenario S13 "Superseded pull request runs" in SwRS-MDOKFSTUDIO-CORE-076, and a log entry.
 - `.agents/guidelines/ci.guidelines.md` (rule 13) and `docs/how-we-test.md`: one addition each.
 
 Known limit, accepted: "Re-run jobs" on the run of a superseded head joins `ci-pr-<n>` again and cancels the newest head's run if it is still in progress. Re-run the newest head instead. The group is keyed by the pull request number and not by the head SHA, because a SHA key would stop cancelling superseded runs.
