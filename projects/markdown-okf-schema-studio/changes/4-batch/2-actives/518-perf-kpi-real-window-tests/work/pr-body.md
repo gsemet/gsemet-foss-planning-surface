@@ -73,3 +73,5 @@ jobs", and a maximum is recalibrated by the procedure in the contributing guide.
 - Maximums are not yet calibrated: they are `null` until the calibration runs on the CI runner.
 - Real-window `ci-perf` and `just preflight` cannot run on the Windows development machine; the
   stub-based tests and CI prove them.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
