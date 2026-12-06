@@ -21,8 +21,8 @@ check-requirement-ids: FAILED
 
 ## Changes
 
-- `.gitattributes`: `requirements/tiers/log.md merge=union`, so a rebase keeps both sides' lines.
-- `scripts/requirements_log.py`: merges repeated `## YYYY-MM-DD` sections, orders them newest first, restores one blank line before each `##` and `###` heading; `--check` writes nothing and names the first line it would change.
+- `.gitattributes`: `requirements/tiers/log.md merge=union`, so a rebase takes both sides' added lines without a conflict (limits under Known gaps).
+- `scripts/requirements_log.py`: merges repeated `## YYYY-MM-DD` sections, orders them newest first, restores one blank line before each `##` and `###` heading; `--check` writes nothing and names the first line it would change. A log with Windows line endings (as `okfreq retire` leaves it) is handled and keeps them.
 - `justfile`: `requirements-update` runs the normaliser first; `requirements-lint` runs it with `--check`; new target `requirements-ids-check`, run by `ci-static` after `check-no-merge-commits` (not by `just check`); `release-tests` lists the two new test files.
 - `scripts/check_requirement_ids.py`: Git only, reads local refs (as fresh as the last `git fetch`); skips refs already in the branch's history and commits copied from it.
 - `test/build/test_requirements_log.py`, `test/build/test_check_requirement_ids.py`: scratch repositories, a real `git rebase`, the repository's own `.gitattributes` and log.
@@ -43,7 +43,7 @@ Known gaps:
 - A line both branches edited keeps both versions after the rebase (union) and is fixed by hand; the guideline says so.
 - A branch stacked on an earlier version of this one, whose copied commits were since changed, is not recognised as a copy and is reported as a collision; the fix is to restack the upper branch.
 - GitHub's own merge need not honour `merge=union`; local rebases do.
-- `docs/how-we-test.md` says the log can be left out of shape "after a merge"; branches here are updated by rebase.
+- Union can also keep only one copy of identical lines that two entries add at the same place (for example the same last line), with no message: after a rebase, the new log entries are read against both branches.
 
 ## Autonomous decisions
 
