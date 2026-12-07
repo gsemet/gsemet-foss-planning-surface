@@ -1,0 +1,7 @@
+﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; npm run test:acceptance (exit 0)
+
+3: > markdown-okf-schema-studio@1.15.1 test:acceptance
+4: > npm run compile && npm run bundle && node out/test/integration/run-tests.js --acceptance-only
+102: ACCEPTANCE passed: trust-security.acceptance (trusted) in 13 s
+137: ACCEPTANCE passed: trust-security.restricted.acceptance (restricted) in 5 s
+212: ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 29 s

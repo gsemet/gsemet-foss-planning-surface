@@ -1,0 +1,8 @@
+﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; STUDIO_SCREEN_LOCKED=1 just perf-kpi (exit 3)
+
+1: perf-kpi: screen locked, the VS Code window cannot become active; the real VS Code tests did not run.
+2: Unlock the screen and run it again, or prove the branch in CI at once:
+3:   gh workflow run ci.yml --ref <branch> -f heavy=true
+4: To keep the screen from locking during an unattended run, see "App-window tests" in
+5: .agents/guidelines/local-worktree.guidelines.md (caffeinate).
+6: error: recipe `_require-unlocked-screen` failed with exit code 3

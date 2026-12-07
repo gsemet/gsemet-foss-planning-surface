@@ -1,0 +1,44 @@
+﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; npm run test:integration (exit 1)
+
+91: PASS scroll E2E: solo-reading-anchored
+92: PASS scroll E2E: solo-reading-independent
+93: PASS scroll E2E: solo-editing-anchored
+94: PASS scroll E2E: solo-editing-independent
+95: PASS scroll E2E: solo-block-anchored
+96: PASS scroll E2E: solo-block-independent
+97: PASS scroll E2E: paired-reading-anchored
+98: PASS scroll E2E: paired-reading-independent
+99: PASS scroll E2E: paired-editing-anchored
+100: PASS scroll E2E: paired-editing-independent
+132: STEP failed: scroll-sync-suite (85475 ms): source editor targets the scroll fixture
+138: AssertionError [ERR_ASSERTION]: source editor targets the scroll fixture
+
+--- last 28 lines
+    ancestors (nearest first): body[role=document]
+    recent focus moves (oldest first): none
+STEP failed: scroll-sync-suite (85475 ms): source editor targets the scroll fixture
++ actual - expected
+
++ '~\\AppData\\Local\\Temp\\studio-fixtures\\studio-scroll-smLRyr\\long-scroll.md'
+- '~\\AppData\\Local\\Temp\\studio-fixtures\\studio-scroll-smLRyr\\long-scroll.md'
+
+AssertionError [ERR_ASSERTION]: source editor targets the scroll fixture
++ actual - expected
+
++ '~\\AppData\\Local\\Temp\\studio-fixtures\\studio-scroll-smLRyr\\long-scroll.md'
+- '~\\AppData\\Local\\Temp\\studio-fixtures\\studio-scroll-smLRyr\\long-scroll.md'
+
+	at capture (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\test\integration\scroll-sync-suite.js:352:20)
+	at async runScrollSyncSuite (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\test\integration\scroll-sync-suite.js:561:33)
+	at async runStep (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\test\shared\hangWatchdog.js:259:23)
+	at async withSuiteWatchdog (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\test\integration\stepWatchdog.js:93:67)
+	at async Object.run (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\test\integration\scroll-sync-suite.js:254:5)
+[main 2026-12-07T00:14:07.066Z] Extension host with pid 28276 exited with code: 0, signal: unknown.
+Exit code:   1
+TestRunFailedError: Test run failed with code 1
+    at ChildProcess.onProcessClosed (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\node_modules\@vscode\test-electron\out\runTest.js:125:24)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12) {
+  code: 1,
+  signal: undefined
+}

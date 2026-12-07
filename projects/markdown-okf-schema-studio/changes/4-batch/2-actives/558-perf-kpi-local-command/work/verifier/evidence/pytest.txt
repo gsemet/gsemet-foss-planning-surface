@@ -1,0 +1,3 @@
+﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; pytest -k 'perf_kpi or preflight' on test_perf_workflows.py and test_workflows.py
+
+11: ===================== 15 passed, 132 deselected in 1.25s ======================

@@ -1,0 +1,22 @@
+﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; out/reports/{e2e,acceptance,visual} listing before just perf-kpi (the listing after it is line for line the same)
+
+[e2e present]
+3E30FAA15E3951D2A7A699206862229F438C6A75944FDAF8EDEABE6993A3297A  546  2026-12-07T00:14:07.1946191Z  out\reports\e2e\integration-manifest.json
+dir  out\reports\e2e\screenshots
+EAE9F7D2B318457AC45C1ABF6B7E593FD0451442D2834EA314CFAD0418D05D04  94  2026-12-07T00:14:06.9825128Z  out\reports\e2e\screenshots\LATEST.md
+dir  out\reports\e2e\screenshots\scroll-e2e-7HJwiC
+B11A78F9D79DF01E3446DA7F88C4066850C6EF4ECBC3C927D23B459C7CD016B5  1522  2026-12-07T00:14:06.9815093Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\FAILED-paired-block-anchored.json
+3F0D8B164483202D439B5702D8AB5F6B4B99823C60208A1185AEF7AF46709A50  105294  2026-12-07T00:14:06.9815093Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\FAILED-paired-block-anchored.png
+1824B1BAAE6EC8585E61753CA5C621804DFCD5EC39BE71CB0476F700E2A02AA7  2129  2026-12-07T00:14:06.9825128Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\INDEX.md
+dir  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync
+00E8CD836B8647F6628A6B7542C65631A5DD6DBD0E4E9FEC1496F0DCD1AF8773  1396  2026-12-07T00:13:07.5794451Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync\r10-scroll-solo-bottom.json
+20423DD096F72B9CE0E182AE81BCEE8F8C5769680E5A6ED113D42FACDFE0006B  1075  2026-12-07T00:13:07.5799455Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync\r10-scroll-solo-bottom.md
+AFE229663B56D88BE056EE421204AA0380F32041E61C4057A1B11A1B3921B8C8  45472  2026-12-07T00:13:07.5174327Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync\r10-scroll-solo-bottom.png
+D4B2A80E8F4B93EE18D6C54338660D91A8C6E68B439F599F7680C5DC94C7ECDA  1453  2026-12-07T00:13:08.4699458Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync\r11-scroll-return-top.json
+F827EA3F00671C98DFA50903231277A50FE7568AD341E2510D29AECE84761F72  1110  2026-12-07T00:13:08.4699458Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync\r11-scroll-return-top.md
+360E66DE4C2F509018A5573F1DD9786C442D0287377B80610D67880A6E758B13  82478  2026-12-07T00:13:08.4689482Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\lifecycle-sync\r11-scroll-return-top.png
+CFD6D5F5945D32387E9064DBBE318CB18E3D9B9A5014D6CB57C73855AF9966FF  6828  2026-12-07T00:14:06.9820103Z  out\reports\e2e\screenshots\scroll-e2e-7HJwiC\manifest.json
+[acceptance present]
+dir  out\reports\acceptance\trust-security
+91985B1DB367ED54F6F028307EBE0B85E23ED7199F09F2A48BE54FE332E94B3A  1126  2026-12-07T00:12:29.2154014Z  out\reports\acceptance\trust-security\acceptance-manifest.json
+[visual absent]

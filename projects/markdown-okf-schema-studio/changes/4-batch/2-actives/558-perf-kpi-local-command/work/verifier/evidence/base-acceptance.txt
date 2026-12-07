@@ -1,0 +1,34 @@
+﻿base 73b10426d4e2f326a090127a1b3c876823a8a6a8; npm run test:acceptance (exit 1)
+
+3: > markdown-okf-schema-studio@1.15.1 test:acceptance
+4: > npm run compile && npm run bundle && node out/test/integration/run-tests.js --acceptance-only
+95: Uncaught TypeError: Failed to fetch dynamically imported module: vscode-file://vscode-app/~/Projets/markdown-okf-schema-studio.worktrees/batch-12-CR-558-before/.vscode-test/vscode-win32-x64-archive-1.149.0/fd90a6deb0/resources/app/out/vs/workbench/services/textMate/browser/backgr...
+97: STEP failed: trust-004-s1-local-image (30810 ms): Error: Timed out waiting for the page to show the current render of local-image.md. Last seen: undefined
+99: 	at waitForState (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\support.js:80:15)
+100: 	at async waitForShownPreview (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\support.js:102:5)
+101: 	at async withFixturePreview (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\support.js:116:9)
+102: 	at async showsALocalImage (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\trust-security.acceptance.js:68:5)
+104: 	at async Object.run (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\trust-security.acceptance.js:244:9)
+105: 	at async ~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance-suite.js:61:9
+107: 	at async Object.run (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance-suite.js:52:5)
+110: ACCEPTANCE FAILED: trust-security.acceptance
+118: ACCEPTANCE failed: trust-security.acceptance (trusted) in 72 s
+154: STEP failed: trust-001-s1-restricted-edit (30238 ms): Error: Timed out waiting for the page to show the current render of edit-restricted.md. Last seen: undefined
+156: 	at waitForState (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\support.js:80:15)
+157: 	at async waitForShownPreview (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\support.js:102:5)
+158: 	at async withFixturePreview (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\support.js:116:9)
+159: 	at async editsInAnUntrustedWorkspace (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\trust-security.restricted.acceptance.js:62:5)
+161: 	at async Object.run (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance\trust-security.restricted.acceptance.js:96:9)
+162: 	at async ~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance-suite.js:61:9
+164: 	at async Object.run (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptance-suite.js:52:5)
+166: ACCEPTANCE FAILED: trust-security.restricted.acceptance
+167: Error: The restricted acceptance window of trust-security.restricted.acceptance exited with code 1.
+170:     at async Object.launchRestricted [as restricted] (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptanceRunner.js:110:5)
+171:     at async runAcceptance (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptanceRunner.js:219:17)
+172:     at async mainAcceptance (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\run-tests.js:289:5)
+173: ACCEPTANCE failed: trust-security.restricted.acceptance (restricted) in 32 s
+244: Uncaught TypeError: Failed to fetch dynamically imported module: vscode-file://vscode-app/~/Projets/markdown-okf-schema-studio.worktrees/batch-12-CR-558-before/.vscode-test/vscode-win32-x64-archive-1.149.0/fd90a6deb0/resources/app/out/vs/workbench/services/textMate/browser/backgr...
+251: ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 26 s
+252: Error: Acceptance failed in: trust-security.acceptance, trust-security.restricted.acceptance.
+253:     at runAcceptance (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\acceptanceRunner.js:236:15)
+255:     at async mainAcceptance (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558-before\out\test\integration\run-tests.js:289:5)

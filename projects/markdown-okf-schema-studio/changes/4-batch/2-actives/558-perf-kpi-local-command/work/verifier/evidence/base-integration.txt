@@ -1,0 +1,4 @@
+﻿base 73b10426d4e2f326a090127a1b3c876823a8a6a8; npm run test:integration (exit 1)
+
+90: Uncaught TypeError: Failed to fetch dynamically imported module: vscode-file://vscode-app/~/Projets/markdown-okf-schema-studio.worktrees/batch-12-CR-558-before/.vscode-test/vscode-win32-x64-archive-1.149.0/fd90a6deb0/resources/app/out/vs/workbench/services/textMate/browser/backgr...
+115: STEP failed: scroll-sync-suite (745 ms): the fixture must support inline edits

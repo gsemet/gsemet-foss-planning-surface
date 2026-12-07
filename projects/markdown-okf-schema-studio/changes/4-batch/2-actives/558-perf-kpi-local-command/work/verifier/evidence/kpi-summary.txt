@@ -1,0 +1,6 @@
+﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; out/reports/perf/kpi.json (samples left out)
+commit 253ce719ae7c353bc32e4a1a8157d2b271524c3b
+launches 3
+machine.os win32
+comment-selection: medianMs 8.75 maximumMs 40 ratio 0.22 met True samples 42
+comment-create: medianMs 426.8 maximumMs 1170 ratio 0.36 met True samples 27
