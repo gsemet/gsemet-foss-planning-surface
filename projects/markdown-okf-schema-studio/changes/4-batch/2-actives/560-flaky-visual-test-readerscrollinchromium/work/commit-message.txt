@@ -1,0 +1,6 @@
+test: keep the key-scroll browser test from failing on a slow machine
+
+A slow CI machine no longer reports a failure when the preview correctly
+keeps the reader's scroll made just after a height change.
+
+Assisted-by: Claude:Sonnet-5.5

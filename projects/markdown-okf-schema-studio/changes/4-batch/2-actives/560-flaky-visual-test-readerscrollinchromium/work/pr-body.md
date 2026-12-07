@@ -48,12 +48,14 @@ Grade: 1
 
 ## Known gaps
 
-- No local run, loaded or not, ever missed the window, and in none did the key come before the 400 ms pause started (the failed CI situation): the case of the failed CI run is proven only by the unit case with its recorded trace, and the repeat path only by forcing misses in a copy of the compiled test.
+- The unit case guards the order of the events, but not the two checks that a settling pass is still pending (at the height change and at the key's scroll): it still passes with either one removed.
+- None of the 40 unchanged-test runs, loaded or not, missed the window, and in none of them did the key come before the 400 ms pause started (the failed CI situation): the case of the failed CI run is proven only by the unit case with its recorded trace, and the repeat path only by forcing misses in a copy of the compiled test.
 - Under CPU load, one run took 158 s of the test's 180 s timeout with a single attempt (the next slowest took 58 s). On a machine that slow, a repeated attempt could hit the timeout.
 
 ## Autonomous decisions
 
 - A run where a settling pass ran between the height change and the key's scroll counts as missed, even if another pass was pending at that scroll. This can only turn a counted run into a repeat.
+- Both remedies were kept: the proof from the order of the events and the repeat inside the test.
 - 3 attempts; missed attempts are only logged and do not fail CI.
 - Starting the pause earlier (inside the height-change observer itself, instead of a timer just after it) was not tried, to keep the change small.
 
