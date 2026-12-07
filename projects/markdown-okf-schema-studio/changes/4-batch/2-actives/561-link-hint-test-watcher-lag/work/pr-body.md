@@ -38,15 +38,15 @@ Grade: 1
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code). Proof with a temporary, uncommitted patch that delays the watcher's index invalidation by 3 s, and that first fills the index without the target (wait 5 s, open the preview, wait for the `related` row, close it). The run is `STUDIO_REAL_INPUT_SCENARIO=qa210-replays npm run test:integration -- --trusted-only`:
-  - delay patch, previous test: `failed: real-input/qa210-replays: Timed out waiting for the table to resolve the related target.` (exit 1)
-  - delay patch, new test: `passed: real-input/qa210-replays (32561 ms)` (exit 0)
-  - no patch, new test: `passed: real-input/qa210-replays (38627 ms)` (exit 0)
-  - same preparation without the delay, previous test: passes, so the delay alone causes the failure.
-- [x] Requirements: no behaviour change; `just requirements-update` changes no file.
-- [x] Changelog: no user-facing change.
-- [x] Local gates: `just preflight` passes on Windows (its static and security stages; security scan with 0 blocking findings, 43 plugin manifest tests passed).
+  - delay patch, previous test at a6209bf: `failed: real-input/qa210-replays: Timed out waiting for the table to resolve the related target.` (exit 1)
+  - delay patch, new test at 2b2fa2a: `passed: real-input/qa210-replays (81523 ms)` (exit 0)
+  - no patch, new test at 2b2fa2a: `passed: real-input/qa210-replays (19128 ms)` (exit 0)
+  - same preparation without the delay, previous test at a6209bf: passes, so the delay alone causes the failure.
+- [x] Requirements: no behaviour change; `just requirements-update` changes no file at 2b2fa2a.
+- [x] Changelog: no user-facing change at 2b2fa2a.
+- [x] Local gates: `just preflight` passes on Windows at 2b2fa2a (its static and security stages; security scan with 0 blocking findings, 43 plugin manifest tests passed).
 - [x] Review: passed at 2b2fa2a.
-- [ ] CI green
+- [x] CI green at 2b2fa2a: `static`, `static-windows`, `security`, `viewer-graph`, `visual-scope` and `checks` pass. The visual and real VS Code jobs are skipped on this pull request, so they prove nothing about it.
 
 ## Autonomous decisions
 
