@@ -1,0 +1,9 @@
+test: stop the settings migration check from failing at random
+
+The real-window check of the settings migration could read a settings
+file while VS Code was still saving it, and fail with no change behind it.
+It now waits for the state VS Code reports, and a failure shows what the
+files and VS Code held. Contributors can repeat the check on demand with
+the stress job input "reverse-migration".
+
+Assisted-by: Claude:Sonnet-5.5

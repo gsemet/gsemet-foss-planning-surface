@@ -73,6 +73,9 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
 - The disk check may wait (inside the same bound), because "files are saved before VS Code reports
   the change" was observed on Windows only.
 
+- The CI guidelines record the two exceptions the new launches make to the stress job's rules; this
+  was added after review and was not part of the original request.
+
 ## Known gaps
 
 - The one CI failure on record holds no file text: that it had the same cause as the local failure is
