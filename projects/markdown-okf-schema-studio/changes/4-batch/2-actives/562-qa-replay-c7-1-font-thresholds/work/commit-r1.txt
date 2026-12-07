@@ -1,0 +1,6 @@
+test: measure the toolbar and line thresholds of replay c7-1
+
+A change of font size, theme or toolbar metrics no longer makes the replay
+of the unrolled toolbar fail while the first lines stay clear.
+
+Assisted-by: Claude:Sonnet-5.5
