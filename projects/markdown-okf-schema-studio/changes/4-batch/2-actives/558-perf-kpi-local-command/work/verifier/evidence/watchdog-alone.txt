@@ -1,0 +1,12 @@
+﻿head 15489320e9b06f61cd529a35a01591228d289d65; node --test hangWatchdog.test.js integrationRunEnd.test.js (exit 0)
+
+✔ CR 173: the hang dump writes the processes, the log tails, the host state and the heartbeat (1278.9771ms)
+✔ CR 173: without a root pid the watchdog kills the launch found by its user-data directory, not a parallel one (2513.1783ms)
+✔ CR-550: a launch whose root process is gone on two polls is lost at once and names its last step (1014.2105ms)
+✔ CR-550: a root process missing on one poll only is not lost, and a deadline names the step (1466.7937ms)
+ℹ tests 23
+ℹ pass 23
+ℹ fail 0
+ℹ skipped 0
+
+uv run --no-sync python -m pytest test/build/test_check_runner.py -q: 18 passed in 22.40s

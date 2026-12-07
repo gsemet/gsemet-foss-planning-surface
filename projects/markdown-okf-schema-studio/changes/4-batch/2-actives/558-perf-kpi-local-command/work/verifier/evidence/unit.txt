@@ -1,13 +1,13 @@
-﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; node --test of the three changed unit files
+﻿head 15489320e9b06f61cd529a35a01591228d289d65; node --test of hangWatchdog, runnerArgs and runIsolation (exit 0)
 
-9: ✔ the Windows process list is read from one object or an array, with a missing command line left empty (0.1543ms)
-10: ✔ processTree finds a Windows launch by its user-data path, with its drive letter and backslashes (0.103ms)
-11: ✔ processTree leaves out a process older than its supposed parent, whose pid Windows gave out again (0.1783ms)
-12: ✔ the process list of Windows holds the test process itself, with its start time (315.7739ms)
-46: ✔ the launcher takes the workspace folder and the second folder from shortTemporaryRoot() (0.2317ms)
-47: ✔ no real-window launcher or fixture of these suites names /tmp itself (0.5088ms)
-48: ✔ VS Code is downloaded outside the checkout only where Windows could not open its files (0.1384ms)
-51: ℹ tests 44
-53: ℹ pass 44
-54: ℹ fail 0
-56: ℹ skipped 0
+8: ✔ the Windows process list is read from one object or an array, with a missing command line left empty (0.1923ms)
+9: ✔ processTree finds a Windows launch by its user-data path, with its drive letter and backslashes (0.1458ms)
+10: ✔ processTree leaves out a process older than its supposed parent, whose pid Windows gave out again (0.1977ms)
+11: ✔ the process list of Windows holds the test process itself, with its start time (413.3877ms)
+45: ✔ the launcher takes the workspace folder and the second folder from shortTemporaryRoot() (0.2866ms)
+46: ✔ no real-window launcher or fixture of these suites names /tmp itself (0.5737ms)
+47: ✔ VS Code is downloaded outside the checkout only where Windows could not open its files (0.192ms)
+50: ℹ tests 44
+52: ℹ pass 44
+53: ℹ fail 0
+55: ℹ skipped 0

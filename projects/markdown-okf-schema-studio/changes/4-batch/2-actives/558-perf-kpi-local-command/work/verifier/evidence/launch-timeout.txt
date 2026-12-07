@@ -1,6 +1,10 @@
-﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; STUDIO_LAUNCH_TIMEOUT_MS=25000 node out/test/integration/run-tests.js --scroll-only (exit 1)
+﻿head 15489320e9b06f61cd529a35a01591228d289d65; STUDIO_LAUNCH_TIMEOUT_MS=25000 node out/test/integration/run-tests.js --scroll-only (exit 1, 28 s)
 
-37: LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: scroll-sync-suite, marker: step started (suite scroll-sync-suite, host pid 31484)
-38: HANG DUMP written: ~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\reports\e2e\hang-dumps\20261207T001924108Z-scroll-sync-suite
-39: Error: EPERM, Permission denied: '~\AppData\Local\Temp\studio-7e6dfd6e-d-ZP2mSu'
-46:   code: 'EPERM',
+36: LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: scroll-sync-suite, marker: step started (suite scroll-sync-suite, host pid 23824)
+37: HANG DUMP written: ~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-558\out\reports\e2e\hang-dumps\20261207T065347926Z-scroll-sync-suite
+38: Error: EPERM, Permission denied: '~\AppData\Local\Temp\studio-ba8ce300-d-0H2uuJ'
+45:   code: 'EPERM',
+49: RUNNER EXIT: every launch has ended but PipeWrap x4, ProcessWrap x2 still held the process; exiting now (a leftover child of an aborted VS Code download is the usual cause)
+
+after the run: dump-errors.txt 'none'; ps-vscode.txt 10 lines, all Code.exe; ps-forest.txt 328 lines;
+CIM query: 0 processes naming studio-ba8ce300, 0 of the 10 dumped pids alive, 0 Code.exe, 0 node of this worktree

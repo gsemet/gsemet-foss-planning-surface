@@ -1,3 +1,5 @@
-﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; pytest -k 'perf_kpi or preflight' on test_perf_workflows.py and test_workflows.py
+﻿head 15489320e9b06f61cd529a35a01591228d289d65; pytest -k 'perf_kpi or preflight' on test_perf_workflows.py and test_workflows.py
 
-11: ===================== 15 passed, 132 deselected in 1.25s ======================
+15 passed, 133 deselected in 5.48s
+
+perfKpi.test.js: 9 tests, 9 pass (compare mode exits 0 on a KPI over its maximum)

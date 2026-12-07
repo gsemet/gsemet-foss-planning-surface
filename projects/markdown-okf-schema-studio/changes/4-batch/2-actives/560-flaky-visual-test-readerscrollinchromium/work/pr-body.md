@@ -23,7 +23,7 @@ for (let attempt = 1; attempt <= ATTEMPTS && !hit; attempt += 1) {
 
 ## Changes
 
-- `test/page/readerScrollInChromium.test.ts`: `hitWindow` decides from the event order whether a run counts; up to 3 attempts, each on a new tab; every failure message carries the attempt number and its trace, and missed attempts are logged as test diagnostics.
+- `test/page/readerScrollInChromium.test.ts`: `hitWindow` decides from the event order whether a run counts; up to 3 attempts, each on a new tab; the failure messages of the checks on the run that counts carry its attempt number and trace, and missed attempts are logged as test diagnostics.
 - A new test case without a browser feeds `hitWindow` the event trace of the failed CI run (counts) and three missed orders.
 - Verification notes of two requirements and the requirements log describe the new proof. No approved requirement text changes.
 
@@ -39,17 +39,17 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): with the product sources from before the guarded fix, 10 of 10 runs fail on the first attempt, at "the page rests at the browser's position"
-- [x] Requirements: SwRS verification notes updated, markers unchanged, `just requirements-update`
+- [x] New or changed tests (they fail on the previous code): at 309a5e0, with the product sources from before the guarded fix, 13 of 13 runs fail on the first attempt, at "the page rests at the browser's position"
+- [x] Requirements: SwRS verification notes updated, markers unchanged, generated content up to date, at 309a5e0
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` passes (Windows: static and security stages; CI runs the others), with `just requirements-lint` and `just requirements-update`; 20 of 20 runs of the browser test pass, and 20 of 20 under CPU load
+- [x] Local gates (Windows): at 309a5e0, `just preflight` passes (static and security stages; CI runs the others) and 25 of 25 runs of the browser test pass. 20 of 20 runs under CPU load passed on an uncommitted state before the last change of the test file (the unit case and the place of the missed-attempt log)
 - [x] Review: independent review approved, committed as 309a5e0
-- [ ] CI green
+- [x] CI green: at 309a5e0, `static`, `static-windows`, `security`, `viewer-graph`, `visual-scope`, `visual` to `visual-4`, `report` and `checks` pass; the real VS Code jobs, `gallery` and `release-check` are skipped on a pull request
 
 ## Known gaps
 
 - The unit case guards the order of the events, but not the two checks that a settling pass is still pending (at the height change and at the key's scroll): it still passes with either one removed.
-- None of the 40 unchanged-test runs, loaded or not, missed the window, and in none of them did the key come before the 400 ms pause started (the failed CI situation): the case of the failed CI run is proven only by the unit case with its recorded trace, and the repeat path only by forcing misses in a copy of the compiled test.
+- No local run of the browser test missed the window on its own, and in none of the 40 runs that recorded the order (20 plain and 20 under CPU load, before the last change of the test file) did the key come before the 400 ms pause started (the failed CI situation). The case of the failed CI run is proven only by the unit case with its recorded trace, and the repeat path only by forcing misses in a copy of the compiled test.
 - Under CPU load, one run took 158 s of the test's 180 s timeout with a single attempt (the next slowest took 58 s). On a machine that slow, a repeated attempt could hit the timeout.
 
 ## Autonomous decisions

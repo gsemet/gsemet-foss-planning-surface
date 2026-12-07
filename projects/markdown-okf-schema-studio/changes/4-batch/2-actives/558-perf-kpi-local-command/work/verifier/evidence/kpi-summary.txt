@@ -1,6 +1,7 @@
-﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; out/reports/perf/kpi.json (samples left out)
-commit 253ce719ae7c353bc32e4a1a8157d2b271524c3b
+﻿head 15489320e9b06f61cd529a35a01591228d289d65; out/reports/perf/kpi.json and kpi.md (samples left out)
+commit 15489320e9b06f61cd529a35a01591228d289d65
 launches 3
-machine.os win32
-comment-selection: medianMs 8.75 maximumMs 40 ratio 0.22 met True samples 42
-comment-create: medianMs 426.8 maximumMs 1170 ratio 0.36 met True samples 27
+machine.os win32 (AMD Ryzen 7 7800X3D, 16 cpus)
+comment-selection: medianMs 13.65 maximumMs 40 ratio 0.34 met True samples 42
+comment-create: medianMs 447.4 maximumMs 1170 ratio 0.38 met True samples 27
+launch-1..3 manifests: status passed, dirty False, revision 15489320e9b06f61cd529a35a01591228d289d65

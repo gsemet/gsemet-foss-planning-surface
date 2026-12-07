@@ -1,10 +1,10 @@
-﻿head 253ce719ae7c353bc32e4a1a8157d2b271524c3b; just perf-kpi (exit 0, 261 s)
+﻿head 15489320e9b06f61cd529a35a01591228d289d65; just perf-kpi (exit 0, 299 s)
 
-269: [main 2026-12-07T00:15:53.187Z] Extension host with pid 14344 exited with code: 0, signal: unknown.
-486: [main 2026-12-07T00:17:18.516Z] Extension host with pid 27760 exited with code: 0, signal: unknown.
-703: [main 2026-12-07T00:18:43.169Z] Extension host with pid 38864 exited with code: 0, signal: unknown.
-782: comment-selection: median 8.75 ms, maximum 40 ms, ratio 0.22 (met) [42 samples]
-783: comment-create: median 426.8 ms, maximum 1170 ms, ratio 0.36 (met) [27 samples]
-784: perf KPI: compared on this machine, the maximums hold for the CI runner
-785: ci-perf: passed (compared, maximums not enforced)
-786: perf-kpi: done
+270: [main 2026-12-07T06:49:51.517Z] Extension host with pid 47876 exited with code: 0, signal: unknown.
+488: [main 2026-12-07T06:51:16.206Z] Extension host with pid 25336 exited with code: 0, signal: unknown.
+706: [main 2026-12-07T06:53:00.805Z] Extension host with pid 6168 exited with code: 0, signal: unknown.
+785: comment-selection: median 13.65 ms, maximum 40 ms, ratio 0.34 (met) [42 samples]
+786: comment-create: median 447.4 ms, maximum 1170 ms, ratio 0.38 (met) [27 samples]
+787: perf KPI: compared on this machine, the maximums hold for the CI runner
+788: ci-perf: passed (compared, maximums not enforced)
+789: perf-kpi: done
