@@ -44,8 +44,8 @@ Grade: 1
   - same preparation without the delay, previous test: passes, so the delay alone causes the failure.
 - [x] Requirements: no behaviour change; `just requirements-update` changes no file.
 - [x] Changelog: no user-facing change.
-- [x] Local gates: `just check` passes.
-- [ ] Review
+- [x] Local gates: `just preflight` passes on Windows (its static and security stages; security scan with 0 blocking findings, 43 plugin manifest tests passed).
+- [x] Review: passed at 2b2fa2a.
 - [ ] CI green
 
 ## Autonomous decisions
@@ -58,5 +58,6 @@ Grade: 1
 
 - The pull request checks do not run the real VS Code jobs, so the full replay sequence that contains this test runs on the push to `main`. Locally only the group `qa210-replays` ran.
 - A simpler priming of the index (open the preview, wait for the first render, close it) did not make the previous test fail under the delay; the longer preparation above was needed.
+- The one-second spacing counts from the start of a refresh, so after a refresh slower than that, the next one can follow at once.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -66,8 +66,10 @@ Grade: 2
 - [x] Local gates: `just check` passed (unit: 6037 tests, 0 fail, 4 skipped; release tests: 622
       passed); `just preflight` passed at 1548932 (static and security stages on Windows)
 - [x] Review of the rebase and its resolved `AGENTS.md` conflict at 1548932
-- [ ] CI green at 1548932 (the pull request's checks)
-- [ ] Linux real-window jobs: on-demand run 47762566233 of `ci.yml` with `heavy=true` at 1548932
+- [ ] CI green at 1548932 (the pull request's checks): not green, `visual` failed twice (see Known gaps);
+      `static`, `static-windows`, `security`, `viewer-graph`, `visual-2` to `visual-4` passed
+- [x] Linux real-window jobs: on-demand run 47762566233 of `ci.yml` with `heavy=true` at 1548932,
+      success (integration, acceptance, stress, perf; its `visual` jobs passed too)
 
 Windows runs at 253ce71 (before the rebase onto `main`), one VS Code window at a time:
 
@@ -91,5 +93,15 @@ Windows failures found on the way, not fixed here:
   check compare drive letters by case; the link check would then prove nothing on Windows.
 - `EPERM` when removing a temporary folder after a forced launch timeout.
 - The reload suite still uses `/tmp`.
+
+Other:
+
+- CI `visual` of the pull request, at 1548932: "a key scroll made after a height change and before
+  its settling pass is kept and reported" failed in both attempts of run 47762556017 (the key reached
+  the page before the test's hold started). This change does not touch that test; the same job passed
+  at 1548932 in run 47762566233.
+- A first `just preflight` at 1548932, on a heavily loaded Windows machine, failed 4 hang watchdog
+  unit tests and 6 check-runner tests on timeouts. Both files' tests passed alone, and the next
+  `just preflight` passed.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

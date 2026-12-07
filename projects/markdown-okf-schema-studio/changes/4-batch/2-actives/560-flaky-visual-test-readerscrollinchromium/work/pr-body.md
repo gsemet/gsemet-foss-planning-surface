@@ -24,7 +24,7 @@ for (let attempt = 1; attempt <= ATTEMPTS && !hit; attempt += 1) {
 ## Changes
 
 - `test/page/readerScrollInChromium.test.ts`: `hitWindow` decides from the event order whether a run counts; up to 3 attempts, each on a new tab; every failure message carries the attempt number and its trace, and missed attempts are logged as test diagnostics.
-- A new test case without a browser feeds `hitWindow` the event trace of the failed CI run (counts) and two missed orders.
+- A new test case without a browser feeds `hitWindow` the event trace of the failed CI run (counts) and three missed orders.
 - Verification notes of two requirements and the requirements log describe the new proof. No approved requirement text changes.
 
 ## Impacts
@@ -48,13 +48,14 @@ Grade: 1
 
 ## Known gaps
 
-- No local run, loaded or not, ever missed the window: the case of the failed CI run is proven only by the unit case with its recorded trace, and the repeat path only by forcing misses in a copy of the compiled test.
+- No local run, loaded or not, ever missed the window, and in none did the key come before the 400 ms pause started (the failed CI situation): the case of the failed CI run is proven only by the unit case with its recorded trace, and the repeat path only by forcing misses in a copy of the compiled test.
 - Under CPU load, one run took 158 s of the test's 180 s timeout with a single attempt (the next slowest took 58 s). On a machine that slow, a repeated attempt could hit the timeout.
 
 ## Autonomous decisions
 
 - A run where a settling pass ran between the height change and the key's scroll counts as missed, even if another pass was pending at that scroll. This can only turn a counted run into a repeat.
 - 3 attempts; missed attempts are only logged and do not fail CI.
+- Starting the pause earlier (inside the height-change observer itself, instead of a timer just after it) was not tried, to keep the change small.
 
 ## Internal references
 
