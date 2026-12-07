@@ -8,13 +8,13 @@ failed with no product fault, and a launch past its deadline left its VS Code op
 ## Deliverables
 
 `just perf-kpi` runs the CI performance campaign on this machine and shows each score next to its
-CI maximum. A score over its maximum never fails it. On Windows it ran its three launches and
-ended with:
+CI maximum. A score over its maximum never fails it. On Windows at 253ce71 (before the rebase
+onto `main`) it ran its three launches and ended with:
 
 | KPI | This machine | CI maximum |
 | --- | --- | --- |
-| comment-selection | 10.45 ms | 40 ms |
-| comment-create | 451.1 ms | 1170 ms |
+| comment-selection | 8.75 ms | 40 ms |
+| comment-create | 426.8 ms | 1170 ms |
 
 Cause of each reported failure, reproduced on Windows 11 with VS Code 1.149.0 before the fix:
 
@@ -52,7 +52,8 @@ Grade: 2
 ## Autonomous decisions
 
 - On Windows, fixtures and the second workspace folder go to `%TEMP%\studio-fixtures`, not
-  `%TEMP%` itself: with the whole temporary folder the extension host became unresponsive.
+  `%TEMP%` itself. `UNVERIFIED`: during development, with the whole temporary folder, the extension
+  host was reported unresponsive.
 - On Windows, a checkout with a long path downloads VS Code to
   `%LOCALAPPDATA%\studio-vscode-test` (about 1 GB, shared, not removed by `just clean`).
 - On Windows the process list of a hang dump has 20 s instead of 5 s.
@@ -62,14 +63,13 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed (unit: 6025 tests, 0 fail, 4 skipped; release tests: 583
-      passed); `just preflight` passed at 253ce71 (static and security stages on Windows)
-- [x] Review at cf61084 plus the changes committed as 253ce71
-- [x] CI green at 253ce71 (the pull request's checks)
-- [x] Linux real-window jobs: on-demand run 47719148970 of `ci.yml` with `heavy=true` at 253ce71,
-      success (integration, acceptance, stress, perf)
+- [x] Local gates: `just check` passed (unit: 6037 tests, 0 fail, 4 skipped; release tests: 622
+      passed); `just preflight` passed at 1548932 (static and security stages on Windows)
+- [x] Review of the rebase and its resolved `AGENTS.md` conflict at 1548932
+- [ ] CI green at 1548932 (the pull request's checks)
+- [ ] Linux real-window jobs: on-demand run 47762566233 of `ci.yml` with `heavy=true` at 1548932
 
-Windows runs, one VS Code window at a time:
+Windows runs at 253ce71 (before the rebase onto `main`), one VS Code window at a time:
 
 - `npm run test:acceptance`: failed before (the two trust steps), passes after (3 of 3 files).
 - `npm run test:integration`: still fails: `STEP failed: scroll-sync-suite: source editor targets
@@ -84,11 +84,12 @@ Windows runs, one VS Code window at a time:
 
 Windows failures found on the way, not fixed here:
 
-- Scroll-sync: drive-letter case, then a block navigation assertion.
-- Real input suite: "Timed out waiting for the first block to reach the buffer" (also before).
-- Standalone export and one outside-root link check compare drive letters by case, so the "must
-  remain blocked" checks prove nothing on Windows.
-- Intermittent `ENOTEMPTY` or `EPERM` when removing temporary folders.
+- Scroll-sync: after the reported assertion, the suite stops on a drive-letter case comparison.
+- `UNVERIFIED` (seen during development only): the real input suite fails with "Timed out waiting
+  for the first block to reach the buffer", also before this change.
+- `UNVERIFIED` (seen during development only): the standalone export check and one outside-root link
+  check compare drive letters by case; the link check would then prove nothing on Windows.
+- `EPERM` when removing a temporary folder after a forced launch timeout.
 - The reload suite still uses `/tmp`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
