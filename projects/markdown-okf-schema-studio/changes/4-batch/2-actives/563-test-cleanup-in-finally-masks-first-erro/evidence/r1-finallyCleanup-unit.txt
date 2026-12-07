@@ -1,0 +1,15 @@
+✔ a passing body and a passing cleanup return the body's value (26.8893ms)
+✔ a failing body with a passing cleanup throws the body's own error (0.6416ms)
+✔ a failing body keeps its error when the cleanup fails too, and the cleanup's error is logged (13.7174ms)
+✔ a plain try/finally reports the cleanup's error in place of the first one (15.0921ms)
+✔ a failing cleanup after a passing body fails with the cleanup's error (15.4997ms)
+✔ a synchronous throw of the body or the cleanup counts as a rejection (0.3031ms)
+✔ nested cleanups all run, and the first error is the one thrown (0.1869ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.9685
