@@ -2,8 +2,8 @@
 
 Head: 309a5e024300dc40853886e3425ac41aa15d688d
 
-Summary: the code, test and requirement claims hold at the head (claims 1 to 6). The pull request
-description fails (claim 7). Only the description needs a change.
+Summary: claims 1 to 6 hold (carried, head unchanged). The edited pull request description holds
+(claim 7, judged again). This second pass ran no test, as its order asked.
 
 Paths: `<wt>` is the CR worktree, `verifier/` is `work/verifier/`. Runner: `verifier/runs.mjs`
 (sets `STUDIO_REQUIRE_CHROMIUM=1`, runs
@@ -12,16 +12,19 @@ Windows, Node v24.22.2.
 
 ## 1. The browser test passes at the head, none skipped: holds (judged at 309a5e0)
 
+carried from 309a5e0: head and worktree unchanged (`git rev-parse HEAD` 309a5e0, `git status --short` empty).
+
 Command: `just compile` in `<wt>` (exit 0), then `node verifier/runs.mjs <wt> <log> 5`, later `20`.
 
 Output (`verifier/head-5-runs.log`, `verifier/evidence/after-head-20-runs.log`): 5 of 5 and 20 of 20
 runs exit 0; each `ℹ tests 3`, `ℹ pass 3`, `ℹ fail 0`, `ℹ skipped 0`; no `missed the window` line.
 
-The 20 + 20 loaded runs of `work/coder/r1.md` are the Coder's, not mine: not rerun under load. They
-ran on the round 1 working tree, before the round 2 change of the test file (unit case and place of
-the diagnostic).
+The loaded runs of `work/coder/r1.md` are the Coder's: not rerun under load. They ran on the round 1
+working tree, before the round 2 change of the test file (unit case and place of the diagnostic).
 
 ## 2. The unit case accepts the failed CI trace and refuses the missed orders: holds (judged at 309a5e0)
+
+carried from 309a5e0: head unchanged.
 
 Trace source: `gh run view 46893033237 --repo gsemet/markdown-okf-schema-studio --attempt 1 --log-failed`:
 `the key reached the page after the hold started: settle-run@0(0ms) scroll@200(144ms) layout@200+1pending(379ms) key@200+1pending(382ms) scroll@725+1pending(394ms) settle-run@725(395ms) hold-start@725(398ms) hold-end@725(798ms)`
@@ -39,6 +42,8 @@ in a copy of the compiled test, removed after). Output (`verifier/copies.log`):
 
 ## 3. With the old `src/`, the test fails on rule (a), on an attempt that hit the window: holds (judged at 309a5e0)
 
+carried from 309a5e0: head unchanged.
+
 Commands: `git worktree add --detach .../verify-560-base 309a5e0`,
 `git -C .../verify-560-base checkout 863355ee^ -- src`, `npm ci`, `npm run compile` (exit 2, 39 type
 errors, JavaScript emitted; the page bundle is built from `src/` by esbuild at test time), then
@@ -50,6 +55,8 @@ each `the page rests at the browser's position 725, not 164; 0 report(s) after t
 removed (`git worktree list` no longer names it).
 
 ## 4. A missed window is repeated and logged; three misses fail with three traces: holds (judged at 309a5e0)
+
+carried from 309a5e0: head unchanged.
 
 Command: `node verifier/copies.mjs <wt>`. In a copy of the compiled test the key is not sent on the
 first N attempts, so the unchanged `hitWindow` judges real browser events.
@@ -63,6 +70,8 @@ Output (`verifier/copies.log`):
 Copies removed (`ls out/test/page | grep -c zz-verify` gives 0).
 
 ## 5. Requirement notes, markers and log match the spec; no `src/` change; no approved text: holds (judged at 309a5e0)
+
+carried from 309a5e0: head unchanged (`git diff --stat origin/main...HEAD` read again: the same 4 files).
 
 - `git diff --stat origin/main...HEAD`: 4 files (`requirements/tiers/log.md`, SwRS LIFE-108, SwRS
   LIFE-119, `test/page/readerScrollInChromium.test.ts`).
@@ -79,49 +88,61 @@ Copies removed (`ls out/test/page | grep -c zz-verify` gives 0).
   (`ATTEMPTS = 3`, new tab per attempt, behaviour assertions once after the loop, `t.diagnostic`, no
   change to the hold's place).
 
-## 6. Gates and CI: holds (judged at 309a5e0)
+Noted, not a failure: `requirements/tiers/log.md` says "20 of 20 passes on the head". Those runs
+(`work/evidence2-head-20-runs.log`) were on the round 1 working tree, not on 309a5e0. 20 of 20 at
+309a5e0 is proved separately by claim 1, so the figure holds at the head; the loaded 20 do not.
+
+## 6. Gates and CI: holds (local gate judged at 309a5e0; CI list read again at 309a5e0)
 
 - `work/preflight.log` (Driver's run; first line `rm -rf out .artifacts`): `check: passed`,
-  `ci-static: passed`, `security-scan: passed for commit 309a5e024300dc40853886e3425ac41aa15d688d`,
-  `ci-security: passed`. `handoff CR-560` records the note `before first push at 309a5e0: just preflight: pass`;
-  no `chantier gate` pass is recorded (the ship line says so).
-- `git ls-remote origin`: the branch is at 309a5e0.
-- CI at 309a5e0 (`gh pr view 632 --json statusCheckRollup`): static, security, viewer-graph and
-  visual 1 to 4 SUCCESS; static-windows and report still running or queued when read.
-- `visual` job log (job 146452753694): the three tests of the file pass, no `missed the window` line.
+  `requirements-lint passed`, `ci-static: passed`,
+  `security-scan: passed for commit 309a5e024300dc40853886e3425ac41aa15d688d`, `ci-security: passed`.
+  `handoff CR-560` records the note `before first push at 309a5e0: just preflight: pass`; no
+  `chantier gate` pass is recorded (none is defined in `chantier.yaml`).
+- `git ls-remote origin <branch>`: `309a5e024300dc40853886e3425ac41aa15d688d`.
+- `gh pr checks 632`: `checks`, `report`, `security`, `static`, `static-windows`, `viewer-graph`,
+  `visual`, `visual-2`, `visual-3`, `visual-4`, `visual-scope` all `pass`; `acceptance`, `gallery`,
+  `integration`, `pages`, `perf`, `release`, `release-check`, `stress`, `tag-release`, `toc-loop`
+  `skipping`.
+- `visual` job log (job 146452753694), carried: the three tests of the file pass, no
+  `missed the window` line.
 
-## 7. The pull request description: FAILS (judged at 309a5e0)
+## 7. The pull request description: holds (judged at 309a5e0, edited body)
 
-Command: `gh pr view 632 --repo gsemet/markdown-okf-schema-studio --json title,body,isDraft,headRefOid`.
+Commands: `gh pr view 632 --json title,body,headRefOid,isDraft` (head 309a5e0, draft);
+`gh api repos/gsemet/markdown-okf-schema-studio/pulls/632 -H "Accept: application/vnd.github.html+json" --jq .body_html`.
 
-Holds: title is a Conventional Commit subject; the project template's sections are filled; internal id
-only under "Internal references"; Impacts says "No visual change" with the reason; CI box unchecked;
-Review box names 309a5e0, matching the CR note `committed as 309a5e0...`; the Deliverables table and
-code sketch match the test; the Known gaps figures match the Coder's logs (158 s and 58 s; 40 runs,
-no miss, key after the hold start).
+Rendering: sections, table, code block and task list render; no image; no `STALE` or `UNVERIFIED` mark.
 
-Fails:
+What the earlier judgment failed, now closed:
 
-- Proofs name no SHA. Test plan lines "New or changed tests", "Requirements" and "Local gates" carry
-  none (`gh pr view 632 --json body` lines 42 to 45; the only SHA is on the Review line).
-- "10 of 10 runs fail" and "20 of 20 runs ... and 20 of 20 under CPU load" were run on the round 1
-  working tree (logs written 06:31 to 07:16; head committed 07:36, after the round 2 change of the
-  test file). The body presents them under "Local gates" with no "carried" or earlier-state mention.
+- SHA on the proofs: "New or changed tests", "Requirements", "Local gates", "Review" and "CI green"
+  each name 309a5e0.
+- "13 of 13 runs fail on the first attempt": counted again in the two `before-old-src` logs: 3 and 10
+  runs `exit 1`, `fail 1`, each with "the page rests at the browser's position" (claim 3).
+- "25 of 25 runs pass": `head-5-runs.log` 5 `exit 0`, `after-head-20-runs.log` 20 `exit 0`, all
+  `pass 3`, `skipped 0` (claim 1).
+- The loaded runs: now said to be on an uncommitted state before the last change of the test file.
+  `evidence3-load-batch1.log` runs 1 to 10 and `evidence3-load-batch2.log` runs 1 to 10: `pass`,
+  `missed attempts 0` (written 06:53 and 07:01; `work/coder/r2.md` changed only the test file after,
+  `hitWindow` unchanged).
+- "Changes" wording narrowed to "the failure messages of the checks on the run that counts": the
+  diff shows `${where}` on each of those assertions.
 
-What would close it (body only, no code change):
+Other claims:
 
-- "New or changed tests": at 309a5e0, 13 of 13 fail with the old sources (claim 3; or name the 10 of 10).
-- "Local gates": `just preflight` at 309a5e0; 20 of 20 passes at 309a5e0 (claim 1).
-- The 20 loaded runs: say they ran before the last change of the test file (unit case and place of the
-  missed-attempt log), at no commit.
-- "Requirements": at 309a5e0 (claim 5).
+- "`just preflight` passes (static and security stages)", "generated content up to date": claim 6.
+- "markers unchanged": no `@tests_req` line is added or removed in `git diff origin/main...HEAD`.
+- "CI green" line: matches `gh pr checks 632` (claim 6).
+- Summary "failed once on `main` ... passed on a rerun": `gh run view 46893033237` gives `push` on
+  `main`, attempt 1 `failure` (jobs `visual`, `checks`), attempt 2 `success`.
+- Deliverables, code sketch, "three missed orders", Autonomous decisions: match the diff and
+  claims 2 to 4.
+- Known gaps: the pending checks (claim 2 mutants); 40 runs, all `key after hold-start`
+  (`evidence2` 20, load batches 10 and 10); 158 s is batch 1 run 11 (`157831 ms`, one attempt), the
+  next slowest 58 s (run 8, `57587 ms`). `before-after.md` lists no pair left uncaptured.
+- Diff and description agree: 4 files, each covered by "Changes".
+- Review box: `log CR-560` holds `r2 approved at a6209bf6..., committed as 309a5e02...`.
+- Internal id only under "Internal references"; no role name as doer.
 
-Wording to narrow in the same edit (Changes): "every failure message carries the attempt number and
-its trace". The setup checks inside `settledAt` and `keyAfterHeightChange` and an `atRest` timeout
-carry neither; the checks on the judged run and "every attempt missed" do (spec point 4 asks only
-those).
-
-Not a failure, noted: "Known gaps" comes before "Autonomous decisions"; the default order is the
-reverse, the project template is silent.
-
-NOT VERIFIED
+VERIFIED
