@@ -42,8 +42,8 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code): with the product sources from before the guarded fix, 10 of 10 runs fail on the first attempt, at "the page rests at the browser's position"
 - [x] Requirements: SwRS verification notes updated, markers unchanged, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check`, `just requirements-lint` and `just requirements-update` pass; 20 of 20 runs of the browser test pass, and 20 of 20 under CPU load (Windows)
-- [ ] Review
+- [x] Local gates: `just preflight` passes (Windows: static and security stages; CI runs the others), with `just requirements-lint` and `just requirements-update`; 20 of 20 runs of the browser test pass, and 20 of 20 under CPU load
+- [x] Review: independent review approved, committed as 309a5e0
 - [ ] CI green
 
 ## Known gaps

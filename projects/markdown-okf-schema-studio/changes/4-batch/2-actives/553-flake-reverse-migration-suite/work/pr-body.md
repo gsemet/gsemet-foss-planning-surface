@@ -53,14 +53,15 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests: build tests for the stress plan, the runner launches, the launch deadline
+- [x] New or changed tests: build tests for the stress plan, the runner launches, the launch deadline
       and the parsed-file check; the migration test itself
-- [ ] Requirements: verification note of the migration requirement, `just requirements-update`,
+- [x] Requirements: verification note of the migration requirement, `just requirements-update`,
       `just requirements-lint`
-- [ ] Changelog: no user-facing change
-- [ ] Local gates: `just check` (unit 6030 passed, 8 skipped; security 116; release tests 617);
-      60 of 60 fresh launches of the migration window on Windows (the old wait failed at round 29 of 30)
-- [ ] Review
+- [x] Changelog: no user-facing change
+- [x] Local gates: `just preflight` (static and security stages on Windows); `just check` (unit 6030
+      passed, 8 skipped; security 116; release tests 617); 60 of 60 fresh launches of the migration
+      window on Windows (the old wait failed at round 29 of 30)
+- [x] Review: approved, committed as 9112ec4
 - [ ] CI green
 
 ## Autonomous decisions
