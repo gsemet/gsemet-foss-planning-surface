@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Flaky tests seen by batch-12: restricted save first, then four others",
+  "summary": "Spec written: prove whether trust-001-s1-restricted-edit is a product bug or a test fault (fix the product if a bug); fix preview-editing, stock-coexistence, clip-kit EPERM and the comment image timeout when the cause is shown, else add diagnostics. Two open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "89d60dd8463f908346732dc9dffce7bc24d9b11c64944372bde58293261c803f",
+    "03-change-spec.md": "e9be6224c7f99f42ce18427625fdb478d36932696107dec2dd6cf51753ba9f06",
+    "intake/request.md": "2d954977a8e2e2b7b0fb4ecc90984d5192905727791ca1f541fbfd562a0fcde2"
+  },
+  "summarized": "2026-12-07T05:38:54Z"
+}
