@@ -1,0 +1,8 @@
+Short name: `t3code-host`
+
+1. t3code-host-Q1: **Host key.** `t3code` (`hosts.t3code`, `CHANTIER_HOST=t3code`, `references/hosts/t3code.json`, `docs/proofs/t3code.md`).
+2. t3code-host-Q2: **Detection priority.** T3 Code takes precedence whenever `T3CODE_THREAD_ID` is set (even if `CLAUDE_CODE_ENTRYPOINT` or `COPILOT_AGENT_SESSION_ID` is also present); explicit `CHANTIER_HOST` still overrides.
+3. t3code-host-Q3: **Models and multi-provider config.** Keep the existing YAML schema (`model:` / `escalation:`) with no closed static model whitelist on `t3code`: `inherit` as the default in `config/chantier.defaults.yml`, and free `<model>` or `<provider>/<model>` accepted in `chantier.yaml` (resolved dynamically against `orchestrator_capabilities` by the parent when calling `delegate_task`).
+4. t3code-host-Q4: **Agents and skills.** No dedicated agent wrapper folder (roles launch via `delegate_task` + `$CHANTIER brief <role>`, P4 checks CLI/skills without requiring an `agents/` folder); expose the 4 skills via `~/.agents/skills/` with documentation and an install command/script.
+5. t3code-host-Q5: **Initial scope.** Direct + Foreman documented in `t3code.json` and enabled in `preflight`, real trials run during this session for safe T3 MCP tools (`docs/proofs/t3code.md`), liveness/close via leases (like Copilot), and T3 multi-provider cost pricing deferred to a follow-up CR (reported cleanly by `cost`).
+6. t3code-host-Q6: **Grilled enough?** Yes (`A`): write `03-change-spec.md`, run safe T3 trials, and implement now on a dedicated branch / PR (outside a chantier batch, while keeping the planning surface valid).
