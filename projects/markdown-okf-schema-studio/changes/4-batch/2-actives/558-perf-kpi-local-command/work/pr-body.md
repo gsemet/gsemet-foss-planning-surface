@@ -65,8 +65,9 @@ Grade: 2
 - [x] Local gates: `just check` passed (unit: 6025 tests, 0 fail, 4 skipped; release tests: 583
       passed); `just preflight` passed at 253ce71 (static and security stages on Windows)
 - [x] Review at cf61084 plus the changes committed as 253ce71
-- [ ] CI green
-- [ ] Linux real-window jobs (on-demand run of `ci.yml` with `heavy=true`): not run yet
+- [x] CI green at 253ce71 (the pull request's checks)
+- [x] Linux real-window jobs: on-demand run 47719148970 of `ci.yml` with `heavy=true` at 253ce71,
+      success (integration, acceptance, stress, perf)
 
 Windows runs, one VS Code window at a time:
 
