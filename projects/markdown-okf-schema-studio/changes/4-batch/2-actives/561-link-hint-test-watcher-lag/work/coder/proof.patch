@@ -1,0 +1,41 @@
+diff --git a/src/session/hostEvents.ts b/src/session/hostEvents.ts
+index 6b7a5535..b69ef7d6 100644
+--- a/src/session/hostEvents.ts
++++ b/src/session/hostEvents.ts
+@@ -222,7 +222,7 @@ export class HostEvents {
+     const canonicalRoot = this.manager.canonicalPath(root);
+     if (this.stemRootWatchers.has(canonicalRoot)) return;
+     const watcher = this.manager.host.watcher.watch(canonicalRoot, "**/*.md");
+-    const invalidate = (): void => invalidateStemIndex(canonicalRoot);
++    const invalidate = (): void => { setTimeout(() => invalidateStemIndex(canonicalRoot), 3000); };
+     const subscriptions = [
+       // Only a file that appears or disappears changes a filename stem: saving one does not.
+       watcher.onDidCreate(invalidate),
+diff --git a/test/integration/realInput/qa210Replays.ts b/test/integration/realInput/qa210Replays.ts
+index 90097b2c..39e8f75b 100644
+--- a/test/integration/realInput/qa210Replays.ts
++++ b/test/integration/realInput/qa210Replays.ts
+@@ -10,6 +10,7 @@ import { createNodeFileSystem } from "../../../src/node-services/nodeFileSystem"
+ import { lineDelta } from "../../shared/lineDelta";
+ import {
+   bufferText,
++  closeAllEditors,
+   findCurrentFrame,
+   MOD,
+   openSidePreview,
+@@ -295,6 +296,15 @@ async function assertTargetBeyondDropdownCap(filePath: string, target: string):
+  */
+ export async function scenarioLinkHintMatchesTable(page: Page): Promise<void> {
+   await withDocument("realinput-qa210-c6-2", LINK_HINT_DOCUMENT, async (document) => {
++    // TEMPORARY CR-561 PROOF PATCH
++    // Let the delayed invalidations of earlier file events land before the index is cached.
++    await new Promise<void>((resolve) => setTimeout(resolve, 5000));
++    await openSidePreview(document);
++    await waitForRender(document);
++    await waitFor("the priming table", async () =>
++      await (await findCurrentFrame(page))?.locator('tr[data-okf-field="related"]').count() === 1);
++    await closeAllEditors();
++    // END TEMPORARY
+     fs.writeFileSync(path.join(path.dirname(document.uri.fsPath), `${LINK_HINT_TARGET}.md`), "# Link hint target\n");
+     await assertTargetBeyondDropdownCap(document.uri.fsPath, LINK_HINT_TARGET);
+     await openSidePreview(document);
