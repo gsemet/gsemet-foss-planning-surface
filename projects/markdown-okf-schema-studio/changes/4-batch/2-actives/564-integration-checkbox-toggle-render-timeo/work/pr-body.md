@@ -11,12 +11,15 @@ sequenceDiagram
     participant T as Integration step
     participant H as Extension host
     participant P as Preview page
-    H-->>T: before: render ready
-    T->>P: before: look for the frame (10 s)
+    Note over T,P: Before
+    H->>P: send the render (page still loading)
+    H-->>T: host render ready
+    T->>P: look for the frame (gives up after 10 s)
+    Note over T,P: After
     H->>P: send the render
-    P-->>H: after: previewReady
-    H-->>T: after: page shows the current render
-    T->>P: after: look for the frame
+    P-->>H: previewReady
+    H-->>T: page shows the current render
+    T->>P: look for the frame
 ```
 
 | First render wait | Before | After |
@@ -56,7 +59,10 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
 - [x] New or changed tests (they fail on the previous code): the new build test failed on the
       unchanged step with `the render wait asks that the page reported ready`.
 - [x] Requirements: SwRS-MDOKFSTUDIO-BLOCK-058 notes updated, markers unchanged,
-      `just requirements-update`
+      `just requirements-update`. Its sources, none changed: `src/session/features/blockEdits.ts`,
+      `src/session/features/frontmatter.ts`, `src/session/features/sourceEdits.ts`. Its tests
+      changed here: `test/integration/checkboxToggle.test.ts` (carries the markers) and
+      `test/build/checkboxToggleRenderWait.test.ts` (new, listed as a verification method).
 - [x] Changelog: No user-facing change
 - [ ] Local gates: `just check`
 - [ ] Review
@@ -67,5 +73,16 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
 - A page that takes more than 30 s to start would still fail the step; the failure now reports the
   host state.
 - The cause of the slow page start is not established.
+- The new build test checks the two page conditions of the wait and that the step no longer uses
+  the host-only wait; it does not check the 30 s and 10 s bounds that the requirement note states.
+
+## Autonomous decisions
+
+- Only the checkbox step is fixed; the shared host-only render wait that other steps use is left
+  for a later change.
+- The first render wait gets 30 s, as the acceptance tests do; the later waits keep 10 s.
+- No timing log of the page load is added.
+- 30 rounds of the step alone are the proof on CI.
+- The known issue of the requirement is closed in this change, on condition that those rounds pass.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
