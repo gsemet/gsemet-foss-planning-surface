@@ -62,7 +62,13 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
       passed, 8 skipped; security 116; release tests 617); 60 of 60 fresh launches of the migration
       window on Windows (the old wait failed at round 29 of 30)
 - [x] Review: approved, committed as 9112ec4
-- [ ] CI green
+- [x] CI green at 9112ec4:
+      - pull request checks (run 47766532759);
+      - heavy run with `stress_scenarios=reverse-migration`, `stress_repeat=30` (run 47766554913):
+        `stress (1)` passed rounds 1 to 30 of 30; in all 30 the files already held the end state
+        when VS Code reported it;
+      - heavy run with default inputs (run 47766559054): `integration (3)`, which launches the
+        migration window, is green, and no migration round ran in the stress shards
 
 ## Autonomous decisions
 
