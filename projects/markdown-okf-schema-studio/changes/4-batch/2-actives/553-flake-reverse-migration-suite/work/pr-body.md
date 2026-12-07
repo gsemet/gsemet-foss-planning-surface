@@ -2,37 +2,50 @@
 
 The real-window test of the settings migration (the one that moves the retired "open Markdown files
 in Studio" setting to VS Code's `workbench.editorAssociations`) once failed on CI with no code
-change behind it. This PR makes such a failure explain itself and lets the test's window be launched
-many times in a row on demand, so a fix can be proved by repetition.
+change behind it. The cause, reproduced locally, is in the test: it watched the file text, and could
+read the `.code-workspace` file while VS Code was saving it. An empty file holds no retired key, so
+the test went on too early. The extension did not lose any setting.
 
 ## Deliverables
 
-The stress job can now repeat the migration window, each round a fresh VS Code launch with freshly
-seeded settings files:
+The test now waits for the state VS Code reports, then checks the parsed files:
 
-```bash
-gh workflow run ci.yml --ref <branch> -f heavy=true \
-  -f stress_scenarios=reverse-migration -f stress_repeat=30
-# stress (1) logs "reverse-migration round k/30" and stops at the first red round
+```mermaid
+sequenceDiagram
+  participant T as Test
+  participant V as VS Code
+  participant F as Settings files
+  T->>V: activate the extension (migration runs on its own)
+  Note over T,F: before: poll the file text until the retired key is gone (an empty file passed)
+  V->>F: save (the workspace file is truncated, then written)
+  V-->>T: configuration changed
+  T->>V: inspect both scopes: association present, retired settings gone
+  T->>F: read each file whole and parse it: same end state
 ```
+
+The stress job can also repeat this window on demand, each round a fresh VS Code launch:
 
 | Run | Migration window |
 |---|---|
 | Default stress run | not repeated (unchanged) |
-| `stress_scenarios=reverse-migration` | `stress_repeat` fresh launches in `stress (1)` |
+| `stress_scenarios=reverse-migration` | `stress_repeat` fresh launches in `stress (1)`, stopping at the first red round |
 
 ## Changes
 
-- On-demand `reverse-migration` stress rounds, in shard 1 (the shard with the most headroom: 7 min 23 s
-  against 9 min 15 s on a recent default run; one launch takes under 10 s on CI).
-- Each round keeps the launch deadline of the integration job; no timeout or threshold is raised.
-- A failed wait or assertion of the migration test prints both settings files, the values VS Code
-  holds, and whether the expected state arrives shortly after.
+- The readiness wait listens to configuration changes and ends only on the full end state in both the
+  user and the workspace scope; the files on disk must then parse and hold the same state, within the
+  same 30 second bound.
+- On-demand `reverse-migration` stress rounds. Each round keeps the launch deadline of the
+  integration job; no timeout or threshold is raised.
+- A failed wait or assertion prints both settings files, the values VS Code holds and whether the
+  expected state arrives shortly after.
+- The CI guidelines state that these launches are an exception to the stress job's one-window and
+  computed-deadline rules. This edits a project rule and takes effect with the merge of this PR.
 - No change in `src/`.
 
 ## Impacts
 
-No visual change: tests, CI and documentation only.
+No visual change: tests, CI and contributor documentation only.
 
 ## Blast radius
 
@@ -40,16 +53,29 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests: build tests for the stress plan, the runner launches and the deadline
-- [ ] Requirements: verification note of the migration requirement, `just requirements-update`
+- [ ] New or changed tests: build tests for the stress plan, the runner launches, the launch deadline
+      and the parsed-file check; the migration test itself
+- [ ] Requirements: verification note of the migration requirement, `just requirements-update`,
+      `just requirements-lint`
 - [ ] Changelog: no user-facing change
-- [ ] Local gates: `just check` pass
+- [ ] Local gates: `just check` (unit 6030 passed, 8 skipped; security 116; release tests 617);
+      60 of 60 fresh launches of the migration window on Windows (the old wait failed at round 29 of 30)
 - [ ] Review
 - [ ] CI green
 
 ## Autonomous decisions
 
-- The failure was reproduced locally on Windows with the old wait (round 29 of 30); it was not also
-  reproduced on Linux CI before the fix.
+- All on-demand rounds run in `stress (1)`, not split over the two shards: it had the most headroom
+  (7 min 23 s against 9 min 15 s on a recent default run, and one launch takes under 10 seconds).
+- The repetition is on demand only, never part of the default stress run.
+- The failure was reproduced locally on Windows with the old wait; it was not also reproduced on
+  Linux CI before the fix.
+- The disk check may wait (inside the same bound), because "files are saved before VS Code reports
+  the change" was observed on Windows only.
+
+## Known gaps
+
+- The one CI failure on record holds no file text: that it had the same cause as the local failure is
+  inferred from the identical message and state, not proved.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

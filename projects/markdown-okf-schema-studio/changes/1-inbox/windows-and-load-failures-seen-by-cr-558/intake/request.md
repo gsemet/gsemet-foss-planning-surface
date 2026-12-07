@@ -1,0 +1,3 @@
+# Windows and load failures seen by CR-558
+
+Reported in CR-558's hand-back (batch-12, via the Foreman), not fixed: hang watchdog and check-runner tests time out under heavy load on Windows; Windows scroll-sync drive-letter case; real input suite first-block timeout; standalone export and outside-root link drive-letter case; EPERM removing temp folders after a launch timeout; reload suite still uses /tmp. Related, from CR-567's specification: the extension's stem index walked the top folders of /tmp 19 times in one integration job (run 47681488607); a walk started about 2 s before a preview-editing timeout, cause not proven.
