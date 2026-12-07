@@ -9,3 +9,5 @@ Chief of Staff (the spec's recommendations):
 4. `.gitleaks.toml` `[[allowlists]]` tables; the summary flags stale allowances.
 5. Keep `generic-api-key` in gitleaks with audited allowances; the guard keeps skipping it.
 6. Windows x64, Linux x64, plus macOS arm64/x64 and Linux arm64.
+
+Owner, 2026-12-07, after asking about `uv tool run` / `pyproject.toml` and being offered (1) the official binary, recommended, (2) betterleaks from PyPI, (3) drop: "Ok pour gitleaks". Read as (1): option (a) above stands.
