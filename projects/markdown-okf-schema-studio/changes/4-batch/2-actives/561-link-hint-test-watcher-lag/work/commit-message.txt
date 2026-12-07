@@ -1,0 +1,6 @@
+test: refresh the preview until the new link target resolves
+
+The link hint replay no longer depends on the file watcher reporting its new
+target before the first render, so a slow machine cannot make it time out.
+
+Assisted-by: Claude:Sonnet-5.5
