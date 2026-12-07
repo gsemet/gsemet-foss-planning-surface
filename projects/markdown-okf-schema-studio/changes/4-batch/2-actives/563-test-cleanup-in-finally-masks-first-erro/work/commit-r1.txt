@@ -1,0 +1,7 @@
+test: keep a test's first error when its cleanup also fails
+
+A failing real-window scenario now reports its own failure: a cleanup that
+times out on the broken state afterwards is logged instead of replacing it.
+A cleanup that fails after a passing scenario still fails the run.
+
+Assisted-by: Claude:Sonnet-5.5

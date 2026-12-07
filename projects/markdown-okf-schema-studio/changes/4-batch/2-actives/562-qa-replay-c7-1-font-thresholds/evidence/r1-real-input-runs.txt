@@ -1,0 +1,53 @@
+== unpatched
+passed: real-input/qa210-replays (18977 ms)
+STEP done: real-input (19210 ms)
+Exit code:   0
+
+== default
+PROOF floor 128
+PROOF default collapsed {"theme":"current","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"block","toolbarHeight":38,"mainRowHeight":30,"toolbarBottom":50,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+PROOF default expanded {"theme":"current","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"block","toolbarHeight":134,"mainRowHeight":30,"toolbarBottom":146,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+passed: real-input/qa210-replays (19594 ms)
+STEP done: real-input (19730 ms)
+Exit code:   0
+
+== font12
+PROOF floor 128
+PROOF font12 collapsed {"theme":"current","paragraphFontSize":"12px","paragraphLineHeight":"19.2px","floatDisplay":"block","toolbarHeight":38,"mainRowHeight":30,"toolbarBottom":50,"headingFirstLineBottom":71,"paragraphTop":92.578125,"paragraphFirstLineBottom":109.578125}
+PROOF font12 expanded {"theme":"current","paragraphFontSize":"12px","paragraphLineHeight":"19.2px","floatDisplay":"block","toolbarHeight":134,"mainRowHeight":30,"toolbarBottom":146,"headingFirstLineBottom":71,"paragraphTop":92.578125,"paragraphFirstLineBottom":109.578125}
+passed: real-input/qa210-replays (19689 ms)
+STEP done: real-input (19825 ms)
+Exit code:   0
+
+== font18
+PROOF floor 128
+PROOF font18 collapsed {"theme":"current","paragraphFontSize":"18px","paragraphLineHeight":"28.8px","floatDisplay":"block","toolbarHeight":38,"mainRowHeight":30,"toolbarBottom":50,"headingFirstLineBottom":86,"paragraphTop":163.390625,"paragraphFirstLineBottom":189.390625}
+PROOF font18 expanded {"theme":"current","paragraphFontSize":"18px","paragraphLineHeight":"28.8px","floatDisplay":"block","toolbarHeight":134,"mainRowHeight":30,"toolbarBottom":146,"headingFirstLineBottom":86,"paragraphTop":163.390625,"paragraphFirstLineBottom":189.390625}
+passed: real-input/qa210-replays (19624 ms)
+STEP done: real-input (19855 ms)
+Exit code:   0
+
+== white
+PROOF floor 128
+PROOF white collapsed {"theme":"white","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"block","toolbarHeight":38,"mainRowHeight":30,"toolbarBottom":50,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+PROOF white expanded {"theme":"white","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"block","toolbarHeight":134,"mainRowHeight":30,"toolbarBottom":146,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+passed: real-input/qa210-replays (19823 ms)
+STEP done: real-input (20076 ms)
+Exit code:   0
+
+== dark
+PROOF floor 128
+PROOF dark collapsed {"theme":"dark","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"block","toolbarHeight":38,"mainRowHeight":30,"toolbarBottom":50,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+PROOF dark expanded {"theme":"dark","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"block","toolbarHeight":134,"mainRowHeight":30,"toolbarBottom":146,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+passed: real-input/qa210-replays (22465 ms)
+STEP done: real-input (22649 ms)
+Exit code:   0
+
+== nofloat
+PROOF floor 128
+PROOF nofloat collapsed {"theme":"current","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"none","toolbarHeight":38,"mainRowHeight":30,"toolbarBottom":50,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+PROOF nofloat expanded {"theme":"current","paragraphFontSize":"14px","paragraphLineHeight":"22.4px","floatDisplay":"none","toolbarHeight":134,"mainRowHeight":30,"toolbarBottom":146,"headingFirstLineBottom":76,"paragraphTop":101.1875,"paragraphFirstLineBottom":121.1875}
+failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
+STEP failed: real-input (30134 ms): Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
+Exit code:   1
+
