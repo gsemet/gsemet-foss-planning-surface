@@ -8,13 +8,13 @@ failed with no product fault, and a launch past its deadline left its VS Code op
 ## Deliverables
 
 `just perf-kpi` runs the CI performance campaign on this machine and shows each score next to its
-CI maximum. A score over its maximum never fails it. On Windows at 253ce71 (before the rebase
-onto `main`) it ran its three launches and ended with:
+CI maximum. A score over its maximum never fails it. On Windows at 1548932 it ran its three launches
+and ended with:
 
 | KPI | This machine | CI maximum |
 | --- | --- | --- |
-| comment-selection | 8.75 ms | 40 ms |
-| comment-create | 426.8 ms | 1170 ms |
+| comment-selection | 13.65 ms | 40 ms |
+| comment-create | 447.4 ms | 1170 ms |
 
 Cause of each reported failure, reproduced on Windows 11 with VS Code 1.149.0 before the fix:
 
@@ -73,7 +73,8 @@ Grade: 2
 - [x] Linux real-window jobs: on-demand run 47762566233 of `ci.yml` with `heavy=true` at 1548932,
       success (integration, acceptance, stress, perf; its `visual` jobs passed too)
 
-Windows runs at 253ce71 (before the rebase onto `main`), one VS Code window at a time:
+Windows runs at 1548932, one VS Code window at a time (the "before" result is from the earlier base
+73b1042):
 
 - `npm run test:acceptance`: failed before (the two trust steps), passes after (3 of 3 files).
 - `npm run test:integration`: still fails: `STEP failed: scroll-sync-suite: source editor targets
@@ -93,8 +94,10 @@ Windows runs at 253ce71 (before the rebase onto `main`), one VS Code window at a
   check compare drive letters by case; the link check would then prove nothing on Windows.
 - `EPERM` when removing a temporary folder after a forced launch timeout.
 - The reload suite still uses `/tmp`.
-- A first `just preflight` at 1548932, on a heavily loaded Windows machine, failed 4 hang watchdog
-  unit tests and 6 check-runner tests on timeouts. Both files' tests passed alone, and the next
-  `just preflight` passed.
+- `UNVERIFIED` (seen during development only): with the whole temporary folder as the workspace
+  folder, the extension host was reported unresponsive, hence `%TEMP%\studio-fixtures`.
+- A first `just preflight` at 1548932, on a heavily loaded Windows machine, failed 4 unit tests of
+  the hang watchdog and the integration run end, and 6 check-runner tests. The three test files
+  passed alone, and the next `just preflight` passed.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
