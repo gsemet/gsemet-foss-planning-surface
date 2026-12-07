@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "CONTRIBUTING.md names the perf job and the CI timeouts of ci.yml",
+  "summary": "Specified, docs only: CONTRIBUTING.md lists perf among the heavy jobs and release gates (heavy jobs list, release steps 1 and 5, jq filter), perf step timeout 11 not 12, integration has three legs. Three questions open: release guideline, a guard test, scope of the legs fix.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "b9d40f88cf9c459443fb4a9f37c95dc6e9f00880cc2942535a60b8385df981a7",
+    "intake/request.md": "bcb617d288a2f710b7a4da9debecf2b7d28d47e485b7a5e255af3688f922c127"
+  },
+  "summarized": "2026-12-07T05:30:17Z"
+}
