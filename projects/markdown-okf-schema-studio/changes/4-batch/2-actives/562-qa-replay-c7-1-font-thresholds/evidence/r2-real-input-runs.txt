@@ -1,0 +1,52 @@
+== default
+PROOF default {"theme":"current","font":"14px","floatDisplay":"block","h1MarginBottom":"16.8px","floatWidth":"103px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":44.390625,"firstLineBottom":76,"maxRight":236.234375},"p":{"top":101.1875,"height":111.953125,"firstLineBottom":121.1875,"maxRight":347.046875},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":[],"firstLineBeside":true},"h1Narrowed":false,"h1HeightAfter":44.390625}
+PROOFINLINE default {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+passed: real-input/qa210-replays (25249 ms)
+Exit code:   0
+
+== font12
+PROOF font12 {"theme":"current","font":"12px","floatDisplay":"block","h1MarginBottom":"14.4px","floatWidth":"103px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":38.1875,"firstLineBottom":71,"maxRight":210.15625},"p":{"top":92.578125,"height":95.9375,"firstLineBottom":109.578125,"maxRight":247.8125},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":[],"firstLineBeside":true},"h1Narrowed":false,"h1HeightAfter":38.1875}
+PROOFINLINE font12 {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+passed: real-input/qa210-replays (30745 ms)
+Exit code:   0
+
+== font18
+PROOF font18 {"theme":"current","font":"18px","floatDisplay":"block","h1MarginBottom":"21.6px","floatWidth":"103px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":101.796875,"firstLineBottom":86,"maxRight":195.3125},"p":{"top":163.390625,"height":143.984375,"firstLineBottom":189.390625,"maxRight":344.875},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":[],"firstLineBeside":false},"h1Narrowed":true,"h1HeightAfter":101.796875}
+PROOFINLINE font18 {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+passed: real-input/qa210-replays (34470 ms)
+Exit code:   0
+
+== white
+PROOF white {"theme":"white","font":"14px","floatDisplay":"block","h1MarginBottom":"16.8px","floatWidth":"103px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":44.390625,"firstLineBottom":76,"maxRight":236.234375},"p":{"top":101.1875,"height":111.953125,"firstLineBottom":121.1875,"maxRight":347.046875},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":[],"firstLineBeside":true},"h1Narrowed":false,"h1HeightAfter":44.390625}
+PROOFINLINE white {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+passed: real-input/qa210-replays (30896 ms)
+Exit code:   0
+
+== dark
+PROOF dark {"theme":"dark","font":"14px","floatDisplay":"block","h1MarginBottom":"16.8px","floatWidth":"103px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":44.390625,"firstLineBottom":76,"maxRight":236.234375},"p":{"top":101.1875,"height":111.953125,"firstLineBottom":121.1875,"maxRight":347.046875},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":[],"firstLineBeside":true},"h1Narrowed":false,"h1HeightAfter":44.390625}
+PROOFINLINE dark {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+passed: real-input/qa210-replays (27151 ms)
+Exit code:   0
+
+== nofloat
+PROOF nofloat {"theme":"current","font":"14px","floatDisplay":"none","h1MarginBottom":"16.8px","floatWidth":"0px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":44.390625,"firstLineBottom":76,"maxRight":236.234375},"p":{"top":101.1875,"height":89.5625,"firstLineBottom":121.1875,"maxRight":334.9375},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":["54,102,331,121","54,125,335,144"],"firstLineBeside":true},"h1Narrowed":false,"h1HeightAfter":44.390625}
+PROOFINLINE nofloat {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
+Exit code:   1
+
+== font18-nofloat
+PROOF font18-nofloat {"theme":"current","font":"18px","floatDisplay":"none","h1MarginBottom":"21.6px","floatWidth":"0px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":56.796875,"firstLineBottom":86,"maxRight":288.40625},"p":{"top":118.390625,"height":143.984375,"firstLineBottom":144.390625,"maxRight":344.875},"h1Under":{"hits":["54,38,288,86"],"firstLineBeside":true},"pUnder":{"hits":["54,120,345,144"],"firstLineBeside":true},"h1Narrowed":false,"h1HeightAfter":56.796875}
+PROOFINLINE font18-nofloat {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
+Exit code:   1
+
+== pushed
+PROOF pushed {"theme":"current","font":"14px","floatDisplay":"block","h1MarginBottom":"80px","floatWidth":"103px","bar":{"left":258,"bottom":146},"column":366,"h1":{"top":40,"height":44.390625,"firstLineBottom":76,"maxRight":236.234375},"p":{"top":164.390625,"height":89.5625,"firstLineBottom":184.390625,"maxRight":334.9375},"h1Under":{"hits":[],"firstLineBeside":true},"pUnder":{"hits":[],"firstLineBeside":false},"h1Narrowed":false,"h1HeightAfter":44.390625}
+PROOFINLINE pushed {"untouched":{"attribute":"","value":"","priority":""},"afterNone":{"attribute":"","value":"","priority":""},"afterOwn":{"attribute":"--sphinx-preview-toolbar-float-height: 7px !important;","value":"7px","priority":"important"}}
+failed: real-input/qa210-replays: Timed out waiting for the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered.
+Exit code:   1
+
+== unpatched
+passed: real-input/qa210-replays (20656 ms)
+Exit code:   0
+

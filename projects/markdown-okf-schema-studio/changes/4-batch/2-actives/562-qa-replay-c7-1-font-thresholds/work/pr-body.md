@@ -6,10 +6,13 @@ theme could make it fail while the preview was correct. Its thresholds are now m
 
 ## Deliverables
 
+The preview keeps text out from under the toolbar with an invisible float, called the clearance
+float below.
+
 | Check of the test | Before | After |
 | --- | --- | --- |
 | Toolbar fully unrolled | height above 120 px | height at least the rolled-up height plus one main-row height per hidden row |
-| Text could be covered | the paragraph starts above the toolbar's bottom, checked once | the heading's whole first line ends at or above the toolbar's bottom, retried |
+| Text could be covered | the paragraph starts above the toolbar's bottom, checked once | the paragraph's whole first line ends at or above the toolbar's bottom, or else the heading's does and the clearance float narrows the heading; retried |
 | No text under the toolbar | no heading or paragraph line intersects it | unchanged |
 
 ## Changes
@@ -18,6 +21,8 @@ theme could make it fail while the preview was correct. Its thresholds are now m
   derives the full-height floor from it, and waits for the "could be covered" condition.
 - It first waits for the rows to be rolled up, because the load hint shows them for a moment and
   would inflate the measure.
+- To tell whether the float narrows the heading, it sets the float's height to 0 for one layout
+  read and restores the previous inline value.
 
 ## Impacts
 
@@ -31,36 +36,46 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests: the replay run locally in a real VS Code window, with temporary,
-      uncommitted variants:
+- [x] New or changed tests: the replay run locally in a real VS Code window on Windows, with
+      temporary, uncommitted variants:
 
       | Variant | Result |
       | --- | --- |
       | default (14 px) | passes |
       | font 12 px, font 18 px | pass |
       | theme `white`, theme `dark` | pass |
-      | toolbar's clearance float hidden (the old bug) | fails on "the first heading and paragraph to wrap around the unrolled toolbar" |
+      | clearance float hidden (the old bug), at 14 px and at 18 px | fails on "the first heading and paragraph to wrap around the unrolled toolbar" |
+      | paragraph pushed below the toolbar, heading not narrowed | fails on "the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered" |
 
-      The measured thresholds are meant to pass where the old code passed, so they do not fail on
-      the previous code; the last row shows the guard still catches the bug.
+      The change makes a test more robust, so no run fails on the previous code for a product bug;
+      the float-hidden row shows the guard still catches the bug.
 - [x] Requirements: no behaviour change; `just requirements-update` changes no file
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` passed at 8239070
+- [ ] Local gates:
 - [ ] Review
 - [ ] CI green
 
 ## Autonomous decisions
 
-- The "could be covered" check looks at the heading, not the paragraph. At 18 px the paragraph's
-  top is at 163 px, below the toolbar's bottom at 146 px, so a paragraph condition fails there.
-  This is weaker than checking the paragraph; the test document is unchanged.
+These were decided without the maintainer.
+
+- The measured thresholds: toolbar height of at least the rolled-up height plus one main-row height
+  per hidden row, and a whole first line beside the toolbar, which is stricter than the previous
+  "the paragraph starts above the toolbar's bottom".
+- The "could be covered" check accepts the heading when the paragraph is not beside the toolbar,
+  and only if the float narrows it. At 18 px the paragraph's top is at 163 px, below the toolbar's
+  bottom at 146 px, and the float wraps the heading to a second line. The test document is
+  unchanged.
+- The font, theme and old-bug variants were run with a temporary patch; they are not steps of the
+  committed test.
 
 ## Known gaps
 
-- The check no longer requires the first paragraph to start beside the toolbar: if a layout change
-  pushed it below at the default font size, the wrap check on the paragraph would pass without
-  proving anything.
-- At 18 px only the heading part of the wrap check can catch the old bug.
+- When only the heading branch holds (18 px), the paragraph sits below the toolbar while the float
+  is there.
+- A heading whose width ends within the float's 8 px margin left of the toolbar would count as
+  narrowed although nothing would cover it without the float. This is read from the code, not
+  reproduced.
 
 ## Internal references
 
