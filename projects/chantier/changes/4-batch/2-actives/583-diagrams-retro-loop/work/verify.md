@@ -1,170 +1,134 @@
 # CR-583 verification
 
-Head: a00ef33a1f7cdbad4e1fce751ddfa5f6ded7dbc1
+Head: bdb88ec354d9c5fc229fbe56ac7fe7b9b62d72aa
 
-Base: origin/main 076a3dce82584ff32c58405b0deac0ebbf5fdd13. PR 588.
+Base: origin/main 076a3dce82584ff32c58405b0deac0ebbf5fdd13 (unchanged since the previous judgment). PR 588.
+Previous judgment: NOT VERIFIED at a00ef33a (F1 overlaps, F2 "two overflowing texts"). Move a00ef33a..bdb88ec:
+one commit, 11 files under `docs/` (7 SVGs, 4 texts files). The failed points and what the move touched are
+judged again at bdb88ec; the rest is carried and says so.
 `<wt>` is the CR's worktree, `<work>` this work folder, `<base-svg>` is `<work>/scratch/verifier-base-svg`
-(the base's drawings). Every claim is judged at a00ef33a. None is carried from an earlier judgment.
+(the base's drawings: each of its 15 files compared equal to `git show 076a3dc:docs/<name>.svg`).
 
-## Failed
+## Failed points, judged again
 
-### F1. The renders show no clipped or overlapping text ("Texts and form", Evidence): FAILED (a00ef33a)
+### F1. The renders show no clipped or overlapping text: PASS (bdb88ec)
 
-Command: `python -I <work>/verifier/overlaps.py <wt>/docs <base-svg> <pages> <profile> <13 changed names>`
-(headless Chrome measurement), output in `<work>/verifier/overlaps.log`:
-
-```
-== cr-lifecycle: 2 at head, 2 on base
-  on base too  text/box edge: "then close --yes: each CR of 3-done/ → 5-archives/,"
-  on base too  text/box edge: "👤 your go"
-== surface-server: 1 at head, 1 on base
-  on base too  text/box edge: "fetch · push"
-```
-
-Seen in the head's renders, crops opened:
-
-- `<work>/verifier/evidence/overlap-cr-lifecycle-close-note.png`: the "your word" box's bottom border
-  crosses the tops of "then close --yes ...", and the note's third line, "the batch's own files are
-  deleted", lies below the PAUSE panel.
-- `<work>/verifier/evidence/overlap-surface-server-fetch-push.png`: the server box's right border runs
-  through "fetch" of "fetch · push".
-
-Both are the same on base (not introduced here). Both are in drawings this CR changes, and Known gaps
-names neither. ("👤 your go" is a box that straddles a band edge, not a defect.)
-
-### F2. PR body, `cr-folder-lifecycle` row, "two overflowing texts fixed": FAILED (a00ef33a)
-
-Command: `git -C <wt> diff -U0 076a3dce...a00ef33a -- docs/cr-folder-lifecycle.svg`. The only text
-elements of the base that change are:
+Command: `python -I <work>/verifier/overlaps.py <wt>/docs <base-svg> <pages> <profile> <13 changed names>`,
+output in `<work>/verifier/overlaps-bdb88ec.log`:
 
 ```
--📝 QA / Retro findings          +📝 QA findings                      (content change, section A)
--merged, named by the merge time · batches/batch-NN.json, .md
-+merged, named by the merge time                                      (rest moved to the archive box)
+batch-flow: 0 at head, 0 on base          cr-lifecycle-simple: 0, 0
+batch-flow-server: 0, 0                   how-chantier-works: 0, 0
+batch-lifecycle: 0, 0                     how-chantier-works-simple-direct: 0, 0
+cr-folder-lifecycle: 0, 1                 how-chantier-works-simple-foreman: 0, 0
+cr-lifecycle: 1, 2  ("👤 your go")        planning-modes: 0, 2
+cr-lifecycle-line: 0, 0                   release-driver: 0, 16
+                                          surface-server: 0, 1
 ```
 
-Command: the same measure on the base, `<work>/verifier/overlaps-base.log`:
+The one finding left, "👤 your go", is a box that straddles a band's edge, its text clear: no defect.
+Renders opened: the `close --yes` note of `cr-lifecycle` lies under the "your word" box and inside the pause
+panel; in `surface-server`, "fetch" and "push" stand off the server box's border.
+
+### F2. PR body, `cr-folder-lifecycle` row: PASS (bdb88ec)
+
+The posted row reads "QA findings apart from kept retro points; one overflowing text fixed".
+`git diff -U0 076a3dc...bdb88ec -- docs/cr-folder-lifecycle.svg`: the only text that overflowed on the base
+(the `5-archives/` subtitle, `cr-folder-lifecycle: 0 at head, 1 on base`) is shortened and its
+`batches/batch-NN.json, .md` part moved into the archive box. `evidence/audit.md` now says one text too.
+
+## Claims the move touched
+
+### M1. Renders: 13 changed drawings parse, render, no username or home folder (bdb88ec)
+
+Command: `python -I <work>/render.py <wt>/docs <work>/verifier/evidence/renders-bdb88ec <profile> <13 names>`
+-> 13 lines "XML ok, <w>x<h>, rendered", no viewBox mismatch. All 13 PNGs opened (the 7 the move changed
+among them): no username, no home folder, no local path but made-up ones (`.agents/changes/`,
+`<repo>.worktrees/`), no clipped or overlapping text. `cmp` against `<CR folder>/evidence/renders/`: 13 same.
+`git grep -niE "<user>|C:[\\/]+Users|/home/|/Users/" bdb88ec -- 'docs/*.svg' 'docs/*-texts.md'` -> exit 1, none.
+
+### M2. `<desc>` and texts say what is drawn (bdb88ec)
+
+Command: inline `python -I` comparing each moved SVG's `<text>` strings and `<desc>`, a00ef33a against bdb88ec:
 
 ```
-== cr-folder-lifecycle: 1 at head, 1 on base
-  on base too  text/box edge: "merged, named by the merge time · batches/batch-NN.json, .md"
+cr-folder-lifecycle removed [] added [] desc same
+cr-lifecycle-line removed ['pushed head'] added ['head', 'pushed'] desc same
+cr-lifecycle-simple removed ['a chantier point: a GitHub issue,'] added ['a chantier point instead: ...', 'a project point → the intake'] desc changed
+cr-lifecycle removed [] added [] desc same
+how-chantier-works removed [] added ['(either mode)', 'the steering session'] desc changed
+release-driver removed [] added [] desc same
+surface-server removed ['fetch · push'] added ['fetch', 'push'] desc same
+15 drawings parse at bdb88ec
 ```
 
-(there "head" is the base file, given as both arguments). The base render
-`<work>/verifier/evidence/before/cr-folder-lifecycle.png` shows that one overflow, the 5-archives
-subtitle, and no second one. One overflowing text was fixed, not two. `evidence/audit.md` line 29
-says "two texts" as well.
+`git diff a00ef33a..bdb88ec`: the texts files of `cr-lifecycle-line`, `cr-lifecycle-simple`,
+`how-chantier-works` and `surface-server` carry the same strings; both changed `<desc>` equal their texts
+file's opening paragraph. The two new wordings agree with `references/topics/retro-route.md` (a `project`
+point is filed in `1-inbox`, a `chantier` point goes the issue route, the steering session offers).
+The moves in `cr-folder-lifecycle`, `cr-lifecycle`, `release-driver` are layout only.
 
-## Passed
+### M3. Diff scope (bdb88ec)
 
-### P1. Diff scope: docs drawings and text versions only (a00ef33a)
+`git diff --name-only origin/main...bdb88ec`: 13 `docs/*.svg`, 10 `docs/*-texts.md`, 0 other paths
+(`--shortstat`: 23 files, 585+, 184-). `git diff --check` exit 0. `README.md` not in it.
+`git rev-parse HEAD` = `git ls-remote origin <branch>` = bdb88ec354d9c5fc229fbe56ac7fe7b9b62d72aa;
+`status --porcelain` empty; `ls-remote origin refs/heads/main` = 076a3dc.
 
-`git -C <wt> diff --name-only 076a3dce...a00ef33a`: 23 files, all `docs/*.svg` (13) or
-`docs/*-texts.md` (10). `--shortstat`: `23 files changed, 553 insertions(+), 166 deletions(-)`.
-`README.md` is not in it; its image alt texts (lines naming `.svg`) are generic titles, none made false.
-`git -C <wt> rev-parse HEAD` -> `a00ef33a1f7cdbad4e1fce751ddfa5f6ded7dbc1`;
-`git -C <wt> status --porcelain` -> empty.
+### M4. No model list or fallback drawn (bdb88ec)
 
-### P2. Gaps A to E are drawn, in the SVGs and their descriptions (a00ef33a)
+`git grep -niE "list of models|ordered list|model list|first choice|first preferred|fallback|Gemini|OpenAI|coming soon|coming:" bdb88ec -- 'docs/*.svg' 'docs/*-texts.md'` -> exit 1.
+Model names (`Sonnet|Opus|Haiku|GPT-|claude-...`): only "Sonnet" in `how-chantier-works` and
+`how-chantier-works-simple-foreman` (SVG and texts).
 
-Command: `git -C <wt> diff 076a3dce...a00ef33a -- docs` read for the 13 SVGs, and
-`git -C <wt> grep -nE "retro critic|kept retro|Debugger|Demo explorer|Conflict resolver|T3 Code|Sonnet 5\.5|board's Griller|chantier login" a00ef33a -- 'docs/*.svg'`.
-Output (drawn labels):
+### M5. Tests and gates (bdb88ec)
 
-- A: retro critic in `cr-lifecycle` (retro-points.md, critic, `4-batch/retro.md`, kept points offered,
-  your word, `1-inbox` or GitHub issue), `cr-lifecycle-simple`, `release-driver` ("no retro critic" for
-  the owner's remarks; the loop is marked as not in the example; no figure changed),
-  `batch-lifecycle` ("one read-only retro critic checks each ..."), `cr-folder-lifecycle`
-  ("🔬 kept retro points", "filed on your word").
-- B: `how-chantier-works` has "Retro critic", "Demo explorer", conflict resolver; both simple drawings
-  have "🔬 Retro critic"; `batch-flow` and `batch-flow-server` have "🔬 Retro critic" and "🔧 Debugger".
-  The mark 🔬 differs from the spec critic's 🧐.
-- C: `how-chantier-works` lines 202 and 206 name T3 Code for both modes.
-- D: `surface-server` has "The board's Griller, a headless run the server starts" (not on T3 Code) and
-  "after chantier login, a client's chantier command runs on the server's machine"; the two absolute
-  statements now carry their exceptions.
-- E: "its configured model: Sonnet 5.5 by default" in `how-chantier-works` and the simple foreman one.
+- `just test skills/chantier/scripts/cli/tests/test_doc_pages.py`, run by me in `<wt>` -> `30 passed in 80.32s`;
+  `status --porcelain` empty afterwards.
+- `just check`, not run by me: `<work>/scratch/just-check-r3.log`, first line
+  `uvx ruff@0.17.5 format --check skills scripts`, tail `3850 passed, 39 skipped in 535.99s (0:08:55)` then
+  `release-notes: ... ok`. The log holds no SHA. It ran on the committed content: it was last written at
+  22:59:21 after a 536 s test run, every file of the move was last modified by 22:48:38, the commit is at
+  23:02:04 and the worktree is clean.
+- Long gate: no pass at bdb88ec (`handoff CR-583`: "[ ] long gate passed"); `status`: "long gate owed: none";
+  documentation only; not run. If CR-583 ends as the top of its part of the stack, `AGENTS.md` asks the local
+  Windows `scenario` there. No eval dry run owed.
+- CI not read here (the Driver's).
 
-Sources read at the head: `references/retro-critic.md` ("Default: drop ... Check each point against the
-sources", "Write, commit, push and post nothing"), `topics/retro-critic.md`, `topics/retro-route.md`
-("offer only kept points, with no recommendation, ranking or preference"), `docs/hosts.md` (T3 Code in
-both modes; "the headless board Griller is not implemented on T3 Code"), `topics/demo.md`,
-`config/chantier.defaults.yml` (claude `foreman`: claude-sonnet-5-5, effort medium; copilot `foreman`:
-claude-sonnet-5.5, no effort). The drawings agree.
+### M6. PR description (bdb88ec)
 
-### P3. Nothing absent from the base is drawn: no model lists, no fallback (a00ef33a)
+`gh pr view 588 --repo gsemet/chantier --json body` saved to `<work>/scratch/verifier-pr-body.md`;
+`git diff --no-index --ignore-space-at-eol --ignore-blank-lines <work>/pr-body.md <saved>` -> exit 0.
+Posted: head bdb88ec, base `main`, draft, open. Audit table: 15 rows, 13 changed and 2 not (M3), base
+`076a3dc`; base-rule rows match M4; the one Known gap holds (the two earlier layout gaps are fixed, F1 and
+M2); Review box "approved at bdb88ec" backed by the notes "r3 inspector approved at a00ef33a..." and "r3
+approved at a00ef33a, committed as bdb88ec3" (`log CR-583`); the local gates line matches M5; no `STALE`
+mark; Evidence, Verified and CI boxes unchecked.
 
-Grep (case-insensitive) in `<wt>/docs`, `{*.svg,*-texts.md}`, for
-`list of models|ordered list|model list|first choice|first preferred|fallback|Gemini|OpenAI|coming soon|\bcoming:`
--> no match. Grep for `Sonnet|Opus|Haiku|GPT-|claude-[a-z]+-[0-9]` -> two hits each in
-`how-chantier-works` and `how-chantier-works-simple-foreman` (SVG and texts) only: the Foreman's model.
-No model table. `config/chantier.defaults.yml` holds one model per role.
+## Carried
 
-### P4. Each drawing parses; changed drawings keep a description and texts (a00ef33a)
+### C1. Gaps A to E are drawn, in the drawings and their descriptions
 
-Command: inline `python -I` with `xml.etree.ElementTree`, head against base, on the 15 SVGs. Output:
+carried from a00ef33: the move changes no drawn statement but the two wordings judged in M2, and the base is
+the same. Judged then by `git diff 076a3dce...a00ef33a -- docs` and
+`git grep -nE "retro critic|kept retro|Debugger|Demo explorer|Conflict resolver|T3 Code|Sonnet 5\.5|board's Griller|chantier login"`:
+A in `cr-lifecycle`, `cr-lifecycle-simple`, `release-driver`, `batch-lifecycle`, `cr-folder-lifecycle`; B in
+`how-chantier-works`, both simple drawings, `batch-flow`, `batch-flow-server` (mark 🔬, spec critic 🧐); C in
+`how-chantier-works`; D in `surface-server`; E (the Foreman's model) in `how-chantier-works` and the simple
+foreman one. Sources: `references/retro-critic.md`, `topics/retro-critic.md`, `topics/retro-route.md`,
+`docs/hosts.md`, `topics/demo.md`, `config/chantier.defaults.yml`.
 
-```
-batch-flow-server parses, desc 1134 -> 1419 changed
-batch-flow parses, desc 974 -> 1113 changed
-batch-lifecycle parses, desc 2636 -> 3003 changed
-batch-modes parses, file unchanged, desc 1226
-batch-pace parses, file unchanged, desc 951
-cr-folder-lifecycle parses, desc 1850 -> 1908 changed
-cr-lifecycle-line parses, desc 592 -> 622 changed
-cr-lifecycle-simple parses, desc 1785 -> 2055 changed
-cr-lifecycle parses, desc 6020 -> 6904 changed
-how-chantier-works-simple-direct parses, desc 819 -> 944 changed
-how-chantier-works-simple-foreman parses, desc 827 -> 1057 changed
-how-chantier-works parses, desc 1666 -> 2127 changed
-planning-modes parses, desc 1427 -> 1427 same
-release-driver parses, desc 3017 -> 3530 changed
-surface-server parses, desc 1291 -> 2436 changed
-```
+### C2. Legends that list roles name the added retro critic
 
-`planning-modes` only moves a line and its "starts" label (`git diff -U0` of that file), so its
-description and `planning-modes-texts.md` are rightly the same. Of the 11 changed drawings with a texts
-file, the other 10 change it (P1); `batch-flow` and `batch-flow-server` have none and gain none.
-Legends that list roles (read at their lines in `cr-lifecycle`, `cr-lifecycle-simple`, `release-driver`,
-`batch-flow`, `batch-flow-server`) name the added retro critic; the Debugger and the Conflict resolver
-fall under the legends' "worker" entry.
-
-### P5. Renders: all 13 rendered at the head; no new overlap; no username or home folder (a00ef33a)
-
-Renders in `<work>/verifier/evidence/renders/<name>.png`, each opened: none shows a username or a home
-folder. `<work>/verifier/overlaps.log`: 0 findings for batch-flow, batch-flow-server, batch-lifecycle,
-cr-folder-lifecycle, cr-lifecycle-line, cr-lifecycle-simple, how-chantier-works, both simple drawings and
-planning-modes (base: 1 for cr-folder-lifecycle, 2 for planning-modes, both fixed). release-driver: 16 at
-head, 16 on base, all "on base too" (faint timeline gridlines behind labels). No finding is new anywhere.
-Grep of `<wt>/docs` for the username and home-folder path forms -> no match.
-
-### P6. Tests and gates (a00ef33a)
-
-- `just test skills/chantier/scripts/cli/tests/test_doc_pages.py`, run by me in `<wt>` ->
-  `30 passed in 2.15s`; `status --porcelain` empty afterwards.
-- `just check`, not run by me: log `<work>/scratch/just-check-prepush.log`, first line
-  `uvx ruff@0.17.5 format --check skills scripts`, tail `3850 passed, 39 skipped in 302.17s (0:05:02)`
-  then `release-notes: ... ok`. The log holds no SHA; the SHA is from the note in `handoff CR-583`:
-  "before first push at a00ef33: just check: pass".
-- No long gate pass at a00ef33 (`handoff CR-583`: "[ ] long gate passed"). `status`: "long gate owed:
-  none". Documentation only, so none owed by the diff; not run. If CR-583 ends as the top of its part of
-  the stack, `AGENTS.md` asks the local Windows `scenario` there. No eval dry run owed.
-- CI was still running when read (`gh pr view 588`): not relied on.
-
-### P7. PR description, apart from F2 (a00ef33a)
-
-`gh pr view 588 --repo gsemet/chantier` body saved, then
-`git diff --no-index --ignore-space-at-eol --ignore-blank-lines <work>/pr-body.md <saved>` -> exit 0;
-posted head is a00ef33a. It has the audit table with the 15 drawings (13 changed, 2 not, matching P1),
-the base commit `076a3dc`, the base-rule rows (matching P3 and the config), Known gaps whose three
-bullets hold at the head, the Review box backed by the notes "r2 inspector approved at 4d16ebe..." and
-"committed as 46c745eb, rebased ... as a00ef33a (clean, same patch)". Evidence, Verified and CI boxes are
-unchecked.
+carried from a00ef33: no legend line changed in the move; seen again in the head's renders (M1).
 
 ## Notes (not failures)
 
-- Known gaps does not itself name the change `model-lists-per-role`; the name is under Internal
-  references. The specification asks for it in Known gaps.
-- Images are not attached to the PR yet.
+- The PR's audit table does not mention this round's smaller layout fixes (the `close --yes` note of
+  `cr-lifecycle`, "fetch" and "push" of `surface-server`, and the label moves); `evidence/audit.md` does.
+- Known gaps does not itself name the change `model-lists-per-role`; the name is under Internal references.
+  The specification asks for it in Known gaps.
+- Images are not attached to the PR yet: `<work>/verifier/evidence/renders-bdb88ec/`.
+- No background task was started.
 
-NOT VERIFIED
+VERIFIED
