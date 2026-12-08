@@ -14,3 +14,19 @@ The names are `continuous-stack` and `final`. The user's standing preference: "i
 3. `continuous-stack`, one ready CR before the first stack: "Tout de suite". Asked as a one-PR stack ask once it is based on the default branch.
 
 - Open question 1 (`final`, PRs above a release not yet mergeable), 2026-12-08: "Pas de 2e demande". The single ask names them as to merge after the release is published; the next report says when they can be merged. This CHANGES the specification.
+
+## Spec-critic fixes for the writer (apply each, or say why not)
+
+2. Say what the shape line's `alone asks` reads in `final` before the first stack (held until the
+   stack's one ask), and add it to the tests (`stack_shape.py:39-48`, `topics/merge-series-stack.md:7`).
+3. Name `scenario/run_scenario.py`, `scenario/README.md` and `tests/test_stack_shape.py` (they assert
+   `alone asks: refused`) under "What changes"; reword "today's cases of `due` keep their output" to
+   "except one ready CR before the first stack".
+4. "This change adds no refusal" is not true: reword to "no new rail on an ask or a merge" and list the
+   exits `order delivery` inherits and `judge --record`'s in `final`, or print a plain line instead (the
+   user's standing word: guide the agent, do not constrain it).
+6. State that this CR closes the inbox item `ready-crs-sit-in-draft-with-no-ask-parti`, and whether
+   the shrunk-stack case (`the-last-cr-of-a-shrunk-stack-keeps-its-`) is covered with a test or left to
+   that item.
+7. Add CR-590's no-PR CR to the not-affected asks, and note the shared files (`orders_apply.py`,
+   `order-verbs.md`).

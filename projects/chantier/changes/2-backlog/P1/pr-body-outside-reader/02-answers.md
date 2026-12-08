@@ -44,3 +44,10 @@ fold, empty sections left out, and "The audit"). The Verifier's description pass
    CUT_FROM ceiling of 1,249 in `test_help_topics.py`): the second to land owns the ceiling.
 4. No card writes a `description pass NOT VERIFIED` note: name the real count source (the proof files
    and the `Wording:` lines) or drop "notes".
+
+## The writer's questions on the second draft (2026-12-08)
+
+- A posted description that does not render (broken fold or line breaks, an image link that leads
+  nowhere): "Oui, refuser". The Verifier still refuses it, as today.
+- A delivered change the description does not mention: "Non, ça bloque". It joins the "Blocking" line,
+  beside a gap left out. Update the proposed card and the specification.

@@ -99,7 +99,7 @@ The Inspector checks:
 8. Known gaps holds every unproven claim and every gap left on purpose.
 9. Internal references is last, outside the fold.
 
-Blocking: a false or unproven claim, a gap left out, a decision invented or dropped, a missing ticket, the Review box checked with no recorded pass. The rest is a fix you name, never blocking. With a project template or PR rules, check its sections as it asks.
+Blocking: a false or unproven claim, a delivered change or a gap left out, a decision invented or dropped, a missing ticket, the Review box checked with no recorded pass. The rest is a fix you name, never blocking. With a project template or PR rules, check its sections as it asks.
 
 ## A customised version
 
