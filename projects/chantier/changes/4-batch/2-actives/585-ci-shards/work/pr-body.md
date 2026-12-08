@@ -1,6 +1,6 @@
 ## Summary
 
-A pull request's CI result waits for the slowest check job, today `just check` on Windows, then on macOS. Those two checks now run as two parallel jobs each, with the same tests on the same systems, so the result should arrive sooner.
+A pull request's CI result waits for the slowest check job, until now `just check` on Windows or macOS. Those two checks now run as two parallel jobs each, with the same tests on the same systems, to bring the result sooner. One measured run shows a clear gain on macOS and none on Windows.
 
 ## Deliverables
 
@@ -13,6 +13,16 @@ The `check` job goes from three jobs to five. Each system still runs lint, the r
 | `just check (macos-latest, 2/2)` | `macos-15-intel` | test group 2 |
 | `just check (windows-latest, 1/2)` | `windows-latest` | lint, release notes, test group 1 |
 | `just check (windows-latest, 2/2)` | `windows-latest` | test group 2 |
+
+One CI run at `c14ec69`, beside the last run of `main` at `076a3dce` (15 tests fewer, added by a branch below this one):
+
+| Job | Passed + skipped | Duration | `main`, unsharded |
+| --- | --- | --- | --- |
+| ubuntu | 3833 + 71 = 3904 | 9 min 55 s | 10 min 56 s |
+| Windows 1/2 | 1930 + 22 = 1952 | 8 min 51 s | 15 min 30 s |
+| Windows 2/2 | 1935 + 17 = 1952 | 16 min 12 s | same job |
+| macOS 1/2 | 1903 + 49 = 1952 | 13 min 00 s | 31 min 04 s |
+| macOS 2/2 | 1930 + 22 = 1952 | 16 min 17 s | same job |
 
 Choices made:
 
@@ -37,11 +47,12 @@ Grade: 3. It changes the CI jobs of every pull request and their names. No produ
 
 ## Known gaps
 
-- **UNVERIFIED:** the five jobs, their names, the macOS steps and the Windows steps on the runner, until a CI run at the current head.
-- **UNVERIFIED:** the time gained. The estimate, never tried, is that the longest job of a green run goes from 14.0 to about 8.2 minutes; uneven shards would make the gain smaller.
-- The boundary between the two halves moves as tests are added. A file whose tests depend on each other that lands on it would fail in a shard, visibly; today the file on the boundary has independent tests.
-- **UNVERIFIED:** that the macOS shard 2 job finishes. On the first run its runner stopped responding after 45 minutes, with no log, and the cause is unknown.
-- A recipe added to `check` later has to be added to the sharded jobs too; only a comment in the `justfile` says so.
+- No Windows time was gained in the measured run, where shard 2 took longer than the whole unsharded job on `main`. It took 16 min 12 s against 15 min 30 s, and about 10 min 20 s on an earlier run of the same tests split, so the spread is large and its cause unknown. The planned figure of about 8 minutes for the longest job is not reached. Balancing the shards by test durations would be the next step.
+- The macOS shard 2 runner stopped responding once, after 45 minutes, with no log and an unknown cause. This was on the first version of this pull request, and the job passed on the two runs since.
+- A port test failed once on Windows shard 2 and passed on a re-run. It is `test_a_default_port_held_walks_to_the_first_free_port_above_it`, which found its port taken, and whether the split makes this more frequent is not known.
+- The boundary between the two halves moves as tests are added. A file whose tests depend on each other that lands on it would fail in a shard, visibly, and today the file on the boundary has independent tests.
+- The local Windows scenario run was not made. It is owed by whichever change ends on top of the stack.
+- A recipe added to `check` later has to be added to the sharded jobs too. Only a comment in the `justfile` says so.
 
 <details>
 <summary>Details</summary>
@@ -66,11 +77,12 @@ No visual change. Pull requests list five `just check` jobs instead of three, an
 ## Test plan
 
 - [x] No behaviour change
-- [x] Local gates at `c14ec69` (carried from `1e7d520`): `just check` passes on Windows (3850 passed, 39 skipped, before the rebase added the tests of the branch below)
-- [x] Evidence at `c14ec69` (carried from `1e7d520`), local Windows: the two groups held 1945 and 1944 test ids, none shared, together the 3889 of an unsplit run; each Windows job's steps run with an empty uv cache passed (shard 1: 1923 passed, 22 skipped in 120 s; shard 2: 1927 passed, 17 skipped in 162 s)
+- [x] Local gates at `c14ec69`: `just check` passes on Windows (3865 passed, 39 skipped)
+- [x] Evidence at `c14ec69`: the two groups hold 1952 test ids each, none shared, together the 3904 of an unsplit run
+- [x] Evidence at `c14ec69` (carried from `1e7d520`): each Windows job's steps run locally with an empty uv cache pass (shard 1: 1923 passed, 22 skipped in 120 s; shard 2: 1927 passed, 17 skipped in 162 s)
 - [x] Review: approved at `c14ec69` (carried from `1e7d520`)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `c14ec69`
+- [x] CI green at `c14ec69`: the five `just check` jobs, `just scenario` and `just eval-dry-run`
 
 ## Internal references
 

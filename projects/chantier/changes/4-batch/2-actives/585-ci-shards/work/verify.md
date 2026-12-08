@@ -1,98 +1,116 @@
-Head: 51e4d8eb96550e7c4693f514d64749296ff1e56c
+Head: c14ec690737ac7bccd9a1fcf6995e79390cc6771
 
-# CR-585 verification, PR 586, base `main` 076a3dce
+# CR-585 verification, round 2, PR 586 (draft)
 
-All claims judged at 51e4d8e. Evidence files are in `verifier/evidence/`. CI logs are in `scratch/artifacts-48159488124/` (head) and `scratch/artifacts-48153260238/` (base).
+Base of the CR's own diff: 5d6df653 (CR-586's branch). PR base: `main` 076a3dce. Previous judgment: NOT VERIFIED at 51e4d8e.
+Evidence is in `verifier/evidence/`, the CI logs of this head in `scratch/artifacts-48179835178/`, the base's in `scratch/artifacts-48153260238/`.
 
-## Why it is not verified
+Verdict: VERIFIED. Two points to read before calling it ready (bottom): Windows shard 2/2 was slower than `main`'s unsharded Windows job in this run, and the PR body still lacks the CI results and durations.
 
-`test_store_runtime.py::test_every_exemption_matches_a_read` fails in shard 1, every time, on Windows and macOS. The split causes it.
+## 0. The move since the last judgment (c14ec69)
 
-- The test only checks the module global `seen`, which its sibling cases `test_no_read_of_the_planning_folder_but_through_the_store[board|status|hub]` fill.
-- `least_duration` with equal weights puts `[board]` and `[status]` in group 2, and `[hub]` and the checking test in group 1. `[hub]` alone matches no exemption.
-- The spec puts "changing ... any test" out of scope, so a fix needs other split arguments or a change of that line of the spec.
-
-Command (`repro-exemption.txt`): `uv run --locked --group dev pytest -q` on the three ids of that file that group 1 holds, then on the whole file.
+`git range-diff 076a3dce..1e7d520 5d6df653..c14ec69`
 
 ```
-E       AssertionError: unmatched exemption: [('.long-gate.lock', 'gate_slots.py', 'lock_text')]
-FAILED .../test_store_runtime.py::test_every_exemption_matches_a_read
-1 failed, 2 passed in 0.65s
-== B: the whole file, no split
-6 passed in 1.14s
+1:  51e4d8eb = 1:  16d2a9f0 ci: run the macOS and Windows checks in two shards each
+2:  1e7d5208 = 2:  c14ec690 ci: split the tests into contiguous halves
 ```
 
-## 1. The split loses nothing: PASS (51e4d8e)
+The base brought one new test file (`test_changed_tests.py`, 15 tests) and two recipes, so claims 1, 3 and 4 were judged again.
 
-Command: `just test --collect-only`, then the same with `--splits 2 --group 1|2 --splitting-algorithm least_duration` (the arguments of `ci.yml`). The id sets were compared (`collect-split.txt`).
+## 1. The split loses nothing: PASS (c14ec69)
+
+`just test --collect-only`, then the same with `--splits 2 --group 1|2 --splitting-algorithm duration_based_chunks` (the arguments of `ci.yml`). Id lists and comparison in `collect-c14ec69/` (build lines naming a home folder removed).
 
 ```
-3889 tests collected
-1945/3889 tests collected (1944 deselected)   # group 1
-1944/3889 tests collected (1945 deselected)   # group 2
-common ids g1/g2: 0; missing from union: 0; extra in union: 0; union == unsplit: True
-group 1 and 2 under PYTHONHASHSEED 101 and 9999: same ids, same order
+counts all/g1/g2: 3904 1952 1952 distinct all: 3904
+common g1&g2: 0 missing: 0 extra: 0 g1+g2==all in order: True
+files in both: {'test_live_mouse.py': (21, 19)}
+last g1:  test_live_mouse.py::test_the_wheel_is_up_and_down_but_not_under_the_help_or_a_filter[buttons0-keys0]
+first g2: test_live_mouse.py::test_the_wheel_is_up_and_down_but_not_under_the_help_or_a_filter[buttons1-keys1]
+test_store_runtime.py g1/g2: 0 6
+test_changed_tests.py g1/g2: 15 0
 ```
 
-## 2. Cold Windows run of each shard's steps: RUN, shard 1 FAILS (51e4d8e)
+The boundary file is `test_live_mouse.py`. Read whole: module constants only, each test builds its own view, model and terminal and uses its own `tmp_path` and `monkeypatch`. No test reads what another left.
 
-Conditions: one new empty `UV_CACHE_DIR` per job, outside the repository. No `.venv` at the start of each job (the existing one was set aside, then restored). The git identity step was not run. Logs: `cold-windows-shard1.log`, `cold-windows-shard2.log`.
+## 2. The failure of 51e4d8e is gone: PASS (c14ec69)
 
-| step | shard 1 | shard 2 |
-| --- | --- | --- |
-| `just tools \|\| just tools` | exit 0, 16 s | exit 0, 20 s |
-| `just lint release-notes` | exit 0, 8 s | not a step |
-| `just test --splits 2 --group N ...` | exit 1: `2 failed, 1926 passed, 17 skipped in 227.85s (0:03:47)` | exit 1: `1 failed, 1921 passed, 22 skipped in 403.84s (0:06:43)` |
+`test_store_runtime.py` is whole in group 2 (claim 1). In CI run 48179835178 all four shard jobs pass with no failure (claim 4). No test file is in the CR's diff (`git diff --stat 5d6df653..c14ec69`).
 
-- Shard 2 took far longer here: 404 s against 228 s. The runners do not show that gap (658 s against 613 s). The load of this machine was not controlled.
-- A host restart cut my shell call during shard 2. The process ran to its end and wrote its whole log, so it was not started again. Its exit code is read from the `recipe test failed ... exit code 1` line.
-- One failure in each shard is MY environment, not the CR: my PowerShell shell set `NO_COLOR=1`. It is `test_the_interactive_screen_links_the_pr_and_colours_the_state_words`.
-  Command: `pytest -q test_live_ready.py -k colours_the_state_words`, with `NO_COLOR=1`, then unset.
-  Output: `2 failed, 38 deselected`, then `2 passed, 38 deselected`.
-- The other shard 1 failure is the CR's (above). Shard 2 has no other failure.
+## 3. Cold Windows run of each shard's steps: PASS, carried from 1e7d520
 
-## 3. `just check` green at this head: PASS, carried from the Driver's run (51e4d8e)
+carried from 1e7d520: the workflow, `pyproject.toml`, `uv.lock` and the recipes these steps run are unchanged by the rebase. `git diff --stat 1e7d520 c14ec69 -- .github pyproject.toml uv.lock` prints nothing; the `justfile` diff only adds `test-changed` and `check-changed`. The same steps ran at c14ec69 on empty Windows runners (claim 4).
 
-Not rerun. Log `gates/just-check-51e4d8eb.log`: ruff, mypy, `uv lock --check`, Biome, `3850 passed, 39 skipped in 266.64s`, release notes ok. The record note says `before first push at 51e4d8e: just check: pass`. The worktree is clean at that head, and 3850 + 39 = 3889, the count of claim 1. The log has no SHA line of its own: the head comes from its file name and the note. It is the unsplit run, so it says nothing about the shards.
+The Driver's logs `cold-1e7d520-windows-shard1.log` and `-shard2.log` (not rerun by me; record note "empty UV_CACHE_DIR"; both show mypy, ruff and nodejs downloaded):
 
-## 4. First CI run at this head: FAIL (51e4d8e, run 48159488124, attempt 1)
+```
+tools exit 0 10s / lint release-notes exit 0 6s / 1923 passed, 22 skipped in 120.04s / test group 1 exit 0
+tools exit 0 11s / 1927 passed, 17 skipped in 161.70s / test group 2 exit 0
+```
 
-Commands: `gh run view <run> --json jobs`, `gh api --allow-escape-sequences repos/gsemet/chantier/actions/jobs/<id>/logs`, `gh api .../check-runs/147807836492/annotations` (output in `ci-summary.txt`). The run's conclusion is `failure`.
+Limit: `uv sync` there reports "Checked 34 packages", so a `.venv` already existed. The specification asks only for an empty cache. The test set at 1e7d520 lacked the base's 15 tests; claims 4 and 5 cover them.
 
-- Five check jobs under the names of the spec's table: PASS.
-- Each green: FAIL. Ubuntu and Windows 2/2 are green. Windows 1/2, macOS 1/2 and macOS 2/2 are red.
-  - Windows 1/2 and macOS 1/2: the one failure above (`unmatched exemption`).
-  - macOS 2/2: "The hosted runner lost communication with the server", 45 min into the job, in the test step. Its log is not retrievable (`BlobNotFound`). The cause is UNKNOWN: neither a runner fault nor a hanging test is shown. By the project's rules macOS does not fail the run (`continue-on-error`), but `just check` must pass on macOS (AGENTS.md), and this job proves nothing.
-- Steps really ran on `macos-15-intel` and Windows: PASS for the three jobs with logs (`just tools`, `just lint release-notes` in shard 1, the split `just test`). For macOS 2/2 the job's step list shows `just tools` succeeded, the two other work steps skipped, and the test step never finished.
-- Passed plus skipped of the two shards equals the base total: FAIL on Windows, NOT PROVED on macOS.
+## 4. CI at the head: PASS (c14ec69, run 48179835178, attempt 1)
 
-| job | head: result | head: duration | base `main` job: result | base: duration |
+`gh run view 48179835178 --json headSha,conclusion,attempt,jobs`, `gh api .../runs/48179835178/jobs` (labels), `gh api .../jobs/<id>/logs` (totals), `gh pr checks 586`.
+
+- Run: `c14ec690... completed success attempt 1`. All seven checks pass.
+- Five check jobs under the specified names. Labels: `windows-latest` twice, `macos-15-intel` twice, `ubuntu-latest`.
+- Steps: ubuntu ran `just check` only; each shard 1 ran `just lint release-notes` and group 1; each shard 2 ran group 2 only. Tools step succeeded in all five.
+- `just scenario (ubuntu-latest)` success (493 s). `just eval-dry-run (ubuntu-latest)` success (124 s).
+
+| job | result at c14ec69 | duration | `main` run 48153260238 (076a3dce) | its duration |
 | --- | --- | --- | --- | --- |
-| ubuntu | 3818 passed, 71 skipped = 3889 | 7 min 13 s | 3818 passed, 71 skipped = 3889 | 10 min 56 s |
-| Windows 1/2 | 1 failed, 1927 passed, 17 skipped | 11 min 13 s | unsharded: 3850 passed, 39 skipped = 3889 | 15 min 30 s |
-| Windows 2/2 | 1922 passed, 22 skipped | 11 min 43 s | same job | same |
-| macOS 1/2 | 1 failed, 1920 passed, 24 skipped | 14 min 28 s | unsharded: 3818 passed, 71 skipped = 3889 | 31 min 04 s |
-| macOS 2/2 | no totals (runner lost) | 45 min 01 s | same job | same |
+| ubuntu | 3833 passed, 71 skipped = 3904 | 9 min 55 s | 3818 passed, 71 skipped = 3889 | 10 min 56 s |
+| Windows 1/2 | 1930 passed, 22 skipped = 1952 | 8 min 51 s | unsharded: 3850 passed, 39 skipped = 3889 | 15 min 30 s |
+| Windows 2/2 | 1935 passed, 17 skipped = 1952 | 16 min 12 s | same job | same |
+| macOS 1/2 | 1903 passed, 49 skipped = 1952 | 13 min 00 s | unsharded: 3818 passed, 71 skipped = 3889 | 31 min 04 s |
+| macOS 2/2 | 1930 passed, 22 skipped = 1952 | 16 min 17 s | same job | same |
 
-- Windows: passed plus skipped is 1944 + 1944 = 3888, against 3889. The missing one is the failed test.
-- macOS: shard 1 gives 1944 passed plus skipped. Shard 2 gives nothing.
+- Windows shards: 3865 passed, 39 skipped = 3904. macOS shards: 3833 passed, 71 skipped = 3904. Both equal ubuntu's unsharded 3904.
+- 3904 = `main`'s 3889 + 15, the tests of `test_changed_tests.py` added below in the stack.
+- `git ls-remote origin refs/heads/main` is still 076a3dce, so that run is the last of the base on `main`.
 
-## 5. Long gate `just scenario (ubuntu-latest)`: PASS (51e4d8e)
+## 5. `just check` green at the pushed head: PASS (c14ec69, run by me)
 
-`gh run view 48159488124 --json jobs`: `just scenario (ubuntu-latest) success 499s`. `just eval-dry-run (ubuntu-latest) success 170s`. I did not run the local `chantier gate CR-585 scenario`: this head is not going to be called ready.
+`env -u NO_COLOR just check` in the clean worktree, log `just-check-c14ec69.log` (first line is the SHA):
 
-## 6. The diff against "What changes": PASS (51e4d8e)
+```
+3865 passed, 39 skipped in 310.94s (0:05:10)
+release-notes: docs/release-notes/2026-12-04-v0.16.0/release-notes.md ok
+exit 0
+```
 
-`git diff origin/main...HEAD` touches 5 files: `.github/workflows/ci.yml`, `CONTRIBUTING.md`, `justfile`, `pyproject.toml`, `uv.lock`.
+Long gate: the project's rules name the pipeline's `just scenario (ubuntu-latest)` job at the head, green (claim 4). I did not run the local Windows `chantier gate CR-585 scenario`: in a stack only the top CR owes it. If CR-585 is the top when it is called ready, that run is still owed.
 
-- `pytest-split>=0.11` is in the `dev` group, 0.11.0 is locked with a wheel, and no chantier version is edited. `uv lock --check` passes.
-- The matrix, runners, shards, work steps and `continue-on-error` are as specified. The "main requires it" comment is gone. The `scenario` and `eval-dry-run` jobs are not in the diff.
-- `just --list` still shows `check  # Everything a change must pass`. `just --dry-run check` lists lint, test and the release notes, as before.
-- No file under the CLI's `src/`, `evals/kit/`, `hooks/` or `types/`. `AGENTS.md` is unchanged.
-- The two cards that read a system from a job name only need the system's label, which each name keeps.
+## 6. The diff against "What changes": PASS, one stated departure (c14ec69)
 
-## 7. PR description: matches the diff, to update (51e4d8e)
+`git diff 5d6df653..c14ec69`: 5 files, `ci.yml`, `CONTRIBUTING.md`, `justfile`, `pyproject.toml`, `uv.lock`.
 
-`gh pr view 586 --json body`: Deliverables and Changes match the diff, there are no images, and the Review box is covered by the note `approved at 076a3dce, committed as 51e4d8eb`. Its Known gaps still call the CI jobs UNVERIFIED; the run has now shown them red. The evidence of claims 2 and 4 is not quoted in it yet. That `main` has no required status check was not re-read (the spec forbids reading the setting again).
+- `pytest-split>=0.11` in the `dev` group, 0.11.0 locked with a wheel, no version edited.
+- Matrix, runners, shards, work steps and `continue-on-error` as specified; the "main requires it" comment gone; `scenario` and `eval-dry-run` jobs not in the diff.
+- `just --list` shows `check  # Everything a change must pass`; the `check` recipe is unchanged.
+- Nothing under the CLI's `src/`, `evals/kit/`, `hooks/` or `types/`.
+- Departure: the specification says `least_duration`, `ci.yml` says `duration_based_chunks`. Reason proved at 51e4d8e (the first separated a test from its siblings, red every time) and the specification forbids changing a test. It is stated in the PR's "Autonomous decisions". The specification's text was not updated.
 
-NOT VERIFIED
+## 7. PR description: PASS (c14ec69)
+
+`gh pr view 586 --json body,headRefOid,commits`:
+
+- Sections and the fold are well formed markdown, no image. Deliverables, Changes and the algorithm match the diff. No role is named as the doer.
+- Impacts: the lower branches are #588 (CR-583, base `main`) and #587 (CR-586, base #588's branch), confirmed by `gh pr list`; the PR lists their three commits beside its own two.
+- Local gates and Evidence lines name `c14ec69 (carried from 1e7d520)`. Their figures (3850/39; 1945, 1944, 3889; 120 s, 162 s) match the logs of 1e7d520. They are not this head's figures: here it is 1952, 1952, 3904 (claim 1) and 3865/39 (claim 5).
+- Review box: `chantier log CR-585` and the notes hold "r2 approved at 51e4d8eb..., committed as 1e7d5208"; the rebase to c14ec69 is clean (claim 0).
+- "`main` has no required status check": the specification's reading of 2026-12-08, not read again (it forbids it).
+- Each UNVERIFIED claim has its bullet in Known gaps. "Verified" and "CI green" are unchecked.
+
+## For the Driver, before calling it ready
+
+1. Windows shard 2/2 took 16 min 12 s (test step 935 s), against 8 min 51 s for shard 1 (476 s) and 15 min 30 s for `main`'s unsharded Windows job. In this run the Windows result did not arrive sooner. The same shard took 619 s at 1e7d520 (run 48175071197, attempt 2) and 835 s on its first, red attempt. The cause of the spread is UNKNOWN (runner or shard weight: not shown). The specification makes durations a report, not a pass mark.
+2. Owed in the PR body (Evidence 4): the five durations beside `main`'s. Its Known gaps still call the five jobs and macOS shard 2/2 UNVERIFIED; both are now shown (claim 4; macOS 2/2 also passed at 1e7d520). The runner loss of 51e4d8e stays unexplained.
+3. Flake to file, from run 48175071197 attempt 1 (not seen at c14ec69): `test_a_default_port_held_walks_to_the_first_free_port_above_it[case0]`, a port taken by another process. Whether the split changes how often it happens is not known.
+
+No background task was started.
+
+VERIFIED
