@@ -87,8 +87,10 @@ Grade: 1
       without the new wait and passes with it. The clip kit test file passed 20 times in a row.
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just preflight` at 8c504af on Windows (static and security stages, 43 plugin
+      manifest tests, 0 blocking security findings); `just clip-kit-test` 70/70; Chromium comment
+      tests 17/17
+- [x] Review: approved at 8c504af
 - [ ] CI green
 
 ## Known gaps
