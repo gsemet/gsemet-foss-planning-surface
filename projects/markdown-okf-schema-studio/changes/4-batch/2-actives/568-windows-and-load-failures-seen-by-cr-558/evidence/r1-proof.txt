@@ -1,0 +1,178 @@
+== base-scroll.log
+STEP failed: scroll-sync-suite (148037 ms): source editor targets the scroll fixture
+Exit code:   1
+== fix-scroll-1.log
+PASS block keyboard navigation E2E
+STEP done: scroll-sync-suite (120734 ms)
+Exit code:   0
+== anchor-delayed-before.log
+STEP failed: scroll-sync-suite (120799 ms): Expected values to be strictly equal:
+false !== true
+== anchor-delayed-after.log
+PASS block keyboard navigation E2E
+STEP done: scroll-sync-suite (140173 ms)
+Exit code:   0
+== base-standalone.log
+STEP failed: standalone-suite (716 ms): Expected values to be strictly equal:
++ 'c:\\~\\AppData\\Local\\Temp\\markdown-okf-schema-standalone-sttxXi'
+- 'C:\\~\\AppData\\Local\\Temp\\markdown-okf-schema-standalone-sttxXi'
+== fix-standalone.log
+STEP done: standalone-suite (2231 ms)
+Exit code:   0
+== base-preview-editing.log
+STEP failed: preview-editing (24701 ms): Timed out waiting for the outside-root document-relative link to open in VS Code.
+== fix-preview-editing.log
+STEP done: preview-editing (37571 ms)
+Exit code:   0
+== forced-duplicate.log
+STEP failed: preview-editing (19425 ms): a filename-stem link that became ambiguous must remain blocked
+== forced-symlink.log
+STEP failed: preview-editing (18759 ms): a bundle link whose symlink escaped at click time must remain blocked
+== ri-t28-1.log
+failed: real-input/insert-blocks: Error: Timed out waiting for the first block to reach the buffer. Buffer: "# Incident review checklist\r\n\r\nFirst paragraph.\r\n"
+== ri-t28-2.log
+passed: real-input/insert-blocks (8137 ms)
+STEP done: real-input (8417 ms)
+Exit code:   0
+== forced-timeout-before.log
+LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: 
+cleanup "remove the launch's folders" failed after an earlier error: Error: EPERM, Permission denied: 
+Error: LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat 
+== forced-timeout-after.log
+LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: 
+Error: LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat 
+== r1b-forced-timeout.log
+LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: scroll-sync-suite, marker: step started (suite scroll-sync-suite, host pid 19832)
+Error: LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); last heartbeat step: scroll-sync-suite, marker: step started (suite scroll-sync-suite, host pid 19832); dump: C:\~\Projets\markdown-okf-schema-studio.worktre ...
+runner exit code: 1
+listing of %TEMP% for studio-cr568r1b-*: 0 folder(s) 
+== r1b-reload.log
+RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; exiting now (a leftover child of an aborted VS Code download is the usual cause)
+runner exit code: 0
+== integration-full.log
+STEP done: scroll-sync-suite (120669 ms)
+Exit code:   0
+STEP done: untrusted-suite (6086 ms)
+STEP done: real-input (439430 ms)
+STEP done: preview-editing (36674 ms)
+STEP done: standalone-suite (1302 ms)
+STEP done: reverse-migration-suite (1055 ms)
+RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; exiting now (a leftover child of an 
+== acceptance-full.log
+ACCEPTANCE passed: trust-security.acceptance (trusted) in 15 s
+ACCEPTANCE passed: trust-security.restricted.acceptance (restricted) in 6 s
+ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 71 s
+RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; exiting now (a leftover child of an 
+== load-baseline.log
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0
+ℹ duration_ms 31521.8927
+== load-before-node.log
+ℹ tests 24
+ℹ pass 20
+ℹ fail 4
+== pytest-baseline.log
+============================= 18 passed in 29.47s =============================
+== pytest-load-before.log
+E               subprocess.TimeoutExpired: Command '['just', 'ci-static']' timed out after 120 seconds
+================== 2 failed, 16 passed in 379.30s (0:06:19) ===================
+== pytest-load-measure.log
+======================= 18 passed in 581.46s (0:09:41) ========================
+== r1b-load-targeted-meta.log
+started 11:36:24 with 64 busy processes on 16 logical CPUs
+node --test (two watchdog files) exit 0 after 189 s
+pytest -n auto test_check_runner.py exit 0 after 1080 s
+busy processes still running: 0 at 11:57:37
+== r1b-load-after-node.log
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0
+ℹ duration_ms 184058.8684
+== r1b-load-after-pytest.log
+958.90s call     test/build/test_check_runner.py::test_ci_static_ends_with_failed_when_a_step_fails_in_either_scope
+482.44s call     test/build/test_check_runner.py::test_ci_static_scopes_run_the_steps_of_check_and_leave_the_os_independent_ones_to_linux
+105.36s call     test/build/test_check_runner.py::test_an_interrupt_stops_the_process_tree_of_each_running_step
+58.63s call     test/build/test_check_runner.py::test_the_steps_that_need_a_failed_step_are_not_run_and_the_others_run
+56.30s call     test/build/test_check_runner.py::test_steps_without_a_prerequisite_run_at_the_same_time
+55.45s call     test/build/test_check_runner.py::test_a_step_starts_only_after_the_steps_it_reads_from_have_passed
+52.69s call     test/build/test_check_runner.py::test_a_failed_step_is_named_with_its_whole_log_and_the_others_still_finish
+48.26s call     test/build/test_check_runner.py::test_every_step_passes_with_one_line_each_a_summary_and_exit_0
+================= 18 passed, 2 warnings in 1051.05s (0:17:31) =================
+== r1b-check-load.log
+check: format passed (22.0 s)
+check: release-notes-check passed (21.2 s)
+check: check-settings passed (44.1 s)
+check: check-limits passed (71.1 s)
+check: check-min-vscode passed (92.2 s)
+check: check-exports passed (82.2 s)
+check: check-boundaries passed (126.7 s)
+check: check-markers passed (122.6 s)
+check: clip-kit-test passed (170.0 s)
+check: compile passed (291.1 s)
+check: contracts passed (57.0 s)
+check: security FAILED (6712.1 s), log: out/reports/check/security.log
+check: ---- begin security log ----
+check: ---- end security log ----
+check: release-tests FAILED (7029.2 s), log: out/reports/check/release-tests.log
+check: ---- begin release-tests log ----
+================= 9 failed, 613 passed in 6989.96s (1:56:29) ==================
+check: ---- end release-tests log ----
+check: unit FAILED (6857.2 s), log: out/reports/check/unit.log
+check: ---- begin unit log ----
+check: ---- end unit log ----
+check: requirements-lint FAILED (7169.9 s), log: out/reports/check/requirements-lint.log
+check: ---- begin requirements-lint log ----
+check: ---- end requirements-lint log ----
+check: summary
+check:   format                 passed   22.0 s
+check:   release-tests          FAILED   7029.2 s
+check:   compile                passed   291.1 s
+check:   requirements-lint      FAILED   7169.9 s
+check:   check-min-vscode       passed   92.2 s
+check:   check-boundaries       passed   126.7 s
+check:   check-limits           passed   71.1 s
+check:   check-exports          passed   82.2 s
+check:   check-markers          passed   122.6 s
+check:   check-settings         passed   44.1 s
+check:   clip-kit-test          passed   170.0 s
+check:   release-notes-check    passed   21.2 s
+check:   unit                   FAILED   6857.2 s
+check:   contracts              passed   57.0 s
+check:   security               FAILED   6712.1 s
+check: total wall time 7210.2 s
+check: FAILED (release-tests, requirements-lint, unit, security)
+== r1b-check-final.log
+check: format passed (0.7 s)
+check: release-notes-check passed (0.8 s)
+check: check-limits passed (1.7 s)
+check: check-settings passed (1.7 s)
+check: check-min-vscode passed (2.3 s)
+check: check-exports passed (3.3 s)
+check: check-markers passed (6.7 s)
+check: compile passed (9.1 s)
+check: clip-kit-test passed (9.7 s)
+check: contracts passed (5.3 s)
+check: check-boundaries passed (37.5 s)
+check: release-tests passed (93.3 s)
+check: security passed (103.5 s)
+check: unit passed (119.8 s)
+check: requirements-lint passed (181.9 s)
+check: summary
+check:   format                 passed   0.7 s
+check:   release-tests          passed   93.3 s
+check:   compile                passed   9.1 s
+check:   requirements-lint      passed   181.9 s
+check:   check-min-vscode       passed   2.3 s
+check:   check-boundaries       passed   37.5 s
+check:   check-limits           passed   1.7 s
+check:   check-exports          passed   3.3 s
+check:   check-markers          passed   6.7 s
+check:   check-settings         passed   1.7 s
+check:   clip-kit-test          passed   9.7 s
+check:   release-notes-check    passed   0.8 s
+check:   unit                   passed   119.8 s
+check:   contracts              passed   5.3 s
+check:   security               passed   103.5 s
+check: total wall time 182.9 s
+check: passed

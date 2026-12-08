@@ -1,14 +1,27 @@
-# Verify CR-569, round 1
+# Verify CR-569, second pass (after a rebase and a description fix)
 
-Head: 377d7db0523ea509d23cf7d34826dbdd54b27145
+Head: 5d5689d8c0b9df24195a775edc14f1d684d40c67
 
-Base: `afff57673c3414baa92325b3dd8173770f3a6f06` (`origin/main`). PR 645, `headRefOid` equals the head.
-Every claim below was judged at `377d7db`. Evidence files are in `work/verifier/evidence/`.
+Base: `25536a1cf9304e8f781606c7b24205ac0b1c3a1d` (`origin/main`, `git ls-remote origin refs/heads/main`). PR 645,
+`headRefOid` and the remote branch both equal the head. Previous judgment: NOT VERIFIED at `377d7db` (one
+unproved "Known gaps" bullet; claims 1 to 7 passed). Evidence files are in `work/verifier/evidence/`.
 
-Result in short: the change does what the specification says (claims 1 to 7 pass). One sentence of the
-posted PR description has no proof (claim 8), so the verdict is NOT VERIFIED. No code change is needed.
+## 0. The move changes nothing of the patch: PASS (5d5689d)
 
-## 1. The diff touches only the site layout test: PASS (377d7db)
+`git range-diff afff576..377d7db 25536a1..5d5689d`
+
+```
+1:  377d7db0 = 1:  5d5689d8 test: keep the site layout test from waiting on outside hosts
+```
+`git diff <base> <head> | git patch-id --verbatim` gives `bb37835fa54d09669be072eccba013db5b874054` for both
+pairs.
+
+`git diff --name-only afff576 25536a1 -- test/site README.md src package.json package-lock.json
+scripts/node-test.mjs images tsconfig.json`: empty. The base move (4 commits) does change `justfile`,
+`scripts/` (gitleaks), `test/build/`, `.github/workflows/ci.yml`, so the claims on the gates and on
+viewer-graph (5, 6) were judged again; the others are carried.
+
+## 1. The diff touches only the site layout test: PASS (5d5689d)
 
 `git diff --stat origin/main...HEAD`
 
@@ -16,145 +29,104 @@ posted PR description has no proof (claim 8), so the verdict is NOT VERIFIED. No
 test/site/siteLayout.browser.test.ts | 6 ++++--
 1 file changed, 4 insertions(+), 2 deletions(-)
 ```
+`git diff origin/main HEAD`: one `page.route("**/*", ...)` line before `page.goto` (continue when the origin
+is the local server, else abort) and the header comment sentence.
 
-The diff adds one `page.route("**/*", ...)` line before `page.goto` (continue when the origin is the local
-server, else abort) and one sentence in the header comment. `git status --short` is empty.
+## 2. Outside hosts cannot reach the result: PASS (carried from 377d7db: same patch, and no input of the probe changed in the base move, claim 0)
 
-## 2. Outside hosts cannot reach the result: PASS (377d7db, before at afff576)
+Probe `work/verifier/probe.js`: every host but 127.0.0.1 resolves to a socket that never answers.
+`node scripts/node-test.mjs viewer-graph out/test/site/siteLayout.browser.test.js`.
 
-Probe: `work/verifier/probe.js` (my own, not committed). Chromium resolves every host but 127.0.0.1 to a
-local socket that accepts and never answers, below `page.route`. This covers the three badges and any
-other outside host. `STUDIO_REQUIRE_CHROMIUM=1`,
-`node scripts/node-test.mjs viewer-graph out/test/site/siteLayout.browser.test.js` after `npm run compile`.
+Head (`after-hang.log`), exit 0: `tests 7, pass 7, fail 0`; README test 844 ms; 0 connections to the socket.
+Base afff576 (`before-hang.log`), exit 1: `tests 7, pass 6, fail 1`,
+`page.goto: Timeout 30000ms exceeded` (30158 ms); 3 connections (github.com once, img.shields.io twice).
 
-Head (`after-hang.log`), exit 0:
+## 3. The aborted requests are the README badges: PASS (carried from 377d7db: same reason)
 
-```
-✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (844.0882ms)
-ℹ tests 7   ℹ pass 7   ℹ fail 0
-```
-Connections to the black hole in `after-hang-requests.log`: 0.
-
-Base (`before-hang.log`), exit 1:
-
-```
-✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30158.5979ms)
-  page.goto: Timeout 30000ms exceeded.
-ℹ tests 7   ℹ pass 6   ℹ fail 1
-```
-`before-hang-requests.log`: 3 `HOLE` lines (github.com once, img.shields.io twice).
-
-README test duration: 30.16 s (fails) before, 0.84 s (passes) after. With the network as it is
-(`*-plain.log`): 1.62 s before, 0.87 s after, 7 of 7 both ways.
-
-Setup note: my first base run failed all 7 tests with `ENOENT ... out\vb\node_modules\katex\...` because
-the detached base had no `node_modules`. With a junction to the head's, the result is the one above.
-
-## 3. The aborted requests are the README badges: PASS (377d7db)
-
-`after-hang-requests.log`, the only requests off 127.0.0.1, all from `/index.html`, all aborted:
+`after-hang-requests.log`, the only requests off 127.0.0.1, all aborted:
 
 ```
 FAILED  page=/index.html https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main net::ERR_FAILED
 FAILED  page=/index.html https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&sort=semver net::ERR_FAILED
 FAILED  page=/index.html https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio net::ERR_FAILED
 ```
-`grep -n "shields\|badge" README.md`: line 5 holds these three images. `README.md` is not in the diff and
-`site()` still renders it.
 
-## 4. videos.html requests nothing outside: PASS (377d7db)
+## 4. videos.html requests nothing outside: PASS (carried from 377d7db: `test/site` unchanged by the move)
 
-Same probe, `videoGallery.browser.test.js`, with the black hole (`videos-hang1*`) and without
-(`videos-hang0*`). Both: 2 of 2 pass.
+Same probe on `videoGallery.browser.test.js`, with and without the socket: 2 of 2 pass both ways;
+`REQUEST 14; REQUEST not on 127.0.0.1 0; HOLE 0` (`videos-hang0*`, `videos-hang1*`).
 
-```
-lines 14; REQUEST 14; REQUEST not on 127.0.0.1 0; HOLE 0
-```
-`git diff --quiet origin/main HEAD -- test/site/videoGallery.browser.test.ts`: unchanged.
-`grep -rn networkidle test/`: only `siteLayout.browser.test.ts:115`, `videoGallery.browser.test.ts:111`
-and a comment in `test/visual/capture.py:357`.
+## 5. viewer-graph is green: PASS (5d5689d)
 
-## 5. viewer-graph is green: PASS (377d7db)
-
-CI, pull request run 48012182942 (`headSha` 377d7db), job 147292516422,
-`gh run view --job 147292516422 --log`:
+`just ci-viewer-graph` run here at the head (`ci-viewer-graph-5d5689d.log`, first line the full SHA):
 
 ```
-✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (1184.794403ms)
+✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (22964.8008ms)
 ℹ tests 25   ℹ pass 25   ℹ fail 0   ℹ skipped 0
 ci-viewer-graph: passed
+ci-viewer-graph exit 0
 ```
-Heavy run 48012325533 (`headSha` 377d7db): job `viewer-graph` 147292989731 `completed success`. The run was
-still `in_progress` when judged (report job pending); its job log was not yet readable.
+This run was slow throughout (the browser tests of the log took 14 s or more, the fully local video tests
+included, at 24 s), so the 23 s points to the machine, not to a wait of this test alone.
 
-Local `just ci-viewer-graph` at the head, two runs:
-- first (`ci-viewer-graph-local.log`): FAILED, 24 of 25. The one failure is
-  `videoGallery.browser.test`, "the Videos page loads no video file until a click...", assertion
-  `the picture moves`. That file and its page are not changed by this CR; it passed in claim 4's two runs.
-- second (`ci-viewer-graph-local-2.log`): `tests 25, pass 25, fail 0`, `ci-viewer-graph: passed`.
+CI job 147313277466 (run 48018463649, `headSha` 5d5689d), `gh run view --job ... --log`: README test 971 ms,
+`tests 25, pass 25, fail 0, skipped 0`, `ci-viewer-graph: passed`.
 
-For the Driver: that video gallery failure is a separate random failure seen once on this loaded machine.
-It is not caused by this change and may deserve its own inbox item.
+## 6. just check and just preflight pass at the head: PASS (5d5689d)
 
-## 6. just check and just preflight passed at the head: PASS (377d7db)
-
-Not rerun. `$CHANTIER handoff CR-569` notes `before first push at 377d7db: just check: pass` and
-`just preflight: pass`.
-- `work/gates/check-377d7db-2.log`, first line `check: format passed (0.4 s)`, last `check: passed`
-  (written 08:26, after the commit of 08:10).
-- `work/gates/preflight-377d7db.log`, first line `rm -rf out .artifacts`, line 200
-  `security-scan: passed for commit 377d7db0523ea509d23cf7d34826dbdd54b27145 (blocking findings 0, failures 0)`,
-  last line `preflight exit 0`.
-- `check-377d7db.log` is an earlier attempt stopped by `fork: Resource temporarily unavailable`; it is not
-  the pass.
-
-## 7. goto options unchanged, no timeout or retry: PASS (377d7db)
-
-`grep -n "networkidle\|timeout"` on the file:
+Judged again by running them: the base move added gitleaks steps that the pass at `377d7db` never ran.
+`just _gitleaks` (installs the pinned 8.30.1 in the worktree's `.venv`), then `just preflight`
+(`preflight-5d5689d.log`, first line the full SHA):
 
 ```
-head: 115:      await page.goto(`${origin}/${route}`, { waitUntil: "networkidle" });
-base: 113:      await page.goto(`${origin}/${route}`, { waitUntil: "networkidle" });
+check: passed
+ci-static: passed
+gitleaks: 11 findings in committed files, 11 allowed
+gitleaks: 1 findings in unpacked VSIX, 1 allowed
+security-scan: passed for commit 5d5689d8c0b9df24195a775edc14f1d684d40c67 (blocking findings 0, failures 0)
+ci-security: passed
+preflight: visual, viewer-graph, integration, acceptance, perf, report and gallery stages skipped on Windows; CI runs them
+preflight exit 0
 ```
-`git diff origin/main HEAD | grep -ci "retry\|timeout:"`: 0. `@tests_req` lines: 7 at base, 7 at head. No
-assertion line is in the diff.
+`git status --short` after the run: empty.
 
-## 8. The PR description as posted: FAIL (377d7db)
+## 7. goto options unchanged, no timeout or retry: PASS (5d5689d)
 
-`gh pr view 645 --json title,body,headRefOid`.
+`grep -n "networkidle\|timeout" test/site/siteLayout.browser.test.ts`:
 
-Failed sentence, second bullet of "Known gaps", stated as fact:
+```
+115:      await page.goto(`${origin}/${route}`, { waitUntil: "networkidle" });
+```
+The same single line as at the base (claim 1's diff adds no timeout, retry or assertion change).
 
-> In one local run on a machine at full CPU load, another test of the file, whose page is entirely local,
-> hit the 30 s page load timeout; it passed on a rerun at lower load.
+## 8. The PR description as posted: PASS (5d5689d)
 
-No log or note records that run. `grep -rIn "CPU\|under load\|lower load"` over the CR folder finds only
-`work/pr-body.md:46`, the draft of this same sentence. The files holding `Timeout 30000ms` are the intent,
-the specification, the coder's note, the PR draft and the two `before-hang.log` (the README test on the
-base, not this event). The gate logs do not hold it either. I did not reproduce it.
+`gh pr view 645 --json title,body,headRefOid,updatedAt` (updated 2026-12-08T08:27:52Z). It equals
+`work/pr-body.md` but for a final blank line (`diff`).
 
-To fix (description only, the head does not move): add the log of that run to the evidence, or mark the
-bullet `**UNVERIFIED:**`, or narrow or drop it. Then a description pass.
+- The failed bullet ("full CPU load") is gone. "Known gaps" holds one bullet, the absence of a committed
+  assertion on the aborted requests: true by claim 1's diff. No `UNVERIFIED` claim, no failed claim accepted.
+- Summary, code sketch, Changes: match claim 1's diff. "unchanged ... no retry": claim 7.
+- Table and the unreachable-host paragraph (`afff576`, the change on top of it): `work/coder/r1.md` and the
+  CR folder's `evidence/` logs; outcomes agree with claims 2 to 4 (carried).
+- "`just check` and `just preflight` passed at `5d5689d` (carried from `377d7db`)": true at the head by my
+  own run, claim 6. "`just ci-viewer-graph` passed on the same change before it was committed (25 tests,
+  25 pass)": `work/coder/r1.md`, "Gates"; also claim 5.
+- "Review: approved; ... rebased onto `main` unchanged": `$CHANTIER log CR-569` has
+  `r1 approved at afff576..., committed as 377d7db...`; unchanged by claim 0.
+- "CI green at `5d5689d`": `gh pr checks 645`: checks, security, static, static-windows, viewer-graph,
+  visual-scope pass; every other job skipping.
+- The run before the rebase: `gh run view 48012325533 --json headSha,event,conclusion,jobs`:
+  `377d7db... workflow_dispatch completed success`; integration (1 to 3), acceptance, perf, stress (1, 2),
+  the four visual jobs, static, security, viewer-graph: success; release-check, toc-loop, pages, release,
+  tag-release: skipped.
+- No role name, no `STALE` mark, no image.
 
-The rest of the description holds:
-- Summary and the code sketch match the diff (claims 1, 2).
-- Table: the figures are those of `evidence/before-hang.log` (30147 ms), `after-hang.log` (798 ms),
-  `before-plain.log` (15944 ms), `after-plain.log` (839 ms); my runs agree on the outcomes (claim 2). The
-  plain-network "before" duration varies with the network (1.62 s in my run).
-- "3 connections before, none after, all 7 pass", "the three badges", "videoGallery on 127.0.0.1": claims
-  2, 3, 4.
-- "The timeout, the wait condition and every assertion are unchanged, and no retry": claim 7.
-- "No visual change", blast radius 1, "No behaviour change", "No user-facing change": claim 1.
-- "just check and just preflight passed at 377d7db": claim 6. "ci-viewer-graph passed (25 tests)": claim 5.
-- "Review: approved; committed unchanged as 377d7db": `$CHANTIER log CR-569` has
-  `r1 approved at afff57673c3414baa92325b3dd8173770f3a6f06, committed as 377d7db0523ea509d23cf7d34826dbdd54b27145`.
-- CI box: `gh pr checks 645`: checks, static, static-windows, security, viewer-graph, visual-scope pass;
-  the others skipping.
-- No internal id or role name, no `STALE` mark, no image.
+## Not done, and cleanup
 
-## Cleanup
+No app-window test was run. The probe of claims 2 to 4 was not run again (carried). Every background
+command I started had ended before the verdict (preflight, the ci-viewer-graph run and the waits on them).
+No detached worktree was made. Nothing committed or pushed; the worktree is clean at the head. The home
+path was replaced by `<worktree>` or `<home>` in my two new logs.
 
-The detached base and its junction are removed (`git worktree remove --force out/vb`, exit 0). No
-background task was started. The worktree is clean at the head. Nothing committed or pushed.
-
-NOT VERIFIED
+VERIFIED
