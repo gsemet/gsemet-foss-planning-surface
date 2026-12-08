@@ -6,7 +6,9 @@
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "7152bbcf61ffbcf16c64f730dce296e9714c146aadc9b23c4ea617aa0cb85b92",
+    "03-change-spec.md": "cdcc1b9aeadacb25ebf25da5472b3b0cc46d70520292c4d01bbff91c91b84cd6",
     "intake/request.md": "374ff2dd2b713b08c0aa78a3f6b665ce391d71daff4bd19a4eb07790ef43c911"
   },
-  "summarized": "2026-12-04T08:27:54Z"
+  "summarized": "2026-12-08T21:38:34Z"
 }

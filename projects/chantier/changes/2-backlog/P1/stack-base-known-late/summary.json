@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "In a stack, a CR learns its base only when ship refuses",
-  "summary": "The chain base is told only at `ship`'s refusal, after check, CI and long gate ran on the old base.",
+  "title": "A stacked CR is told its chain base before it pays checks on another",
+  "summary": "In a stack, printed lines (gate, push, round, note, phase, next) tell a Driver its head is not on the CR below, and phase rebase names the base, instead of ship's refusal being the first word.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "7152bbcf61ffbcf16c64f730dce296e9714c146aadc9b23c4ea617aa0cb85b92",
+    "03-change-spec.md": "a5d75c94a13874d99bf22d1ca8783f5781b313caaef348b15e37b574178136e1",
     "intake/request.md": "662e1ea2f223cdb3f3dd6d9a6138fea8862dc96b1faa293eb2315237d94f43a8"
   },
-  "summarized": "2026-12-04T11:18:51Z"
+  "summarized": "2026-12-08T21:39:39Z"
 }

@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "Flaky CI case: seat take ends the other watcher",
-  "summary": "A CI case on seat take failed once and passed on rerun; find the cause and make it stable.",
+  "title": "Stop two timing flakes in the surface-board scenario",
+  "summary": "The seat-take case fails when the watcher asks a board that has already stopped and prints that failure; the one-process case fails on a Windows server.json read with no retry. Fix both; one question: may the watcher drop that line, or only the test change?",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "intake/request.md": "3a37021c2e619e5e03797e8e5493a875bc6501d505e47b84d057534988d61ce8"
+    "02-answers.md": "011267cd8856a70baa08ed5618c9e04f9ea0e234985969d717256767e8958871",
+    "03-change-spec.md": "4d3675193bf3e29068f7949817ac5e1dafe214996f2f0c3247d9bfef1b442d97",
+    "intake/request.md": "94348261c95b965145bdf33d83fc48ef8d4190564bfc3c9a433b9bfab04b8746"
   },
-  "summarized": "2026-12-04T01:25:36Z"
+  "summarized": "2026-12-08T21:39:04Z"
 }
