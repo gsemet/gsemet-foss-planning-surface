@@ -1,0 +1,46 @@
+== item 1: one recorded sequence of a real Restricted Mode window (repeat 1 of 20; all 20 had the same events)
+save key pressed 
+change: version 2, dirty false, content changes 1 
+change: version 2, dirty true, content changes 0 
+change: version 2, dirty false, content changes 0 
+change: version 2, dirty false, content changes 0 
+save: version 2, dirty false 
+wait passed: disk "# Restricted editing\n\nFirst line of the restricted note. Typed in Restricted Mode.\n\nThe second paragraph stays as it is.\n"
+
+== item 2: forced 2 s render delay, added wait removed (run A)
+STEP failed: preview-editing (60624 ms): Error: Timed out waiting for the relative Markdown link to open at its fragment. Active editor: none, caret line none; visible editors: <repo>\test\integration\fixtures\frontmatter-edit-mA4B1X\finding.md.
+== same forced delay with the added wait (run B)
+STEP done: preview-editing (58806 ms)
+
+== item 3: forced failures (expected value changed in the compiled test)
+STEP failed: stock-coexistence (936 ms): Open With of the delayed document left a ready preview active: {"documentUri":"file:///<repo>/test/integration/fixtures/preview-other.md","phase":"building","status":"pending","requestId":1,"customEditorTabs":[{"viewType":"vscode.markdown.preview.editor","uri":"file:///<repo>/test/integration/fixtures/preview.md","isActive":true},{"viewType":"markdown-okf-schema-studio.editor","uri":"file:///<repo>/test/integration/fixtures/preview.md","isActive":false},{"viewType":"markdown-okf-schema-studio.editor","uri":"file:///<repo>/test/integration/fixtures/preview-other.md","isActive":true},{"viewType":"markdown-okf-schema-studio.editor","uri":"file:///<repo>/test/integration/fixtures/preview.md","isActive":true}]}
+STEP failed: stock-coexistence (831 ms): Open With of the delayed document left no pending preview active: {"documentUri":"file:///<repo>/test/integration/fixtures/preview-other.md","phase":"debouncing","status":"pending","requestId":1,"customEditorTabs":[{"viewType":"vscode.markdown.preview.editor","uri":"file:///<repo>/test/integration/fixtures/preview.md","isActive":true},{"viewType":"markdown-okf-schema-studio.editor","uri":"file:///<repo>/test/integration/fixtures/preview.md","isActive":false},{"viewType":"markdown-okf-schema-studio.editor","uri":"file:///<repo>/test/integration/fixtures/preview-other.md","isActive":true},{"viewType":"markdown-okf-schema-studio.editor","uri":"file:///<repo>/test/integration/fixtures/preview.md","isActive":true}]}
+
+== item 5: forced failure (fill selector changed in the compiled test)
+Error: TimeoutError: page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-forced-missing]')
+The page at the failure: {"selection":"","createButton":{"exists":false,"visible":false},"composeBox":{"exists":true,"visible":true},"posted":["previewReady"]}
+  [cause]: page.fill: Timeout 30000ms exceeded.
+
+== item 2: 20 local repeats of preview-editing
+run 1: STEP done: preview-editing (113288 ms)
+run 2: STEP done: preview-editing (44896 ms)
+run 3: STEP done: preview-editing (36902 ms)
+run 4: STEP done: preview-editing (38289 ms)
+run 5: STEP done: preview-editing (51449 ms)
+run 6: STEP done: preview-editing (37409 ms)
+run 7: STEP done: preview-editing (40004 ms)
+run 8: STEP done: preview-editing (39371 ms)
+run 9: STEP done: preview-editing (59586 ms)
+run 10: STEP done: preview-editing (92382 ms)
+run 11: STEP done: preview-editing (40707 ms)
+run 12: STEP done: preview-editing (39090 ms)
+run 13: STEP done: preview-editing (41728 ms)
+run 14: STEP done: preview-editing (42632 ms)
+run 15: STEP done: preview-editing (37478 ms)
+run 16: STEP done: preview-editing (41063 ms)
+run 17: STEP done: preview-editing (38731 ms)
+run 18: STEP done: preview-editing (39947 ms)
+run 19: STEP done: preview-editing (43817 ms)
+run 20: STEP done: preview-editing (109334 ms)

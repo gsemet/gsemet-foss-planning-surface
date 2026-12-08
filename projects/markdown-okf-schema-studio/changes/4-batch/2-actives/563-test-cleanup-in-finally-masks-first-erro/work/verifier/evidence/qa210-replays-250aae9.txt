@@ -1,11 +1,13 @@
 head 250aae9d60fb4bc4ba01a037979eec66deecabf7
-STUDIO_REAL_INPUT_SCENARIO=qa210-replays node out/test/integration/run-tests.js --trusted-only (Windows, real VS Code window)
+STUDIO_REAL_INPUT_SCENARIO=qa210-replays npm run test:integration -- --trusted-only
+(compile, bundle, then a real VS Code window, Windows)
 STEP start: setup
-STEP done: setup (1725 ms)
+STEP done: setup (132 ms)
 STEP start: preview-smoke
-STEP done: preview-smoke (5379 ms)
+STEP done: preview-smoke (1336 ms)
 STEP start: real-input
-passed: real-input/qa210-replays (24367 ms)
-STEP done: real-input (27207 ms)
+passed: real-input/qa210-replays (44308 ms)
+STEP done: real-input (44892 ms)
 Exit code:   0
 runner exit=0
+no `cleanup "` line in the log

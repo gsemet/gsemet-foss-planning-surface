@@ -73,14 +73,21 @@ Grade: 1
       imports the new helper
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed at f2884bf on Windows, all 15 steps (unit tests: 6045, of
-      which 6041 passed and 4 skipped). A first run had one failure in an unrelated timing test of
-      the real-window launcher, which passes alone and in the second run
-- [x] Review: approved at f2884bf
-- [x] CI green at f2884bf: the pull request checks, and a full run with the real VS Code window
-      jobs. Both passed after one re-run of failures this change did not cause: a page load timeout
-      in the viewer graph tests, and a restricted-workspace acceptance step that can read the file
-      before the save has finished (it already failed the same way without this change)
-- [x] `just preflight` passed at f2884bf on Windows (static and security stages)
+This change was then stacked on another test change that edits the same toolbar replay. One
+conflict was resolved there, so the head is now 250aae9.
+
+- [x] Local gates: `just check` passed at 250aae9 on Windows, all 15 steps
+- [x] Review: the conflict resolution approved at 250aae9
+- [x] Pull request checks green at 250aae9, after one re-run of a failure this change did not
+      cause (a page load timeout in the viewer graph tests)
+- [x] Toolbar replay, the one file the conflict touched: passed in a real VS Code window at
+      250aae9 on Windows
+- [x] Full run with the real VS Code window jobs: passed before the stacking (at f2884bf), not
+      repeated at 250aae9; the other files of this change are unchanged since. It passed after one
+      re-run of failures this change did not cause: the same viewer graph timeout, and a
+      restricted-workspace acceptance step that can read the file before the save has finished (it
+      already failed the same way without this change)
+- [ ] `just preflight` was not run locally at 250aae9; its static and security stages passed in the
+      pull request checks
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
