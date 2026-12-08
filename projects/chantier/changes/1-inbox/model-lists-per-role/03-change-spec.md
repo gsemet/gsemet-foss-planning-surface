@@ -51,6 +51,8 @@ critic's list.
 20. At a start one command only, `brief`, gives the prompt, the chosen model, the next ones and the
     effort, read live; `playbook` stays for looking at and checking the setting, and no start
     depends on it.
+21. A Copilot user's list accepts any well-formed identifier, in the catalog or not; a refusal at
+    the start moves to the next entry; a typo shows only at the start.
 
 ## The shipped lists
 
@@ -99,6 +101,17 @@ Paths under `skills/chantier/scripts/cli/src/chantier/` unless said.
   `model`. `escalation` stays allowed only on the roles whose shipped defaults carry one.
 - Checks (`playbook/config.py`): the list is not empty; each entry is a model of that host by
   `models.resolve`; none twice; `inherit` stands alone. Each refusal names file, line, role and key.
+- Copilot identifiers (`playbook/models.py`, `resolve`), for `model` and `escalation`, one value or
+  a list:
+  - a name or short name that matches one model of `copilot-models.json` is that model, as today;
+    one that matches several stays refused as ambiguous;
+  - a name that matches none is accepted as written when it is well formed: one run of
+    `A-Z a-z 0-9 . _ : @ -` holding a letter (no space, no `/`). It is its own display name and
+    start value;
+  - a malformed one is refused with one line naming it, and `inherit` stays refused on Copilot;
+  - nothing checks that the identifier exists, and nothing warns: a typo shows only at the start.
+  - Claude Code's table and T3 Code's check do not change. The shipped Copilot defaults stay in the
+    catalog.
 - `playbook/models.py`: `MODELS["claude"]` gains `claude-fable-5-2` ("Claude Fable 5.2", start
   value `fable`). Its price is already in `costs/transcripts.py`.
 - Layers (`playbook/layers.py`, `escalation.py`): a stronger layer's value replaces the weaker one
@@ -198,7 +211,8 @@ true.
 
 - Models tab (`clients/web/js/views/config.js`, `css/`, `i18n/en-*.js`, `fr-*.js`): a model or
   escalation with several entries is shown as the ordered list, not editable (the editor is the
-  second CR's), with the layer that set it. A one-entry value keeps today's control.
+  second CR's), with the layer that set it. A one-entry value keeps today's control, which already
+  shows a model that is not in the catalog as written (a Copilot one included, with no plans).
 - Remove `config-fallback.js`, `config-fallback.css`, their strings and help.
 - Published API (`playbook/edit.py`, `edit_text.py`, `board/config_api.py`), protocol 1:
   `model` and `escalation` gain a `list` field, `effective` is the first entry; the `fallback`
@@ -218,8 +232,9 @@ true.
   - only the parent that started an agent moves it along the list; the agent never switches itself;
   - the next entry (`next=`) is taken only when the host does not offer the model before, or when
     the exact text of a refusal or host failure says the model or its provider is unavailable
-    (T3 Code's `model_unavailable` among them) or names a limit. Any other refusal is reported as
-    today;
+    (T3 Code's `model_unavailable` among them), or that the host does not know or refuses that
+    model's identifier (a typo in a Copilot list included), or names a limit. Any other refusal is
+    reported as today;
   - the escalated start walks the `escalation:` list, skipping a model already tried;
   - list exhausted: stop and report each entry with its exact text;
   - said, never silent: the note `fallback: <role> on <model>; <model> refused|unavailable: <text>`
@@ -259,6 +274,9 @@ true.
     `griller`.
 - `claude-code.json`, `copilot.json`: every "only when `$CHANTIER playbook` printed one" becomes
   `brief`'s start block; `models` says the lists and, on Claude Code, Fable for the Retro critic.
+- `copilot.json`: `models` says the catalog names the known identifiers and a user's list may name
+  another; `fallback-start` says a refused identifier moves to the next entry. `model-ran-on` keeps
+  its rule: a start that ran another model than the printed one is stopped and reported.
 - A row marked `proved` keeps the mark only for what a real start was seen to do.
 
 ### 8. Documentation
@@ -274,14 +292,17 @@ In `docs/agents-and-models.md`, also:
 
 - the **Effort** paragraph: the shipped `medium` is the Drivers', the Foreman's and the Retro
   critic's, on Claude Code and T3 Code;
-- the default-models paragraph: which roles run Opus 5.5, and that the Retro critic runs Fable 5.2.
+- the default-models paragraph: which roles run Opus 5.5, and that the Retro critic runs Fable 5.2;
+- the configuration check's paragraph ("it refuses an unknown role, key or model"): on Copilot a
+  well-formed identifier outside GitHub's tables is accepted as written, a typo shows only at the
+  start, and an ambiguous short name stays refused.
 
 ## Out of scope
 
 - The `chantier models` command and the board's list editor (`models-command-and-editor`).
 - Which shipped lists Copilot gets (grilled later); `copilot-models.json` is not edited by hand.
 - Strength levels, or any model chantier picks outside the lists.
-- Querying a host or provider from the CLI.
+- Querying a host or provider from the CLI, or checking that a Copilot identifier exists.
 - Prices for Gemini and OpenAI models (a project's `prices:` stays the way).
 - The retro critic's bar and card (its own CR); "Fable on request" for the Spec critic stays.
 - A model list for the Chief of Staff's or the Griller's own session.
@@ -301,7 +322,9 @@ In `docs/agents-and-models.md`, also:
     `--offered`; a `.` and `-` difference printing the offered spelling; `--provider` preferred;
     the flags refused off T3 Code;
   - refusals: `fallback` present or `default`, empty list, duplicate, `inherit` in a list, a model
-    unknown on the host;
+    unknown on Claude Code, a malformed or ambiguous one and `inherit` on Copilot;
+  - on Copilot, a user's list with an identifier outside the catalog is accepted, printed as
+    written and marked `(generic)` in the start block;
   - a user list replaces the shipped one; `default` brings it back;
   - `brief`'s start block, escalation and effort included; a list changed after `open` shows in the
     next `brief`; the prompt above `=== start` keeps its first line;
@@ -317,7 +340,7 @@ In `docs/agents-and-models.md`, also:
 | T3 Code, Claude offered | Claude column | replaces it; none offered: the stop line |
 | T3 Code, Gemini only | Gemini column, every role | replaces it |
 | T3 Code, OpenAI only | OpenAI column | replaces it |
-| Copilot | today's models, lists of one | replaces it; generic entries marked; own agent with a model refused |
+| Copilot | today's models, lists of one | replaces it; ids outside the catalog accepted; generic entries marked; own agent with a model refused |
 
 - On T3 Code, one real start of a Gemini worker or Driver from a `brief` start block, the model read
   back by `model-ran-on` (`providerInstanceId`, `model`, `executedModel`; `executedModel` was `null`
@@ -329,14 +352,5 @@ In `docs/agents-and-models.md`, also:
   other model stands in. This is not a known gap.
 - The Models tab against the view's data.
 - Known gaps for the PR: OpenAI identifiers never seen on T3 Code, nor any Copilot or OpenAI
-  provider there; no real limit refusal seen; the applied `thought_level` is not read back.
-
-## Open question for the Chief of Staff
-
-- **Q1, Copilot identifiers outside its catalog.** Point 12 says Copilot's lists cover internal
-  models, and point 15 gives `gpt-6.2-astra` as a Copilot spelling. Today a model that is not in
-  `playbook/copilot-models.json` is refused on Copilot, and neither is in it (`gpt-6.2-astra` is
-  absent). Should a user's Copilot list accept an identifier outside the catalog?
-  A: yes, any well-formed identifier is accepted there and the host's refusal moves to the next
-  entry. B: no, the catalog stays the check (refreshed by `just copilot-models`). Until answered,
-  the check is unchanged (section 1).
+  provider there; no real limit refusal seen; the applied `thought_level` is not read back; no
+  Copilot start of an identifier outside the catalog was tried, so its refusal text is unseen.
