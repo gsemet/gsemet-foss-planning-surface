@@ -76,6 +76,9 @@ These were decided without the maintainer.
 - A heading whose width ends within the float's 8 px margin left of the toolbar would count as
   narrowed although nothing would cover it without the float. This is read from the code, not
   reproduced.
+- "Narrowed" compares heights only: a heading the float re-wraps without adding a line reads as not
+  narrowed, and the test would then time out if the paragraph also sat below the toolbar. Read
+  from the code, not reproduced.
 
 ## Internal references
 
