@@ -56,10 +56,10 @@ Agents writing, reviewing and proving a change wait less. No visual change.
 ## Test plan
 
 - [x] No behaviour change in code; no new test
-- [x] Local gates at `1f9e568`: `just check` passes (3865 passed, 39 skipped, Windows); `just eval-dry-run` not owed (cards and documentation only)
-- [ ] Evidence
-- [x] Review: approved at `1f9e568` (carried from `58c3cb4`: judged before the commit, patch unchanged)
-- [ ] Verified
+- [x] Local gates at `cf4a429` (carried from `1f9e568`): `just check` passes (3865 passed, 39 skipped, Windows); `just eval-dry-run` not owed (cards and documentation only)
+- [x] Evidence at `cf4a429` (carried from `1f9e568`): the three role briefs carry the rule within their unchanged size limits; no change to the project rules, the CI workflow, the driving agent's instructions or the agent files
+- [x] Review: approved at `cf4a429` (carried from `58c3cb4`: judged before the commit, patch unchanged)
+- [x] Verified at `cf4a429` (carried from `1f9e568`)
 - [ ] CI green
 
 ## Internal references
