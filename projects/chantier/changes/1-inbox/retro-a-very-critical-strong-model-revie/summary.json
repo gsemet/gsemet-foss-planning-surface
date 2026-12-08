@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Retro: a very critical review keeps only what matters",
+  "summary": "The retro critic drops by default, checks each point against the sources and runs Fable 5.2, then Neon, then OpenAI. Only kept points are offered. One pass over inbox and P1 proposes drops. No card grows.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "db46d06b9cdf59c7a926dfeb691207d09cb90df86436e2f384f4e74e540a785d",
+    "03-change-spec.md": "51d8051690c49b8377f1c3a70b1ec9c6c6c67d5ca812a5b230bc980697bdc16a",
+    "intake/request.md": "fa6ad04b0cf0e45217bd1b2cc1d3c2434769a4dee56af7d53205df19e4501007"
+  },
+  "summarized": "2026-12-08T17:56:31Z"
+}
