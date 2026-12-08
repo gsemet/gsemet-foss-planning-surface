@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Retro: a very critical review keeps only what matters",
+  "summary": "The retro critic drops by default, checks each point against the sources and weighs the fix's cost. The steering session offers only the kept points, with no recommendation of its own. No card grows. The critic's model comes with model-lists-per-role.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "92379d17305ff2a30ba77909a353691c198881c7150e493b3c6f027b95c7a4f4",
+    "03-change-spec.md": "1d8aa93b0936b5e8d884f6244f549665c3067345d33a07e5f6d759963c25385e",
+    "intake/request.md": "fa6ad04b0cf0e45217bd1b2cc1d3c2434769a4dee56af7d53205df19e4501007"
+  },
+  "summarized": "2026-12-08T17:58:35Z"
+}
