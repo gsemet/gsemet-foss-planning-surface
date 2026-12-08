@@ -80,11 +80,11 @@ Readers of the documentation see the retro critic, the missing roles and T3 Code
 ## Test plan
 
 - [x] New or changed tests: No behaviour change
-- [ ] Local gates at `<sha7>`: `just check`
+- [x] Local gates at `a00ef33`: `just check` passed (3850 passed, 39 skipped, Windows)
 - [ ] Evidence: renders of the thirteen changed drawings
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Review: approved at `a00ef33` (carried from `46c745e`)
+- [ ] Verified at `a00ef33`
+- [ ] CI green at `a00ef33`
 
 ## Internal references
 
