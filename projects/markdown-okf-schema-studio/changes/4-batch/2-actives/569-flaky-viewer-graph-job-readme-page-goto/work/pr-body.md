@@ -36,13 +36,14 @@ Grade: 1
 ## Autonomous decisions
 
 - The test is fixed, not the page: requests leaving its local server are aborted, and `README.md` keeps its badges.
-- No raised timeout, no retry and no weakened assertion.
+- No raised timeout, no retry and no weakened assertion: any of these would hide a wait instead of removing it.
 - The video gallery browser test gets the same rule only if its page loads outside resources; it loads none, so it is unchanged.
-- No committed assertion on the aborted requests.
+- No committed assertion on the aborted requests: the test checks the page layout, not what the README loads.
 
 ## Known gaps
 
 - No committed assertion checks which requests are aborted; the proof is the local run above.
+- In one local run on a machine at full CPU load, another test of the file, whose page is entirely local, hit the 30 s page load timeout; it passed on a rerun at lower load. This change does not address load.
 
 ## Test plan
 

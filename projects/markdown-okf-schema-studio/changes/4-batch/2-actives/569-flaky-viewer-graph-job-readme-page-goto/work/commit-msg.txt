@@ -1,0 +1,6 @@
+test: keep the site layout test from waiting on outside hosts
+
+A slow or unreachable badge host no longer makes the viewer-graph job fail
+on a change that has nothing to do with it.
+
+Assisted-by: Claude:Sonnet-5.5
