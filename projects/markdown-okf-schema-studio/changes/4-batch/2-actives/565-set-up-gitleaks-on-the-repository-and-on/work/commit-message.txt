@@ -1,0 +1,11 @@
+ci: stop a release on a secret found in the packaged extension
+
+The security scan now runs a pinned gitleaks on the committed files and on
+the files of the packaged extension, so a key copied from a dependency into
+a built file is found before the release is tagged. Allowed findings are
+listed with their file, rule and reason.
+
+The gitleaks binary is the one dependency taken outside PyPI and npm: its
+official release, with size and sha256 pinned in the repository.
+
+Assisted-by: Claude:Sonnet-5.5
