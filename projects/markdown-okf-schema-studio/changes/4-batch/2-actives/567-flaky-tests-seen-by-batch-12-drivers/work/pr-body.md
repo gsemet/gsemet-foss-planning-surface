@@ -88,10 +88,10 @@ Grade: 1
       without the new wait and passes with it. The clip kit test file passed 20 times in a row.
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` at cd60faf on Windows (static and security stages, 43 plugin
+- [x] Local gates: `just preflight` at da9d7d4 on Windows (static and security stages, 43 plugin
       manifest tests, 0 blocking security findings). The local repeats above and the Chromium comment
-      tests (17/17) ran before the last rebase
-- [x] Review: approved at cd60faf
+      tests (17/17) ran before the branch was last updated on the main branch
+- [x] Review: approved at da9d7d4 (carried from cd60faf, same patch)
 - [ ] CI green
 
 ## Known gaps
