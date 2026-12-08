@@ -50,6 +50,6 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code): the changed test passes with the badge hosts unreachable, where the previous one timed out
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just check` and `just preflight` (static and security stages on Windows) passed at `377d7db`; `just ci-viewer-graph` passed on the same change before it was committed (25 tests, 25 pass).
+- [x] Review: approved; committed unchanged as `377d7db`
 - [ ] CI green
