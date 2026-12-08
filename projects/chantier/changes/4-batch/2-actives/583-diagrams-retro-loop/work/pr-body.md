@@ -1,25 +1,36 @@
 ## Summary
 
-The documentation diagrams had fallen behind how chantier works. None showed the retro critic, the read-only agent that judges each point of a retro before the user is offered it. Several roles, the T3 Code host, two things the surface server does and the Foreman's configured model were missing too.
+The documentation diagrams had fallen behind how chantier works. None showed the retro critic, the read-only agent that judges each point of a retro before the user is offered it. Several roles, the T3 Code host, parts of what the surface server does and the Foreman's configured model were missing too.
 
 ## Deliverables
 
-All diagrams under `docs/` were audited against the cards, configuration and docs of the base commit. Eleven changed, four did not.
+All diagrams under `docs/` but the logo were audited against the base commit `076a3dc`. Thirteen changed, two did not. `references/` below is `skills/chantier/references/`.
 
-| Diagram | What it now shows or says correctly |
-| --- | --- |
-| `cr-lifecycle` | the whole retro loop: draft points, the retro critic, the user's word, then the intake or a GitHub issue |
-| `cr-lifecycle-simple` | the retro arrow passes the retro critic and the user's word |
-| `release-driver` | the release's retro passes the critic; the owner's own remarks do not |
-| `batch-lifecycle` | at the pause, kept points are offered with the Completion report, before any close; "every CR merged, cancelled or abandoned" |
-| `cr-folder-lifecycle` | QA findings apart from kept retro points; two overflowing texts fixed |
-| `how-chantier-works` | retro critic, demo explorer, conflict resolver, T3 Code, the Foreman's model; the words that invoke each mode |
-| `how-chantier-works-simple-foreman` | the retro critic and the Foreman's model |
-| `how-chantier-works-simple-direct` | the retro critic |
-| `batch-flow` | the retro critic and the Debugger |
-| `batch-flow-server` | the retro critic and the Debugger; Drivers run no watcher and the server sends them nothing |
-| `surface-server` | the board's Griller and a logged-in client's command; the watcher's and the forge hub's exceptions |
-| `batch-modes`, `batch-pace`, `cr-lifecycle-line`, `planning-modes` | unchanged: no content gap that a correction or an addition could fix |
+| Diagram | Result | Source |
+| --- | --- | --- |
+| `batch-flow` | changed: the retro critic and the Debugger | `skills/chantier/roles.yaml`, `references/topics/retro.md` |
+| `batch-flow-server` | changed: the retro critic and the Debugger; Drivers watch no events and the server sends them nothing | `skills/chantier/roles.yaml`, `AGENTS.md` |
+| `batch-lifecycle` | changed: at the pause, the critic checks the points against the sources and the kept ones are offered before any close | `references/topics/retro*.md`, `references/retro-critic.md`, `references/concepts.md` |
+| `batch-modes` | no change: names no retro, model, host or missing role | `references/concepts.md`, `skills/chantier/roles.yaml` |
+| `batch-pace` | no change: an example of three batches, with nothing it should name | `references/concepts.md`, `skills/chantier/roles.yaml` |
+| `cr-folder-lifecycle` | changed: QA findings apart from kept retro points; two overflowing texts fixed | `references/topics/retro-route.md` |
+| `cr-lifecycle` | changed: the whole retro loop; the Debugger and the Conflict resolver | `references/topics/retro*.md`, `references/retro-critic.md`, `references/debugger.md`, `references/conflict-resolver.md` |
+| `cr-lifecycle-line` | changed: draft PR, then CI, then the Verifier | `references/topics/cr-ship.md` |
+| `cr-lifecycle-simple` | changed: the retro arrow passes the critic and the user's word | `references/topics/retro-route.md`, `references/retro-critic.md` |
+| `how-chantier-works` | changed: retro critic, demo explorer, conflict resolver, T3 Code, the Foreman's model, the words that invoke each mode | `skills/chantier/roles.yaml`, `references/topics/demo.md`, `docs/hosts.md`, `config/chantier.defaults.yml`, `README.md` |
+| `how-chantier-works-simple-direct` | changed: the retro critic | `references/topics/retro-critic.md` |
+| `how-chantier-works-simple-foreman` | changed: the retro critic and the Foreman's model | `references/topics/retro-critic.md`, `config/chantier.defaults.yml` |
+| `planning-modes` | changed: a dashed line no longer crosses a text | `docs/planning-modes.md` |
+| `release-driver` | changed: the release's retro passes the critic and the owner's word; the owner's own remarks skip the critic | `references/topics/retro-route.md`, `references/retro-critic.md` |
+| `surface-server` | changed: the board's Griller, a logged-in client's command, the server's own read of a batch's PRs, the watcher's and forge hub's exceptions | `AGENTS.md`, `docs/hosts.md` |
+
+What was on the base commit:
+
+| Recent change | Read from | On the base |
+| --- | --- | --- |
+| The retro critic drops by default and only kept points are offered | `references/retro-critic.md`, `references/topics/retro-route.md` | on the base |
+| The Foreman's model is configured | `config/chantier.defaults.yml` (a `foreman` role entry) | on the base |
+| An ordered list of models per role | `config/chantier.defaults.yml` (one model per role) | not on the base |
 
 The retro loop as the diagrams draw it:
 
@@ -45,19 +56,15 @@ Grade: 1. Documentation drawings and their text versions only; no code, card or 
 
 ## Known gaps
 
-- Ordered lists of models per role are not drawn: they do not exist yet on the base, where each role has one model.
-- `cr-lifecycle` draws no Debugger and no Conflict resolver. Its implementation panel has no free place for them without being redrawn.
-- `cr-lifecycle-line` puts the Verifier before the draft PR, while the PR is opened first. Fixing it means reordering the line's steps.
-- In `planning-modes`, a dashed line crosses a text. This layout defect was there before.
-- `surface-server` shows the forge hub's reads only, not the server's own read of a batch's PRs for a client that asks.
+- Ordered lists of models per role are not drawn: they do not exist on the base, where each role has one model.
 
 <details>
 <summary>Details</summary>
 
 ## Changes
 
-- Eleven `docs/*.svg` files and the text version (`docs/*-texts.md`) of each of the nine that have one.
-- Each changed drawing's long description says what the drawing says; legends list the roles added.
+- Thirteen `docs/*.svg` files and ten text versions (`docs/*-texts.md`).
+- Each changed drawing's long description says what it draws, except `planning-modes`, whose content is the same.
 
 ## Human decisions
 
@@ -66,13 +73,13 @@ Grade: 1. Documentation drawings and their text versions only; no code, card or 
 
 ## Impacts
 
-Readers of the documentation see the retro critic, the missing roles and T3 Code. The renders of the eleven changed drawings show it.
+Readers of the documentation see the retro critic, the missing roles and T3 Code. The renders of the thirteen changed drawings show it.
 
 ## Test plan
 
 - [x] New or changed tests: No behaviour change
 - [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: renders of the eleven changed drawings
+- [ ] Evidence: renders of the thirteen changed drawings
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`

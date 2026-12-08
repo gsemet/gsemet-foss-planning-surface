@@ -2,12 +2,13 @@
 
 ## Base
 
-Base commit: `4d16ebe1b6f46be5bd08b18b9dfc9b801286bdf7` (head of
-`chantier/batch-34/cr-582-retro-a-very-critical-review-keeps-only-`).
+Base commit: `origin/main` at `076a3dce82584ff32c58405b0deac0ebbf5fdd13` (CR-582 and CR-581 merged).
+The worktree's head, `4d16ebe1b6f46be5bd08b18b9dfc9b801286bdf7`, holds the same content
+(`git diff HEAD origin/main` is empty).
 
 | batch-34 change | Read from | Result |
 |---|---|---|
-| CR-582, the critic's very critical review (PR 583) | `skills/chantier/references/retro-critic.md` (drop by default), `skills/chantier/references/topics/retro-route.md` (no recommendation of the steering session's own) | on the base |
+| CR-582, the critic's very critical review (PR 583) | `skills/chantier/references/retro-critic.md` (drop by default, each point checked against the sources), `skills/chantier/references/topics/retro-route.md` (no recommendation of the steering session's own) | on the base |
 | CR-581, the Foreman's model (PR 584) | `config/chantier.defaults.yml` has a `foreman` role entry | on the base |
 | `model-lists-per-role` | `config/chantier.defaults.yml`: "One model per plugin role on each host", one `model:` per role, no list | not on the base |
 
@@ -15,23 +16,26 @@ CR-580 is a study and adds nothing to draw.
 
 ## One line per diagram
 
+`references/` is `skills/chantier/references/`. A changed drawing's `<desc>` and its texts file,
+where it has one, say what it draws.
+
 | Diagram | Result |
 |---|---|
-| `batch-flow` | changed: (B) retro critic above the Foreman with its legend entry, Debugger among the workers, `<desc>`; `skills/chantier/roles.yaml`, `references/topics/retro.md` |
-| `batch-flow-server` | changed: (B) same as `batch-flow`; (F) header, `<desc>` and the Drivers' arrow: only the Chief of Staff and the Foreman have watchers, the server sends Drivers nothing (the arrow is now one way); `AGENTS.md` |
-| `batch-lifecycle` | changed: (A) retro at the pause: draft points, retro critic, kept points offered with the Completion report before any close; (F) "every CR merged, cancelled or abandoned"; `references/topics/retro*.md`, `references/concepts.md`; drawing, `<desc>`, texts |
-| `batch-modes` | no change: no role, retro, model or host statement missing or contradicted |
-| `batch-pace` | no change: an example of three batches; no role, retro or model it should name |
-| `cr-folder-lifecycle` | changed: (A) QA findings and kept retro points apart, the latter filed on the user's word; (F) two texts that overflowed their boxes shortened or moved; drawing, `<desc>`, texts |
-| `cr-lifecycle` | changed: (A) the full retro loop from the pause's retro and the release's retro, through the critic and the user's word, to the intake, and the GitHub issue for a chantier point; `references/topics/retro*.md`, `references/retro-critic.md`; drawing, legend, `<desc>`, texts |
-| `cr-lifecycle-line` | no change: one CR's steps, the retro is not one; see "Reported, not done" |
-| `cr-lifecycle-simple` | changed: (A) the retro arrow passes the retro critic then the user's word; drawing, legend, `<desc>`, texts |
-| `how-chantier-works` | changed: (B) retro critic, demo explorer, conflict resolver; (C) T3 Code in Foreman and direct modes (`docs/hosts.md`); (E) the Foreman's configured model, Sonnet 5.5 by default, effort medium, none on Copilot (`config/chantier.defaults.yml`); (F) the header's invocation words (`foreman` or `direct`, the Chief of Staff skill and `README.md`); drawing, `<desc>`, texts |
-| `how-chantier-works-simple-direct` | changed: (B) retro critic, started by the Chief of Staff; drawing, `<desc>`, texts |
-| `how-chantier-works-simple-foreman` | changed: (B) retro critic, started by the Foreman; (E) the Foreman's configured model; drawing, `<desc>`, texts |
-| `planning-modes` | no change: content agrees with `docs/planning-modes.md`; see "Reported, not done" |
-| `release-driver` | changed: (A) the release retro's loop passes the retro critic and the user's word, the owner's own remarks do not; the example's times and figures unchanged and the example not said to have had a critic; drawing, legend, `<desc>`, texts |
-| `surface-server` | changed: (D) the board's Griller and a logged-in client's command, the two absolute statements made true; (F) the Chief of Staff's watcher also reads the open batch's record, the hub reads without a client under `--forge-always`; `AGENTS.md`, `docs/hosts.md`; drawing, `<desc>`, texts |
+| `batch-flow` | changed: (B) the retro critic above the Foreman with its legend entry, the Debugger among the workers; `skills/chantier/roles.yaml`, `references/topics/retro.md` |
+| `batch-flow-server` | changed: (B) as `batch-flow`; (F) only the Chief of Staff and the Foreman watch events, the Drivers' arrow to the server is one way; `skills/chantier/roles.yaml`, `AGENTS.md` |
+| `batch-lifecycle` | changed: (A) at the pause: draft points, the retro critic checking each against the sources, the kept ones offered with the Completion report before any close; (F) "every CR merged, cancelled or abandoned"; `references/topics/retro.md`, `retro-critic.md`, `retro-route.md`, `references/retro-critic.md`, `references/concepts.md` |
+| `batch-modes` | no change: its three modes name no retro, retro critic, model or host, and no role the gaps ask for; `references/concepts.md`, `skills/chantier/roles.yaml` |
+| `batch-pace` | no change: an example of three batches, with no retro, model, host or role it should name; `references/concepts.md`, `skills/chantier/roles.yaml` |
+| `cr-folder-lifecycle` | changed: (A) QA findings apart from the kept retro points, filed on your word; (F) two texts that overflowed their boxes shortened or moved; `references/topics/retro-route.md` |
+| `cr-lifecycle` | changed: (A) the whole retro loop from the pause's and the release's retro, through the critic (drops by default, checks the sources) and the user's word, to the intake or a GitHub issue; the steering session adds no recommendation or ranking, the dropped list is shown on request; the Debugger and the Conflict resolver, started only when needed; `references/topics/retro.md`, `retro-critic.md`, `retro-critic-write.md`, `retro-route.md`, `retro-route-chantier.md`, `ci.md`, `cr-ship.md`, `references/retro-critic.md`, `debugger.md`, `conflict-resolver.md`, `skills/chantier/roles.yaml` |
+| `cr-lifecycle-line` | changed: (F) the steps reordered: the PR in draft, then CI, then the Verifier at the pushed head; `references/topics/cr-ship.md` |
+| `cr-lifecycle-simple` | changed: (A) the retro arrow passes the retro critic, which checks each point against the sources, then the user's word; a `chantier` point is a GitHub issue posted on your yes; `references/topics/retro-route.md`, `retro-route-chantier.md`, `references/retro-critic.md` |
+| `how-chantier-works` | changed: (B) retro critic, demo explorer, conflict resolver; (C) T3 Code in Foreman and direct modes; (E) the Foreman's configured model, Sonnet 5.5 by default, effort medium, none on Copilot; (F) the header's invocation words, `foreman` or `direct`; `skills/chantier/roles.yaml`, `references/topics/demo.md`, `docs/hosts.md`, `config/chantier.defaults.yml`, `README.md` |
+| `how-chantier-works-simple-direct` | changed: (B) the retro critic, started by the Chief of Staff; `skills/chantier/roles.yaml`, `references/topics/retro-critic.md` |
+| `how-chantier-works-simple-foreman` | changed: (B) the retro critic, started by the Foreman; (E) the Foreman's configured model; `skills/chantier/roles.yaml`, `references/topics/retro-critic.md`, `config/chantier.defaults.yml` |
+| `planning-modes` | changed: (F) the dashed "starts" line moved so that it no longer crosses a text (layout only, same content as `docs/planning-modes.md`, so `<desc>` and texts unchanged) |
+| `release-driver` | changed: (A) the release retro passes the retro critic, which checks each point against the sources, then the owner's word; a `chantier` point, linked to that word, is a GitHub issue posted only on the owner's yes; the owner's own remarks skip the critic; the example's times and figures are unchanged and the example is not said to have had a critic; `references/topics/retro-route.md`, `retro-route-chantier.md`, `references/retro-critic.md` |
+| `surface-server` | changed: (D) the board's Griller and a logged-in client's command, the two absolute statements made true; (F) the server's own read of a batch's PRs while a client asks for them; the Chief of Staff's watcher also reads the open batch's record; the hub reads with no client under `--forge-always`; `AGENTS.md`, `docs/hosts.md` |
 
 ## Gaps A to E
 
@@ -60,17 +64,12 @@ Read for every image `README.md` shows: none is made false, `README.md` unchange
   states it (the QA loop).
 - `batch-flow` and `batch-flow-server` draw no spec critic and no demo explorer: section B names the
   roles these two overviews miss; the demo explorer likewise stays off the two simple diagrams.
+- The two simple diagrams' headers, "desk or foreman" and "remote or direct": they agree with
+  `README.md` (the mode follows the surface, or the word forces it).
 
 ## Reported, not done
 
-- `cr-lifecycle` draws no Debugger and no Conflict resolver (`roles.yaml`): its implementation panel
-  has no free place for them without being redrawn.
-- `cr-lifecycle-line` puts "Verifier" before "PR in draft", while the driver opens the PR before
-  the Verifier runs (`references/topics/cr-ship.md`): changing it means reordering the line's steps.
-- `planning-modes`: a dashed "starts" line crosses the text "Write the planning folder directly"
-  (there before this CR; a layout defect, not a content gap).
-- `surface-server` draws the forge hub's reads only, not the server's own read of a batch's PRs for
-  a client that asks (`AGENTS.md`).
+Nothing is open beyond the known gap below.
 
 ## Known gaps for the PR
 
@@ -79,6 +78,6 @@ Read for every image `README.md` shows: none is made false, `README.md` unchange
 
 ## Renders
 
-`evidence/renders/<name>.png`, one per changed SVG, made with headless Chrome from the worktree;
-each SVG parsed as XML first. Looked at: no clipped or overlapping text from this change, no
-username or home folder.
+`evidence/renders/<name>.png`, one per changed SVG (13), made with headless Chrome from the
+worktree; each SVG parsed as XML first (`work/render.py`, `work/check.py`). Looked at: no clipped or
+overlapping text from this change, no username or home folder.
