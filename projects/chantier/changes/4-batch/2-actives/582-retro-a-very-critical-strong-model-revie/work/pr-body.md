@@ -1,5 +1,3 @@
-<!-- title: docs(retro): the retro critic drops by default and only kept points are offered -->
-
 ## Summary
 
 After a retro, or any list of changes chantier proposes on its own, a read-only agent called the retro critic judges each point. Its bar was low: in one batch it kept 14 points of 21, and a closer reading of the events and the code later supported none of the 8 recommended ones. The backlog kept growing, and so did the rule text agents must read.
@@ -56,15 +54,17 @@ Users are offered fewer points after a retro, often none, and no recommendation 
 
 ## Test plan
 
-- [ ] New or changed tests: no CLI behaviour change
-- [ ] Local gates
-- [ ] Evidence: byte counts above; the printed brief and help topic
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests: No behaviour change in code
+- [x] Local gates at `a1069d7`: `just check` passed (3829 passed, 39 skipped)
+- [ ] Evidence: before at `132e222`, after at `a1069d7`: byte counts above; the printed brief and help topic
+- [x] Review: approved at `a1069d7`
+- [ ] Verified at `a1069d7`
+- [ ] CI green at `a1069d7`
 
 ## Internal references
 
 CR-582 retro-bar
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>

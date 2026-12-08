@@ -97,7 +97,9 @@ Drivers on sonnet-5-5.
 | Inspector | sonnet-5-5 | 73 | 3.0 | 0.6 | 127 | 0.28 |
 
 The two did not get the same tasks (opus is the escalation), so this is not a comparison of
-quality or of total time. It does show that a faster token rate did not make an agent shorter.
+quality or of total time. sonnet wrote its tokens faster in all four roles, yet its agents ran
+longer as Coder, Investigator and Inspector and a little shorter as Verifier (4.8 against 5.1 min):
+here the token rate alone does not tell which agent is shorter.
 
 ## Which roles could move to a faster model
 

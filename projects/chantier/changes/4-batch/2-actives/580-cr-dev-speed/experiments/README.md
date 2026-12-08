@@ -33,13 +33,14 @@ the baseline in `04-program.md`.
 
 | command | reads | writes in `<data>` |
 | --- | --- | --- |
-| `python 02-forge-ci.py --code <code> --data <data> --batches 24-33` | the forge; the PR and run lists cached by 01 | `forge-jobs.json`, `forge-red.json`, `forge-files.json` |
+| `python 02-forge-ci.py --code <code> --data <data> --batches 24-33` (`--files-only`: the file lists alone) | the forge; the PR and run lists and `measure.json` of 01 | `forge-jobs.json`, `forge-red.json`, `forge-files.json` (the lists `gh pr list` cuts or leaves out are read page by page) |
 | `python 02-time-check.py <code> <data>` | `<code>`; runs each part of `just check`, then the dry run | one log per step, `check-parts-<sha>.tsv` |
 | `python 02-analyse.py --code <code> --data <data> --test-log <data>/test-<sha>.log` | the above, the kept gate logs, `<code>`'s tests | `gates-figures.md`, `test-files.tsv` |
+| `python 02-gate-records.py --changes <changes> --data <data>` | the batch records, the CRs' `STATUS.json` steps, `measure.json` | `gate-records.md`, `gate-records.tsv` |
 | `python 02-scenario-units.py <code> <data>` | `scenario/run_scenario.py`, `gates-figures.md` | `scenario-units.md` |
 | `uv run --locked --project <code> python 02-time-dry-run.py <code> <data>/dry-run-cases-<sha>.tsv` | `evals/kit/dry_run.py`, which it runs | `dry-run-cases-<sha>.tsv` |
 | `uv run --no-sync --project <code> python 03-agents.py --root <main checkout> --data <data> --record <changes>/5-archives/batches/batch-33.json --briefs <surface git>/chantier/briefs/chantier/batch-33` | `measure.json`; T3 Code's store (read-only) and the agents' transcripts on this machine; the batch's briefs | `agents-figures.md`, `agents.json`, `partition.json` |
-| `python 04-whatif.py <data>` | `measure.json`, `partition.json`, `forge-*.json`, `dry-run-cases-*.tsv` | `whatif.md` |
+| `python 04-whatif.py <data>` | `measure.json`, `partition.json`, `forge-jobs.json`, `forge-runs.json`, `forge-files.json`, `dry-run-cases-*.tsv` | `whatif.md` (the levers, how far the first set holds, the split) |
 
 `02-time-check.py` empties `<code>`'s mypy cache to time a cold run. It replaces the checkout and
 home folders in its logs; the kept test and dry-run logs were also cleared, after the run, of the

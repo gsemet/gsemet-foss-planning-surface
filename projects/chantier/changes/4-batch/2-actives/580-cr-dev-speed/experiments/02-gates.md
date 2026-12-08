@@ -3,7 +3,8 @@
 Measured on 2026-12-08, at main `132e222b`, on the owner's Windows machine. Tables behind every
 figure: `work/gates/gates-figures.md` (`02-analyse.py`), `work/gates/test-files.tsv`,
 `work/gates/test-132e222b.log` (`pytest --durations=0`), `work/gates/check-parts-132e222b.tsv`,
-`work/gates/scenario-units.md`, `work/gates/agents-figures.md` and `work/gates/whatif.md`.
+`work/gates/scenario-units.md`, `work/gates/agents-figures.md`, `work/gates/gate-records.md`
+(`02-gate-records.py`) and `work/gates/whatif.md`.
 
 ## What a CR spends in local gates today
 
@@ -50,9 +51,12 @@ The tests are the whole cost of `just check`. Slowest files: `test_release_rail`
 `test_stack_chain` 56, `test_carry_ship` 44, `test_writer_arrivals` 42, `test_release_carries` 40
 (summed time). The 10 slowest files hold 31 % of the test time, the 30 slowest 57 %.
 
-During a batch the runs are slower than on an idle machine (logs kept in the CR folders, batches 32
-and 33): `just check` median 4.0 min over 122 runs (max 64.0), dry run 6.8 over 80 (max 62.4),
-long gate 11.5 over 56 (max 29.3).
+**In a batch.** Times below are those each kept log states, not file times: pytest's for `just
+check` (lint not in it), the `took` line of a whole dry run, the long gate's wall time. Batches 32
+and 33: the tests of `just check` median 3.3 min over 123 runs (max 10.1), against 2.8 idle; the
+dry run 6.7 over 74 runs (max 22.8), not comparable with the idle 7.4 since those runs held 26 to
+35 cases; the long gate 11.5 over 52 runs (max 29.3). The start and end of a gate log in
+`01-timeline.md` are file times and only approximate.
 
 ## Candidate (a): the local Windows long gate
 
@@ -99,23 +103,23 @@ the path, mean 8.2 min per CR: 4.3 the Driver's, 3.8 the workers'.
 
 ## Candidate (b): a `just check` aimed at what the CR touches
 
-Two selection rules, replayed on the 233 archived CRs of batches 24 to 33 with their PR's files,
+Two selection rules, replayed on the 235 archived CRs of batches 24 to 33 with their PR's files,
 against today's test files:
 
 | rule | test time still run: median | mean | CRs still running 90 % or more | red test files it would have run |
 | --- | ---: | ---: | ---: | ---: |
-| `imports`: the changed test files, and those importing a changed module | 13 % | 35 % | 57 | 17 of 27 |
-| `package`: also those importing anything of the changed package | 65 % | 57 % | 98 | 21 of 27 |
+| `imports`: the changed test files, and those importing a changed module | 15 % | 36 % | 61 | 18 of 27 |
+| `package`: also those importing anything of the changed package | 66 % | 58 % | 102 | 22 of 27 |
 
 Missed by `imports`: `test_board` (CR-345), `test_triage_moves` (CR-437, 438, 459),
 `test_launch_modes` and `test_live_link` (CR-438), `test_serve_webui` (CR-491, 492),
-`test_host_pointers` (CR-538), `test_reload_rules` (CR-546).
+`test_host_pointers` (CR-538).
 
 **Minutes saved.** Applied to the workers' whole-suite runs only (the Driver's pre-push run and CI
-keep the whole suite): mean 9.2 min per CR, median 8.4; 8 min off the batch-33 median.
-Applied to the Driver's pre-push run too: about 3.3 min more, mean (5.0 min x 0.65).
+keep the whole suite): mean 9.1 min per CR, median 8.3; 8 min off the batch-33 median.
+Applied to the Driver's pre-push run too: about 3.2 min more, mean (5.0 min x 0.64).
 
-**Precision cost.** A selected run misses a share of what a whole run catches (10 of 27 red files
+**Precision cost.** A selected run misses a share of what a whole run catches (9 of 27 red files
 with `imports`). Where a whole run stays later (the Driver's pre-push run, CI on three OSes),
 nothing is lost for good: failures that nothing later would catch are 0. The price of a miss is
 one more round, which the inspection-rounds guard shows.
@@ -135,24 +139,42 @@ CI jobs on PR heads, batches 32 and 33, successful jobs:
 
 PR runs of batches 32 and 33: 156, of which 4 red.
 
-| local gate before the push | the CI job that repeats it | what CI does not cover | runs recorded (b32-33) | red | first to catch, and would CI have caught it | mean min on the path |
+| local gate before the push | the CI job that repeats it | what CI does not cover | records before the CR's first ship (red), b32-33 | records in all (red), b32-33 | the red records, and would CI have caught them | mean min on the path |
 | --- | --- | --- | ---: | ---: | --- | ---: |
-| `just check` | `check`, three OSes | nothing | 68 | 1 | CR-515: two screen-colour tests, from `NO_COLOR` set on the machine; CI would not see it, and it is no defect of the product | 5.0 |
-| `just eval-dry-run` | `eval-dry-run`, ubuntu only | Windows | 51 | 1 | CR-561: `dry_run.py` itself; the ubuntu job would have caught it | 7.0 |
-| long gate | `scenario`, ubuntu only | Windows | 30 | 7 | see (a) | 4.3 |
-| `just mod` | none | all of it | 4 | 0 | keep: nothing else runs it | under 0.1 |
+| `just check` | `check`, three OSes | nothing | 69 (1) | 76 (2) | CR-515: two screen-colour tests, from `NO_COLOR` set on the machine; CI would not see it, and it is no defect of the product. CR-569, after the first ship: a brief's byte cap; CI runs the same test | 5.0 |
+| `just eval-dry-run` | `eval-dry-run`, ubuntu only | Windows | 53 (1) | 59 (1) | CR-561: `dry_run.py` itself; the ubuntu job would have caught it | 7.0 |
+| long gate | `scenario`, ubuntu only | Windows | 11 (2) | 51 (11) | see (a) | 4.3 |
+| `just mod` | none | all of it | 4 (0) | 4 (0) | keep: nothing else runs it | under 0.1 |
 
-Batches 24 to 31, for the length of the view: `just check` 136 records, 1 red (CR-481, an import
-cycle that a test finds; CI runs the same test); dry run 29, none red.
+A record is a note of a CR's STATUS steps that states a gate's result, or the CLI's own `Long gate`
+step (`work/gates/gate-records.md`, rule in `02-gate-records.py`; one row each in
+`gate-records.tsv`). Not every run is noted, so these are no count of runs. Batches 24 to 31, for
+the length of the view: `just check` 171 records, 1 red (CR-481, an import cycle that a test finds;
+CI runs the same test); dry run 136, none red.
+
+Red runs of batches 32 and 33 that no record counts (told in other words, or only a kept log):
+
+- CR-517, CR-526, CR-538, CR-548, CR-576: `just check` red on a size, line or pointer test, three of
+  them after a rebase or restack. CI runs the same tests.
+- CR-567: `NO_COLOR` again.
+- CR-552: a Verifier's finding, a test that read files the local long gate had left behind. CI would
+  not see it; it is not the Driver's pre-push run.
+- CR-557: one-case dry runs on old code, red on purpose.
+
+The kept red logs of batches 24 to 31 were not read one by one.
 
 The dry run is four times slower here (443 s on the idle Windows machine) than on CI's ubuntu job
 (1.8 min).
 
 **Dropping the Driver's pre-push `check` and dry run** (CI becomes the gate): mean 12.0 min per CR,
-median 11.1; 15 min off the batch-33 median. **Precision cost:** no failure that nothing later
-would catch, in 119 recorded runs, if a Windows dry-run job is added to CI. Without that job, the
-Windows run of the dry run is lost. A red found by CI instead of locally costs one more CI run
-(at most 2 of 119 runs).
+median 11.1; 15 min off the batch-33 median. **Precision cost:** in the records and logs read for
+batches 32 and 33, the only red local runs that CI could not have met are the two `NO_COLOR` ones
+(CR-515, CR-567), if a Windows dry-run job is added to CI; CR-552's finding stays with the Verifier.
+Without that job, the Windows run of the dry run is lost. **Price:** a red found by CI instead of
+locally costs one more CI run. 7 CRs of 64 left such a red (CR-517, 526, 538, 548, 569, 576
+on `check`; CR-561 on the dry run), not all surely from the Driver's own run: at 15.7 min a run,
+about 1.7 min per CR on average, which the 12.0 does not take off. A red that left neither a note
+nor a log is not seen here.
 
 ## Two gate costs that cost no precision to cut
 
@@ -193,19 +215,47 @@ library: they could not move. What could leave with a split lies between 11 % an
 
 ### How many CRs touch those areas
 
-233 archived CRs, merged diffs: web client 25 (11 %), terminal client 9 (4 %), surface server 70
-(30 %), forge hub 40 (17 %), writer 8 (3 %), any of them 100 (43 %). Source changes in those
-areas only: 32 (14 %). So 57 % of CRs touch none.
+235 archived CRs, merged diffs: web client 26 (11 %), terminal client 9 (4 %), surface server 72
+(31 %), forge hub 41 (17 %), writer 8 (3 %), any of them 103 (44 %). Source changes in those
+areas only: 31 (13 %). So 56 % of CRs touch none. Of batch-33's 59 timed CRs, 43 touch none, 4
+change source there only and 12 do both.
 
 ### The comparison, and the answer
 
-- **The split, at most:** a CR touching none of them (57 %) would skip at best the "mostly" share,
-  about 0.74 min of a 2.8 min test run. Over 4.9 runs per CR that is about 2 min per CR on average,
-  plus under 2 min of CI wait. This is an estimate, and an upper one: about 4 min per CR.
-- **Lead A's targeted run** on the workers' runs alone gives 9.2 min per CR on average (median 8.4),
-  whatever the CR touches, with no new repository.
+`04-whatif.py` takes the split off the same batch-33 CRs as lead A (`work/gates/whatif.md`). It
+supposes that a CR of one project no longer runs the tests of the other. A CR touching none of the
+areas stops running the moved tests; a CR with source changes there only runs the moved tests alone,
+and of this repository's CI only the check jobs are left; a CR doing both gains nothing. It applies
+the shares to the whole test runs as measured in batches (19.2 min per CR) and shrinks the CI wait
+(18.0 min per CR) as the check jobs shrink.
+
+| share of test time that moves | what is counted | mean min off per CR | median | off the batch-33 median |
+| --- | --- | ---: | ---: | ---: |
+| 26.5 % (mostly of them) | tests and CI wait | 8.3 | 7.5 | 8 min (9 %) |
+| 26.5 % | and no dry run or long gate for a CR changing only those areas | 9.0 | 7.5 | 10 min (10 %) |
+| 11.0 % (of nothing else) | tests and CI wait | 4.9 | 3.1 | 4 min (4 %) |
+| 11.0 % | and no dry run or long gate for a CR changing only those areas | 5.6 | 3.1 | 4 min (4 %) |
+
+| kind of CR (26.5 %, all counted) | CRs of batch-33 | the split, mean min | lead A's targeted run, mean min |
+| --- | ---: | ---: | ---: |
+| touches none | 43 | 8.9 | 8.4 |
+| source changes in those areas only | 4 | 36.9 | 11.7 |
+| both | 12 | 0.0 | 10.6 |
+
+Batch-33 had fewer CRs touching those areas than batches 24 to 33 together. With the wider mix (56 %
+none, 13 % only, 31 % both) the same means give 9.9 min per CR on average. These are estimates, not
+bounds; the "only" mean rests on 4 CRs.
+
+- **Lead A's targeted run** on the workers' runs alone gives 9.1 min per CR on average (median 8.3),
+  8 min off the median, whatever the CR touches, with no new repository.
 - **Standing cost of the split (D4):** the API between two repositories becomes a versioned
   contract to keep, with two versions, two releases and two CIs.
 
-**Not recommended.** The share that could move is not large, and the targeted run already gives
-more.
+**Not recommended, but the gain is not small.** At its best the split gives about what the targeted
+run alone gives: a little less on batch-33's mean (9.0 against 9.1), a little more off its median
+(10 min against 8) and on the wider mix (9.9). At the share that surely can leave (11 %) it gives
+about half as much. D4 asks for a large share and for a gain that lead A does not already give: the
+share is 11 to 26.5 % of the test time, and lead A's first set takes three times the split's best off
+the median (30 min, `04-program.md`). For a CR that changes only those areas the split is worth much
+more than the targeted run, so the question is worth asking again if such CRs become most of the
+work. What the split would add on top of lead A is not computed: both cut the same minutes.
