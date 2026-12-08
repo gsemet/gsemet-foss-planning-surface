@@ -9,3 +9,9 @@
 2. Internal identifiers (CR number, batch name, `.agents/changes/` path): "Oui", they count as wording.
 3. The Inspector's round audit lightened the same way: "Oui".
 4. Form faults in proofs (a box left unchecked although its proof is recorded, a carried proof without its earlier SHA): "Simple formulation". They count as wording and do not block. This CHANGES the specification, which assumed they still fail. Wrong or unproven claims, missing gaps and Review items with no recorded pass still fail.
+
+## Answers to the spec critic's behaviour findings (2026-12-08)
+
+- Finding 4 (what the Driver reads before its first draft): the user did not choose; verbatim: "il y a peut etre trop de regle sur les PR, non ? de base les modele comme opus ou sonnet font deja d excelent PR. Donne moi la structure des regles et pkoi il y en a autant. propose d en supprimer et ne garder que ce qui  est necessaire pour des modeles comem opus ou sonnet". The scope is being reopened; the specification is on hold until the user decides.
+- Finding 6 (a recorded proof whose line shows no SHA): "Formulation".
+- Finding 7 (a project's own PR rules): "Non". A replacement there too, unless the project's rule itself says the fault refuses the PR.

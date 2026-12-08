@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Choose how a stack is delivered: continuous-stack or final",
-  "summary": "A stack batch is delivered continuous-stack (default: asked to merge the bottom part as soon as it is mergeable) or final (one ask when the whole stack is complete). Said at the go or during the batch, recorded, shown by status.",
+  "summary": "A stack batch is delivered continuous-stack (default: asked to merge as soon as a part is mergeable, even one PR) or final (one ask when everything is ready or nothing more can move, naming what is left out). Said at the go or during the batch, recorded, shown by status.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "ad7fca28c78df7d33e3900de16db0e64309463801d7254217640bc76fbcf5218",
-    "03-change-spec.md": "e6a6dc8bde16a34cb69c0556057615cc4e9d826964e6862de96a20ad7bfa54fa",
+    "02-answers.md": "44f00505cd0d905a384abed2577837ebfd8f8dd68da4e54510811362d95affc7",
+    "03-change-spec.md": "22e7070fb7192b67cadd995a84fd69f3212ae2751efba27c3503c831ca19cb64",
     "intake/request.md": "27168d311f62ce3fc3bbcd61f1dfbd293b14e482bf0a44c45389e662f7a2175a"
   },
-  "summarized": "2026-12-08T21:50:58Z"
+  "summarized": "2026-12-08T21:58:31Z"
 }
