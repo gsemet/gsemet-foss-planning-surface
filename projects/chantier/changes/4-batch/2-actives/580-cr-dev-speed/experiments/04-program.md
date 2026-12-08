@@ -91,7 +91,7 @@ None of these is ranked (D2).
 | Idle time inside a CR | Driver open doing nothing 2.5 min per CR (16 CRs); no agent of the CR 2.4 (7 CRs) | Is it worth finding what those CRs waited for? |
 | Blocked hand-backs | 8 of 63 CRs; 1.9 min per CR on average | Anything to change, or are those waits the owner's own? |
 | A stacked CR learns its base late | `ship` refuses, then the check, CI and the long gate run again (batch-33's retro: CR-516, 561, 562) | Should a CR be told its base before its pre-push gates? |
-| Flaky checks of the long gate | 6 of 11 red local runs of batches 32 and 33 were green again at the same head, at 11.7 min a run | Should the flaky checks get a CR of their own? |
+| Flaky checks of the long gate | 6 of 11 red local runs of batches 32 and 33 were green again at the same head; a long gate of those batches takes a median 11.5 min (52 runs) | Should the flaky checks get a CR of their own? |
 | A loaded machine | the tests of `just check`: 3.3 min median in a batch against 2.8 idle, 10.1 at most (123 kept logs, pytest's own time) | Is the number of slots worth measuring against the length of a gate? |
 | The owner's merge wait | median 294 min, outside the measure (D1) | None asked; stated so that it is not forgotten |
 
@@ -99,7 +99,7 @@ None of these is ranked (D2).
 
 | lever | why |
 | --- | --- |
-| the split of the web UI and the board | 8 to 10 min off the median at the larger share that could move, 4 at the smaller: about entry 3's gain at best and a third of the first set's, for a versioned API, two versions, two releases and two CIs; worth much more for the few CRs that change only those areas (`02-gates.md`) |
+| the split of the web UI and the board | those areas hold 6 to 14 % of a CR's gate and CI time (their share of the dry run and the long gate not measured); 8 to 10 min off the median at the larger share that could move, 4 at the smaller: about entry 3's gain at best and a third of the first set's, for a versioned API, two versions, two releases and two CIs; worth much more for the few CRs that change only those areas (`02-gates.md`) |
 | a faster model for some roles | at most about 3 min per CR, precision cost not measured (`03-agents.md`) |
 | shorter start briefs | well under half a minute per CR (`03-agents.md`) |
 | dropping the Windows long gate with nothing in its place | loses Windows coverage; two red runs stay unexplained |

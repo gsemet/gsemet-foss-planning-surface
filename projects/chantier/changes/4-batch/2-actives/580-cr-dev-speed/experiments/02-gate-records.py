@@ -105,7 +105,7 @@ def main() -> None:
             for r in sorted(other, key=lambda r: (r["batch"], r["cr"], r["at"]))]
     measure = json.loads((a.data / "measure.json").read_text(encoding="utf-8"))
     out += ["", "Kept logs of a red `just check` or dry run (any role's run):", "",
-            "| batch | CR | gate | log started (file time) | red test files |",
+            "| batch | CR | gate | log started (file time, approximate) | red test files |",
             "| ---: | --- | --- | --- | --- |"]
     for c in measure["crs"]:
         for g in c.get("gates", []):

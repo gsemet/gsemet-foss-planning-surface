@@ -56,7 +56,8 @@ check` (lint not in it), the `took` line of a whole dry run, the long gate's wal
 and 33: the tests of `just check` median 3.3 min over 123 runs (max 10.1), against 2.8 idle; the
 dry run 6.7 over 74 runs (max 22.8), not comparable with the idle 7.4 since those runs held 26 to
 35 cases; the long gate 11.5 over 52 runs (max 29.3). The start and end of a gate log in
-`01-timeline.md` are file times and only approximate.
+`01-timeline.md` are file times and only approximate, and so is which logs are listed under a CR,
+since they are picked by those times.
 
 ## Candidate (a): the local Windows long gate
 
@@ -91,9 +92,11 @@ batches 30 and 31 one check (`webui` on a running server prints `board already r
 on six CRs with CI green or absent; that it is a fault of the check or of the machine is an
 inference, not proved.
 
-**Minutes per CR.** Only a stack's top owes it, so most CRs of batch-33 pay little: 19 CRs hold a
-long-gate log between go and ready (median 20.6 min in those; the median over all CRs is 0). On
-the path, mean 8.2 min per CR: 4.3 the Driver's, 3.8 the workers'.
+**Minutes per CR.** Only a stack's top owes it, so most CRs of batch-33 pay little: about 19 CRs
+hold a long-gate log between go and ready (which logs fall there is told by file times, so the
+count is approximate). In those, the wall times the logs state add up to a median of about 12.0 min
+per CR (two logs state none and count as nothing); the median over all CRs is 0. On the path, from
+the host's records, mean 8.2 min per CR: 4.3 the Driver's, 3.8 the workers'.
 
 | narrowing | min saved per CR: mean | median | off the batch-33 median | precision cost |
 | --- | ---: | ---: | ---: | --- |
@@ -243,8 +246,21 @@ the shares to the whole test runs as measured in batches (19.2 min per CR) and s
 | both | 12 | 0.0 | 10.6 |
 
 Batch-33 had fewer CRs touching those areas than batches 24 to 33 together. With the wider mix (56 %
-none, 13 % only, 31 % both) the same means give 9.9 min per CR on average. These are estimates, not
-bounds; the "only" mean rests on 4 CRs.
+none, 13 % only, 31 % both) the same means give 9.9 min per CR on average for the split, and about
+9.5 for the targeted run. These are estimates, not bounds; the "only" means rest on 4 CRs.
+
+**Share of a CR's gate and CI time (D4's measure).** A batch-33 CR spends 67.7 min on average in
+local gates and in the Driver's CI wait. The web UI's and board's part of it, whatever the CR
+touches, and what the split takes off it:
+
+| share of test time that moves | their part of a CR's gate and CI time | what the split takes off it |
+| --- | ---: | ---: |
+| 26.5 % | 9.4 min, 14 % | 8.3 to 9.0 min, 12 to 13 % |
+| 11.0 % | 3.9 min, 6 % | 4.9 to 5.6 min, 7 to 8 % |
+
+"Their part" counts their share of the whole test runs and of the CI wait; their share of the dry
+run and of the long gate is not measured. At 11 % the split takes off more than their part, because
+a CR changing only those areas also stops running all the other tests.
 
 - **Lead A's targeted run** on the workers' runs alone gives 9.1 min per CR on average (median 8.3),
   8 min off the median, whatever the CR touches, with no new repository.
@@ -253,9 +269,10 @@ bounds; the "only" mean rests on 4 CRs.
 
 **Not recommended, but the gain is not small.** At its best the split gives about what the targeted
 run alone gives: a little less on batch-33's mean (9.0 against 9.1), a little more off its median
-(10 min against 8) and on the wider mix (9.9). At the share that surely can leave (11 %) it gives
-about half as much. D4 asks for a large share and for a gain that lead A does not already give: the
-share is 11 to 26.5 % of the test time, and lead A's first set takes three times the split's best off
-the median (30 min, `04-program.md`). For a CR that changes only those areas the split is worth much
-more than the targeted run, so the question is worth asking again if such CRs become most of the
-work. What the split would add on top of lead A is not computed: both cut the same minutes.
+(10 min against 8) and on the wider mix (9.9 against about 9.5). At the share that surely can leave
+(11 %) it gives about half as much. D4 asks for a large share and for a gain that lead A does not
+already give: the share is 6 to 14 % of a CR's gate and CI time (11 to 26.5 % of the test time),
+and lead A's first set takes three times the split's best off the median (30 min, `04-program.md`).
+For a CR that changes only those areas the split is worth much more than the targeted run, so the
+question is worth asking again if such CRs become most of the work. What the split would add on top
+of lead A is not computed: both cut the same minutes.

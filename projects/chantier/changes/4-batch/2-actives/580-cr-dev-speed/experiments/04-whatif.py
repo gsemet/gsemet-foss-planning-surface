@@ -268,6 +268,30 @@ def split() -> None:
         out.append(f"| {100 * moved:.1f} % | {what} | {statistics.mean(each.values()):.1f} |"
                    f" {statistics.median(each.values()):.1f} | {m:.0f} | {base - m:.0f} min"
                    f" ({100 * (base - m) / base:.0f} %) |")
+    # D4's measure: the part of a CR's gate and CI minutes that is those areas', whatever the CR
+    # touches; then what the split takes off, against the same minutes
+    def waited(p: dict[str, float]) -> float:
+        """A CR's gate and CI minutes: every local gate run by anyone, and the Driver's CI wait."""
+        return (sum(of(p, (*WORKERS, DRIVER), w) for w in (CHECK, NAMED, DRY, LONG))
+                + of(p, DRIVER, "CI wait"))
+
+    gate_ci = statistics.mean(waited(partition[cr]) for cr in totals)
+    out.extend(["", f"A CR's gate and CI time: {gate_ci:.1f} min on average (every local gate run on"
+                " its path, and the Driver's CI wait). Of it, what belongs to those areas (their"
+                " part of the whole test runs and of the CI wait; their part of the dry run and of"
+                " the long gate is not measured), and what the split takes off:", "",
+                "| share of test time that moves | those areas' part: min | share of gate and CI time"
+                " | taken off by the split: min | share of gate and CI time |",
+                "| ---: | ---: | ---: | ---: | ---: |"])
+    for moved in MOVABLE:
+        part = statistics.mean(
+            suite(partition[cr]) * moved
+            + of(partition[cr], DRIVER, "CI wait") * ci_saved(1 - moved, True) for cr in totals)
+        low, high = (statistics.mean(cut(cr, moved, wide) for cr in totals)
+                     for wide in (False, True))
+        out.append(f"| {100 * moved:.1f} % | {part:.1f} | {100 * part / gate_ci:.0f} % |"
+                   f" {low:.1f} to {high:.1f} | {100 * low / gate_ci:.0f} to"
+                   f" {100 * high / gate_ci:.0f} % |")
     targeted = next(c for k, _, c in LEVERS if k == "A2")
     by_kind = {k: statistics.mean(cut(cr, MOVABLE[0], True) for cr in totals if kind[cr] == k)
                for k in kinds}
@@ -280,10 +304,14 @@ def split() -> None:
                    f" {statistics.mean(cut(cr, MOVABLE[0], True) for cr in mine):.1f} |"
                    f" {statistics.mean(targeted(partition[cr], set()) for cr in mine):.1f} |")
     mix = {k: wider.count(k) / len(wider) for k in kinds}
+    targeted_mix = sum(
+        mix[k] * statistics.mean(targeted(partition[cr], set()) for cr in totals if kind[cr] == k)
+        for k in kinds)
     out.extend(["", f"Batch-33 had fewer CRs touching those areas than batches 24 to 33 together"
                 f" ({len(wider)} CRs: " + ", ".join(f"{k}: {100 * mix[k]:.0f} %" for k in kinds)
                 + "). With that mix and the means above, the split takes"
-                f" {sum(mix[k] * by_kind[k] for k in kinds):.1f} min off a CR on average; the mean of"
+                f" {sum(mix[k] * by_kind[k] for k in kinds):.1f} min off a CR on average, and the"
+                f" targeted run, weighted the same way, {targeted_mix:.1f} min; the mean of"
                 f" an 'only' CR rests on {sum(v == kinds[1] for v in kind.values())} CRs."])
     out.extend(["", "The split's figures are not added to the program's: both cut the same test"
                 " runs and CI minutes, so their sum would count minutes twice."])

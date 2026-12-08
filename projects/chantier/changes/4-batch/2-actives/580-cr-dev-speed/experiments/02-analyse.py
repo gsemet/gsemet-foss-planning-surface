@@ -324,7 +324,9 @@ def long_gate_report(data: Path, measure: dict) -> None:
         say(f"| {u} | {len(got)} | {med([x['seconds'] for x in got], 0)} |"
             f" {max(x['seconds'] for x in got):.0f} | {got[-1]['budget']:.0f} |"
             f" {sum(x['seconds'] > x['budget'] for x in got)} |")
-    say("", "Red local runs, and the CI `scenario` job at the same head:", "",
+    say("", "Red local runs, and the CI `scenario` job at the same head. `min` is the wall time the"
+        " log states; where it states none, the figure comes from the file times and is marked"
+        " approximate:", "",
         "| batch | CR | head | min | CI scenario at that head |",
         "| ---: | --- | --- | ---: | --- |")
     seen = defaultdict(int)
@@ -344,8 +346,9 @@ def long_gate_report(data: Path, measure: dict) -> None:
                     states += [j["conclusion"] for j in got if "scenario" in j["name"]]
             said = "red" if "failure" in states else "green" if states else said
         seen[said] += 1
-        say(f"| {c['batch']} | {c['cr']} | {g['head'][:7]} | {g.get('wall') or g['minutes']:.1f} |"
-            f" {said} |")
+        took = (f"{g['wall']:.1f}" if "wall" in g
+                else f"{g['minutes']:.1f} (approximate: file times)")
+        say(f"| {c['batch']} | {c['cr']} | {g['head'][:7]} | {took} | {said} |")
     say("", "Red local runs by what CI said: "
         + ", ".join(f"{k}: {v}" for k, v in sorted(seen.items())) + ".")
     total = sum(1 for _, g in logs if g["ok"] is not None)
