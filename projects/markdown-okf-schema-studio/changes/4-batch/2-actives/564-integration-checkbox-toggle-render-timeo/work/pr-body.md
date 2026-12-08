@@ -66,8 +66,8 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
       changed here: `test/integration/checkboxToggle.test.ts` (carries the markers) and
       `test/build/checkboxToggleRenderWait.test.ts` (new, listed as a verification method).
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just preflight` on Windows at the pushed head
-- [ ] Review: independent review at the pushed head
+- [x] Local gates: `just preflight` passes on Windows at 63e54cb
+- [x] Review: independent review approved at 63e54cb
 - [ ] CI green: pull request checks at the pushed head. The heavy run, with 30 of 30 rounds of the
       step alone and the three integration jobs, was green on its first attempt on this change
       before its last rebase and was not repeated
