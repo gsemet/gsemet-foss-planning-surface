@@ -1,0 +1,21 @@
+base 58c3cb41e82ab43b8830d24aeea8b38fd7e3f490: 20 of 216 test files selected
+skills/chantier/scripts/cli/tests/test_board_dashboard_client.py
+skills/chantier/scripts/cli/tests/test_board_design.py
+skills/chantier/scripts/cli/tests/test_board_graph_arrows.py
+skills/chantier/scripts/cli/tests/test_board_griller_client.py
+skills/chantier/scripts/cli/tests/test_board_help.py
+skills/chantier/scripts/cli/tests/test_board_history_client.py
+skills/chantier/scripts/cli/tests/test_board_inbox_design.py
+skills/chantier/scripts/cli/tests/test_board_phone.py
+skills/chantier/scripts/cli/tests/test_board_title_row.py
+skills/chantier/scripts/cli/tests/test_card_names.py
+skills/chantier/scripts/cli/tests/test_changed_tests.py
+skills/chantier/scripts/cli/tests/test_cli_stop.py
+skills/chantier/scripts/cli/tests/test_code_targets.py
+skills/chantier/scripts/cli/tests/test_command_names.py
+skills/chantier/scripts/cli/tests/test_eval_audit_readers.py
+skills/chantier/scripts/cli/tests/test_release_template_card.py
+skills/chantier/scripts/cli/tests/test_scenario_coverage.py
+skills/chantier/scripts/cli/tests/test_spawn_windows.py
+skills/chantier/scripts/cli/tests/test_store_reads.py
+skills/chantier/scripts/cli/tests/test_zz_verifier_new.py
