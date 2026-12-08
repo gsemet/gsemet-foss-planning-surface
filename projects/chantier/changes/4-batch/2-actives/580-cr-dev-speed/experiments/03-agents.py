@@ -67,6 +67,11 @@ LOOP = (r"\buntil\s|\bfor \w+ in \$\(seq|\bsleep \d|time\.sleep\(|ping -n \d+ 12
 DETACHED = r"[^&>]&\s*($|\n|echo)|\bnohup\b"
 
 
+# A test run that names what it runs (a file, a node, `-k`), against the whole suite.
+NAMED = (r"(\bpytest\b|\bjust\b[^|;&\n]*\btest\b)[^|;&\n]*"
+         r"(test_\w+\.py|::|\s-k[ =])")
+
+
 def tool_class(name: str, given: dict) -> str:
     if name in ("Bash", "PowerShell", "Monitor"):
         c = str(given.get("command") or "")
@@ -84,6 +89,8 @@ def tool_class(name: str, given: dict) -> str:
             ("git and forge", r"\bgit\s|\bgh\s"),
         ):
             if re.search(pattern, c):
+                if label == "just check or tests" and re.search(NAMED, c):
+                    return "named tests"
                 return label
         return "other shell"
     if name in ("Read", "Grep", "Glob", "Edit", "Write", "NotebookEdit"):
@@ -316,7 +323,7 @@ def partition(agents: list[dict], cr: dict) -> dict[str, float]:
     return got
 
 
-GATES = ("just check or tests", "eval-dry-run", "local long gate")
+GATES = ("just check or tests", "named tests", "eval-dry-run", "local long gate")
 
 
 def by_who(part: dict[str, float]) -> dict[str, float]:
@@ -342,7 +349,7 @@ def activity_tables(raw: dict[str, dict], crs: dict[str, dict]) -> None:
     for k, v in what.most_common():
         say(f"| {k} | {v / len(raw):.1f} | {100 * v / total:.1f} % |")
     say("", "## Local gates on a CR's path, mean minutes per CR by who ran them", "",
-        "| who | " + " | ".join(GATES) + " | all three |", "| --- |" + " ---: |" * 4)
+        "| who | " + " | ".join(GATES) + " | together |", "| --- |" + " ---: |" * (len(GATES) + 1))
     people = ["coder", "inspector", "verifier", "conflict resolver", "CR driver"]
     for who in people:
         got = [cell[(who, g)] / len(raw) for g in GATES]

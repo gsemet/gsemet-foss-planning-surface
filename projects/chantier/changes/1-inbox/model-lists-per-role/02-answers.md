@@ -25,3 +25,10 @@ Proposed table (Chief of Staff, corrected by point 8; not yet validated as a who
 | investigator, demo-explorer | Sonnet 5.5 | 4 Hydrogen | GPT-5.6 Luna |
 
 The exact identifier of "Astra" is not in the repository; Codex is disabled on this machine.
+
+9. model-lists-Q4: **The old per-host `fallback` list.** A: replaced by the per-role lists; a yaml that still holds `fallback` is refused with one line saying how to write it (2026-12-08).
+10. model-lists-Q5: **Grilled enough.** A: specify, for the running batch, after the restatement shown (the corrected table validated with it; GPT-6.1 Sol stands in the OpenAI column of the strong roles until "Astra"'s identifier is given; the rule becomes "no model outside the role's list, shipped or the user's"; CR-581's yes rule stays; no release holds CR-581 without this CR) (2026-12-08).
+
+Spec critic: yes, it touches the configuration format, every host and a base rule.
+
+Destination: running batch batch-34.
