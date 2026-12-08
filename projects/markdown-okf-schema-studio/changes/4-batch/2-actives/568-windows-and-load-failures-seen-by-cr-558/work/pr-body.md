@@ -41,11 +41,11 @@ Grade: 1. Test and harness code only.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): unit tests of the two new helpers; each reproduced suite step failed before and passes after.
+- [x] New or changed tests (they fail on the previous code): unit tests of the two new helpers; each reproduced suite step failed before and passes after.
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just preflight` passes on Windows at 8eed487 (static and security stages)
+- [x] Review: approved, committed as 8eed487
 - [ ] CI green
 
 ## Autonomous decisions
@@ -64,3 +64,5 @@ Taken by agents, not by the project owner:
 - The intermittent `ENOTEMPTY` removal failure was not reproduced, so its retries are not proven to fix it.
 - Some other suites still remove their folders without retries.
 - A killed extension host can leave suite fixture folders under the temporary folder.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
