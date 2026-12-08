@@ -61,9 +61,9 @@ No visual change. Pull requests list five `just check` jobs instead of three, an
 ## Test plan
 
 - [x] No behaviour change
-- [ ] Local gates
+- [x] Local gates at `51e4d8e`: `just check` passes on Windows (3850 passed, 39 skipped)
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `51e4d8e`
 - [ ] Verified
 - [ ] CI green
 

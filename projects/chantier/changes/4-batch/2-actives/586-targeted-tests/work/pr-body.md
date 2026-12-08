@@ -30,12 +30,16 @@ Grade: 1
 
 - A push after the first one is covered by CI, with no new whole local run: settled by the coordinating agent and reported to the user, who may change it.
 - `just test-changed` passes its arguments through, so both a base and `--list` work.
-- The `origin/main` default lives in the script only, not in the recipes.
-- A tests-folder file that is not a `test_*.py` file selects the whole suite, a data file or a file in a subfolder included.
+- The `origin/main` default lives in the script only, not in the recipes, so it is written once.
+- A tests-folder file that is not a `test_*.py` file selects the whole suite, a data file or a file in a subfolder included: the specification words it that way.
+- pytest runs as `python -P -m pytest`, which keeps the repository root off the import path, as with `just test`.
 
 ## Known gaps
 
 - The selection reads Python imports only: a change to the web client, a JSON or YAML file or a card selects no test beyond the ones that always run. The whole run before the first push and CI see the rest.
+- A test that reaches a changed module only through another source module is not selected.
+- A change to the package's own `__init__.py` selects none of its importers, as in the rule that was measured.
+- No test covers how the changed files are read from git (committed, staged, unstaged, untracked, renamed); it was checked by hand on a scratch clone.
 - A push after the first one has no whole local run before it; CI runs the whole suite on it.
 
 <details>
