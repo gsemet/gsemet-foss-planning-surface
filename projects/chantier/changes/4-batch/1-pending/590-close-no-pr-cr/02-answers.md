@@ -23,3 +23,7 @@ Destination: running batch batch-34.
 3. Evidence: the accepted path (hand-back, accept, `3-done`, `close`, cleanup) goes to `just scenario`, with its line in the scenario README's coverage list; `tests/` keeps refusals and readers (`AGENTS.md`, Tests).
 4. Say that a CR with no PR gets no archive copy in the code repository, whatever `Archive in the PR` says, and that `delivery.md` records it.
 5. Out of scope: remove the claim that another CR of batch-34 redraws the new end (answer 9).
+
+## User's correction after the spec (2026-12-08)
+
+The user was told of the limit that follows from the answer "Il refuse" (an item with a recorded PR, even closed, can never use `triage --done`) and answered: "oui ca me gene. il faut guider l agent pas trop le contraindre" (it bothers me: guide the agent, do not constrain it too much). The specification must be revised; the exact form is being asked.
