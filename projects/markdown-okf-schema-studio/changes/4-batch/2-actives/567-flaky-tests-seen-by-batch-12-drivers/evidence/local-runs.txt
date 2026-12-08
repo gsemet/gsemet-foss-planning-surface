@@ -44,3 +44,7 @@ run 17: STEP done: preview-editing (38731 ms)
 run 18: STEP done: preview-editing (39947 ms)
 run 19: STEP done: preview-editing (43817 ms)
 run 20: STEP done: preview-editing (109334 ms)
+
+Round 2, item 4 (clip-kit), Windows, Node v24.23.0, 20 runs in a row:
+  fnm exec -- node scripts/node-test.mjs cr567-clipkit docs/demo-video/clip-kit/lib/scenarioRepository.test.mjs
+  passed 20, failed 0 (exit code per run; 4 tests per run)

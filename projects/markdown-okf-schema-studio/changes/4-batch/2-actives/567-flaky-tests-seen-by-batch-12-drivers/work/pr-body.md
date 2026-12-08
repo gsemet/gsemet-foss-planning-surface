@@ -1,17 +1,17 @@
 ## Summary
 
-Five tests failed once each and passed on a rerun. This change fixes the ones whose cause the code
-shows and makes the others say what they saw the next time they fail. Only tests change: the
-extension behaves as before.
+Five tests failed once each and passed on a rerun. This change fixes three of them, whose cause the
+code shows, and makes the other two say what they saw the next time they fail. Only tests change:
+the extension behaves as before.
 
 ## Deliverables
 
 | Test | Result | What the code shows |
 | --- | --- | --- |
-| Save of an edit in a Restricted Mode window (`trust-001-s1-restricted-edit`) | Fixed: **test fault** | The test could read the file before the save wrote it |
+| Save of an edit in a Restricted Mode window (acceptance test) | Fixed: **test fault**, not a product bug | The test could read the file before the save wrote it |
 | Opening a relative link with a fragment (`preview-editing`) | Fixed | The test sent the link for a page the preview did not show yet |
 | `stock-coexistence` | Diagnostics only, no fix | Cause not shown |
-| `makeRepository` on Windows (feature clip kit) | Temporary folder removal is retried | No log of the original failure was kept |
+| `makeRepository` on Windows (feature clip kit) | Fixed: the folder removal is retried | The test removes a folder `git` has just written to, with no retry; no log of the original failure was kept |
 | Comment box in a container, Chromium (`commentInContainerInChromium`) | Diagnostics only, no fix | Cause not shown |
 
 **Restricted Mode save.** In VS Code 1.149.0, the main thread sends each content change to the
@@ -84,7 +84,7 @@ Grade: 1
 
 - [ ] New or changed tests: five test files. Locally on Windows, the Restricted Mode path passed 20
       times in a row. The link step passed 20 times in a row; with a forced 2 s render delay it fails
-      without the new wait and passes with it.
+      without the new wait and passes with it. The clip kit test file passed 20 times in a row.
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
 - [ ] Local gates:
@@ -93,8 +93,8 @@ Grade: 1
 
 ## Known gaps
 
-- The original failures of the two fixed tests were not reproduced, so it is not proven that they
-  came from the races described above.
+- The original failures of the three fixed tests were not reproduced, so it is not proven that they
+  came from the causes described above.
 - The local repeats of the link step are not runs of the whole unchanged test: the `real-input` step
   was left out and one other wait of the same step ("outside-root document-relative link") was
   replaced by a pause, because it times out on this Windows machine.
