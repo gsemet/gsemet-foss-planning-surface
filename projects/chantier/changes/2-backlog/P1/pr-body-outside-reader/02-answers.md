@@ -21,3 +21,9 @@
 The user, verbatim: "la sortie de la PR actuelle en fait est tres bonne je ne veux pas vraiment changer. Donc dans ta proposition, tout ce qui est defini doit etre gardé. par contre le internal reference doit etre sortie de la section details collasapble.  par contre peut etre que l on peut garder ce modele mais alleger quand meme les regles pour le remplir et laisser l agent de faire tout seul. montre moi ce que tu proposes de retirer dans la carte elle meme (un diff)"
 
 So: the template's sections all stay; "Internal references" moves out of the collapsed Details block; the rules for filling it are lightened and the agent is left to it. The diff is being shown; not yet approved.
+
+## The user on the diff of the card (2026-12-08)
+
+Verbatim: "la partie sur l inspection me semble un tout petit peu leger tu peux garder un certain nombre de point: langue, missing section (attention, je vois quil y a des section a none, un section vide ne doit pas apparaitre tout simplement), verifier que le ticket associé est bien present avec le bon verbe, le point 3 est a garder mais en allégés, les autres points aussi. peut etre la 9 tu peux l enlever. mais les check sont bien, fait en un version plus direct mais garde l essentiel de l existant"
+
+So: the Inspector keeps its checks, written more directly; an empty section does not appear at all (no "None" sections); the ticket and its verb are checked. A second draft of `prototypes/pr-template.proposed.md` is shown for approval.

@@ -13,3 +13,10 @@ Q1 to Q7: "Tout accepter" - every recommendation of the writer is accepted (lane
 ## Design review asked by the user (2026-12-08)
 
 "pour le design des vue chrono demande a un model fable de revoir et ameliorer". A Fable review writes design-review.md and prototypes/timeline.html; the specification is not final until its points are taken in or answered.
+
+## The design review's points (2026-12-08, `design-review.md`, `prototypes/timeline.html`)
+
+- Every point the review marks "visual/detail" goes into the specification.
+- D1, axis labels: "Heures" - clock time.
+- D2, a recorded batch pause over 30 minutes: "Repliée" - folded into a band. This replaces "pauses at their real width" of Q4.
+- D3, dark theme: "Pas ici" - none in this CR.

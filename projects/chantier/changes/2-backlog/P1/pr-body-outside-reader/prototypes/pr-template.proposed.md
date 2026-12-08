@@ -12,7 +12,7 @@ The default description of a CR's PR, written by the CR Driver and checked by th
 You know how to write a good PR: these are only what you cannot guess.
 
 - English, for a reader outside the team: no internal reference in the title or the body (CR, batch, round, `.agents/changes/` path, a chantier role as the doer of the work). Those go in "Internal references", last and outside the fold.
-- Keep the template's sections and their order; "None" rather than delete one. Human decisions (from `02-answers.md`) and Issues References (from the specification's `issue:` line, `Closes #<n>` unless the project's rules say otherwise) are left out when there is nothing to show; the ticket is named nowhere else, and you never comment on it.
+- Keep the template's order. A section with nothing to say is left out: no "None", no empty section. Issues References comes from the specification's `issue:` line (`Closes #<n>` unless the project's rules say otherwise); you never comment on the ticket. Human decisions comes from `02-answers.md`.
 - Claim only what is proven: name the SHA (seven characters) each proof judged, mark an unproven claim `**UNVERIFIED:**` and a passed-by proof `STALE`; a proof carried over a clean rebase reads `at <head7> (carried from <sha7>)`. The Review box stays unchecked until a pass is recorded with `$CHANTIER note`.
 - Known gaps lists what the PR leaves on purpose, every `**UNVERIFIED:**` claim included.
 - Screenshots are attached with the forge's own CLI (a link into a commit of the branch is lost at a restack).
@@ -30,7 +30,7 @@ To copy into `pr-body.md`:
 
 ## Issues References
 
-<!-- One line per source ticket; delete the section when there is none. -->
+<!-- One line per source ticket, with its closing verb. -->
 
 ## Deliverables
 
@@ -48,11 +48,11 @@ Grade: <!-- 1 | 2 | 3 -->
 
 ## Autonomous decisions
 
-<!-- Decisions taken without the user, with the reason; or "None". -->
+<!-- Decisions taken without the user, with the reason -->
 
 ## Known gaps
 
-<!-- What this PR leaves on purpose, with why; or "None". -->
+<!-- What this PR leaves on purpose, with why -->
 
 <details>
 <summary>Details</summary>
@@ -63,7 +63,7 @@ Grade: <!-- 1 | 2 | 3 -->
 
 ## Human decisions
 
-<!-- The user's decisions that shape the change; delete when none. -->
+<!-- The user's decisions that shape the change -->
 
 ## Impacts
 
@@ -87,7 +87,19 @@ Grade: <!-- 1 | 2 | 3 -->
 
 ## The audit
 
-The Inspector blocks on three things only: a claim that is false or has no proof; a known gap left out; the Review box checked with no recorded pass. Wording and form are never blocking: say the fix and go on. With a project template or PR rules, its sections filled as it asks.
+The Inspector checks:
+
+1. English, written for a reader outside the team.
+2. No section missing that has something to say, and none empty or "None".
+3. No internal reference or chantier role as the doer, outside Internal references.
+4. With an `issue:` line: each ticket is there with the right closing verb.
+5. Changes, Impacts and Deliverables match the diff: nothing claimed that is not done, nothing done left out; a structural change has a visual.
+6. Blast radius has one grade, explained.
+7. Autonomous decisions and Human decisions match the notes and `02-answers.md`: nothing dropped or invented.
+8. Known gaps holds every unproven claim and every gap left on purpose.
+9. Internal references is last, outside the fold.
+
+Blocking: a false or unproven claim, a gap left out, a decision invented or dropped, a missing ticket, the Review box checked with no recorded pass. The rest is a fix you name, never blocking. With a project template or PR rules, check its sections as it asks.
 
 ## A customised version
 
