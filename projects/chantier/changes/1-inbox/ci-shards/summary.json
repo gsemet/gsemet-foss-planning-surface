@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Split the Windows and macOS CI checks into two shards each",
+  "summary": "Specified, no open question: ci.yml runs the macOS and Windows checks as two pytest-split shards each (lint in shard 1), ubuntu unchanged; same tests, none lost; proof: shard ids add up, cold-cache local run, first CI run's counts and durations. For batch-34.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "836e5efc1256a80e39cea7499797b059f97d5b8889ec4f3ac9500e4edd59d835",
+    "02-answers.md": "0512fc190abbd622058f4c767a71cdabf80a2d384cfa1afd659702f081d6ddb3",
+    "03-change-spec.md": "9567c2742eef09a51b5c72847f17bd490fcc08e167d48f66fd5ca270238b7cf4",
+    "intake/request.md": "cce501d4c737ccb29ab9fcc3b140a0ab027102c42a8a664cd867380aab1c9802"
+  },
+  "summarized": "2026-12-08T20:31:19Z"
+}

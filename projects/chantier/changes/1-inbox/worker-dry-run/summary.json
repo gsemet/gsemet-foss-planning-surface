@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Leave the eval dry run to the Driver's pre-push run and to CI",
+  "summary": "Spec written: the Coder, Inspector and Verifier cards stop workers running checks asked only before the push or of CI; CONTRIBUTING and the eval README follow. 3 open questions: single-case runs, which output proves a kit change, who runs the CI-job cold-cache proof.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "72cb1f38f0bf42163b5988d3c56d0bbb954875311aeef9b4c9c9b1d35b32a557",
+    "02-answers.md": "361e45f7b05ce064981cfab89d25dbb2597cfb5c7527b2788945dae2662f704a",
+    "03-change-spec.md": "64b565466c954530a429a172e342caaf2bd575596c370b1a325dede86993d9d2",
+    "intake/request.md": "4f1ac1a501dc42ab0fb8e98ee4bce32983eceac651cb0c80b53706ca0affcebb"
+  },
+  "summarized": "2026-12-08T20:31:13Z"
+}

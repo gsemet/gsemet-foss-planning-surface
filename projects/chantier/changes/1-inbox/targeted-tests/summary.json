@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Workers test what they changed; the whole suite runs before the push",
+  "summary": "Workers run 'just check-changed', the lint and the tests importing what the CR changed, instead of the whole suite. The Driver's pre-push 'just check' and CI stay whole. Project rule, a script and recipes only; no card changes.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a3a583642ca32aa31af330eb83d77cd092d0433a070d5f4ead68ea06e942b600",
+    "02-answers.md": "0591f8f3a5b9abedf2800d150ac3baf6a0e2a4353b75a2caa7e91822a8d340c1",
+    "03-change-spec.md": "e6e2891c332af5be987ad9664d8d24e308b12acf62c717e7e17864bb062a6a9c",
+    "intake/request.md": "175877941ee4186198ba5c99fe1ac14558788a461ef4284df3ae9aefe01292f9"
+  },
+  "summarized": "2026-12-08T20:31:27Z"
+}
