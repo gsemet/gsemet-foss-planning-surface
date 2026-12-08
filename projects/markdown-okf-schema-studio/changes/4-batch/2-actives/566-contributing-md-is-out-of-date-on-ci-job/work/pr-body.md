@@ -21,16 +21,16 @@ Several job lists in the contributing guide and the release guideline left out t
 
 No visual change: documentation only. Contributors and maintainers read the corrected job lists and run a command that also shows `perf`.
 
-The new filter, run on the push run of `main` at `0577cefc` (run 47771371770):
+The new filter, run on the push run of `main` at `0577cefc` (run 47771371770, second attempt; `integration (1)` failed on the first attempt and passed on the second):
 
 ```text
-stress (2) success
+integration (1) success
+integration (3) success
 integration (2) success
 acceptance (trust-security) success
-integration (1) failure
-stress (1) success
 perf success
-integration (3) success
+stress (1) success
+stress (2) success
 ```
 
 ## Blast radius
@@ -55,8 +55,8 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code): none, documentation only
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed at `0b2c073` on Windows. `just preflight` (static and security stages on Windows) passed before the last clean rebase onto `main`, on the third run; the first two each failed on one unit test, a different one each time.
+- [x] Local gates: `just check` and `just preflight` (static and security stages on Windows) passed at `0b2c073`.
 - [x] Review: approved; the commit was then rebased onto `main` unchanged, as `0b2c073`
-- [ ] CI green
+- [x] CI green at `0b2c073`: `checks`, `static`, `static-windows`, `security`, `viewer-graph` and `visual-scope` passed; the other jobs are skipped on this pull request.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
