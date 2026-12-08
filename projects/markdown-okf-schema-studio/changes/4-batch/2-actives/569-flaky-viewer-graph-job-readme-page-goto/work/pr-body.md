@@ -43,13 +43,12 @@ Grade: 1
 ## Known gaps
 
 - No committed assertion checks which requests are aborted; the proof is the local run above.
-- In one local run on a machine at full CPU load, another test of the file, whose page is entirely local, hit the 30 s page load timeout; it passed on a rerun at lower load. This change does not address load.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): the changed test passes with the badge hosts unreachable, where the previous one timed out
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` and `just preflight` (static and security stages on Windows) passed at `377d7db`; `just ci-viewer-graph` passed on the same change before it was committed (25 tests, 25 pass).
-- [x] Review: approved; committed unchanged as `377d7db`
-- [x] CI green at `377d7db`: `checks`, `static`, `static-windows`, `security`, `viewer-graph` and `visual-scope` passed; the other jobs are skipped on this pull request.
+- [x] Local gates: `just check` and `just preflight` (static and security stages on Windows) passed at `5d5689d` (carried from `377d7db`); `just ci-viewer-graph` passed on the same change before it was committed (25 tests, 25 pass).
+- [x] Review: approved; the commit was then rebased onto `main` unchanged, at `5d5689d` (carried from `377d7db`)
+- [x] CI green at `5d5689d`: `checks`, `static`, `static-windows`, `security`, `viewer-graph` and `visual-scope` passed; the other jobs are skipped on this pull request. Before the rebase onto `main`, a run of the same change that also ran the jobs opening real VS Code windows passed: https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/48012325533
