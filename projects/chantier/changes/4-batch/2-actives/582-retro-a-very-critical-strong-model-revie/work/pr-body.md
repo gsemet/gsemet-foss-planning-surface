@@ -56,10 +56,10 @@ Users are offered fewer points after a retro, often none, and no recommendation 
 
 - [x] New or changed tests: No behaviour change in code
 - [x] Local gates at `a1069d7`: `just check` passed (3829 passed, 39 skipped)
-- [ ] Evidence: before at `132e222`, after at `a1069d7`: byte counts above; the printed brief and help topic
+- [x] Evidence: before at `132e222`, after at `a1069d7`: byte counts above; the printed brief and help topic
 - [x] Review: approved at `a1069d7`
-- [ ] Verified at `a1069d7`
-- [ ] CI green at `a1069d7`
+- [x] Verified at `a1069d7`
+- [x] CI green at `a1069d7`: `just check` (Linux, macOS, Windows), `just scenario` and `just eval-dry-run` (Linux)
 
 ## Internal references
 
