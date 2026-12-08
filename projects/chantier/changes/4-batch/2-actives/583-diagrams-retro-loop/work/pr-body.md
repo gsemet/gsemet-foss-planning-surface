@@ -10,7 +10,7 @@ All diagrams under `docs/` but the logo were audited against the base commit `07
 | --- | --- | --- |
 | `batch-flow` | changed: the retro critic and the Debugger | `skills/chantier/roles.yaml`, `references/topics/retro.md` |
 | `batch-flow-server` | changed: the retro critic and the Debugger; Drivers watch no events and the server sends them nothing | `skills/chantier/roles.yaml`, `AGENTS.md` |
-| `batch-lifecycle` | changed: at the pause, the critic checks the points against the sources and the kept ones are offered before any close | `references/topics/retro*.md`, `references/retro-critic.md`, `references/concepts.md` |
+| `batch-lifecycle` | changed: at the pause, the critic checks the points against the sources and the kept ones are offered before any close; "every CR merged, cancelled or abandoned" | `references/topics/retro*.md`, `references/retro-critic.md`, `references/concepts.md` |
 | `batch-modes` | no change: names no retro, model, host or missing role | `references/concepts.md`, `skills/chantier/roles.yaml` |
 | `batch-pace` | no change: an example of three batches, with nothing it should name | `references/concepts.md`, `skills/chantier/roles.yaml` |
 | `cr-folder-lifecycle` | changed: QA findings apart from kept retro points; two overflowing texts fixed | `references/topics/retro-route.md` |
@@ -57,6 +57,8 @@ Grade: 1. Documentation drawings and their text versions only; no code, card or 
 ## Known gaps
 
 - Ordered lists of models per role are not drawn: they do not exist on the base, where each role has one model.
+- In `cr-lifecycle-simple`, the only label by the retro line into the intake speaks of the GitHub issue, so the line can read as that route alone.
+- In `how-chantier-works`, the retro critic's "started by" arrow begins at the edge of the steering band, not at a mode's box.
 
 <details>
 <summary>Details</summary>
@@ -86,7 +88,7 @@ Readers of the documentation see the retro critic, the missing roles and T3 Code
 
 ## Internal references
 
-CR-583 diagrams
+CR-583 diagrams. The lists of models per role are the change `model-lists-per-role`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
