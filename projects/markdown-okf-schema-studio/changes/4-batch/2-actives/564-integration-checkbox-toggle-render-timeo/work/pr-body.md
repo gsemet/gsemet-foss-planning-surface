@@ -64,8 +64,8 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
       changed here: `test/integration/checkboxToggle.test.ts` (carries the markers) and
       `test/build/checkboxToggleRenderWait.test.ts` (new, listed as a verification method).
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `just check`
-- [ ] Review
+- [x] Local gates: `just check`, all 15 steps pass at 46d9340
+- [x] Review: independent review approved at 46d9340
 - [ ] CI green: including a heavy run with 30 rounds of the step alone
 
 ## Known gaps
