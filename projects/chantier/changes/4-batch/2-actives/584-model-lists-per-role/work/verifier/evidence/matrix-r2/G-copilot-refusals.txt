@@ -1,0 +1,27 @@
+$ chantier playbook
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:6: role "retro-critic": Copilot cannot start a named agent with a model (references/hosts/copilot.json, row "model-at-start"): remove "model" for retro-critic under hosts.copilot.roles, or name the model in your agent's own file
+[exit 2]
+
+$ chantier brief retro-critic --points <box>\cp\points.md
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:6: role "retro-critic": Copilot cannot start a named agent with a model (references/hosts/copilot.json, row "model-at-start"): remove "model" for retro-critic under hosts.copilot.roles, or name the model in your agent's own file
+[exit 2]
+
+# malformed
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": model "bad id" is not valid on Copilot: expected a model identifier, letters, digits and . _ : @ - with no space (not inherit)
+[exit 2]
+
+# inherit
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": model "inherit" is not valid on Copilot: expected a model identifier, letters, digits and . _ : @ - with no space (not inherit)
+[exit 2]
+
+# slash
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": model "a/b-1" is not valid on Copilot: expected a model identifier, letters, digits and . _ : @ - with no space (not inherit)
+[exit 2]

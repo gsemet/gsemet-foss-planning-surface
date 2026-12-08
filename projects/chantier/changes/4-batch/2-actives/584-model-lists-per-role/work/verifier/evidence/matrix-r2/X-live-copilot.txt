@@ -1,0 +1,48 @@
+# as opened
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier-coder
+model: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+# as opened
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=chantier-coder model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+# list written after open
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: (generic)
+model: gpt-9.9-nova (generic)
+escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+# list written after open
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=(generic) model=gpt-9.9-nova (generic) [repository] tools=(the caller's, not restricted) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+# list changed
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: (generic)
+model: gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) (generic) next=gpt-9.9-nova (generic)
+escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+# list changed
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=(generic) model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) (generic) next=gpt-9.9-nova (generic) [repository] tools=(the caller's, not restricted) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+# list removed
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier-coder
+model: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+# list removed
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=chantier-coder model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)

@@ -1,0 +1,52 @@
+# as opened
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+escalation: opus (claude-opus-5-5, Claude Opus 5.5)
+effort: medium
+[exit 0]
+
+# as opened
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=chantier:coder model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+# list written after open
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: opus (claude-opus-5-5, Claude Opus 5.5)
+escalation: opus (claude-opus-5-5, Claude Opus 5.5)
+effort: low
+[exit 0]
+
+# list written after open
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=chantier:coder model=opus (claude-opus-5-5, Claude Opus 5.5) [repository] effort=low [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+# list changed
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5)
+escalation: opus (claude-opus-5-5, Claude Opus 5.5)
+effort: medium
+[exit 0]
+
+# list changed
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=chantier:coder model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5) [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+# list removed
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+escalation: opus (claude-opus-5-5, Claude Opus 5.5)
+effort: medium
+[exit 0]
+
+# list removed
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=chantier:coder model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) escalation=opus (claude-opus-5-5, Claude Opus 5.5)

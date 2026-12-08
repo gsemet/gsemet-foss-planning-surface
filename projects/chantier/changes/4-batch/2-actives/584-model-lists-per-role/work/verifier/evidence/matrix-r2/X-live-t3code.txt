@@ -1,0 +1,52 @@
+# as opened
+$ chantier brief coder CR-101 --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: coder
+model: claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon skipped=gpt-6.1-sol (not offered)
+escalation: claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+effort: high
+[exit 0]
+
+# as opened
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=coder model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon skipped=gpt-6.1-sol (not offered) escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+# list written after open
+$ chantier brief coder CR-101 --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: coder
+model: antigravity/gemini-4-hydrogen
+escalation: claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+effort: low
+[exit 0]
+
+# list written after open
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=coder model=antigravity/gemini-4-hydrogen [repository] effort=low [repository] escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+# list changed
+$ chantier brief coder CR-101 --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: coder
+model: antigravity/gemini-4-neon next=antigravity/gemini-4-hydrogen
+escalation: claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+effort: high
+[exit 0]
+
+# list changed
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=coder model=antigravity/gemini-4-neon next=antigravity/gemini-4-hydrogen [repository] escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+# list removed
+$ chantier brief coder CR-101 --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: coder
+model: claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon skipped=gpt-6.1-sol (not offered)
+escalation: claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)
+effort: high
+[exit 0]
+
+# list removed
+$ chantier playbook --batch batch-01
+playbook: no chantier.yaml, the plugin's agents and models
+coder: agent=coder model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon skipped=gpt-6.1-sol (not offered) escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon skipped=gpt-6.2-astra (not offered)

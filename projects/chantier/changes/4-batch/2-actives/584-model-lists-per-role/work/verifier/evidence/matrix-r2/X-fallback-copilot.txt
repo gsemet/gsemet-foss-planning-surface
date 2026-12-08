@@ -1,0 +1,52 @@
+# fallback: [claude-opus-5.5]
+$ chantier playbook
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: [claude-opus-5.5]
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: [claude-opus-5.5]
+$ chantier brief foreman --epoch 1
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: [claude-opus-5.5]
+$ chantier brief retro-critic --points <box>\fb-co\points.md
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: default
+$ chantier playbook
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: default
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: default
+$ chantier brief foreman --epoch 1
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# fallback: default
+$ chantier brief retro-critic --points <box>\fb-co\points.md
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+$ chantier open <box>\fbo-co\proj\.agents\changes\1-inbox\one --default-branch main
+error: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
