@@ -68,7 +68,8 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just preflight` passes on Windows at 63e54cb
 - [x] Review: independent review approved at 63e54cb
-- [ ] CI green: pull request checks at the pushed head. The heavy run, with 30 of 30 rounds of the
+- [ ] CI green: at 63e54cb the pull request run is red in `viewer-graph`, on a site layout test
+      this change does not touch. The heavy run, with 30 of 30 rounds of the
       step alone and the three integration jobs, was green on its first attempt on this change
       before its last rebase and was not repeated
 
@@ -81,6 +82,8 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
   the host-only wait; it does not check the 30 s and 10 s bounds that the requirement note states.
 - The heavy CI run (30 rounds of the step, integration jobs) predates the last rebase of the
   branch.
+- The `viewer-graph` job of the pull request is red: the test of the README picture table times
+  out loading its page.
 - The local gate ran on Windows only, where the real-window stages are skipped.
 
 ## Autonomous decisions
