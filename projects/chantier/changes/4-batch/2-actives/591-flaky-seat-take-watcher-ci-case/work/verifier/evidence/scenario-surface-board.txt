@@ -1,0 +1,18 @@
+# surface-board unit at head 57ef230d661f05a8f93a0013dcab2a160de4648a (git status clean at the start)
+# command: python scenario/run_scenario.py --unit surface-board
+# cwd: <home>/Projets/chantier.worktrees/batch-34-CR-591
+# PYTHONPATH: -
+# platform: win32; 610 s
+
+         ok  surface-board (github): 395/395 checks, 609.5 s
+
+| unit | forge | checks | commands | seconds | budget | status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| surface-board | github | 395/395 | 821 | 609.5 | 780 | ok |
+
+wall time: 609.5 s
+sum of the units' seconds: 609.5 s
+transcript <home>\Projets\chantier.worktrees\batch-34-CR-591\scenario\results\scenario-20261209-003108-25488.md
+unit files <home>\Projets\chantier.worktrees\batch-34-CR-591\scenario\results\20261209-003108-25488
+
+exit code: 0
