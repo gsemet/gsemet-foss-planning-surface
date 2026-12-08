@@ -10,7 +10,7 @@ Nothing here is built or filed. The owner validates.
   a CR's path. Model time is under a fifth.
 - Five levers that keep every gate before the PR reach an estimated **32 %**: just over the
   target, with no margin to speak of.
-- With the CI-as-pre-push-gate lever (entry 4), the estimate is **43 %**.
+- With the CI-as-pre-push-gate lever (entry 4) added to those five, the estimate is **44 %**.
 - Faster models and shorter briefs give little. The split of the web UI and the board is not
   recommended.
 

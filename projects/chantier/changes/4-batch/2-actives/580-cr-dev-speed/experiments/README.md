@@ -4,10 +4,13 @@ Read [04-program.md](04-program.md) first. Then [01-timeline.md](01-timeline.md)
 baseline), [02-gates.md](02-gates.md) (lead A and the split) and [03-agents.md](03-agents.md)
 (lead D). Raw logs and data are in `../work/gates/`.
 
-Every script is read-only toward the repository, the planning folder and the forge (`gh` GET calls
-only). Placeholders: `<changes>` the project's changes folder in the planning surface, `<code>` a
-chantier checkout, `<data>` this CR's `work/gates`, `<here>` this folder, `<surface git>` the
-planning surface's git folder.
+No script changes a tracked file of the repository or writes on the forge (`gh` GET calls only):
+each writes its own report and data files. Placeholders: `<changes>` the project's changes folder
+in the planning surface, `<code>` a chantier checkout, `<data>` this CR's `work/gates`, `<here>`
+this folder, `<surface git>` the planning surface's git folder.
+
+Which CRs count: the records' merged CRs. batch-32's dropped CRs reached no PR; the two merged
+ones left out of the median are named under the first tables of `01-timeline.md`.
 
 ## The timeline, and the D6 proof on a later batch
 
@@ -38,6 +41,9 @@ the baseline in `04-program.md`.
 | `uv run --no-sync --project <code> python 03-agents.py --root <main checkout> --data <data> --record <changes>/5-archives/batches/batch-33.json --briefs <surface git>/chantier/briefs/chantier/batch-33` | `measure.json`; T3 Code's store (read-only) and the agents' transcripts on this machine; the batch's briefs | `agents-figures.md`, `agents.json`, `partition.json` |
 | `python 04-whatif.py <data>` | `measure.json`, `partition.json`, `forge-*.json`, `dry-run-cases-*.tsv` | `whatif.md` |
 
-`02-time-check.py` empties `<code>`'s mypy cache to time a cold run. `03-agents.py` only works on
+`02-time-check.py` empties `<code>`'s mypy cache to time a cold run. It replaces the checkout and
+home folders in its logs; the kept test and dry-run logs were also cleared, after the run, of the
+ids and paths that test fixtures hold and of the owner's handle (times and results untouched). A
+new run's logs need the same search before they are published. `03-agents.py` only works on
 the machine that ran the batch, while the host keeps its records: its figures cannot be rebuilt
 from the planning folder alone.

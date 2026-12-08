@@ -229,6 +229,10 @@ class Forge:
         found = self._load(path)
         if found is None:
             found = json.loads(gh(self.code, *args))
+            for row in found:  # a personal branch can carry a user name: the surface is public
+                for key in ("headRefName", "headBranch"):
+                    if str(row.get(key, "")).startswith("dev/"):
+                        row[key] = "dev/<name>"
             path.write_text(json.dumps(found), encoding="utf-8")
         return found
 
