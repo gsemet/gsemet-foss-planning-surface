@@ -23,7 +23,7 @@ isSameFilePath(editor.document.uri.fsPath, filePath);
 
 - `test/shared/pathIdentity.ts`: says whether two paths name the same file on a platform; used wherever a VS Code path is compared with a path built by Node.
 - `test/shared/removeFolders.ts`: folder removal with retries, used for launch folders and several suite fixtures.
-- Longer limits where only slowness was shown, measured with 64 busy processes added on 16 logical CPUs:
+- Longer limits where only slowness was shown, measured with 64 busy processes added on 16 logical CPUs, on the working tree before the commit:
   - Windows process list: 60 s (was 20 s). Without added load the test that reads it takes 2.5 s; under load it was cut at the 20 s limit, and with the new limit it passed in 16.6 s.
   - Whole hang dump on Windows: 3 minutes (was 60 s), so that the steps of a dump, the longer process list included, fit in it. This limit follows from the steps of a dump; no measurement shows how long a whole dump needs.
   - Each command of the check-runner tests: 600 s (was 120 s). Without added load the longest test of that file takes 15 s; under added load one command took 261 s (the number of busy processes was not recorded for that measurement).
@@ -31,7 +31,7 @@ isSameFilePath(editor.document.uri.fsPath, filePath);
 
 ## Impacts
 
-No visual change: only tests and the test harness change. On a Windows machine the integration and acceptance suites run to the end. A hung launch can now take up to 3 minutes to dump on Windows.
+No visual change: only tests and the test harness change. The reproduced Windows failures of the integration suites no longer occur; one other intermittent failure remains (see "Known gaps"). A hung launch can now take up to 3 minutes to dump on Windows.
 
 ## Blast radius
 
@@ -58,7 +58,9 @@ Taken by agents, not by the project owner:
 
 ## Known gaps
 
-- A whole `just check` with 64 added busy processes still fails after about 2 hours: 6 check-runner tests past the new 600 s limit, 3 visual-scope tests past their own limit, one watchdog test, three speed budgets and one process that could not start. The three reproduced test files passed under that load only when run on their own.
+- A whole `just check` with 64 added busy processes still fails after about 2 hours: 6 check-runner tests past the new 600 s limit, 3 visual-scope tests past their own limit, one watchdog test, three speed budgets and one process that could not start. The three reproduced test files passed under that load only when run on their own. These runs were made on the working tree before the commit.
+- Two `just check` runs started together on Windows, with no added load (at 8eed487, before a rebase): one passed, the other failed on one speed budget of the render worker tests (an aborted render settled in 60 ms, budget 50 ms), which this change does not touch. Every watchdog, run-end, process-list and check-runner test passed in both.
+- One of two Windows integration runs at 8eed487 stopped in the review comments suite with `EBUSY` while rewriting its fixture file just after a save; the second run passed to the end. This change does not touch that test, and it was not run on the base branch.
 - The extension's frontmatter name index can walk the top folders of `/tmp`: not addressed here.
 - "Extension host unresponsive with the whole temporary folder as workspace folder": not verified, not addressed here.
 - The intermittent `ENOTEMPTY` removal failure was not reproduced, so its retries are not proven to fix it.
