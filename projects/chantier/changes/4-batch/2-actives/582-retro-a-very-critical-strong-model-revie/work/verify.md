@@ -86,3 +86,23 @@ Command: `gh pr view 583 --json body,headRefOid,files`.
 PASS.
 
 VERIFIED
+
+## 8. Description pass, on the posted description (a1069d7)
+
+Short pass on the description alone, after the Evidence, Verified and CI boxes were ticked and the body posted. Sections 1 to 6 are carried from a1069d7: same head, evidence not rerun. Section 7's last bullet (unticked boxes) is superseded by this section.
+
+- Head: `git rev-parse HEAD` and `gh pr view 583 --json headRefOid` both `a1069d74e9818faabe9fac766842adb931e73888`; `git status --porcelain` empty; base `main`, draft, open.
+- Posted body: compared with `work/pr-body.md` (line endings normalised): `posted == pr-body.md: True`; `STALE: False UNVERIFIED: False images: False`.
+- Rendering: `gh api repos/gsemet/chantier/pulls/583 -H "Accept: application/vnd.github.html+json" --jq .body_html`: the sections, both tables, the `<details>` fold and six checked task boxes render; no image.
+- Diff: `git diff --stat origin/main...HEAD`: `retro-critic.md` and `topics/retro-route.md` only (`2 files changed, 6 insertions(+), 13 deletions(-)`), one commit a1069d74, as under Changes and Deliverables.
+- CI box: `gh pr checks 583`: `just check` ubuntu, macos, windows pass; `just scenario` and `just eval-dry-run` (ubuntu) pass. `gh api repos/gsemet/chantier/actions/runs/48129391618`: `a1069d74e9818faabe9fac766842adb931e73888 success`.
+- Verified box: `chantier log CR-582`: `driver verdict result=VERIFIED head=a1069d74e9818faabe9fac766842adb931e73888`.
+- Review box: same log: `r2 inspector approved at 132e222b`, `r2 approved at 132e222b, committed as a1069d74`.
+- Local gates box: section 6 (`3829 passed, 39 skipped`).
+- Evidence box: byte counts at both SHAs (section 1); the printed brief and help topic at a1069d7 (section 2, `verifier/evidence/`), as the specification's "Evidence" asks of the head. No printed brief or topic was captured at the base: "before" holds for the byte counts, the base text being the diff's (sections 3 and 4).
+- Known gaps, Human decisions (`02-answers.md` points 8 and 9: no model or configuration change, no backlog pass owed), no `issue:` line so no Issues References, the CR's name under Internal references only: consistent.
+- Not claimed by the description and not proved here: a local long gate `scenario` run (section 6).
+
+PASS.
+
+VERIFIED
