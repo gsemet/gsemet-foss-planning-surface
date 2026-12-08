@@ -58,8 +58,9 @@ gives 15 and 26 push runs of `main`, none failed or re-run, reproduced by the re
 **Limits the report states itself** (its header): no events (D8 not done, batch-33's journal is
 gone, so there is no copy of it in the folder); the go is the first dated STATUS step; a wait has a
 row only after a blocked hand-back, not at every gap; CR-523 (PR 492) has no step rows, having no
-ready hand-back; CR-562 is counted with no green CI at its head. The first and last ones aside,
-the claim's words "every CR" and "per wait" are met only within these stated limits.
+ready hand-back; CR-562 is counted with no green CI at its head; rows whose start and end are file
+times are marked approximate. So the claim's words "every CR" and "per wait" are met only within
+these stated limits.
 
 **Limits found that no report states** (they change no median):
 
@@ -69,7 +70,6 @@ the claim's words "every CR" and "per wait" are met only within these stated lim
 - The specification's section 2 asks the guards "per CR and in total". Rounds are given per CR;
   NOT VERIFIED verdicts only as a total and a mean: the per-CR tables show 26 of the 41 (verdicts
   after the first ready hand-back are not rows). Per-CR counts are in `measure.json` only.
-- The rows marked approximate use file times: they reproduce on this machine.
 
 ## Claim 2: each lead has minutes per CR and a traced precision cost. DOES NOT HOLD (at 132e222)
 
@@ -80,8 +80,8 @@ files: `gates-figures.md`, `test-files.tsv`, `gate-records.md`, `gate-records.ts
 `02-time-dry-run.py` (machine timings) and `03-agents.py` (reads the host's records);
 lead D's figures were read against `work/gates/agents-figures.md`.
 
-- **Lead A: holds.** Minutes per CR in `02-gates.md` and `whatif.md` (alone: 11, 8, 5, 5, 15, 8,
-  1 min off the batch-33 median); precision cost stated per candidate and traced to
+- **Lead A: holds.** Minutes per CR in `02-gates.md` and `whatif.md` (alone, in the program's order:
+  11, 8, 8, 15, 5, 5, 1 min off the batch-33 median); precision cost stated per candidate and traced to
   `gate-records.md` and `gates-figures.md` (for example `Of 27 red test files that still exist:
   imports would have run 18`; long gate `red: 39`, CI `green: 19, no CI run: 15, red: 5`).
 - **Lead D: holds, weakly.** Minutes: model time 18.8 min per CR (`agents-figures.md`), a faster
