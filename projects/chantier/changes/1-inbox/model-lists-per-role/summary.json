@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Model lists per role: Claude first, Gemini and OpenAI alternatives",
-  "summary": "Specified, critic fixes applied: each role ships an ordered model list (Claude, Gemini, OpenAI), replacing the fallback list; the next is taken when one is unavailable or limited; set in yaml, a new chantier models command or the board. 7 questions open.",
+  "summary": "Specified: each role ships an ordered model list (Claude, Gemini, OpenAI) replacing the fallback list; brief gives each start its model, next ones and effort, read live. The models command and board editor are a second CR. 1 question open: Copilot ids outside its catalog.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "42cc2b3821d19ba0df4cf4385f11fc19a5bebc936ec378ece13bc20832b7e016",
-    "02-answers.md": "27f5cc7fdd2511216b50cc2a5da1fd51819bf25b898b4aa724d7064b2e1db819",
-    "03-change-spec.md": "309f0b67397ec3391cf36516d00c9d6e2e9c9f705e3d30702a93fc8cdfc30941",
+    "02-answers.md": "37273adee20c1cabda9208736b41e46d4f2d80c292b0208bbeadc4701899eff6",
+    "03-change-spec.md": "0ce171d345e150af840588fa92c533f454b9f4b4f5dd77698dfc559468214ba3",
     "intake/request.md": "6336a6aaf84e026cfce7d28c423c1d5ff134e9517972a5af52eccb5ecb1f28b3"
   },
-  "summarized": "2026-12-08T18:01:33Z"
+  "summarized": "2026-12-08T18:16:32Z"
 }

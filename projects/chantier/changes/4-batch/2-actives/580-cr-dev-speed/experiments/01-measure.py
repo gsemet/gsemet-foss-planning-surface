@@ -165,7 +165,10 @@ def utc(stamp: float) -> dt.datetime:
 
 
 def gate_logs(folder: Path) -> list[dict]:
-    """The local gate runs a CR kept: kind, start (file creation), end (last write), result."""
+    """The local gate runs a CR kept: kind, start (file creation), end (last write), result, and
+    `own`, the minutes the log itself states (pytest's time for `just check`, the dry run's `took`
+    line, the long gate's wall time). `minutes`, from the file times, is only approximate: a file
+    written again keeps its first creation time."""
     runs = []
     for log in sorted((folder / "work").rglob("*.log")):
         text = log.read_text(encoding="utf-8", errors="replace").replace("\x00", "")
@@ -178,7 +181,7 @@ def gate_logs(folder: Path) -> list[dict]:
             if m := re.search(r"^result: (pass|FAIL)", text, re.M):
                 run["ok"] = m[1] == "pass"
             if m := re.search(r"^wall time: ([\d.]+) s", text, re.M):
-                run["wall"] = float(m[1]) / 60
+                run["wall"] = run["own"] = float(m[1]) / 60
             run["units"] = {
                 u[0]: {"seconds": float(u[1]), "budget": float(u[2]), "status": u[3].strip()}
                 for u in re.findall(
@@ -189,6 +192,8 @@ def gate_logs(folder: Path) -> list[dict]:
             continue
         elif re.search(r"ruff(@[\d.]+)? format --check", text[:3000]) and "pytest" in text:
             run["kind"] = "just check"
+            if times := re.findall(r"(?m)^[= ]*\d+ (?:passed|failed)\b[^\n]*? in ([\d.]+)s", text):
+                run["own"] = float(times[-1]) / 60
             if re.search(r"^error: recipe", text, re.M):
                 run["ok"] = False
             elif re.search(r"release-notes: .* ok", text):
@@ -196,6 +201,9 @@ def gate_logs(folder: Path) -> list[dict]:
         elif m := re.search(r"dry run: (\d+) of (\d+) cases as expected", text):
             run["kind"] = "eval-dry-run"
             run["ok"] = m[1] == m[2]
+            run["cases"] = int(m[2])
+            if times := re.findall(r"(?m)^\(took ([\d.]+) s\)", text):
+                run["own"] = float(times[-1]) / 60
         else:
             continue
         run["minutes"] = minutes(start, end)
@@ -465,7 +473,7 @@ def baseline_tables(batches: list[int], crs: list[dict], mains: dict[int, dict])
             out.append(line)
     out += ["", "## The three guards (D6)", "",
             "| batches | CRs with a PR | inspection rounds: total | mean | median |"
-            " NOT VERIFIED verdicts: total | of them on the description | per CR |"
+            " NOT VERIFIED verdicts: total | of them dated after the body was posted | per CR |"
             " CRs with a red run on main after their merge |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
     for name, _ in groups:
@@ -480,11 +488,39 @@ def baseline_tables(batches: list[int], crs: list[dict], mains: dict[int, dict])
             f" {statistics.median(rounds):.1f} | {nv} |"
             f" {sum(c.get('not_verified_description', 0) for c in g)} | {nv / len(g):.2f} |"
             f" {len(red)} of {checked}" + (f" ({', '.join(red)})" if red else "") + " |")
-    out += ["", "| batch | push runs of main | failed | re-run |",
+    out += ["", "A verdict counts as dated after the body was posted when it follows the CR's first"
+            " `closing: body posted` note. That is read from the times alone, not from what the"
+            " verdict refused; it is taken as a sign that the description was at issue.", "",
+            "| batch | push runs of main | failed | re-run |",
             "| --- | ---: | ---: | ---: |"]
     out += [f"| batch-{n} | {mains[n]['runs']} | {mains[n]['failure']} | {mains[n]['rerun']} |"
             for n in batches]
     return out
+
+
+def step_row_limits(batches: list[int], earlier: list[int], crs: list[dict]) -> list[str]:
+    """What this report has no step rows for, and the CRs counted as ready without a green CI."""
+    mine = [c for c in crs if c["batch"] in batches and c.get("kind") != "release"]
+    bare = [c["cr"] for c in mine if "rows" not in c]
+    red = [c for c in counted(mine) if not c.get("ci_green")]
+    out = ["What is missing, and one exception:", "",
+           "- No step rows: " + (", ".join(bare) if bare else "no CR of these batches")
+           + (" (no ready hand-back, so no end to cut the steps at)." if bare else ".")]
+    if earlier:
+        out.append(f"- No step rows in this report for batches {earlier[0]} to {earlier[-1]}: they"
+                   " are given as one line per batch (the trend table); the rows computed for their"
+                   " CRs are in `measure.json` only.")
+    if red:
+        done = counted(mine)
+        rest = [c["total"] for c in done if c.get("ci_green")]
+        names = ", ".join(f"{c['cr']} ({c['total']:.0f} min, head {c['head']})" for c in red)
+        out.append(
+            f"- Counted as ready with no green CI run at the head handed back: {names}. Its end is"
+            " the hand-back alone, which is not the specification's `ready` (the later of the"
+            f" hand-back and green CI). Without it the median is {statistics.median(rest):.1f} min"
+            f" over {len(rest)} CRs, against {statistics.median([c['total'] for c in done]):.1f}"
+            f" over {len(done)}.")
+    return [*out, ""]
 
 
 def cr_table(c: dict) -> list[str]:
@@ -504,9 +540,14 @@ def cr_table(c: dict) -> list[str]:
     for r in c["gates"]:
         if r["start"] <= c["ready"] and r["end"] >= c["go"] and r["minutes"] > 0.2:
             red = "" if r["ok"] is not False else ": red"
+            if "own" in r:
+                took, source = r["own"], ("gate log, its own time"
+                                          + (" (pytest's)" if r["kind"] == "just check" else "")
+                                          + "; start and end are file times, approximate")
+            else:
+                took, source = r["minutes"], "gate log, file times: approximate"
             out.append(f"| (inside the rows above) local {r['kind']}{red} | {hm(r['start'])} |"
-                       f" {hm(r['end'])} | {r['minutes']:.1f} | gate log, file times:"
-                       " approximate |")
+                       f" {hm(r['end'])} | {took:.1f} | {source} |")
     for r in c["ci_runs"]:
         out.append(f"| (parallel) CI at {r['head']}: {r['conclusion']}"
                    + (f", attempt {r['attempt']}" if r["attempt"] > 1 else "")
@@ -582,12 +623,17 @@ def main() -> None:
         " it was handed back at. Work done after that hand-back (a take-back, a later round) is"
         " not counted.",
         "- A step row is the time between two records and carries the name of the record that ends"
-        " it, so it also holds whatever else was done in between. After a blocked hand-back the"
-        " next row is a wait.",
+        " it, so it also holds whatever else was done in between. A note that states two gates"
+        " gives one row, named for the first.",
+        "- Waits have a row of their own only after a blocked hand-back. The specification asks for"
+        " one at every gap, and these records cannot give it: each holds one time, the end of a"
+        " step, and no start, so idle time between two records is inside the later step's row. For"
+        " batch-33, the idle time per CR as a whole is in 03-agents.md.",
         "- Gate log and CI rows overlap the step rows and are not added to them.",
         "- Medians count change CRs with a PR and a ready hand-back; release CRs are left out.",
         "",
     ]
+    out += step_row_limits(batches, earlier, crs)
     out += baseline_tables(batches, crs, mains)
     out += ["", "## CRs not counted", ""]
     skipped = [c for c in crs if c["batch"] in batches and c not in counted(crs)]

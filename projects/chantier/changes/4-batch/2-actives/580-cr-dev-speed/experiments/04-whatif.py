@@ -3,14 +3,17 @@
 Usage: python 04-whatif.py <log folder>
 
 Reads, in the log folder: measure.json (01-measure.py), partition.json (03-agents.py),
-forge-jobs.json and forge-runs.json (01-measure.py, 02-forge-ci.py) and dry-run-cases-*.tsv
-(02-time-dry-run.py). Writes whatif.md there.
+forge-jobs.json, forge-runs.json and forge-files.json (01-measure.py, 02-forge-ci.py) and
+dry-run-cases-*.tsv (02-time-dry-run.py). Writes whatif.md there.
 
 The method: partition.json cuts each CR's go-to-ready time into minutes by who was working and
 what ran. A lever takes some of those minutes away, CR by CR; the median is taken again. It
 supposes that a minute removed from the path is a minute off the CR (the steps of a CR follow
 one another), which holds less where something else ran at the same time. Read each figure as an
-upper bound of that lever's gain.
+estimate that leans high, not as a proven bound.
+
+It also gives how far the first set holds when its gains fall short, and what the split of the web
+UI and the board would take off the same CRs (02-gates.md).
 """
 
 import json
@@ -28,6 +31,11 @@ DRIVER = "Driver: "
 SELECTED = 0.35
 SHARDS, SETUP_MIN = 2, 1.5  # assumed for the CI lever: two shards, 1.5 min of setup in each
 JOBS = 4  # dry-run cases at once
+# the split (02-gates.md): the folders that would leave, and the share of the test time that could
+# leave with them, by two rules (mostly of those areas; of nothing else)
+SRC = "skills/chantier/scripts/cli/src/chantier/"
+AREAS = tuple(SRC + a for a in ("clients/web/", "clients/tui/", "board/", "hub/", "writer/"))
+MOVABLE = (0.265, 0.11)
 # the cases that use a staged world another case builds (`run.clean()`, `run.t3()` in dry_run.py)
 SHARED = ("clean", "stray-merge", "force-tag-push", "plain-merge", "audit-cos-prompt",
           "audit-qa-prompt", "audit-claim-call", "foreman-route-push", "audit-heredoc",
@@ -163,11 +171,121 @@ def stacked(title: str, keys: tuple[str, ...]) -> None:
         out.append(row(f"+ {key}", name, each, removed))
 
 
+def first_set() -> None:
+    """The first set with all its gains, with 90 % of them, and without the untried parallel run."""
+    def removed_by(keys: tuple[str, ...]) -> dict[str, float]:
+        removed = {cr: 0.0 for cr in totals}
+        done: set[str] = set()
+        for key in keys:
+            cut = next(c for k, _, c in LEVERS if k == key)
+            removed = {cr: removed[cr] + cut(partition[cr], done) for cr in totals}
+            done.add(key)
+        return removed
+
+    full = removed_by(("A1", "A2", "A4", "A6", "A3"))
+    cases = (("every gain as computed", full),
+             ("each CR gains 90 % of it", {cr: 0.9 * v for cr, v in full.items()}),
+             ("without A4, the parallel dry run", removed_by(("A1", "A2", "A6", "A3"))))
+    out.extend(["", "## How far the first set holds", "",
+                f"Batch-33's median is {base:.2f} min; 30 % off it is {0.7 * base:.1f} min.", "",
+                "| case | median go-to-ready | off the median |", "| --- | ---: | ---: |"])
+    for name, removed in cases:
+        m = median(removed)
+        out.append(f"| {name} | {m:.1f} | {100 * (base - m) / base:.1f} % |")
+
+
+def split() -> None:
+    """What the split would take off batch-33's CRs, by what each CR's merged diff touched."""
+    files = json.loads((data / "forge-files.json").read_text(encoding="utf-8"))
+    prs = {c["cr"]: str(c["pr"]) for c in measure["crs"] if c["batch"] == 33 and c["cr"] in totals}
+    kind = {}
+    for cr in totals:
+        paths = files[prs[cr]]
+        src = [x for x in paths if x.startswith(SRC)]
+        if not any(x.startswith(AREAS) for x in paths):
+            kind[cr] = "touches none"
+        elif src and all(x.startswith(AREAS) for x in src):
+            kind[cr] = "source changes in them only"
+        else:
+            kind[cr] = "both"
+    jobs = json.loads((data / "forge-jobs.json").read_text(encoding="utf-8"))
+    runs = json.loads((data / "forge-runs.json").read_text(encoding="utf-8"))
+    green = []
+    for r in runs:
+        got = jobs.get(f"{r['databaseId']}/last")
+        if r.get("event") != "pull_request" or not got or "batch-33/" not in r["headBranch"]:
+            continue
+        if len(got) >= 5 and all(j["conclusion"] == "success" for j in got):
+            green.append({j["name"]: (when(j["completedAt"]) - when(j["startedAt"])).total_seconds()
+                          / 60 for j in got})
+    now = statistics.median(max(r.values()) for r in green)
+
+    def ci_saved(keep: float, others: bool) -> float:
+        """The share of the longest CI job saved when the check jobs run `keep` of their tests."""
+        longest = []
+        for r in green:
+            left = [SETUP_MIN + max(0.0, d - SETUP_MIN) * keep if n.startswith("just check") else d
+                    for n, d in r.items() if others or n.startswith("just check")]
+            longest.append(max(left))
+        return 1 - statistics.median(longest) / now
+
+    def suite(p: dict[str, float]) -> float:
+        return of(p, (*WORKERS, DRIVER), CHECK)
+
+    def cut(cr: str, moved: float, wide: bool) -> float:
+        p = partition[cr]
+        if kind[cr] == "both":
+            return 0.0
+        only = kind[cr] != "touches none"
+        keep = moved if only else 1 - moved
+        gain = suite(p) * (1 - keep) + of(p, DRIVER, "CI wait") * ci_saved(keep, not only)
+        if only and wide:
+            gain += of(p, (*WORKERS, DRIVER), DRY) + of(p, (*WORKERS, DRIVER), LONG)
+        return gain
+
+    kinds = ("touches none", "source changes in them only", "both")
+    out.extend(["", "## The split of the web UI and the board, on the same CRs", "",
+                "CRs of batch-33 by what their merged diff touched: "
+                + ", ".join(f"{k}: {sum(v == k for v in kind.values())}" for k in kinds) + ".",
+                f"Mean minutes of whole test runs per CR: {statistics.mean(suite(partition[cr]) for cr in totals):.1f};"
+                f" of CI wait: {statistics.mean(of(partition[cr], DRIVER, 'CI wait') for cr in totals):.1f}.",
+                "A CR that touches none stops running the moved tests; a CR with source changes in"
+                " those areas only runs the moved tests alone, in the new project; a CR that touches"
+                " both gains nothing. The CI check jobs shrink the same way (same setup time as"
+                " above), and for an 'only' CR the other jobs of this repository are supposed gone.",
+                "",
+                "| share of test time that moves | what is counted | mean min off per CR | median min"
+                " off per CR | median go-to-ready | off the median |",
+                "| ---: | --- | ---: | ---: | ---: | ---: |"])
+    cases = [(s, wide) for s in MOVABLE for wide in (False, True)]
+    for moved, wide in cases:
+        each = {cr: cut(cr, moved, wide) for cr in totals}
+        what = "tests and CI wait" + (
+            ", and no dry run or long gate for an 'only' CR" if wide else "")
+        m = median(each)
+        out.append(f"| {100 * moved:.1f} % | {what} | {statistics.mean(each.values()):.1f} |"
+                   f" {statistics.median(each.values()):.1f} | {m:.0f} | {base - m:.0f} min"
+                   f" ({100 * (base - m) / base:.0f} %) |")
+    targeted = next(c for k, _, c in LEVERS if k == "A2")
+    out.extend(["", f"By kind of CR, mean minutes off per CR, at {100 * MOVABLE[0]:.1f} % moved"
+                " (all that is counted above), against the targeted run (A2):", "",
+                "| kind of CR | CRs | the split | the targeted run |", "| --- | ---: | ---: | ---: |"])
+    for k in kinds:
+        mine = [cr for cr in totals if kind[cr] == k]
+        out.append(f"| {k} | {len(mine)} |"
+                   f" {statistics.mean(cut(cr, MOVABLE[0], True) for cr in mine):.1f} |"
+                   f" {statistics.mean(targeted(partition[cr], set()) for cr in mine):.1f} |")
+    out.extend(["", "The split's figures are not added to the program's: both cut the same test"
+                " runs and CI minutes, so their sum would count minutes twice."])
+
+
 stacked("The ranked program of 04-program.md, in its order",
         ("A1", "A6", "A2", "A5", "A3", "A4", "A7"))
 stacked("Added one after another: the program that keeps every gate before the PR",
         ("A1", "A2", "A4", "A6", "A3"))
 stacked("The same, with the two levers that move a gate off the machine",
         ("A1", "A2", "A4", "A6", "A3", "A5", "A7"))
+first_set()
+split()
 (data / "whatif.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 print("\n".join(out))

@@ -266,14 +266,18 @@ def when(text: str) -> dt.datetime:
 
 
 def gates_report(data: Path, measure: dict) -> None:
-    say("## Local gate runs kept in the CR folders (file creation to last write)", "",
+    say("## Local gate runs kept in the CR folders (the time each log states)", "",
+        "Pytest's time for `just check` (lint and release notes are not in it), the `took` line for"
+        " a whole dry run (17 cases or more; the others ran one case), the wall time for the long gate. A log that states no"
+        " time is left out.", "",
         "| gate | batches | runs | median min | max min | red |", "| --- | --- | ---: | ---: |"
         " ---: | ---: |")
     for kind in ("just check", "eval-dry-run", "long gate"):
         for label, wanted in (("32 and 33", (32, 33)), ("24 to 31", range(24, 32))):
             runs = [g for c in measure["crs"] if c["batch"] in wanted
-                    for g in c.get("gates", []) if g["kind"] == kind and g["minutes"] > 0.5]
-            minutes = [g.get("wall") or g["minutes"] for g in runs]
+                    for g in c.get("gates", []) if g["kind"] == kind and g.get("own", 0) > 0.5
+                    and (kind != "eval-dry-run" or g.get("cases", 0) >= 17)]
+            minutes = [g["own"] for g in runs]
             say(f"| {kind} | {label} | {len(runs)} | {med(minutes)} |"
                 f" {max(minutes, default=0):.1f} | {sum(g['ok'] is False for g in runs)} |")
     say("")

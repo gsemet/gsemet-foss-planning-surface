@@ -18,8 +18,8 @@ The retro critic's instruction card states the bar once, as a goal with limits r
 
 | File (LF bytes) | `132e222b` | head |
 | --- | ---: | ---: |
-| `skills/chantier/references/retro-critic.md` | 1597 | 1594 |
-| `skills/chantier/references/topics/retro-route.md` | 2354 | 2348 |
+| `skills/chantier/references/retro-critic.md` | 1597 | 1590 |
+| `skills/chantier/references/topics/retro-route.md` | 2354 | 2350 |
 
 ## Blast radius
 
@@ -27,12 +27,13 @@ Grade: 1. Two Markdown instruction files; no code, configuration or model change
 
 ## Autonomous decisions
 
-- Room for the new text was made by removing words the files already say elsewhere (when the critic is started, what its brief holds) and by shortening sentences without changing their meaning, so that no file grows.
+- Room for the new text was made by removing words said elsewhere or not needed to judge (when the critic is started, what its brief holds, that it takes no work slot) and by shortening sentences, so that no file grows.
+- A point already covered by another point is still checked for, and the open issues searched for a point about chantier are those of the repository the plugin's manifest names.
 - An issue search by the critic is read-only and its words carry no project name, private path or code.
 
 ## Known gaps
 
-- The card says "chantier's open issues" without naming the repository: naming it did not fit without the file growing.
+None
 
 <details>
 <summary>Details</summary>
