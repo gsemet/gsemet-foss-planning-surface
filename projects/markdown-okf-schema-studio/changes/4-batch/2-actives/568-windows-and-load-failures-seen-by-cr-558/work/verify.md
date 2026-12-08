@@ -1,143 +1,171 @@
 # CR-568 verification
 
-Head: 8eed487566099ec58bf4db843359f1dcae574024
+Head: dc066d74d76570b70413c841275046313e1752c1
 
-Windows 11, 16 logical CPUs, 2026-12-08. "Worktree" is the CR's worktree. Logs named without a
-folder are in `work/verifier/`; `gates/` is `work/gates/` (the coder's logs). Username shown as
-`<user>`. All claims are judged at 8eed487 unless a line says `carried from`.
+Windows 11, 16 logical CPUs, 2026-12-08. Second judgment, after the move 8eed487..dc066d7 (base
+25536a1c to d4bf3d96, one resolved conflict). The previous judgment is kept in
+`work/verifier/verify-8eed487.md`. Logs named without a folder are in `work/verifier/`; `gates/` is
+`work/gates/`. Username shown as `<user>`.
 
-Verdict: `NOT VERIFIED`. The code fixes of items 1 to 4 and the targeted tests of item 5 hold.
-The failed claims are C10 (a whole `just check` under load) and C13 (the PR description).
+Verdict: `NOT VERIFIED`. C10 (a whole `just check` under load, the specification's evidence line) is
+the only claim left unmet. It is for the owner to accept or not. C13 (the PR description), which
+failed at 8eed487, now holds.
 
-## C0. Head and scope of the diff: holds (8eed487)
+## The move (dc066d7)
 
-`git rev-parse HEAD` in the worktree: `8eed487566099ec58bf4db843359f1dcae574024`;
-`git status --porcelain`: empty. `gh pr view 648`: `draft=true head=8eed4875...`.
-`git diff --stat origin/main...HEAD`: `34 files changed, 338 insertions(+), 105 deletions(-)`.
-`git diff --name-only ... | cut -d/ -f1 | uniq -c`: `34 test`, so no product code.
-`git diff -U0 origin/main...HEAD | grep -cE "^[+-].*@(implements|tests)_req"`: `0`.
+`git range-diff 25536a1c..8eed487 d4bf3d96..dc066d74`: one commit, the only difference is the wait
+"the relative Markdown link to open at its fragment" in `test/integration/previewEditing.test.ts`:
+the CR's `isSameFilePath(...)` condition followed by main's `.catch`.
+`git diff --stat 25536a1c d4bf3d96`: 6 test files (`scenarioRepository.test.mjs`,
+`trust-security.restricted.acceptance.ts`, `previewEditing.test.ts`, `stockCoexistence.test.ts`,
+`commentInContainerInChromium.test.ts`, `siteLayout.browser.test.ts`). No `src/`, no `test/shared`.
+`grep` in the three integration files of that list for direct `fsPath` comparisons: none (one
+`assert.equal(fs.readFileSync(document.uri.fsPath, ...))` reads the file, one `fs.rmSync(filePath)`
+removes a single file).
 
-## C1. Windows integration suite: passed on the second of two runs (8eed487)
+## C0. Head and scope of the diff: holds (dc066d7)
 
-`fnm exec -- npm run test:integration`, one window at a time.
+`git rev-parse HEAD`: `dc066d74d76570b70413c841275046313e1752c1`; `git status --porcelain`: empty.
+`git ls-remote origin`: the branch is at dc066d74, `main` at d4bf3d96.
+`gh pr view 648`: `headRefOid dc066d74...`, `isDraft true`, `mergeable MERGEABLE`.
+`git diff --name-only d4bf3d96 dc066d74 | cut -d/ -f1 | uniq -c`: `34 test`, so no product code.
+`git diff -U0 d4bf3d96 dc066d74 | grep -cE "^[+-].*@(implements|tests|accepts)_req"`: `0`.
+`git log --merges d4bf3d96..dc066d74`: empty.
 
-Run 1, FAILED (`integration.log`, 11:28:12Z to 11:35:54Z):
+## C1. Windows integration suite: parts 1 and 2 pass at dc066d7, part 1 on the second of two runs
+
+`npm run compile`, `npm run bundle` (exit 0), then
+`fnm exec -- node out/test/integration/run-tests.js --part <n>`, one window at a time.
+
+Part 2, with the resolved wait (`integration-part2-dc066d7.log`, 12:23:57Z to 12:31:00Z):
 
 ```text
-STEP done: scroll-sync-suite (118957 ms)
-STEP done: untrusted-suite (5505 ms)
-STEP failed: review-comments (3680 ms): EBUSY: resource busy or locked, open 'c:\Users\<user>\...\batch-12-CR-568\test\integration\fixtures\comments-ylCCxf\review.md'
-Exit code:   1
-RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; ...
-npm exit=1
+passed: real-input/insert-blocks-from-preview (3825 ms)
+STEP done: real-input (387693 ms)
+STEP done: preview-editing (31331 ms)
+Exit code:   0
+node exit=0
 ```
 
-The rest of trusted part 1, part 2 (real input, preview editing), standalone and reverse migration
-did not run. The failing call is `test/integration/reviewComments.test.ts:113`,
-`fs.writeFileSync(filePath, moved)`, just after `document.save()`.
-`git diff --name-only origin/main...HEAD -- test/integration/reviewComments.test.ts`: empty (the CR
-does not change it). Not run on the base: not shown red on the default branch.
+Part 1, run 1, FAILED (`integration-part1-dc066d7.log`, 12:32:05Z to 12:37:30Z; run because the base
+changed its `stock-coexistence` step):
 
-Run 2, same command, PASSED (`integration-2.log`, 11:36:44Z to 11:52:56Z). It is a second run and
-does not erase run 1.
+```text
+STEP done: stock-coexistence (2692 ms)
+STEP failed: review-comments (3635 ms): EBUSY: resource busy or locked, open 'c:\Users\<user>\...\test\integration\fixtures\comments-FtLOkP\review.md'
+Exit code:   1
+node exit=1
+```
+
+Part 1, run 2, same command, PASSED (`integration-part1-dc066d7-run2.log`, 12:37:47Z to 12:44:24Z).
+It is a second run and does not erase run 1.
+
+```text
+STEP done: stock-coexistence (2695 ms)
+STEP done: review-comments (16885 ms)
+STEP done: diff-preview-scroll (4413 ms)
+STEP done: lifecycle (1873 ms)
+STEP done: workspace-disposal (234 ms)
+Exit code:   0
+node exit=0
+```
+
+The `EBUSY` is the failure of 8eed487 again, at `fs.writeFileSync(filePath, moved)` of
+`reviewComments.test.ts` just after `document.save()`. It has now stopped 2 of my 4 Windows runs of
+this step (1 of 2 at each head). `git diff --stat d4bf3d96 dc066d74 -- test/integration/reviewComments.test.ts
+test/integration/trusted-suite.ts src`: empty. Not run on the base, so not shown red on `main`. The
+PR declares it (Known gaps).
+
+Part 3 (scroll sync, untrusted, standalone, reverse migration, reload), carried from 8eed487: the
+move changes nothing these launches run. `fnm exec -- npm run test:integration` at 8eed487, run 2
+(`integration-2.log`):
 
 ```text
 STEP done: scroll-sync-suite (118577 ms)
 STEP done: untrusted-suite (5580 ms)
-STEP done: review-comments (16913 ms)
-passed: real-input/insert-blocks-from-preview (3737 ms)
-STEP done: real-input (390245 ms)
-STEP done: preview-editing (31051 ms)
 STEP done: standalone-suite (919 ms)
 STEP done: reverse-migration-suite (727 ms)
 Exit code:   0
-RUNNER EXIT: every launch has ended but ProcessWrap x1 still held the process; ...
-npm exit=0
 ```
 
-## C2. Windows acceptance suite passes: holds (8eed487)
+## C2. Windows acceptance suite passes: holds (dc066d7)
 
-`fnm exec -- npm run test:acceptance` (`acceptance.log`, 11:53:20Z to 11:54:13Z):
+Judged again: the base changed the restricted acceptance test.
+`fnm exec -- node out/test/integration/run-tests.js --acceptance-only` (`acceptance-dc066d7.log`,
+12:31:15Z to 12:32:03Z):
 
 ```text
 ACCEPTANCE passed: trust-security.acceptance (trusted) in 13 s
 ACCEPTANCE passed: trust-security.restricted.acceptance (restricted) in 5 s
 ACCEPTANCE passed: trust-security.vsix.acceptance (vsix) in 29 s
-npm exit=0
+node exit=0
 ```
 
 ## C3. Item 1, drive-letter comparisons, "must remain blocked" included: holds
 
-Steps pass at 8eed487: C1 run 2 (scroll sync, standalone, preview editing).
-Helper tests at 8eed487 (`out/reports/check/unit.log` of C10's run A): `on Windows the drive letter
-compares without case`, `... both separators compare equal`, `... the case after the drive letter
-still counts`, `elsewhere paths compare as they are`, `no path names no file`, all passing.
+At dc066d7: `preview-editing` passes in a real window (C1, part 2), the resolved wait and both
+"blocked" checks included. `out/reports/check/unit.log` of the preflight run: `on Windows the drive
+letter compares without case`, `on Windows the case after the drive letter still counts` pass
+(6066 tests, fail 0).
 
-Before and forced failures, carried from afff576: coder's runs on that base before the commit.
+Before and forced failures, carried from 8eed487: the move changes neither those comparisons nor the
+helper. Coder's runs on the base (judged from `gates/`, made at afff576 before the commit):
 
 ```text
-gates/base-scroll.log            STEP failed: scroll-sync-suite (148037 ms): source editor targets the scroll fixture
-gates/base-standalone.log        STEP failed: standalone-suite (716 ms): Expected values to be strictly equal:
-gates/base-preview-editing.log   STEP failed: preview-editing (24701 ms): Timed out waiting for the outside-root document-relative link to open in VS Code.
-gates/forced-duplicate.log       STEP failed: preview-editing (19425 ms): a filename-stem link that became ambiguous must remain blocked
-gates/forced-symlink.log         STEP failed: preview-editing (18759 ms): a bundle link whose symlink escaped at click time must remain blocked
+gates/base-scroll.log            STEP failed: scroll-sync-suite: source editor targets the scroll fixture
+gates/base-standalone.log        STEP failed: standalone-suite: Expected values to be strictly equal:
+gates/base-preview-editing.log   STEP failed: preview-editing: Timed out waiting for the outside-root document-relative link to open in VS Code.
+gates/forced-duplicate.log       STEP failed: preview-editing: a filename-stem link that became ambiguous must remain blocked
+gates/forced-symlink.log         STEP failed: preview-editing: a bundle link whose symlink escaped at click time must remain blocked
+gates/anchor-delayed-before.log  STEP failed: scroll-sync-suite (120799 ms): false !== true
+gates/anchor-delayed-after.log   STEP done: scroll-sync-suite (140173 ms)
 ```
 
-Limits: that the old "blocked" checks passed with the file open follows from the code (Node-built
-upper-case drive path against `fsPath`), not from a run of the old code. The negative check of
-`untrusted-suite.ts` was not forced to fail.
-
-Anchor button (answer 6), carried from afff576: shown with an injected slow start only.
-`gates/anchor-delayed-before.log`: `STEP failed: scroll-sync-suite (120799 ms)`, `false !== true`
-in `runBlockNavigation`; `gates/anchor-delayed-after.log`: `STEP done: scroll-sync-suite (140173 ms)`.
+Limits as before: the negative check of `untrusted-suite.ts` was not forced to fail; the Anchor
+button failure was shown only with an injected slow start.
 
 ## C4. Item 2, "Timed out waiting for the first block": holds
 
-At 8eed487: `passed: real-input/insert-blocks-from-preview (3737 ms)` (C1 run 2).
-Before, carried from afff576: `gates/ri-t28-1.log`: `Timed out waiting for the first block to reach
-the buffer. Buffer: "# Incident review checklist\r\n\r\nFirst paragraph.\r\n"` (CRLF buffer);
-`gates/ri-t28-2.log`: `Exit code:   0`.
+At dc066d7: `passed: real-input/insert-blocks-from-preview (3825 ms)` (C1, part 2).
+Before, carried from 8eed487 (the move does not touch the real input suite): `gates/ri-t28-1.log`:
+`Timed out waiting for the first block to reach the buffer. Buffer: "# Incident review
+checklist\r\n\r\nFirst paragraph.\r\n"`; `gates/ri-t28-2.log`: `Exit code:   0`.
 
-## C5. Item 3, no EPERM after a forced launch timeout: holds (8eed487)
+## C5. Item 3, no EPERM after a forced launch timeout: holds
 
-`STUDIO_E2E_INSTANCE=run-cr568v1`, `STUDIO_LAUNCH_TIMEOUT_MS=25000`,
-`node out/test/integration/run-tests.js --scroll-only` (`forced-timeout.log`,
-`evidence/forced-timeout-temp.txt`):
+Carried from 8eed487: the move changes neither `run-tests.ts`, `test/shared` nor the launches'
+removals. `STUDIO_LAUNCH_TIMEOUT_MS=25000`, `node out/test/integration/run-tests.js --scroll-only`
+(`forced-timeout.log`):
 
 ```text
 LAUNCH TIMEOUT: scroll-sync-suite.js exceeded its 25000 ms deadline (STUDIO_LAUNCH_TIMEOUT_MS); ...
-runner exit code: 1                      (expected: the launch was forced to time out)
 studio-cr568v1-* folders in TEMP after: 0
-studio-* folders new since before the run:
 studio-* count before=40 after=40
+grep -c EPERM forced-timeout.log: 0
 ```
 
-`grep -cE "EPERM" forced-timeout.log`: `0`.
+At dc066d7 `grep -c EPERM` on the four new window logs: `0` each.
 
-## C6. A removal error is added, never replaces; removals retry: holds (8eed487)
+## C6. A removal error is added, never replaces; removals retry: holds (dc066d7)
 
-`out/reports/check/unit.log`, passing: `every folder is removed with its content`, `a removal retries
-before it fails`, `a folder that cannot be removed still fails, after the other folders were
-removed`, `after a failed suite the removal error is added to its failure, never replaces it`,
-`a fixture folder that cannot be removed fails the suite at its end, once`.
-The intermittent `ENOTEMPTY` was not reproduced (the PR says so).
+`out/reports/check/unit.log` of the preflight run: `a removal retries before it fails`, `after a
+failed suite the removal error is added to its failure, never replaces it` pass; `fail 0`. The
+intermittent `ENOTEMPTY` was not reproduced (the PR says so).
 
-## C7. Item 4, the reload suite no longer names /tmp: holds (8eed487)
+## C7. Item 4, the reload suite no longer names /tmp: holds
 
-`git grep -nE "[\"'\`]/tmp" -- test/integration test/shared`: three lines only:
-`qa210Replays.ts:268` (comment), `runIsolation.ts:57` (`shortTemporaryRoot()` value off Windows),
-`testProfile.ts:39` (comment). Base: `git grep -n studio-reload- origin/main` gives
-`reload-suite.ts:123: fs.mkdtempSync("/tmp/studio-reload-")`.
-`node out/test/integration/run-tests.js --reload-only` (11:54:56Z): exit 0;
-`out/reports/e2e/integration-manifest.json`: `"status": "passed"`, `"scope": "reload"`; the reload
-screenshot manifest: `"suiteResult": "passed"`. No `studio-reload-*` folder before or after.
-`unit.log`: `no real-window launcher or fixture of these suites names /tmp itself` passes.
-`C:\tmp` exists on this machine, so a failure of the old code without it was not demonstrated.
+At dc066d7: `git grep -nE "[\"'\`]/tmp" -- test/integration test/shared`: three lines only
+(`qa210Replays.ts:268` comment, `runIsolation.ts:57` the `shortTemporaryRoot()` value off Windows,
+`testProfile.ts:39` comment). `unit.log`: `no real-window launcher or fixture of these suites names
+/tmp itself` passes.
+The reload run, carried from 8eed487 (the move changes nothing it runs):
+`node out/test/integration/run-tests.js --reload-only`: exit 0; manifest `"status": "passed"`,
+`"scope": "reload"`. `C:\tmp` exists here, so the old code's failure was not demonstrated.
 
 ## C8. Item 5, the targeted tests fail under load before and pass after: holds
 
-Carried from afff576: coder's runs with 64 busy processes added, on the uncommitted tree before the
-commit 8eed487.
+Carried from 8eed487: the move touches none of these test files. Coder's runs with 64 busy processes
+added, at afff576 on the uncommitted tree:
 
 ```text
 gates/load-before-node.log       pass 20, fail 4
@@ -146,87 +174,91 @@ gates/pytest-load-before.log     2 failed, 16 passed in 379.30s
 gates/r1b-load-after-pytest.log  18 passed, 2 warnings in 1051.05s
 ```
 
-The figures in the PR body match the logs (`gates/`, quoted in `evidence/r2-proof.txt`): 2.5 s,
-cut at 20 s, 16.6 s, 261 s (260.7), 15 s (15.33). The 3-minute whole-dump limit is backed by no
-measurement, which the PR says.
-
 ## C9. Timeouts raised only where slowness was shown (answer 7): holds for the two measured limits
 
-As C8: process list (20 s to 60 s) and check-runner commands (120 s to 600 s) have a logged time
-and load; the load of the 261 s measurement was not recorded, which the PR says.
+Carried from 8eed487: same limits, same logs as C8 (`evidence/r2-proof.txt`): process list 2.5 s
+unloaded, cut at 20 s, 16.6 s with the 60 s limit; check-runner command 15 s unloaded, 261 s under
+load (load not recorded, as the PR says). The 3-minute whole-dump limit has no measurement, which
+the PR says.
 
 ## C10. Item 5, "the same load method, `just check` passes": NOT MET
 
-Under 64 busy processes, carried from afff576 (same reason as C8; not re-run, by my brief):
-`gates/r1b-check-load.log`: `check: total wall time 7210.2 s`,
-`check: FAILED (release-tests, requirements-lint, unit, security)`, `9 failed, 613 passed`.
-The PR declares it (Known gaps, Autonomous decisions). Answers 6 to 9 do not accept it: it is an
-agents' decision against the specification's evidence line.
-
-The specification's own example of load, at 8eed487: two `fnm exec -- just check` started together
-at 11:55:20Z, one in the worktree (A), one in my detached worktree of the same head after `just dev`
-(B), no busy processes added (CPU about 1% before).
+Carried from 8eed487: the move changes none of the failing tests' limits; no new load run, by my
+brief. `gates/r1b-check-load.log` (64 busy processes, afff576 tree):
 
 ```text
-A  check: total wall time 285.0 s   check: passed          exit 0
-   unit: tests 6066, pass 6063, fail 0, skipped 3          release-tests: 680 passed in 216.64s
-B  check: total wall time 284.1 s   check: FAILED (unit)   exit 1
-   unit: tests 6066, pass 6061, fail 1, skipped 4          release-tests: 680 passed in 205.99s
-   x an abort stops the render at once, and the next render gets a fresh worker
-     AssertionError: the aborted render settled after 59.96690000000126 ms
+check: total wall time 7210.2 s
+check: FAILED (release-tests, requirements-lint, unit, security)
+9 failed, 613 passed
 ```
 
-The failing test is `test/node-services/renderWorker.test.ts` (budget `settleMs < 50`, line 108 on
-origin/main), a speed budget the CR does not change
-(`git diff --name-only origin/main...HEAD -- <that file>`: empty). Not retried. The hang watchdog,
-run-end, process-list and check-runner tests passed in both.
+Also carried: two `fnm exec -- just check` started together at 8eed487, no added load
+(`check-concurrent-A.log`, `check-concurrent-B.log`): A `check: passed` (285.0 s); B
+`check: FAILED (unit)`, `an abort stops the render at once ...: the aborted render settled after
+59.96690000000126 ms` (budget 50 ms, `renderWorker.test.ts`, not changed by the CR).
 
-## C11. Linux heavy run: holds (8eed487)
+Not accepted by the owner in answers 6 to 9: the PR records it as an agents' decision (Autonomous
+decisions) and a Known gap. It is for the owner to accept or not.
 
-`gh run view 48048522854 --json status,conclusion,headSha,jobs`: `completed`, `success`,
-`8eed487566099ec58bf4db843359f1dcae574024`. `integration (1)`, `(2)`, `(3)`,
+## C11. Linux heavy run and PR checks: holds (dc066d7)
+
+`gh run view 48056630428 --json status,conclusion,headSha,attempt,jobs`: `completed`, `success`,
+`dc066d74d76570b70413c841275046313e1752c1`, attempt 1. `integration (1)`, `(2)`, `(3)`,
 `acceptance (trust-security)`, `stress (1)`, `(2)`, `static`, `static-windows`, `security`, `perf`,
 the four visual jobs, `viewer-graph`, `report`, `checks`, `gallery`: success. Skipped:
 `release-check`, `toc-loop`, `tag-release`, `release`, `pages`.
-`gh pr checks 648`: every check that ran passes.
+`gh pr checks 648`: exit 0, every check that ran passes (heavy-only jobs skipped on the PR).
 
-## C12. `just preflight` passes on Windows: holds (8eed487)
+## C12. `just preflight` passes on Windows: holds (dc066d7)
 
-`gates/preflight-8eed4875.log`, first line `8eed487566099ec58bf4db843359f1dcae574024`;
-`check: total wall time 162.4 s`, `check: passed`, `ci-static: passed`, `ci-security: passed`,
-`EXIT 0` (static and security stages only, as on Windows).
-`chantier handoff CR-568`: no long gate configured in `chantier.yaml`;
-note `before first push at 8eed487: fnm exec -- just preflight: pass`.
+`gates/preflight-dc066d7.log`, first line `dc066d74d76570b70413c841275046313e1752c1`:
 
-## C13. PR description: FAILS (8eed487)
+```text
+check: total wall time 163.2 s
+check: passed
+ci-static: passed
+security-scan: passed for commit dc066d74d76570b70413c841275046313e1752c1 (blocking findings 0, failures 0)
+ci-security: passed
+preflight: visual, viewer-graph, integration, acceptance, perf, report and gallery stages skipped on Windows; CI runs them
+EXIT 0
+```
 
-Holds: sections and order follow the pull request guidelines; no visual change, with its reason (C0:
-tests only); Review box supported by the handoff notes (`r2 inspector approved at afff576...`,
-`committed as 8eed4875 after rebase on 25536a1c`); preflight box (C12); "CI green" left unchecked.
+`chantier handoff CR-568`: no long gate in `chantier.yaml`; note `preflight passed at dc066d7`.
 
-Fails:
+## C13. PR description: holds (dc066d7)
 
-- Impacts says `On a Windows machine the integration and acceptance suites run to the end.`
-  (`gh pr view 648 --json body`). One of my two integration runs stopped at `review-comments` with
-  `EBUSY` (C1).
-- No mention of that `EBUSY` failure: searching the body for `EBUSY`, `review-comments`,
-  `renderWorker` and `abort` finds no line. The specification asks that a suite still red names its
-  failing step and why it is outside this change.
-- Known gaps lacks the `renderWorker` speed-budget failure under two concurrent checks (C10, run B);
-  it speaks only of the 64-process load.
-- The load figures name no SHA: they were measured before the commit (C8).
+`gh pr view 648 --json body`, against the four points that failed at 8eed487:
+
+- Impacts no longer says the suites run to the end: `The reproduced Windows failures of the
+  integration suites no longer occur; one other intermittent failure remains (see "Known gaps").`
+  Matches C1.
+- Known gaps names the failing step and why it is outside: `stopped in the review comments suite
+  with EBUSY while rewriting its fixture file just after a save ... This change does not touch that
+  test, and it was not run on the base branch.`
+- Known gaps names the `renderWorker` speed budget under two checks (`60 ms, budget 50 ms`,
+  `before the last rebase`). Matches C10.
+- The load figures say they were measured `on the working tree before the commit`.
+
+Also: `just preflight passes on Windows at dc066d7` (C12); `Review: approved, the conflict
+resolution of the last rebase included, at dc066d7` is supported by `chantier log CR-568`
+(`move 8eed487..dc066d7 (conflict) inspector approved at dc066d74...`); `no product code changes`
+(C0); no image, no `STALE`, no `UNVERIFIED` mark. `CI green` is still unchecked, which claims
+nothing (C11 shows it is green).
+
+Suggested, not blocking: the `EBUSY` bullet is true but dated "before the last rebase"; it happened
+again at dc066d7 (C1, 1 of 2 runs of part 1). Adding that would keep a reader from thinking it is
+gone.
 
 ## What is left to clear the verdict
 
-- PR body: correct the Impacts sentence; add the two observed failures to Known gaps (or fix them);
-  say the load figures were measured before the commit.
-- C10: the owner, or whoever steers the batch for the owner, accepts that `just check` does not pass
-  under load, or the CR is extended. No failure observed here is in code the CR changes.
+C10 only: the owner (or whoever steers the batch for the owner) accepts that a whole `just check`
+does not pass under load, or the CR is extended.
 
 ## Process
 
-One detached worktree at 8eed487 for run B (`verify-568-load`), removed with `git worktree remove`
-(exit 0, path gone). All my background tasks ended on their own; no process of either worktree is
-left running. No code edited, no image captured.
+No code edited, no commit, no worktree created, no image captured, no load run. One host background
+task (`bm7phm7l5`, integration part 2) ended on its own with exit 0; the other runs were in the
+foreground. Afterwards no `Code` or `node` process with this worktree in its command line was left
+(count `0`). No process was killed.
 
 NOT VERIFIED

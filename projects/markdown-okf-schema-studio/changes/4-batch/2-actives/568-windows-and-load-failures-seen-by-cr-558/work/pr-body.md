@@ -46,7 +46,7 @@ Grade: 1. Test and harness code only.
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just preflight` passes on Windows at dc066d7 (static and security stages)
 - [x] Review: approved, the conflict resolution of the last rebase included, at dc066d7
-- [ ] CI green
+- [x] CI green: checks of the pull request and a heavy run pass at dc066d7
 
 ## Autonomous decisions
 
@@ -60,7 +60,7 @@ Taken by agents, not by the project owner:
 
 - A whole `just check` with 64 added busy processes still fails after about 2 hours: 6 check-runner tests past the new 600 s limit, 3 visual-scope tests past their own limit, one watchdog test, three speed budgets and one process that could not start. The three reproduced test files passed under that load only when run on their own. These runs were made on the working tree before the commit.
 - Two `just check` runs started together on Windows, with no added load (before the last rebase): one passed, the other failed on one speed budget of the render worker tests (an aborted render settled in 60 ms, budget 50 ms), which this change does not touch. Every watchdog, run-end, process-list and check-runner test passed in both.
-- One of two Windows integration runs made before the last rebase stopped in the review comments suite with `EBUSY` while rewriting its fixture file just after a save; the second run passed to the end. This change does not touch that test, and it was not run on the base branch.
+- A Windows integration run can stop in the review comments suite with `EBUSY` while rewriting its fixture file just after a save: seen in one of two runs before the last rebase and again in one of two after it; the other run passed each time. This change does not touch that test, and it was not run on the base branch.
 - The extension's frontmatter name index can walk the top folders of `/tmp`: not addressed here.
 - "Extension host unresponsive with the whole temporary folder as workspace folder": not verified, not addressed here.
 - The intermittent `ENOTEMPTY` removal failure was not reproduced, so its retries are not proven to fix it.
