@@ -55,8 +55,8 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code): none, documentation only
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` passed at `bc4ec7e` on Windows (static and security stages), on the third run; the first two each failed on one unit test, a different one each time. `just check` also passed at `bc4ec7e`.
-- [x] Review: approved, committed as `bc4ec7e`
+- [x] Local gates: `just check` passed at `0b2c073` on Windows. `just preflight` (static and security stages on Windows) passed before the last clean rebase onto `main`, on the third run; the first two each failed on one unit test, a different one each time.
+- [x] Review: approved; the commit was then rebased onto `main` unchanged, as `0b2c073`
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
