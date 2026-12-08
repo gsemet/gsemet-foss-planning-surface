@@ -24,7 +24,7 @@ Grade: 2
 ## Autonomous decisions
 
 - "Check before you hand back", for work with no pull request, stays a local `just check`. Settled by the coordinating agent and reported to the user.
-- Some sentences of the Driver's and the Verifier's instruction files are tightened so that their size limits are not raised. The size limits of two help texts are raised to fit the exception.
+- Some sentences of the instruction files of the Driver and of the Verifier (the agent that proves the result) are tightened so that their size limits are not raised. The size limits of two help texts are raised to fit the exception.
 
 ## Known gaps
 
