@@ -54,20 +54,21 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
 ## Test plan
 
 - [x] New or changed tests: build tests for the stress plan, the runner launches, the launch deadline
-      and the parsed-file check; the migration test itself
-- [x] Requirements: verification note of the migration requirement, `just requirements-update`,
-      `just requirements-lint`
+      and the parsed-file check; the migration test itself (run by the gates and CI below, at 080168c)
+- [x] Requirements: verification note of the migration requirement; `just requirements-update` before
+      the rebase onto the current `main`, `just requirements-lint` at 080168c
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just preflight` (static and security stages on Windows); `just check` (unit 6030
-      passed, 8 skipped; security 116; release tests 617); 60 of 60 fresh launches of the migration
-      window on Windows (the old wait failed at round 29 of 30)
-- [x] Review: approved, committed as 9112ec4
-- [x] CI green at 9112ec4:
-      - pull request checks (run 47766532759);
-      - heavy run with `stress_scenarios=reverse-migration`, `stress_repeat=30` (run 47766554913):
+- [x] Local gates: at 080168c, `just preflight` (static and security stages on Windows; unit 6044
+      passed, 4 skipped; security 116; release tests 622). On Windows, before the rebase: 60 of 60
+      fresh launches of the migration window. Before the fix: the old wait failed at round 29 of 30
+- [x] Review: the change approved before the rebase onto the current `main`; the conflict resolution
+      of that rebase approved at 080168c
+- [x] CI green at 080168c:
+      - pull request checks (run 47953068411);
+      - heavy run with `stress_scenarios=reverse-migration`, `stress_repeat=30` (run 47953100897):
         `stress (1)` passed rounds 1 to 30 of 30; in all 30 the files already held the end state
         when VS Code reported it;
-      - heavy run with default inputs (run 47766559054): `integration (3)`, which launches the
+      - heavy run with default inputs (run 47953114833): `integration (3)`, which launches the
         migration window, is green, and no migration round ran in the stress shards
 
 ## Autonomous decisions
