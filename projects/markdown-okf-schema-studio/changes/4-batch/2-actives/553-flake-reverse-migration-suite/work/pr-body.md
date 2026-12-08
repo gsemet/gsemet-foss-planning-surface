@@ -53,6 +53,10 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
 
 ## Test plan
 
+The runs below that name 080168c are from before this change was stacked on two other test
+changes. That rebase had no conflict and left the patch unchanged; the pull request checks are
+green at 0cbf126, its head after the rebase. The real VS Code window runs were not repeated there.
+
 - [x] New or changed tests: build tests for the stress plan, the runner launches, the launch deadline
       and the parsed-file check; the migration test itself (run by the gates and CI below, at 080168c)
 - [x] Requirements: verification note of the migration requirement; `just requirements-update` before
