@@ -1,0 +1,22 @@
+# AFTER: head 57ef230d
+# command: python -m pytest -p no:cacheprovider -v skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+# cwd: <home>/Projets/chantier.worktrees/batch-34-CR-591
+# PYTHONPATH: -
+# platform: win32; 1 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- <home>\Projets\chantier.worktrees\batch-34-CR-591\.venv\Scripts\python.exe
+rootdir: <home>\Projets\chantier.worktrees\batch-34-CR-591
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, xdist-3.8.0
+collecting ... collected 5 items
+
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-False] PASSED [ 20%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-False-False] PASSED [ 40%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-True-False] PASSED [ 60%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-True-False] PASSED [ 80%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-True] PASSED [100%]
+
+============================== 5 passed in 0.52s ==============================
+
+exit code: 0

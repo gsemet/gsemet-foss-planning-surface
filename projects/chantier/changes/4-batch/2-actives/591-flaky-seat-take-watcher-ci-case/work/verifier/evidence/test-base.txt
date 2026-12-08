@@ -1,0 +1,44 @@
+# BEFORE: head 57ef230d's test file over base 99d463eb's src (hub/watch.py of origin/main)
+# command: python -m pytest -p no:cacheprovider -q --tb=line skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+# cwd: <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/scratch/b
+# PYTHONPATH: <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/scratch/b/skills/chantier/scripts/cli/src
+# platform: win32; 1 s
+
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+E   assert ['watch: forg...s now; ended"] == ["watch: the ...s now; ended"]
+      
+      At index 0 diff: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1' != "watch: the seat of proj is another session's now; ended"
+      Left contains one more item: "watch: the seat of proj is another session's now; ended"
+      Use -v to get more diff
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\591-flaky-seat-take-watcher-ci-case\work\scratch\b\skills\chantier\scripts\cli\tests\test_watch_stream.py:132: assert ['watch: forg...s now; ended"] == ["watch: the ...s now; ended"]
+E   AssertionError: assert ['watch: forg...r: refused 1'] == []
+      
+      Left contains one more item: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1'
+      Use -v to get more diff
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\591-flaky-seat-take-watcher-ci-case\work\scratch\b\skills\chantier\scripts\cli\tests\test_watch_stream.py:121: AssertionError: assert ['watch: forg...r: refused 1'] == []
+E   assert ['watch: forg...s now; ended"] == ['watch: forg...s now; ended"]
+      
+      At index 0 diff: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 2' != 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1'
+      Use -v to get more diff
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\591-flaky-seat-take-watcher-ci-case\work\scratch\b\skills\chantier\scripts\cli\tests\test_watch_stream.py:132: assert ['watch: forg...s now; ended"] == ['watch: forg...s now; ended"]
+E   AssertionError: assert ['watch: forg...r: refused 2'] == ['watch: forg...r: refused 1']
+      
+      Left contains one more item: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 2'
+      Use -v to get more diff
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\591-flaky-seat-take-watcher-ci-case\work\scratch\b\skills\chantier\scripts\cli\tests\test_watch_stream.py:121: AssertionError: assert ['watch: forg...r: refused 2'] == ['watch: forg...r: refused 1']
+E   assert ['watch: forg...s now; ended"] == ["watch: the ...s now; ended"]
+      
+      At index 0 diff: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1' != "watch: the seat of proj is another session's now; ended"
+      Left contains one more item: "watch: the seat of proj is another session's now; ended"
+      Use -v to get more diff
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\591-flaky-seat-take-watcher-ci-case\work\scratch\b\skills\chantier\scripts\cli\tests\test_watch_stream.py:132: assert ['watch: forg...s now; ended"] == ["watch: the ...s now; ended"]
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-False-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-True-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-True-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-True]
+5 failed in 0.51s
+
+exit code: 1

@@ -1,0 +1,46 @@
+# AFTER: probe_ask.py with head 57ef230d's src
+# command: python -m pytest -p no:cacheprovider -q -s skills/chantier/scripts/cli/tests/test_verifier_probe.py
+# cwd: <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/scratch/b
+# PYTHONPATH: <home>/Projets/chantier.worktrees/batch-34-CR-591/skills/chantier/scripts/cli/src
+# platform: win32; 2 s
+
+
+CASE own seat, refused: 1 line(s)
+    watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused
+.
+CASE no seat file, refused: 1 line(s)
+    watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused
+.
+CASE unreadable seat, refused: 1 line(s)
+    watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused
+.
+CASE session keyed none, seat another's, refused: 1 line(s)
+    watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused
+.
+CASE Foreman, seat another's, refused: 1 line(s)
+    watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused
+.
+CASE Foreman, seat another's, no server: 1 line(s)
+    watch: forge check not made: no live recorded server
+.
+CASE moved, refused: 0 line(s)
+.
+CASE moved, timeout: 0 line(s)
+.
+CASE moved, no live recorded server: 0 line(s)
+.
+CASE moved, server refused: 0 line(s)
+.
+CASE moved, merge found: 1 line(s)
+    watch: forge check: CR-1 https://github.com/o/r/pull/7 merged on the forge at t into main, not recorded: check the forge, then order merged CR-1 --epoch <n>
+.
+CASE moved, merge and unclaimed link: 1 line(s)
+    watch: forge check: CR-1 https://github.com/o/r/pull/7 merged on the forge at t into main, not recorded: check the forge, then order merged CR-1 --epoch <n>
+.
+CASE own seat, merge and unclaimed link: 2 line(s)
+    watch: forge check: CR-1 https://github.com/o/r/pull/7 merged on the forge at t into main, not recorded: check the forge, then order merged CR-1 --epoch <n>
+    watch: forge check not made: no connector reads https://x/1: chantier reads GitHub and GitLab
+.
+13 passed in 0.95s
+
+exit code: 0

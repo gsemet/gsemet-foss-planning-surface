@@ -1,0 +1,12 @@
+# scenario/run_scenario.py: base 99d463eb against head 57ef230d
+# command: python <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/verifier/scenario_ast.py <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/scratch/b/scenario/run_scenario.py scenario/run_scenario.py
+# cwd: <home>/Projets/chantier.worktrees/batch-34-CR-591
+# PYTHONPATH: -
+# platform: win32; 1 s
+
+check() calls: base 1294, head 1294
+check texts identical, in order: True
+plain server.json reads rewritten in base: 13; left in head: 0
+syntax trees identical once the reads are normalised: True
+
+exit code: 0

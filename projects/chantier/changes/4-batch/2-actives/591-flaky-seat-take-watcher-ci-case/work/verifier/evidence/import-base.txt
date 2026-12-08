@@ -1,0 +1,10 @@
+# which chantier the base run imports (base 99d463eb)
+# command: python -c import chantier.hub.watch as w; print(w.__file__); print('_ask' in dir(w.Watch))
+# cwd: <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/scratch/b
+# PYTHONPATH: <home>/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/591-flaky-seat-take-watcher-ci-case/work/scratch/b/skills/chantier/scripts/cli/src
+# platform: win32; 2 s
+
+<home>\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\591-flaky-seat-take-watcher-ci-case\work\scratch\b\skills\chantier\scripts\cli\src\chantier\hub\watch.py
+False
+
+exit code: 0

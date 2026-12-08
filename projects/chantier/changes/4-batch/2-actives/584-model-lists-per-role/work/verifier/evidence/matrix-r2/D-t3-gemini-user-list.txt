@@ -1,0 +1,103 @@
+$ chantier playbook --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+playbook: chantier.yaml, valid, host t3code
+board-griller: agent=board-griller model=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+coder: agent=coder model=antigravity/gemini-4-hydrogen next=antigravity/gemini-4-neon [repository] escalation=(none available) skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered) [repository]
+escalation: none of its models is available: claude-sonnet-5-5, gpt-6.1-sol
+conflict-resolver: agent=conflict-resolver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) escalation=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+cr-driver: agent=cr-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+debugger: agent=debugger model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) escalation=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+demo-explorer: agent=demo-explorer model=antigravity/gemini-4-hydrogen skipped=claude-sonnet-5-5 (not offered), gpt-5.6-luna (not offered)
+inspector: agent=inspector model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered)
+investigator: agent=investigator model=antigravity/gemini-4-hydrogen skipped=claude-sonnet-5-5 (not offered), gpt-5.6-luna (not offered)
+qa-driver: agent=qa-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+release-driver: agent=release-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+retro-critic: agent=retro-critic model=antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered) effort=medium
+spec-critic: agent=spec-critic model=antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered)
+spec-writer: agent=spec-writer model=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+stack-driver: agent=stack-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+verifier: agent=verifier model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered)
+foreman: model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+timing: T3 Code session: steering wake 30 min is above the cache TTL 5 min: each wake starts cold
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <box>/t3/proj.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <box>/t3/proj.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <box>/t3/proj.
+escalate: coder (none available); conflict-resolver antigravity/gemini-4-neon; debugger antigravity/gemini-4-neon
+[exit 0]
+
+$ chantier brief coder CR-101 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: coder
+model: antigravity/gemini-4-hydrogen next=antigravity/gemini-4-neon
+escalation: none of its models is available: claude-sonnet-5-5, gpt-6.1-sol
+effort: high
+[exit 0]
+
+$ chantier brief coder CR-101 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+error: role "coder": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief cr-driver CR-101 --lease 1 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+error: role "cr-driver": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief foreman --epoch 1 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+error: role "foreman": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief retro-critic --points <box>\t3\points.md --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+error: role "retro-critic": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief spec-writer <box>\t3\proj\.agents\changes\1-inbox\spec-me --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+error: role "spec-writer": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier playbook --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+playbook: chantier.yaml, valid, host t3code
+board-griller: agent=board-griller model=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+coder: agent=coder model=(none available) skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered) [repository] escalation=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+role "coder": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent's model
+conflict-resolver: agent=conflict-resolver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) escalation=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+cr-driver: agent=cr-driver model=(none available) skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered) [repository] effort=medium
+role "cr-driver": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent's model
+debugger: agent=debugger model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) escalation=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+demo-explorer: agent=demo-explorer model=antigravity/gemini-4-hydrogen skipped=claude-sonnet-5-5 (not offered), gpt-5.6-luna (not offered)
+inspector: agent=inspector model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered)
+investigator: agent=investigator model=antigravity/gemini-4-hydrogen skipped=claude-sonnet-5-5 (not offered), gpt-5.6-luna (not offered)
+qa-driver: agent=qa-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+release-driver: agent=release-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+retro-critic: agent=retro-critic model=(none available) skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered) [repository] effort=medium
+role "retro-critic": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
+spec-critic: agent=spec-critic model=antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered)
+spec-writer: agent=spec-writer model=(none available) skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered) [repository]
+role "spec-writer": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent's model
+stack-driver: agent=stack-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
+verifier: agent=verifier model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered)
+foreman: model=(none available) skipped=claude-sonnet-5-5 (not offered), gpt-6.1-sol (not offered) [repository] effort=medium
+role "foreman": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent's model
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+timing: T3 Code session: steering wake 30 min is above the cache TTL 5 min: each wake starts cold
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <box>/t3/proj.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <box>/t3/proj.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <box>/t3/proj.
+escalate: coder antigravity/gemini-4-neon; conflict-resolver antigravity/gemini-4-neon; debugger antigravity/gemini-4-neon
+[exit 0]
+
+$ chantier brief coder CR-101 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: coder
+model: inherit (inherit, Inherit parent thread)
+escalation: antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+effort: high
+[exit 0]

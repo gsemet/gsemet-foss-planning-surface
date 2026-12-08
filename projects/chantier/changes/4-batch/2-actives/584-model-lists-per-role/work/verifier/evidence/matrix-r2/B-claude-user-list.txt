@@ -1,0 +1,73 @@
+$ chantier playbook
+playbook: chantier.yaml, valid, host claude
+board-griller: agent=chantier:board-griller model=opus (claude-opus-5-5, Claude Opus 5.5)
+coder: agent=chantier:coder model=opus (claude-opus-5-5, Claude Opus 5.5) next=fable (claude-fable-5-2, Claude Fable 5.2) [repository] escalation=fable (claude-fable-5-2, Claude Fable 5.2) [repository]
+conflict-resolver: agent=chantier:conflict-resolver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+cr-driver: agent=chantier:cr-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
+debugger: agent=chantier:debugger model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+demo-explorer: agent=chantier:demo-explorer model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+inspector: agent=chantier:inspector model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+investigator: agent=chantier:investigator model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+qa-driver: agent=chantier:qa-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
+release-driver: agent=chantier:release-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
+retro-critic: agent=chantier:retro-critic model=opus (claude-opus-5-5, Claude Opus 5.5) next=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) [repository] effort=medium
+spec-critic: agent=chantier:spec-critic model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) [repository]
+spec-writer: agent=chantier:spec-writer model=opus (claude-opus-5-5, Claude Opus 5.5)
+stack-driver: agent=chantier:stack-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
+verifier: agent=chantier:verifier model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+foreman: model=opus (claude-opus-5-5, Claude Opus 5.5) next=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) [repository] effort=medium
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+On Claude Code this value acts only through your own Driver agent's file; the plugin's Drivers carry the shipped value.
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <box>/cc/proj.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <box>/cc/proj.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <box>/cc/proj.
+escalate: coder fable (claude-fable-5-2, Claude Fable 5.2); conflict-resolver opus (claude-opus-5-5, Claude Opus 5.5); debugger opus (claude-opus-5-5, Claude Opus 5.5)
+[exit 0]
+
+$ chantier brief retro-critic --points <box>\cc\points.md
+=== start (not part of the prompt)
+agent: chantier:retro-critic
+model: opus (claude-opus-5-5, Claude Opus 5.5) next=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+effort: medium
+[exit 0]
+
+$ chantier brief spec-critic <box>\cc\proj\.agents\changes\1-inbox\spec-me
+=== start (not part of the prompt)
+agent: chantier:spec-critic
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+[exit 0]
+
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: opus (claude-opus-5-5, Claude Opus 5.5) next=fable (claude-fable-5-2, Claude Fable 5.2)
+escalation: fable (claude-fable-5-2, Claude Fable 5.2)
+effort: medium
+[exit 0]
+
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: opus (claude-opus-5-5, Claude Opus 5.5) next=fable (claude-fable-5-2, Claude Fable 5.2)
+escalation: fable (claude-fable-5-2, Claude Fable 5.2)
+effort: medium
+[exit 0]
+
+$ chantier brief foreman --epoch 1
+=== start (not part of the prompt)
+model: opus (claude-opus-5-5, Claude Opus 5.5) next=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+effort: medium
+[exit 0]
+
+# model: default
+$ chantier brief retro-critic --points <box>\cc\points.md
+=== start (not part of the prompt)
+agent: chantier:retro-critic
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5)
+effort: medium
+[exit 0]

@@ -1,0 +1,7 @@
+$ chantier brief coder CR-101 --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2
+error: --offered and --provider are for T3 Code only: this host is Claude Code
+[exit 2]
+
+$ chantier playbook --provider claudeAgent
+error: --offered and --provider are for T3 Code only: this host is Claude Code
+[exit 2]
