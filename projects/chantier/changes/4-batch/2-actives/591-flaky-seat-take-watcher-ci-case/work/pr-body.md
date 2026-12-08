@@ -60,10 +60,10 @@ A session that loses the seat no longer reads a forge-check failure it can do no
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates:
+- [ ] New or changed tests (they fail on the previous code): the five cases of `test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line`
+- [x] Local gates at `57ef230`: `just check` (3870 passed, 39 skipped) and `just eval-dry-run` (35 of 35) pass
 - [ ] Evidence: before and after
-- [ ] Review:
+- [x] Review: approved at `57ef230` (carried from `21224b9`)
 - [ ] Verified
 - [ ] CI green
 
