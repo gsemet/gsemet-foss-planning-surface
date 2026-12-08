@@ -6,3 +6,6 @@ Answers first given while grilling the retro critic (its `retro-bar-Q5` to `Q8`,
 2. retro-bar-Q6: its own CR, the retro critic's CR stacked above it.
 3. retro-bar-Q7: **Shape.** B: a list of models written role by role, not strength levels.
 4. retro-bar-Q8: **When the next model is taken.** A: when the one before is not available on the host, or a limit refuses it; `playbook` shows the one chosen.
+5. model-lists-Q1: **Who picks the Gemini and OpenAI models.** A: the Chief of Staff proposes a role by role table, the user corrects it before the specification (2026-12-08).
+6. model-lists-Q2: **A CLI command.** B: add one, to read and set the model lists (2026-12-08).
+7. model-lists-Q3: **The user's own list.** A: it replaces the shipped one; if none of its models is available, chantier stops and says so (2026-12-08).
