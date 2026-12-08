@@ -1,114 +1,140 @@
-# CR-564 verification (pass 2: the posted description)
+# CR-564 verification (pass 3: the move to 1951810)
 
-Head: 46d93401041a2e2d82abcf58261d8f3e235c0266
-Base: 0577cefc20b2296e6a1da14a7c60d6bb57009ce7 (origin/main, parent of the head)
+Head: 1951810e6a0f066c1b1e6f4df24a84100825963a
+Base: 361fdbf884ceab2580fef3460f7c142f8bb5e63e (branch of CR-565)
+Previous judgment: 46d93401041a2e2d82abcf58261d8f3e235c0266 on 0577cefc (`verifier/verify-pass2-46d9340.md`,
+`verifier/verify-pass1.md`)
 PR: https://github.com/gsemet/markdown-okf-schema-studio/pull/638 (draft)
 
-Result: VERIFIED. The one failed claim of pass 1 (D1) is fixed in the posted description, and every
-other line changed since holds. Same head as pass 1: no code, test or requirement change. CI is not
-green (`viewer-graph` red on the pull request run); the description says so and leaves the box
-unchecked.
+Result: VERIFIED, for the code at the head. The posted description is stale (list at the end) and
+gets its own pass. No local `just preflight` pass exists at this head; the Driver runs it after this
+verdict. No unit suite, preflight, gate or CI dispatch was run here.
 
-All claims are judged at 46d9340. Pass 1 is kept whole in `verifier/verify-pass1.md`. No suite, gate
-or CI run was run, re-run or dispatched in this pass. `<work>` is the CR's `work/` folder.
+`<work>` is the CR's `work/` folder, `<wt>` the CR worktree.
 
-## What changed in the description (46d9340)
+## The move (1951810)
 
-`gh pr view 638 --json body --jq .body | tr -d '\r' | diff <work>/verifier/pr-body-posted.md -`
-(the file is pass 1's copy): five hunks only: line 35 (30 CI rounds), line 43 (D1), line 67 (Local
-gates), line 69 (CI green), two bullets added after line 77 (Known gaps). Judged below as P1 to P5.
-The posted body equals `<work>/pr-body.md` but for one trailing blank line (`diff` -> `96d95`).
+M1. The CR's own change is the same, plus one blank line.
+- `git range-diff 0577cefc..46d93401 361fdbf8..HEAD`: commit 1 differs only in the surrounding
+  context of `requirements/tiers/log.md` (and the blank line after its entry now being context);
+  commit 2 is new: `1951810e docs: restore the blank line before a requirements log entry`.
+- `git diff --stat` old and new: the same five files, `65 insertions(+), 9 deletions(-)`; the sha1 of
+  the added and removed lines of each file is equal old and new.
+- `git diff HEAD~1 HEAD`: one `+` line, blank, in `requirements/tiers/log.md`.
 
-## Changed lines
+M2. The restacked base changes nothing the step is made of.
+- `git rev-parse 46d93401:<path>` against `HEAD:<path>`: identical for
+  `test/integration/checkboxToggle.test.ts`, `realInput/harness.ts`, `realInput/run.ts`,
+  `acceptance/support.ts`, `extensionApi.ts`, `trusted-suite.ts`, `package.json`,
+  `package-lock.json` and the whole of `src/`.
+- `git diff --name-only 0577cefc 361fdbf8`: 42 files. Those that run near the step were read:
+  `test/shared/stressPlan.ts`, `trustedParts.ts`, `hangWatchdog.ts`, `integration/run-tests.ts`, the
+  `justfile`, `ci.yml`. They add the on-demand `reverse-migration` stress launches, the gitleaks scan
+  and a function in `hangWatchdog.ts` (`markProgress` unchanged). Also changed, in other steps:
+  `radioChoice.test.ts` (runs after `checkbox-toggle`), `qa210Replays.ts`, `wideTableTab.ts`,
+  `reverse-migration-suite.ts`, `performanceProbe.ts`.
+- Compiled head `hostStressPlan` with `STUDIO_STRESS_REPEAT=30`,
+  `STUDIO_STRESS_SCENARIOS=checkbox-toggle`: `shard 1 trusted {"repeat":30,"scenarios":["checkbox-toggle"]}`,
+  the other three windows `undefined`; `reverseMigrationStressRounds` -> `undefined`.
 
-### D1. "the step has used the bounded lookup since commit `e05f0b51`" - holds (46d9340)
+## Evidence at the head by the real flow
 
-- `git show 'e05f0b51~1:test/integration/checkboxToggle.test.ts' | grep -nE "currentPreviewFrame|realInput/harness"`:
-  `39:async function currentPreviewFrame` (a local lookup, no harness import).
-- `git show --format= e05f0b51 -- test/integration/checkboxToggle.test.ts`: removes that function,
-  adds `import { currentPreviewFrame, waitFor, waitForRender } from "./realInput/harness";`.
-- `git show e05f0b51:test/integration/realInput/harness.ts | grep -nE "FRAME_CALL_TIMEOUT_MS =|frameCall\("`:
-  every lookup call goes through `frameCall` (lines 132-140, 150, 217).
-- `git merge-base --is-ancestor e05f0b51 HEAD` -> exit 0. At the head the step imports
-  `currentPreviewFrame` from the harness (line 19) and uses it at 136, 154, 181, 195.
-- `git log -S"async function currentPreviewFrame" -- test/integration/checkboxToggle.test.ts`: only
-  `e05f0b51` and the initial import `a6ccb298`, so no local lookup came back.
+`<wt>/out` was compiled before this pass (07:42). A fresh `tsc --outDir out/verifier-tsc` (exit 0,
+removed after) gave the same JavaScript for the step, the guard, the harness and `support.ts`
+(`cmp`: `same` for the four).
 
-### P1. "checked in the code and passed in the 30 CI rounds at 46d9340" - holds (46d9340)
+C1. The wait asks for the page as well as the host (1951810).
+`node <work>/verifier/wait-probe.js <wt>` (the compiled step's own `waitForCheckboxRender`, the real
+harness `waitFor`; `vscode` and the extension API stubbed):
+- A, the old host-only `waitForRender`, page not ready: `RESOLVED after 0 ms`.
+- B, step wait, `webviewReady` false: `REJECTED after 915 ms`.
+- C, `shownRequestId` older than `requestId`: `REJECTED after 501 ms`.
+- D, no `requestId`: `REJECTED`. E, host and page ready: `RESOLVED after 0 ms`. F, no preview: `REJECTED`.
 
-- Run 47952824844, job `stress (1)` (log in `scratch/artifacts-47952824844/job-147095092790.log`):
-  `STUDIO_STRESS_REPEAT: 30`, `STUDIO_STRESS_SCENARIOS: checkbox-toggle`, 30 `PASS stress n/30`,
-  0 `FAIL stress`, `stress: 30 round(s) passed`.
-- `grep -c "PASS checkbox screenshot: gfm/r0N-"` -> r01 30, r02 30, r03 30, r04 30: every round went
-  past the later waits (r02 follows the second wait, r03 the third, r04 the fourth).
-- `test/integration/realInput/run.ts:112` runs the whole step for `checkbox-toggle`.
-- "In-place content patches, checked in the code": carried from 46d9340 (pass 1, claim 3): same head,
-  `contentPatch.ts` line 102 `postPreviewReady()`, `rendering.ts` line 567.
+C2. Bounds: 30 s for the first wait, 10 s for the later ones (1951810).
+Same probe: G, no timeout argument, `REJECTED after 10029 ms`; H, 30000, page ready after 12 s,
+`RESOLVED after 12028 ms`. The four call sites: step file identical to 46d9340 (M2), carried from
+46d9340: lines 134, 152, 179, 193.
 
-### P2. Local gates: `just preflight` on Windows, and the earlier failure - holds (46d9340)
+C3. A timeout names what the host reports (1951810).
+Probe B: `Host reports: {... "phase":"ready","status":"success","documentVersion":1,"requestId":2,
+"shownRequestId":2,"webviewReady":false, ... "htmlAssignments":4, ... "expectedVersion":1,"panelActive":true}`.
 
-- `<work>/preflight.log` (first line `rm -rf out .artifacts`): `check:` summary with 15 steps all
-  `passed`, `check: passed`, `ci-static: passed`,
-  `security-scan: passed for commit 46d93401041a2e2d82abcf58261d8f3e235c0266 (blocking findings 0, failures 0)`,
-  `ci-security: passed`, then the Windows skip line. `grep -cE FAILED` -> 0.
-- `<work>/preflight-unit-red.log` (01:44, after the commit): `check: unit FAILED`, `pass 6034`,
-  `fail 1`: `an abort stops the render at once, and the next render gets a fresh worker`,
-  `the aborted render settled after 160.96 ms` (`renderWorker.test.js`).
-- `git diff --name-only origin/main...HEAD`: five files, none is the render worker or its test.
-- `$CHANTIER handoff CR-564`: no long gate in `chantier.yaml`; `log`: `just preflight passed at 46d9340`.
+C4. The build guard fails on the old step and passes on the head's own file (1951810).
+`bash <work>/verifier/guard-probe-copy.sh <wt> 361fdbf8 <work>/scratch/guard-1951810` (a copy; the
+worktree's file is not touched):
+- base step: exit 1, `the render wait asks that the page reported ready`
+- head step without `webviewReady`: exit 1, same message
+- head step without `shownRequestId === requestId`: exit 1, `... the stage the page is told about is the current request`
+- head step importing `waitForRender` again: exit 1, `no render of the step is waited on the host alone`
+- head step unchanged: exit 0, `pass 1`
 
-### P3. CI green line (unchecked): its statements hold (46d9340)
+C5. Requirements are valid at the head (1951810).
+`just requirements-lint` in `<wt>`: exit 0 (`99 StRS checked, 658 SwRS citations, all valid`,
+`97 StRS checked, all parse`); `git status --short` empty. The CR's log entry now stands apart under
+`## 2026-12-07` (`log.md` lines 31-33).
 
-- `gh run view 47952824844 --json attempt,conclusion,headSha,jobs`: `attempt 1, success`, head
-  46d9340; `integration (1)`, `(2)`, `(3)`, `stress (1)`: success. Rounds: P1.
-- `gh run view 47952805254 --attempt 1|2|3`: each `failure`, head 46d9340, red jobs `viewer-graph`
-  and the aggregate `checks` only.
-- `<work>/ci-viewer-graph.log`, `-2.log`, `-3.log` (checkout `Merge 46d9340 into 0577cef`): each
-  `tests 25, pass 24, fail 1`: `guard: the README's Cream and Dark picture table ...`, at
-  `out/test/site/siteLayout.browser.test.js`.
-- "Does not touch": the diff holds neither that test nor the pages it builds (`README.md`, `docs/`).
+## PR checks (1951810)
 
-### P4. Known gaps, `viewer-graph` bullet - holds (46d9340)
+`gh run view 48003081580`: `pull_request`, attempt 1, `success`, head 1951810. `success`: `static`,
+`static-windows`, `security`, `viewer-graph`, `visual` 1-4, `report`, `checks`. `skipped`:
+`integration`, `stress`, `acceptance`, `perf` (not run on a pull request).
+- Job `static` log: `Merge 1951810e... into 0b2c073c...` (0b2c073c is an ancestor of the head, so the
+  merged tree is the head's), `release-tests passed`, `requirements-lint passed`, `unit passed`,
+  `check: passed`, `ci-static: passed`.
+- Job `viewer-graph` log: `guard: the README's Cream and Dark picture table ...` passes, `tests 25,
+  pass 25, fail 0`, `ci-viewer-graph: passed`. The red of 46d9340 and 63e54cb is gone at this head.
 
-- Same three logs: `page.goto: Timeout 30000ms exceeded`, `waiting until "networkidle"`.
-- `<work>/ci-47952824844.log`, job `viewer-graph`: the same test passes (1863 ms), `tests 25, pass 25,
-  fail 0`, `ci-viewer-graph: passed`.
+## The heavy run (47952824844, at 46d9340, attempt 1, success)
 
-### P5. Known gaps, Windows bullet - holds (46d9340)
+H1. The 30 of 30 rounds of `checkbox-toggle`: carried from 46d9340: the step, its harness, the stress
+entry point `realInput/run.ts`, `src/` and the dependencies are identical (M2), and the head's stress
+plan still gives the same 30 rounds. Counts judged at 46d9340 (pass 2, P1).
 
-`<work>/preflight.log` last line: `preflight: visual, viewer-graph, integration, acceptance, perf,
-report and gallery stages skipped on Windows`; `justfile` `preflight` returns there on Windows.
+H2. The step's pass inside the integration jobs: carried from 46d9340, same reason; the steps before
+it in its launch (`open-at-line-studio` and earlier) import none of the changed step files from
+`trusted-suite.ts` (its only one is `radioChoice.test`, which runs after). `realInput/run.ts` does load
+`performanceProbe`, `wideTableTab` and `qa210Replays`; the `checkbox-toggle` plan runs none of them.
 
-## Description as a whole (46d9340)
+H3. The three `integration` jobs as a whole: NOT carried as evidence for the head. The base changed
+other steps and the runner (M2), and no heavy run exists after the restack (`gh run list` on the
+branch: the only `workflow_dispatch` is 47952824844). These changes belong to the CRs below in the
+stack; the CR's own claim does not rest on them. No new dispatch is needed for this CR's claim.
 
-- Renders: `gh api repos/gsemet/markdown-okf-schema-studio/pulls/638 -H "Accept: application/vnd.github.html+json"`:
-  sections, task list and the changed lines render. Mermaid block unchanged (carried from 46d9340,
-  pass 1, claim 11, `verifier/evidence/pr-body-sequence-diagram.png`).
-- `grep -cE "STALE|UNVERIFIED"` on the body -> 0. `verifier/evidence/before-after.md` names no pair
-  left uncaptured; no failed claim is accepted unfixed.
-- Review box: `$CHANTIER log CR-564`: `r2 inspector approved at 201decec...`, `committed as 46d93401...`.
+## Other claims
 
-## Carried claims (same head; command and output in `verifier/verify-pass1.md`)
+- A patched render also sets `webviewReady`: carried from 46d9340: `src/` identical (M2).
+- Out of scope respected (no `src/`, no CHANGELOG): `git diff --stat 361fdbf8 HEAD`: five files,
+  tests and requirements only (1951810).
+- The two recorded CI failures and the `e05f0b51` statement: carried from 46d9340: historical runs and
+  commit, harness identical.
 
-Each is carried from 46d9340: head, base and description line are unchanged.
+## Not established at the head
 
-1. The wait asks for the page as well as the host. `node verifier/wait-probe.js <wt>`: base wait
-   `RESOLVED after 0 ms` with the page not ready; step wait `REJECTED after 528 ms`.
-2. All four waits use it, 30 s then 10 s; markers unchanged. `grep` -> waits at 134, 152, 179, 193;
-   probe G `REJECTED after 10005 ms`, H `RESOLVED after 12006 ms`.
-3. A patched render also sets `webviewReady`: code lines under P1.
-4. A timeout names what the host reports: probe B, `Host reports: {... "webviewReady":false ...}`.
-5. Out of scope respected: `git diff --name-only 0577cefc HEAD -- src ... CHANGELOG.md | wc -l` -> `0`.
-6. Build guard: `bash verifier/guard-probe.sh <wt> 0577cefc`: base step exit 1, head step exit 0.
-7. Heavy run: judged again under P1 and P3.
-8. The two recorded failures: `gh run view <id> --attempt 1 --log-failed`: 43079731969
-   `STEP TIMEOUT: checkbox-toggle ... 180000 ms`; 47280337900 `Timed out waiting for the rendered
-   Studio webview`.
-9. Requirements and stress plan: `just requirements-update` in `<wt>` exit 0, `git status` empty.
-10. `just check`, 15 steps: judged again under P2.
+No local `just preflight` pass at 1951810. `<work>/preflight-1951810.log`: `release-tests FAILED`
+(`test_ci_static_ends_with_failed_when_a_step_fails_in_either_scope`: `just ci-static windows` timed
+out after 120 s) and `unit FAILED` (181 failures, with `The service was stopped` from esbuild). The
+Driver's note says the run hit a 10 min tool limit under load; that cause is the note's, not proven
+here. CI `static` and `static-windows` pass at the head. `$CHANTIER handoff CR-564`: long gate not
+passed at 1951810.
+
+## Description lines stale at 1951810 (not judged as a pass; for the Driver)
+
+Line numbers of `gh pr view 638 --json body`.
+- 35-36: "30 CI rounds ... before its last rebase": several rebases since; name `carried from 46d9340`
+  with its reason.
+- 69: "`just preflight` passes on Windows at 63e54cb": no pass at 1951810 yet.
+- 70: "Review: independent review approved at 63e54cb": 63e54cb is not in the head's history; the
+  Driver's log has the approved pass at 92581f6, committed as 63e54cb: say carried, with the reason.
+- 71-74 (CI green, unchecked): `viewer-graph` is no longer red; run 48003081580 is green at 1951810.
+  The heavy run needs `46d9340`; "the three integration jobs" must not read as proof for this head (H3).
+- 83-84 (Known gaps): name the heavy run's SHA; the base has since changed other integration steps.
+- 85-86 (Known gaps): "The `viewer-graph` job of the pull request is red": false at 1951810, remove.
+- 87: "The local gate ran on Windows only": true only once a local gate passes at the head.
 
 ## Background tasks
 
-None started. No worktree created.
+One command of mine (CI log reads) went to the background on its own and completed (exit 0); nothing
+is left running. No worktree created. Nothing committed or edited in `<wt>`.
 
 VERIFIED
