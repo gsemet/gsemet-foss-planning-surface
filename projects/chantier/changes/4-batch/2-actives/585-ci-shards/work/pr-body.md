@@ -59,14 +59,16 @@ Grade: 3. It changes the CI jobs of every pull request and their names. No produ
 
 ## Impacts
 
+This branch sits on top of the branches of #588 and #587: until they merge, this pull request also shows their commits, and it merges after them.
+
 No visual change. Pull requests list five `just check` jobs instead of three, and one more macOS runner and one more Windows runner are used per push.
 
 ## Test plan
 
 - [x] No behaviour change
-- [x] Local gates at `1e7d520`: `just check` passes on Windows (3850 passed, 39 skipped)
-- [x] Evidence at `1e7d520`, local Windows: the two groups hold 1945 and 1944 test ids, none shared, together the 3889 of an unsplit run; each Windows job's steps run with an empty uv cache pass (shard 1: 1923 passed, 22 skipped in 120 s; shard 2: 1927 passed, 17 skipped in 162 s)
-- [x] Review: approved at `1e7d520`
+- [x] Local gates at `c14ec69` (carried from `1e7d520`): `just check` passes on Windows (3850 passed, 39 skipped, before the rebase added the tests of the branch below)
+- [x] Evidence at `c14ec69` (carried from `1e7d520`), local Windows: the two groups held 1945 and 1944 test ids, none shared, together the 3889 of an unsplit run; each Windows job's steps run with an empty uv cache passed (shard 1: 1923 passed, 22 skipped in 120 s; shard 2: 1927 passed, 17 skipped in 162 s)
+- [x] Review: approved at `c14ec69` (carried from `1e7d520`)
 - [ ] Verified
 - [ ] CI green
 
