@@ -75,6 +75,7 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - `playbook/choice.py`: the one choice from a list, used by `brief`, `playbook` and the board griller; `lists.py`, `role_models.py`, `plugin_lists.py`, `commands/brief_start.py`.
 - `hosts.<host>.fallback` is refused with a line saying how to write the lists; the fallback modules and the board's fallback block are removed.
 - `config/chantier.defaults.yml`: the lists; `claude-fable-5-2` is a known Claude Code model; the retro critic gets effort `medium`; the critics' agent files declare Fable.
+- `playbook` takes `--offered` and `--provider`; the team lines of `take`, `round` and `handoff` no longer carry a model, an escalation or an effort.
 - Published API (protocol 1): `model` and `escalation` gain `list`; the `fallback` field stays, always empty.
 - Role cards, host rows and docs follow: the next entry is taken only when a model is unavailable or refused, an escalation with no usable model stops that unit and asks the user, and no model outside the list without the user's yes.
 
@@ -94,12 +95,13 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - A limit on the user's own steering session (the Chief of Staff) is reported with its exact text, naming no model.
 - On T3 Code with none of the three model families, chantier stops and says that `model: inherit` runs the parent's model.
 - Of the Astra models, only `gpt-6.2-astra` is listed.
-- The critics prefer Fable, then Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol; without Fable they still run Opus.
+- The critics prefer Fable, then Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol; on Claude Code, without Fable they run Opus.
+- Which shipped lists Copilot gets for the other roles is decided later.
 - The `chantier models` command and the board's list editor come in a later change.
 
 ## Impacts
 
-Users with `fallback` in their configuration must rewrite it. T3 Code users get a default model for every role. The board shows a list read-only. No screenshot.
+Users with `fallback` in their configuration must rewrite it. T3 Code users get a default model for every role. Both critics, the spec critic included, now start on Fable 5.2 by default, on Claude Code and Copilot too. The board shows a list read-only. No screenshot.
 
 ## Test plan
 
