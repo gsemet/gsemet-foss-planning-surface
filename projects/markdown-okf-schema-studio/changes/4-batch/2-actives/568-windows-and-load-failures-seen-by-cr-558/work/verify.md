@@ -2,8 +2,9 @@
 
 Head: dc066d74d76570b70413c841275046313e1752c1
 
-2026-12-08. Short third pass at the same head as the second judgment (no code moved). Earlier reports:
-`work/verifier/verify-8eed487.md` and `work/verifier/verify-dc066d7-first.md` (copy of the second).
+2026-12-08. Closing description pass at the same head (no code moved): C13 judged again, the other
+claims carried from dc066d7: same head. Earlier reports in `work/verifier/`: `verify-8eed487.md`,
+`verify-dc066d7-first.md` (second), `verify-dc066d7-third.md` (third).
 No window suite, preflight or load run was started again. Logs named without a folder are in
 `work/verifier/`; `gates/` is `work/gates/`. Windows 11, 16 logical CPUs. Username shown as `<user>`.
 
@@ -11,7 +12,9 @@ Verdict: `VERIFIED`, with one gap. The specification's evidence line "a whole `j
 under the same load" (C10) is still NOT MET. It is accepted as a known gap by the Chief of Staff
 (A-21), not by the project owner, and the PR declares it. The owner judges it at the merge ask.
 
-## C0. Head, base and scope: holds (dc066d7, judged again now)
+## C0. Head, base and scope: holds (dc066d7)
+
+carried from dc066d7: same head, judged in the third pass.
 
 `git rev-parse HEAD`: `dc066d74d76570b70413c841275046313e1752c1`; `git status --short`: empty.
 After `git fetch origin`, `git rev-parse origin/main origin/chantier/batch-12/cr-568-...`:
@@ -124,7 +127,9 @@ Acceptance: `chantier log CR-568`, 12:46:28Z and 12:46:33Z: `Chief of Staff, A-2
 owner's words; no round 3.` This is not the owner's decision. The claim stays unmet; it no longer
 blocks this verdict because it was accepted and is declared (C13).
 
-## C11. Linux heavy run and PR checks: holds (dc066d7, judged again now)
+## C11. Linux heavy run and PR checks: holds (dc066d7)
+
+carried from dc066d7: same head, judged in the third pass.
 
 `gh run view 48056630428`: `completed`, `success`, `headSha dc066d74...`, attempt 1,
 `workflow_dispatch`; `integration (1)`, `(2)`, `(3)`, `acceptance (trust-security)`, `stress (1)`,
@@ -151,42 +156,47 @@ EXIT 0
 
 `chantier handoff CR-568`: no long gate in `chantier.yaml`.
 
-## C13. Posted PR description: holds (dc066d7, judged again now)
+## C13. Posted PR description: holds (dc066d7, judged again now, closing description pass)
 
-`gh pr view 648 --json body`. `diff` with `work/pr-body.md`: one trailing blank line only.
-GitHub's `body_html`: 8 `<h2>` sections, the table, the code block; no image, no fold.
-Search of the body for `STALE`, `UNVERIFIED`, role names, the username, a home path, images: 0.
+`gh pr view 648 --json body,headRefOid,title`: head `dc066d74...`, `OPEN`, `isDraft true`, updated
+`2026-12-08T12:49:45Z`. `diff` of the posted body with `work/pr-body.md`: one trailing blank line
+only. GitHub's `body_html`: 8 `<h2>`, 1 `<table>` (8 rows), 1 `<pre>`, lists; no `<img>`, no
+`<details>`. `grep -ciE` of the body for role names, `STALE`, `UNVERIFIED`, the username, a home path,
+images and a fold: `0`. No `before-after.md` in the CR folder, so no uncaptured pair to declare.
 
 Claims and their proof:
 
 - No product code, no product bug, no behaviour or changelog change: C0.
 - Deliverables table: C3, C4, C5, C6, C7, C8. Changes and Impacts (limits, 3-minute dump): C9.
-- `just preflight` at dc066d7: C12. CI green box at dc066d7: C11.
-- Review box at dc066d7: `chantier log CR-568`: `move 8eed487..dc066d7 (conflict) inspector approved
-  at dc066d74d76570b70413c841275046313e1752c1`.
-- Autonomous decisions, the added line: matches A-21 (C10). It says the owner has not decided and
-  judges it before the merge, which agrees with the log.
-- Known gaps, first bullet, checked against `gates/r1b-check-load.log`: 6 `test_check_runner.py`
+- "used wherever a VS Code path is compared with a path built by Node": `git grep` at dc066d74 for
+  `fsPath` comparisons under `test/`. The direct `===` left in `test/integration` compare two VS Code
+  spellings: `Uri.fsPath` on both sides (`openAtLine*`, `linkEditMode.ts:62`,
+  `standalone-suite.ts:101`), or in `reverse-migration-suite.ts:116-122` a path joined from
+  `workspaceFile.fsPath` (line 87-89). The other hits are fake-host tests or not path comparisons.
+- "Tests that only need a process list now get a made-up one": `git diff d4bf3d96 dc066d74 --
+  test/build/hangWatchdog.test.ts test/build/integrationRunEnd.test.ts`: both pass `listProcesses`.
+- `just preflight` at dc066d7: C12. CI green box: C11; `gh pr checks 648` read again: every run check
+  `pass`; run 48056630428 `completed success`, `headSha dc066d74...`, attempt 1.
+- Review box at dc066d7: `chantier log CR-568`, 12:10:01Z: `move 8eed487..dc066d7 (conflict) inspector
+  approved at dc066d74d76570b70413c841275046313e1752c1`.
+- Autonomous decisions, the reworded sentence ("only tests change, and the failure was seen only under
+  an artificial load or with two checks run at once"): "only tests change": C0. "seen only": each
+  single whole check without added load passed (`check: passed` in `gates/check-noload.log`,
+  `r1b-check-final.log`, `r2-check.log`, `preflight-8eed4875.log`, `preflight-dc066d7.log`, and
+  `conflict-resolver/conflicts.md` at dc066d74, 159.0 s); the failed ones had 64 added processes
+  (`r1b-check-load.log`) or ran two at once (C10). The sentence now states what was observed.
+- Same section, "The project owner has not decided this and judges it before the merge", "without a
+  further round of work": log 12:46:28Z and 12:46:33Z (A-21), C10.
+- Known gaps, first bullet, carried from dc066d7 (same head, same logs): 6 `test_check_runner.py`
   tests `timed out after 600 seconds`; 3 `test_visual_scope.py` tests `timed out after 120 seconds`;
-  one watchdog test (`CR 173 ... killed VS Code processes: none found`); three speed budgets
-  (`bounded fuzzy cost`, `it does not wait for the whole timeout`, `50k removals took 3069 ms`);
-  `requirements-lint` `exit code -1073741502`. All as written.
-- Second bullet (two checks at once, 60 ms against 50 ms, other tests pass): C10.
-- Third bullet (`EBUSY`, one of two runs before and after the last rebase): C1.
+  one watchdog test; three speed budgets; `requirements-lint` `exit code -1073741502`.
+- Second bullet (two checks at once, 60 ms against 50 ms): C10. Third bullet (`EBUSY`, one of two runs
+  before and after the last rebase): C1. The accepted unmet claim (C10) is declared.
 - Remaining bullets declare what is not addressed or not proven.
-
-Notes, not blocking:
-
-- "The failure needs an artificial load or two checks at once" says more than a run can prove. What
-  was observed: every single check without added load that I read passed (`gates/check-noload.log`,
-  `gates/r1b-check-final.log`, `gates/r2-check.log`, the preflight of C12: each `check: passed`), and
-  the failed ones had 64 added processes or ran two at once. CR-558's original failure was on a
-  heavily loaded machine, which the PR's Summary mentions ("when the machine was busy"). The owner
-  should read "needs" as "was seen only with".
 
 ## Process
 
-No code edited, no commit, no worktree created, no image captured, no suite or load run, no
+No code edited, no commit, no worktree created, no image captured, no test, suite or load run, no
 background task started.
 
 VERIFIED
