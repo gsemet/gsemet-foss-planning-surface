@@ -76,6 +76,10 @@ Grade: 1
       which 6041 passed and 4 skipped). A first run had one failure in an unrelated timing test of
       the real-window launcher, which passes alone and in the second run
 - [x] Review: approved at f2884bf
-- [ ] CI green
+- [x] CI green at f2884bf: the pull request checks, and a full run with the real VS Code window
+      jobs. Both passed after one re-run of failures this change did not cause: a page load timeout
+      in the viewer graph tests, and a restricted-workspace acceptance step that can read the file
+      before the save has finished (it already failed the same way without this change)
+- [x] `just preflight` passed at f2884bf on Windows (static and security stages)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
