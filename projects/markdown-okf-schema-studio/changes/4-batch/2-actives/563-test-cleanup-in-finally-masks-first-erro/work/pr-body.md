@@ -31,7 +31,8 @@ await withCleanup(
 - Real-window tests rewritten through it: the radio choice test, the wide table Tab scenario and
   the toolbar unroll replay.
 - The restricted-workspace acceptance test and the manual performance probe ignored a failed
-  cleanup, even after a passing test. They now use the helper, so such a failure fails the run.
+  cleanup at the end of a scenario, even after a passing one. These cleanups now use the helper, so
+  such a failure fails the run.
 - `CONTRIBUTING.md`: new and changed real-window tests use this form.
 
 ## Impacts

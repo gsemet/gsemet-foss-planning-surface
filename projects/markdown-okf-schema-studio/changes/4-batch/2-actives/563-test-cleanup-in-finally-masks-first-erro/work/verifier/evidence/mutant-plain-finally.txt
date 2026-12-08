@@ -1,0 +1,9 @@
+ok 1 - a passing body and a passing cleanup return the body's value
+ok 2 - a failing body with a passing cleanup throws the body's own error
+not ok 3 - a failing body keeps its error when the cleanup fails too, and the cleanup's error is logged
+ok 4 - a plain try/finally reports the cleanup's error in place of the first one
+ok 5 - a failing cleanup after a passing body fails with the cleanup's error
+not ok 6 - a synchronous throw of the body or the cleanup counts as a rejection
+not ok 7 - nested cleanups all run, and the first error is the one thrown
+# pass 4
+# fail 3

@@ -1,0 +1,49 @@
+cleanup "leave edit mode" failed after an earlier error: Error: VERIFIER: timed out waiting for edit mode off Call log: - waiting
+✖ with withCleanup (expected to fail with the body's assertion) (55.0823ms)
+cleanup "x" failed after an earlier error: Error: second
+cleanup "theme and close" failed after an earlier error: Error: theme failed
+✖ with a plain try/finally (expected to fail with the cleanup's timeout) (60.8465ms)
+✔ the thrown object is the body's own, the cleanup ran once (0.3812ms)
+✔ nested cleanup: every step runs, the first failing step's error is thrown after a passing body (0.5809ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.5111
+
+✖ failing tests:
+
+test at ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\563-test-cleanup-in-finally-masks-first-erro\work\verifier\failing-scenario.test.js:16:1
+✖ with withCleanup (expected to fail with the body's assertion) (55.0823ms)
+  AssertionError [ERR_ASSERTION]: VERIFIER: the scenario's own assertion
+  + actual - expected
+  
+  + 'old text'
+  - 'typed text'
+  
+      at body (~\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\563-test-cleanup-in-finally-masks-first-erro\work\verifier\failing-scenario.test.js:11:10)
+      at withCleanup (~\Projets\markdown-okf-schema-studio.worktrees\batch-12-CR-563\out\test\shared\finallyCleanup.js:18:23)
+      at TestContext.<anonymous> (~\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\563-test-cleanup-in-finally-masks-first-erro\work\verifier\failing-scenario.test.js:17:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'old text',
+    expected: 'typed text',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\563-test-cleanup-in-finally-masks-first-erro\work\verifier\failing-scenario.test.js:20:1
+✖ with a plain try/finally (expected to fail with the cleanup's timeout) (60.8465ms)
+  Error: VERIFIER: timed out waiting for edit mode off
+  Call log:
+    - waiting
+      at Timeout._onTimeout (~\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\563-test-cleanup-in-finally-masks-first-erro\work\verifier\failing-scenario.test.js:14:27)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)
