@@ -1,0 +1,9 @@
+$ chantier playbook
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+$ chantier brief retro-critic --points <box>\retro-points.md
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]

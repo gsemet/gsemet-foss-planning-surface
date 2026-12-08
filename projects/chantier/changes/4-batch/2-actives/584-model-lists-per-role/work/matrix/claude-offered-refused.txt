@@ -1,0 +1,3 @@
+$ chantier brief retro-critic --points <box>\retro-points.md --offered claudeAgent/claude-opus-5-5
+error: --offered and --provider are for T3 Code only: this host is Claude Code
+[exit 2]

@@ -1,0 +1,48 @@
+$ chantier playbook
+playbook: no chantier.yaml, the plugin's agents and models
+board-griller: agent=chantier-board-griller model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+coder: agent=chantier-coder model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+conflict-resolver: agent=chantier-conflict-resolver model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+cr-driver: agent=chantier-cr-driver model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+debugger: agent=chantier-debugger model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+demo-explorer: agent=chantier-demo-explorer model=gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna)
+inspector: agent=chantier-inspector model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+investigator: agent=chantier-investigator model=gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna)
+qa-driver: agent=chantier-qa-driver model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+release-driver: agent=chantier-release-driver model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+retro-critic: agent=chantier-retro-critic model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+spec-critic: agent=chantier-spec-critic model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+spec-writer: agent=chantier-spec-writer model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+stack-driver: agent=chantier-stack-driver model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+verifier: agent=chantier-verifier model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra)
+foreman: model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Copilot claude models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot gpt models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot other models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
+escalate: coder claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); conflict-resolver claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); debugger claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+$ chantier brief retro-critic --points <box>\retro-points.md
+=== start (not part of the prompt)
+agent: chantier-retro-critic
+model: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+[exit 0]
+
+$ chantier brief foreman --epoch 1
+=== start (not part of the prompt)
+model: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+[exit 0]
+
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier-coder
+model: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]

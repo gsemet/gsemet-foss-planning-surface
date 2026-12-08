@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Finish a CR that opens no PR, and archive it with its justification",
+  "summary": "Analysis or QA CRs end done with findings, not a PR; a grill-answered CR goes straight to the archive; findings become inbox items. Spec written, 3 questions open. Running batch batch-34.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "af996c775660db5c1b7edf0cf795d170dd00cc74032950fb00b5f99130c23dc8",
+    "02-answers.md": "17a58ea218b6dcc71313ee234249051b330fb418ce86d7514fff9f908af052ad",
+    "03-change-spec.md": "41b67e374b6360acb315d3b6c6331b2a085c180b90837de2f4e9d037f79890fd",
+    "intake/request.md": "740dbd09ec5795dd0f2d2669b6d303ffa97122dac50c06569b33234d2fc95ee3"
+  },
+  "summarized": "2026-12-08T20:50:59Z"
+}

@@ -1,0 +1,7 @@
+$ chantier brief coder CR-101 --offered claudeAgent/claude-sonnet-5.5 --provider claudeAgent
+=== start (not part of the prompt)
+agent: coder
+model: claudeAgent/claude-sonnet-5.5 skipped=gemini-4-carbon (not offered), gpt-6.1-sol (not offered)
+escalation: none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra
+effort: high
+[exit 0]

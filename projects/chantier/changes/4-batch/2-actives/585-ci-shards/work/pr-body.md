@@ -37,7 +37,7 @@ Grade: 3. It changes the CI jobs of every pull request and their names. No produ
 ## Known gaps
 
 - **UNVERIFIED:** the five jobs, their names, the macOS steps and the Windows steps on the runner, until the first CI run of this pull request.
-- **UNVERIFIED:** the time gained. About 8 minutes off the longest job was an estimate, never tried; uneven shards would make it smaller.
+- **UNVERIFIED:** the time gained. The estimate, never tried, is that the longest job of a green run goes from 14.0 to about 8.2 minutes; uneven shards would make the gain smaller.
 - A recipe added to `check` later has to be added to the sharded jobs too; only a comment in the `justfile` says so.
 
 <details>

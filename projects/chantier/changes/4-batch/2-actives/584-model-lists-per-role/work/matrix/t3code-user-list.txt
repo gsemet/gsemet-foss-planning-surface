@@ -1,0 +1,37 @@
+$ chantier playbook --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen --offered codex/gpt-6.2-astra --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra --offered codex/gpt-5.6-luna
+playbook: chantier.yaml, valid, host t3code
+board-griller: agent=board-griller model=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+coder: agent=coder model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-sol escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+conflict-resolver: agent=conflict-resolver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+cr-driver: agent=cr-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
+debugger: agent=debugger model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra escalation=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+demo-explorer: agent=demo-explorer model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-hydrogen, codex/gpt-5.6-luna
+inspector: agent=inspector model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-sol
+investigator: agent=investigator model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-hydrogen, codex/gpt-5.6-luna
+qa-driver: agent=qa-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
+release-driver: agent=release-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
+retro-critic: agent=retro-critic model=codex/gpt-6.1-sol next=antigravity/gemini-4-neon [repository] effort=medium
+spec-critic: agent=spec-critic model=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+spec-writer: agent=spec-writer model=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+stack-driver: agent=stack-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
+verifier: agent=verifier model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra
+foreman: model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+timing: T3 Code session: steering wake 30 min is above the cache TTL 5 min: each wake starts cold
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
+escalate: coder claudeAgent/claude-opus-5-5; conflict-resolver claudeAgent/claude-opus-5-5; debugger claudeAgent/claude-opus-5-5
+[exit 0]
+
+$ chantier brief retro-critic --points <box>\retro-points.md --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered claudeAgent/claude-fable-5-2 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen --offered codex/gpt-6.2-astra --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra --offered codex/gpt-5.6-luna
+=== start (not part of the prompt)
+agent: retro-critic
+model: codex/gpt-6.1-sol next=antigravity/gemini-4-neon
+effort: medium
+[exit 0]
