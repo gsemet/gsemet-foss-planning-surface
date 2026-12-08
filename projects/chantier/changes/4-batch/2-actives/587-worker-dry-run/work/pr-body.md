@@ -34,6 +34,7 @@ Grade: 2
 - A failure of the dry run is now found before the push or in CI instead of while the change is being written; it then costs one more round.
 - On a head pushed after the first one, the dry run comes from CI only, on Linux: no Windows run of it at that head.
 - The time gained is not measured by this change; it is measured on later batches of work.
+- The end-to-end `scenario` run was not run on Windows for this change; CI runs it on Linux.
 
 <details>
 <summary>Details</summary>
@@ -54,10 +55,10 @@ Agents writing, reviewing and proving a change wait less. No visual change.
 
 ## Test plan
 
-- [ ] New or changed tests: no behaviour change in code; no new test
-- [ ] Local gates
+- [x] No behaviour change in code; no new test
+- [x] Local gates at `1f9e568`: `just check` passes (3865 passed, 39 skipped, Windows); `just eval-dry-run` not owed (cards and documentation only)
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `1f9e568` (carried from `58c3cb4`: judged before the commit, patch unchanged)
 - [ ] Verified
 - [ ] CI green
 
