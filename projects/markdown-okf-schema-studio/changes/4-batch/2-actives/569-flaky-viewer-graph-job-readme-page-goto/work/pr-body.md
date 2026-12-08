@@ -1,0 +1,47 @@
+## Summary
+
+The `viewer-graph` CI job failed at random: one of its browser tests loads the rendered `README.md` and waits until the network is quiet, so a slow badge on `github.com` or `img.shields.io` made it time out after 30 seconds, whatever the change under review. That test now lets its pages reach only its own local server, so its result depends only on the code.
+
+## Deliverables
+
+The site layout test (`test/site/siteLayout.browser.test.ts`) aborts every request to another origin before it opens a page:
+
+```ts
+await page.route("**/*", (intercepted) =>
+  new URL(intercepted.request().url()).origin === origin ? intercepted.continue() : intercepted.abort());
+await page.goto(`${origin}/${route}`, { waitUntil: "networkidle" });
+```
+
+| README picture table test (local run, Windows, one run each) | Before | After |
+| --- | --- | --- |
+| Badge hosts never answer | fails at 30.1 s, `page.goto: Timeout 30000ms exceeded` | passes in 0.80 s |
+| Network as it is | passes in 15.9 s | passes in 0.84 s |
+
+## Changes
+
+- `test/site/siteLayout.browser.test.ts`: the route above, for every page the file opens, and one sentence in the header comment. The timeout, the wait condition and every assertion are unchanged, and no retry is added.
+
+## Impacts
+
+No visual change: only a test changes. `README.md`, its badges and the published site stay as they are.
+
+For the local runs, `github.com` and `img.shields.io` were made unreachable by resolving them in Chromium to a local socket that accepts connections and never answers (nothing of this is committed). Before the change that socket received 3 connections; after it, none, and all 7 tests of the file pass. The requests aborted are the three badges of `README.md`, which the test still renders. The other browser test that waits for a quiet network, `videoGallery.browser.test.ts`, is unchanged: every request its pages made in a logged run was on `127.0.0.1`.
+
+## Blast radius
+
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Known gaps
+
+- No committed assertion checks which requests are aborted; the proof is the local run above.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): the changed test passes with the badge hosts unreachable, where the previous one timed out
+- [x] Requirements: No behaviour change
+- [x] Changelog: No user-facing change
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
