@@ -181,3 +181,37 @@ L3 (Linux), W1, W2 and the 60 launches (Windows).
   (tags 12de8879, 4f22f3b1, b5ce199b, ffda7aaa) is left.
 
 VERIFIED
+
+---
+
+## Description pass (080168c22aa4146d45d2cd9e6657125cf99a811e)
+
+Only the posted description was judged. No test and no app window was run; the proofs above are
+unchanged and are the ones this pass relies on.
+
+### P1. The body judged is the one the full judgment read (080168c) - PROVED
+Command: `gh api graphql` (pullRequest 633: lastEditedAt, headRefOid); `git rev-parse HEAD`.
+Output: `lastEditedAt 2026-12-08T00:46:37Z` (before the verdict of 00:59:56Z), `headRefOid` and worktree
+HEAD both `080168c22aa4...`.
+
+### P2. It renders (080168c) - PROVED
+Command: `gh api repos/gsemet/markdown-okf-schema-studio/pulls/633 -H "Accept: application/vnd.github.html+json"`.
+Output: eight `h2` sections, a mermaid container, one table, six checked boxes, commit links on
+`080168c`; no image. The diagram was read as source, not looked at drawn. Cosmetic, not failing: under
+"CI green" the three runs show as lines starting with a literal "- ", not as a nested list.
+
+### P3. It matches the diff and the rules (080168c) - PROVED
+Command: `git diff --stat 0577cefc..080168c`; `.github/PULL_REQUEST_TEMPLATE.md`;
+`pull-request.guidelines.md`; `chantier log CR-553`.
+Output: 18 files, none under `src/`, covered by Changes, Impacts and Test plan. The project template's
+six sections are in order (no fold asked), then Autonomous decisions and Known gaps. No `issue:` line,
+no STALE or UNVERIFIED mark, no internal reference, no role as doer. No `before-after.md`, so no
+uncaptured pair to list. Review box: log has `move 9112ec4..080168c (conflict) inspector approved at
+080168c22aa4...` and `r2 approved at a6209bf6..., committed as 9112ec4`.
+
+### P4. Proofs name their SHA (080168c) - PROVED
+Each Test plan item that offers a proof for the head names `080168c`. The history inside them ("before
+the rebase", "Before the fix") names no SHA and is not offered as holding at the head (D1 above).
+`gh pr checks 633`: every check pass or skipping, run 47953068411.
+
+VERIFIED
