@@ -1,0 +1,8 @@
+Short name: `model-lists`
+
+Answers first given while grilling the retro critic (its `retro-bar-Q5` to `Q8`, 2026-12-08):
+
+1. **The need** (the user's words): « Il faut pouvoir supporter plusieurs modèles car on peut avoir plusieurs gammes de modèles dispo. Chantier dans T3code peut ne pas avoir accès au modèles Claude ou OpenAI. C’est donc une feature normale que de choisir un ou plusieurs modèles en fonction du harnais ou du provider disponible. [...] c’est important de le faire bien car c’est pas une exception c’est une normalité. Pareil si un utilisateur de T3code n’a que Gemini il lui faut par défaut le mapping pour chaque puissance de modèle pour chaque rôle. Préféres les modèles Claude par défaut mais il faut que chantier soit livrer avec les alternatives en fonction de Gemini OpenAI ou Claude ». Configurable by the user « dans le yaml ou le CLI ou la UI ».
+2. retro-bar-Q6: its own CR, the retro critic's CR stacked above it.
+3. retro-bar-Q7: **Shape.** B: a list of models written role by role, not strength levels.
+4. retro-bar-Q8: **When the next model is taken.** A: when the one before is not available on the host, or a limit refuses it; `playbook` shows the one chosen.

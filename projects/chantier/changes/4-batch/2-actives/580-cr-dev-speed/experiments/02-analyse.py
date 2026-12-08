@@ -84,20 +84,16 @@ def test_files(code: Path) -> dict[str, dict]:
         if not stem.startswith("test_"):
             continue
         used = {m for m in closure(stem, {stem}) if m in known and m != "chantier"}
-        texts = text + "".join(raw[h][2] for h in helpers if h in raw and h != "conftest")
+        own = {m for m in raw[stem][0] if m in known and m != "chantier"}
         areas = set()
         for key, label in SPLIT.items():
             dotted = "chantier." + key.replace("/", ".")
-            if any(m == dotted or m.startswith(dotted + ".") for m in used):
+            if any(m == dotted or m.startswith(dotted + ".") for m in own):
                 areas.add(label)
-        if re.search(r"clients[/\"' ,]+web|\"web\" */", texts):
+        if re.search(r"clients[/\"' ,]+web|\"web\" */", text):
             areas.add("web client")
         out[f"tests/{stem}.py"] = {
-            "modules": used, "areas": areas, "seconds": 0.0, "cases": 0,
-            "runs_cli": any(m in ("chantier.cli", "chantier.__main__") for m in used)
-            or bool(re.search(r"\b(run_cli|chantier\.cli)\b", texts)),
-            "helpers": helpers,
-        }
+            "modules": used, "own": own, "areas": areas, "seconds": 0.0, "cases": 0}
     return out
 
 
@@ -109,41 +105,57 @@ def durations(log: Path, files: dict[str, dict]) -> None:
             files[m[3]]["cases"] += m[2] == "call"
 
 
+# Modules of those packages that the whole CLI uses as a library (the journal's one append
+# function and what it needs): left out of the "mostly" and "only" rules.
+LIBRARY = {"chantier.hub", "chantier.hub.journal", "chantier.hub.state", "chantier.hub.times"}
+DOTTED = tuple("chantier." + k.replace("/", ".") for k in SPLIT)
+
+
 def split_report(files: dict[str, dict]) -> None:
     total = sum(f["seconds"] for f in files.values())
+
+    def row(label: str, hit: list[dict]) -> str:
+        s = sum(f["seconds"] for f in hit)
+        return f"| {label} | {len(hit)} | {s:.0f} | {100 * s / total:.1f} % |"
+
+    def inside(m: str) -> bool:
+        return any(m == d or m.startswith(d + ".") for d in DOTTED)
+
     say("## Split: test time by what each file imports", "",
-        f"{len(files)} test files, {total:.0f} s of test time summed over the workers.", "",
+        f"{len(files)} test files, {total:.0f} s of test time summed over the workers. A file"
+        " counts for an area when it imports one of its modules itself; for the web client, which"
+        " is JavaScript, when it names its folder.", "",
         "| area | test files | test seconds | share |", "| --- | ---: | ---: | ---: |")
     for label in SPLIT.values():
-        hit = [f for f in files.values() if label in f["areas"]]
-        say(f"| {label} | {len(hit)} | {sum(f['seconds'] for f in hit):.0f} |"
-            f" {100 * sum(f['seconds'] for f in hit) / total:.1f} % |")
-    any_ = [f for f in files.values() if f["areas"]]
-    only = [f for f in any_ if all(
-        m.split(".")[1] in ("board", "hub", "writer", "clients") for m in f["modules"])]
-    say(f"| any of them (each file once) | {len(any_)} | {sum(f['seconds'] for f in any_):.0f} |"
-        f" {100 * sum(f['seconds'] for f in any_) / total:.1f} % |",
-        f"| of those, files importing nothing outside them | {len(only)} |"
-        f" {sum(f['seconds'] for f in only):.0f} |"
-        f" {100 * sum(f['seconds'] for f in only) / total:.1f} % |", "")
+        say(row(label, [f for f in files.values() if label in f["areas"]]))
+    touching = [f for f in files.values() if f["areas"]]
+    mostly, only = [], []
+    for f in touching:
+        own = f["own"] - LIBRARY
+        n = sum(inside(m) for m in own)
+        if (own and n * 2 > len(own)) or "web client" in f["areas"] and not own:
+            mostly.append(f)
+        if (own and n == len(own)) or "web client" in f["areas"] and not own:
+            only.append(f)
+    say(row("any of them (each file once)", touching),
+        row("mostly in them (over half of its imports, library modules aside)", mostly),
+        row("only in them (every import, library modules aside)", only), "")
 
 
 def slowest(files: dict[str, dict], data: Path) -> None:
     total = sum(f["seconds"] for f in files.values())
     ranked = sorted(files.items(), key=lambda kv: -kv[1]["seconds"])
     (data / "test-files.tsv").write_text(
-        "file\tseconds\tcases\tareas\truns_cli\n" + "".join(
-            f"{n}\t{f['seconds']:.1f}\t{f['cases']}\t{','.join(sorted(f['areas'])) or '-'}\t"
-            f"{int(f['runs_cli'])}\n" for n, f in ranked), encoding="utf-8", newline="\n")
+        "file\tseconds\tcases\tareas\n" + "".join(
+            f"{n}\t{f['seconds']:.1f}\t{f['cases']}\t{','.join(sorted(f['areas'])) or '-'}\n"
+            for n, f in ranked), encoding="utf-8", newline="\n")
     say("## Slowest test files", "", "| file | seconds | share |", "| --- | ---: | ---: |")
     for name, f in ranked[:12]:
         say(f"| {name} | {f['seconds']:.0f} | {100 * f['seconds'] / total:.1f} % |")
     for n in (10, 30, 60):
         say("", f"The {n} slowest files hold"
             f" {100 * sum(f['seconds'] for _, f in ranked[:n]) / total:.0f} % of the test time.")
-    cli = [f for f in files.values() if f["runs_cli"]]
-    say("", f"Files that drive the whole CLI: {len(cli)} of {len(files)},"
-        f" {100 * sum(f['seconds'] for f in cli) / total:.0f} % of the test time.", "")
+    say("")
 
 
 # ---------------------------------------------------------------- selection by changed path

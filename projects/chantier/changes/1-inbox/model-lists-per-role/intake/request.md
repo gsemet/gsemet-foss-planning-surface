@@ -1,0 +1,3 @@
+# Shipped model lists per role: Claude, Gemini and OpenAI
+
+Choosing one or several models according to the harness or provider available is a normal feature, not an exception: chantier must ship, for every role, Claude models preferred and Gemini and OpenAI alternatives, so that a T3 Code user with only Gemini has a working default for every role. Configurable by the user in the yaml, the CLI or the UI. Asked by the owner on 2026-12-08 while grilling the retro critic.
