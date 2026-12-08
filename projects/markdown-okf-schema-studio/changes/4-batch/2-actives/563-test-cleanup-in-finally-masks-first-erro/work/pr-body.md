@@ -49,7 +49,9 @@ Grade: 1
 
 ## Known gaps
 
-- Other `finally` blocks of the real-window tests that click or wait are not rewritten yet.
+- Other `finally` blocks of the real-window tests are not rewritten yet, including some that click
+  or wait on the preview. In the radio choice test, the `finally` that closes the preview and the
+  editor stays too: its commands can still replace the first error.
 - No real-window test was made to fail on purpose: the unit test shows the behaviour, including a
   plain `try`/`finally` that hides the first error.
 - The performance probe runs only by hand, so CI does not exercise its rewritten cleanup.
@@ -59,6 +61,8 @@ Grade: 1
 - The cleanup runs after a failure too (rather than being skipped), so saved preferences are still
   put back.
 - A cleanup that fails after a passing test fails the test.
+- The unit test is taken as enough proof of the behaviour; no real-window run with a deliberately
+  failing assertion was made.
 - This change covers the places known to hide an error and the two that ignored one; the other
   `finally` blocks are left for a later change.
 
