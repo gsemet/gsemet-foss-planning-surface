@@ -122,6 +122,8 @@ tracked = git("ls-files").splitlines()
 history = git("log", "-400", "--no-renames", "--name-only", "--pretty=format:@@").split("@@")
 sets = [[p] for p in tracked] + [h.split() for h in history if h.split()]
 files = A.test_files(CLONE)
+import functools
+C.imported = functools.cache(C.imported)  # the tree does not change during the sweep
 differ, deleted_only, other = 0, 0, []
 for paths in sets:
     got = set(C.select(CLONE, set(paths))[0])
