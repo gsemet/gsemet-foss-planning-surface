@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "The PR body is written for an outside reader from the first draft",
-  "summary": "A lighter PR card, all sections kept, Internal references outside the fold, empty sections left out. Inspector and Verifier refuse only what misleads (false or unproven claim, gap, decision, ticket, Review box); every other fault is a fix applied with no new pass.",
+  "summary": "Lighter PR card, all sections kept, Internal references outside the fold, empty ones left out. Refused only: false or unproven claim, delivered change or gap left out, decision, ticket, Review box, a posted body that does not render. Other faults: fixes applied with no new pass.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "112528e74da6ac037c67605f3f244a12d691be4335c7aa182136403bc70a4175",
-    "03-change-spec.md": "33cdf44fa03c1ad4446329a51531a1fa0d8f1ba7e17873ea841af075738119f5",
+    "02-answers.md": "0f7bfcfa7243f67476e58927c6b9b763fa0bdba22c537f756c64cb658aaff0ee",
+    "03-change-spec.md": "90ed52b370db7e311a0338d1a435c3e0e92dd7b193bff4d16425ae3d1c3a5608",
     "intake/request.md": "e7cde6a1b14a42f7234c2366a62831ed9d5bcc3ebf03616350a6011b8521c48c"
   },
-  "summarized": "2026-12-08T22:13:07Z"
+  "summarized": "2026-12-08T22:22:21Z"
 }
