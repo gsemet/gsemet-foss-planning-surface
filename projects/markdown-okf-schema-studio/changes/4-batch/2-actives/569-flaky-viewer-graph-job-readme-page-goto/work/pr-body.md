@@ -12,7 +12,7 @@ await page.route("**/*", (intercepted) =>
 await page.goto(`${origin}/${route}`, { waitUntil: "networkidle" });
 ```
 
-| README picture table test (local run, Windows, one run each) | Before | After |
+| README picture table test (local run, Windows, one run each) | Before (`afff576`) | After (the change on top of `afff576`) |
 | --- | --- | --- |
 | Badge hosts never answer | fails at 30.1 s, `page.goto: Timeout 30000ms exceeded` | passes in 0.80 s |
 | Network as it is | passes in 15.9 s | passes in 0.84 s |
@@ -33,13 +33,20 @@ For the local runs, `github.com` and `img.shields.io` were made unreachable by r
 
 Grade: 1
 
+## Autonomous decisions
+
+- The test is fixed, not the page: requests leaving its local server are aborted, and `README.md` keeps its badges.
+- No raised timeout, no retry and no weakened assertion.
+- The video gallery browser test gets the same rule only if its page loads outside resources; it loads none, so it is unchanged.
+- No committed assertion on the aborted requests.
+
 ## Known gaps
 
 - No committed assertion checks which requests are aborted; the proof is the local run above.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): the changed test passes with the badge hosts unreachable, where the previous one timed out
+- [x] New or changed tests (they fail on the previous code): the changed test passes with the badge hosts unreachable, where the previous one timed out
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
 - [ ] Local gates:
