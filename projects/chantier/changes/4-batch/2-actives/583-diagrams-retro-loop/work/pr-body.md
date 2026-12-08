@@ -13,7 +13,7 @@ All diagrams under `docs/` but the logo were audited against the base commit `07
 | `batch-lifecycle` | changed: at the pause, the critic checks the points against the sources and the kept ones are offered before any close; "every CR merged, cancelled or abandoned" | `references/topics/retro*.md`, `references/retro-critic.md`, `references/concepts.md` |
 | `batch-modes` | no change: names no retro, model, host or missing role | `references/concepts.md`, `skills/chantier/roles.yaml` |
 | `batch-pace` | no change: an example of three batches, with nothing it should name | `references/concepts.md`, `skills/chantier/roles.yaml` |
-| `cr-folder-lifecycle` | changed: QA findings apart from kept retro points; two overflowing texts fixed | `references/topics/retro-route.md` |
+| `cr-folder-lifecycle` | changed: QA findings apart from kept retro points; one overflowing text fixed | `references/topics/retro-route.md` |
 | `cr-lifecycle` | changed: the whole retro loop; the Debugger and the Conflict resolver | `references/topics/retro*.md`, `references/retro-critic.md`, `references/debugger.md`, `references/conflict-resolver.md` |
 | `cr-lifecycle-line` | changed: draft PR, then CI, then the Verifier | `references/topics/cr-ship.md` |
 | `cr-lifecycle-simple` | changed: the retro arrow passes the critic and the user's word | `references/topics/retro-route.md`, `references/retro-critic.md` |
@@ -21,7 +21,7 @@ All diagrams under `docs/` but the logo were audited against the base commit `07
 | `how-chantier-works-simple-direct` | changed: the retro critic | `references/topics/retro-critic.md` |
 | `how-chantier-works-simple-foreman` | changed: the retro critic and the Foreman's model | `references/topics/retro-critic.md`, `config/chantier.defaults.yml` |
 | `planning-modes` | changed: a dashed line no longer crosses a text | `docs/planning-modes.md` |
-| `release-driver` | changed: the release's retro passes the critic and the owner's word; the owner's own remarks skip the critic | `references/topics/retro-route.md`, `references/retro-critic.md` |
+| `release-driver` | changed: the release's retro passes the critic and the owner's word; the owner's own remarks skip the critic; time gridlines no longer cross labels | `references/topics/retro-route.md`, `references/retro-critic.md` |
 | `surface-server` | changed: the board's Griller, a logged-in client's command, the server's own read of a batch's PRs, the watcher's and forge hub's exceptions | `AGENTS.md`, `docs/hosts.md` |
 
 What was on the base commit:
@@ -57,8 +57,6 @@ Grade: 1. Documentation drawings and their text versions only; no code, card or 
 ## Known gaps
 
 - Ordered lists of models per role are not drawn: they do not exist on the base, where each role has one model.
-- In `cr-lifecycle-simple`, the only label by the retro line into the intake speaks of the GitHub issue, so the line can read as that route alone.
-- In `how-chantier-works`, the retro critic's "started by" arrow begins at the edge of the steering band, not at a mode's box.
 
 <details>
 <summary>Details</summary>
