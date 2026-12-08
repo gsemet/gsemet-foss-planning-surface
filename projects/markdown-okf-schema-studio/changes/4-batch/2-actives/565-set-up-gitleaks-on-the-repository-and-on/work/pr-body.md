@@ -44,7 +44,7 @@ paths = ['''^out/bundle/plantumlPreview\.js$''']
 No visual change: build and CI only.
 
 - Contributors run `just dev` once to get the binary (about 8 MB). `just security-scan`, and so `just preflight`, now also packages the VSIX, from the working tree.
-- Duration of the `security` CI job: 69 s on the main branch before this change; the new duration is read from this pull request's run.
+- The `security` CI job took 3 min 31 s with this change, against 69 s on the main branch before it. Its 15 minute limit is unchanged: it is the value the CI guidelines give this job.
 
 ## Blast radius
 
@@ -61,20 +61,20 @@ Taken without the maintainer, who approved the use of the official binary:
 - The allowances live in `.gitleaks.toml`.
 - gitleaks keeps its `generic-api-key` rule, with two allowances.
 - Archives are pinned for five systems.
-- The `security` job keeps its 15 minute limit until its new duration is measured.
+- The `security` job keeps the 15 minute limit of the CI guidelines, rather than twice its measured duration.
 
 ## Known gaps
 
-- Linux, macOS and arm64 were not run locally; only CI runs the Linux install.
+- Linux x64 ran in CI only; the macOS and arm64 archives are pinned but were never run.
 - gitleaks' default configuration reads no font, image, lock file or `node_modules` content.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): installer refusals, allowances and stale allowances, and a key built at run time in a bundle of a VSIX, run on the installed binary
-- [ ] Requirements: SwRS added, markers in code and tests, `just requirements-update`
+- [x] Requirements: SwRS added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just preflight` (static and security stages, on Windows), `just security-scan` and `just requirements-ids-check` pass at c8524cb7
+- [x] Review: approved, committed as c8524cb7
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
