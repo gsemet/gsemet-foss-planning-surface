@@ -2,3 +2,10 @@
 
 - 2026-12-08, the user chose this item to be specified tonight for batch-34 ("Corps de PR, Fausse alerte C9, Base de stack, Test instable"), after a retro critic kept it. The kept point's wording: make the PR body readable by an outside reader at the first draft, preferably by lightening the check rather than adding card text. The filed request (`intake/request.md`) is the rest of the scope. The user was not grilled on details: put any question of behaviour or scope under Open questions rather than deciding it; implementation detail is yours.
 - The user's standing preference (2026-12-08): "il faut guider l agent pas trop le contraindre" (guide the agent, do not constrain it too much).
+
+## Answers to the writer's open questions (2026-12-08)
+
+1. A wording fault found by the description pass: "Corrige et poste". A: the pass stays VERIFIED, the Driver applies the replacements and posts with no new pass.
+2. Internal identifiers (CR number, batch name, `.agents/changes/` path): "Oui", they count as wording.
+3. The Inspector's round audit lightened the same way: "Oui".
+4. Form faults in proofs (a box left unchecked although its proof is recorded, a carried proof without its earlier SHA): "Simple formulation". They count as wording and do not block. This CHANGES the specification, which assumed they still fail. Wrong or unproven claims, missing gaps and Review items with no recorded pass still fail.

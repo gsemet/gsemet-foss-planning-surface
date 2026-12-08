@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "Add a timeline view of agents and steps to the Batch page",
-  "summary": "One lane per agent, blocks per step on a time axis, start and return curves, as in the owner's picture.",
+  "summary": "A Timeline tab beside the Graph on the web board's Batch page: one lane per agent, blocks per step on a time axis ending at now, start and return curves, from the batch's events.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "c048fcfee6b4b361a27d4d8ff422fef0160d5a797f181c35859682fb01825116",
+    "03-change-spec.md": "22b2f17f7ac5fff1da47e4551f0829938aa54371031f5ae02d1a8691b9e3cb64",
     "intake/request.md": "957f2b718503e23aac7df197a7872d30a9cd4a749565423ef4d6514fdfdb7127"
   },
-  "summarized": "2026-12-03T21:51:46Z"
+  "summarized": "2026-12-08T21:50:16Z"
 }

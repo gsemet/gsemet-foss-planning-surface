@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "The PR body is written for an outside reader from the first draft",
-  "summary": "The Driver writes the PR description for an outside reader from the first draft, and a wording fault comes back as a replacement to apply instead of another review pass; wrong or unproven claims still fail.",
+  "summary": "The PR description is written for an outside reader from the first draft; a fault of wording or of proof form comes back as a replacement to apply instead of another review pass. Wrong or unproven claims, missing gaps and unreviewed Review items still fail.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "26c003270891e45e91df8ae4d696c3493353d7f1b9c045020a471061adef0b30",
-    "03-change-spec.md": "791faeb0949ba0e560c1a7eb3a73fb6210fe7186b4f0dafc57c93864f51d5589",
+    "02-answers.md": "fbb2af204ae4df6fe0aa630f34126e0fa276463ed1ff677dc17e636a0f9b83a0",
+    "03-change-spec.md": "e832c6c728dbe999808392b76d60de65971713b3ec6484ca667dee1601b96e00",
     "intake/request.md": "e7cde6a1b14a42f7234c2366a62831ed9d5bcc3ebf03616350a6011b8521c48c"
   },
-  "summarized": "2026-12-08T21:48:41Z"
+  "summarized": "2026-12-08T21:51:31Z"
 }

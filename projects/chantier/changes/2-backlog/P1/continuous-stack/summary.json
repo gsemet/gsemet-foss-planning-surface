@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "Choose how a stack is delivered: continuous-stack or final",
-  "summary": "continuous-stack asks to merge each mergeable bottom part as it grows; final asks once, when the whole stack is complete.",
+  "summary": "A stack batch is delivered continuous-stack (default: asked to merge the bottom part as soon as it is mergeable) or final (one ask when the whole stack is complete). Said at the go or during the batch, recorded, shown by status.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "intake/request.md": "86603f3dfaf575d71888a6659de75bf8be56bde5a8a74094e36cb5122431b0c6"
+    "02-answers.md": "ad7fca28c78df7d33e3900de16db0e64309463801d7254217640bc76fbcf5218",
+    "03-change-spec.md": "e6a6dc8bde16a34cb69c0556057615cc4e9d826964e6862de96a20ad7bfa54fa",
+    "intake/request.md": "27168d311f62ce3fc3bbcd61f1dfbd293b14e482bf0a44c45389e662f7a2175a"
   },
-  "summarized": "2026-12-04T07:15:24Z"
+  "summarized": "2026-12-08T21:50:58Z"
 }
