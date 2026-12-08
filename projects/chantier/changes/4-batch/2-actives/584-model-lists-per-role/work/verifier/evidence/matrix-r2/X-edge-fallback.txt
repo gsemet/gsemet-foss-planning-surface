@@ -1,0 +1,27 @@
+# hosts.copilot.fallback, run on claude
+$ chantier playbook
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# hosts.copilot.fallback, run on claude
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# hosts.copilot.fallback, run on claude
+$ chantier playbook --batch batch-01
+models: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+limits: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+context: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+escalate: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 0]
+
+# in-batch playbook with the key
+$ chantier playbook --batch batch-01
+models: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+limits: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+context: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+escalate: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 0]

@@ -1,17 +1,14 @@
 A: 60/60 pass
 B: 15/15 pass
-C: 71/72 pass
+C: 72/72 pass
 C-E: 17/17 pass
-D: 68/69 pass
-E: 70/71 pass
+D: 69/69 pass
+E: 71/71 pass
 F: 87/87 pass
-G: 14/14 pass
+G: 16/16 pass
 fallback: 33/33 pass
 live: 29/29 pass
-setup: 9/9 pass
-FAIL C: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
-FAIL D: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
-FAIL E: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+setup: 11/11 pass
 
 PASS setup: claude: batch records host claude
 PASS A: playbook exit 0
@@ -155,7 +152,7 @@ PASS C: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error
 PASS C: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
 PASS C: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
 PASS C: playbook prints the stop line (exit 0)
-FAIL C: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+PASS C: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
 PASS D: playbook exit 0
 PASS D: brief board-griller: exit 0 model ['antigravity/gemini-4-neon'] skipped ['claude-opus-5-5', 'gpt-6.2-astra'] (want ['antigravity/gemini-4-neon'] skipped ['claude-opus-5-5', 'gpt-6.2-astra'])
 PASS D: playbook board-griller: model ['antigravity/gemini-4-neon'] layer None (want ['antigravity/gemini-4-neon'], no layer)
@@ -224,7 +221,7 @@ PASS D: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error
 PASS D: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
 PASS D: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
 PASS D: playbook prints the stop line (exit 0)
-FAIL D: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+PASS D: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
 PASS E: playbook exit 0
 PASS E: brief board-griller: exit 0 model ['codex/gpt-6.2-astra'] skipped ['claude-opus-5-5', 'gemini-4-neon'] (want ['codex/gpt-6.2-astra'] skipped ['claude-opus-5-5', 'gemini-4-neon'])
 PASS E: playbook board-griller: model ['codex/gpt-6.2-astra'] layer None (want ['codex/gpt-6.2-astra'], no layer)
@@ -293,7 +290,7 @@ PASS E: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error
 PASS E: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
 PASS E: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
 PASS E: playbook prints the stop line (exit 0)
-FAIL E: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+PASS E: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
 PASS C-E: board-griller: exit 2, exact stop line True, stdout empty True; stderr ['error: role "board-griller": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.board-griller.model, or set model: inherit there to run the parent\'s model']
 PASS C-E: coder: exit 2, exact stop line True, stdout empty True; stderr ['error: role "coder": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-sol; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent\'s model']
 PASS C-E: conflict-resolver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "conflict-resolver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.conflict-resolver.model, or set model: inherit there to run the parent\'s model']
@@ -489,6 +486,10 @@ PASS live: copilot list changed: playbook coder gpt-6.1-terra (want gpt-6.1-terr
 PASS live: copilot list removed: brief coder gpt-6.1-sol (want gpt-6.1-sol)
 PASS live: copilot list removed: playbook coder gpt-6.1-sol (want gpt-6.1-sol)
 PASS live: copilot: brief/playbook left batch.json as is
+PASS setup: claude: batch records host claude
+PASS setup: copilot: batch records host copilot
+PASS G: own agent, no model: {'agent': 'my-coder', 'model': "(its file's)"}
+PASS G: model on the batch's own agent: exit 2
 
 [claude] chantier file One -> 0
 [claude] chantier file Two -> 0
@@ -561,6 +562,32 @@ PASS live: copilot: brief/playbook left batch.json as is
 [copilot] chantier file Two -> 0
 [copilot] chantier file Spec me -> 0
 [copilot] chantier open <box>\lv-co\proj\.agents\changes\1-inbox\one <box>\lv-co\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[copilot] chantier foreman set local_foreman_t --epoch 1 -> 0
+[copilot] chantier take CR-101 --note why --epoch 1 -> 0
+[copilot] chantier order qa --note test it -> 0
+[copilot] chantier take stack --note why --epoch 1 -> 0
+[claude] chantier file One -> 0
+[claude] chantier file Two -> 0
+[claude] chantier file Spec me -> 0
+[claude] chantier open <box>\ed\proj\.agents\changes\1-inbox\one <box>\ed\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[claude] chantier foreman set local_foreman_t --epoch 1 -> 0
+[claude] chantier take CR-101 --note why --epoch 1 -> 0
+[claude] chantier order qa --note test it -> 0
+[claude] chantier take stack --note why --epoch 1 -> 0
+edge other-host ['playbook']: exit 2: playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+edge other-host ['brief', 'coder']: exit 2: error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+edge other-host ['playbook', '--batch']: exit 0: models: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+limits: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each 
+edge in-batch playbook: exit 0: models: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+limits: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+context: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+escalate: not readable: chantier.yaml:3: hosts.claude.fallback is gone:
+[copilot] chantier file One -> 0
+[copilot] chantier file Two -> 0
+[copilot] chantier file Spec me -> 0
+[copilot] chantier open <box>\ea\proj\.agents\changes\1-inbox\one <box>\ea\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
 [copilot] chantier foreman set local_foreman_t --epoch 1 -> 0
 [copilot] chantier take CR-101 --note why --epoch 1 -> 0
 [copilot] chantier order qa --note test it -> 0
