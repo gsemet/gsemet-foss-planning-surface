@@ -6,7 +6,7 @@ A past release was refused by the Open VSX registry for a key that the bundler h
 
 > One named exception: the gitleaks binary of the security scan comes from its official GitHub release, its version, size and sha256 pinned in `vendor/gitleaks/SOURCE.json`; a download that differs is refused.
 
-The release's checksums file is not signed: the trust is in the values committed here. The forge shows `vendor/gitleaks/SOURCE.json` as a binary file (files under `vendor/` are marked so): open the file, or run `git diff --text`, to review the pinned values.
+The release's checksums file is not signed: the trust is in the values committed here. A local `git diff` shows `vendor/gitleaks/SOURCE.json` as a binary file (files under `vendor/` are marked so): run `git diff --text` there to review the pinned values.
 
 ## Deliverables
 
@@ -66,7 +66,7 @@ Taken without the maintainer, who approved the use of the official binary:
 ## Known gaps
 
 - Linux x64 ran in CI only; the macOS and arm64 archives are pinned but were never run.
-- gitleaks' default configuration reads no font, image, lock file or `node_modules` content.
+- gitleaks' default configuration reads no font, image, npm lock file or `node_modules` content.
 
 ## Test plan
 

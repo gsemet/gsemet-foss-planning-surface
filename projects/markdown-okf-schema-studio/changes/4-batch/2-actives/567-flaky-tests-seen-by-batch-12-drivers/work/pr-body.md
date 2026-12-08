@@ -43,7 +43,8 @@ while a new render could still be on its way. It now waits for the current previ
 ## Changes
 
 - `trust-security.restricted.acceptance.ts`: records the change and save events, waits for the disk
-  text too (same 20 s limit), keeps the final assertion.
+  text too (same 20 s limit), keeps the final assertion. The listeners are removed in the test's
+  cleanup step.
 - `previewEditing.test.ts`: waits for the current preview before the link; the timeout names the
   active editor, its caret line and the visible editors.
 - `stockCoexistence.test.ts`: the two bare assertions report the active preview's document, phase,
@@ -87,10 +88,10 @@ Grade: 1
       without the new wait and passes with it. The clip kit test file passed 20 times in a row.
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` at 8c504af on Windows (static and security stages, 43 plugin
-      manifest tests, 0 blocking security findings); `just clip-kit-test` 70/70; Chromium comment
-      tests 17/17
-- [x] Review: approved at 8c504af
+- [x] Local gates: `just preflight` at cd60faf on Windows (static and security stages, 43 plugin
+      manifest tests, 0 blocking security findings). The local repeats above and the Chromium comment
+      tests (17/17) ran before the last rebase
+- [x] Review: approved at cd60faf
 - [ ] CI green
 
 ## Known gaps
