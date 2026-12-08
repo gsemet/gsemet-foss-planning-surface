@@ -55,7 +55,7 @@ Taken by agents, not by the project owner:
 - Added to the scope: diagnosing the Anchor button failure, retrying the fixture removals, and adding a removal error to the suite's failure instead of replacing it, so that no Windows failure hides another.
 - Raising the three limits above instead of changing how these tests run processes: only slowness was shown.
 - Not raising further limits to make a whole `just check` pass under 64 added busy processes: that load is far above normal use, and some of the remaining failures are speed budgets.
-- Accepting, as a known gap and without a further round of work, that a whole `just check` does not pass under that load: only tests change, and the failure needs an artificial load or two checks at once. The project owner has not decided this and judges it before the merge.
+- Accepting, as a known gap and without a further round of work, that a whole `just check` does not pass under that load: only tests change, and the failure was seen only under an artificial load or with two checks run at once. The project owner has not decided this and judges it before the merge.
 
 ## Known gaps
 
