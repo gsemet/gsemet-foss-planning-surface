@@ -1,0 +1,6 @@
+docs: give the test cleanup rule its own paragraph
+
+Contributors find how a real-window test cleans up as a rule of its own,
+apart from the notes on the CI jobs and the release tagging.
+
+Assisted-by: Claude:Sonnet-5.5

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Windows real-window and load failures left by CR-558",
+  "summary": "Specified: fix on Windows the drive-letter path checks, the real input first-block timeout, EPERM after a launch timeout, the reload suite's /tmp, and load timeouts in watchdog and check-runner tests; UNVERIFIED items reproduced first. Base main. 4 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "2ab2f3be46fea3921926bbff18ed90601cc41c2f0c6cfa84824a9f3faab3205b",
+    "03-change-spec.md": "45b49d77a95ef62e807be2a2e095b26debe900444ec9e31846fc2019f399528b",
+    "intake/request.md": "fb09a7076a08fd56823b97506a8aaa146ef1711e3dda5276c8fe2be83e6787a9"
+  },
+  "summarized": "2026-12-08T00:03:14Z"
+}
