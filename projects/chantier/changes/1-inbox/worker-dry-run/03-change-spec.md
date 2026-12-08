@@ -23,6 +23,13 @@ From `02-answers.md`:
 1. The user validates the program of CR-580 and wants its changes in batch-34 (2026-12-08).
 2. CI as the pre-push gate (entry 4): yes, a red may be found after the PR exists instead of
    before (2026-12-08). Entry 4 is a CR of its own; this CR does not move the Driver's run.
+3. Settled by the Chief of Staff on the writer's recommendations, told to the user, who may
+   change them (2026-12-08):
+   - a. On a CR that changes the eval kit or adds a case, the Coder and the Verifier may still
+     run single cases (`dry_run.py --case <name>`); only the whole run is left to the Driver and
+     CI.
+   - b. The PR body's proof for an eval-kit change is CI's `eval-dry-run` job at the pushed head.
+   - c. The empty-cache run that a change of that job's steps owes is run by the Driver.
 
 Spec critic: no, wording only. Destination: running batch batch-34.
 
@@ -38,8 +45,13 @@ general rule: **a check the project's rules ask only of the Driver before the fi
 CI, is not this worker's to run**. It holds also when the specification, the round's note or the
 evidence plan lists that check as evidence (CR-581's workers ran the dry run that way).
 
-Two limits the wording must keep:
+Three limits the wording must keep:
 
+- The rule covers the whole check. On a CR that changes the eval kit or adds a case, the Coder
+  and the Verifier may still run single cases of it (`evals/kit/dry_run.py --case <name>` here).
+  The cards say this in general words (a single case of such a check may be run when the CR
+  changes what it checks or adds a case); `CONTRIBUTING.md` names the command. The permission is
+  the Coder's and the Verifier's, not the Inspector's.
 - A check the rules also ask of every worker stays theirs. Here `AGENTS.md` asks `just check`
   "before you hand back" and again of the Driver before the first push: workers keep running it.
 - The long gate and `just mod` keep their own rules, unchanged.
@@ -67,10 +79,20 @@ No figure is raised.
 - `CONTRIBUTING.md`, "Daily work": the sentences "A change to the eval kit (`evals/kit/`) runs
   `just eval-dry-run`" and "So does a change under the CLI's `src/` … before its first push" say
   who runs it in a batch: the CR's Driver before the first push, and CI; not the Coder, Inspector
-  or Verifier. A cards-only change still does not owe it.
-- `evals/README.md`, "Changing the kit": "A change to `evals/kit/` passes `just eval-dry-run` at
-  its pushed head. Its output is the Verifier's evidence" keeps the requirement, and no longer
-  reads as a run by the Verifier. Which output is quoted in the PR body is question 2.
+  or Verifier. A cards-only change still does not owe it. It also says that the Coder and the
+  Verifier may run single cases (`dry_run.py --case <name>`) on a CR that changes the kit or adds
+  a case.
+- `CONTRIBUTING.md`, the rule for a change that adds a CI job or changes its steps: "The output is
+  the Verifier's evidence … quoted in the PR body" is kept for other jobs. For the
+  `eval-dry-run` job, the empty-cache run is the Driver's, before the push; its output is still
+  kept and quoted in the PR body.
+- `evals/README.md`, "Changing the kit":
+  - first bullet: a change to `evals/kit/` still passes `just eval-dry-run` at its pushed head.
+    The proof quoted in the PR body is CI's `just eval-dry-run (ubuntu-latest)` job at that head,
+    no longer an output kept as the Verifier's evidence;
+  - second bullet (a kit change that adds a CI job or changes its steps): when the steps are
+    those of the `eval-dry-run` job, the Driver runs them with the empty cache before the push,
+    and the output is quoted in the PR body. This is a different proof from the first bullet's.
 
 ## What stays the same
 
@@ -108,7 +130,8 @@ At the pushed head:
 - `$CHANTIER brief coder|inspector|verifier <cr>` (the checkout's CLI) prints briefs that carry
   the rule; `test_brief_bytes.py` passes with its figures unchanged.
 - `CONTRIBUTING.md` and `evals/README.md` read as above, with no sentence left that asks one of
-  the three workers to run the dry run.
+  the three workers to run the whole dry run.
+- `coder.md` and `verifier.md` allow a single case as above.
 - `just check` passes. The long gate `scenario` is owed as for any change to the cards.
   `just eval-dry-run` is not owed (cards and docs only).
 - No new test.
@@ -119,14 +142,4 @@ The time gained is not proved by this CR: it is measured on later batches by the
 
 ## Open questions for the Chief of Staff
 
-1. One case of the dry run (`evals/kit/dry_run.py --case <name>`): may the Coder or the Verifier
-   still run it on a CR that changes the kit or adds a case ("A new campaign behaviour, or a
-   fault a run found, gets its case in the dry run")? The answers say "the eval dry run" and do
-   not say whether one case counts. Recommended: yes, only the whole run is left to the Driver
-   and CI; without it a new case is first run at the Driver's step.
-2. For a change to `evals/kit/`, which output is quoted in the PR body as proof: CI's
-   `eval-dry-run` job at the pushed head, or the Driver's pre-push log? Recommended: CI's job,
-   since it follows every pushed head.
-3. A CR that changes the steps of the `eval-dry-run` CI job owes a cold-cache local run of those
-   steps before the push (`CONTRIBUTING.md`, "Daily work"), kept as the Verifier's evidence. Who
-   runs it now? Recommended: the Driver, as the one who runs the dry run before the push.
+None.

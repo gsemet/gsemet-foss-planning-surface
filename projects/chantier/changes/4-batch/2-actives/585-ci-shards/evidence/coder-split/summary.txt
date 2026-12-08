@@ -1,0 +1,7 @@
+split arguments: --splits 2 --group <1|2> --splitting-algorithm least_duration (base 076a3dce plus the round 1 changes, Windows)
+ids group 1: 1945
+ids group 2: 1944
+ids no split: 3889
+distinct ids no split: 3889
+ids in both groups: 0
+union of the groups equals the no-split ids: yes

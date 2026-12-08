@@ -8,3 +8,5 @@ The study: `C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantie
 Spec critic: no.
 
 Destination: running batch batch-34.
+
+3. Settled by the Chief of Staff, told to the user (they may change it), 2026-12-08: the pushes after the first one are covered by CI (the writer's A), in line with point 2.
