@@ -1,4 +1,4 @@
-﻿head=8eed487566099ec58bf4db843359f1dcae574024 start=2026-12-08T11:54:21Z
+head=8eed487566099ec58bf4db843359f1dcae574024 start=2026-12-08T11:54:21Z
 runner exit code: 1
 studio-cr568v1-* folders in TEMP after: 0
 studio-* folders new since before the run: 
