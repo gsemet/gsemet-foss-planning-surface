@@ -85,7 +85,7 @@ On Copilot the Foreman moves from Opus 5.5 to Sonnet 5.5. On T3 Code the Foreman
 - [x] Evidence: after at `82429e9`, the `foreman:` line per host, shipped default and configured; no before capture, the previous version printed no such line
 - [x] Review: approved at `82429e9`
 - [x] Verified at `82429e9`: the host and configuration cases, the refused keys, the Models tab as drawn; not a real Foreman start (see Known gaps)
-- [ ] CI green at `<sha7>`
+- [x] CI green at `82429e9`: `just check` (Linux, macOS, Windows), `just eval-dry-run` and `just scenario` (Linux)
 
 ## Internal references
 
