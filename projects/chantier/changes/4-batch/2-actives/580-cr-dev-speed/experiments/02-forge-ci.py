@@ -41,7 +41,7 @@ def failures(code: Path, run: int, attempt: int | None) -> dict:
     for line in log.splitlines():
         job, _, rest = line.partition("\t")
         found = by_job.setdefault(job, {"tests": set(), "units": set(), "other": set()})
-        if m := re.search(r"\bFAILED (tests/[\w/]+\.py)::(\w+)", rest):
+        if m := re.search(r"\bFAILED [\w./-]*?(tests/[\w/]+\.py)::(\w+)", rest):
             found["tests"].add(f"{m[1]}::{m[2]}")
         elif m := re.search(r"\bFAIL(?:ED)?\s+([\w-]+) \((?:github|gitlab)\)", rest):
             found["units"].add(m[1])

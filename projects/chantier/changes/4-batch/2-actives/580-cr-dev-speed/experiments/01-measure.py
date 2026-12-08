@@ -199,7 +199,7 @@ def gate_logs(folder: Path) -> list[dict]:
         else:
             continue
         run["minutes"] = minutes(start, end)
-        run["failed"] = sorted(set(re.findall(r"^FAILED (tests/[\w./-]+?\.py)", text, re.M)))
+        run["failed"] = sorted(set(re.findall(r"^FAILED [\w./-]*?(tests/[\w/]+\.py)", text, re.M)))
         runs.append(run)
     return runs
 
