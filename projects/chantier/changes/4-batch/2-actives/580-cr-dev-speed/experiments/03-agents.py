@@ -59,17 +59,29 @@ def med(values: list[float], digits: int = 0) -> str:
     return f"{statistics.median(values):.{digits}f}" if values else "-"
 
 
+CI = r"\bgh (run|pr checks)\b|\bpr checks\b|\bgh pr view\b.*statusCheck"
+# A loop or a sleep: the call waits for something else, whatever other command it also holds.
+LOOP = (r"\buntil\s|\bfor \w+ in \$\(seq|\bsleep \d|time\.sleep\(|ping -n \d+ 127|"
+        r"select\(undef|\bwhile\s.{0,200}\bdo\b|Start-Sleep|Wait-Process")
+# A command left running behind the call.
+DETACHED = r"[^&>]&\s*($|\n|echo)|\bnohup\b"
+
+
 def tool_class(name: str, given: dict) -> str:
     if name in ("Bash", "PowerShell", "Monitor"):
         c = str(given.get("command") or "")
+        if re.search(LOOP, c):
+            return "CI wait" if re.search(CI, c) else "polling a wait"
         for label, pattern in (
-            ("local long gate", r"run_scenario|just scenario|chantier.{0,200}\bgate\b"),
+            ("local long gate", r"run_scenario|just scenario|\bgate\s+\"?(CR-\d+|\$\w+)"),
             ("eval-dry-run", r"eval-dry-run|dry_run\.py"),
-            ("just check or tests", r"just (check|test|mod)\b|pytest"),
-            ("lint", r"just lint|\bruff\b|\bmypy\b|biome"),
-            ("CI wait", r"\bgh (run|pr checks)\b|pr checks"),
-            ("chantier command", r"\bchantier\b"),
-            ("git and forge", r"\bgit\b|\bgh\b"),
+            ("just check or tests",
+             r"\bjust\b(\s+(-\w|--[\w-]+)\s+\S+)*\s+(check|test|mod)\b|\bpytest\b|scripts/mod\.py"),
+            ("lint", r"just lint|\bruff\b|\bmypy\b|\bbiome\b"),
+            ("CI wait", CI),
+            ("chantier command", r"chantier\.py|\bchantier\s+(--|[a-z]+\b)|\$\{?CHANTIER|"
+             r"\b(take|round|ship|verdict|handback|handoff|brief|lease|push|note)\s+\"?CR-\d"),
+            ("git and forge", r"\bgit\s|\bgh\s"),
         ):
             if re.search(pattern, c):
                 return label
@@ -92,7 +104,7 @@ def read_agent(path: Path) -> dict | None:
     background = ""
     first_call = first_work = None
     start_bytes = 0
-    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+    for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
         try:
             r = json.loads(line)
         except ValueError:
@@ -123,7 +135,10 @@ def read_agent(path: Path) -> dict | None:
                 first_call = first_call or at
                 if not orientation and b.get("name") not in IGNORED_TOOLS:
                     first_work = first_work or at
-                if given.get("run_in_background") or b.get("name") == "Monitor":
+                if cls == "polling a wait" or b.get("name") == "TaskOutput":
+                    calls[b.get("id", "")] = (background or "polling, run not told", "")
+                elif (given.get("run_in_background") or b.get("name") == "Monitor"
+                      or re.search(DETACHED, str(given.get("command") or ""))):
                     background = cls
         elif results:
             got = [calls.get(b.get("tool_use_id", ""), ("other tool", "")) for b in results]
@@ -240,20 +255,20 @@ def role_tables(agents: list[dict], crs: dict[str, dict]) -> None:
                 per_usd[a["cr"]] += a["usd"] or 0
         total = sum(busy(a) for a in mine) or 1
         model = sum(minutes(x, y) for a in mine for x, y, k in a["segments"] if k == "model")
-        waits = sum(minutes(x, y) for a in mine for x, y, k in a["segments"] if k in WAITS)
         models = collections.Counter(a["model"].removeprefix("claude-") for a in mine)
         say(f"| {role} | {len(mine)} | {len(per_min)} | {med([busy(a) for a in mine], 1)} |"
             f" {med(list(per_min.values()), 1)} | {med(list(per_usd.values()), 2)} |"
             f" {sum(a['usd'] or 0 for a in mine):.0f} |"
             f" {med([a['out'] for a in mine if a['out'] is not None])} |"
-            f" {100 * model / total:.0f} % | {100 * (total - model - waits) / total:.0f} % |"
+            f" {100 * model / total:.0f} % | {100 * sum(minutes(x, y) for a in mine for x, y, k in a["segments"]
+                          if k not in ("model", "other", *WAITS)) / total:.0f} % |"
             f" {', '.join(f'{m} {n}' for m, n in models.most_common())} |")
     refused = sum(1 for a in agents if a.get("refused"))
     say("", f"Transcripts the price code refused: {refused}.", "",
         "## Where each role's own time goes (share of its minutes)", "")
     classes = ["model", "just check or tests", "eval-dry-run", "local long gate", "lint",
                "CI wait", "waiting on a worker", "file reads and writes", "chantier command",
-               "git and forge", "other shell", "other tool", "other"]
+               "git and forge", "polling, run not told", "other shell", "other tool", "other"]
     roles = [r for r in ROLES if any(a["role"] == r for a in agents)]
     say("| class | " + " | ".join(roles) + " |", "| --- |" + " ---: |" * len(roles))
     sums = {}
@@ -280,30 +295,67 @@ def partition(agents: list[dict], cr: dict) -> dict[str, float]:
     for a in mine:
         driver = a["role"] in DRIVERS
         if driver:
-            spans.append((a["start"], a["end"], 5, "Driver open, doing nothing"))
+            spans.append((a["start"], a["end"], 5, "Driver open, doing nothing|idle"))
         for x, y, k in a["segments"]:
             if k == "waiting for a message":
                 continue
             if not driver:
-                spans.append((x, y, 1, f"worker: {a['role']}"))
+                spans.append((x, y, 1, f"worker: {a['role']}|{k}"))
             elif k == "waiting on a worker":
-                spans.append((x, y, 4, "Driver waiting on a worker that is not working"))
+                spans.append((x, y, 4, "Driver waiting on a worker that is not working|idle"))
             elif k == "model":
-                spans.append((x, y, 3, "Driver: model"))
+                spans.append((x, y, 3, "Driver: model|model"))
             else:
-                spans.append((x, y, 2, f"Driver: {k}"))
+                spans.append((x, y, 2, f"Driver: {k}|{k}"))
     cuts = sorted({go, ready, *(t for s in spans for t in s[:2] if go < t < ready)})
     got: dict[str, float] = collections.defaultdict(float)
     for a, b in zip(cuts, cuts[1:], strict=False):
         live = [s for s in spans if s[0] <= a and s[1] >= b]
-        label = min(live, key=lambda s: s[2])[3] if live else "no agent of the CR"
+        label = min(live, key=lambda s: s[2])[3] if live else "no agent of the CR|idle"
         got[label] += minutes(a, b)
     return got
+
+
+GATES = ("just check or tests", "eval-dry-run", "local long gate")
+
+
+def by_who(part: dict[str, float]) -> dict[str, float]:
+    got: dict[str, float] = collections.defaultdict(float)
+    for key, v in part.items():
+        got[key.split("|")[0]] += v
+    return got
+
+
+def activity_tables(raw: dict[str, dict], crs: dict[str, dict]) -> None:
+    """The same minutes by what was running, and the gates by who ran them."""
+    total = sum(crs[cr]["total"] for cr in raw)
+    what: collections.Counter = collections.Counter()
+    cell: collections.Counter = collections.Counter()
+    for part in raw.values():
+        for key, v in part.items():
+            who, k = key.split("|")
+            who = "CR driver" if who.startswith("Driver") else who.removeprefix("worker: ")
+            what[k] += v
+            cell[(who, k)] += v
+    say("## The same minutes by what was running", "",
+        "| what | mean min per CR | share |", "| --- | ---: | ---: |")
+    for k, v in what.most_common():
+        say(f"| {k} | {v / len(raw):.1f} | {100 * v / total:.1f} % |")
+    say("", "## Local gates on a CR's path, mean minutes per CR by who ran them", "",
+        "| who | " + " | ".join(GATES) + " | all three |", "| --- |" + " ---: |" * 4)
+    people = ["coder", "inspector", "verifier", "conflict resolver", "CR driver"]
+    for who in people:
+        got = [cell[(who, g)] / len(raw) for g in GATES]
+        say(f"| {who} | " + " | ".join(f"{v:.1f}" for v in got) + f" | {sum(got):.1f} |")
+    every = [what[g] / len(raw) for g in GATES]
+    say("| everyone | " + " | ".join(f"{v:.1f}" for v in every) + f" | {sum(every):.1f} |", "")
 
 
 def partition_tables(agents: list[dict], crs: dict[str, dict], data: Path) -> None:
     parts = {cr: partition(agents, c) for cr, c in crs.items()
              if any(a["cr"] == cr and a["role"] == "CR driver" for a in agents)}
+    raw = parts
+    parts = {cr: by_who(p) for cr, p in raw.items()}
     total = sum(crs[cr]["total"] for cr in parts)
     say("## Go to ready, cut by who was working", "",
         f"{len(parts)} of the {len(crs)} batch-33 CRs have a Driver in the host's records. Each"
@@ -319,8 +371,9 @@ def partition_tables(agents: list[dict], crs: dict[str, dict], data: Path) -> No
         say(f"| {k} | {v / len(parts):.1f} | {100 * v / total:.1f} % | {len(held)} |"
             f" {med(held, 1)} |")
     say("")
+    activity_tables(raw, crs)
     (data / "partition.json").write_text(
-        json.dumps({k: {x: round(y, 2) for x, y in v.items()} for k, v in sorted(parts.items())},
+        json.dumps({k: {x: round(y, 2) for x, y in v.items()} for k, v in sorted(raw.items())},
                    indent=1), encoding="utf-8", newline="\n")
     lags = []
     for cr, c in crs.items():
@@ -360,6 +413,35 @@ def start_tables(agents: list[dict], crs: dict[str, dict], briefs: Path) -> None
             f" {med([a['first_call_s'] for a in mine if a['first_call_s'] is not None])} |"
             f" {med([a['first_work_s'] for a in mine if a['first_work_s'] is not None])} |"
             f" {len(mine)} |")
+    say("")
+
+
+def run_tables(agents: list[dict], crs: dict[str, dict]) -> None:
+    say("## Gate runs of a minute or more, per CR", "",
+        "Counted from the shell calls and the polls that wait on them, one run per stretch of one"
+        " class.", "",
+        "| who | " + " | ".join(f"{g}: runs per CR | min per run (median)" for g in GATES) + " |",
+        "| --- |" + " ---: |" * (2 * len(GATES)))
+    for who in ("coder", "inspector", "verifier", "conflict resolver", "CR driver"):
+        line = f"| {who} |"
+        for g in GATES:
+            runs = []
+            for a in agents:
+                if a["role"] != who or a["cr"] not in crs:
+                    continue
+                total, previous = 0.0, ""
+                for x, y, k in [*a["segments"], (None, None, "end")]:
+                    if k == "model" and previous == g:
+                        continue  # a look between two polls of the same run
+                    if k == g:
+                        total += minutes(x, y)
+                    elif total:
+                        runs.append(total)
+                        total = 0.0
+                    previous = k
+            long = [r for r in runs if r >= 1]
+            line += f" {len(long) / len(crs):.1f} | {med(long, 1)} |"
+        say(line)
     say("")
 
 
@@ -403,6 +485,7 @@ def main() -> None:
     role_tables(agents, crs)
     partition_tables(agents, crs, a.data)
     start_tables(agents, crs, a.briefs)
+    run_tables(agents, crs)
     speed_tables(agents, crs)
     rows = [{"role": x["role"], "cr": x["cr"], "kind": x["kind"], "model": x["model"],
              "start": x["start"].strftime("%Y-%m-%dT%H:%M:%SZ"),
