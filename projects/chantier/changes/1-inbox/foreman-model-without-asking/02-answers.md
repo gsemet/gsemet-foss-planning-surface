@@ -1,0 +1,1 @@
+Short name: `foreman-model`
