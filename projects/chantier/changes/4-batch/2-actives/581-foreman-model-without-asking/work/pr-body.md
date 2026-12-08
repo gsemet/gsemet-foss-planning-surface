@@ -79,10 +79,10 @@ On Copilot the Foreman moves from Opus 5.5 to Sonnet 5.5. On T3 Code the Foreman
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just eval-dry-run`
-- [ ] Evidence: after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `82429e9`: `just check` and `just eval-dry-run` pass (Windows)
+- [x] Evidence: after at `82429e9`, the `foreman:` line per host, shipped default and configured; no before capture, the previous version printed no such line
+- [x] Review: approved at `82429e9`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
