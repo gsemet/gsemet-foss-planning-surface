@@ -13,5 +13,8 @@ Spec critic: no, a narrow change (one setting and one card rule).
 
 Destination: running batch batch-34.
 
+9. foreman-model-Q7: **Copilot's Foreman.** A: Sonnet 5.5 too, the same rule on every host, as the specification wrote it (2026-12-08).
+10. foreman-model-Q8: **The shipped escalation.** A: it stays automatic, as part of the configuration, as the specification wrote it (2026-12-08). No question is open.
+
 8. Ticket summary: yes to post the shown comment with its plan, no demo: « Oui ajoute un commentaire » (2026-12-08).
 Posted on https://github.com/gsemet/chantier/issues/582, 2026-12-08: comment https://github.com/gsemet/chantier/issues/582#issuecomment-7525292572; plan collapsed in the comment; demo none.

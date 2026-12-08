@@ -26,6 +26,12 @@ value, and `help foreman-start` says nothing about the model.
 4. Point 4 and Q4: nothing changes for the Foreman's context; the 200K wish is out of scope.
 5. Q5: the right level is Sonnet 5.5 at effort medium, not high.
 6. Q6: specify, for the running batch (batch-34). No spec critic.
+7. Q7: Copilot's Foreman runs Sonnet 5.5 too: the same rule on every host.
+8. Q8: the shipped escalation stays automatic, as part of the configuration.
+9. Point 8 of the answers: the ticket's comment and plan are already posted on the issue, with no
+   demo. The implementation posts nothing there.
+
+No question is open.
 
 ## What changes
 
@@ -35,7 +41,7 @@ value, and `help foreman-start` says nothing about the model.
   - `claude`: `model: claude-sonnet-5-5`, `effort: medium`.
   - `t3code`: `model: claude-sonnet-5-5`, `effort: medium` (not `inherit`).
   - `copilot`: `model: claude-sonnet-5.5`, no `effort` (Copilot refuses the key). The Copilot
-    Foreman moves from Opus 5.5 to Sonnet 5.5 (open question 1).
+    Foreman moves from Opus 5.5 to Sonnet 5.5 (Q7).
   - The header comment says that the Foreman's entry is a session's: no agent file declares it.
 - A `chantier.yaml` accepts `hosts.<host>.roles.foreman.model` and `.effort`, in every layer, with
   the same checks, layers, `default` reset and refusals as the other roles (`playbook/config.py`,
@@ -93,7 +99,8 @@ value, and `help foreman-start` says nothing about the model.
   The same card says: start the Foreman only with the model and effort of `playbook`'s `foreman:`
   line, checked before the start.
 - Already a yes, no question: a model the user wrote in a `chantier.yaml`, the escalation model
-  `playbook` prints, the next model of the user's `fallback` list for a limit.
+  `playbook` prints, the shipped one included (Q8), the next model of the user's `fallback` list
+  for a limit.
 - `references/concepts.md`, "Starting an agent": the same rule for every parent. A parent that
   cannot ask the user itself (a Driver, a Foreman without a way to the user) starts on the
   configured model or sends the question to the session that can; silence is no yes.
@@ -113,23 +120,27 @@ value, and `help foreman-start` says nothing about the model.
 
 ### 6. Documentation
 
-- `docs/agents-and-models.md`: "Models" table (the Foreman row: Sonnet 5.5 medium on Claude and
-  T3 Code, Sonnet 5.5 on Copilot), the sentence that every T3 Code default is `inherit` (not the
-  Foreman's), the Effort paragraph, and the rule of section 4 in a few lines.
+- `docs/agents-and-models.md`: "Models" table, Foreman row (its Copilot cell becomes Claude
+  Sonnet 5.5; the Claude cell already says Sonnet 5.5, effort medium); the sentences above the
+  table (every T3 Code default is `inherit` except the Foreman's `claude-sonnet-5-5`, effort
+  medium; the Foreman has no agent file to be equal to); the Effort paragraph; and the rule of
+  section 4 in a few lines.
 - `CONTRIBUTING.md`: "its model is in the host row `start-foreman`" becomes: in
   `config/chantier.defaults.yml`, read by `playbook`.
 - `docs/web-board.md`, Models tab: the Foreman row.
 
 ### Tests and pinned figures
 
-- `tests/test_playbook_layers.py`: the shipped defaults' roles are the agent files' plus the
+All under `skills/chantier/scripts/cli/tests/`.
+
+- `test_playbook_layers.py`: the shipped defaults' roles are the agent files' plus the
   Foreman; the shipped `medium` is the four Drivers' and the Foreman's on `claude` and `t3code`.
   Read from the shipped `config/chantier.defaults.yml` at the head under test.
 - Few, parametrized cases: the `foreman:` line per host with the shipped default and with a
   configured value; the refused keys; the Configuration view's row.
 - One check on the shipped cards and host rows: `chief-of-staff.md` and `concepts.md` hold the
   rule; no `start-foreman` row names a model identifier.
-- Byte figures moved by the card text (`tests/test_brief_bytes.py`, `tests/test_help_topics.py`)
+- Byte figures moved by the card text (`test_brief_bytes.py`, `test_help_topics.py`)
   are updated only as far as the text needs; keep the added text short.
 
 ## Out of scope
@@ -159,13 +170,3 @@ value, and `help foreman-start` says nothing about the model.
 - Not provable by tests: that a Chief of Staff follows the card rule (Q3 chose no CLI check), and
   that a host honours the model and effort passed at a real Foreman start unless one was seen.
   The PR's Known gaps names what was not seen.
-
-## Open questions for the Chief of Staff
-
-Each is written above as the first option; a different answer changes the specification.
-
-1. Copilot's Foreman runs Opus 5.5 today. Does "Sonnet by default" move it to Sonnet 5.5 too
-   (as written, following the request's "on every host"), or does Copilot keep Opus 5.5 as its
-   configured default?
-2. The shipped escalation to Opus (Coder, Debugger, Conflict resolver) is not something the user
-   wrote. As written it stays automatic, as the configured escalation. Should it need a yes?
