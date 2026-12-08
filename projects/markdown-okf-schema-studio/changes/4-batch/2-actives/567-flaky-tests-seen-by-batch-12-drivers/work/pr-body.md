@@ -85,14 +85,18 @@ Grade: 1
 
 - [ ] New or changed tests: five test files. Locally on Windows, the Restricted Mode path passed 20
       times in a row. The link step passed 20 times in a row; with a forced 2 s render delay it fails
-      without the new wait and passes with it. The clip kit test file passed 20 times in a row.
+      without the new wait and passes with it. The clip kit test file passed 20 times in a row. All
+      at da9d7d4 (carried from 8c504af: the other test files are unchanged; in the Restricted Mode
+      test the wait and the assertions are unchanged, and only its cleanup moved into the main
+      branch's shared cleanup helper)
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just preflight` at da9d7d4 on Windows (static and security stages, 43 plugin
-      manifest tests, 0 blocking security findings). The local repeats above and the Chromium comment
-      tests (17/17) ran before the branch was last updated on the main branch
+      manifest tests, 0 blocking security findings); the Chromium comment tests, 17/17 at da9d7d4
 - [x] Review: approved at da9d7d4 (carried from cd60faf, same patch)
-- [ ] CI green
+- [x] CI green: pull request checks at da9d7d4 (the Windows static job passed on one re-run, after a
+      process-list test this change does not touch timed out); the full run with real VS Code at
+      da9d7d4 (carried from cd60faf: same patch, and the main branch changed no product code since)
 
 ## Known gaps
 
