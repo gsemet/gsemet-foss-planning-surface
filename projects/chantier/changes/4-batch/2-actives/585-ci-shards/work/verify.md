@@ -1,86 +1,63 @@
 Head: c68ea050af17c8855ebd7deb55d848cb9ddd9794
 
-# CR-585 verification, description pass, PR 586 (draft)
+# CR-585 verification, second description pass, PR 586 (draft)
 
-Previous judgment: VERIFIED at c14ec69, kept whole in `verifier/verify-c14ec69.md`. This pass judges the posted description and what the move touched. No test was run.
+Previous judgments: NOT VERIFIED on the description at c68ea05 (`verifier/verify-c68ea05-description-1.md`), VERIFIED at c14ec69 (`verifier/verify-c14ec69.md`). This pass judges the posted description only. No test was run; test ids were collected again.
 
-Verdict: NOT VERIFIED, on one point (claim 2): the description compares the shards with a run of `main` that is no longer the last run of the base, and the run that is says the opposite on Windows. The code is not in question.
+## 0. Head and code unchanged: PASS (c68ea05)
 
-## 0. The move since c14ec69: clean (c68ea05)
-
-`git rev-parse c14ec69^{tree} c68ea05^{tree}`, `git diff --stat c14ec69 c68ea05`, `git range-diff 5d6df653..c14ec69 origin/main..c68ea05`, `git ls-remote origin refs/heads/main`
+`git rev-parse HEAD c14ec69^{tree} c68ea05^{tree}`, `git status --porcelain`, `git ls-remote origin refs/heads/main`
 
 ```
+c68ea050af17c8855ebd7deb55d848cb9ddd9794
 47aa0e0201cbe92d595835c488bda302b9055100
 47aa0e0201cbe92d595835c488bda302b9055100
-(diff: empty)
-1:  16d2a9f0 = 1:  1e181b2f ci: run the macOS and Windows checks in two shards each
-2:  c14ec690 = 2:  c68ea050 ci: split the tests into contiguous halves
+(status: empty)
 99d463ebf37c3118f08e0aebf7eef09e6cbe1448	refs/heads/main
 ```
 
-The tree is the same. The base on `main` moved from 076a3dce to 99d463eb, so the claim about the comparison run is touched.
+## 1. The comparison with `main`, failed last pass: PASS (c68ea05)
 
-## 1. The description's CI figures: PASS (c68ea05)
+`gh run list --branch main`: the two last runs are 48184149418 (99d463eb) and 48153260238 (076a3dce), both green. `gh run view <id> --json headSha,attempt,jobs` and `gh api --allow-escape-sequences .../jobs/<id>/logs`:
 
-`gh run view 48184377770 --json headSha,conclusion,attempt,jobs`, `gh pr checks 586`: head c68ea050, success, attempt 1, all seven pass.
+| job | 48179835178 (c14ec690) | 48184377770 (c68ea050) | 48153260238 (076a3dce) | 48184149418 (99d463eb) |
+| --- | --- | --- | --- | --- |
+| ubuntu | 595 s; 3833+71 | 692 s; 3833+71 | 656 s; 3818+71 | 439 s; 3833+71 |
+| Windows 1/2 | 531 s; 1930+22 | 526 s; 1930+22 | 930 s; 3850+39 | 1625 s; 3865+39 |
+| Windows 2/2 | 972 s; 1935+17 | 977 s; 1935+17 | same job | same job |
+| macOS 1/2 | 780 s; 1903+49 | 581 s; 1903+49 | 1864 s; 3818+71 | 1116 s; 3833+71 |
+| macOS 2/2 | 977 s; 1930+22 | 1542 s; 1930+22 | same job | same job |
 
-```
-ubuntu 11m32s | windows 1/2 8m46s | windows 2/2 16m17s | macos 1/2 9m41s | macos 2/2 25m42s
-scenario 8m10s | eval-dry-run 3m12s
-```
+- Every duration and count of the table matches. 076a3dce has 3889 tests (15 fewer), 99d463eb has 3904 (the same).
+- Summary and first Known gaps bullet now say the gain is not established, which is what these runs allow. The pairs quoted there (16:12, 16:17 against 15:30, 27:05; 16:17, 25:42 against 31:04, 18:36) match.
+- "About 8 minutes for the longest job is not reached": the longest jobs are 977 s and 1542 s; the specification's estimate is 8.2 min.
 
-The "Second run" column matches. `gh run view 48179835178` (head c14ec690, success, attempt 1): job times 9m55s, 8m51s, 16m12s, 13m00s, 16m17s, the "First run" column. Its counts are those of `verify-c14ec69.md` claim 4. The second run's totals, from `gh api .../jobs/<id>/logs`, are the same:
+## 2. CI claims: PASS (c68ea05)
 
-```
-ubuntu 3833 passed, 71 skipped | win 1/2 1930, 22 | win 2/2 1935, 17 | mac 1/2 1903, 49 | mac 2/2 1930, 22
-```
+- `gh pr checks 586`: all seven pass at c68ea05 (five `just check`, `just scenario`, `just eval-dry-run`).
+- First run: c14ec690 has the same tree (claim 0), so "c68ea05 (carried from c14ec69)" holds.
+- Runner loss: `gh api .../runs/48159488124/attempts/1/jobs` and the job's annotations: macOS 2/2 failure after 2701 s, "The hosted runner lost communication with the server", head 51e4d8e (first version). Since: macOS 2/2 success in 48175071197, 48179835178, 48184377770 (three runs).
+- Port test: `work/ci-48175071197.log` (attempt 1, Windows 2/2): `FAILED ...test_serve_webui.py::test_a_default_port_held_walks_to_the_first_free_port_above_it[case0]`, port 57174 instead of 57173, `1 failed, 1926 passed, 17 skipped`; `gh api .../runs/48175071197/attempts/2/jobs`: Windows 2/2 success.
 
-The 076a3dce column matches run 48153260238 (656 s, 930 s, 1864 s). "10 min 19 s" is run 48175071197 attempt 2, Windows 2/2 (619 s). "After 45 minutes" is run 48159488124, macOS 2/2 (2701 s). "Passed on the three runs since": macOS 2/2 succeeded at 1e7d520, c14ec69 and c68ea05.
+## 3. Diff, choices and local figures: PASS (c68ea05)
 
-## 2. The comparison with `main` and its conclusion: FAIL (c68ea05)
+- `git diff origin/main...HEAD`: `ci.yml`, `CONTRIBUTING.md`, `justfile`, `pyproject.toml`, `uv.lock`; job names, runners, steps, `duration_based_chunks`, `continue-on-error` for macOS, the removed "main requires it" comment and the `justfile` comment are as described. `scenario` and `eval-dry-run` are not in the diff.
+- `just test --collect-only`, with and without `--splits 2 --group 1|2 --splitting-algorithm duration_based_chunks` (output in `scratch/collect-c68ea05/`): `3904, 1952, 1952; common 0; union==all True; concat==all True`; the only file in both halves is `test_live_mouse.py`. The saved lists of `collect-c14ec69/` are 30 lines short of these counts (that note says lines naming a home folder were removed); this fresh collection is the proof.
+- Boundary tests independent: carried from c14ec69 (same tree), file read whole then.
+- `just check` 3865 passed, 39 skipped: `tail` of `just-check-c14ec69.log`, carried from c14ec69 (same tree).
+- Cold shards 1923/22 in 120.04 s and 1927/17 in 161.70 s: `cold-1e7d520-windows-shard1.log` and `-shard2.log`, carried from 1e7d520 as the body says.
+- The one failing test of `least_duration`: carried from the judgment at 51e4d8e (`verifier/evidence/repro-exemption.txt`).
+- "`main` has no required status check": the specification's reading of 2026-12-08; it forbids another reading.
+- Local Windows scenario not made: `chantier handoff CR-585` shows the long gate unchecked, `work/gates/` holds `just check` logs only.
 
-`gh run view 48184149418 --json headSha,attempt,jobs` and the job logs. This is the push run of `main` at 99d463eb, the base of this head, green, with the same 3904 tests (`gh run list` shows it; it ended at 23:38:18Z).
+## 4. Form, SHA marks, Review box: PASS (c68ea05)
 
-```
-99d463ebf37c3118f08e0aebf7eef09e6cbe1448, attempt 1
-just check (ubuntu-latest)   439 s  = 7 min 19 s    3833 passed, 71 skipped = 3904
-just check (windows-latest)  1625 s = 27 min 05 s   3865 passed, 39 skipped = 3904
-just check (macos-latest)    1116 s = 18 min 36 s   3833 passed, 71 skipped = 3904
-```
-
-- The specification (Evidence 4) asks for the durations and totals beside the last run of the base on `main`. That is now 48184149418. The description gives "the last run of `main` at `076a3dce`", with 15 tests fewer.
-- Summary: "a gain on macOS and none on Windows". Against 48184149418, Windows gained in both runs (longest shard 16 min 12 s and 16 min 17 s against 27 min 05 s), and macOS was slower in the second (25 min 42 s against 18 min 36 s).
-- Known gaps, first bullet: "shard 2 took longer than the whole unsharded job on `main`" holds only against the older run.
-- The unsharded jobs of `main` themselves vary: Windows 15 min 30 s and 27 min 05 s, macOS 31 min 04 s and 18 min 36 s. These runs do not support a gain or its absence on either system.
-
-To close: put run 48184149418 in the table (in place of the 076a3dce column, or beside it), and rewrite the Summary's last sentence and the first Known gaps bullet to what both runs of `main` allow.
-
-## 3. The rest of the description: PASS (c68ea05)
-
-`gh pr view 586 --json body,title,headRefOid,baseRefName,isDraft,state,commits`: head c68ea050, base `main`, draft, open.
-
-- Sections in the template's order, one well formed fold, nothing after it, no image. No role is named as the doer. No `STALE` or `UNVERIFIED` mark.
-- Commits: `1e181b2f`, `c68ea050` only. `git diff --stat origin/main...HEAD`: `ci.yml`, `CONTRIBUTING.md`, `justfile`, `pyproject.toml`, `uv.lock`, as "Changes" says. Impacts no longer names lower branches, which are merged.
-- SHA marks: "c68ea05 (carried from c14ec69)" and "(carried from 1e7d520)" follow `pr-template.md` (`at <head7> (carried from <sha7>)`); the reason is claim 0. "The first run is at c68ea05 (carried from c14ec69)" is a run of c14ec69 on the same tree, and the next words say the second ran on c68ea05 itself.
-- Review box: `chantier log CR-585` holds "r2 approved at 51e4d8eb..., committed as 1e7d5208", then clean rebases. "Verified": the log's `carry head=c68ea050... verdict_from=c14ec690...`; this verdict cancels it until the description passes.
-- "CI green at c68ea05": claim 1.
-- Known gaps keeps the runner loss, the port test, the moving boundary, the local Windows scenario run and the `justfile` guard.
-
-## 4. Carried claims
-
-All carried from c14ec69: the tree is identical (claim 0). Commands and outputs are in `verifier/verify-c14ec69.md`.
-
-| claim | result | SHA judged | command and output |
-| --- | --- | --- | --- |
-| the split loses nothing | PASS | c14ec69 | `just test --collect-only`, with and without the split: 3904 = 1952 + 1952, none shared |
-| the failure of 51e4d8e is gone | PASS | c14ec69 | `test_store_runtime.py` whole in group 2; run 48179835178 green |
-| cold Windows run of each shard's steps | PASS | 1e7d520 | logs `cold-1e7d520-windows-shard1.log`, `-shard2.log`: 1923 passed 22 skipped, 1927 passed 17 skipped |
-| `just check` green | PASS | c14ec69 | `env -u NO_COLOR just check`: 3865 passed, 39 skipped, exit 0 |
-| the diff against "What changes" | PASS, one stated departure | c14ec69 | `git diff 5d6df653..c14ec69`: `duration_based_chunks` instead of `least_duration` |
-
-CI at the head itself was judged again (claim 1): PASS.
+- `gh api .../pulls/586` `body_html`: every section heading, both tables and the fold render; no image; no local path. `diff` with `work/pr-body.md`: one blank line only.
+- Each Test plan proof names c68ea05 with `carried from c14ec69` or `1e7d520`; no `STALE` or `UNVERIFIED` mark; no role is named as the doer.
+- Review box: `chantier log CR-585` holds "r2 approved at 51e4d8eb..., committed as 1e7d5208", then clean rebases to c14ec69 and c68ea05.
+- "Verified at c68ea05 (carried from c14ec69)": the log's `carry head=c68ea050 verdict_from=c14ec690`; this pass restores it after the NOT VERIFIED of the first description pass.
+- Known gaps is not "None" and lists the open points above.
 
 No background task was started.
 
-NOT VERIFIED
+VERIFIED

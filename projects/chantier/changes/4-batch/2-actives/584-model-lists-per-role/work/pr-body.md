@@ -53,7 +53,7 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 
 - OpenAI model identifiers were never seen on T3 Code, nor any Copilot or OpenAI provider there.
 - No real limit refusal was seen.
-- The `thought_level` applied to a start is not read back.
+- The `thought_level` passed to a start is not read back, beyond the model name the provider reports (`gemini-4-hydrogen-high`).
 - No Copilot start of an identifier outside GitHub's catalog was tried, so its refusal text is unseen.
 - The Gemini 4 Neon and GPT-6.2 Astra entries of the critics' Copilot list are not in the catalog.
 - `claude-fable-5.2` is in GitHub's tables but not in the Copilot CLI reference's supported models, and not on the `pro` plan.
@@ -63,8 +63,7 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - No `inherit` worker was started by a Driver through T3 Code's delegation.
 - The board's escalation row says `generic` for every Copilot escalation (it did before this change).
 - When opening a batch is refused, the first problem line is printed twice (it was before this change).
-- **UNVERIFIED:** one real start of a Gemini worker on T3 Code from a start block.
-- **UNVERIFIED:** one real start of the retro critic on Fable under Claude Code; the spec critic's Fable start was not tried either.
+- The spec critic's start on Fable was not tried.
 - **UNVERIFIED:** the board's Models tab in a browser.
 
 <details>
@@ -105,12 +104,12 @@ Users with `fallback` in their configuration must rewrite it. T3 Code users get 
 
 ## Test plan
 
-- [ ] New or changed tests (`tests/test_model_lists.py` and updates; they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`, `just roles`, `just eval-dry-run`
-- [ ] Evidence: host and default matrix of `playbook` and `brief` output
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (`tests/test_model_lists.py` and updates)
+- [x] Local gates at `b76c21b`: `just check` (3860 passed, 39 skipped) and `just eval-dry-run` (35 cases)
+- [x] Evidence: host and default matrix of `playbook` and `brief` output at `b76c21b`
+- [x] Review: approved at `076a3dc` (the reviewed working tree, committed unchanged)
+- [ ] Verified at the pushed head
+- [ ] CI green at the pushed head
 
 ## Internal references
 

@@ -60,7 +60,7 @@ Agents writing, reviewing and proving a change wait less. No visual change.
 - [x] Evidence at `cf4a429` (carried from `1f9e568`): the three role briefs carry the rule within their unchanged size limits; no change to the project rules, the CI workflow, the driving agent's instructions or the agent files
 - [x] Review: approved at `cf4a429` (carried from `58c3cb4`: judged before the commit, patch unchanged)
 - [x] Verified at `cf4a429` (carried from `1f9e568`)
-- [ ] CI green
+- [x] CI green at `cf4a429` (all five jobs, `just eval-dry-run (ubuntu-latest)` included)
 
 ## Internal references
 
