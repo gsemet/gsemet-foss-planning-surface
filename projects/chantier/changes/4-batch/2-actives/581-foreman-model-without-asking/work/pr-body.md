@@ -49,6 +49,7 @@ Grade: 2. It touches the configuration readers, the board's configuration view a
 - **UNVERIFIED:** that a real Foreman start takes the model and effort passed, on any host; the Claude Code short name `sonnet` at a session start is not proved either.
 - **UNVERIFIED:** that the Chief of Staff (the session that talks with the user and starts the Foreman) follows the card rule; by decision the CLI checks nothing.
 - A batch opened before this change recorded no Foreman effort: `chantier playbook --batch` prints the model only, so a restart there passes no effort instead of medium.
+- No screenshot of the new Models tab row is in this description; it was captured locally only.
 - On a T3 Code with no Claude provider, the Foreman does not start until the user sets `hosts.t3code.roles.foreman.model`.
 - On T3 Code, with `model: inherit`, whether a configured effort can be passed at the start is not stated or tried.
 
@@ -59,7 +60,7 @@ Grade: 2. It touches the configuration readers, the board's configuration view a
 
 - `config/chantier.defaults.yml`: a `foreman` entry for each host.
 - `skills/chantier/roles.yaml` marks which roles are sessions with a configurable model; the configuration readers add them, the agent lists do not.
-- `chantier playbook`, with or without `--batch`, prints the `foreman:` line; a Driver's team lines are unchanged.
+- `chantier playbook`, with or without `--batch`, prints the `foreman:` line; the team lines given to a Driver (the agent that delivers one change request) are unchanged.
 - Board: the `foreman` row of the Models tab; a save writes the key and its journal line.
 - Cards and host instructions: the Foreman's start takes the printed line, and the rule "no other model without your yes".
 - Documentation and the evaluation kit follow.
@@ -90,5 +91,7 @@ On Copilot the Foreman moves from Opus 5.5 to Sonnet 5.5. On T3 Code the Foreman
 CR-581 foreman-model-without-asking
 
 Not uploaded, kept with the work files: `evidence/models-tab-foreman-row.png` (the Models tab) and `evidence/playbook-foreman-lines.log`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>
