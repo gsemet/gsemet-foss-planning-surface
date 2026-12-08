@@ -96,6 +96,10 @@ role's list (a test keeps them equal): `agents/retro-critic.md` moves to `claude
   - A `<provider>/<model>` entry needs that exact pair.
   - With no `--offered`, `playbook` and `open` take the first entry and, on T3 Code, print one
     line `offered: not told (pass --offered <provider>/<model>)`.
+  - On T3 Code every session that reads `playbook` to start or recommend a model passes
+    `--offered`: the Chief of Staff (steering in direct mode too), the Griller (which starts the
+    Spec-writer and the Spec critic) and `/chantier:configure`. `playbook --batch` prints what
+    `open` recorded from its own `--offered`, so the Foreman and the Drivers pass none there.
 - Consequence: Antigravity also offers `claude-opus-5-5` and `claude-sonnet-5-5`, so a user with
   that provider alone gets those where it offers them, and Gemini for the Retro critic (no Fable).
 - No entry available: `playbook` prints `model=(none available: <entries>)` and one line
@@ -178,15 +182,25 @@ model-lists-Q2, with no measured cost.
   taken in the list's order. A model outside the list needs the yes.
 - Follow the same wording in `chief-of-staff.md` (the limit paragraph: Q5), `topics/config.md`,
   `escalation.md`, `host-turn-end.md`, `lost-restart.md`, `trouble-worker.md`, `foreman-start.md`
-  (the Foreman restarts on the next entry of its list). On T3 Code the card that has the Chief of
-  Staff read `playbook` and `open` has it pass `--offered` (by `$CHANTIER host models`). Keep the
-  added text short and update the pinned byte figures only as far as needed.
+  (the Foreman restarts on the next entry of its list). Keep the added text short and update the
+  pinned byte figures only as far as needed.
+- `--offered` on T3 Code (section 2): every card that has a session read `playbook` or run `open`
+  to start or recommend a model says to pass it, built as `$CHANTIER host models` says:
+  `topics/config.md`, `topics/grill-specify.md`, `topics/grill-critic-steps.md`,
+  `topics/demo.md`, `topics/batch-plan-show.md` (it reads `playbook`), the cards that run `open`
+  (`topics/foreman-start.md`, `chief-of-staff.md`, `topics/batch-plan-mode.md` for direct mode),
+  `griller-skill.md` (the desktop Griller; the
+  board's Griller card, `griller.md`, starts no agent and is unchanged here) and `configure.md`
+  (its "Read first" reads `host models` before `playbook`, and both its reads of `playbook` pass
+  `--offered`).
 
 ### 7. Host rows (`references/hosts/*.json`)
 
 - `fallback-start` (name becomes "Start the next model of a role's list") and `models`, all three.
 - `t3code.json`:
-  - `models`: no longer "every role is `inherit`"; how to build `--offered`;
+  - `models`: no longer "every role is `inherit`"; how to build `--offered`; its `roles` gain
+    `griller` beside `chief-of-staff` and `foreman`, and `start-spec-writer`'s gain `griller`
+    too (`start-spec-critic` already names it);
   - `model-at-start`, `start-driver`: bare identifiers, the provider chosen as in section 2; a
     non-Claude worker goes by `delegate_task`;
   - `effort-at-start`: the printed effort goes in the provider's own reasoning option as
@@ -207,6 +221,15 @@ list rule, the yaml example, `chantier models`, T3 Code's defaults), `docs/web-b
 `docs/tutorial-claude-code.md`, `README.md`, `CONTRIBUTING.md`: every present-tense mention of the
 `fallback` list or of T3 Code's `inherit` default. Release notes, eval results and old proofs stay
 as they are.
+
+In `docs/agents-and-models.md`, two more paragraphs become wrong with the Retro critic on Fable at
+medium:
+
+- the **Effort** paragraph: the shipped `medium` is no longer for the Drivers alone; it names the
+  Retro critic too (and the Foreman, already shipped at `medium`), on the hosts where the defaults
+  set it (T3 Code's Retro critic as Q2 says);
+- the default-models paragraph ("By default every role but ... runs Sonnet 5.5 on Claude Code"):
+  it says which roles run Opus 5.5 and that the Retro critic runs Fable 5.2.
 
 ## Out of scope
 
@@ -247,11 +270,18 @@ as they are.
 | T3 Code, OpenAI only | OpenAI column | replaces it |
 | Copilot | per Q1 | replaces it; own agent with a model refused as today |
 
-- On T3 Code, one real start of a Gemini worker or Driver from a printed line (model and
-  `thought_level` read back by `model-ran-on`). Antigravity is enabled here.
+- On T3 Code, one real start of a Gemini worker or Driver from a printed line, the model read back
+  by `model-ran-on` (`providerInstanceId`, `model`, `executedModel`; `executedModel` was `null` on
+  Antigravity, `docs/proofs/t3code.md`, so a `null` leaves only the recorded `model`, said as
+  such). Antigravity is enabled here. The start passes `thought_level`; `model-ran-on` cannot read
+  it back, so the PR quotes the call and lists the applied value as a known gap.
+- Before the PR is ready, one real start of `chantier:retro-critic` on Fable under Claude Code,
+  from a session that loads the worktree's plugin, the model it ran read from that agent's
+  transcript (`claude-fable-5-2`). A refused start is reported with its exact text and the PR is
+  not ready; no other model stands in. This is not a known gap.
 - The Models tab against the view's data.
 - Known gaps for the PR: OpenAI identifiers on T3 Code never seen; no real limit or unavailable
-  model refusal seen; what a Claude Code agent file accepts for Fable if not started for real.
+  model refusal seen; the `thought_level` a T3 Code start applied is not read back.
 
 ## Open questions for the Chief of Staff
 

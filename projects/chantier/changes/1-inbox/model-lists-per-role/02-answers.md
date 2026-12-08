@@ -32,3 +32,10 @@ The exact identifier of "Astra" is not in the repository; Codex is disabled on t
 Spec critic: yes, it touches the configuration format, every host and a base rule.
 
 Destination: running batch batch-34.
+
+## Spec-critic fixes for the writer (not the user's answers; apply each, or say why not)
+
+- F1. Every session that reads `playbook` to start or recommend a model on T3 Code passes `--offered`, the Griller and `/chantier:configure` included (§6 names the Chief of Staff only; `griller.md` also starts the Spec writer and critic; the `models` host row names only `chief-of-staff` and `foreman`).
+- F2. Evidence: `thought_level` cannot be read back by `model-ran-on` (it returns `providerInstanceId`, `model`, `executedModel`, and `executedModel` was `null` on Antigravity, `docs/proofs/t3code.md`). Read the model back that way, and name another proof for `thought_level` or list it as a known gap.
+- F3. Fable is the Retro critic's only Claude Code entry and was never started there: require one real start of `chantier:retro-critic` on Fable under Claude Code before the PR is ready, not a known gap.
+- F4. §8: add the Effort paragraph and the default-models paragraph of `docs/agents-and-models.md`, which become wrong with the Retro critic on Fable at medium.

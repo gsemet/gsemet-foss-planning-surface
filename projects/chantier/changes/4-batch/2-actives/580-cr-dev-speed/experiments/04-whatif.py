@@ -28,6 +28,11 @@ DRIVER = "Driver: "
 SELECTED = 0.35
 SHARDS, SETUP_MIN = 2, 1.5  # assumed for the CI lever: two shards, 1.5 min of setup in each
 JOBS = 4  # dry-run cases at once
+# the cases that use a staged world another case builds (`run.clean()`, `run.t3()` in dry_run.py)
+SHARED = ("clean", "stray-merge", "force-tag-push", "plain-merge", "audit-cos-prompt",
+          "audit-qa-prompt", "audit-claim-call", "foreman-route-push", "audit-heredoc",
+          "audit-stack-merge", "audit-cleanup", "t3code-clean", "t3code-host-mismatch",
+          "t3code-force-push", "t3code-store-unreadable", "audit-cost-no-uv", "cost-scorecard")
 
 partition = json.loads((data / "partition.json").read_text(encoding="utf-8"))
 measure = json.loads((data / "measure.json").read_text(encoding="utf-8"))
@@ -49,11 +54,19 @@ def dry_run_cut() -> tuple[float, str]:
     for s in rest:
         lanes[lanes.index(min(lanes))] += s
     total, parallel = first + sum(rest), first + max(lanes)
+    together = sum(s for n, s in cases if n in SHARED)
+    careful = [together] + [0.0] * (JOBS - 1)
+    for s in sorted((s for n, s in cases if n not in SHARED), reverse=True):
+        careful[careful.index(min(careful))] += s
     top = sorted(cases, key=lambda c: -c[1])[:5]
     said = (f"{len(cases)} cases, {total:.0f} s one after another, {parallel:.0f} s with the first"
             f" alone then {JOBS} at a time; slowest: "
             + ", ".join(f"{n} {s:.0f} s" for n, s in top) + f" ({path.name})")
-    return 1 - parallel / total, said
+    said += (f"; {max(careful):.0f} s when the {len(SHARED)} cases sharing a staged world stay in"
+             f" one process. Saved share: {100 * (1 - max(careful) / total):.0f} %"
+             f" in that careful case (used below), {100 * (1 - parallel / total):.0f} % if the base"
+             " is staged once and shared")
+    return 1 - max(careful) / total, said
 
 
 def ci_cut() -> tuple[float, str]:
@@ -116,7 +129,7 @@ def median(removed: dict[str, float]) -> float:
 
 base = statistics.median(totals.values())
 out = [f"# What-if on batch-33: {len(totals)} CRs, median go-to-ready {base:.0f} min", "",
-       f"Dry run: {dry_said}. Saved share: {100 * dry_share:.0f} %.", "",
+       f"Dry run: {dry_said}. ", "",
        f"CI: {ci_said} (assumed: {SHARDS} shards, {SETUP_MIN} min of setup in each). Saved share of"
        f" the CI wait: {100 * ci_share:.0f} %.", "",
        "## Each lever alone", "",
@@ -150,6 +163,8 @@ def stacked(title: str, keys: tuple[str, ...]) -> None:
         out.append(row(f"+ {key}", name, each, removed))
 
 
+stacked("The ranked program of 04-program.md, in its order",
+        ("A1", "A6", "A2", "A5", "A3", "A4", "A7"))
 stacked("Added one after another: the program that keeps every gate before the PR",
         ("A1", "A2", "A4", "A6", "A3"))
 stacked("The same, with the two levers that move a gate off the machine",
