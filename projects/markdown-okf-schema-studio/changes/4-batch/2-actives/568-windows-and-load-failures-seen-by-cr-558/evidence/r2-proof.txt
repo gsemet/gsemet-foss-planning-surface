@@ -1,0 +1,19 @@
+CR-568 round 2: quoted log lines (logs in work/gates/)
+
+r2-check.log (fnm exec -- just check, no added load)
+  check: total wall time 164.0 s
+  check: passed
+
+r2-untrusted.log (fnm exec -- npm run test:integration -- --untrusted-only, Windows), runner exit code 0
+  STEP start: untrusted-suite
+  PASS untrusted screenshot: trust-security/r01-untrusted-read-only
+  STEP done: untrusted-suite (7269 ms)
+  integration-manifest.json: "status": "passed", "scope": "untrusted"
+
+Figures behind the comments
+  load-baseline.log       the process list of Windows holds the test process itself ... (2530.9977ms)
+  load-before-node.log    the same test, failed (21008.4161ms), powershell.exe command cut at its limit
+  r1b-load-after-node.log the same test, passed (16597.2317ms)
+  r1b-load-targeted-meta.log  started 11:36:24 with 64 busy processes on 16 logical CPUs
+  pytest-load-measure.log CR568TEMP ci-static () fail='': 260.7 s
+  pytest-baseline.log     15.33s call ...::test_ci_static_ends_with_failed_when_a_step_fails_in_either_scope (the longest)

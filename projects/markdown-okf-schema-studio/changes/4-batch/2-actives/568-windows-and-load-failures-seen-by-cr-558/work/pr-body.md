@@ -26,7 +26,7 @@ isSameFilePath(editor.document.uri.fsPath, filePath);
 - Longer limits where only slowness was shown, measured with 64 busy processes added on 16 logical CPUs:
   - Windows process list: 60 s (was 20 s). Without added load the test that reads it takes 2.5 s; under load it was cut at the 20 s limit, and with the new limit it passed in 16.6 s.
   - Whole hang dump on Windows: 3 minutes (was 60 s), so that the steps of a dump, the longer process list included, fit in it. Under load one test that writes a dump took 34.8 s with the old limits; no dump near 3 minutes was measured.
-  - Each command of the check-runner tests: 600 s (was 120 s). Without added load one command takes about 4 s; under load one took 261 s.
+  - Each command of the check-runner tests: 600 s (was 120 s). Without added load the longest test of that file takes 15 s; under added load one command took 261 s (the number of busy processes was not recorded for that measurement).
 - Tests that only need a process list now get a made-up one.
 
 ## Impacts
