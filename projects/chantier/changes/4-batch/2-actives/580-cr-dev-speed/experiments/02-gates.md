@@ -265,7 +265,44 @@ a CR changing only those areas also stops running all the other tests.
 - **Lead A's targeted run** on the workers' runs alone gives 9.1 min per CR on average (median 8.3),
   8 min off the median, whatever the CR touches, with no new repository.
 - **Standing cost of the split (D4):** the API between two repositories becomes a versioned
-  contract to keep, with two versions, two releases and two CIs.
+  contract to keep, with two versions, two releases and two CIs. This is upkeep, not a precision
+  cost; the precision cost follows.
+
+### Precision cost: the failures a CR would no longer meet
+
+`04-split-misses.py` (`work/gates/split-misses.md`) replays `04-whatif.py`'s supposition on every
+red the record holds for a CR of batches 24 to 33: the red test files 02-analyse.py reads (CI jobs'
+failed tests in `forge-red.json`, kept local `just check` logs), the red scenario units (CI
+`scenario` jobs in `forge-red.json`, units marked FAIL in kept local long-gate logs) and the red
+local dry runs. 97 reds of 69 CRs; a red is lost when the CR, under the supposition, would no longer
+run what went red before its merge.
+
+| tests that move | reds lost | test files of a CR touching none | reds of a CR changing only those areas |
+| --- | ---: | ---: | ---: |
+| 26.5 % | 12 of 97 (12 CRs) | 6 | 6 |
+| 11.0 % | 8 of 97 (8 CRs) | 0 | 8 |
+
+- **A CR touching none, a moved test red (26.5 % only): 6.** Two are the machine's `NO_COLOR`
+  (`test_live_ready`, CR-515, CR-567; no defect, see (c)). Two are `test_serve_webui` on CI's macOS
+  check only (CR-491, CR-492, the same test each time), a job that never fails the run. One is
+  `test_live_link` (CR-438), the same test that went red on three pushes of `main` with no CR
+  (`forge-red.json`): flaky by that sign, not proved. One is `test_forge_hub` in a local log
+  (CR-394), its cause not read. So one of the six has neither a machine cause nor a sign of
+  flakiness, and none is shown to be a defect of a CR that broke the other project.
+- **A CR changing only those areas, a red outside the moved tests: 6 at 26.5 %, 8 at 11 %.** Five
+  are scenario units, which the supposition takes away from such a CR: `surface-board` (CR-434,
+  CR-435 locally; CR-448, CR-449 on CI) and `gates` (CR-433, locally). One is `test_triage_moves`
+  (CR-459, locally). At 11 % also `test_board` (CR-345, CI's macOS check) and `test_live_link`
+  (CR-460). If the new project keeps its own `surface-board` unit, the four `surface-board` reds
+  are met there and the loss is 2 at 26.5 % and 4 at 11 %.
+
+**What a loss means.** These reds are not found later by a gate of the same project, as with lead
+A: they are found in the other project, at its next run against the changed code (after a release
+of the CLI, for a board that pins it), or by no one. No count of such reds exists, since the split
+never ran. **Guard that would show it:** red CI of each project on its first run after the other's
+release, and red `main` of each; rounds per CR and NOT VERIFIED do not see it, the CR having merged.
+Limits: the record holds only reds that were noted or kept (02-gates.md (c)); red test files gone
+since are left out (three rows of (b)'s table); causes were not read one by one but for the ones named above.
 
 **Not recommended, but the gain is not small.** At its best the split gives about what the targeted
 run alone gives: a little less on batch-33's mean (9.0 against 9.1), a little more off its median

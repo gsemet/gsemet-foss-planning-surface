@@ -99,9 +99,9 @@ None of these is ranked (D2).
 
 | lever | why |
 | --- | --- |
-| the split of the web UI and the board | those areas hold 6 to 14 % of a CR's gate and CI time (their share of the dry run and the long gate not measured); 8 to 10 min off the median at the larger share that could move, 4 at the smaller: about entry 3's gain at best and a third of the first set's, for a versioned API, two versions, two releases and two CIs; worth much more for the few CRs that change only those areas (`02-gates.md`) |
-| a faster model for some roles | at most about 3 min per CR, precision cost not measured (`03-agents.md`) |
-| shorter start briefs | well under half a minute per CR (`03-agents.md`) |
+| the split of the web UI and the board | those areas hold 6 to 14 % of a CR's gate and CI time (their share of the dry run and the long gate not measured); 8 to 10 min off the median at the larger share that could move, 4 at the smaller: about entry 3's gain at best and a third of the first set's, for a versioned API, two versions, two releases and two CIs; worth much more for the few CRs that change only those areas. Precision cost: of 97 reds the record holds for CRs of batches 24 to 33, a CR would no longer have met 12 before its merge with 26.5 % of the tests moved, 8 with 11 %; of the 6 moved-test reds of CRs touching none, 2 are the machine's `NO_COLOR`, 2 on CI's macOS check (which never fails the run), 1 flaky by sign, 1 not read; the others are scenario units and tests a CR changing only those areas would no longer run. A loss would show in the other project, after a release, as its red CI or red `main`, not as a round (`02-gates.md`, `work/gates/split-misses.md`) |
+| a faster model for some roles | at most about 2.4 min per CR (half of 4.7), precision cost not measured; guard: NOT VERIFIED, inspection rounds, red `main` (`03-agents.md`) |
+| shorter start briefs | well under half a minute per CR; precision cost not measured; guard: inspection rounds, NOT VERIFIED, the CLI's refusals of a role's commands (`03-agents.md`) |
 | dropping the Windows long gate with nothing in its place | loses Windows coverage; two red runs stay unexplained |
 | fewer closing steps, smaller CRs | not chosen (D2) |
 

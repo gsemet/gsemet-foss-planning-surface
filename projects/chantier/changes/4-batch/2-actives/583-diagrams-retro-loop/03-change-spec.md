@@ -4,10 +4,10 @@ Short name: `diagrams`. Batch batch-34. This CR waits for no other CR.
 
 ## Goal
 
-The docs diagrams show chantier as it works today and as batch-34 makes it work. First, the retro
-feedback loop: what a retro proposes passes a very critical review before it is offered to the user,
-and only on the user's word goes back to the intake. Then the other things of the same kind that the
-diagrams miss.
+The docs diagrams show chantier as it works on the PR's base. First, the retro feedback loop: what a
+retro proposes passes the retro critic before it is offered to the user, and only on the user's word
+goes back to the intake. Then the other things of the same kind that the diagrams miss, with what
+batch-34 adds where it is already there.
 
 The user's words (2026-12-08): « Rajoute une CR tout de suite qui est de mettre à jour les svg avec
 la boucle de rétro action avec les rétro critic et peut être d’autres mise à jour comme ça ».
@@ -18,9 +18,29 @@ la boucle de rétro action avec les rétro critic et peut être d’autres mise 
    batch-34 adds (the retro critic's very critical review of CR-582, the model lists per role, the
    Foreman's model), then fix what is missing.
 2. diagrams-Q2, destination (A): the running batch, batch-34.
-3. Dependencies: this CR waits for no other CR; what batch-34 adds is read from those CRs'
-   specifications.
+3. Dependencies: this CR waits for no other CR.
 4. No spec critic: documentation only.
+5. diagrams-Q3 (B): a batch-34 change not merged when this PR is ready is not drawn, and is listed
+   in the PR's known gaps. **No diagram shows behaviour that does not exist on the PR's base.** This
+   supersedes reading what batch-34 adds from those CRs' specifications.
+
+## The base rule
+
+The test for every item drawn is the code, cards, configuration and docs at the PR's base, as it is
+when the PR is ready. batch-34 is a stack: a CR below this one is on the base even before it reaches
+`main`; a CR above this one, or not in the stack, is not. A specification only says what to look
+for; where the base differs from it, the base wins. A restack that changes the base is checked
+again: what left the base leaves the drawings, what arrived is drawn.
+
+| batch-34 change | On the base when | Drawn in |
+|---|---|---|
+| CR-582, the critic's very critical review (PR 583) | `references/retro-critic.md` holds the drop-by-default bar and `references/topics/retro-route.md` bars a recommendation of the steering session's own | A, the parts marked CR-582 |
+| CR-581, the Foreman's model (PR 584) | `config/chantier.defaults.yml` has a `foreman` role entry | E, the Foreman's model |
+| `model-lists-per-role` (builds on CR-581) | `config/chantier.defaults.yml` holds a list of models per role | E, the lists note |
+
+An item that is not on the base is left out whole: no box, no label, no "coming" note, nothing in a
+`<desc>` or a texts file. It is named with its CR in the PR's known gaps. CR-580 is a study and adds
+nothing to draw.
 
 ## The diagrams to audit
 
@@ -29,35 +49,37 @@ Every `docs/*.svg` but `logo.svg`: `batch-flow`, `batch-flow-server`, `batch-lif
 `cr-lifecycle-simple`, `how-chantier-works`, `how-chantier-works-simple-direct`,
 `how-chantier-works-simple-foreman`, `planning-modes`, `release-driver`, `surface-server`.
 
-The truth to audit against: the cards, `skills/chantier/roles.yaml`, the project's `AGENTS.md` and
-`docs/hosts.md` at the head under test; for batch-34, the `03-change-spec.md` of CR-581, CR-582 and
-`model-lists-per-role`. CR-580 is a study and adds nothing to draw.
+The truth to audit against, at the base: the cards under `skills/chantier/references/`,
+`skills/chantier/roles.yaml`, `config/chantier.defaults.yml`, the project's `AGENTS.md` and
+`docs/hosts.md`.
 
 ## What changes
 
-All under `docs/`. Gaps A to E were found by reading the diagrams' text; the audit may find more
-(section F).
+All under `docs/`. Gaps A to E were found by reading the diagrams at `132e222b`; the audit may find
+more (section F).
 
 ### A. The retro loop and its critic
 
-No diagram shows the retro critic today. The loop to draw:
+No diagram shows the retro critic. The loop to draw (`references/topics/retro.md`,
+`retro-critic*.md`, `retro-route*.md`, `retro-critic.md`):
 
 1. At each pause the steering session (the Foreman, or the Chief of Staff in direct mode) drafts
    the retro's points; a release's `work/retro.md` points join them.
-2. The **retro critic** reviews them very critically: default drop, each point checked against the
-   sources (CR-582). Keeping nothing is a good result.
-3. The user is offered only the kept points, with no recommendation or ranking of the steering
-   session's own. The dropped list is shown on request.
+2. The **retro critic**, read-only, judges each point: keep, merge or drop. With CR-582 on the
+   base, the drawing says it is a very critical review: drop by default, each point checked against
+   the sources.
+3. The user is offered only the kept points (with CR-582: with no recommendation or ranking of the
+   steering session's own). The dropped list is shown on request.
 4. Only on the user's word: a `project` point is filed in `1-inbox/`; a `chantier` point becomes a
    GitHub issue, posted on the user's yes (in chantier's own repository, an inbox item).
 
-Where (`topics/retro.md`, `retro-critic*.md`, `retro-route*.md`):
+Without CR-582, the critic and the loop are still drawn, as they work on the base.
 
 | Diagram | Change |
 |---|---|
 | `cr-lifecycle` | The loop above, in full, from both the pause's retro and the release's retro back to the intake. No retro arrow reaches the intake without passing the critic and the user. |
 | `cr-lifecycle-simple` | The `retro` arrow of "findings go back to the intake" passes the retro critic, then the user's word. |
-| `release-driver` | The loop from the release's retro back to the intake passes the critic and the user's word. The owner's own remarks do not pass the critic. The real example's times and figures do not change. |
+| `release-driver` | The loop from the release's retro back to the intake passes the critic and the user's word. The owner's own remarks do not pass the critic. The real example's times and figures do not change, and the example is not said to have had a critic. |
 | `batch-lifecycle` | At the pause: the retro, checked by the critic, offered with the Completion report, before any close. |
 | `cr-folder-lifecycle` | The "QA / Retro findings" intake box tells that retro findings are the kept ones, filed on the user's word. |
 
@@ -68,11 +90,10 @@ the critic.
 
 - `how-chantier-works`: the **retro critic** (read-only, started by the steering session), the
   **demo explorer** (started by the Chief of Staff on the user's yes, when a stack is ready to
-  merge; `topics/demo.md`) and the **conflict resolver**, which the diagram does not draw.
+  merge; `topics/demo.md`) and the **conflict resolver**.
 - `how-chantier-works-simple-foreman` and `-simple-direct`: the retro critic, beside the other
   helpers, with who starts it in that mode.
-- `batch-flow` and `batch-flow-server`: the retro critic and the **Debugger** among the workers,
-  which both miss.
+- `batch-flow` and `batch-flow-server`: the retro critic, and the **Debugger** among the workers.
 
 The retro critic's mark is distinct from the spec critic's (🧐), so the two are not confused.
 
@@ -86,30 +107,32 @@ direct mode, as `docs/hosts.md` says.
 `surface-server` does not show:
 
 - the **board's Griller**: a headless run the server starts for a holder of the private key, on an
-  item of the inbox, backlog or `3-ready`, writing only in that CR's folder;
+  item of the inbox, backlog or `3-ready`, writing only in that CR's folder (on a host where it is
+  implemented, which T3 Code is not, `docs/hosts.md`);
 - a **logged-in client's command** (`chantier login`), run on the server's machine behind the
   private key.
 
-Its two absolute sentences ("never edits a batch and never messages an agent", "edits only the
+Its two absolute statements ("never edits a batch and never messages an agent", "edits only the
 backlog and the configuration") are made true to `AGENTS.md` with these two exceptions.
 
 ### E. Batch-34: the Foreman's model and the model lists
 
-No diagram names a model today. Add:
+No diagram names a model. Each point below is drawn only if its CR is on the base.
 
-- On `how-chantier-works` and `how-chantier-works-simple-foreman`, at the Foreman: its configured
-  model, shipped first choice Sonnet 5.5 at effort medium (CR-581).
-- On `how-chantier-works`, one note: each role has an ordered list of models, Claude first, Gemini
-  and OpenAI alternatives; the user can change it; no model outside the list without the user's yes
-  (`model-lists-per-role`, which words CR-581's rule this way).
+- CR-581: on `how-chantier-works` and `how-chantier-works-simple-foreman`, at the Foreman: its
+  configured model, Sonnet 5.5 by default (effort medium; Copilot takes no effort). With
+  `model-lists-per-role` too, it is worded as the first choice of the Foreman's list.
+- `model-lists-per-role`: on `how-chantier-works`, one note: each role has an ordered list of
+  models, the first preferred (on T3 Code: Claude, then Gemini, then OpenAI); the user can change
+  it; no model outside the role's list without the user's yes to that model.
 
 No table of models per role in a drawing: that stays in `docs/agents-and-models.md`. No `fallback`
-list is drawn anywhere.
+list is added to any drawing.
 
 ### F. The rest of the audit
 
 The diagrams not named above, and anything else in the named ones, are checked the same way. A gap
-found is fixed when a source above states it and the fix is a correction or an addition to an
+found is fixed when a source on the base states it and the fix is a correction or an addition to an
 existing diagram. A gap that would need a new diagram or a redrawn one is reported, not done.
 
 ### Texts and form
@@ -127,8 +150,8 @@ existing diagram. A gap that would need a new diagram or a redrawn one is report
 - The prose of `README.md` and of the `docs/*.md` pages that are not `*-texts.md` (the batch-34 CRs
   keep their own docs). Only an image's alt text that a change makes false is corrected.
 - New diagrams, new texts files, `logo.svg`, the PNG screenshots.
-- The `chantier models` command and the board's list editor (`models-command-and-editor`), which has
-  no specification.
+- The `chantier models` command and the board's list editor (`models-command-and-editor`).
+- Waiting for, or ordering the stack around, any batch-34 CR.
 - Release notes, eval results and proofs.
 
 ## Evidence
@@ -141,19 +164,15 @@ existing diagram. A gap that would need a new diagram or a redrawn one is report
   at: no clipped or overlapping text.
 - The PR holds the audit table: one line per diagram of the list, `changed: <what>, <source>` or
   `no change: <why>`; every gap A to E is on a line.
-- The Verifier reads the shipped SVGs and texts files against sections A to E and the sources, point
-  by point, at the head.
-- `git diff --name-only` of the PR: only `docs/*.svg`, `docs/*-texts.md`, and `README.md` if an alt
-  text changed.
-- Known gaps for the PR: what is drawn from a batch-34 specification whose CR is not merged under
-  this one, named with that CR.
+- The PR names the base commit and, for each row of "The base rule" table, `on the base` or
+  `not on the base`, read from the files that row names.
+- The Verifier reads the shipped SVGs and texts files against sections A to E and the sources on the
+  base, point by point, and checks that nothing drawn is missing from the base.
+- `git diff --name-only <base>...<head>`: only `docs/*.svg`, `docs/*-texts.md`, and `README.md` if
+  an alt text changed.
+- Known gaps for the PR: each batch-34 change left out because it is not on the base, named with its
+  CR.
 
-## Open question for the Chief of Staff
+## Open questions for the Chief of Staff
 
-- **Q1, a batch-34 item that does not land.** `model-lists-per-role` is not in batch-34's table yet
-  and has its own open question, and the answers say this CR waits for no other CR. If it, or CR-581
-  or CR-582, does not merge before this PR is ready, what is drawn of it?
-  A (recommended): the Driver leaves that item out, reports it in Known gaps, and it joins that CR's
-  own work or a later one, so no diagram announces behaviour that is not there.
-  B: it is drawn from its specification all the same, as the answers say it is read there, and named
-  in Known gaps. Until answered, the specification above draws it from its specification (B).
+None.

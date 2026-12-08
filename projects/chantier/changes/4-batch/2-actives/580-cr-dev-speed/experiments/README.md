@@ -41,6 +41,7 @@ the baseline in `04-program.md`.
 | `uv run --locked --project <code> python 02-time-dry-run.py <code> <data>/dry-run-cases-<sha>.tsv` | `evals/kit/dry_run.py`, which it runs | `dry-run-cases-<sha>.tsv` |
 | `uv run --no-sync --project <code> python 03-agents.py --root <main checkout> --data <data> --record <changes>/5-archives/batches/batch-33.json --briefs <surface git>/chantier/briefs/chantier/batch-33` | `measure.json`; T3 Code's store (read-only) and the agents' transcripts on this machine; the batch's briefs | `agents-figures.md`, `agents.json`, `partition.json` |
 | `python 04-whatif.py <data>` | `measure.json`, `partition.json`, `forge-jobs.json`, `forge-runs.json`, `forge-files.json`, `dry-run-cases-*.tsv` | `whatif.md` (the levers, how far the first set holds, the split and its share of a CR's gate and CI time) |
+| `python 04-split-misses.py --code <code> --data <data> --test-log <data>/test-<sha>.log` | `measure.json`, `forge-red.json`, `forge-files.json`, `<code>`'s tests (through `02-analyse.py`) | `split-misses.md` (the split's precision cost: the past reds a CR would no longer have met) |
 
 `02-time-check.py` empties `<code>`'s mypy cache to time a cold run. It replaces the checkout and
 home folders in its logs; the kept test and dry-run logs were also cleared, after the run, of the

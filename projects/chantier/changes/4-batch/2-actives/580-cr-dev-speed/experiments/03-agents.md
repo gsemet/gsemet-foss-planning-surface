@@ -105,8 +105,8 @@ here the token rate alone does not tell which agent is shorter.
 
 Time dominated by model output: the description pass (79 %), the debugger (63 %) and the
 Investigator (55 %). On a CR's path they hold 1.0, 0.1 and 0.9 min on average. The Verifier is at
-38 % of 8.8 min. A model twice as fast on all four would save at most about 3 min per CR on
-average (half of: 0.8 + 0.1 + 0.5 + 3.3), and no data says what such a model would cost in
+38 % of 8.8 min. A model twice as fast on all four would save at most about 2.4 min per CR on
+average (half of: 0.8 + 0.1 + 0.5 + 3.3 = 4.7, that is 2.35), and no data says what such a model would cost in
 precision. The guard that would show a loss: NOT VERIFIED verdicts (Verifier, description pass),
 inspection rounds (Investigator), red CI on `main` after a merge. **Not proposed**: small gain,
 unmeasured risk.
@@ -132,4 +132,8 @@ action` is the first tool call that is none of those.
 **Gain of a shorter brief:** an agent reaches its own work 3 to 7 seconds after it starts. With
 about 9 agents per CR, the whole start is under 1 min per CR, so halving every brief would save
 well under half a minute. Cards and help topics read later in a run are not measured here.
-**Not proposed** for speed (cost is another question, outside this study).
+**Precision cost: not measured.** No batch ran with shorter briefs, so no data says what an agent
+would miss when its brief holds less of its card. The guard that would show a loss: inspection
+rounds and NOT VERIFIED verdicts per CR, and the CLI's refusals of a role's commands (a rule the
+agent no longer read), counted in the batch's events. **Not proposed** for speed (cost is another
+question, outside this study).

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Docs diagrams: draw the retro loop with its critic, and fill the gaps",
+  "summary": "Audit every docs diagram and fix what is missing: retro loop through its critic and your word, missing roles, T3 Code, the board's Griller and remote commands. Batch-34 changes are drawn only if on the PR's base, else listed as known gaps. Documentation only; spec written, no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6d3f2a05581d0062bad35524b6e548828211aa4cbaf6b24abe07124ddbcece5e",
+    "02-answers.md": "7e96daf3a80687f661c130fb6c151f4e70561e630235a5f2dbac98bd6900d0bb",
+    "03-change-spec.md": "d10fa4d1f8adef67ee9ec5c2701f1876ae46fe71cea644d0bc2b9fafeaca5302",
+    "intake/request.md": "3d174fa71924fc33fe1c7de9f5bb18acf656aafda3f725dcae85e961b8a4ab34"
+  },
+  "summarized": "2026-12-08T20:22:59Z"
+}
