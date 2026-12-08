@@ -12,3 +12,5 @@ The names are `continuous-stack` and `final`. The user's standing preference: "i
 1. Releases in `final`: "Une seule fois". One ask when everything the user has to merge is ready; one per part only when CRs above a release cannot start without that merge.
 2. A CR that cannot become ready in `final`: "Demander ce qui est prêt". Once no CR is working and none can start, one ask for what is mergeable, naming what is left out and why.
 3. `continuous-stack`, one ready CR before the first stack: "Tout de suite". Asked as a one-PR stack ask once it is based on the default branch.
+
+- Open question 1 (`final`, PRs above a release not yet mergeable), 2026-12-08: "Pas de 2e demande". The single ask names them as to merge after the release is published; the next report says when they can be merged. This CHANGES the specification.

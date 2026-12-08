@@ -15,3 +15,9 @@
 - Finding 4 (what the Driver reads before its first draft): the user did not choose; verbatim: "il y a peut etre trop de regle sur les PR, non ? de base les modele comme opus ou sonnet font deja d excelent PR. Donne moi la structure des regles et pkoi il y en a autant. propose d en supprimer et ne garder que ce qui  est necessaire pour des modeles comem opus ou sonnet". The scope is being reopened; the specification is on hold until the user decides.
 - Finding 6 (a recorded proof whose line shows no SHA): "Formulation".
 - Finding 7 (a project's own PR rules): "Non". A replacement there too, unless the project's rule itself says the fault refuses the PR.
+
+## The scope after the before/after page (2026-12-08)
+
+The user, verbatim: "la sortie de la PR actuelle en fait est tres bonne je ne veux pas vraiment changer. Donc dans ta proposition, tout ce qui est defini doit etre gardé. par contre le internal reference doit etre sortie de la section details collasapble.  par contre peut etre que l on peut garder ce modele mais alleger quand meme les regles pour le remplir et laisser l agent de faire tout seul. montre moi ce que tu proposes de retirer dans la carte elle meme (un diff)"
+
+So: the template's sections all stay; "Internal references" moves out of the collapsed Details block; the rules for filling it are lightened and the agent is left to it. The diff is being shown; not yet approved.

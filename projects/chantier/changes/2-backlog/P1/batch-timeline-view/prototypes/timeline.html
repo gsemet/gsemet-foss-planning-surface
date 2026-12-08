@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: the Batch page's Timeline tab</title>
+<style>
+/* Static prototype of the Timeline tab. Example data, invented. The token names are those of the
+   board's css/tokens.css; the --lane-* tokens are the new ones this design proposes. The dark
+   values are a sketch only: the board ships light only today. */
+:root {
+  --bg: #fff; --panel: #fff; --side: #f6f9f9;
+  --line: #ececef; --line2: #eff0f2; --card-line: #ebecef;
+  --ink: #1a1c21; --ink2: #545862; --ink3: #868a94;
+  --white: #fff; --chip: #f2f3f5; --chip-2: #eceef1; --band: #f6f7f8;
+  --accent: #1d5c63; --accent-tint: #e9f1f1; --accent-light: #8fb6ba;
+  --state-blocked: #d14b5e; --state-working: #4a76d9; --state-ready: #2f9e6b; --state-merged: #2a7a55;
+  --state-working-tint: #e7eefb; --state-ready-tint: #e4f4ec; --state-blocked-tint: #fbe7ea; --state-merged-tint: #e3f1ea;
+  --spend-hatch: #d6d9de; --spend-hatch-bg: #f6f7f8;
+  --shadow-card-soft: 0 1px 2px rgb(16 24 40 / 3%), 0 6px 18px -10px rgb(16 24 40 / 10%);
+  /* new: one ink and one tint per lane, six, cycling; the lead lane takes the accent */
+  --lane-1: #2f5bb5; --lane-1-tint: #e6ecf9;
+  --lane-2: #8a3aa8; --lane-2-tint: #f1e5f5;
+  --lane-3: #9a4a1c; --lane-3-tint: #f7e9df;
+  --lane-4: #56680f; --lane-4-tint: #ebefd8;
+  --lane-5: #a02e78; --lane-5-tint: #f5e3ee;
+  --lane-6: #17677f; --lane-6-tint: #deecf1;
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --text: 14px; --text-small: 12px; --text-badge: 11px; --title: 24px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --radius-s: 6px; --radius-m: 9px; --radius-card: 14px; --radius-pill: 999px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #111316; --panel: #181b20; --side: #15181c;
+  --line: #2a2e35; --line2: #23272d; --card-line: #2a2e35;
+  --ink: #e8eaed; --ink2: #b4b9c2; --ink3: #8b919b;
+  --chip: #23272d; --chip-2: #2a2e35; --band: #1d2025;
+  --accent: #7fc0c7; --accent-tint: #17363a; --accent-light: #3f777d;
+  --state-blocked: #ea7385; --state-working: #86a5ee; --state-ready: #55c08e; --state-merged: #4fb487;
+  --state-working-tint: #1c2742; --state-ready-tint: #14301f; --state-blocked-tint: #3a1a20; --state-merged-tint: #143024;
+  --spend-hatch: #30353d; --spend-hatch-bg: #1c1f24;
+  --shadow-card-soft: none;
+  --lane-1: #9db8f2; --lane-1-tint: #1f2a45;
+  --lane-2: #d3a2e6; --lane-2-tint: #35213f;
+  --lane-3: #e8a988; --lane-3-tint: #3d2618;
+  --lane-4: #b9c877; --lane-4-tint: #2a3114;
+  --lane-5: #eb9ccb; --lane-5-tint: #3f1d31;
+  --lane-6: #86c5d8; --lane-6-tint: #17313a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 var(--text)/1.45 var(--font); }
+button { font: inherit; color: inherit; }
+
+/* the prototype's own bar: not part of the design */
+.proto { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-4); border-bottom: 1px dashed var(--line); background: var(--band);
+  color: var(--ink2); font-size: var(--text-small); }
+.proto b { font-weight: 500; color: var(--ink); }
+.proto .grp { display: inline-flex; align-items: center; gap: var(--space-1); }
+
+.page { max-width: 1240px; margin: 0 auto; padding: var(--space-4) var(--space-5) var(--space-5); }
+.trow { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.trow h1 { margin: 0; font-size: var(--title); font-weight: 500; letter-spacing: -0.02em; }
+.trow .bn { color: var(--ink2); }
+.mpill { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--accent-tint); color: var(--accent);
+  font-size: var(--text-small); font-weight: 500; white-space: nowrap; }
+.bhead { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.kpi { padding: var(--space-3) var(--space-4); border: 1px solid var(--card-line); border-radius: var(--radius-card);
+  background: var(--panel); box-shadow: var(--shadow-card-soft); min-width: 0; }
+.kpi .l { color: var(--ink2); font-size: var(--text-small); }
+.kpi .v { font-size: 22px; font-weight: 500; }
+.kpi .s { color: var(--ink3); font-size: var(--text-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the one chip, as on the board */
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; border-radius: var(--radius-s);
+  background: var(--chip-2); color: var(--ink2); font-size: var(--text-small); font-weight: 500; white-space: nowrap; }
+button.tag { border: 1px solid var(--chip-2); cursor: pointer; }
+.tag.tab, .tag.on { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.tag.off { border-color: var(--line); background: var(--panel); color: var(--ink2); }
+.tag.cr { padding: 0; background: none; color: var(--accent); }
+.sb { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0 6px; border: 1px solid var(--line);
+  border-radius: var(--radius-s); font-size: var(--text-badge); font-weight: 500; white-space: nowrap; flex: none; }
+.sb::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sb.working { color: var(--state-working); background: var(--state-working-tint); }
+.sb.ready { color: var(--state-ready); background: var(--state-ready-tint); }
+.sb.blocked { color: var(--state-blocked); background: var(--state-blocked-tint); }
+.sb.merged { color: var(--state-merged); background: var(--state-merged-tint); }
+
+.tabs { display: flex; gap: var(--space-2); margin: 0 0 var(--space-3); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs .tag { flex: none; }
+
+/* ---- the Timeline ---- */
+.tl { position: relative; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--panel); overflow: hidden; }
+.tl-scroll { overflow-x: auto; overflow-y: hidden; container-type: inline-size; scrollbar-color: var(--chip-2) transparent; }
+.tl-canvas { position: relative; }
+.tl-svg { position: absolute; inset: 0 auto auto 0; z-index: 0; pointer-events: none; }
+.tl-svg .tick { stroke: var(--line2); stroke-width: 1; }
+.tl-svg .tick.h { stroke: var(--line); }
+.tl-svg .now { stroke: var(--accent); stroke-width: 1.5; }
+.tl-svg .rail { stroke: var(--accent); stroke-width: 2; fill: none; }
+.tl-svg .rail.idle { stroke-dasharray: 3 5; stroke-width: 1.5; }
+.tl-svg .curve { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .5; transition: opacity .15s; }
+.tl-svg.lighting .curve { opacity: .14; }
+.tl-svg.lighting .curve.lit { opacity: 1; stroke-width: 2; }
+.tl-svg .fork { fill: var(--panel); stroke: var(--accent); stroke-width: 1.5; }
+.tl-svg .join { fill: currentColor; stroke: var(--panel); stroke-width: 1.5; }
+
+.tl-axis { position: relative; height: 30px; border-bottom: 1px solid var(--line2); z-index: 1; }
+.tl-axis span { position: absolute; top: 8px; transform: translateX(-50%); color: var(--ink3); font-size: var(--text-badge);
+  white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-axis span.h { color: var(--ink2); font-weight: 500; }
+.tl-axis .nowp { top: 5px; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--accent-tint);
+  color: var(--accent); font-weight: 500; }
+
+.lane { position: relative; height: 62px; z-index: 1; }
+.lane + .lane { border-top: 1px solid var(--line2); }
+.lane.lead { height: 52px; }
+.lane.l0 { color: var(--accent); }
+.lane.l1 { color: var(--lane-1); } .lane.l2 { color: var(--lane-2); } .lane.l3 { color: var(--lane-3); }
+.lane.l4 { color: var(--lane-4); } .lane.l5 { color: var(--lane-5); } .lane.l6 { color: var(--lane-6); }
+.l1 .blk { background: var(--lane-1-tint); } .l2 .blk { background: var(--lane-2-tint); } .l3 .blk { background: var(--lane-3-tint); }
+.l4 .blk { background: var(--lane-4-tint); } .l5 .blk { background: var(--lane-5-tint); } .l6 .blk { background: var(--lane-6-tint); }
+svg .l0 { color: var(--accent); }
+svg .l1 { color: var(--lane-1); } svg .l2 { color: var(--lane-2); } svg .l3 { color: var(--lane-3); }
+svg .l4 { color: var(--lane-4); } svg .l5 { color: var(--lane-5); } svg .l6 { color: var(--lane-6); }
+
+/* the lane's name: above its blocks, at its first start, and held at the left edge while scrolled */
+.lhead { position: sticky; left: var(--space-2); z-index: 3; display: inline-flex; align-items: center; gap: 6px;
+  height: 20px; margin-top: 5px; max-width: min(560px, calc(100cqi - 16px)); padding: 0 6px 0 2px;
+  border-radius: var(--radius-s); background: var(--panel); cursor: pointer; }
+.lhead .sw { flex: none; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.lhead .nm { color: var(--ink); font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lhead .sub { color: var(--ink3); font-size: var(--text-small); white-space: nowrap; }
+.lhead:focus-visible, .blk:focus-visible, .tl-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.blk { position: absolute; top: 30px; height: 26px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-s);
+  color: inherit; font-size: var(--text-small); font-weight: 500; line-height: 26px; text-align: left; white-space: nowrap;
+  overflow: hidden; cursor: pointer; }
+.blk.tight { padding: 0 3px; text-align: center; }
+.blk.pip { padding: 0; text-align: center; font-size: var(--text-badge); }
+.blk.run { border-top-right-radius: 0; border-bottom-right-radius: 0; overflow: visible; }
+.blk.run > span { display: block; overflow: hidden; }
+.blk.run::after { content: ""; position: absolute; right: -4px; top: 9px; width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 0 2px var(--panel); animation: pulse 1.8s ease-in-out infinite; }
+.blk:hover, .blk.sel { box-shadow: inset 0 0 0 1.5px currentColor; }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .blk.run::after { animation: none; } .tl-svg .curve { transition: none; } }
+
+.wait { position: absolute; top: 42.25px; height: 0; border-top: 1.5px dashed currentColor; opacity: .7; }
+.wlabel { position: absolute; top: 34px; transform: translateX(-50%); padding: 0 6px; background: var(--panel);
+  color: var(--ink3); font-size: var(--text-badge); line-height: 18px; white-space: nowrap; }
+.mark { position: absolute; top: 33px; }
+.lane.lead .mark { top: 24px; }
+
+.pause { position: absolute; top: 30px; bottom: 0; z-index: 0;
+  background: repeating-linear-gradient(45deg, var(--spend-hatch-bg) 0 5px, var(--spend-hatch) 5px 6px); opacity: .9; }
+.pause div { position: sticky; left: var(--space-2); display: inline-block; margin: var(--space-2) var(--space-2) 0; padding: 2px 8px;
+  border-radius: var(--radius-s); background: var(--panel); color: var(--ink2); font-size: var(--text-badge); line-height: 1.4; }
+.pause b { font-weight: 500; color: var(--ink); }
+
+.tl-jump { position: absolute; top: 4px; right: var(--space-2); z-index: 5; }
+.tl-jump[hidden] { display: none; }
+.note { max-width: 760px; margin: 6px 0 0; color: var(--ink3); font-size: var(--text-small); }
+.readout { min-height: 20px; margin: var(--space-2) 0 0; color: var(--ink2); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.readout b { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .page { padding: var(--space-3); }
+  .bhead { gap: var(--space-2); margin: var(--space-3) 0; }
+  .kpi { padding: var(--space-2); border-radius: var(--radius-m); }
+  .kpi .s { display: none; }
+  .kpi .l { font-size: var(--text-badge); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .v { font-size: 17px; }
+  .lhead .sub { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="proto" aria-label="Prototype controls, not part of the design">
+  <b>Prototype controls</b>
+  <span class="grp">Theme
+    <button class="tag off" data-set="theme" data-v="light">Light</button>
+    <button class="tag off" data-set="theme" data-v="dark">Dark (sketch)</button></span>
+  <span class="grp">D1 axis labels
+    <button class="tag off" data-set="axis" data-v="clock">Clock time (proposed)</button>
+    <button class="tag off" data-set="axis" data-v="rel">Back from now (spec)</button></span>
+  <span class="grp">D2 long pause
+    <button class="tag off" data-set="fold" data-v="fold">Folded (proposed)</button>
+    <button class="tag off" data-set="fold" data-v="real">Real width (spec)</button></span>
+</div>
+
+<div class="page">
+  <div class="trow"><h1>Batch</h1><span class="bn">batch-03</span><span class="mpill">Stack · Foreman</span></div>
+  <div class="bhead">
+    <div class="kpi"><div class="l">Slots</div><div class="v">4/4</div><div class="s">2 queued</div></div>
+    <div class="kpi"><div class="l">Working</div><div class="v">4</div><div class="s">1 blocked</div></div>
+    <div class="kpi"><div class="l">Handed back ready</div><div class="v">0</div><div class="s">0 to review · 2 merged</div></div>
+    <div class="kpi"><div class="l">Spent</div><div class="v">$63.18</div><div class="s">of $120.00</div></div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Views of the batch">
+    <button class="tag off" role="tab" aria-selected="false" tabindex="-1">Kanban</button>
+    <button class="tag off" role="tab" aria-selected="false" tabindex="-1">Graph</button>
+    <button class="tag tab" role="tab" aria-selected="true">Timeline</button>
+    <button class="tag off" role="tab" aria-selected="false" tabindex="-1">Gantt</button>
+    <button class="tag off" role="tab" aria-selected="false" tabindex="-1">Time cards</button>
+  </div>
+
+  <div class="tl">
+    <div class="tl-scroll" id="scroll" data-scroll="timeline" tabindex="-1"><div class="tl-canvas" id="canvas"></div></div>
+    <button class="tag off tl-jump" id="jump" hidden>now →</button>
+  </div>
+  <p class="readout" id="readout" aria-live="polite"></p>
+  <p class="note">One lane per agent the steering session started; a block is a step, as wide as it lasted, and ends when the next one starts. A dashed line is a lane that waits. Hover, focus or tap a block for its times.</p>
+</div>
+
+<script>
+// ---- example data, invented: a stack batch opened on a Monday evening, paused for the night ----
+const D = 1440, a = (h, m) => h * 60 + m, b = (h, m) => D + h * 60 + m;
+const DAYS = ['7 Dec', '8 Dec'];
+const NOW = b(10, 24), OPENED = a(17, 40);
+const BREAKS = [{ a: a(18, 52), b: b(8, 0), word: 'paused' }];
+const S = (k, at, r) => ({ k, at, r });
+const LANES = [
+  { unit: 'CR-140', title: 'Fix: stock goes negative after a cancelled order', state: 'merged', ended: a(18, 50), runs: [
+    { start: a(17, 42), ret: a(18, 31), result: 'ready', steps: [S('driver', a(17, 42)), S('coder', a(17, 43), 1), S('inspector', a(18, 9)), S('pr', a(18, 14)), S('ci', a(18, 14)), S('verifier', a(18, 25))] }] },
+  { unit: 'CR-141', title: 'Order totals use the tax rules of the shipping country', state: 'merged', ended: b(9, 24), runs: [
+    { start: b(8, 2), ret: b(9, 10), result: 'ready', steps: [S('driver', b(8, 2)), S('investigator', b(8, 3)), S('coder', b(8, 10), 1), S('inspector', b(8, 34)), S('coder', b(8, 39), 2), S('inspector', b(8, 47)), S('rebase', b(8, 50)), S('pr', b(8, 52)), S('gate', b(8, 52)), S('ci', b(8, 52)), S('verifier', b(9, 3))] }] },
+  { unit: 'CR-142', title: 'The cart keeps its items across sessions', state: 'working', runs: [
+    { start: b(8, 5), ret: b(9, 26), result: 'ready', steps: [S('driver', b(8, 5)), S('coder', b(8, 6), 1), S('inspector', b(8, 41)), S('coder', b(8, 46), 2), S('inspector', b(9, 2)), S('pr', b(9, 5)), S('ci', b(9, 5)), S('verifier', b(9, 18))] },
+    { start: b(10, 2), ret: null, steps: [S('rebase', b(10, 2)), S('gate', b(10, 6)), S('ci', b(10, 19))] }] },
+  { unit: 'CR-143', title: 'Product search ranks in-stock items first', state: 'blocked', runs: [
+    { start: b(8, 9), ret: b(9, 41), result: 'blocked', steps: [S('driver', b(8, 9)), S('investigator', b(8, 10)), S('coder', b(8, 18), 1), S('inspector', b(8, 52)), S('coder', b(8, 58), 2), S('inspector', b(9, 15)), S('coder', b(9, 19), 3), S('inspector', b(9, 31)), S('verifier', b(9, 34))] }] },
+  { unit: 'CR-144', title: 'Payment webhooks retry with a back-off', state: 'working', runs: [
+    { start: b(9, 12), ret: null, steps: [S('driver', b(9, 12)), S('coder', b(9, 13), 1), S('inspector', b(9, 52)), S('coder', b(9, 57), 2), S('inspector', b(10, 16))] }] },
+  { unit: 'CR-145', title: 'The checkout page shows delivery dates', state: 'working', runs: [
+    { start: b(9, 28), ret: null, steps: [S('driver', b(9, 28)), S('investigator', b(9, 29)), S('coder', b(9, 37), 1)] }] },
+  { unit: 'CR-146', title: 'Move the payment provider keys to the vault', state: 'working', runs: [
+    { start: b(9, 43), ret: null, steps: [S('driver', b(9, 43)), S('coder', b(9, 44), 1), S('inspector', b(10, 5)), S('pr', b(10, 9)), S('ci', b(10, 9)), S('debugger', b(10, 17))] }] },
+  { unit: 'stack', name: 'Stack driver', runs: [
+    { start: b(9, 44), ret: b(9, 51), steps: [S('run', b(9, 44))] }, { start: b(10, 8), ret: b(10, 13), steps: [S('run', b(10, 8))] }] },
+  { unit: 'O-1', name: 'QA driver', sub: 'O-1', runs: [{ start: b(10, 10), ret: null, steps: [S('run', b(10, 10))] }] },
+];
+const WORDS = { driver: ['Driver', 'Drv'], investigator: ['Investigator', 'Inv'], coder: ['Coder', ''], inspector: ['Inspector', 'Insp'],
+  review: ['Review', 'Rev'], debugger: ['Debugger', 'Dbg'], 'conflict-resolver': ['Conflict resolver', 'Confl'], rebase: ['Rebase', 'Reb'],
+  gate: ['Gate', 'Gate'], pr: ['PR', 'PR'], ci: ['CI', 'CI'], verifier: ['Verifier', 'Verif'], release: ['Release', 'Rel'] };
+
+// ---- geometry ----
+const PXM = 12, PAD = 28, AIR = 44, FOLD_W = 150, AXIS = 30, LEAD_H = 52, LANE_H = 62, RAIL_Y = AXIS + 38, MIN_LABEL = 14;
+const opt = { theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', axis: 'clock', fold: 'fold' };
+const START = OPENED;
+function X(m) {
+  let x = PAD, cur = START;
+  for (const br of BREAKS) {
+    if (m <= br.a) return x + (m - cur) * PXM;
+    x += (br.a - cur) * PXM;
+    const w = opt.fold === 'fold' ? FOLD_W : (br.b - br.a) * PXM;
+    if (m < br.b) return x + (w * (m - br.a)) / (br.b - br.a);
+    x += w; cur = br.b;
+  }
+  return x + (m - cur) * PXM;
+}
+const hm = (m) => { const d = ((m % D) + D) % D; return String(Math.floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0'); };
+const dur = (m) => (m < 1 ? 'under 1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const place = (e, x, w) => { e.style.left = x + 'px'; if (w != null) e.style.width = w + 'px'; return e; };
+const stepName = (s, short) => (s.k === 'coder' ? (short ? 'r' + s.r : 'Coder r' + s.r) : WORDS[s.k][short ? 1 : 0]);
+const meter = document.createElement('canvas').getContext('2d');
+const textW = (text) => { meter.font = '500 12px Inter, "Segoe UI", system-ui, sans-serif'; return meter.measureText(text).width; };
+
+// The steps of a run as drawn segments: each ends at the next step, the return or now; steps too
+// short to hold a letter are merged into one small block that counts them, never wider than 16px.
+function segments(run) {
+  const end = run.ret ?? NOW;
+  const steps = run.steps.map((s, i) => ({ ...s, to: run.steps[i + 1]?.at ?? end, open: i === run.steps.length - 1 && run.ret == null }));
+  const out = [];
+  for (const s of steps) {
+    const small = (s.to - s.at) * PXM < MIN_LABEL && !s.open;
+    const last = out[out.length - 1];
+    if (small && last?.pip) { last.steps.push(s); last.to = s.to; }
+    else out.push({ pip: small, steps: [s], at: s.at, to: s.to, open: s.open });
+  }
+  for (const g of out) { g.x1 = X(g.at); g.x2 = X(g.to); }
+  out.forEach((g, i) => {
+    const min = g.steps.length > 1 ? 16 : 8;
+    if (!g.pip || g.x2 - g.x1 >= min) return;
+    const next = out[i + 1], prev = out[i - 1];
+    if (next) { g.x2 = g.x1 + min; next.x1 = g.x2; } else if (prev) { g.x1 = g.x2 - min; prev.x2 = g.x1; } else g.x2 = g.x1 + min;
+  });
+  return out;
+}
+
+function draw() {
+  document.documentElement.dataset.theme = opt.theme;
+  for (const btn of document.querySelectorAll('[data-set]')) {
+    const on = opt[btn.dataset.set] === btn.dataset.v;
+    btn.classList.toggle('on', on); btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', on);
+  }
+  const canvas = document.getElementById('canvas'), readout = document.getElementById('readout');
+  canvas.textContent = '';
+  const xNow = X(NOW), W = xNow + AIR, H = AXIS + LEAD_H + LANES.length * LANE_H;
+  canvas.style.width = W + 'px';
+  const svg = svgEl('svg', { class: 'tl-svg', width: W, height: H, 'aria-hidden': 'true' });
+  canvas.append(svg);
+  const say = (html) => { readout.innerHTML = html; };
+  const idle = () => say('');
+
+  // the axis: quarter hours, the hours stronger; the day on the first label and after a fold
+  const axis = el('div', 'tl-axis'); canvas.append(axis);
+  const ticks = [];
+  if (opt.axis === 'clock') for (let m = Math.ceil(START / 15) * 15; m < NOW; m += 15) ticks.push(m);
+  else for (let m = NOW - 15; m > START; m -= 15) ticks.push(m);
+  ticks.sort((p, q) => p - q);
+  let day = -1;
+  for (const m of ticks) {
+    const br = BREAKS.find((k) => m > k.a && m < k.b);
+    if (br && (opt.fold === 'fold' || (m % 60 !== 0 && opt.axis === 'clock') || (opt.axis === 'rel' && (NOW - m) % 60 !== 0))) continue;
+    const x = X(m), hour = opt.axis === 'clock' ? m % 60 === 0 : (NOW - m) % 60 === 0;
+    svg.append(svgEl('line', { class: 'tick' + (hour ? ' h' : ''), x1: x, x2: x, y1: AXIS, y2: H }));
+    if (xNow - x < 64) continue;
+    let text;
+    if (opt.axis === 'clock') { const d = Math.floor(m / D); text = (d !== day ? DAYS[d] + ' · ' : '') + hm(m); day = d; }
+    else { const back = NOW - m; text = '−' + (back < 60 ? back + ' min' : Math.floor(back / 60) + ' h' + (back % 60 ? ' ' + (back % 60) : '')); }
+    axis.append(place(el('span', hour ? 'h' : '', text), x));
+  }
+  axis.append(place(el('span', 'nowp', opt.axis === 'clock' ? 'now ' + hm(NOW) : 'now'), xNow));
+  svg.append(svgEl('line', { class: 'now', x1: xNow, x2: xNow, y1: 22, y2: H }));
+
+  // a pause of the batch: a hatched band, folded to a fixed width or left at its real one
+  for (const br of BREAKS) {
+    const band = place(el('div', 'pause'), X(br.a), X(br.b) - X(br.a));
+    const label = el('div'); label.innerHTML = `<b>${br.word} ${dur(br.b - br.a)}</b><br>${hm(br.a)} → ${hm(br.b)}`;
+    band.append(label); canvas.append(band);
+  }
+
+  // the lead lane: a rail, solid while an agent runs, dotted otherwise
+  const runs = LANES.flatMap((l, i) => l.runs.map((r) => ({ ...r, lane: i }))).sort((p, q) => p.start - q.start);
+  const lead = el('div', 'lane lead l0'); canvas.append(lead);
+  const leadHead = el('span', 'lhead'); leadHead.append(el('i', 'sw'), el('span', 'nm', 'Foreman'), el('span', 'sub', 'steering session'));
+  leadHead.style.marginLeft = X(runs[0].start) - 18 + 'px'; lead.append(leadHead);
+  const groups = []; let open = null;
+  const edges = runs.flatMap((r) => [{ t: r.start, d: 1 }, ...(r.ret != null ? [{ t: r.ret, d: -1 }] : [])]).sort((p, q) => p.t - q.t || q.d - p.d);
+  let live = 0;
+  for (const e of edges) {
+    if (e.d > 0) { if (!open) { open = { from: e.t, started: 0, returned: 0, to: null }; groups.push(open); } open.started++; live++; }
+    else { open.returned++; live--; if (!live) { open.to = e.t; open = null; } }
+  }
+  groups.forEach((g, i) => {
+    const x1 = X(g.from) - 10, x2 = g.to == null ? xNow : X(g.to) + 10;
+    if (i) svg.append(svgEl('path', { class: 'rail idle', d: `M${X(groups[i - 1].to) + 10},${RAIL_Y} L${x1},${RAIL_Y}` }));
+    svg.append(svgEl('path', { class: 'rail', d: `M${x1},${RAIL_Y} L${x2},${RAIL_Y}` }));
+    const chip = el('span', 'tag mark', `${g.returned}/${g.started}`);
+    chip.title = g.to == null ? `${g.returned} of the ${g.started} runs started since ${hm(g.from)} have returned` : `${g.started} of ${g.started} runs returned, ${hm(g.from)} → ${hm(g.to)}`;
+    lead.append(chip);
+    if (g.to == null) { chip.style.right = AIR + 12 + 'px'; } else place(chip, x2 + 10);
+  });
+
+  // the lanes
+  LANES.forEach((lane, i) => {
+    const c = 'l' + ((i % 6) + 1), top = AXIS + LEAD_H + i * LANE_H, yc = top + 43, row = el('div', 'lane ' + c);
+    row.dataset.lane = i; canvas.append(row);
+    const head = el('span', 'lhead'); head.tabIndex = 0; head.setAttribute('role', 'link');
+    head.append(el('i', 'sw'));
+    if (lane.title) { head.append(el('span', 'tag cr', lane.unit), el('span', 'nm', lane.title), el('span', 'sb ' + lane.state, lane.state)); head.title = lane.title; }
+    else { head.append(el('span', 'nm', lane.name)); if (lane.sub) head.append(el('span', 'sub', lane.sub)); }
+    head.style.marginLeft = X(lane.runs[0].start) - 4 + 'px'; row.append(head);
+    const who = lane.title ? lane.unit : lane.name;
+
+    lane.runs.forEach((run, n) => {
+      const xs = X(run.start);
+      svg.append(svgEl('path', { class: `curve ${c}`, 'data-lane': i, d: `M${xs - 10},${RAIL_Y} L${xs - 10},${yc - 8} Q${xs - 10},${yc} ${xs - 2},${yc} L${xs},${yc}` }));
+      svg.append(svgEl('circle', { class: 'fork', cx: xs - 10, cy: RAIL_Y, r: 4 }));
+      for (const g of segments(run)) {
+        const w = Math.max(g.x2 - g.x1 - 2, 4), blk = el('button', 'blk'), s = g.steps[0];
+        blk.type = 'button';
+        let label = '', facts;
+        if (g.steps.length > 1) {
+          blk.classList.add('pip'); label = String(g.steps.length);
+          facts = `<b>${who}</b> · ${g.steps.map((k) => `${stepName(k)} ${hm(k.at)}`).join(', ')} · ${dur(g.to - g.at)}`;
+        } else {
+          const span = g.open ? dur(NOW - s.at) : dur(g.to - g.at);
+          const full = s.k === 'run' ? span : stepName(s) + (g.open ? ' · ' + span : ''), short = s.k === 'run' ? span : stepName(s, true);
+          if (textW(full) + 16 <= w) label = full;
+          else if (textW(stepName(s === undefined ? s : s, false)) + 16 <= w && s.k !== 'run') label = stepName(s);
+          else if (textW(short) + 6 <= w) { label = short; blk.classList.add('tight'); }
+          else blk.classList.add('pip');
+          facts = `<b>${who}</b> · ${s.k === 'run' ? 'run' : stepName(s)} · ${hm(s.at)} → ${g.open ? 'now' : hm(g.to)} · ${span}`;
+        }
+        if (g.open) blk.classList.add('run');
+        blk.append(el('span', '', label)); blk.title = facts.replace(/<\/?b>/g, ''); blk.setAttribute('aria-label', blk.title);
+        place(blk, g.x1, g.open ? xNow - g.x1 : w);
+        const show = () => say(facts);
+        blk.addEventListener('mouseenter', show); blk.addEventListener('focus', show); blk.addEventListener('click', show);
+        blk.addEventListener('mouseleave', idle);
+        row.append(blk);
+      }
+      if (run.ret == null) return;
+      // the return: a curve back to the rail, its result as the state chip, then the dashed wait
+      const xr = X(run.ret), next = lane.runs[n + 1];
+      svg.append(svgEl('path', { class: `curve ${c}`, 'data-lane': i, d: `M${xr - 2},${yc} Q${xr + 10},${yc} ${xr + 10},${yc - 8} L${xr + 10},${RAIL_Y}` }));
+      svg.append(svgEl('circle', { class: `join ${c}`, cx: xr + 10, cy: RAIL_Y, r: 4 }));
+      const until = next ? next.start : lane.title ? (lane.ended ?? NOW) : null;
+      if (until == null) return;
+      const xe = next ? X(until) - 10 : X(until), gap = xe - xr;
+      row.append(place(el('div', 'wait'), xr, gap));
+      let from = xr + 18;
+      const chips = [];
+      if (run.result && gap > 150) { const chip = place(el('span', 'sb mark ' + run.result, run.result), from); chips.push(chip); from += 62; }
+      let to = xe;
+      if (!next && lane.ended != null) { chips.push(place(el('span', 'sb mark merged', 'merged'), xe)); }
+      if (to - from > 120) row.append(place(el('span', 'wlabel', (next || lane.ended != null ? 'waited ' : 'waiting ') + dur(until - run.ret)), (from + to) / 2));
+      row.append(...chips);
+    });
+    const light = (on) => { svg.classList.toggle('lighting', on); for (const p of svg.querySelectorAll(`.curve[data-lane="${i}"]`)) p.classList.toggle('lit', on); };
+    row.addEventListener('mouseenter', () => light(true)); row.addEventListener('mouseleave', () => light(false));
+    row.addEventListener('focusin', () => light(true)); row.addEventListener('focusout', () => light(false));
+  });
+}
+
+const scroller = document.getElementById('scroll'), jump = document.getElementById('jump');
+const toNow = () => { scroller.scrollLeft = scroller.scrollWidth; };
+const onScroll = () => { jump.hidden = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - AIR; };
+scroller.addEventListener('scroll', onScroll, { passive: true });
+jump.addEventListener('click', toNow);
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-set]');
+  if (!btn) return;
+  opt[btn.dataset.set] = btn.dataset.v; draw(); if (btn.dataset.set !== 'theme') toNow(); onScroll();
+});
+const hash = new URLSearchParams(location.hash.slice(1));
+for (const k of ['theme', 'axis', 'fold']) if (hash.get(k)) opt[k] = hash.get(k);
+draw(); toNow(); onScroll();
+if (hash.get('at')) { scroller.scrollLeft = Number(hash.get('at')); onScroll(); }
+</script>
+</body>
+</html>

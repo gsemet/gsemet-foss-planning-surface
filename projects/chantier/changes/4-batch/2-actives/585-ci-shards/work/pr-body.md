@@ -16,7 +16,7 @@ The `check` job goes from three jobs to five. Each system still runs lint, the r
 
 Choices made:
 
-- The tests are split by `pytest-split` (`just test --splits 2 --group <1|2> --splitting-algorithm least_duration`). No durations file is committed: every test weighs the same, so nothing has to be kept up to date. The note the tool prints about missing durations is expected.
+- The tests are split by `pytest-split` (`just test --splits 2 --group <1|2> --splitting-algorithm duration_based_chunks`). No durations file is committed: every test weighs the same, so the groups are the two halves of the collection order and nothing has to be kept up to date. The note the tool prints about missing durations is expected.
 - Each job name keeps its system's label.
 - Both macOS jobs still never fail the run.
 - `just check` run locally is unchanged.
@@ -32,12 +32,15 @@ Grade: 3. It changes the CI jobs of every pull request and their names. No produ
 ## Autonomous decisions
 
 - The matrix lists its five jobs one by one, each with its system, label, runner and shard, so a job's name and runner are read directly in the file.
+- The planned algorithm, `least_duration`, was replaced by `duration_based_chunks`: the first one separated a test from the tests of the same file whose results it checks, which failed one test every time. Contiguous halves keep a file's tests together without changing any test.
 - The comment saying the macOS job name had to stay because `main` requires it is removed: `main` has no required status check.
 
 ## Known gaps
 
 - **UNVERIFIED:** the five jobs, their names, the macOS steps and the Windows steps on the runner, until the first CI run of this pull request.
 - **UNVERIFIED:** the time gained. The estimate, never tried, is that the longest job of a green run goes from 14.0 to about 8.2 minutes; uneven shards would make the gain smaller.
+- The boundary between the two halves moves as tests are added. A file whose tests depend on each other that lands on it would fail in a shard, visibly; today the file on the boundary has independent tests.
+- **UNVERIFIED:** that the macOS shard 2 job finishes. On the first run its runner stopped responding after 45 minutes, with no log, and the cause is unknown.
 - A recipe added to `check` later has to be added to the sharded jobs too; only a comment in the `justfile` says so.
 
 <details>
@@ -61,9 +64,9 @@ No visual change. Pull requests list five `just check` jobs instead of three, an
 ## Test plan
 
 - [x] No behaviour change
-- [x] Local gates at `51e4d8e`: `just check` passes on Windows (3850 passed, 39 skipped)
+- [ ] Local gates
 - [ ] Evidence
-- [x] Review: approved at `51e4d8e`
+- [ ] Review
 - [ ] Verified
 - [ ] CI green
 
