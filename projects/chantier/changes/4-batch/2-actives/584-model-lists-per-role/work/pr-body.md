@@ -107,6 +107,8 @@ Users with `fallback` in their configuration must rewrite it. T3 Code users get 
 - [x] New or changed tests (`tests/test_model_lists.py` and updates)
 - [x] Local gates at `b76c21b`: `just check` (3860 passed, 39 skipped) and `just eval-dry-run` (35 cases)
 - [x] Evidence: host and default matrix of `playbook` and `brief` output at `b76c21b`
+- [x] Real Gemini start on T3 Code at `b76c21b`: a read-only investigator probe from a start block with only Gemini offered, started with `target: {providerInstanceId: "antigravity", model: "gemini-4-hydrogen", options: {thought_level: "high"}}`; read back `model` `gemini-4-hydrogen`, `executedModel` `gemini-4-hydrogen-high`
+- [x] Real Fable start under Claude Code at `b76c21b`: the retro critic started from a session loading this branch's plugin; its transcript shows `claude-fable-5-2`
 - [x] Review: approved at `076a3dc` (the reviewed working tree, committed unchanged)
 - [ ] Verified at the pushed head
 - [ ] CI green at the pushed head
