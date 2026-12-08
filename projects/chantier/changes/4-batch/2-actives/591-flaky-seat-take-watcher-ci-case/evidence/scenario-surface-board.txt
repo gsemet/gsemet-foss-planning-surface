@@ -1,0 +1,18 @@
+surface-board unit on the worktree over 58c3cb41 (uncommitted change), Windows.
+$ uv run --locked python scenario/run_scenario.py --unit surface-board
+
+         ok  surface-board (github): 395/395 checks, 692.3 s
+
+| unit | forge | checks | commands | seconds | budget | status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| surface-board | github | 395/395 | 817 | 692.3 | 780 | ok |
+
+wall time: 692.4 s
+sum of the units' seconds: 692.3 s
+transcript <worktree>\scenario\results\scenario-20261208-234451-20236.md
+unit files <worktree>\scenario\results\20261208-234451-20236
+exit 0
+
+The two formerly flaky checks, from the transcript:
+- [x] another session's `seat take` ends A's watcher with the seat line
+- [x] one process serves the surface: `server.json`'s `server` PID lives and no second `serve` of this surface runs

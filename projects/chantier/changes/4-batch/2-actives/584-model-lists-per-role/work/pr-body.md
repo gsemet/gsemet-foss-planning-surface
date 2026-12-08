@@ -20,7 +20,7 @@ On T3 Code the starting session says what its providers offer (`--offered <provi
 | | Before | After |
 |---|---|---|
 | A role's model in `chantier.yaml` | one | one, or an ordered list |
-| On a refusal or an unavailable model | one `fallback` list per host | the next entry of the role's own list |
+| On a limit refusal | one `fallback` list per host | the next entry of the role's own list, also for an unavailable model |
 | T3 Code defaults | the parent's model (the Foreman: one Claude model) | a list per role |
 | Models frozen when a batch opens | yes | no: read at each start |
 
@@ -45,7 +45,7 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 
 - The briefs of the spec writer, spec critic and retro critic now hold the contract lines a generic (no agent file) start needs; they never did, and a non-first list entry on Copilot is such a start.
 - Nine pinned brief sizes were raised by 100 bytes for the new rule wording and the start block.
-- One host row of the retro critic's start on T3 Code is marked untested again, since the new path was not seen.
+- Two T3 Code host rows (the models, and the retro critic's start) are marked untested again, since the new paths were not seen.
 - The retro critic's `medium` effort applies to whichever model of its list runs.
 - The published API stays protocol 1, with the `fallback` field kept and always empty.
 
@@ -85,7 +85,9 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - The per-host `fallback` list is replaced, and refused if still present.
 - No model outside the role's list without the user's yes to that model.
 - Copilot accepts a list per role, any well-formed identifier.
+- The next model is taken when the one before is not available on the host, or a limit refuses it.
 - The lists are read live; a change applies at the next start.
+- At each start one command, `brief`, gives the prompt, the chosen model, the next ones and the effort; no start depends on `playbook`.
 - The session that starts an agent keeps its own provider when that provider offers the model.
 - A model is matched whether its version is written with `.` or `-`; an unavailable one moves to the next entry.
 - An escalation with no usable model stops that piece of work, says which models failed and asks the user.
