@@ -54,3 +54,6 @@ Destination: running batch batch-34.
 20. model-lists-Q14: **The model at each start.** Yes (the user's « Super », 2026-12-08, to the Chief of Staff's proposal): at a start one command only, `brief`, gives the prompt, the chosen model, the next ones and the effort, read live; `playbook` stays for looking at and checking the setting, and no start depends on it.
 
 For the writer: rewrite `03-change-spec.md` to match points 11 to 20. The second CR is `1-inbox/models-command-and-editor` (point 11): leave its command and board editor out.
+21. model-lists-Q15: **A Copilot model outside the catalog.** A: a user's list accepts any well-formed identifier; a refusal at the start moves to the next entry; a typo shows only at the start (2026-12-08).
+
+For the writer: apply point 21.
