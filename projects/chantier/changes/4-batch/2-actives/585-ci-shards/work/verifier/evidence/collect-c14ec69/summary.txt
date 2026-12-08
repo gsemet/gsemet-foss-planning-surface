@@ -1,0 +1,7 @@
+counts all/g1/g2: 3904 1952 1952 distinct all: 3904
+common g1&g2: 0 missing: 0 extra: 0 g1+g2==all in order: True
+files in both: {'test_live_mouse.py': (21, 19)}
+last g1: skills/chantier/scripts/cli/tests/test_live_mouse.py::test_the_wheel_is_up_and_down_but_not_under_the_help_or_a_filter[buttons0-keys0]
+first g2: skills/chantier/scripts/cli/tests/test_live_mouse.py::test_the_wheel_is_up_and_down_but_not_under_the_help_or_a_filter[buttons1-keys1]
+test_store_runtime.py g1/g2: 0 6
+test_changed_tests.py g1/g2: 15 0
