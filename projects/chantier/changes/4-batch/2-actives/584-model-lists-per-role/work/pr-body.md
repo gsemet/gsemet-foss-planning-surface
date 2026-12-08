@@ -1,6 +1,6 @@
 ## Summary
 
-Which models a user can run depends on the host and the provider. Until now chantier shipped one model per role, and on T3 Code nothing but "the parent's model", with one per-host `fallback` list for refusals. Every role now has an ordered list of models (Claude first, Gemini and OpenAI alternatives), and each start reads the chosen one, the next ones and the effort live.
+Which models a user can run depends on the host and the provider. Until now chantier shipped one model per role (on T3 Code, "the parent's model" for every role but the Foreman), with one per-host `fallback` list for refusals. A role's model is now an ordered list, shipped with Gemini and OpenAI alternatives on T3 Code, and each start reads the chosen one, the next ones and the effort live.
 
 ## Deliverables
 
@@ -21,7 +21,7 @@ On T3 Code the starting session says what its providers offer (`--offered <provi
 |---|---|---|
 | A role's model in `chantier.yaml` | one | one, or an ordered list |
 | On a refusal or an unavailable model | one `fallback` list per host | the next entry of the role's own list |
-| T3 Code defaults | the parent's model | a list per role |
+| T3 Code defaults | the parent's model (the Foreman: one Claude model) | a list per role |
 | Models frozen when a batch opens | yes | no: read at each start |
 
 Shipped lists (first entry preferred):
@@ -33,7 +33,7 @@ Shipped lists (first entry preferred):
 | coder, inspector | Sonnet 5.5 | Gemini 4 Carbon | GPT-6.1 Sol |
 | investigator, demo explorer | Sonnet 5.5 | Gemini 4 Hydrogen | GPT-5.6 Luna |
 
-The two critics (retro critic, spec critic) share one longer list: Fable 5.2, Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol on T3 Code and Copilot; Fable 5.2 then Opus 5.5 on Claude Code. Claude Code runs the Claude column only.
+The two critics (retro critic, spec critic) share one longer list: Fable 5.2, Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol on T3 Code and Copilot; Fable 5.2 then Opus 5.5 on Claude Code. Claude Code runs the Claude column only. On Copilot every other role keeps its single model; a user may write a longer list.
 
 ## Blast radius
 
@@ -46,6 +46,8 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - The briefs of the spec writer, spec critic and retro critic now hold the contract lines a generic (no agent file) start needs; they never did, and a non-first list entry on Copilot is such a start.
 - Nine pinned brief sizes were raised by 100 bytes for the new rule wording and the start block.
 - One host row of the retro critic's start on T3 Code is marked untested again, since the new path was not seen.
+- The retro critic's `medium` effort applies to whichever model of its list runs.
+- The published API stays protocol 1, with the `fallback` field kept and always empty.
 
 ## Known gaps
 
@@ -59,6 +61,8 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - No batch run entirely on Gemini (Foreman, Driver and its workers).
 - The board griller's T3 Code list has no effect today: that griller runs Claude Code only.
 - No `inherit` worker was started by a Driver through T3 Code's delegation.
+- The board's escalation row says `generic` for every Copilot escalation (it did before this change).
+- When opening a batch is refused, the first problem line is printed twice (it was before this change).
 - **UNVERIFIED:** one real start of a Gemini worker on T3 Code from a start block.
 - **UNVERIFIED:** one real start of the retro critic on Fable under Claude Code; the spec critic's Fable start was not tried either.
 - **UNVERIFIED:** the board's Models tab in a browser.
@@ -82,6 +86,12 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - No model outside the role's list without the user's yes to that model.
 - Copilot accepts a list per role, any well-formed identifier.
 - The lists are read live; a change applies at the next start.
+- The session that starts an agent keeps its own provider when that provider offers the model.
+- A model is matched whether its version is written with `.` or `-`; an unavailable one moves to the next entry.
+- An escalation with no usable model stops that piece of work, says which models failed and asks the user.
+- A limit on the user's own steering session (the Chief of Staff) is reported with its exact text, naming no model.
+- On T3 Code with none of the three model families, chantier stops and says that `model: inherit` runs the parent's model.
+- Of the Astra models, only `gpt-6.2-astra` is listed.
 - The critics prefer Fable, then Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol; without Fable they still run Opus.
 - The `chantier models` command and the board's list editor come in a later change.
 

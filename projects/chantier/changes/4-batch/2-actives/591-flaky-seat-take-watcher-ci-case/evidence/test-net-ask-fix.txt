@@ -14,4 +14,4 @@ skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fail
 skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-True-False] PASSED [ 80%]
 skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-True] PASSED [100%]
 
-====================== 5 passed, 11 deselected in 1.04s =======================
+====================== 5 passed, 11 deselected in 53.23s ======================

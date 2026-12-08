@@ -1,3 +1,49 @@
 Base watcher: hub/watch.py as at 58c3cb41, new test added, Windows.
 $ uv run --locked --group dev pytest -q -p no:cacheprovider --tb=short skills/chantier/scripts/cli/tests/test_watch_stream.py -k net_ask
 
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+_ test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-False] _
+<worktree>\skills\chantier\scripts\cli\tests\test_watch_stream.py:132: in test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+    assert w.lines(reason) == [*([] if stream else kept), seat]
+E   assert ['watch: forg...s now; ended"] == ["watch: the ...s now; ended"]
+E     
+E     At index 0 diff: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1' != "watch: the seat of proj is another session's now; ended"
+E     Left contains one more item: "watch: the seat of proj is another session's now; ended"
+E     Use -v to get more diff
+_ test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-False-False] _
+<worktree>\skills\chantier\scripts\cli\tests\test_watch_stream.py:121: in test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+    assert [x for x in told if x.startswith(refused)] == (kept if stream else [])
+E   AssertionError: assert ['watch: forg...r: refused 1'] == []
+E     
+E     Left contains one more item: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1'
+E     Use -v to get more diff
+_ test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-True-False] _
+<worktree>\skills\chantier\scripts\cli\tests\test_watch_stream.py:132: in test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+    assert w.lines(reason) == [*([] if stream else kept), seat]
+E   assert ['watch: forg...s now; ended"] == ['watch: forg...s now; ended"]
+E     
+E     At index 0 diff: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 2' != 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1'
+E     Use -v to get more diff
+_ test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-True-False] _
+<worktree>\skills\chantier\scripts\cli\tests\test_watch_stream.py:121: in test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+    assert [x for x in told if x.startswith(refused)] == (kept if stream else [])
+E   AssertionError: assert ['watch: forg...r: refused 2'] == ['watch: forg...r: refused 1']
+E     
+E     Left contains one more item: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 2'
+E     Use -v to get more diff
+_ test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-True] _
+<worktree>\skills\chantier\scripts\cli\tests\test_watch_stream.py:132: in test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line
+    assert w.lines(reason) == [*([] if stream else kept), seat]
+E   assert ['watch: forg...s now; ended"] == ["watch: the ...s now; ended"]
+E     
+E     At index 0 diff: 'watch: forge check not made: the server at 127.0.0.1:1 did not answer: refused 1' != "watch: the seat of proj is another session's now; ended"
+E     Left contains one more item: "watch: the seat of proj is another session's now; ended"
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-False-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-True-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-True-False]
+FAILED skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-True]
+5 failed, 11 deselected in 51.46s
