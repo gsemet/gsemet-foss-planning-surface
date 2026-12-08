@@ -9,3 +9,19 @@ Answers first given while grilling the retro critic (its `retro-bar-Q5` to `Q8`,
 5. model-lists-Q1: **Who picks the Gemini and OpenAI models.** A: the Chief of Staff proposes a role by role table, the user corrects it before the specification (2026-12-08).
 6. model-lists-Q2: **A CLI command.** B: add one, to read and set the model lists (2026-12-08).
 7. model-lists-Q3: **The user's own list.** A: it replaces the shipped one; if none of its models is available, chantier stops and says so (2026-12-08).
+8. **Gemini strength** (the user's words, 2026-12-08): « Hydrogène est moins fort que carbone qui est moins fort que néon ». So Hydrogen < Carbon < Neon.
+
+Proposed table (Chief of Staff, corrected by point 8; not yet validated as a whole). Order: Claude, then Gemini, then OpenAI.
+
+| Roles | Claude | Gemini | OpenAI |
+|---|---|---|---|
+| retro-critic | Fable 5.2 (medium) | 4 Neon | Astra |
+| spec-writer, spec-critic, board-griller | Opus 5.5 | 4 Neon | Astra |
+| escalation (coder, debugger, conflict-resolver) | Opus 5.5 | 4 Neon | Astra |
+| foreman | Sonnet 5.5 (medium) | 4 Carbon (medium) | GPT-6.1 Terra (medium) |
+| cr-, stack-, release-, qa-driver | Sonnet 5.5 (medium) | 4 Carbon (medium) | GPT-6.1 Terra (medium) |
+| coder, inspector | Sonnet 5.5 | 4 Carbon | GPT-6.1 Sol |
+| conflict-resolver, debugger, verifier | Sonnet 5.5 | 4 Carbon | GPT-6.1 Terra |
+| investigator, demo-explorer | Sonnet 5.5 | 4 Hydrogen | GPT-5.6 Luna |
+
+The exact identifier of "Astra" is not in the repository; Codex is disabled on this machine.
