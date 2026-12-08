@@ -44,7 +44,7 @@ paths = ['''^out/bundle/plantumlPreview\.js$''']
 No visual change: build and CI only.
 
 - Contributors run `just dev` once to get the binary (about 8 MB). `just security-scan`, and so `just preflight`, now also packages the VSIX, from the working tree.
-- The `security` CI job took 3 min 31 s with this change, against 69 s on the main branch before it. Its 15 minute limit is unchanged: it is the value the CI guidelines give this job.
+- The `security` CI job took 3 min 31 s and 2 min 7 s in two runs with this change, against 69 s on the main branch before it. Its 15 minute limit is unchanged: it is the value the CI guidelines give this job.
 
 ## Blast radius
 
@@ -70,11 +70,11 @@ Taken without the maintainer, who approved the use of the official binary:
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): installer refusals, allowances and stale allowances, and a key built at run time in a bundle of a VSIX, run on the installed binary
+- [x] New or changed tests: installer refusals, allowances and stale allowances, and a key built at run time in a bundle of a VSIX, run on the installed binary; they cover scripts and a scan the previous code did not have
 - [x] Requirements: SwRS added, markers in code and tests, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` (static and security stages, on Windows), `just security-scan` and `just requirements-ids-check` pass at c8524cb7
-- [x] Review: approved, committed as c8524cb7
-- [ ] CI green
+- [x] Local gates: `just preflight` (static and security stages, on Windows, `just security-scan` included) and `just requirements-ids-check` pass at 778451c7
+- [x] Review: approved and verified at 778451c7 (carried from c8524cb7)
+- [x] CI green at 778451c7: static, static-windows, security, viewer-graph, the four visual jobs, report and checks pass; the real VS Code jobs do not run on a pull request
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
