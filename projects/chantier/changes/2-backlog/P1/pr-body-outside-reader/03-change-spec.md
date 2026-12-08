@@ -2,112 +2,126 @@
 
 ## Goal
 
-A CR's PR description is readable by someone outside the team at its first draft, and a description is not sent through another review pass only because of how a sentence or a proof line is written. The checks guide the Driver with the replacement to make. They still stop a description that would mislead its reader.
+A CR's PR description stays as good as today, from a lighter card: the Driver is told what it cannot guess and is left to write. A check refuses a description only when it would mislead its reader. Every other fault comes back as a fix to apply, with no new review pass.
 
 ## What was measured
 
 - Batch-11 retro: CR-185's body took two Inspector passes because role and batch terms leaked into it.
-- Batch-33 retro: 15 `NOT VERIFIED` description judgments on 12 delivered CRs. Their notes show three families:
-  - wording: a role named as the doer, an undefined role word, an internal mention (CR-535, 539, 554, 558, 559);
-  - claims: a statement that differs from the diff, or a figure with no source (CR-535, 548, 553, 556, 560);
-  - form of the proofs and gaps: Review item, carried SHA, unchecked boxes, wording of Known gaps bullets (CR-555, 557, 558, 562).
+- Batch-33 retro: 15 `NOT VERIFIED` description judgments on 12 delivered CRs. Causes: wording (CR-535, 539, 554, 558, 559), claims (CR-535, 548, 553, 556, 560), form of the proofs and gaps (CR-555, 557, 558, 562).
 
-The first and third families stop blocking. The second still blocks.
+Wording and form stop blocking. Claims still block.
 
 ## Base
 
-Read at `076a3dce`. Paths below are under `skills/chantier/`.
+Read at `076a3dce`. Paths below are under `skills/chantier/`, but those starting with `docs/`, `scenario/` or `evals/`, which are at the repository's root.
 
 ## What changes
 
-Cards and their guard only. No CLI source, no agent file, no change to `references/pr-template.md`.
+Cards, one doc and the size guard. No CLI source and no agent file.
 
-### 1. First draft: `references/topics/cr-rounds.md`
+### 1. The card: `references/pr-template.md`
 
-In the "Each round" bullet, at "Then you write or update `pr-body.md`", add for the first draft:
+Replace it with `prototypes/pr-template.proposed.md` of this CR's folder, the text the user approved, as it stands. What it changes:
 
-- before writing it, read `../pr-template.md` "The rules", or the project's PR template and rules: the reader is outside the team;
-- write each sentence of Summary, Impacts and Test plan from what the diff, a command's output or a note shows; a figure with no source there is marked `**UNVERIFIED:**` or left out.
+- "The rules": seven short bullets after "You know how to write a good PR: these are only what you cannot guess."
+- All the template's sections stay. A section with nothing to say is left out: no "None", no empty section.
+- `## Internal references` comes after `</details>`, last and outside the fold.
+- The template's header comment goes, and the section comments are one line each.
+- "The audit": nine direct checks, then what blocks: "a false or unproven claim, a gap left out, a decision invented or dropped, a missing ticket, the Review box checked with no recorded pass. The rest is a fix you name, never blocking. With a project template or PR rules, check its sections as it asks."
+- "Scope and precedence" and "A customised version" are unchanged.
 
-This points to the existing rules and does not copy them. `references/cr-driver.md` does not change.
+With a project template or PR rules, a fault is a named fix too, unless the project's rule itself says that the fault refuses the PR.
 
-### 2. What no longer blocks
+### 2. The Verifier's description check: `references/topics/verifier-description.md`
 
-Two kinds of fault count as "wording".
+The same rule as the audit.
 
-A sentence that is true but not written for an outside reader:
+`NOT VERIFIED` when:
 
-- an internal reference in the title or outside Internal references: CR name, number or slug, batch, round, order, a `.agents/changes/` path;
-- a chantier role named as the doer of the work;
-- internal vocabulary, or a project term or role word not defined on first use;
-- a Known gaps bullet that is there and true but badly worded.
+- a claim is false: it differs from the diff at the pushed head, a claimed change that is missing included;
+- a claim stated as fact has no proof in `verify.md`, the gates or the evidence, a checked box with no recorded proof, a `STALE` mark left and a proof the head has moved past included;
+- a gap is left out: the cases the topic lists today (an `**UNVERIFIED:**` claim, a pair `before-after.md` says was not captured, a failed claim accepted rather than fixed), whether the section lacks the bullet or is absent;
+- a decision is invented or dropped;
+- a ticket of an `issue:` line is missing;
+- the Review box is checked, or its line says approved, with no Driver's note of an approved pass at its SHA (today's `$CHANTIER log <cr>` rule, unchanged);
+- an image fails the look (`help pr-images`);
+- the project's own rule says that the fault refuses the PR.
 
-A form fault of a proof that is recorded and holds at the head:
+Every other fault does not change the verdict. This covers:
 
-- a box left unchecked although its proof is recorded (the Review box included, when a note of the approved pass exists);
-- a carried proof written without the earlier SHA;
-- likewise a recorded proof whose line lacks its SHA mark or its carry reason.
+- an internal reference outside Internal references (CR, batch, round, order, a `.agents/changes/` path), a chantier role as the doer of the work, a term not defined, a badly worded bullet;
+- a box left unchecked although its proof is recorded, a recorded proof whose line shows no SHA, a carried proof written without its earlier SHA or reason;
+- a delivered change the description does not mention, an empty or "None" section, a missing ticket verb.
 
-Still blocking, as today: a statement that differs from the diff; a claim with no proof, a checked box with no recorded proof included; a missing or false gap; a `STALE` mark left, or a proof the head has moved past; a Review item with no recorded pass; a rendering fault; an image that fails the look; a secret or personal data.
+The Verifier writes each such fault in its proof file as `Wording: <section>: "<as posted>" -> "<replacement>"` (section `title` for the title; an empty left side adds text, an empty right side removes it). Its reply adds one line `Wording: <count>, in <file>` when there is at least one. A SHA in a replacement comes from the record, never from a guess.
 
-A project's own PR template or rule ranks above this: what it makes blocking stays blocking.
+The topic's role-name line and its pointer to "The rules" bullets (which no longer exist) are removed. The same holds for the description judgment inside the full pass at the pushed head. `references/verifier.md` does not change: the added reply line is stated in this topic and fits the reply's ten lines.
 
-### 3. The description check: `references/topics/verifier-description.md`
+Rendering faults: see Open questions.
 
-- Remove the role-name line from the `NOT VERIFIED` list.
-- Reword the SHA line and the Review box line so that they fail only an unproven or stale proof, not the way a recorded one is written. A checked Review box with no Driver's note of an approved pass at its SHA still fails.
-- Add: a wording finding (section 2) does not make the description `NOT VERIFIED`. The Verifier writes each one in its proof file as `Wording: <section>: "<as posted>" -> "<replacement>"` (section `title` for the title), and its reply adds one line `Wording: <count>, in <file>` when there is at least one. A replacement for a proof line takes its SHA from the record, never from the Verifier's guess.
-- The same holds for the description judgment inside the full pass at the pushed head: wording alone does not turn the verdict to `NOT VERIFIED`.
+### 3. The Driver applies the fixes: `references/topics/closing.md`
 
-`references/verifier.md` does not change: the added reply line is stated in this topic and fits the reply's ten lines.
+- Step 1: apply the `Wording:` lines of the full pass before posting.
+- Step 2: `VERIFIED` with `Wording:` lines: apply them, post the body again and go on, with no new pass. `NOT VERIFIED`: fix the description, those lines included, and start a new short pass, as today.
+- Last paragraph ("The last edit of the PR body comes before the description pass …"): add a second exception beside the carried SHA marks, an edit that only applies the `Wording:` lines of that pass.
+- The step note `closing: description pass VERIFIED at <sha7>` keeps its exact text (`references/topics/lost-context.md` and `scenario/run_scenario.py` name it).
 
-### 4. The Driver applies them: `references/topics/closing.md`
+### 4. The round's audit: `references/topics/inspector-audit.md`, `references/topics/cr-rounds.md`
 
-- In step 1, apply the `Wording:` replacements of the full pass before posting.
-- In step 2, when the description pass says `VERIFIED` with replacements, apply them, post the body again and go on: no new pass.
-- When it says `NOT VERIFIED`, fix the description, wording included, and start a new short pass, as today.
-- In the last paragraph ("The last edit of the PR body comes before the description pass …"), add a second exception beside the carried SHA marks: an edit that only makes the replacements the pass gave.
-- The step note `closing: description pass VERIFIED at <sha7>` keeps its exact text (`references/topics/lost-context.md` and `scripts/scenario/run_scenario.py` name it).
+- `inspector-audit.md`, the `pr-body.md` bullet: replace "Missing or an item failed: `blocking`" so that a missing file stays `blocking`, a failed item is `blocking` only as the card's "Blocking:" line (or the project's rule) says, and any other is `minor`. A `minor` item is `pr-body.md: <section>: <fault>; <words to change>`, within the 300 characters `references/inspector.md` allows. The topic adds no list of proof-form faults: those belong to the Verifier's description check. The Matrix and Carry bullets are unchanged.
+- `cr-rounds.md`: the Driver applies a `minor` item on `pr-body.md` to the file, with no new `inspector`. An `APPROVE` is still recorded first. The rule for blocking items on `pr-body.md` is unchanged.
 
-### 5. The round's audit: `references/topics/inspector-audit.md`, `references/topics/cr-rounds.md`
+`references/inspector.md` does not change: `minor` keeps its limit of five. A fault past it is left to the Driver's read before each post (`references/topics/cr-ship.md`) and to the description pass.
 
-- `inspector-audit.md`: on `pr-body.md`, a wording finding (section 2, both kinds) goes in `minor` with its replacement, not in `blocking`. "Missing or an item failed: `blocking`" is reworded so that it no longer covers these. A missing file, a missing section and every other failed audit item stay `blocking`.
-- `cr-rounds.md`: the Driver applies a `minor` item on `pr-body.md` to the file, with no new `inspector`. An `APPROVE` is still recorded first. The existing rule for blocking items on `pr-body.md` is unchanged.
+### 5. Texts that assume "None" or the old layout
 
-`references/inspector.md` does not change: `minor` keeps its limit of five items. A wording fault past that limit is left to the Driver's read before each post (`references/topics/cr-ship.md`) and to the description pass.
+- `references/topics/cr-handback.md`: "When the body's Known gaps is not "None"" becomes "When the body's Known gaps lists a gap". The CLI already reads an absent section as no gap (`known_gaps`, `scripts/cli/src/chantier/commands/handback_text.py`), and its refusal text is unchanged.
+- `docs/use-cases.md`, "Your pull requests' description": Internal references is last, outside the collapsed "Details" block; a section with nothing to say is left out.
 
 ### 6. Size guard: `scripts/cli/tests/test_help_topics.py`
 
-Set the new figure in `_FIGURES` for each topic that grows (`cr-rounds`, `closing`, `verifier-description`, `inspector-audit`). `inspector-audit` and `verifier-description` also have a ceiling in `CUT_FROM` (under 1,249 and 2,004 bytes; today's figures are 990 and 1,583). The new text stays under both, and the ceilings are not raised: `inspector-audit` has about 250 bytes of room, so its sentence is short.
+Set the new figure in `_FIGURES` for each topic that grows. `inspector-audit` and `verifier-description` also have a ceiling in `CUT_FROM` (under 1,249 and 2,004 bytes; today 990 and 1,583): the new text stays under both.
+
+`scripts/cli/tests/test_handback_text.py` reads the shipped template: it keeps `## Known gaps` with only a comment under it, so the test passes unchanged.
+
+## Pending CRs on the same files
+
+- `513-sc27-card-gates-process` (backlog P1) also edits `inspector-audit.md`, under the 1,249 ceiling of `CUT_FROM`. The second of the two to land owns the ceiling.
+- `588-ci-is-the-gate` (batch) edits the comment of the "Local gates at `<sha7>`" box in `pr-template.md`, and `cr-ship.md`. If it lands first, keep its box comment when replacing the card; if second, it applies its comment on the new card.
 
 ## Decisions of `02-answers.md`
 
-- Readable by an outside reader at the first draft: sections 1 and 2.
-- "Preferably by lightening the check rather than adding card text": sections 3 to 5 remove failures; section 1 is the only guidance added for the writer, and it points to existing rules.
-- "Guide the agent, do not constrain it too much": a wording finding arrives as a replacement to apply, not as a refusal.
-- The filed request (`intake/request.md`): the Driver writes Summary, Impacts and Test plan from evidence (section 1). Its check of the wording rules before posting already exists (`references/topics/cr-ship.md`, "Before each post …") and stays.
-- "Corrige et poste": the pass stays `VERIFIED`, the Driver applies the replacements and posts with no new pass (sections 3 and 4). Nothing re-reads that last edit.
-- Internal identifiers (CR number, batch name, `.agents/changes/` path) count as wording (section 2).
-- The Inspector's round audit is lightened the same way (section 5).
-- "Simple formulation": form faults in proofs count as wording and do not block (sections 2, 3 and 5). Wrong or unproven claims, missing gaps and Review items with no recorded pass still fail.
+- The current PR output is good: all the template's sections stay; Internal references leaves the collapsed block; the rules for filling are lighter and the agent is left to it (section 1).
+- The Inspector keeps its checks, more directly written; empty sections do not appear; the ticket and its verb are checked (section 1).
+- The second audit draft is approved as it stands, and the Verifier's description pass follows the same rule (sections 1 and 2).
+- "Corrige et poste": the pass stays `VERIFIED`, the Driver applies the replacements and posts with no new pass (sections 2 and 3). Nothing re-reads that last edit.
+- Internal identifiers count as wording (section 2).
+- The Inspector's round audit is lightened the same way (section 4).
+- "Simple formulation" and finding 6: form faults of a recorded proof, a missing SHA included, do not block (section 2).
+- Finding 7: a project's own PR rules give a replacement too, unless the rule says the fault refuses the PR (sections 1, 2 and 4).
+- "Guide the agent, do not constrain it too much", and the kept point "lighten the check rather than add card text": no guidance is added for the writer.
+- Finding 4 (what the Driver reads before its first draft): not chosen; the scope was reopened and the lighter card answers it. No reading step is added.
+- The filed request: "for an outside reader" is the first rule of the card, the claims-from-evidence rule is its third, and the check before each post already exists (`cr-ship.md`).
 
 ## Out of scope
 
-- Any CLI check, lint or refusal on the words of `pr-body.md`.
-- The rules, template and audit list of `references/pr-template.md`: a description is still expected to follow them; only what a failure costs changes.
+- Any CLI check, lint or refusal on the words of `pr-body.md`, and the wording of the `gaps:` refusal.
+- A first-draft instruction in `references/cr-driver.md` or `cr-rounds.md`.
 - Release PRs, the stack driver's records, commit messages.
 - A review step of `Team:` (it audits no PR body).
-- The quiz `evals/quiz/cr-driver/J8-cr-driver-fix-required-body.json`: its two items are claims, still blocking.
+- The sample bodies of `scenario/run_scenario.py` and `evals/kit/dry_run.py`, and the quiz `evals/quiz/cr-driver/J8-cr-driver-fix-required-body.json`.
 
 ## Evidence
 
-- `just check` passes (topic figures and ceilings included).
+- `just check` passes (topic figures, ceilings and the shipped-template test included).
 - `just scenario` green: cards change, so the long gate is owed.
-- At the head under test, the shipped files say it: `help verifier-description`, `help inspector-audit`, `help closing` and `help cr-rounds` printed by the CLI, quoted in the PR for each point of sections 1 to 5.
-- The printed `verifier-description` no longer makes a role name, an internal reference or the form of a recorded proof a cause of `NOT VERIFIED`, and still gives each cause listed in section 2 as still blocking that it covers at `076a3dce`.
-- No host and default matrix: the four topics are the same on every host.
-- Not provable before merge: fewer description passes. The next batch's retro counts the `closing: description pass NOT VERIFIED` notes and their causes.
+- At the head under test, `references/pr-template.md` is the approved text of `prototypes/pr-template.proposed.md`; the only difference allowed is the box comment of `588-ci-is-the-gate`, if it landed first.
+- At the head under test, `help verifier-description`, `help inspector-audit`, `help closing`, `help cr-rounds` and `help cr-handback` printed by the CLI, quoted in the PR for each point of sections 2 to 5.
+- The printed `verifier-description` and `inspector-audit` make no sentence fault and no proof-form fault a cause of refusal.
+- A search of `references/` finds no text that still asks for "None" in a PR section or places Internal references in the fold.
+- No host and default matrix: the cards are the same on every host.
+- Not provable before merge: fewer description passes. The next batch's retro counts them from the CRs' proof files (`NOT VERIFIED` description judgments) and their `Wording:` lines.
 
 ## Open questions
 
-None.
+1. **A posted description that does not render** (broken fold or line breaks, an image link that does not resolve): does the Verifier still refuse it? The approved "Blocking" line does not name it, because the Inspector reads a file and cannot see the rendering. Following that line to the letter makes it a fix with no new pass, and then nothing checks that the fix renders. Recommended: it stays `NOT VERIFIED`, as today.

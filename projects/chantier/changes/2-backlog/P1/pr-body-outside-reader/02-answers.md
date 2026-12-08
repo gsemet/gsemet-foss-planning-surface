@@ -27,3 +27,20 @@ So: the template's sections all stay; "Internal references" moves out of the col
 Verbatim: "la partie sur l inspection me semble un tout petit peu leger tu peux garder un certain nombre de point: langue, missing section (attention, je vois quil y a des section a none, un section vide ne doit pas apparaitre tout simplement), verifier que le ticket associé est bien present avec le bon verbe, le point 3 est a garder mais en allégés, les autres points aussi. peut etre la 9 tu peux l enlever. mais les check sont bien, fait en un version plus direct mais garde l essentiel de l existant"
 
 So: the Inspector keeps its checks, written more directly; an empty section does not appear at all (no "None" sections); the ticket and its verb are checked. A second draft of `prototypes/pr-template.proposed.md` is shown for approval.
+
+## Second audit draft (2026-12-08)
+
+The user approved `prototypes/pr-template.proposed.md` as it stands ("Oui, l'appliquer"): the
+specification is rewritten on that card (its rules, template comments, `Internal references` after the
+fold, empty sections left out, and "The audit"). The Verifier's description pass follows the same rule.
+
+## Spec-critic fixes for the writer (apply each, or say why not)
+
+1. Limit the change to the Inspector audit topic to sentence faults; leave proof-form faults to the
+   Verifier's description check.
+2. A `minor` item names the section, the fault and the words to change, within the 300 characters
+   `inspector.md` allows.
+3. Name the pending CR `513-sc27-card-gates-process`, which also edits `inspector-audit.md` (the
+   CUT_FROM ceiling of 1,249 in `test_help_topics.py`): the second to land owns the ceiling.
+4. No card writes a `description pass NOT VERIFIED` note: name the real count source (the proof files
+   and the `Wording:` lines) or drop "notes".

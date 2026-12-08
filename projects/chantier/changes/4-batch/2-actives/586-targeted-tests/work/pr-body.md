@@ -40,6 +40,7 @@ Grade: 1
 - A test that reaches a changed module only through another source module is not selected.
 - A change to the package's own `__init__.py` selects none of its importers, as in the rule that was measured.
 - No test covers how the changed files are read from git (committed, staged, unstaged, untracked, renamed); it was checked by hand on a scratch clone.
+- The end-to-end `scenario` run was not run on Windows for this change; CI ran it on Linux.
 - A push after the first one has no whole local run before it; CI runs the whole suite on it.
 
 <details>
@@ -66,10 +67,10 @@ Developers get two recipes; agents working on one step of a change wait less for
 
 - [x] New tests `test_changed_tests.py` at `58c3cb4` (the script they call is new)
 - [x] Local gates at `58c3cb4`: `just check` passes (3865 passed, 39 skipped, Windows)
-- [ ] Evidence: selection lists compared, a red test and an unknown base exit non-zero, recipes under Windows PowerShell
+- [x] Evidence at `58c3cb4`, Windows PowerShell: `just check-changed origin/main` green (19 of 215 test files, 207 passed); the lists equal the measured rule's for one source module, one tests helper and one card (a deleted or renamed module differs, as intended); a red test and an unknown base exit non-zero; an empty selection runs no pytest
 - [x] Review: approved at `58c3cb4`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `58c3cb4`
+- [x] CI green at `58c3cb4` (Windows on a second run: one timing-dependent test the change does not touch failed the first)
 
 ## Internal references
 

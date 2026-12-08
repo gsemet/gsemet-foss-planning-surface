@@ -21,3 +21,8 @@
 6. Part 5 `cr-ship.md`: name CR-588 `ci-is-the-gate` and CR-587 `worker-dry-run` as editing that bullet, and word the edit as one added clause that holds with or without theirs.
 7. Either the `off chain:` line names its help topic and that topic's trigger in `references/topics.json` gains it, or drop the card line because the printed line is self-sufficient.
 8. Name the inbox item `take-prints-the-old-worktree-base-after-` under Out of scope, and make Evidence 6 check the ref after a reorder against the recorded order.
+
+## Part 5 relay (2026-12-08, settled by the Chief of Staff, an agents' wiring detail)
+
+Keep as written: the line says `send to the steering session: ...` and the `stack-restack` card has the
+stack driver pass it on.

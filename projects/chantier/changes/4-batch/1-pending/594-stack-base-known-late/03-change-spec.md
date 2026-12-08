@@ -193,11 +193,3 @@ Gates (AGENTS.md): `just check`, `just eval-dry-run` (change under the CLI's `sr
 `just scenario (ubuntu-latest)` green at the PR's head, and the local long gate `scenario` as the
 batch's mode asks. No host or default matrix: the lines depend on neither. `hooks/`, `types/` and
 the web client are not touched.
-
-## Open questions for the Chief of Staff
-
-1. Part 5: `stack <crs>` is run by the stack driver, and the ready-made message is the steering
-   session's to send. Written: the line says `send to the steering session: ...` and the
-   `stack-restack` card has the stack driver pass it on. The other choice is the printed line alone,
-   with no card change, which reaches the working Driver only if the stack driver passes it on
-   unasked. Keep as written?

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Add a timeline view of agents and steps to the Batch page",
+  "summary": "A Timeline tab beside the Graph on the web board's Batch page: one lane per agent, blocks per step and dashed waits on a clock-time axis ending at now, long pauses folded, start and return curves, from the batch's events.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "0994ca90f16c8403eab7c606d6c9a0e71590741201459298f606f315196dce5f",
+    "03-change-spec.md": "d8764b3ff9c540b0769d2d839de1dd4bef562b122c59a298ea221f4b447383f6",
+    "intake/request.md": "957f2b718503e23aac7df197a7872d30a9cd4a749565423ef4d6514fdfdb7127"
+  },
+  "summarized": "2026-12-08T22:11:43Z"
+}

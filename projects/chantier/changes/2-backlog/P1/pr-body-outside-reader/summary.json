@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "The PR body is written for an outside reader from the first draft",
-  "summary": "The PR description is written for an outside reader from the first draft; a fault of wording or of proof form comes back as a replacement to apply instead of another review pass. Wrong or unproven claims, missing gaps and unreviewed Review items still fail.",
+  "summary": "A lighter PR card, all sections kept, Internal references outside the fold, empty sections left out. Inspector and Verifier refuse only what misleads (false or unproven claim, gap, decision, ticket, Review box); every other fault is a fix applied with no new pass.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "fbb2af204ae4df6fe0aa630f34126e0fa276463ed1ff677dc17e636a0f9b83a0",
-    "03-change-spec.md": "e832c6c728dbe999808392b76d60de65971713b3ec6484ca667dee1601b96e00",
+    "02-answers.md": "112528e74da6ac037c67605f3f244a12d691be4335c7aa182136403bc70a4175",
+    "03-change-spec.md": "33cdf44fa03c1ad4446329a51531a1fa0d8f1ba7e17873ea841af075738119f5",
     "intake/request.md": "e7cde6a1b14a42f7234c2366a62831ed9d5bcc3ebf03616350a6011b8521c48c"
   },
-  "summarized": "2026-12-08T21:51:31Z"
+  "summarized": "2026-12-08T22:13:07Z"
 }
