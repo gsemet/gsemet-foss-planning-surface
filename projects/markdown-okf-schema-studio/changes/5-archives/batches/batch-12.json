@@ -2,16 +2,522 @@
   "schema": 1,
   "batch": "batch-12",
   "number": 12,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-06T16:40:09Z",
-  "closed": null,
+  "closed": "2026-12-08T17:12:37Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
-  "budget_usd": 100.0,
-  "cost_usd": null,
+  "budget_usd": 300.0,
+  "cost_usd": 246.1746,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-548",
+      "title": "Cancel superseded pull request CI runs",
+      "result": "merged",
+      "archive": "5-archives/261206-2025-548-ci-concurrency-pr",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/610",
+      "rounds": 3,
+      "cost_usd": 3.3896,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T20:25:37Z",
+      "shipped": "2026-12-06T17:10:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-550",
+      "title": "Heavy integration job in three parts",
+      "result": "merged",
+      "archive": "5-archives/261207-0524-550-integration-three-parts",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/613",
+      "rounds": 2,
+      "cost_usd": 11.7524,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-07T05:24:37Z",
+      "shipped": "2026-12-06T17:40:41Z",
+      "version": null
+    },
+    {
+      "cr": "CR-552",
+      "title": "Make the slow-autosave save tests deterministic",
+      "result": "merged",
+      "archive": "5-archives/261206-2147-552-flaky-unit-test-an-autosave-applied-slow",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/616",
+      "rounds": 1,
+      "cost_usd": 2.0021,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T21:47:04Z",
+      "shipped": "2026-12-06T18:53:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-560",
+      "title": "Make readerScrollInChromium prove its window on every CI run",
+      "result": "merged",
+      "archive": "5-archives/261207-0724-560-flaky-visual-test-readerscrollinchromium",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/632",
+      "rounds": 2,
+      "cost_usd": 5.57,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-07T07:24:21Z",
+      "shipped": "2026-12-07T06:46:50Z",
+      "version": null
+    },
+    {
+      "cr": "CR-562",
+      "title": "Measure the thresholds of QA replay c7-1 instead of fixed pixels",
+      "result": "merged",
+      "archive": "5-archives/261208-0603-562-qa-replay-c7-1-font-thresholds",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/639",
+      "rounds": 2,
+      "cost_usd": 7.6274,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T06:03:13Z",
+      "shipped": "2026-12-08T00:37:24Z",
+      "version": null
+    },
+    {
+      "cr": "CR-566",
+      "title": "CONTRIBUTING.md names the perf job and the CI timeouts of ci.yml",
+      "result": "merged",
+      "archive": "5-archives/261208-0747-566-contributing-md-is-out-of-date-on-ci-job",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/642",
+      "rounds": 1,
+      "cost_usd": 3.7701,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T07:47:08Z",
+      "shipped": "2026-12-08T06:14:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-569",
+      "title": "viewer-graph: the site layout test sends no request off its server",
+      "result": "merged",
+      "archive": "5-archives/261208-1205-569-flaky-viewer-graph-job-readme-page-goto",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/645",
+      "rounds": 1,
+      "cost_usd": 5.2983,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T12:05:06Z",
+      "shipped": "2026-12-08T07:37:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-518",
+      "title": "Real-window performance KPI job with maximums in heavy CI",
+      "result": "merged",
+      "archive": "5-archives/261206-2147-518-perf-kpi-real-window-tests",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/612",
+      "rounds": 4,
+      "cost_usd": 9.2606,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T21:47:05Z",
+      "shipped": "2026-12-06T17:36:32Z",
+      "version": null
+    },
+    {
+      "cr": "CR-551",
+      "title": "Slim the Windows static job to the steps that depend on the OS",
+      "result": "merged",
+      "archive": "5-archives/261206-2025-551-static-windows-slim",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/614",
+      "rounds": 2,
+      "cost_usd": 2.2343,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T20:25:41Z",
+      "shipped": "2026-12-06T18:17:56Z",
+      "version": null
+    },
+    {
+      "cr": "CR-557",
+      "title": "No merge conflict on the requirements log, no requirement id collision",
+      "result": "merged",
+      "archive": "5-archives/261207-0524-557-requirements-log-no-conflict",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/624",
+      "rounds": 3,
+      "cost_usd": 7.8895,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-07T05:24:38Z",
+      "shipped": "2026-12-06T20:55:34Z",
+      "version": null
+    },
+    {
+      "cr": "CR-561",
+      "title": "Make QA replay c6-2 pass when the stem watcher event lags",
+      "result": "merged",
+      "archive": "5-archives/261207-0724-561-link-hint-test-watcher-lag",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/631",
+      "rounds": 1,
+      "cost_usd": 3.1789,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-07T07:24:36Z",
+      "shipped": "2026-12-07T06:33:48Z",
+      "version": null
+    },
+    {
+      "cr": "CR-563",
+      "title": "Keep a test's first error when its cleanup in `finally` also fails",
+      "result": "merged",
+      "archive": "5-archives/261208-0603-563-test-cleanup-in-finally-masks-first-erro",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/637",
+      "rounds": 2,
+      "cost_usd": 9.6899,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T06:03:14Z",
+      "shipped": "2026-12-08T00:17:47Z",
+      "version": null
+    },
+    {
+      "cr": "CR-565",
+      "title": "Run gitleaks on the committed files, the bundles and the VSIX",
+      "result": "merged",
+      "archive": "5-archives/261208-0747-565-set-up-gitleaks-on-the-repository-and-on",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/643",
+      "rounds": 1,
+      "cost_usd": 8.2355,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T07:47:09Z",
+      "shipped": "2026-12-08T06:16:44Z",
+      "version": null
+    },
+    {
+      "cr": "CR-567",
+      "title": "Flaky tests seen by batch-12: restricted save first, then four others",
+      "result": "merged",
+      "archive": "5-archives/261208-1205-567-flaky-tests-seen-by-batch-12-drivers",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/646",
+      "rounds": 2,
+      "cost_usd": 9.0003,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T12:05:07Z",
+      "shipped": "2026-12-08T08:27:16Z",
+      "version": null
+    },
+    {
+      "cr": "CR-519",
+      "title": "The site shows the performance KPI scores of the latest heavy run",
+      "result": "merged",
+      "archive": "5-archives/261207-0524-519-perf-kpi-pages",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/627",
+      "rounds": 3,
+      "cost_usd": 12.4839,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-07T05:24:39Z",
+      "shipped": "2026-12-06T22:08:17Z",
+      "version": null
+    },
+    {
+      "cr": "CR-553",
+      "title": "Stabilise the reverse-migration suite, proved by stress repetition",
+      "result": "merged",
+      "archive": "5-archives/261208-0603-553-flake-reverse-migration-suite",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/633",
+      "rounds": 2,
+      "cost_usd": 12.7525,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-550"
+      ],
+      "kind": "change",
+      "ended": "2026-12-08T06:03:15Z",
+      "shipped": "2026-12-07T06:47:18Z",
+      "version": null
+    },
+    {
+      "cr": "CR-554",
+      "title": "Split pageRuntime.ts by responsibility, under the line ceiling",
+      "result": "merged",
+      "archive": "5-archives/261206-2025-554-src-ceiling-page-runtime",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/617",
+      "rounds": 1,
+      "cost_usd": 1.7239,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T20:25:44Z",
+      "shipped": "2026-12-06T18:55:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-558",
+      "title": "Local performance KPI command, and real-window tests on Windows",
+      "result": "merged",
+      "archive": "5-archives/261207-0724-558-perf-kpi-local-command",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/630",
+      "rounds": 2,
+      "cost_usd": 13.7424,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-518"
+      ],
+      "kind": "change",
+      "ended": "2026-12-07T07:24:50Z",
+      "shipped": "2026-12-06T23:56:13Z",
+      "version": null
+    },
+    {
+      "cr": "CR-559",
+      "title": "Fix the flaky user-lock case of the preview group lock real-input test",
+      "result": "merged",
+      "archive": "5-archives/261206-2147-559-flaky-preview-group-lock-real-input",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/623",
+      "rounds": 3,
+      "cost_usd": 2.9496,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T21:47:06Z",
+      "shipped": "2026-12-06T20:35:14Z",
+      "version": null
+    },
+    {
+      "cr": "CR-564",
+      "title": "checkbox-toggle waits for the page to show its render, not the host",
+      "result": "merged",
+      "archive": "5-archives/261208-0756-564-integration-checkbox-toggle-render-timeo",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/638",
+      "rounds": 3,
+      "cost_usd": 11.0196,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T07:56:56Z",
+      "shipped": "2026-12-08T00:20:52Z",
+      "version": null
+    },
+    {
+      "cr": "CR-568",
+      "title": "Windows real-window and load failures left by CR-558",
+      "result": "merged",
+      "archive": "5-archives/261208-1521-568-windows-and-load-failures-seen-by-cr-558",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/648",
+      "rounds": 2,
+      "cost_usd": 19.5754,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T15:21:19Z",
+      "shipped": "2026-12-08T11:18:53Z",
+      "version": null
+    },
+    {
+      "cr": "CR-549",
+      "title": "Visual CI stage in four parts balanced by measured duration",
+      "result": "merged",
+      "archive": "5-archives/261206-1806-549-visual-four-parts",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/611",
+      "rounds": 1,
+      "cost_usd": 3.138,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T18:06:28Z",
+      "shipped": "2026-12-06T17:21:51Z",
+      "version": null
+    },
+    {
+      "cr": "CR-555",
+      "title": "Split the three style sheets at the 800-line ceiling, output unchanged",
+      "result": "merged",
+      "archive": "5-archives/261206-2025-555-src-ceiling-styles",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/619",
+      "rounds": 1,
+      "cost_usd": 1.9063,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T20:25:46Z",
+      "shipped": "2026-12-06T19:24:36Z",
+      "version": null
+    },
+    {
+      "cr": "CR-556",
+      "title": "Split blockEdits.ts by responsibility, under the line ceiling",
+      "result": "merged",
+      "archive": "5-archives/261206-2025-556-src-ceiling-block-edits",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/621",
+      "rounds": 1,
+      "cost_usd": 1.5998,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-06T20:25:48Z",
+      "shipped": "2026-12-06T19:55:54Z",
+      "version": null
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 59.6,
+      "calls": 727,
+      "unpriced": {},
+      "wakes": 241,
+      "context_avg": 179015
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 186.5762,
+        "calls": 5728,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 59.6,
+        "calls": 727,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 65.04,
+        "calls": 2080,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 121.53,
+        "calls": 3648,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 5713,
+        "usd": 185.66,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-fable-5-2",
+        "calls": 727,
+        "usd": 59.6,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 15,
+        "usd": 0.91,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 20.4336,
+        "calls": 576,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 14.2349,
+        "calls": 432,
+        "unpriced": {}
+      }
+    }
+  },
+  "report": "batch-12.md"
 }
