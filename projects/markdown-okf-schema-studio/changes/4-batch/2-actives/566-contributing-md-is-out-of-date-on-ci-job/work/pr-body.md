@@ -55,8 +55,8 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code): none, documentation only
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates: `just preflight` passed at `bc4ec7e` on Windows (static and security stages), on the third run; the first two each failed on one unit test, a different one each time. `just check` also passed at `bc4ec7e`.
+- [x] Review: approved, committed as `bc4ec7e`
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
