@@ -8,7 +8,7 @@ Closes #582
 
 ## Deliverables
 
-`foreman` is now a configured role of the kind "session": only `model` and `effort`, no agent file.
+`foreman` is now a configured role that is a session, not an agent: only `model` and `effort`, no agent file.
 
 | Host | Foreman before | `foreman:` line now, shipped default |
 | --- | --- | --- |
@@ -49,6 +49,7 @@ Grade: 2. It touches the configuration readers, the board's configuration view a
 - **UNVERIFIED:** that a real Foreman start takes the model and effort passed, on any host; the Claude Code short name `sonnet` at a session start is not proved either.
 - **UNVERIFIED:** that the Chief of Staff (the session that talks with the user and starts the Foreman) follows the card rule; by decision the CLI checks nothing.
 - A batch opened before this change recorded no Foreman effort: `chantier playbook --batch` prints the model only, so a restart there passes no effort instead of medium.
+- The instructions for the specification review (an unchanged card) still let "a user's word" pick another model for one run, which is looser than the new ask-first rule; aligning that sentence would close it.
 - No screenshot of the new Models tab row is in this description; it was captured locally only.
 - On a T3 Code with no Claude provider, the Foreman does not start until the user sets `hosts.t3code.roles.foreman.model`.
 - On T3 Code, with `model: inherit`, whether a configured effort can be passed at the start is not stated or tried.
@@ -80,10 +81,10 @@ On Copilot the Foreman moves from Opus 5.5 to Sonnet 5.5. On T3 Code the Foreman
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `82429e9`: `just check` and `just eval-dry-run` pass (Windows)
+- [x] Local gates at `82429e9`: `just check`, `just eval-dry-run` and `just scenario` pass (Windows)
 - [x] Evidence: after at `82429e9`, the `foreman:` line per host, shipped default and configured; no before capture, the previous version printed no such line
 - [x] Review: approved at `82429e9`
-- [ ] Verified at `<sha7>`
+- [x] Verified at `82429e9`: the host and configuration cases, the refused keys, the Models tab as drawn; not a real Foreman start (see Known gaps)
 - [ ] CI green at `<sha7>`
 
 ## Internal references
