@@ -11,3 +11,5 @@ Short name: `retro-bar`
 Spec critic: no, the scope is one role and its card.
 
 Destination: running batch batch-34.
+
+8. **Dependencies** (the user's words, 2026-12-08): « Optimise bien les dépendances pour livrer une stack rapidement mais sans blocage ». Applied by the Chief of Staff: this CR waits for no other CR (it supersedes "stacked after `model-lists-per-role`" of point 7). Its scope holds no model default and no configuration change: the retro critic's model list (Fable 5.2 medium, Neon, Astra) is delivered by `model-lists-per-role`, whose table already holds that row. This CR changes the critic's bar and card, what the steering session offers, and makes the one critical pass over the inbox and P1.
