@@ -1,0 +1,68 @@
+Replay c7-1 runs at dc5db8eed702b5f767966bb451b13c5ff5bd6c92, real VS Code window on Windows (2026-12-08)
+
+=== unpatched
+passed: real-input/qa210-replays (21247 ms)
+Exit code:   0
+
+=== default
+PROBE-APPLIED {"variant":"default","beforeDisplay":"block"}
+PROBE-FLOOR default 128
+PROBE-MEASURED default {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"28px","pFontSize":"14px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":44.390625,"h1Lines":[[12,41,45,75],[54,39,236,76]],"pTop":101.1875,"pFirstLines":[[54,102,223,121],[54,125,237,144]],"oldCheckBesideToolbar":true,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":[],"firstLineBeside":true},"floatNarrowsH1":false}
+passed: real-input/qa210-replays (38238 ms)
+Exit code:   0
+
+=== font12
+PROBE-APPLIED {"variant":"font12","beforeDisplay":"block"}
+PROBE-FLOOR font12 128
+PROBE-MEASURED font12 {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"24px","pFontSize":"12px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":38.1875,"h1Lines":[[18,41,46,70],[54,39,210,71]],"pTop":92.578125,"pFirstLines":[[54,94,248,110],[54,113,243,129]],"oldCheckBesideToolbar":true,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":[],"firstLineBeside":true},"floatNarrowsH1":false}
+passed: real-input/qa210-replays (23477 ms)
+Exit code:   0
+
+=== font18
+PROBE-APPLIED {"variant":"font18","beforeDisplay":"block"}
+PROBE-FLOOR font18 128
+PROBE-MEASURED font18 {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"36px","pFontSize":"18px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":101.796875,"h1Lines":[[0,41,43,85],[54,38,195,86],[54,83,137,131]],"pTop":163.390625,"pFirstLines":[[54,165,345,189],[54,194,338,218]],"oldCheckBesideToolbar":false,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":[],"firstLineBeside":false},"floatNarrowsH1":true}
+passed: real-input/qa210-replays (21495 ms)
+Exit code:   0
+
+=== white
+PROBE-APPLIED {"variant":"white","beforeDisplay":"block"}
+PROBE-FLOOR white 128
+PROBE-MEASURED white {"innerWidth":421,"themeMode":"white","background":"rgb(255, 255, 255)","h1FontSize":"28px","pFontSize":"14px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":44.390625,"h1Lines":[[12,41,45,75],[54,39,236,76]],"pTop":101.1875,"pFirstLines":[[54,102,223,121],[54,125,237,144]],"oldCheckBesideToolbar":true,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":[],"firstLineBeside":true},"floatNarrowsH1":false}
+passed: real-input/qa210-replays (21942 ms)
+Exit code:   0
+
+=== dark
+PROBE-APPLIED {"variant":"dark","beforeDisplay":"block"}
+PROBE-FLOOR dark 128
+PROBE-MEASURED dark {"innerWidth":421,"themeMode":"dark","background":"rgb(30, 30, 30)","h1FontSize":"28px","pFontSize":"14px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":44.390625,"h1Lines":[[12,41,45,75],[54,39,236,76]],"pTop":101.1875,"pFirstLines":[[54,102,223,121],[54,125,237,144]],"oldCheckBesideToolbar":true,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":[],"firstLineBeside":true},"floatNarrowsH1":false}
+passed: real-input/qa210-replays (20448 ms)
+Exit code:   0
+
+=== nofloat
+PROBE-APPLIED {"variant":"nofloat","beforeDisplay":"none"}
+PROBE-FLOOR nofloat 128
+PROBE-MEASURED nofloat {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"28px","pFontSize":"14px","beforeDisplay":"none","beforeSize":"0px x 0px","bar":{"left":258,"bottom":146,"height":134},"h1Height":44.390625,"h1Lines":[[12,41,45,75],[54,39,236,76]],"pTop":101.1875,"pFirstLines":[[54,102,331,121],[54,125,335,144]],"oldCheckBesideToolbar":true,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":["54,102,331,121","54,125,335,144"],"firstLineBeside":true},"floatNarrowsH1":false}
+failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
+Exit code:   1
+
+=== nofloat18
+PROBE-APPLIED {"variant":"nofloat18","beforeDisplay":"none"}
+PROBE-FLOOR nofloat18 128
+PROBE-MEASURED nofloat18 {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"36px","pFontSize":"18px","beforeDisplay":"none","beforeSize":"0px x 0px","bar":{"left":258,"bottom":146,"height":134},"h1Height":56.796875,"h1Lines":[[0,41,43,85],[54,38,288,86]],"pTop":118.390625,"pFirstLines":[[54,120,345,144],[54,149,338,173]],"oldCheckBesideToolbar":true,"h1":{"hits":["54,38,288,86"],"firstLineBeside":true},"p":{"hits":["54,120,345,144"],"firstLineBeside":true},"floatNarrowsH1":false}
+failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
+Exit code:   1
+
+=== nobeside
+PROBE-APPLIED {"variant":"nobeside","beforeDisplay":"block"}
+PROBE-FLOOR nobeside 128
+PROBE-MEASURED nobeside {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"28px","pFontSize":"14px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":44.390625,"h1Lines":[[12,41,45,75],[54,39,236,76]],"pTop":284.390625,"pFirstLines":[[54,285,331,304],[54,308,335,327]],"oldCheckBesideToolbar":false,"h1":{"hits":[],"firstLineBeside":true},"p":{"hits":[],"firstLineBeside":false},"floatNarrowsH1":false}
+failed: real-input/qa210-replays: Timed out waiting for the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered.
+Exit code:   1
+
+=== allbelow
+PROBE-APPLIED {"variant":"allbelow","beforeDisplay":"block"}
+PROBE-FLOOR allbelow 128
+PROBE-MEASURED allbelow {"innerWidth":421,"themeMode":"current","background":"rgb(18, 19, 20)","h1FontSize":"28px","pFontSize":"14px","beforeDisplay":"block","beforeSize":"103px x 154px","bar":{"left":258,"bottom":146,"height":134},"h1Height":44.390625,"h1Lines":[[12,261,45,295],[54,259,236,296]],"pTop":321.1875,"pFirstLines":[[54,322,223,341],[54,345,237,364]],"oldCheckBesideToolbar":false,"h1":{"hits":[],"firstLineBeside":false},"p":{"hits":[],"firstLineBeside":false},"floatNarrowsH1":false}
+failed: real-input/qa210-replays: Timed out waiting for the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered.
+Exit code:   1

@@ -32,7 +32,7 @@ sequenceDiagram
 
 - The checkbox step waits for `webviewReady` and `shownRequestId === requestId` on all four of its
   render waits. The three later renders are in-place content patches; the page reports ready for
-  those too, checked in the code and in a local VS Code window.
+  those too, checked in the code and passed in the 30 CI rounds at 46d9340.
 - A new build test fails if the step goes back to waiting for the host only.
 - The requirement of the checkbox toggle no longer lists this flake as a known issue; its
   verification notes say what the wait does and what is still unknown.
@@ -40,7 +40,8 @@ sequenceDiagram
 Two failures were on record:
 
 - CI run 43079731969: the step hung 180 s in the lookup of the preview frame. Each browser call of
-  that lookup is now time-limited (commit `fef0731e`), so that hang cannot recur as such.
+  that lookup is now time-limited (the step has used the bounded lookup since commit `e05f0b51`),
+  so that hang cannot recur as such.
 - CI run 47280337900: the host's render was ready but the page had not started 10 s later. The step
   now waits up to 30 s for the page before it looks for the frame.
 
@@ -64,9 +65,12 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
       changed here: `test/integration/checkboxToggle.test.ts` (carries the markers) and
       `test/build/checkboxToggleRenderWait.test.ts` (new, listed as a verification method).
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check`, all 15 steps pass at 46d9340
+- [x] Local gates: `just preflight` passes on Windows at 46d9340 (`just check`, all 15 steps, and
+      the security stage); an earlier run had one timing failure in an untouched render worker test
 - [x] Review: independent review approved at 46d9340
-- [ ] CI green: including a heavy run with 30 rounds of the step alone
+- [ ] CI green: at 46d9340 the heavy run is green on its first attempt, with 30 of 30 rounds of the
+      step alone and the three integration jobs; the pull request run is red in `viewer-graph`
+      (three attempts), on a site layout test this change does not touch
 
 ## Known gaps
 
@@ -75,6 +79,9 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
 - The cause of the slow page start is not established.
 - The new build test checks the two page conditions of the wait and that the step no longer uses
   the host-only wait; it does not check the 30 s and 10 s bounds that the requirement note states.
+- The `viewer-graph` job of the pull request is red: the test of the README picture table times out
+  loading its page, while the same job passed at the same commit in the heavy run.
+- The local gate ran on Windows only, where the real-window stages are skipped.
 
 ## Autonomous decisions
 
