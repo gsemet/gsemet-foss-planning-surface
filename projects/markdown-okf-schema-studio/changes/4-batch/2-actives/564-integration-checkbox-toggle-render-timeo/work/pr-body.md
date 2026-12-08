@@ -32,7 +32,7 @@ sequenceDiagram
 
 - The checkbox step waits for `webviewReady` and `shownRequestId === requestId` on all four of its
   render waits. The three later renders are in-place content patches; the page reports ready for
-  those too, checked in the code and passed in 30 CI rounds at 1951810 (carried from 46d9340: the
+  those too, checked in the code and passed in 30 CI rounds at a42cafa (carried from 46d9340: the
   step, its harness, `src/` and the dependencies are identical).
 - A new build test fails if the step goes back to waiting for the host only.
 - The requirement of the checkbox toggle no longer lists this flake as a known issue; its
@@ -66,11 +66,11 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
       changed here: `test/integration/checkboxToggle.test.ts` (carries the markers) and
       `test/build/checkboxToggleRenderWait.test.ts` (new, listed as a verification method).
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just preflight` passes on Windows at 1951810
-- [x] Review: independent review approved at 1951810 (carried from 63e54cb: the same change,
+- [x] Local gates: `just preflight` passes on Windows at a42cafa (carried from 1951810)
+- [x] Review: independent review approved at a42cafa (carried from 63e54cb: the same change,
       rebased)
-- [x] CI green: the pull request run is green at 1951810. The heavy run, with 30 of 30 rounds of
-      the step alone, passed on its first attempt at 1951810 (carried from 46d9340, as above)
+- [x] CI green: the pull request run is green at a42cafa. The heavy run, with 30 of 30 rounds of
+      the step alone, passed on its first attempt at a42cafa (carried from 46d9340, as above)
 
 ## Known gaps
 
@@ -79,8 +79,8 @@ Grade: 1. One integration step and its notes; a plain `git revert` restores the 
 - The cause of the slow page start is not established.
 - The new build test checks the two page conditions of the wait and that the step no longer uses
   the host-only wait; it does not check the 30 s and 10 s bounds that the requirement note states.
-- The integration jobs were not run again after the branch was rebased. They passed at an earlier
-  head, 46d9340; the base has since changed other integration steps and the runner.
+- The integration jobs were not run again after the branch was rebased. They passed before those
+  rebases; the base has since changed other integration steps and the runner.
 - The local gate ran on Windows only, where the real-window stages are skipped.
 
 ## Autonomous decisions
