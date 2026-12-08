@@ -1,0 +1,9 @@
+$ just dev   (after removing .venv/gitleaks; selected lines)
+uv run --no-sync python -I scripts/install_gitleaks.py
+gitleaks 8.30.1 installed in <worktree>/.venv/gitleaks/bin from gitleaks_8.30.1_windows_x64.zip
+exit 0
+
+$ just dev   (second run; selected lines)
+uv run --no-sync python -I scripts/install_gitleaks.py
+gitleaks 8.30.1 already installed in <worktree>/.venv/gitleaks/bin
+exit 0

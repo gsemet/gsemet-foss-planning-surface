@@ -1,0 +1,23 @@
+$ python scripts/gitleaks_scan.py --vsix x.vsix
+gitleaks_scan: out/security/vsix
+3:22AM INF scanned ~65 bytes (65 bytes) in 196ms
+3:22AM WRN leaks found: 1
+exit 3
+$ python scripts/security_scan_summary.py --vsix-only --gitleaks-vsix-status 3
+
+gitleaks: 1 findings in unpacked VSIX, 0 allowed
+BLOCKING gitleaks (unpacked VSIX): out/bundle/x.js:1: gcp-api-key, secret redacted
+gitleaks VSIX scan: FAILED (blocking findings 1, failures 0)
+exit 1
+the key is in neither the output nor the report
+
+$ uv run --no-sync pytest -v test/build/test_gitleaks_binary.py   (in .venv/security)
+collecting ... collected 5 items
+
+test/build/test_gitleaks_binary.py::test_a_google_key_in_a_bundle_of_the_vsix_fails_the_scan_redacted PASSED [ 20%]
+test/build/test_gitleaks_binary.py::test_a_vsix_with_no_key_passes PASSED [ 40%]
+test/build/test_gitleaks_binary.py::test_the_projects_own_token_rules_are_applied PASSED [ 60%]
+test/build/test_gitleaks_binary.py::test_a_scope_with_no_file_or_with_an_ignore_file_is_refused PASSED [ 80%]
+test/build/test_gitleaks_binary.py::test_gitleaks_reads_the_configuration_as_the_summary_does PASSED [100%]
+
+============================= 5 passed in 18.10s ==============================

@@ -1,0 +1,23 @@
+$ just security-scan   (final tree, nothing committed: the export is HEAD, which has no .gitleaks.toml; selected lines)
+gitleaks 8.30.1 installed in <worktree>/.venv/gitleaks/bin
+gitleaks_scan: out/security/tree
+3:19AM INF scanned ~32046722 bytes (32.05 MB) in 1.68s
+3:19AM WRN leaks found: 11
+security-scan: packaging the VSIX from the working tree
+ DONE  Packaged: out/reports/package/markdown-okf-schema-studio.vsix (260 files, 13.75 MB)
+package secret scan: no finding in 260 files (223 rules)
+gitleaks_scan: out/security/vsix
+3:21AM INF scanned ~27498417 bytes (27.50 MB) in 6.88s
+3:21AM WRN leaks found: 1
+============================= 5 passed in 28.75s ==============================
+============================= 43 passed in 5.51s ==============================
+detect-secrets 1.5.0: 12 high (new 0, allowed 12, stale allowances 0)
+semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1510 files scanned, scan warnings: 8
+plugin-scanner 3.61.0: 0 critical, 5 high, 0 medium, 0 low, 0 info (new 0, allowed 5, stale allowances 0)
+gitleaks: no result
+gitleaks binary check: passed
+plugin manifest check: passed
+FAILURE gitleaks: cannot read out/security/tree/.gitleaks.toml: No such file or directory
+security-scan: FAILED for commit 0577cefc20b2296e6a1da14a7c60d6bb57009ce7 (blocking findings 0, failures 1)
+error: recipe `security-scan` failed with exit code 1
+exit 1

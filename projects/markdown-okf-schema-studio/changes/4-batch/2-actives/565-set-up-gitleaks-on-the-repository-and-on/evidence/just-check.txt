@@ -1,0 +1,20 @@
+$ just check
+check: summary
+check:   format                 passed   0.4 s
+check:   release-tests          passed   133.4 s
+check:   compile                passed   17.3 s
+check:   requirements-lint      passed   228.2 s
+check:   check-min-vscode       passed   3.9 s
+check:   check-boundaries       passed   34.9 s
+check:   check-limits           passed   2.8 s
+check:   check-exports          passed   4.8 s
+check:   check-markers          passed   5.5 s
+check:   check-settings         passed   2.8 s
+check:   clip-kit-test          passed   17.9 s
+check:   release-notes-check    passed   1.5 s
+check:   unit                   passed   159.7 s
+check:   contracts              passed   4.0 s
+check:   security               passed   132.4 s
+check: total wall time 228.9 s
+check: passed
+exit 0

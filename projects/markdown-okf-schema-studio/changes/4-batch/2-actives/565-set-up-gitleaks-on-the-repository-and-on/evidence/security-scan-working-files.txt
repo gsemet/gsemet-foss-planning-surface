@@ -1,0 +1,25 @@
+The body of `just security-scan` with one change: the export holds the working files (LFS files as
+HEAD's pointer texts) instead of `git archive HEAD`. Made by work/scratch/scan_working_files.py.
+Selected lines.
+
+gitleaks 8.30.1 installed in <worktree>/.venv/gitleaks/bin
+gitleaks_scan: out/security/tree
+3:03AM INF scanned ~32102846 bytes (32.10 MB) in 1.77s
+3:03AM WRN leaks found: 11
+security-scan: packaging the VSIX from the working tree
+ DONE  Packaged: out/reports/package/markdown-okf-schema-studio.vsix (260 files, 13.75 MB)
+package secret scan: no finding in 260 files (223 rules)
+gitleaks_scan: out/security/vsix
+3:04AM INF scanned ~27498417 bytes (27.50 MB) in 2.87s
+3:04AM WRN leaks found: 1
+============================== 5 passed in 9.34s ==============================
+============================= 43 passed in 2.51s ==============================
+detect-secrets 1.5.0: 12 high (new 0, allowed 12, stale allowances 0)
+semgrep 1.187.0: 0 ERROR, 14 WARNING, 0 INFO; 1514 files scanned, scan warnings: 8
+plugin-scanner 3.61.0: 0 critical, 5 high, 0 medium, 0 low, 0 info (new 0, allowed 5, stale allowances 0)
+gitleaks: 11 findings in committed files, 11 allowed
+gitleaks: 1 findings in unpacked VSIX, 1 allowed
+gitleaks binary check: passed
+plugin manifest check: passed
+security-scan: passed for commit 0577cefc20b2296e6a1da14a7c60d6bb57009ce7 (blocking findings 0, failures 0)
+exit 0
