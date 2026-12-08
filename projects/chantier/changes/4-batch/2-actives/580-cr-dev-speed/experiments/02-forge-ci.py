@@ -1,10 +1,12 @@
 """CI job timings, red CI jobs with the tests they name, and the files each PR changed. Read-only.
 
-    python 02-forge-ci.py --code <code checkout> --data <log folder> --batches 24-33
+    python 02-forge-ci.py --code <code checkout> --data <log folder> --batches 24-33 [--files-only]
 
 Needs `01-measure.py` run first (it caches the PR and run lists in the log folder). GET calls to
 the forge through `gh` only. Writes `forge-jobs.json`, `forge-red.json` and `forge-files.json` in
 the log folder: job names, times, results, test file names and repository paths, nothing else.
+`gh pr list` gives 100 files of a PR at most and leaves out a closed one, so a CR's PR with 100
+files or no list is read again, page by page. `--files-only` does the file lists alone.
 """
 
 from __future__ import annotations
@@ -53,12 +55,37 @@ def failures(code: Path, run: int, attempt: int | None) -> dict:
                                    for j, f in by_job.items()}}
 
 
+def complete_files(code: Path, data: Path) -> None:
+    """The cached lists, made whole for every CR PR of measure.json."""
+    path = data / "forge-files.json"
+    if not path.exists():
+        listed = json.loads(gh(code, "pr", "list", "--state", "merged", "--limit", "340",
+                               "--json", "number,files"))
+        have = {str(x["number"]): [f["path"] for f in x["files"]] for x in listed}
+    else:
+        have = json.loads(path.read_text(encoding="utf-8"))
+    crs = json.loads((data / "measure.json").read_text(encoding="utf-8"))["crs"]
+    again = sorted({str(c["pr"]) for c in crs if c.get("pr")
+                    and len(have.get(str(c["pr"]), [])) in (0, 100)})
+    for n in again:
+        got = gh(code, "api", f"repos/{{owner}}/{{repo}}/pulls/{n}/files", "--paginate",
+                 "--jq", ".[].filename")
+        have[n] = got.splitlines()
+    path.write_text(json.dumps(have), encoding="utf-8", newline="\n")
+    print(f"PRs with files: {len(have)}; read page by page: "
+          + (", ".join(f"{n} ({len(have[n])})" for n in again) or "none"))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--code", type=Path, required=True)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--batches", default="24-33")
+    p.add_argument("--files-only", action="store_true")
     a = p.parse_args()
+    if a.files_only:
+        complete_files(a.code, a.data)
+        return
     first, _, last = a.batches.partition("-")
     prefixes = tuple(f"chantier/batch-{n:02d}/" for n in range(int(first), int(last or first) + 1))
     runs = json.loads((a.data / "forge-runs.json").read_text(encoding="utf-8"))
@@ -90,14 +117,8 @@ def main() -> None:
              "said": said_} for (r, n), said_ in zip(red, said, strict=True)]
     (a.data / "forge-red.json").write_text(json.dumps(rows, indent=1), encoding="utf-8",
                                            newline="\n")
-    files = a.data / "forge-files.json"
-    if not files.exists():
-        listed = json.loads(gh(a.code, "pr", "list", "--state", "merged", "--limit", "340",
-                               "--json", "number,files"))
-        files.write_text(json.dumps({str(x["number"]): [f["path"] for f in x["files"]]
-                                     for x in listed}), encoding="utf-8", newline="\n")
-    print(f"runs with jobs: {len(have)}; red attempts read: {len(rows)};"
-          f" PRs with files: {len(json.loads(files.read_text(encoding='utf-8')))}")
+    print(f"runs with jobs: {len(have)}; red attempts read: {len(rows)}")
+    complete_files(a.code, a.data)
 
 
 if __name__ == "__main__":

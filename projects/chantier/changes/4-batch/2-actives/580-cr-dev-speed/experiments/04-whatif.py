@@ -28,7 +28,7 @@ WORKERS = ("worker: coder", "worker: inspector", "worker: verifier", "worker: co
            "worker: debugger", "worker: investigator", "worker: description pass")
 DRIVER = "Driver: "
 # the mean share of the test time that the `imports` selection rule still runs (02-gates.md)
-SELECTED = 0.35
+SELECTED = 0.36
 SHARDS, SETUP_MIN = 2, 1.5  # assumed for the CI lever: two shards, 1.5 min of setup in each
 JOBS = 4  # dry-run cases at once
 # the split (02-gates.md): the folders that would leave, and the share of the test time that could
@@ -198,16 +198,18 @@ def split() -> None:
     """What the split would take off batch-33's CRs, by what each CR's merged diff touched."""
     files = json.loads((data / "forge-files.json").read_text(encoding="utf-8"))
     prs = {c["cr"]: str(c["pr"]) for c in measure["crs"] if c["batch"] == 33 and c["cr"] in totals}
-    kind = {}
-    for cr in totals:
-        paths = files[prs[cr]]
+    def of_diff(paths: list[str]) -> str:
         src = [x for x in paths if x.startswith(SRC)]
         if not any(x.startswith(AREAS) for x in paths):
-            kind[cr] = "touches none"
-        elif src and all(x.startswith(AREAS) for x in src):
-            kind[cr] = "source changes in them only"
-        else:
-            kind[cr] = "both"
+            return "touches none"
+        if src and all(x.startswith(AREAS) for x in src):
+            return "source changes in them only"
+        return "both"
+
+    kind = {cr: of_diff(files[prs[cr]]) for cr in totals}
+    # the same CRs as "what the merged diffs touched" (02-analyse.py): batches 24 to 33
+    wider = [of_diff(files[str(c["pr"])]) for c in measure["crs"]
+             if c.get("pr") and str(c["pr"]) in files and c.get("kind") != "release"]
     jobs = json.loads((data / "forge-jobs.json").read_text(encoding="utf-8"))
     runs = json.loads((data / "forge-runs.json").read_text(encoding="utf-8"))
     green = []
@@ -267,6 +269,8 @@ def split() -> None:
                    f" {statistics.median(each.values()):.1f} | {m:.0f} | {base - m:.0f} min"
                    f" ({100 * (base - m) / base:.0f} %) |")
     targeted = next(c for k, _, c in LEVERS if k == "A2")
+    by_kind = {k: statistics.mean(cut(cr, MOVABLE[0], True) for cr in totals if kind[cr] == k)
+               for k in kinds}
     out.extend(["", f"By kind of CR, mean minutes off per CR, at {100 * MOVABLE[0]:.1f} % moved"
                 " (all that is counted above), against the targeted run (A2):", "",
                 "| kind of CR | CRs | the split | the targeted run |", "| --- | ---: | ---: | ---: |"])
@@ -275,6 +279,12 @@ def split() -> None:
         out.append(f"| {k} | {len(mine)} |"
                    f" {statistics.mean(cut(cr, MOVABLE[0], True) for cr in mine):.1f} |"
                    f" {statistics.mean(targeted(partition[cr], set()) for cr in mine):.1f} |")
+    mix = {k: wider.count(k) / len(wider) for k in kinds}
+    out.extend(["", f"Batch-33 had fewer CRs touching those areas than batches 24 to 33 together"
+                f" ({len(wider)} CRs: " + ", ".join(f"{k}: {100 * mix[k]:.0f} %" for k in kinds)
+                + "). With that mix and the means above, the split takes"
+                f" {sum(mix[k] * by_kind[k] for k in kinds):.1f} min off a CR on average; the mean of"
+                f" an 'only' CR rests on {sum(v == kinds[1] for v in kind.values())} CRs."])
     out.extend(["", "The split's figures are not added to the program's: both cut the same test"
                 " runs and CI minutes, so their sum would count minutes twice."])
 

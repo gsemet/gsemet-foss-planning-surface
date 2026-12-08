@@ -33,7 +33,7 @@ Grade: 1. Two Markdown instruction files; no code, configuration or model change
 
 ## Known gaps
 
-None
+- In the card's list of places where a point may already be reported, the commas let "for a point about chantier" be read as also covering earlier batch records, when it is meant for the open issues only.
 
 <details>
 <summary>Details</summary>
@@ -48,7 +48,7 @@ None
 - The review defaults to dropping a point, and checks each point against the sources rather than its wording.
 - Only the points the review kept are offered.
 - No instruction file grows.
-- The existing critic is reworked; no second review step is added, and no model default or configuration changes here.
+- No model default or configuration changes here.
 
 ## Impacts
 
