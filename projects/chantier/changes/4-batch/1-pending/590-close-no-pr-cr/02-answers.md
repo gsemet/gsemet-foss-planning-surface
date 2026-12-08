@@ -27,3 +27,10 @@ Destination: running batch batch-34.
 ## User's correction after the spec (2026-12-08)
 
 The user was told of the limit that follows from the answer "Il refuse" (an item with a recorded PR, even closed, can never use `triage --done`) and answered: "oui ca me gene. il faut guider l agent pas trop le contraindre" (it bothers me: guide the agent, do not constrain it too much). The specification must be revised; the exact form is being asked.
+
+Answers (2026-12-08). They replace answer 8 ("Il refuse") and the refusal of a branch with own commits in answer 3's reading. Principle, in the user's words: "il faut guider l agent pas trop le contraindre".
+
+- `triage <item> --done` with a recorded PR (open or closed) or a branch with unmerged commits: "Prévenir et archiver". The CLI names the PR or the branch, says what to check, archives and keeps the trace. The branch is not deleted.
+- `handback <cr> ready ... --no-pr` on a branch with its own commits: "Prévenir aussi". The CLI lists the commits, the user sees them before accepting, and the branch is kept.
+
+For the writer: remove both refusals and the out-of-scope line about removing a PR record. Check the rest of the specification for other refusals this capability adds with no way out, and name them as open questions rather than deciding.
