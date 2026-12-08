@@ -47,7 +47,8 @@ Grade: 2. It touches the configuration readers, the board's configuration view a
 ## Known gaps
 
 - **UNVERIFIED:** that a real Foreman start takes the model and effort passed, on any host; the Claude Code short name `sonnet` at a session start is not proved either.
-- **UNVERIFIED:** that the Chief of Staff follows the card rule; by decision the CLI checks nothing.
+- **UNVERIFIED:** that the Chief of Staff (the session that talks with the user and starts the Foreman) follows the card rule; by decision the CLI checks nothing.
+- A batch opened before this change recorded no Foreman effort: `chantier playbook --batch` prints the model only, so a restart there passes no effort instead of medium.
 - On a T3 Code with no Claude provider, the Foreman does not start until the user sets `hosts.t3code.roles.foreman.model`.
 - On T3 Code, with `model: inherit`, whether a configured effort can be passed at the start is not stated or tried.
 
@@ -87,5 +88,7 @@ On Copilot the Foreman moves from Opus 5.5 to Sonnet 5.5. On T3 Code the Foreman
 ## Internal references
 
 CR-581 foreman-model-without-asking
+
+Not uploaded, kept with the work files: `evidence/models-tab-foreman-row.png` (the Models tab) and `evidence/playbook-foreman-lines.log`.
 
 </details>
