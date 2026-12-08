@@ -94,4 +94,17 @@ Not run by me (the evidence plan says not to). Cited: `work/gates/just-check-58c
 - The long gate (`scenario`): not in the evidence plan, not run; `handoff CR-586` shows it with no pass at this head.
 - The earlier cancelled verifier's files (`verifier/compare.py`, `check-changed-origin-main.log`, `selection-three-sets.log`, `scratch/v`) and the Coder's logs were not used.
 
+## 6. The posted description (short pass, no test and no gate run): PASS
+
+Judged at 58c3cb4. Claims 1 to 5 are carried from 58c3cb4: nothing moved (`git rev-parse HEAD`, `git ls-remote origin <branch>` and `headRefOid` all give 58c3cb41e82ab43b8830d24aeea8b38fd7e3f490; `git status --short` is empty).
+
+- Rendering. `gh api repos/gsemet/chantier/pulls/587 -H "Accept: application/vnd.github.html+json" --jq .body_html`: Summary, Deliverables (two tables), Blast radius, Autonomous decisions, Known gaps visible; one `<details>` holds Changes, Human decisions, Impacts, Test plan (6 checked boxes), Internal references; nothing after it. No image. No `STALE` or `UNVERIFIED` mark. The change's name appears only in Internal references; no role name as the doer.
+- Diff. `git diff origin/main...HEAD` (5 files): the two tables, Changes, Blast radius and the four code decisions match `changed_tests.py`, the `justfile` and `AGENTS.md`; no delivered change is unmentioned.
+- Decisions. `02-answers.md` points 1 and 2 are the two Human decisions; point 3 (later pushes covered by CI, told to the user, who may change it) is the first Autonomous decision. The other four are the choices in `work/coder/r1.md`.
+- Known gaps. Python imports only, `__init__.py` and git reading: the script, claim 2 and `test_changed_tests.py` (`changed_paths` is replaced in one case and only fails on an unknown base in the other). No Windows `scenario`: `handoff CR-586` shows `[ ] long gate passed`.
+- Test plan. `handoff CR-586`: `3865 passed, 39 skipped in 393.12s`; `verifier/evidence/check-changed-58c3cb4.log`: `19 of 215 test files selected`, `207 passed in 18.11s`; the other evidence items are claims 2 to 4. Review box: `log CR-586` has `r1 approved at 076a3dce..., committed as 58c3cb41`, and `verdict result=VERIFIED head=58c3cb41...`.
+- CI. `gh pr checks 587`: 5 of 5 `pass`. `gh api .../actions/runs/48160927054/attempts/1/jobs`: `just check (windows-latest) failure` at 58c3cb4, the four others `success`; the run's attempt 2 is `success`. `work/ci-48160927054-windows.log`: `FAILED ...test_a_folder_moved_by_another_session_ends_the_turn_and_leaves_no_stray_folder`, `1 failed, 3864 passed`. "Timing-dependent": by reading, the board cuts the turn once it sees the folder moved (`board/griller.py:344`) while the stand-in writes `confirm` after the move (`griller_standin.py:26-29`), the file the failed assert looks for. `git diff --name-only origin/main...HEAD -- "*griller*"`: 0 lines.
+
+Observation, not a failed claim: by the specified rule, a changed `test_*.py` file selects itself only, so another test file that imports it (`test_board_griller_api.py` imports `test_board_griller`) is not selected for that reason. The description's table says "that file", which is accurate.
+
 VERIFIED
