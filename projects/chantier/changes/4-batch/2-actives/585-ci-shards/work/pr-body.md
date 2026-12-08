@@ -64,9 +64,9 @@ No visual change. Pull requests list five `just check` jobs instead of three, an
 ## Test plan
 
 - [x] No behaviour change
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
+- [x] Local gates at `1e7d520`: `just check` passes on Windows (3850 passed, 39 skipped)
+- [x] Evidence at `1e7d520`, local Windows: the two groups hold 1945 and 1944 test ids, none shared, together the 3889 of an unsplit run; each Windows job's steps run with an empty uv cache pass (shard 1: 1923 passed, 22 skipped in 120 s; shard 2: 1927 passed, 17 skipped in 162 s)
+- [x] Review: approved at `1e7d520`
 - [ ] Verified
 - [ ] CI green
 
