@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Ask to merge a stack's first ready PR at once (continuous-stack)",
+  "summary": "A stack batch asks to merge one ready PR before the first stack, once it is on the default branch; next, status and judge name the command, and an asked CR is not listed again. 'alone asks: refused' is reworded. The 'final' delivery is a separate, dependent CR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "61bef3e5a774afbac6059cf06976ddb20ca614cf6e9a056122bdf803de6e8ce5",
+    "03-change-spec.md": "9b65cfe0fe7306509d1db96b18981ee1c97e6d153e951577cee7cde5c6eb09d3",
+    "intake/request.md": "27168d311f62ce3fc3bbcd61f1dfbd293b14e482bf0a44c45389e662f7a2175a"
+  },
+  "summarized": "2026-12-08T22:34:49Z"
+}

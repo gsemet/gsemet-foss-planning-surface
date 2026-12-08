@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Stack delivery 'final': one merge ask at the end, opt-in",
+  "summary": "A stack batch can be set to 'final' by the user's word: one merge ask when everything to merge is ready, or when nothing more can move. 'continuous-stack' stays the default; status shows the delivery. Built on CR continuous-stack.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "118548881e7d052afea68716d3e49a3d1bfaa564296fa494657fce4308449359",
+    "03-change-spec.md": "0a3f4ce8edae2a270ddc7115eb539080b7d5a8eb03886694aff94cf3e0d4f63b",
+    "intake/request.md": "9ef8d1161de378a17741b81d22aac23a98cf71b78cc3385e91f66c952fd83efd"
+  },
+  "summarized": "2026-12-08T22:35:59Z"
+}
