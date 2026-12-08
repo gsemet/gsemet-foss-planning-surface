@@ -47,7 +47,6 @@ Grade: 2
 ## Human decisions
 
 - The change belongs to a validated program to shorten the time a change takes to be ready.
-- A failure may be found after the pull request exists instead of before it.
 
 ## Impacts
 

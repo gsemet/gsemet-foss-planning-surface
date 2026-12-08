@@ -10,8 +10,8 @@ inspector: agent=chantier:inspector model=sonnet (claude-sonnet-5-5, Claude Sonn
 investigator: agent=chantier:investigator model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
 qa-driver: agent=chantier:qa-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
 release-driver: agent=chantier:release-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
-retro-critic: agent=chantier:retro-critic model=fable (claude-fable-5-2, Claude Fable 5.2) effort=medium
-spec-critic: agent=chantier:spec-critic model=opus (claude-opus-5-5, Claude Opus 5.5)
+retro-critic: agent=chantier:retro-critic model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5) effort=medium
+spec-critic: agent=chantier:spec-critic model=fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5)
 spec-writer: agent=chantier:spec-writer model=opus (claude-opus-5-5, Claude Opus 5.5)
 stack-driver: agent=chantier:stack-driver model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) effort=medium
 verifier: agent=chantier:verifier model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
@@ -32,8 +32,14 @@ escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus 
 $ chantier brief retro-critic --points <box>\retro-points.md
 === start (not part of the prompt)
 agent: chantier:retro-critic
-model: fable (claude-fable-5-2, Claude Fable 5.2)
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5)
 effort: medium
+[exit 0]
+
+$ chantier brief spec-critic
+=== start (not part of the prompt)
+agent: chantier:spec-critic
+model: fable (claude-fable-5-2, Claude Fable 5.2) next=opus (claude-opus-5-5, Claude Opus 5.5)
 [exit 0]
 
 $ chantier brief foreman --epoch 1

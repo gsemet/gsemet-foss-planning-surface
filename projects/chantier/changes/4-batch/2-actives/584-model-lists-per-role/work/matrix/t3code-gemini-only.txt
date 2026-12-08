@@ -10,8 +10,8 @@ inspector: agent=inspector model=antigravity/gemini-4-carbon skipped=claude-sonn
 investigator: agent=investigator model=antigravity/gemini-4-hydrogen skipped=claude-sonnet-5-5 (not offered), gpt-5.6-luna (not offered)
 qa-driver: agent=qa-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
 release-driver: agent=release-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
-retro-critic: agent=retro-critic model=antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered) effort=medium
-spec-critic: agent=spec-critic model=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
+retro-critic: agent=retro-critic model=antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered) effort=medium
+spec-critic: agent=spec-critic model=antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered)
 spec-writer: agent=spec-writer model=antigravity/gemini-4-neon skipped=claude-opus-5-5 (not offered), gpt-6.2-astra (not offered)
 stack-driver: agent=stack-driver model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered) effort=medium
 verifier: agent=verifier model=antigravity/gemini-4-carbon skipped=claude-sonnet-5-5 (not offered), gpt-6.1-terra (not offered)
@@ -32,8 +32,14 @@ escalate: coder antigravity/gemini-4-neon; conflict-resolver antigravity/gemini-
 $ chantier brief retro-critic --points <box>\retro-points.md --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
 === start (not part of the prompt)
 agent: retro-critic
-model: antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered)
+model: antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered)
 effort: medium
+[exit 0]
+
+$ chantier brief spec-critic --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen
+=== start (not part of the prompt)
+agent: spec-critic
+model: antigravity/gemini-4-neon skipped=claude-fable-5-2 (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered)
 [exit 0]
 
 $ chantier brief foreman --epoch 1 --offered antigravity/gemini-4-neon --offered antigravity/gemini-4-carbon --offered antigravity/gemini-4-hydrogen

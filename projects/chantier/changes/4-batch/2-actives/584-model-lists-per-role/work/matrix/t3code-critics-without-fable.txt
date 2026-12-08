@@ -1,0 +1,12 @@
+$ chantier brief retro-critic --points <box>\retro-points.md --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered codex/gpt-6.1-sol
+=== start (not part of the prompt)
+agent: retro-critic
+model: claudeAgent/claude-opus-5-5 next=codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered)
+effort: medium
+[exit 0]
+
+$ chantier brief spec-critic --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5 --offered codex/gpt-6.1-sol
+=== start (not part of the prompt)
+agent: spec-critic
+model: claudeAgent/claude-opus-5-5 next=codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered)
+[exit 0]

@@ -1,0 +1,105 @@
+## Summary
+
+Which models a user can run depends on the host and the provider. Until now chantier shipped one model per role, and on T3 Code nothing but "the parent's model", with one per-host `fallback` list for refusals. Every role now has an ordered list of models (Claude first, Gemini and OpenAI alternatives), and each start reads the chosen one, the next ones and the effort live.
+
+## Deliverables
+
+One command, `brief`, now gives each start. It prints the agent's prompt, then a block that is not part of it:
+
+```text
+Read <brief file> whole, first.
+=== start (not part of the prompt)
+agent: coder
+model: antigravity/gemini-4-carbon next=codex/gpt-6.1-sol skipped=claude-sonnet-5-5 (not offered)
+escalation: antigravity/gemini-4-neon next=codex/gpt-6.2-astra skipped=claude-opus-5-5 (not offered)
+effort: high
+```
+
+On T3 Code the starting session says what its providers offer (`--offered <provider>/<model>`, `--provider`).
+
+| | Before | After |
+|---|---|---|
+| A role's model in `chantier.yaml` | one | one, or an ordered list |
+| On a refusal or an unavailable model | one `fallback` list per host | the next entry of the role's own list |
+| T3 Code defaults | the parent's model | a list per role |
+| Models frozen when a batch opens | yes | no: read at each start |
+
+Shipped lists (first entry preferred):
+
+| Roles | Claude | Gemini | OpenAI |
+|---|---|---|---|
+| spec writer, board griller, escalations | Opus 5.5 | Gemini 4 Neon | GPT-6.2 Astra |
+| Foreman, the Drivers, conflict resolver, debugger, verifier | Sonnet 5.5 | Gemini 4 Carbon | GPT-6.1 Terra |
+| coder, inspector | Sonnet 5.5 | Gemini 4 Carbon | GPT-6.1 Sol |
+| investigator, demo explorer | Sonnet 5.5 | Gemini 4 Hydrogen | GPT-5.6 Luna |
+
+The two critics (retro critic, spec critic) share one longer list: Fable 5.2, Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol on T3 Code and Copilot; Fable 5.2 then Opus 5.5 on Claude Code. Claude Code runs the Claude column only.
+
+## Blast radius
+
+Grade: 3
+
+Configuration format, shipped defaults, `brief` output and the published API change together. A `chantier.yaml` that still holds `fallback` is refused until rewritten. A revert restores the previous behaviour, but a configuration written with lists would then be refused.
+
+## Autonomous decisions
+
+- The briefs of the spec writer, spec critic and retro critic now hold the contract lines a generic (no agent file) start needs; they never did, and a non-first list entry on Copilot is such a start.
+- Nine pinned brief sizes were raised by 100 bytes for the new rule wording and the start block.
+- One host row of the retro critic's start on T3 Code is marked untested again, since the new path was not seen.
+
+## Known gaps
+
+- OpenAI model identifiers were never seen on T3 Code, nor any Copilot or OpenAI provider there.
+- No real limit refusal was seen.
+- The `thought_level` applied to a start is not read back.
+- No Copilot start of an identifier outside GitHub's catalog was tried, so its refusal text is unseen.
+- The Gemini 4 Neon and GPT-6.2 Astra entries of the critics' Copilot list are not in the catalog.
+- `claude-fable-5.2` is in GitHub's tables but not in the Copilot CLI reference's supported models, and not on the `pro` plan.
+- On Copilot, every critic entry after the first is a generic start.
+- No batch run entirely on Gemini (Foreman, Driver and its workers).
+- The board griller's T3 Code list has no effect today: that griller runs Claude Code only.
+- No `inherit` worker was started by a Driver through T3 Code's delegation.
+- **UNVERIFIED:** one real start of a Gemini worker on T3 Code from a start block.
+- **UNVERIFIED:** one real start of the retro critic on Fable under Claude Code; the spec critic's Fable start was not tried either.
+- **UNVERIFIED:** the board's Models tab in a browser.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `playbook/choice.py`: the one choice from a list, used by `brief`, `playbook` and the board griller; `lists.py`, `role_models.py`, `plugin_lists.py`, `commands/brief_start.py`.
+- `hosts.<host>.fallback` is refused with a line saying how to write the lists; the fallback modules and the board's fallback block are removed.
+- `config/chantier.defaults.yml`: the lists; `claude-fable-5-2` is a known Claude Code model; the retro critic gets effort `medium`; the critics' agent files declare Fable.
+- Published API (protocol 1): `model` and `escalation` gain `list`; the `fallback` field stays, always empty.
+- Role cards, host rows and docs follow: the next entry is taken only when a model is unavailable or refused, an escalation with no usable model stops that unit and asks the user, and no model outside the list without the user's yes.
+
+## Human decisions
+
+- A list of models written role by role, not strength levels; Claude preferred, Gemini and OpenAI alternatives.
+- A user's list replaces the shipped one; with none of its models available chantier stops and says so.
+- The per-host `fallback` list is replaced, and refused if still present.
+- No model outside the role's list without the user's yes to that model.
+- Copilot accepts a list per role, any well-formed identifier.
+- The lists are read live; a change applies at the next start.
+- The critics prefer Fable, then Gemini 4 Neon, GPT-6.2 Astra, Opus 5.5, GPT-6.1 Sol; without Fable they still run Opus.
+- The `chantier models` command and the board's list editor come in a later change.
+
+## Impacts
+
+Users with `fallback` in their configuration must rewrite it. T3 Code users get a default model for every role. The board shows a list read-only. No screenshot.
+
+## Test plan
+
+- [ ] New or changed tests (`tests/test_model_lists.py` and updates; they fail on the previous code)
+- [ ] Local gates at `<sha7>`: `just check`, `just roles`, `just eval-dry-run`
+- [ ] Evidence: host and default matrix of `playbook` and `brief` output
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+## Internal references
+
+CR-584 model-lists-per-role
+
+</details>

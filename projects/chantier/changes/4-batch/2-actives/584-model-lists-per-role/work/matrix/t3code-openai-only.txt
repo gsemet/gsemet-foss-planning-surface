@@ -10,8 +10,8 @@ inspector: agent=inspector model=codex/gpt-6.1-sol skipped=claude-sonnet-5-5 (no
 investigator: agent=investigator model=codex/gpt-5.6-luna skipped=claude-sonnet-5-5 (not offered), gemini-4-hydrogen (not offered)
 qa-driver: agent=qa-driver model=codex/gpt-6.1-terra skipped=claude-sonnet-5-5 (not offered), gemini-4-carbon (not offered) effort=medium
 release-driver: agent=release-driver model=codex/gpt-6.1-terra skipped=claude-sonnet-5-5 (not offered), gemini-4-carbon (not offered) effort=medium
-retro-critic: agent=retro-critic model=codex/gpt-6.2-astra skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered) effort=medium
-spec-critic: agent=spec-critic model=codex/gpt-6.2-astra skipped=claude-opus-5-5 (not offered), gemini-4-neon (not offered)
+retro-critic: agent=retro-critic model=codex/gpt-6.2-astra next=codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), claude-opus-5-5 (not offered) effort=medium
+spec-critic: agent=spec-critic model=codex/gpt-6.2-astra next=codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), claude-opus-5-5 (not offered)
 spec-writer: agent=spec-writer model=codex/gpt-6.2-astra skipped=claude-opus-5-5 (not offered), gemini-4-neon (not offered)
 stack-driver: agent=stack-driver model=codex/gpt-6.1-terra skipped=claude-sonnet-5-5 (not offered), gemini-4-carbon (not offered) effort=medium
 verifier: agent=verifier model=codex/gpt-6.1-terra skipped=claude-sonnet-5-5 (not offered), gemini-4-carbon (not offered)
@@ -32,8 +32,14 @@ escalate: coder codex/gpt-6.2-astra; conflict-resolver codex/gpt-6.2-astra; debu
 $ chantier brief retro-critic --points <box>\retro-points.md --offered codex/gpt-6.2-astra --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra --offered codex/gpt-5.6-luna
 === start (not part of the prompt)
 agent: retro-critic
-model: codex/gpt-6.2-astra skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered)
+model: codex/gpt-6.2-astra next=codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), claude-opus-5-5 (not offered)
 effort: medium
+[exit 0]
+
+$ chantier brief spec-critic --offered codex/gpt-6.2-astra --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra --offered codex/gpt-5.6-luna
+=== start (not part of the prompt)
+agent: spec-critic
+model: codex/gpt-6.2-astra next=codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), claude-opus-5-5 (not offered)
 [exit 0]
 
 $ chantier brief foreman --epoch 1 --offered codex/gpt-6.2-astra --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra --offered codex/gpt-5.6-luna

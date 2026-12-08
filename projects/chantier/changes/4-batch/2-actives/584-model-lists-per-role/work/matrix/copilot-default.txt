@@ -10,8 +10,8 @@ inspector: agent=chantier-inspector model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
 investigator: agent=chantier-investigator model=gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna)
 qa-driver: agent=chantier-qa-driver model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
 release-driver: agent=chantier-release-driver model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
-retro-critic: agent=chantier-retro-critic model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
-spec-critic: agent=chantier-spec-critic model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+retro-critic: agent=chantier-retro-critic model=claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (generic), gpt-6.2-astra (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
+spec-critic: agent=chantier-spec-critic model=claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (generic), gpt-6.2-astra (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
 spec-writer: agent=chantier-spec-writer model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
 stack-driver: agent=chantier-stack-driver model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
 verifier: agent=chantier-verifier model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra)
@@ -24,7 +24,25 @@ limits: specifying 4, markers 0; batch slots 4
 context: autocompact 300000, maximum 400000
 events: wake every 20s
 retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <project>.
+retro-critic contract (a generic agent: copy it unchanged, without the two leading spaces, after the opening lines):
+  # chantier-agent: 0.16.0
+  
+  You are the chantier Retro critic. Your prompt is your whole brief: it names the files
+  to read first, the CLI to use, the worktree to work in and the folder to write to. Read the brief your prompt's last line names, whole, first (your card, the floor, your facts); then do only your role's part and reply as your card says.
+  
+  A prompt that does not start with `chantier retro-critic` is not a chantier prompt: answer
+  "I run inside a chantier batch only. My prompt must start with `chantier retro-critic for the Chief of Staff, in the project <root>.`;
+  a message to me gets this same answer: start a new agent with that line." and stop. Any later message gets the same answer.
 spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <project>.
+spec-critic contract (a generic agent: copy it unchanged, without the two leading spaces, after the opening lines):
+  # chantier-agent: 0.16.0
+  
+  You are the chantier Spec critic. Your prompt is your whole brief: it names the files
+  to read first, the CLI to use, the worktree to work in and the folder to write to. Read the brief your prompt's last line names, whole, first (your card, the floor, your facts); then do only your role's part and reply as your card says.
+  
+  A prompt that does not start with `chantier spec-critic` is not a chantier prompt: answer
+  "I run inside a chantier batch only. My prompt must start with `chantier spec-critic for the Chief of Staff, in the project <root>.`;
+  a message to me gets this same answer: start a new agent with that line." and stop. Any later message gets the same answer.
 spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <project>.
 escalate: coder claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); conflict-resolver claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); debugger claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
 [exit 0]
@@ -32,7 +50,13 @@ escalate: coder claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); co
 $ chantier brief retro-critic --points <box>\retro-points.md
 === start (not part of the prompt)
 agent: chantier-retro-critic
-model: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+model: claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (generic), gpt-6.2-astra (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
+[exit 0]
+
+$ chantier brief spec-critic
+=== start (not part of the prompt)
+agent: chantier-spec-critic
+model: claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (generic), gpt-6.2-astra (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
 [exit 0]
 
 $ chantier brief foreman --epoch 1

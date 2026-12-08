@@ -11,7 +11,7 @@ investigator: agent=investigator model=claudeAgent/claude-sonnet-5-5 next=antigr
 qa-driver: agent=qa-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
 release-driver: agent=release-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
 retro-critic: agent=retro-critic model=codex/gpt-6.1-sol next=antigravity/gemini-4-neon [repository] effort=medium
-spec-critic: agent=spec-critic model=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
+spec-critic: agent=spec-critic model=claudeAgent/claude-fable-5-2 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra, claudeAgent/claude-opus-5-5, codex/gpt-6.1-sol
 spec-writer: agent=spec-writer model=claudeAgent/claude-opus-5-5 next=antigravity/gemini-4-neon, codex/gpt-6.2-astra
 stack-driver: agent=stack-driver model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra effort=medium
 verifier: agent=verifier model=claudeAgent/claude-sonnet-5-5 next=antigravity/gemini-4-carbon, codex/gpt-6.1-terra

@@ -136,7 +136,7 @@ Readers of the documentation see the retro critic, the missing roles and T3 Code
 - [x] Evidence: renders of the thirteen changed drawings at `bdb88ec`
 - [x] Review: approved at `bdb88ec`
 - [x] Verified at `bdb88ec`
-- [ ] CI green at `bdb88ec`
+- [x] CI green at `bdb88ec`: `just check` (Linux, macOS, Windows), `just scenario` and `just eval-dry-run` (Linux)
 
 ## Internal references
 

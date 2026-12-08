@@ -23,10 +23,10 @@ qa-driver: agent=qa-driver model=(none available) skipped=claude-sonnet-5-5 (not
 role "qa-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.qa-driver.model, or set model: inherit there to run the parent's model
 release-driver: agent=release-driver model=(none available) skipped=claude-sonnet-5-5 (not offered), gemini-4-carbon (not offered), gpt-6.1-terra (not offered) effort=medium
 role "release-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.release-driver.model, or set model: inherit there to run the parent's model
-retro-critic: agent=retro-critic model=(none available) skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered) effort=medium
-role "retro-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
-spec-critic: agent=spec-critic model=(none available) skipped=claude-opus-5-5 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered)
-role "spec-critic": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.spec-critic.model, or set model: inherit there to run the parent's model
+retro-critic: agent=retro-critic model=(none available) skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered) effort=medium
+role "retro-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
+spec-critic: agent=spec-critic model=(none available) skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered), gpt-6.1-sol (not offered)
+role "spec-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-critic.model, or set model: inherit there to run the parent's model
 spec-writer: agent=spec-writer model=(none available) skipped=claude-opus-5-5 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered)
 role "spec-writer": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent's model
 stack-driver: agent=stack-driver model=(none available) skipped=claude-sonnet-5-5 (not offered), gemini-4-carbon (not offered), gpt-6.1-terra (not offered) effort=medium
@@ -49,7 +49,11 @@ escalate: coder (none available); conflict-resolver (none available); debugger (
 [exit 0]
 
 $ chantier brief retro-critic --points <box>\retro-points.md --offered opencode/some-other-model
-error: role "retro-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
+error: role "retro-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief spec-critic --offered opencode/some-other-model
+error: role "spec-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-critic.model, or set model: inherit there to run the parent's model
 [exit 2]
 
 $ chantier brief foreman --epoch 1 --offered opencode/some-other-model

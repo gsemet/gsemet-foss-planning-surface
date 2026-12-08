@@ -11,8 +11,8 @@ inspector: agent=inspector model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1
 investigator: agent=investigator model=claude-sonnet-5-5 next=gemini-4-hydrogen, gpt-5.6-luna
 qa-driver: agent=qa-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
 release-driver: agent=release-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
-retro-critic: agent=retro-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra effort=medium
-spec-critic: agent=spec-critic model=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+retro-critic: agent=retro-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol effort=medium
+spec-critic: agent=spec-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol
 spec-writer: agent=spec-writer model=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
 stack-driver: agent=stack-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
 verifier: agent=verifier model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra
@@ -33,7 +33,7 @@ escalate: coder claude-opus-5-5; conflict-resolver claude-opus-5-5; debugger cla
 $ chantier brief retro-critic --points <box>\retro-points.md
 === start (not part of the prompt)
 agent: retro-critic
-model: claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra
+model: claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol
 effort: medium
 offered: not told (pass --offered <provider>/<model>)
 [exit 0]
