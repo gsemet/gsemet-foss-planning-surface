@@ -30,3 +30,20 @@ The names are `continuous-stack` and `final`. The user's standing preference: "i
    that item.
 7. Add CR-590's no-PR CR to the not-affected asks, and note the shared files (`orders_apply.py`,
    `order-verbs.md`).
+
+## Answers to the spec critic's questions (2026-12-08)
+
+- (1) A partial stack ask reaching the Chief of Staff in `final`: "Une ligne d'info". The Chief of Staff
+  does not ask the user to merge; one information line in the next report, and it tells the Foreman the
+  delivery is `final`.
+- (5) Delivery of the closing cost eval: "Continu, le défaut". The eval uses the default; the first run
+  after the merge is noted as not comparable with run 8 on asks and merges.
+- (8) One CR or two: "Deux CRs". The one-PR ask first (this CR: decision 6, the short form counting as
+  named, the `status` flag, the `alone asks` wording, the cards `stack`, `stack-outside`, `stack-asks`,
+  `merge-stack-ready`); then `final` on top of it, in its own CR (the `delivery` field,
+  `open --delivery`, `order delivery`, the `final` predicate, decision 7, the `status` delivery line,
+  `stack-final`), which depends on this one.
+
+## Scope of this CR
+
+Only the one-PR-ask half of the split above: cut `final` out of the specification and name the other CR (`stack-delivery-final-one-merge-ask-at-th`) under Out of scope.

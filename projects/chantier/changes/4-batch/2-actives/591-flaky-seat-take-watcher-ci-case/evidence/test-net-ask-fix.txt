@@ -1,0 +1,17 @@
+With the fix: hub/watch.py of the worktree over 58c3cb41, same test, Windows.
+$ uv run --locked --group dev pytest -v -p no:cacheprovider --tb=short skills/chantier/scripts/cli/tests/test_watch_stream.py -k net_ask
+
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- <worktree>\.venv\Scripts\python.exe
+rootdir: <worktree>
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, xdist-3.8.0
+collecting ... collected 16 items / 11 deselected / 5 selected
+
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-False] PASSED [ 20%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-False-False] PASSED [ 40%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-True-False] PASSED [ 60%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[True-True-False] PASSED [ 80%]
+skills/chantier/scripts/cli/tests/test_watch_stream.py::test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line[False-False-True] PASSED [100%]
+
+====================== 5 passed, 11 deselected in 1.04s =======================

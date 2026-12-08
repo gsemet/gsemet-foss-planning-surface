@@ -1,0 +1,6 @@
+Probe: probe_surface_entry.py; head = worktree scenario/run_scenario.py over 58c3cb41, base = that commit unchanged.
+
+platform win32, 20 s of reads against one writer process
+writer exit code: 0
+head surface_entry: 23098 reads with the server PID, 0 missed
+base surface_entry: 22903 reads with the server PID, 195 missed
