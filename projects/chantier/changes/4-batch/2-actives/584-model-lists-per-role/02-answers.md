@@ -70,3 +70,15 @@ For the writer: apply point 21.
 - F6. The PR records the point 15 trials and the `thought_level` listing, dated, in `docs/proofs/t3code.md`.
 
 For the writer: apply points 22 to 24, F5 and F6. CR-581 (`foreman-model-without-asking`) merged into main on 2026-12-08: read the code at that head.
+
+## The user's correction while CR-584 is worked (2026-12-08)
+
+The user, verbatim: "pour tous les critiques, si fable n est pas dispo (organisation desactivant les modeles les plus chers), met quand meme du Opus. Pareil, si Astra nest pas dispo il faut utiliser Sol. Dans copilot ou T3Code on preferera pour les modele Fable > Neon > Astra > Opus > Sol"
+
+What it changes against the specification as written (the Chief of Staff's reading):
+
+- Critics are `retro-critic` and `spec-critic`. Both get the same shipped list.
+- T3 Code and Copilot: `claude-fable-5-2` > `gemini-4-neon` > `gpt-6.2-astra` > `claude-opus-5-5` > `gpt-6.1-sol` (each host's own spelling of the ids). This replaces the critics' three-column row, "Copilot: unchanged models" for the two critics, and the spec critic's Opus as first model.
+- Claude Code: Fable 5.2, then Opus 5.5 when Fable is not available (an organisation may disable the dearest models).
+- `agents/spec-critic.md` therefore moves to Fable like `agents/retro-critic.md`; "Fable on request" for the spec critic no longer holds.
+- The other roles' lists are unchanged.

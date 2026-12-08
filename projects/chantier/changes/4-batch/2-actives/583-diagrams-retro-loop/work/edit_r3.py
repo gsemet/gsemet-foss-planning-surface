@@ -49,6 +49,7 @@ def cr_lifecycle() -> None:
         raise SystemExit("no retro loop section")
     tail = re.sub(r' y="(1[4-6]\d\d)"', lambda m: f' y="{int(m[1]) + down}"', tail)
     tail = sub(tail, ' y="1454.5"', f' y="{1454.5 + down}"')
+    tail = sub(tail, ' y="1526.5"', f' y="{1526.5 + down}"')
     for old, new in (
         ("M600,1387 V1450 H1470 V1492", f"M600,1387 V{1450 + down} H1470 V{1492 + down}"),
         ("M1370,1536 H1334", f"M1370,{1536 + down} H1334"),

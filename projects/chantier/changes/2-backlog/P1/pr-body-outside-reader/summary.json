@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "The Driver writes the PR body for an outside reader from the first draft",
-  "summary": "Filed, not grilled: from the batch-11 retro, after CR-185's PR body took two Inspector passes because role and batch terms leaked into it.",
+  "title": "The PR body is written for an outside reader from the first draft",
+  "summary": "The Driver writes the PR description for an outside reader from the first draft, and a wording fault comes back as a replacement to apply instead of another review pass; wrong or unproven claims still fail.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "intake/request.md": "cac71324c0942adc034315c6bfb6d8bd389b3d556a400357919f2c1754b15e02"
+    "02-answers.md": "26c003270891e45e91df8ae4d696c3493353d7f1b9c045020a471061adef0b30",
+    "03-change-spec.md": "791faeb0949ba0e560c1a7eb3a73fb6210fe7186b4f0dafc57c93864f51d5589",
+    "intake/request.md": "e7cde6a1b14a42f7234c2366a62831ed9d5bcc3ebf03616350a6011b8521c48c"
   },
-  "summarized": "2026-11-17T09:45:14Z"
+  "summarized": "2026-12-08T21:48:41Z"
 }
