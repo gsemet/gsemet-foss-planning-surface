@@ -72,8 +72,10 @@ Grade: 1
       imports the new helper
 - [x] Requirements: No behaviour change
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passed at c2abd72
-- [ ] Review
+- [x] Local gates: `just check` passed at f2884bf on Windows, all 15 steps (unit tests: 6045, of
+      which 6041 passed and 4 skipped). A first run had one failure in an unrelated timing test of
+      the real-window launcher, which passes alone and in the second run
+- [x] Review: approved at f2884bf
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
