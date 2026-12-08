@@ -1,0 +1,3 @@
+# chantier models command and the board's model list editor
+
+Second half of model-lists-per-role, split on the user's answer model-lists-Q6 (A, 2026-12-08): the CLI command `chantier models` that reads and sets the model lists per role (model-lists-Q2, B: add one), and the web board's editor of those lists (add, remove, reorder). Stacked above model-lists-per-role, in batch-34; no release holds the first without this one.

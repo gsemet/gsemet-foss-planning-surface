@@ -51,3 +51,6 @@ Destination: running batch batch-34.
 17. model-lists-Q13: **A limit on the Chief of Staff's own session.** A: it gives the exact refusal and names no model.
 18. model-lists-Q12: **A list changed during a batch** (the user's words): « Pour moi comme la réponse au modèle à utiliser vient du CLI ça doit être immédiatement pris en compte au prochain lancement ». So: the lists are read live; a change applies at the next start. How the CLI hands the model at each start is being confirmed with the user.
 19. Settled by the Chief of Staff, told to the user (they may change them): the Retro critic's `medium` effort applies to whichever model of its list runs; the published API stays protocol 1, the `fallback` field kept and always empty.
+20. model-lists-Q14: **The model at each start.** Yes (the user's « Super », 2026-12-08, to the Chief of Staff's proposal): at a start one command only, `brief`, gives the prompt, the chosen model, the next ones and the effort, read live; `playbook` stays for looking at and checking the setting, and no start depends on it.
+
+For the writer: rewrite `03-change-spec.md` to match points 11 to 20. The second CR is `1-inbox/models-command-and-editor` (point 11): leave its command and board editor out.
