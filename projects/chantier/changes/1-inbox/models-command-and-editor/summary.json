@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "chantier models command and the board's model list editor",
+  "summary": "Specified, stacked above CR-584: chantier models reads and sets each role's model and escalation lists (surface project file, else the repo's root chantier.yaml); the board adds, removes and reorders them; API stays protocol 1. One open question: should /chantier:configure use the command?",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6fa49dffccda129f2ec70e611ab1d66b7c6dcc11615882f442193f8e0b0e047f",
+    "02-answers.md": "d898f893a27f3d20ea9edace8e14b489654617bcdc06a874be97b61d1b6e19a3",
+    "03-change-spec.md": "dda9d097b8cf56ec1cf950dd1b8a54f991d7826ba9f6c94db470008b0f1d4722",
+    "intake/request.md": "4da1dc31f1197c8d7a401daeb838e66cd5928e3614c2ffad14f9f9104311ac30"
+  },
+  "summarized": "2026-12-08T20:32:52Z"
+}
