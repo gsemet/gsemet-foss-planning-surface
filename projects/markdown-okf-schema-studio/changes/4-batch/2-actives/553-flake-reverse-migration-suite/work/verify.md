@@ -1,183 +1,183 @@
 # CR-553 verification, PR 633
 
-Head: 9112ec49cc7cdb95682b97bc8cd81f288b830c30
+Head: 080168c22aa4146d45d2cd9e6657125cf99a811e
 
-Judged: diff `origin/main..9112ec4` (one commit, 18 files). PR head `9112ec49`, forge base `main`,
-body as last updated 2026-12-07T07:05:09Z. Worktree clean; no code edited.
+Judged: diff `origin/main` (0577cefc) `..080168c` (one commit, 18 files). PR 633 head `080168c`,
+forge base `main`, draft, mergeable, body last updated 2026-12-08T00:46:37Z. Worktree clean; no code
+edited. Previous judgment: 9112ec4, NOT VERIFIED on the PR body only (D1, D2).
 
-Result in one line: every behaviour claim of the specification is proved at the head, on both cells
-of the host matrix. The posted PR description fails two checks (claims D1 and D2). Both are fixed by
-editing the body only.
+Move judged: 9112ec4..080168c, a rebase from a6209bf6 to 0577cefc with a resolved conflict.
+`git range-diff a6209bf6..9112ec4 0577cefc..080168c`: only context lines differ (justfile, log.md,
+hangWatchdog.test.ts imports, run-tests.ts imports). `git diff --quiet 9112ec4 080168c` on the suite,
+the diagnostics, `reverseMigrationFiles`, `stressPlan`, `trustedParts`, `hangWatchdog.ts` and two of
+their build tests: exit 0 (unchanged).
 
 Paths below: `gates/`, `verifier/`, `scratch/` are under `work/`; `evidence/` is the CR folder's.
-All claims are judged at `9112ec4` unless one says otherwise.
+All claims are judged at `080168c` unless one says otherwise.
 
 ## Host matrix, cell 1: Linux CI (proof of record)
 
-### L1. 30 consecutive green rounds in `stress (1)`, step green (9112ec4) - PROVED
-Command: `gh run view 47766554913 --json headSha,conclusion,attempt,jobs`; `gh api --allow-escape-sequences
-repos/.../actions/jobs/146452955771/logs` (saved in `scratch/artifacts-47766554913/verifier-stress1.log`);
-`gh api .../actions/jobs/<id>` for the step results.
-Output: `sha=9112ec49... completed/success event=workflow_dispatch attempt=1`; `stress (1) job=success:
-Run the stress rounds=success`; PASS rounds in the log are exactly 1..30; last lines
-`PASS reverse-migration round 30/30 (3774 ms)`, `ci-stress: passed (30 rounds, shard 1)`; no
-`round k/30 failed`, `STEP failed`, `ci-stress: FAILED` or diagnostics line; 30 of 30 end-state lines
-read `holds the end state | holds the end state`.
+Job logs fetched from the forge with `gh api repos/.../actions/jobs/<id>/logs` into
+`scratch/verifier-r080168c/`, judged by `verifier/judge-ci-logs-080168c.py`.
 
-### L2. The evidence excerpt matches the forge log (9112ec4) - PROVED
-Command: line comparison of `evidence/ci-47766554913-stress1-30-rounds.log` with the downloaded log.
-Output: `excerpt lines 91 missing from forge log 0`; `excerpt == all matching forge lines: True`.
+### L1. 30 consecutive green rounds in `stress (1)`, step green (080168c) - PROVED
+Command: `gh run view 47953100897 --json headSha,conclusion,attempt,jobs`; job 147096052027.
+Output: `sha=080168c2... completed/success event=workflow_dispatch attempt=1`; step `Run the stress
+rounds=success (194s)`; `STUDIO_STRESS_REPEAT: 30`, `STUDIO_STRESS_SCENARIOS: reverse-migration`,
+`STUDIO_STRESS_SHARD: 1`; PASS rounds are exactly 1..30 (5204 to 6284 ms); 30 end-state lines `holds
+the end state | holds the end state`; 0 failure lines; `ci-stress: passed (30 rounds, shard 1)`.
+Job 147096052592 (`stress (2)`): `stress: no reverse-migration round was asked for in this job`.
 
-### L3. Default heavy run: `integration (3)` green with the reverse-migration launch (9112ec4) - PROVED
-Command: job log 146452968759 of run 47766559054.
-Output: `just ci-integration "3"` step success; `STEP start: reverse-migration-suite`,
-`... holds the end state | holds the end state`, `STEP done: reverse-migration-suite (1627 ms)`.
+### L2. The evidence excerpt matches the forge log (080168c) - PROVED
+Command: line comparison of `evidence/ci-47953100897-stress1-30-rounds.log` with that job log.
+Output: `excerpt lines 91 not in forge log 0`.
 
-### L4. Default heavy run: no reverse-migration round in either stress shard (9112ec4) - PROVED
-Command: job logs 146452968707 and 146452968672 of run 47766559054.
-Output: each has one line naming a round, `stress: no reverse-migration round was asked for in this job`,
-then `ci-stress: passed (11 rounds, shard 1)` / `(11 rounds, shard 2)`. In the narrowed run,
-`stress (2)` prints the same line (rounds stay in shard 1).
+### L3. Default heavy run: `integration (3)` green with the reverse-migration launch (080168c) - PROVED
+Command: run 47953114833 (`sha=080168c2... success attempt=1`), job 147096099324.
+Output: `just ci-integration "3"=success`; `STEP start: reverse-migration-suite`, `... holds the end
+state | holds the end state`, `STEP done: reverse-migration-suite (1767 ms)`, `ci-integration: passed`.
 
-### L5. PR checks (9112ec4) - PROVED
-Command: `gh run view 47766532759`, `gh pr checks 633`.
-Output: `sha=9112ec49... completed/success event=pull_request`; `checks`, `static`, `static-windows`,
-`security`, `viewer-graph`, `visual*`, `report` pass; the heavy jobs are skipped on a pull request.
-`static` log: `check: requirements-lint passed`, `check: check-markers passed`, `ci-static: passed`.
+### L4. Default heavy run: no reverse-migration round in either stress shard (080168c) - PROVED
+Command: jobs 147096099119 and 147096099159.
+Output: `STUDIO_STRESS_SCENARIOS:` empty; `grep -c 'reverse-migration round [0-9]'` = 0 in both; each
+prints `stress: no reverse-migration round was asked for in this job`, then `ci-stress: passed (11
+rounds, shard 1)` / `(11 rounds, shard 2)`.
+
+### L5. PR checks (080168c) - PROVED
+Command: `gh pr checks 633`, `gh run view 47953068411`.
+Output: `sha=080168c2... completed/success event=pull_request`; `checks`, `static`, `static-windows`,
+`security`, `viewer-graph`, `visual*`, `report` pass; heavy jobs skipped on a pull request. `static`
+and `static-windows` logs end `ci-static: passed`.
 
 ## Host matrix, cell 2: Windows local, real flow
 
-Built at the head (`npm run compile && npm run bundle`), `STUDIO_VSCODE_EXECUTABLE` = installed VS Code.
+Built at the head (`npm run compile`, `npm run bundle`), `STUDIO_VSCODE_EXECUTABLE` = installed VS Code.
 
-### W1. `run-tests.js --reverse-migration-only` passes (9112ec4) - PROVED
+### W1. `run-tests.js --reverse-migration-only` passes (080168c) - PROVED
 Command: `node out/test/integration/run-tests.js --reverse-migration-only`
-(`verifier/local-reverse-migration-only.log`).
-Output: `STEP done: reverse-migration-suite (2160 ms)`, `holds the end state | holds the end state`,
-`Exit code: 0`, `exit 0`.
+(`verifier/local-reverse-migration-only-080168c.log`, 01:50:29 to 01:50:34).
+Output: `... holds the end state | holds the end state`, `STEP done: reverse-migration-suite (948 ms)`,
+`Exit code: 0`, `exit 0`. This run overlapped another change's window (see Notes).
 
-### W2. On-demand rounds pass, 15 (at least 11 asked), through the recipe (9112ec4) - PROVED
+### W2. On-demand rounds through the recipe, 15 (at least 11 asked) (080168c) - PROVED
 Command: `STUDIO_STRESS_SCENARIOS=reverse-migration just ci-stress 15 1`
-(`verifier/local-ci-stress-15-rounds.log`).
-Output: both other windows say `no scenario of the ... window was asked for`; `PASS reverse-migration
-round 1/15` to `15/15`; 15 end-state lines hold the end state; `ci-stress: passed (15 rounds, shard 1)`,
-`exit 0`.
+(`verifier/local-ci-stress-15-rounds-080168c.log`, 01:56:15 to 01:57:27, no other runner at the start).
+Output: `no scenario of the trusted window was asked for`, same for untrusted; 15 PASS rounds, 1/15 to
+15/15; 15 end-state lines hold the end state; `ci-stress: passed (15 rounds, shard 1)`, `exit 0`.
 
-## Specification section 2: the fix
+## The conflict: both intents kept
 
-### S1. No change in `src/` (9112ec4) - PROVED
-Command: `git diff --name-only origin/main..9112ec4 -- src package.json package-lock.json docs/releases-notes`
-Output: 0 files.
+### M1. The CR's additions and main's changes are both there (080168c) - PROVED
+Command: `git diff 0577cefc..080168c` on run-tests.ts, justfile, the two build tests, log.md,
+CONTRIBUTING.md, docs/how-we-test.md; `git grep` for conflict markers and `needsPs`.
+Output: the only lines removed from main are the ones the CR replaces; main's `fixtureRoot`,
+`trustedWorkspaceDefinition`, `vscodeCachePath` stay in the runner; no marker; no `needsPs` left
+(main removed it); log.md holds the CR-560 and CR-553 entries under 2026-12-07.
 
-### S2. A partial or empty settings file never ends the wait; nor does a partial configuration (9112ec4) - PROVED
-Command: the compiled, unedited suite run against a stand-in `vscode` module (inline `node -`), five
-cases (`verifier/fakehost-wait-cases.log`).
-Output:
-- inspect at end state, workspace file empty: FAILED after the 30 s bound, `Timed out waiting for both
-  files to parse and hold the association and no retired key` (failure at +30026 ms);
-- same with a cut workspace file: same failure (+30072 ms);
-- files complete, inspect lacks the workspace association: `Timed out waiting for VS Code to report the
-  migrated settings in both scopes`;
-- files complete, one retired workspace value left in inspect: same failure;
-- inspect at end state, file empty then saved 700 ms later: `PASSED after 774 ms`.
-Command: `node --test out/test/build/{stressPlan,runnerArgs,hangWatchdog,reverseMigrationFiles}.test.js`
-Output: `tests 55, pass 51, fail 0, skipped 4`, including `an empty or cut settings file is never the end
-state and never throws` (every cut length of both file shapes).
+### M2. The build tests of both sides pass (080168c) - PROVED
+Command: `node --test out/test/build/{stressPlan,runnerArgs,hangWatchdog,reverseMigrationFiles}.test.js
+out/test/site/runIsolation.test.js`
+Output: `tests 69, pass 69, fail 0, skipped 0`.
 
-### S3. A failure prints both files and the inspect values (9112ec4) - PROVED, in a real window
-Command: real launcher and real window, the run's seeded `.code-workspace` file made read-only before VS
-Code writes it, no code edited (`verifier/local-forced-failure-readonly-workspace.log`).
-Output: `diagnostics: failed at +30244 ms: Timed out waiting for VS Code to report the migrated settings
-in both scopes.`; `at the failure, user settings file: ...`; `at the failure, workspace file: ...`;
-`at the failure, inspect: {...}` with global and workspace values of the association and both retired
-keys; `end state in inspect: not reached within 10000 ms; in both files: not reached`; extension log
-`Could not restore the *.md editor association in the workspace settings`; runner exit 1, no run folder
-left. The user half had migrated: that partial state did not end the wait.
+### M3. The runner options and recipes main has still work (080168c) - PROVED
+Command: `node -e` calling `parseRunnerArgs` for each option; `just --list`; `just --dry-run perf-kpi`.
+Output: all, `--trusted-only`, `--untrusted-only`, `--scroll-only`, `--reload-only`,
+`--reverse-migration-only`, `--part 3`, `--acceptance-only`, `--perf-only --launch 2` parse to their
+mode; `perf-kpi` listed and runs `just ci-perf compare`. On Linux CI at 080168c, runs 47953100897 and
+47953114833: `integration (1..3)`, `acceptance (trust-security)`, `perf`, `stress (1..2)` success.
+I opened no trusted, perf or acceptance window on Windows.
 
-## Specification section 3: the repetition
+## The specification at this head
 
-### R1. The name is accepted and listed on an unknown name (9112ec4) - PROVED
-Command: `STUDIO_REAL_INPUT_SCENARIO=stress STUDIO_STRESS_SCENARIOS=reverse-migraton node
-out/test/integration/run-tests.js --reverse-migration-only` (and `--trusted-only`).
-Output: both `Unknown stress scenario(s) reverse-migraton; available: frontmatter-rename, ...,
-preview-group-lock, reverse-migration`, exit 1, before any window. Accepted: W2 and L1.
+### S1. No change in `src/`, no release note (080168c) - PROVED
+Command: `git diff --name-only 0577cefc..080168c -- src package.json package-lock.json docs/releases-notes`
+Output: 0 files. `CHANGELOG.md`: 0 files.
 
-### R2. Absent from the default plan; none in shard 2 (9112ec4) - PROVED
-Command: same runner, no `STUDIO_STRESS_SCENARIOS`; then `reverse-migration` with shard 2.
-Output: both `stress: no reverse-migration round was asked for in this job`, exit 0. CI: L4.
+### R1. The name is accepted and listed on an unknown name (080168c) - PROVED
+Command: runner with `STUDIO_STRESS_SCENARIOS=reverse-migraton`, `--reverse-migration-only` and
+`--trusted-only`. Output: both `Unknown stress scenario(s) reverse-migraton; available: ...,
+preview-group-lock, reverse-migration`, exit 1.
 
-### R3. Rounds are named and the run stops at the first red one (9112ec4) - PROVED
-Command: three rounds through the real launcher, second round's workspace file read-only
-(`verifier/local-first-red-round-stops.log`).
-Output: `PASS reverse-migration round 1/3`; `reverse-migration round 2/3`; diagnostics;
-`Error: reverse-migration round 2/3 failed`; `runner exit 1, windows seeded 2` (no round 3).
+### R2. Absent from the default plan; none in shard 2 (080168c) - PROVED
+Command: same runner, no scenario named, shard 1; then `reverse-migration`, shard 2.
+Output: both `stress: no reverse-migration round was asked for in this job`, exit 0.
 
-### R4. No deadline, budget or timeout raised (9112ec4) - PROVED
-Command: `git diff -U0 origin/main..9112ec4 -- .github justfile test` filtered for timeout, `_MS`, budget
-and retry lines; `node -e` on the compiled `hangWatchdog.js`.
-Output: no `timeout-minutes`, `continue-on-error` or retry line; `hangWatchdog.ts` has 0 removed lines;
-the old 30 000 ms wait becomes `MIGRATION_TIMEOUT_MS = 30_000` (one shared bound); the only new duration
-is the 10 000 ms look after a failure; `round deadline 900000 integration job deadline 900000 step budget
-120000`.
+### R4. No deadline, budget or timeout raised (080168c) - PROVED
+Command: `git diff -U0 0577cefc..080168c -- .github justfile test` filtered for timeout, `_MS`, budget
+and retry lines. Output: no `timeout-minutes`, `continue-on-error` or retry line; `hangWatchdog.ts` has
+0 removed lines; `MIGRATION_TIMEOUT_MS = 30_000`, `LATE_STATE_WATCH_MS = 10_000` as before.
 
-### R5. CI file, docs, comment and requirement note (9112ec4) - PROVED
-Command: `git diff origin/main..9112ec4`.
-Output: `ci.yml` changes only the `stress_scenarios` description and the comment above `stress` (no new
-job or step); the comment on `STRESS_ON_DEMAND_LAUNCHES` names run 47306965721 and the dispatch;
-`docs/how-we-test.md` (section and table row), `CONTRIBUTING.md`, `ci.guidelines.md` rules 11 and 12,
-`justfile`; LIFE-195 verification notes and a 2026-12-07 log entry, description and scenarios unchanged.
+### R5. CI file, CI guidelines and requirement note (080168c) - PROVED
+Command: `git diff 0577cefc..080168c` on ci.yml, ci.guidelines.md, LIFE-195.
+Output: ci.yml changes only the `stress_scenarios` description and the comment above `stress`; the two
+exceptions in the guidelines; verification notes only in LIFE-195.
 
-## Specification section 1: root cause
+### S2. A partial or empty file, or a partial configuration, never ends the wait
+carried from 9112ec4: the suite and its shared files are byte-identical at 080168c, and the base move
+changes nothing the stand-in host proof runs (`verifier/fakehost-wait-cases.log`). Its build test
+(every cut length) passes again at 080168c (M2). PROVED.
 
-### C1. Red on the old wait before the fix (run on the round 1 tree over a6209bf, carried: it is the "before") - PROVED
-Command: line comparison of `evidence/reverse-migration-red-round-r1.log` with
-`gates/reverse-migration-rounds-old-wait-r1.log`, and a read of the excerpt.
-Output: `excerpt lines not in raw: 0 of 49`; 28 PASS rounds then `round 29/30 failed`;
-`workspace file: the association is written` (the old assertion, gone at the head); `at the failure,
-workspace file: ""`; inspect still holds the retired workspace value and no workspace association;
-`end state ... reached 727 ms after the failure; in both files: reached 604 ms`. Test reads mid-save
-(path A, with B); the extension lost nothing in this red. I did not re-run the old suite.
-That CI run 47306965721 had the same cause is not proved; the PR says so under Known gaps.
+### S3. A failure prints both files and the inspect values
+carried from 9112ec4: suite and diagnostics unchanged
+(`verifier/local-forced-failure-readonly-workspace.log`). PROVED.
 
-## Other gates
+### R3. Rounds are named and the run stops at the first red one
+carried from 9112ec4: `runReverseMigrationRound` and the launch list are unchanged
+(`verifier/local-first-red-round-stops.log`: 2/3 failed, no round 3). Naming seen again in L1, W2. PROVED.
 
-- Handoff (`chantier handoff CR-553`): no long gate is configured ("none in chantier.yaml"); I ran none.
-- `just preflight` at the head (`gates/preflight-9112ec49.log`, line 200): `security-scan: passed for
-  commit 9112ec49...`, `ci-static: passed`, `ci-security: passed`; Windows skips the other stages.
-- Counts, `out/reports/check/` logs of that preflight (07:38 to 07:42): unit `pass 6030, fail 0,
-  skipped 8`; security `116/116`; release tests `617 passed`.
-- `just requirements-update` not re-run by me: `gates/requirements-update-r2.log` (`exit 0`) and
-  `requirements-lint-r2.log` (`1258 requirements, 0 errors, 41 warnings`), on the tree later committed
-  as 9112ec4.
+### C1. Red on the old wait before the fix
+carried from 9112ec4: it is the "before", run on the round 1 tree over a6209bf6
+(`evidence/reverse-migration-red-round-r1.log`). Rechecked count in
+`gates/reverse-migration-rounds-old-wait-r1.log`: 28 PASS, `round 29/30 failed`. PROVED.
+
+## Gates
+
+- `chantier handoff CR-553`: no long gate configured ("none in chantier.yaml"); I ran none.
+- `just preflight` at the head (`gates/preflight-080168c2.log`; its first line is the `rm -rf` of
+  `clean`, line 200 names the SHA): `security-scan: passed for commit 080168c2...`, `check: passed`,
+  `ci-static: passed`, `ci-security: passed`; Windows skips the other stages.
+- Counts, worktree `out/reports/check/`: unit `pass 6044, fail 0, skipped 4`; security `pass 116`;
+  release tests `622 passed`.
+- `conflict-resolver/check-080168c2.log` ends `unit FAILED` with `unit.log: No such file`: its output
+  folder was removed under it (same minute as preflight's `clean`; inferred). Unit passes in the
+  preflight and in CI at this head. The PR claims nothing from that log.
 
 ## PR description
 
-Proved as written: summary, mermaid and table content, Changes, "No change in src/", "No visual change",
-the 30 of 30 and default-run statements (L1 to L5), preflight and the test counts, 60 of 60 rounds
-(`gates/reverse-migration-rounds-r2.log`: 60 PASS, 0 failures), round 29 of 30 (C1), the stress timings
-(`gh api` on main run 47705919515: `stress (1)=7m23s stress (2)=9m15s`; rounds 3.7 to 4.4 s on CI),
-Known gaps. No image, no STALE mark, no internal reference. Headings, mermaid block and table are present
-in the forge's HTML.
+Command: `gh pr view 633 --json body` (equals `work/pr-body.md` but for a final newline); the forge's
+HTML. Output: Summary, Deliverables, Changes, Impacts, Blast radius, Test plan, Autonomous decisions,
+Known gaps present; mermaid block and table render; no image, no STALE or UNVERIFIED mark, no internal
+reference. Project template order kept; no Human decisions (the answers are not the owner's own).
 
-### D1. Proofs in the Test plan name their SHA - FAILED
-Command: `gh pr view 633 --json body`.
-Output: `Local gates:` (preflight, `just check`, 60 of 60 launches, the old wait's red), `New or changed
-tests` and `Requirements` name no SHA. Only the Review and CI items name 9112ec4. The 60 rounds ran on
-the uncommitted tree later committed as 9112ec4, and the red ran before the fix: the item must say so.
+Statements checked: summary, mermaid, table and Changes against the diff (M1, S1, R5); "No visual
+change" (no `src/`); preflight counts (Gates); `requirements-lint` at 080168c (preflight); CI items
+(L1, L3, L4, L5); "in all 30 the files already held the end state" (L1); review at 080168c
+(`chantier log CR-553`: `move 9112ec4..080168c (conflict) inspector approved at 080168c2...`);
+approval before the rebase (log: `r2 approved at a6209bf6..., committed as 9112ec4`); 60 of 60
+(`gates/reverse-migration-rounds-r2.log`: 60 PASS, 0 failures, 60 end-state lines); round 29 of 30
+(C1); headroom figures (carried from 9112ec4: main run 47705919515; at 080168c 423 s against 486 s,
+launches 5 to 6 s); Known gaps (C1: the CI red holds no file text).
 
-### D2. "was observed on Windows only" - FAILED
-Command: body, Autonomous decisions, against L1 and L3.
-Output: the body says the disk check may wait because files being saved before VS Code reports the change
-"was observed on Windows only". At the head it is also observed on Linux CI (30 of 30 rounds and
-`integration (3)`), as the same body's Test plan says. Suggested wording: "was observed (Windows, then 30
-Linux CI launches at 9112ec4), not guaranteed by VS Code".
+### D1. Proofs in the Test plan name their SHA or say they are from before - PROVED
+Gates, build tests, lint, review of the resolution and CI name 080168c. The older proofs say so:
+`requirements-update` and the 60 launches "before the rebase", the old wait's red "Before the fix",
+the first approval "before the rebase". Those four name no SHA: the three runs were on uncommitted
+trees, and the commit made from them (9112ec4) is no longer in the branch. None is presented as
+holding at the head; the behaviour they support is proved again at 080168c (L1, W2).
+
+### D2. Where "files saved before VS Code reports" was observed - PROVED
+Body: "is what was observed, on Windows and in Linux CI, not something VS Code guarantees". Matches L1,
+L3 (Linux), W1, W2 and the 60 launches (Windows).
 
 ## Notes for the Driver
 
-- My probes ran in the foreground and ended: none of my run folders (tags 1298a1a9, 4ae8b0b5, 7c245024,
-  9ca6a74d, c409430d, ebccb9f6) or processes is left. I stopped no process.
-- At 08:20 local time, VS Code test windows of the worktree `batch-12-CR-562` (run tag 32c067b1) were
-  live. They are not mine and were left alone. The project's local-worktree rule says two changes never
-  run app-window tests at the same time.
-- A rebase onto the CR-558 branch is announced after this verdict: the head will move.
+- Overlap of test windows, against the project's local-worktree rule: the CR-562 verification was
+  running a series of `--trusted-only` windows (worktree `verify-562-head`). I saw none at 01:50:17 and
+  started W1 at 01:50:29; theirs (tag 8feae4c9) had started at 01:50:18. Its log
+  (`verify-white.log`, ended 01:50:45) shows `Exit code: 0`. I then waited until no runner had been
+  seen for 90 s (01:54:38 to 01:56:09) before W2; none was live at 01:57:32. Steering may want to
+  serialise window tests across the batch.
+- I stopped no process and started no background task. None of my test processes or temp run folders
+  (tags 12de8879, 4f22f3b1, b5ce199b, ffda7aaa) is left.
 
-NOT VERIFIED
+VERIFIED
