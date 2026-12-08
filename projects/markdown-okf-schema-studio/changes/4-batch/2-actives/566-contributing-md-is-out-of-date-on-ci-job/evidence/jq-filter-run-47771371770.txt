@@ -1,0 +1,10 @@
+$ gh run view 47771371770 --repo gsemet/markdown-okf-schema-studio --json jobs --jq '.jobs[] | select((.name | startswith("integration (")) or (.name | startswith("stress (")) or (.name | startswith("acceptance (")) or (.name == "perf")) | "\(.name) \(.conclusion)"'
+stress (2) success
+integration (2) success
+acceptance (trust-security) success
+integration (1) failure
+stress (1) success
+perf success
+integration (3) success
+
+Run 47771371770: push to main, head 0577cefc20b2296e6a1da14a7c60d6bb57009ce7 (the base of this branch), conclusion failure.

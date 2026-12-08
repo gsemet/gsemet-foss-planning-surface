@@ -1,0 +1,74 @@
+viewer-graph README picture table test, per job (run/job log), CR-564
+== 47771371770 viewer-graph-146468386406
+07:25:14 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (1436.673026ms)
+== 47952402727 viewer-graph-147093607694
+00:17:53 HEAD is now at 2b14e7d Merge f2884bf111a773c284b0af350ab92b21ea267ce1 into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:20:04 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30232.39286ms)
+00:20:07 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30232.39286ms)
+00:20:07   page.goto: Timeout 30000ms exceeded.
+00:20:07     - navigating to "http://127.0.0.1:38173/index.html", waiting until "networkidle"
+== 47952402727 viewer-graph-147099153239
+00:31:21 HEAD is now at 2b14e7d Merge f2884bf111a773c284b0af350ab92b21ea267ce1 into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:32:56 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (16011.362807ms)
+== 47952430995 viewer-graph-147093699820
+00:20:15 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30187.716945ms)
+00:20:18 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30187.716945ms)
+00:20:18   page.goto: Timeout 30000ms exceeded.
+00:20:18     - navigating to "http://127.0.0.1:39797/index.html", waiting until "networkidle"
+== 47952430995 viewer-graph-147107312669
+00:45:58 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (2076.344578ms)
+== 47952805254 viewer-graph-147095015994
+00:22:41 HEAD is now at 390be58 Merge 46d93401041a2e2d82abcf58261d8f3e235c0266 into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:24:58 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30230.704088ms)
+00:25:01 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30230.704088ms)
+00:25:01   page.goto: Timeout 30000ms exceeded.
+00:25:01     - navigating to "http://127.0.0.1:40757/index.html", waiting until "networkidle"
+== 47952805254 viewer-graph-147105858954
+00:41:26 HEAD is now at 390be58 Merge 46d93401041a2e2d82abcf58261d8f3e235c0266 into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:43:21 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30156.897812ms)
+00:43:24 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30156.897812ms)
+00:43:24   page.goto: Timeout 30000ms exceeded.
+00:43:24     - navigating to "http://127.0.0.1:40323/index.html", waiting until "networkidle"
+== 47952805254 viewer-graph-147108168957
+00:45:53 HEAD is now at 390be58 Merge 46d93401041a2e2d82abcf58261d8f3e235c0266 into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:47:27 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30224.732535ms)
+00:47:30 ✖ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (30224.732535ms)
+00:47:30   page.goto: Timeout 30000ms exceeded.
+00:47:30     - navigating to "http://127.0.0.1:38797/index.html", waiting until "networkidle"
+== 47952824844 viewer-graph-147095092599
+00:26:43 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (1863.548815ms)
+== 47953068411 viewer-graph-147095931906
+00:22:55 HEAD is now at c04eb8f Merge 080168c22aa4146d45d2cd9e6657125cf99a811e into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:25:18 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (8460.247729ms)
+== 47953100897 viewer-graph-147096051948
+00:28:18 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (1813.288919ms)
+== 47953114833 viewer-graph-147096099017
+00:33:55 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (2508.039058ms)
+== 47955378548 viewer-graph-147103888055
+00:37:35 HEAD is now at 1d32a29 Merge dc5db8eed702b5f767966bb451b13c5ff5bd6c92 into 0577cefc20b2296e6a1da14a7c60d6bb57009ce7
+00:38:57 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (9420.486164ms)
+== 47955457989 viewer-graph-147104165966
+00:40:19 ✔ guard: the README's Cream and Dark picture table wraps and its pictures stay in their column (9238.650607ms)
+
+== local probe: outside requests never answered
+# 2026-12-08T01:07:39Z
+mode=hang-external external URLs in the HTML: https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&amp;sort=semver https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio
+round 1: page.goto: Timeout 30000ms exceeded. after 30010 ms; requests done 31, still open 3
+  OPEN since 185 ms: https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main
+  OPEN since 186 ms: https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&sort=semver
+  OPEN since 187 ms: https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio
+== local probe: unmodified
+# 2026-12-08T01:06:56Z
+mode=plain external URLs in the HTML: https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&amp;sort=semver https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio
+round 1: networkidle after 8951 ms; requests done 34, still open 0
+  done at 478 ms (took 313 ms): https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio
+  done at 494 ms (took 329 ms): https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main
+  done at 8437 ms (took 8272 ms): https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&sort=semver
+round 2: networkidle after 1079 ms; requests done 34, still open 0
+  done at 220 ms (took 160 ms): https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main
+  done at 493 ms (took 433 ms): https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio
+  done at 493 ms (took 433 ms): https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&sort=semver
+round 3: networkidle after 891 ms; requests done 34, still open 0
+  done at 225 ms (took 56 ms): https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml/badge.svg?branch=main
+  done at 387 ms (took 217 ms): https://img.shields.io/github/license/gsemet/markdown-okf-schema-studio
+  done at 387 ms (took 218 ms): https://img.shields.io/github/v/release/gsemet/markdown-okf-schema-studio?display_name=tag&sort=semver
