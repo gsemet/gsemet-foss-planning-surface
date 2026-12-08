@@ -4,7 +4,7 @@ Run (see README.md beside this file):
 
     python 01-measure.py --changes <project's changes folder> --code <code checkout> \\
         --out <report folder> --data <log folder> --batches 32,33 [--earlier 24-31] \\
-        [--events <events.jsonl>] [--refresh]
+        [--events <events.jsonl>] [--refresh] [--note <sentence>]...
 
 Reads: the batch records and archived CRs' STATUS.json (their `steps`) and gate logs under the
 changes folder, an events.jsonl when given, and the forge through `gh` (GET calls only), cached in
@@ -187,7 +187,7 @@ def gate_logs(folder: Path) -> list[dict]:
             }
         elif log.name.startswith("ci"):
             continue
-        elif "ruff format --check" in text[:3000] and "pytest" in text:
+        elif re.search(r"ruff(@[\d.]+)? format --check", text[:3000]) and "pytest" in text:
             run["kind"] = "just check"
             if re.search(r"^error: recipe", text, re.M):
                 run["ok"] = False
@@ -218,8 +218,6 @@ class Forge:
 
     def __init__(self, code: Path, data: Path, refresh: bool):
         self.code, self.data, self.refresh = code, data, refresh
-        self.jobs_file = data / "forge-jobs.json"
-        self.jobs = self._load(self.jobs_file) or {}
 
     def _load(self, path: Path):
         if self.refresh or not path.exists():
@@ -246,21 +244,6 @@ class Forge:
                   "updatedAt,attempt,workflowName")
         rows = self._cached("forge-runs.json", "run", "list", "--limit", "2500", "--json", fields)
         return [r for r in rows if r["workflowName"].lower() in ("ci", "")] or rows
-
-    def run_jobs(self, run: int, attempt: int | None = None) -> list[dict]:
-        key = f"{run}/{attempt or 'last'}"
-        if key not in self.jobs:
-            extra = ["--attempt", str(attempt)] if attempt else []
-            got = json.loads(gh(self.code, "run", "view", str(run), *extra, "--json", "jobs"))
-            self.jobs[key] = [
-                {k: j.get(k) for k in ("name", "startedAt", "completedAt", "conclusion",
-                                       "databaseId")}
-                for j in got["jobs"]
-            ]
-        return self.jobs[key]
-
-    def save(self) -> None:
-        self.jobs_file.write_text(json.dumps(self.jobs), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- one CR
@@ -557,6 +540,8 @@ def main() -> None:
     p.add_argument("--earlier", default="", help="earlier batches, listed apart (e.g. 24-31)")
     p.add_argument("--events", type=Path, action="append", default=[])
     p.add_argument("--refresh", action="store_true", help="read the forge again")
+    p.add_argument("--note", action="append", default=[],
+                   help="a sentence about this run, printed under the header")
     a = p.parse_args()
     a.data.mkdir(parents=True, exist_ok=True)
     forge = Forge(a.code, a.data, a.refresh)
@@ -586,10 +571,12 @@ def main() -> None:
     out = [
         f"# 01 Timeline: batches {', '.join(map(str, batches))}", "",
         f"Written by `01-measure.py` on {NOW:%Y-%m-%d}. Times are UTC. Sources: {sources}.", "",
+        *[x for n in a.note for x in (n, "")],
         "How to read it:", "",
         "- go: the CR's first `take` when events are read; else its first dated STATUS step.",
         "- ready: the later of the first `ready` hand-back and the first green CI run at the head"
-        " it was handed back at.",
+        " it was handed back at. Work done after that hand-back (a take-back, a later round) is"
+        " not counted.",
         "- A step row is the time between two records and carries the name of the record that ends"
         " it, so it also holds whatever else was done in between. After a blocked hand-back the"
         " next row is a wait.",
@@ -626,7 +613,6 @@ def main() -> None:
         json.dumps({"batches": batches, "earlier": earlier, "crs": crs, "mains": mains},
                    default=encode, indent=1),
         encoding="utf-8", newline="\n")
-    forge.save()
     done = counted([c for c in crs if c["batch"] in batches])
     print(f"CRs measured: {len(done)}; median go to ready: {med([c['total'] for c in done])} min")
 

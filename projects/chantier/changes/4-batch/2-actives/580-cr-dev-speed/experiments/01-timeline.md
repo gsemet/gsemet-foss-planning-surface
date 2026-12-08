@@ -2,10 +2,16 @@
 
 Written by `01-measure.py` on 2026-12-08. Times are UTC. Sources: no events.jsonl: the archived STATUS.json steps (2), the gate logs (3), the forge (4) and file times (5).
 
+batch-33's events.jsonl was removed before this study (D8 not done), and batch-32's is not kept either: both are read from sources 2 to 5.
+
+The go is therefore the first dated STATUS step, a little after the real take: against the host's own records of batch-33 (see 03-agents.md) that lag has a median under 1 minute, so go to ready is slightly understated. A later batch must be compared under the same rule.
+
+The earlier batches start at batch-24: it is the first whose STATUS steps hold dated pre-push notes in most CRs (20 of 28, against 1 of 16 in batch-23 and none in batch-22).
+
 How to read it:
 
 - go: the CR's first `take` when events are read; else its first dated STATUS step.
-- ready: the later of the first `ready` hand-back and the first green CI run at the head it was handed back at.
+- ready: the later of the first `ready` hand-back and the first green CI run at the head it was handed back at. Work done after that hand-back (a take-back, a later round) is not counted.
 - A step row is the time between two records and carries the name of the record that ends it, so it also holds whatever else was done in between. After a blocked hand-back the next row is a wait.
 - Gate log and CI rows overlap the step rows and are not added to them.
 - Medians count change CRs with a PR and a ready hand-back; release CRs are left out.
@@ -123,9 +129,15 @@ Go 11-27 12:09 (STATUS: first dated step); ready 11-27 15:14 at 22ccbe0; **185 m
 | ship again | 11-27 15:14 | 11-27 15:14 | 0.1 | STATUS |
 | hand-back | 11-27 15:14 | 11-27 15:14 | 0.4 | STATUS |
 | (inside the rows above) local eval-dry-run | 11-27 12:20 | 11-27 12:26 | 6.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 11-27 12:15 | 11-27 12:20 | 4.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 11-27 13:20 | 11-27 13:27 | 6.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 11-27 13:17 | 11-27 13:30 | 12.6 | gate log, file times: approximate |
+| (inside the rows above) local just check | 11-27 14:18 | 11-27 14:21 | 2.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 11-27 14:24 | 11-27 14:34 | 9.9 | gate log, file times: approximate |
+| (inside the rows above) local just check | 11-27 14:22 | 11-27 14:24 | 2.6 | gate log, file times: approximate |
+| (inside the rows above) local just check: red | 11-27 14:10 | 11-27 14:15 | 5.1 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 11-27 12:42 | 11-27 12:49 | 6.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 11-27 12:38 | 11-27 12:42 | 4.7 | gate log, file times: approximate |
 | (parallel) CI at 22ccbe0: success | 11-27 14:35 | 11-27 14:43 | 8.2 | forge |
 | (not counted) wait for the owner's merge | 11-27 15:14 | 11-27 16:51 | 97.2 | forge |
 
@@ -152,6 +164,7 @@ Go 11-27 11:37 (STATUS: first dated step); ready 11-27 13:03 at 3412cd9; **86 mi
 | ship again | 11-27 13:02 | 11-27 13:02 | 0.1 | STATUS |
 | hand-back | 11-27 13:02 | 11-27 13:03 | 0.2 | STATUS |
 | (inside the rows above) local eval-dry-run | 11-27 12:18 | 11-27 12:27 | 8.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 11-27 12:14 | 11-27 12:18 | 4.2 | gate log, file times: approximate |
 | (parallel) CI at 3412cd9: success | 11-27 12:27 | 11-27 12:37 | 10.2 | forge |
 | (not counted) wait for the owner's merge | 11-27 13:03 | 11-27 14:04 | 60.9 | forge |
 
@@ -185,8 +198,11 @@ Go 12-01 10:28 (STATUS: first dated step); ready 12-01 16:21 at 00b7fed; **353 m
 | ship again | 12-01 16:21 | 12-01 16:21 | 0.1 | STATUS |
 | hand-back | 12-01 16:21 | 12-01 16:21 | 0.5 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-01 14:51 | 12-01 14:55 | 4.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 14:49 | 12-01 14:51 | 2.1 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 13:11 | 12-01 13:15 | 4.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 13:09 | 12-01 13:11 | 1.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 14:04 | 12-01 14:09 | 4.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 14:00 | 12-01 14:04 | 4.4 | gate log, file times: approximate |
 | (parallel) CI at 00b7fed: success | 12-01 14:57 | 12-01 15:10 | 13.4 | forge |
 | (not counted) wait for the owner's merge | 12-01 16:21 | 12-01 16:21 | 0.3 | forge |
 
@@ -222,6 +238,8 @@ Go 12-01 15:18 (STATUS: first dated step); ready 12-01 17:28 at 051ad38; **130 m
 | hand-back | 12-01 17:28 | 12-01 17:28 | 0.2 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-01 16:55 | 12-01 17:00 | 4.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 16:11 | 12-01 16:15 | 4.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 16:53 | 12-01 16:55 | 2.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 16:09 | 12-01 16:11 | 1.7 | gate log, file times: approximate |
 | (parallel) CI at 18eb1e0: success | 12-01 16:16 | 12-01 16:26 | 9.8 | forge |
 | (parallel) CI at 051ad38: success | 12-01 17:00 | 12-01 17:13 | 12.8 | forge |
 | (not counted) wait for the owner's merge | 12-01 17:28 | 12-01 17:42 | 13.8 | forge |
@@ -251,6 +269,7 @@ Go 12-01 18:51 (STATUS: first dated step); ready 12-01 21:06 at 5c2c122; **134 m
 | ship again | 12-01 20:43 | 12-01 21:05 | 22.0 | STATUS |
 | verification: NOT VERIFIED | 12-01 21:05 | 12-01 21:06 | 1.0 | STATUS |
 | hand-back | 12-01 21:06 | 12-01 21:06 | 0.0 | STATUS |
+| (inside the rows above) local just check | 12-01 19:49 | 12-01 19:52 | 2.8 | gate log, file times: approximate |
 | (parallel) CI at 5c2c122: success | 12-01 20:21 | 12-01 20:40 | 19.2 | forge |
 | (parallel) CI at b27aca7: success | 12-01 20:43 | 12-01 20:57 | 14.3 | forge |
 | (not counted) wait for the owner's merge | 12-01 21:06 | 12-01 23:15 | 128.8 | forge |
@@ -289,11 +308,18 @@ Go 12-01 19:11 (STATUS: first dated step); ready 12-01 21:26 at f0af479; **135 m
 | verification | 12-01 21:21 | 12-01 21:25 | 4.0 | STATUS |
 | ship again | 12-01 21:25 | 12-01 21:26 | 0.5 | STATUS |
 | hand-back | 12-01 21:26 | 12-01 21:26 | 0.0 | STATUS |
+| (inside the rows above) local just check: red | 12-01 19:15 | 12-01 19:19 | 3.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 19:19 | 12-01 19:26 | 6.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 19:41 | 12-01 19:45 | 4.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 19:45 | 12-01 19:51 | 6.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 20:00 | 12-01 20:05 | 5.1 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 20:05 | 12-01 20:15 | 9.4 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 20:18 | 12-01 20:22 | 4.2 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 20:22 | 12-01 20:26 | 4.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 21:01 | 12-01 21:04 | 2.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 21:04 | 12-01 21:09 | 5.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 20:54 | 12-01 20:57 | 2.9 | gate log, file times: approximate |
+| (inside the rows above) local just check: red | 12-01 20:50 | 12-01 20:54 | 3.5 | gate log, file times: approximate |
 | (parallel) CI at aae1a3c: success | 12-01 20:27 | 12-01 20:43 | 16.2 | forge |
 | (parallel) CI at f0af479: success | 12-01 21:10 | 12-01 21:21 | 11.5 | forge |
 | (not counted) wait for the owner's merge | 12-01 21:26 | 12-01 23:15 | 108.7 | forge |
@@ -317,6 +343,8 @@ Go 12-01 21:27 (STATUS: first dated step); ready 12-01 22:32 at 0830cbb; **65 mi
 | CI wait | 12-01 22:12 | 12-01 22:32 | 20.4 | STATUS |
 | ship again | 12-01 22:32 | 12-01 22:32 | 0.1 | STATUS |
 | hand-back | 12-01 22:32 | 12-01 22:32 | 0.0 | STATUS |
+| (inside the rows above) local just check | 12-01 21:41 | 12-01 21:47 | 5.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 21:30 | 12-01 21:35 | 4.6 | gate log, file times: approximate |
 | (parallel) CI at f3b6652: success | 12-01 21:47 | 12-01 22:07 | 19.8 | forge |
 | (parallel) CI at 0830cbb: success | 12-01 22:08 | 12-01 22:32 | 24.1 | forge |
 | (not counted) wait for the owner's merge | 12-01 22:32 | 12-02 06:41 | 488.7 | forge |
@@ -361,7 +389,9 @@ Go 12-01 23:13 (STATUS: first dated step); ready 12-02 01:44 at f95efe1; **151 m
 | verification | 12-02 01:31 | 12-02 01:43 | 11.6 | STATUS |
 | hand-back | 12-02 01:43 | 12-02 01:44 | 1.0 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-01 23:47 | 12-02 00:10 | 22.9 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 23:30 | 12-01 23:47 | 17.2 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 01:03 | 12-02 01:16 | 12.4 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 00:56 | 12-02 01:03 | 7.6 | gate log, file times: approximate |
 | (parallel) CI at f95efe1: success | 12-02 01:17 | 12-02 01:31 | 14.1 | forge |
 | (not counted) wait for the owner's merge | 12-02 01:44 | 12-02 10:57 | 552.7 | forge |
 
@@ -381,6 +411,8 @@ Go 12-02 01:45 (STATUS: first dated step); ready 12-02 03:14 at 6a1820e; **89 mi
 | description writing | 12-02 03:11 | 12-02 03:12 | 0.5 | STATUS |
 | ship again | 12-02 03:12 | 12-02 03:13 | 1.5 | STATUS |
 | hand-back | 12-02 03:13 | 12-02 03:14 | 0.2 | STATUS |
+| (inside the rows above) local just check | 12-02 02:06 | 12-02 02:19 | 13.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 02:34 | 12-02 02:38 | 4.1 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 02:48 | 12-02 02:57 | 8.9 | gate log, file times: approximate |
 | (parallel) CI at 6a1820e: success | 12-02 02:58 | 12-02 03:07 | 9.4 | forge |
 | (not counted) wait for the owner's merge | 12-02 03:14 | 12-02 10:57 | 463.1 | forge |
@@ -400,6 +432,7 @@ Go 12-02 08:45 (STATUS: first dated step); ready 12-04 09:10 at 4b0fe51; **2905 
 | wait (blocked) | 12-04 09:08 | 12-04 09:10 | 1.8 | STATUS |
 | hand-back | 12-04 09:10 | 12-04 09:10 | 0.1 | STATUS |
 | (inside the rows above) local long gate | 12-04 08:55 | 12-04 09:07 | 12.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-04 08:36 | 12-04 08:40 | 3.5 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-04 08:40 | 12-04 08:47 | 7.0 | gate log, file times: approximate |
 
 ### batch-33 CR-527, PR 497
@@ -438,6 +471,7 @@ Go 12-01 19:51 (STATUS: first dated step); ready 12-01 20:37 at 2b67758; **47 mi
 | verification | 12-01 20:34 | 12-01 20:37 | 2.3 | STATUS |
 | ship again | 12-01 20:37 | 12-01 20:37 | 0.4 | STATUS |
 | hand-back | 12-01 20:37 | 12-01 20:37 | 0.2 | STATUS |
+| (inside the rows above) local just check | 12-01 20:11 | 12-01 20:14 | 2.7 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 20:14 | 12-01 20:21 | 7.3 | gate log, file times: approximate |
 | (parallel) CI at 2b67758: success | 12-01 20:22 | 12-01 20:34 | 12.3 | forge |
 | (not counted) wait for the owner's merge | 12-01 20:37 | 12-01 21:47 | 69.6 | forge |
@@ -458,6 +492,7 @@ Go 12-01 20:38 (STATUS: first dated step); ready 12-01 21:04 at 007cfe7; **25 mi
 | verification | 12-01 21:03 | 12-01 21:03 | 0.2 | STATUS |
 | ship again | 12-01 21:03 | 12-01 21:04 | 0.4 | STATUS |
 | hand-back | 12-01 21:04 | 12-01 21:04 | 0.0 | STATUS |
+| (inside the rows above) local just check | 12-01 20:45 | 12-01 20:47 | 2.6 | gate log, file times: approximate |
 | (parallel) CI at 007cfe7: success | 12-01 20:48 | 12-01 21:01 | 13.5 | forge |
 | (not counted) wait for the owner's merge | 12-01 21:04 | 12-02 06:41 | 577.1 | forge |
 
@@ -483,8 +518,10 @@ Go 12-01 20:43 (STATUS: first dated step); ready 12-01 22:19 at 72e905f; **96 mi
 | ship again | 12-01 22:18 | 12-01 22:19 | 0.2 | STATUS |
 | verification: NOT VERIFIED | 12-01 22:19 | 12-01 22:19 | 0.2 | STATUS |
 | hand-back | 12-01 22:19 | 12-01 22:19 | 0.0 | STATUS |
+| (inside the rows above) local just check | 12-01 21:15 | 12-01 21:18 | 2.5 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 21:18 | 12-01 21:23 | 5.1 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 21:03 | 12-01 21:10 | 7.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-01 20:57 | 12-01 21:03 | 5.9 | gate log, file times: approximate |
 | (parallel) CI at a85f463: success | 12-01 21:24 | 12-01 21:39 | 14.7 | forge |
 | (parallel) CI at 72e905f: success | 12-01 21:53 | 12-01 22:18 | 24.9 | forge |
 | (not counted) wait for the owner's merge | 12-01 22:19 | 12-01 23:15 | 56.2 | forge |
@@ -512,6 +549,7 @@ Go 12-01 20:43 (STATUS: first dated step); ready 12-01 22:25 at 9e738ec; **102 m
 | verification | 12-01 22:17 | 12-01 22:23 | 6.2 | STATUS |
 | ship again | 12-01 22:23 | 12-01 22:24 | 1.1 | STATUS |
 | hand-back | 12-01 22:24 | 12-01 22:25 | 0.3 | STATUS |
+| (inside the rows above) local just check | 12-01 20:57 | 12-01 21:08 | 10.1 | gate log, file times: approximate |
 | (parallel) CI at 7006ebb: success | 12-01 21:20 | 12-01 21:34 | 14.5 | forge |
 | (parallel) CI at 9e738ec: success | 12-01 21:54 | 12-01 22:17 | 23.2 | forge |
 | (not counted) wait for the owner's merge | 12-01 22:25 | 12-01 23:15 | 50.2 | forge |
@@ -535,6 +573,7 @@ Go 12-01 21:27 (STATUS: first dated step); ready 12-01 22:41 at 07d3463; **74 mi
 | verification | 12-01 22:29 | 12-01 22:30 | 0.4 | STATUS |
 | CI wait | 12-01 22:30 | 12-01 22:41 | 11.2 | STATUS |
 | hand-back | 12-01 22:41 | 12-01 22:41 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-01 21:40 | 12-01 21:46 | 6.0 | gate log, file times: approximate |
 | (parallel) CI at 24251d7: success | 12-01 21:47 | 12-01 22:19 | 32.2 | forge |
 | (parallel) CI at 07d3463: success | 12-01 22:07 | 12-01 22:40 | 33.1 | forge |
 | (not counted) wait for the owner's merge | 12-01 22:41 | 12-02 06:41 | 480.2 | forge |
@@ -554,6 +593,7 @@ Go 12-01 23:37 (STATUS: first dated step); ready 12-02 00:27 at cec5188; **50 mi
 | verification | 12-02 00:24 | 12-02 00:26 | 2.7 | STATUS |
 | ship again | 12-02 00:26 | 12-02 00:27 | 0.9 | STATUS |
 | hand-back | 12-02 00:27 | 12-02 00:27 | 0.2 | STATUS |
+| (inside the rows above) local just check | 12-02 00:02 | 12-02 00:04 | 1.9 | gate log, file times: approximate |
 | (parallel) CI at cec5188: success | 12-02 00:10 | 12-02 00:23 | 13.1 | forge |
 | (not counted) wait for the owner's merge | 12-02 00:27 | 12-02 10:57 | 629.3 | forge |
 
@@ -573,6 +613,7 @@ Go 12-01 22:20 (STATUS: first dated step); ready 12-01 23:02 at 15b8453; **42 mi
 | verification | 12-01 22:56 | 12-01 23:02 | 5.2 | STATUS |
 | ship again | 12-01 23:02 | 12-01 23:02 | 0.4 | STATUS |
 | hand-back | 12-01 23:02 | 12-01 23:02 | 0.0 | STATUS |
+| (inside the rows above) local just check | 12-01 22:33 | 12-01 22:35 | 2.3 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-01 22:35 | 12-01 22:43 | 7.3 | gate log, file times: approximate |
 | (parallel) CI at 15b8453: success | 12-01 22:44 | 12-01 22:56 | 12.2 | forge |
 | (not counted) wait for the owner's merge | 12-01 23:02 | 12-02 10:57 | 714.6 | forge |
@@ -595,7 +636,11 @@ Go 12-01 23:38 (STATUS: first dated step); ready 12-02 01:58 at f590181; **140 m
 | description writing | 12-02 01:54 | 12-02 01:55 | 0.7 | STATUS |
 | ship again | 12-02 01:55 | 12-02 01:58 | 3.0 | STATUS |
 | hand-back | 12-02 01:58 | 12-02 01:58 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-02 00:51 | 12-02 00:58 | 6.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 01:05 | 12-02 01:10 | 4.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 01:12 | 12-02 01:18 | 5.5 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 01:18 | 12-02 01:25 | 6.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 01:50 | 12-02 01:54 | 3.8 | gate log, file times: approximate |
 | (parallel) CI at f590181: success | 12-02 01:25 | 12-02 01:39 | 14.0 | forge |
 | (not counted) wait for the owner's merge | 12-02 01:58 | 12-02 10:57 | 539.0 | forge |
 
@@ -611,6 +656,7 @@ Go 12-01 23:38 (STATUS: first dated step); ready 12-02 00:29 at 691f916; **51 mi
 | verification | 12-02 00:15 | 12-02 00:20 | 5.1 | STATUS |
 | CI wait | 12-02 00:20 | 12-02 00:29 | 8.5 | STATUS |
 | hand-back | 12-02 00:29 | 12-02 00:29 | 0.2 | STATUS |
+| (inside the rows above) local just check | 12-01 23:54 | 12-02 00:01 | 7.5 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 00:01 | 12-02 00:14 | 12.4 | gate log, file times: approximate |
 | (parallel) CI at 691f916: success | 12-02 00:15 | 12-02 00:28 | 13.6 | forge |
 | (not counted) wait for the owner's merge | 12-02 00:29 | 12-02 10:57 | 627.9 | forge |
@@ -652,6 +698,7 @@ Go 12-02 00:30 (STATUS: first dated step); ready 12-02 01:50 at fd6529a; **80 mi
 | verification | 12-02 01:42 | 12-02 01:49 | 7.2 | STATUS |
 | ship again | 12-02 01:49 | 12-02 01:50 | 0.6 | STATUS |
 | hand-back | 12-02 01:50 | 12-02 01:50 | 0.4 | STATUS |
+| (inside the rows above) local just check | 12-02 01:13 | 12-02 01:19 | 6.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 01:20 | 12-02 01:26 | 6.8 | gate log, file times: approximate |
 | (parallel) CI at fd6529a: success | 12-02 01:27 | 12-02 01:41 | 14.5 | forge |
 | (not counted) wait for the owner's merge | 12-02 01:50 | 12-02 10:57 | 546.8 | forge |
@@ -673,6 +720,7 @@ Go 12-02 01:52 (STATUS: first dated step); ready 12-02 03:27 at efc9df7; **96 mi
 | verification | 12-02 03:22 | 12-02 03:26 | 3.8 | STATUS |
 | ship again | 12-02 03:26 | 12-02 03:27 | 1.1 | STATUS |
 | hand-back | 12-02 03:27 | 12-02 03:27 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-02 02:41 | 12-02 02:46 | 5.7 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 02:47 | 12-02 02:57 | 10.8 | gate log, file times: approximate |
 | (parallel) CI at efc9df7: success | 12-02 02:58 | 12-02 03:12 | 14.0 | forge |
 | (not counted) wait for the owner's merge | 12-02 03:27 | 12-02 10:57 | 449.4 | forge |
@@ -691,6 +739,7 @@ Go 12-02 01:59 (STATUS: first dated step); ready 12-02 02:47 at 55f9b45; **48 mi
 | CI wait | 12-02 02:33 | 12-02 02:42 | 9.7 | STATUS |
 | verification | 12-02 02:42 | 12-02 02:46 | 3.6 | STATUS |
 | hand-back | 12-02 02:46 | 12-02 02:47 | 0.6 | STATUS |
+| (inside the rows above) local just check | 12-02 02:27 | 12-02 02:32 | 4.8 | gate log, file times: approximate |
 | (parallel) CI at 55f9b45: success | 12-02 02:33 | 12-02 02:42 | 9.6 | forge |
 | (not counted) wait for the owner's merge | 12-02 02:47 | 12-02 10:57 | 490.1 | forge |
 
@@ -734,6 +783,7 @@ Go 12-02 02:48 (STATUS: first dated step); ready 12-02 03:52 at 95d4d2b; **64 mi
 | verification | 12-02 03:46 | 12-02 03:49 | 3.3 | STATUS |
 | description writing | 12-02 03:49 | 12-02 03:49 | 0.5 | STATUS |
 | hand-back | 12-02 03:49 | 12-02 03:52 | 3.0 | STATUS |
+| (inside the rows above) local just check | 12-02 03:19 | 12-02 03:23 | 4.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 03:23 | 12-02 03:33 | 9.3 | gate log, file times: approximate |
 | (parallel) CI at 95d4d2b: success | 12-02 03:33 | 12-02 03:45 | 11.9 | forge |
 | (not counted) wait for the owner's merge | 12-02 03:52 | 12-02 10:57 | 424.5 | forge |
@@ -757,6 +807,7 @@ Go 12-02 03:15 (STATUS: first dated step); ready 12-02 03:53 at 1c5ec2a; **39 mi
 | verification | 12-02 03:49 | 12-02 03:52 | 3.2 | STATUS |
 | ship again | 12-02 03:52 | 12-02 03:53 | 1.3 | STATUS |
 | hand-back | 12-02 03:53 | 12-02 03:53 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-02 03:30 | 12-02 03:33 | 3.7 | gate log, file times: approximate |
 | (parallel) CI at 1c5ec2a: success | 12-02 03:35 | 12-02 03:49 | 13.6 | forge |
 | (not counted) wait for the owner's merge | 12-02 03:53 | 12-02 10:57 | 423.3 | forge |
 
@@ -787,7 +838,10 @@ Go 12-02 03:28 (STATUS: first dated step); ready 12-02 05:11 at 873da35; **103 m
 | verification | 12-02 05:11 | 12-02 05:11 | 0.2 | STATUS |
 | ship again | 12-02 05:11 | 12-02 05:11 | 0.3 | STATUS |
 | hand-back | 12-02 05:11 | 12-02 05:11 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-02 03:43 | 12-02 03:48 | 4.3 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 03:48 | 12-02 03:53 | 5.4 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 04:09 | 12-02 04:13 | 3.9 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 04:43 | 12-02 04:49 | 5.6 | gate log, file times: approximate |
 | (parallel) CI at 9e3e5d3: failure | 12-02 03:54 | 12-02 04:07 | 13.1 | forge |
 | (parallel) CI at 29a5794: failure | 12-02 04:25 | 12-02 04:37 | 12.1 | forge |
 | (parallel) CI at 873da35: success | 12-02 04:53 | 12-02 05:05 | 11.3 | forge |
@@ -810,6 +864,9 @@ Go 12-02 03:39 (STATUS: first dated step); ready 12-02 05:38 at 314ae01; **118 m
 | CI wait | 12-02 04:58 | 12-02 05:08 | 10.9 | STATUS |
 | verification | 12-02 05:08 | 12-02 05:36 | 27.8 | STATUS |
 | hand-back | 12-02 05:36 | 12-02 05:38 | 1.4 | STATUS |
+| (inside the rows above) local just check | 12-02 04:44 | 12-02 04:50 | 6.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 04:22 | 12-02 04:34 | 12.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 03:50 | 12-02 03:59 | 8.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 04:50 | 12-02 04:57 | 6.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 04:23 | 12-02 04:28 | 5.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 03:59 | 12-02 04:09 | 9.5 | gate log, file times: approximate |
@@ -835,7 +892,9 @@ Go 12-02 03:59 (STATUS: first dated step); ready 12-02 05:50 at 0c1d4ee; **112 m
 | verification | 12-02 05:35 | 12-02 05:49 | 14.4 | STATUS |
 | ship again | 12-02 05:49 | 12-02 05:50 | 1.1 | STATUS |
 | hand-back | 12-02 05:50 | 12-02 05:50 | 0.2 | STATUS |
+| (inside the rows above) local just check | 12-02 05:01 | 12-02 05:04 | 3.2 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 05:04 | 12-02 05:10 | 6.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 04:37 | 12-02 04:45 | 8.3 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 04:45 | 12-02 04:55 | 9.8 | gate log, file times: approximate |
 | (parallel) CI at 0c1d4ee: success, attempt 2 | 12-02 05:24 | 12-02 05:35 | 10.9 | forge |
 | (not counted) wait for the owner's merge | 12-02 05:50 | 12-02 06:39 | 48.3 | forge |
@@ -893,6 +952,9 @@ Go 12-02 05:06 (STATUS: first dated step); ready 12-02 08:33 at cab4527; **207 m
 | (inside the rows above) local long gate | 12-02 06:21 | 12-02 06:37 | 16.2 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 06:47 | 12-02 07:05 | 18.1 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 08:03 | 12-02 08:16 | 12.6 | gate log, file times: approximate |
+| (inside the rows above) local just check: red | 12-02 07:45 | 12-02 07:50 | 4.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 06:38 | 12-02 06:44 | 5.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 07:52 | 12-02 07:56 | 4.0 | gate log, file times: approximate |
 | (parallel) CI at 0cfc396: success | 12-02 06:37 | 12-02 06:49 | 11.3 | forge |
 | (parallel) CI at cf72b79: success | 12-02 06:46 | 12-02 07:40 | 53.5 | forge |
 | (parallel) CI at cab4527: success | 12-02 08:03 | 12-02 08:19 | 15.6 | forge |
@@ -918,8 +980,11 @@ Go 12-02 11:59 (STATUS: first dated step); ready 12-02 13:52 at 5207dfd; **114 m
 | ship again | 12-02 13:52 | 12-02 13:52 | 0.4 | STATUS |
 | hand-back | 12-02 13:52 | 12-02 13:52 | 0.1 | STATUS |
 | (inside the rows above) local long gate | 12-02 13:41 | 12-02 13:52 | 10.6 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 12:18 | 12-02 12:21 | 2.7 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 12:03 | 12-02 12:18 | 15.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 12:36 | 12-02 12:39 | 2.7 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 12:30 | 12-02 12:36 | 5.9 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 13:02 | 12-02 13:05 | 2.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 12:55 | 12-02 13:02 | 7.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 13:25 | 12-02 13:30 | 4.9 | gate log, file times: approximate |
 | (parallel) CI at 5207dfd: success | 12-02 13:25 | 12-02 13:41 | 16.0 | forge |
@@ -947,6 +1012,8 @@ Go 12-02 14:24 (STATUS: first dated step); ready 12-02 15:14 at 6cf0030; **51 mi
 | ship again | 12-02 15:14 | 12-02 15:14 | 0.1 | STATUS |
 | hand-back | 12-02 15:14 | 12-02 15:14 | 0.2 | STATUS |
 | (inside the rows above) local long gate | 12-02 14:56 | 12-02 15:07 | 11.6 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 14:29 | 12-02 14:35 | 6.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 14:44 | 12-02 14:47 | 2.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 14:47 | 12-02 14:55 | 8.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 14:35 | 12-02 14:41 | 6.4 | gate log, file times: approximate |
 | (parallel) CI at 6cf0030: success | 12-02 14:56 | 12-02 15:12 | 15.7 | forge |
@@ -1031,6 +1098,7 @@ Go 12-02 17:30 (STATUS: first dated step); ready 12-02 18:40 at 8a74b97; **70 mi
 | description writing | 12-02 18:37 | 12-02 18:37 | 0.1 | STATUS |
 | ship again | 12-02 18:37 | 12-02 18:40 | 2.8 | STATUS |
 | hand-back | 12-02 18:40 | 12-02 18:40 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-02 18:05 | 12-02 18:09 | 3.5 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 18:09 | 12-02 18:16 | 7.4 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 18:17 | 12-02 18:27 | 10.0 | gate log, file times: approximate |
 | (parallel) CI at 8a74b97: success | 12-02 18:19 | 12-02 18:37 | 17.8 | forge |
@@ -1062,6 +1130,7 @@ Go 12-02 18:41 (STATUS: first dated step); ready 12-02 20:16 at 8f063e4; **95 mi
 | hand-back | 12-02 20:16 | 12-02 20:16 | 0.2 | STATUS |
 | (inside the rows above) local long gate: red | 12-02 19:20 | 12-02 19:42 | 21.1 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 19:42 | 12-02 20:01 | 19.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 19:11 | 12-02 19:14 | 3.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 19:14 | 12-02 19:20 | 5.9 | gate log, file times: approximate |
 | (parallel) CI at 8f063e4: success | 12-02 19:22 | 12-02 19:38 | 16.1 | forge |
 | (not counted) wait for the owner's merge | 12-02 20:16 | 12-03 06:27 | 610.9 | forge |
@@ -1091,7 +1160,9 @@ Go 12-02 19:20 (STATUS: first dated step); ready 12-02 20:38 at 7753422; **78 mi
 | ship again | 12-02 20:37 | 12-02 20:38 | 0.3 | STATUS |
 | hand-back | 12-02 20:38 | 12-02 20:38 | 0.3 | STATUS |
 | (inside the rows above) local long gate | 12-02 20:10 | 12-02 20:35 | 25.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 19:45 | 12-02 19:51 | 5.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 19:51 | 12-02 20:02 | 11.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 19:26 | 12-02 19:34 | 7.7 | gate log, file times: approximate |
 | (parallel) CI at 7753422: success | 12-02 20:10 | 12-02 20:23 | 12.8 | forge |
 | (not counted) wait for the owner's merge | 12-02 20:38 | 12-03 06:27 | 588.8 | forge |
 
@@ -1116,7 +1187,9 @@ Go 12-02 19:20 (STATUS: first dated step); ready 12-02 20:42 at 1fbcdeb; **82 mi
 | ship again | 12-02 20:42 | 12-02 20:42 | 0.3 | STATUS |
 | hand-back | 12-02 20:42 | 12-02 20:42 | 0.1 | STATUS |
 | (inside the rows above) local long gate | 12-02 20:02 | 12-02 20:13 | 10.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 19:49 | 12-02 19:54 | 4.4 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 19:54 | 12-02 20:02 | 8.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 19:36 | 12-02 19:42 | 6.3 | gate log, file times: approximate |
 | (parallel) CI at 1fbcdeb: success | 12-02 20:13 | 12-02 20:30 | 16.9 | forge |
 | (not counted) wait for the owner's merge | 12-02 20:42 | 12-03 06:27 | 584.9 | forge |
 
@@ -1142,6 +1215,7 @@ Go 12-02 19:24 (STATUS: first dated step); ready 12-02 21:19 at eaa0727; **114 m
 | hand-back | 12-02 21:18 | 12-02 21:18 | 0.2 | STATUS |
 | ship again | 12-02 21:18 | 12-02 21:18 | 0.2 | STATUS |
 | hand-back | 12-02 21:18 | 12-02 21:19 | 0.3 | STATUS |
+| (inside the rows above) local just check | 12-02 20:38 | 12-02 20:41 | 2.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 20:41 | 12-02 20:50 | 9.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run: red | 12-02 21:12 | 12-02 21:15 | 2.2 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run: red | 12-02 21:12 | 12-02 21:14 | 1.3 | gate log, file times: approximate |
@@ -1168,7 +1242,9 @@ Go 12-02 19:25 (STATUS: first dated step); ready 12-02 20:47 at 2c4ce9c; **82 mi
 | hand-back | 12-02 20:44 | 12-02 20:46 | 2.7 | STATUS |
 | ship again | 12-02 20:46 | 12-02 20:47 | 0.2 | STATUS |
 | hand-back | 12-02 20:47 | 12-02 20:47 | 0.2 | STATUS |
+| (inside the rows above) local just check | 12-02 19:36 | 12-02 19:50 | 13.6 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 20:05 | 12-02 20:24 | 19.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 19:54 | 12-02 19:58 | 3.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 19:58 | 12-02 20:04 | 6.0 | gate log, file times: approximate |
 | (parallel) CI at 2c4ce9c: success | 12-02 20:24 | 12-02 20:40 | 16.2 | forge |
 | (not counted) wait for the owner's merge | 12-02 20:47 | 12-03 06:27 | 580.1 | forge |
@@ -1201,6 +1277,7 @@ Go 12-02 20:39 (STATUS: first dated step); ready 12-02 21:54 at 55215b4; **75 mi
 | hand-back | 12-02 21:54 | 12-02 21:54 | 0.1 | STATUS |
 | (inside the rows above) local long gate | 12-02 21:06 | 12-02 21:25 | 19.3 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 21:32 | 12-02 21:44 | 12.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 20:43 | 12-02 20:50 | 6.7 | gate log, file times: approximate |
 | (parallel) CI at 4e8ff0d: success | 12-02 21:06 | 12-02 21:22 | 16.0 | forge |
 | (parallel) CI at 55215b4: success | 12-02 21:31 | 12-02 21:49 | 18.0 | forge |
 | (not counted) wait for the owner's merge | 12-02 21:54 | 12-03 06:27 | 513.1 | forge |
@@ -1224,6 +1301,7 @@ Go 12-02 21:55 (STATUS: first dated step); ready 12-02 22:47 at a9707e0; **52 mi
 | ship again | 12-02 22:45 | 12-02 22:47 | 2.4 | STATUS |
 | hand-back | 12-02 22:47 | 12-02 22:47 | 0.1 | STATUS |
 | (inside the rows above) local long gate | 12-02 22:15 | 12-02 22:27 | 12.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 22:10 | 12-02 22:15 | 5.0 | gate log, file times: approximate |
 | (parallel) CI at a9707e0: success | 12-02 22:28 | 12-02 22:42 | 13.9 | forge |
 | (not counted) wait for the owner's merge | 12-02 22:47 | 12-03 06:27 | 459.6 | forge |
 
@@ -1274,6 +1352,8 @@ Go 12-02 20:48 (STATUS: first dated step); ready 12-03 00:19 at 4fd8da4; **211 m
 | (inside the rows above) local long gate: red | 12-02 22:51 | 12-02 23:02 | 10.6 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 23:12 | 12-02 23:23 | 10.5 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-02 23:49 | 12-02 23:58 | 9.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 23:25 | 12-02 23:28 | 2.8 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 21:33 | 12-02 21:37 | 3.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 21:27 | 12-02 21:33 | 6.4 | gate log, file times: approximate |
 | (parallel) CI at e3954e6: failure | 12-02 21:54 | 12-02 22:07 | 13.1 | forge |
 | (parallel) CI at a4fdd58: success | 12-02 23:23 | 12-02 23:40 | 17.0 | forge |
@@ -1313,10 +1393,13 @@ Go 12-02 20:48 (STATUS: first dated step); ready 12-02 23:22 at b9f95b2; **154 m
 | (inside the rows above) local eval-dry-run | 12-02 21:00 | 12-02 21:06 | 6.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 20:59 | 12-02 20:59 | 0.4 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 20:59 | 12-02 21:00 | 0.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 22:21 | 12-02 22:25 | 3.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 22:44 | 12-02 22:48 | 3.4 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 22:25 | 12-02 22:32 | 6.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 22:48 | 12-02 22:55 | 6.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-02 21:13 | 12-02 21:20 | 6.7 | gate log, file times: approximate |
 | (inside the rows above) local long gate: red | 12-02 22:56 | 12-02 23:13 | 17.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-02 21:06 | 12-02 21:13 | 7.0 | gate log, file times: approximate |
 | (parallel) CI at ae0e70f: success | 12-02 22:32 | 12-02 22:48 | 15.3 | forge |
 | (parallel) CI at b9f95b2: failure | 12-02 22:55 | 12-02 23:12 | 16.8 | forge |
 | (not counted) wait for the owner's merge | 12-02 23:22 | 12-03 06:27 | 424.8 | forge |
@@ -1342,6 +1425,7 @@ Go 12-03 07:01 (STATUS: first dated step); ready 12-03 08:34 at 5f9ac1c; **93 mi
 | ship again | 12-03 08:34 | 12-03 08:34 | 0.1 | STATUS |
 | hand-back | 12-03 08:34 | 12-03 08:34 | 0.1 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-03 07:58 | 12-03 08:04 | 6.6 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 07:50 | 12-03 07:57 | 7.3 | gate log, file times: approximate |
 | (parallel) CI at 5f9ac1c: success | 12-03 08:05 | 12-03 08:17 | 12.8 | forge |
 | (not counted) wait for the owner's merge | 12-03 08:34 | 12-03 11:53 | 198.8 | forge |
 
@@ -1380,6 +1464,7 @@ Go 12-03 07:30 (STATUS: first dated step); ready 12-03 10:23 at 28c98f5; **172 m
 | ship again | 12-03 10:22 | 12-03 10:22 | 0.5 | STATUS |
 | hand-back | 12-03 10:22 | 12-03 10:23 | 0.2 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-03 09:06 | 12-03 09:17 | 11.3 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 09:03 | 12-03 09:06 | 3.2 | gate log, file times: approximate |
 | (parallel) CI at 3964965: success | 12-03 09:18 | 12-03 09:30 | 12.2 | forge |
 | (parallel) CI at 9581e0e: success | 12-03 09:42 | 12-03 09:58 | 16.3 | forge |
 | (parallel) CI at 28c98f5: success | 12-03 10:00 | 12-03 10:18 | 18.6 | forge |
@@ -1415,7 +1500,10 @@ Go 12-03 07:14 (STATUS: first dated step); ready 12-03 10:37 at 7831e88; **204 m
 | ship again | 12-03 10:37 | 12-03 10:37 | 0.3 | STATUS |
 | hand-back | 12-03 10:37 | 12-03 10:37 | 0.2 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-03 10:02 | 12-03 10:08 | 6.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 09:58 | 12-03 10:02 | 3.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 08:40 | 12-03 08:54 | 14.4 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 08:54 | 12-03 09:06 | 11.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 09:30 | 12-03 09:33 | 2.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 09:33 | 12-03 09:40 | 7.2 | gate log, file times: approximate |
 | (parallel) CI at 7831e88: success | 12-03 10:09 | 12-03 10:24 | 14.6 | forge |
 | (not counted) wait for the owner's merge | 12-03 10:37 | 12-03 11:53 | 75.4 | forge |
@@ -1442,6 +1530,7 @@ Go 12-03 10:47 (STATUS: first dated step); ready 12-03 12:21 at 708831c; **94 mi
 | hand-back | 12-03 12:20 | 12-03 12:20 | 0.3 | STATUS |
 | ship again | 12-03 12:20 | 12-03 12:21 | 0.3 | STATUS |
 | hand-back | 12-03 12:21 | 12-03 12:21 | 0.3 | STATUS |
+| (inside the rows above) local just check | 12-03 11:33 | 12-03 11:36 | 3.2 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 11:37 | 12-03 11:44 | 7.1 | gate log, file times: approximate |
 | (parallel) CI at ef8263c: success | 12-03 11:44 | 12-03 12:01 | 16.7 | forge |
 | (parallel) CI at 708831c: success | 12-03 11:56 | 12-03 12:18 | 21.9 | forge |
@@ -1473,6 +1562,8 @@ Go 12-03 07:15 (STATUS: first dated step); ready 12-03 09:27 at df020da; **132 m
 | hand-back | 12-03 09:27 | 12-03 09:27 | 0.2 | STATUS |
 | (inside the rows above) local long gate | 12-03 08:39 | 12-03 09:00 | 20.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 08:33 | 12-03 08:39 | 6.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 08:29 | 12-03 08:32 | 3.4 | gate log, file times: approximate |
+| (inside the rows above) local just check: red | 12-03 08:23 | 12-03 08:29 | 5.9 | gate log, file times: approximate |
 | (parallel) CI at df020da: success | 12-03 09:00 | 12-03 09:16 | 15.7 | forge |
 | (not counted) wait for the owner's merge | 12-03 09:27 | 12-03 11:53 | 145.9 | forge |
 
@@ -1502,6 +1593,7 @@ Go 12-03 08:36 (STATUS: first dated step); ready 12-03 10:20 at 33a8fb0; **104 m
 | ship again | 12-03 10:18 | 12-03 10:19 | 0.6 | STATUS |
 | hand-back | 12-03 10:19 | 12-03 10:20 | 1.2 | STATUS |
 | (inside the rows above) local long gate | 12-03 09:38 | 12-03 09:48 | 10.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 09:18 | 12-03 09:21 | 3.2 | gate log, file times: approximate |
 | (parallel) CI at fb9e342: success | 12-03 09:22 | 12-03 09:38 | 15.8 | forge |
 | (parallel) CI at 33a8fb0: success | 12-03 09:49 | 12-03 10:01 | 12.2 | forge |
 | (not counted) wait for the owner's merge | 12-03 10:20 | 12-03 11:53 | 92.7 | forge |
@@ -1544,10 +1636,16 @@ Go 12-03 10:32 (STATUS: first dated step); ready 12-03 12:46 at 7803b54; **134 m
 | hand-back | 12-03 12:46 | 12-03 12:46 | 0.2 | STATUS |
 | (inside the rows above) local long gate | 12-03 11:22 | 12-03 11:35 | 13.6 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-03 12:15 | 12-03 12:27 | 11.7 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 10:57 | 12-03 11:01 | 4.2 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 12:07 | 12-03 12:10 | 3.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 10:36 | 12-03 10:40 | 3.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 11:01 | 12-03 11:08 | 6.3 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 10:40 | 12-03 10:49 | 8.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 11:14 | 12-03 11:21 | 6.3 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 11:58 | 12-03 12:05 | 7.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 11:12 | 12-03 11:14 | 2.8 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 12:12 | 12-03 12:15 | 3.0 | gate log, file times: approximate |
+| (inside the rows above) local just check: red | 12-03 11:54 | 12-03 11:58 | 3.3 | gate log, file times: approximate |
 | (parallel) CI at 44ad9b1: success | 12-03 11:36 | 12-03 11:51 | 15.5 | forge |
 | (parallel) CI at 7803b54: success | 12-03 12:15 | 12-03 12:33 | 18.2 | forge |
 | (not counted) wait for the owner's merge | 12-03 12:46 | 12-03 12:46 | 0.6 | forge |
@@ -1576,6 +1674,8 @@ Go 12-03 12:11 (STATUS: first dated step); ready 12-03 15:00 at de5c09e; **169 m
 | ship again | 12-03 14:59 | 12-03 15:00 | 0.1 | STATUS |
 | hand-back | 12-03 15:00 | 12-03 15:00 | 0.1 | STATUS |
 | (inside the rows above) local long gate | 12-03 14:36 | 12-03 14:46 | 9.9 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 12:30 | 12-03 13:34 | 64.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 14:15 | 12-03 14:18 | 2.8 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 14:18 | 12-03 14:24 | 6.0 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 12:38 | 12-03 13:41 | 62.4 | gate log, file times: approximate |
 | (parallel) CI at de5c09e: success | 12-03 14:24 | 12-03 14:36 | 11.2 | forge |
@@ -1625,7 +1725,9 @@ Go 12-03 18:52 (STATUS: first dated step); ready 12-03 20:55 at 4f6c355; **123 m
 | hand-back | 12-03 20:53 | 12-03 20:54 | 0.5 | STATUS |
 | ship again | 12-03 20:54 | 12-03 20:54 | 0.7 | STATUS |
 | hand-back | 12-03 20:54 | 12-03 20:55 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-03 20:18 | 12-03 20:21 | 2.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 20:21 | 12-03 20:28 | 6.6 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 19:07 | 12-03 20:05 | 57.3 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 19:47 | 12-03 19:51 | 3.6 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 19:11 | 12-03 20:02 | 50.9 | gate log, file times: approximate |
 | (parallel) CI at 4f6c355: success | 12-03 20:28 | 12-03 20:44 | 16.5 | forge |
@@ -1652,6 +1754,7 @@ Go 12-03 20:39 (STATUS: first dated step); ready 12-03 22:05 at b203573; **85 mi
 | ship again | 12-03 22:04 | 12-03 22:04 | 0.2 | STATUS |
 | hand-back | 12-03 22:04 | 12-03 22:05 | 0.1 | STATUS |
 | (inside the rows above) local eval-dry-run | 12-03 21:37 | 12-03 21:47 | 10.1 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 21:34 | 12-03 21:37 | 3.2 | gate log, file times: approximate |
 | (parallel) CI at b203573: success | 12-03 21:47 | 12-03 22:03 | 15.6 | forge |
 | (not counted) wait for the owner's merge | 12-03 22:05 | 12-03 22:20 | 15.7 | forge |
 
@@ -1720,6 +1823,8 @@ Go 12-03 20:39 (STATUS: first dated step); ready 12-03 23:15 at 4c771a7; **156 m
 | ship again | 12-03 23:15 | 12-03 23:15 | 0.2 | STATUS |
 | description pass: NOT VERIFIED | 12-03 23:15 | 12-03 23:15 | 0.0 | STATUS |
 | hand-back | 12-03 23:15 | 12-03 23:15 | 0.0 | STATUS |
+| (inside the rows above) local just check | 12-03 22:29 | 12-03 22:32 | 3.5 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 22:55 | 12-03 22:58 | 3.0 | gate log, file times: approximate |
 | (parallel) CI at b1dc84e: success | 12-03 21:33 | 12-03 21:49 | 15.5 | forge |
 | (parallel) CI at 27e32e2: success | 12-03 22:32 | 12-03 22:51 | 18.1 | forge |
 | (parallel) CI at 4c771a7: success | 12-03 22:58 | 12-03 23:12 | 13.7 | forge |
@@ -1774,6 +1879,9 @@ Go 12-03 20:56 (STATUS: first dated step); ready 12-03 23:40 at 6ed73ca; **164 m
 | hand-back | 12-03 23:40 | 12-03 23:40 | 0.2 | STATUS |
 | ship again | 12-03 23:40 | 12-03 23:40 | 0.2 | STATUS |
 | hand-back | 12-03 23:40 | 12-03 23:40 | 0.1 | STATUS |
+| (inside the rows above) local just check | 12-03 23:08 | 12-03 23:12 | 3.8 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 22:22 | 12-03 22:27 | 4.4 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-03 22:45 | 12-03 22:50 | 4.4 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 23:12 | 12-03 23:19 | 7.2 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 22:27 | 12-03 22:36 | 8.9 | gate log, file times: approximate |
 | (inside the rows above) local eval-dry-run | 12-03 22:50 | 12-03 22:58 | 7.9 | gate log, file times: approximate |
@@ -1810,6 +1918,7 @@ Go 12-03 23:41 (STATUS: first dated step); ready 12-04 02:33 at b6c5fce; **172 m
 | hand-back | 12-04 02:33 | 12-04 02:33 | 0.0 | STATUS |
 | (inside the rows above) local long gate: red | 12-04 01:00 | 12-04 01:10 | 10.1 | gate log, file times: approximate |
 | (inside the rows above) local long gate | 12-04 01:54 | 12-04 02:10 | 16.0 | gate log, file times: approximate |
+| (inside the rows above) local just check | 12-04 01:22 | 12-04 01:25 | 3.1 | gate log, file times: approximate |
 | (parallel) CI at b6c5fce: success | 12-04 02:10 | 12-04 02:21 | 10.4 | forge |
 | (not counted) wait for the owner's merge | 12-04 02:33 | 12-04 07:01 | 268.9 | forge |
 
@@ -1833,5 +1942,6 @@ Go 12-04 01:41 (STATUS: first dated step); ready 12-04 02:43 at ee2b8a6; **62 mi
 | description pass | 12-04 02:41 | 12-04 02:42 | 1.1 | STATUS |
 | ship again | 12-04 02:42 | 12-04 02:43 | 1.0 | STATUS |
 | hand-back | 12-04 02:43 | 12-04 02:43 | 0.5 | STATUS |
+| (inside the rows above) local just check | 12-04 02:15 | 12-04 02:18 | 3.0 | gate log, file times: approximate |
 | (parallel) CI at ee2b8a6: success | 12-04 02:19 | 12-04 02:36 | 17.3 | forge |
 | (not counted) wait for the owner's merge | 12-04 02:43 | 12-04 07:02 | 258.4 | forge |
