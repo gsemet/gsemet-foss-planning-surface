@@ -28,14 +28,19 @@ dropped.
 
 - **Cases (no-pr-Q1):** (a), (b) and (c) are all covered.
 - **Destination (no-pr-Q2):** the running batch, batch-34.
+- **Guide, do not constrain** (the user, 2026-12-08: "il faut guider l agent pas trop le
+  contraindre"). It governs the two decisions below that replace earlier refusals.
 - **How a CR may open no PR (no-pr-Q3):** the specification says so and the Driver passes
-  `--no-pr`; the CLI refuses a branch with commits of its own; the user's acceptance is the check.
+  `--no-pr`; the user's acceptance is the check.
+- **A branch with commits of its own at that hand-back ("Prévenir aussi"):** no refusal. The CLI
+  lists the commits, the user sees them before accepting, and the branch is kept.
 - **Findings (no-pr-Q4):** the Chief of Staff lists them and files the ones the user keeps.
 - **Cleanup (no-pr-Q5):** a done CR's worktree and branch are removed with the merged CRs' at the
   batch's end, without `--force`; with a commit of their own they are kept and named in a `kept:`
   line.
-- **`triage --done` (no-pr-Q6):** it refuses while the item's branch holds unmerged commits or a
-  PR is recorded.
+- **`triage --done` with a recorded PR, open or closed, or a branch with unmerged commits
+  ("Prévenir et archiver", replacing the refusal of no-pr-Q6):** the CLI names the PR or the
+  branch, says what to check, archives and keeps the trace. The branch is not deleted.
 - **Diagrams (no-pr-Q7):** this CR updates the lifecycle and folder diagrams of the docs, on top
   of CR-583 (`diagrams-retro-loop`; `depends.json` names it).
 - **CR-580 (no-pr-Q8, replacing the earlier "on hold, in the stack"):** the Foreman parked it on
@@ -59,13 +64,21 @@ Paths are under `skills/chantier/` unless they start at the repository root; `cl
     `cli/commands/delivery.py`);
   - a PR is recorded on the CR;
   - the worktree has uncommitted changes or untracked files;
-  - the CR's branch holds a commit of its own: its head is contained neither in the remote default
-    branch nor in the recorded head of another CR of the batch. A CR with code to ship ships a PR;
   - the CR is a release or a fix CR.
-- It needs no `ship`, no long gate, no CI and no `--no-gate`: nothing of the project changed. The
-  head, clean-tree and verdict checks stay. A `blocked` CR with its Driver still recorded is
-  accepted, as for any ready hand-back.
-- The hand-back records the head it checked. The CR is then `ready`, recorded as having no PR.
+- **Commits of its own are a warning, never a refusal.** A commit is the branch's own when it is
+  contained neither in the remote default branch nor in the recorded head of another CR of the
+  batch. When there is at least one, the hand-back is recorded and its output lists each one
+  (short SHA and subject), names the branch, and says: none of them is shipped by this hand-back;
+  show them to the user before the acceptance; the branch and worktree will be kept; if this code
+  should ship, take the CR back and have it open a PR.
+- It needs no `ship`, no long gate, no CI and no `--no-gate`: nothing is delivered to the code
+  repository. The head, clean-tree and verdict checks stay. A `blocked` CR with its Driver still
+  recorded is accepted, as for any ready hand-back.
+- The hand-back records the head it checked and the list of the branch's own commits (empty for
+  most). The CR is then `ready`, recorded as having no PR.
+- **The user sees the commits before accepting:** `judge`'s ask lists them with the branch, from
+  that record (`judge` runs no git), and the `handed back:` line and `status` say how many there
+  are. `order accept` prints them again.
 - Everywhere a ready CR is worded (the hand-back line, `status`, STATUS files, the `handed back:`
   line, `next`, `judge`, `asks`) it reads **findings ready**, never "ready to merge", "PR in
   draft" or "ready locally" (`cli/stack_words.py`, `cli/status/`, `cli/rails_release.py`
@@ -95,12 +108,15 @@ Paths are under `skills/chantier/` unless they start at the repository root; `cl
 - Cleanup (`cli/commands/tidy.py`, today `clean_merged` for `merged` only): a done CR's worktree
   and branch are removed with the merged CRs', on the same conditions (its agent no longer held),
   without `--force`.
-  - A done CR's branch holds a commit of its own when its head is no longer the one the hand-back
-    recorded. Then the worktree and the branch are both kept: a `cleanup:` line names them and
-    why, and the `kept:` line follows. This check comes before any removal, because the cleanup
-    deletes a branch with `git branch -D`.
-  - The recorded head is the test, not the default branch: in a stack the head may be the head of
-    a CR below, which a merge by rebase rewrites.
+  - A done CR's worktree and branch are both kept when the hand-back recorded commits of its own,
+    or when the branch's head is no longer the one the hand-back recorded. A `cleanup:` line names
+    them and why, and the `kept:` line follows. This check comes before any removal, because the
+    cleanup deletes a branch with `git branch -D`.
+  - The test is what the hand-back recorded, not the default branch at cleanup time: in a stack
+    the head may be the head of a CR below, which a merge by rebase rewrites.
+  - `close` never puts such a kept worktree or branch in the list of leftovers to remove on the
+    user's word (`_to_remove`, `cli/commands/closing.py`): it names them on a `kept` line of their
+    own.
 - `close` moves it to `5-archives/<YYMMDD-HHMM>-<number>-<slug>/`, stamped with the time of the
   acceptance, and lists what is left, as today. The batch record keeps `result: "done"` with the
   user's words (`cli/history.py`, `cr_entry` and `_fate`, which today call every other status
@@ -116,22 +132,29 @@ Paths are under `skills/chantier/` unless they start at the repository root; `cl
   no specification. It runs only on the user's word.
 - Refused, one line naming the cause, changing nothing:
   - an empty note;
-  - a CR of a batch (`order accept` there), or an item already claimed by a batch;
-  - a PR is recorded for the item (the line names it);
-  - the item's branch holds commits not contained in the remote default branch (the line names
-    the branch). A branch that no longer exists holds none.
+  - a CR of a batch (`order accept` there), or an item already claimed by a batch.
+- Effect: the folder moves, whole, to `5-archives/<YYMMDD-HHMM>-<slug>/` (a former batch CR keeps
+  its number in the name); `delivery.md` is written; a running-batch mark is cleared. It touches
+  no branch and no worktree. No batch record is written or changed.
+- **A recorded PR or an unmerged branch is a warning, never a refusal.** The item is archived by
+  the same call, and the output adds, for each that applies:
+  - the PR's link: chantier does not read its state (no forge call); check it on the forge, and
+    close or merge it there if it is still open;
+  - the branch's name, when it holds commits not contained in the remote default branch: it is
+    kept; check that nothing in it is still wanted (a branch merged by rebase can read as
+    unmerged) before removing it by hand. A branch that no longer exists gives no warning.
 - The branch and PR of a former batch CR are those its folder's `formerly.json` records
   (`cli/lifecycle/moveout.py`) or that the open batch's record gives for it. A folder restored
   from `6-trash` with only its "formerly CR-n of batch-NN" line is checked against the local
   `chantier/batch-NN/cr-n-*` branches.
-- Effect: the folder moves, whole, to `5-archives/<YYMMDD-HHMM>-<slug>/` (a former batch CR keeps
-  its number in the name); `delivery.md` is written; a running-batch mark is cleared. It touches
-  no branch and no worktree. No batch record is written or changed.
 
-**`delivery.md`** (after `order accept` and `triage --done`, in a surface and in-project): `- PR:
-none`, `- Result: done without a PR`, the time it was ended, `- Archive in the PR: no (no PR)`,
-and the user's words or justification. A CR with no PR gets no archive copy in the code
-repository, whatever the project's `Archive in the PR` says.
+**`delivery.md`** (after `order accept` and `triage --done`, in a surface and in-project):
+`- Result: done without a PR`, the time it was ended, `- Archive in the PR: no (no PR)`, and the
+user's words or justification. Its `- PR:` line says `none`, or, after `triage --done` on an item
+with a recorded PR, the link with "recorded, not delivered by this CR". It keeps the trace of what
+was warned about: the kept branch with its head, and after `order accept` the listed commits. A CR
+with no PR gets no archive copy in the code repository, whatever the project's `Archive in the PR`
+says.
 
 ### D. Findings become inbox items
 
@@ -163,7 +186,8 @@ Each place that reads "ended" or "merged" is checked and shows **done** as its o
 
 - `references/cr-driver.md` and `references/topics/cr-handback.md`: a CR whose specification says
   it opens no PR ends with `handback <cr> ready work/verify.md --no-pr`, once a Verifier has
-  recorded `VERIFIED`; it commits nothing and writes its findings in the CR's folder.
+  recorded `VERIFIED`. It writes its findings in the CR's folder and is expected to commit
+  nothing; if it has commits, the hand-back lists them and its hand-back note says why they exist.
 - `references/verifier.md` and `references/release-driver.md`: only what the above needs (a
   verdict with no pushed head; a release treats a done CR as ended, with nothing to ship).
 - `references/spec-writer.md` or `references/topics/spec-writer-extras.md`: a specification of an
@@ -174,10 +198,14 @@ Each place that reads "ended" or "merged" is checked and shows **done** as its o
   their topics (the ask, the acceptance, filing the findings); `references/griller-skill.md` (the
   offer of `triage --done` when the grill has answered the request; a board Griller never runs
   it).
+- The same cards say what to do with the warnings: the steering session or the Chief of Staff
+  shows the user the listed commits with the ask, before `order accept`; the session that ran
+  `triage --done` relays the PR and branch it named, and deletes nothing on its own.
 - The rare case goes in a topic wherever it can, so the cards read at every CR grow no more than
   needed.
 - `AGENTS.md`: the batch-end cleanup's named exception covers merged **and done** CRs, a done CR's
-  worktree and branch with a commit of their own being kept; `order accept` joins the commands
+  worktree and branch with a commit of their own (recorded at the hand-back, or made after it)
+  being kept; `order accept` joins the commands
   that can end a batch's last CR; any other named behaviour this changes.
 
 ### G. Documents and diagrams
@@ -216,7 +244,7 @@ A step of batch-34 after the merge, not part of this CR's PR.
 - A new button or drag on the web board to accept or archive; the board Griller's limits.
 - A PR, a report or an archive copy committed to the code repository for a CR with no PR.
 - Release CRs and fix CRs ending with no PR; `order abandon`; `order drop`.
-- A way to remove a recorded PR or branch so that `triage --done` accepts an item.
+- chantier closing a PR, or deleting a branch that holds commits of its own.
 - Changing CRs already dropped or archived (the first case, in `intake/request.md`, is not moved
   back).
 - Diagrams other than the five of section G; new diagrams.
@@ -228,8 +256,11 @@ A step of batch-34 after the merge, not part of this CR's PR.
 - Tests in `skills/chantier/scripts/cli/tests/` (few, parametrized, on a prepared state; refusals
   and readers only):
   - each refusal of `handback ready --no-pr`, of `order accept`, of `order merged` on a CR with no
-    PR and of `triage --done` (its recorded PR and unmerged branch included); a refusal changes
-    nothing;
+    PR and of `triage --done`; a refusal changes nothing;
+  - the two warnings, which refuse nothing: `handback ready --no-pr` on a branch with commits of
+    its own is recorded and lists them, and `judge` lists them; `triage --done` on an item with a
+    recorded PR or an unmerged branch archives it, names them, writes them in `delivery.md` and
+    leaves the branch;
   - a dependency on a done CR is met, read with no `STATUS.json`;
   - a done CR is counted and shown neither as merged nor as dropped.
 - The accepted paths, in `just scenario`, each with its bullet and `(unit: <name>)` in the
@@ -237,8 +268,9 @@ A step of batch-34 after the merge, not part of this CR's PR.
   - hand-back with no PR, `order accept`, the folder in `3-done`, `close`, the folder in
     `5-archives`, `delivery.md` with its `Archive in the PR` line, the record's `result: "done"`,
     the Completion table;
-  - the cleanup removes a done CR's worktree and branch, and keeps and names those whose head
-    moved after the hand-back;
+  - the cleanup removes a done CR's worktree and branch, and keeps and names those handed back
+    with commits of their own and those whose head moved after the hand-back; `close` lists
+    neither among the leftovers to remove;
   - in a stack, the CR with no PR is out of the chain and holds no PR above it in draft;
   - `triage --done` from the inbox to the archive.
 - A check that guards a card, topic, diagram or text file reads that file at the head under test.
@@ -253,3 +285,25 @@ A step of batch-34 after the merge, not part of this CR's PR.
   with no username or home folder.
 - Host matrix: none. The commands do not depend on the host.
 - Planning mode: the archive and `delivery.md` checked in-project and in an external surface.
+
+## Open questions for the Chief of Staff
+
+These are not decided. Until they are, the text above stands. The other refusals this capability
+adds each name a way out: an empty or missing note (give one); uncommitted or untracked files at
+the hand-back (commit them, which is then only listed, or move the findings to the CR's folder);
+`triage --done` on a batch's CR (`order accept`, or `order drop` first); `order accept` and
+`order merged`, which point to each other.
+
+1. **A PR recorded on a batch CR.** `handback ready --no-pr` refuses it, and nothing removes the
+   record, so the CR can never end done in the batch, even with its PR closed. The only way out is
+   `order drop`, then `triage --done`, and the batch's record then says dropped. Should this be a
+   warning too (name the PR, say what to check, record it)?
+2. **Release and fix CRs.** Their refusal is this specification's own limit, in no answer. One that
+   turns out to have nothing to ship cannot end done. Keep it, or warn?
+3. **The `VERIFIED` verdict.** Requiring it is also in no answer (no-pr-Q3 makes the user's
+   acceptance the check). A CR whose Verifier says `NOT VERIFIED`, or cannot run, cannot be
+   accepted even on the user's word: it can only be taken back or dropped. Keep it, or warn?
+4. **A CR above, in a stack.** With commits now allowed, a CR already started on this branch
+   carries them, and its PR would deliver them. By the definition in section A they are then in
+   another CR's recorded head, so no warning lists them. Should the definition leave out only the
+   CRs below, and the warning name the CR above that holds the commits?
