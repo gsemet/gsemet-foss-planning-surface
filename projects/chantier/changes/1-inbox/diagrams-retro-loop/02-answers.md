@@ -10,3 +10,7 @@ Dependencies: this CR waits for no other CR; what batch-34 adds is read from tho
 Spec critic: no, documentation only.
 
 Destination: running batch batch-34.
+
+3. diagrams-Q3: **A batch-34 change not merged when this PR is ready.** B: it is not drawn, and is listed in the PR's known gaps (2026-12-08). It supersedes "what batch-34 adds is read from those CRs' specifications": no diagram shows behaviour that does not exist on the PR's base. This CR waits for no other CR.
+
+For the writer: apply point 3.
