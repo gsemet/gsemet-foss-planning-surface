@@ -6,7 +6,7 @@ A past release was refused by the Open VSX registry for a key that the bundler h
 
 > One named exception: the gitleaks binary of the security scan comes from its official GitHub release, its version, size and sha256 pinned in `vendor/gitleaks/SOURCE.json`; a download that differs is refused.
 
-The release's checksums file is not signed: the trust is in the values committed here.
+The release's checksums file is not signed: the trust is in the values committed here. The forge shows `vendor/gitleaks/SOURCE.json` as a binary file (files under `vendor/` are marked so): open the file, or run `git diff --text`, to review the pinned values.
 
 ## Deliverables
 
