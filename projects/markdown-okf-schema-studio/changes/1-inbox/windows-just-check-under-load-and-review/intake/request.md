@@ -1,0 +1,3 @@
+# Windows: just check under load and review-comments EBUSY
+
+Left by CR-568 (2026-12-08): 'just check' fails with 64 added busy processes on 16 CPUs, and one of two concurrent 'just check' runs failed on a speed budget. On Windows the review-comments integration step failed with EBUSY at fs.writeFileSync just after document.save() in 2 of 4 runs (reviewComments.test.ts); not run on the base. Details: CR-568 work/verify.md.
