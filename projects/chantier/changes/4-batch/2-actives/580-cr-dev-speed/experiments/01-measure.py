@@ -73,10 +73,10 @@ def classify(name: str, verdict: str, note: str) -> tuple[str, int, bool, str] |
         return "round", int(m[1]), True, ""
     if name == "Verdict":
         return "verdict", 0, verdict == "VERIFIED", head
-    if name == "Long gate":
-        return "longgate", 0, "fail" not in f"{verdict} {note}".lower(), head
-    if name.startswith("Long gate"):  # a waived or exempt run: nothing ran
-        return None
+    if name.startswith("Long gate"):
+        if verdict not in ("pass", "fail"):  # waived, exempt or stopped: it ends no step
+            return None
+        return "longgate", 0, verdict == "pass", head
     if name in ("Shipped", "Handed back", "Blocked", "Merged"):
         kind = {"Shipped": "shipped", "Handed back": "handback", "Blocked": "blocked",
                 "Merged": "merged"}[name]
@@ -279,6 +279,7 @@ def intervals(steps: list[Step], go: dt.datetime, ready: dt.datetime) -> list[di
     the name of the record that ends it. After a `Blocked` record the next interval is a wait."""
     rows: list[dict] = []
     start, coded, blocked, shipped, body, rnd = go, False, False, False, False, 0
+    unreviewed = False  # a round is open and no inspector record has closed it
     for s in steps:
         if s.at < go or s.at > ready or s.kind in ("mark", "take", "merged"):
             continue
@@ -290,20 +291,25 @@ def intervals(steps: list[Step], go: dt.datetime, ready: dt.datetime) -> list[di
                          "source": s.source})
             start = s.at
             if k == "round":
-                rnd, coded = s.n, False
+                rnd, coded, unreviewed = s.n, False, True
             continue
         if k == "investigated":
             cat = label = "investigation"
         elif k == "round":
             cat = label = "start, before round 1" if s.n <= 1 else "between rounds"
-            rnd, coded = s.n, False
+            if s.n > 1 and unreviewed and not coded:
+                cat = label = "coder and inspector (one record)"
+            rnd, coded, unreviewed = s.n, False, True
+        elif k == "committed" and unreviewed and not coded:
+            cat = "coder and inspector (one record)"
+            label, unreviewed = f"{cat} round {rnd}, committed", False
         elif k == "coded":
             cat, label = "coder", f"coder round {s.n}"
             coded = True
         elif k == "reviewed":
             cat = "inspector" if coded else "coder and inspector (one record)"
             label = f"{cat} round {rnd}" + ("" if s.ok else ": fix required")
-            coded = True
+            coded, unreviewed = True, False
         elif k == "committed":
             cat = label = "commit"
         elif k in ("check", "dryrun", "mod"):
