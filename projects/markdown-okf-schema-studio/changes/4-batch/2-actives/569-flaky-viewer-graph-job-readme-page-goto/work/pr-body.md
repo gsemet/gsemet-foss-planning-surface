@@ -52,4 +52,4 @@ Grade: 1
 - [x] Changelog: No user-facing change
 - [x] Local gates: `just check` and `just preflight` (static and security stages on Windows) passed at `377d7db`; `just ci-viewer-graph` passed on the same change before it was committed (25 tests, 25 pass).
 - [x] Review: approved; committed unchanged as `377d7db`
-- [ ] CI green
+- [x] CI green at `377d7db`: `checks`, `static`, `static-windows`, `security`, `viewer-graph` and `visual-scope` passed; the other jobs are skipped on this pull request.
