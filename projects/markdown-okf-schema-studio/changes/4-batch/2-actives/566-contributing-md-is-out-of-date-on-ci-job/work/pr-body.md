@@ -1,6 +1,6 @@
 ## Summary
 
-The contributing guide and the release guideline described the CI workflow without its performance job (`perf`). A maintainer who followed them could wait for the heavy jobs (the ones that open real VS Code windows) and never check `perf`, although a red `perf` stops a release from being tagged. Both documents now describe these jobs as `.github/workflows/ci.yml` runs them.
+Several job lists in the contributing guide and the release guideline left out the CI performance job (`perf`). A maintainer who followed them could wait for the heavy jobs (the ones that open real VS Code windows) and never check `perf`, although a red `perf` stops a release from being tagged. Both documents now describe these jobs as `.github/workflows/ci.yml` runs them.
 
 ## Deliverables
 
@@ -48,7 +48,7 @@ Grade: 1
 ## Known gaps
 
 - In `CONTRIBUTING.md`, the list of `just ci-*` targets still does not name `just ci-perf`, and one sentence still says the visual checks run in two jobs (there are four).
-- `.agents/guidelines/ci.guidelines.md` still leaves `perf` out of its step time limits and hang dump description.
+- `.agents/guidelines/ci.guidelines.md` still leaves `perf` out of its hang dump description.
 
 ## Test plan
 
@@ -58,3 +58,5 @@ Grade: 1
 - [ ] Local gates:
 - [ ] Review
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
