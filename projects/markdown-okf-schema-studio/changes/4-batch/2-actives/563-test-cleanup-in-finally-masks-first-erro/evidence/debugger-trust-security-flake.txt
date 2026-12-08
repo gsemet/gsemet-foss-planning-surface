@@ -1,0 +1,16 @@
+acceptance (trust-security), "the file does not hold the edit": a flake older than CR-563
+
+1. Same failure without this branch
+   run 47708805986, job 146269424145, head 0210e91d (CR-550 branch), 2026-12-06:
+     STEP failed: trust-001-s1-restricted-edit (3230 ms): the file does not hold the edit
+   At 0210e91d test/shared/finallyCleanup.ts does not exist and the test file is the blob of
+   origin/main (4280d5e7).
+   This branch, run 47952430995, job 147093700268, head f2884bf1, 2026-12-08:
+     STEP failed: trust-001-s1-restricted-edit (3348 ms): the file does not hold the edit
+
+2. Probe in a real VS Code window (1.149.0, the CI version; Windows; isolated profile):
+   a WorkspaceEdit on a clean document, then document.save(), 100 rounds.
+     firstChangeEventNotDirty    100  (new text seen while isDirty is still false)
+     predicateTrueWhileFileOld    99  ("!isDirty && text === new" true, file still old)
+     fileNewAfterSave            100
+   The poll ran on every event loop turn; the test polls every 25 ms, so it hits this rarely.
