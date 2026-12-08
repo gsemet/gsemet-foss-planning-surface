@@ -227,6 +227,55 @@ CI as read by `gh pr view 584 --json statusCheckRollup` when judged: `just check
 `just scenario (ubuntu-latest)`, `just eval-dry-run (ubuntu-latest)` SUCCESS; `just check (macos-latest)`
 and `(windows-latest)` IN_PROGRESS. The PR does not claim them green. The local long gate was still running.
 
+## 12. Description pass: the posted body of PR 584
+
+SHA 82429e9. A short pass; claims 1 to 10 are not judged again. Supersedes the CI and long gate state of claim 11.
+
+Command: `gh pr view 584 --json body,headRefOid,files`, `gh api repos/gsemet/chantier/pulls/584` (body_html),
+and the body diffed with `work/pr-body.md`.
+
+```text
+head 82429e9f90db2da4afc8cc62b41e1271ae46e24d, base 132e222b..., OPEN, draft
+posted body equals work/pr-body.md (one trailing newline aside); STALE marks and home paths: 0; images: none
+rendered: headings, table, fenced yaml, lists, one <details> with its summary and task list, closed at the end
+layout: Summary, Issues References, Deliverables, Blast radius, Autonomous decisions, Known gaps; the rest folded
+```
+
+Command: `git diff 132e222b..82429e9` over references, roles.yaml, config, evals, docs and the CLI's `src/`;
+read against the body, `02-answers.md` and `work/coder/r1.md` "Open points".
+
+```text
+Deliverables "before" column: Claude row named the model, T3 Code "optional `modelSelection`", Copilot claude-opus-5.5: as the diff's removed lines
+start-foreman on T3 Code: mark proved -> untested; foreman-start.md: a stopped session on another model: start a new one
+unknown-role refusal: "agents" -> "roles"; quiz.py: --model needed for chief-of-staff and griller only
+Human decisions agree with 02-answers.md (Q1, Q2, Q3, Q4, Q5, Q7, Q8)
+Known gaps: both UNVERIFIED claims, the coder's open points, the older batch (claim 6), grill-critic.md:5, no screenshot
+```
+
+Command: `gh pr checks 584`
+
+```text
+just check (ubuntu-latest), (macos-latest), (windows-latest): pass
+just eval-dry-run (ubuntu-latest): pass; just scenario (ubuntu-latest): pass
+```
+
+Command: first and last lines of `work/gates/*.log`; `chantier handoff CR-581`; `chantier log CR-581`.
+
+```text
+20261208-200247.log  first: gate CR-581 branch chantier/batch-34/cr-581-... head 82429e9f90db2da4afc8cc62b41e1271ae46e24d
+                     $ just scenario; last: result: pass at 82429e9f90db2da4afc8cc62b41e1271ae46e24d
+check-82429e9.log    first: uvx ruff@0.17.5 format --check skills scripts; 3850 passed, 39 skipped
+eval-dry-run-82429e9.log  first: uv run --locked python evals/kit/dry_run.py; 35 of 35 cases as expected
+handoff: [x] long gate passed, [x] verdict VERIFIED, before first push at 82429e9: check and eval-dry-run pass
+log: r2 inspector approved at 132e222b...; r2 approved at 132e222b..., committed as 82429e9f... (Review box)
+```
+
+Notes, neither fails the description:
+- Human decisions says "effort medium ... on every host, Copilot included": Copilot takes no effort. The
+  Deliverables table shows its line without one; "effort medium where the host takes one" would be exact.
+- `evidence/playbook-foreman-lines.log`, named in Internal references, still has a header naming 132e222b with an
+  uncommitted change; the proof of "after at 82429e9" is claim 1 above.
+
 ## Not proved
 
 - A real Foreman start with the printed model and effort, on any host (PR: Known gaps).
