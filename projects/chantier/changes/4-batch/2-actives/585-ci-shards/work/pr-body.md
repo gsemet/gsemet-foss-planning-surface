@@ -32,12 +32,12 @@ Grade: 3. It changes the CI jobs of every pull request and their names. No produ
 ## Autonomous decisions
 
 - The matrix lists its five jobs one by one, each with its system, label, runner and shard, so a job's name and runner are read directly in the file.
-- The planned algorithm, `least_duration`, was replaced by `duration_based_chunks`: the first one separated a test from the tests of the same file whose results it checks, which failed one test every time. Contiguous halves keep a file's tests together without changing any test.
+- The planned algorithm, `least_duration`, was replaced by `duration_based_chunks`: the first one separated a test from the tests of the same file whose results it checks, which failed one test every time. Contiguous halves keep the tests of every file but the one at the boundary together, without changing any test.
 - The comment saying the macOS job name had to stay because `main` requires it is removed: `main` has no required status check.
 
 ## Known gaps
 
-- **UNVERIFIED:** the five jobs, their names, the macOS steps and the Windows steps on the runner, until the first CI run of this pull request.
+- **UNVERIFIED:** the five jobs, their names, the macOS steps and the Windows steps on the runner, until a CI run at the current head.
 - **UNVERIFIED:** the time gained. The estimate, never tried, is that the longest job of a green run goes from 14.0 to about 8.2 minutes; uneven shards would make the gain smaller.
 - The boundary between the two halves moves as tests are added. A file whose tests depend on each other that lands on it would fail in a shard, visibly; today the file on the boundary has independent tests.
 - **UNVERIFIED:** that the macOS shard 2 job finishes. On the first run its runner stopped responding after 45 minutes, with no log, and the cause is unknown.
