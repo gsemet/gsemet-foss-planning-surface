@@ -77,9 +77,8 @@ Grade: 1. Test and CI code only; a plain revert restores the previous behaviour.
 - The repetition is on demand only, never part of the default stress run.
 - The failure was reproduced locally on Windows with the old wait; it was not also reproduced on
   Linux CI before the fix.
-- The disk check may wait (inside the same bound), because "files are saved before VS Code reports
-  the change" was observed on Windows only.
-
+- The disk check may wait (inside the same bound): files saved before VS Code reports the change is
+  what was observed, on Windows and in Linux CI, not something VS Code guarantees.
 - The CI guidelines record the two exceptions the new launches make to the stress job's rules; this
   was added after review and was not part of the original request.
 
