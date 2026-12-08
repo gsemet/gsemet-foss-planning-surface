@@ -1,0 +1,13 @@
+all: 3889 tests collected in 1.02s
+g1: [pytest-split] Running group 1/2 (estimated duration: 1945.00s) | 1945/3889 tests collected (1944 deselected) in 1.06s
+g2: [pytest-split] Running group 2/2 (estimated duration: 1944.00s) | 1944/3889 tests collected (1945 deselected) in 1.33s
+ids: all=3889 distinct=3889 g1=1945 g2=1944
+common g1/g2: 0; missing from union: 0; extra: 0
+g1 + g2 == unsplit list, same order (contiguous): True
+g1 under seed 101 same ids same order: True
+g2 under seed 9999 same ids same order: True
+last of g1 (#1945): skills/chantier/scripts/cli/tests/test_live_mouse.py::test_live_reads_live_json_before_it_connects_or_refuses[{"left": "42"}-`left` is not an integer]
+first of g2 (#1946): skills/chantier/scripts/cli/tests/test_live_mouse.py::test_live_reads_live_json_before_it_connects_or_refuses[{"right": 44.0}-`right` is not an integer]
+files in both groups: ['test_live_mouse.py']
+  test_live_mouse.py: 29 in g1, 11 in g2
+test_store_runtime.py: positions 3359-3364, in g1=0 g2=6

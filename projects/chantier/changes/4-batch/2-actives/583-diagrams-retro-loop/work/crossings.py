@@ -33,7 +33,11 @@ const found = [];
 texts.forEach((a, i) => {
   texts.slice(i + 1).forEach(b => { if (meet(a, b, 0.5)) found.push(`text/text: "${a.s}" X "${b.s}"`); });
   rects.forEach(c => {
-    if (!meet(a, c, 0.5)) return;
+    if (!meet(a, c, 0.5)) {
+      const dx = Math.max(c.l - a.r, a.l - c.r), dy = Math.max(c.t - a.b, a.t - c.b);
+      if (Math.max(dx, dy) < 2.5) found.push(`close outside (${Math.max(dx, dy).toFixed(1)} px): "${a.s}" ${at(a)} box ${at(c)}`);
+      return;
+    }
     if (before(a.e, c.e)) { found.push(`box over text: "${a.s}" ${at(c)}`); return; }
     if (!inside(a, c)) { found.push(`text/box edge: "${a.s}" ${at(a)} box ${at(c)}`); return; }
     const gap = Math.min(a.l - c.l, c.r - a.r);
@@ -47,8 +51,7 @@ rects.forEach((a, i) => {
     if (meet(a, b, 2) && !inside(a, b) && !inside(b, a)) found.push(`box/box: ${at(a)} X ${at(b)}`);
   });
 });
-const covered = (p, x, y, until) => rects.some(c => before(p, c.e) && (!until || before(c.e, until))
-  && x > c.l && x < c.r && y > c.t && y < c.b && getComputedStyle(c.e).fill !== 'none');
+const opaque = rects.filter(c => getComputedStyle(c.e).fill !== 'none');
 [...svg.querySelectorAll('path,line,polyline,polygon')].filter(shown).forEach(p => {
   const n = p.getTotalLength(), m = p.getScreenCTM();
   const name = (p.getAttribute('d') || p.getAttribute('points')
@@ -58,16 +61,19 @@ const covered = (p, x, y, until) => rects.some(c => before(p, c.e) && (!until ||
     const q = p.getPointAtLength(d).matrixTransform(m);
     pts.push({x: q.x - o.left, y: q.y - o.top});
   }
+  // The opaque boxes painted after the line hide it: each point keeps those over it.
+  const later = opaque.filter(c => before(p, c.e));
+  pts.forEach(q => { q.over = later.filter(c => q.x > c.l && q.x < c.r && q.y > c.t && q.y < c.b); });
   texts.forEach(a => {
-    if (pts.some(({x, y}) => x > a.l - 2 && x < a.r + 2 && y > a.t - 2 && y < a.b + 2
-        && !(before(p, a.e) && covered(p, x, y, a.e))))
+    if (pts.some(({x, y, over}) => x > a.l - 2 && x < a.r + 2 && y > a.t - 2 && y < a.b + 2
+        && !(before(p, a.e) && over.some(c => before(c.e, a.e)))))
       found.push(`line at text: <${name}> "${a.s}" ${at(a)}`);
   });
   rects.forEach(c => {
-    const through = pts.filter(({x, y}) => x > c.l + 3 && x < c.r - 3 && y > c.t + 3 && y < c.b - 3 && !covered(p, x, y));
+    const through = pts.filter(({x, y, over}) => x > c.l + 3 && x < c.r - 3 && y > c.t + 3 && y < c.b - 3 && !over.length);
     const whole = pts.every(({x, y}) => x >= c.l - 1 && x <= c.r + 1 && y >= c.t - 1 && y <= c.b + 1);
     if (through.length > 2 && !whole) found.push(`line through box: <${name}> ${at(c)}`);
-    const along = pts.filter(({x, y}) => !covered(p, x, y) && (
+    const along = pts.filter(({x, y, over}) => !over.length && (
       ((Math.abs(x - c.l) < 2 || Math.abs(x - c.r) < 2) && y > c.t + 4 && y < c.b - 4) ||
       ((Math.abs(y - c.t) < 2 || Math.abs(y - c.b) < 2) && x > c.l + 4 && x < c.r - 4)));
     if (along.length > 12) found.push(`line along box border: <${name}> ${at(c)}`);

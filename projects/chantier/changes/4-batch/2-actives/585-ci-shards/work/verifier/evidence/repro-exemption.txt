@@ -1,0 +1,17 @@
+Head 51e4d8eb96550e7c4693f514d64749296ff1e56c
+== A: the three ids of test_store_runtime.py that group 1 holds (no xdist)
+E       AssertionError: unmatched exemption: [('.long-gate.lock', 'gate_slots.py', 'lock_text')]
+FAILED skills/chantier/scripts/cli/tests/test_store_runtime.py::test_every_exemption_matches_a_read
+1 failed, 2 passed in 0.65s
+== B: the whole file, no split
+......                                                                   [100%]
+6 passed in 1.14s
+== ids of that file per group (full-suite collection)
+-- g1
+test_no_read_of_the_planning_folder_but_through_the_store[hub]
+test_the_prepared_folder_is_read
+test_every_exemption_matches_a_read
+-- g2
+test_no_read_of_the_planning_folder_but_through_the_store[board]
+test_no_read_of_the_planning_folder_but_through_the_store[status]
+test_the_hook_sees_a_direct_read_and_not_a_store_read

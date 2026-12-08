@@ -1,0 +1,43 @@
+CI run 48159488124, head 51e4d8e (job, conclusion, duration)
+just eval-dry-run (ubuntu-latest)	success	170s
+just check (windows-latest, 1/2)	failure	673s
+just check (ubuntu-latest)	success	433s
+just check (macos-latest, 1/2)	failure	868s
+just scenario (ubuntu-latest)	success	499s
+just check (macos-latest, 2/2)	failure	2701s
+just check (windows-latest, 2/2)	success	703s
+-- ubuntu
+##[group]Run just tools || just tools
+##[group]Run just check
+3818 passed, 71 skipped in 406.76s (0:06:46)
+-- win1
+##[group]Run just tools || just tools
+##[group]Run just lint release-notes
+##[group]Run just test --splits 2 --group 1 --splitting-algorithm least_duration
+FAILED skills/chantier/scripts/cli/tests/test_store_runtime.py::test_every_exemption_matches_a_read - AssertionError: unmatched exemption: [('.long-gate.lock', 'gate_slots.py', 'lock_text')]
+1 failed, 1927 passed, 17 skipped in 612.70s (0:10:12)
+-- win2
+##[group]Run just tools || just tools
+##[group]Run just test --splits 2 --group 2 --splitting-algorithm least_duration
+1922 passed, 22 skipped in 658.22s (0:10:58)
+-- mac1
+##[group]Run just tools || just tools
+##[group]Run just lint release-notes
+##[group]Run just test --splits 2 --group 1 --splitting-algorithm least_duration
+FAILED skills/chantier/scripts/cli/tests/test_store_runtime.py::test_every_exemption_matches_a_read - AssertionError: unmatched exemption: [('.long-gate.lock', 'gate_slots.py', 'lock_text')]
+1 failed, 1920 passed, 24 skipped in 781.24s (0:13:01)
+-- mac2: no log (BlobNotFound); annotation:
+The hosted runner lost communication with the server. Anything in your workflow that terminates the runner process, starves it for CPU/Memory, or blocks its network access can cause this error.
+
+Base CI run 48153260238, main 076a3dce
+just scenario (ubuntu-latest)	success	470s
+just check (ubuntu-latest)	success	656s
+just check (macos-latest)	success	1864s
+just eval-dry-run (ubuntu-latest)	success	116s
+just check (windows-latest)	success	930s
+-- ubuntu
+3818 passed, 71 skipped in 624.09s (0:10:24)
+-- windows
+3850 passed, 39 skipped in 883.24s (0:14:43)
+-- macos
+3818 passed, 71 skipped in 1773.53s (0:29:33)

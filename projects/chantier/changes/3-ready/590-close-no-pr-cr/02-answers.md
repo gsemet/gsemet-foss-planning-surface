@@ -34,3 +34,10 @@ Answers (2026-12-08). They replace answer 8 ("Il refuse") and the refusal of a b
 - `handback <cr> ready ... --no-pr` on a branch with its own commits: "Prévenir aussi". The CLI lists the commits, the user sees them before accepting, and the branch is kept.
 
 For the writer: remove both refusals and the out-of-scope line about removing a PR record. Check the rest of the specification for other refusals this capability adds with no way out, and name them as open questions rather than deciding.
+
+## Answers to the writer's open questions (2026-12-08)
+
+1. PR recorded on a batch CR ending with no PR (even closed): "Prévenir". The CLI names the PR, the user sees it before "done"; chantier never closes it.
+2. Release CRs: the user: "une CR de release oui peut se traduire pas de PR, si par exemple il suffit de tagger pour declencher la release. la CR va juste suivre si la release se passe bien etc" (a release CR may have no PR, e.g. a tag alone triggers the release and the CR only follows that it goes well). So a release CR can end with no PR; its irreversible actions still wait for the user as today. The answer says nothing of release fix CRs: decide the simplest guiding form and say which you took.
+3. No VERIFIED verdict (NOT VERIFIED, or cannot be verified): "Prévenir". The verdict is shown clearly before the user's "done"; the user decides.
+4. Stack, a CR above carrying these commits: "Prévenir". The warning names the CR above; only the CRs below are excluded from the count of own commits.
