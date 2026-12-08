@@ -36,24 +36,24 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests: the replay run locally in a real VS Code window on Windows, with
-      temporary, uncommitted variants:
+- [x] New or changed tests: at dc5db8e, the replay run locally in a real VS Code window on
+  Windows, unpatched and with the temporary, uncommitted variants of the table below. The change
+  makes a test more robust, so no run fails on the previous code for a product bug; the
+  float-hidden row shows the guard still catches the bug.
+- [x] Requirements: no behaviour change; at dc5db8e `just requirements-update` changes no file
+- [x] Changelog: at dc5db8e no user-facing change
+- [x] Local gates: at dc5db8e `just preflight` passed on Windows (its static and security stages)
+- [x] Review: independent review approved the change committed as dc5db8e
+- [x] CI green: at dc5db8e the pull request checks and a run with the real VS Code jobs
+  (https://github.com/gsemet/markdown-okf-schema-studio/actions/runs/47955457989) passed
 
-      | Variant | Result |
-      | --- | --- |
-      | default (14 px) | passes |
-      | font 12 px, font 18 px | pass |
-      | theme `white`, theme `dark` | pass |
-      | clearance float hidden (the old bug), at 14 px and at 18 px | fails on "the first heading and paragraph to wrap around the unrolled toolbar" |
-      | paragraph pushed below the toolbar, heading not narrowed | fails on "the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered" |
-
-      The change makes a test more robust, so no run fails on the previous code for a product bug;
-      the float-hidden row shows the guard still catches the bug.
-- [x] Requirements: no behaviour change; `just requirements-update` changes no file
-- [x] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
-- [ ] CI green
+| Variant | Result |
+| --- | --- |
+| unpatched, and default (14 px) | passes |
+| font 12 px, font 18 px | pass |
+| theme `white`, theme `dark` | pass |
+| clearance float hidden (the old bug), at 14 px and at 18 px | fails on "the first heading and paragraph to wrap around the unrolled toolbar" |
+| paragraph pushed below the toolbar, heading not narrowed | fails on "the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered" |
 
 ## Autonomous decisions
 

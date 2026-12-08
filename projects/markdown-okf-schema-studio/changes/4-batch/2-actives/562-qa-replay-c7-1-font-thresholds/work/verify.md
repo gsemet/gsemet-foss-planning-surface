@@ -1,163 +1,132 @@
-# CR-562 verification
+# CR-562 verification (second pass: the posted PR description)
 
 Head: dc5db8eed702b5f767966bb451b13c5ff5bd6c92
 
-Verdict: NOT VERIFIED. The code claims all hold at that head. The PR description as posted fails
-on two points (claims 8 and 9), both fixable by editing the body only.
+Verdict: NOT VERIFIED. The code claims hold at that head (carried). The description now renders and
+all it says is true, but one checked Test plan box still names no commit (claim 9). One body edit
+fixes it.
 
-Where the runs happened: a detached worktree of dc5db8e
-(`markdown-okf-schema-studio.worktrees/verify-562-head`, `just dev` exit 0, removed at the end), as
-the evidence plan asked, because `just preflight` was using the CR's worktree. Nothing was built or
-edited in the CR's worktree. Run lines: `verifier/evidence/variant-runs.txt`; whole logs:
-`scratch/verify-*.log`; the temporary patch: `verifier/probe_patch.py` (never committed).
+This pass judged the description alone, with no new VS Code run, no build and no code edit. Claims
+1 to 7 are carried from the first pass at the same head; its whole text is kept in
+`verifier/verify-pass1-dc5db8e.md`, the run lines in `verifier/evidence/variant-runs.txt`.
 
-## 1. The replay passes unpatched (spec section 6, item 2): VERIFIED
+    git rev-parse HEAD                  -> dc5db8eed702b5f767966bb451b13c5ff5bd6c92
+    git status --porcelain              -> (empty)
+    git ls-remote origin main <branch>  -> main 0577cefc, branch dc5db8ee
+    git diff --numstat origin/main...HEAD -> 60  10  test/integration/realInput/qa210Replays.ts
 
-SHA: dc5db8e. `git status --porcelain` empty, then:
+## 1. The replay passes unpatched: VERIFIED
 
-    just compile                      -> exit 0
+SHA: dc5db8e, carried from dc5db8e: same head, same base.
+
+    just compile -> exit 0
     $env:STUDIO_REAL_INPUT_SCENARIO = "qa210-replays"; fnm exec -- npm.cmd run test:integration -- --trusted-only
+    passed: real-input/qa210-replays (21247 ms)   Exit code: 0
 
-    passed: real-input/qa210-replays (21247 ms)
-    Exit code:   0
+## 2. Font 12 px, font 18 px, theme white, theme dark pass: VERIFIED
 
-`QA210_REPLAYS` holds `scenarioToolbarExpandKeepsFirstLinesClear`, so c7-1 ran.
+SHA: dc5db8e plus the temporary, uncommitted `verifier/probe_patch.py`, carried from dc5db8e: same
+head. Same command with `STUDIO_VERIFY_VARIANT=<variant>`: default, font12, font18, white, dark each
+"passed, exit 0".
 
-## 2. Font 12 px, font 18 px, theme white, theme dark pass (spec 6 item 1, answers 1 and 2): VERIFIED
+## 3. With the clearance float hidden, the replay fails on the wrap wait: VERIFIED
 
-SHA: dc5db8e plus the temporary patch (`probe_patch.py`: applies the variant in the preview frame
-after the render and logs measures; edits no check of the scenario). Same command with
-`STUDIO_VERIFY_VARIANT=<variant>`, one VS Code launch each.
+SHA: dc5db8e plus the patch, carried from dc5db8e: same head. nofloat (14 px) and nofloat18:
 
-| Variant | Applied, as measured | Toolbar bottom / height / floor | Paragraph top, first line beside | Heading narrowed | Result |
-| --- | --- | --- | --- | --- | --- |
-| default | p 14px, theme `current`, rgb(18,19,20) | 146 / 134 / 128 | 101, yes | no | passed, exit 0 |
-| font12 | p 12px | 146 / 134 / 128 | 93, yes | no | passed, exit 0 |
-| font18 | p 18px | 146 / 134 / 128 | 163, no | yes | passed, exit 0 |
-| white | theme `white`, rgb(255,255,255) | 146 / 134 / 128 | 101, yes | no | passed, exit 0 |
-| dark | theme `dark`, rgb(30,30,30) | 146 / 134 / 128 | 101, yes | no | passed, exit 0 |
-
-The stricter whole-first-line check holds at 14 px (answer 1). At 18 px only the heading branch
-holds, and `oldCheckBesideToolbar` is false: the previous check would have failed there although no
-line was covered.
-
-## 3. With the clearance float really hidden, the replay fails on the wrap wait: VERIFIED
-
-SHA: dc5db8e plus the patch. Constructed stylesheet
-`#sphinx-myst-preview-content::before { display: none !important; }`.
-
-nofloat (14 px):
-
-    PROBE-APPLIED {"variant":"nofloat","beforeDisplay":"none"}
-    PROBE-MEASURED nofloat ... "beforeDisplay":"none","beforeSize":"0px x 0px" ... "p":{"hits":["54,102,331,121","54,125,335,144"]...
     failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
     Exit code:   1
 
-nofloat18 (18 px):
+## 4. No coverable text beside the toolbar fails on the new precondition: VERIFIED
 
-    PROBE-APPLIED {"variant":"nofloat18","beforeDisplay":"none"}
-    PROBE-MEASURED nofloat18 ... "beforeDisplay":"none" ... "h1":{"hits":["54,38,288,86"]...},"p":{"hits":["54,120,345,144"]...
-    failed: real-input/qa210-replays: Timed out waiting for the first heading and paragraph to wrap around the unrolled toolbar.
-    Exit code:   1
-
-## 4. A layout with no coverable text beside the toolbar fails on the new precondition: VERIFIED
-
-SHA: dc5db8e plus the patch.
-
-nobeside (paragraph pushed 200 px down; float still `block`; heading not narrowed, paragraph first
-line not beside, no hits):
+SHA: dc5db8e plus the patch, carried from dc5db8e: same head. nobeside and allbelow:
 
     failed: real-input/qa210-replays: Timed out waiting for the first paragraph, or else a first heading the float narrows, to start beside the toolbar, where it could be covered.
     Exit code:   1
 
-allbelow (all text pushed below the toolbar; neither heading nor paragraph beside): same message,
-`Exit code:   1`.
+## 5. One test file, no temporary code, markers kept: VERIFIED
 
-## 5. The diff is one test file with no temporary code, markers kept (spec 2, 5, 7): VERIFIED
-
-SHA: dc5db8e, base origin/main 0577cefc (also the remote's `main`; the remote branch is dc5db8e).
-
-    git diff --numstat origin/main...HEAD
-    60  10  test/integration/realInput/qa210Replays.ts
+SHA: dc5db8e, carried from dc5db8e: same head. numstat above (run again in this pass);
 
     git diff origin/main...HEAD | grep -nE "^\+.*(console\.|debugger|STUDIO_|PROBE|process\.env|\.only|adoptedStyleSheets|TODO|display: none)"
     (no match, exit 1)
-
     git grep -n "SwRS-MDOKFSTUDIO-LAYOUT-043#" HEAD -- test/integration/realInput/qa210Replays.ts
-    579:// @tests_req SwRS-MDOKFSTUDIO-LAYOUT-043#S1
-    580:// @tests_req SwRS-MDOKFSTUDIO-LAYOUT-043#S4
+    579: ...#S1   580: ...#S4
 
-They sit on the JSDoc of `scenarioToolbarExpandKeepsFirstLinesClear`. Read in the diff: the fixture,
-the 900 x 900 viewport, the width, `scrollY` and wrap checks and the `finally` restore are
-unchanged. One commit, `test: measure the toolbar and line thresholds of replay c7-1`.
-`git status --porcelain` of the CR's worktree: empty.
+## 6. `just requirements-update` changes no file: VERIFIED
 
-## 6. `just requirements-update` changes no file (spec 5.3): VERIFIED
+SHA: dc5db8e, carried from dc5db8e: same head.
 
-SHA: dc5db8e, before the patch.
+    just requirements-update -> exit 0, "0 indexes updated", "0 requirement OKF projections updated"
+    git status --porcelain (empty); git diff --stat (empty)
 
-    git status --porcelain            (empty)
-    just requirements-update          -> exit 0, "0 indexes updated", "0 requirement OKF projections updated"
-    git status --porcelain            (empty); git diff --stat (empty)
+## 7. Local gate and CI at the head: VERIFIED
 
-## 7. Local gate and CI at the head (spec 6, item 3): observed, not claimed by the PR
+SHA: dc5db8e, judged again in this pass.
 
-`work/gates/preflight-dc5db8e.log`, the Driver's run (outside `chantier gate`: `chantier.yaml`
-names none; `handoff CR-562` shows no long gate pass). Its first line is `rm -rf out .artifacts`, so
-the SHA is cited from its security line:
+`work/gates/preflight-dc5db8e.log` (first line `rm -rf out .artifacts`; a run outside
+`chantier gate`, so `handoff CR-562` shows no long gate pass):
 
-    check: passed
-    ci-static: passed
-    security-scan: passed for commit dc5db8eed702b5f767966bb451b13c5ff5bd6c92 (blocking findings 0, failures 0)
-    ci-security: passed
-    preflight-exit 0
+    line 41  check: passed
+    line 72  ci-static: passed
+    line 200 security-scan: passed for commit dc5db8eed702b5f767966bb451b13c5ff5bd6c92 (blocking findings 0, failures 0)
+    line 201 ci-security: passed
+    line 202 preflight: visual, viewer-graph, integration, acceptance, perf, report and gallery stages skipped on Windows; CI runs them
+    line 203 preflight-exit 0
 
-`gh pr checks 639`: checks, security, static, static-windows, viewer-graph, visual-scope pass; the
-real VS Code jobs are skipped on a pull request. The full real-input sequence was not run here.
+    gh pr checks 639 -> checks, security, static, static-windows, viewer-graph, visual-scope pass; the rest skipping
+    gh run view 47955457989 --json headSha,event,conclusion,jobs
+      headSha dc5db8eed702b5f767966bb451b13c5ff5bd6c92, workflow_dispatch, conclusion success
+      success: integration (1)(2)(3), acceptance (trust-security), perf, stress (1)(2), visual, visual-2..4,
+               static, static-windows, security, viewer-graph, report, gallery, checks
+      skipped: release-check, toc-loop, release, tag-release, pages
 
-## 8. PR description as posted renders: NOT VERIFIED
+## 8. The PR description as posted renders: VERIFIED
 
-SHA: dc5db8e (body `updatedAt` 2026-12-08T00:37:15Z).
+SHA: dc5db8e, body `updatedAt` 2026-12-08T00:57:13Z.
 
-    gh api graphql ... pullRequest(number:639) { bodyHTML }
+    gh api graphql ... pullRequest(number:639) { bodyHTML updatedAt headRefOid }
 
-Under the first Test plan item, the variants table is not a table. It renders as a code block:
+Headings Summary, Deliverables, Changes, Impacts, Blast radius, Test plan, Autonomous decisions,
+Known gaps, Internal references each render as `<h2>`. Both tables render as `<table>`, the variants
+table included (no `<pre>` left). Six `task-list-item` checkboxes, all checked. The commit links
+and the run link resolve to dc5db8eed7... and run 47955457989. No image, no fold (the project's
+template has none). Aside, not counted: hard-wrapped source lines show as `<br>` breaks.
 
-    <div class="snippet-clipboard-content ..."><pre class="notranslate"><code class="notranslate">| Variant | Result |
-    | --- | --- |
-    | default (14 px) | passes |
-    ...
-    The change makes a test more robust, so no run fails on the previous code for a product bug;
-    the float-hidden row shows the guard still catches the bug.
+## 9. Each checked box says only what is true, with its commit: NOT VERIFIED
 
-Cause: the table and the closing paragraph are indented 6 spaces under a `- [x]` item, 4 past its
-content column. Indent them 2 spaces (or move the table out of the list). Aside, not counted: the
-hard-wrapped source lines show as forced `<br>` breaks.
+SHA: dc5db8e. Same `gh pr view 639 --json body` and `bodyHTML`.
 
-## 9. PR description: each proof names its SHA: NOT VERIFIED
+| Box | True | Names dc5db8e | Proof |
+| --- | --- | --- | --- |
+| New or changed tests | yes | yes | claims 1 to 4 |
+| Requirements | yes | yes | claim 6 |
+| Changelog | yes | **no** | numstat: only the test file changes |
+| Local gates | yes | yes | claim 7, log lines 41 to 203 |
+| Review | yes | yes | `log CR-562`, below |
+| CI green | yes | yes | claim 7 |
+
+The failing line, as posted:
+
+    - [x] Changelog: no user-facing change
+
+The project's template is silent on commits, so the default rule applies: each Test plan item names
+its SHA. Fix: `- [x] Changelog: no user-facing change at dc5db8e`. The first pass did not list this
+box among those without a SHA; that was a miss of that pass, not a change of the body's meaning.
+
+Review box:
+
+    2026-12-08T00:30:33Z driver note: r2 inspector approved at 8239070ed6d0fb28feb963c4eba2c4ad1734f9e1
+    2026-12-08T00:56:55Z driver note: r2 approved at 8239070, committed as dc5db8e (rebased onto 0577cef)
+
+## 10. The rest of the description: VERIFIED
 
 SHA: dc5db8e.
 
-    body matched against \b[0-9a-f]{7,40}\b  -> no match
-
-The checked items "New or changed tests" and "Requirements" name no SHA (the project's template is
-silent on it, so the default rule applies; recent merged PRs of this repository write "at <sha7>").
-The runs of claims 1 to 4 and 6 above reproduce both at dc5db8e, so "at dc5db8e" can be written.
-
-## 10. The description's statements against the diff and the runs: VERIFIED
-
-SHA: dc5db8e. Content only; form is claims 8 and 9.
-
-- Before and after table, Changes, Impacts, Blast radius: match the diff (claim 5).
-- Variant table rows: reproduced (claims 1 to 4).
-- "At 18 px the paragraph's top is at 163 px, below the toolbar's bottom at 146 px, and the float
-  wraps the heading to a second line": `pTop` 163.39, `bar.bottom` 146, heading height 101.8 with
-  the float and 56.8 without it.
-- "the load hint shows [the rows] for a moment": read in `src/page/modules/toolbarCollapse.ts`,
-  `startHint` sets `rows.hidden = false` while collapsed.
-- Known gaps: the 8 px margin is `const margin = 8` in `src/page/modules/firstClearance.ts`
-  (`measureFloat`); the two gaps read from the code say they were not reproduced.
-- "Local gates", "Review" and "CI green" are unchecked, so claim nothing.
-- Autonomous decisions covers the three answers of `02-answers.md`.
+- The variants table's rows match claims 1 to 4.
+- Deliverables, Changes, Impacts, Blast radius, Autonomous decisions, Known gaps: the statements
+  judged true in the first pass are still the ones posted (carried from dc5db8e: same head, claim 10
+  of `verifier/verify-pass1-dc5db8e.md`).
+- No `STALE` or `UNVERIFIED` mark; no role name as the doer of the work; the internal id appears
+  only under Internal references, which is last before the Claude Code line.
 
 NOT VERIFIED
