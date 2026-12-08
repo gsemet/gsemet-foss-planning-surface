@@ -5,3 +5,10 @@ ids no split: 3889
 distinct ids no split: 3889
 ids in both groups: 0
 union of the groups equals the no-split ids: yes
+
+commands: just test [--splits 2 --group <1|2> --splitting-algorithm least_duration] --collect-only; ids = the lines holding '::'
+pytest summary, group 1: 1945/3889 tests collected (1944 deselected) in 4.08s
+pytest summary, group 2: 1944/3889 tests collected (1945 deselected) in 0.99s
+pytest summary, no split: 3889 tests collected in 0.96s
+
+just check, same tree: exit 0; 3850 passed, 39 skipped in 489.80s (0:08:09)
