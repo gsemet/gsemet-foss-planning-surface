@@ -9,9 +9,10 @@ included. The user changes the lists in `chantier.yaml` (or through `/chantier:c
 start, `brief` gives the prompt, the model to use, the next ones and the effort, read now, so a
 change applies at the next start. The lists replace the per-host `fallback` list.
 
-Builds on `foreman-model-without-asking` (CR-581, `depends.json`): its `foreman` role, its
-`playbook` line and its rule on asking before another model. No release holds CR-581 without this
-CR, nor this CR without `models-command-and-editor`, stacked above it (the `chantier models`
+Builds on `foreman-model-without-asking` (CR-581, `depends.json`), merged into main on 2026-12-08
+(`e468ece6`): the `foreman` session role (`session_model` in `roles.yaml`, keys `model` and `effort`
+only), its `foreman:` line (`plugin_sessions.py`, `playbook/lines.py` `session_line`) and its rule on
+asking before another model. No release holds CR-581 without this CR, nor this CR without `models-command-and-editor`, stacked above it (the `chantier models`
 command and the board's list editor). The retro critic's CR sets no model: this CR delivers the
 critic's list.
 
@@ -53,6 +54,11 @@ critic's list.
     depends on it.
 21. A Copilot user's list accepts any well-formed identifier, in the catalog or not; a refusal at
     the start moves to the next entry; a typo shows only at the start.
+22. The Astra entry is `gpt-6.2-astra` only; `gpt-6-astra` is not added.
+23. An escalation with no usable model stops that unit: chantier says which models failed and asks
+    the user.
+24. A T3 Code user with none of the three families: stop, and the line also says that
+    `model: inherit` runs the parent's model.
 
 ## The shipped lists
 
@@ -83,10 +89,13 @@ change.
 Identifiers, as checked on 2026-12-08:
 
 - `claude-*` and `gemini-4-neon|carbon|hydrogen`: read from this machine's T3 Code
-  (`orchestrator_capabilities`).
+  (`orchestrator_capabilities`). Its `antigravity` provider also offers `claude-opus-5-5` and
+  `claude-sonnet-5-5`, so on this machine "Gemini only" is told by `--offered`, not by the provider.
+- `thought_level`, same read: `gemini-4-neon` and `gemini-4-hydrogen` take `low`, `medium`, `high`,
+  `xhigh`; `gemini-4-carbon` takes `low`, `medium`, `high`; all default to `high`.
 - `gpt-6.2-astra`: it exists as OpenAI's identifier (public web search naming OpenAI's models
-  page), and is the Copilot spelling the user gave. So it is the entry; no second Astra is listed.
-  It is not in `playbook/copilot-models.json`, which holds `gpt-6-astra`.
+  page), and is the Copilot spelling the user gave. It is the only Astra entry (point 22). It is not
+  in `playbook/copilot-models.json`, which holds `gpt-6-astra`.
 - `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-5.6-luna`: in `copilot-models.json`.
 - Not checked: any OpenAI identifier on T3 Code (the Codex provider is disabled here).
 
@@ -146,10 +155,14 @@ One function, used by `brief`, `playbook` and the board's Griller.
   - A skipped entry that the short list of `orchestrator_capabilities` may omit: the session looks
     it up with `search` and runs the command again.
 - `--offered` and `--provider` on another host are refused with one line.
-- No entry of a `model` list available:
-  `role "<role>": none of its models is available: <entries>; add one under hosts.<host>.roles.<role>.model`.
-  `brief` refuses with it (exit 2) and gives no prompt; `playbook` prints it. No entry of an
-  `escalation` list available stops no start: that line says so.
+- No entry of a `model` list available (only T3 Code can say so, from `--offered`):
+  `role "<role>": none of its models is available: <entries>; add one under hosts.t3code.roles.<role>.model, or set model: inherit there to run the parent's model`.
+  It is the same line for a shipped list and a user's. `brief` refuses with it (exit 2) and gives no
+  prompt; `playbook` prints it. When the list is instead used up by refusals at the start, the
+  parent's report on T3 Code ends with the same two ways out.
+- No entry of an `escalation` list available does not stop the role's ordinary start:
+  `escalation: none of its models is available: <entries>`. The unit stops when the escalation is
+  due (section 6).
 
 ### 3. `brief` gives each start
 
@@ -190,8 +203,8 @@ One function, used by `brief`, `playbook` and the board's Griller.
 
 ### 4. The other lines
 
-- `playbook` (`commands/rules.py`, `playbook/lines.py`): for every role, shipped or configured, the
-  chosen model, `next=`, `skipped=`, the escalation the same way, and the layer of a user list. It
+- `playbook` (`commands/rules.py`, `playbook/lines.py`, `plugin_sessions.py` for the `foreman:`
+  line): for every role, shipped or configured, the chosen model, `next=`, `skipped=`, the escalation the same way, and the layer of a user list. It
   takes `--offered` and `--provider` as above. `playbook --batch` prints the models and effort read
   live, and the agents, skills and tools as the batch opened with. The `fallback:` line is gone.
 - The `team:` lines of `take`, `round` and `handoff` (and a Driver's `Team:` line) keep agent,
@@ -237,12 +250,22 @@ true.
     reported as today;
   - the escalated start walks the `escalation:` list, skipping a model already tried;
   - list exhausted: stop and report each entry with its exact text;
+  - an escalation with no usable model (none offered, or each refused or already tried) stops that
+    unit: no start on the ordinary model or any other. It names each model with why it failed and
+    asks the user. A Driver: `handback <cr> blocked question: <role> escalation: no model can start: <model>: <why>; …`.
+    The stack driver: `msg steering anomaly` with the same text. The steering session puts the
+    question to the user; other units go on. A role that has no escalation at all keeps today's
+    rule (the usual route, note `no escalation on this host`, no stop);
   - said, never silent: the note `fallback: <role> on <model>; <model> refused|unavailable: <text>`
     and the user told afterwards, never asked first;
   - a later start runs `brief` again and so takes the first model again.
-- CR-581's rule (`chief-of-staff.md`, `concepts.md`, `foreman.md`): an entry of the role's `model`
-  or `escalation` list, shipped or the user's, taken in order, needs no question. A model outside
-  the list needs the user's yes to that role and that model.
+- CR-581's rule (`chief-of-staff.md` rule 6, `concepts.md`, "Starting an agent"): an entry of the
+  role's `model` or `escalation` list, shipped or the user's, taken in order, needs no question. A
+  model outside the list needs the user's yes to that role and that model.
+- CR-581's wording that reads `playbook` at a start now reads `brief`'s start block:
+  `chief-of-staff.md` rule 6 ("only with the model and effort of `playbook`'s `foreman:` line") and
+  its rule on an agent's prompt, `foreman.md` "Starting Drivers", `concepts.md` "Starting an agent"
+  and `topics/foreman-start.md` step 4.
 - `chief-of-staff.md`, its own session refused for a limit: it says the exact refusal, names no
   model and starts nothing. The Griller's and the board Griller's sessions never switch.
 - The Foreman ended by a limit restarts on the next entry of its list (`topics/foreman-start.md`,
@@ -271,7 +294,16 @@ true.
     none, or no such value: start without it and say one line;
   - `start-foreman`, `start-spec-writer`, `start-spec-critic`, `start-retro-critic`: the model of
     `brief`'s start block, no longer "when not `inherit`"; `start-spec-writer`'s roles gain
-    `griller`.
+    `griller`;
+  - `start-foreman` (CR-581's lines): "a bare id being Claude's" goes, as `brief` prints the pair; a
+    provider or model the host lacks moves to the next entry, not "start nothing"; a missing effort
+    option still starts nothing, as CR-581 says (`thought_level` counts as the effort option);
+  - `model-at-start`: "disabled or absent, stop and report" becomes the next entry of the list;
+  - a printed `inherit` runs the parent's model for every role (point 24): a Driver, spec role or
+    critic by `delegate_task` with no model, the Foreman by `t3_thread_launch` with no model, and a
+    worker by `delegate_task` with no model too. Today's "no `model`, the agent file's model runs"
+    for a worker (`start-driver`'s `Agent` way, `model-at-start`) applies only when no model is
+    printed (the user's own agent).
 - `claude-code.json`, `copilot.json`: every "only when `$CHANTIER playbook` printed one" becomes
   `brief`'s start block; `models` says the lists and, on Claude Code, Fable for the Retro critic.
 - `copilot.json`: `models` says the catalog names the known identifiers and a user's list may name
@@ -293,9 +325,15 @@ In `docs/agents-and-models.md`, also:
 - the **Effort** paragraph: the shipped `medium` is the Drivers', the Foreman's and the Retro
   critic's, on Claude Code and T3 Code;
 - the default-models paragraph: which roles run Opus 5.5, and that the Retro critic runs Fable 5.2;
+- what `inherit` means on T3 Code (section 7): the parent's model for a worker too;
 - the configuration check's paragraph ("it refuses an unknown role, key or model"): on Copilot a
   well-formed identifier outside GitHub's tables is accepted as written, a typo shows only at the
   start, and an ambiguous short name stays refused.
+
+`docs/proofs/t3code.md` records, dated 2026-12-08: the three trials of point 15 (`delegate_task`:
+`claudeAgent` with `claude-sonnet-5.5` ran `claude-sonnet-5-5`; `antigravity` with
+`claude-sonnet-5.5` and `claudeAgent` with `gpt-6.2-astra` refused with `model_unavailable`, the
+advertised models named) and the `thought_level` values listed above.
 
 ## Out of scope
 
@@ -320,7 +358,8 @@ In `docs/agents-and-models.md`, also:
     (`claude`, `copilot`);
   - the choice: all offered, Gemini only, OpenAI only, none; `<provider>/<model>`; `inherit`; no
     `--offered`; a `.` and `-` difference printing the offered spelling; `--provider` preferred;
-    the flags refused off T3 Code;
+    the flags refused off T3 Code; the none-available line names `model: inherit`; an escalation
+    list with nothing offered leaves the ordinary start and says so;
   - refusals: `fallback` present or `default`, empty list, duplicate, `inherit` in a list, a model
     unknown on Claude Code, a malformed or ambiguous one and `inherit` on Copilot;
   - on Copilot, a user's list with an identifier outside the catalog is accepted, printed as
@@ -330,7 +369,8 @@ In `docs/agents-and-models.md`, also:
     next `brief`; the prompt above `=== start` keeps its first line;
   - a batch record of the old shape reads;
   - the board view of a list, and the `fallback` field empty and its change refused;
-  - the shipped cards hold the new floor line and no `fallback` list wording.
+  - the shipped cards hold the new floor line, no `fallback` list wording and the stop on an
+    escalation with no usable model.
   The `fallback` tests (`test_board_config_fallback.py` and the others) are replaced.
 - Host and default matrix, `playbook` and one `brief` start block quoted from the worktree:
 
@@ -342,7 +382,8 @@ In `docs/agents-and-models.md`, also:
 | T3 Code, OpenAI only | OpenAI column | replaces it |
 | Copilot | today's models, lists of one | replaces it; ids outside the catalog accepted; generic entries marked; own agent with a model refused |
 
-- On T3 Code, one real start of a Gemini worker or Driver from a `brief` start block, the model read
+- On T3 Code, one real start of a Gemini worker or Driver from a `brief` start block (with
+  `--offered` naming Gemini pairs only), the model read
   back by `model-ran-on` (`providerInstanceId`, `model`, `executedModel`; `executedModel` was `null`
   on Antigravity, `docs/proofs/t3code.md`, so a `null` leaves only the recorded `model`, said as
   such). The start passes `thought_level`; nothing reads it back, so the PR quotes the call.
@@ -353,4 +394,8 @@ In `docs/agents-and-models.md`, also:
 - The Models tab against the view's data.
 - Known gaps for the PR: OpenAI identifiers never seen on T3 Code, nor any Copilot or OpenAI
   provider there; no real limit refusal seen; the applied `thought_level` is not read back; no
-  Copilot start of an identifier outside the catalog was tried, so its refusal text is unseen.
+  Copilot start of an identifier outside the catalog was tried, so its refusal text is unseen; no
+  Gemini batch (Foreman, Driver, then its workers) was run, unless one was seen, then said with its
+  date; the board Griller's T3 Code list has no effect today (`board/griller_host.py` runs Claude
+  Code only and refuses on T3 Code); no `inherit` worker was started by `delegate_task` from a
+  Driver, unless one was seen.

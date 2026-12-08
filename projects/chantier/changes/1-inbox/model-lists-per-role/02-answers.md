@@ -57,3 +57,16 @@ For the writer: rewrite `03-change-spec.md` to match points 11 to 20. The second
 21. model-lists-Q15: **A Copilot model outside the catalog.** A: a user's list accepts any well-formed identifier; a refusal at the start moves to the next entry; a typo shows only at the start (2026-12-08).
 
 For the writer: apply point 21.
+
+## Answers after the spec critic's second pass (2026-12-08)
+
+22. model-lists-Q16: **Astra entries.** B: `gpt-6.2-astra` only; `gpt-6-astra` is not added.
+23. model-lists-Q17: **Escalation with no usable model.** A: that unit stops, chantier says which models failed and asks the user.
+24. model-lists-Q18: **A T3 Code user with none of the three families.** A: stop, and the line also says that `model: inherit` runs the parent's model.
+
+## Spec-critic fixes of the second pass (apply each, or say why not)
+
+- F5. Known gaps: no Gemini batch (Foreman, Driver, then its workers) was run unless one was seen; the board Griller's T3 Code list has no effect today (`board/griller_host.py`).
+- F6. The PR records the point 15 trials and the `thought_level` listing, dated, in `docs/proofs/t3code.md`.
+
+For the writer: apply points 22 to 24, F5 and F6. CR-581 (`foreman-model-without-asking`) merged into main on 2026-12-08: read the code at that head.
