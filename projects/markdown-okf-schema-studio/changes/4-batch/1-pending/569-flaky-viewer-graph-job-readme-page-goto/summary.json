@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "viewer-graph: the site layout test sends no request off its server",
+  "summary": "Specified: siteLayout.browser.test.ts aborts every request not to its 127.0.0.1 server before goto, so README badges cannot time out viewer-graph. No timeout, retry or assertion change; videoGallery test checked, loads nothing outside, unchanged. Test-only. One open question for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "0e903b4a0d59662795f8b6d2b8c57ef7f4c7bd82d462e2d31e3342a4f81e33e4",
+    "02-answers.md": "d3e766fd0fbdce234209f4b854a9af6e218c97149e91e4f0f7dff71f5077d514",
+    "03-change-spec.md": "c9e1e9a1a6a0a3c31ff18a860985185de964258fbc60a5b7d521937bf4016319",
+    "intake/request.md": "0c61e1c3abbad70920856a0c4a9181a61f55df2db4c6be6e3c7aa3ed7c5d5db6"
+  },
+  "summarized": "2026-12-08T06:22:18Z"
+}

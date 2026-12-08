@@ -14,3 +14,4 @@ Chief of Staff:
 3. `test/site/videoGallery.browser.test.ts` (about line 111) also waits for `networkidle`: apply the
    same rule there only if its page loads outside resources; say what was found.
 4. Test-only change.
+5. Writer question (check in the committed test that requests were aborted): no, leave the specification as it is; the local evidence runs prove the route.
