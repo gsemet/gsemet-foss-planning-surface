@@ -9,7 +9,8 @@ On a Windows development machine, several real VS Code window suites failed or p
 | Scroll sync, standalone export and outside-root link steps fail; two "must remain blocked" checks pass even with the file open | VS Code spells the drive letter in lower case, Node in upper case | Fixed (test fault): paths compare through one helper |
 | Scroll sync: the Anchor button can be found enabled | The test did not wait for the preview page to start | Fixed (test fault), shown with an injected slow page start, not seen naturally |
 | Real input: "Timed out waiting for the first block to reach the buffer" | A new empty file takes CRLF on Windows; the test expected LF | Fixed (test fault) |
-| `EPERM` or `ENOTEMPTY` while removing temporary folders | Windows releases files late | Fixed: removals retry, and a removal error is added to the suite's failure instead of replacing it |
+| `EPERM` while removing the folders of a timed-out launch | Windows releases files late | Fixed: removals retry, and a removal error is added to the suite's failure instead of replacing it |
+| Intermittent `ENOTEMPTY` while removing suite fixtures | Seen before, not reproduced here | Same retries added; not proven fixed |
 | Reload suite used `/tmp` | Not a Windows path | Fixed: it uses the short temporary root |
 | Hang watchdog, run-end and check-runner tests time out under load | The work is correct but late | Fixed for those test files; see "Known gaps" for a whole check under very heavy load |
 
@@ -22,7 +23,10 @@ isSameFilePath(editor.document.uri.fsPath, filePath);
 
 - `test/shared/pathIdentity.ts`: says whether two paths name the same file on a platform; used wherever a VS Code path is compared with a path built by Node.
 - `test/shared/removeFolders.ts`: folder removal with retries, used for launch folders and several suite fixtures.
-- Longer limits where only slowness was shown: the Windows process list may take 60 s (was 20 s), the hang dump 3 minutes on Windows (was 60 s), and each command of the check-runner tests 600 s (was 120 s). Without added load one of these commands takes about 4 s; with 64 busy processes on 16 logical CPUs one took 261 s.
+- Longer limits where only slowness was shown, measured with 64 busy processes added on 16 logical CPUs:
+  - Windows process list: 60 s (was 20 s). Without added load the test that reads it takes 2.5 s; under load it was cut at the 20 s limit, and with the new limit it passed in 16.6 s.
+  - Whole hang dump on Windows: 3 minutes (was 60 s), so that the steps of a dump, the longer process list included, fit in it. Under load one test that writes a dump took 34.8 s with the old limits; no dump near 3 minutes was measured.
+  - Each command of the check-runner tests: 600 s (was 120 s). Without added load one command takes about 4 s; under load one took 261 s.
 - Tests that only need a process list now get a made-up one.
 
 ## Impacts
@@ -44,9 +48,17 @@ Grade: 1. Test and harness code only.
 - [ ] Review
 - [ ] CI green
 
+## Autonomous decisions
+
+Taken by agents, not by the project owner:
+
+- Added to the scope: diagnosing the Anchor button failure, retrying the fixture removals, and adding a removal error to the suite's failure instead of replacing it.
+- Raising the three limits above, instead of changing how these tests run processes.
+- Not raising further limits to make a whole `just check` pass under 64 added busy processes.
+
 ## Known gaps
 
-- A whole `just check` with 64 added busy processes still fails after about 2 hours: other timeouts in the check-runner and visual-scope tests, one watchdog test, three speed budgets and one process that could not start. The three test files that were reproduced under that load pass there.
+- A whole `just check` with 64 added busy processes still fails after about 2 hours: 6 check-runner tests past the new 600 s limit, 3 visual-scope tests past their own limit, one watchdog test, three speed budgets and one process that could not start. The three reproduced test files passed under that load only when run on their own.
 - The extension's frontmatter name index can walk the top folders of `/tmp`: not addressed here.
 - "Extension host unresponsive with the whole temporary folder as workspace folder": not verified, not addressed here.
 - Some other suites still remove their folders without retries.
