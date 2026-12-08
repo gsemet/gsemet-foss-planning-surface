@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "chantier models command and the board's model list editor",
+  "summary": "Specified, stacked above CR-584: chantier models reads and sets each role's model and escalation lists (--host required to set, --reset to remove; surface project file, else the repo's root chantier.yaml); the board adds, removes and reorders them; API stays protocol 1. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6fa49dffccda129f2ec70e611ab1d66b7c6dcc11615882f442193f8e0b0e047f",
+    "02-answers.md": "f366242b79b722bcde60ca0747ef332dd3476bee97bc05c3314661478b91d976",
+    "03-change-spec.md": "bfc442ce671873f1a424b2f32a70f03950face0b4ac62eca5aaa1186c8cd6c99",
+    "intake/request.md": "4da1dc31f1197c8d7a401daeb838e66cd5928e3614c2ffad14f9f9104311ac30"
+  },
+  "summarized": "2026-12-08T20:59:25Z"
+}

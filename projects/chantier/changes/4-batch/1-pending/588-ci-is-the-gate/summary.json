@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Let CI be the pre-push gate, with a Windows dry-run job",
+  "summary": "A project may make the PR's CI its pre-push gate; chantier does: its CR Driver no longer runs just check or the eval dry run before the first push, so a red may show after the PR exists. The shipped default keeps the run. CI gains a Windows eval-dry-run job. Long gate and just mod unchanged.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "dd17509b1e54a0cc0d807a899279535355aa0ce410d8e8bf73e86dd623e3b942",
+    "02-answers.md": "420aa5fec8688ff48e2502375108e35d8006e18f24dcdda6d0e8390de77df5b7",
+    "03-change-spec.md": "e9c123d0313548f196f17b9b6ba2916384c4f64b3f2a3a94a6515926e3259797",
+    "intake/request.md": "88ae211c67a0315286d7f3f99cc0f2ca97fb18da27c893f84a810e23ec91445d"
+  },
+  "summarized": "2026-12-08T20:58:56Z"
+}

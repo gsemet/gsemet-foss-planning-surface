@@ -1,0 +1,10 @@
+Head 51e4d8eb96550e7c4693f514d64749296ff1e56c
+just test --collect-only [--splits 2 --group N --splitting-algorithm least_duration]
+all: ids=3889 sha256=268be5c54fd10d2537465b992e95b581d550cddcf4b4282cbc09ba84e173b533
+3889 tests collected in 1.79s
+g1: ids=1945 sha256=54540b55bb3af2faf5556717638c522e74f8f52ed562a8dca9aa129ebed46855
+1945/3889 tests collected (1944 deselected) in 1.79s
+g2: ids=1944 sha256=d9d36a555003654e33df6db91bc77d7573be60648e90e7e37e0c598656ffb33b
+1944/3889 tests collected (1945 deselected) in 1.63s
+common ids g1/g2: 0; missing from union: 0; extra in union: 0; union == unsplit: True
+group 1 and group 2 listed again under PYTHONHASHSEED 101 and 9999: same ids in the same order
