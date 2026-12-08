@@ -8,3 +8,18 @@ Short name: `no-pr`
 Spec critic: yes, it changes the CR lifecycle and what the CLI refuses.
 
 Destination: running batch batch-34.
+
+5. no-pr-Q3: **How a CR may open no PR.** A (2026-12-08, "La spec le dit"): the specification says so and the Driver passes `--no-pr`; the CLI refuses a branch with commits of its own; the user's acceptance is the check.
+6. no-pr-Q4: **Findings.** A: the Chief of Staff lists them and files the ones the user keeps.
+7. no-pr-Q5: **Cleanup.** A, "Retirer si vide": a done CR's worktree and branch are removed with the merged CRs' at the batch's end, without `--force`; with a commit of their own they are kept and named in a `kept:` line.
+8. no-pr-Q6: **`triage --done` on an item with a branch or a PR.** A: it refuses while the branch holds unmerged commits or a PR is recorded.
+9. no-pr-Q7: **Diagrams.** A: this CR updates the lifecycle and folder diagrams of the docs, on top of CR-583 (diagrams-retro-loop).
+10. no-pr-Q8: **CR-580 meanwhile.** A, "La garer": the Foreman parked it on 2026-12-08, waiting for the merge of this CR's PR; it is then taken back (on top of the stack) and ended with this capability. This replaces answer 3's "on hold, in the stack".
+
+## Spec-critic fixes for the writer (apply each, or say why not)
+
+1. "CR-580 once this is merged" and the grill's CR-580 decision: follow answer 10; a head that moves at the take-back needs a new `VERIFIED`.
+2. Section D: each filed item names the CR number or slug and the file's path inside the CR folder, not "the archived file" (it does not exist until `close`).
+3. Evidence: the accepted path (hand-back, accept, `3-done`, `close`, cleanup) goes to `just scenario`, with its line in the scenario README's coverage list; `tests/` keeps refusals and readers (`AGENTS.md`, Tests).
+4. Say that a CR with no PR gets no archive copy in the code repository, whatever `Archive in the PR` says, and that `delivery.md` records it.
+5. Out of scope: remove the claim that another CR of batch-34 redraws the new end (answer 9).

@@ -64,15 +64,17 @@ Developers get two recipes; agents working on one step of a change wait less for
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New tests `test_changed_tests.py` at `58c3cb4` (the script they call is new)
+- [x] Local gates at `58c3cb4`: `just check` passes (3865 passed, 39 skipped, Windows)
 - [ ] Evidence: selection lists compared, a red test and an unknown base exit non-zero, recipes under Windows PowerShell
-- [ ] Review
+- [x] Review: approved at `58c3cb4`
 - [ ] Verified
 - [ ] CI green
 
 ## Internal references
 
 CR-586 targeted-tests
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 </details>
