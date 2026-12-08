@@ -1,0 +1,7 @@
+test: stop three tests from failing at random and explain two others
+
+A Restricted Mode save, a relative link and the clip kit's temporary folder
+no longer make a run fail for reasons in the tests themselves. The two other
+intermittent failures now report what they saw.
+
+Assisted-by: Claude:Sonnet-5.5
