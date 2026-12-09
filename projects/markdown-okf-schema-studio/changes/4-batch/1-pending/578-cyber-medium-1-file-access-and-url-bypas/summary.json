@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Close the file-access and URL bypasses of cyber group 1 (MEDIUM)",
+  "summary": "Spec revised with Q5-Q8 and the critic fixes: page splices fixed only if a replay through the shipped pipeline reaches the page; visible !define refusals, defines across the include tree; PATH-only java/plantuml lookup under restricted reads; schema $ref confined. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ca43d5c2a290e6c5b769fbe2f18828ac77de3acf205700daf73960f64bc71be2",
+    "02-answers.md": "96143773593520560f9779686fd8db7552f61a85cf4cf868a706fde64b67b259",
+    "03-change-spec.md": "ca212d4c833fb9cd4e96ae10803f7a133fec789d70023941741b301dfcce712d",
+    "intake/request.md": "9723f2d92a9d5138d2a52069433f28d3cdaca39f70573b3b1a6c4c85d8522183"
+  },
+  "summarized": "2026-12-09T12:32:16Z"
+}
