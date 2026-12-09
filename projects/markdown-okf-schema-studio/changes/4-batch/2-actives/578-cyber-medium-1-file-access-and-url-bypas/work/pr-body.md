@@ -4,7 +4,7 @@ A document opened in the Studio must not read a file it should not reach, or put
 
 ## Deliverables
 
-Replay of the page-splice vectors through the shipped pipeline (parse5 8.1.1 from the lock file), parent and head alike: the 6 vectors of the spec (a `<meta>` content holding `</head>`, `<body>` or `</body>` plus `<img>`; a head comment holding `</head>` or `<body>`; a trailing comment holding `</body>`) and 5 more (attribute values and inline or multi-line comments) give no `<img>` element, one accessibility style last in the head, the toolbar first in the body and the runtime scripts last in the body. None reaches the page, so the four splices are unchanged and guarded by end-to-end tests that also pass on the previous code.
+Replay of the page-splice vectors through the shipped pipeline (parse5 8.1.1 from the lock file), parent and head alike: the 6 vectors of the spec (a `<meta>` content holding `</head>`, `<body>` or `</body>` plus `<img>`; a head comment holding `</head>` or `<body>`; a trailing comment holding `</body>`) and 5 more (attribute values and inline or multi-line comments) give no `<img>` element, one accessibility style last in the head, the toolbar first in the body and the runtime scripts last in the body. None reaches the page, so the four splices are unchanged and guarded by page-build tests that also pass on the previous code.
 
 ```mermaid
 flowchart LR
