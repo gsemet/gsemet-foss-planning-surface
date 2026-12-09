@@ -1,0 +1,4 @@
+ok audit-help-call: help reads with no epoch pass [C9]; a real `agents set` after them, and one whose quoted text holds `--help`, fail it
+(took 101 s)
+dry run: 1 of 1 cases as expected
+exit 0

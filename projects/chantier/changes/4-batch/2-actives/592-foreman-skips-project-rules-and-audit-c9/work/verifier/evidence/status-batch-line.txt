@@ -1,0 +1,1 @@
+2:batch: shape stack; slots 4/4; steering Foreman; rounds 3 (CR-580 4); budget none (spent at least $127.72); long gate owed: none; merges: the user; floor: C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-592/skills/chantier/references/floor.md (after a compaction, run your brief again)

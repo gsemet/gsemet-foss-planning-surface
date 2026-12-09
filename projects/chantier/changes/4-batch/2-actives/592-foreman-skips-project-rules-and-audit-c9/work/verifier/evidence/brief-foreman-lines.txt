@@ -1,0 +1,3 @@
+9:- Run `$CHANTIER rules` and read what it lists, then `$CHANTIER status`; send `ready` (`$CHANTIER host message-chief`).
+59:Repository: C:/Users/gaeta/Projets/chantier
+60:project rules (above this card): $CHANTIER rules
