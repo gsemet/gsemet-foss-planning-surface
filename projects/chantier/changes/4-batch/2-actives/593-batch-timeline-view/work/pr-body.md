@@ -55,7 +55,7 @@ Grade: 1. A new tab and a new `timeline` field in the board state; the other tab
 
 ## Impacts
 
-A new Timeline tab on the Batch page; nothing else changes. No screenshot yet (see Known gaps).
+A new Timeline tab on the Batch page; nothing else changes. The screenshot in `docs/web-board/batch-timeline-pc.png` shows the Timeline on the demo batch at desktop width.
 
 ## Test plan
 
