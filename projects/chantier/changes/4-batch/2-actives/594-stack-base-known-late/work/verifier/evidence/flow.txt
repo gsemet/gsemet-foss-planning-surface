@@ -138,3 +138,89 @@ $ chantier phase CR-103 rebase --lease 1
 ok
 chain base: chantier/batch-01/cr-101-cr-a
 [exit 0]
+$ chantier next CR-103 --lease 1
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-103; then the long gate (`gate CR-103 ok --lease 1`)
+[exit 0]
+$ chantier gate CR-103 ok --lease 1
+pass python -c pass at c576c63
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p\.agents\changes\4-batch\2-actives\103-cr-c\work\gates\20261209-121448.log
+next: `push CR-103 --lease 1` (origin/chantier/batch-01/cr-103-cr-c is not pushed)
+[exit 0]
+$ chantier push CR-103 --lease 1
+pushed chantier/batch-01/cr-103-cr-c at c576c63 (new branch on origin)
+next: open the PR, then `ship CR-103 <pr link> --lease 1`
+[exit 0]
+$ chantier stack CR-101 CR-103 CR-102
+stack order: CR-101 → CR-103 → CR-102
+[exit 0]
+
+## 7. moved: A amended and pushed (not shipped), C rebased onto A's new tip
+A new tip 9570cddce0939884dc45d9964bedb8b6673e233c (recorded still bd0bfc7)
+hint: use --reapply-cherry-picks to include skipped commits
+hint: Disable this message with "git config set advice.skippedCherryPicks false"
+C head: df60c3094bb52110261720618f99d8b123ca1df8
+$ chantier note CR-103 x --lease 1
+ok
+off chain: CR-101's branch moved since its last ship (bd0bfc7 -> 9570cdd): it ships first; ship refuses until then (help retake-stack)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier next CR-103 --lease 1
+next: wait for CR-101's ship
+[exit 0]
+$ chantier stack CR-101 CR-103 CR-102
+stack order: CR-101 → CR-103 → CR-102
+[exit 0]
+$ chantier ship CR-103 https://forge.invalid/acme/demo/pull/3 --lease 1
+error: CR-103: CR-101's branch moved since its last ship (bd0bfc7 -> 9570cdd): it ships first, then ship again; nothing recorded
+[exit 2]
+
+## 8. the stack moving during a gate: order A C B (B under C, which has no recorded head: B on the chain); gate 'mv' runs 'stack CR-101 CR-102 CR-103'
+$ chantier note CR-102 before --lease 1
+ok
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier gate CR-102 mv --lease 1
+FAIL uv run --no-sync --project C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594 chantier --project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p stack CR-101 CR-102 CR-103 --batch batch-01 (exit 2) at 56c9b94
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p\.agents\changes\4-batch\2-actives\102-cr-b\work\gates\20261209-121621.log
+gate CR-102 branch chantier/batch-01/cr-102-cr-b head 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+$ uv run --no-sync --project C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594 chantier --project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p stack CR-101 CR-102 CR-103 --batch batch-01  [mv]
+error: unknown batch batch-01
+result: FAIL uv run --no-sync --project C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594 chantier --project C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p stack CR-101 CR-102 CR-103 --batch batch-01 (exit 2) at 56c9b94
+next: the long gate failed at 56c9b94: fix it in a new round (`round CR-102 --lease 1`)
+[exit 4]
+-- retry with the stack call run in the scratch project's folder:
+$ chantier stack
+the stack of batch batch-01: CR-101 → CR-103 → CR-102
+CR-101 working, PR draft not read (#1) worktree C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-cr-a base origin/main PR https://forge.invalid/acme/demo/pull/1 head bd0bfc7 restack: none
+CR-103 working worktree C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-103 branch chantier/batch-01/cr-103-cr-c base chantier/batch-01/cr-101-cr-a PR none head - restack: none
+CR-102 working worktree C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-cr-b base chantier/batch-01/cr-103-cr-c PR none head - restack: none
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier gate CR-102 mv --lease 1
+pass python -c "import subprocess; raise SystemExit(subprocess.call(['uv','run','--no-sync','--project','C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594','chantier','stack','CR-101','CR-102','CR-103','--batch','batch-01'], cwd=r'C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p'))" at 56c9b94
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p\.agents\changes\4-batch\2-actives\102-cr-b\work\gates\20261209-121644.log
+next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
+[exit 0]
+$ chantier stack
+-- that gate's log (no off chain line at the start):
+gate CR-102 branch chantier/batch-01/cr-102-cr-b head 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+$ python -c "import subprocess; raise SystemExit(subprocess.call(['uv','run','--no-sync','--project','C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594','chantier','stack','CR-101','CR-102','CR-103','--batch','batch-01'], cwd=r'C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p'))"  [mv]
+stack order: CR-101 → CR-102 → CR-103
+send to the steering session: [foreman→driver CR-102] note rebase: stacked on CR-101
+result: pass at 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+-- order now:
+the stack of batch batch-01: CR-101 → CR-102 → CR-103
+
+## 9. a failing gate, B off chain: the end line on a failure, exit code unchanged
+$ chantier gate CR-102 bad --lease 1
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+FAIL python -c "raise SystemExit(1)" (exit 1) at 56c9b94
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p\.agents\changes\4-batch\2-actives\102-cr-b\work\gates\20261209-121703.log
+gate CR-102 branch chantier/batch-01/cr-102-cr-b head 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+$ python -c "raise SystemExit(1)"  [bad]
+result: FAIL python -c "raise SystemExit(1)" (exit 1) at 56c9b94
+next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
+[exit 4]
