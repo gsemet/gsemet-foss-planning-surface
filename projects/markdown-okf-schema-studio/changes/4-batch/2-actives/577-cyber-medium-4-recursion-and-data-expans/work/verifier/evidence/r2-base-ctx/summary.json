@@ -1,0 +1,51 @@
+{
+ "ctx-3": {
+  "ok": true,
+  "ms": 49,
+  "len": 1322,
+  "sha": "60d9c047f9c1f6d2",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "ctx-50": {
+  "ok": true,
+  "ms": 53,
+  "len": 8655,
+  "sha": "1cb6c33323c74776",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "ctx-254": {
+  "ok": true,
+  "ms": 205,
+  "len": 40863,
+  "sha": "81ead137215f32bf",
+  "dsha": "f02f2555a6636d92",
+  "diagnostics": [
+   "truncated-depth: Cut content nested too deeply for the preview.",
+   "truncated-depth: Cut content nested too deeply for the preview."
+  ]
+ },
+ "ctx-255": {
+  "ok": true,
+  "ms": 184,
+  "len": 40863,
+  "sha": "aff6ffc4d9204e70",
+  "dsha": "f02f2555a6636d92",
+  "diagnostics": [
+   "truncated-depth: Cut content nested too deeply for the preview.",
+   "truncated-depth: Cut content nested too deeply for the preview."
+  ]
+ },
+ "ctx-256": {
+  "ok": true,
+  "ms": 189,
+  "len": 40863,
+  "sha": "d803c692632e3cb8",
+  "dsha": "f02f2555a6636d92",
+  "diagnostics": [
+   "truncated-depth: Cut content nested too deeply for the preview.",
+   "truncated-depth: Cut content nested too deeply for the preview."
+  ]
+ }
+}

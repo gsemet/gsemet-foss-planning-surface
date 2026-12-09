@@ -1,0 +1,42 @@
+{
+ "single-loop": {
+  "ok": true,
+  "ms": 276,
+  "len": 1471,
+  "sha": "bc86223ad1a23173",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "single-loop-data": {
+  "ok": true,
+  "ms": 6,
+  "len": 1643,
+  "sha": "e436e037868484c0",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "single-loop-flow": {
+  "ok": true,
+  "ms": 4,
+  "len": 1326,
+  "sha": "9ca1926c98265954",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "single-loop-flow-data": {
+  "ok": true,
+  "ms": 4,
+  "len": 1586,
+  "sha": "0d59528f7501fb15",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "multi-loop": {
+  "ok": true,
+  "ms": 3,
+  "len": 1340,
+  "sha": "796614027aa0745b",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ }
+}

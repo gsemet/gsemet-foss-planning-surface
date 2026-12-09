@@ -1,0 +1,284 @@
+<html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src vscode-webview://csp data:; style-src vscode-webview://csp 'nonce-NONCE'; font-src vscode-webview://csp; media-src vscode-webview://csp; script-src vscode-webview://csp 'nonce-NONCE'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><style nonce="NONCE" data-sphinx-preview-accessibility>@import url("webview:/C:%5CUsers%5C<USER>%5CProjets%5Cmarkdown-okf-schema-studio.worktrees%5Cverify577-base2%5Cout%5Cbundle%5Cpreview.css");:root { --sphinx-preview-content-max-width: 960px; }</style></head><body><main id="sphinx-myst-preview-content" tabindex="-1" aria-label="Markdown OKF-Schema Studio preview content"><h1 data-line="1" data-end-line="1" dir="auto">Markdown OKF-Schema Studio</h1>
+<p data-line="3" data-end-line="3" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\logo.png" alt="Markdown OKF-Schema Studio logo"></p>
+<p data-line="5" data-end-line="5" dir="auto"><a href="https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml" data-sphinx-preview-navigation="https://github.com/gsemet/markdown-okf-schema-studio/actions/workflows/ci.yml"><img alt="CI"></a> <a href="https://github.com/gsemet/markdown-okf-schema-studio/releases" data-sphinx-preview-navigation="https://github.com/gsemet/markdown-okf-schema-studio/releases"><img alt="Latest release"></a> <a href="#" data-sphinx-preview-navigation="LICENSE"><img alt="License"></a></p>
+<p data-line="7" data-end-line="7" dir="auto"><a href="https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-schema-studio" data-sphinx-preview-navigation="https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-schema-studio">VS Code Marketplace</a> | <a href="https://open-vsx.org/extension/GaetanSemet/markdown-okf-schema-studio" data-sphinx-preview-navigation="https://open-vsx.org/extension/GaetanSemet/markdown-okf-schema-studio">Open VSX</a> | <a href="https://gsemet.github.io/markdown-okf-schema-studio/gallery.html" data-sphinx-preview-navigation="https://gsemet.github.io/markdown-okf-schema-studio/gallery.html">Screenshot report/gallery</a> | <a href="https://gsemet.github.io/markdown-okf-schema-studio/videos.html" data-sphinx-preview-navigation="https://gsemet.github.io/markdown-okf-schema-studio/videos.html">Videos</a> | <a href="https://gsemet.github.io/markdown-okf-schema-studio/requirements/" data-sphinx-preview-navigation="https://gsemet.github.io/markdown-okf-schema-studio/requirements/">Requirements</a></p>
+<p data-line="9" data-end-line="14" dir="auto">Markdown OKF-Schema Studio is a visual Markdown editor for VS Code. You read a clean rendered
+page and click any block to edit its source. It renders <a href="https://commonmark.org/" data-sphinx-preview-navigation="https://commonmark.org/">CommonMark</a>,
+<a href="https://github.github.com/gfm/" data-sphinx-preview-navigation="https://github.github.com/gfm/">GitHub Flavored Markdown</a>,
+<a href="https://myst-parser.readthedocs.io/" data-sphinx-preview-navigation="https://myst-parser.readthedocs.io/">Sphinx MyST</a>,
+<a href="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md" data-sphinx-preview-navigation="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md">OKF</a> and
+<a href="https://github.com/gsemet/okf-schema" data-sphinx-preview-navigation="https://github.com/gsemet/okf-schema">OKF-Schema</a>.</p>
+<aside class="admonition tip simple" data-okf-github-alert="true" data-line="16" data-end-line="17"><p class="admonition-title" data-okf-generated-title="" dir="auto">Tip</p><p data-line="17" data-end-line="17" dir="auto">See what’s new in the <a href="https://github.com/gsemet/markdown-okf-schema-studio/releases/latest" data-sphinx-preview-navigation="https://github.com/gsemet/markdown-okf-schema-studio/releases/latest">latest release notes</a>.</p></aside>
+<aside class="admonition note simple" data-okf-github-alert="true" data-line="19" data-end-line="20"><p class="admonition-title" data-okf-generated-title="" dir="auto">Note</p><p data-line="20" data-end-line="20" dir="auto">You can follow <a href="https://x.com/gsemetfr" data-sphinx-preview-navigation="https://x.com/gsemetfr">my X account</a> where I mainly talk about Agentic Development.</p></aside>
+<p data-line="22" data-end-line="22" dir="auto"><strong>One-minute demo</strong></p>
+<p data-line="24" data-end-line="24" dir="auto"><a href="https://github.com/user-attachments/assets/770e80d6-4530-4704-b588-e940ba189330" data-sphinx-preview-navigation="https://github.com/user-attachments/assets/770e80d6-4530-4704-b588-e940ba189330">https://github.com/user-attachments/assets/770e80d6-4530-4704-b588-e940ba189330</a></p>
+<p data-line="26" data-end-line="26" dir="auto"><strong>Example of complex Markdown rendering</strong></p>
+<p data-line="28" data-end-line="28" dir="auto"><a href="#" data-sphinx-preview-navigation="images/readme/release-showcase.png"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\release-showcase.png" alt="A long Cream page in Auto width: figure, tables, a wide table breaking out of the column, a chart and a diagram"></a></p>
+<h2 data-line="30" data-end-line="30" dir="auto">Why Markdown OKF-Schema Studio?</h2>
+<aside class="admonition important simple" data-okf-github-alert="true" data-line="32" data-end-line="47"><p class="admonition-title" data-okf-generated-title="" dir="auto">Important</p><p data-line="33" data-end-line="34" dir="auto">TL;DR: I love <a href="https://mystmd.org/" data-sphinx-preview-navigation="https://mystmd.org/">MyST</a>. It is underrated, it allows complex Markdown
+structures, and LLMs know it very well.</p><p data-line="36" data-end-line="39" dir="auto">I also use <a href="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md" data-sphinx-preview-navigation="https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md">OKF bundles</a>
+a lot, and I added JSON Schema validation to them with
+<a href="https://github.com/gsemet/okf-schema" data-sphinx-preview-navigation="https://github.com/gsemet/okf-schema">OKF-Schema</a>, so I needed an elegant way to view their
+front matter.</p><p data-line="41" data-end-line="45" dir="auto">With the rise of agentic coding, I also review Markdown documents all day long, and it strains
+the eyes. HTML artifacts (asking the agent to generate HTML) are not collaborative: you cannot
+annotate them.
+In one sentence: I need (and hopefully many others do too) a beautiful, rich and collaborative
+surface between me and my agents.</p><p data-line="47" data-end-line="47" dir="auto">And I wanted Mermaid, PlantUML, Vega-Lite, tables and rich admonitions.</p></aside>
+<aside class="admonition note simple" data-okf-github-alert="true" data-line="49" data-end-line="51"><p class="admonition-title" data-okf-generated-title="" dir="auto">Note</p><p data-line="50" data-end-line="51" dir="auto">The Markdown rendering and editing experience of Obsidian is nice, but I hate having to work
+through a “vault” and to install a plugin for everything.</p></aside>
+<h3 data-line="54" data-end-line="54" dir="auto">Markdown is the natural language of coding agents</h3>
+<p data-line="56" data-end-line="58" dir="auto">LLMs love Markdown. It is an ideal format for collaborating on documents.
+But plain Markdown lacks rich capabilities such as structured grids and columns,
+so we usually end up asking the agent for an HTML specification instead.</p>
+<p data-line="60" data-end-line="60" dir="auto">And we lose collaboration instantly.</p>
+<h3 data-line="62" data-end-line="62" dir="auto">Highest respect for the raw Markdown</h3>
+<p data-line="64" data-end-line="66" dir="auto">Edits touch only the block you change, in one undo step.
+This editor never rewraps or reformats the rest of the file,
+so edits stay small and the diff stays clean.</p>
+<p data-line="68" data-end-line="68" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\docs\demo-video\clips\table-anchors\table-anchors.gif" alt="Drag a row or a column by its handle. The raw table follows, each cell keeps its spacing"></p>
+<h3 data-line="70" data-end-line="70" dir="auto">Edit MyST visually</h3>
+<p data-line="72" data-end-line="73" dir="auto">Sphinx MyST is an awesome but underrated Markdown extension
+that gives just the right amount of structure to Markdown documents:</p>
+<ul data-line="75" data-end-line="79">
+<li data-line="75" data-end-line="75" dir="auto">
+<p data-line="75" dir="auto">grids, columns</p>
+</li>
+<li data-line="76" data-end-line="76" dir="auto">
+<p data-line="76" dir="auto">admonitions</p>
+</li>
+<li data-line="77" data-end-line="77" dir="auto">
+<p data-line="77" dir="auto">figures</p>
+</li>
+<li data-line="78" data-end-line="79" dir="auto">
+<p data-line="78" dir="auto"><code>{list-table}</code></p>
+</li>
+</ul>
+<p data-line="80" data-end-line="81" dir="auto">Here is an example of edition on a MyST documentation,
+that will be later published on ReadTheDocs for instance:</p>
+<p data-line="83" data-end-line="83" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\showcase-myst-edit.png" alt="Editing a MyST admonition while the card grid and figure stay rendered"></p>
+<p data-line="85" data-end-line="85" dir="auto">The slash menu inserts a whole MyST structure, a card grid for instance:</p>
+<p data-line="87" data-end-line="87" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\docs\demo-video\clips\slash-menu-grid\slash-menu-grid.gif" alt="Type /grid in a block to insert a card grid. A MyST card grid, rendered in place"></p>
+<p data-line="89" data-end-line="89" dir="auto">A figure’s options are changed in one form, with no directive syntax to remember:</p>
+<p data-line="91" data-end-line="91" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\docs\demo-video\clips\figure-editor\figure-editor.gif" alt="Edit figure opens one form for the whole figure. Apply writes the options into the file"></p>
+<p data-line="93" data-end-line="96" dir="auto"><code>{versionadded}</code>, <code>{versionchanged}</code> and <code>{deprecated}</code> get their title (“Added in version 0.47”),
+a standalone <code>{card}</code> shows its <code>:header:</code> and <code>:footer:</code>, and a <code>{tab-set}</code> becomes a tab bar with
+one panel at a time: click a tab, or move with the arrow keys, Home and End. In edit mode each tab
+item is a block of its own.</p>
+<table data-line="98" data-end-line="100">
+<thead>
+<tr data-okf-marker-line="98">
+<th dir="auto">Cream</th>
+<th dir="auto">Dark</th>
+</tr>
+</thead>
+<tbody>
+<tr data-okf-marker-line="100">
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\myst-cards-tabs-cream.png" alt="Version notes, a card with header and footer, and a tab set on the cream page"></td>
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\myst-cards-tabs-dark.png" alt="The same version notes, card and tab set on the dark page"></td>
+</tr>
+</tbody>
+</table>
+<h3 data-line="102" data-end-line="102" dir="auto">Edit schema-aware properties</h3>
+<p data-line="104" data-end-line="107" dir="auto">Agents loves markdown with frontmatter but lack structure.
+OKF-Schema is an external tool that adds a customizable schema
+these frontmatter that become a properties table
+with description, enum controls and typed editors.</p>
+<p data-line="109" data-end-line="110" dir="auto"><code>x-okf-link</code> is an optional extension from OKF-Schema that allows
+to dynamically show metadata and line numbers of related links.</p>
+<p data-line="112" data-end-line="112" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\showcase-schema-cream.png" alt="The OKF properties table with type icons and field descriptions"></p>
+<h3 data-line="114" data-end-line="114" dir="auto">Read wide tables and text</h3>
+<p data-line="116" data-end-line="118" dir="auto">In Auto width the text keeps a comfortable narrow column,
+while a wide table or figure breaks out of it and is centred
+(heavily inspired by <a href="https://medium.com/" data-sphinx-preview-navigation="https://medium.com/">Medium</a> user experience)</p>
+<p data-line="120" data-end-line="120" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\margin-break-cream.png" alt="A narrow text column with a wide table and a wide figure breaking out of it"></p>
+<h3 data-line="122" data-end-line="122" dir="auto">See what changed since the last commit</h3>
+<p data-line="124" data-end-line="128" dir="auto">Blocks changed since the last Git commit, unsaved edits included, are marked with a green bar in
+the live preview, and so is each changed or added front matter field in the properties table. A
+toolbar button toggles the marks. A second button turns each changed block into a small
+side-by-side diff (the block at the last commit on the left, as it is now on the right, with the
+removed and added words marked) in reading mode.</p>
+<p data-line="130" data-end-line="130" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\docs\demo-video\clips\diff-side-by-side\diff-side-by-side.gif" alt="Diff marks every block changed since the last commit. Side-by-side shows before and after, word by word"></p>
+<h3 data-line="132" data-end-line="132" dir="auto">Review with comment threads</h3>
+<p data-line="134" data-end-line="139" dir="auto">Select a passage of the document and start a comment thread on it. The thread is anchored to that
+passage, follows it when the text moves, and is stored in the Markdown file itself, as HTML
+comments that the preview hides, so it travels with the text in Git, stays readable by any editor or
+agent, and needs no server. Readers can reply, resolve and delete threads from the popover that
+opens on the highlighted text. A thread that an earlier version kept in a <code>&lt;name&gt;.comments.json</code>
+file next to the document is still shown, and moves into the document at its first reply or resolve.</p>
+<p data-line="141" data-end-line="141" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\showcase-comment-thread.png" alt="An open comment thread on a passage, with a comment, a reply, and the Resolve, Delete and Reply controls"></p>
+<p data-line="143" data-end-line="146" dir="auto">Comments are signed with the <code>markdownOkfSchemaStudio.comments.authorName</code> setting. Left empty, it
+falls back to your Git <code>user.name</code>, then to your operating system user name, and you can override
+it per user, workspace or folder. Comment threads are the groundwork for future interactive
+multi-user capabilities, a direction we are exploring with no date attached.</p>
+<h3 data-line="148" data-end-line="148" dir="auto">Decide in the page: choices in your plans</h3>
+<p data-line="150" data-end-line="153" dir="auto">An agent writes a plan with two or three approaches as a list of <code>( )</code> and <code>(x)</code> items, the
+recommended one preselected. Two or more such items in a row render as a radio group, and one click
+on another option switches the choice in the Markdown: at most two lines change, in one undo step.
+On GitHub and in a plain editor the <code>( )</code> and <code>(x)</code> text stays readable.</p>
+<pre><code class="shiki language-markdown" data-line="155" data-end-line="161" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">Fix direction:
+</span><span class="myst-code-line" data-line-number="2">
+</span><span class="myst-code-line" data-line-number="3"><span class="sd-6796e6 sl-0451a5">-</span> (x) A click in the margin around the block opens its editor
+</span><span class="myst-code-line" data-line-number="4"><span class="sd-6796e6 sl-0451a5">-</span> ( ) Alt+click on the link opens the editor
+</span><span class="myst-code-line" data-line-number="5"><span class="sd-6796e6 sl-0451a5">-</span> ( ) Leave as is: edit link-only blocks in the source
+</span></code></pre>
+<p data-line="163" data-end-line="163" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\docs\demo-video\clips\radio-buttons\radio-buttons.gif" alt="Lists of ( ) and (x) become a radio group. One click moves the (x) in the file"></p>
+<h3 data-line="165" data-end-line="165" dir="auto">Mermaid and PlantUML, no Java</h3>
+<p data-line="167" data-end-line="168" dir="auto">Mermaid and PlantUML diagrams are drawn by built-in engines. PlantUML needs no Java, no server and
+no network, and it works in Restricted Mode.</p>
+<p data-line="170" data-end-line="170" dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\showcase-diagrams-cream.png" alt="A Mermaid flowchart and a PlantUML sequence diagram rendered inline"></p>
+<h3 data-line="172" data-end-line="172" dir="auto">Charts, no executable</h3>
+<p data-line="174" data-end-line="177" dir="auto"><code>vega-lite</code> and <code>vega</code> fences are drawn as charts in the preview, themed like the page, from inline
+data or a CSV file next to the document. The runtime is bundled and loads only on a page that has a
+chart; nothing runs outside VS Code and nothing is fetched. The new <strong>Full</strong> palette mode adds the
+Vega-Lite chart and Vega chart commands (<code>/chart</code>, <code>/vega</code>).</p>
+<table data-line="179" data-end-line="181">
+<thead>
+<tr data-okf-marker-line="179">
+<th dir="auto">Cream</th>
+<th dir="auto">Dark</th>
+</tr>
+</thead>
+<tbody>
+<tr data-okf-marker-line="181">
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\charts-cream.png" alt="A Vega-Lite bar chart and a Vega line chart on the cream page"></td>
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\charts-dark.png" alt="The same charts on the dark page"></td>
+</tr>
+</tbody>
+</table>
+<h3 data-line="183" data-end-line="183" dir="auto">Themes</h3>
+<p data-line="185" data-end-line="186" dir="auto">Cream, a warm low-glare paper palette, is the default; Dark, White and the current VS Code theme
+are one button away.</p>
+<table data-line="188" data-end-line="190">
+<thead>
+<tr data-okf-marker-line="188">
+<th dir="auto">Dark</th>
+<th dir="auto">White</th>
+<th dir="auto">Cream</th>
+</tr>
+</thead>
+<tbody>
+<tr data-okf-marker-line="190">
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\theme-dark.png" alt="Dark theme"></td>
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\theme-white.png" alt="White theme"></td>
+<td dir="auto"><img src="webview:/<HOME>\Projets\markdown-okf-schema-studio.worktrees\verify577-base2\images\readme\theme-cream.png" alt="Cream theme"></td>
+</tr>
+</tbody>
+</table>
+<h3 data-line="192" data-end-line="192" dir="auto">And more</h3>
+<ul data-line="194" data-end-line="200">
+<li data-line="194" data-end-line="194" dir="auto">
+<p data-line="194" dir="auto">A Notion-style slash menu and an edition palette (Strict, GFM, MyST or Full buttons).</p>
+</li>
+<li data-line="195" data-end-line="195" dir="auto">
+<p data-line="195" dir="auto">Block selection, multi-block copy, cut, paste and move.</p>
+</li>
+<li data-line="196" data-end-line="196" dir="auto">
+<p data-line="196" dir="auto">Rich paste from Google Docs, Word or a web page, converted to Markdown.</p>
+</li>
+<li data-line="197" data-end-line="197" dir="auto">
+<p data-line="197" dir="auto">Dropping files from the Explorer writes links and images at the drop point.</p>
+</li>
+<li data-line="198" data-end-line="198" dir="auto">
+<p data-line="198" dir="auto">Pasting a URL makes a link (over selected text), an autolink or, for an image address, an image.</p>
+</li>
+<li data-line="199" data-end-line="200" dir="auto">
+<p data-line="199" dir="auto">A Sphinx check of the syntax you use against <code>myst_enable_extensions</code> in <code>conf.py</code>.</p>
+</li>
+</ul>
+<h2 data-line="201" data-end-line="201" dir="auto">Install</h2>
+<p data-line="203" data-end-line="208" dir="auto">Install <strong>Markdown OKF-Schema Studio</strong> in VS Code from the
+<a href="https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-schema-studio" data-sphinx-preview-navigation="https://marketplace.visualstudio.com/items?itemName=GaetanSemet.markdown-okf-schema-studio">VS Code Marketplace</a>.
+VSCodium, Cursor, Windsurf and other editors built on VS Code 1.95 or later (the minimum) install it
+from <a href="https://open-vsx.org/extension/GaetanSemet/markdown-okf-schema-studio" data-sphinx-preview-navigation="https://open-vsx.org/extension/GaetanSemet/markdown-okf-schema-studio">Open VSX</a>; Studio is
+expected to work in them.
+In any of them you can also search for it in the Extensions view and select <strong>Install</strong>.</p>
+<h2 data-line="210" data-end-line="210" dir="auto">Usage with coding agent</h2>
+<p data-line="212" data-end-line="215" dir="auto">The repository also ships an agent skill, <code>writing-for-markdown-okf-schema-studio</code>, that teaches
+an AI agent which Markdown Studio renders well (cards, tabs, admonitions, charts, diagrams). The
+repository root is a plugin, so every host below reads the same <code>skills/</code> folder. Install the plugin
+with your host; copying the skill folder is only a last resort.</p>
+<ol data-line="217" data-end-line="261">
+<li data-line="217" data-end-line="227" dir="auto">
+<p data-line="217" data-end-line="218" dir="auto"><a href="https://code.claude.com/docs/en/plugin-marketplaces" data-sphinx-preview-navigation="https://code.claude.com/docs/en/plugin-marketplaces">Claude Code</a>: add the repository as a
+marketplace, then install the plugin from it.</p>
+<pre><code class="language-text" data-line="220" data-end-line="223" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">/plugin marketplace add gsemet/markdown-okf-schema-studio
+</span><span class="myst-code-line" data-line-number="2">/plugin install markdown-okf-schema-studio@markdown-okf-schema-studio
+</span></code></pre>
+<p data-line="225" data-end-line="226" dir="auto">From a shell: <code>claude plugin marketplace add gsemet/markdown-okf-schema-studio</code>, then
+<code>claude plugin install markdown-okf-schema-studio@markdown-okf-schema-studio</code>.</p>
+</li>
+<li data-line="228" data-end-line="253" dir="auto">
+<p data-line="228" data-end-line="228" dir="auto">GitHub Copilot, in one of three ways depending on the harness.</p>
+<ul data-line="229" data-end-line="253">
+<li data-line="229" data-end-line="242" dir="auto">
+<p data-line="229" data-end-line="230" dir="auto">(a) Copilot CLI (terminal): add the marketplace, then install the plugin as
+<code>PLUGIN-NAME@MARKETPLACE-NAME</code>.</p>
+<pre><code class="shiki language-bash" data-line="232" data-end-line="235" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1"><span class="sd-dcdcaa sl-795e26">copilot</span> <span class="sd-ce9178 sl-a31515">plugin</span> <span class="sd-ce9178 sl-a31515">marketplace</span> <span class="sd-ce9178 sl-a31515">add</span> <span class="sd-ce9178 sl-a31515">gsemet/markdown-okf-schema-studio</span>
+</span><span class="myst-code-line" data-line-number="2"><span class="sd-dcdcaa sl-795e26">copilot</span> <span class="sd-ce9178 sl-a31515">plugin</span> <span class="sd-ce9178 sl-a31515">install</span> <span class="sd-ce9178 sl-a31515">markdown-okf-schema-studio@markdown-okf-schema-studio</span>
+</span></code></pre>
+<p data-line="237" data-end-line="242" dir="auto">The marketplace reads the Copilot catalog <code>.github/plugin/marketplace.json</code>, which lists the
+plugin with its version and description. A direct install also works:
+<code>copilot plugin install gsemet/markdown-okf-schema-studio</code>. The
+accepted sources are <code>plugin@marketplace</code>, <code>owner/repo</code>, <code>owner/repo:path</code> and a git URL (see
+<code>copilot plugin install --help</code> and
+<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing" data-sphinx-preview-navigation="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">Finding and installing plugins</a>).</p>
+</li>
+<li data-line="243" data-end-line="248" dir="auto">
+<p data-line="243" data-end-line="248" dir="auto">(b) VS Code with the local Copilot harness, per the
+<a href="https://code.visualstudio.com/docs/copilot/customization/agent-plugins" data-sphinx-preview-navigation="https://code.visualstudio.com/docs/copilot/customization/agent-plugins">VS Code agent plugins</a>
+page: add <code>gsemet/markdown-okf-schema-studio</code> to the setting
+<a data-sphinx-preview-navigation="vscode://settings/chat.plugins.marketplaces" title="The navigation scheme is not allowed in the preview."><code>chat.plugins.marketplaces</code></a>, then open the
+Extensions view, search <code>@agentPlugins</code> and select <strong>Install</strong>. Alternatively, run the Command
+Palette command <strong>Chat: Install Plugin From Source</strong> with the repository URL.</p>
+</li>
+<li data-line="249" data-end-line="253" dir="auto">
+<p data-line="249" data-end-line="252" dir="auto">(c) VS Code with the Copilot CLI or Copilot SDK harness: in the session, run
+<code>/plugin marketplace add gsemet/markdown-okf-schema-studio</code>, then
+<code>/plugin install markdown-okf-schema-studio@markdown-okf-schema-studio</code>. VS Code also
+discovers plugins installed by Copilot CLI (<code>~/.copilot/installed-plugins/</code>).</p>
+</li>
+</ul>
+</li>
+<li data-line="254" data-end-line="257" dir="auto">
+<p data-line="254" data-end-line="256" dir="auto"><a href="https://developers.openai.com/codex/plugins/build" data-sphinx-preview-navigation="https://developers.openai.com/codex/plugins/build">OpenAI Codex</a>:
+<code>codex plugin marketplace add gsemet/markdown-okf-schema-studio</code>. The documentation gives no
+further CLI install command.</p>
+</li>
+<li data-line="258" data-end-line="261" dir="auto">
+<p data-line="258" data-end-line="260" dir="auto"><a href="https://agent-plugins.org/specification" data-sphinx-preview-navigation="https://agent-plugins.org/specification">Agent Plugins</a> (any compatible client): the root
+<code>plugin.json</code> follows the open Agent Plugins 1.0.0 format. The specification defines no install
+command, so use your client’s own.</p>
+</li>
+</ol>
+<p data-line="262" data-end-line="264" dir="auto">Last resort, for a host without plugin support: copy the folder
+<code>skills/writing-for-markdown-okf-schema-studio/</code> into <code>.agents/skills/</code> (or <code>.github/skills/</code>,
+<code>.claude/skills/</code>) of your project or home folder.</p>
+<p data-line="266" data-end-line="266" dir="auto">The plugin version always equals the extension version.</p>
+<h2 data-line="268" data-end-line="268" dir="auto">Documentation</h2>
+<ul data-line="270" data-end-line="280">
+<li data-line="270" data-end-line="271" dir="auto">
+<p data-line="270" dir="auto"><a href="#" data-sphinx-preview-navigation="docs/user/README.md">User guide</a>: the index of all pages below, including
+<a href="#" data-sphinx-preview-navigation="docs/user/open-studio.md">install and open Studio</a> with screenshots.</p>
+</li>
+<li data-line="272" data-end-line="274" dir="auto">
+<p data-line="272" dir="auto"><a href="#" data-sphinx-preview-navigation="docs/user/editing.md">Features and inline editing</a>, <a href="#" data-sphinx-preview-navigation="docs/user/toolbar.md">toolbar</a>,
+<a href="#" data-sphinx-preview-navigation="docs/user/folding.md">folding sections</a>, <a href="#" data-sphinx-preview-navigation="docs/user/find.md">find and replace</a> and
+<a href="#" data-sphinx-preview-navigation="docs/user/slash-menu.md">slash menu</a></p>
+</li>
+<li data-line="275" data-end-line="276" dir="auto">
+<p data-line="275" dir="auto"><a href="#" data-sphinx-preview-navigation="docs/user/themes-and-motion.md">Themes and motion</a> and
+<a href="#" data-sphinx-preview-navigation="docs/user/wide-tables.md">wide tables</a></p>
+</li>
+<li data-line="277" data-end-line="277" dir="auto">
+<p data-line="277" dir="auto"><a href="#" data-sphinx-preview-navigation="docs/user/plantuml.md">PlantUML</a>, <a href="#" data-sphinx-preview-navigation="docs/user/charts.md">charts</a> and <a href="#" data-sphinx-preview-navigation="docs/user/review-comments.md">review comments</a></p>
+</li>
+<li data-line="278" data-end-line="278" dir="auto">
+<p data-line="278" dir="auto"><a href="#" data-sphinx-preview-navigation="docs/user/okf.md">OKF and linked-file annotations</a> and <a href="#" data-sphinx-preview-navigation="docs/user/sphinx.md">Sphinx projects</a></p>
+</li>
+<li data-line="279" data-end-line="279" dir="auto">
+<p data-line="279" dir="auto"><a href="#" data-sphinx-preview-navigation="docs/user/settings.md">Settings</a> and <a href="#" data-sphinx-preview-navigation="docs/user/comparison.md">comparison</a></p>
+</li>
+<li data-line="280" data-end-line="280" dir="auto">
+<p data-line="280" dir="auto"><a href="#" data-sphinx-preview-navigation="CONTRIBUTING.md">CONTRIBUTING.md</a>: development setup, validation, packaging and release evidence.</p>
+</li>
+</ul><div hidden="" data-okf-blank-runs="53-53"></div></main></body></html>

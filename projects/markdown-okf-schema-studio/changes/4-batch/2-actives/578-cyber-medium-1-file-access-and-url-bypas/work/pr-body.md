@@ -1,43 +1,50 @@
 ## Summary
 
-A document opened in the Studio must not be able to put live markup or a script URL into a page, or read a file it should not reach. This change closes the first set of such gaps found by a security review: a `$` in a status message copying the page, disguised `javascript:` URLs in the HTML export, and schema `$ref` references leaving the schema folder. The PlantUML JAR gaps follow in later commits of this pull request.
+A document opened in the Studio must not read a file it should not reach, or put live markup or a script URL into a page. This change closes a set of such gaps found by a security review: a `$` in a status message copying the page, disguised `javascript:` URLs in the HTML export, gaps in the PlantUML JAR include check, the JAR running without restricted reads for a file outside a workspace folder, and schema `$ref` references leaving the schema folder.
 
 ## Deliverables
 
-Page splices (replay of every vector through the shipped pipeline, parse5 8.1.1):
+Replay of every page-splice vector through the shipped pipeline (parse5 8.1.1 from the lock file). The full per-vector table is in the repository history of this change (11 vectors: `<meta>` content, head comments, a trailing comment, attribute values, inline and multi-line comments holding `</head>`, `<body>` or `</body>` plus `<img>`). None reaches the page, so the four splices are unchanged and guarded by end-to-end tests that also pass on the previous code.
 
-| Vector | Reaches the page |
-| --- | --- |
-| `<meta>` content holding `</head>`, `<body>` or `</body>` plus `<img>` | no |
-| comment holding `</head>`, `<body>`, or a trailing `</body>` | no |
-| five extra attribute and comment forms | no |
-
-No vector reaches the page, so the four splices are unchanged and guarded by end-to-end tests.
+```mermaid
+flowchart LR
+  D[PlantUML JAR diagram] --> C{include check}
+  C -->|escaping, uncheckable or restricted| R[refused, no process]
+  C -->|inside the allowed folder| J[JAR process]
+```
 
 ## Changes
 
-- `setPreviewStatus` inserts the status markup by slicing at the end of the body start tag, so a `$'`, `` $` `` or `$&` in a diagnostic stays plain text. Other `replace` calls of `src/core/preview/` and `src/session/` were audited; `reuseNonce` now uses a callback.
-- HTML export: `isScriptUrl` removes tab, LF and CR and trims leading control characters before testing the scheme; SMIL `to`, `from`, `by` and each `values` item are checked.
-- Schema `$ref`: absolute paths and references whose real path leaves the schema folder are refused (new `realpath` on the `SchemaFiles` port); the node becomes a reference to the schema root and one warning row is shown, also from the cache.
-- Requirements: TRUST-011 S3, LIFE-059 S7, TOOLBAR-136 S4, FMSCHEMA-023 S11; known issue removed from FMSCHEMA-023 and -024.
+- `setPreviewStatus` slices at the end of the body start tag, so `$'`, `` $` `` and `$&` in a diagnostic stay text. The other `replace` calls of `src/core/preview/` and `src/session/` were audited: only `reuseNonce` was changed, to a callback; the rest already use constants, callbacks or an empty string.
+- HTML export: `isScriptUrl` ignores tab, LF, CR and leading control characters before testing the scheme; SMIL `to`, `from`, `by` and each `values` item are checked.
+- PlantUML include check: block comments, line continuations, a lone CR, names cut at the last `!`, `#` in names, object-like `!define` macros across the include tree, `%load_json`, `!theme … from` and `<img:…>`. A `!define` with parameters, a `!definelong` or a redefined word used in an include is refused as computed.
+- Limits fail closed: depth 8 or more, a 65th file, a file over 5 MiB or unreadable refuse the diagram.
+- Restricted reads reach the JAR: built-in engine include rules, relative JAR and executable paths refused, and a bare `java` or `plantuml` on Windows is looked up on the absolute `PATH` entries only. A probe on Node 24 showed that a shell-less spawn does not search the working folder, so this is a hardening, not a reproduced bypass. The JAR semantics the checks follow are those of the report; not all are confirmed against a real JAR yet.
+- Schema `$ref`: absolute paths and references whose real path leaves the schema folder are refused (new `realpath` on the `SchemaFiles` port), shown as one warning row, also from the cache.
+- Requirements: TRUST-011 S3, LIFE-059 S7, TOOLBAR-136 S4, DIAG-084 S9 to S11, DIAG-088 note, FMSCHEMA-023 S11; the known issue removed from FMSCHEMA-023 and -024.
 
 ## Impacts
 
-No visual change for ordinary documents. A schema reference leaving the schema folder is no longer read and shows a warning row.
+No visual change for ordinary documents. Refusals a user can meet: an include using a `!define` with parameters, a `!definelong` or a redefined word; a JAR diagram whose includes cannot all be checked; for a file outside a workspace folder, a relative JAR or executable path; a schema reference leaving the schema folder.
 
 ## Blast radius
 
-Grade: 2. Shared export, status and schema-resolution code; a revert restores the previous behaviour.
+Grade: 2. Shared export, status, PlantUML and schema-resolution code; a revert restores the previous behaviour.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code; the page-build tests pass there as guards)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` passed (15 steps)
 - [ ] Review
 - [ ] CI green
 
 ## Known gaps
 
-- The PlantUML sections, the changelog line and the log entry are not in this round yet.
+- The PlantUML constructs of the include check are taken from the security report and are not yet confirmed against a real JAR.
+- A `.cmd` or `.bat` shim of `plantuml` on the `PATH` is not found under restricted reads on Windows.
+
+## Internal references
+
+CR-578, batch-13.

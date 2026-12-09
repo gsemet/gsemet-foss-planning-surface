@@ -1,0 +1,13 @@
+{
+ "ctx-4000": {
+  "ok": true,
+  "ms": 1615,
+  "len": 41117,
+  "sha": "b1a2d534dbf594b1",
+  "dsha": "f02f2555a6636d92",
+  "diagnostics": [
+   "truncated-depth: Cut content nested too deeply for the preview.",
+   "truncated-depth: Cut content nested too deeply for the preview."
+  ]
+ }
+}

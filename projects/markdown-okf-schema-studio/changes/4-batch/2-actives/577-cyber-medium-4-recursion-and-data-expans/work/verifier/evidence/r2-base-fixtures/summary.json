@@ -1,0 +1,109 @@
+{
+ "image-vl": {
+  "ok": true,
+  "ms": 293,
+  "len": 5540,
+  "sha": "f15ccc055a03b008",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "charts-doc": {
+  "ok": true,
+  "ms": 116,
+  "len": 12470,
+  "sha": "954455c236ea7a6d",
+  "dsha": "5236d633b898c89f",
+  "diagnostics": [
+   "resource-outside-root: The resource is outside the staged preview roots.",
+   "blocked-resource: Removed a resource outside staged output."
+  ]
+ },
+ "readme": {
+  "ok": true,
+  "ms": 132,
+  "len": 30121,
+  "sha": "81e388dfcd566b84",
+  "dsha": "913a01787d2ed6af",
+  "diagnostics": [
+   "blocked-resource-scheme: Only relative resources inside the staged roots are allowed.",
+   "blocked-resource-scheme: Only relative resources inside the staged roots are allowed.",
+   "blocked-resource-scheme: Only relative resources inside the staged roots are allowed.",
+   "blocked-resource: Removed a resource outside staged output.",
+   "blocked-resource: Removed a resource outside staged output.",
+   "blocked-resource: Removed a resource outside staged output.",
+   "blocked-navigation: Removed navigation outside the preview policy."
+  ]
+ },
+ "svg-fence-harbour-light.svg": {
+  "ok": true,
+  "ms": 7,
+  "len": 1787,
+  "sha": "fba4a81ac6278c7c",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-release-steps.svg": {
+  "ok": true,
+  "ms": 9,
+  "len": 5122,
+  "sha": "f21c43905be2742d",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-test-levels.svg": {
+  "ok": true,
+  "ms": 7,
+  "len": 8479,
+  "sha": "538981d37cac2292",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-logo.svg": {
+  "ok": true,
+  "ms": 4,
+  "len": 2469,
+  "sha": "35af898c095441f2",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-favicon.svg": {
+  "ok": true,
+  "ms": 4,
+  "len": 2469,
+  "sha": "35af898c095441f2",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-depot-graph.svg": {
+  "ok": true,
+  "ms": 3,
+  "len": 1998,
+  "sha": "7bcd33d719b6b53e",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-fleet-loop.svg": {
+  "ok": true,
+  "ms": 4,
+  "len": 2129,
+  "sha": "09c85a8260faaad8",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-markdown-logo.svg": {
+  "ok": true,
+  "ms": 3,
+  "len": 1222,
+  "sha": "716c76ec41b50862",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "svg-fence-diagram.svg": {
+  "ok": true,
+  "ms": 3,
+  "len": 1104,
+  "sha": "551cfb64537c9af4",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ }
+}
