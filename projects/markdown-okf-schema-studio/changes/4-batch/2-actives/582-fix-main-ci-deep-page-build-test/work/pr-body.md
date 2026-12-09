@@ -11,6 +11,8 @@ Time for the same inputs on one Windows 11 machine, each test run alone:
 | page build, 20,000-deep picture and context-tag block | 28 to 40 s | 0.6 s |
 | 20,000 nested context-tag pairs, rendered twice | 41 s | 0.6 to 0.7 s |
 
+On the CI machines the page-build test now takes 1.7 s on Linux and 1.1 s on Windows (it took 126 s on Linux and reached its 120 s timeout on Windows).
+
 Where the time went:
 
 | Part (context-tag block alone) | before | after |
@@ -43,7 +45,11 @@ Grade: 1
 - [x] Requirements: no behaviour change; the new tests are listed on their requirements, `just requirements-update` run
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, all steps passed
-- [ ] Review
+- [x] Review: passed at b49fa82
 - [ ] CI green
+
+## Known gaps
+
+- The CI security step still takes about 100 to 120 s: another of its tests, the one that checks the files the package keeps, takes about 100 s on its own and is not part of this change.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
