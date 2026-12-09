@@ -42,9 +42,9 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code): the previous code fails only now and then (4 save timeouts in 168 local loops of the step, none in 127 completed loops with the fix), so no test fails on demand
 - [x] Requirements: no behaviour change
 - [x] Changelog: one "Test-only" line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` at af6fb0c on Windows (static checks and security scan; CI runs the real-window stages)
+- [x] Local gates: `just check` on Windows at 2cd8bfd (CI runs the real-window stages)
 - [x] Review: approved
-- [x] CI green: pull request checks pass at 50bdf82; two full runs with the real-window jobs, where the integration job that holds this step passed in both (one run fully green after re-running its failed jobs)
+- [x] CI green: pull request checks pass at 2cd8bfd, and two full runs with the real-window jobs are green at that commit, the step passing in both
 
 ## Known gaps
 
@@ -52,4 +52,4 @@ Grade: 1
 - Which of VS Code's late focus reports moves the focus is inferred from its code; the move itself was observed.
 - Another check of the same step runs Undo right after switching to the source with the preview open. It has the same exposure and was never seen failing; it is not changed here.
 - The save checks of that step now always run with the preview closed, so no real-window check saves a repaired document while a preview is open. The repair on save is registered when the extension starts and does not depend on a preview.
-- Two other intermittent failures showed up in those full runs and are not changed here: an earlier step of the same job (the check that stock Markdown preview and this one coexist) failed once and passed when re-run, and one Windows static job timed out on a very deeply nested page-build test, which also fails on the main branch.
+- An earlier step of the same job (the check that the stock Markdown preview and this one coexist) failed once in an earlier full run and passed when re-run. It is not changed here.
