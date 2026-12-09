@@ -1,5 +1,7 @@
 # Interview answers
 
+Short name: `split-link`
+
 ## 2026-12-08 - Creating the pair and following documents
 
 ### Q1. How should the source/Studio pair be created?
@@ -50,7 +52,11 @@ Owner decision: the document in the active pane becomes the document shown by
 both panes. Preserve unsaved changes in the other document; relinking must not
 silently discard them.
 
-## Still open
+## 2026-12-09 - Control, edge cases, requirements
+
+(see the numbered answers at the end)
+
+## Still open (before 2026-12-09)
 
 - How the navigation-link control is exposed.
 - How additional groups, non-Markdown documents and closing a pane are handled.
@@ -58,3 +64,10 @@ silently discard them.
 - Final scope, specification approval and batch destination.
 
 No implementation is authorized.
+
+## Answers of 2026-12-09
+
+7. split-link-Q7: **Control of the navigation link.** A boolean setting, no button: "Réglage boolean. Le lien de navigation et de défilement sont liés." The document-navigation link and the scroll synchronization are one link, governed by one boolean setting. This supersedes Q4: unlinking turns both off together (the existing scroll synchronization setting is the one boolean, or is replaced by it; the specification names which and keeps the existing setting working).
+8. split-link-Q8: **Edge cases.** B, a non-Markdown document opened in a pane of the pair is ignored: the pair stays linked on the last Markdown document. Several groups and closing a pane are not discussed: the specification follows the pair's own two panes only, and a closed pane ends the pair (the writer proposes; the user reviews the specification).
+9. split-link-Q9: **Approved requirements.** A, yes, the change may modify approved StRS/SwRS; the specification lists each changed requirement and the user re-approves them before a Driver starts.
+Spec critic: yes, it changes what the user sees and decides and approved requirements (the user may flip it).

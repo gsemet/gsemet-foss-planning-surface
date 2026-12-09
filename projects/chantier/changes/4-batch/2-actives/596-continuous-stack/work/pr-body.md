@@ -49,9 +49,9 @@ The steering session is told, in `next` and `status`, when a ready PR is owed an
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `test_stack_first_ready.py` (17 cases of `next`, `status`, re-listing, names, the short form in `grown`, `judge`), `test_stack_shape.py`, `test_help_topics.py`
-- [ ] Local gates at `4e31f65`: None: the PR's CI is the pre-push gate (the Coder ran the fast gate, `just check-changed`, on the round's files: pass)
+- [ ] Local gates at `d984309`: None: the PR's CI is the pre-push gate (the Coder ran the fast gate, `just check-changed`, on the round's files: pass)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `6dabc84` (committed as `4e31f65`)
+- [x] Review: approved at `d984309` (carried from `4e31f65`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
