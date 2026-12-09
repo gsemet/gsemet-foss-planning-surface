@@ -1,0 +1,140 @@
+##### host claude
+$ chantier take CR-101
+took CR-101 (1 of 2 slots held), lease 1 until 00:14:03
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/cl/proj/AGENTS.md
+specification: <box>/cl/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/cl/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/cl/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/cl/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\cl\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]
+
+$ chantier round CR-101 --lease 1
+round 1 of 3 for CR-101
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+[exit 0]
+
+$ chantier handoff CR-101
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+[exit 0]
+
+$ chantier brief cr-driver CR-101 --lease 1
+chantier cr-driver for CR-101 "One" of batch batch-01, in the project <box>/cl/proj.
+[...]
+=== start (not part of the prompt)
+agent: chantier:cr-driver
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+effort: medium
+
+brief file, Team lines:
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+Team: coder agent=my-coder [repository] skills=my-skill [repository]
+[exit 0]
+
+$ chantier brief foreman --batch batch-01 --epoch 1
+Read <box>/cl/proj/.git/chantier/briefs/proj/batch-01/none-foreman.md whole, first.
+[...]
+=== start (not part of the prompt)
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+effort: medium
+[exit 0]
+
+$ chantier brief coder CR-101
+chantier coder for CR-101 "One" of batch batch-01, in the project <box>/cl/proj.
+[...]
+=== start (not part of the prompt)
+agent: my-coder
+model: opus (claude-opus-5-5, Claude Opus 5.5) next=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+escalation: fable (claude-fable-5-2, Claude Fable 5.2)
+effort: low
+[exit 0]
+
+head record: playbook.roles.coder = {"agent": "my-coder", "skills": ["my-skill"], "start": "named"}; escalation = None; effort = None
+
+##### host t3code
+$ chantier take CR-101
+took CR-101 (1 of 2 slots held), lease 1 until 00:14:09
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/t3/proj/AGENTS.md
+specification: <box>/t3/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/t3/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/t3/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/t3/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\t3\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" brief cr-driver CR-101 --lease 1 --batch batch-01
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+[exit 0]
+
+$ chantier round CR-101 --lease 1
+round 1 of 3 for CR-101
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+[exit 0]
+
+$ chantier handoff CR-101
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+[exit 0]
+
+$ chantier brief cr-driver CR-101 --lease 1
+chantier cr-driver for CR-101 "One" of batch batch-01, in the project <box>/t3/proj.
+[...]
+=== start (not part of the prompt)
+agent: cr-driver
+model: claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra
+effort: medium
+offered: not told (pass --offered <provider>/<model>)
+
+brief file, Team lines:
+team: coder agent=my-coder [repository] skills=my-skill [repository]
+Team: coder agent=my-coder [repository] skills=my-skill [repository]
+[exit 0]
+
+$ chantier brief foreman --batch batch-01 --epoch 1
+Read <box>/t3/proj/.git/chantier/briefs/proj/batch-01/none-foreman.md whole, first.
+[...]
+=== start (not part of the prompt)
+model: claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra
+effort: medium
+offered: not told (pass --offered <provider>/<model>)
+[exit 0]
+
+$ chantier brief coder CR-101
+chantier coder for CR-101 "One" of batch batch-01, in the project <box>/t3/proj.
+[...]
+=== start (not part of the prompt)
+agent: my-coder
+model: claude-opus-5-5 next=claude-sonnet-5-5
+escalation: claude-fable-5-2
+effort: low
+offered: not told (pass --offered <provider>/<model>)
+[exit 0]
+
+head record: playbook.roles.coder = {"agent": "my-coder", "skills": ["my-skill"], "start": "named"}; escalation = None; effort = None
