@@ -57,10 +57,10 @@ Pull requests written by chantier lose their "None" sections and show Internal r
 
 - [x] New or changed tests (they fail on the previous code) <!-- topic size figures only: No behaviour change in the CLI -->
 - [x] Local gates at `6dabc84`: `just check` passed (3876 passed, 39 skipped); the long gate `scenario` passed
-- [ ] Evidence: after at `6dabc84`: `help verifier-description`, `help inspector-audit`, `help closing`, `help cr-rounds` and `help cr-handback` printed from the branch
-- [ ] Review: approved at `65d4fb7` (carried from before the rebase onto the current base)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Evidence: after at `6dabc84`: `help verifier-description`, `help inspector-audit`, `help closing`, `help cr-rounds` and `help cr-handback` printed from the branch
+- [x] Review: approved at `65d4fb7` (carried from `65d4fb7`'s pre-rebase tree, patch unchanged by the rebase)
+- [x] Verified at `6dabc84`
+- [x] CI green at `6dabc84`
 
 </details>
 
