@@ -8,7 +8,7 @@ Base: `3c7d21cae8a864e0cb7a1e14c469e831be159b2a` (origin/main). `git fetch` then
 
 ## The behaviour
 
-The feature holds. The only failures are in the PR description.
+The feature holds. The claims below are those of the first pass at this head; the description was judged again after it was corrected.
 
 ### 1. The choice is kept per panel, on and off, across link, Back and Next
 
@@ -107,38 +107,46 @@ Preflight at 5e18bc1: `preflight-5e18bc1.log`, first line `rm -rf out .artifacts
 ready: just preflight at 5e18bc1: pass (Windows: static and security stages; CI covers the others)";
 no long gate is set in `chantier.yaml`.
 
-## The PR description (PR 660, draft, updated 2026-12-09T21:06:11Z, head 5e18bc1)
+## The PR description (PR 660, draft, updated 2026-12-09T21:55:18Z, head 5e18bc1)
 
-It renders (`gh pr view 660 --json body`; its one mermaid block parses as a sequence diagram). Summary,
-Deliverables, Changes and Blast radius match the diff and claims 1 to 7. The Review box is unchecked.
+Judged SHA: 5e18bc1. This second pass reads the posted body again (`gh pr view 660 --json
+title,body,headRefOid,statusCheckRollup`: `headRefOid` 5e18bc1210e49f1039e3a5af1848b2126cf74ddf,
+`git rev-parse HEAD` the same, `git status --short` empty). The first pass failed Impacts (no evidence)
+and Autonomous decisions (one decision dropped); both are fixed.
 
-### Failed: Impacts has no evidence
+### Renders, images resolve and pass the look
 
-`## Impacts` holds two sentences and "Screenshots: to be added by the verification step.": no
-screenshot and no "No visual change" line. `.agents/guidelines/pull-request.guidelines.md`: "Impacts
-never stays at the template's comment; the Verifier fails a body whose Impacts has neither."
-To fix: push the pairs of `verifier/evidence/` (suggested: `2-second-after-link-light` before and
-after, `5-untracked-light` and `5-untracked-dark`) and show them in Impacts, each captioned
-3c7d21c / 5e18bc1; remove the "to be added" sentence.
+`curl` of the six raw URLs at `aed5fbdbdfd2a52a866c68cd01163d20d4d4b927`: HTTP 200 each. `sha256sum`: each
+is byte-identical to the capture of the same name in `verifier/evidence/`. `git ls-remote origin`:
+`aed5fbdb... refs/heads/chantier/batch-13/cr-579-keep-the-side-by-side-mode-when-navigati-assets` (the
+side branch the project guideline asks for). Each image opened: made-up document names, no path, no
+username, no home folder. Each matches its alt text and its "before: 3c7d21c, after: 5e18bc1" caption
+(`verifier/evidence/before-after.md`); the stand-in for VS Code is stated.
 
-### Failed: a decision is dropped from "Autonomous decisions"
+### Impacts, Autonomous decisions
 
-`03-change-spec.md`, "Decided by the Chief of Staff (2026-12-09)", settles four points. The section
-lists the new user case, the reload and the setting off, not the first: the message's wording, its
-place at the top of the content and its card-label style. Deliverables quotes the text but does not say
-an agent chose it.
-To fix: add under Autonomous decisions "The message's wording ('No comparison with the last commit is
-available for this document.'), its place at the top of the content and its card-label style were
-decided without the owner."
+Impacts shows the before and after pairs. Autonomous decisions holds the four points of
+`03-change-spec.md`, "Decided by the Chief of Staff": the message (wording, place, style), the reload,
+the setting off, the `proposed` user story. `grep '^issue'` on the CR's files: nothing, so no ticket line is due.
 
-### Wording
+### Checked boxes
 
-Wording: Autonomous decisions: "The new StRS user case (REVIEW-018) is `proposed`: listed here for the owner's review." -> "The side-by-side user story gains a case (keeping the comparison while moving between documents); the story is still `proposed`, for the owner's review."
-Wording: Known gaps: "The real-window navigation scenario is written but could not run locally; it runs in the on-demand real-window CI job." -> "The real-window navigation scenario could not run locally; it passed in the on-demand CI run 48377165374 at e39bd77, before the last rebase, and was not run again at 5e18bc1."
-Wording: Test plan: "- [ ] New or changed tests (they fail on the previous code)" -> "- [x] New or changed tests (they fail on the previous code: 24 of 137 on 3c7d21c, 142 of 142 pass at 5e18bc1)"
-Wording: Test plan: "- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`" -> "- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (lint and id check pass at 5e18bc1)"
-Wording: Test plan: "- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`" -> "- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (at 5e18bc1)"
-Wording: Test plan: "- [ ] Local gates: `just check`" -> "- [x] Local gates: `just check` (within `just preflight` at 5e18bc1)"
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green (at 5e18bc1, after one rerun of static-windows)"
+- Tests, lint and id check, `just check`: claims 5, 7 and 8.
+- `just requirements-update`: recorded by the Coder (`coder/r3.md`: "pass, 0 indexes and 0 projections
+  updated"); the dated log entry and the index are in the diff. Not run again here (it writes files).
+- Changelog: `git diff 3c7d21c 5e18bc1 -- CHANGELOG.md` shows one entry under Unreleased, ending
+  "(CR-579 keep-side-by-side-mode-across-navigation, PR #660)".
+- Review: `chantier log CR-579`: "r3 approved at 61ad844b..., committed as e39bd77a"; "move
+  e39bd77..29471704 (conflict) inspector approved at 2947170441a96ecece69b6e5fdf872520d997521 (uncommitted
+  worktree)"; the later fixes are `git diff --stat 29471704 b7efd4f` (3 files, 3 lines). Carried to 5e18bc1:
+  `git range-diff fcdbd9cc..b7efd4fe 3c7d21ca..5e18bc12` gives "29471704 = d4b4f71e", "b7efd4fe = 5e18bc12".
+- CI green: the forge's check list at 5e18bc1 (run 48405248955): every check SUCCESS or SKIPPED;
+  static-windows started 21:17:21Z, the rerun.
 
-NOT VERIFIED
+Known gaps matches claim 8. Summary, Deliverables, Changes and Blast radius are unchanged and match the
+diff (claims 1 to 7).
+
+Wording: Impacts: "After: the mode stays on, with the second document own card" -> "After: the mode stays on, with the second document's own card"
+
+VERIFIED
+5e18bc1210e49f1039e3a5af1848b2126cf74ddf

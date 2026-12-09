@@ -32,7 +32,21 @@ New message when no comparison is available (file unknown to Git, last commit no
 
 ## Impacts
 
-The Side-by-side button stays as the reader left it when following a link or using Back/Next. A document with no comparison shows the message instead of silently showing nothing. Screenshots: to be added by the verification step.
+The Side-by-side button stays as the reader left it when following a link or using Back/Next. A document with no comparison shows the message instead of silently showing nothing. 
+Screenshots of the real page script in a browser, with a stand-in for VS Code (before: 3c7d21c, after: 5e18bc1).
+
+After following a link, light theme:
+
+| Before | After |
+|---|---|
+| ![Before: the mode is off after the link](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/aed5fbdbdfd2a52a866c68cd01163d20d4d4b927/2-second-after-link-light-before.png) | ![After: the mode stays on, with the second document's own card](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/aed5fbdbdfd2a52a866c68cd01163d20d4d4b927/2-second-after-link-light-after.png) |
+
+A document unknown to Git, light and dark:
+
+| Before | After |
+|---|---|
+| ![Before, light: nothing said](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/aed5fbdbdfd2a52a866c68cd01163d20d4d4b927/5-untracked-light-before.png) | ![After, light: the message](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/aed5fbdbdfd2a52a866c68cd01163d20d4d4b927/5-untracked-light-after.png) |
+| ![Before, dark: nothing said](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/aed5fbdbdfd2a52a866c68cd01163d20d4d4b927/5-untracked-dark-before.png) | ![After, dark: the message](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/aed5fbdbdfd2a52a866c68cd01163d20d4d4b927/5-untracked-dark-after.png) |
 
 ## Blast radius
 
@@ -40,20 +54,21 @@ Grade: 1. Local to the side-by-side feature (one boot-context field, one protoco
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code: 24 of 137 on 3c7d21c, 142 of 142 pass at 5e18bc1)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (lint and id check pass at 5e18bc1)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (at 5e18bc1)
+- [x] Local gates: `just check` (within `just preflight` at 5e18bc1)
+- [x] Review (approved at e39bd77 and, for the later fixes, at 2947170; carried to 5e18bc1 by a clean rebase)
+- [x] CI green (at 5e18bc1, after one rerun of static-windows)
 
 ## Known gaps
 
-- The real-window navigation scenario is written but could not run locally; it runs in the on-demand real-window CI job.
+- The real-window navigation scenario could not run locally; it passed in the on-demand CI run 48377165374 at e39bd77, before the last rebase, and was not run again at 5e18bc1.
 
 ## Autonomous decisions
 
-- The new StRS user case (REVIEW-018) is `proposed`: listed here for the owner's review.
+- The side-by-side user story gains a case (keeping the comparison while moving between documents); the story is still `proposed`, for the owner's review.
+- The message's wording ('No comparison with the last commit is available for this document.'), its place at the top of the content and its card-label style were decided without the owner.
 - A full reload of the same document keeps the mode on; with `preview.showIncomingChanges` off the choice is kept silently.
 
 ## Internal references
