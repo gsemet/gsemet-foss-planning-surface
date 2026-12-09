@@ -8,7 +8,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import * as crypto from "node:crypto";
 
-const [root, outDirArg, groupArg] = process.argv.slice(2);
+const [root, outDirArg, groupArg, onlyArg] = process.argv.slice(2);
 const outDir = path.resolve(outDirArg);
 const require = createRequire(path.join(root, "package.json"));
 const { build } = require("esbuild");
@@ -80,7 +80,7 @@ const groups = groupArg ? [groupArg] : Object.keys(cases);
 const summary = {};
 const fixtureFiles = { "charts-doc": "docs/user/charts.md", readme: "README.md" };
 for (const g of groups) {
-  for (const [name, markdown] of Object.entries(cases[g])) {
+  for (const [name, markdown] of Object.entries(cases[g]).filter(([n]) => !onlyArg || n === onlyArg)) {
     let documentPath, text, workspaceRoot;
     if (markdown === null) {
       documentPath = path.join(root, fixtureFiles[name]); text = read(fixtureFiles[name]); workspaceRoot = root;

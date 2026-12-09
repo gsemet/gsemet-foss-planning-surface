@@ -1,0 +1,53 @@
+{
+ "yaml-anchor": {
+  "ok": true,
+  "ms": 904,
+  "len": 1624,
+  "sha": "fe554b1bf0d1a052",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "json-csv-json": {
+  "ok": true,
+  "ms": 165,
+  "len": 2673,
+  "sha": "a429c867ed2bd180",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "yaml-data-url": {
+  "ok": true,
+  "ms": 156,
+  "len": 2022,
+  "sha": "4f7c5ceea00d788f",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "inline-values": {
+  "ok": true,
+  "ms": 18,
+  "len": 1510,
+  "sha": "ce54e35924711e99",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ },
+ "missing-file": {
+  "ok": true,
+  "ms": 14,
+  "len": 1477,
+  "sha": "67d2ffec6ce42fe8",
+  "dsha": "bddbf6856b0f0df2",
+  "diagnostics": [
+   "missing-resource: The staged resource does not exist or is not a regular file.",
+   "myst-diagnostic: Chart data file not found: nope.csv."
+  ]
+ },
+ "vega": {
+  "ok": true,
+  "ms": 866,
+  "len": 1555,
+  "sha": "b52ee80d2638a018",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ }
+}

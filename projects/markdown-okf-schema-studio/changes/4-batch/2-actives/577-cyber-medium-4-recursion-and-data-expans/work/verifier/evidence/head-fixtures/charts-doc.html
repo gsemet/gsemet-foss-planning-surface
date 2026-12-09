@@ -1,0 +1,119 @@
+<html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src vscode-webview://csp data:; style-src vscode-webview://csp 'nonce-NONCE'; font-src vscode-webview://csp; media-src vscode-webview://csp; script-src vscode-webview://csp 'nonce-NONCE'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><style nonce="NONCE" data-sphinx-preview-accessibility>@import url("webview:/C:%5CUsers%5Cgaeta%5CProjets%5Cmarkdown-okf-schema-studio.worktrees%5Cbatch-13-CR-577%5Cout%5Cbundle%5Cpreview.css");:root { --sphinx-preview-content-max-width: 960px; }</style></head><body><main id="sphinx-myst-preview-content" tabindex="-1" aria-label="Markdown OKF-Schema Studio preview content"><h1 data-line="1" data-end-line="1" dir="auto">Vega-Lite and Vega Charts</h1>
+<p data-line="3" data-end-line="11" dir="auto"><code>vega-lite</code> and <code>vega</code> fences are drawn as charts in the preview, in every palette mode. The charts
+are drawn by the Vega runtime bundled with the extension: no executable, no server and no network,
+so they also work in Restricted Mode. The runtime is loaded only on a page that holds a chart, and
+the page keeps its strict Content Security Policy (no <code>unsafe-eval</code>: expressions run in the Vega
+interpreter). The chart is a live SVG drawing that follows the preview theme (Cream, White, Dark or the
+VS Code theme): background, text, axes and marks take the colours of the page, and a theme switch
+draws the charts again. The legend, axis and title text follows the size of the page text, so it also
+follows the Markdown font size setting and the preview zoom. The syntax is the one of
+<a href="https://shd101wyy.github.io/markdown-preview-enhanced/#/diagrams?id=vega-and-vega-lite" data-sphinx-preview-navigation="https://shd101wyy.github.io/markdown-preview-enhanced/#/diagrams?id=vega-and-vega-lite">Markdown Preview Enhanced</a>.</p>
+<p data-line="13" data-end-line="15" dir="auto">Hovering a Vega-Lite mark (a bar, a point, a line) shows its fields as key and value rows in a small
+box in the page colours; the box follows the text size and the zoom. Put <code>"tooltip": null</code> on a mark
+to turn it off for that mark. A full <code>vega</code> specification shows only the tooltips its marks define.</p>
+<p data-line="17" data-end-line="17" dir="auto">The specification is JSON or YAML. A first chart, with its data in the document:</p>
+<pre><code class="shiki language-markdown" data-line="19" data-end-line="35" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">```vega-lite
+</span><span class="myst-code-line" data-line-number="2">{
+</span><span class="myst-code-line" data-line-number="3">  "title": "Revenue by region",
+</span><span class="myst-code-line" data-line-number="4">  "data": { "values": [
+</span><span class="myst-code-line" data-line-number="5">    { "region": "North", "revenue": 28 },
+</span><span class="myst-code-line" data-line-number="6">    { "region": "South", "revenue": 55 },
+</span><span class="myst-code-line" data-line-number="7">    { "region": "East", "revenue": 43 }
+</span><span class="myst-code-line" data-line-number="8">  ] },
+</span><span class="myst-code-line" data-line-number="9">  "mark": "bar",
+</span><span class="myst-code-line" data-line-number="10">  "encoding": {
+</span><span class="myst-code-line" data-line-number="11">    "x": { "field": "region", "type": "nominal" },
+</span><span class="myst-code-line" data-line-number="12">    "y": { "field": "revenue", "type": "quantitative" }
+</span><span class="myst-code-line" data-line-number="13">  }
+</span><span class="myst-code-line" data-line-number="14">}
+</span><span class="myst-code-line" data-line-number="15">```
+</span></code></pre>
+<p data-line="37" data-end-line="37" dir="auto">The same chart in YAML, with a calculated field and a filter (expressions are supported):</p>
+<pre><code class="shiki language-markdown" data-line="39" data-end-line="54" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">```vega-lite
+</span><span class="myst-code-line" data-line-number="2">data:
+</span><span class="myst-code-line" data-line-number="3">  values:
+</span><span class="myst-code-line" data-line-number="4">    - {region: North, revenue: 28}
+</span><span class="myst-code-line" data-line-number="5">    - {region: South, revenue: 55}
+</span><span class="myst-code-line" data-line-number="6">    - {region: East, revenue: 43}
+</span><span class="myst-code-line" data-line-number="7">transform:
+</span><span class="myst-code-line" data-line-number="8">  - {calculate: "datum.revenue * 1000", as: dollars}
+</span><span class="myst-code-line" data-line-number="9">  - {filter: "datum.dollars &gt; 30000"}
+</span><span class="myst-code-line" data-line-number="10">mark: bar
+</span><span class="myst-code-line" data-line-number="11">encoding:
+</span><span class="myst-code-line" data-line-number="12">  x: {field: region, type: nominal, sort: -y}
+</span><span class="myst-code-line" data-line-number="13">  y: {field: dollars, type: quantitative}
+</span><span class="myst-code-line" data-line-number="14">```
+</span></code></pre>
+<p data-line="56" data-end-line="57" dir="auto">A <code>vega</code> fence takes a full Vega specification (scales, axes and marks written out), for charts
+Vega-Lite cannot express:</p>
+<pre><code class="shiki language-markdown" data-line="59" data-end-line="76" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">```vega
+</span><span class="myst-code-line" data-line-number="2">{
+</span><span class="myst-code-line" data-line-number="3">  "width": 300, "height": 160, "padding": 5,
+</span><span class="myst-code-line" data-line-number="4">  "data": [{ "name": "table", "values": [
+</span><span class="myst-code-line" data-line-number="5">    { "category": "A", "amount": 28 }, { "category": "B", "amount": 55 }
+</span><span class="myst-code-line" data-line-number="6">  ] }],
+</span><span class="myst-code-line" data-line-number="7">  "scales": [
+</span><span class="myst-code-line" data-line-number="8">    { "name": "x", "type": "band", "domain": { "data": "table", "field": "category" }, "range": "width", "padding": 0.1 },
+</span><span class="myst-code-line" data-line-number="9">    { "name": "y", "domain": { "data": "table", "field": "amount" }, "nice": true, "range": "height" }
+</span><span class="myst-code-line" data-line-number="10">  ],
+</span><span class="myst-code-line" data-line-number="11">  "axes": [{ "orient": "bottom", "scale": "x" }, { "orient": "left", "scale": "y" }],
+</span><span class="myst-code-line" data-line-number="12">  "marks": [{ "type": "rect", "from": { "data": "table" }, "encode": { "enter": {
+</span><span class="myst-code-line" data-line-number="13">    "x": { "scale": "x", "field": "category" }, "width": { "scale": "x", "band": 1 },
+</span><span class="myst-code-line" data-line-number="14">    "y": { "scale": "y", "field": "amount" }, "y2": { "scale": "y", "value": 0 } } } }]
+</span><span class="myst-code-line" data-line-number="15">}
+</span><span class="myst-code-line" data-line-number="16">```
+</span></code></pre>
+<h2 data-line="78" data-end-line="78" dir="auto">Chart files</h2>
+<p data-line="80" data-end-line="81" dir="auto">A specification can be kept in its own file, <code>.vl.json</code> for Vega-Lite and <code>.vg.json</code> for Vega, and drawn
+with the directive of its kind or an image link on a line of its own:</p>
+<pre><code class="shiki language-markdown" data-line="83" data-end-line="91" data-myst-auto-numbers="true"><span class="myst-code-line" data-line-number="1">```{vega-lite} charts/sales.vl.json
+</span><span class="myst-code-line" data-line-number="2">:alt: Sales by month
+</span><span class="myst-code-line" data-line-number="3">:width: 80%
+</span><span class="myst-code-line" data-line-number="4">:caption: Sales by month
+</span><span class="myst-code-line" data-line-number="5">```
+</span><span class="myst-code-line" data-line-number="6">
+</span><span class="myst-code-line" data-line-number="7">![<span class="sd-ce9178 sl-a31515">Sales by month</span>](<span class="shk-underline">charts/sales.vl.json</span>)
+</span></code></pre>
+<p data-line="93" data-end-line="97" dir="auto">The directive takes the options shared with Mermaid and PlantUML: <code>:alt:</code>, <code>:width:</code>, <code>:align:</code>,
+<code>:caption:</code> and <code>:label:</code> (or <code>:name:</code>). The file is read under the rules of <code>{include}</code> (a relative path,
+inside the workspace, at most 5 MiB), and a missing file shows a message in place of the chart. A relative
+data <code>url</code> in the file is read next to the chart file, not next to the document. The chart is a link to its
+file: a click opens it.</p>
+<p data-line="99" data-end-line="99" dir="auto"><img alt="A note names three diagram files with three directives, shown as text beside Studio: Studio draws the Mermaid Sankey, the PlantUML sequence and the Vega-Lite bar chart from them, then the view pans from the drawings to the three directive lines"></p>
+<h2 data-line="101" data-end-line="101" dir="auto">Data files</h2>
+<p data-line="103" data-end-line="109" dir="auto">Data is written inline (<code>values</code>) or read from a file next to the document with a relative <code>url</code>
+(<code>"data": { "url": "data/sales.csv" }</code>). CSV, TSV and JSON files are read, with the rules of
+<code>{include}</code>: a path relative to the document, inside the workspace (only the document’s folder and
+below in Restricted Mode), no link out of it, at most 5 MiB, at most 16 files per chart. The
+preview draws the chart again when such a file changes on disk. The chart never loads a remote URL:
+<code>https://...</code> shows a message instead of the chart, because the preview has no network. Download
+the file next to the document, or paste the rows into <code>values</code>.</p>
+<h2 data-line="111" data-end-line="111" dir="auto">Errors</h2>
+<p data-line="113" data-end-line="118" dir="auto">A specification that is not valid JSON or YAML, a Vega or Vega-Lite error, or a data file that
+cannot be read shows its message in place of the chart (like a Mermaid error), with a <strong>Chart
+source</strong> section, closed, under the message. A chart that draws shows no such section, since the
+source is the document itself. The HTML export follows the same rule: it holds the drawn chart as it
+was, with no hover detail, no script and no source section, and keeps the section under a chart that
+failed. The document is never changed.</p>
+<h2 data-line="120" data-end-line="120" dir="auto">Your own <code>config</code></h2>
+<p data-line="122" data-end-line="124" dir="auto">A specification’s own <code>config</code>, and the properties of its marks and axes, win over the sizes and
+colours Studio gives a chart. For example, <code>config: { legend: { labelFontSize: 9 } }</code> draws the legend
+labels at 9 px whatever the page text size.</p>
+<h2 data-line="126" data-end-line="126" dir="auto">Insert a chart</h2>
+<p data-line="128" data-end-line="133" dir="auto">The <strong>Full</strong> palette mode adds two commands, in the edition palette and in the slash menu:
+<strong>Vega-Lite chart</strong> (<code>/chart</code>, <code>/vega-lite</code>) and <strong>Vega chart</strong> (<code>/vega</code>). Each inserts a small
+bar-chart template after the selection, with the title selected. Choose Full in the select at the
+start of the palette (or set <code>editing.defaultPaletteMode</code> to <code>full</code>). Full is MyST plus the
+extensions of Studio itself; the charts are its first one. Only the two commands belong to Full:
+the charts of a document are drawn in Strict, GFM and MyST too.</p>
+<h2 data-line="135" data-end-line="135" dir="auto">Limits</h2>
+<ul data-line="137" data-end-line="140">
+<li data-line="137" data-end-line="139" dir="auto">
+<p data-line="137" dir="auto">Input bindings (<code>bind</code>) and links (<code>href</code>) are not available, and <code>image</code> marks that load a URL
+are not drawn (images given as <code>data:image/...</code> URIs are). Selections, zoom and pan defined by
+the specification work.</p>
+</li>
+<li data-line="140" data-end-line="140" dir="auto">
+<p data-line="140" dir="auto">Remote data and remote fonts are never loaded.</p>
+</li>
+</ul><div hidden="" data-okf-blank-runs=""></div></main></body></html>
