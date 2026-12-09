@@ -11,9 +11,9 @@ fs.mkdirSync(outDir, { recursive: true });
 const entry = path.join(outDir, "entry.ts");
 const r = (p) => JSON.stringify(path.join(root, p).replace(/\\/g, "/"));
 fs.writeFileSync(entry, `export { drawChart } from ${r("src/page/modules/vegaView")};\nexport { chartThemeFrom } from ${r("src/page/modules/chartTheme")};\nexport { parseChartSource, chartDataUrls } from ${r("src/core/render/chartData")};\n`);
-const bundle = path.join(outDir, "bundle.cjs");
-await build({ entryPoints: [entry], outfile: bundle, bundle: true, platform: "node", target: "node20", format: "cjs", logLevel: "error" });
-const lib = require(bundle);
+const bundle = path.join(outDir, "bundle.mjs");
+await build({ entryPoints: [entry], outfile: bundle, bundle: true, platform: "node", target: "node22", format: "esm", logLevel: "error", external: ["canvas"], banner: { js: "import { createRequire as __cr } from \"node:module\"; const require = __cr(import.meta.url);" } });
+const lib = await import("node:url").then((u) => import(u.pathToFileURL(bundle).href));
 const theme = lib.chartThemeFrom(() => "", "#ffffff");
 const files = { files: { "d.csv": "k,v\na,1\nb,2\n" }, errors: {} };
 const cases = {

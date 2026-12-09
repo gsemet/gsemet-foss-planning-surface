@@ -1,88 +1,29 @@
-== base
-X [ERROR] Top-level await is currently not supported with the "cjs" output format
-
-    ../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15:
-      16 │   NodeCanvas = await import('canvas');
-         ╵                ~~~~~
-
-C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752
-  let error = new Error(text);
-              ^
-
-Error: Build failed with 1 error:
-../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15: ERROR: Top-level await is currently not supported with the "cjs" output format
-    at failureErrorWithLog (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752:15)
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1211:25
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1163:52
-    at buildResponseToResult (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1209:7)
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1236:16
-    at responseCallbacks.<computed> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:886:9)
-    at handleIncomingPacket (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:941:12)
-    at Socket.readFromStdout (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:864:7)
-    at Socket.emit (node:events:514:28)
-    at addChunk (node:internal/streams/readable:569:12) {
-  errors: [Getter/Setter],
-  warnings: [Getter/Setter]
-}
-
-Node.js v24.22.2
-(exit 1)
-== base
-X [ERROR] Top-level await is currently not supported with the "cjs" output format
-
-    ../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15:
-      16 │   NodeCanvas = await import('canvas');
-         ╵                ~~~~~
-
-C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752
-  let error = new Error(text);
-              ^
-
-Error: Build failed with 1 error:
-../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15: ERROR: Top-level await is currently not supported with the "cjs" output format
-    at failureErrorWithLog (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752:15)
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1211:25
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1163:52
-    at buildResponseToResult (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1209:7)
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1236:16
-    at responseCallbacks.<computed> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:886:9)
-    at handleIncomingPacket (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:941:12)
-    at Socket.readFromStdout (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:864:7)
-    at Socket.emit (node:events:514:28)
-    at addChunk (node:internal/streams/readable:569:12) {
-  errors: [Getter/Setter],
-  warnings: [Getter/Setter]
-}
-
-Node.js v24.22.2
-(exit 1)
-== base
-X [ERROR] Top-level await is currently not supported with the "cjs" output format
-
-    ../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15:
-      16 │   NodeCanvas = await import('canvas');
-         ╵                ~~~~~
-
-C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752
-  let error = new Error(text);
-              ^
-
-Error: Build failed with 1 error:
-../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15: ERROR: Top-level await is currently not supported with the "cjs" output format
-    at failureErrorWithLog (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752:15)
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1211:25
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1163:52
-    at buildResponseToResult (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1209:7)
-    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1236:16
-    at responseCallbacks.<computed> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:886:9)
-    at handleIncomingPacket (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:941:12)
-    at Socket.readFromStdout (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:864:7)
-    at Socket.emit (node:events:514:28)
-    at addChunk (node:internal/streams/readable:569:12) {
-  errors: [Getter/Setter],
-  warnings: [Getter/Setter]
-}
-
-Node.js v24.22.2
-(exit 1)
-== base
+== base single-loop
+{"name":"single-loop","parse":"ok","urls":[],"urlsMs":0,"draw":"rejects: Converting circular structure to JSON"}
+(exit 0)
+== base single-loop-data
+{"name":"single-loop-data","parse":"ok","urls":["d.csv"],"urlsMs":0,"draw":"svg 699 chars"}
+(exit 0)
+== base single-loop-flow
+{"name":"single-loop-flow","parse":"ok","urls":[],"urlsMs":0,"draw":"rejects: Converting circular structure to JSON"}
+(exit 0)
+== base single-loop-flow-data
+{"name":"single-loop-flow-data","parse":"ok","urls":["d.csv"],"urlsMs":0,"draw":"svg 699 chars"}
+(exit 0)
+== base multi-loop
+(exit 124)
+== head single-loop
+{"name":"single-loop","parse":"A chart specification cannot contain itself: a YAML alias points back into its own anchor."}
+(exit 0)
+== head single-loop-data
+{"name":"single-loop-data","parse":"A chart specification cannot contain itself: a YAML alias points back into its own anchor."}
+(exit 0)
+== head single-loop-flow
+{"name":"single-loop-flow","parse":"A chart specification cannot contain itself: a YAML alias points back into its own anchor."}
+(exit 0)
+== head single-loop-flow-data
+{"name":"single-loop-flow-data","parse":"A chart specification cannot contain itself: a YAML alias points back into its own anchor."}
+(exit 0)
+== head multi-loop
+{"name":"multi-loop","parse":"A chart specification cannot contain itself: a YAML alias points back into its own anchor."}
+(exit 0)
