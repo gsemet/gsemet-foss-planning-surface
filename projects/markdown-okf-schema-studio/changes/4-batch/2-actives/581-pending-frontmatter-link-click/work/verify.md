@@ -1,91 +1,113 @@
 # CR-581 verification
 
-Head: cd73e25c2911deeca68c3f1fd0cfbed338fc219f
+Head: 5dea2a76d3b0722d32588f7bca7a445f3cc8b151
 
-Every claim below is judged at `cd73e25c` unless it names another SHA. Commands run in the CR worktree.
+Claims are judged at `5dea2a7` unless a line says `carried from`. Commands run in the CR worktree. Previous judgment: NOT VERIFIED at `cd73e25c` (F1 to F5 and one Wording line).
 
-## Failed
+## The move cd73e25c..5dea2a7
 
-### F1. The pending link keeps today's look (specification, area 1): NOT met
+- `git rev-parse b7efd4fe^{tree} 5e18bc12^{tree}`: both `37d50bf019560e930a87560e539b64e05a0c9db2` (old and new base are the same tree).
+- `git rev-parse cd73e25c^{tree} 1768bf79^{tree}`: both `7812ff5e72d68d84f24f18a4917e4c4c031d1cd2`; `git range-diff b7efd4fe..cd73e25c 5e18bc12..1768bf79`: three commits `=`.
+- `git diff --stat 1768bf79 5dea2a76`: 6 files: `propertiesStyles.ts` (17 CSS lines on `.okf-link-pending` only), `propertiesStyles.markers.ts` (one marker), `test/page/pendingLinkLookInChromium.test.ts` (new), SwRS FMSCHEMA-063, its index, `tiers/log.md`.
 
-- Specification: "the pending link keeps today's look [...] an `<a>` must not add a colour, underline or outline the span did not have".
-- Command: `npm run visual:render`, then `test/visual/capture.py --scenario frontmatter-schema/v03-links-loading-dark-900`, at `b7efd4fe` and at `cd73e25c`; pixel difference and computed style of `[data-okf-link-status]`.
-- Output: 3845 pixels differ in box (422,390)-(630,468). Colour of the pending link, its underline and spinner: `rgb(204, 204, 204)` before (SPAN), `rgb(77, 170, 252)` after (A).
-- Cause: the new `<a>` takes the anchor colour; `.okf-link-pending` in `propertiesStyles.ts` sets no colour.
-- Pair: `verifier/evidence/before-after.md`.
+## The failed claims, judged again
 
-### F2. Description, Impacts: "No visual change: the pending link keeps its look (visual scenarios of the frontmatter-schema group unchanged)": false
+### F1. The pending link keeps today's look: MET (at rest, in every theme mode of the Studio)
 
-- Proof: F1. The scenario passes its machine checks, but its picture changed; `capture.py` compares no baseline, so a passing run does not show "unchanged".
-- Impacts then needs the before and after screenshots (pull-request.guidelines.md), or the colour fixed so the sentence becomes true. Coder note `coder/r1.md` line 8 ("no baseline change and no CSS change needed") is wrong for the same reason.
+- Command: `npm run visual:render`, then `uv run --no-sync --group docs python test/visual/capture.py --scenario frontmatter-schema/v03-links-loading-dark-900`; pixel difference with the base render.
+- Output: `passed: frontmatter-schema/v03-links-loading-dark-900`; against the base image (`pending-link-before-b7efd4fe.png`, the tree of `5e18bc12`): `diff px 0 box None` (the `cd73e25c` image differed by 3845 pixels).
+- Command: `node --import ./scripts/register-myst-patches.mjs <work>/verifier/probe-look.js` (the head's preview page; the row of the pending link shot with the head's `a`, then with the base's `span` markup).
+- Output: modes current (dark host and light host), dark, white, cream: `diff px 0` each; same colour, same `cursor: pointer`, same font.
+- With the OS forced-colours mode: the text differs (`rgb(0, 0, 159)` for the `a`, `rgb(0, 0, 0)` for the `span`). The description lists exactly this under Known gaps.
+- Pointer and keyboard states: the new test, below.
 
-### F3. SwRS-MDOKFSTUDIO-FMSCHEMA-063 updated as the specification asks: NOT met in full
+### The new test fails without the style change: MET
 
-- Command: `git diff b7efd4fe HEAD -- requirements/tiers/swrs/frontmatter-schema/SwRS-MDOKFSTUDIO-FMSCHEMA-063.md`, and a search for "First paint" in that file.
-- Specification: "S5 'First paint' now says the pending link is a keyboard-focusable link carrying the navigation request okf-link and the status pending, with its spinner and busy mark" and "Update the description and Verification notes".
-- Output: S9, S10, S11 and the Verification notes were added; S5 and the description are unchanged. S5 still reads "each link shows its text and a spinner labelled File links are being resolved and is marked busy, without the Studio link tooltip". S9 says the link is an anchor with its navigation request, but neither S5 nor S9 states keyboard focus or the status `pending`.
+- Command: `npm run compile`, `npm run bundle`, `node scripts/node-test.mjs t out/test/page/pendingLinkLookInChromium.test.js`.
+- Output: tests 2, pass 2, skipped 0.
+- Command: `node <work>/verifier/negative-control-r4.js` (removes the rules from the built `out/src/core/preview/styles/propertiesStyles.js` only, then restores it).
+- Output: whole style change removed: pass 0, fail 2, "current mode, dark host, at rest: the pending link takes the colour of its cell", actual `rgb(77, 170, 252)`, expected `rgb(204, 204, 204)`. Only the outline rule removed: pass 1, fail 1, "current mode, dark host, pressed: no outline on a pointer focus". `built file restored: true`; `git status --short` empty.
 
-### F4. Description lists the decisions taken without the user: NOT met
+### F2. Description, Impacts "No visual change ... renders pixel-identical to the base": MET
 
-- Rule: pull-request.guidelines.md, line 40: "A decision an agent took without the user is listed in the PR body under 'Autonomous decisions'."
-- Command: read of `pr-body.md`, `02-answers.md` and the specification's "Decided by the Chief of Staff (2026-12-09)".
-- Output: the body has no "Autonomous decisions" section. Decided by the Chief of Staff, not by the owner: a dropped click stays silent and a failed resolution shows "Link unavailable" with its message (Q2); both page changes are tested (Q3); a click on the page still shown while the preview switches is followed as before (Q4).
+- Proof: F1 (0 pixels).
 
-### F5. Description, Review box: "approved, committed as f4b330f": no Driver note at that SHA
+### F3. SwRS-MDOKFSTUDIO-FMSCHEMA-063: MET
 
-- Command: search of `STATUS.json` and `STATUS.md` for "approved at" and "committed as".
-- Output: last notes are "r2 approved at 61ad844b..., committed as fc667d51" and "r3 approved at fc667d51..., committed as 3d3b2d80"; none names `f4b330f`.
-- The patch itself is carried: `git patch-id` of `src`, `test` and `requirements/tiers/swrs` is `d913032d27ee` for both `fc667d51` and `f4b330f6`; `git range-diff` of `3d3b2d80` and `d78d6970` differs only in changelog context; `cd73e25c` adds one blank line to `requirements/tiers/log.md`. The fix is a Driver note, or the box citing a noted SHA.
+- Command: `git diff 1768bf79 5dea2a76 -- requirements/`.
+- Output: S5 now reads "each link is a keyboard-focusable link carrying the navigation request okf-link and the status pending; it shows its text and a spinner labelled File links are being resolved, is marked busy, takes the colour of the surrounding text [...]"; description and normative paragraph say "pending, keyboard-focusable link that can already be followed"; Verification notes name the new test; "The first render and the 300 ms table refresh do not touch the file system for links" is kept; log.md entry updated.
+- Command: `just requirements-lint`. Output: `1272 requirements, 0 errors, 41 warnings`, `requirements-log: passed`, exit 0.
 
-## Wording
+### F4. Decisions taken without the user are listed: MET
 
-Wording: Test plan: "New or changed tests (they fail on the previous code)" -> "New or changed tests (those of the fixed behaviour fail on the previous code; the page tests and the no-op guard tests pass on both)"
+- Command: `gh pr view 661 --json body`, read against `02-answers.md` (Q2 to Q4) and the specification's "Decided by the Chief of Staff".
+- Output: an "Autonomous decisions" section holds the four: silent drop, failed-resolution message, click followed while the preview switches, both page changes tested.
 
-## Proven
+### F5. Review box "approved, committed as 5dea2a7": MET
+
+- Command: `$CHANTIER log CR-581`.
+- Output: `2026-12-09T21:46:17Z driver note note=r4 approved at 1768bf79..., committed as 5dea2a76...; before first push at 5dea2a7: just check: pass`.
+
+## Description, the rest
+
+- Posted body (`gh pr view 661`) read against `git diff 5e18bc12 HEAD`: Summary, Deliverables, Changes (the style line included), Blast radius, Known gaps, Internal references match. "CI green" is unchecked (CI of the pull request is green; the heavy run is not).
+- "`just check` pass": the Driver's note, before first push at `5dea2a7`.
+- "visual capture frontmatter-schema 35 scenarios pass": my local folder holds older captures for the other 34, so the proof at the head is CI: `gh run view 48412902269 --log`, 35 distinct `passed: frontmatter-schema/...` lines, 0 `failed:`.
+- "two real-window integration scenarios pass": P1 and P2.
+- Mermaid diagram and unchanged sections: carried from cd73e25: the move changed none of them.
+
+## Proven, carried or read again
 
 ### P1. A real pointer click on a pending link opens its target, in a real VS Code window
 
-- Command: `STUDIO_REAL_INPUT_SCENARIO=pending-link-click npm run test:integration -- --trusted-only` (one window at a time).
-- Output: `passed: real-input/pending-link-click (1888 ms)`, exit code 0.
+- carried from cd73e25: same trees, plus a colour and outline rule that moves nothing (F1, 0 pixels against the `span` layout). Not re-run: another change had app-window tests running here (`583-.../scratch/repro`, process 26784 seen at 23:00 to 23:02), and the worktree guideline forbids two at once.
+- At `cd73e25c`: `STUDIO_REAL_INPUT_SCENARIO=pending-link-click npm run test:integration -- --trusted-only`: `passed: real-input/pending-link-click (1888 ms)`, exit 0.
 
-### P2. A Studio tab hidden then shown ends with the link valid, without a refresh
+### P2. A Studio tab hidden then shown ends with the link valid
 
-- Command: the same with `pending-link-hide-show`.
-- Output: `passed: real-input/pending-link-hide-show (1880 ms)`, exit code 0.
-- Negative control: with the `repostPatchedTable` call removed from the built `out/bundle/extension.js` only, `failed: real-input/pending-link-hide-show: Timed out waiting for the shown table to hold the resolved link.`, exit code 1. The bundle was rebuilt afterwards.
-- No test process of this worktree was left running.
+- carried from cd73e25: as P1.
+- At `cd73e25c`: scenario `pending-link-hide-show`: `passed (1880 ms)`; with `repostPatchedTable` removed from the built bundle it fails "Timed out waiting for the shown table to hold the resolved link."
 
-### P3. Tests of Evidence 1 to 5 pass at the head, and those of the fix fail on the base
+### P3. Tests of Evidence 1 to 5 pass, and those of the fix fail on the base
 
-- Command: `npm run compile`, `npm run bundle`, `node scripts/node-test.mjs <suite>` on the compiled `propertiesTable`, `linkFiles.memory`, `session/links`, `session/linkEnrichment`, `session/diagReq.links.requirements` and `page/runtimeFrontmatterFields` tests.
-- Output at head: tests 112, pass 112, fail 0.
-- Head's test files on `61ad844b` (the specification's base): 96 pass, 16 fail. On `b7efd4fe` (the base this branch carries, the cleaner one: at `61ad844b` the page file also holds later CR-580 tests): 98 pass, 14 fail.
-- Failing on `b7efd4fe` include: one link resolves alone; the pending link is a keyboard-focusable link; first paint holds a clickable pending link; failed resolution; click schedules enrichment; reloaded page gets the table; a followed or unusable pending link.
-- Three harness stubs reject on the base, so I repeated the revision-changed, page-left and Q4 tests with the compiled base copy's stub returning a link: revision changed gave a `local` navigation where `dropped` is expected, page left followed the stale target, Q4 passed on both, as Evidence 3(d) says.
-- Evidence says each test fails on the base; the 3 new page tests (Evidence 4) and the no-op guard tests (no overwrite of a newer revision, no table for ready-before-patch, stale enrichment dropped, move away and back, disposed preview) pass on both. `src/page` is unchanged and the page tests build their markup by hand, so they cannot fail there; the constitution's rule (a behaviour change has a failing test) is met.
+- carried from cd73e25: `src/session`, `src/core/frontmatter` and those test files are unchanged and the base tree is the same.
+- At `cd73e25c`: 112 pass, 0 fail; the head's test files on `b7efd4fe`: 98 pass, 14 fail. The click, edit-mode and no-op guard tests pass on both.
 
 ### P4. Failed resolution and changed results
 
-- Output of the session tests of P3: a rejected analysis ("disk gone") leaves no pending link and no spinner, each link unavailable with W15 "The linked files could not be resolved: ..."; a result for a changed revision or a page left during the resolution is neither followed nor warned about.
+- carried from cd73e25: as P3. A rejected analysis leaves no pending link or spinner (W15 "The linked files could not be resolved: ..."); a result for a changed revision or page is neither followed nor warned about.
 
-### P5. Requirement ids do not collide
+### P5. Requirement ids do not collide, no merge commit
 
-- Command: `just requirements-ids-check origin/chantier/batch-13/cr-579-keep-the-side-by-side-mode-when-navigati`, then `just requirements-ids-check origin/main`.
-- Output, both: `check-requirement-ids: passed (1 ids added, 27 refs compared)`, exit code 0.
+- Command: `just requirements-ids-check origin/chantier/batch-13/cr-579-keep-the-side-by-side-mode-when-navigati`, `just requirements-ids-check origin/main`, `just check-no-merge-commits`.
+- Output: `passed (0 ids added, 28 refs compared)`, `passed (1 ids added, 28 refs compared)`, `passed (6 commits since origin/main, no merge commit)`.
 
 ### P6. CI at the head (read on the forge, nothing re-run)
 
-- `gh run view` of 48398758057 (pull request, attempt 2): success, `static`, `static-windows`, `security`, the visual jobs, `viewer-graph`, `report`, `checks`. Attempt 1 failed `static-windows` on the 20,000-deep page-build test of `trustReq.pageBuild` (120 s timeout).
-- 48398803751 (heavy, workflow_dispatch): failed `static` (`trustReq.pageBuild`), `integration (1)` (`comment-write`: "Timed out waiting for the save to finish"), then `report` and `checks`; the other jobs succeeded.
-- Both failures are on main too: run 48389630179 (`f264ace5`) fails `trustReq.pageBuild` in `static` and `static-windows`; run 48402213250 (`3c7d21ca`) fails `integration (1)` on the same `comment-write` message. Neither is this CR's.
-- PR 661: head `cd73e25c`, base `main`, draft, CONFLICTING; `git merge-tree --write-tree HEAD origin/main` conflicts in `CHANGELOG.md` only. The forge body is older than `pr-body.md` (it cites `fc667d5`); `pr-body.md` is what is judged here.
+- `gh pr checks 661`, `gh run view 48412902269` (pull_request, attempt 1, head `5dea2a7`): success: `static`, `static-windows`, `security`, `visual-scope`, `viewer-graph`, `visual`, `visual-2`, `visual-3`, `visual-4`, `report`, `checks`. Skipped: `integration`, `acceptance`, `perf`, `stress`, release jobs.
+- PR 661: head `5dea2a7`, base `main`, draft, MERGEABLE, CLEAN; `origin/main` `3c7d21ca` is in the branch.
 
-### P7. The rest of the description matches the diff
+## What is not proven (no failed claim)
 
-- Summary, Deliverables, Changes, Blast radius and Internal references match `git diff b7efd4fe HEAD`; the mermaid diagram of `pr-body.md` renders with the repository's mermaid. "CI green" is left unchecked.
+- No heavy run at `5dea2a7` (`gh run list --branch`: the last dispatch is 48398803751 at `cd73e25c`). So integration (1) to (3), acceptance, perf and stress in a real VS Code on Linux are unproven at this head, the two pending-link scenarios on Linux included. At `cd73e25c`: integration (2) and (3), acceptance, perf, stress green; integration (1) red (`comment-write` save timeout, also on main) and `static` red (`trustReq.pageBuild`, also on main). The release gate, a green heavy run, has not been met at any head of this change.
+- The colour is proven in Chromium with a copy of VS Code's webview link rules, not in a real VS Code window.
+- CI does not run the main look test: `tests-unit.xml` of both static jobs of 48412902269 has `<skipped message="no Chromium can start here ...">` for "a pending frontmatter link keeps the colour of its cell in every theme and state", and `test:breakout` in `package.json` (the Chromium tests the visual job runs) does not name `pendingLinkLookInChromium`. Only the visited-rule test runs in CI. CONTRIBUTING says the page tests that need Chromium run in the visual job; other older files are missing from that list too. The look is guarded by local runs only until the file is added.
+
+## Posted description, second pass (PR 661 body alone, at `5dea2a7`)
+
+No app and no test run. Every claim above is carried from 5dea2a7: same head, only the description changed.
+
+- Head. Command: `git rev-parse HEAD`; `gh pr view 661 --json headRefOid,title,body`. Output: both `5dea2a76d3b0722d32588f7bca7a445f3cc8b151`.
+- D1. Stack sentence true (`5dea2a7`). Command: `gh pr view 660 --json state,headRefOid,commits`. Output: `OPEN`, head `5e18bc12`, commits `d4b4f71e`, `5e18bc12`, both among the commits of 661.
+- D2. Known gap "look test skipped in CI, not in the visual job's list" (`5dea2a7`). Command: `grep -n "test:breakout" package.json`. Output: line 480 names seven page tests, not `pendingLinkLookInChromium`. The skip in the static jobs: the section "What is not proven".
+- D3. Known gap "full real-window CI run has not run on this commit" (`5dea2a7`). Command: `gh run list --branch chantier/batch-13/cr-581-...`. Output: at `5dea2a76` only `pull_request` 48412902269 (success); the last `workflow_dispatch` is 48398803751 at `cd73e25c`.
+- D4. Test plan line as posted: "the click and edit-mode page tests and the no-op guard tests pass on both", matching P3.
+- D5. Renders (`5dea2a7`). Command: `gh api repos/gsemet/markdown-okf-schema-studio/pulls/661 -H "Accept: application/vnd.github.html+json" --jq .body_html`. Output: all sections as headings, the mermaid block, the task list (five checked, "CI green" unchecked), the three Known gaps bullets, the link to #660; no image.
+
+Wording: none left (both earlier lines are applied).
 
 ## Gate
 
 `$CHANTIER handoff CR-581`: "long gate passed ... none in chantier.yaml"; no long gate log to cite.
 
-NOT VERIFIED
+VERIFIED

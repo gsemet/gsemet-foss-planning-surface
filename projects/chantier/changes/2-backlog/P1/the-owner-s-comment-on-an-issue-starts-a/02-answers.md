@@ -37,3 +37,7 @@
 - Q34 (user, 2026-12-09): three CRs: A listening and the Chief of Staff's answers with the docs page; B the issue Griller and its budget; C the label and state comment sync.
 - Q35: turning the listening on is the owner's yes for the Griller's answers and the state comment; the reporter's ticket summary keeps its own yes.
 - Q36: while the listening is on, the watchers are re-armed continuously (the Chief of Staff's and each live issue Griller's), the cost said when it is turned on.
+- Q37 (user, 2026-12-09): an owner's comment edited after posting does not trigger.
+- Q38: the 5 $ per issue counts the issue Griller's sessions only; the limit notice says so.
+- Q39: the allow rules for the issue Griller's `gh` commands are shown and added when the listening is turned on, on the user's yes.
+- Q40: on the activation, the user asked whether GitHub has no completion of a label in a comment's body, as GitLab has with `~` (trigger word and label still open).

@@ -53,6 +53,9 @@ const named = {
   "deep-plain-crlf": `intro\n\n${nested(300, "text")}\n\nafter\n`.replace(/\n/g, "\r\n"),
   "deep-20000-plain": nested(20000, "body"),
   "deep-4000-alert-crlf": `${nested(4000, "> [!TIP]\n> x")}\n`.replace(/\n/g, "\r\n"),
+  "shallow-alert-lf": "# T\n\n<outer>\n<middle>\n<inner>\n> [!NOTE]\n> careful\n</inner>\n</middle>\n</outer>\n\nafter\n",
+  "mid-alert-crlf": "# T\n\n<outer>\n<inner>\n\n> [!NOTE]\n> careful\n\n</inner>\n</outer>\n\nafter\n".replace(/\n/g, "\r\n"),
+  "shallow-plain-crlf": "# T\n\n<outer>\n<inner>\ntext\n</inner>\n</outer>\n\nafter\n".replace(/\n/g, "\r\n"),
   boxes: "> [!NOTE]\n> <details>\n> <summary>s</summary>\n>\n> inside\n>\n> </details>\n\n:::{note}\n<div>\n<div>\n<p>a</p>\n</div>\n</span>\n</div>\n<b><i>x\n</b>\n:::\n",
 };
 const atoms = ["<outer>", "</outer>", "<ctx-x>", "</ctx-x>", "<y_c>", "</y_c>", "<search>", "</search>", "<div>", "</div>", "<pre>", "</pre>", "<x>", "</x>", "text", "**b**", "", " ", "\t", "> [!NOTE]", "> q", "```", "~~~", ":::{note}", ":::", "$$", "<!--", "-->", "- item", "  indented", "    code", "# H", "(l)=", "% c", "---", "|a|b|", "|-|-|", ": def", "\u0000", "a\rb", "<br>", "[^f]: n", "{ctx}`x`", "<?php", "<![CDATA[", "  <ctx-x>", "<ctx-x> "];
@@ -78,11 +81,11 @@ function randomDoc() {
 (async () => {
   let failed = 0;
   for (const [label, doc] of Object.entries(named)) {
-    const b = await run(base, doc, true), h = await run(head, doc, true);
+    let t = Date.now(); const b = await run(base, doc, true); const tb = Date.now() - t; t = Date.now(); const h = await run(head, doc, true); const th = Date.now() - t;
     const same = ["html", "diagnostics", "page"].every((k) => b[k] === h[k]);
     if (!same) failed++;
     if (process.env.SHOW || ["shallow","shallow-alert-crlf","deep-4000-alert-crlf"].includes(label)) console.log("OUTPUT", label, JSON.stringify(h.html.slice(0, 600)));
-    console.log(`${label}: ${same ? "SAME" : "DIFFERENT"} html ${sha(b.html)}/${sha(h.html)} (${h.html.length} chars) page ${sha(b.page)}/${sha(h.page)} diagnostics ${b.diagnostics === h.diagnostics ? h.diagnostics.slice(0, 120) : "DIFFER"} marker=${h.page.includes("[Content cut")} alert=${h.html.includes("markdown-alert") || h.html.includes("admonition")}`);
+    console.log(`${label}: ${same ? "SAME" : "DIFFERENT"} base ${tb} ms head ${th} ms html ${sha(b.html)}/${sha(h.html)} (${h.html.length} chars) page ${sha(b.page)}/${sha(h.page)} diagnostics ${b.diagnostics === h.diagnostics ? h.diagnostics.slice(0, 120) : "DIFFER"} marker=${h.page.includes("[Content cut")} alert=${h.html.includes("markdown-alert") || h.html.includes("admonition")}`);
   }
   const count = Number(process.argv[3] ?? 6000);
   let diff = 0, split = 0, errors = 0;
@@ -92,7 +95,7 @@ function randomDoc() {
     try { b = await run(base, doc, false); } catch (e) { b = { html: `ERR ${e.message}`, diagnostics: "" }; errors++; }
     try { h = await run(head, doc, false); } catch (e) { h = { html: `ERR ${e.message}`, diagnostics: "" }; }
     if (b.html !== h.html || b.diagnostics !== h.diagnostics) { if (++diff <= 5) console.log("DIFF", JSON.stringify(doc)); }
-    if (/<(outer|ctx-x|x|search|inner|a1)\b/.test(h.html)) split++;
+    if (h.html.includes("myst-context-admonition")) split++;
   }
   console.log(`random documents: ${count}, differences: ${diff}, with context tags in the output: ${split}, base render errors: ${errors}`);
   fs.rmSync(baseDir, { recursive: true, force: true });

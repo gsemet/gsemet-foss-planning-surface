@@ -6,6 +6,8 @@ clicked: it resolves on its own and, when its target is valid, is followed in th
 loading state can no longer outlast the resolution: a failed resolution shows "Link unavailable", and a
 Studio tab shown again after being hidden gets its resolved table back.
 
+This branch is stacked on #660: until that one merges, this diff also holds its two commits.
+
 ## Deliverables
 
 ```mermaid
@@ -61,8 +63,8 @@ previous behaviour.
 
 ## Test plan
 
-- [x] New or changed tests (those of the fixed behaviour fail on the previous code; the page tests and
-      the no-op guard tests pass on both)
+- [x] New or changed tests (those of the fixed behaviour fail on the previous code; the click and
+      edit-mode page tests and the no-op guard tests pass on both)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
@@ -72,6 +74,8 @@ previous behaviour.
 ## Known gaps
 
 - In the operating system's forced-colours mode, a loading link takes the system link colour.
+- The Chromium look test is skipped in CI: it is not in the list of tests the visual job runs.
+- The full real-window CI run has not run on this commit.
 
 ## Internal references
 
