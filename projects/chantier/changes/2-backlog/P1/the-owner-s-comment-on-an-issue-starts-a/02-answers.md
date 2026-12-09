@@ -17,3 +17,5 @@
 - Q15: a rejection is the owner's word: "@chantier no, we drop it" in a comment; the owner then probably closes the ticket himself, and the CR is abandoned (on the owner's word, never by the pre-analysis alone). The pre-analysis may propose a rejection with its reason; nothing is abandoned until the owner says so.
 - Q16 (user, 2026-12-09): sync toward the issue = a priority label P1..P4 that follows the CR, plus one comment with the CR's state (inbox, backlog, batch, delivered) and a link.
 - Q17: the CR is the reference; the issue is a summary and a discussion thread. A change made in the issue is taken into the CR by the Griller at the next comment.
+- Q18 (user, 2026-12-09): the owner is recognised by his forge login named in the project's configuration (e.g. `issues.owner`); only that login's comments trigger.
+- Q19: a cost limit per issue, announced before it is passed: the Griller says so in the issue and waits for the owner's yes to go on (the amount is still to fix; 5 $ was the example).
