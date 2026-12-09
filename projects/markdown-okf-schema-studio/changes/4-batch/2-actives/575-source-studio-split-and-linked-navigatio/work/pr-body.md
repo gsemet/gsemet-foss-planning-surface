@@ -38,6 +38,14 @@ sequenceDiagram
 
 Split of a Studio tab: two Studio views before, raw Markdown plus Studio after.
 
+Before: Split Editor on a Studio tab gives two Studio views of the same file.
+
+![Before: Split Editor on a Studio tab gives two Studio views](https://github.com/user-attachments/assets/15a5da49-50ff-40aa-99b0-ab03037bae85)
+
+After: the raw Markdown on the left, Studio on the right; the anchor button (orange) is on and links the two panes.
+
+![After: raw Markdown on the left, Studio on the right, linked](https://github.com/user-attachments/assets/aa6efd97-3dba-4982-a5a0-897f202bd01b)
+
 ## Blast radius
 
 Grade: 2. New tab-event listener and one workspace-state key; revert restores the previous split.
