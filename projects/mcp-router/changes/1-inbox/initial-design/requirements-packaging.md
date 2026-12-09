@@ -51,7 +51,8 @@ After installation, the router should work without downloading anything else.
 
 - **Why:** A download at first run fails later, and in a less visible way, than a failed
   installation.
-- **Check:** With the network cut after installation, every local command works.
+- **Check:** With the network cut after installation, every command that needs no service works
+  on a hub.
 
 ### PKG-14 · Should · Fast start
 
@@ -81,10 +82,12 @@ and on Linux, including headless hosts and Linux environments hosted on Windows.
 ### PKG-10 · Should · Clean upgrades
 
 The configuration should carry a version. After an upgrade, the daemon should restart cleanly, and
-a command and a daemon of different versions should detect it and say what to do.
+a command and a daemon of different versions should detect it and say what to do. So should a
+satellite and a hub of incompatible versions.
 
 - **Why:** A background process outlives the upgrade of the program that started it.
-- **Check:** After an upgrade, the first command restarts the daemon or explains how.
+- **Check:** After an upgrade, the first command restarts the daemon or explains how. A satellite
+  paired with a hub of an incompatible version says so at its first call.
 
 ## Configuration
 

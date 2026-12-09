@@ -181,31 +181,23 @@ Every other host keeps using the default proxy. The rule wins over the system's 
 
 ## When the desktop cannot reach a service at all
 
-Some services are out of reach of the desktop whatever the proxy, while a Linux host that Ada has
-enrolled can reach them. She tells the desktop to go through that host:
+Some services are out of reach of the desktop whatever the proxy, while a Linux host that Ada
+uses can reach them. The hub then goes on that host, and the desktop becomes one of its
+satellites:
 
-```yaml
-connectors:
-  labtool:
-    url: https://labtool-mcp.lab.example.com/mcp
-    through: buildbox
-
-remotes:
-  buildbox:
-    ssh: buildbox.example.com
-    connectors: [labtool]
+```console
+$ mcp-router hub join --ssh devbox.example.com --name laptop --admin --replace
 ```
 
-The desktop forwards the calls for `labtool` to the daemon on `buildbox`, over SSH. That host calls
-the service with its own grant, which Ada gave it from her desktop's browser when she enrolled it
-(see [the remote host journey](user-journey-remote-host.md)). When `buildbox` cannot be reached,
-the call fails with `relay_unreachable`, and the other connectors are not affected.
+Ada first copied her configuration file to `devbox`. `--replace` signs the desktop out and sets
+its own file aside, and she signs in again once, for the hub. Every call now leaves from `devbox`,
+with the network settings of `devbox`. The desktop only needs SSH, and Ada still signs in from the
+desktop's browser (see [the journey with several machines](user-journey-remote-host.md)).
 
 ## On a Linux host
 
-A remote Linux host has its own network settings, which a sync from the desktop never overwrites.
-There is no Kerberos to the proxy on Linux: the proxy is given explicitly, or read from the
-environment.
+When the hub is a Linux host, the network settings are those of that host. There is no Kerberos
+to the proxy on Linux: the proxy is given explicitly, or read from the environment.
 
 ::::{tab-set}
 :::{tab-item} Proxy from the configuration
@@ -244,5 +236,5 @@ network:
 | 2. The failure is located | `NET-12`, `NET-13`, `SEC-07` |
 | 3. A route for one host | `NET-08`, `NET-09`, `UI-01` |
 | 4. Check again | `NET-12`, `CON-10` |
-| The desktop cannot reach a service | `REM-13`, `REM-08` |
-| On a Linux host | `NET-07`, `NET-02`, `NET-03`, `REM-18` |
+| The desktop cannot reach a service | `REM-13`, `REM-22` |
+| On a Linux host | `NET-07`, `NET-02`, `NET-03` |

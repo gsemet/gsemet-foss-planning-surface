@@ -24,19 +24,19 @@ items are left for later. It follows the answers given in [open-questions.md](op
 
 | Component | Runs on | Role |
 | --- | --- | --- |
-| Daemon | Every machine: the desktop and each remote host | Holds connections, tokens, catalog and skills; applies policy; talks to the outside |
+| Daemon | Every machine | On the hub: holds connections, tokens, catalog and skills; applies policy; talks to the outside. On a satellite: keeps the link and forwards |
 | Command line | Everywhere | Thin client of the daemon; starts it on demand |
 | MCP endpoint | Everywhere | What an agent host connects to: stdio bridge or loopback HTTP |
 | Tray icon | Windows, macOS | State, prompts, opens the web page |
 | Web page | Served by the daemon | Configuration and activity |
-| Relay | Either side, as an option | Forwards the calls of chosen connectors to the daemon of another machine of the same user |
+| Link | Between a satellite and its hub | Carries the satellite's requests to the hub, over the system's `ssh` |
 
 All of these are the same program in different modes.
 
 ## Command line
 
 ```text
-mcp-router status                          Daemon, connectors and remote hosts at a glance
+mcp-router status                          Daemon, connectors, hub or satellites at a glance
 mcp-router connectors                      List connectors with their state
 mcp-router tools <connector>               List a connector's tools, one line each
 mcp-router search <text> [--connector C] [--limit N]
@@ -50,8 +50,10 @@ mcp-router skill <name> [file]             Print a skill, or one of its files
 mcp-router skills list | update | sources [add | remove]
 mcp-router auth login | logout | status [connector]
 mcp-router connector add | remove | enable | disable | test <name> [options]
-mcp-router remote list | sync [name]
-mcp-router remote add | remove | status | connect | disconnect | ssh-config <name>
+mcp-router hub status | join | leave | connect | disconnect | ssh-config | allow <connector>
+                                           On a satellite: the hub it uses
+mcp-router satellite list | add | remove | status | connect | disconnect | ssh-config <name>
+                                           On the hub or an administration machine: the satellites
 mcp-router config path | show | get | set | validate
 mcp-router daemon start | stop | restart | status | install | uninstall
 mcp-router serve [--stdio | --http]        MCP endpoint for an agent host
@@ -78,7 +80,7 @@ code 2.
 | 1 | Unexpected error | Report it |
 | 2 | Wrong command, tool name, arguments or operation; or an approval that could not be obtained | Fix the command, or approve where the result says |
 | 10 | Sign-in required | Show the user the address and code from the result |
-| 20 | Network error, or the other machine of a relayed connector is not connected | Run `doctor`, or reconnect; do not sign in again |
+| 20 | Network error, or the hub cannot be reached from this satellite | Run `doctor`, or reconnect; do not sign in again |
 | 30 | The upstream tool returned an error | Read the tool's message |
 | 40 | Denied by policy | Do not retry |
 | 50 | Local error: configuration or file system | Fix the local problem |
@@ -100,7 +102,7 @@ The endpoint's instructions are short and generated (`AGT-15`):
 
 ```text
 This server gives access to these services: tracker (issue tracker), wiki (team wiki), files
-(local file tools), reqtool (requirements tool), labtool (lab booking).
+(local file tools), reqtool (requirements tool).
 To use one: call search with a few words, then describe for the tool you chose, then execute for
 a read or execute_write for a change. Tool names look like "tracker.create_issue".
 Skills explain how to carry out common tasks; search lists them too.
@@ -112,7 +114,8 @@ under `metadata.connectors` (`SKL-08`).
 
 ## Configuration
 
-One YAML file per user (`PKG-07`). Secrets are references to the credential store (`AUT-06`).
+One YAML file per user, on the hub (`PKG-07`). Secrets are references to the credential store
+(`AUT-06`).
 
 ```yaml
 version: 1
@@ -133,6 +136,9 @@ network:
   tls:
     extra_ca: []              # added to the system trust store
 
+secrets:
+  store: system               # system | file: an encrypted file, for a host with no credential store
+
 skills:
   sources:
     - name: team
@@ -147,7 +153,7 @@ connectors:
     url: https://tracker-mcp.example.com/mcp
     auth:
       type: oauth
-      issuer: https://login.example.com/oauth2/default
+      issuer: https://login.example.com
       client_id: example-native-client
       flow: auto              # auto | browser (never the device flow)
   wiki:
@@ -161,8 +167,7 @@ connectors:
   files:
     description: Local file tools
     command: [files-mcp-server, --stdio]
-    env:
-      API_TOKEN: {secret: files-token}
+    run_on: caller            # hub (default) | caller: the machine that makes the call
   reqtool:
     description: Requirements tool, with a browser-only sign-in
     url: https://reqtool-mcp.example.com/mcp
@@ -170,10 +175,6 @@ connectors:
       type: browser-session
       sign_in_url: https://reqtool.example.com/login
       cookies: [SESSIONID]    # the only cookies kept
-  labtool:
-    description: Lab booking, out of reach of this desktop
-    url: https://labtool-mcp.lab.example.com/mcp
-    through: buildbox         # reached through an enrolled host
 
 policy:
   approval: host              # who asks for an "ask": host (the agent host) | router
@@ -184,16 +185,18 @@ policy:
     - match: "tracker.delete_*"
       action: deny
 
-remotes:
+satellites:                        # the machines that use this hub
+  laptop:                          # it joined by itself, and opens the link
+    admin: true                    # may change this configuration
   buildbox:
-    ssh: buildbox.example.com
-    connectors: [tracker, files, labtool]   # enrolled: the host calls them by itself
-    relay: [wiki]                  # optional: forwarded to this desktop while it is connected
-    writes: host                   # host | ask-on-desktop | deny
-    policy:                        # optional: rules for this host, on top of the general ones
+    ssh: buildbox.example.com      # the hub opens the link
+    connectors: [tracker, files]   # default: every connector
+    approval: host                 # host | router; default: the value of policy.approval
+    # read_only: true              # optional: only read-only tools
+    policy:                        # optional: rules for this satellite, on top of the general ones
       - match: "*.delete_*"
         action: deny
-    # max_offline: 30d             # optional: the host deletes its secrets after this time
+    # max_idle: 30d                # optional: unpaired after this time without contact
 
 packs:
   - git: https://git.example.com/platform/mcp-router-pack.git
@@ -204,8 +207,16 @@ With `type: browser-session`, `auth login` opens a window of an installed browse
 own profile, on `sign_in_url`. It waits for the named cookies, stores them as one secret and closes
 the window. The cookies are sent only to the connector's own hosts (`AUT-16`, `AUT-18`, `AUT-19`).
 
-With `through`, the desktop forwards the connector's calls to the daemon of that enrolled host,
-over SSH (`REM-13`).
+On a satellite, the file holds the link and nothing else (`REM-18`):
+
+```yaml
+version: 1
+hub:
+  name: devbox                # how this machine calls its hub
+  ssh: devbox.example.com     # absent when the hub opens the link
+  as: laptop                  # the name of this machine on the hub
+  local: [files]              # servers that this machine agreed to start for the hub
+```
 
 A pack is a git repository with a configuration fragment of the same structure and, optionally, a
 `skills` folder. Fragments are merged under the user's file; a pack may lock its policy (`SEC-04`).
@@ -215,7 +226,11 @@ A pack is a git repository with a configuration fragment of the same structure a
 | Configuration | `%APPDATA%\mcp-router` | `~/Library/Application Support/mcp-router` | `~/.config/mcp-router` |
 | Cache: catalogs, skill clones | `%LOCALAPPDATA%\mcp-router\cache` | `~/Library/Caches/mcp-router` | `~/.cache/mcp-router` |
 | State: audit log | `%LOCALAPPDATA%\mcp-router\state` | `~/Library/Application Support/mcp-router/state` | `~/.local/state/mcp-router` |
-| Secrets | Credential Manager | Keychain | Secret Service; otherwise the encrypted file, enabled by enrolment or by option |
+| Secrets | Credential Manager | Keychain | Secret Service; otherwise the encrypted file, enabled by option |
+
+The cache, the state and the secrets exist on the hub. A satellite uses its configuration folder,
+for the link, and keeps its pairing secret in the credential store or, without one, in a file
+readable by the user only (`REM-05`).
 
 ## Errors
 
@@ -228,14 +243,18 @@ next step.
 | `unknown_tool` | Catalog | Wrong name, or a disabled connector | Closest names | 2 |
 | `not_read_only` | Validation | A tool that may change something was sent to `execute` | Use `execute_write` | 2 |
 | `approval_required` | Policy | The router must approve and nobody can be asked | Where to approve | 2 |
-| `denied` | Policy | A deny rule matched | The rule's origin | 40 |
+| `denied` | Policy | A deny rule matched; the connector is not allowed to this satellite; or the satellite may not change the hub | The rule's origin | 40 |
 | `auth_required` | Sign-in | No session, or it expired | The address to open; the code, for the device flow | 10 |
 | `network_error` | Network | Proxy, TLS or reachability | The failing stage; run `doctor` | 20 |
 | `upstream_error` | Upstream | The tool reported an error | The tool's message | 30 |
-| `relay_unreachable` | Relay | A relayed connector is called while the other machine is not connected | How to reconnect | 20 |
+| `hub_unreachable` | Link | A satellite cannot reach its hub | How to reconnect | 20 |
 
 The object has the same shape everywhere. `next` always holds a `hint` in plain words, and the
-fields that the code needs, such as `url`, `user_code` or `failed_at`. The
+fields that the code needs, such as `url`, `user_code` or `failed_at`. For `auth_required`,
+`next.url` is the address to open: a short local address on the calling machine for the browser
+flow, or the identity provider's page for the device flow, with `next.user_code`. When the calling
+machine has no browser and another connected machine has one, `next.machines` names those machines
+instead: their tray icons show the request, and `auth login` typed there completes it. The
 [user journeys](README.md) show more examples:
 
 ```json
@@ -252,37 +271,84 @@ fields that the code needs, such as `url`, `user_code` or `failed_at`. The
 A sign-in needed during a call does not block: the call returns `auth_required` at once, and the
 tray icon shows the same request (`AUT-12`, `UI-07`).
 
-## Remote hosts
+## Hub and satellites
 
-1. On the remote host: install the program (`uv tool install mcp-router`).
-2. On the desktop: `mcp-router remote add buildbox --ssh buildbox.example.com --connectors
-   tracker,files`. The desktop runs the host's program through the system's `ssh`, with no port to
-   open, and then:
-   - creates a pairing secret for this host and a policy with the defaults;
-   - sends the host its configuration: connectors, policy and skill sources;
-   - completes, in the desktop's browser, the sign-in that the host prepared for each identity
-     provider (`REM-16`);
-   - copies the passwords, static tokens and captured sessions of the chosen connectors
-     (`REM-17`).
-3. On the remote host: the daemon starts on demand, as on the desktop. `mcp-router status` shows
-   "enrolled by" with the desktop's name and the time of the last sync.
-4. The desktop can now disconnect. The agent on the remote host uses the same commands and the same
-   MCP endpoint.
-5. Later, on the desktop: `mcp-router remote sync [buildbox]` sends configuration changes, completes
-   the sign-ins the host is waiting for and collects its audit log. `mcp-router remote remove
-   buildbox` revokes the host's grants and makes it delete its secrets.
+Every machine has the program (`uv tool install mcp-router`). A machine that joins no hub is its
+own hub, and nothing in this section applies to it.
 
-The host keeps its own `network` section, which a sync never overwrites (`REM-18`).
+::::{tab-set}
+:::{tab-item} The satellite opens the link
+On the satellite:
 
-A Linux environment hosted on the Windows desktop is paired with `mcp-router remote add <name>
---wsl <distribution>`: no SSH, a loopback connection protected by the pairing secret, and its
-connectors relayed by default (`REM-10`).
+```console
+$ mcp-router hub join --ssh devbox.example.com --name laptop --admin
+```
 
-For the connectors listed under `relay`, `mcp-router remote connect buildbox` opens an SSH forward
-to a Unix socket in the user's own directory on the remote host. As an alternative, `mcp-router
-remote ssh-config buildbox` prints the forward to add to the user's SSH configuration, so that any
-SSH session to that host carries it. Where socket forwarding is not available, a loopback port with
-the pairing secret is used instead (`REM-05`).
+The satellite runs the hub's program through the system's `ssh`, with no port to open. The hub
+registers the satellite, with a pairing secret and the default policy. The satellite's daemon then
+keeps an SSH forward open between a socket of its own and a socket of the hub, both private to the
+user. `--admin` marks the machine as an administration machine (`REM-25`). It is accepted here
+because whoever can open a session on the hub as the user already controls it.
+:::
+:::{tab-item} The hub opens the link
+On the hub, or on an administration machine:
+
+```console
+$ mcp-router satellite add buildbox --ssh buildbox.example.com --connectors tracker,files
+```
+
+The hub runs the satellite's program through `ssh`, writes the link there and keeps the forward
+open from its side. Nothing is typed on the satellite.
+:::
+:::{tab-item} A Linux environment on Windows
+On the Windows side:
+
+```console
+$ mcp-router satellite add ubuntu --wsl Ubuntu
+```
+
+No SSH: a loopback connection protected by the pairing secret. `ubuntu` is a satellite of the
+hub, with its own name and policy. When the Windows machine is itself a satellite, it must be an
+administration machine to add one, and its daemon only carries the link of `ubuntu` to the hub
+(`REM-10`).
+:::
+::::
+
+Then, on any satellite:
+
+1. The agent uses the same commands and the same MCP endpoint as on the hub. `mcp-router status`
+   shows the hub, the state of the link and the connectors this satellite may use.
+2. Every command is answered by the hub, except `hub`, `daemon`, `serve` and `ui`, which concern
+   the machine itself. The commands that change the hub are refused with `denied` unless the
+   satellite is an administration machine: `connector`, `config set`, `skills sources`,
+   `satellite` and `auth logout`.
+3. `mcp-router auth login`, typed on a machine that has a browser, opens the sign-in there,
+   whether that machine is the hub or a satellite. The hub prepared the request and receives the
+   code; the tokens stay on the hub (`REM-19`).
+4. When the link is closed, every call fails with `hub_unreachable`. The side that opened the link
+   reopens it by itself (`REM-26`); `hub connect` and `satellite connect <name>` do it by hand.
+5. `mcp-router doctor` first checks the link, then runs its stages on the hub.
+6. A result that must be saved to a file comes back through the link and is written by the
+   satellite's daemon, on the machine where the agent runs (`REM-07`).
+7. A satellite and a hub of incompatible versions say so at the first call, with what to upgrade
+   (`PKG-10`).
+
+`mcp-router hub ssh-config` and `mcp-router satellite ssh-config <name>` print what to add to the
+user's SSH configuration: the forward, so that any SSH session to that machine carries the link,
+and the options for a key that can open the link and nothing else (`REM-27`). Pairing itself needs
+an ordinary session. Where socket forwarding is not available, a loopback port with the pairing
+secret is used instead (`REM-05`).
+
+On the hub, `mcp-router satellite remove buildbox` revokes the pairing secret. On the satellite,
+`mcp-router hub leave` does the same from the other side. No sign-in is affected.
+
+`hub join` is refused on a machine that still has connectors of its own, since there is no merge.
+With `--replace`, it first signs out of them and sets the local file aside.
+
+A connector with `run_on: caller` is started by the daemon of the machine that makes the call, on
+first use, and must be installed there. The hub keeps one catalog per machine for it. Its
+definition may not name a secret. On a satellite, the user first agrees to the command with
+`mcp-router hub allow files`, which shows it; a changed command needs a new agreement (`REM-23`).
 
 ## Milestones
 
@@ -303,9 +369,11 @@ Git sources, validation, updates. Skills over MCP extension, fallback tool and c
 System proxy and Kerberos on Windows and macOS. Routes per host. Forwarding proxy for child
 processes. `doctor`. Tray icon and web page.
 :::
-:::{grid-item-card} M5: Remote hosts
-Enrolment and sync over SSH. A grant per host. Policy per host. Relay as an option, in both
-directions. Linux environment on Windows.
+:::{grid-item-card} M5: Several machines
+Hub and satellites. Pairing and link over SSH, opened from either side; the link reopens by
+itself, and a key can be limited to it. Sign-in through a satellite's browser. Policy per
+satellite, list and removal of satellites, optional limit on unused pairings. Local servers on the
+calling machine. Linux environment on Windows.
 :::
 ::::
 
@@ -316,18 +384,19 @@ everything else. M4 can be brought forward if the first users are behind a corpo
 
 | Double | What it proves |
 | --- | --- |
-| Identity provider with browser and device flows, rotation and revocation | `AUT-01` to `AUT-03`, `AUT-09` to `AUT-14`, `REM-16` |
+| Identity provider with browser and device flows, rotation and revocation | `AUT-01` to `AUT-03`, `AUT-09` to `AUT-14`, `REM-19` |
 | Proxy that requires authentication | `NET-04`, `NET-06`, `NET-08`, `NET-12` |
 | Private certificate authority | `NET-01` to `NET-03` |
 | MCP servers over HTTP and stdio, with read-only and write tools | `AGT-*`, `CON-*`, `SEC-01` to `SEC-03` |
 | Git server with a skills repository | `SKL-*` |
-| SSH server in a container | `REM-*` |
+| SSH server in a container | `REM-*`, except `REM-10`, which is tested on a Windows machine |
 | Web application with a sign-in page and a session cookie | `AUT-16`, `AUT-18`, `AUT-19` |
 
 ## Not specified yet
 
 - The wire format of the local API between the clients and the daemon.
-- The protocol between the desktop and a remote host during enrolment and sync.
+- The protocol carried by the link between a satellite and its hub.
+- How a hub is moved to another machine without signing in again.
 - How Kerberos to the proxy is tested without a real Kerberos realm.
 - The exact merge rules between the user's file and several packs.
 - How an installed browser is found and driven on each platform for session capture.

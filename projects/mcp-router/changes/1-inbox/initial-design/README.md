@@ -35,7 +35,7 @@ The requirements are split by theme:
 | [requirements-skills.md](requirements-skills.md) | `SKL` | Skills loaded from git and served on demand |
 | [requirements-auth.md](requirements-auth.md) | `AUT` | Sign-in methods and secret storage |
 | [requirements-network.md](requirements-network.md) | `NET` | Certificates, proxies and routing |
-| [requirements-remote.md](requirements-remote.md) | `REM` | Remote hosts: enrolment, independent work, relay |
+| [requirements-remote.md](requirements-remote.md) | `REM` | Several machines: the hub, its satellites and the link |
 | [requirements-ui.md](requirements-ui.md) | `UI` | Tray icon, web UI and headless use |
 | [requirements-security.md](requirements-security.md) | `SEC` | Permissions, audit and protection of the router itself |
 | [requirements-packaging.md](requirements-packaging.md) | `PKG` | Installation, platforms and open-source rules |
@@ -46,7 +46,7 @@ The user journeys show the main uses with terminal pictures and the JSON exchang
 | --- | --- |
 | [user-journey-first-setup.md](user-journey-first-setup.md) | From installation to two connected services, with one sign-in |
 | [user-journey-agent-task.md](user-journey-agent-task.md) | An agent carries out one task on two services, guided by a skill |
-| [user-journey-remote-host.md](user-journey-remote-host.md) | A remote host keeps working while the laptop is closed |
+| [user-journey-remote-host.md](user-journey-remote-host.md) | Several machines and one hub: agents keep working while the laptop is closed |
 | [user-journey-corporate-network.md](user-journey-corporate-network.md) | Proxies and certificates, and a service behind a second proxy |
 | [user-journey-skill-update.md](user-journey-skill-update.md) | A change to a skill in git reaches every agent |
 

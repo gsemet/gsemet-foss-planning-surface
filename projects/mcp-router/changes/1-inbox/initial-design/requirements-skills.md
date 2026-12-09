@@ -13,6 +13,9 @@ A skill is a folder with a `SKILL.md` file and optional supporting files. It tel
 carry out a task, often with a given set of tools. The router loads skills from git repositories and
 serves them when an agent asks; nothing is copied into the agent's own folders.
 
+With several machines, the hub clones the repositories, with the `git` program and the git
+credentials found on the hub. A satellite clones nothing and serves what the hub holds (`REM-11`).
+
 ```mermaid
 flowchart LR
     G["Git repository"] -->|"system git: clone, fetch"| C["Local clone"]

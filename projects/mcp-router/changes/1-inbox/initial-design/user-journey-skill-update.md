@@ -48,7 +48,7 @@ A skill is a folder in the repository. The change goes through the team's usual 
  2. For each one, look for a story labelled `REQ-<id>` with `tracker.search_issues`.
 ```
 
-## 2. Each router picks it up
+## 2. The router picks it up
 
 The router fetches each source at the interval set in the configuration, here every hour. Ada can
 also ask for it:
@@ -140,8 +140,8 @@ this one: the agent host asks her again, and she can see where the skill comes f
 ## 4. Every agent, every machine
 
 Nothing was installed anywhere, so there is nothing to reinstall. Every agent connected to Ada's
-router gets the new text at its next request. Her remote hosts fetch the same repository by
-themselves and reach the same commit.
+router gets the new text at its next request. Her other machines are satellites of the same hub:
+they clone nothing, and serve the same text with the same digest.
 
 ## When the update is broken
 
@@ -195,7 +195,7 @@ The router keeps serving the last good version and says so in its status:
 | Step | Requirements |
 | --- | --- |
 | 1. Ben pushes a change | `SKL-01` |
-| 2. Each router picks it up | `SKL-02`, `SKL-03`, `SKL-09` |
+| 2. The router picks it up | `SKL-02`, `SKL-03`, `SKL-09` |
 | 3. A new manifest | `SKL-04`, `SEC-10` |
 | 4. Every agent, every machine | `SKL-04`, `SKL-06`, `REM-11` |
 | When the update is broken | `SKL-03`, `SKL-09` |

@@ -41,7 +41,8 @@ The router shall start an MCP server as a child process over stdio, start it on 
 after a period without use, and restart it after a crash.
 
 - **Why:** Local servers are the extension point for custom logic, and they should not run when
-  nobody uses them.
+  nobody uses them. With several machines, the server runs on the hub, or on the calling machine
+  when the connector is marked so (`REM-23`).
 - **Check:** The process is absent before the first call, present after it, and absent again after
   the idle period.
 
@@ -90,7 +91,8 @@ shall never read them without an explicit import command.
 ### CON-09 · Should · Environment for child processes
 
 A stdio connector should declare its arguments and environment variables, with secrets given by
-reference to the credential store. The router should add the proxy and certificate variables.
+reference to the credential store. The router should add the proxy and certificate variables. A
+connector that runs on the calling machine names no secret (`REM-23`).
 
 - **Why:** Secrets stay out of the file, and child processes work on the same network as the router.
 - **Check:** The child process receives the secret and the proxy address; the file holds neither.
@@ -110,7 +112,8 @@ The router shall keep each connector's tool catalog in a cache, refresh it when 
 the server signals a change, and answer searches from the cache when the server is unreachable.
 
 - **Why:** Search must be fast and must not require every server to be up.
-- **Check:** With the network cut, search still returns tools; a call fails with a network error.
+- **Check:** With the hub's network cut, search still returns tools; a call fails with a network
+  error.
 
 ### CON-06 · Must · A connector needs no skill
 

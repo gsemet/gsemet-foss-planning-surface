@@ -17,7 +17,9 @@ these choices, with the options that were set aside, are in [open-questions.md](
 
 - The agent's context must not grow with the number of MCP servers.
 - Credentials are held by the router, never by an agent.
-- No machine is a single point of failure: a remote host keeps working when the desktop is off.
+- One machine, the hub, signs in and holds the credentials for all the user's machines.
+- The hub need not be the machine the user sits at: agents elsewhere keep working when a laptop
+  is closed.
 - It must work behind corporate proxies and custom certificate authorities, with configuration only.
 - It must work without a graphical interface, and on remote hosts.
 - It is open source: no organisation-specific value in the code or its defaults.
@@ -41,7 +43,7 @@ these choices, with the options that were set aside, are in [open-questions.md](
   <polygon points="480,104 476,96 484,96" fill="var(--muted)"/>
 
   <rect x="10" y="104" width="580" height="216" rx="10" fill="var(--background)" stroke="var(--accent)" stroke-width="2"/>
-  <text x="24" y="124" fill="var(--accent)" font-size="13">Router daemon, one per user on each machine</text>
+  <text x="24" y="124" fill="var(--accent)" font-size="13">Router daemon of the hub</text>
 
   <rect x="24" y="134" width="270" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
   <text x="159" y="159" text-anchor="middle" fill="var(--text)" font-size="13">Command line</text>
@@ -97,30 +99,32 @@ these choices, with the options that were set aside, are in [open-questions.md](
 </svg>
 ```
 
-On each machine, one daemon per user does the work. Everything else is a thin client of that
-daemon: the command line, the MCP endpoint an agent connects to, the tray icon and the web UI. The
-daemon is the only component that holds secrets and the only one that talks to the outside.
+One daemon per user does the work. Everything else is a thin client of that daemon: the command
+line, the MCP endpoint an agent connects to, the tray icon and the web UI. The daemon is the only
+component that holds secrets and the only one that talks to the outside.
 
-The picture is the same on a remote host: it runs its own daemon, which the desktop sets up once and
-which then works alone (D10).
+With several machines, this picture is the hub. Every other machine runs the same program as a
+satellite: the same command line and MCP endpoint in front, and a link to the hub in place of the
+core services and the network layer (D10).
 
 ## Decisions
 
 ### D01. One daemon per user on each machine, thin clients around it
 
-**Decision.** On each machine, a background process per user owns the state: connections, tokens,
-catalog, skills. The CLI starts it on demand when it is not running. Daemons on different machines
-do not depend on each other: a remote host has its own (D10).
+**Decision.** On each machine, a background process per user serves the agents of that machine. The
+CLI starts it on demand when it is not running. One of the user's daemons, the hub, owns the state:
+connections, tokens, catalog, skills. On the other machines, the daemon is a satellite: it keeps
+the link to the hub and forwards the requests (D10).
 
 **Why.** Sign-in sessions, upstream connections and stdio servers must outlive a single command.
 A token refresh must happen in one place, or two processes race and one invalidates the other.
 Starting on demand covers machines with no service manager.
 
 **Rejected.** A self-contained CLI per call: it pays connection and sign-in checks on every call
-and needs file locks around every secret. One daemon for all of a user's machines: every remote
-host would stop when the desktop disconnects.
+and needs file locks around every secret. A daemon with its own state on every machine: each one
+would need its own sign-in, and credentials would sit on every machine.
 
-Serves `AGT-01`, `AUT-10`, `CON-02`, `UI-06`, `REM-09`.
+Serves `AGT-01`, `AUT-10`, `CON-02`, `UI-06`, `REM-22`.
 
 ### D02. Two agent interfaces with the same capabilities
 
@@ -186,13 +190,14 @@ Serves `AGT-07`, `SEC-01` to `SEC-03`.
 
 **Decision.** Skills are folders in git repositories. The router clones them, builds a manifest and
 serves them three ways: the Skills over MCP extension, a fallback meta-tool, and a CLI command.
-Skills and connectors are independent: either can exist without the other.
+Skills and connectors are independent: either can exist without the other. With several machines,
+the hub clones the repositories, and a satellite serves what the hub holds.
 
 **Why.** A skill installed on disk goes stale and must be installed per agent and per machine.
 A skill served by the router has one source and one version for every agent. The extension is the
 standard path; the fallback covers agent hosts that do not implement it yet.
 
-Serves `SKL-01` to `SKL-07`.
+Serves `SKL-01` to `SKL-07`, `REM-11`.
 
 ### D06. A connector is an MCP server, nothing else
 
@@ -212,7 +217,7 @@ Serves `CON-01`, `CON-02`, `SEC-11`.
 **Decision.** Each connector names an authentication type: OAuth, basic, static header, browser
 session (D16), or none.
 For OAuth, the router uses the authorization code flow with PKCE in the system browser when a
-browser is available. A remote host borrows the desktop's browser while the desktop is connected
+browser is available. A hub with no browser borrows the browser of a connected satellite
 (D15). The device flow is used only when no browser can be reached, and a policy can forbid it.
 
 **Why.** The system browser keeps the organisation's sign-in policy intact: hardware keys, device
@@ -233,8 +238,9 @@ installed browser needs no download, and the organisation's sign-in applies as i
 
 **Cost.** A session cookie carries the user's full rights in the application, with no scope and
 often no way to revoke it. It is the method an organisation is most likely to forbid, hence the
-default and the policy. A remote host cannot renew such a session by itself: the desktop captures
-it and sends it at the next sync.
+default and the policy. A hub with no browser cannot capture a session by itself: the capture
+takes place on a connected satellite that has a browser, which passes the cookies to the hub and
+keeps none.
 
 **Rejected.** A bundled automation browser: a large download at first run, which `PKG-11` excludes.
 Reading the cookies of the user's own browser profile: it would hand the router every session the
@@ -245,22 +251,24 @@ Serves `AUT-16`, `AUT-18`, `AUT-19`.
 ### D08. Secrets live in the daemon, and only there
 
 **Decision.** Refresh tokens and passwords are stored in the operating system's credential store.
-Access tokens stay in memory. No secret is returned to an agent or written to a log. A token is used
-only for the connector it was issued for. A secret leaves a daemon in one case only: toward the
-daemon of a remote host that it enrolled, at enrolment or at a sync, for the connectors chosen for
-that host (D15).
+On a machine that has none, such as a Linux host with no screen, they go to an encrypted file once
+the user has turned it on. Access tokens stay in memory. No secret is returned to an agent or
+written to a log. A token is used only for the connector it was issued for. With several machines,
+the secrets are on the hub and never leave it: a satellite holds none (D10, D15).
 
 **Why.** An agent's context can leak through transcripts, logs and prompt injection. What the agent
 never receives cannot leak that way.
 
-Serves `AUT-06` to `AUT-10`, `SEC-07`, `REM-17`.
+Serves `AUT-06` to `AUT-10`, `SEC-07`, `REM-02`.
 
 ### D09. Network: system trust, one default proxy, exceptions per host
 
 **Decision.** TLS is verified against the operating system's trust store. There is one default
 proxy setting. A route rule can send a given host through a named proxy or directly, and it wins
 over the default. Child processes receive the address of a small forwarding proxy inside the daemon,
-which applies the same rules.
+which applies the same rules. These are the settings of the hub, which makes every call; a
+satellite needs none. A server that runs on the calling machine (D18) is the exception: it uses
+the settings of its own machine.
 
 **Why.** Corporate certificate authorities are installed in the system store, so using it makes
 custom certificates work with no configuration. Most users need one proxy; some services are
@@ -269,81 +277,101 @@ reachable through one proxy only, hence the exceptions. A child process only und
 
 Serves `NET-01` to `NET-10`.
 
-### D10. A remote host is set up from the desktop, then works alone
+### D10. One hub holds the access, and the other machines are satellites
 
-**Decision.** Each remote host runs its own daemon, with its own copy of the configuration, its own
-credentials and its own skills. The desktop enrols the host once, over SSH, and keeps it up to date
-with a sync command. Once enrolled, the host does not need the desktop.
+**Decision.** With several machines, the user chooses one as the hub. The hub holds the
+configuration, the credentials and the skills; it alone signs in and calls the services. Every
+other machine is a satellite: its daemon offers the same command line and the same MCP endpoint,
+and forwards each request to the hub through a link (D17). A satellite keeps nothing but the way to
+reach its hub. When a result has to be saved to a file, the satellite writes it, on the machine
+where the agent runs. The hub may be any of the user's machines, with or without a screen.
 
-**Why.** Agents on remote hosts run for hours, often unattended, while the desktop is a laptop that
-gets closed. If every call went through the desktop, closing it would stop every remote agent. With
-a daemon per host, the desktop is needed to set up and to change things, not to work.
+**Why.** One sign-in then serves every machine, and the credentials exist in one place. A refresh
+token is used from one place only, which identity providers that rotate tokens require. Because the
+hub need not be the laptop, the laptop is not a single point of failure: with the hub on a machine
+that stays on, agents on other hosts work through the night.
 
-**Cost.** Credentials now exist on each enrolled host, where its administrator can read them. The
-answers are in D15, in the policy per host and in the [threat model](threat-model.md). A host that
-should hold nothing can still be a relay.
+**Cost.** Every call from a satellite makes one more hop, and stops when the hub cannot be
+reached: the satellite returns a clear error and falls back to nothing. The hub's network is the
+network of every call. The machine chosen as the hub holds everything, so it should be the one the
+user trusts most ([threat model](threat-model.md)).
 
-**Rejected.** Relay as the only model, where every host forwards its calls to the desktop: no secret
-on the hosts, but the desktop becomes a single point of failure. It stays as an option, per host or
-per connector, for services that only the desktop can reach and for hosts that are not trusted with
-credentials. It is the default in one case only: a Linux environment hosted on the desktop itself,
-which stops when the desktop stops (`REM-10`).
+**Rejected.** A daemon with its own credentials on every machine, set up from the desktop: each
+machine works alone, but each one holds credentials that its administrator can read, each needs
+its own grant, and passwords and captured sessions have to be copied. A hub fixed on the desktop:
+nothing to choose, but closing the laptop stops every remote agent. Short-lived tokens handed to
+the satellites: one hop fewer, but tokens then leave the hub.
 
-Serves `REM-01`, `REM-02`, `REM-08` to `REM-10`, `REM-13`, `REM-15`, `REM-18`.
+Serves `REM-01` to `REM-03`, `REM-07` to `REM-09`, `REM-13`, `REM-18`, `REM-22`.
 
 ::::{tab-set}
 :::{tab-item} One machine
-The daemon, the agents and the browser are on the same machine. This is the default and needs no
-remote configuration.
+The daemon, the agents and the browser are on the same machine. The daemon is its own hub. This
+is the default and needs no configuration.
 :::
-:::{tab-item} Desktop and remote hosts
+:::{tab-item} Hub on a machine that stays on
 
 ```svg
-<svg viewBox="0 0 760 240" width="760" role="img" aria-label="The desktop and the remote host each hold a router daemon with its own credentials. The desktop also has the browser. The desktop enrols and syncs the remote host over SSH, and may then disconnect.">
-  <rect x="10" y="20" width="300" height="200" rx="10" fill="var(--background)" stroke="var(--border)"/>
-  <text x="24" y="42" fill="var(--text)" font-size="13">Your desktop</text>
-  <rect x="450" y="20" width="300" height="200" rx="10" fill="var(--background)" stroke="var(--border)"/>
-  <text x="464" y="42" fill="var(--text)" font-size="13">Remote host</text>
+<svg viewBox="0 0 760 290" width="760" role="img" aria-label="Three machines. The laptop and the build host are satellites: each holds an agent and a router daemon that forwards to the hub through a link. The laptop also has the browser. The hub, in the middle, holds the router daemon, the credentials and the skills, and is the only one that calls the services.">
+  <rect x="10" y="20" width="220" height="200" rx="10" fill="var(--background)" stroke="var(--border)"/>
+  <text x="24" y="42" fill="var(--text)" font-size="13">Laptop, a satellite</text>
+  <rect x="270" y="20" width="220" height="200" rx="10" fill="var(--background)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="284" y="42" fill="var(--accent)" font-size="13">Hub, always on</text>
+  <rect x="530" y="20" width="220" height="200" rx="10" fill="var(--background)" stroke="var(--border)"/>
+  <text x="544" y="42" fill="var(--text)" font-size="13">Build host, a satellite</text>
 
-  <line x1="290" y1="82" x2="462" y2="82" stroke="var(--accent)" stroke-width="2"/>
-  <polygon points="470,82 462,78 462,86" fill="var(--accent)"/>
-  <rect x="318" y="68" width="124" height="28" rx="14" fill="var(--surface)" stroke="var(--accent)"/>
-  <text x="380" y="87" text-anchor="middle" fill="var(--accent)" font-size="12">SSH: enrol, sync</text>
+  <line x1="216" y1="82" x2="276" y2="82" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="284,82 276,78 276,86" fill="var(--accent)"/>
+  <text x="250" y="74" text-anchor="middle" fill="var(--accent)" font-size="11">link</text>
+  <line x1="544" y1="82" x2="484" y2="82" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="476,82 484,78 484,86" fill="var(--accent)"/>
+  <text x="510" y="74" text-anchor="middle" fill="var(--accent)" font-size="11">link</text>
 
-  <rect x="30" y="60" width="260" height="44" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-  <text x="160" y="87" text-anchor="middle" fill="var(--accent)" font-size="13">Router daemon</text>
-  <rect x="30" y="116" width="124" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
-  <text x="92" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Credentials</text>
-  <rect x="166" y="116" width="124" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
-  <text x="228" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Browser</text>
-  <text x="160" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">May disconnect at any time</text>
+  <rect x="24" y="60" width="192" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="120" y="87" text-anchor="middle" fill="var(--text)" font-size="12">Router daemon: forwards</text>
+  <rect x="24" y="116" width="90" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="69" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Browser</text>
+  <rect x="126" y="116" width="90" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="171" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Agent</text>
+  <text x="120" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">May disconnect at any time</text>
 
-  <rect x="470" y="60" width="260" height="44" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-  <text x="600" y="87" text-anchor="middle" fill="var(--accent)" font-size="13">Router daemon</text>
-  <rect x="470" y="116" width="124" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
-  <text x="532" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Own credentials</text>
-  <rect x="606" y="116" width="124" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
-  <text x="668" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Agent</text>
-  <text x="600" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">Calls the services by itself</text>
+  <rect x="284" y="60" width="192" height="44" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="380" y="87" text-anchor="middle" fill="var(--accent)" font-size="13">Router daemon</text>
+  <rect x="284" y="116" width="90" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="329" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Credentials</text>
+  <rect x="386" y="116" width="90" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="431" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Skills</text>
+  <text x="380" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">Signs in, makes every call</text>
+
+  <rect x="544" y="60" width="192" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="640" y="87" text-anchor="middle" fill="var(--text)" font-size="12">Router daemon: forwards</text>
+  <rect x="544" y="116" width="192" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="640" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Agent</text>
+  <text x="640" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">Works while the laptop is off</text>
+
+  <line x1="380" y1="220" x2="380" y2="238" stroke="var(--muted)"/>
+  <polygon points="380,246 376,238 384,238" fill="var(--muted)"/>
+  <rect x="270" y="246" width="220" height="34" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="380" y="268" text-anchor="middle" fill="var(--text)" font-size="12">Services and identity providers</text>
 </svg>
 ```
 
-The desktop enrols each host once and syncs it when something changes. Each host has its own grant
-and its own policy, and keeps working when the desktop is off.
+The arrows show where the requests go. The laptop lends its browser for the sign-in and can then
+be closed: the build host depends on the hub only.
 :::
-:::{tab-item} Relay, as an option
+:::{tab-item} Hub on the desktop
 
 ```svg
-<svg viewBox="0 0 760 240" width="760" role="img" aria-label="The desktop holds a router daemon, the credentials and the browser. The remote host holds the agent and its own router daemon, which keeps no credential for the relayed connectors and forwards their calls to the desktop through an SSH tunnel.">
-  <rect x="10" y="20" width="300" height="200" rx="10" fill="var(--background)" stroke="var(--border)"/>
-  <text x="24" y="42" fill="var(--text)" font-size="13">Your desktop</text>
+<svg viewBox="0 0 760 240" width="760" role="img" aria-label="Two machines. The desktop is the hub: it holds the router daemon, the credentials and the browser. The remote host is a satellite: it holds the agent and a router daemon that forwards the calls to the desktop through an SSH link, and no credential.">
+  <rect x="10" y="20" width="300" height="200" rx="10" fill="var(--background)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="24" y="42" fill="var(--accent)" font-size="13">Your desktop, the hub</text>
   <rect x="450" y="20" width="300" height="200" rx="10" fill="var(--background)" stroke="var(--border)"/>
-  <text x="464" y="42" fill="var(--text)" font-size="13">Remote host</text>
+  <text x="464" y="42" fill="var(--text)" font-size="13">Remote host, a satellite</text>
 
   <line x1="470" y1="82" x2="298" y2="82" stroke="var(--accent)" stroke-width="2"/>
   <polygon points="290,82 298,78 298,86" fill="var(--accent)"/>
-  <rect x="330" y="68" width="100" height="28" rx="14" fill="var(--surface)" stroke="var(--accent)"/>
-  <text x="380" y="87" text-anchor="middle" fill="var(--accent)" font-size="12">SSH tunnel</text>
+  <rect x="335" y="68" width="90" height="28" rx="14" fill="var(--surface)" stroke="var(--accent)"/>
+  <text x="380" y="87" text-anchor="middle" fill="var(--accent)" font-size="12">SSH link</text>
 
   <rect x="30" y="60" width="260" height="44" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
   <text x="160" y="87" text-anchor="middle" fill="var(--accent)" font-size="13">Router daemon</text>
@@ -351,7 +379,7 @@ and its own policy, and keeps working when the desktop is off.
   <text x="92" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Credentials</text>
   <rect x="166" y="116" width="124" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
   <text x="228" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Browser</text>
-  <text x="160" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">Relayed calls leave from here</text>
+  <text x="160" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">Every call leaves from here</text>
 
   <rect x="470" y="60" width="260" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
   <text x="600" y="87" text-anchor="middle" fill="var(--text)" font-size="13">Router daemon: forwards the calls</text>
@@ -359,43 +387,97 @@ and its own policy, and keeps working when the desktop is off.
   <polygon points="600,104 596,112 604,112" fill="var(--muted)"/>
   <rect x="470" y="116" width="260" height="40" rx="6" fill="var(--surface)" stroke="var(--border)"/>
   <text x="600" y="141" text-anchor="middle" fill="var(--text)" font-size="12">Agent</text>
-  <text x="600" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">No credentials for relayed connectors</text>
+  <text x="600" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">No credential, stops with the desktop</text>
 </svg>
 ```
 
-A relayed connector leaves nothing on the host, and stops answering when the desktop disconnects.
-It suits a service that only the desktop can reach, or a host that should hold no credential.
+The simplest setup with a remote host: the machine that is already configured stays the hub. The
+remote host stops answering when the desktop disconnects, which suits work that the user follows.
+:::
+:::{tab-item} Linux environment on Windows
+The Linux environment is a satellite like any other, with its own name and policy on the hub. It
+is paired from the Windows side, over a loopback connection instead of SSH. When the Windows
+daemon is itself a satellite, it only carries the environment's link to the hub (`REM-10`).
 :::
 :::{tab-item} Desktop without outbound access
-Some desktops cannot reach a service at all, while a Linux host can. The desktop then marks the
-connector as reached through an enrolled host: its calls go to that host's daemon over SSH, and the
-host calls the service with its own grant. The desktop remains the place where the user signs in.
-This is the relay used in the other direction, and it is part of version 1 (`REM-13`).
+Some desktops cannot reach a service at all, while a Linux host can. The hub is then placed on
+that host, and the desktop is one of its satellites. The desktop remains the place where the user
+signs in (`REM-13`).
 :::
 ::::
 
-### D15. Each remote host gets its own grant, through the desktop's browser
+### D15. The hub signs in, with the browser of the machine where the user sits
 
-**Decision.** For an OAuth connector, the remote host prepares its own sign-in request. The desktop
-opens it in the system browser, where the user's existing session usually completes it with no
-prompt, and passes the resulting code to the host. The host exchanges the code itself. Passwords,
-static tokens and captured browser sessions are copied over the SSH channel, for the chosen
-connectors only.
+**Decision.** Every sign-in belongs to the hub. For an OAuth connector, the hub prepares the
+request with its own verifier. The request opens in the browser of the machine where the user asks
+for it, by typing the sign-in command or by clicking the tray icon. That machine is the hub, or a
+connected satellite: the page then redirects to the satellite's loopback address, and the
+satellite passes the code to the hub through the link. The hub exchanges the code and keeps the
+tokens. A password typed on a satellite, and a browser session captured there, take the same path
+and are not kept on the satellite.
 
-**Why.** The user signs in once, on the desktop, yet every host ends up with tokens of its own. The
-code is useless without the verifier that only the host holds, so the desktop never sees the host's
-tokens. A host can then be revoked alone.
+**Why.** The user signs in once, where they sit, in the browser that carries the organisation's
+sign-in policy and their open session. The code is useless without the verifier, which never
+leaves the hub, so the machine that lends its browser sees no token.
 
-**Rejected.** Copying the desktop's refresh token to every host: it needs no browser step, but an
-identity provider that rotates refresh tokens treats a second use as theft and ends every session.
-One leak would also expose every machine at once.
+**Rejected.** A grant per machine through the same exchange: every machine then holds tokens.
+Copying a refresh token from the desktop to the hub: an identity provider that rotates refresh
+tokens treats a second use as theft and ends every session.
 
-**Limit.** A password or a static token copied to a host cannot be revoked for that host alone: it
-has to be changed at the service. When the desktop is away and a host's session expires, the device
-flow is the only way to sign in again, if the policy allows it. A captured browser session can be
-renewed from the desktop only.
+**Limit.** When no machine with a browser is connected, the device flow is the only way to sign in
+again, if the policy allows it; otherwise the sign-in stays pending until such a machine connects.
+The calls return at once in both cases. A browser session can be captured only on a machine that
+has a browser.
 
-Serves `REM-03`, `REM-16`, `REM-17`, `REM-19`.
+Serves `REM-03`, `REM-19`, `AUT-03`.
+
+### D17. The link is an SSH forward that either side can open
+
+**Decision.** A satellite and its hub talk through a forward between two sockets private to the
+user, carried by the system's `ssh`. The satellite opens it toward the hub, or the hub toward the
+satellite, as chosen when the two are paired. Each satellite has a pairing secret, which the hub
+can revoke. The side that opens the link reopens it when it drops. A Linux environment hosted on
+the desktop uses a loopback connection instead of SSH.
+
+**Why.** SSH is already there, with the user's keys and jump hosts, and no port has to be opened.
+A laptop cannot be called from a server, and some servers cannot call out, so neither direction
+can be the only one.
+
+**Cost.** A link that reopens unattended needs an SSH key that works without the user. The router
+prints the settings for a key limited to the link (`REM-27`).
+
+Serves `REM-04`, `REM-05`, `REM-10`, `REM-15`, `REM-24`, `REM-26`, `REM-27`.
+
+### D18. A local server runs on the hub, or on the calling machine when marked
+
+**Decision.** A server started as a child process runs on the hub, like every other connector.
+The configuration can mark one to run on the calling machine: the satellite's daemon starts it and
+connects its streams to the hub through the link. The hub still holds the catalog, applies the
+policy and writes the audit log. A connector marked this way receives no secret, and a satellite
+starts its command only after the user agreed to it on that machine.
+
+**Why.** A file tool is only useful on the machine whose files the agent works on. Keeping the hub
+in charge means one policy and one log, and the rule on secrets keeps the credentials where they
+are. The agreement keeps the hub from running anything it likes on the user's other machines.
+
+Serves `REM-23`, `CON-02`.
+
+### D19. The hub decides what each satellite may do
+
+**Decision.** The policy of every satellite is part of the hub's configuration: the connectors it
+may use, the rules on tools, who approves its writes. The hub records each call with the name of
+the satellite it came from. A satellite cannot change the hub's configuration, unless the hub
+marks it as an administration machine; the mark is off by default. Removing a satellite revokes
+its pairing secret.
+
+**Why.** An agent on a build host must not be able to widen its own rights, while the user needs
+to manage a hub that has no screen from their laptop. One log on the hub shows what was done from
+every machine.
+
+**Cost.** An administration machine is trusted like the hub: whoever controls it can change what
+the hub connects to and what it starts.
+
+Serves `REM-06`, `REM-12`, `REM-20`, `REM-21`, `REM-25`, `SEC-01`, `SEC-06`.
 
 ### D11. Configuration is YAML, layered, and editable by command
 
@@ -449,7 +531,7 @@ Serves `PKG-08`.
 | [mcpx](https://github.com/lydakis/mcpx) | MCP servers as a CLI: list servers, list tools, call a tool | An MCP endpoint, skills, sign-in, proxy and remote support; servers are never picked up from other tools' configuration without an explicit import |
 | [Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview) | The protocol to list and read skills, with file digests | The router is the server, and aggregates skills from git |
 | MCP gateways and proxies | One endpoint in front of many servers | Runs per user on the user's machines; upstream tools are not re-exported |
-| SSH agent forwarding | Remote hosts ask for operations; the secret stays at home | Kept as the relay option; by default a host holds its own grant, so that it works when the desktop is off |
+| SSH agent forwarding | Other machines ask for operations; the secret stays in one place | That place is a hub the user chooses, not necessarily the machine they sit at, so that agents work when the laptop is off |
 
 ## Known limits
 
@@ -459,9 +541,16 @@ Serves `PKG-08`.
   fallback tool covers the others.
 - **Protocol features beyond tools.** Prompts, sampling and server-initiated requests do not pass
   through meta-tools in version 1.
-- **Local servers on remote hosts.** A stdio server runs on the machine of the daemon that starts
-  it, and must be installed there. A relayed one runs on the desktop and writes its files there.
-  See [open-questions.md](open-questions.md), Q12.
-- **Trust in the remote host.** An administrator of an enrolled host can read the credentials
-  stored there. The list of connectors, the policy and the revocation per host bound what they can
-  do. See [threat-model.md](threat-model.md).
+- **The hub is needed for every call.** A satellite does nothing without its hub. A hub on a laptop
+  stops the other machines when the laptop is closed; a hub on a machine that stays on does not.
+- **The hub's network is the network of every call.** A service that only another machine can
+  reach is out of reach in version 1 (`NET-14`).
+- **Local servers.** A stdio server runs on the hub and works on the hub's files, unless it is
+  marked to run on the calling machine, where it must be installed and receives no secret. See
+  [open-questions.md](open-questions.md), Q12.
+- **Trust in the hub's machine.** An administrator of the machine that hosts the hub can read the
+  credentials stored there. An administrator of a satellite can use the router within that
+  satellite's policy while the link is open, and can read no credential. See
+  [threat-model.md](threat-model.md).
+- **Moving the hub.** Version 1 does not move credentials from one hub to another: the
+  configuration file is copied, and the user signs in again.

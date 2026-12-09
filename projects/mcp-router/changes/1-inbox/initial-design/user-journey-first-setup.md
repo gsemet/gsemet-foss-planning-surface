@@ -89,14 +89,14 @@ connectors:
     url: https://tracker-mcp.example.com/mcp
     auth:
       type: oauth
-      issuer: https://login.example.com/oauth2/default
+      issuer: https://login.example.com
       client_id: example-native-client
   reqtool:
     description: Requirements
     url: https://reqtool-mcp.example.com/mcp
     auth:
       type: oauth
-      issuer: https://login.example.com/oauth2/default
+      issuer: https://login.example.com
       client_id: example-native-client
 ```
 

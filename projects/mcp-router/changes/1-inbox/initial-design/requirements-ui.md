@@ -11,10 +11,11 @@ date: 2026-12-09
 
 Setting up an MCP server should take a minute, with or without a screen. On a desktop, a tray icon
 shows the state and opens a local web page for configuration. On a headless host, the command line
-does everything the web page does.
+does everything the web page does. With several machines, every interface of a satellite shows
+the state of the hub, through the link.
 
 ```svg
-<svg viewBox="0 0 720 290" width="720" role="img" aria-label="Sketch of the web UI: a side menu with Connectors, Skills, Remote hosts, Network, Policy and Activity, and a list of connectors with a coloured state for each.">
+<svg viewBox="0 0 720 290" width="720" role="img" aria-label="Sketch of the web UI: a side menu with Connectors, Skills, Satellites, Network, Policy and Activity, and a list of connectors with a coloured state for each.">
   <rect x="6" y="6" width="708" height="278" rx="10" fill="var(--background)" stroke="var(--border)"/>
   <line x1="170" y1="6" x2="170" y2="284" stroke="var(--border)"/>
 
@@ -22,7 +23,7 @@ does everything the web page does.
   <rect x="16" y="56" width="144" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)"/>
   <text x="28" y="75" fill="var(--accent)" font-size="13">Connectors</text>
   <text x="28" y="107" fill="var(--muted)" font-size="13">Skills</text>
-  <text x="28" y="137" fill="var(--muted)" font-size="13">Remote hosts</text>
+  <text x="28" y="137" fill="var(--muted)" font-size="13">Satellites</text>
   <text x="28" y="167" fill="var(--muted)" font-size="13">Network</text>
   <text x="28" y="197" fill="var(--muted)" font-size="13">Policy</text>
   <text x="28" y="227" fill="var(--muted)" font-size="13">Activity</text>
@@ -92,7 +93,9 @@ the daemon, and show pending sign-ins and approvals.
 ### UI-03 · Must · Local web page for configuration
 
 The daemon shall serve a web page, on the loopback interface only, to manage connectors, skill
-sources, remote hosts, network settings, policy, and to view recent activity.
+sources, satellites, network settings, policy, and to view recent activity. On a satellite, the
+page shall show the hub's state, and shall allow changes only on an administration machine
+(`REM-25`).
 
 - **Why:** One page works on every platform and through an SSH port forward.
 - **Check:** Each of the six areas can be viewed and changed from the page.
@@ -107,10 +110,11 @@ sign in if needed, see the tools.
 
 ### UI-07 · Must · Prompts reach the user where they are
 
-A pending sign-in or approval shall be shown on the tray icon when there is one, in the command
-output, and in the result returned to the agent.
+A pending sign-in or approval shall be shown on the tray icon of every connected machine that has
+one, in the command output, and in the result returned to the agent.
 
-- **Why:** The user may be looking at the agent, not at the router.
+- **Why:** The user may be looking at the agent, not at the router, and may sit at another machine
+  than the one that made the call.
 - **Check:** The same pending sign-in is visible in all three places.
 
 ### UI-11 · Should · Start at sign-in

@@ -16,16 +16,19 @@ session can be reused.
 
 ```mermaid
 flowchart TD
-    A["A connector needs sign-in"] --> B{"Relayed connector?"}
-    B -- yes --> C["Ask the desktop router: sign-in happens there"]
-    B -- no --> D{"Browser available on this machine?"}
-    D -- yes --> E["Authorization code with PKCE, in the system browser"]
-    D -- no --> I{"Enrolled by a desktop that is connected?"}
-    I -- yes --> J["Same flow in the desktop's browser; this host keeps the tokens"]
-    I -- no --> F{"Device flow allowed by policy?"}
+    A["A connector needs sign-in"] --> B{"Is this machine the hub?"}
+    B -- no --> C["Ask the hub: every sign-in belongs to it"]
+    C --> D
+    B -- yes --> D{"Is a machine with a browser connected: the hub, or a satellite?"}
+    D -- yes --> E["Authorization code with PKCE, in the browser where the user asks for it"]
+    E --> J["The hub exchanges the code and keeps the tokens"]
+    D -- no --> F{"Device flow allowed by policy?"}
     F -- yes --> G["Device flow: show the address and code, finish on any device"]
-    F -- no --> H["Stop with a clear error and the options"]
+    F -- no --> H["The sign-in stays pending until a machine with a browser connects"]
 ```
+
+With several machines, everything in this document happens on the hub: a satellite signs in to
+nothing and stores no secret (`REM-02`).
 
 ## Methods
 
@@ -49,14 +52,14 @@ and the user completes the sign-in on any device.
 
 ### AUT-03 · Must · The flow is chosen automatically and can be restricted
 
-The router shall choose the browser flow when a browser is available, on the machine or on the
-connected desktop that enrolled it (`REM-16`), and the device flow otherwise. A policy shall be able
-to forbid the device flow.
+The router shall choose the browser flow when a browser is available, on the hub or on a connected
+satellite (`REM-19`), and the device flow otherwise. A policy shall be able to forbid the device
+flow.
 
 - **Why:** The device flow asks the user to enter a code on a page opened elsewhere, which is what
   phishing imitates. It should be the exception, and an organisation may refuse it.
-- **Check:** With the device flow forbidden, a headless host reports the refusal and the
-  alternatives, and starts no sign-in.
+- **Check:** With the device flow forbidden, a hub with no browser and no such satellite reports
+  the refusal and the alternatives, and starts no device flow.
 
 ### AUT-04 · Must · Basic authentication
 
@@ -98,6 +101,8 @@ enabled per connector, and a policy shall be able to forbid it.
 
 Session capture should drive a browser already installed on the machine, in a profile of its own,
 separate from the user's browsing profile. The router shall bundle no browser and download none.
+When the hub has no browser, the capture should take place on a connected satellite that has one,
+which passes the cookies to the hub and keeps none.
 
 - **Why:** A bundled browser is a large download that fails behind a proxy. A separate profile
   keeps the router away from the user's other sessions.
@@ -134,21 +139,19 @@ credential store. The configuration file shall hold references only.
 ### AUT-07 · Must · Hosts without a credential store
 
 On a host with no usable credential store, the router shall not fall back silently. It shall use
-an encrypted file, readable by the user only, when the user enabled it: by enrolling the host from
-a desktop, or by an explicit option. The status shall show which store is in use, with a warning
-about the limits of the file.
+an encrypted file, readable by the user only, when the user enabled it by an explicit option. The
+status shall show which store is in use, with a warning about the limits of the file.
 
 - **Why:** An encrypted file whose key sits on the same disk protects against the other accounts of
-  the host, not against its administrator. The user must choose it knowingly, and enrolling a host
-  is such a choice.
-- **Check:** Without an enrolment or the option, storing a secret on such a host fails and names
-  the alternatives.
+  the host, not against its administrator. The user must choose it knowingly. A hub is often such
+  a host; a satellite stores no credential and is not concerned.
+- **Check:** Without the option, storing a secret on such a host fails and names the alternatives.
 
 ### AUT-08 · Must · Tokens never leave the daemon
 
 No token, password or session cookie shall appear in a tool result, a command output, a log, an
-error message, or the answer to a relayed call. A daemon shall send a secret to another machine in
-one case only: to a remote host that it enrolled, at enrolment or at a sync (`REM-17`).
+error message, or the answer to a call forwarded from a satellite. The hub shall send no secret to
+another machine (`REM-02`).
 
 - **Why:** Whatever reaches an agent's context can leak through transcripts or prompt injection.
 - **Check:** A test that greps every output and log for known secret values finds none.
@@ -166,8 +169,9 @@ for.
 
 ### AUT-10 · Must · Refresh happens in one place
 
-The daemon alone shall refresh tokens, one refresh at a time per session, and shall support refresh
-token rotation. When refresh fails, the connector shall move to the needs sign-in state.
+One daemon alone, the hub's when there are several machines, shall refresh tokens, one refresh at
+a time per session, and shall support refresh token rotation. When refresh fails, the connector
+shall move to the needs sign-in state.
 
 - **Why:** Two concurrent refreshes with rotation invalidate each other.
 - **Check:** Fifty parallel calls with an expired token cause one refresh.
@@ -185,7 +189,7 @@ its own access token for its own resource.
 
 When a call needs a sign-in, the router shall return at once a structured result that says so and
 gives the next step: the address to open and, for the device flow, the code. It shall also notify
-the user through the tray icon when there is one.
+the user through the tray icon of every connected machine that has one.
 
 - **Why:** A call that hangs waiting for a browser nobody is watching blocks the agent. A clear
   result lets the agent tell the user what to do.

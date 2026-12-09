@@ -13,6 +13,9 @@ The router must reach its upstream servers from a home network and from a corpor
 configuration only. The design is deliberately simple: the operating system's certificates, one
 default proxy, and an exception per host when a service is reachable through one proxy only.
 
+With several machines, these are the settings of the hub, which makes every call. A satellite
+only needs to reach its hub over SSH (`REM-04`).
+
 ```mermaid
 flowchart TD
     A["Request to host H"] --> B{"A route rule matches H?"}
@@ -132,20 +135,24 @@ Proxies should be defined once, by name, and referred to by route rules.
 - **Why:** An address repeated in several rules drifts.
 - **Check:** Changing a named proxy's address changes every rule that uses it.
 
-### NET-14 · Could · Route through an SSH host
+### NET-14 · Could · Route through a satellite
 
-A route could send a host's traffic through an SSH connection to another machine.
+A route could send a host's traffic through the link, so that the connection leaves from a named
+satellite while TLS still ends on the hub.
 
-- **Why:** A desktop sometimes has no outbound path that a Linux host has. Version 1 answers
-  this need at the level of calls (`REM-13`); a route would keep the credentials on the desktop.
-- **Check:** A call succeeds through the SSH host while the direct route is closed.
+- **Why:** A service is sometimes reachable from one machine only, which is not the hub. Version 1
+  answers the common case by placing the hub where the access is (`REM-13`); such a route would
+  cover the rest and keep the credentials on the hub.
+- **Check:** A call succeeds through the satellite while the hub has no direct route.
 
 ## Child processes
 
 ### NET-10 · Should · A forwarding proxy for child processes
 
 The router should run a small forwarding proxy on the loopback interface that applies the route
-rules and the proxy authentication, and give its address to the MCP servers it starts.
+rules and the proxy authentication, and give its address to the MCP servers it starts. A server
+started on a calling machine (`REM-23`) is outside this rule: it uses the settings of its own
+machine.
 
 - **Why:** A child process only reads `HTTPS_PROXY`. It cannot follow per-host rules or use
   Kerberos by itself.
@@ -166,8 +173,9 @@ variables shall be read only in the environment mode, and the values in use shal
 ### NET-12 · Must · Diagnosis by stage
 
 A `doctor` command shall test each connector and report the first stage that fails: name
-resolution, proxy connection, proxy authentication, TLS, HTTP, MCP initialisation, sign-in. It shall
-print no secret and no proxy credential.
+resolution, proxy connection, proxy authentication, TLS, HTTP, MCP initialisation, sign-in. On a
+satellite, it shall first test the link to the hub. It shall print no secret and no proxy
+credential.
 
 - **Why:** On a corporate network, "connection failed" hides seven different causes with seven
   different fixes.

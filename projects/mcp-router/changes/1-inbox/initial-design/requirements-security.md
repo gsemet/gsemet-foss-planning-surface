@@ -20,7 +20,7 @@ its own interfaces. Sign-in and secrets are in
 ### SEC-01 · Must · A policy per tool
 
 Each tool shall have one of three actions: allow, ask, deny. The action shall be settable per
-connector, per tool name pattern, and per caller (the local machine or a named remote host).
+connector, per tool name pattern, and per caller (the hub itself or a named satellite).
 
 - **Why:** Reading an issue and deleting a project do not carry the same risk.
 - **Check:** A rule on one tool changes that tool's action and no other.
@@ -85,7 +85,8 @@ headers.
 ### SEC-11 · Should · Child processes get a minimal environment
 
 An MCP server started by the router should receive only the variables declared for it and the
-network settings, not the daemon's environment or secrets.
+network settings, not the daemon's environment or secrets. A server started on a calling machine
+(`REM-23`) receives the variables declared for it and no secret.
 
 - **Why:** A local server is third-party code. It should see only what it was given.
 - **Check:** A secret of another connector is not visible to the child process.
@@ -93,7 +94,8 @@ network settings, not the daemon's environment or secrets.
 ### SEC-14 · Must · No unrequested outbound connection
 
 The router shall connect only to the configured connectors, their identity providers, the
-configured git sources and the configured proxies. It shall send no usage data.
+configured git sources, the configured proxies, and its hub or its satellites. It shall send no
+usage data.
 
 - **Why:** A credential holder that calls home is not acceptable on a corporate network, and it
   must be verifiable.
@@ -138,8 +140,8 @@ The router shall record every call and every sign-in event: time, caller, connec
 and outcome. Arguments shall be recorded only when the user enables it. The log shall rotate.
 
 - **Why:** After an incident, the user must be able to see what was done with their access.
-- **Check:** A call made on a remote host appears on the desktop, after a sync, with that host's
-  name and the decision taken.
+- **Check:** A call made on a satellite appears in the hub's log with that satellite's name and the
+  decision taken.
 
 ### SEC-07 · Must · Secrets are redacted everywhere
 

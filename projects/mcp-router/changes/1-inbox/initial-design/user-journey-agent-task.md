@@ -300,7 +300,7 @@ the call here. It then records the call, without the arguments unless Ada enable
 ```json
 {
   "time": "2026-12-09T10:42:07Z",
-  "caller": "local",
+  "caller": "hub",
   "connector": "tracker",
   "tool": "create_issue",
   "operation": "execute_write",

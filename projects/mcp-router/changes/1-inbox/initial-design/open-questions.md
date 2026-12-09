@@ -10,8 +10,10 @@ date: 2026-12-09
 [TOC]
 
 These questions were answered on 2026-12-09. For each one, the selected option is the decision,
-and the design, the requirements and the spec follow it. Clicking another option still changes the
-answer in this file; the other documents must then be brought into line.
+and the design, the requirements and the spec follow it. Q14 to Q17 came later the same day and
+replaced an earlier model, in which each remote host held its own credentials; Q03, Q05, Q09, Q12
+and Q13 were adjusted to the new model. Clicking another option still changes the answer in this
+file; the other documents must then be brought into line.
 
 ## Q01. Implementation language
 
@@ -41,40 +43,41 @@ better spent later.
 An agent host already asks the user before some tool calls. The router can also ask, outside the
 agent's control.
 
-- (x) The agent host approves, on the desktop and on remote hosts; a confirmation on the desktop
-  is an option per host
+- (x) The agent host approves, on every machine; a confirmation by the user outside the agent is
+  an option per satellite
 - ( ) The router always asks, for every caller
-- ( ) Calls from remote hosts are always confirmed on the desktop
+- ( ) Calls from satellites are always confirmed by the user on another machine
 
-Why: a remote host must keep working when the desktop is off, and an approval that
-needs the desktop would stop it. It also avoids two prompts for one call. The policy per host
-bounds what happens without a person: a host that runs unattended agents can be limited to
-read-only tools, or put under confirmation. See `SEC-03` and `REM-06`.
+Why: an agent on a remote host must keep working when the user is away, and an approval that
+needs the user's desktop would stop it. It also avoids two prompts for one call. The policy per
+satellite bounds what happens without a person: a satellite that runs unattended agents can be
+limited to read-only tools, or put under confirmation. See `SEC-03` and `REM-06`.
 
 ## Q04. When the device flow is allowed
 
 The device flow is convenient on a headless host and is the flow most exposed to phishing.
 
-- (x) Only when no browser is available on the machine
+- (x) Only when no browser can be reached, on the hub or on a connected satellite
 - ( ) Always, at the user's choice
 - ( ) Never, unless a policy enables it
 
-Why: desktops get the stronger flow with no extra step, and headless hosts still work.
+Why: a user at a desktop gets the stronger flow with no extra step, and a hub left alone still
+works.
 An organisation can tighten it with a policy. See `AUT-03`.
 
 ## Q05. Secrets on a Linux host without a credential store
 
-Headless Linux hosts often have no usable credential store.
+Headless Linux hosts often have no usable credential store, and such a host can be the hub.
 
-- (x) Use the credential store when there is one; otherwise an encrypted file, enabled by the
-  enrolment or by an explicit option
-- ( ) An encrypted file only with an explicit option set on that host
-- ( ) Refuse to store any secret on such a host: relay only
+- (x) Use the credential store when there is one; otherwise an encrypted file, enabled by an
+  explicit option on that machine
+- ( ) An encrypted file as soon as there is no credential store, with no option
+- ( ) Refuse to store any secret on such a host: it cannot be a hub
 
-Why: a host that works alone needs its credentials at rest, and enrolling a host is
-already the decision to put credentials there. The file protects against the other accounts of the
-host, not against its administrator; the status says which store is in use. A host that should hold
-nothing can be a relay. See `AUT-07` and `REM-02`.
+Why: a hub on a machine that stays on is the reason the hub is not tied to the desktop, and such
+a machine is often a headless Linux host. The file protects against the other accounts of the
+host, not against its administrator, so the user turns it on knowingly, and the status says which
+store is in use. Only the hub is concerned: a satellite stores no credential. See `AUT-07`.
 
 ## Q06. Browser session capture
 
@@ -109,20 +112,21 @@ depends on the system's settings.
 - (x) A loopback connection protected by a pairing secret
 - ( ) The Linux side starts the Windows program directly
 
-Why: it is the same relay as for a remote host, over loopback instead of SSH, so there is one
-code path to test. The second option needs no network at all and may prove simpler; it deserves a
+Why: it is the same link as for any satellite, over loopback instead of SSH, so there is one code
+path to test. The second option needs no network at all and may prove simpler; it deserves a
 prototype. See `REM-10`.
 
 ## Q09. Desktop without outbound access
 
-In this topology the desktop reaches a connector through an enrolled host that has outbound
-access.
+Some desktops cannot reach a service at all, while another machine of the user can.
 
-- (x) In version 1
+- (x) In version 1: the hub is placed on a machine that has the access, and the desktop is one of
+  its satellites
 - ( ) After version 1
 
-Why: it is the relay used in the other direction, so it costs little once the relay exists, and
-it unblocks the desktops that cannot reach a service by themselves. See `REM-13`.
+Why: it comes with the hub model at no extra cost, since the hub can be any machine, and the user
+still signs in from the desktop's browser. A service that only one satellite can reach, while the
+hub is elsewhere, is left for later (`NET-14`). See `REM-13`.
 
 ## Q10. When the fallback `skill` meta-tool is listed
 
@@ -142,29 +146,70 @@ declare their support reliably, the second option is the safe one.
 Why: one web page serves every platform and works through an SSH port forward. The
 native part stays small.
 
-## Q12. Local MCP servers on a remote host
+## Q12. Where a local MCP server runs
 
-A server started as a child process runs on the machine of the daemon that starts it, and writes
-its files there.
+A server started as a child process runs on the machine of the daemon that starts it, and works on
+that machine's files.
 
-- (x) An enrolled connector of this kind is started by the host's own daemon, and the user installs
-  the server program on the host
-- ( ) The desktop also installs the server program on the host during enrolment
+- (x) On the hub by default; a connector can be marked to run on the calling machine, where the
+  user installs the server program
+- ( ) Always on the hub
 
-Why: the host's daemon starts child processes exactly as the desktop's does, so files
-land where the agent works. Installing programs on a host is a packaging task with many variants,
-better left to the user's own tools in version 1. A relayed connector of this kind runs on the
-desktop and writes its files there; that limit is documented.
+Why: most local servers only wrap an API and belong with the credentials, on the hub. A file tool
+is different: it is useful only on the machine where the agent works. A connector that runs on
+the calling machine receives no secret, so the rule that credentials stay on the hub holds.
+Installing programs on a machine is left to the user's own tools in version 1. See `REM-23`.
 
-## Q13. Lifetime of the credentials on a remote host
+## Q13. Lifetime of a pairing
 
-An enrolled host holds credentials that work without the desktop. A host can be forgotten.
+A satellite holds no credential, but its pairing lets it use the hub. A machine can be forgotten.
 
-- (x) No limit beyond the identity provider's own; an optional maximum time without contact with
-  the desktop, per host
-- ( ) A default limit, for example 30 days without a sync, that the user can change
+- (x) No limit by default; an optional maximum time without contact with the hub, per satellite
+- ( ) A default limit, for example 30 days without contact, that the user can change
 - ( ) No such mechanism
 
-Why: a limit that fires while the user is away would stop the unattended work that
-enrolment exists for. Those who want one set it per host, and an organisation can set it in a pack.
-See `REM-21`.
+Why: a limit that fires while the user is away would stop unattended work. A forgotten satellite
+holds nothing that works without the link, and the hub can remove it at any time. Those who want
+a limit set it per satellite, and an organisation can set it in a pack. See `REM-21`.
+
+## Q14. Where the credentials live when several machines are used
+
+Agents run on a laptop and on remote hosts. Something has to sign in for them.
+
+- (x) One hub, on any machine the user chooses, signs in and makes every call; the other machines
+  are satellites and hold nothing
+- ( ) Each machine holds its own credentials, set up from the desktop
+- ( ) The hub is always the desktop
+
+Why: one sign-in and one place for the credentials. The second option was the first answer to
+this question: every machine works alone, but each one holds credentials that its administrator
+can read, and each one has to be signed in. The third stops every remote agent when the laptop is
+closed. With a hub that can be a machine that stays on, the laptop is needed to sign in, not to
+work. See decision D10 in [design.md](design.md), `REM-02` and `REM-22`.
+
+## Q15. What the hub gives a satellite
+
+- (x) Results only: the hub makes the calls, and the credentials never leave it
+- ( ) Short-lived tokens: each machine then calls the services itself
+
+Why: a token handed out is a token that can leak from the machine that received it, and the
+network settings would then be needed on every machine. The cost is one more hop per call. See
+`REM-02`.
+
+## Q16. When a satellite cannot reach its hub
+
+- (x) The call fails at once with a clear error; nothing is done locally
+- ( ) The satellite can sign in by itself as a fallback
+
+Why: a fallback needs credentials on the satellite, which the model exists to avoid, and it hides
+where the access comes from. See `REM-08`.
+
+## Q17. Who opens the link, and what a satellite keeps
+
+- (x) Either side opens the SSH link; a satellite keeps only the way to reach its hub
+- ( ) The satellite always opens the link
+- ( ) A satellite also keeps a read-only copy of the configuration and of the skills
+
+Why: a laptop cannot be called from a server, and some servers cannot call out, so both
+directions are needed. A copy on the satellite would be useless without the hub, which makes the
+calls, and it could drift. See `REM-18` and `REM-24`.

@@ -20,8 +20,9 @@ it serves the skills that tell the agent how to use each tool.
   server is configured, and authenticated, once per agent and once per machine.
 - **Corporate networks.** Custom certificate authorities, authenticating proxies and services that
   are reachable through one proxy only make each MCP client fail in its own way.
-- **Remote work.** Agents increasingly run on remote hosts, for hours and unattended. The browser
-  needed to sign in is on the developer's desktop, which may be switched off in the meantime.
+- **Several machines.** Agents increasingly run on remote hosts, for hours and unattended. Signing
+  in on each machine leaves credentials everywhere, and the browser needed to sign in is on a
+  laptop that may be closed in the meantime.
 - **Tools without instructions.** A tool definition says what a tool accepts, not how a team uses
   it. That knowledge lives in skills, which today are installed by hand on every machine.
 
@@ -115,16 +116,18 @@ Skills come from git repositories and are served by the router. Nothing is insta
 folders, and an update reaches every agent at once.
 :::
 :::{grid-item-card} One sign-in
-The router signs in once per identity provider, for every agent and every service behind it, and
-keeps the secrets in the operating system's credential store. Agents never see a token.
+The router signs in once per identity provider, for every agent, every machine and every service
+behind it, and keeps the secrets in the operating system's credential store. Agents never see a
+token.
 :::
 :::{grid-item-card} Corporate networks
 System certificates by default, system proxy with Kerberos on Windows and macOS, and a route per
 host when a service is reachable through one proxy only.
 :::
-:::{grid-item-card} Remote hosts
-Each remote host runs its own router. The desktop sets it up with one command, over SSH, and the
-sign-in happens in the desktop's browser. The host keeps working when the desktop is switched off.
+:::{grid-item-card} Several machines
+One machine, the hub, signs in and makes the calls for all the others, which hold no credential and
+reach it over SSH. The hub can be a machine that stays on, so agents keep working when the laptop
+is closed.
 :::
 ::::
 
@@ -141,10 +144,11 @@ sign-in happens in the desktop's browser. The host keeps working when the deskto
 
 - An agent with ten connectors configured starts with the same small number of tool definitions as
   an agent with one.
-- A new machine is ready after one installation command and one sign-in per identity provider.
+- The first machine is ready after one installation command and one sign-in per identity provider.
+  Each further machine needs one installation command and one pairing command, and no sign-in.
 - A change to a skill in git reaches every agent at the next update, with no reinstallation.
-- A remote host is set up from the desktop with one command and no password typed on the host,
-  and keeps working when the desktop is switched off.
+- With the hub on a machine that stays on, an agent on a remote host keeps working when the laptop
+  is closed, and no credential is stored outside the hub.
 - The same binary works on a home network and behind a corporate proxy, with configuration only.
 - Everything can be configured without a graphical interface.
 
@@ -152,7 +156,8 @@ sign-in happens in the desktop's browser. The host keeps working when the deskto
 
 - Hosting or writing MCP servers: the router only connects to them.
 - Being an agent, a model gateway or a prompt manager.
-- A central, multi-user server: the router runs per user, on the user's machines.
+- A central, multi-user server: the router runs per user, on the user's machines. A hub serves one
+  user, not a team.
 - Replacing the agent host's own permission prompts: the router adds its own policy on top.
 
 ## Next step

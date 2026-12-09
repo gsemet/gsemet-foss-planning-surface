@@ -70,7 +70,7 @@ The MCP endpoint should be reachable over stdio and over HTTP on the loopback in
 ### AGT-15 · Must · The endpoint explains how to use it
 
 The MCP endpoint shall provide short instructions that describe the search, describe and execute
-sequence and list the connectors with one line each.
+sequence and list the connectors that the caller may use, with one line each.
 
 - **Why:** An agent uses only what it knows exists. Without this index it never searches.
 - **Check:** The instructions name every enabled connector and stay under a fixed size limit.
@@ -138,15 +138,16 @@ person without it.
 ### AGT-14 · Should · Results pass through unchanged
 
 Text and structured results should be returned as the upstream server sent them. Images and other
-binary content should be saved to a file, with the path returned.
+binary content should be saved to a file on the machine where the agent runs (`REM-07`), with the
+path returned.
 
 - **Why:** The router adds routing, not interpretation. Binary content has no place in a context.
 - **Check:** A structured result is byte-identical to the upstream one after JSON parsing.
 
 ### AGT-11 · Should · Large results are bounded
 
-A result above a configured size should be saved to a file, and the call should return the path, the
-size and the beginning of the content.
+A result above a configured size should be saved to a file on the machine where the agent runs
+(`REM-07`), and the call should return the path, the size and the beginning of the content.
 
 - **Why:** One oversized result can fill a context.
 - **Check:** A result above the limit returns a path and a preview, not the full content.
