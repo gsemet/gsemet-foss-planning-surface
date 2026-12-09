@@ -141,4 +141,18 @@ PASS.
 - One refusal during this pass: writing a probe script to the session scratchpad was refused (`is a script in the scratchpad, and a script is CR work; write it in a folder this agent may write in`). It was written in `work/verifier/ci_cmp.py` instead.
 - No background task was started.
 
+## 10. Description pass after the two boxes were filled (judged at a47bae1)
+
+This pass judged only the posted description of PR 595. Claims 1 to 9 are carried from a47bae1: same head and same base, nothing rerun. Claim 9's last bullet (two unchecked boxes) is replaced by this claim.
+
+- Head and base: `git rev-parse HEAD` and `gh pr view 595 --json headRefOid` both give `a47bae167643c89dca910a2f0f38e090fefff9ca`; `git status --short` prints nothing; `gh api .../git/ref/heads/<base branch> --jq .object.sha` gives `7fc12a6de38de19adc96392c1698c07a2addc6c2`.
+- Only two lines changed since claim 9: `gh api graphql` `userContentEdits` of PR 595, the edit of 00:33:08Z against the one of 00:28:55Z: `- [ ] Evidence: before at <sha7>, after at <sha7>` and `- [ ] Verified at <sha7>` are now ticked and filled; the rest reads the same.
+- Posted text equals the draft: `gh pr view 595 --json body --jq .body | diff --strip-trailing-cr - work/pr-body.md` differs by one trailing empty line only.
+- Evidence box: `before at 7fc12a6` is the base above. "diff read file by file": claim 3. "the two dry-run jobs have identical steps": claim 2. "instruction texts built from the new files carry the exception": claim 5; `git diff 7fc12a6...HEAD -- .../cr-driver.md .../verifier.md` shows the Driver's text states it ("rules making CI the pre-push gate: only those still asked") and the Verifier's asks a note only of "any pre-push run". "the two size tests pass": claim 6. No image or before/after pair is claimed (`work/verifier/evidence/` is empty).
+- "Verified at a47bae1": `chantier log CR-588`: `2026-12-09T00:32:49Z driver verdict result=VERIFIED head=a47bae167643c89dca910a2f0f38e090fefff9ca base=7fc12a6...`.
+- CI box still true: `gh pr checks 595` lists the same eight jobs, all pass, ubuntu dry run 2m36s, Windows 9m23s.
+- No `STALE` or `UNVERIFIED` mark; Known gaps keeps its three bullets; `ls work/gates` still holds no `scenario` log.
+
+PASS.
+
 VERIFIED
