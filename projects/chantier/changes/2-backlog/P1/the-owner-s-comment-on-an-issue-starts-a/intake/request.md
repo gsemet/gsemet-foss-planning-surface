@@ -1,0 +1,3 @@
+# The owner's comment on an issue starts a Griller that answers there
+
+The project's owner writes a comment in a forge issue (GitHub, by extension GitLab), for instance '@chantier, grill this issue'. chantier detects the signal and starts a Griller sub-session that studies the issue and answers in the issue with a short pre-analysis: feasible or not, a P1/P2 classification, or a rejection. Only the project's owner can trigger it. The trigger runs on the server the watcher connects to: polling the forge API about every 30 minutes, or better a webhook (it would have to cross the owner's WireGuard). The issue becomes a backlog item unless rejected, and the two stay in sync, the CR richer than the issue. Idea voiced by the user 2026-12-09; to grill, P1.
