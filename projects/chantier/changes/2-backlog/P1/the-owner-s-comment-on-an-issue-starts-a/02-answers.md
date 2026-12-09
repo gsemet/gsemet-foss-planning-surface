@@ -13,3 +13,7 @@
 - Q11: after an outage of the server or the watcher, every comment missed since the last one read is caught up and answered in order.
 - Q12 (user, 2026-12-09): the session closes after a period without comment (the length is still to fix); a new "@chantier" reopens it with the issue's thread.
 - Q13: one Griller = one issue (a session per issue; no cap number was named: the number of issues open at once is the number of Grillers).
+- Q14 (user, 2026-12-09): the session closes after 24 hours without a comment; a new "@chantier" reopens it with the issue's thread.
+- Q15: a rejection is the owner's word: "@chantier no, we drop it" in a comment; the owner then probably closes the ticket himself, and the CR is abandoned (on the owner's word, never by the pre-analysis alone). The pre-analysis may propose a rejection with its reason; nothing is abandoned until the owner says so.
+- Q16 (user, 2026-12-09): sync toward the issue = a priority label P1..P4 that follows the CR, plus one comment with the CR's state (inbox, backlog, batch, delivered) and a link.
+- Q17: the CR is the reference; the issue is a summary and a discussion thread. A change made in the issue is taken into the CR by the Griller at the next comment.
