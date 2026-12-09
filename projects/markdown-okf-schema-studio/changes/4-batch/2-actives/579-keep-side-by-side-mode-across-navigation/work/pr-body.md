@@ -1,0 +1,61 @@
+## Summary
+
+Turning on the toolbar's Side-by-side button (changes since the last commit) and then moving to another Markdown document in the same preview panel used to switch the mode back off: the page reloads for the new document, starts off, and tells the host to turn the mode off. The reader had to press the button again on every document.
+
+The preview panel now keeps the reader's latest choice, on or off, across every move between documents (link, Back, Next, a document of another root), going back to a document seen before included. While the mode is on, each document is compared with its own last commit only. When no comparison can be made for a document, the mode stays on, no card is shown and a short message says so.
+
+## Deliverables
+
+```mermaid
+sequenceDiagram
+    participant H as Host (preview panel)
+    participant P as Page
+    P->>H: previewSideBySideChanged { on: true }
+    Note over H: choice kept per panel
+    H->>P: load document B (boot context: initialSideBySide: true)
+    Note over P: starts pressed, no "on: false" posted
+    H->>P: previewBaselineDiff { available: true | false, ... }
+    P-->>P: cards of B's own last commit, or the "no comparison" message
+```
+
+New message when no comparison is available (file unknown to Git, last commit not renderable, untrusted workspace, non-`file:` document):
+
+> No comparison with the last commit is available for this document.
+
+## Changes
+
+- The side-by-side choice is kept per preview panel on the host (it outlives a session recreated by a switch to a document of another root) and handed to the page in its boot context (`initialSideBySide`); the page starts in that state. It is not stored across a restart and not shared between panels.
+- The host's rendered-baseline cache is keyed by document as well as by last-commit text, so two documents with identical text at their last commit never share a rendering.
+- `previewBaselineDiff` carries an `available` flag; a baseline without it is dropped. The host posts an unavailable baseline (nothing read from Git) for an untrusted workspace or a non-`file:` document while the mode is on.
+- The page shows one status message at the top of the content while the mode is on, in read mode, and the baseline is unavailable; it is removed when the mode goes off, in edit mode, when an available baseline arrives and when the content is replaced; it is never copied or exported.
+- Requirements and tests updated (new requirement for the message).
+
+## Impacts
+
+The Side-by-side button stays as the reader left it when following a link or using Back/Next. A document with no comparison shows the message instead of silently showing nothing. Screenshots: to be added by the verification step.
+
+## Blast radius
+
+Grade: 1. Local to the side-by-side feature (one boot-context field, one protocol field, one page module, one host controller); a plain `git revert` restores the previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check`
+- [ ] Review
+- [ ] CI green
+
+## Known gaps
+
+- Pending round 2: a real-window navigation scenario and a session-level test of `showPreview`'s boot context.
+
+## Autonomous decisions
+
+- The new StRS user case (REVIEW-018) is `proposed`: listed here for the owner's review.
+- A full reload of the same document keeps the mode on; with `preview.showIncomingChanges` off the choice is kept silently.
+
+## Internal references
+
+CR-579 keep-side-by-side-mode-across-navigation.
