@@ -47,3 +47,11 @@ Redone once, with the new means, when this CR is done (for instance `docs/web-bo
 
 ## Q15 VHS is a means, not a rule (owner, 2026-12-09)
 VHS may be used to bring a terminal to the desired state before the capture, but the agent uses the right tool for the need: when VHS is not needed, it is not used. This corrects Q13: the project's guideline names the tools by need (Playwright for the web board, VHS where a terminal must be driven to a state), never VHS as the default for everything.
+
+## Q16 Answers to the spec writer's open questions (owner, 2026-12-09)
+1. The guideline's file: `.agents/guidelines/screenshots.guidelines.md` (the owner's own name; the repository's guidelines folder, cited by AGENTS.md).
+2. The means of getting an image into a GitHub PR: the owner left the choice to the Chief of Staff: a side branch of raw blobs named after the change branch with `-assets` added (the way markdown-okf-schema-studio does it, proved there; kept after the merge; survives a restack), its raw links in the PR body. The Coder proves it renders in the PR on this repository's visibility and writes the proof into the guideline; where the means does not render, the Coder says so and proposes the next one (guide, do not block).
+3. Draft: a PR without a VERIFIED verdict cannot be marked ready, so it stays in draft; no new rule.
+4. The guideline only names VHS and when to use it; no demo `.tape` file for `chantier live`.
+5. The docs images that show the pane or a session (`board-mod-*.png`, `direct-mode-session.png`, `status-report-done.png`) stay as they are.
+6. The dark variant is built in the script, off by default, switched on only when a change touches themes.
