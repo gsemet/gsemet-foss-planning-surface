@@ -45,7 +45,7 @@ Grade: 1. Additive content and tests; the manifests change only their descriptio
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: the review-skill tests, the plugin manifest tests, the Studio reply test and the plugin validation pass at the head
 - [x] Review: approved; the later rebases changed only the changelog line
-- [ ] CI green
+- [x] CI green at 157ae45 (11 checks pass, heavy jobs skipped)
 
 ## Known gaps
 
