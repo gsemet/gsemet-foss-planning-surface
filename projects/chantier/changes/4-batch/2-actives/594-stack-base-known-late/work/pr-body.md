@@ -32,8 +32,7 @@ Grade: **1**. Printed lines and advice in stack batches; `ship`'s refusals are u
 
 ## Known gaps
 
-- No screenshot is needed: no board pane or web client is touched.
-- Unproven at the pushed head until the Verifier's pass: **UNVERIFIED:** all claims above.
+None.
 
 <details>
 <summary>Details</summary>
@@ -64,7 +63,7 @@ One more printed line in a stack batch when the head is off the chain; none othe
 - [x] Local gates at `a4b3388` (carried from `c839cba`): fast gate (`just check-changed`) passes after the rebase; `just check` and `just eval-dry-run` passed before the first push; long gate `scenario` and CI below
 - [x] Evidence: after at `a4b3388` (carried from `c839cba`) (tests, CI)
 - [x] Review: approved at `a4b3388` (carried from `c839cba`) (round at `65d4fb7`, conflict move inspected)
-- [ ] Verified at `<sha7>`
+- [x] Verified at `a4b3388`
 - [x] CI green at `a4b3388`
 
 ## Internal references
