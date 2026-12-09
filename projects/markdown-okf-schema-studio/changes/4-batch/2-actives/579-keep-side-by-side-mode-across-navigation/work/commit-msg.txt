@@ -1,0 +1,9 @@
+feat(render): keep the side-by-side mode when moving between documents
+
+Readers who turn on Side-by-side changes keep it on, or off, while they
+follow links, go Back or Next, or open a document of another root in the
+same preview panel. Each document is compared with its own last commit.
+When no comparison is possible for a document, the mode stays on and a
+short message says so instead of showing nothing.
+
+Assisted-by: Claude:Sonnet-5.5
