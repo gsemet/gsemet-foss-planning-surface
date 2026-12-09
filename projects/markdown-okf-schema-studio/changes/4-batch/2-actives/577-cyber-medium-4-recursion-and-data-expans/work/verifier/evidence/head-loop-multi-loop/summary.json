@@ -1,0 +1,10 @@
+{
+ "multi-loop": {
+  "ok": true,
+  "ms": 433,
+  "len": 1340,
+  "sha": "796614027aa0745b",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ }
+}

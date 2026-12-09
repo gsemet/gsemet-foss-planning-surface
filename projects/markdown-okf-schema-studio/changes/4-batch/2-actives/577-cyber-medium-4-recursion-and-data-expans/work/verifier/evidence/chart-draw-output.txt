@@ -1,0 +1,88 @@
+== base
+X [ERROR] Top-level await is currently not supported with the "cjs" output format
+
+    ../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15:
+      16 │   NodeCanvas = await import('canvas');
+         ╵                ~~~~~
+
+C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 1 error:
+../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752:15)
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1211:25
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1163:52
+    at buildResponseToResult (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1209:7)
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1236:16
+    at responseCallbacks.<computed> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:886:9)
+    at handleIncomingPacket (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:941:12)
+    at Socket.readFromStdout (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.2
+(exit 1)
+== base
+X [ERROR] Top-level await is currently not supported with the "cjs" output format
+
+    ../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15:
+      16 │   NodeCanvas = await import('canvas');
+         ╵                ~~~~~
+
+C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 1 error:
+../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752:15)
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1211:25
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1163:52
+    at buildResponseToResult (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1209:7)
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1236:16
+    at responseCallbacks.<computed> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:886:9)
+    at handleIncomingPacket (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:941:12)
+    at Socket.readFromStdout (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.2
+(exit 1)
+== base
+X [ERROR] Top-level await is currently not supported with the "cjs" output format
+
+    ../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15:
+      16 │   NodeCanvas = await import('canvas');
+         ╵                ~~~~~
+
+C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 1 error:
+../../../../../../../../../markdown-okf-schema-studio.worktrees/batch-13-CR-577/node_modules/vega-canvas/build/vega-canvas.node.js:16:15: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1752:15)
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1211:25
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1163:52
+    at buildResponseToResult (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1209:7)
+    at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:1236:16
+    at responseCallbacks.<computed> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:886:9)
+    at handleIncomingPacket (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:941:12)
+    at Socket.readFromStdout (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-577\node_modules\esbuild\lib\main.js:864:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.2
+(exit 1)
+== base

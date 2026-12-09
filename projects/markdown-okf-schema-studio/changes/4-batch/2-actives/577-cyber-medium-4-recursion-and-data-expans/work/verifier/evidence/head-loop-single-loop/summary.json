@@ -1,0 +1,10 @@
+{
+ "single-loop": {
+  "ok": true,
+  "ms": 575,
+  "len": 1471,
+  "sha": "bc86223ad1a23173",
+  "dsha": "4f53cda18c2baa0c",
+  "diagnostics": []
+ }
+}
