@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Bound recursion and data expansion in SVG, charts and context tags",
+  "summary": "Spec final after grill: 5 MEDIUM findings fixed; context-tag bound kept at 256; owner-accepted changes: every self-referencing chart spec refused, data-file rows stay data, Markdown below 256 context-tag levels no longer parsed (outline, labels, includes, warnings). No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c10faac433ca6c7f14f34a9e6a98d703b24f00cf54b1227674bd635b11e71fbe",
+    "02-answers.md": "6704f33f2847d6096771173710bb41ff548ac6e043e993c14ec895f5cf73abad",
+    "03-change-spec.md": "26b8a980d92543e20513a1e16e01b58c87d4ecd960ec96a938a6641528f015f6",
+    "intake/request.md": "fef8ed84ad6a9202de61590f2221b205d20bda8336f6c6befd72dc80bea2e0c2"
+  },
+  "summarized": "2026-12-09T12:28:10Z"
+}

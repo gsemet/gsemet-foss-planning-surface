@@ -24,7 +24,9 @@ The owner's rules (`cyber-analysis/01-request.md`, `01-intent.md` of this CR, 20
 
 "No impact on behaviour" is read here as follows: every document that renders today renders to the
 same page after the change, byte for byte. A document that hangs or crashes today renders, or shows
-a message in place of the one chart at fault.
+a message in place of the one chart at fault. The owner accepted three exceptions to this rule in
+the grill (`02-answers.md`, cyber-medium-4-Q3 to Q5); each is named where it applies, and together
+under "Owner-accepted changes" below.
 
 ## The defects, reproduced
 
@@ -61,11 +63,11 @@ Two more facts, both checked in the code, set the bounds used below:
 
 | Finding | Class | Why |
 | --- | --- | --- |
-| `f16d9587` | without compromise | A Vega or Vega-Lite spec is a JSON tree, so a cyclic spec never drew a chart; today it hangs. The new message shows only where today there is a hang. The added check is one linear walk of an object already parsed. |
+| `f16d9587` | owner-accepted change (cyber-medium-4-Q5) | A Vega or Vega-Lite spec is a JSON tree, so a cyclic spec never drew a correct chart. A spec with several aliases into its own anchor hangs today. A spec with a single loop (`a: &a {b: *a}`) may not hang today: it is walked along one path to depth 64. The owner chose to refuse every self-referencing spec with the new message, so for the single-loop case the message the figure shows changes (see "Owner-accepted changes"). The added check is one linear walk of an object already parsed. |
 | `806a4db8` | without compromise | An on-path guard changes nothing for an acyclic spec, which is every spec once `f16d9587` is fixed. |
-| `3cd47c3d` | without compromise | The rows of a data file are data. Vega never reads a `url` inside them. See "Data stays data" for the one edge this changes. |
+| `3cd47c3d` | owner-accepted change (cyber-medium-4-Q3) | The rows of a data file are data. Vega never reads a `url` inside them. The one edge this changes is described in "Data stays data". |
 | `27c13972` | without compromise | The cap is placed below the 256-level cut that already hides the content. Nothing visible changes, the warnings included. |
-| `b27fc994` | without compromise at 256 levels; a lower bound needs the owner | A bound of 256 split levels is invisible, because the sanitizer cuts below it anyway, and it removes the crash. But it bounds the time to about 256 parses of the block: 1.9 s for a 200 KB block, measured. Only a lower bound brings that down, and a lower bound changes what a document shows. That is the question at the end. |
+| `b27fc994` | 256 levels kept (cyber-medium-4-Q2); owner-accepted change below level 256 (cyber-medium-4-Q4) | A bound of 256 split levels removes the crash, and the page shows nothing deeper than 256 levels anyway (TRUST-036). The worst case is about 257 parses of the block (1.9 s for a 200 KB block, measured); the owner kept 256 after the cost of a lower bound was explained. Below level 256 the block is no longer parsed as Markdown, which the page does not show but which other features read (see "What stops counting below level 256"). |
 
 ## What changes
 
@@ -81,6 +83,8 @@ container is met again while it is still on the path, return:
 { ok: false, error: "A chart specification cannot contain itself: a YAML alias points back into its own anchor." }
 ```
 
+- Every self-referencing spec is refused, a single loop included (`a: &a {b: *a}`), not only the
+  ones that hang today (cyber-medium-4-Q5).
 - Plain anchors and aliases that do not loop (a shared style block, for example) stay accepted,
   and their values are unchanged.
 - The `yaml` options are not changed. `maxAliasCount: 0` would refuse every alias, and that is a
@@ -103,8 +107,9 @@ key `values` of a recorded entry. The `values` an author writes in the spec are 
 today. `visit` also gets the same on-path guard as `chartDataUrls`. Keep the `// @implements_req
 SwRS-MDOKFSTUDIO-DIAG-122` marker.
 
-This changes one edge, and only one: a data file whose rows hold a field named `data` containing
-an object with a string `url`.
+This changes one edge, and only one, which the owner accepted (cyber-medium-4-Q3): a data file
+whose rows hold a field named `data` containing an object with a string `url`. The rows stay as
+written.
 
 - **That URL names a file the chart did not name.** Today the chart fails with "Chart data file
   … was not read by the preview." After the change it draws the rows as written.
@@ -139,8 +144,8 @@ No chart that draws correctly today changes.
 
 Bound the nesting that `splitGroupedContextTagHtml` and `repairGroupedContextTagHtml` re-parse:
 
-- Add a constant `MAX_CONTEXT_TAG_SPLIT_DEPTH = 256`. Its comment says why the value is 256: the
-  page sanitizer cuts deeper content anyway (TRUST-036).
+- Add a constant `MAX_CONTEXT_TAG_SPLIT_DEPTH = 256` (the owner kept 256, cyber-medium-4-Q2). Its
+  comment says why the value is 256: the page sanitizer cuts deeper content anyway (TRUST-036).
 - Thread a depth from `repairGroupedContextTagHtml` through `splitGroupedContextTagHtml`, as an
   internal parameter, without changing the signature the renderer calls in `mystRenderer.ts` line
   299. Each split adds one level.
@@ -148,13 +153,29 @@ Bound the nesting that `splitGroupedContextTagHtml` and `repairGroupedContextTag
   the parser made, as for a block that is not a pair. No diagnostic is added: the content at that
   depth is below the page's cut, which already warns.
 
-This removes the `RangeError`. The worst case becomes at most 257 parses of the block. If the owner
-picks a lower bound (question 1), only this constant changes, together with the requirement row, a
-diagnostic and the writing skill (see the question).
+This removes the `RangeError`. The worst case becomes at most 257 parses of the block.
 
-Add `// @implements_req SwRS-MDOKFSTUDIO-MYST-013` above `splitGroupedContextTagHtml`. It already
-carries `// @implements_req SwRS-MDOKFSTUDIO-CORE-012`, which names the include requirement; that
-marker is left as it is (question 2).
+Add `// @implements_req SwRS-MDOKFSTUDIO-MYST-013` above `splitGroupedContextTagHtml`, next to its
+existing `// @implements_req SwRS-MDOKFSTUDIO-CORE-012`, which stays: the function renders an alert
+inside a grouped context tag (CORE-012 S7).
+
+**What stops counting below level 256 (owner-accepted, cyber-medium-4-Q4).** Today a block nested
+deeper than 256 context-tag levels is split and parsed all the way down; the page then cuts what is
+deeper than 256 levels, so none of it is visible. After the change, the part below level 256 stays
+one raw HTML node, which is not parsed as Markdown. The page is the same, but the passes that run
+after the "context tags" pass of `mystRenderer.ts` (line 299) no longer see the Markdown inside that
+node:
+
+- **Outline**: a heading below level 256 no longer appears in the outline or the table of
+  contents.
+- **Labels**: a label or anchor defined below level 256 is no longer a target; a reference to it
+  from elsewhere in the document no longer resolves.
+- **Includes**: an `include` directive below level 256 is no longer expanded, and its file is no
+  longer read.
+- **Warnings**: a diagnostic that the Markdown below level 256 raised (an unknown directive, a
+  missing file, a syntax error) is no longer reported.
+
+"Same page" therefore holds for context-tag nesting of 256 levels or less (MYST-013 S8).
 
 ### Requirements (`requirements/`)
 
@@ -167,7 +188,7 @@ the normative text unchanged.
 
   | Input | Outcome |
   | --- | --- |
-  | A vega-lite fence whose YAML holds an alias inside its own anchor | The figure shows the message "A chart specification cannot contain itself: …" and the Chart source section; the preview does not hang; no data file is read |
+  | A vega-lite fence whose YAML holds one or several aliases inside their own anchor | The figure shows the message "A chart specification cannot contain itself: …" and the Chart source section; the preview does not hang; no data file is read |
   | A YAML spec with an anchor reused elsewhere, not inside itself | The chart draws as today |
 
 - **SwRS-MDOKFSTUDIO-DIAG-122**: `S5 (boundary): The contents of a data file are data`.
@@ -189,7 +210,8 @@ the normative text unchanged.
   | Input | Outcome |
   | --- | --- |
   | 4,000 nested context tag pairs with no blank line between them | The document renders; at most 256 levels are split into panels; the content deeper than that is cut by the page's nesting marker |
-  | Nested context tag pairs fewer than 250 deep | Rendered as today |
+  | Nested context tag pairs 256 deep or less | Rendered as today: same page |
+  | A heading, a label, an `include` directive and an unknown directive nested deeper than 256 levels | Not parsed: the heading is not in the outline, the label does not resolve, the include is not read, no warning is reported for them |
 
 Then:
 
@@ -204,8 +226,8 @@ Each new test carries the `// @tests_req` of its scenario. Every test that once 
 
 **`test/core/render/chartData.test.ts`** (`DIAG-121#S6`, `DIAG-122#S5`):
 
-- `parseChartSource` refuses `a: &a\n  b: *a\n  c: *a\n` and `a: &a\n  - *a\n  - *a\n` with the
-  new message.
+- `parseChartSource` refuses `a: &a\n  b: *a\n  c: *a\n`, `a: &a\n  - *a\n  - *a\n` and the
+  single loop `a: &a\n  b: *a\n` with the new message.
 - It accepts `base: &b {mark: bar}\nlayer: [*b, *b]` and gives the same value as today: two equal
   objects.
 - `chartDataUrls` on a hand-built cyclic object (built in the test, without YAML) returns the URLs
@@ -228,11 +250,18 @@ Each new test carries the `// @tests_req` of its scenario. Every test that once 
 - 300 nested `<g>` with a `<script>` at level 290: `removed` still lists `<script>`.
 - A `<title>` holding 3,000 nested `tspan`s around text keeps all of the text.
 
-**`test/core/render/mystFeatures.test.ts`** (`MYST-013#S8`):
+**A new file, `test/core/render/contextTagDepth.test.ts`** (`MYST-013#S8`). Not
+`mystFeatures.test.ts`: it has 1,493 lines of the 1,500 the file-size check allows. The new file
+reuses `inlineDocument` and `isTag` from `test/core/render/mystFeaturesSupport.ts`.
 
 - 4,000 nested pairs render without an exception. The test counts the calls to `mystParse` through
   a wrapper, and the count is at most 257.
-- 5 and 100 nested pairs render the same panels as the existing S6 and S7 cases do at their depth.
+- 5, 100 and 256 nested pairs render the same panels as the existing S6 and S7 cases do at their
+  depth.
+- A heading, a label, an `include` directive and an unknown directive placed at level 300: the
+  heading is not in the outline, a reference to the label does not resolve, the included file is
+  not read and the unknown directive raises no diagnostic (the owner-accepted change of
+  cyber-medium-4-Q4, written down so a later change of the bound shows in a test).
 
 **`test/security/trustReq.pageBuild.requirements.test.ts`**: one test of the real path, written
 like the existing page-build tests (`renderPreviewDocument`, then `buildPreviewWebviewHtml`, then
@@ -246,17 +275,16 @@ parse5):
 Add the `## Unreleased` line of the fix to `CHANGELOG.md`, with its `(CR-…, PR #…)` references, as
 `pull-request.guidelines.md` ("CHANGELOG line") requires. Suggested text: "A deeply nested SVG or
 context-tag block, a chart spec whose YAML alias points into itself, or a chart data file that
-names itself no longer hangs or crashes the preview."
+names itself no longer hangs or crashes the preview; a chart spec that contains itself now shows a
+message saying so."
 
 ### Writing skill, settings, UI
 
 No change to `skills/writing-for-markdown-okf-schema-studio/`, the settings, the cards or the UI.
 
 - The two new bounds sit below the existing 256-level cut, which the skill does not mention.
-- The new chart message appears only where the preview hangs today.
-
-If question 1 is answered with a bound below 256, that becomes a visible limit, and the skill's
-context-tag section gets one line about it in the same PR (`writing-skill-maintenance.guideline.md`).
+- The new chart message replaces a hang, or, for a single self-referencing spec, the message shown
+  today; a self-referencing spec is not a syntax the skill teaches.
 
 ## Out of scope
 
@@ -276,15 +304,21 @@ The Verifier checks the following at the pushed head:
    compare the page HTML byte for byte. Page nonces are normalized; the rendered files are read at
    each commit, not copied. The documents:
    - SVG pictures nested 10, 254, 255 and 300 deep;
-   - context tags nested 3, 50, 254, 255 and 300 deep;
+   - context tags nested 3, 50, 254, 255 and 256 deep (deeper nesting is the owner-accepted change
+     of cyber-medium-4-Q4, not compared);
    - a YAML chart with a non-looping anchor;
    - a JSON chart with a CSV file and a JSON file;
    - the repository's existing chart and SVG fixtures.
 
    Expected: identical, including the warnings.
-3. **No hang or crash.** At the base commit, each case of "The defects, reproduced" hangs or throws.
+3. **The single-loop chart, recorded.** Render a vega-lite fence holding `a: &a\n  b: *a\n` (and
+   the same with a `data: {url: …}` beside the loop) at the base commit and at the head. Record in
+   the verification report what the figure shows at the base (its message, or a hang, or a chart)
+   and that the head shows "A chart specification cannot contain itself: …" with the Chart source
+   section (cyber-medium-4-Q5).
+4. **No hang or crash.** At the base commit, each case of "The defects, reproduced" hangs or throws.
    At the head, each one returns, all within 10 s together.
-4. **No performance cost.** Measure `parseChartSource` on the largest chart fixture and on a
+5. **No performance cost.** Measure `parseChartSource` on the largest chart fixture and on a
    synthetic 1 MiB JSON spec, at the base and at the head (median of 20 runs). The added walk costs
    at most 10% of the base time. `just perf-kpi` (or the `perf` job in CI) shows no KPI over its
    maximum.
@@ -294,34 +328,42 @@ The Verifier checks the following at the pushed head:
 - **Owner's rule of 2026-12-09.** A finding whose fix has strictly no impact on behaviour, on the
   user's cases or on performance is treated automatically. A limit the owner must choose goes to the
   grill, as a question for the Chief of Staff put to the owner by AskUserQuestion, and does not
-  block the other findings. Applied here: all five findings are fixed with invisible bounds, and the
-  one optional lower bound is question 1.
+  block the other findings. Applied here: the owner was asked about the context-tag bound and the
+  three changes a real document could see (Q2 to Q5 below).
 - **cyber-fix-Q2.** This CR is group (4): recursion and data expansion. The
   `splitGroupedContextTagHtml` finding is in this CR's intake.
 - **cyber-fix-Q3.** The spec-writer classes each finding, with the reason (see "Classification").
   None needs its own CR.
 - **cyber-medium-4-Q1.** The destination is the running batch batch-13, at once, on the owner's
   word (2026-12-09).
+- **cyber-medium-4-Q2.** The context-tag split bound stays at 256 (owner, 2026-12-09, after the
+  cost of 32 was explained: a 200 KB block nested 256 deep still costs about 1.9 s, against 267 ms
+  at 32). No warning, no skill line, no visible limit. The `CORE-012` marker of
+  `splitGroupedContextTagHtml` is right (CORE-012 S7: an alert in a grouped context tag) and stays;
+  the spec adds `MYST-013` beside it.
+- **cyber-medium-4-Q3.** The rows of a data file are data and stay as written, the one edge of
+  "Data stays data" included (owner, accepted change).
+- **cyber-medium-4-Q4.** Content nested deeper than 256 context-tag levels is no longer parsed.
+  "Same page" holds for nesting of 256 levels or less (MYST-013 S8); the outline, labels, includes
+  and warnings below that level stop counting (owner, accepted change).
+- **cyber-medium-4-Q5.** Every self-referencing chart spec is refused with the new message, a single
+  loop included. The Verifier records what the single-loop cases show at the base commit (owner,
+  accepted change).
 - **Priority P1** (`01-intent.md`; the owner agreed to P1 for groups 1 and 4).
 - **Spec critic: yes** (security fixes of shared code).
 
-## Questions for the Chief of Staff
+## Owner-accepted changes
 
-1. **Context-tag split bound (`b27fc994`), for the owner.** The spec fixes the crash with a bound of
-   256 split levels. Nothing visible changes, but a 200 KB block nested 256 deep still costs about
-   1.9 s, against 44 ms for a single level (measured), and that time grows with the block's size.
-   Should the bound go lower?
-   - (A) Keep 256: no visible change.
-   - (B) 32: the worst case is about 6 times one parse (267 ms measured for 200 KB). A document with
-     more than 32 nested context tags inside one blank-line-free block would show the levels below
-     32 unsplit: their Markdown unparsed and their tags dropped as unsupported raw HTML. A warning
-     would say "Context tags nested more than 32 levels deep in one HTML block are not split into
-     panels; add a blank line between them." The skill would get one line about it.
-   - (C) Another value.
+The three places where a document can render differently after this CR, each chosen by the owner:
 
-   The spec is written for (A). (B) changes one constant, one requirement row, one diagnostic and one
-   skill line.
-2. **Marker cleanup (minor).** `splitGroupedContextTagHtml` carries `@implements_req
-   SwRS-MDOKFSTUDIO-CORE-012`, which is the include requirement. This spec adds MYST-013 and leaves
-   CORE-012 in place. Should the CORE-012 marker be removed in this CR, or left for a requirements
-   gardening pass?
+1. **Single self-referencing chart spec** (cyber-medium-4-Q5). A vega-lite or vega fence whose YAML
+   holds one alias into its own anchor showed, at the base, whatever the Verifier records (Evidence
+   3). It now shows "A chart specification cannot contain itself: a YAML alias points back into its
+   own anchor." with the Chart source section, and no data file is read.
+2. **Data-file rows with `data: {url}`** (cyber-medium-4-Q3). Such rows were followed as chart data
+   URLs; they now stay as written ("Data stays data").
+3. **Context tags nested deeper than 256 levels in one block** (cyber-medium-4-Q4). The page is the
+   same, but the Markdown below level 256 no longer feeds the outline, labels, includes and warnings
+   ("What stops counting below level 256").
+
+The CHANGELOG line (see "CHANGELOG") names the first one.

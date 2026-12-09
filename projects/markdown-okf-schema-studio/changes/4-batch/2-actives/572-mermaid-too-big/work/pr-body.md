@@ -35,11 +35,11 @@ Every Mermaid diagram changes size and look; a plain `git revert` restores the p
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` (15 steps), visual scenarios v39 to v42
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` (15 steps) passed at the pushed head; visual scenarios v39 to v42 passed
+- [x] Review (approved at 0b09e14)
 - [ ] CI green
 
 ## Known gaps
