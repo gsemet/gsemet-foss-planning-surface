@@ -11,13 +11,33 @@ For a stack batch, the user can choose when they are asked to merge. The default
 - `status` shows a `stack delivery:` line for stack batches, and `STATUS.md` and `STATUS.json` carry the delivery.
 - A new help topic, `stack-final`, holds the rules for the Foreman and the Chief of Staff; the related topics and `docs/use-cases-foreman.md` point to it.
 
+### `status --refresh` of one prepared stack batch
+
+## continuous-stack (the default)
+
+```text
+shape stack: next parallel until 2 ready with a PR; stack driver: none; native stack: absent; alone asks: allowed for CR-101 only
+shape: stack: read `$CHANTIER help stack` now and after each compaction
+stack delivery: continuous-stack (asked as the mergeable part grows)
+stack: CR-101 handed back ready-to-merge, no ask yet (`asks "ready-to-merge CR-101 …"`)
+```
+
+## final
+
+```text
+shape stack: next parallel until 2 ready with a PR; stack driver: none; native stack: absent; alone asks: held until the stack's one ask; delivery: final
+shape: stack: read `$CHANTIER help stack` now and after each compaction
+stack delivery: final (one ask when the stack is complete; 1 of 3 ready; to come: CR-102, CR-103)
+```
+
+(no `stack:` ask line: the ask is not due while CR-102 works.)
+
 ## Blast radius
 
 Grade: 2. The change touches the shared ask logic of `next`, `judge`, `asks` and `status`, but the default delivery keeps today's output. Reverting the PR restores the previous behaviour; a `delivery` key left in a record is ignored.
 
 ## Known gaps
 
-- **UNVERIFIED:** no test case covers the `after <release> is published:` clause or a paused batch; the code handles both.
 - The web board and `chantier live` do not show the delivery.
 
 <details>
