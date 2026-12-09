@@ -9,3 +9,7 @@
 - Q7: it could go as far as planning, even specifying, then launching in the running batch if there is one.
 - Q8 (user, 2026-12-09): a "@chantier" comment can analyse and specify; launching into the batch needs a second owner comment, which counts as the owner's yes ("analyser et spécifier, lancer sur ton oui").
 - Q9: the issue first arrives in 1-inbox with the priority proposed by the pre-analysis written in the CR; the owner confirms the priority later.
+- Q10 (user, 2026-12-09): one Griller session per issue that stays open (not one short session per comment).
+- Q11: after an outage of the server or the watcher, every comment missed since the last one read is caught up and answered in order.
+- Q12 (user, 2026-12-09): the session closes after a period without comment (the length is still to fix); a new "@chantier" reopens it with the issue's thread.
+- Q13: one Griller = one issue (a session per issue; no cap number was named: the number of issues open at once is the number of Grillers).
