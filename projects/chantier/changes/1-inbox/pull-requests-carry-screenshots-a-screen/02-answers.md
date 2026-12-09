@@ -26,3 +26,12 @@ When a PR changes what is seen and carries no screenshot and no "No visual chang
 
 ## Q8 Other users of the system (besides PRs)
 The end-of-stack demo (demo-explorer), the QA Driver's findings, and the docs (docs/ screenshots such as config-pc.png, redone by the same means instead of by hand).
+
+## Q9 Web board
+Reuse and extend `scripts/docs_screenshots.py` (Chromium driven by Playwright, on the fictional demo folder `docs/demo/`, laptop and phone sizes, fixed clock): for a PR it takes the "before" (on the base) and the "after" (at the PR's head) of the views the change touches. (The owner chose the recommended option, 2026-12-09.)
+
+## Q10 The CR board pane (the Claude Code mod)
+No screenshot for the Claude mod: too complex (owner, 2026-12-09). The owner suggests: for a terminal UI, capture it easily, perhaps even with VHS (a tool that records a terminal session as images or a clip); for the web UI, it is web, so it can be captured. Consequence to settle in the spec: the AGENTS.md rule that a change to the CR board pane carries one screenshot from a real session (and the "no screenshot of the pane from a real session" known gap, and CONTRIBUTING.md's section on running the head) no longer applies.
+
+## Q11 Where the project's guideline lives
+A rules file in the repository, cited by AGENTS.md (like markdown-okf-schema-studio's guidelines); every agent of the project (Verifier, QA Driver, demo-explorer) reads it through AGENTS.md; the distributed cards only change to say "read the project's screenshot guideline". (The owner chose the recommended option, 2026-12-09.)
