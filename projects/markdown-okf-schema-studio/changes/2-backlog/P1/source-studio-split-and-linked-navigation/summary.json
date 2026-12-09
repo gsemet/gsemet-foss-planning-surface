@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Source + Studio: a linked source/Studio pair that follows documents",
+  "summary": "Specified (03-change-spec.md): Open Source + Studio command, pair follows Explorer/link/Back-Forward opens, one link setting (scrollPreviewWithEditor), unsaved changes kept, pair ends on a closed pane. 5 open questions; owner re-approves the listed requirements before a Driver.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "188efb05a03caf2bccd94f6f5da3d0c62f707faa9670448fd333592391a4ff54",
+    "03-change-spec.md": "e4dd0b91a272d70edb8cb0f8e4a6d3d17b95b209f79b03da12d9acbc79e7e054",
+    "intake/request.md": "230cbcc8de8e1540c031d5c3a1a0c31e74c766dfad01036a36d433642084e641"
+  },
+  "summarized": "2026-12-09T10:17:53Z"
+}
