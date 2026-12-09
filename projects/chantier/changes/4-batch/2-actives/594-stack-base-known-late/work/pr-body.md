@@ -44,7 +44,7 @@ Grade: **1**. Printed lines and advice in stack batches; `ship`'s refusals are u
 - `gate.py`, `push.py`, `driver.py`, `driver_notes.py`, `delivery.py`: print the lines.
 - `core/driver_steps.py`, `status/advice.py`: the `chain` step of `next`.
 - Cards `cr-ship`, `retake-stack`, `stack-restack`, `topics.json`; size figures in `test_help_topics.py`.
-- `tests/test_chain_lines.py`, `tests/test_next_advice.py`.
+- `tests/test_chain_lines.py`.
 
 ## Human decisions
 
@@ -63,7 +63,7 @@ One more printed line in a stack batch when the head is off the chain; none othe
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `<sha7>`: `just check`
 - [ ] Evidence: after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `65d4fb7`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
