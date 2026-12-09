@@ -1,0 +1,3189 @@
+{
+  "vscodeVersion": "1.149.0",
+  "platform": "win32",
+  "cases": [
+    {
+      "name": "split-title-bar-button",
+      "description": "Title-bar Split Editor button, real mouse click",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "IFRAME",
+        "parts": [],
+        "className": "webview ready"
+      },
+      "startedAt": 1796816977957,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796816978016,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 59
+        },
+        {
+          "t": 1796816978017,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 60
+        },
+        {
+          "t": 1796816978017,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 60
+        },
+        {
+          "t": 1796816978021,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 64
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796816978022,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 65
+        }
+      ]
+    },
+    {
+      "name": "split-command-splitEditor",
+      "description": "workbench.action.splitEditor (the button's command)",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796816983016,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796816983023,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 7
+        },
+        {
+          "t": 1796816983024,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 8
+        },
+        {
+          "t": 1796816983024,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 8
+        },
+        {
+          "t": 1796816983027,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 11
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796816983028,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 12
+        }
+      ]
+    },
+    {
+      "name": "split-keybinding-ctrl-backslash",
+      "description": "Ctrl+\\ real keyboard, focus in the Studio tab",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796816988003,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796816988011,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 8
+        },
+        {
+          "t": 1796816988013,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 10
+        },
+        {
+          "t": 1796816988013,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 10
+        },
+        {
+          "t": 1796816988016,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 13
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796816988017,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 14
+        }
+      ]
+    },
+    {
+      "name": "split-command-splitEditorRight",
+      "description": "workbench.action.splitEditorRight",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796816992984,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796816992990,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 6
+        },
+        {
+          "t": 1796816992991,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 7
+        },
+        {
+          "t": 1796816992991,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 7
+        },
+        {
+          "t": 1796816992994,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 10
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796816992995,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 11
+        }
+      ]
+    },
+    {
+      "name": "split-command-splitEditorDown",
+      "description": "workbench.action.splitEditorDown",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796816997967,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796816997974,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 7
+        },
+        {
+          "t": 1796816997975,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 8
+        },
+        {
+          "t": 1796816997975,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 8
+        },
+        {
+          "t": 1796816997978,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 11
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796816997980,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 13
+        }
+      ]
+    },
+    {
+      "name": "split-command-splitEditorLeft",
+      "description": "workbench.action.splitEditorLeft",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817002936,
+      "after": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 2,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          },
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817002941,
+          "ev": "tabGroups",
+          "opened": [
+            1
+          ],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 5
+        },
+        {
+          "t": 1796817002942,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2,
+            1
+          ],
+          "activeGroup": 2,
+          "dt": 6
+        },
+        {
+          "t": 1796817002942,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2,
+            1
+          ],
+          "activeGroup": 2,
+          "dt": 6
+        },
+        {
+          "t": 1796817002943,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 1
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 7
+        },
+        {
+          "t": 1796817002943,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 1
+            }
+          ],
+          "dt": 7
+        },
+        {
+          "t": 1796817002946,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 10
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817002947,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 1,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 1,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 2,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 1,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 11
+        }
+      ]
+    },
+    {
+      "name": "split-command-splitEditorUp",
+      "description": "workbench.action.splitEditorUp",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817007916,
+      "after": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 2,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          },
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817007924,
+          "ev": "tabGroups",
+          "opened": [
+            1
+          ],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 8
+        },
+        {
+          "t": 1796817007924,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2,
+            1
+          ],
+          "activeGroup": 2,
+          "dt": 8
+        },
+        {
+          "t": 1796817007924,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2,
+            1
+          ],
+          "activeGroup": 2,
+          "dt": 8
+        },
+        {
+          "t": 1796817007925,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 1
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 9
+        },
+        {
+          "t": 1796817007925,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 1
+            }
+          ],
+          "dt": 9
+        },
+        {
+          "t": 1796817007928,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 12
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817007929,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 1,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 1,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 2,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 1,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 13
+        }
+      ]
+    },
+    {
+      "name": "openToSide-explorer-ctrl-enter",
+      "description": "Explorer: row of the Studio tab's file focused, Ctrl+Enter (real input)",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "DIV",
+        "parts": [
+          "explorer-folders-view",
+          "workbench.view.explorer",
+          "workbench.parts.sidebar"
+        ],
+        "className": "monaco-list list_id_1 mouse-support element-focused selection-single last-focuse"
+      },
+      "startedAt": 1796817013602,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817014245,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 643
+        },
+        {
+          "t": 1796817014246,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 644
+        },
+        {
+          "t": 1796817014246,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 644
+        },
+        {
+          "t": 1796817014249,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 647
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817014250,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 648
+        }
+      ]
+    },
+    {
+      "name": "openToSide-explorer-context-menu",
+      "description": "Explorer: right click on the row, menu entry Open to the Side (real input)",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "DIV",
+        "parts": [
+          "explorer-folders-view",
+          "workbench.view.explorer",
+          "workbench.parts.sidebar"
+        ],
+        "className": "monaco-list list_id_1 mouse-support element-focused selection-single last-focuse"
+      },
+      "startedAt": 1796817019955,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817020651,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 696
+        },
+        {
+          "t": 1796817020651,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 696
+        },
+        {
+          "t": 1796817020652,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 697
+        },
+        {
+          "t": 1796817020658,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 703
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817020660,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 705
+        }
+      ]
+    },
+    {
+      "name": "openToSide-explorer-command-with-uri",
+      "description": "explorer.openToSide command with the file uri",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817025623,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817025632,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 9
+        },
+        {
+          "t": 1796817025633,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 10
+        },
+        {
+          "t": 1796817025634,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 11
+        },
+        {
+          "t": 1796817025643,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 20
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817025644,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 21
+        }
+      ]
+    },
+    {
+      "name": "openToSide-quick-open",
+      "description": "Quick Open: Ctrl+P, file name, Ctrl+Enter (real input)",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817030654,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817032355,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 1701
+        },
+        {
+          "t": 1796817032356,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 1702
+        },
+        {
+          "t": 1796817032356,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 1702
+        },
+        {
+          "t": 1796817032362,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 1708
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817032363,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 1709
+        }
+      ]
+    },
+    {
+      "name": "openWith-beside-kept",
+      "description": "vscode.openWith Studio, ViewColumn.Beside, preview:false",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817037361,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817037369,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 8
+        },
+        {
+          "t": 1796817037371,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 10
+        },
+        {
+          "t": 1796817037371,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 10
+        },
+        {
+          "t": 1796817037375,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 14
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817037377,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 16
+        }
+      ]
+    },
+    {
+      "name": "openWith-beside-preview",
+      "description": "vscode.openWith Studio, ViewColumn.Beside, preview:true",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817042379,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": true,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817042386,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 7
+        },
+        {
+          "t": 1796817042388,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": true,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 9
+        },
+        {
+          "t": 1796817042388,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": true,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 9
+        },
+        {
+          "t": 1796817042395,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 16
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817042396,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": true,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 17
+        }
+      ]
+    },
+    {
+      "name": "open-beside-default-editor",
+      "description": "vscode.open of the file, ViewColumn.Beside (default editor = Studio)",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817047411,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817047420,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 9
+        },
+        {
+          "t": 1796817047421,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 10
+        },
+        {
+          "t": 1796817047422,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "source.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 11
+        },
+        {
+          "t": 1796817047426,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 15
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817047427,
+          "event": "resolveCustomTextEditor",
+          "file": "source.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "source.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 16
+        }
+      ]
+    },
+    {
+      "name": "openWith-beside-other-file",
+      "description": "control: vscode.openWith beside on ANOTHER file",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "startedAt": 1796817052443,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "other.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817052451,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 8
+        },
+        {
+          "t": 1796817052452,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "other.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 9
+        },
+        {
+          "t": 1796817052452,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "other.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 9
+        },
+        {
+          "t": 1796817052457,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 14
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817052472,
+          "event": "resolveCustomTextEditor",
+          "file": "other.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "other.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "other.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 29
+        }
+      ]
+    },
+    {
+      "name": "openToSide-explorer-other-file",
+      "description": "control: Explorer Ctrl+Enter on ANOTHER file",
+      "before": {
+        "activeGroup": 1,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          }
+        ]
+      },
+      "focusedBefore": {
+        "tag": "DIV",
+        "parts": [
+          "explorer-folders-view",
+          "workbench.view.explorer",
+          "workbench.parts.sidebar"
+        ],
+        "className": "monaco-list list_id_1 mouse-support element-focused selection-single last-focuse"
+      },
+      "startedAt": 1796817058188,
+      "after": {
+        "activeGroup": 2,
+        "activeTextEditor": null,
+        "windowFocused": true,
+        "groups": [
+          {
+            "column": 1,
+            "isActive": false,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "source.md",
+                "active": false,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              },
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "other.md",
+                "active": true,
+                "preview": true,
+                "pinned": false,
+                "dirty": false,
+                "column": 1
+              }
+            ]
+          },
+          {
+            "column": 2,
+            "isActive": true,
+            "tabs": [
+              {
+                "kind": "studio:markdown-okf-schema-studio.editor",
+                "file": "other.md",
+                "active": true,
+                "preview": false,
+                "pinned": false,
+                "dirty": false,
+                "column": 2
+              }
+            ]
+          }
+        ]
+      },
+      "focusedAfter": {
+        "tag": "BODY",
+        "parts": [],
+        "className": ""
+      },
+      "events": [
+        {
+          "t": 1796817058213,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "other.md",
+              "active": false,
+              "preview": true,
+              "pinned": false,
+              "dirty": false,
+              "column": 1
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 25
+        },
+        {
+          "t": 1796817058213,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "other.md",
+              "active": true,
+              "preview": true,
+              "pinned": false,
+              "dirty": false,
+              "column": 1
+            }
+          ],
+          "dt": 25
+        },
+        {
+          "t": 1796817058848,
+          "ev": "tabGroups",
+          "opened": [
+            2
+          ],
+          "closed": [],
+          "changed": [
+            1
+          ],
+          "activeGroup": 1,
+          "dt": 660
+        },
+        {
+          "t": 1796817058849,
+          "ev": "tabs",
+          "opened": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "other.md",
+              "active": false,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "closed": [],
+          "changed": [],
+          "dt": 661
+        },
+        {
+          "t": 1796817058850,
+          "ev": "tabs",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            {
+              "kind": "studio:markdown-okf-schema-studio.editor",
+              "file": "other.md",
+              "active": true,
+              "preview": false,
+              "pinned": false,
+              "dirty": false,
+              "column": 2
+            }
+          ],
+          "dt": 662
+        },
+        {
+          "t": 1796817058854,
+          "ev": "tabGroups",
+          "opened": [],
+          "closed": [],
+          "changed": [
+            2
+          ],
+          "activeGroup": 2,
+          "dt": 666
+        }
+      ],
+      "resolves": [
+        {
+          "t": 1796817058221,
+          "event": "resolveCustomTextEditor",
+          "file": "other.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 1,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "other.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 1,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": false,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                },
+                {
+                  "kind": "studio",
+                  "file": "other.md",
+                  "active": true,
+                  "preview": true,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 33
+        },
+        {
+          "t": 1796817058856,
+          "event": "resolveCustomTextEditor",
+          "file": "other.md",
+          "dirty": false,
+          "version": 1,
+          "panel": {
+            "viewColumn": 2,
+            "active": true,
+            "visible": true,
+            "options": {
+              "enableFindWidget": true
+            },
+            "title": "other.md",
+            "viewType": "markdown-okf-schema-studio.editor"
+          },
+          "activeGroup": 2,
+          "activeTextEditor": null,
+          "windowFocused": true,
+          "groups": [
+            {
+              "column": 1,
+              "active": false,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "source.md",
+                  "active": false,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                },
+                {
+                  "kind": "studio",
+                  "file": "other.md",
+                  "active": true,
+                  "preview": true,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            },
+            {
+              "column": 2,
+              "active": true,
+              "tabs": [
+                {
+                  "kind": "studio",
+                  "file": "other.md",
+                  "active": true,
+                  "preview": false,
+                  "pinned": false,
+                  "dirty": false
+                }
+              ]
+            }
+          ],
+          "dt": 668
+        }
+      ]
+    }
+  ],
+  "error": null
+}
