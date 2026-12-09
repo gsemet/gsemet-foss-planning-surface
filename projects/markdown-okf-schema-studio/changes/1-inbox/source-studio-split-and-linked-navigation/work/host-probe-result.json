@@ -1,0 +1,217 @@
+{
+  "tool": "@vscode/test-electron + VS Code extension API",
+  "vscodeVersion": "1.149.0",
+  "extensionVersion": "1.15.1",
+  "scope": "API-level split and default-editor navigation; not Explorer mouse clicks or webview scroll",
+  "snapshots": [
+    {
+      "label": "initial-studio",
+      "activeGroup": 1,
+      "activeText": null,
+      "groups": [
+        {
+          "column": 1,
+          "active": {
+            "file": "source.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "native-split",
+      "activeGroup": 1,
+      "activeText": null,
+      "groups": [
+        {
+          "column": 1,
+          "active": {
+            "file": "source.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "active": {
+            "file": "source.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "source-left-studio-right",
+      "activeGroup": 2,
+      "activeText": "source.md",
+      "groups": [
+        {
+          "column": 1,
+          "active": {
+            "file": "source.md",
+            "editor": "text"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "text"
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "active": {
+            "file": "source.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "navigate-with-studio-active",
+      "activeGroup": 2,
+      "activeText": null,
+      "groups": [
+        {
+          "column": 1,
+          "active": {
+            "file": "source.md",
+            "editor": "text"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "text"
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "active": {
+            "file": "other.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            },
+            {
+              "file": "other.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "raw-source-focused",
+      "activeGroup": 1,
+      "activeText": "source.md",
+      "groups": [
+        {
+          "column": 1,
+          "active": {
+            "file": "source.md",
+            "editor": "text"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "text"
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "active": {
+            "file": "source.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            },
+            {
+              "file": "other.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "navigate-with-source-active",
+      "activeGroup": 1,
+      "activeText": null,
+      "groups": [
+        {
+          "column": 1,
+          "active": {
+            "file": "third.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "text"
+            },
+            {
+              "file": "third.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "active": {
+            "file": "source.md",
+            "editor": "markdown-okf-schema-studio.editor"
+          },
+          "tabs": [
+            {
+              "file": "source.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            },
+            {
+              "file": "other.md",
+              "editor": "markdown-okf-schema-studio.editor"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "nativeSplitDuplicatesStudio": true,
+    "studioActiveLeavesSourceOnOldFile": true,
+    "sourceActiveLosesRawRoleAndLeavesStudioOnOldFile": true
+  },
+  "bugReproduced": true,
+  "elapsedMs": 3499,
+  "launchElapsedMs": 5410
+}
