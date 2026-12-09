@@ -64,7 +64,7 @@ The Foreman's brief grows by 95 bytes (7,033 to 7,128). Every reader of `status`
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): inspector approved r3 at 270dc54 (rebased: 77aaf0b)
+- [x] New or changed tests (they fail on the previous code): inspector approved r3, head rebased to 77aaf0b
 - [x] Local gates: just check, just eval-dry-run and the long gate (scenario) pass at 77aaf0b
 - [x] Evidence: verify.md at 77aaf0b (brief line, card step, floor label, audit-help-call, brief size 7,128)
 - [x] Review: inspector APPROVE r3
