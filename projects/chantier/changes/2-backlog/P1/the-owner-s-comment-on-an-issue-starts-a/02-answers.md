@@ -7,3 +7,5 @@
 - Q5 (user, 2026-12-09): the reply in the issue carries a visible chantier signature (not in the owner's name).
 - Q6: the owner asks for an analysis, an estimate, even options, and wants the answer as a comment. Less interactive than a board grill, but there can be several answers: the owner replies with "@chantier ..." to trigger it again, and the Griller is woken again by the watcher when an answer is given. The comment should tell the owner to reply with the "@" to re-trigger.
 - Q7: it could go as far as planning, even specifying, then launching in the running batch if there is one.
+- Q8 (user, 2026-12-09): a "@chantier" comment can analyse and specify; launching into the batch needs a second owner comment, which counts as the owner's yes ("analyser et spécifier, lancer sur ton oui").
+- Q9: the issue first arrives in 1-inbox with the priority proposed by the pre-analysis written in the CR; the owner confirms the priority later.
