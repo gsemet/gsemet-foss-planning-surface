@@ -49,7 +49,7 @@ Grade: 1. Local to the side-by-side feature (one boot-context field, one protoco
 
 ## Known gaps
 
-- Pending round 2: a real-window navigation scenario and a session-level test of `showPreview`'s boot context.
+- The real-window navigation scenario is written but could not run locally; it runs in the on-demand real-window CI job.
 
 ## Autonomous decisions
 
