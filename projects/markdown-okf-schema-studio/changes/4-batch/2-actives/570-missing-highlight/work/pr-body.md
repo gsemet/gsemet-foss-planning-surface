@@ -29,7 +29,7 @@ What the reader gets: tests and a requirement table that fail if a block type st
   painted background, and that pressing the mark opens the popover.
 - `test/core/render/commentMarkers.test.ts`: the HTML of the two sources without the hidden marker
   elements equals the HTML of the same sources without markers, heading ID included.
-- SwRS-MDOKFSTUDIO-REVIEW-227, scenario S1: the block-type table and verification notes.
+- SwRS-MDOKFSTUDIO-REVIEW-227, first scenario: the block-type table and verification notes.
 
 ## Impacts
 
@@ -48,13 +48,13 @@ Grade: 1. Tests and a requirement only; a plain `git revert` restores the previo
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): proved only that they can fail: emptying the
+- [x] New or changed tests (nothing fails on the previous code, since no case reproduces the report; they can fail): emptying the
       phrasing-parent set in `convertThreadMarkers` makes 9 of the 36 tests of the two files fail. They pass
       on the unchanged code, which is the point of this PR.
 - [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-227 (S1) updated, `@tests_req` markers in the new tests, no source file changed so no `@implements_req` moves, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates: `just check` passes at 458cdc39 (unit, contracts, security, requirements lint included); the 3 touched test files: 53 tests, 0 skipped.
-- [x] Review: inspector approved round 1 (committed as 458cdc39); verifier VERIFIED at 458cdc39
+- [x] Local gates: `just check` passes at 458cdc39 (unit, contracts, security, requirements lint included); the 2 changed test files and the neighbouring `commentInContainerInChromium` test: 53 tests, 0 skipped.
+- [x] Review: approved at 970f3d09, committed as 458cdc39; verification passed at 458cdc39
 - [x] CI green: `gh pr checks 649` at 458cdc39: static, static-windows, security, viewer-graph, visual (4 jobs) pass; the real-window jobs run on `main` only
 
 ## Known gaps
