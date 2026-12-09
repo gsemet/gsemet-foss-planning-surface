@@ -6,3 +6,4 @@ No behaviour question: the fix keeps every behaviour and every check (the 256-le
 1. fix-deep-test-Q1: **Destination.** The running batch batch-13, at once.
 Destination: running batch batch-13.
 Spec critic: no (a test and a performance fix without behaviour change).
+2. fix-deep-test-Q2: **Optimise, do not shrink (owner, 2026-12-09).** The costly part is made linear with the same output and bounds; the test inputs stay at 20,000 levels; stop and report if impossible.

@@ -168,3 +168,11 @@ see question 1 for the shrink path.
 - If the split cannot be made linear and the page-build test drops to 4,000 levels, `contextTagDepth.test.ts` drops to 4,000 too (same MYST-013 S8 reason).
 - The svg fence stays at 20,000 levels (DIAG-125 S4). If it turns out to be the cost and cannot be made linear, stop and report: changing S4 is the owner's.
 - The test timeout stays 120 s.
+
+## Owner's instruction (2026-12-09): optimise
+
+The owner: the code has to be optimised here. This overrides the shrink fallback above (item 3 and the
+`contextTagDepth.test.ts` rule): make the costly part linear (first suspect: the context-tag split, which
+parses the whole block again at each of its 256 levels; then the later parses of the leftover deep HTML),
+with the same output and the same bounds, and keep the 20,000-level inputs. If a linear version cannot be
+had, stop and report with the timings; do not shrink the test input.
