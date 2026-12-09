@@ -104,11 +104,11 @@ Users with `fallback` in their configuration must rewrite it. T3 Code users get 
 ## Test plan
 
 - [x] New or changed tests (`tests/test_model_lists.py` and updates)
-- [x] Local gates at `d09f50a`: `just check` (3860 passed, 39 skipped); `just eval-dry-run` (35 cases) at `d09f50a` (carried from `b76c21b`)
-- [x] Evidence: host and default matrix of `playbook` and `brief` output at `d09f50a` (carried from `b76c21b`)
-- [x] Real Gemini start on T3 Code at `d09f50a` (carried from `b76c21b`): a read-only investigator probe from a start block with only Gemini offered, started with `target: {providerInstanceId: "antigravity", model: "gemini-4-hydrogen", options: {thought_level: "high"}}`; read back `model` `gemini-4-hydrogen`, `executedModel` `gemini-4-hydrogen-high`
-- [x] Real Fable start under Claude Code at `d09f50a` (carried from `b76c21b`): the retro critic started from a session loading this branch's plugin; its transcript shows `claude-fable-5-2`
-- [x] Review: approved at `6f99a2b` (the reviewed working tree, committed unchanged)
+- [x] Local gates at `d09f50a`: `just check` (3860 passed, 39 skipped); `just eval-dry-run` (35 cases) at `c607c3f` (carried from `d09f50a`, itself from `b76c21b`: the restack on CR-588 moved one test hunk, the byte figures of `test_help_topics.py`, and no code)
+- [x] Evidence: host and default matrix of `playbook` and `brief` output at `c607c3f` (carried from `d09f50a`, itself from `b76c21b`: the restack on CR-588 moved one test hunk, the byte figures of `test_help_topics.py`, and no code)
+- [x] Real Gemini start on T3 Code at `c607c3f` (carried from `d09f50a`, itself from `b76c21b`: the restack on CR-588 moved one test hunk, the byte figures of `test_help_topics.py`, and no code): a read-only investigator probe from a start block with only Gemini offered, started with `target: {providerInstanceId: "antigravity", model: "gemini-4-hydrogen", options: {thought_level: "high"}}`; read back `model` `gemini-4-hydrogen`, `executedModel` `gemini-4-hydrogen-high`
+- [x] Real Fable start under Claude Code at `c607c3f` (carried from `d09f50a`, itself from `b76c21b`: the restack on CR-588 moved one test hunk, the byte figures of `test_help_topics.py`, and no code): the retro critic started from a session loading this branch's plugin; its transcript shows `claude-fable-5-2`
+- [x] Review: approved at `6f99a2b` (the reviewed working tree, committed unchanged); restack move `d09f50a..c607c3f` approved by the inspector at `c607c3f`
 - [ ] Verified at the pushed head
 - [ ] CI green at the pushed head
 
