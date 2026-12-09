@@ -40,7 +40,7 @@ Grade: 1
 ## Test plan
 
 - [x] New or changed tests: the new tests check that the result is the same as before, and that 20,000 levels take one parse; no test input, timeout or existing assertion changed
-- [x] Requirements: no behaviour change; the new test is listed on its requirement, `just requirements-update` run
+- [x] Requirements: no behaviour change; the new tests are listed on their requirements, `just requirements-update` run
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, all steps passed
 - [ ] Review

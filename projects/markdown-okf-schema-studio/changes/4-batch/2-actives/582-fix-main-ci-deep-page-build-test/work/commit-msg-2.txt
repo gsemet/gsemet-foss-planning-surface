@@ -1,0 +1,6 @@
+test: link the context tag and tag line tests to their requirements
+
+Maintainers can trace the two new tests from the requirements they prove,
+and the changelog line names its pull request.
+
+Assisted-by: Claude:Sonnet-5.5
