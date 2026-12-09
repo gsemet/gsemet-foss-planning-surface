@@ -24,4 +24,10 @@ Evidence is the real-window runs of the heavy CI (workflow_dispatch run 48316804
 8. Before first push: `before first push at 4111ede7: just check: pass` (facts note, cited, not re-run).
 UNVERIFIED: the declared gap (two openings under ~1 s apart) was not exercised; accepted by the brief. Screenshots not inspected (none captured by me).
 
+## Description pass (PR 657 body, judged at df0c08f6cd6516dca303152bdcadf642d25a4511)
+- `gh pr view 657 --json headRefOid,body`: headRefOid df0c08f6cd6516dca303152bdcadf642d25a4511; body has Summary, Deliverables, Changes, Impacts, Blast radius, Test plan, Known gaps; no internal reference outside text, Known gaps carries the ~1 s race.
+- Images: both URLs fetched (curl: 200 image/png); sha256 of the posted files equals split-before.png and split-after.png in work/verifier/evidence/ (same bytes). Opened both: before shows two Studio views of deploy-guide.md side by side (matches its caption); after shows raw Markdown left, Studio right, orange link (anchor) button on (matches its caption). No username or home folder visible in either (title bar reads deploy-guide.md - docs-demo).
+- Review box: checked "approved at 4111ede7", log shows an approved pass there (carried in earlier pass, code unchanged).
+- Wording: none.
+
 VERIFIED
