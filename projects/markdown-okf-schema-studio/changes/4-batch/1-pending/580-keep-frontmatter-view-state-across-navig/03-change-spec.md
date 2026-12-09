@@ -222,22 +222,14 @@ No rendered syntax changes: `skills/writing-for-markdown-okf-schema-studio/` is 
   `rendering.ts` `runtimeContext`, `page/runtime.ts`, a per-panel `WeakMap`): the two branches touch
   the same lines and should be stacked.
 
-## Questions for the Chief of Staff
+## Decided (2026-12-09)
 
-1. What the panel carries for each control. (a) The state the page shows when the reader leaves the
-   document, whatever set it: a press, the document's stored choice, the narrow-width default, an
-   automatic expansion by a row jump or the issue badge. (b) Only the reader's last press of that
-   toggle in the panel; before any press, each document keeps today's start state (for the
-   Description column after a switch: the width default). Proposed: (a), one rule the reader sees
-   ("what I had on screen stays"), and it is what lets a document without the table pass the state
-   on. This is a behaviour question for the owner.
-2. A page reload of the same document (the Refresh button, a render that cannot be patched): with
-   the state held by the panel, the frontmatter properties now stay collapsed where today they come
-   back expanded (SwRS-MDOKFSTUDIO-FMSCHEMA-090 S3). The request speaks of navigation only.
-   Proposed: apply the panel's state on every page load of the panel (one rule; the same answer as
-   question 2 of `keep-side-by-side-mode-across-navigation`). Accept, or limit it to document moves?
-3. A link followed from a Studio tab (Open With) opens or reveals the target in another Studio tab,
-   a separate panel, so nothing is carried there. Confirm it stays out of scope as "sharing between
-   separate preview panels".
-4. StRS-MDOKFSTUDIO-FMSCHEMA-001 gains a user case: if it is approved, confirm its re-approval is
-   asked of the owner at review time of this CR.
+- What carries (owner, option A): the state on screen when the reader leaves a document, including the
+  stored choice, the narrow-width default and automatic expansions; a document without the table passes the
+  state on.
+- Reloading the same document (Refresh, a render that cannot be patched) carries the frontmatter state too
+  (Chief of Staff, routine; same rule as the side-by-side CR).
+- A link followed from a Studio tab opens another panel: nothing carries there; out of scope as "separate
+  panels".
+- StRS-MDOKFSTUDIO-FMSCHEMA-001 is `req_lifecycle: proposed`: the new user case is a routine gap, listed in
+  the PR for the owner's review.
