@@ -50,6 +50,11 @@ Grade: 1
 
 ## Known gaps
 
-- The CI security step still takes about 1 to 2 minutes, mostly in another of its tests, the one that checks the files the package keeps, which is not part of this change.
+- The on-demand real-window run at the last commit is red in one job, on a comment undo check that this change does not touch. It failed twice with "one Undo brings the old marker back"; the same run was green on the commit before, which has the same source code, and the same failure appears on another branch without this change.
+- The CI security step still takes about 1 to 2 minutes. Most of that is another of its tests, the one that checks the files the package keeps, which is not part of this change.
+
+## Autonomous decisions
+
+None.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

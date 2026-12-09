@@ -41,3 +41,5 @@
 - Q38: the 5 $ per issue counts the issue Griller's sessions only; the limit notice says so.
 - Q39: the allow rules for the issue Griller's `gh` commands are shown and added when the listening is turned on, on the user's yes.
 - Q40: on the activation, the user asked whether GitHub has no completion of a label in a comment's body, as GitLab has with `~` (trigger word and label still open).
+- Q41 (user, 2026-12-09): activation: the owner puts the label `chantier` on the issue, then his comments start with `/chantier` (no "@": `@chantier` is another person's account). Only labelled issues are read. This supersedes "@chantier" everywhere above.
+- Q42 (the split, Q34): this CR is part A, listening and the Chief of Staff's answers, with the docs page. Part B (the issue Griller, its watcher and routing, claim, budget) and part C (the P1-P4 label, the state comment, the reminder lines, the PR link) are their own CRs, after A.
