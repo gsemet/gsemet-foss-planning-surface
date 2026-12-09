@@ -506,25 +506,20 @@ existing wording.
   `fix(render): apply restricted reads to the PlantUML JAR` and
   `fix(frontmatter): keep schema references inside the schema folder`.
 
-## Questions for the Chief of Staff
+## Added to section 6 (decided by the Chief of Staff, 2026-12-09)
 
-**Q1 (found while reading `376e1f02`; not in the report, not decided by the answers).** Under
-restricted reads, the JAR's working folder stays the document's folder (section 6 keeps it). The
-command is `java` (when `JAVA_HOME` gives none, `resolveJavaCommand`) or the bare `plantuml`,
-started with that folder as `cwd`. On Windows, Node's process start (libuv) looks a bare command
-name up in the working folder before the `PATH`, as far as this writer knows; a test should
-confirm it. A `java.exe` or `plantuml.exe` placed next to a downloaded file could then run. The
-options:
+Decision cyber-medium-1-Q5: option (a) of the writer's open question. It has strictly no effect on a
+user whose `java` or `plantuml` is on the `PATH`, so by the owner's rule it is fixed here without a
+grill. It is part of section 6 (the JAR under restricted reads).
 
-- **(a) Recommended.** Under restricted reads on Windows, resolve the bare name against the `PATH`
-  only (an absolute path to the program) before starting it, and report the existing "was not
-  found on PATH" message when there is none. Nothing changes for a user whose `java` is on the
-  `PATH`.
-- **(b)** Under restricted reads, start the process with a working folder outside the document's
-  folder (for example the extension's storage folder); the allowlist path stays the document's
-  folder.
-- **(c)** Leave it, and record it as the leftover risk of `376e1f02` in the `cyber-analysis`
-  umbrella; or file it as its own CR.
-
-The answer either joins this CR before the first round or becomes its own CR, by cyber-fix-Q3.
-Sections 1 to 7 do not wait for it.
+- Under restricted reads on Windows, a bare command name (`java` from `resolveJavaCommand`, or
+  `plantuml`) is resolved against the `PATH` only, to an absolute path, before the process starts. The
+  document's folder is never searched. When nothing is found, the existing "was not found on PATH"
+  message is reported.
+- The resolution takes the `PATH` lookup as an injected function, so a unit test proves it without
+  Windows: the document's folder holds a `java.exe` or `plantuml.exe` and the lookup ignores it. The
+  Driver also confirms on the Windows CI shard (or locally on Windows) that Node does search the
+  working folder first, and records the result in the PR; if it does not, the code stays (cheap) and the
+  PR says so.
+- The test carries the marker of the DIAG-084 scenario added by section 6. No new requirement.
+- Out of the other options: (b) and (c) are not taken.
