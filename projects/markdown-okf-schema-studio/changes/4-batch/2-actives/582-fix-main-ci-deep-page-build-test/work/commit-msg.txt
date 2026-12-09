@@ -1,0 +1,7 @@
+fix(render): render very deeply nested context tags in under a second
+
+A document that nests thousands of context tags in one block now renders in
+under a second instead of about half a minute. The rendered page is the
+same as before.
+
+Assisted-by: Claude:Sonnet-5.5
