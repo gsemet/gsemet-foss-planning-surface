@@ -32,10 +32,10 @@ Grade: 2. New tab-event listener and one workspace-state key; revert restores th
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` pass
+- [ ] Local gates: `just check` pass at the pushed head; real-input scenario, `source-studio-pair` integration test and reload suite pass
 - [ ] Review
 - [ ] CI green
 
 ## Known gaps
 
-- No Explorer row-click real-input scenario, no reload-suite step, no integration case for dirty documents, a link into a third group or Back (see coder r2).
+- Two Markdown openings less than about a second apart can leave the panes on different documents: a tab opened while the pair is still finishing a following is marked as seen and not followed (`reconcilePair`). A person opening files by hand is slower; to fix in a follow-up.
