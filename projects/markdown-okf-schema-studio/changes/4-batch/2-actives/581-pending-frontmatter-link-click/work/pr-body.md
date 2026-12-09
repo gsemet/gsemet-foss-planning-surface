@@ -6,7 +6,7 @@ clicked: it resolves on its own and, when its target is valid, is followed in th
 loading state can no longer outlast the resolution: a failed resolution shows "Link unavailable", and a
 Studio tab shown again after being hidden gets its resolved table back.
 
-This branch is stacked on #660: until that one merges, this diff also holds its two commits.
+This pull request is stacked on #663 and merges after it.
 
 ## Deliverables
 
@@ -68,7 +68,7 @@ previous behaviour.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
-- [x] Review (approved, committed at a080744 (carried from 5dea2a7))
+- [x] Review (approved at 6c926a7)
 - [ ] CI green
 
 ## Known gaps
