@@ -43,7 +43,7 @@ One link governs the pair: the anchor button of the Studio pane. On, the panes s
 | Q17 | No creation command; the split of a Studio tab gives text left and Studio right; links and Explorer clicks replace the pair's document, roles kept; tested in a real VS Code window with exactly this scenario; restore on reload only as far as it stays simple. | §1, §2, §5, Evidence |
 | Q18 | A split while a pair exists is VS Code's split as today (two Studio views); the existing pair is unchanged. | §1 |
 | Q19 | `scrollPreviewWithEditor` is only the starting link of a new pair; changing it does not flip an existing pair, as every panel behaves today. | §3 |
-| Q20 | B: "Open to the Side" and "Open With" into a side group on the same file stay two Studio views. The specification is final only once a probe proves the extension can tell them from a split; if it cannot, the coder stops and reports, never guesses. | §1 (probe) |
+| Q20 | **B dropped (A-3, 2026-12-09, option 1)**. The probe (16 cases, `work/q20-probe-result.json`) found no signal separating a split from "Open to the Side" / "Open With" beside. They also make the pair (text left, Studio right), exactly like a split: no dedicated command, no extra rule, no heuristic. | §1 |
 | Q21 | A: each pane keeps VS Code's tab kind when the pair follows: a preview tab stays a preview tab in both panes and is replaced by the next one. | §2 |
 | Q22 | B: Open as Text in the Studio pane and Open in Studio in the source pane work; the pair stays while another tab of the role remains in that pane. | §6 |
 | Q23 | B: the restore after a reload is part of this one CR, as specified in §5. | §5 |
@@ -60,11 +60,15 @@ dependency-cruiser exception.
 ### 1. The split makes the pair (Q17, Q1, Q5, Q18, Q20)
 
 - **What counts as a split.** VS Code opens a new editor group whose only tab is a Studio tab
-  (view type `markdown-okf-schema-studio.editor`) of a Markdown document D, while the group that
-  was active just before has a Studio tab of D as its active tab, **and** the event is not one of
-  the openings of Q20 below. This is what the title-bar **Split Editor** button
-  (`workbench.action.splitEditor`) and Split Editor Right / Left / Up / Down do. It is seen through
-  `vscode.window.tabGroups.onDidChangeTabGroups` and `onDidChangeTabs` (today only
+  (view type `markdown-okf-schema-studio.editor`) of a Markdown document D, while the active tab of
+  the group that was active just before is a Studio tab of D. This is what the title-bar **Split
+  Editor** button (`workbench.action.splitEditor`), Split Editor Right / Left / Up / Down, **Open to
+  the Side** (`explorer.openToSide`, Ctrl/Cmd+Enter in Quick Open) and **Open With...** or
+  `vscode.open` into another group on the file of the active Studio tab do. The extension cannot
+  tell them apart: the Q20 probe (16 cases, VS Code 1.149.0, `work/q20-probe-result.json`) shows
+  the same tab and group events and the same `resolveCustomTextEditor` call for all of them (only
+  the opener's own `preview` choice differs), so they all make the pair (Q20, A-3). It is seen
+  through `vscode.window.tabGroups.onDidChangeTabGroups` and `onDidChangeTabs` (today only
   `groupLock.ts:33`, `previewPanel.ts:30` and the diff follower at `activation.ts:173` listen to
   them).
 - **What the extension does.** Of the two groups, the one with the lower `viewColumn` (left, or top
@@ -79,27 +83,7 @@ dependency-cruiser exception.
   moving a tab to another group, groups restored by a window reload (§5), and a split while a pair
   already exists (Q18: VS Code's split as today, two Studio views, the existing pair unchanged; at
   most one pair per window, Q5; a third group never joins, Q16).
-- **Open to the Side and Open With beside stay two Studio views (Q20 B)**: the Explorer's and the
-  editor's **Open to the Side** (`explorer.openToSide`, Ctrl/Cmd+Enter in Quick Open) and **Open
-  With...** into another group (`vscode.openWith` with `ViewColumn.Beside`), on the file of the
-  active Studio tab. They can leave the same tab state as a split, so they must be told apart.
-- **The probe that gates the split rule (Q20).** Before any split code is written, the coder runs a
-  probe in a real VS Code window (the API style of `work/reproduce-host.cjs`, fresh profile, `*.md`
-  associated with Studio) for each of: the title-bar Split Editor button, `splitEditorRight`,
-  `splitEditorDown`, `explorer.openToSide` from the Explorer, Quick Open's Open to the Side, and
-  `vscode.openWith` beside. For each it records, in order and with timestamps: every
-  `onDidChangeTabGroups` and `onDidChangeTabs` event (opened, changed, closed; each tab's `input`
-  type, `isActive`, `isPreview`, `group.viewColumn`); `tabGroups.activeTabGroup` before and after;
-  `window.activeTextEditor` and the focused view (`window.state`, a `when` context such as
-  `filesExplorerFocus` or `inQuickOpen` read through a context key the extension can observe); and
-  what `resolveCustomEditor` receives for the new Studio tab (its `WebviewPanel` options and the
-  `CustomDocument` reuse). The probe keeps its result as JSON beside this CR's
-  `work/host-probe-result.json` and states the signal that tells a split from each Q20 opening.
-  - **A signal exists**: the split rule uses it, the result is cited in the pull request, and
-    Evidence 2 checks each Q20 opening.
-  - **No signal tells them apart**: the coder stops, writes no split detection, and reports the
-    probe result to the Driver for the Chief of Staff and the owner. No heuristic (a timing window,
-    a guess on the focused view) stands in for it.
+- **No heuristic**: no timing window and no guess on the focused view stands in for a signal.
 
 ### 2. Document following (Q2, Q3, Q8, Q11, Q17, Q21)
 
@@ -231,8 +215,8 @@ What it does, and nothing more:
 - `docs/user/open-studio.md`: a short paragraph next to the side preview (line 19): splitting a
   Studio tab with VS Code's Split Editor gives raw text on the left (top) and Studio on the right
   (bottom); links, Explorer clicks, Quick Open and Back / Forward move both panes while the anchor
-  is on; the pair comes back after a reload; Open to the Side keeps two Studio views; closing a
-  pane ends the pair.
+  is on; the pair comes back after a reload; Open to the Side and Open With beside make the same pair;
+  closing a pane ends the pair.
 
 ### 8. Glossary (`.agents/glossary/common.md`)
 
@@ -262,7 +246,7 @@ Two senses of "pair", both defined, so neither is read for the other:
 ### 10. Unchanged
 
 - The default-editor association of `*.md`; the split of a text tab and of a Studio tab while a
-  pair exists (native, Q18); Open to the Side and Open With beside (Q20).
+  pair exists (native, Q18).
 - The side preview (`markdown-okf-schema-studio.openPreview`, SwRS-MDOKFSTUDIO-LIFE-026, LIFE-151)
   and the anchor button of every panel outside the pair.
 - Open as Text and Open in Studio at This Line, outside the pair.
@@ -273,7 +257,7 @@ Two senses of "pair", both defined, so neither is read for the other:
 
 - A creation command, menu entry, new button, title-bar icon or status bar item (Q17).
 - More than one pair per window; a pair over more than two groups.
-- A pair made by splitting a text tab, by Open to the Side or by Open With.
+- A pair made by splitting a text tab; a dedicated command to tell Open to the Side from a split (Q20 dropped).
 - A live switch of an existing pair by the setting (Q19).
 - Changing `scrollEditorWithPreview` (Q15) or the default-editor association.
 
@@ -290,8 +274,8 @@ New (scope `lifecycle-sync`):
   relinking, restoring after a reload, the end of the pair).
 - SwRS, derived from it:
   1. Splitting a Studio tab of a Markdown document makes the pair: text in the lower column, Studio
-     in the other, at most one pair; a split while a pair exists, Open to the Side and Open With
-     beside stay native (§1).
+     in the other, at most one pair; a split while a pair exists stays native; Open to the Side
+     and Open With beside make the same pair (§1).
   2. The linked pair follows any Markdown document that becomes active in either pane, each pane
      in its role and with the tab kind of the opening (preview or kept); a link from the Studio
      pane opens in the Studio pane; non-Markdown documents, diffs and other groups are ignored,
@@ -335,8 +319,9 @@ change").
 Each check runs at the head under test, on the shipped files (`package.json`, the `out/` bundle,
 the docs), not on copies. Each new test fails on the previous code (constitution §3).
 
-0. **The Q20 probe** (§1), run first, in a real VS Code window: its JSON result and the signal it
-   names are cited in the pull request; without a signal, the CR stops there (no split code).
+0. **The Q20 probe** (§1), run in round 1: `work/q20-probe.cjs` and `work/q20-probe-result.json`
+   (16 cases) show that the title-bar button, the commands, Open to the Side and Open With beside
+   are indistinguishable; cited in the pull request as the reason they all make the pair.
 1. **The owner's scenario, in a real VS Code window, by real input** (Q17): a real-input scenario
    `test/integration/realInput/sourceStudioPair.ts`, registered in
    `test/integration/realInput/run.ts` like the scenarios of `previewWindow.ts` (which already
@@ -363,8 +348,7 @@ the docs), not on copies. Each new test fails on the previous code (constitution
      top); a split of a text tab gives two text tabs; a split while a pair exists gives two Studio
      tabs and leaves the pair as it was (Q18);
    - Open to the Side (`explorer.openToSide`) and `vscode.openWith` beside on the file of the
-     active Studio tab, no pair existing: two Studio tabs, no pair (Q20; only if the probe found a
-     signal);
+     active Studio tab, no pair existing: the pair, as for a split (Q20);
    - the source pane active, `vscode.open` of `third.md` (Quick Open and search open this way,
      Q11): text in group 1 (never Studio), Studio in group 2; the same with the Studio pane
      active. Both fail on the current code (the probe's snapshots 3 and 4);
@@ -410,9 +394,5 @@ the docs), not on copies. Each new test fails on the previous code (constitution
 
 ## Questions for the Chief of Staff
 
-1. **Who runs the Q20 probe, and when.** Q20 makes this specification final only once a probe
-   proves a split can be told from Open to the Side / Open With beside. A spec-writer writes no
-   code, so the probe is not run yet. This specification puts it first in the CR (Evidence 0),
-   with a stop if no signal exists. Is that acceptable, or must the probe run before a Driver
-   starts (for example by an Investigator outside the batch), so the specification is final
-   before batch-13 takes it?
+None open. The former question (who runs the Q20 probe) is closed: the probe ran in round 1, found
+no signal, and the owner chose to drop Q20 B (A-3).
