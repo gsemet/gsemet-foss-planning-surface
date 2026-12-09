@@ -114,6 +114,7 @@ Further changes to the same file:
 - In `### Verification notes`, change the `cspInjection.test.ts` line: the splice is used only
   for a bare `<head>` written by the serializer on a page with no `http-equiv`; every other page
   goes through the tree. List the new tests.
+- In the frontmatter `scenarios:` list add `- id: S6` with `title: An attribute value cannot move or remove the policy` (one entry per heading, `project.guidelines.md`).
 - Leave the `description` and the normative text unchanged: they already require the policy to
   be the first meta of the head in place of any policy of the document. This CR makes the code
   meet them.
@@ -166,8 +167,17 @@ Checks:
 - every `script` element of the page carries the page nonce, except the
   `type="application/json"` runtime context.
 
+A second end-to-end test builds a page with `buildPreviewWebviewHtml` containing maths and a diagram,
+once with and once without an `http-equiv` text mention, and asserts that both parse to the same document
+apart from that text (proof that the tree path changes nothing the browser builds).
+
 This test proves the shipped pipeline (renderer, sanitizer, injectors, policy) end to end, not a
 hand-made page.
+
+### CHANGELOG
+
+Add the `## Unreleased` line of the fix to `CHANGELOG.md`, with its `(CR-…, PR #…)` references, as
+`pull-request.guidelines.md` ("CHANGELOG line") and `release-process.guidelines.md` step 2 require.
 
 ### Writing skill, settings, UI
 
@@ -196,10 +206,10 @@ is not touched.
   `setPreviewStatus`). They have their own CRs.
 - The other string splices that run between the sanitizer and the policy, on `</head>` and
   `</body>`: `injectAccessibilityStyles` (`src/session/webview.ts:99`) and the helper of
-  `src/session/webviewScripts.ts:11`. They are not part of finding `c7a4533f`; see question 1.
+  `src/session/webviewScripts.ts:11`. They are not part of finding `c7a4533f`, and `injectPreviewThemeControl`; they are in `cyber-medium-1`.
 - `src/core/export/htmlExport.ts` and the status page of `src/session/webview.ts`. They build
   their own head and do not call `injectContentSecurityPolicy`.
-- Release notes: the release CR writes them, by `release-process.guidelines.md`.
+- Release notes: the release CR writes them, by `release-process.guidelines.md`. The CHANGELOG line is in scope (see "CHANGELOG" above).
 
 ## Evidence
 
@@ -212,7 +222,7 @@ is not touched.
   `test/security/trustReq.pageBuild.requirements.test.ts` pass unchanged.
 - Performance: the existing splice test above shows a normal page keeps the one-parse path. In
   CI, the `perf` job (`just ci-perf enforce`, on the push to `main`) holds the KPI maximums.
-  Locally, `just ci-perf compare` (part of `just preflight`) shows no regression.
+  Before the merge, the performance evidence is a heavy run on the branch (`gh workflow run ci.yml --ref <branch> -f heavy=true`) or `just perf-kpi` locally; `just preflight` on Windows runs only the static and security stages.
 - `just check` passes: types, unused exports (with `CSP_META` and `HEAD_CLOSING` gone), markers
   and unit and security tests. `just requirements-lint` and the CI okfreq check
   (`okfreq validate --check-links --project-root .` plus coverage) pass.
@@ -220,20 +230,14 @@ is not touched.
   stages; CI runs the rest.
 - Commit: `fix(render): keep the preview policy first when an attribute holds ">"`.
 
-## Questions for the Chief of Staff
+## Decided by the Chief of Staff (2026-12-09)
 
-1. **Sibling splices.** `injectAccessibilityStyles` (`src/session/webview.ts:99`) inserts the
-   accessibility `<style>` before the first `</head>` it finds. A `</head>` inside a head
-   attribute value of the user (for example `<head title="</head><img src=x>">`) makes that
-   style's quotes close the attribute. The spec-writer reproduced this on the compiled
-   sanitizer: raw `<img src=x>` left the attribute as live markup, which bypasses the sanitizer.
-   The helper of `src/session/webviewScripts.ts:11` does the same on `</body>`.
-
-   With this CR the policy stays first in the head, so a script without the nonce stays limited
-   to the webview source. But markup that escapes the sanitizer is a finding of its own, and it
-   is not in the report. Should it be filed as a new CR next to the MEDIUM CR of group (1)? This
-   spec does not fix it.
-2. **Leftover risk in vector 2.** The policy's `script-src` allows the webview source. Vector 2
-   is closed by this fix, but a script element that escapes the sanitizer another way could
-   still load a workspace file through the webview source. Is that leftover risk to be recorded
-   in the cyber-analysis umbrella, or left to question 1's CR?
+- Sibling splices (`injectAccessibilityStyles`, the helper of `webviewScripts.ts`,
+  `injectPreviewThemeControl` at `src/session/webview.ts:105-112`) are not fixed here. They are in the
+  scope of `cyber-medium-1-file-access-and-url-bypas` (P1).
+- The leftover risk (the policy's `script-src` allows the webview source) is recorded in the
+  `cyber-analysis` umbrella and in `cyber-medium-1`.
+- Cost of the second parse (critic point 1): accepted. Only a document that puts attributes on a raw
+  `<head>` or contains the text `http-equiv` pays it; a normal page keeps the single parse. The Driver
+  measures the cost on a large page and writes the figure in the PR; if it is more than a few percent of the
+  page build on such a page, it stops and reports instead of merging.

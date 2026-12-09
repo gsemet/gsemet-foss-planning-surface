@@ -9,7 +9,7 @@ bypass through the external PlantUML JAR, `renderPipeline.ts`), `09d0a977` (sche
 Also in scope (raised by the spec-writer of `cyber-high-csp-bypass-and-stored-xss-in-`, decided by the
 Chief of Staff 2026-12-09): the sibling string splices on `</head>` and `</body>` in
 `injectAccessibilityStyles` (`src/session/webview.ts:99`) and the helper in
-`src/session/webviewScripts.ts:11`. A `</head>` inside a head attribute value lets raw markup
+`src/session/webviewScripts.ts:11`, and `injectPreviewThemeControl` (`src/session/webview.ts:105-112`, splice on the first `<body…>` text: `<meta name="a" content="<body><img src=x>">` leaves a live `<img>`, simulated with parse5). A `</head>` inside a head attribute value lets raw markup
 (`<img src=x>`) escape the sanitizer. Not in the report; same fix family (use the tree, or a splice that
 cannot be fooled). Leftover risk: the policy's `script-src` allows the webview source, so a script element
 that escapes the sanitizer could still load a workspace file; this CR closes the known escapes.
