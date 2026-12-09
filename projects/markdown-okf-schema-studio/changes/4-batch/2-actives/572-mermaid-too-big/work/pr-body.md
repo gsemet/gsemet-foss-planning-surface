@@ -25,7 +25,7 @@ flowchart LR
 
 ## Impacts
 
-Screenshots before and after: added by the Verifier.
+Screenshots before and after: none attached; the four visual scenarios (light, dark, cream, high contrast) pass in CI (UNVERIFIED by screenshot).
 
 ## Blast radius
 
@@ -40,7 +40,7 @@ Every Mermaid diagram changes size and look; a plain `git revert` restores the p
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` (15 steps) passed at the pushed head; visual scenarios v39 to v42 passed
 - [x] Review (approved at 7bb821b, committed as ba69af4)
-- [ ] CI green
+- [x] CI green (gh pr checks 654 at ba69af4: static, static-windows, security, viewer-graph, visual 1-4 pass; heavy jobs run on dispatch, passed at 0b09e14)
 
 ## Known gaps
 

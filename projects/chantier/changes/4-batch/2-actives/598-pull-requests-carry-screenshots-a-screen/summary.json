@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "PRs show before and after screenshots of what they change",
+  "summary": "Specified: the Verifier takes before/after screenshots of visible changes (web board by docs_screenshots.py, VHS only when needed), per .agents/guidelines/screenshots.guidelines.md; forge attachments, no side branch; the pane rule is removed. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "37b8d1503acf47c6e6fac53925a5f081c25942dc657db28cb8f4a60af16b71f8",
+    "02-answers.md": "77f084dbf61dbd2c49716d1f807539938f64912d553bb596c2f744605a923615",
+    "03-change-spec.md": "c6eceffb09c3348a7673a62cdb946023eb6ad5d87d9d726eb2cfab0e28abf9be",
+    "intake/request.md": "d2f08735a88396f05509ec971607b905acf8110793cd4adfbc2f865f2471de34"
+  },
+  "summarized": "2026-12-09T13:27:44Z"
+}
