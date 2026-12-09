@@ -1,92 +1,90 @@
-# Verification of CR-584 (PR 593), second pass at c607c3f
+# Verification of CR-584 (PR 593), third pass at c607c3f
 
 Head: c607c3f82411699c72d8abdecd9476032af34158
 
-Verdict in one line: the code claims, the move and the local gate stand at c607c3f; the description
-now marks its proofs `carried from d09f50a` with a reason, but its Review box claims an inspector's
-approval of the move at c607c3f that no Driver note records, so NOT VERIFIED until it is logged
-(or the clause is removed).
+Verdict in one line: the one failed claim of the second pass (the Review box's restack approval at
+c607c3f, with no Driver note) now has its note in the record; the description is unchanged; the
+code claims, the move and the gates stand. VERIFIED.
 
 `<worktree>` is the CR's worktree, `<CR>` the CR folder, `<ev3>` is `<CR>/work/verifier/evidence/`.
-The first pass at this head is kept in `<CR>/work/verifier/verify-c607c3f-pass1.md` (M2, F1, C11),
-the judgment at d09f50a in `<CR>/work/verifier/verify-d09f50a.md` (C1 to C11).
+Earlier passes kept: `<CR>/work/verifier/verify-c607c3f-pass1.md` (M2, F1, C11),
+`<CR>/work/verifier/verify-c607c3f-pass2.md` (H, C12 failed, CI), `<CR>/work/verifier/verify-d09f50a.md`
+(C1 to C11).
 
 ## Judged at c607c3f (this pass)
 
 ### H. Head, remote and base
 
-Commands: `git -C <worktree> rev-parse HEAD`; `git -C <worktree> ls-remote origin <branch>`;
-`gh pr view 593 --repo gsemet/chantier --json headRefOid,baseRefName,isDraft,state`;
-`gh pr view 593 --json mergeable,mergeStateStatus`; `git merge-base --is-ancestor ab5e3ca HEAD`.
+Commands: `git -C <worktree> rev-parse HEAD`; `git -C <worktree> status --short`;
+`git ls-remote origin chantier/batch-34/cr-584-model-lists-per-role-claude-first-gemini`;
+`gh pr view 593 --repo gsemet/chantier --json headRefOid,baseRefName,isDraft,state,mergeable,mergeStateStatus`.
 
 ```text
 c607c3f82411699c72d8abdecd9476032af34158
-c607c3f82411699c72d8abdecd9476032af34158  refs/heads/chantier/batch-34/cr-584-model-lists-per-role-claude-first-gemini
-{"baseRefName":"chantier/batch-34/cr-588-let-ci-be-the-pre-push-gate-with-a-windo","headRefOid":"c607c3f8...","isDraft":true,"state":"OPEN"}
-{"mergeStateStatus":"UNSTABLE","mergeable":"MERGEABLE"}
-origin cr-588 = ab5e3ca58d978a5e8b2d0ad796857ffdfd0cf957; anc=0
+(status empty)
+c607c3f82411699c72d8abdecd9476032af34158	refs/heads/chantier/batch-34/cr-584-model-lists-per-role-claude-first-gemini
+{"baseRefName":"chantier/batch-34/cr-588-let-ci-be-the-pre-push-gate-with-a-windo","headRefOid":"c607c3f82411699c72d8abdecd9476032af34158","isDraft":true,"mergeStateStatus":"UNSTABLE","mergeable":"MERGEABLE","state":"OPEN"}
 ```
 
-Worktree clean (`git status --short` empty).
+(`ship`'s `conflict=True` at 06:58:57Z was read against `base=main`; the PR's base is CR-588's
+branch and the forge says MERGEABLE there. UNSTABLE = CI jobs still pending, below.)
 
-### C12 judged again. The PR's description, as posted: FAILED (c607c3f)
+### C12 judged again. The PR's description, as posted: PASS (c607c3f)
 
-Commands: `gh pr view 593 --repo gsemet/chantier --json body -q .body` saved as
-`<ev3>/pr-body-c607c3f-v2.md`; `git diff --no-index --ignore-cr-at-eol` against
-`<CR>/work/pr-body.md`: identical but for a BOM on line 1 and one trailing empty line.
+Command: `gh pr view 593 --repo gsemet/chantier --json body -q .body` saved as
+`<ev3>/pr-body-c607c3f-v3.md`; `git diff --no-index --ignore-cr-at-eol` against
+`<ev3>/pr-body-c607c3f-v2.md` (judged in pass 2): one change, line 1's BOM only
+(`-M-oM-;M-?## Summary` / `+## Summary`); against `<CR>/work/pr-body.md`: one trailing empty line only.
+The text is the one judged in pass 2.
 
-Proof lines (Test plan), now:
+- Carry marks (Test plan lines 107 to 110): PASS, carried from pass 2 (same text, same head).
+- Review box `approved at 6f99a2b`: PASS, carried from pass 2 (`chantier log CR-584`:
+  `00:22:15Z driver note note=r3 approved at 6f99a2b37fc6..., committed as d09f50aa; just check passes at d09f50a`).
+- Review box `restack move d09f50a..c607c3f approved by the inspector at c607c3f`: PASS now.
+  Command: `chantier log CR-584 --batch batch-34` (tail):
 
 ```text
-107: Local gates at `d09f50a`: `just check` (3860 passed, 39 skipped); `just eval-dry-run` (35 cases) at `c607c3f` (carried from `d09f50a`, itself from `b76c21b`: the restack on CR-588 moved one test hunk, the byte figures of `test_help_topics.py`, and no code)
-108-110: matrix, real Gemini start, real Fable start: `at c607c3f (carried from d09f50a, itself from b76c21b: <same reason>)`
-111: Review: approved at `6f99a2b` (the reviewed working tree, committed unchanged); restack move `d09f50a..c607c3f` approved by the inspector at `c607c3f`
+2026-12-09T06:51:56Z driver push unit=stack branch=chantier/batch-34/cr-584-model-lists-per-role-claude-first-gemini head=c607c3f82411699c72d8abdecd9476032af34158 expected=d09f50aa1fad61d1a91b486f165e88499dd803fa
+2026-12-09T07:01:46Z driver verdict result=NOT VERIFIED head=c607c3f8...
+2026-12-09T07:02:02Z driver note note=move d09f50a..c607c3f (restack) inspector approved at c607c3f
+2026-12-09T07:02:04Z driver note note=restack: on CR-588 ab5e3ca, head c607c3f
 ```
 
-- Carry marks (107 to 110): PASS. Each names its SHA and the reason; the reason matches the
-  first pass's range-diff (M2: one hunk of `test_help_topics.py`, no code), and the worker's gate
-  passed at c607c3f (F1, `<ev3>/check-changed-c607c3f.log`: `1364 passed, 1 skipped`, `[exit 0]`).
-  Line 107 reads awkwardly (`Local gates at d09f50a ... at c607c3f (carried from d09f50a ...)`) but
-  states the truth.
-- Review box `approved at 6f99a2b`: PASS. `chantier log CR-584`:
-  `2026-12-09T00:22:15Z driver note note=r3 approved at 6f99a2b37fc6..., committed as d09f50aa; just check passes at d09f50a`.
-- Review box's second clause, `restack move d09f50a..c607c3f approved by the inspector at c607c3f`:
-  FAILED. No proof in the record. `chantier log CR-584` after the push
-  (`06:51:56Z driver push unit=stack ... head=c607c3f8...`) holds only the first verdict
-  (`06:57:13Z NOT VERIFIED`) and the ship (`06:58:57Z`); no note of an approved pass at c607c3f.
-  `grep -rln c607c3f` over `4-batch/` finds it only in `events.jsonl` (push, verdict, ship) and in
-  this CR's `pr-body.md`, `verify.md` and `conflict-resolver/conflicts.md` (the conflict resolver's
-  own fast gate, not an inspection). Per `help verifier-description`: "the Review box ... has no
-  Driver's note of an approved pass at its SHA (`$CHANTIER log <cr>` ...: ... the move's head ...)"
-  and "a claim stated as fact has no proof". The fix: the Driver logs the inspector's approval at
-  c607c3f (`note "move d09f50a..c607c3f approved at c607c3f..."`), or drops the clause.
-- The rest of the description (Summary, Deliverables, Changes, Known gaps, Human decisions) is
-  unchanged from the text judged against the diff at d09f50a (C1 to C10 carried below); the move
-  changed no code it describes (M2).
+  `chantier handoff CR-584` lists the same two notes. The move it approves is the one M2 judged
+  (one hunk of `test_help_topics.py`, no code).
+- The unchecked boxes (`Verified at the pushed head`, `CI green at the pushed head`) claim nothing.
 
-### CI at c607c3f (forge, read only)
+### CI at c607c3f (forge, read only, not mine to run)
 
-`gh pr checks 593 --repo gsemet/chantier` (run 48247147002): `just check (ubuntu-latest) pass`,
-`just scenario (ubuntu-latest) pass`, `just eval-dry-run (ubuntu-latest) pass`; macOS 1/2, 2/2,
-Windows 1/2, 2/2 and `just eval-dry-run (windows-latest)` pending. Not mine to run; cited.
+`gh pr checks 593 --repo gsemet/chantier` (run 48247147002): `just check (ubuntu-latest) pass 7m11s`,
+`just scenario (ubuntu-latest) pass 8m2s`, `just eval-dry-run (ubuntu-latest) pass 3m23s`,
+`just eval-dry-run (windows-latest) pass 10m12s`; `just check` macOS 1/2, 2/2 and Windows 1/2, 2/2
+pending. The PR's box "CI green at the pushed head" is unchecked, so no claim is wrong.
+
+### Gates (handoff)
+
+`chantier handoff CR-584`: `[ ] long gate passed`. Not run by me: AGENTS.md puts the local Windows
+`scenario` run on the stack's top only (CR-589 stacks above), and the CI long gate
+`just scenario (ubuntu-latest)` passed at c607c3f (above). The Driver's handback carries
+`no_gate=AGENTS.md: in a stack batch only the CR on top owes the local Windows long gate`.
 
 ## Carried
 
-- M2 (the move), F1 (worker's gate at c607c3f), C11 (rules at the head): carried from c607c3f's
-  first pass (`<CR>/work/verifier/verify-c607c3f-pass1.md`): same head, worktree unchanged.
+- M2 (the move), F1 (worker's gate at c607c3f, `<ev3>/check-changed-c607c3f.log`: `1364 passed,
+  1 skipped`, `[exit 0]`), C11 (rules at the head): carried from c607c3f's first pass: same head,
+  worktree clean.
 - C1 to C10: carried from d09f50a: the move touched no CLI source, configuration, agent file, web
   client file or card the CR changes (M2); claims, commands and outputs in
   `<CR>/work/verifier/verify-d09f50a.md`.
 
 ## Not proven by me
 
-- The two real starts: the Driver's record `<CR>/evidence/real-starts.md`, made at b76c21b.
-- The full `just check` on three systems: CI's, still pending on macOS and Windows.
-- `just scenario` long gate: CI's ubuntu job passed at c607c3f; the local Windows run is owed by the
-  stack's top (CR-589); `handoff CR-584` shows `[ ] long gate passed`.
+- The two real starts: the Driver's record `<CR>/evidence/real-starts.md`, made at b76c21b
+  (carried in the description with its reason).
+- The full `just check` on macOS and Windows: CI's, still pending.
 
 ## Background tasks
 
 None started.
 
-NOT VERIFIED
+VERIFIED
