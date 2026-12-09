@@ -1,0 +1,9 @@
+A: reader collapsed both (page boots with the panel carried state, wide window)
+  Description column collapsed (button aria-expanded): true
+  Frontmatter folded (html data attr): true | toggle aria-expanded: false | label: Expand frontmatter properties
+B opened after A with both collapsed (carried: both collapsed; B stored choice: shown)
+  Description column collapsed (button aria-expanded): true
+  Frontmatter folded (html data attr): true | toggle aria-expanded: false | label: Expand frontmatter properties
+back on A after expanding both on B (carried: both expanded; A older panel state said collapsed)
+  Description column collapsed (button aria-expanded): false
+  Frontmatter folded (html data attr): false | toggle aria-expanded: true | label: null
