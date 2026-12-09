@@ -81,6 +81,7 @@ function randomDoc() {
     const b = await run(base, doc, true), h = await run(head, doc, true);
     const same = ["html", "diagnostics", "page"].every((k) => b[k] === h[k]);
     if (!same) failed++;
+    if (process.env.SHOW || ["shallow","shallow-alert-crlf","deep-4000-alert-crlf"].includes(label)) console.log("OUTPUT", label, JSON.stringify(h.html.slice(0, 600)));
     console.log(`${label}: ${same ? "SAME" : "DIFFERENT"} html ${sha(b.html)}/${sha(h.html)} (${h.html.length} chars) page ${sha(b.page)}/${sha(h.page)} diagnostics ${b.diagnostics === h.diagnostics ? h.diagnostics.slice(0, 120) : "DIFFER"} marker=${h.page.includes("[Content cut")} alert=${h.html.includes("markdown-alert") || h.html.includes("admonition")}`);
   }
   const count = Number(process.argv[3] ?? 6000);
