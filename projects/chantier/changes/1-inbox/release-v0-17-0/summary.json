@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release v0.17.0",
+  "summary": "Release commit of v0.17.0 (just release minor) stacked on eval run 11's report PR, notes and thread per docs/release-process.md, long gate passed at its head on Windows and ubuntu; no merge, tag or publication without the user.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a7a47902453cbba96c2b825c3ba9fc326e1c1dbacb349f544dcdba764d9550bd",
+    "02-answers.md": "e0cfd2f30c5685f2f01850c0366471725457c8f7a5210fd9ece1c604dbe447e6",
+    "03-change-spec.md": "654b05cbea02aa4e4ea503e4aec29a1cd7e724d06926e65d349394b956d140ae",
+    "intake/request.md": "8898104af4f2bba50f956eb43ca68e6ce136512d271c82a13fa12c5994efd174"
+  },
+  "summarized": "2026-12-09T22:38:08Z"
+}
