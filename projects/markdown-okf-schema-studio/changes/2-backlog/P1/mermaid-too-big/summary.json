@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Mermaid diagrams: smaller by default and cleaner in every theme",
-  "summary": "Spec written: smaller Mermaid font and spacings by default (natural size, no cap), centred node text, edge labels without offset beige box, lighter borders/shadows, theme colours incl. high contrast; author size wins. 3 open questions: target values, :width: reading, shadows.",
+  "summary": "Spec final: Mermaid text 14px, spacings ~60% of defaults (natural size, no cap; screenshot diagrams >=20% smaller), centred node text, edge labels without offset beige box, 1px borders, lighter shadows, theme colours; :width: sets shown width only; init config wins. No open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "4cbc64d7ae92be3195d177f2e5804bc31baf3577065d7824b60f2062bed4142e",
-    "02-answers.md": "89bd8a6d6f3d8f646fc16d9b8f8310607544ed5f531efd2703b4c2c935dada69",
-    "03-change-spec.md": "2475641cfc6bfc4b3e0a32f3bfef5e8ae27109941e66adbb6f70f4beaf25cc97"
+    "02-answers.md": "83d0d7b4850765fbf983ecde9c4b3537a064ceb02adba6804268ccdb7ef53758",
+    "03-change-spec.md": "669ab9f2a20aa501bc610ea4aef78a7509dd605aadaafcba8ffe2b8207b51373"
   },
-  "summarized": "2026-12-09T10:13:44Z"
+  "summarized": "2026-12-09T10:15:57Z"
 }

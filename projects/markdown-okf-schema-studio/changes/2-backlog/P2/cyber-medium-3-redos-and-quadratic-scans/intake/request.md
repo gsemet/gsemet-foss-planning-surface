@@ -1,0 +1,3 @@
+# Cyber MEDIUM 3: ReDoS and quadratic scans in comments, charts, core
+
+MEDIUM findings of the report of CR cyber-analysis (2-backlog/P1/cyber-analysis/report.md) in src/core/comments (inlineThread parseThreadBody, inFileThreads findThreadComments and readThreadBlock) and src/core/svg or charts not listed in the other Cyber MEDIUM CRs (svgSanitizer styleDeclarations ReDoS). Same rules as cyber-analysis.

@@ -1,0 +1,3 @@
+# Cyber MEDIUM 1: file-access and URL bypasses (report c7a4533f excluded)
+
+MEDIUM findings of the scanner report of CR cyber-analysis (report.md in 2-backlog/P1/cyber-analysis) that are file-access or URL bypasses: PlantUML workspace confinement bypass (9b9265a4, plantUmlIncludes.ts), restrictedReads bypass via the external PlantUML JAR (376e1f02, renderPipeline.ts), schema $ref path traversal (09d0a977, okfFrontmatter.ts), javascript: URL bypass in the HTML export (426006b6, exportContent.ts), dollar-pattern injection in setPreviewStatus (5a10dd1d, previewStatus.ts). Same rules as cyber-analysis: fix without compromising performance, maintenance or complexity, transparent, no behaviour change; a fix needing a choice goes to its own CR.

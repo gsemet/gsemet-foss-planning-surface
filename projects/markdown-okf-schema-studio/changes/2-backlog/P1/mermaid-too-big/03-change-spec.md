@@ -8,10 +8,10 @@ height, a short flowchart takes several screens. They also look rough: node text
 part of its box instead of its middle, edge labels carry a beige box shifted from their text, and
 borders and shadows are heavy.
 
-After this change, a Mermaid diagram the author did not size is drawn smaller (smaller text, tighter
-spacing) at its natural size, and looks cleaner in every theme: text centred in its shape, edge
-labels without the offset beige box, light borders and shadows, colours from the active theme
-(light, dark, cream, high contrast). A size the author sets is always respected.
+After this change, every Mermaid diagram is drawn smaller (14px text, spacings at about 60 % of
+Mermaid's defaults) at its natural size, and looks cleaner in every theme: text centred in its
+shape, edge labels without the offset beige box, light borders, lighter shadows, colours from the
+active theme (light, dark, cream, high contrast). A size the author sets is always respected.
 
 ## Decisions (from `02-answers.md`)
 
@@ -23,29 +23,39 @@ labels without the offset beige box, light borders and shadows, colours from the
   and shadows; colours taken from the active theme (light, dark, high contrast; cream is a preview
   theme mode and is covered the same way).
 - **Q3, explicit user size: A.** A size the author sets is always respected; the tightened default
-  applies only when the author set no size (see "Explicit size" below and question 2).
+  applies only when the author set no size, read as Q5 says (section 3).
+- **Q4, target values (Chief of Staff).** Text 14px (from 16px); spacings about 60 % of Mermaid's
+  defaults. The test requires the two diagrams of the screenshots to be at least 20 % smaller in
+  natural width and in natural height.
+- **Q5, `:width:` (Chief of Staff).** The simpler reading: `:width:` only sets the shown width; the
+  drawing keeps the tightened values. A diagram's own Mermaid configuration (font size, spacings)
+  still wins over the tightened default.
+- **Q6, shadows.** Lighter, not removed.
 - Destination: batch-13. Spec critic: not run (owner's choice in the grill; the owner may flip it).
 
 ## What changes
 
 ### 1. Smaller by default (`src/core/render/mermaidFont.ts`, `src/page/modules/mermaidPreview.ts`)
 
-Today the page passes Mermaid a 16px label size (`MERMAID_FONT_SIZE`) and Mermaid's own spacings,
-with `useMaxWidth: false` for every diagram type (`diagramSizing`).
+Today the page passes Mermaid a 16px label size (`MERMAID_FONT_SIZE` in `mermaidFont.ts`) and
+Mermaid's own spacings, with `useMaxWidth: false` for every diagram type (`diagramSizing` in
+`mermaidPreview.ts`).
 
-- `MERMAID_FONT_SIZE` becomes the smaller default size. The constant is the single source of the
-  size: Mermaid's `fontSize` theme variable, and the `.myst-mermaid-measure` rule of
-  `src/core/preview/styles/contentBlockStyles.ts` where Mermaid measures labels, both read it, so the
-  labels keep fitting their boxes (SwRS-MDOKFSTUDIO-DIAG-001 S4). Proposed value: 14px (question 1).
-- The configuration given to `mermaid.initialize` in `mermaidPreview.ts` adds tighter spacings for
-  the diagram types whose layout has them, at least `flowchart` (`nodeSpacing`, `rankSpacing`,
-  `padding`, `diagramPadding`) and `state` (`padding`, `nodeSpacing`, `rankSpacing` or the
-  equivalents Mermaid 12 reads for the state diagram), and the same for any other type whose
-  defaults are as loose (class, ER, sequence `actorMargin`/`boxMargin`). Proposed values: about 60 %
-  of Mermaid's defaults (question 1). The values live in one named constant next to
-  `diagramSizing`, merged with it, with a comment that says why.
-- The configuration is part of the drawing key (`diagramKey(themeInput, source)`, SwRS-MDOKFSTUDIO-
-  DIAG-009): a diagram drawn with the old values is drawn again, never reused from the cache.
+- `MERMAID_FONT_SIZE` becomes `"14px"`. It stays the single source of the size: Mermaid's `fontSize`
+  theme variable and the `.myst-mermaid-measure` rule of
+  `src/core/preview/styles/contentBlockStyles.ts`, where Mermaid measures labels, both read it, so
+  labels keep fitting their boxes (SwRS-MDOKFSTUDIO-DIAG-001 S4).
+- The configuration given to `mermaid.initialize` adds spacings at about 60 % of Mermaid 12.2's
+  defaults for the diagram types whose layout has them: at least `flowchart` (`nodeSpacing` and
+  `rankSpacing` 30 from 50, `padding` 8 from 15, `diagramPadding` likewise) and `state` (its
+  padding and node and rank spacings, or the equivalents Mermaid 12.2 reads for the state diagram),
+  and the same for the other types with comparable spacings (class, ER, sequence `actorMargin` and
+  `boxMargin`). The coder reads each default from `mermaid.mermaidAPI.getConfig()` or Mermaid's
+  config schema and records the chosen value. The values live in one named constant next to
+  `diagramSizing`, merged with it per diagram type, with a comment that says why.
+- The spacings enter the drawing key (`diagramKey(themeInput, source)` in
+  `src/page/modules/mermaidCache.ts`, SwRS-MDOKFSTUDIO-DIAG-009), as the theme variables and
+  `themeCSS` already do: a diagram drawn with the old values is drawn again, never reused.
 - No scale-to-fit, no `max-height`: `.myst-mermaid-image` in `contentBlockStyles.ts` keeps
   `max-width: 100%; height: auto; margin-inline: auto`.
 
@@ -66,57 +76,58 @@ win (SwRS-MDOKFSTUDIO-DIAG-005 S6).
 - **Edge labels without the offset beige frame.** An edge label shows no box of its own colour and
   no box shifted from its text. Its background, where one is needed to hide the line under the
   text, is the page background colour of the active theme (so it reads as no frame) and covers the
-  text, not a box beside it. Edge labels keep a text contrast of at least 4.5:1 (SwRS-MDOKFSTUDIO-
-  DIAG-005 S5). Mermaid's `edgeLabelBackground` theme variable and the label background rule are
-  the expected places.
-- **Lighter borders and shadows.** Node and cluster borders are 1px at most, in the theme's border
-  colour (`--sphinx-preview-border`, already `primaryBorderColor`) or a lighter mix of it. The shadow
-  under each node in the screenshots is removed or made lighter (question 3); the coder finds where
-  Mermaid 12 draws it (a filter or a `drop-shadow` in its style sheet) and overrides it in
-  `mermaidThemeCss()`.
+  text, not a box beside it. Edge labels keep a text contrast of at least 4.5:1
+  (SwRS-MDOKFSTUDIO-DIAG-005 S5). Mermaid's `edgeLabelBackground` theme variable and the label
+  background rule are the expected places.
+- **Lighter borders.** Node and cluster borders are 1px at most, in the theme's border colour
+  (`--sphinx-preview-border`, already `primaryBorderColor`) or a lighter mix of it.
+- **Lighter shadows (Q6).** The shadow under each node in the screenshots stays, lighter: lower
+  opacity, or smaller offset and blur, than Mermaid 12.2 draws today; not removed. The coder finds
+  where Mermaid draws it (a filter or a `drop-shadow` in its style sheet) and overrides it in
+  `mermaidThemeCss()`, with its colour from the theme. In high contrast the shadow may be dropped
+  if it hides an edge (forced colours ignore it anyway).
 - **Colours from the active theme.** The colours keep coming from the theme variables, with the
   built-in fallbacks of SwRS-MDOKFSTUDIO-DIAG-005 S4. Any new colour (edge label background, border
-  mix) also comes from a theme variable with a fallback, and enters the `themeInput` key so a theme
+  mix, shadow) also comes from a theme variable with a fallback, and enters `themeInput` so a theme
   switch draws again. In high contrast (VS Code high contrast themes, and the browser's forced
   colours of the visual campaign), the picture stays readable: text and borders in the theme's
   foreground or contrast border, no fill that hides text.
 
-### 3. Explicit size (Q3)
+### 3. Explicit size (Q3, Q5)
 
 An author sets the size of a diagram in one of two ways:
 
 - the `:width:` option of `{mermaid}`, `{figure}` or `{image}` (SwRS-MDOKFSTUDIO-DIAG-135 S4): the
-  picture is shown at that width, as today, whatever the tightened default;
+  picture is shown at that width, as today. The drawing itself uses the tightened values like any
+  other diagram: one Mermaid configuration for every diagram, no second one;
 - values in the diagram's own Mermaid configuration (a `%%{init: ...}%%` directive or a front matter
   `config:` block) that set a font size or a spacing: each value the author sets wins over the
-  tightened default of the same name, the others keep the tightened default. The measure element
-  then takes the author's font size, so labels still fit (SwRS-MDOKFSTUDIO-DIAG-001 S4).
-
-Per the answer to Q3, "the tightened default applies only when the user set no size": a diagram
-with `:width:` is drawn with Mermaid's previous values (16px, Mermaid's own spacings) and then shown
-at that width. Question 2 asks to confirm this reading, which costs a second Mermaid configuration
-and a per-diagram initialisation.
+  tightened default of the same name, the others keep the tightened default. When the author sets
+  the font size, the labels are measured at that size, so they still fit
+  (SwRS-MDOKFSTUDIO-DIAG-001 S4); if that does not hold today, the coder makes it hold.
 
 ### 4. Requirements (`requirements/`)
 
 Per `requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md`:
 
 - SwRS-MDOKFSTUDIO-DIAG-001: S4 names the pinned size through `MERMAID_FONT_SIZE` instead of the
-  literal 16px; new scenario "A diagram is drawn compact by default" (the tightened font size and
-  spacings, natural size, no height cap, S6 unchanged); new scenario "A size the author sets wins"
-  (the rows of section 3).
+  literal 16px; new scenario "A diagram is drawn compact by default" (14px, the tightened spacings,
+  natural size, no height cap, S6 unchanged); new scenario "A size the author sets wins" (the rows
+  of section 3: `:width:` sets the shown width only, an `init` font size or spacing wins per value).
 - SwRS-MDOKFSTUDIO-DIAG-005: new scenario "The picture is clean in every theme" (centred node text,
-  edge labels without an offset frame and at 4.5:1, borders at most 1px, the shadow rule, in light,
-  dark, cream and high contrast). S1's table gains the rows of any new colour.
+  edge labels without an offset frame and at 4.5:1, borders at most 1px, a lighter shadow, in
+  light, dark, cream and high contrast). S1's table gains the rows of any new colour.
+- SwRS-MDOKFSTUDIO-DIAG-009: the drawing key includes the spacings.
 - `@implements_req` and `@tests_req` markers on the new code and tests; `just requirements-update`;
   a dated entry in `requirements/tiers/log.md`.
 - No StRS changes: StRS-MDOKFSTUDIO-DIAG-001 ("Mermaid diagrams that follow the theme") covers this.
 
 ### 5. Writing skill, release notes
 
-- `skills/writing-for-markdown-okf-schema-studio/`: no rendered syntax is added or changed, so no
-  update is required. If the coder adds that `:width:` or a Mermaid `init` font size overrides the
-  default, the one line of `SKILL.md` on diagrams says so.
+- `skills/writing-for-markdown-okf-schema-studio/`: no rendered syntax is added or changed. The one
+  line of `SKILL.md` on Mermaid diagrams says that diagrams are drawn compact by default, that
+  `:width:` sets the shown width, and that a `%%{init}%%` font size or spacing overrides the
+  default, if that line speaks of size at all; otherwise no change.
 - The pull request's changelog line, per the pull request guideline: "Mermaid diagrams are smaller
   by default and cleaner in every theme".
 
@@ -125,6 +136,9 @@ Per `requirements/guidelines/requirements.guidelines.md` and `project.guidelines
 - PlantUML, Vega, Excalidraw and draw.io pictures.
 - Zoom, pan, scale-to-fit or a height cap on Mermaid pictures (rejected options of Q1).
 - A setting to choose the default size.
+- Drawing a diagram that has `:width:` with other values than the tightened ones (rejected reading
+  of Q5).
+- Removing the node shadow (Q6).
 - Mermaid's palette diagrams colours (treemap, Sankey, mindmap...), beyond inheriting the smaller
   font size and borders.
 - The known issues of SwRS-MDOKFSTUDIO-DIAG-001 and DIAG-005 not named here.
@@ -134,32 +148,38 @@ Per `requirements/guidelines/requirements.guidelines.md` and `project.guidelines
 Every check reads the drawn picture at the head under test, not a stored copy.
 
 1. **Unit, `test/page/modules/mermaidPreviewEntry.test.ts`.** The configuration passed to
-   `mermaid.initialize` carries `fontSize` equal to `MERMAID_FONT_SIZE` (the new value) and the
-   tightened spacings for `flowchart` and `state`; the measure element's rule carries the same size
-   (`test/core/preview/previewStyles.test.ts`); the drawing key changes when the configuration
-   changes; an author's `init` font size wins per value; with `:width:`, the configuration of
-   section 3 is used and the `img` takes the width.
+   `mermaid.initialize` carries `fontSize` `"14px"` from `MERMAID_FONT_SIZE` and the tightened
+   spacings for `flowchart` and `state`, each at most 60 % (rounded up) of Mermaid's default read
+   from the Mermaid package at test time; the measure element's rule carries the same size
+   (`test/core/preview/previewStyles.test.ts`); the drawing key changes when a spacing changes; a
+   diagram with `:width:` is drawn with the same configuration as one without, and its `img` takes
+   the width.
 2. **Unit, `test/page/modules/mermaidTheme.test.ts`.** `mermaidThemeCss()` holds the edge label,
    border and shadow rules, with no `!important`.
 3. **Headless Chromium, a new test next to `test/page/mermaidLabelFit.test.ts`** (same harness,
    `openPreviewPage`, light and dark), on the two diagrams of the screenshots (the connector state
    diagram and the sign-in flowchart, written in the test) and the existing `FLOWCHART_DOCUMENT`:
-   - the natural width and height of the picture are each smaller than with the previous
-     configuration, by the target of question 1 (the test draws both, or records today's sizes as
-     constants measured before the change);
+   - on the two diagrams of the screenshots, the natural width and the natural height of the
+     picture are each at least 20 % smaller than before the change (the test draws both
+     configurations, or records today's sizes as constants measured on `main` before the change,
+     with the commit named in a comment);
    - for every node, the centre of its label text is within 2px of the centre of its shape on both
      axes;
    - for every edge label, its background (if any) contains the text box, is offset from it by at
      most 2px on each side, and its fill equals the page background; text contrast at least 4.5:1;
-   - node strokes are at most 1px and no node carries the old shadow;
+   - node strokes are at most 1px; every node still carries a shadow, lighter than Mermaid's
+     (lower opacity, or smaller blur and offset);
+   - an author's `%%{init: {"themeVariables": {"fontSize": "20px"}}}%%` diagram is drawn at 20px and
+     its labels fit;
    - every label still fits its box (the existing `cutLabels` check).
    `test/page/mermaidLabelFit.test.ts` still passes unchanged in its assertions.
-4. **Visual campaign.** Add a fixture `test/visual/fixtures/NN-mermaid-compact.md` with the two
-   diagrams of the screenshots, and scenarios in `test/visual/scenarioDefinitions1.ts` for light,
-   dark, cream and the high contrast capture of `test/visual/capture.py` (forced colours), with the
-   assertions of point 3 that apply to a screenshot run (label count, contrast). The existing
-   `mermaid-map-dark`, `mermaid-map-light` and `mermaid-map-fallback` scenarios still pass. The
-   gallery images of the new scenarios go in the pull request body, before and after.
+4. **Visual campaign.** Add a fixture `test/visual/fixtures/NN-mermaid-compact.md` (next free
+   number) with the two diagrams of the screenshots, and scenarios in
+   `test/visual/scenarioDefinitions1.ts` for light, dark, cream and the high contrast capture of
+   `test/visual/capture.py` (forced colours), with the assertions of point 3 that apply to a
+   screenshot run (label count, contrast). The existing `mermaid-map-dark`, `mermaid-map-light`
+   and `mermaid-map-fallback` scenarios still pass. The gallery images of the new scenarios go in
+   the pull request body, before and after.
 5. **HTML export.** `test/visual/capture_export_html.py` still passes: the export carries the same
    drawn picture.
 6. **Real window.** `test/integration/realInput/previewWindow.ts` (labels fit in the demo flowchart)
@@ -168,14 +188,4 @@ Every check reads the drawn picture at the head under test, not a stored copy.
 
 ## Questions for the Chief of Staff
 
-1. **Target values.** The answers say "reduced" without numbers. Proposed: font size 14px (from
-   16px) and spacings at about 60 % of Mermaid's defaults (flowchart `nodeSpacing` and `rankSpacing`
-   30 from 50, `padding` 8 from 15), with the test target "natural width and height each at least
-   20 % smaller on the two diagrams of the screenshots". Confirm, or give other values.
-2. **`:width:` and the tightened default.** Q3's answer read literally draws a diagram that has
-   `:width:` with Mermaid's previous values (16px, Mermaid spacings), then shows it at that width.
-   The other reading: `:width:` only sets the shown width (as today), and the drawing keeps the
-   tightened values; it needs no second configuration, and the author's width is respected either
-   way. Which one?
-3. **Shadows: lighter or none?** Q2 says "lighter borders and shadows". Proposed: no shadow on nodes
-   (the cleanest result and the simplest check). Confirm, or keep a lighter shadow.
+None: Q4, Q5 and Q6 settled the three questions of the previous draft.
