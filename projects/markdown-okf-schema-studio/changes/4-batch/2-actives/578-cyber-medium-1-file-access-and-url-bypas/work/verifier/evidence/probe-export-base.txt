@@ -1,0 +1,64 @@
+tab                                STILL HAS javascript | <a href="java	script:alert(1)">x</a>
+</body>
+</html>
+
+LF+CR mixed case                   clean | <a href="Ja
+vaScript:alert(1)">x</a>
+</body>
+</html>
+
+leading NUL-ish 0x01               STILL HAS javascript | <a href="javascript:alert(1)">x</a>
+</body>
+</html>
+
+leading 0x1F + spaces              STILL HAS javascript | <a href="  javascript:alert(1)">x</a>
+</body>
+</html>
+
+leading VT 0x0B                    clean | <a>x</a>
+</body>
+</html>
+
+leading nbsp                       clean | <a>x</a>
+</body>
+</html>
+
+plain                              clean | <a>x</a>
+</body>
+</html>
+
+svg set to                         STILL HAS javascript | <svg><a><set attributeName="href" to="javascript:alert(1)"></set></a></svg>
+</body>
+</html>
+
+svg animate values                 STILL HAS javascript | <svg><a><animate attributeName="href" values="a;javascript:alert(1)"></animate></a></svg>
+</body>
+</html>
+
+svg animate from/by                STILL HAS javascript | <svg><a><animate attributeName="href" from="java	script:1" by="javascript:2"></animate></a></svg>
+</body>
+</ht
+svg xlink:href                     STILL HAS javascript | <svg><a xlink:href="java	script:alert(1)"><text>t</text></a></svg>
+</body>
+</html>
+
+data: img (kept?)                  clean | <img src="data:image/png;base64,AAAA" alt="">
+</body>
+</html>
+
+https link                         clean | <a href="https://example.com/a?b=c">k</a>
+</body>
+</html>
+
+javascript word in text/title      STILL HAS javascript | <a href="https://example.com/" title="javascript: is a word">k</a>
+</body>
+</html>
+
+values 0;1                         clean | <svg><animate attributeName="opacity" values="0;1"></animate></svg>
+</body>
+</html>
+
+form action                        STILL HAS javascript | <form action="java	script:alert(1)"></form>
+</body>
+</html>
+

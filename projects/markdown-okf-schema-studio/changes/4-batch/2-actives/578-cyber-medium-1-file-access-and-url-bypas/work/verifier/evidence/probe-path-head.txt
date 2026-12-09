@@ -1,0 +1,7 @@
+java, doc folder first in PATH as relative '.' then bin: <tmp>\bin\java.exe
+java, quoted entry: <tmp>\bin\java.exe
+java, only doc folder exists (not on PATH): undefined
+plantuml (exe only in doc folder): undefined
+plantuml with .cmd shim on PATH: undefined
+java.exe written with ext: <tmp>\bin\java.exe
+empty PATH: undefined
