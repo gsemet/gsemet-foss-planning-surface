@@ -113,8 +113,9 @@ opened (answer Q2 asks the specification to choose and names that cost). The rep
 - **Settings and trust (answer Q3):** the repair follows the rules of every other comment write.
   With `preview.showComments` off it writes nothing (the session reads the setting with
   `readPreviewConfiguration(host.settings.section(PREVIEW_CONFIGURATION_SECTION)).showComments`, from
-  `src/core/configuration/previewConfiguration.ts`, since no preview may be open; the save goes on
-  unchanged; whether a message is shown is open question 1). In Restricted Mode (an untrusted workspace) the repair runs, as thread writes do
+  `src/core/configuration/previewConfiguration.ts`, since no preview may be open). The save goes on
+  unchanged, the misplaced marker stays, and no message is shown: not `COMMENTS_OFF`, nor any other
+  (answer Q5). In Restricted Mode (an untrusted workspace) the repair runs, as thread writes do
   (`SwRS-MDOKFSTUDIO-TRUST-090`): the will-save path adds no trust check.
 
 ### 3. Requirements (`requirements/`, okfreq)
@@ -154,6 +155,8 @@ No rendered syntax changes: `skills/writing-for-markdown-okf-schema-studio/` is 
   "Settings and trust".
 - **Q4, setext headings:** headings underlined with `===` or `---` stay out of the fix and of the
   repair. See "Out of scope".
+- **Q5, message when the repair is refused:** with `preview.showComments` off, no message; the save
+  goes ahead and the misplaced marker stays. See section 2, "Settings and trust".
 - Destination: next batch (3-ready).
 
 ## Out of scope
@@ -203,7 +206,7 @@ Every check reads the shipped code at the head under test.
    back. A document with no misplaced marker saves byte for byte as typed.
 4. **Session**, with `src/host-memory/`: a save through the memory host applies the repair edits;
    no edit for a document without `COMMENT:`; no edit with `preview.showComments` set to `false`
-   (the misplaced marker stays, the save goes on); the edits applied with the workspace untrusted
+   (the misplaced marker stays, the save goes on, the memory host records no message shown); the edits applied with the workspace untrusted
    (Restricted Mode).
 5. **Real comment in a real window** (`test/page/commentInContainerInChromium.test.ts` or the
    integration test above): commenting a whole heading from the preview writes the start marker after
@@ -212,8 +215,4 @@ Every check reads the shipped code at the head under test.
 
 ## Questions for the Chief of Staff
 
-1. **Message when the repair is refused with comments off.** Q3 says the repair is refused with
-   `preview.showComments` off, like any comment write, and those show `COMMENTS_OFF` ("Review
-   comments are turned off (preview.showComments)."). On a save, the user did not ask for a comment
-   write. Proposed: no message, the save goes on silently with the marker left as is. Or show the
-   `COMMENTS_OFF` message (once per document, or at each save of a document with a misplaced marker)?
+None.

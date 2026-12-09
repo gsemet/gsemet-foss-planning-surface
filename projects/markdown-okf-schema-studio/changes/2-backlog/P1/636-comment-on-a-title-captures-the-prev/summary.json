@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Comment on a title: start marker after the # marks, old ones repaired",
-  "summary": "Specified: a start at a heading's first character stays after its # marks, never on the previous line; old misplaced markers move on save, nothing else changes, off with showComments off, on in Restricted Mode; setext out. One question: message on a refused repair.",
+  "summary": "Specified: a start at a heading's first character stays after its # marks, never on the previous line; old misplaced markers move on save, nothing else changes; with showComments off nothing written and no message; on in Restricted Mode; setext out. No open question.",
   "origin": {
     "kind": "github",
     "ref": "#636",
@@ -9,9 +9,9 @@
   },
   "sources": {
     "01-intent.md": "8572db0a7e61e31b2d7d5d24f3ef7689bdbb91cb1670b26e548447afbc08cbec",
-    "02-answers.md": "cfcc24f410e541df9ef5019c3cba9c98b85e021c702de6b83031ba2101a9397d",
-    "03-change-spec.md": "b6ff3cec205160d34267fc7cb4c41234e85215894a679eaa1f816e84581d4fa4",
+    "02-answers.md": "324922268fa3b5515b2e48f2914cf42a5c13bb1f201a0ea0c631698dd0971d3a",
+    "03-change-spec.md": "e0b3ce752caf3837b3036417f9a176eb7b7235fd3ab5007b69edccf6954e9c63",
     "intake/request.md": "01ce8da2fe989814acbc35e2779e35af3b517250a532f6f378d3a754fe1bd6c4"
   },
-  "summarized": "2026-12-09T10:09:18Z"
+  "summarized": "2026-12-09T10:12:04Z"
 }
