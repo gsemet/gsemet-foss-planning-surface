@@ -31,7 +31,7 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 - The help exemption is read after the matched command words only, as the audit's existing help detection does.
 - A help read inside a double-quoted substitution, such as `x="$(chantier agents set --help)"`, still fails the check: text inside quotes exempts nothing.
 - The `-h` of a substitution inside a command, `$(...)` or backticks, is not the command's own. The audit's reading of a call made through a function or an alias follows the same rule, so its other checks now count such a call too.
-- The size figure the tests allow for the Foreman's brief goes from 7,100 to 7,200 bytes.
+- The size figure the tests allow for the Foreman's brief goes from 7,100 to 7,300 bytes (the join on CR-591, which raised it too, measures 7,231).
 
 ## Known gaps
 
@@ -60,16 +60,16 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 
 ## Impacts
 
-The Foreman's brief grows by 95 bytes (7,033 to 7,128). Every reader of `status` sees `floor:` where it read `rules:`. No visual change.
+The Foreman's brief grows by 95 bytes (7,136 to 7,231 on the stack's base). Every reader of `status` sees `floor:` where it read `rules:`. No visual change.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): inspector approved r3 at 77aaf0b; the join on CR-591 (`db86b78`) re-judged by an inspector below
-- [x] Local gates: just check, just eval-dry-run and the long gate (scenario) passed at 77aaf0b; at `db86b78` `just check-changed` on CR-591's head passes (366 passed) (carried from `77aaf0b`: the join on CR-591 at `db86b78` moved one byte figure and one test helper call; see the move note)
-- [x] Evidence: verify.md at 77aaf0b, carried to `db86b78` (brief line, card step, floor label, audit-help-call, brief size 7,128)
-- [x] Review: inspector APPROVE r3
-- [x] Verified: VERIFIED at 77aaf0b (to be re-judged at `db86b78`)
-- [x] CI green: all 7 checks passed at 77aaf0b (`db86b78` pending)
+- [x] New or changed tests (they fail on the previous code), and `test_reload_rules.py` reads the brief's path with `brief_path`
+- [x] Local gates at `db86b78`: `just check-changed` on CR-591's head (366 passed) and the long gate (scenario) pass
+- [x] Evidence: verify.md at `db86b78` (brief line, card step, floor label, audit-help-call, brief size 7,231)
+- [x] Review: approved at `db86b78`
+- [x] Verified at `db86b78`
+- [x] CI green at `db86b78`: all 8 checks pass
 
 ## Internal references
 
