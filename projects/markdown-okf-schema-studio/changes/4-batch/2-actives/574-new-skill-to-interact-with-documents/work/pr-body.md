@@ -42,10 +42,12 @@ Grade: 1. Additive content and tests; the manifests change only their descriptio
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` (15 steps) pass at 29292c7
-- [x] Review: inspector approved at 29292c7
-- [ ] CI green
+- [x] Local gates: `just check` (15 steps) pass at 29292c7 (carried to b84d5f4: the rebase changed only the changelog line)
+- [x] Review: inspector approved at 29292c7 (carried to b84d5f4)
+- [x] CI green at b84d5f4 (11 checks pass, heavy jobs skipped)
 
 ## Known gaps
 
 - The agent's own edits and replies show up in the next watcher report, so each reaction costs one extra wake (the agent recognises them and waits again).
+- Not run in a live agent session with a Studio window: the scripts were proved on a scratch document and by a test that Studio reads the reply, not by a screenshot of the reply in an open thread.
+- No long local gate was run; the CI checks at the head (static, security, visual and the others that run on a pull request) are green.
