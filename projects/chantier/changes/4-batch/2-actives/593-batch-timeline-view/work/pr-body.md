@@ -30,9 +30,9 @@ Grade: 1. A new tab and a new `timeline` field in the board state; the other tab
 
 ## Known gaps
 
-- No screenshot of the Timeline yet (`docs/web-board/batch-timeline-pc.png` is taken by the updated `scripts/docs_screenshots.py`, not run).
-- **UNVERIFIED:** layout, sticky lane heads, hover and keyboard behaviour in a real browser, at desktop width and at 390px.
+- The Timeline screenshot (`docs/web-board/batch-timeline-pc.png`) shows the demo batch at desktop width only; there is no phone-width screenshot and no screenshot of the Graph beside it in this description.
 - The demo batch's events hold no pause, so the folded band is not shown on the demo.
+- **UNVERIFIED:** hover and keyboard behaviour (one tab stop, arrow keys) were not exercised in a browser. Sticky lane heads, label fit, no sideways page scroll and the `now →` chip were checked in Chromium on the demo batch at 1400px and 390px.
 
 <details>
 <summary>Details</summary>
