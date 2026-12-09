@@ -178,9 +178,14 @@ def parts():
     rs.drop_then_cancel(w, cr, 1)
     backlog = w.at(w.cr(cr)["path"])
     run(w, "triage", backlog, "--done", "--note", "the grill showed it is not needed")
+    print("formerly.json in trash:", (backlog / "formerly.json").is_file())
+    run(w, "triage", backlog, "--restore")
+    backlog = next(p for p in (w.state / "1-inbox").iterdir() if "shipped-then-dropped" in p.name)
+    print("restored to:", backlog.relative_to(w.state), sorted(x.name for x in backlog.iterdir()))
+    run(w, "triage", backlog, "--done", "--note", "the grill showed it is not needed")
     print("branch left:", bool(w.sh("git", "branch", "--list", branch)),
           "worktree left:", Path(worktree).is_dir())
-    a = next((w.state / "5-archives").glob(f"*-{backlog.name}"))
+    a = next(d for d in (w.state / "5-archives").iterdir() if "shipped-then-dropped" in d.name)
     print("archive:", a.name)
     print((a / "delivery.md").read_text(encoding="utf-8"))
     run(w, "validate")
@@ -216,5 +221,37 @@ def parts():
     w.env.pop("CHANTIER_BATCH", None)
 
 
-{"phase1": phase1, "phase2": phase2, "parts": parts}[PHASE]()
+def dropbk():
+    w = world("d", True)
+    say("T2: triage --done of a former batch CR dropped to the backlog (PR + branch recorded)")
+    _, item = rs.prepare_cr(w, "Shipped then dropped")
+    w.start(str(item), "--direct", *rs.FROM_AGENTS_MD)
+    w.env["CHANTIER_BATCH"] = w.name
+    w.chantier("foreman", "set", "uuid-chief", "--epoch", 1)
+    cr = w.batch()["crs"][0]["id"]
+    rs.Foreman(w, 1).take(cr)
+    rs.driver_round(w, cr, "dropped.py", "DROPPED = 1\n")
+    c = w.cr(cr)
+    link, branch, worktree = c["pr"], c["branch"], c["worktree"]
+    print("PR", link, "branch", branch)
+    _, out = w.chantier("order", "drop", cr, "--note", "P2")
+    print("\n".join(out))
+    order = re.search(r"order (O-\d+)", "\n".join(out))[1]
+    w.chantier("order", "done", order, "--epoch", 1)
+    w.chantier("cancel", cr, "--epoch", 1)
+    backlog = w.at(w.cr(cr)["path"])
+    print("item at:", backlog.relative_to(w.state))
+    run(w, "triage", backlog, "--done", "--note", "the grill showed it is not needed")
+    print("branch left:", bool(w.sh("git", "branch", "--list", branch)),
+          "worktree left:", Path(worktree).is_dir())
+    a = next(d for d in (w.state / "5-archives").iterdir() if "shipped-then-dropped" in d.name)
+    print("archive:", a.name)
+    print((a / "delivery.md").read_text(encoding="utf-8"))
+    run(w, "validate")
+    w.sh("git", "worktree", "remove", "--force", worktree)
+    w.sh("git", "branch", "-D", branch)
+    w.env.pop("CHANTIER_BATCH", None)
+
+
+{"phase1": phase1, "phase2": phase2, "parts": parts, "dropbk": dropbk}[PHASE]()
 print("\nSCENARIO CHECKS (inside helpers):", rs.CHECKS, rs.FAILED)

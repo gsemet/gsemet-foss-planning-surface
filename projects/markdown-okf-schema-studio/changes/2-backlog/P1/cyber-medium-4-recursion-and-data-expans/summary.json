@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Bound recursion and data expansion in SVG, charts and context tags",
+  "summary": "Spec written: 5 MEDIUM findings fixed with no visible change (cyclic YAML refused, chart walkers path-guarded, file data not re-inlined, SVG and context-tag nesting bounded at 256). Open: owner's choice of a lower context-tag bound; spec critic due.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c10faac433ca6c7f14f34a9e6a98d703b24f00cf54b1227674bd635b11e71fbe",
+    "02-answers.md": "16b8d3a03cc44da6cdaf31109062d98d9c50edd0c6381823448449cdc665ad0f",
+    "03-change-spec.md": "d31713fec973aafe6348d89ead4f5848cb11fc74e745c12bf6ff5a6c8c869300",
+    "intake/request.md": "fef8ed84ad6a9202de61590f2221b205d20bda8336f6c6befd72dc80bea2e0c2"
+  },
+  "summarized": "2026-12-09T11:04:26Z"
+}

@@ -1,0 +1,8 @@
+fix(render): widen a linked image and a paragraph of images in Auto width
+
+In Auto width, a linked image alone in a paragraph now breaks out of the
+text column like an unlinked one, and a paragraph of several images,
+linked or not, widens to its widest image instead of its first. Each
+image keeps its own aspect ratio.
+
+Assisted-by: Claude:Sonnet-5.5
