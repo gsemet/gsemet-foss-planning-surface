@@ -67,7 +67,7 @@ previous behaviour.
       edit-mode page tests and the no-op guard tests pass on both)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
+- [x] Local gates: `just check` pass at 5dea2a7 (carried: patch unchanged, CI static jobs pass at 6c926a7), visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
 - [x] Review (approved at 6c926a7)
 - [ ] CI green
 
