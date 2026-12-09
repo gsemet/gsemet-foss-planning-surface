@@ -110,6 +110,12 @@ opened (answer Q2 asks the specification to choose and names that cost). The rep
 - A document with no `COMMENT:` text, or with no misplaced start marker, gets no edit and no
   measurable delay: the function reads the source only (no render), and returns at once when the
   source holds no start marker.
+- **Settings and trust (answer Q3):** the repair follows the rules of every other comment write.
+  With `preview.showComments` off it writes nothing (the session reads the setting with
+  `readPreviewConfiguration(host.settings.section(PREVIEW_CONFIGURATION_SECTION)).showComments`, from
+  `src/core/configuration/previewConfiguration.ts`, since no preview may be open; the save goes on
+  unchanged; whether a message is shown is open question 1). In Restricted Mode (an untrusted workspace) the repair runs, as thread writes do
+  (`SwRS-MDOKFSTUDIO-TRUST-090`): the will-save path adds no trust check.
 
 ### 3. Requirements (`requirements/`, okfreq)
 
@@ -123,7 +129,8 @@ opened (answer Q2 asks the specification to choose and names that cost). The rep
   heading is the exception.
 - A new SwRS in the `review-annotations` scope, created with `okfreq new` (id never hand-allocated),
   for the repair on save: the conditions of a misplaced start marker, the single move, nothing else
-  changed, the thread still attached, on save only, no edit when nothing is misplaced. It derives from
+  changed, the thread still attached, on save only, no edit when nothing is misplaced, nothing
+  written with `preview.showComments` off, the repair applied in Restricted Mode. It derives from
   `StRS-MDOKFSTUDIO-REVIEW-015` (a writer keeps a discussion in the Markdown source) and relates to
   `SwRS-MDOKFSTUDIO-REVIEW-225` (written form) and `SwRS-MDOKFSTUDIO-REVIEW-226`.
 - `@implements_req` markers on the changed `inlinePlaces()` path (226), on the repair module, the
@@ -142,12 +149,18 @@ No rendered syntax changes: `skills/writing-for-markdown-okf-schema-studio/` is 
 - **Q2, documents with the old placement:** B, repaired on open or save; this specification chooses
   **save**, because open would dirty the document. Only the misplaced marker moves, nothing else in
   the file changes, the thread stays attached. → section 2.
+- **Q3, repair vs settings and trust:** the repair on save follows the rules of every other comment
+  write: nothing written with `preview.showComments` off, allowed in Restricted Mode. See section 2,
+  "Settings and trust".
+- **Q4, setext headings:** headings underlined with `===` or `---` stay out of the fix and of the
+  repair. See "Out of scope".
 - Destination: next batch (3-ready).
 
 ## Out of scope
 
 - Setext headings (`Title` then `===` or `---`): a start at their first character keeps today's
-  rule (a marker at the start of that line would open an HTML block). Not repaired either.
+  rule (a marker at the start of that line would open an HTML block). Not repaired either
+  (answer Q4).
 - List items, table rows, admonition and alert first lines: unchanged.
 - Repair of any other old placement than a start marker before an ATX heading; repair on open; a
   command to repair a whole folder.
@@ -189,7 +202,9 @@ Every check reads the shipped code at the head under test.
    holds the repaired marker, the editor is not dirty after the save, one Undo brings the old marker
    back. A document with no misplaced marker saves byte for byte as typed.
 4. **Session**, with `src/host-memory/`: a save through the memory host applies the repair edits;
-   no edit for a document without `COMMENT:`.
+   no edit for a document without `COMMENT:`; no edit with `preview.showComments` set to `false`
+   (the misplaced marker stays, the save goes on); the edits applied with the workspace untrusted
+   (Restricted Mode).
 5. **Real comment in a real window** (`test/page/commentInContainerInChromium.test.ts` or the
    integration test above): commenting a whole heading from the preview writes the start marker after
    the `#` marks and highlights the heading text.
@@ -197,11 +212,8 @@ Every check reads the shipped code at the head under test.
 
 ## Questions for the Chief of Staff
 
-1. **Repair when comments are off or in Restricted Mode.** Thread writes are refused with
-   `preview.showComments` off ("nothing written with preview.showComments off", reviewComments suite)
-   and allowed in Restricted Mode (`SwRS-MDOKFSTUDIO-TRUST-090`). Does the repair on save follow the
-   same rules (no repair with comments off; repair in Restricted Mode), or does it run whatever the
-   setting and the trust?
-2. **Setext headings.** This specification leaves them out (a start marker at the start of their text
-   line would open an HTML block, so the fix would need a different place). Confirm they stay out, or
-   say where their start marker should go.
+1. **Message when the repair is refused with comments off.** Q3 says the repair is refused with
+   `preview.showComments` off, like any comment write, and those show `COMMENTS_OFF` ("Review
+   comments are turned off (preview.showComments)."). On a save, the user did not ask for a comment
+   write. Proposed: no message, the save goes on silently with the marker left as is. Or show the
+   `COMMENTS_OFF` message (once per document, or at each save of a document with a misplaced marker)?

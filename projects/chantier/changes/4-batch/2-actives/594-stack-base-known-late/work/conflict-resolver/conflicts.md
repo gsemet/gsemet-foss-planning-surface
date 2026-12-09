@@ -1,22 +1,19 @@
-# Conflicts: CR-594 rebased onto origin/main
+# CR-594 conflicts: rebase of ca0cf1f7 onto origin/main 9ad74ca7
 
-Rebase of d8fba39 onto origin/main b63f9bf (fetched 2026-12-09); new head ca0cf1f.
+Result: one commit, c839cba2, on 9ad74ca7.
 
-## Hunks
+## Conflicted hunks
 
-1. `skills/chantier/references/topics/cr-ship.md`, the "Then `rebase`" and "Before the first push" bullets.
-   - main: added "that the next bullet leaves" to the checks clause and the "Exception: rules that make the PR's CI the pre-push gate ..." sentence.
-   - CR: added the `$CHANTIER phase <cr> rebase --lease <n>` first clause (`chain base:` replaces the base `take` printed, for the rebase and the PR), spec part 6.
-   - Choice: both. The CR's phase-rebase clause kept whole, plus main's "that the next bullet leaves" and main's Exception sentence.
-
-2. `skills/chantier/references/topics/stack-restack.md`, the "Who moves a branch" bullet.
-   - main: the conflict-resolver "is started as the `=== start` block of `$CHANTIER brief conflict-resolver ...` says and gets the output above it".
-   - CR: added the `[foreman→driver <cr>]` line clause (pass on to the steering session, `host driver-messages-steering-direct`).
-   - Choice: both. The CR's foreman→driver clause plus main's `=== start` block wording.
-
-3. `skills/chantier/scripts/cli/tests/test_help_topics.py`, `_FIGURES` lines for retake..stack-joins.
-   - Choice: each figure re-measured after the merge (`help <topic> --host claude`, LF bytes, worktree code): retake=7309, retake-stack=2183 (the CR's), cr-workers=3347 (main's; the CR's 3252 was below main's text), cr-ship=3705 and stack-restack=3778 (new, both sides' text). Other figures on those lines unchanged.
+1. `skills/chantier/scripts/cli/tests/test_help_topics.py`, `_FIGURES` (lines 34-36). main changed
+   `closing` (1786 -> 2002) and `cr-rounds` (2734 -> 2854); the CR changed `retake` (7075 -> 7309),
+   `retake-stack` (1927 -> 2183), `cr-ship` (3565 -> 3705) and `stack-restack` (3605 -> 3778).
+   Choice: both intents kept, each figure remeasured on the merged tree (`help <topic> --host claude`,
+   LF bytes): closing=2002, retake=7309, retake-stack=2183, cr-rounds=2854, cr-ship=3705,
+   stack-restack=3778. All other files merged without conflict.
 
 ## Fast gate
 
-`just check-changed origin/main`: pass (ruff format/check, mypy, uv lock --check, biome, 31 of 216 test files: 494 passed, 1 skipped in 86.21s; release-notes check ok).
+`just check-changed origin/main` (in the worktree, at c839cba2): pass, 494 passed, 1 skipped;
+release-notes check ok. (A first run failed on `ruff format` because the resolved working copy had
+mixed CRLF/LF line endings; the committed blob was LF and unchanged, the working copy was refreshed
+from the commit and the gate re-run.)
