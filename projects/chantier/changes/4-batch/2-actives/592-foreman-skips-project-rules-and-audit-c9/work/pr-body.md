@@ -38,7 +38,7 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 - **UNVERIFIED:** that a real Foreman now runs the rules command. Only a real eval run can show it, and one run would be weak evidence either way.
 - One `--epoch` anywhere in a shell call still satisfies the check for every command of that call. Judging it per command is left for a separate change.
 - A command whose quoted text holds an odd number of escaped double quotes before ` --help` could be read as a help read: the audit does not read that escape, as before.
-- Two contrived backtick forms are still misjudged: a substitution glued to a word, such as ``a`df -h ` ``, still exempts the command, and a PowerShell escape opening a word before a real help flag, such as ``take `$x --help``, now fails the check.
+- Some backtick forms are still misjudged: a substitution glued to a word, such as ``a`df -h ` ``, still exempts the command; a PowerShell escape opening a word before a real help flag, such as ``take `$x --help``, now fails the check; and a help read captured in backticks, ``x=`chantier take --help` ``, still fails it, as before.
 
 <details>
 <summary>Details</summary>
