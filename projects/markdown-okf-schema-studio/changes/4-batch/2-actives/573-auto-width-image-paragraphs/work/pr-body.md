@@ -56,9 +56,9 @@ Grade: **1**. The change is local to the width measurement of top-level image pa
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` at 9dee59b2 (15 steps, pass), the 64 unit tests and 9 real-browser breakout tests at d2d83472
-- [x] Review: approved at 970f3d09 (the working-tree state committed as 9dee59b2); verified at d2d83472
-- [x] CI green at d2d83472 (the real-window jobs do not run on a pull request)
+- [x] Local gates: `just check` at 76c8ac94 (13 steps, pass)
+- [x] Review: inspector approved at 7449e85 plus the one-line log fix committed as 76c8ac94; verified at 76c8ac94
+- [x] CI green at 76c8ac94 (the real-window jobs do not run on a pull request)
 
 ## Internal references
 
