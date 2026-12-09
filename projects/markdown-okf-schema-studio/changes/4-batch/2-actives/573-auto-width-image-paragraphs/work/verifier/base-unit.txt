@@ -79,8 +79,8 @@ test at out\test\page\widthModeScenarios.test.js:155:22
   
   null !== ''
   
-      at assertParagraph (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:156:5)
+      at assertParagraph (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:156:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -101,8 +101,8 @@ test at out\test\page\widthModeScenarios.test.js:159:22
   
   null !== ''
   
-      at assertParagraph (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:160:5)
+      at assertParagraph (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:160:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -123,8 +123,8 @@ test at out\test\page\widthModeScenarios.test.js:163:22
   
   null !== ''
   
-      at assertParagraph (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:164:5)
+      at assertParagraph (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:164:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -145,8 +145,8 @@ test at out\test\page\widthModeScenarios.test.js:167:22
   
   null !== ''
   
-      at assertParagraph (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:168:5)
+      at assertParagraph (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:168:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -167,8 +167,8 @@ test at out\test\page\widthModeScenarios.test.js:178:22
   
   null !== ''
   
-      at assertParagraph (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:179:5)
+      at assertParagraph (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:179:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -189,8 +189,8 @@ test at out\test\page\widthModeScenarios.test.js:182:22
   
   null !== ''
   
-      at assertParagraph (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:183:5)
+      at assertParagraph (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:151:12)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthModeScenarios.test.js:183:5)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)

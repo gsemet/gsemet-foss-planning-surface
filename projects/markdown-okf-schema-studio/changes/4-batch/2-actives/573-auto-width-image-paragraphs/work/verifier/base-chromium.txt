@@ -16,7 +16,7 @@
 test at out\test\page\imageParagraphBreakout.test.js:118:22
 ✖ Auto widens a linked image and a paragraph of several images to its widest image, in a real browser (3894.2012ms)
   AssertionError [ERR_ASSERTION]: linked is marked wide
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\imageParagraphBreakout.test.js:143:20)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\imageParagraphBreakout.test.js:143:20)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
     generatedMessage: false,
@@ -33,7 +33,7 @@ test at out\test\page\widthVerdictsInChromium.test.js:175:22
   
   false !== true
   
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthVerdictsInChromium.test.js:208:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthVerdictsInChromium.test.js:208:16)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: false,
