@@ -61,11 +61,11 @@ One more printed line in a stack batch when the head is off the chain; none othe
 ## Test plan
 
 - [x] New or changed tests: `tests/test_chain_lines.py`
-- [x] Local gates at `d8fba39`: `just check`, `just eval-dry-run` and the local long gate `scenario` pass
-- [x] Evidence: after at `d8fba39` (tests)
-- [x] Review: approved at `65d4fb7` (committed as `d8fba39`)
+- [x] Local gates at `ca0cf1f`: `just check` and `just eval-dry-run` passed at `d8fba39` (carried over a rebase with a resolved conflict); long gate `scenario` and CI pass at `ca0cf1f`
+- [x] Evidence: after at `ca0cf1f` (tests, CI)
+- [x] Review: approved at `ca0cf1f` (round at `65d4fb7`, conflict move inspected)
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `ca0cf1f`
 
 ## Internal references
 
