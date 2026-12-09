@@ -41,9 +41,9 @@ Grade: 1
 
 - [ ] New or changed tests (they fail on the previous code): the previous code fails only now and then (4 save timeouts in 168 local loops of the step, none in 127 completed loops with the fix), so no test fails on demand
 - [x] Requirements: no behaviour change
-- [ ] Changelog: one "Test-only" line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] Changelog: one "Test-only" line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just preflight` at af6fb0c on Windows (static checks and security scan; CI runs the real-window stages)
+- [x] Review: approved at 3c7d21c (carried over a clean rebase)
 - [ ] CI green
 
 ## Known gaps
@@ -51,3 +51,4 @@ Grade: 1
 - The failure is a timing race that cannot be forced on demand. The local loops make the fix likely, not certain.
 - Which of VS Code's late focus reports moves the focus is inferred from its code; the move itself was observed.
 - Another check of the same step runs Undo right after switching to the source with the preview open. It has the same exposure and was never seen failing; it is not changed here.
+- The save checks of that step now always run with the preview closed, so no real-window check saves a repaired document while a preview is open. The repair on save is registered when the extension starts and does not depend on a preview.
