@@ -44,6 +44,19 @@ h.fake.vscode.extensions.getExtension = (id) => (id === "vscode.git"
   ? { isActive: true, activate: async () => undefined, exports: { getAPI: () => ({ getRepository: () => repository }) } }
   : undefined);
 
+// The fake knows no built-in command and fires no editor event: give it VS Code's "vscode.open" (a
+// followed link and Back/Next open the target with it) and the active editor event that follows.
+const showTextDocument = h.fake.vscode.window.showTextDocument;
+h.fake.vscode.window.showTextDocument = async (...args) => {
+  const editor = await showTextDocument(...args);
+  setTimeout(() => h.fake.controls.events.changeActiveEditor.fire(editor), 0);
+  return editor;
+};
+
+h.fake.vscode.commands.registerCommand("vscode.open", async (uri) => {
+  await h.fake.vscode.window.showTextDocument(await h.fake.vscode.workspace.openTextDocument(uri));
+});
+
 // One queue keeps the order of the documents assigned to the webview and of the messages posted to it.
 const queue = [];
 const createPanel = h.fake.vscode.window.createWebviewPanel;
@@ -106,6 +119,7 @@ async function main() {
     });
   }, { variables: palette.variables, kind: `vscode-${theme}` });
 
+  const fromHost = [];
   let pumping = true;
   let lastEvent = Date.now();
   const pump = (async () => {
@@ -118,6 +132,7 @@ async function main() {
         loads += 1;
         await page.goto(`${ORIGIN}/page?load=${loads}`, { waitUntil: "load" });
       } else {
+        fromHost.push(next.message.type);
         await page.evaluate((message) => window.postMessage(message, "*"), next.message);
       }
     }
@@ -139,7 +154,7 @@ async function main() {
   const step = async (name, action, shot) => {
     await action();
     await settle();
-    console.log(`${label} ${theme} ${name}: ${JSON.stringify(await state())} posted by the page: ${[...new Set(sent.splice(0))].join(",") || "nothing"}`);
+    console.log(`${label} ${theme} ${name}: ${JSON.stringify(await state())} posted by the page: ${[...new Set(sent.splice(0))].join(",") || "nothing"} | by the host: ${[...new Set(fromHost.splice(0))].join(",")}`);
     if (shot) await page.screenshot({ path: path.join(outDir, `${shot}-${theme}-${label}.png`) });
   };
   const link = (text) => () => page.locator("#sphinx-myst-preview-content a", { hasText: text }).first().click();
