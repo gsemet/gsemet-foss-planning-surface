@@ -19,3 +19,5 @@
 - Q17: the CR is the reference; the issue is a summary and a discussion thread. A change made in the issue is taken into the CR by the Griller at the next comment.
 - Q18 (user, 2026-12-09): the owner is recognised by his forge login named in the project's configuration (e.g. `issues.owner`); only that login's comments trigger.
 - Q19: a cost limit per issue, announced before it is passed: the Griller says so in the issue and waits for the owner's yes to go on (the amount is still to fix; 5 $ was the example).
+- Q20 (user, 2026-12-09): polling interval 30 min by default, adjustable in the configuration.
+- Q21: polling first or both together is open: the user asked first how a GitHub webhook could reach the server through his WireGuard.
