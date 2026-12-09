@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Split a Studio tab into a linked source/Studio pair",
+  "summary": "Critic fixes and Q18-Q23 applied: splitting a Studio tab gives text left, Studio right; the pair follows Markdown in either pane, keeping tab kind; anchor is the one link; Open to the Side stays two Studio views, gated by a probe; restore on reload. 1 open question: when the probe runs.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "30783d923b642f5b2485a8e7d6a9e3a0fbf5489061407b8996e7f4b8afa32a51",
+    "03-change-spec.md": "601a3e3bc8f04f4ce8b2fccbce1be3c4e7530ee27d643adf4e60ebbe595a4591",
+    "intake/request.md": "230cbcc8de8e1540c031d5c3a1a0c31e74c766dfad01036a36d433642084e641"
+  },
+  "summarized": "2026-12-09T10:39:22Z"
+}
