@@ -55,3 +55,8 @@ VHS may be used to bring a terminal to the desired state before the capture, but
 4. The guideline only names VHS and when to use it; no demo `.tape` file for `chantier live`.
 5. The docs images that show the pane or a session (`board-mod-*.png`, `direct-mode-session.png`, `status-report-done.png`) stay as they are.
 6. The dark variant is built in the script, off by default, switched on only when a change touches themes.
+
+## Q17 Answers to the spec critic's behaviour questions, first four (owner, 2026-12-09)
+1-2. No external branch: this reverses Q16.2. The images are uploaded as attachments to the forge with the forge's own means, never through a side branch, and no role pushes any assets branch. Open (told to the owner): `gh` has no image upload; the Coder must find and prove a means that really attaches an image on GitHub, write the proof in the guideline, and where none works say so (guide, do not block).
+3. "Not every PR will have a screenshot" (owner): the rule lives in chantier's project guideline, and applies only to a PR whose change can be seen. A PR with nothing to show carries no screenshot and is not failed for it. How the PR says so is asked again (Q18).
+4. A PR whose visible change cannot be captured (the mod pane, a tool missing) carries one line `No screenshot: <reason>`, accepted by the Verifier; the guideline lists the mod pane as an example.
