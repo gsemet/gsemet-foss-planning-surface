@@ -39,9 +39,11 @@ Grade: 2. The save path of every Markdown document now asks for the repair edits
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, the placement, repair and session unit tests, the page test in Chromium
-- [ ] Review
-- [ ] CI green
+- [x] Review (inspector approved r3 at 970f3d0; r4 and r5 checked by the Driver, pure rename and a log blank line, committed as f8cb664)
+- [x] CI green (`gh pr checks 652` at f8cb664: static, static-windows, security, viewer-graph, visual x4 pass; heavy jobs not run)
 
 ## Known gaps
 
-- The real VS Code integration step for the save (`commentWrite`) is written but not run locally; CI runs it.
+- The real VS Code integration step for the save (`commentWrite`) passed in a real window at f8cb664; CI's heavy jobs (integration, acceptance, perf, stress) have not run on this head.
+- The new tests were not run against a base build, so "they fail on the previous code" is not proven by a run.
+- `just preflight` was not run in full (Windows runs its static and security stages only); `just check` passed locally and CI static, static-windows and security pass at the head.
