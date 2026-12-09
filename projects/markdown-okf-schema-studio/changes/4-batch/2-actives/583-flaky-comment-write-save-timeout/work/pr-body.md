@@ -1,0 +1,53 @@
+## Summary
+
+One step of the integration run, which saves commented documents in a real VS Code window, failed now and then on CI with "Timed out waiting for the save to finish." The cause is in the test: a preview left open by earlier checks of the same step can take the focus back, so the test's save command reaches the preview instead of the document and nothing is saved. This blocks pull requests and releases at random.
+
+## Deliverables
+
+One of the two traced local failures, then the order the test follows now:
+
+```mermaid
+sequenceDiagram
+  participant T as Test
+  participant E as Text editor
+  participant P as Open preview
+  Note over T,P: Before
+  T->>E: show old.md, then edit it
+  P-->>P: reports focus late, becomes the active group
+  T->>P: files.save (nothing is saved)
+  T->>T: waits, then times out
+  Note over T,P: After
+  T->>P: close the preview, wait for its group to unlock
+  T->>E: show old.md, edit, files.save
+  E-->>T: saved
+```
+
+## Changes
+
+- `test/integration/commentWrite.test.ts`: close the preview and wait for its editor group to unlock before the save checks. Those checks need no preview. Assertions, timeouts and commands are unchanged.
+- `CHANGELOG.md`: one "Test-only" line.
+
+## Impacts
+
+No visual change and no product change: only a test and the changelog are touched.
+
+## Blast radius
+
+One integration test step; a plain `git revert` restores it.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): the previous code fails only now and then (4 save timeouts in 168 local loops of the step, none in 127 completed loops with the fix), so no test fails on demand
+- [x] Requirements: no behaviour change
+- [ ] Changelog: one "Test-only" line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Known gaps
+
+- The failure is a timing race that cannot be forced on demand. The local loops make the fix likely, not certain.
+- Which of VS Code's late focus reports moves the focus is inferred from its code; the move itself was observed.
+- Another check of the same step runs Undo right after switching to the source with the preview open. It has the same exposure and was never seen failing; it is not changed here.

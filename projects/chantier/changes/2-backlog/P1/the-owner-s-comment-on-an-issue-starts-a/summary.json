@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Listen to the owner's /chantier comments on labelled GitHub issues",
-  "summary": "Part A, specified: issues on|off; the hub reads issues labelled chantier every 30 min and logs the owner's unedited /chantier comments; the Chief of Staff checks each, files the CR and answers with a marker and signature. Two open questions: answer depth before part B, label creation.",
+  "summary": "Part A, specified: issues on|off (--create-label on the user's yes); the hub reads issues labelled chantier every 30 min and logs the owner's unedited /chantier comments; the Chief of Staff checks each, files the CR and only acknowledges until the issue Griller (part B). No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "44cb7ae322711aaaa609bc54e278bcbc6e2a371ba6cd8c3f68cf4310a67e6f8b",
-    "02-answers.md": "78a712d6f9149d88f0fcbdd21ccb0916cf5c703e35c9bbdde4dd041007374827",
-    "03-change-spec.md": "23fb4f5f8cb4d769e24313ea486b9e18f7b1f1d7069e6d07cf8a4fa76b26c9d2",
+    "02-answers.md": "289508b52a818c4c4036c804200fbb8c3c81e868f09c59ccc2aa1549ec06816f",
+    "03-change-spec.md": "21c3305d14ab25b15b82bde6f7e0b16318e5f0ff626124cf1a610157c58383a4",
     "intake/request.md": "b48e6bf104ddb4efcd95162268de7908d747eb039539ca8af75c2ac615454049"
   },
-  "summarized": "2026-12-09T22:20:03Z"
+  "summarized": "2026-12-09T22:32:53Z"
 }

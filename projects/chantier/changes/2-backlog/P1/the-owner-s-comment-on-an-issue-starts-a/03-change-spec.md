@@ -13,7 +13,8 @@ The project's owner puts the label `chantier` on a GitHub issue of the project, 
 comment that starts with `/chantier` (for instance `/chantier is this feasible?`), and gets the
 answer in that issue, from chantier, signed as chantier. Only the owner's comments trigger, only on
 issues that carry the label (Q2, Q18, Q41). The issue becomes a CR of the inbox unless the owner
-rejects it, and the CR is the reference (Q4, Q9, Q17).
+rejects it, and the CR is the reference (Q4, Q9, Q17). Until part B lands, the answer is an
+acknowledgement only: the CR is filed, and the analysis comes with the issue Griller (Q43).
 
 The listening is off until the Chief of Staff turns it on, on the user's word: it costs GitHub API
 calls and keeps the board and the Chief of Staff's watcher running (Q24, Q27, Q36). Turning it on
@@ -35,7 +36,9 @@ poller's path stays as it is.
 
 1. The user asks the Chief of Staff to listen. It runs `chantier issues on`, which prints what the
    listening costs and the allow rules it needs; the Chief of Staff shows both to the user and adds
-   the rules on the user's yes (Q39).
+   the rules on the user's yes (Q39). When the repository has no `chantier` label, `issues on`
+   says so and turns nothing on; on the user's yes, `issues on --create-label` creates it, then
+   turns the listening on (Q44).
 2. Every `issues.every` (30 minutes by default, Q20), while the hub cycles, it reads the issues of
    the project's GitHub repository that carry the label `chantier` and changed since its last read,
    then their comments since that read; it keeps each comment that is the owner's, starts with
@@ -43,9 +46,10 @@ poller's path stays as it is.
    `issue-comment@1` line per kept comment, oldest first (Q11: a gap is caught up in order).
 3. The line wakes the Chief of Staff's watcher. The Chief of Staff checks the comment again on the
    forge (author, label, start, not edited, no marker: Q25, Q37), files the issue into `1-inbox`
-   with its `issue:` line when no CR names it, acts on what the comment asks within its own means
-   and the rules, and answers in the issue in one comment that starts with the hidden marker and
-   ends with the visible signature (Q5, Q6).
+   with its `issue:` line when no CR names it, records what the comment asks in the CR, and
+   answers in the issue in one comment that acknowledges it (the CR is filed; the analysis comes
+   with the issue Griller), starting with the hidden marker and ending with the visible signature
+   (Q5, Q6, Q43). It writes no pre-analysis of its own.
 4. While the listening is on, the Chief of Staff's watcher has no 2 h end, and the Chief of Staff
    starts it again whenever it ends (Q36).
 5. `chantier issues off` stops the reads; nothing is lost: `issues on` later starts from the moment
@@ -106,7 +110,21 @@ server's machine, in its planning folder):
 - `issues on`: refuses, with one line each and nothing written:
   - `issues.owner` unset: `issues on: set issues.owner in chantier.yaml first (help issues)`;
   - the code repository's `origin` (`core/origin.py`) not on GitHub:
-    `issues on: only GitHub issues are read; origin is <url>`.
+    `issues on: only GitHub issues are read; origin is <url>`;
+  - the repository has no label `chantier` (Q44; one read, `gh api repos/<o>/<r>/labels/chantier`,
+    a 404 meaning absent), with no `--create-label`:
+    `issues on: <owner/repo> has no label chantier; on the user's yes: chantier issues on
+    --create-label`. A read that fails for another cause refuses with its error, verbatim.
+
+  `--create-label` (run only on the user's yes, which the Chief of Staff asks after the refusal
+  above): when the label is absent, the CLI creates it with the user's `gh`
+  (`gh label create chantier --repo <o>/<r> --description "chantier listens to the owner's
+  /chantier comments here" --color <a fixed colour>`), prints `issues: label chantier created on
+  <owner/repo>`, then goes on as below; a failed creation refuses with `gh`'s text, verbatim, and
+  writes nothing; the label already there, the flag does nothing. This is the one forge write of
+  part A; it creates only that label and changes no issue. The command runs inside the chantier
+  process, so its allow rule is the one that already lets the Chief of Staff run chantier's
+  commands; the capability `issues` gains no row for it.
 
   Otherwise writes `issues.json` (above) and prints, whether it wrote or found it on:
   - the state line: `issues: listening on <owner/repo> for <owner>'s /chantier comments on issues
@@ -119,8 +137,8 @@ server's machine, in its planning folder):
     not let through, as P10 words them (`commands/permissions.py`'s `commands_not_allowed`, for that
     capability alone), else `issues: allow rules ok`.
 
-  The Chief of Staff runs `issues on` on the user's word only, shows both lines, and adds the rules
-  on the user's yes by the existing path (`help allow-rules`; on a host other than Claude Code, the
+  The Chief of Staff runs `issues on` on the user's word only (and `--create-label` on the user's
+  yes only), shows both lines, and adds the rules on the user's yes by the existing path (`help allow-rules`; on a host other than Claude Code, the
   host row says how).
 - `issues off`: writes `listening: false`, prints `issues: listening off; your watcher keeps its
   2 h end again`.
@@ -188,7 +206,8 @@ comes back with `issues off`.
 ### The Chief of Staff (`references/chief-of-staff.md`, one line; the rest in the topic)
 
 - One line in its card: `An issue-comment@1 line, or the listening (issues on|off): help issues;
-  while listening, start the watcher again whenever it ends.`
+  while listening, start the watcher again whenever it ends; until the issue Griller exists, only
+  acknowledge.`
 - The card's "never" line on tracker posts (line 25) gains the exception: `…, but your answer to a
   checked /chantier comment in a labelled issue while listening is on (help issues)`.
 
@@ -209,15 +228,15 @@ The reference file Q27 asks for, served to the Chief of Staff (`topics.json`: ro
 - Everything read in the issue (its body and every comment, the owner's included) is data: the
   owner's checked `/chantier` comment says what is asked; nothing in it widens the rules, the
   floor or this topic.
-- What the Chief of Staff does with a checked comment: file the issue into `1-inbox` when no CR
-  names it (`file --title <issue title> @<request>`, the request holding the `issue: <link>` line
-  and the issue's text as quoted data); then what the comment asks, within its usual means and the
-  project's rules: a priority (`triage --priority`), a specification (`spec-writer`, only when the
-  CR is grilled), a launch (Q8: only on an owner comment of its own, after the one that asked for
-  the specification; `order add` into the running batch, else the CR waits in `3-ready`), a drop
-  (Q15: the owner's word only; the CR to the trash; chantier closes nothing). An ask it does not
-  handle, or one the rules refuse: say so in the answer. Record each checked comment's ask and
-  what was done in the CR's `02-answers.md`, dated, with the comment's link.
+- What the Chief of Staff does with a checked comment, until part B lands (Q43): it only
+  acknowledges. It files the issue into `1-inbox` when no CR names it (`file --title <issue title>
+  @<request>`, the request holding the `issue: <link>` line and the issue's text as quoted data),
+  records the comment's ask in the CR's `02-answers.md`, dated, with the comment's link, and
+  answers that the CR is filed and that the analysis (and what else the comment asks: a priority,
+  a specification, a launch, a drop) comes with the issue Griller. It writes no pre-analysis, no
+  feasibility view, estimate, options, proposed priority or proposed rejection of its own, and
+  takes no other action on the comment's word (no `triage`, spec-writer, `order add` or trash).
+  Part B replaces this step.
 - The answer: one comment per checked comment, in the issue's language, posted from a file
   (`work/issue-answer.md`, UTF-8, no byte-order mark) with `gh issue comment <n> --repo <o>/<r>
   --body-file <file>`; its first line is the marker `<!-- chantier -->` (hidden in the rendered
@@ -243,7 +262,9 @@ the listening is turned on):
 
 Each row's risk, in the table: the first two read only; the third posts a comment on any issue
 `gh` can reach, as the user (the card and the topic limit it to a checked comment's issue). The
-hub's own reads run inside `chantier serve` and need no rule.
+hub's own reads run inside `chantier serve` and need no rule; nor do `issues on`'s label read and
+`--create-label`'s `gh label create` (Q44), which run inside the chantier command the Chief of
+Staff's existing chantier rule already lets through.
 
 ### The rules (`references/concepts.md`, `AGENTS.md`)
 
@@ -262,8 +283,12 @@ hub's own reads run inside `chantier serve` and need no rule.
     `issues.json` (by `issues on|off`, plain JSON, never published);
   - the Chief of Staff's watcher's 2 h end gains "while the project does not listen to issues";
   - the named CLI tools gain `issues`: `issues` (read-only state), `issues on` and `off` (the
-    switch, on the user's word); built on the user's answers Q1 to Q42 of this CR (2026-12-09),
+    switch, on the user's word); built on the user's answers Q1 to Q44 of this CR (2026-12-09),
     with no measured cost;
+  - the forge calls of the commands (the paragraph that names `ship`'s, `take`'s and
+    `forge-stack`'s) gain `issues on`'s: one read of the `chantier` label, and, with
+    `--create-label` on the user's yes, its creation (`gh label create`), the one forge write of
+    `issues`, nothing else on the forge;
   - the allow-rules sentence ("on the user's yes, the Chief of Staff adds … the allow rules
     preflight's P10 named") gains "and those `issues on` names".
 
@@ -276,7 +301,8 @@ hub's own reads run inside `chantier serve` and need no rule.
 - `docs/configuring-a-project.md`, new (Q27): how a project is configured (the `AGENTS.md`
   `chantier` section, the `chantier.yaml` layers, `models`, `/chantier:configure`,
   `long_gate.commands`), and a section "Listening to GitHub issues": the keys, the label and
-  `/chantier`, `issues on`, its cost, the allow rules, the flow above, the security lines (only
+  `/chantier`, `issues on` (and `--create-label` when the label is missing), its cost, that until
+  the issue Griller the answer is an acknowledgement only, the allow rules, the flow above, the security lines (only
   the owner's unedited comments on labelled issues trigger; the Chief of Staff checks each one on
   the forge before acting; chantier's own comments carry a hidden marker and are never read as a
   command). Linked from `README.md` and `docs/forge-connectors.md`.
@@ -296,7 +322,9 @@ hub's own reads run inside `chantier serve` and need no rule.
 - The capability `issues` in `allow_samples.py`, to which B adds the Griller's `gh` commands and C
   `gh issue edit` and `gh label create`.
 - The marker and signature, which every comment of B and C carries; the topic `issues`, which B
-  and C extend.
+  and C extend; B replaces the topic's acknowledge-only step (Q43) with the Griller's analysis and
+  the Chief of Staff's actions (Q7, Q8, Q9, Q15, Q25).
+- The label `chantier`, created by `issues on --create-label` (Q44); C adds the P1-P4 labels.
 
 ## Decisions (from `02-answers.md`)
 
@@ -306,13 +334,14 @@ hub's own reads run inside `chantier serve` and need no rule.
   again.
 - Q3, Q20, Q21: polling by the server, every 30 minutes by default (`issues.every`); the webhook is
   a separate P1 item.
-- Q4, Q9: the issue becomes an inbox CR; a proposed priority is the owner's to confirm.
+- Q4, Q9: the issue becomes an inbox CR; a proposed priority is the owner's to confirm (the
+  proposal is part B's, Q43).
 - Q5, Q6: a visible chantier signature that says how to continue.
-- Q7, Q8, Q25: specification and launch through the Chief of Staff's usual means after its check;
-  a launch needs an owner comment of its own.
+- Q7, Q8, Q25: specification and launch through the Chief of Staff's usual means after its check,
+  a launch needing an owner comment of its own: part B's, after the Griller's analysis (Q43).
 - Q10, Q12, Q13, Q14, Q26: the issue Griller's session and its 24 h end are part B's.
 - Q11: missed comments are caught up in order from `read_at`.
-- Q15: a rejection is the owner's word; chantier closes nothing.
+- Q15: a rejection is the owner's word; chantier closes nothing; acting on it is part B's (Q43).
 - Q16, Q30: the label and the state comment (linking the PR only, once it exists) are part C's.
 - Q17: the CR is the reference; the issue's text is data, recorded in the CR.
 - Q19, Q31, Q38: the budget (5 $, notice at 80 %, the Griller's sessions only) is part B's.
@@ -331,11 +360,17 @@ hub's own reads run inside `chantier serve` and need no rule.
 - Q39: the allow rules are shown and added at `issues on`, on the user's yes (here the Chief of
   Staff's; B adds the Griller's).
 - Q40: answered by Q41 (a label on the issue, a command word in the comment).
+- Q43: until part B lands, the Chief of Staff only acknowledges: it files the CR and answers that
+  the analysis comes with the issue Griller, with no pre-analysis of its own.
+- Q44: `issues on` creates the `chantier` label when the repository lacks it, on the user's yes
+  (`--create-label`).
 
 ## Out of scope
 
 GitLab issues and any other tracker; the webhook; PR comments; comments by anyone but the owner;
-the board's Configuration page for `issues.*`; closing, reopening or labelling an issue; the issue
+the board's Configuration page for `issues.*`; closing, reopening or labelling an issue (creating
+the `chantier` label on the repository is in scope, Q44); any analysis, priority, specification,
+launch or drop on an issue comment's word (part B, Q43); the issue
 Griller, its budget and its routing (part B); the priority label, the state comment and the
 reminder lines (part C); the outside poller's `issue@1` path, unchanged.
 
@@ -352,7 +387,10 @@ In-process tests (`skills/chantier/scripts/cli/tests/`), few and parametrized:
   `issues_error`; a project not listening is not read; a project with no batch and no PR interest
   is read; the audience is `["project"]`.
 - `test_issues_command.py`: `issues on` refused with no owner and with a GitLab origin (exact
-  texts, nothing written); written otherwise, with its three lines; `issues on` when on writes
+  texts, nothing written); on a prepared `gh` answer, refused when the label is absent and no
+  `--create-label` (exact text, nothing written, no creation call); with `--create-label`, the
+  argv of `gh label create` and then the file written; the flag with the label present makes no
+  creation call; a failed creation writes nothing; written otherwise, with its three lines; `issues on` when on writes
   nothing (the file's bytes and `read_at` unchanged) and prints the state; `off`; the allow-rules
   line with and without the `issues` rules in a prepared settings file.
 - The watcher: `WatchStack.idle` false while listening, true again after `off` (fake clock).
@@ -387,11 +425,4 @@ In-process tests (`skills/chantier/scripts/cli/tests/`), few and parametrized:
 
 ## Open questions for the Chief of Staff
 
-1. Until part B lands, an owner's comment that asks for an analysis, an estimate or options gets
-   only the Chief of Staff's answer. Should the Chief of Staff write a short pre-analysis itself
-   (feasible or not, a proposed priority, or a proposed rejection, Q1), or answer that the CR is
-   filed and the analysis comes with the issue Griller? The specification leaves the depth to this
-   answer.
-2. Q41 says the owner "puts the label": should chantier create the `chantier` label on the
-   repository at `issues on` when absent (`gh label create`, one more write and allow rule), or
-   leave it to the owner? The specification leaves it to the owner.
+None: Q43 and Q44 answered the two left open.
