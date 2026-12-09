@@ -54,7 +54,7 @@ previous behaviour.
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
-- [x] Review (approved, committed as fc667d5)
+- [x] Review (approved, committed as f4b330f, rebased with the patch unchanged)
 - [ ] CI green
 
 ## Internal references
