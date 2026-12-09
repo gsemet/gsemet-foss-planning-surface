@@ -1,0 +1,45 @@
+✖ Auto widens a linked image and a paragraph of several images to its widest image, in a real browser (3894.2012ms)
+ℹ column 644, available 1168, paragraphs linked 644, pair-narrow 644, links-narrow 644, huge-narrow 644
+✔ Auto measures again only what a content update changed, and everything when its surroundings change (4576.3263ms)
+✖ Auto measures an image paragraph again when its second image changes to a wider one (909.9116ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6565.7442
+
+✖ failing tests:
+
+test at out\test\page\imageParagraphBreakout.test.js:118:22
+✖ Auto widens a linked image and a paragraph of several images to its widest image, in a real browser (3894.2012ms)
+  AssertionError [ERR_ASSERTION]: linked is marked wide
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\imageParagraphBreakout.test.js:143:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\page\widthVerdictsInChromium.test.js:175:22
+✖ Auto measures an image paragraph again when its second image changes to a wider one (909.9116ms)
+  AssertionError [ERR_ASSERTION]: the paragraph is measured again and widens to its second image
+  
+  false !== true
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-573-verifier-base\out\test\page\widthVerdictsInChromium.test.js:208:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
