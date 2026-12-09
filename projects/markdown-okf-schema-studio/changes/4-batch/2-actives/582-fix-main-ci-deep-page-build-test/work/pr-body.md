@@ -46,7 +46,7 @@ Grade: 1
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, all steps passed
 - [x] Review: passed at b49fa82
-- [ ] CI green
+- [x] CI green at b49fa82
 
 ## Known gaps
 
