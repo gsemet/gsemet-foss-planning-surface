@@ -11,3 +11,44 @@
 ✔ chartDataUrls lists an acyclic spec in order, a shared object included (0.1452ms)
 ✔ inlineChartFiles gives the rows of a data file as written, even one that names itself (0.1743ms)
 ✔ inlineChartFiles keeps a row field that looks like a data source as written (0.1703ms)
+✔ 20,000 nested context tag pairs in one block render, with at most 257 parses (64683.8362ms)
+✔ context tags nested 5, 100 and 256 deep in one block render one panel per level (422.9437ms)
+✔ Markdown below the 256th context tag level is no longer parsed (outline, label, include, directive) (446.4137ms)
+✔ keeps a plain picture with its viewBox, size and drawing elements (21.6639ms)
+✔ removes script elements with their content (0.7834ms)
+✔ removes event handler attributes (0.5706ms)
+✔ removes foreignObject with the HTML inside it (2.0732ms)
+✔ removes a link to an external page, keeping its content out of the picture (0.4762ms)
+✔ removes the style element and a style attribute that is not a presentation property (2.4576ms)
+✔ drops a use that points outside the picture and keeps one that points at an id of it (0.5642ms)
+✔ removes javascript, data and external URLs from attribute values (0.3525ms)
+✔ renames each id and the references to it, so two pictures never share one (0.8616ms)
+✔ an unknown variable without a fallback takes the text colour; a known one and a fallback stay (0.3548ms)
+✔ the vocabulary holds the names of the owner's answer and each follows a --studio token (0.192ms)
+✔ title and desc keep only text; an element inside them is dropped (1.2606ms)
+✔ returns nothing when the source holds no svg element (0.1693ms)
+✔ drops a reference whose id is not an id of the same picture (0.4599ms)
+✔ a value is an allow-list: no other function than colours, var, url(#id) and transforms, and no scheme (0.9373ms)
+✔ the value check of the final sanitizer accepts a presentation value and refuses a remote one (0.2404ms)
+✔ keeps an author's accessible name as text and renames the ids it points at (0.2948ms)
+✔ a picture of 20,000 nested groups returns a tree cut at 256 levels (82.5834ms)
+✔ a picture 200 levels deep keeps its full tree, renames a reference to a deep id and lists the script removed (1.4771ms)
+✔ an element below the cut depth is still examined: its removal is reported (1.1688ms)
+✔ a title with 3,000 nested tspans keeps all of its text (10.9235ms)
+✔ an embed, an object and a form are removed with their content and each records blocked-active-element (51.3822ms)
+✔ the lookup ignores the query and fragment of a reference and the webview address ends with them (13.8266ms)
+✔ a srcset whose candidates are all refused is removed and records blocked-srcset (5.3647ms)
+✔ a wiki link is routed by the host, a bad anchor and javascript: lose their href with blocked-navigation (3.3079ms)
+✔ an SVG xlink:href is treated like an HTML link: blocked loses its address, allowed keeps it, both keep the request for the host (4.5176ms)
+✔ a linked stylesheet is removed: inside the roots it is ignored, outside it is refused, each with blocked-stylesheet (243.498ms)
+✔ a policy meta element in the body is kept as an inert element; only the policy of the head applies (4.1182ms)
+✔ the Mermaid and PlantUML scripts and the maths style carry the page nonce (4238.5275ms)
+✔ a 20,000-deep svg fence and a 20,000-deep context tag block build a page with the depth marker and no foreign script (54549.4569ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66469.0626

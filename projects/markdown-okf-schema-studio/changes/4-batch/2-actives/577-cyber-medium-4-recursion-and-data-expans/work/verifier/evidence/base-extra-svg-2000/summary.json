@@ -1,0 +1,7 @@
+{
+ "svg-2000": {
+  "ok": false,
+  "ms": 44,
+  "error": "Maximum call stack size exceeded"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "svg-script-deep": {
+  "ok": true,
+  "ms": 40,
+  "len": 2050,
+  "sha": "1c1aa6fad6db581c",
+  "dsha": "94fc15d57d823541",
+  "diagnostics": [
+   "myst-diagnostic: The preview removed from the SVG: <script>."
+  ]
+ }
+}

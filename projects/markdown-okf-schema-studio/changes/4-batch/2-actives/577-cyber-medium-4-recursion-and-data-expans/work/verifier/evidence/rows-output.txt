@@ -1,0 +1,8 @@
+## base
+rowsNotRead: THROWS Error: Chart data file other.json was not read by the preview. (0 ms)
+rowsRead: {"data":{"values":[{"k":1,"data":{"values":[1,2],"format":{"type":"json"}}}],"format":{"type":"json"}}} (0 ms)
+authorValues: {"data":{"values":[{"data":{"values":[1,2],"format":{"type":"json"}}}]}} (1 ms)
+## head
+rowsNotRead: {"data":{"values":[{"k":1,"data":{"url":"other.json"}}],"format":{"type":"json"}}} (0 ms)
+rowsRead: {"data":{"values":[{"k":1,"data":{"url":"o.json"}}],"format":{"type":"json"}}} (0 ms)
+authorValues: {"data":{"values":[{"data":{"values":[1,2],"format":{"type":"json"}}}]}} (1 ms)

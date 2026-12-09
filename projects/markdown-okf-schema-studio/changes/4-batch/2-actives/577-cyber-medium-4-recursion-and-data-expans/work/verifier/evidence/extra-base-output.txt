@@ -1,0 +1,9 @@
+#### base (0269b5f0)
+rows-data-url {"ok":true,"ms":292,"len":1572,"sha":"4aca5f2863b06002","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+rows-data-url-read {"ok":true,"ms":323,"len":1696,"sha":"732df4a4006d6288","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+self-naming-json {"ok":true,"ms":519,"len":1538,"sha":"5dfbbbb592e1e2bd","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+svg-2000 {"ok":false,"ms":44,"error":"Maximum call stack size exceeded"}
+svg-20000 {"ok":false,"ms":106,"error":"Maximum call stack size exceeded"}
+ctx-4000 {"ok":false,"ms":7188,"error":"Maximum call stack size exceeded"}
+svg-script-deep {"ok":true,"ms":46,"len":2050,"sha":"1c1aa6fad6db581c","dsha":"94fc15d57d823541","diagnostics":["myst-diagnostic: The preview removed from the SVG: <script>."]}
+raw-table {"ok":true,"ms":43,"len":1367,"sha":"37b8c675adc64e45","dsha":"4f53cda18c2baa0c","diagnostics":[]}

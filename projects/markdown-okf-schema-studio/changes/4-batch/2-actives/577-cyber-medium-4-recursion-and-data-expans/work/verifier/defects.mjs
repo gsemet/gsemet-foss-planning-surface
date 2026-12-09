@@ -29,6 +29,9 @@ try {
     case "urlsCycle": { const o = {}; const spec = { a: o }; o.b = o; o.c = o; spec.data = { url: "x.csv" }; const u = lib.chartDataUrls(spec); done("urls " + JSON.stringify(u)); break; }
     case "urlsYamlCycle": { const o = {}; o.b = o; o.c = o; o.d = o; o.e = o; const spec = { a: o, data: { url: "x.csv" } }; done("urls " + JSON.stringify(lib.chartDataUrls(spec))); break; }
     case "inlineSelf": { const f = '{"data":[{"url":"a.json"},{"url":"a.json"},{"url":"a.json"},{"url":"a.json"}]}'; const out = lib.inlineChartFiles({ data: { url: "a.json" } }, { files: { "a.json": f }, errors: {} }); done("returned, values entries " + (out.data.values?.length ?? "none")); break; }
+    case "rowsNotRead": { const out = lib.inlineChartFiles({ data: { url: "r.json" } }, { files: { "r.json": JSON.stringify([{ k: 1, data: { url: "other.json" } }]) }, errors: {} }); done(JSON.stringify(out)); break; }
+    case "rowsRead": { const out = lib.inlineChartFiles({ data: { url: "r.json" } }, { files: { "r.json": JSON.stringify([{ k: 1, data: { url: "o.json" } }]), "o.json": "[1,2]" }, errors: {} }); done(JSON.stringify(out)); break; }
+    case "authorValues": { const out = lib.inlineChartFiles({ data: { values: [{ data: { url: "o.json" } }] } }, { files: { "o.json": "[1,2]" }, errors: {} }); done(JSON.stringify(out)); break; }
     case "svg": { const out = lib.sanitizeSvg("<svg>" + "<g>".repeat(n) + "</g>".repeat(n) + "</svg>", "p-"); done("returned " + typeof out); break; }
     case "ctx": {
       const { mystParse } = await lib.loadEngine(); let calls = 0;

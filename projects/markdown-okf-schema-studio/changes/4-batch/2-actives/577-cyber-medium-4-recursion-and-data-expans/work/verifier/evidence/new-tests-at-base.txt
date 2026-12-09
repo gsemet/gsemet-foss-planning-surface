@@ -92,16 +92,16 @@ test at out\test\core\render\contextTagDepth.test.js:1:1
 test at out\test\security\svgSanitizer.test.js:186:22
 ✖ a picture of 20,000 nested groups returns a tree cut at 256 levels (38.7091ms)
   RangeError [Error]: Maximum call stack size exceeded
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:96:20)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
-      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:96:20)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
 
 test at out\test\security\trustReq.pageBuild.requirements.test.js:1:1
 ✖ out\test\security\trustReq.pageBuild.requirements.test.js (57295.439ms)

@@ -1,0 +1,18 @@
+#### head
+rows-data-url {"ok":true,"ms":278,"len":1572,"sha":"4aca5f2863b06002","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+rows-data-url-read {"ok":true,"ms":250,"len":1696,"sha":"732df4a4006d6288","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+self-naming-json {"ok":true,"ms":312,"len":1538,"sha":"5dfbbbb592e1e2bd","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+svg-2000 {"ok":true,"ms":47,"len":2741,"sha":"a2d8baf5d18e7e71","dsha":"208eba6169706401","diagnostics":["truncated-depth: Cut content nested too deeply for the preview."]}
+svg-20000 {"ok":true,"ms":76,"len":2741,"sha":"a2d8baf5d18e7e71","dsha":"208eba6169706401","diagnostics":["truncated-depth: Cut content nested too deeply for the preview."]}
+ctx-4000 {"ok":true,"ms":2543,"len":41117,"sha":"b1a2d534dbf594b1","dsha":"f02f2555a6636d92","diagnostics":["truncated-depth: Cut content nested too deeply for the preview.","truncated-depth: Cut content nested too deeply for the preview."]}
+svg-script-deep {"ok":true,"ms":40,"len":2050,"sha":"1c1aa6fad6db581c","dsha":"94fc15d57d823541","diagnostics":["myst-diagnostic: The preview removed from the SVG: <script>."]}
+raw-table {"ok":true,"ms":51,"len":1367,"sha":"37b8c675adc64e45","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+#### base
+rows-data-url {"ok":true,"ms":307,"len":1572,"sha":"4aca5f2863b06002","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+rows-data-url-read {"ok":true,"ms":282,"len":1696,"sha":"732df4a4006d6288","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+self-naming-json {"ok":true,"ms":266,"len":1538,"sha":"5dfbbbb592e1e2bd","dsha":"4f53cda18c2baa0c","diagnostics":[]}
+svg-2000 {"ok":true,"ms":48,"len":2741,"sha":"a2d8baf5d18e7e71","dsha":"208eba6169706401","diagnostics":["truncated-depth: Cut content nested too deeply for the preview."]}
+svg-20000 {"ok":true,"ms":72,"len":2741,"sha":"a2d8baf5d18e7e71","dsha":"208eba6169706401","diagnostics":["truncated-depth: Cut content nested too deeply for the preview."]}
+ctx-4000 {"ok":true,"ms":1756,"len":41117,"sha":"b1a2d534dbf594b1","dsha":"f02f2555a6636d92","diagnostics":["truncated-depth: Cut content nested too deeply for the preview.","truncated-depth: Cut content nested too deeply for the preview."]}
+svg-script-deep {"ok":true,"ms":47,"len":2050,"sha":"1c1aa6fad6db581c","dsha":"94fc15d57d823541","diagnostics":["myst-diagnostic: The preview removed from the SVG: <script>."]}
+raw-table {"ok":true,"ms":46,"len":1367,"sha":"37b8c675adc64e45","dsha":"4f53cda18c2baa0c","diagnostics":[]}

@@ -1,0 +1,12 @@
+{
+ "svg-20000": {
+  "ok": true,
+  "ms": 76,
+  "len": 2741,
+  "sha": "a2d8baf5d18e7e71",
+  "dsha": "208eba6169706401",
+  "diagnostics": [
+   "truncated-depth: Cut content nested too deeply for the preview."
+  ]
+ }
+}
