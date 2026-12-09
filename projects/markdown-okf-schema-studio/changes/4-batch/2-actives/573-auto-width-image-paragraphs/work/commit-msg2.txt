@@ -1,0 +1,6 @@
+docs: reference the pull request in the changelog line
+
+The changelog line about linked images and paragraphs of images in Auto
+width now names its pull request.
+
+Assisted-by: Claude:Sonnet-5.5

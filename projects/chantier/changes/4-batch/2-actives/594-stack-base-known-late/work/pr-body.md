@@ -65,7 +65,7 @@ One more printed line in a stack batch when the head is off the chain; none othe
 - [x] Evidence: after at `a4b3388` (carried from `c839cba`) (tests, CI)
 - [x] Review: approved at `a4b3388` (carried from `c839cba`) (round at `65d4fb7`, conflict move inspected)
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `a4b3388`
 
 ## Internal references
 
