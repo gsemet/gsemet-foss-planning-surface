@@ -1,3 +1,4 @@
 base {"small-fixture(422 B)":{"bytes":422,"medianMs":0.665},"json-1MiB":{"bytes":1048636,"medianMs":1783.488},"json-1MiB-wide-layer":{"bytes":441791,"medianMs":470.636},"yaml-1MiB-aliases":{"bytes":1048591,"medianMs":2046.207}}
 head {"small-fixture(422 B)":{"bytes":422,"medianMs":0.731},"json-1MiB":{"bytes":1048636,"medianMs":1320.16},"json-1MiB-wide-layer":{"bytes":441791,"medianMs":444.978},"yaml-1MiB-aliases":{"bytes":1048591,"medianMs":1186.303}}
 base {"small-fixture(422 B)":{"bytes":422,"medianMs":0.591},"json-1MiB":{"bytes":1048636,"medianMs":787.6},"json-1MiB-wide-layer":{"bytes":441791,"medianMs":249.571},"yaml-1MiB-aliases":{"bytes":1048591,"medianMs":1083.093}}
+head {"small-fixture(422 B)":{"bytes":422,"medianMs":0.708},"json-1MiB":{"bytes":1048636,"medianMs":842.14},"json-1MiB-wide-layer":{"bytes":441791,"medianMs":250.306},"yaml-1MiB-aliases":{"bytes":1048591,"medianMs":1078.238}}
