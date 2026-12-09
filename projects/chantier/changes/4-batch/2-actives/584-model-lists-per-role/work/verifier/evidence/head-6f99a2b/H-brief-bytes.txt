@@ -1,0 +1,19 @@
+export of 6f99a2b37fc625c2bda3cdc16916863571d435a3; chantier imported from <export>\skills\chantier\scripts\cli\src\chantier\__init__.py
+$ pytest -q --tb=line skills/chantier/scripts/cli/tests/test_brief_bytes.py
+....F....F..........                                                     [100%]
+================================== FAILURES ===================================
+E   AssertionError: ('coder', 4263)
+    assert 4263 <= 4200
+---------------------------- Captured stdout call -----------------------------
+brief-bytes role=coder bytes=4263
+<export>\skills\chantier\scripts\cli\tests\test_brief_bytes.py:77: AssertionError: ('coder', 4263)
+E   AssertionError: ('verifier', 6463)
+    assert 6463 <= 6400
+---------------------------- Captured stdout call -----------------------------
+brief-bytes role=verifier bytes=6463
+<export>\skills\chantier\scripts\cli\tests\test_brief_bytes.py:77: AssertionError: ('verifier', 6463)
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[coder]
+FAILED skills/chantier/scripts/cli/tests/test_brief_bytes.py::test_each_roles_brief_starts_with_its_card_and_stays_within_its_figure[verifier]
+2 failed, 18 passed in 36.90s
+[exit 1]
