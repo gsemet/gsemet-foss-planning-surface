@@ -45,12 +45,11 @@ Grade: 1
 - [x] Requirements: no behaviour change; the new tests are listed on their requirements, `just requirements-update` run
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, all steps passed
-- [x] Review: passed at b49fa82
-- [x] CI green at b49fa82
+- [x] Review: passed at 6a9102d (carried from b49fa82)
+- [x] CI green at 6a9102d, the on-demand real-window jobs included
 
 ## Known gaps
 
-- The on-demand real-window run at the last commit is red in one job, on a comment undo check that this change does not touch. It failed twice with "one Undo brings the old marker back"; the same run was green on the commit before, which has the same source code, and the same failure appears on another branch without this change.
 - The CI security step still takes about 1 to 2 minutes. Most of that is another of its tests, the one that checks the files the package keeps, which is not part of this change.
 
 ## Autonomous decisions

@@ -1,6 +1,6 @@
 # CR-582, verification (Verifier)
 
-Head: b49fa8227295f6bd7f2627d48bf4f80720cd90fc
+Head: 6a9102d5182dffe361a26cbd7bd26b69be6a0676
 
 PR https://github.com/gsemet/markdown-okf-schema-studio/pull/663 (draft, head = the SHA above, base `main` = merge base 3c7d21ca). Worktree clean (`git status --short`: empty). All claims judged at b49fa82 unless said otherwise.
 
@@ -65,5 +65,19 @@ Supersedes the stale figure of section 7 and the "rerun still to do" of section 
 - Other branch: run 48379955854 (CR-581, 3d3b2d80), job 148586754222: same message; 866217a is not an ancestor.
 - Autonomous decisions "None.": the spec's Chief of Staff decisions cover paths not taken. No internal reference in the body (grep: no match).
 - The heavy run at b49fa82 stays red: disclosed in Known gaps; the release gate (a green heavy run) is still open.
+
+(end of the b49fa82 passes: VERIFIED)
+
+## 9. Posted description, short pass at 6a9102d: PASS
+
+Head is now 6a9102d5182dffe361a26cbd7bd26b69be6a0676, base 6a5e2928. Sections 1 to 5 and 7 were judged at b49fa82 (their "Head" and PR statements are of that pass): carried from b49fa82: clean rebase. Sections 6 and 8 on the red heavy run are superseded below. Short pass: only the posted description was asked.
+
+- Rebase: `git range-diff 3c7d21ca..b49fa822 6a9102d5~2..6a9102d5`: `1: 866217aa = 1: 2e54849b`, `2: b49fa822 = 2: 6a9102d5`; `git diff --stat 3c7d21ca 6a5e2928` (the base move) touches none of the two rendering source files. Worktree clean.
+- Heavy run: `gh run view 48418950983 --json headSha,conclusion,attempt,jobs` (judged 6a9102d): headSha 6a9102d, workflow_dispatch, attempt 1, success; every job run succeeded (integration 1 to 3, acceptance, perf, stress 1 and 2, static, security, visual 1 to 4); release-check, toc-loop, pages, tag-release, release skipped. The Known gaps line on a red heavy run is rightly gone.
+- PR checks: `gh pr checks 663` (run 48418929823, 6a9102d): all run jobs pass, none failing; the box "CI green at 6a9102d, the on-demand real-window jobs included" holds.
+- Review box "passed at 6a9102d (carried from b49fa82)": `chantier log CR-582`: `carry head=6a9102d... verdict_from=b49fa82...`; Inspector approval at 866217a, committed as b49fa82.
+- Security step "about 1 to 2 minutes, most of it another test": `check/security.log` of runs 48418929823 and 48418950983 (`work/scratch/artifacts-<run>/`): 72 to 126 s, the bundle test 71 to 124 s of it.
+- Page-build on CI "1.7 s Linux, 1.1 s Windows": a sample from the 866217a heavy run; same logs at 6a9102d: 0.9 and 0.8 s (PR run), 1.4 and 1.5 s (heavy run). Same order, runner variance; no wording change asked.
+- `gh pr view 663 --json body,headRefOid,isDraft`: head 6a9102d, not draft; no internal reference seen in the body.
 
 VERIFIED
