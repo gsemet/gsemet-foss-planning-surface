@@ -34,7 +34,7 @@ Grade: 2
 - A failure of the dry run is now found before the push or in CI instead of while the change is being written; it then costs one more round.
 - On a head pushed after the first one, the dry run comes from CI only, on Linux: no Windows run of it at that head.
 - The time gained is not measured by this change; it is measured on later batches of work.
-- The end-to-end `scenario` run was not run on Windows for this change; CI runs it on Linux.
+
 
 <details>
 <summary>Details</summary>
@@ -56,11 +56,12 @@ Agents writing, reviewing and proving a change wait less. No visual change.
 ## Test plan
 
 - [x] No behaviour change in code; no new test
-- [x] Local gates at `cf4a429` (carried from `1f9e568`): `just check` passes (3865 passed, 39 skipped, Windows); `just eval-dry-run` not owed (cards and documentation only)
-- [x] Evidence at `cf4a429` (carried from `1f9e568`): the three role briefs carry the rule within their unchanged size limits; no change to the project rules, the CI workflow, the driving agent's instructions or the agent files
-- [x] Review: approved at `cf4a429` (carried from `58c3cb4`: judged before the commit, patch unchanged)
-- [x] Verified at `cf4a429` (carried from `1f9e568`)
-- [x] CI green at `cf4a429` (all five jobs, `just eval-dry-run (ubuntu-latest)` included)
+- [x] Local gates at `7fc12a6` (carried from `1f9e568`): `just check` passes (3865 passed, 39 skipped, Windows); `just eval-dry-run` not owed (cards and documentation only)
+- [x] Local `just scenario` passes at `7fc12a6` (Windows)
+- [x] Evidence at `7fc12a6` (carried from `1f9e568`): the three role briefs carry the rule within their unchanged size limits; no change to the project rules, the CI workflow, the driving agent's instructions or the agent files
+- [x] Review: approved at `7fc12a6` (carried from `58c3cb4`: judged before the commit, patch unchanged)
+- [x] Verified at `7fc12a6` (carried from `1f9e568`)
+- [x] CI green at `7fc12a6` (all seven jobs, `just eval-dry-run (ubuntu-latest)` included)
 
 ## Internal references
 
