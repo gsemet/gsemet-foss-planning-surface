@@ -28,7 +28,7 @@ flowchart LR
 
 - `models set` requires `--host`; with an external planning surface it writes the project's file there (refused while the surface's writer is not running), with none it writes the repository's root `chantier.yaml`, uncommitted. `--reset` removes the key; the model `inherit` is a model like the others.
 - The board's editor starts from the project's own list, else the weaker layers' list, and shows `overridden by <path>` when a stronger layer holds the key. T3 Code has a separate action for the parent's model.
-- Screenshots of the editor: see Known gaps.
+- The editor was driven in a real browser at desktop and phone width on a throwaway surface; its add controls stack in one column at 375 px.
 
 ## Blast radius
 
@@ -41,9 +41,10 @@ Grade: 2. It changes the shared write path of the configuration (`config.put` no
 
 ## Known gaps
 
-- **UNVERIFIED:** the editor in a real browser, at desktop and phone width, and its screenshots; `docs/web-board/config-pc.png` predates the editor.
-- **UNVERIFIED:** `models set` in a real repository and surface, and through a profile.
-- The T3 Code parent's-model action is on the model cell only, not on escalation.
+- Not tried for real: `models set` through a profile (`chantier login`), `models set` typed from a worktree, an agent start on a list set this way, and the board read-only with no planning surface.
+- The T3 Code parent's-model action is on the model cell only, not on the escalation cell.
+- `docs/web-board/config-pc.png` predates the editor and is not retaken.
+- The local long gate ran on Windows only; Linux and macOS are covered by CI alone.
 
 <details>
 <summary>Details</summary>
@@ -66,16 +67,16 @@ Grade: 2. It changes the shared write path of the configuration (`config.put` no
 
 ## Impacts
 
-Users can read and set model lists by command or on the board. The screenshots are owed.
+Users can read and set model lists by command or on the board; the board's add controls stack at phone width.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: pending
-- [ ] Evidence: pending
-- [ ] Review: pending
-- [ ] Verified at `<sha7>`: pending
-- [ ] CI green at `<sha7>`: pending
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `55d52e3`: long gate `scenario` pass on Windows; `just check` and `just eval-dry-run` read from CI
+- [x] Evidence: real runs of `models`, `models set` and `--reset` and the board in a browser at `3787a1a`, phone-width re-run at `55d52e3`
+- [x] Review: approved at `3787a1a`
+- [x] Verified at `55d52e3` (carried from `3787a1a` but for the phone-width CSS)
+- [x] CI green at `55d52e3`
 
 ## Internal references
 

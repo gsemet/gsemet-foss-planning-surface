@@ -1,8 +1,8 @@
 # CR-589 verification
 
-Head: 3787a1af6d8f8ff76108cd9a43a20e487db80829
+Head: 55d52e3ce8f33e6ae31197e246d0b697af978f0a
 
-All runs from the worktree's own code (`uv run --no-sync --project <worktree> chantier ...`, the worktree's `.venv` imports the worktree's `chantier`), against throwaway repositories of mine under `scratch:` (removed at the end). Judged SHA of every claim: 3787a1a unless said.
+All runs from the worktree's own code (`uv run --no-sync --project <worktree> chantier ...`, the worktree's `.venv` imports the worktree's `chantier`), against throwaway repositories of mine under `scratch:` (removed at the end). Judged SHA of every claim: 3787a1a, carried to 55d52e3 (second verification: `git show --stat 55d52e3` touches only `css/views/config-models.css` and `DESIGN.md`) unless a section below says it was re-run at 55d52e3.
 
 ## Gates and PR (cited, not rerun)
 
@@ -100,7 +100,22 @@ Driven as: add, reorder, remove, Save, "use the inherited value" on Claude Code 
 - Overridden role: `t3code/verifier`: editor shows the project's `inherit`, then `in effect: gpt-6.1-sol (repository)` and `overridden by projects/demo/.repo/chantier.yaml` - PASS (`evidence/06-t3-verifier-overridden-pc.png`).
 - Host matrix on the page: Claude Code add = select (catalogue models not listed) only; T3 Code add = typed input + add + parent's-model action; Copilot add = select (1) and typed input (1) - PASS.
 - `config@1` lines for list saves: seq 2 `old: "claude-sonnet-5-5, claude-haiku-5-5"`, `new: "claude-haiku-5-5, claude-sonnet-5-5"` (a pure reorder keeping a different first entry; the lines are the whole lists joined by ", ") - PASS.
-- Phone width: **FAIL**. At 375 px the add controls are 140 px tall: measured `input box height 140`, `select box height 140`, `.madd height 176` (Playwright `bounding_box`), shown in `evidence/08-claude-coder-phone.png` and `evidence/10-t3-coder-phone-scrolled.png`. Cause read in `css/views/config-models.css`: `.config .madd select, .config .madd input[type="text"] { flex: 1 1 140px }` while the `@media (max-width: 760px)` rule makes `.mact, .madd` a column, so the 140 px flex-basis becomes a height. The controls stay reachable (the table's `.scroll` is `overflow-x: auto`, 933 px wide in 349), and the existing page scrolls the same way, so the page is operable, but the page ships empty boxes five times the height of a button, in the very evidence the specification asks for at phone width.
+- Phone width (3787a1a): FAIL, 140 px tall add controls (superseded by the re-run below, kept for the record).
+
+## 2b. Second verification at 55d52e3 (re-run) - PASS
+
+Patch since 3787a1a (`git show --stat 55d52e3`): `config-models.css` (+7: inside `@media (max-width: 760px)`, `.config .madd select, .config .madd input[type="text"] { flex: 0 0 auto; width: 100% }`) and one sentence of `DESIGN.md` ("each at its normal control height"). Nothing else: every claim above not re-run here is carried from 3787a1a for that reason.
+
+Throwaway surface (scratch repo + bare remote, project `demo`), board started as a host background task `serve --port 0 --stop-idle`, writer `synced`; Chromium driven by Playwright, private key in the URL (not recorded).
+
+- 375x812, Playwright `bounding_box`, `reference .btn height 32`:
+  - Claude Code `coder`: `.madd select` w 267 h 30 (was 140), `.madd` h 30.
+  - T3 Code `coder`: `.madd input[type="text"]` w 267 h 28 (was 140), add button h 32, parent's-model button h 32, `.madd` h 64; all visible and enabled.
+  - Reachable: on the phone page, selecting `claude-haiku-5-5` gave `['claude-sonnet-5-5', 'claude-haiku-5-5']`; typing `openai/gpt-6.1-sol` + add on T3 Code gave 4 entries; the Save bar appeared (`[data-save]` count 1).
+  - Images (opened, no username or home folder): `verifier/evidence/11-claude-coder-phone-r3.png`, `verifier/evidence/12-t3-coder-phone-r3.png`.
+- 1400x900 desktop, Claude Code `coder`: start `[sonnet]`; add haiku, add opus -> `[sonnet, haiku, opus]`; move 3 up -> `[sonnet, opus, haiku]`; remove first -> `[opus, haiku]`; Save: notes `wrote projects/demo/chantier.yaml` / `applies at the next start`, cell `[opus, haiku]`, file `hosts: claude: roles: coder: model: [- claude-opus-5-5, - claude-haiku-5-5]`. Select h 30 (w 274-291). Image `verifier/evidence/13-claude-coder-desktop-saved-r3.png`.
+- Gates at 55d52e3 (cited, not rerun): the brief says CI (8 jobs) and the local long gate are green at this head, the Driver's statement; I did not re-read the log or the forge's list here (UNCHECKED by me; the patch is CSS and one doc sentence).
+- A first phone try in which my script fired `change` on the select twice added nothing: my double event against the re-rendered select, not the page; without it the pick added as shown.
 
 Observation, not charged to this CR: a change made less than about 2 s after a Save is sometimes refused `projects/demo/chantier.yaml changed since you read it: reload it` (Playwright run: the page's `config.put` went out with the sha of the previous file while the re-read `config.get` was still in flight; the server's `config.get` right after a put returns the new sha, checked over HTTP). `git diff` of the base shows this CR changes neither `judge` nor `save`'s sha handling.
 
@@ -120,8 +135,8 @@ Observation, not charged to this CR: a change made less than about 2 s after a S
 
 ## Cleanup
 
-Board stopped with `POST server.stop` (key not recorded): answer `{"ok":true,"status":200,"data":{"stopping":true,"pid":12648}}`; the address still answered nothing 8 s later but the `server` entry in the scratch `server.json` stayed and PID 12648 stayed alive, so I stopped my own background task with `TaskStop`; afterwards PID 12648 is gone (`tasklist` finds none) and the address is silent. The scratch folder is removed.
+Second run: board stopped with `POST /api/v1/call/server.stop` (header `X-Chantier-Board-Key: <key>`): `{"ok":true,"status":200,"data":{"stopping":true,"pid":21712}}`; the `server` entry is gone from the scratch `server.json`, the address answers nothing (`000`), PID 21712 gone (`tasklist`); my background task ended by itself (exit 0). Scratch folder removed. (First run: as before, stopped with `TaskStop`.)
 
 ## Verdict
 
-NOT VERIFIED: everything the specification asks is proved except phone width, where the add controls are 140 px tall (above).
+VERIFIED at 55d52e3: the phone-width failure is fixed (controls 28 to 32 px tall, reachable and usable), the desktop editor flow is unchanged, and every other claim is carried from 3787a1a.
