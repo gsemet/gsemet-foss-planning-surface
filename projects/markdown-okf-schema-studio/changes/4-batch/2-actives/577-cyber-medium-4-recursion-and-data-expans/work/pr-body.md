@@ -48,7 +48,9 @@ Grade: 2. The SVG and page sanitizers and the chart pipeline are shared code. Re
 
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`
-- [ ] Review
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md` (the PR number is added right after this PR opens)
+- [x] Local gates: `just check` passes at 3d45b56
+- [x] Review: approved at a08da944 (round 1) and for round 2's changes, committed as 3d45b56
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
