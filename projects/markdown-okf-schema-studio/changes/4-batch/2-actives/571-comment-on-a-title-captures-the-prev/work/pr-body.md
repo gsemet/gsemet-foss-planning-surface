@@ -31,13 +31,13 @@ Comments on a heading no longer touch the line above it. Old documents are fixed
 
 Before (start marker ends the paragraph above the heading, light and dark):
 
-![before, light](./heading-comment-before-light.png)
-![before, dark](./heading-comment-before-dark.png)
+![before, light](https://github.com/user-attachments/assets/28cc7611-6390-4250-af54-29cdce3cf6ce)
+![before, dark](https://github.com/user-attachments/assets/f270f3d9-13b6-439e-9e88-53093970a936)
 
 After (start marker after the `#` marks, paragraph above untouched, light and dark):
 
-![after, light](./heading-comment-after-light.png)
-![after, dark](./heading-comment-after-dark.png)
+![after, light](https://github.com/user-attachments/assets/046d9cc9-df51-4ea1-a066-c8bb9d648f82)
+![after, dark](https://github.com/user-attachments/assets/74c9ec33-09bf-4820-ae99-0ec82f3063ed)
 
 ## Blast radius
 
@@ -49,7 +49,7 @@ Grade: 2. The save path of every Markdown document now asks for the repair edits
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, the placement, repair and session unit tests, the page test in Chromium
-- [x] Review (inspector approved r3 at 970f3d0; r4 and r5 checked by the Driver, pure rename and a log blank line, committed as f8cb664; the rebase on origin/main resolved one CHANGELOG conflict and added a log blank line, move 753271c..d18e141 approved by the inspector at d18e141)
+- [x] Review (approved by review at d18e141, after the rebase on origin/main that resolved one CHANGELOG conflict)
 - [x] CI green (`gh pr checks 652` at d18e141: static, static-windows, security, viewer-graph, visual x4 pass; heavy jobs not run)
 
 ## Known gaps
@@ -57,3 +57,4 @@ Grade: 2. The save path of every Markdown document now asks for the repair edits
 - The real VS Code integration step for the save (`commentWrite`) passed in a real window at f8cb664 (CR code unchanged since); CI's heavy jobs (integration, acceptance, perf, stress) have not run on this head.
 - The new tests were not run against a base build, so "they fail on the previous code" is not proven by a run.
 - `just preflight` was not run in full (Windows runs its static and security stages only); `just check` passed locally and CI static, static-windows and security pass at the head.
+

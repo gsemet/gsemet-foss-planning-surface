@@ -14,3 +14,11 @@ Judged at d18e141 (worktree HEAD = PR 652 head; origin/main dc6771a = merge-base
    Note for the Driver: the body POSTED on the PR (`gh pr view 652 --json body`) still has the f8cb664 wording on two lines (Review, CI green); work/pr-body.md has the d18e141 wording. Only those lines differ (diff lines 42-43); every posted statement remains true. Repost pr-body.md.
 
 VERIFIED
+
+## Description pass with screenshots (judged at d18e1417bb4c7ae2a66a9dc379b5fb1081d8f10c)
+
+Command: gh pr view 652 -R gsemet/markdown-okf-schema-studio --json body; curl -sL each of the 4 user-attachments URLs (all 200 image/png); sha256sum of each against work/verifier/evidence/heading-comment-{before,after}-{light,dark}.png: all four identical. Opened each of the four uploaded images as an image: made-up document text only, no username, no home folder.
+- Template sections all present, Impacts holds before/after (light and dark) and says the rendered preview is unchanged, markdown shown above each preview: meets pull-request.guidelines.md (Impacts, screenshots).
+- Claims hold: code unchanged at d18e141 (VERIFIED above), CI list and Review notes match the task notes, Known gaps listed.
+Wording: Test plan: "Review (inspector approved r3 at 970f3d0; r4 and r5 checked by the Driver, pure rename and a log blank line, committed as f8cb664; the rebase on origin/main resolved one CHANGELOG conflict and added a log blank line, move 753271c..d18e141 approved by the inspector at d18e141)" -> "Review (approved by review at d18e141, after the rebase on origin/main that resolved one CHANGELOG conflict)"
+VERIFIED
