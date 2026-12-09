@@ -72,3 +72,8 @@ No implementation is authorized.
 9. split-link-Q9: **Approved requirements.** A, yes, the change may modify approved StRS/SwRS; the specification lists each changed requirement and the user re-approves them before a Driver starts.
 Spec critic: yes, it changes what the user sees and decides and approved requirements (the user may flip it).
 Destination: running batch batch-13.
+10. split-link-Q10: **Anchor button.** A, it also toggles document following: one link, one setting.
+11. split-link-Q11: **Quick Open, search results, links from the raw source.** A, acceptable: any Markdown document that becomes active makes the pair follow.
+12. split-link-Q12: **Window reload.** B, the pair is restored after a reload (the specification defines how: the roles of the two panes and the linked state).
+13. split-link-Q13: **How the pair is born.** A, a creation command (palette and editor title "..." menu) creates the pair once; afterwards the pair lives on its own: it follows Markdown documents, is restored on reload, and resumes when the user comes back to a Markdown document after a non-Markdown one (Q8 B). The native split is unchanged (Q1). The user asked why a command is needed; the answer is that the native split opens two Studio views, so one gesture must say "source left, Studio right".
+14. split-link-Q14: **Delivery** (Chief of Staff's decision, routine gap): a release-notes line, no feature clip.
