@@ -1,0 +1,78 @@
+role rows on the page: 48
+claude board-griller model: controls=['select='] notes=['inherited: claude-opus-5-5 (defaults)', 'in effect: claude-opus-5-5 (defaults)']
+claude coder model: list=['claude-opus-5-5', 'claude-sonnet-5-5'] controls=[] notes=['in this order (surface project)']
+claude coder escalation: list=['claude-fable-5-2', 'claude-opus-5-5'] controls=[] notes=['in this order (surface project)']
+claude conflict-resolver model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude conflict-resolver escalation: controls=['select='] notes=['inherited: claude-opus-5-5 (defaults)', 'in effect: claude-opus-5-5 (defaults)']
+claude cr-driver model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude debugger model: controls=['select=claude-haiku-5-5'] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-haiku-5-5 (surface project)']
+claude debugger escalation: controls=['select='] notes=['inherited: claude-opus-5-5 (defaults)', 'in effect: claude-opus-5-5 (defaults)']
+claude demo-explorer model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude foreman model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude inspector model: list=['claude-haiku-5-5', 'claude-opus-5-5'] controls=[] notes=['in this order (repository)', 'overridden by projects/demo/.repo/chantier.yaml']
+claude investigator model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude qa-driver model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude release-driver model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude retro-critic model: list=['claude-fable-5-2', 'claude-opus-5-5'] controls=[] notes=['in this order (defaults)']
+claude spec-critic model: list=['claude-fable-5-2', 'claude-opus-5-5'] controls=[] notes=['in this order (defaults)']
+claude spec-writer model: controls=['select='] notes=['inherited: claude-opus-5-5 (defaults)', 'in effect: claude-opus-5-5 (defaults)']
+claude stack-driver model: controls=['select='] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-sonnet-5-5 (defaults)']
+claude verifier model: controls=['select=claude-opus-5-5'] notes=['inherited: claude-sonnet-5-5 (defaults)', 'in effect: claude-opus-5-5 (surface project)']
+copilot board-griller model: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)']
+copilot coder model: list=['my-model-one', 'my-model-two'] controls=[] notes=['in this order (surface project)']
+copilot coder escalation: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)', 'generic agent: the escalation model is given at the start']
+copilot conflict-resolver model: controls=['select='] notes=['inherited: gpt-6.1-terra (defaults)', 'in effect: gpt-6.1-terra (defaults)']
+copilot conflict-resolver escalation: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)', 'generic agent: the escalation model is given at the start']
+copilot cr-driver model: controls=['select='] notes=['inherited: claude-sonnet-5.5 (defaults)', 'in effect: claude-sonnet-5.5 (defaults)']
+copilot debugger model: controls=['select='] notes=['inherited: gpt-6.1-terra (defaults)', 'in effect: gpt-6.1-terra (defaults)']
+copilot debugger escalation: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)', 'generic agent: the escalation model is given at the start']
+copilot demo-explorer model: controls=['select='] notes=['inherited: gpt-5.6-luna (defaults)', 'in effect: gpt-5.6-luna (defaults)']
+copilot foreman model: controls=['select='] notes=['inherited: claude-sonnet-5.5 (defaults)', 'in effect: claude-sonnet-5.5 (defaults)']
+copilot inspector model: controls=['select=my-internal-model'] notes=['inherited: gpt-6.1-sol (defaults)', 'in effect: my-internal-model (surface project)']
+copilot investigator model: controls=['select='] notes=['inherited: gpt-5.6-luna (defaults)', 'in effect: gpt-5.6-luna (defaults)']
+copilot qa-driver model: controls=['select='] notes=['inherited: claude-sonnet-5.5 (defaults)', 'in effect: claude-sonnet-5.5 (defaults)']
+copilot release-driver model: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)']
+copilot retro-critic model: list=['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] controls=[] notes=['in this order (defaults)']
+copilot spec-critic model: list=['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] controls=[] notes=['in this order (defaults)']
+copilot spec-writer model: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)']
+copilot stack-driver model: controls=['select='] notes=['inherited: claude-opus-5.5 (defaults)', 'in effect: claude-opus-5.5 (defaults)']
+copilot verifier model: controls=['select='] notes=['inherited: gpt-6.1-terra (defaults)', 'in effect: gpt-6.1-terra (defaults)']
+t3code board-griller model: list=['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] controls=[] notes=['in this order (defaults)']
+t3code coder model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-sol'] controls=[] notes=['in this order (defaults)']
+t3code coder escalation: list=['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] controls=[] notes=['in this order (defaults)']
+t3code conflict-resolver model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code conflict-resolver escalation: list=['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] controls=[] notes=['in this order (defaults)']
+t3code cr-driver model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code debugger model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code debugger escalation: list=['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] controls=[] notes=['in this order (defaults)']
+t3code demo-explorer model: list=['claude-sonnet-5-5', 'gemini-4-hydrogen', 'gpt-5.6-luna'] controls=[] notes=['in this order (defaults)']
+t3code foreman model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code inspector model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-sol'] controls=[] notes=['in this order (defaults)']
+t3code investigator model: list=['claude-sonnet-5-5', 'gemini-4-hydrogen', 'gpt-5.6-luna'] controls=[] notes=['in this order (defaults)']
+t3code qa-driver model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code release-driver model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code retro-critic model: list=['claude-fable-5-2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'] controls=[] notes=['in this order (defaults)']
+t3code spec-critic model: list=['claude-fable-5-2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'] controls=[] notes=['in this order (defaults)']
+t3code spec-writer model: list=['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] controls=[] notes=['in this order (defaults)']
+t3code stack-driver model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+t3code verifier model: list=['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] controls=[] notes=['in this order (defaults)']
+PASS every cell matches the view data (27 lists: ids in order, no control, layer named; 30 one-value cells: one enabled control)
+PASS claude coder model is the ordered list, not editable: {"list": ["claude-opus-5-5", "claude-sonnet-5-5"], "ordered": true, "controls": [], "notes": ["in this order (surface project)"]}
+PASS claude coder escalation is the ordered list, not editable: {"list": ["claude-fable-5-2", "claude-opus-5-5"], "ordered": true, "controls": [], "notes": ["in this order (surface project)"]}
+PASS claude inspector model is the ordered list, not editable: {"list": ["claude-haiku-5-5", "claude-opus-5-5"], "ordered": true, "controls": [], "notes": ["in this order (repository)", "overridden by projects/demo/.repo/chantier.yaml"]}
+PASS claude retro-critic model is the ordered list, not editable: {"list": ["claude-fable-5-2", "claude-opus-5-5"], "ordered": true, "controls": [], "notes": ["in this order (defaults)"]}
+PASS copilot coder model is the ordered list, not editable: {"list": ["my-model-one", "my-model-two"], "ordered": true, "controls": [], "notes": ["in this order (surface project)"]}
+PASS claude verifier model keeps its control: {"list": [], "ordered": false, "controls": ["select=claude-opus-5-5"], "notes": ["inherited: claude-sonnet-5-5 (defaults)", "in effect: claude-opus-5-5 (surface project)"]}
+PASS claude debugger model keeps its control: {"list": [], "ordered": false, "controls": ["select=claude-haiku-5-5"], "notes": ["inherited: claude-sonnet-5-5 (defaults)", "in effect: claude-haiku-5-5 (surface project)"]}
+PASS copilot inspector model keeps its control: {"list": [], "ordered": false, "controls": ["select=my-internal-model"], "notes": ["inherited: gpt-6.1-sol (defaults)", "in effect: my-internal-model (surface project)"]}
+PASS no fallback block or word on the Models tab
+PASS the config page says when a change applies: ["A batch is open (batch-01): a change of a model or escalation applies at the next start; a change of an agent, at the next batch."]
+PASS the list is styled as a numbered list: [{"margin": "0px", "paddingLeft": "16px", "listStyle": "decimal"}]
+picture: W-models-claude.png
+picture: W-models-t3code.png
+picture: W-models-copilot.png
+PASS French: the list's layer line: ["dans cet ordre (defaults)", "dans cet ordre (repository)", "dans cet ordre (surface project)"]
+PASS no script error on the page
+chrome pid 33560 ended: True
+
+14 PASS, 0 FAIL

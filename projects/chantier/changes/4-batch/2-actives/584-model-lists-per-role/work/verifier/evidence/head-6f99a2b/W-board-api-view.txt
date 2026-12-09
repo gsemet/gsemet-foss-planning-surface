@@ -1,0 +1,74 @@
+$ python verifier_api.py <worktree> view   (board source: <worktree>/skills/chantier/scripts/cli/src/chantier)
+PASS config.get status 200: 200
+hosts: ['claude', 'copilot', 't3code']
+PASS claude fallback field kept and empty: {"layers": {"defaults": null, "surface": null, "surface project": null, "repository": null}, "effective": [], "layer": null, "overridden_by": null}
+
+-- claude: role | model list [layer] | surface-project value | escalation list [layer]
+board-griller | ['claude-opus-5-5'] [defaults] | null
+coder | ['claude-opus-5-5', 'claude-sonnet-5-5'] [surface project] | ["claude-opus-5-5", "claude-sonnet-5-5"] | esc ['claude-fable-5-2', 'claude-opus-5-5'] [surface project]
+conflict-resolver | ['claude-sonnet-5-5'] [defaults] | null | esc ['claude-opus-5-5'] [defaults]
+cr-driver | ['claude-sonnet-5-5'] [defaults] | null
+debugger | ['claude-haiku-5-5'] [surface project] | "claude-haiku-5-5" | esc ['claude-opus-5-5'] [defaults]
+demo-explorer | ['claude-sonnet-5-5'] [defaults] | null
+foreman | ['claude-sonnet-5-5'] [defaults] | null
+inspector | ['claude-haiku-5-5', 'claude-opus-5-5'] [repository] | null
+investigator | ['claude-sonnet-5-5'] [defaults] | null
+qa-driver | ['claude-sonnet-5-5'] [defaults] | null
+release-driver | ['claude-sonnet-5-5'] [defaults] | null
+retro-critic | ['claude-fable-5-2', 'claude-opus-5-5'] [defaults] | null
+spec-critic | ['claude-fable-5-2', 'claude-opus-5-5'] [defaults] | null
+spec-writer | ['claude-opus-5-5'] [defaults] | null
+stack-driver | ['claude-sonnet-5-5'] [defaults] | null
+verifier | ['claude-opus-5-5'] [surface project] | "claude-opus-5-5"
+
+PASS copilot fallback field kept and empty: {"layers": {"defaults": null, "surface": null, "surface project": null, "repository": null}, "effective": [], "layer": null, "overridden_by": null}
+
+-- copilot: role | model list [layer] | surface-project value | escalation list [layer]
+board-griller | ['claude-opus-5.5'] [defaults] | null
+coder | ['my-model-one', 'my-model-two'] [surface project] | ["my-model-one", "my-model-two"] | esc ['claude-opus-5.5'] [defaults]
+conflict-resolver | ['gpt-6.1-terra'] [defaults] | null | esc ['claude-opus-5.5'] [defaults]
+cr-driver | ['claude-sonnet-5.5'] [defaults] | null
+debugger | ['gpt-6.1-terra'] [defaults] | null | esc ['claude-opus-5.5'] [defaults]
+demo-explorer | ['gpt-5.6-luna'] [defaults] | null
+foreman | ['claude-sonnet-5.5'] [defaults] | null
+inspector | ['my-internal-model'] [surface project] | "my-internal-model"
+investigator | ['gpt-5.6-luna'] [defaults] | null
+qa-driver | ['claude-sonnet-5.5'] [defaults] | null
+release-driver | ['claude-opus-5.5'] [defaults] | null
+retro-critic | ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] [defaults] | null
+spec-critic | ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] [defaults] | null
+spec-writer | ['claude-opus-5.5'] [defaults] | null
+stack-driver | ['claude-opus-5.5'] [defaults] | null
+verifier | ['gpt-6.1-terra'] [defaults] | null
+
+PASS t3code fallback field kept and empty: {"layers": {"defaults": null, "surface": null, "surface project": null, "repository": null}, "effective": [], "layer": null, "overridden_by": null}
+
+-- t3code: role | model list [layer] | surface-project value | escalation list [layer]
+board-griller | ['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] [defaults] | null
+coder | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-sol'] [defaults] | null | esc ['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] [defaults]
+conflict-resolver | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null | esc ['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] [defaults]
+cr-driver | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null
+debugger | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null | esc ['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] [defaults]
+demo-explorer | ['claude-sonnet-5-5', 'gemini-4-hydrogen', 'gpt-5.6-luna'] [defaults] | null
+foreman | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null
+inspector | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-sol'] [defaults] | null
+investigator | ['claude-sonnet-5-5', 'gemini-4-hydrogen', 'gpt-5.6-luna'] [defaults] | null
+qa-driver | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null
+release-driver | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null
+retro-critic | ['claude-fable-5-2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'] [defaults] | null
+spec-critic | ['claude-fable-5-2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'] [defaults] | null
+spec-writer | ['claude-opus-5-5', 'gemini-4-neon', 'gpt-6.2-astra'] [defaults] | null
+stack-driver | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null
+verifier | ['claude-sonnet-5-5', 'gemini-4-carbon', 'gpt-6.1-terra'] [defaults] | null
+
+PASS every model/escalation effective equals its list's first entry
+PASS board-layer list: ids in order, layer, layers value is a list: {"layers": {"defaults": "claude-sonnet-5-5", "surface": null, "surface project": ["claude-opus-5-5", "claude-sonnet-5-5"], "repository": null}, "effective": {"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}, "list": [{"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}, {"id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5"}], "layer": "surface project"}
+PASS board-layer escalation list in order: {"allowed": true, "effective": {"id": "claude-fable-5-2", "name": "Claude Fable 5.2"}, "list": [{"id": "claude-fable-5-2", "name": "Claude Fable 5.2"}, {"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}], "layer": "surface project", "applies": true, "start": "named", "refusal": null, "layers": {"defaults": "claude-opus-5-5", "surface": null, "surface project": ["claude-fable-5-2", "claude-opus-5-5"], "repository": null}}
+PASS repository-layer list in order, its layer named: {"layers": {"defaults": "claude-sonnet-5-5", "surface": null, "surface project": null, "repository": ["claude-haiku-5-5", "claude-opus-5-5"]}, "effective": {"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5"}, "list": [{"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5"}, {"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}], "layer": "repository"}
+PASS a list of one is its text in the layer: {"layers": {"defaults": "claude-sonnet-5-5", "surface": null, "surface project": "claude-opus-5-5", "repository": null}, "effective": {"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}, "list": [{"id": "claude-opus-5-5", "name": "Claude Opus 5.5"}], "layer": "surface project"}
+PASS one scalar value: {"layers": {"defaults": "claude-sonnet-5-5", "surface": null, "surface project": "claude-haiku-5-5", "repository": null}, "effective": {"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5"}, "list": [{"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5"}], "layer": "surface project"}
+PASS copilot non-catalog list shown as written: {"layers": {"defaults": "gpt-6.1-sol", "surface": null, "surface project": ["my-model-one", "my-model-two"], "repository": null}, "effective": {"id": "my-model-one", "name": "my-model-one"}, "list": [{"id": "my-model-one", "name": "my-model-one"}, {"id": "my-model-two", "name": "my-model-two"}], "layer": "surface project"}
+PASS copilot one non-catalog model as written: {"layers": {"defaults": "gpt-6.1-sol", "surface": null, "surface project": "my-internal-model", "repository": null}, "effective": {"id": "my-internal-model", "name": "my-internal-model"}, "list": [{"id": "my-internal-model", "name": "my-internal-model"}], "layer": "surface project"}
+sha256 given: True
+
+12 PASS, 0 FAIL

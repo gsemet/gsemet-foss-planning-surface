@@ -1,0 +1,127 @@
+$ python verifier_api.py <worktree> put   (board source: <worktree>/skills/chantier/scripts/cli/src/chantier)
+PASS config.put claude fallback=["claude-opus-5-5"] refused 409: 409 hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put claude fallback=[] refused 409: 409 hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put claude fallback=null refused 409: 409 hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put t3code fallback=["claude-opus-5-5"] refused 409: 409 hosts.t3code.fallback is gone: write each role's list instead, hosts.t3code.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put t3code fallback=[] refused 409: 409 hosts.t3code.fallback is gone: write each role's list instead, hosts.t3code.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put t3code fallback=null refused 409: 409 hosts.t3code.fallback is gone: write each role's list instead, hosts.t3code.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put copilot fallback=["claude-opus-5-5"] refused 409: 409 hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put copilot fallback=[] refused 409: 409 hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put copilot fallback=null refused 409: 409 hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+PASS config.put with a list value is refused: 400 'value' is a text, or null to inherit
+PASS the refused puts wrote nothing
+
+== one-entry control, a scalar change: {"host": "claude", "role": "debugger", "key": "model", "value": "claude-opus-5-5"} -> 200
+lines: ["wrote projects/demo/chantier.yaml", "applies at the next start"]
+file now:
+# kept comment
+hosts:
+  claude:
+    roles:
+      coder:
+        model:
+          - claude-opus-5-5  # first
+          - claude-sonnet-5-5
+        escalation: [claude-fable-5-2, claude-opus-5-5]
+      verifier:
+        model: [claude-opus-5-5]
+      debugger:
+        model: claude-opus-5-5
+  copilot:
+    roles:
+      coder:
+        model: [my-model-one, my-model-two]
+      inspector:
+        model: my-internal-model
+batch:
+  slots: 2
+PASS one-entry control, a scalar change: saved: 200
+PASS a model save says it applies at the next start: ["wrote projects/demo/chantier.yaml", "applies at the next start"]
+PASS the lists and comments of the other keys are kept
+
+== a sibling key of a block list: {"host": "claude", "role": "coder", "key": "agent", "value": "my-coder"} -> 200
+lines: ["wrote projects/demo/chantier.yaml", "applies at the next batch"]
+file now:
+# kept comment
+hosts:
+  claude:
+    roles:
+      coder:
+        model:
+          - claude-opus-5-5  # first
+          - claude-sonnet-5-5
+        escalation: [claude-fable-5-2, claude-opus-5-5]
+        agent: my-coder
+      verifier:
+        model: [claude-opus-5-5]
+      debugger:
+        model: claude-opus-5-5
+  copilot:
+    roles:
+      coder:
+        model: [my-model-one, my-model-two]
+      inspector:
+        model: my-internal-model
+batch:
+  slots: 2
+PASS a sibling key of a block list: saved: 200
+PASS the block list survives a sibling save: 200
+
+== remove a block list (inherit): {"host": "claude", "role": "coder", "key": "model", "value": null} -> 200
+lines: ["wrote projects/demo/chantier.yaml", "applies at the next start"]
+file now:
+# kept comment
+hosts:
+  claude:
+    roles:
+      coder:
+        escalation: [claude-fable-5-2, claude-opus-5-5]
+        agent: my-coder
+      verifier:
+        model: [claude-opus-5-5]
+      debugger:
+        model: claude-opus-5-5
+  copilot:
+    roles:
+      coder:
+        model: [my-model-one, my-model-two]
+      inspector:
+        model: my-internal-model
+batch:
+  slots: 2
+PASS remove a block list (inherit): saved: 200
+PASS after removal the file reads and the shipped list applies: {"layers": {"defaults": "claude-sonnet-5-5", "surface": null, "surface project": null, "repository": null}, "effective": {"id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5"}, "list": [{"id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5"}], "layer": "defaults"}
+
+== escalation: one value replaces a flow list: {"host": "claude", "role": "coder", "key": "escalation", "value": "claude-opus-5-5"} -> 200
+lines: ["wrote projects/demo/chantier.yaml", "applies at the next start"]
+file now:
+# kept comment
+hosts:
+  claude:
+    roles:
+      coder:
+        escalation: claude-opus-5-5
+        agent: my-coder
+      verifier:
+        model: [claude-opus-5-5]
+      debugger:
+        model: claude-opus-5-5
+  copilot:
+    roles:
+      coder:
+        model: [my-model-one, my-model-two]
+      inspector:
+        model: my-internal-model
+batch:
+  slots: 2
+PASS escalation: one value replaces a flow list: saved: 200
+PASS an escalation save says it applies at the next start: ["wrote projects/demo/chantier.yaml", "applies at the next start"]
+
+== config@1 lines of the journal
+{"v":2,"seq":2,"t":"2026-12-09T00:10:55Z","type":"config@1","source":"board","audience":["project"],"key":"hosts.claude.roles.debugger.model","old":"claude-haiku-5-5","new":"claude-opus-5-5","batch":"batch-01"}
+{"v":2,"seq":3,"t":"2026-12-09T00:10:55Z","type":"config@1","source":"board","audience":["project"],"key":"hosts.claude.roles.coder.agent","old":"chantier:coder","new":"my-coder","batch":"batch-01"}
+{"v":2,"seq":4,"t":"2026-12-09T00:10:57Z","type":"config@1","source":"board","audience":["project"],"key":"hosts.claude.roles.coder.model","old":"claude-opus-5-5, claude-sonnet-5-5","new":"claude-sonnet-5-5","batch":"batch-01"}
+{"v":2,"seq":5,"t":"2026-12-09T00:10:58Z","type":"config@1","source":"board","audience":["project"],"key":"hosts.claude.roles.coder.escalation","old":"claude-fable-5-2, claude-opus-5-5","new":"claude-opus-5-5","batch":"batch-01"}
+PASS the read-only key cannot save: 403
+
+21 PASS, 0 FAIL

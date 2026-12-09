@@ -1,0 +1,7 @@
+$ python verifier_api.py <worktree> stop   (board source: <worktree>/skills/chantier/scripts/cli/src/chantier)
+PASS server.stop: {"stopping": true, "pid": 26448}
+PASS server entry gone from the scratch server.json
+PASS address no longer answers: http://127.0.0.1:63368: URLError
+stopped board: pid 26448
+
+3 PASS, 0 FAIL

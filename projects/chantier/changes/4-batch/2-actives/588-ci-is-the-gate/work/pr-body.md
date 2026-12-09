@@ -13,7 +13,7 @@ The shipped instructions keep the pre-push run by default. A project drops it by
 | say nothing (shipped default) | the fast gate and the named pre-push checks | the pre-push note and the forge's check list | the runs and their results |
 | say the PR's CI is the pre-push gate | only a check they still ask before the push | the check list; a note only for a run that exists | what ran locally, else "None: the PR's CI is the pre-push gate" |
 
-In this repository's rules, the Driver runs neither `just check` nor `just eval-dry-run` before the first push. It still rebases first, a red CI job caused by the change costs one more round, and work handed back with no pull request is still checked by a local `just check`.
+In this repository's rules, the Driver runs neither `just check` nor `just eval-dry-run` before the first push. It still rebases first, a red CI job caused by the change costs one more round, and work handed back with no pull request is still checked by a local `just check`. One run stays: when a change edits the steps of an `eval-dry-run` job, the Driver still runs them once with an empty package cache before the push, to prove those steps.
 
 ## Blast radius
 
@@ -31,6 +31,7 @@ Grade: 2
 - A failure may now be found by CI after the pull request exists instead of before; it then costs one more round and one more CI run.
 - The time gained is not measured by this change; it is measured on later batches of work.
 - **UNVERIFIED:** the eval dry run on a GitHub Windows runner, and how long it takes there: only the first CI run shows it.
+- The end-to-end `scenario` run was not run on Windows for this change; CI runs it on Linux.
 
 <details>
 <summary>Details</summary>
@@ -55,10 +56,18 @@ A pull request of this repository opens sooner and its CI runs one more job. Oth
 
 ## Test plan
 
-- [ ] No behaviour change in code; no new test
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] No behaviour change in code; no new test
+- [x] Local gates at `a47bae1`: `just check` passes on Windows (3865 passed, 39 skipped). The Windows job's steps, run on this Windows machine with a new empty package cache (the git identity step not repeated), pass:
+
+  ```
+  uv lock --refresh --dry-run --directory evals/kit/sandbox
+  Resolved 7 packages in 298ms
+  No lockfile changes detected
+  just eval-dry-run
+  dry run: 35 of 35 cases as expected   (took 387 s)
+  ```
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Review: approved at `a47bae1`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

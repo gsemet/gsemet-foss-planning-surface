@@ -1,0 +1,6 @@
+config_text() of the journal config@1 lines, then of an old-style fallback line
+config changed on the board: hosts.claude.roles.debugger.model claude-haiku-5-5 -> claude-opus-5-5; applies at the next start; for the Chief of Staff: tell the user, act on nothing
+config changed on the board: hosts.claude.roles.coder.agent chantier:coder -> my-coder; applies at the next batch; for the Chief of Staff: tell the user, act on nothing
+config changed on the board: hosts.claude.roles.coder.model claude-opus-5-5, claude-sonnet-5-5 -> claude-sonnet-5-5; applies at the next start; for the Chief of Staff: tell the user, act on nothing
+config changed on the board: hosts.claude.roles.coder.escalation claude-fable-5-2, claude-opus-5-5 -> claude-opus-5-5; applies at the next start; for the Chief of Staff: tell the user, act on nothing
+config changed on the board: hosts.claude.fallback claude-opus-5-5 -> inherited; applies from the next agent start; for the Chief of Staff: tell the user, act on nothing

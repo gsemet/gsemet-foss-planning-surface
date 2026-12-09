@@ -20,6 +20,7 @@ The audit's check C9 (a steering command carries the batch's epoch, its ownershi
 | `agents set --help; chantier take CR-1` | fails |
 | a real command whose quoted text or comment holds `--help` | fails |
 | `agents set ... \| head -h` | fails |
+| ``take CR-1 `df -h ` `` or `take CR-1 --note $(df -h)` | fails |
 
 ## Blast radius
 
@@ -29,6 +30,7 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 
 - The help exemption is read after the matched command words only, as the audit's existing help detection does.
 - A help read inside a double-quoted substitution, such as `x="$(chantier agents set --help)"`, still fails the check: text inside quotes exempts nothing.
+- The `-h` of a substitution inside a command, `$(...)` or backticks, is not the command's own. The audit's reading of a call made through a function or an alias follows the same rule, so its other checks now count such a call too.
 - The size figure the tests allow for the Foreman's brief goes from 7,100 to 7,200 bytes.
 
 ## Known gaps
@@ -36,6 +38,7 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 - **UNVERIFIED:** that a real Foreman now runs the rules command. Only a real eval run can show it, and one run would be weak evidence either way.
 - One `--epoch` anywhere in a shell call still satisfies the check for every command of that call. Judging it per command is left for a separate change.
 - A command whose quoted text holds an odd number of escaped double quotes before ` --help` could be read as a help read: the audit does not read that escape, as before.
+- Two contrived backtick forms are still misjudged: a substitution glued to a word, such as ``a`df -h ` ``, still exempts the command, and a PowerShell escape opening a word before a real help flag, such as ``take `$x --help``, now fails the check.
 
 <details>
 <summary>Details</summary>
@@ -45,7 +48,7 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 - `skills/chantier/references/foreman.md`: the start step names the two commands.
 - `commands/brief.py`: the Foreman's facts gain the project rules line, the same for every host and project.
 - `status/ready_line.py`: the floor's path is labelled `floor:`.
-- `evals/kit/audit.py`: C9 skips a match whose own simple command holds `--help` or `-h`.
+- `evals/kit/audit.py`: C9 skips a match whose own simple command holds `--help` or `-h`; a substitution's flag does not count, for C9 or for the calls read through a function or an alias.
 - `evals/kit/dry_run.py`: new case `audit-help-call`.
 - Tests: the brief line, the card's step order, the new label, the help reads, and the brief size figure.
 
