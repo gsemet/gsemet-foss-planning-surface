@@ -10,7 +10,7 @@ A pull request that changes something a user can see should show it. This adds t
 - Verifier, investigator, demo-explorer, QA Driver and PR template cards follow the guideline; the pane rule is removed from `AGENTS.md` and `CONTRIBUTING.md`.
 - The 31 `docs/web-board/*.png` are retaken by the script.
 - A before and after of `docs/cr-lifecycle-simple.svg` was rendered as a tried diagram capture.
-- Configuration page, `config-pc.png`, before (`14a0a1f`) and after (`236b0cb`):
+- `docs/web-board/config-pc.png` as committed on main (`14a0a1f`, before) and as retaken by the script (`60a51cd`, after). The board's own code does not change in this PR; the old picture predated the editor:
 
 ![Configuration page before](https://github.com/user-attachments/assets/c6674adf-bdc0-493d-98e9-80ee0b9c8829)
 
@@ -23,7 +23,6 @@ Grade: 1. Docs, cards, one script and images; `git revert` restores the previous
 ## Known gaps
 
 - **UNVERIFIED:** VHS was not tried on Windows: it is not installed and installing it needs the user's yes.
-- **UNVERIFIED:** that the attached images render in the PR; the Verifier checks it.
 - Two runs of the script differ in a few animated pixels for 3 of 31 images.
 
 <details>
@@ -32,9 +31,9 @@ Grade: 1. Docs, cards, one script and images; `git revert` restores the previous
 ## Test plan
 
 - [ ] New or changed tests: No behaviour change in the CLI
-- [ ] Local gates at `236b0cb`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `14a0a1f`, after at `236b0cb`: pending
-- [x] Review: approved at `8a78f14`
+- [ ] Local gates at `60a51cd`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `14a0a1f`, after at `60a51cd`: the two pictures above; pair of script runs on base and head byte-identical for config and editor
+- [x] Review: approved at `60a51cd`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
