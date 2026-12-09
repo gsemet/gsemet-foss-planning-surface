@@ -1,14 +1,19 @@
-# Conflicts, CR-577 rebase on origin/main (dc6771aa)
+# Conflicts, CR-577 restack onto CR-575 (8839caba)
 
-Commit a08da944 (later commits 3d45b56d, dec000d7 applied clean):
-- test/security/trustReq.pageBuild.requirements.test.ts, 2 hunks (the file tail): origin/main added the
-  helpers (ParsedNode, findNodes, buildFromMarkdown, buildFromPage, checkPolicyAndScripts) and two tests
-  (TRUST-012#S6); this CR added the "20,000-deep svg fence ... context tag block" test. Choice: kept
-  both; main's block unchanged, then the CR test after it, self-contained, with its @tests_req markers.
-  Imports were not in conflict (main's `parse, serialize` import kept). No BOM.
-- CHANGELOG.md, requirements/tiers/log.md: no conflict; checked: one blank line between entries, no
-  duplicate heading, 2026-12-09 section holds CR-577, CR-570, CR-576; Unreleased holds the CR-577 line.
+Rebase `--onto` 8839caba; old head 22efc48. New head 59845c3b (3 commits, no merge commit).
 
-Fast gate: `npx tsc -p .` then `node scripts/node-test.mjs unit out/test/security/trustReq.pageBuild.requirements.test.js
-out/test/core/render/chartData.test.js out/test/core/render/contextTagDepth.test.js out/test/security/svgSanitizer.test.js`
--> tests 48, pass 48, fail 0. (just check not run.)
+## CHANGELOG.md, commit 9ff3534a (fix(render): stop deeply nested ...)
+Both sides added a line at the top of "Unreleased" (HEAD: the heading-comment line, issue #636; CR-577: the nesting line).
+Kept every line; moved the CR-577 line to the end of the Unreleased list (after the CR-575 line), as the brief asked ("CR-577's line last"). It still read `PR #TBD`.
+
+## CHANGELOG.md, commit 22efc48 (docs: name the pull request ...)
+Same hunk again. Kept HEAD's lines and the CR-577 line already at the end; set `PR #TBD` to `PR #656`. No other change.
+
+## Other files
+No conflict (log.md, SwRS files, src, tests applied cleanly). No BOM change (CHANGELOG.md has none).
+
+## Uncommitted edit
+`requirements/tiers/log.md`: added the missing blank line before `### CR-577: ...` (the CR-575 entry ran into it). Left uncommitted for the caller to commit.
+
+## Fast gate
+Command: `just check` (in the worktree) -> passed, all 15 steps (format, release-tests, compile, requirements-lint, check-min-vscode, check-boundaries, check-limits, check-exports, check-markers, check-settings, clip-kit-test, release-notes-check, unit, contracts, security), 206.9 s. Run with the log.md blank-line edit in the tree.
