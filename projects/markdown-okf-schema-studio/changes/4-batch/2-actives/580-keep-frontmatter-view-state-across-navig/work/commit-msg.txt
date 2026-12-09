@@ -1,0 +1,8 @@
+fix(frontmatter): keep the display choices when moving between documents
+
+Hiding the Description column or folding the frontmatter properties now
+holds when you move to another document in the same preview, and when
+you come back to one you saw before. The stored Description choice of a
+document changes only when you press its toggle.
+
+Assisted-by: Claude:Sonnet-5.5
