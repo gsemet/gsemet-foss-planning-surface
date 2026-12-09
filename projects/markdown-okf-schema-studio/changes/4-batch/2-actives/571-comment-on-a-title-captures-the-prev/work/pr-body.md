@@ -1,0 +1,47 @@
+## Summary
+
+Commenting a heading in the preview wrote the thread's start marker at the end of the previous text line, outside the heading, so the paragraph above was altered. The start marker now goes inside the heading, right after its `#` marks, and documents written with the old placement are repaired when they are saved.
+
+Fixes #636
+
+## Deliverables
+
+Before and after for a comment on the whole heading:
+
+```markdown
+...scanner output.<!-- COMMENT:t_x:start -->      <- before: the line above the heading is changed
+
+## References<!-- COMMENT:t_x:end -->
+
+...scanner output.                                <- after: the line above is untouched
+
+## <!-- COMMENT:t_x:start -->References<!-- COMMENT:t_x:end -->
+```
+
+## Changes
+
+- Placement: a selection that starts at the first character of an ATX heading's text keeps its start after the `#` marks (top level, quote, list item, admonition, first line of the document). A selection that starts earlier or in the middle of the heading is unchanged.
+- Repair: a new pure module finds a start marker that ends a text line just before an ATX heading whose passage begins there, and moves only that marker to the heading text. Nothing else in the file changes and the thread stays attached.
+- The repair runs on save only (will-save hook, applied before the file is written, one undo step). It writes nothing with `preview.showComments` off and runs in Restricted Mode like other comment writes.
+- Requirements: SwRS REVIEW-226 updated, a new SwRS for the repair.
+
+## Impacts
+
+Comments on a heading no longer touch the line above it. Old documents are fixed at their next save. No visual change.
+
+## Blast radius
+
+Grade: 2. The save path of every Markdown document now asks for the repair edits; it returns at once when the source has no comment marker. Revert restores the previous behaviour; already repaired files stay valid.
+
+## Test plan
+
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check`, the placement, repair and session unit tests, the page test in Chromium
+- [ ] Review
+- [ ] CI green
+
+## Known gaps
+
+- The real VS Code integration step for the save (`commentWrite`) is written but not run locally; CI runs it.

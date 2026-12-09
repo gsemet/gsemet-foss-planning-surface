@@ -78,7 +78,10 @@ Judged SHA for every claim: `16d701d` (the worktree's HEAD, equal to PR #607's `
    - PID 24864 is still alive more than 15 minutes later, and the `server` entry in that scratch's
      `.git/chantier/server.json` remains.
    - The serve log shows a `ConnectionResetError` (WinError 10054) in asyncio `_call_connection_lost`.
-   - Nothing was killed, and `work/scratch/v` is left in place.
+   - Nothing was killed by me, and `work/scratch/v` is left in place.
+   - Later, the host stopped the background shell that ran the board when that shell reached its
+     time limit. PID 24864 is gone now. The stale `server` entry (PID 24864, port 56687) is still in
+     the scratch's `server.json`.
 4. Corrections to the evidence plan. The case "triage --done with a recorded PR" needs the drop to
    go to the backlog (`order drop --note P2`), as the scenario does. A drop to `6-trash` gives
    case 2 above.

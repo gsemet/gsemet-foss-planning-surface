@@ -1,0 +1,91 @@
+## series batch: A shipped, B's head lacks A's head
+warning: in the working copy of 'root.txt', LF will be replaced by CRLF the next time Git touches it
+$ chantier open .agents/changes/1-inbox/cr-a .agents/changes/1-inbox/cr-b --default-branch main --mode series
+opened batch-01 on claude: 2 CRs, 4 slots, series, steering foreman
+took CR-101 (1 of 4 slots held), lease 1 until 11:28:28
+worktree: C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\ser.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-cr-a base origin/main; not created yet: a Driver creates it first
+warning: in the working copy of 'a.txt', LF will be replaced by CRLF the next time Git touches it
+$ chantier ship CR-101 https://forge.invalid/acme/demo/pull/1 --lease 1
+warning: in the working copy of 'b.txt', LF will be replaced by CRLF the next time Git touches it
+A head cab8d905ed17f2cab3ec9970ca60d0fda6d2c2af; B head 9b5201c02ffcbaccd85877e340f2adc3a745b943; A in B? exit 1
+$ chantier round CR-102 --lease 1
+[exit 2]
+$ chantier note CR-102 x --lease 1
+ok
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+[exit 2]
+$ chantier next CR-102 --lease 1
+next: A Driver starts it.
+[exit 0]
+$ chantier push CR-102 --lease 1
+[exit 2]
+$ chantier gate CR-102 ok --lease 1
+pass python -c pass at 9b5201c
+next: A Driver starts it.
+[exit 0]
+
+## parallel batch: A shipped, B's head lacks A's head
+warning: in the working copy of 'root.txt', LF will be replaced by CRLF the next time Git touches it
+$ chantier open .agents/changes/1-inbox/cr-a .agents/changes/1-inbox/cr-b --default-branch main --mode parallel
+opened batch-01 on claude: 2 CRs, 4 slots, parallel, steering foreman
+took CR-101 (1 of 4 slots held), lease 1 until 11:28:38
+worktree: C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\par.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-cr-a base origin/main; not created yet: a Driver creates it first
+took CR-102 (2 of 4 slots held), lease 1 until 11:28:39
+worktree: C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\par.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-cr-b base origin/main; not created yet: a Driver creates it first
+warning: in the working copy of 'a.txt', LF will be replaced by CRLF the next time Git touches it
+$ chantier ship CR-101 https://forge.invalid/acme/demo/pull/1 --lease 1
+warning: in the working copy of 'b.txt', LF will be replaced by CRLF the next time Git touches it
+A head 9a220deb40bdeb0727a5ac26b7421e9eb10f2bc7; B head 7118d617dd245990e3275c70c7980a681a0dd04a; A in B? exit 1
+$ chantier round CR-102 --lease 1
+round 1 of 3 for CR-102
+rounds: 1 of 3
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\par.worktrees\batch-01-CR-102; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+[exit 0]
+$ chantier note CR-102 x --lease 1
+ok
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+[exit 0]
+$ chantier next CR-102 --lease 1
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\par.worktrees\batch-01-CR-102; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+[exit 0]
+$ chantier push CR-102 --lease 1
+pushed chantier/batch-01/cr-102-cr-b at 7118d61 (new branch on origin)
+next: open the PR, then `ship CR-102 <pr link> --lease 1`
+[exit 0]
+$ chantier gate CR-102 ok --lease 1
+pass python -c pass at 7118d61
+next: open the PR, then `ship CR-102 <pr link> --lease 1`
+[exit 0]
+
+## series, continued: A set ready in the scratch record (as the tests' series_world), B taken; B's head still lacks A's head
+CR-101.status: 'working' -> 'ready'
+took CR-102 (1 of 4 slots held), lease 1 until 11:28:58
+worktree: C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\ser.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-cr-b base chantier/batch-01/cr-101-cr-a
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-102 renew --lease 1)
+$ chantier round CR-102 --lease 1
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\ser.worktrees\batch-01-CR-102; then the long gate (`gate CR-102 ok --lease 1`)
+[exit 0]
+$ chantier note CR-102 x --lease 1
+ok
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+[exit 0]
+$ chantier next CR-102 --lease 1
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\ser.worktrees\batch-01-CR-102; then the long gate (`gate CR-102 ok --lease 1`)
+[exit 0]
+$ chantier gate CR-102 ok --lease 1
+pass python -c pass at 9b5201c
+next: `push CR-102 --lease 1` (origin/chantier/batch-01/cr-102-cr-b is not pushed)
+[exit 0]
+$ chantier push CR-102 --lease 1
+pushed chantier/batch-01/cr-102-cr-b at 9b5201c (new branch on origin)
+next: open the PR, then `ship CR-102 <pr link> --lease 1`
+[exit 0]
+-- ship still refuses in series (its rule unchanged):
+$ chantier ship CR-102 https://forge.invalid/acme/demo/pull/2 --lease 1
+error: CR-102: branch not based on CR-101's head cab8d90: rebase onto chantier/batch-01/cr-101-cr-a, push, ship again; nothing recorded
+[exit 2]

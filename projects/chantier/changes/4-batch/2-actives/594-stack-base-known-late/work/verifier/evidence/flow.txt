@@ -224,3 +224,104 @@ $ python -c "raise SystemExit(1)"  [bad]
 result: FAIL python -c "raise SystemExit(1)" (exit 1) at 56c9b94
 next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
 [exit 4]
+
+## 10. unreadable: A's recorded head set (scratch record) to a commit git does not have
+CR-101.head: 'bd0bfc7edefa59cc66d431eaa1c66459beba4a3f' -> 'ffffffffffffffffffffffffffffffffffffffff'
+$ chantier note CR-102 x --lease 1
+ok
+off chain: git cannot read CR-101's head fffffff: fetch (help retake-stack)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier next CR-102 --lease 1
+next: fetch (git cannot read CR-101's head fffffff)
+[exit 0]
+$ chantier ship CR-102 https://forge.invalid/acme/demo/pull/2 --lease 1
+error: CR-102: git cannot read CR-101's head fffffff: fetch, then ship again; nothing recorded
+[exit 2]
+CR-101.head: 'ffffffffffffffffffffffffffffffffffffffff' -> 'bd0bfc7edefa59cc66d431eaa1c66459beba4a3f'
+
+## 11. any other failing read: no line, the command succeeds
+-- control (B lacks A):
+1
+-- B's worktree recorded at a folder that does not exist:
+CR-102.worktree: 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\594-stack-base-known-late\\work\\scratch\\p.worktrees\\batch-01-CR-102' -> 'C:/gone/nowhere'
+$ chantier note CR-102 x --lease 1
+ok
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+[exit 0]
+CR-102.worktree: 'C:/gone/nowhere' -> 'C:\\Users\\gaeta\\Projets\\gsemet-foss-planning-surface\\projects\\chantier\\changes\\4-batch\\2-actives\\594-stack-base-known-late\\work\\scratch\\p.worktrees\\batch-01-CR-102'
+-- the journal unreadable (forge-journal.jsonl made a folder); exists before? yes
+mkdir: cannot create directory '/c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/verifier/../scratch/p/.agents/changes/forge-journal.jsonl': File exists
+$ chantier note CR-102 x --lease 1
+ok
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+[exit 0]
+rmdir: failed to remove '/c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/verifier/../scratch/p/.agents/changes/forge-journal.jsonl': Not a directory
+-- restored:
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+-- (the journal attempt above did not apply: the file exists.) Again: the file moved aside, a folder in its place:
+$ chantier note CR-102 x --lease 1
+ok
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+[exit 0]
+$ chantier next CR-102 --lease 1
+next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
+[exit 0]
+-- restored:
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+-- the journal unreadable (a byte-range lock held on it while the command runs):
+probe: reading the journal fails: PermissionError: Permission denied
+$ chantier note CR-102 x --lease 1
+ok
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+probe: reading the journal fails: PermissionError: Permission denied
+$ chantier next CR-102 --lease 1
+next: the long gate failed at 56c9b94: fix it in a new round (`round CR-102 --lease 1`)
+[exit 0]
+-- lock released:
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+
+## 12. stack <crs> with B (lacking A's head) not working: no message
+CR-102.status: 'working' -> 'ready'
+$ chantier stack CR-101 CR-102 CR-103
+stack order: CR-101 → CR-102 → CR-103
+[exit 0]
+CR-102.status: 'ready' -> 'working'
+-- B working again, same order:
+$ chantier stack CR-101 CR-102 CR-103
+stack order: CR-101 → CR-102 → CR-103
+send to the steering session: [foreman→driver CR-102] note rebase: stacked on CR-101
+[exit 0]
+
+## 13. chain base for a live start branch (stacked flags cleared in the scratch record, B's start_on = A's branch), then neither
+CR-101.stacked: True -> False
+CR-102.stacked: True -> False
+CR-103.stacked: True -> False
+CR-102.start_on: None -> 'chantier/batch-01/cr-101-cr-a'
+$ chantier phase CR-102 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+[exit 0]
+CR-102.start_on: 'chantier/batch-01/cr-101-cr-a' -> None
+$ chantier phase CR-102 rebase --lease 1
+ok
+not placed yet: the base may change
+[exit 0]
