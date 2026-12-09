@@ -43,7 +43,7 @@ Grade: 1
 - [x] Requirements: no behaviour change
 - [x] Changelog: one "Test-only" line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just preflight` at af6fb0c on Windows (static checks and security scan; CI runs the real-window stages)
-- [x] Review: approved at 3c7d21c (carried over a clean rebase)
+- [x] Review: approved
 - [ ] CI green
 
 ## Known gaps
