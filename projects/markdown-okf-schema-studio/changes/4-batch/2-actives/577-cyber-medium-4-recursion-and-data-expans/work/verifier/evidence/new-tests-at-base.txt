@@ -1,0 +1,108 @@
+✖ out\test\core\render\chartData.test.js (500066.6221ms)
+
+<--- Last few GCs --->
+
+[36268:000002595EDDD000]    56385 ms: Scavenge (interleaved) 4084.6 (4107.1) -> 4076.6 (4122.1) MB, pooled: 0 MB, 10.42 / 0.00 ms  (average mu = 0.380, current mu = 0.378) allocation failure; 
+[36268:000002595EDDD000]    56890 ms: Mark-Compact (reduce) 4077.5 (4122.9) -> 4068.5 (4085.2) MB, pooled: 0 MB, 357.52 / 0.00 ms  (+ 2.7 ms in 4 steps since start of marking, biggest step 2.6 ms, walltime since start of marking 364 ms) (average mu = 0.38
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF67AE27976 node::SetAbortHandler+54
+ 2: 00007FF67AE27EB4 node::OnFatalError+1284
+ 3: 00007FF679A137A7 v8::Function::NewInstance+423
+ 4: 00007FF6798134D7 v8::HeapStatistics::used_global_handles_size+54423
+ 5: 00007FF6798171E4 v8::HeapStatistics::used_global_handles_size+70052
+ 6: 00007FF67982614C v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 7: 00007FF67982598B v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 8: 00007FF67B15A66D node::AsyncResource::CallbackScope::CallbackScope+2124493
+ 9: 00007FF679810FA0 v8::HeapStatistics::used_global_handles_size+44896
+10: 00007FF679894D89 v8::Unlocker::~Unlocker+9273
+11: 00007FF679408F18 v8::CodeEvent::GetFunctionName+131144
+12: 000002591FE775FA 
+✖ out\test\core\render\contextTagDepth.test.js (57180.3497ms)
+✔ keeps a plain picture with its viewBox, size and drawing elements (3.9972ms)
+✔ removes script elements with their content (0.3675ms)
+✔ removes event handler attributes (0.2849ms)
+✔ removes foreignObject with the HTML inside it (0.9622ms)
+✔ removes a link to an external page, keeping its content out of the picture (0.29ms)
+✔ removes the style element and a style attribute that is not a presentation property (0.6348ms)
+✔ drops a use that points outside the picture and keeps one that points at an id of it (0.5299ms)
+✔ removes javascript, data and external URLs from attribute values (0.2658ms)
+✔ renames each id and the references to it, so two pictures never share one (0.6362ms)
+✔ an unknown variable without a fallback takes the text colour; a known one and a fallback stay (0.2753ms)
+✔ the vocabulary holds the names of the owner's answer and each follows a --studio token (0.1667ms)
+✔ title and desc keep only text; an element inside them is dropped (0.7533ms)
+✔ returns nothing when the source holds no svg element (0.1115ms)
+✔ drops a reference whose id is not an id of the same picture (0.3016ms)
+✔ a value is an allow-list: no other function than colours, var, url(#id) and transforms, and no scheme (0.6287ms)
+✔ the value check of the final sanitizer accepts a presentation value and refuses a remote one (0.169ms)
+✔ keeps an author's accessible name as text and renames the ids it points at (0.2415ms)
+✖ a picture of 20,000 nested groups returns a tree cut at 256 levels (38.7091ms)
+✔ a picture 200 levels deep keeps its full tree, renames a reference to a deep id and lists the script removed (0.7465ms)
+✔ an element below the cut depth is still examined: its removal is reported (0.7703ms)
+✔ a title with 3,000 nested tspans keeps all of its text (5.6587ms)
+✔ an embed, an object and a form are removed with their content and each records blocked-active-element (11.8014ms)
+✔ the lookup ignores the query and fragment of a reference and the webview address ends with them (3.4967ms)
+✔ a srcset whose candidates are all refused is removed and records blocked-srcset (3.4591ms)
+✔ a wiki link is routed by the host, a bad anchor and javascript: lose their href with blocked-navigation (1.9778ms)
+✔ an SVG xlink:href is treated like an HTML link: blocked loses its address, allowed keeps it, both keep the request for the host (1.8591ms)
+✔ a linked stylesheet is removed: inside the roots it is ignored, outside it is refused, each with blocked-stylesheet (3.6182ms)
+✔ a policy meta element in the body is kept as an inert element; only the policy of the head applies (3.1896ms)
+✔ the Mermaid and PlantUML scripts and the maths style carry the page nonce (719.4107ms)
+
+<--- Last few GCs --->
+
+[2292:000001A8E47CB000]    56351 ms: Scavenge (interleaved) 4086.0 (4109.4) -> 4074.6 (4104.7) MB, pooled: 0 MB, 12.77 / 0.00 ms  (average mu = 0.375, current mu = 0.376) allocation failure; 
+[2292:000001A8E47CB000]    57024 ms: Mark-Compact (reduce) 4074.7 (4105.9) -> 4067.5 (4084.6) MB, pooled: 0 MB, 533.77 / 0.00 ms  (+ 4.7 ms in 1 steps since start of marking, biggest step 4.7 ms, walltime since start of marking 542 ms) (average mu = 0.332
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF67AE27976 node::SetAbortHandler+54
+ 2: 00007FF67AE27EB4 node::OnFatalError+1284
+ 3: 00007FF679A137A7 v8::Function::NewInstance+423
+ 4: 00007FF6798134D7 v8::HeapStatistics::used_global_handles_size+54423
+ 5: 00007FF6798171E4 v8::HeapStatistics::used_global_handles_size+70052
+ 6: 00007FF67982614C v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 7: 00007FF67982598B v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 8: 00007FF67B15A66D node::AsyncResource::CallbackScope::CallbackScope+2124493
+ 9: 00007FF679810FA0 v8::HeapStatistics::used_global_handles_size+44896
+10: 00007FF679894D89 v8::Unlocker::~Unlocker+9273
+11: 00007FF679408B72 v8::CodeEvent::GetFunctionName+130210
+12: 000001A89FE775FA 
+✖ out\test\security\trustReq.pageBuild.requirements.test.js (57295.439ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 28
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 500076.0876
+
+✖ failing tests:
+
+test at out\test\core\render\chartData.test.js:1:1
+✖ out\test\core\render\chartData.test.js (500066.6221ms)
+  'test failed'
+
+test at out\test\core\render\contextTagDepth.test.js:1:1
+✖ out\test\core\render\contextTagDepth.test.js (57180.3497ms)
+  'test failed'
+
+test at out\test\security\svgSanitizer.test.js:186:22
+✖ a picture of 20,000 nested groups returns a tree cut at 256 levels (38.7091ms)
+  RangeError [Error]: Maximum call stack size exceeded
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:96:20)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+      at collectIds (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\verify-577-base\out\src\core\security\svgSanitizer.js:102:9)
+
+test at out\test\security\trustReq.pageBuild.requirements.test.js:1:1
+✖ out\test\security\trustReq.pageBuild.requirements.test.js (57295.439ms)
+  'test failed'
