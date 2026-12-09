@@ -1,4 +1,4 @@
-Head: 7449e85416867f0fe1a93239c76875d0ea0bb43d
+Head: 76c8ac94583e5c15829303aed0d1ec077a0d1ade
 
 # CR-573 verification at the pushed head of PR #650
 
@@ -91,4 +91,17 @@ Judged at 7449e85416867f0fe1a93239c76875d0ea0bb43d.
 
 Result at 7449e854: `just check` (requirements-lint and release-tests) is red because of the log.md line; the rest of the claims hold.
 
-NOT VERIFIED
+
+## 8. Fix at 76c8ac94583e5c15829303aed0d1ec077a0d1ade (blank line before `### CR-573:`; the code commit is now 4a891c27 on the CR-570 base 458cdc39)
+
+Judged at 76c8ac94583e5c15829303aed0d1ec077a0d1ade.
+- Rebase changed nothing the CR touches: `git diff --name-only chantier/batch-13/cr-570-...(base) HEAD` lists CHANGELOG.md, LAYOUT-023.md, layout-width/index.md, `src/page/modules/widthMode.ts`, five test files (and `requirements/tiers/log.md`); `git diff d2d8347 HEAD -- <those files except log.md>` -> 0 bytes. `git diff d2d8347 HEAD -- requirements/tiers/log.md` is only the CR-570 entry (base's) added above CR-573's; the CR's own log diff against its base is the CR-573 entry with its blank line.
+- Screenshots (section 4), description (sections 5, 6): carried from d2d8347: rebase onto CR-570 changed no file the CR touches (the 0-byte diff above).
+- Unit at head: `npx tsc -p .` (exit 0), `node scripts/node-test.mjs unit out/test/page/widthModeScenarios.test.js out/test/page/runtimePageControls.test.js` -> exit 0, `tests 64 / pass 64 / fail 0 / skipped 0` (`verifier/head-unit-76c8ac94.txt`). Base-side failures (6 of 64, section 1) carried from d2d8347: same test and source files.
+- Chromium at head: `STUDIO_REQUIRE_CHROMIUM=1 node scripts/node-test.mjs breakout out/test/page/imageParagraphBreakout.test.js out/test/page/widthVerdictsInChromium.test.js out/test/page/codeBlockBreakout.test.js` -> exit 0, `tests 9 / pass 9 / fail 0 / skipped 0` (`verifier/head-chromium-76c8ac94.txt`).
+- Log blank line: `awk 'prev!="" && /^### /{print NR} {prev=$0}' requirements/tiers/log.md` -> no output (every `### ` has a blank line before it); `uv run --no-sync python scripts/requirements_log.py --check requirements/tiers/log.md` -> `requirements-log: passed` (was FAILED at 7449e85). `okfreq lint requirements --check --check-links --project-root .` -> `0 indexes would change`, `0 requirement OKF projections would change`.
+- Forge at the head: `gh pr view 650 --json headRefOid` -> 76c8ac94583e5c15829303aed0d1ec077a0d1ade; the run at that SHA is `success`; `gh pr checks 650`: static, static-windows, security, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope, report, checks pass; integration, acceptance, perf, stress, gallery, pages, release, release-check, tag-release, toc-loop skipping by design on a PR.
+- Driver's pre-push `just check` at 76c8ac94: pass (`work/check-r4.log`, first line `check: format passed (0.9 s)`, last lines `check: total wall time 280.1 s`, `check: passed`); cited, not rerun. `handoff CR-573` shows head 76c8ac9, no long gate named in the project (none run by me).
+- No background task or server started; the new logs hold no home folder or username (grep count 0).
+
+VERIFIED
