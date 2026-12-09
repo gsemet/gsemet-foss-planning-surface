@@ -18,7 +18,7 @@ flowchart LR
 
 - `phase <cr> rebase` prints `chain base: <ref>` for a placed change or a live start branch, else `not placed yet: the base may change`.
 - `next` advises "rebase onto …", "wait for …'s ship" or "fetch" before the long gate.
-- `stack <crs>` prints the `[foreman→driver <cr>] note rebase: stacked on <below>` line to pass on.
+- `stack <crs>` prints `send to the steering session:` and the `[foreman→driver <cr>] note rebase: stacked on <below>` line to pass on.
 - Choices: lines only (guide, do not constrain); `gate` runs as asked and says so; stack batches only.
 
 ## Blast radius
