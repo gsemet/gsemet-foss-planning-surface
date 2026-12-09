@@ -8,3 +8,5 @@ Routine decisions (Chief of Staff, told to the user): the watcher is a `uv run` 
 2. review-skill-Q2: **What triggers a reaction.** B, any modification: the script returns the diff and the agent judges whether it is a comment, a remark or an ordinary edit.
 3. review-skill-Q3: **Default mode, when a comment arrives.** A, the agent acts on a clear instruction (fix a typo, research, update) and says so in the chat; it asks in the chat when the comment is ambiguous; then it chooses to keep watching or to leave.
 4. review-skill-Q4: **Inline mode, after handling a comment.** A, the agent replies in the thread (its own name as author, date and ids following the existing syntax) and leaves the thread open for the user to resolve.
+Destination: running batch batch-13.
+Spec critic: no (new skill content, no change of existing behaviour; the user may flip it).
