@@ -21,3 +21,6 @@
 - Q19: a cost limit per issue, announced before it is passed: the Griller says so in the issue and waits for the owner's yes to go on (the amount is still to fix; 5 $ was the example).
 - Q20 (user, 2026-12-09): polling interval 30 min by default, adjustable in the configuration.
 - Q21: polling first or both together is open: the user asked first how a GitHub webhook could reach the server through his WireGuard.
+- Q21 (answered, user, 2026-12-09): polling first in this CR; the webhook is a separate P1 item (receive-forge-webhooks-across-the-owner-), wanted for every forge use.
+- Q19 (amount, user, 2026-12-09): 5 $ per issue. Q22: before the specification, the user wants a full restatement to confirm.
+- Q23 (user, 2026-12-09): the restatement was shown; 'not yet' ready for the specification (the grill resumes later).

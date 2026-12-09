@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix the main CI: the 20,000-deep page-build test times out",
+  "summary": "Specified: measure where the deep page-build test spends its time (CR-577 raised the context-tag block to 20,000 levels), make that code linear with the same output and bounds, else shrink the input to 4,000 levels (MYST-013 S8). 3 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4ed183d342da89993cf08741065d7b314164c956c0354290debfa980ac095c26",
+    "02-answers.md": "d3867706d6760051041c0f8d5456669025e2c29f25cef24b6d05376c4cf45d03",
+    "03-change-spec.md": "8b00cee0fef1c24c86cb7b6b73bd81dc1760c33a95711a713d69b2c2a081dc1a",
+    "intake/request.md": "4ed183d342da89993cf08741065d7b314164c956c0354290debfa980ac095c26"
+  },
+  "summarized": "2026-12-09T21:03:56Z"
+}

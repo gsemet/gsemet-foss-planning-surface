@@ -1,0 +1,3 @@
+# Receive forge webhooks across the owner's WireGuard
+
+The server receives GitHub (by extension GitLab) webhooks instead of polling the forge: useful for every use of the forge, not only issue comments (pipeline failure notifications, reviews, merges, and so on). The difficulty: GitHub must reach a server behind the owner's WireGuard. Options discussed 2026-12-09: a forwarded public HTTPS port (not recommended: the board speaks plain HTTP), a small public relay, or an outgoing tunnel; the signature is verified in every case. Split on 2026-12-09 from the issue-comment trigger, which starts with polling. Idea voiced by the user; to grill, P1.
