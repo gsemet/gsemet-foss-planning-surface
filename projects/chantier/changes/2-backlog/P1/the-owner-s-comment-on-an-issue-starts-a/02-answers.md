@@ -4,3 +4,6 @@
 - Q2: for now only the project's owner can trigger it.
 - Q3: the trigger runs on the server the watcher connects to: polling the forge API (about every 30 min), or better a webhook (it would have to cross the owner's WireGuard).
 - Q4: the issue becomes an item (inbox/backlog) unless rejected; issue and CR stay in sync, the CR richer than the issue.
+- Q5 (user, 2026-12-09): the reply in the issue carries a visible chantier signature (not in the owner's name).
+- Q6: the owner asks for an analysis, an estimate, even options, and wants the answer as a comment. Less interactive than a board grill, but there can be several answers: the owner replies with "@chantier ..." to trigger it again, and the Griller is woken again by the watcher when an answer is given. The comment should tell the owner to reply with the "@" to re-trigger.
+- Q7: it could go as far as planning, even specifying, then launching in the running batch if there is one.
