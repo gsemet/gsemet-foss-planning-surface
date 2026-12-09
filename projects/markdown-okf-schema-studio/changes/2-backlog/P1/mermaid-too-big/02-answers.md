@@ -7,3 +7,6 @@ Short name: `mermaid-size`
 3. mermaid-size-Q3: **Explicit user size.** A, always respected; the tightened default applies only when the user set no size.
 Destination: running batch batch-13.
 Spec critic: no (a styling change checked by visual tests; the user may flip it).
+4. mermaid-size-Q4: **Target values** (Chief of Staff's decision, routine gap): 14px text (from 16px), spacings about 60% of Mermaid's defaults; the test requires the two screenshot diagrams to be at least 20% smaller in width and height.
+5. mermaid-size-Q5: **`:width:` reading** (Chief of Staff's decision): the simpler reading; `:width:` only sets the shown width, the drawing keeps the tightened values; a diagram's own Mermaid config (font size, spacings) still wins.
+6. mermaid-size-Q6: **Shadows** (from the user's Q2 answer "lighter borders and shadows"): lighter, not removed.

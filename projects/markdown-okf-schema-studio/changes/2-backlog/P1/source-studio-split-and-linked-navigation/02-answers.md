@@ -71,3 +71,4 @@ No implementation is authorized.
 8. split-link-Q8: **Edge cases.** B, a non-Markdown document opened in a pane of the pair is ignored: the pair stays linked on the last Markdown document. Several groups and closing a pane are not discussed: the specification follows the pair's own two panes only, and a closed pane ends the pair (the writer proposes; the user reviews the specification).
 9. split-link-Q9: **Approved requirements.** A, yes, the change may modify approved StRS/SwRS; the specification lists each changed requirement and the user re-approves them before a Driver starts.
 Spec critic: yes, it changes what the user sees and decides and approved requirements (the user may flip it).
+Destination: running batch batch-13.

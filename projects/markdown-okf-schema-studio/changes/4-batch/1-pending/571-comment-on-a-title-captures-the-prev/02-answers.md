@@ -10,3 +10,4 @@ Destination: next batch (3-ready).
 
 5. comment-title-marker-Q5: **Message when the repair is refused (`preview.showComments` off)** (Chief of Staff's decision, routine gap): no message; the save goes ahead and the misplaced marker stays.
 Spec critic: no (a local bug fix covered by unit and real-window tests; the user may flip it).
+Destination: running batch batch-13.
