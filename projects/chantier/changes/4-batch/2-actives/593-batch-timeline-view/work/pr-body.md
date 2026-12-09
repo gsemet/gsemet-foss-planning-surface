@@ -1,4 +1,4 @@
-## Summary
+﻿## Summary
 
 The web board's Batch page showed who works on what only as a graph. There was no way to see, at a glance, who is working, since when, and who waits. This adds a **Timeline** tab beside the Graph (the Graph is kept): one lane per agent, one block per step as wide as it lasted, on a clock-time axis that ends at "now", with a curve at each start and each return and a count of the agents that returned.
 
@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 - A fifth Batch tab, **Timeline**, right after Graph (`&t=timeline`); Kanban stays the desktop default and Graph the phone default. On a phone the tab bar scrolls sideways.
-- Lanes: the steering session first, then one per CR driver, the stack driver and each QA driver; a driver's workers are blocks. A recorded pause over 30 minutes is folded into a hatched band; waits are dashed lines with their duration; a `now →` chip scrolls back to now.
+- Lanes: the steering session first, then one per CR driver, the stack driver and each QA driver; a driver's workers are blocks. A recorded pause over 30 minutes is folded into a hatched band; waits are dashed lines with their duration; a `now â†’` chip scrolls back to now.
 - Six new lane colour pairs (`--lane-1` to `--lane-6` with tints), never used for a state.
 - Choices: a step lasts until the next step of its lane (a worker's own end is not recorded); a closed batch shows a note only; no new record, command or transcript read.
 
@@ -32,7 +32,7 @@ Grade: 1. A new tab and a new `timeline` field in the board state; the other tab
 
 - The Timeline screenshot (`docs/web-board/batch-timeline-pc.png`) shows the demo batch at desktop width only; there is no phone-width screenshot and no screenshot of the Graph beside it in this description.
 - The demo batch's events hold no pause, so the folded band is not shown on the demo.
-- **UNVERIFIED:** hover and keyboard behaviour (one tab stop, arrow keys) were not exercised in a browser. Sticky lane heads, label fit, no sideways page scroll and the `now →` chip were checked in Chromium on the demo batch at 1400px and 390px.
+- **UNVERIFIED:** hover and keyboard behaviour (one tab stop, arrow keys) were not exercised in a browser. Sticky lane heads, label fit, no sideways page scroll and the `now â†’` chip were checked in Chromium on the demo batch at 1400px and 390px.
 
 <details>
 <summary>Details</summary>
@@ -60,9 +60,9 @@ A new Timeline tab on the Batch page; nothing else changes. No screenshot yet (s
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates: `just check-changed` on the base passes (round 1, uncommitted tree)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `604915b`: `just check` and `just eval-dry-run` pass
+- [x] Evidence: after at `604915b`: the Timeline on the demo batch, `docs/web-board/batch-timeline-pc.png`
+- [x] Review: approved at `604915b` (carried from `0fe7dff`, the head the reviewed tree was cut from; the rebase onto the restacked base left the patch unchanged)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -71,3 +71,5 @@ A new Timeline tab on the Batch page; nothing else changes. No screenshot yet (s
 CR-593 batch-timeline-view
 
 </details>
+
+
