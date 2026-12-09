@@ -1,0 +1,8 @@
+test/core/export/htmlExport.test.ts
+test/core/frontmatter/schemaRefBoundary.test.ts
+test/core/preview/previewStatus.test.ts
+test/core/render/plantUmlEngine.test.ts
+test/core/render/plantUmlJarIncludes.test.ts
+test/core/render/plantUmlRenderer.test.ts
+test/node-services/schemaFiles.test.ts
+test/security/trustReq.pageBuild.requirements.test.ts

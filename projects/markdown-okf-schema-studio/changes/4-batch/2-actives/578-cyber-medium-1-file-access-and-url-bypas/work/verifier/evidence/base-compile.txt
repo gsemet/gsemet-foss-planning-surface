@@ -1,0 +1,12 @@
+test/core/frontmatter/schemaRefBoundary.test.ts(53,89): error TS2554: Expected 3-4 arguments, but got 5.
+test/core/render/plantUmlJarIncludes.test.ts(158,73): error TS2554: Expected 3 arguments, but got 4.
+test/core/render/plantUmlRenderer.test.ts(14,3): error TS2305: Module '"../../../src/core/render/plantUmlRenderer"' has no exported member 'resolveCommandOnPath'.
+test/core/render/plantUmlRenderer.test.ts(387,72): error TS2353: Object literal may only specify known properties, and 'environment' does not exist in type 'PlantUmlRenderOptions'.
+test/core/render/plantUmlRenderer.test.ts(396,69): error TS2353: Object literal may only specify known properties, and 'environment' does not exist in type 'PlantUmlRenderOptions'.
+test/core/render/plantUmlRenderer.test.ts(401,57): error TS2353: Object literal may only specify known properties, and 'environment' does not exist in type 'PlantUmlRenderOptions'.
+test/core/render/plantUmlRenderer.test.ts(417,55): error TS2353: Object literal may only specify known properties, and 'restrictedReads' does not exist in type 'PlantUmlRenderOptions'.
+test/core/render/plantUmlRenderer.test.ts(434,92): error TS2353: Object literal may only specify known properties, and 'restrictedReads' does not exist in type 'PlantUmlRenderOptions'.
+test/core/render/plantUmlRenderer.test.ts(448,55): error TS2353: Object literal may only specify known properties, and 'restrictedReads' does not exist in type 'PlantUmlRenderOptions'.
+test/node-services/schemaFiles.test.ts(65,32): error TS2339: Property 'realpath' does not exist on type 'SchemaFiles'.
+test/node-services/schemaFiles.test.ts(66,32): error TS2339: Property 'realpath' does not exist on type 'SchemaFiles'.
+test/node-services/schemaFiles.test.ts(67,32): error TS2339: Property 'realpath' does not exist on type 'SchemaFiles'.
