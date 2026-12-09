@@ -50,6 +50,6 @@ Grade: 1
 
 ## Known gaps
 
-- The CI security step still takes about 100 to 120 s: another of its tests, the one that checks the files the package keeps, takes about 100 s on its own and is not part of this change.
+- The CI security step still takes about 1 to 2 minutes, mostly in another of its tests, the one that checks the files the package keeps, which is not part of this change.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
