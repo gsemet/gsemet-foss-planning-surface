@@ -35,9 +35,9 @@ Grade: **1**. Tests and documentation only; a plain `git revert` restores the pr
 - [x] New or changed tests: they pass on the existing code, by design: the vectors cannot reach the page, and the tests keep it so.
 - [x] Requirements: SwRS-MDOKFSTUDIO-TRUST-012 scenario S6, markers in the tests, `just requirements-update`
 - [x] Changelog: one test-only line under `## Unreleased`
-- [x] Local gates: `just check` pass
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: `just check` pass at 9d03fea (the later commit changes one changelog line)
+- [x] Review: inspector approved at 9d03fea; the only later commit (2b558e0) changes one changelog line
+- [x] CI green: `gh pr checks 655` at 2b558e0, simulated jobs pass, heavy jobs skipped by scope
 
 ## Internal references
 
