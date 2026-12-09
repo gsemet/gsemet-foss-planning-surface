@@ -1,0 +1,5 @@
+platform win32 node v24.22.2
+1. cwdprobe.exe in the cwd only (not on PATH): error ENOENT
+2. cwdprobe.exe in the cwd and on PATH: started from the PATH folder
+3. cwdprobe.exe on PATH only, cwd elsewhere: started from the PATH folder
+4. cwdprobe.exe in the PARENT process's cwd only; cwd option elsewhere: error ENOENT

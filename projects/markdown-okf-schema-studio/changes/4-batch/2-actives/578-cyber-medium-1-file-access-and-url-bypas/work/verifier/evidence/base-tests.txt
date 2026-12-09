@@ -86,3 +86,946 @@
 ✔ the schema directory listing is read once while the directory is unchanged and again after a change (5.1229ms)
 ✔ a listing read right after the folder changed is not reused: a file added in the same clock step is found (2.6131ms)
 ✖ realpath gives the real path of a file and of a link, and undefined for a missing path (2.5671ms)
+✔ an embed, an object and a form are removed with their content and each records blocked-active-element (12.5635ms)
+✔ the lookup ignores the query and fragment of a reference and the webview address ends with them (3.4523ms)
+✔ a srcset whose candidates are all refused is removed and records blocked-srcset (3.2447ms)
+✔ a wiki link is routed by the host, a bad anchor and javascript: lose their href with blocked-navigation (2.079ms)
+✔ an SVG xlink:href is treated like an HTML link: blocked loses its address, allowed keeps it, both keep the request for the host (3.3555ms)
+✔ a linked stylesheet is removed: inside the roots it is ignored, outside it is refused, each with blocked-stylesheet (4.2048ms)
+✔ a policy meta element in the body is kept as an inert element; only the policy of the head applies (1.495ms)
+✔ the Mermaid and PlantUML scripts and the maths style carry the page nonce (761.79ms)
+✔ a head or a meta with a > in an attribute cannot move or remove the policy, from a document or from a page (18.1449ms)
+✔ a page whose text mentions http-equiv parses to the same document as one that does not (12.9912ms)
+✔ a 20,000-deep svg fence and a 20,000-deep context tag block build a page with the depth marker and no foreign script (34863.1842ms)
+✔ a meta content with a head end tag cannot move the host's insertions or carry markup out of its element (18.4102ms)
+✔ a meta content with a body start tag cannot move the host's insertions or carry markup out of its element (5.7735ms)
+✔ a meta content with a body end tag cannot move the host's insertions or carry markup out of its element (5.2409ms)
+✔ a first-line comment with a head end tag cannot move the host's insertions or carry markup out of its element (6.6238ms)
+✔ a first-line comment with a body start tag cannot move the host's insertions or carry markup out of its element (5.8814ms)
+✔ a trailing comment with a body end tag cannot move the host's insertions or carry markup out of its element (5.2078ms)
+✔ an attribute value with a body end tag cannot move the host's insertions or carry markup out of its element (6.4083ms)
+✔ an attribute value with a head end tag and a body start tag cannot move the host's insertions or carry markup out of its element (4.7581ms)
+✔ an inline comment with a body end tag cannot move the host's insertions or carry markup out of its element (5.4699ms)
+✔ an attribute value with a closing quote and a script cannot move the host's insertions or carry markup out of its element (4.9973ms)
+✔ an attribute value with a comment end and markup cannot move the host's insertions or carry markup out of its element (5.2819ms)
+✔ an attribute value with a html end tag cannot move the host's insertions or carry markup out of its element (5.1429ms)
+✔ a code span with every end tag as text cannot move the host's insertions or carry markup out of its element (5.6999ms)
+✔ escaped end tags as text cannot move the host's insertions or carry markup out of its element (5.526ms)
+✔ the text of a document that holds an end tag stays where it was, once (4.6011ms)
+✖ a diagnostic whose text holds a dollar sign is shown as written, once, at the start of the body (7.8637ms)
+✔ a normal page keeps each insertion where it always was: the style before the head end, the toolbar after the body start, the scripts before the body end (7.142ms)
+ℹ tests 116
+ℹ suites 0
+ℹ pass 83
+ℹ fail 33
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36201.0723
+
+✖ failing tests:
+
+test at out\test\core\export\htmlExport.test.js:313:22
+✖ a disguised script URL is dropped: a tab inside the scheme, a leading control and the SMIL animation values (4.2082ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /java\s*script|javascript/iu. Input:
+  
+  '<!doctype html>\n' +
+    '<html lang="en" data-sphinx-preview-width="fixed" data-sphinx-preview-theme="2">\n' +
+    '<head>\n' +
+    '<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>notes</title>\n' +
+    '<style data-studio-export-preview>\n' +
+    '\n' +
+    ':root,\n' +
+    'body {\n' +
+    '}\n' +
+    '\n' +
+    ':root {\n' +
+    '  color-scheme: light dark;\n' +
+    '}\n' +
+    '\n' +
+    'body {\n' +
+    '  background: var(--studio-editor-background, Canvas);\n' +
+    '  color: var(--studio-editor-foreground, CanvasText);\n' +
+    '  margin: 0;\n' +
+    '}\n' +
+    '\n' +
+    'a {\n' +
+    '  color: var(--studio-textLink-foreground, LinkText);\n' +
+    '}\n' +
+    '\n' +
+    ':where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {\n' +
+    '  outline: 2px solid var(--studio-focusBorder, Highlight);\n' +
+    '  outline-offset: 2px;\n' +
+    '}\n' +
+    '\n' +
+    '[data-sphinx-preview-status="success"] {\n' +
+    '  position: absolute;\n' +
+    '  width: 1px;\n' +
+    '  height: 1px;\n' +
+    '  margin: -1px;\n' +
+    '  padding: 0;\n' +
+    '  overflow: hidden;\n' +
+    '  clip-path: inset(50%);\n' +
+    '  white-space: nowrap;\n' +
+    '}\n' +
+    '\n' +
+    '/* Title and message on two lines on status pages and on every banner except the one-line pending one. */\n' +
+    '[data-sphinx-preview-status-page] [data-sphinx-preview-status] > strong,\n' +
+    '[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n' +
+    '[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) > strong,\n' +
+    '[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n' +
+    '  display: block;\n' +
+    '}\n' +
+    '\n' +
+    '[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n' +
+    '[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n' +
+    '  margin-block-start: 0.25em;\n' +
+    '}\n' +
+    '\n' +
+    '[data-sphinx-preview-current="true"] {\n' +
+    '  outline: 2px solid var(--studio-editor-findMatchHighlightBackground, Highlight);\n' +
+    '  outline-offset: 2px;\n' +
+    '}\n' +
+    '\n' +
+    '@media (forced-colors: active) {\n' +
+    '  :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible,\n' +
+    '  [data-sphinx-preview-current="true"] {\n' +
+    '    outline: 2px solid Highlight;\n' +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    '/* No transition at all (0s, not a tiny duration): with the default transition-property "all", a\n' +
+    '   tiny duration would still start a transition on every style change, a theme switch included. */\n' +
+    '@media (prefers-reduced-motion: reduce) {\n' +
+    '  *, *::before, *::after {\n' +
+    '    animation-duration: 0.01ms !important;\n' +
+    '    animation-iteration-count: 1 !important;\n' +
+    '    scroll-behavior: auto !important;\n' +
+    '    transition-duration: 0s !important;\n' +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    ':root {\n' +
+    '  --sphinx-preview-font: var(--studio-markdown-font-family, var(--studio-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, sans-serif));\n' +
+    '  --sphinx-preview-font-size: var(--studio-markdown-font-size, 14px);\n' +
+    '  --sphinx-preview-line-height: var(--studio-markdown-line-height, 1.6);\n' +
+    '  --sphinx-preview-content-max-width: 960px;\n' +
+    '  /* Set by the runtime (toolbar Zoom - / +); text and column scale together. */\n' +
+    '  --sphinx-preview-zoom: 1;\n' +
+    '  --sphinx-preview-zoomed-font-size: calc(var(--sphinx-preview-font-size) * var(--sphinx-preview-zoom, 1));\n' +
+    '  --sphinx-preview-column-width: calc(var(--sphinx-preview-content-max-width) * var(--sphinx-preview-zoom, 1));\n' +
+    '  --sphinx-preview-controls-height: 116px;\n' +
+    '  --sphinx-preview-content-gutter: clamp(16px, 8vw, 78px);\n' +
+    '  --sphinx-preview-diff-addition: var(--studio-charts-green, #2da44e);\n' +
+    '  --sphinx-preview-diff-deletion: var(--studio-charts-red, #cf222e);\n' +
+    '  --sphinx-preview-scrollbar-thumb: var(--studio-scrollbarSlider-background, rgba(128, 128, 128, 0.4));\n' +
+    '  --sphinx-preview-scrollbar-hover: var(--studio-scrollbarSlider-hoverBackground, rgba(128, 128, 128, 0.7));\n' +
+    '}\n' +
+    '\n' +
+    'body {\n' +
+    '  --sphinx-preview-border: var(--studio-widget-border, var(--studio-panel-border, rgba(128, 128, 128, 0.35)));\n' +
+    '}\n' +
+    '\n' +
+    '* {\n' +
+    '  scrollbar-color: var(--sphinx-preview-scrollbar-thumb) var(--studio-editor-background, Canvas);\n' +
+    '}\n' +
+    '\n' +
+    '::-webkit-scrollbar {\n' +
+    '  width: 12px;\n' +
+    '  height: 12px;\n' +
+    '}\n' +
+    '\n' +
+    '::-webkit-scrollbar-track,\n' +
+    '::-webkit-scrollbar-corner {\n' +
+    '  background: var(--studio-editor-background, Canvas);\n' +
+    '}\n' +
+    '\n' +
+    '::-webkit-scrollbar-thumb {\n' +
+    '  background: var(--sphinx-preview-scrollbar-thumb);\n' +
+    '}\n' +
+    '\n' +
+    '::-webkit-scrollbar-thumb:hover {\n' +
+    '  background: var(--sphinx-preview-scrollbar-hover);\n' +
+    '}\n' +
+    '\n' +
+    'html[data-sphinx-preview-theme-mode="dark"],\n' +
+    'html[data-sphinx-preview-theme-mode="dark"] body {\n' +
+    '  color-scheme: dark;\n' +
+    '  --sphinx-preview-band-shadow: rgba(0, 0, 0, 0.6);\n' +
+    '  --sphinx-preview-scrollbar-thumb: #686868;\n' +
+    '  --sphinx-preview-scrollbar-hover: #9e9e9e;\n' +
+    '  --studio-editor-background: #1e1e1e;\n' +
+    '  --studio-editor-foreground: #d4d4d4;\n' +
+    '  --studio-foreground: #d4d4d4;\n' +
+    '  --studio-editorWidget-background: #252526;\n' +
+    '  --studio-editorWidget-foreground: #d4d4d4;\n' +
+    '  --studio-editorWidget-border: #454545;\n' +
+    '  --studio-dropdown-background: var(--studio-editorWidget-background);\n' +
+    '  --studio-dropdown-foreground: var(--studio-editor-foreground);\n' +
+    '  --studio-dropdown-border: var(--studio-editorWidget-border);\n' +
+    '  --studio-icon-foreground: #d4d4d4;\n' +
+    '  --studio-toolbar-hoverBackground: rgba(255, 255, 255, 0.1);\n' +
+    '  --studio-input-background: #3c3c3c;\n' +
+    '  --studio-input-foreground: #d4d4d4;\n' +
+    '  --studio-input-border: #454545;\n' +
+    '  --studio-button-background: #0e639c;\n' +
+    '  --studio-button-foreground: #ffffff;\n' +
+    '  --studio-errorForeground: #f48771;\n' +
+    '  --sphinx-preview-issue-error-background: rgba(244, 135, 113, 0.14);\n' +
+    '  --sphinx-preview-issue-warning: #cca700;\n' +
+    '  --studio-descriptionForeground: #a8a8a8;\n' +
+    '  --studio-textLink-foreground: #3794ff;\n' +
+    '  --studio-focusBorder: #007fd4;\n' +
+    '  --studio-editor-findMatchHighlightBackground: #ea5c0055;\n' +
+    '  --studio-list-hoverBackground: rgba(255, 255, 255, 0.1);\n' +
+    '  --studio-widget-border: #454545;\n' +
+    '  --studio-editorHoverWidget-background: #252526;\n' +
+    '  --studio-editorHoverWidget-foreground: #d4d4d4;\n' +
+    '  --studio-editorHoverWidget-border: #454545;\n' +
+    '  --studio-panel-border: #454545;\n' +
+    '  --studio-textBlockQuote-background: #292929;\n' +
+    '  --studio-textCodeBlock-background: #292929;\n' +
+    '  --studio-button-secondaryBackground: #3a3d41;\n' +
+    '  --studio-button-secondaryForeground: #d4d4d4;\n' +
+    '  --studio-charts-blue: #75beff;\n' +
+    '  --studio-charts-green: #89d185;\n' +
+    '  --studio-charts-purple: #d3a0ff;\n' +
+    '  --studio-charts-yellow: #e2c08d;\n' +
+    '  --studio-charts-red: #f48771;\n' +
+    '  --studio-charts-orange: #d18616;\n' +
+    '}\n' +
+    '\n' +
+    'html[data-sphinx-preview-theme-mode="white"],\n' +
+    'html[data-sphinx-preview-theme-mode="white"] body {\n' +
+    '  --sphinx-preview-band-shadow: rgba(0, 0, 0, 0.18);\n' +
+    '  color-scheme: light;\n' +
+    '  --sphinx-preview-scrollbar-thumb: #b3b3b3;\n' +
+    '  --sphinx-preview-scrollbar-hover: #808080;\n' +
+    '  --studio-editor-background: #ffffff;\n' +
+    '  --studio-editor-foreground: #1f1f1f;\n' +
+    '  --studio-foreground: #1f1f1f;\n' +
+    '  --studio-editorWidget-background: #f3f3f3;\n' +
+    '  --studio-editorWidget-foreground: #1f1f1f;\n' +
+    '  --studio-editorWidget-border: #c8c8c8;\n' +
+    '  --studio-dropdown-background: var(--studio-editorWidget-background);\n' +
+    '  --studio-dropdown-foreground: var(--studio-editor-foreground);\n' +
+    '  --studio-dropdown-border: var(--studio-editorWidget-border);\n' +
+    '  --studio-icon-foreground: #333333;\n' +
+    '  --studio-toolbar-hoverBackground: rgba(0, 0, 0, 0.08);\n' +
+    '  --studio-input-background: #ffffff;\n' +
+    '  --studio-input-foreground: #1f1f1f;\n' +
+    '  --studio-input-border: #c8c8c8;\n' +
+    '  --studio-button-background: #005fb8;\n' +
+    '  --studio-button-foreground: #ffffff;\n' +
+    '  --studio-errorForeground: #b5200d;\n' +
+    '  --sphinx-preview-issue-error-background: rgba(181, 32, 13, 0.1);\n' +
+    '  --sphinx-preview-issue-warning: var(--studio-charts-yellow);\n' +
+    '  --studio-descriptionForeground: #5f5f5f;\n' +
+    '  --studio-textLink-foreground: #006ab1;\n' +
+    '  --studio-focusBorder: #005fb8;\n' +
+    '  --studio-editor-findMatchHighlightBackground: #ffdf5d80;\n' +
+    '  --studio-list-hoverBackground: rgba(0, 0, 0, 0.08);\n' +
+    '  --studio-widget-border: #c8c8c8;\n' +
+    '  --studio-editorHoverWidget-background: #f3f3f3;\n' +
+    '  --studio-editorHoverWidget-foreground: #1f1f1f;\n' +
+    '  --studio-editorHoverWidget-border: #c8c8c8;\n' +
+    '  --studio-panel-border: #e5e5e5;\n' +
+    '  --studio-textBlockQuote-background: #f3f3f3;\n' +
+    '  --studio-textCodeBlock-background: #f0f0f0;\n' +
+    '  --studio-button-secondaryBackground: #ededed;\n' +
+    '  --studio-button-secondaryForeground: #333333;\n' +
+    '  --studio-charts-blue: #005fb8;\n' +
+    '  --studio-charts-green: #16825d;\n' +
+    '  --studio-charts-purple: #652d90;\n' +
+    '  --studio-charts-yellow: #8f6100;\n' +
+    '  --studio-charts-red: #b5200d;\n' +
+    '  --studio-charts-orange: #a65e00;\n' +
+    '}\n' +
+    '\n' +
+    'html[data-sphinx-preview-theme-mode="cream"],\n' +
+    'html[data-sphinx-preview-theme-mode="cream"] body {\n' +
+    '  color-scheme: light;\n' +
+    '  --sphinx-preview-band-shadow: rgba(43, 42, 39, 0.2);\n' +
+    '  --sphinx-preview-scrollbar-thumb: #cfc5b2;\n' +
+    '  --sphinx-preview-scrollbar-hover: #a89d89;\n' +
+    '  --studio-editor-background: #f5f1e8;\n' +
+    '  --studio-editor-foreground: #2b2a27;\n' +
+    '  --studio-foreground: #2b2a27;\n' +
+    '  --studio-descriptionForeground: #5e5850;\n' +
+    '  --studio-textLink-foreground: #a14e32;\n' +
+    '  --studio-focusBorder: #b05a3c;\n' +
+    '  --studio-editor-findMatchHighlightBackground: #e6c36a80;\n' +
+    '  --studio-list-hoverBackground: rgba(43, 42, 39, 0.07);\n' +
+    '  --studio-widget-border: #d6cdbd;\n' +
+    '  --studio-editorWidget-background: #fbf8f1;\n' +
+    '  --studio-editorWidget-foreground: #2b2a27;\n' +
+    '  --studio-editorWidget-border: #d6cdbd;\n' +
+    '  --studio-dropdown-background: var(--studio-editorWidget-background);\n' +
+    '  --studio-dropdown-foreground: var(--studio-editor-foreground);\n' +
+    '  --studio-dropdown-border: var(--studio-editorWidget-border);\n' +
+    '  --studio-editorHoverWidget-background: #ede6da;\n' +
+    '  --studio-editorHoverWidget-foreground: #2b2a27;\n' +
+    '  --studio-editorHoverWidget-border: #d6cdbd;\n' +
+    '  --studio-panel-border: #e2dacb;\n' +
+    '  --studio-textBlockQuote-background: #efe9dd;\n' +
+    '  --studio-textCodeBlock-background: #ede6da;\n' +
+    '  --studio-icon-foreground: #4a463d;\n' +
+    '  --studio-toolbar-hoverBackground: rgba(43, 42, 39, 0.09);\n' +
+    '  --studio-input-background: #fbf8f1;\n' +
+    '  --studio-input-foreground: #2b2a27;\n' +
+    '  --studio-input-border: #cfc5b2;\n' +
+    '  --studio-button-background: #9a4a2a;\n' +
+    '  --studio-button-foreground: #ffffff;\n' +
+    '  --studio-button-secondaryBackground: #e8e0d2;\n' +
+    '  --studio-button-secondaryForeground: #3a372f;\n' +
+    '  --studio-errorForeground: #b3261e;\n' +
+    '  --sphinx-preview-issue-error-background: rgba(179, 38, 30, 0.12);\n' +
+    '  --sphinx-preview-issue-warning: var(--studio-charts-yellow);\n' +
+    '  --studio-charts-blue: #2f6690;\n' +
+    '  --studio-charts-green: #34703f;\n' +
+    '  --studio-charts-purple: #6b4a8a;\n' +
+    '  --studio-charts-yellow: #7d5500;\n' +
+    '  --studio-charts-red: #ae3a2a;\n'... 211775 more characters
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\export\htmlExport.test.js:325:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="en" data-sphinx-preview-width="fixed" data-sphinx-preview-theme="2">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>notes</title>\n<style data-studio-export-preview>\n\n:root,\nbody {\n}\n\n:root {\n  color-scheme: light dark;\n}\n\nbody {\n  background: var(--studio-editor-background, Canvas);\n  color: var(--studio-editor-foreground, CanvasText);\n  margin: 0;\n}\n\na {\n  color: var(--studio-textLink-foreground, LinkText);\n}\n\n:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {\n  outline: 2px solid var(--studio-focusBorder, Highlight);\n  outline-offset: 2px;\n}\n\n[data-sphinx-preview-status="success"] {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n/* Title and message on two lines on status pages and on every banner except the one-line pending one. */\n[data-sphinx-preview-status-page] [data-sphinx-preview-status] > strong,\n[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) > strong,\n[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n  display: block;\n}\n\n[data-sphinx-preview-status-page] [data-sphinx-preview-status-message],\n[data-sphinx-preview-status]:not([data-sphinx-preview-status="pending"]) [data-sphinx-preview-status-message] {\n  margin-block-start: 0.25em;\n}\n\n[data-sphinx-preview-current="true"] {\n  outline: 2px solid var(--studio-editor-findMatchHighlightBackground, Highlight);\n  outline-offset: 2px;\n}\n\n@media (forced-colors: active) {\n  :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible,\n  [data-sphinx-preview-current="true"] {\n    outline: 2px solid Highlight;\n  }\n}\n\n/* No transition at all (0s, not a tiny duration): with the default transition-property "all", a\n   tiny duration would still start a transition on every style change, a theme switch included. */\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    scroll-behavior: auto !important;\n    transition-duration: 0s !important;\n  }\n}\n\n:root {\n  --sphinx-preview-font: var(--studio-markdown-font-family, var(--studio-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, sans-serif));\n  --sphinx-preview-font-size: var(--studio-markdown-font-size, 14px);\n  --sphinx-preview-line-height: var(--studio-markdown-line-height, 1.6);\n  --sphinx-preview-content-max-width: 960px;\n  /* Set by the runtime (toolbar Zoom - / +); text and column scale together. */\n  --sphinx-preview-zoom: 1;\n  --sphinx-preview-zoomed-font-size: calc(var(--sphinx-preview-font-size) * var(--sphinx-preview-zoom, 1));\n  --sphinx-preview-column-width: calc(var(--sphinx-preview-content-max-width) * var(--sphinx-preview-zoom, 1));\n  --sphinx-preview-controls-height: 116px;\n  --sphinx-preview-content-gutter: clamp(16px, 8vw, 78px);\n  --sphinx-preview-diff-addition: var(--studio-charts-green, #2da44e);\n  --sphinx-preview-diff-deletion: var(--studio-charts-red, #cf222e);\n  --sphinx-preview-scrollbar-thumb: var(--studio-scrollbarSlider-background, rgba(128, 128, 128, 0.4));\n  --sphinx-preview-scrollbar-hover: var(--studio-scrollbarSlider-hoverBackground, rgba(128, 128, 128, 0.7));\n}\n\nbody {\n  --sphinx-preview-border: var(--studio-widget-border, var(--studio-panel-border, rgba(128, 128, 128, 0.35)));\n}\n\n* {\n  scrollbar-color: var(--sphinx-preview-scrollbar-thumb) var(--studio-editor-background, Canvas);\n}\n\n::-webkit-scrollbar {\n  width: 12px;\n  height: 12px;\n}\n\n::-webkit-scrollbar-track,\n::-webkit-scrollbar-corner {\n  background: var(--studio-editor-background, Canvas);\n}\n\n::-webkit-scrollbar-thumb {\n  background: var(--sphinx-preview-scrollbar-thumb);\n}\n\n::-webkit-scrollbar-thumb:hover {\n  background: var(--sphinx-preview-scrollbar-hover);\n}\n\nhtml[data-sphinx-preview-theme-mode="dark"],\nhtml[data-sphinx-preview-theme-mode="dark"] body {\n  color-scheme: dark;\n  --sphinx-preview-band-shadow: rgba(0, 0, 0, 0.6);\n  --sphinx-preview-scrollbar-thumb: #686868;\n  --sphinx-preview-scrollbar-hover: #9e9e9e;\n  --studio-editor-background: #1e1e1e;\n  --studio-editor-foreground: #d4d4d4;\n  --studio-foreground: #d4d4d4;\n  --studio-editorWidget-background: #252526;\n  --studio-editorWidget-foreground: #d4d4d4;\n  --studio-editorWidget-border: #454545;\n  --studio-dropdown-background: var(--studio-editorWidget-background);\n  --studio-dropdown-foreground: var(--studio-editor-foreground);\n  --studio-dropdown-border: var(--studio-editorWidget-border);\n  --studio-icon-foreground: #d4d4d4;\n  --studio-toolbar-hoverBackground: rgba(255, 255, 255, 0.1);\n  --studio-input-background: #3c3c3c;\n  --studio-input-foreground: #d4d4d4;\n  --studio-input-border: #454545;\n  --studio-button-background: #0e639c;\n  --studio-button-foreground: #ffffff;\n  --studio-errorForeground: #f48771;\n  --sphinx-preview-issue-error-background: rgba(244, 135, 113, 0.14);\n  --sphinx-preview-issue-warning: #cca700;\n  --studio-descriptionForeground: #a8a8a8;\n  --studio-textLink-foreground: #3794ff;\n  --studio-focusBorder: #007fd4;\n  --studio-editor-findMatchHighlightBackground: #ea5c0055;\n  --studio-list-hoverBackground: rgba(255, 255, 255, 0.1);\n  --studio-widget-border: #454545;\n  --studio-editorHoverWidget-background: #252526;\n  --studio-editorHoverWidget-foreground: #d4d4d4;\n  --studio-editorHoverWidget-border: #454545;\n  --studio-panel-border: #454545;\n  --studio-textBlockQuote-background: #292929;\n  --studio-textCodeBlock-background: #292929;\n  --studio-button-secondaryBackground: #3a3d41;\n  --studio-button-secondaryForeground: #d4d4d4;\n  --studio-charts-blue: #75beff;\n  --studio-charts-green: #89d185;\n  --studio-charts-purple: #d3a0ff;\n  --studio-charts-yellow: #e2c08d;\n  --studio-charts-red: #f48771;\n  --studio-charts-orange: #d18616;\n}\n\nhtml[data-sphinx-preview-theme-mode="white"],\nhtml[data-sphinx-preview-theme-mode="white"] body {\n  --sphinx-preview-band-shadow: rgba(0, 0, 0, 0.18);\n  color-scheme: light;\n  --sphinx-preview-scrollbar-thumb: #b3b3b3;\n  --sphinx-preview-scrollbar-hover: #808080;\n  --studio-editor-background: #ffffff;\n  --studio-editor-foreground: #1f1f1f;\n  --studio-foreground: #1f1f1f;\n  --studio-editorWidget-background: #f3f3f3;\n  --studio-editorWidget-foreground: #1f1f1f;\n  --studio-editorWidget-border: #c8c8c8;\n  --studio-dropdown-background: var(--studio-editorWidget-background);\n  --studio-dropdown-foreground: var(--studio-editor-foreground);\n  --studio-dropdown-border: var(--studio-editorWidget-border);\n  --studio-icon-foreground: #333333;\n  --studio-toolbar-hoverBackground: rgba(0, 0, 0, 0.08);\n  --studio-input-background: #ffffff;\n  --studio-input-foreground: #1f1f1f;\n  --studio-input-border: #c8c8c8;\n  --studio-button-background: #005fb8;\n  --studio-button-foreground: #ffffff;\n  --studio-errorForeground: #b5200d;\n  --sphinx-preview-issue-error-background: rgba(181, 32, 13, 0.1);\n  --sphinx-preview-issue-warning: var(--studio-charts-yellow);\n  --studio-descriptionForeground: #5f5f5f;\n  --studio-textLink-foreground: #006ab1;\n  --studio-focusBorder: #005fb8;\n  --studio-editor-findMatchHighlightBackground: #ffdf5d80;\n  --studio-list-hoverBackground: rgba(0, 0, 0, 0.08);\n  --studio-widget-border: #c8c8c8;\n  --studio-editorHoverWidget-background: #f3f3f3;\n  --studio-editorHoverWidget-foreground: #1f1f1f;\n  --studio-editorHoverWidget-border: #c8c8c8;\n  --studio-panel-border: #e5e5e5;\n  --studio-textBlockQuote-background: #f3f3f3;\n  --studio-textCodeBlock-background: #f0f0f0;\n  --studio-button-secondaryBackground: #ededed;\n  --studio-button-secondaryForeground: #333333;\n  --studio-charts-blue: #005fb8;\n  --studio-charts-green: #16825d;\n  --studio-charts-purple: #652d90;\n  --studio-charts-yellow: #8f6100;\n  --studio-charts-red: #b5200d;\n  --studio-charts-orange: #a65e00;\n}\n\nhtml[data-sphinx-preview-theme-mode="cream"],\nhtml[data-sphinx-preview-theme-mode="cream"] body {\n  color-scheme: light;\n  --sphinx-preview-band-shadow: rgba(43, 42, 39, 0.2);\n  --sphinx-preview-scrollbar-thumb: #cfc5b2;\n  --sphinx-preview-scrollbar-hover: #a89d89;\n  --studio-editor-background: #f5f1e8;\n  --studio-editor-foreground: #2b2a27;\n  --studio-foreground: #2b2a27;\n  --studio-descriptionForeground: #5e5850;\n  --studio-textLink-foreground: #a14e32;\n  --studio-focusBorder: #b05a3c;\n  --studio-editor-findMatchHighlightBackground: #e6c36a80;\n  --studio-list-hoverBackground: rgba(43, 42, 39, 0.07);\n  --studio-widget-border: #d6cdbd;\n  --studio-editorWidget-background: #fbf8f1;\n  --studio-editorWidget-foreground: #2b2a27;\n  --studio-editorWidget-border: #d6cdbd;\n  --studio-dropdown-background: var(--studio-editorWidget-background);\n  --studio-dropdown-foreground: var(--studio-editor-foreground);\n  --studio-dropdown-border: var(--studio-editorWidget-border);\n  --studio-editorHoverWidget-background: #ede6da;\n  --studio-editorHoverWidget-foreground: #2b2a27;\n  --studio-editorHoverWidget-border: #d6cdbd;\n  --studio-panel-border: #e2dacb;\n  --studio-textBlockQuote-background: #efe9dd;\n  --studio-textCodeBlock-background: #ede6da;\n  --studio-icon-foreground: #4a463d;\n  --studio-toolbar-hoverBackground: rgba(43, 42, 39, 0.09);\n  --studio-input-background: #fbf8f1;\n  --studio-input-foreground: #2b2a27;\n  --studio-input-border: #cfc5b2;\n  --studio-button-background: #9a4a2a;\n  --studio-button-foreground: #ffffff;\n  --studio-button-secondaryBackground: #e8e0d2;\n  --studio-button-secondaryForeground: #3a372f;\n  --studio-errorForeground: #b3261e;\n  --sphinx-preview-issue-error-background: rgba(179, 38, 30, 0.12);\n  --sphinx-preview-issue-warning: var(--studio-charts-yellow);\n  --studio-charts-blue: #2f6690;\n  --studio-charts-green: #34703f;\n  --studio-charts-purple: #6b4a8a;\n  --studio-charts-yellow: #7d5500;\n  --studio-charts-red: #ae3a2a;\n'... 211775 more characters,
+    expected: /java\s*script|javascript/iu,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at out\test\core\frontmatter\schemaRefBoundary.test.js:96:22
+✖ a reference that climbs out of the schema folder is not read: the node is a reference to the schema root and one warning row names it (11.9364ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   properties: {
+  +     OUTSIDE_SECRET_MARKER: {
+  +       type: 'string'
+  +     }
+  +   },
+  +   type: 'object'
+  -   '$ref': '#'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\frontmatter\schemaRefBoundary.test.js:100:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { type: 'object', properties: { OUTSIDE_SECRET_MARKER: [Object] } },
+    expected: { '$ref': '#' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\frontmatter\schemaRefBoundary.test.js:110:22
+✖ an absolute reference is refused, with or without an extension, and a missing absolute target too (9.6277ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\gaeta\AppData\Local\Temp\okf-schema-ref-VT5l2w\x.yaml
+  + actual - expected
+  
+    {
+  +   properties: {
+  +     OUTSIDE_SECRET_MARKER: {
+  +       type: 'string'
+  +     }
+  +   },
+  +   type: 'object'
+  -   '$ref': '#'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\frontmatter\schemaRefBoundary.test.js:119:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { type: 'object', properties: { OUTSIDE_SECRET_MARKER: [Object] } },
+    expected: { '$ref': '#' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\frontmatter\schemaRefBoundary.test.js:130:22
+✖ a sibling folder whose name starts like the schema folder is outside it (5.2171ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   properties: {
+  +     OUTSIDE_SECRET_MARKER: {
+  +       type: 'string'
+  +     }
+  +   },
+  +   type: 'object'
+  -   '$ref': '#'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\frontmatter\schemaRefBoundary.test.js:137:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { type: 'object', properties: { OUTSIDE_SECRET_MARKER: [Object] } },
+    expected: { '$ref': '#' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\frontmatter\schemaRefBoundary.test.js:146:22
+✖ a symbolic link in the schema folder that points outside it is refused, for a file and for a folder (10.0318ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   properties: {
+  +     OUTSIDE_SECRET_MARKER: {
+  +       type: 'string'
+  +     }
+  +   },
+  +   type: 'object'
+  -   '$ref': '#'
+    }
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\frontmatter\schemaRefBoundary.test.js:156:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { type: 'object', properties: { OUTSIDE_SECRET_MARKER: [Object] } },
+    expected: { '$ref': '#' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\frontmatter\schemaRefBoundary.test.js:199:22
+✖ a second analysis of the same document still shows the row: the refusal is cached with the resolved schema (5.9147ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'Schema reference "../../x.yaml" leaves the schema folder and was not read.'
+  - ]
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\frontmatter\schemaRefBoundary.test.js:205:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'Schema reference "../../x.yaml" leaves the schema folder and was not read.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\preview\previewStatus.test.js:12:22
+✖ a dollar sign in a diagnostic stays text: the page keeps one copy of its scripts and grows by the status markup only (1.7559ms)
+  AssertionError [ERR_ASSERTION]: the page grows by the status markup only
+  
+  1122 !== 789
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\preview\previewStatus.test.js:22:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1122,
+    expected: 789,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\preview\previewStatus.test.js:33:22
+✖ a second status replaces the first one and a page with no body gets the markup at its end (6.6629ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    ok(twice.includes("failed $'"))
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\preview\previewStatus.test.js:37:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlEngine.test.js:121:22
+✖ the pipeline hands restricted reads to the JAR renderer: a relative JAR path is refused only for a file outside a workspace folder (3.4128ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The PlantUML JAR path "tools\/not-there\.jar" is relative/u. Input:
+  
+  'The PlantUML JAR could not be found: C:\\Users\\gaeta\\Projets\\markdown-okf-schema-studio.worktrees\\c578-base\\tools\\not-there.jar'
+  
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlEngine.test.js:138:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The PlantUML JAR could not be found: C:\\Users\\gaeta\\Projets\\markdown-okf-schema-studio.worktrees\\c578-base\\tools\\not-there.jar',
+    expected: /The PlantUML JAR path "tools\/not-there\.jar" is relative/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:179:22
+✖ an include behind a block comment, a line continuation or a lone CR is checked, inside or outside (5.9973ms)
+  AssertionError [ERR_ASSERTION]: block comment, one line
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:181:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:180:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:191:22
+✖ an include name with a # is checked cut at the last ! only (7.3753ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /outside the workspace folder/u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:193:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:202:22
+✖ an object-like !define path is replaced in an include, in the same file and in an included file read earlier (6.5055ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /outside the workspace folder/u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:204:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:203:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:218:22
+✖ an include that uses a !define with parameters, a !definelong or a redefined word is refused as computed, even inside (6.2692ms)
+  AssertionError [ERR_ASSERTION]: parameters
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:220:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:219:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /is computed and cannot be checked/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:230:22
+✖ %load_json, !theme from and <img:> read files that are checked like an include (5.0576ms)
+  AssertionError [ERR_ASSERTION]: !$data = %load_json("../outside.json")
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:241:20
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:231:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:269:22
+✖ an included file is checked again when a definition changed since it was read (11.0345ms)
+  AssertionError [ERR_ASSERTION]: the word was undefined at the first read, and means the parent folder at the second
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:272:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:270:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:285:22
+✖ a definition inside a block comment is not a definition, and an include inside one is still checked (7.2793ms)
+  AssertionError [ERR_ASSERTION]: two real definitions are still refused
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:290:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:286:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /is computed and cannot be checked/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:296:22
+✖ a URL is passed through, data: included, and a file: URL is refused as computed (5.7225ms)
+  AssertionError [ERR_ASSERTION]: !include data:text/plain,hello
+  + actual - expected
+  
+  + 'PlantUML include "data:text/plain,hello" is outside the workspace folder and was not read.'
+  - undefined
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:306:20
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:297:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'PlantUML include "data:text/plain,hello" is outside the workspace folder and was not read.',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:315:22
+✖ a long hostile line is checked in linear time (11.8627ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /outside the workspace folder/u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:344:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:316:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:359:22
+✖ an include tree 9 files deep is refused, one 8 deep is checked whole (33.1741ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:365:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:360:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:370:22
+✖ 65 distinct included files are refused, 64 are checked, and a file read twice counts once (263.6946ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:379:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:371:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:383:22
+✖ a file read again after a changed definition counts once against the 64 files, and the scans are bounded (209.3741ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:388:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:384:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:398:22
+✖ a file that uses a word before defining it is scanned again on the next include (6.9375ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /outside the workspace folder/u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:402:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:399:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /outside the workspace folder/u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:407:22
+✖ the characters scanned in one diagram are capped, and the worst case stays fast (1507.8703ms)
+  AssertionError [ERR_ASSERTION]: past the cap the diagram is refused
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:413:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:408:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:418:22
+✖ an included file over 5 MiB or one that cannot be read is refused, and a missing one is left to the JAR (12.5501ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:423:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:419:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /could not be checked \(too many, too deep or too large\); the diagram was not drawn\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:439:22
+✖ a diagram whose includes cannot all be checked shows the message, reports a warning and starts no process (20.6109ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rendered'
+  - 'error'
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:444:16
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:440:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rendered',
+    expected: 'error',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:471:22
+✖ with restricted reads an include in a dot-folder is refused, and the same include is read without them (7.2523ms)
+  AssertionError [ERR_ASSERTION]: the wording of the built-in engine
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:477:20
+      at async withHome (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:457:9)
+      at async C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:475:9
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:472:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /PlantUML file \.aws\/credentials\.puml could not be read\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlJarIncludes.test.js:486:22
+✖ with restricted reads any include is refused when the document's folder is the home folder (5.7832ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /PlantUML file inside\.puml could not be read\./u. Input:
+  
+  ''
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:489:20
+      at async withHome (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:457:9)
+      at async C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:488:9
+      at async withFixture (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:172:9)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlJarIncludes.test.js:487:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /PlantUML file inside\.puml could not be read\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlRenderer.test.js:333:22
+✖ a bare program name is looked up on the PATH only, in order, as the spawn does (0.2693ms)
+  TypeError [Error]: (0 , plantUmlRenderer_1.resolveCommandOnPath) is not a function
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:336:68)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\core\render\plantUmlRenderer.test.js:348:22
+✖ with restricted reads on Windows a bare java or plantuml is the one found on the PATH, or none is started (3.3273ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'java'
+  - 'C:\\Tools\\java.exe'
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:357:16
+      at async withWorkspace (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:55:16)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:349:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'java',
+    expected: 'C:\\Tools\\java.exe',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlRenderer.test.js:381:22
+✖ with restricted reads a relative JAR or executable path is refused and no process is started (1.9065ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The PlantUML JAR path "tools\/plantuml\.jar" is relative; a file outside a workspace folder needs an absolute markdownOkfSchemaStudio\.plantuml\.jarPath\./u. Input:
+  
+  'The PlantUML JAR could not be found: C:\\Users\\gaeta\\AppData\\Local\\Temp\\markdown-okf-plantuml-test-ztpx8H\\tools\\plantuml.jar'
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:395:20
+      at async withWorkspace (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:55:16)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:382:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The PlantUML JAR could not be found: C:\\Users\\gaeta\\AppData\\Local\\Temp\\markdown-okf-plantuml-test-ztpx8H\\tools\\plantuml.jar',
+    expected: /The PlantUML JAR path "tools\/plantuml\.jar" is relative; a file outside a workspace folder needs an absolute markdownOkfSchemaStudio\.plantuml\.jarPath\./u,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at out\test\core\render\plantUmlRenderer.test.js:412:22
+✖ with restricted reads the JAR is given the include rules of the built-in engine (6.2846ms)
+  AssertionError [ERR_ASSERTION]: true
+  
+  1 !== 0
+  
+      at C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:423:20
+      at async withWorkspace (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:55:16)
+      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\core\render\plantUmlRenderer.test.js:413:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at out\test\node-services\schemaFiles.test.js:93:22
+✖ realpath gives the real path of a file and of a link, and undefined for a missing path (2.5671ms)
+  TypeError [Error]: schemaFiles_1.nodeSchemaFiles.realpath is not a function
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\node-services\schemaFiles.test.js:100:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at out\test\security\trustReq.pageBuild.requirements.test.js:366:22
+✖ a diagnostic whose text holds a dollar sign is shown as written, once, at the start of the body (7.8637ms)
+  AssertionError [ERR_ASSERTION]: Notebook output #tbl:$' is only available in a full project build. is shown as written
+      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\c578-base\out\test\security\trustReq.pageBuild.requirements.test.js:375:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
