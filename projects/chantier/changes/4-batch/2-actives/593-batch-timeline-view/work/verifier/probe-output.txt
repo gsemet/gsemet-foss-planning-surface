@@ -1,0 +1,86 @@
+INFO: board started on http://127.0.0.1:<port>, clock 2026-06-18T12:30:00Z
+INFO: [desktop] tabs: ['Kanban', 'Graph', 'Timeline', 'Gantt', 'Time cards']
+PASS: [desktop] five tabs, Timeline right after Graph
+PASS: [desktop] page does not scroll sideways (scrollWidth, innerWidth, body): [1400, 1400, 1400]
+PASS: [desktop] opens on the right end (scrollLeft, clientWidth, scrollWidth): [1392, 686, 2078]
+PASS: [desktop] now -> chip hidden at now
+PASS: [desktop]: 39 blocks; every shown text is a whole form that fits (bad: []); forms seen: ['2 h 36', '4', '50 min', '7 min', 'CI', 'Cdr', 'Coder r1', 'Coder r2', 'Driver', 'Inspector', 'Verifier', 'r2', 'r3']
+INFO: [desktop]: 5 blocks show no text, widths [4, 4, 6, 6, 15]
+PASS: [desktop]: every block has a title (read-out text); sample: CR-141 · Driver · 07:55 → 08:03 · 8 min
+INFO: [desktop] pauses: [{'fold': True, 'w': 150, 'text': 'paused 2 h 00 · 09:15 → 11:15', 'title': 'Batch paused Jun 18 09:15 → Jun 18 11:15 · 2 h 00'}, {'fold': False, 'w': 240, 'text': 'paused 20 min · 11:50 → 12:10', 'title': 'Batch paused Jun 18 11:50 → Jun 18 12:10 · 20 min'}]
+PASS: [desktop] the 2 h pause is folded to a 150 px band; the 20 min one keeps its real width ([240] px, 20 min x 12 = 240)
+PASS: [desktop] pause band is hatched: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 5px, rg
+INFO: [desktop] head offsets from the box's left edge at scrollLeft=800: [{'name': 'Foreman', 'left': 5, 'inView': True}, {'name': 'CR-141Order totals use the tax', 'left': 5, 'inView': True}, {'name': 'CR-142The cart keeps its items', 'left': 5, 'inView': True}, {'name': 'CR-143Product search ranks in-', 'left': 5, 'inView': True}, {'name': 'CR-146Move the payment provide', 'left': 5, 'inView': True}, {'name': 'Stack driver', 'left': 25, 'inView': True}, {'name': 'CR-145The checkout page shows ', 'left': 393, 'inView': True}, {'name': 'CR-144Payment webhooks retry w', 'left': 571, 'inView': True}, {'name': 'QA driverO-1', 'left': 871, 'inView': True}, {'name': 'CR-149Fix: stock goes negative', 'left': 895, 'inView': True}, {'name': 'CR-147Export the orders list a', 'left': 895, 'inView': True}]
+PASS: [desktop] lane heads hold at the left edge when scrolled (5 of 11 within 12 px of the edge)
+PASS: [desktop] now -> chip appears once scrolled back
+PASS: [desktop] the chip returns to now and hides: [1392, 686, 2078]
+PASS: [desktop] click on the running block fills the read-out: 'Stack driver · Run · 11:40 → now · 50 min'
+PASS: [desktop] read-out is aria-live polite
+PASS: [desktop] multi-step block read-out: "Stack driver · Run · 09:02 → 11:38 · 2 h 36 · The end is when the steering session cleared the agent, which can be later than the agent's own end."
+PASS: [desktop] one tab stop among 47 blocks and heads: 1
+PASS: [desktop] Tab from the tab bar reaches the view (focus trail: [['blk', 1, 'tlb-4-0-0']])
+PASS: [desktop] arrow keys move between blocks and heads: tlb-4-0-0 -> tlb-4-1-0 -> tlb-5-0-2 -> tlb-5-0-1
+INFO: [desktop] read-out after focus moves: 'Stack driver · Run · 11:40 → now · 50 min'
+INFO: [desktop] focus ring style of the focused item (blk): ['solid', '2px', 'rgb(29, 92, 99)', 'none']
+INFO: [desktop] after one more Tab, focus is on: <a class="card card-clamp card-draft prc" href="https://github.com/example/shop-api/pull/17" target="_blank" rel="noopener" title="open the PR"><div class="card-top"><span class="tag pri-2-actives">2-actives</span><b cla
+PASS: [desktop] one more Tab leaves the view (one tab stop)
+PASS: [desktop] CR heads are links (data-open=c:CR-141)
+PASS: [desktop] the running block's point pulses (motion allowed): ['tl-pulse', '2.4s']
+FAIL: [desktop] running block has square right corners: ['4px', '4px']
+INFO: [desktop] count chips: ['7/11']; tooltips ['7 of the 11 runs started since 07:55 have returned']
+INFO: [desktop] wait words: ['waited 9 min', 'waiting 31 min', 'waiting 24 min', 'waiting 18 min']; badges ['merged', 'ready to merge', 'ready to merge', 'blocked', 'ready to merge']
+INFO: [desktop] curves: 18, return points 7
+INFO: [desktop] lane classes: ['lane lead l0', 'lane l1', 'lane l2', 'lane l3', 'lane l4', 'lane l5', 'lane l6', 'lane l1', 'lane l2', 'lane l3', 'lane l4']
+INFO: [desktop] rendered DOM carries 85 style attributes (data-vars are set through the CSSOM, which reflects there); the source check is in verify.md
+PASS: [desktop] hover on a lane lights its curves, others dimmed: [2, True]
+INFO: [desktop] default tab with no t= (fresh context storage as it is): Timeline
+PASS: [desktop] Graph tab still renders
+PASS: [desktop] no page or console errors: []
+PASS: [desktop] prefers-reduced-motion: no pulse: ['none', '0s']
+INFO: [desktop] fresh device, no t=: open tab is 'Kanban'
+PASS: [desktop] closed batch (mobile-app batch-02): no timeline drawn, .tl count 0
+INFO: [desktop] closed batch text around the tab: "Merged | 2/2 | of 2 CRs | Dropped | 0 | cancelled | Rounds | 4 | all CRs together | Spent | $16.25 | of $40.00 | Dependencies from the archived CR folders only: those set during the batch were not kept. | Kanban | Graph | Timeline | Gantt | Time cards | This batch's record keeps no times."
+INFO: [phone] tabs: ['Kanban', 'Graph', 'Timeline', 'Gantt', 'Time cards']
+PASS: [phone] five tabs, Timeline right after Graph
+PASS: [phone] page does not scroll sideways (scrollWidth, innerWidth, body): [390, 390, 390]
+PASS: [phone] opens on the right end (scrollLeft, clientWidth, scrollWidth): [1714, 364, 2078]
+PASS: [phone] now -> chip hidden at now
+PASS: [phone]: 39 blocks; every shown text is a whole form that fits (bad: []); forms seen: ['2 h 36', '4', '50 min', '7 min', 'CI', 'Cdr', 'Coder r1', 'Coder r2', 'Driver', 'Inspector', 'Verifier', 'r2', 'r3']
+INFO: [phone]: 5 blocks show no text, widths [4, 4, 6, 6, 15]
+PASS: [phone]: every block has a title (read-out text); sample: CR-141 · Driver · 07:55 → 08:03 · 8 min
+INFO: [phone] pauses: [{'fold': True, 'w': 150, 'text': 'paused 2 h 00 · 09:15 → 11:15', 'title': 'Batch paused Jun 18 09:15 → Jun 18 11:15 · 2 h 00'}, {'fold': False, 'w': 240, 'text': 'paused 20 min · 11:50 → 12:10', 'title': 'Batch paused Jun 18 11:50 → Jun 18 12:10 · 20 min'}]
+PASS: [phone] the 2 h pause is folded to a 150 px band; the 20 min one keeps its real width ([240] px, 20 min x 12 = 240)
+PASS: [phone] pause band is hatched: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 5px, rg
+INFO: [phone] head offsets from the box's left edge at scrollLeft=961: [{'name': 'Foreman', 'left': 5, 'inView': True}, {'name': 'CR-141Order totals use the tax', 'left': 5, 'inView': True}, {'name': 'CR-142The cart keeps its items', 'left': 5, 'inView': True}, {'name': 'CR-143Product search ranks in-', 'left': 5, 'inView': True}, {'name': 'CR-146Move the payment provide', 'left': 5, 'inView': True}, {'name': 'Stack driver', 'left': 5, 'inView': True}, {'name': 'CR-145The checkout page shows ', 'left': 232, 'inView': True}, {'name': 'CR-144Payment webhooks retry w', 'left': 410, 'inView': True}, {'name': 'QA driverO-1', 'left': 710, 'inView': True}, {'name': 'CR-149Fix: stock goes negative', 'left': 734, 'inView': True}, {'name': 'CR-147Export the orders list a', 'left': 734, 'inView': True}]
+PASS: [phone] lane heads hold at the left edge when scrolled (6 of 11 within 12 px of the edge)
+PASS: [phone] now -> chip appears once scrolled back
+PASS: [phone] the chip returns to now and hides: [1714, 364, 2078]
+PASS: [phone] click on the running block fills the read-out: 'Stack driver · Run · 11:40 → now · 50 min'
+PASS: [phone] read-out is aria-live polite
+PASS: [phone] multi-step block read-out: "Stack driver · Run · 09:02 → 11:38 · 2 h 36 · The end is when the steering session cleared the agent, which can be later than the agent's own end."
+PASS: [phone] one tab stop among 47 blocks and heads: 1
+PASS: [phone] Tab from the tab bar reaches the view (focus trail: [['blk', 1, 'tlb-4-0-0']])
+PASS: [phone] arrow keys move between blocks and heads: tlb-4-0-0 -> tlb-4-1-0 -> tlh-5 -> tlb-4-1-0
+INFO: [phone] read-out after focus moves: 'Stack driver · Run · 11:40 → now · 50 min'
+INFO: [phone] focus ring style of the focused item (blk run): ['solid', '2px', 'rgb(29, 92, 99)', 'none']
+INFO: [phone] after one more Tab, focus is on: <button type="button" class="tag off tl-jump" data-key="tl-jump">now →</button>
+FAIL: [phone] one more Tab leaves the view (one tab stop)
+PASS: [phone] CR heads are links (data-open=c:CR-141)
+PASS: [phone] the running block's point pulses (motion allowed): ['tl-pulse', '2.4s']
+FAIL: [phone] running block has square right corners: ['4px', '4px']
+INFO: [phone] count chips: ['7/11']; tooltips ['7 of the 11 runs started since 07:55 have returned']
+INFO: [phone] wait words: ['waited 9 min', 'waiting 31 min', 'waiting 24 min', 'waiting 18 min']; badges ['merged', 'ready to merge', 'ready to merge', 'blocked', 'ready to merge']
+INFO: [phone] curves: 18, return points 7
+INFO: [phone] lane classes: ['lane lead l0', 'lane l1', 'lane l2', 'lane l3', 'lane l4', 'lane l5', 'lane l6', 'lane l1', 'lane l2', 'lane l3', 'lane l4']
+INFO: [phone] rendered DOM carries 85 style attributes (data-vars are set through the CSSOM, which reflects there); the source check is in verify.md
+PASS: [phone] hover on a lane lights its curves, others dimmed: [2, True]
+INFO: [phone] default tab with no t= (fresh context storage as it is): Timeline
+PASS: [phone] Graph tab still renders
+PASS: [phone] no page or console errors: []
+PASS: [phone] prefers-reduced-motion: no pulse: ['none', '0s']
+INFO: [phone] fresh device, no t=: open tab is 'Graph'
+PASS: [phone 390px] tab bar overflow-x auto, five tabs fit, page does not scroll (scrollW, clientW, overflow-x, docW, innerW): [366, 366, 'auto', 390, 390]
+PASS: [phone 320px] tab bar scrolls sideways, page does not (scrollW, clientW, docW, innerW): [335, 296, 320, 320]
+PASS: [phone] the open Timeline tab is brought into view in the bar: [True, True]
+PASS: [phone] closed batch (mobile-app batch-02): no timeline drawn, .tl count 0
+INFO: [phone] closed batch text around the tab: "Merged | 2/2 | Dropped | 0 | Rounds | 4 | Spent | $16.25 | Dependencies from the archived CR folders only: those set during the batch were not kept. | Kanban | Graph | Timeline | Gantt | Time cards | This batch's record keeps no times."
