@@ -36,7 +36,7 @@ Grade: 2. Shared export, status, PlantUML and schema-resolution code; a revert r
 - [x] New or changed tests (they fail on the previous code, except the page-build guards for the splices, which pass there)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 88b30b7f (15 steps); CI static, static-windows and security pass at 6aa9099c
+- [x] Local gates: `just check` (15 steps) and `just preflight` (static and security stages) passed locally before the rebase onto the latest main; CI static, static-windows and security pass at fcdbd9c
 - [x] Review
 - [x] CI green
 
