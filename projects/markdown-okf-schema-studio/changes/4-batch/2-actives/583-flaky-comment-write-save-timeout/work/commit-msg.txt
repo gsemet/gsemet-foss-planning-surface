@@ -1,7 +1,3 @@
-test: stop the comment save step from failing at random
-
-The integration step that saves commented documents could time out on CI
-because an open preview took the focus back before the save command ran,
-so pull requests and releases were blocked at random.
+docs: name the pull request in the changelog line of the save step fix
 
 Assisted-by: Claude:Sonnet-5.5
