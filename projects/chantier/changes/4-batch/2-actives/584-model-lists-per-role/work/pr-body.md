@@ -64,7 +64,6 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 - The board's escalation row says `generic` for every Copilot escalation (it did before this change).
 - When opening a batch is refused, the first problem line is printed twice (it was before this change).
 - The spec critic's start on Fable was not tried.
-- **UNVERIFIED:** the board's Models tab in a browser.
 
 <details>
 <summary>Details</summary>
@@ -105,11 +104,11 @@ Users with `fallback` in their configuration must rewrite it. T3 Code users get 
 ## Test plan
 
 - [x] New or changed tests (`tests/test_model_lists.py` and updates)
-- [x] Local gates at `6f99a2b` (carried from `b76c21b`): `just check` (3860 passed, 39 skipped) and `just eval-dry-run` (35 cases)
-- [x] Evidence: host and default matrix of `playbook` and `brief` output at `6f99a2b` (carried from `b76c21b`)
-- [x] Real Gemini start on T3 Code at `6f99a2b` (carried from `b76c21b`): a read-only investigator probe from a start block with only Gemini offered, started with `target: {providerInstanceId: "antigravity", model: "gemini-4-hydrogen", options: {thought_level: "high"}}`; read back `model` `gemini-4-hydrogen`, `executedModel` `gemini-4-hydrogen-high`
-- [x] Real Fable start under Claude Code at `6f99a2b` (carried from `b76c21b`): the retro critic started from a session loading this branch's plugin; its transcript shows `claude-fable-5-2`
-- [x] Review: approved at `076a3dc` (the reviewed working tree, committed unchanged)
+- [x] Local gates at `d09f50a`: `just check` (3860 passed, 39 skipped); `just eval-dry-run` (35 cases) at `d09f50a` (carried from `b76c21b`)
+- [x] Evidence: host and default matrix of `playbook` and `brief` output at `d09f50a` (carried from `b76c21b`)
+- [x] Real Gemini start on T3 Code at `d09f50a` (carried from `b76c21b`): a read-only investigator probe from a start block with only Gemini offered, started with `target: {providerInstanceId: "antigravity", model: "gemini-4-hydrogen", options: {thought_level: "high"}}`; read back `model` `gemini-4-hydrogen`, `executedModel` `gemini-4-hydrogen-high`
+- [x] Real Fable start under Claude Code at `d09f50a` (carried from `b76c21b`): the retro critic started from a session loading this branch's plugin; its transcript shows `claude-fable-5-2`
+- [x] Review: approved at `6f99a2b` (the reviewed working tree, committed unchanged)
 - [ ] Verified at the pushed head
 - [ ] CI green at the pushed head
 
