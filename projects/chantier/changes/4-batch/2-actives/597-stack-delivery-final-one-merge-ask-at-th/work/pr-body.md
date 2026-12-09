@@ -13,7 +13,7 @@ For a stack batch, the user can choose when they are asked to merge. The default
 
 ### `status --refresh` of one prepared stack batch
 
-## continuous-stack (the default)
+#### continuous-stack (the default)
 
 ```text
 shape stack: next parallel until 2 ready with a PR; stack driver: none; native stack: absent; alone asks: allowed for CR-101 only
@@ -22,7 +22,7 @@ stack delivery: continuous-stack (asked as the mergeable part grows)
 stack: CR-101 handed back ready-to-merge, no ask yet (`asks "ready-to-merge CR-101 …"`)
 ```
 
-## final
+#### final
 
 ```text
 shape stack: next parallel until 2 ready with a PR; stack driver: none; native stack: absent; alone asks: held until the stack's one ask; delivery: final
@@ -57,9 +57,9 @@ Users who say nothing see no change. Users who pick `final` get one merge ask at
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): `tests/test_stack_final.py`
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
+- [ ] Local gates: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `0001390` (carried from the round-2 pass over a clean rebase onto main)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
