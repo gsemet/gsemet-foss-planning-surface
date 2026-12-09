@@ -11,6 +11,18 @@ In a stack batch, a ready PR sitting on the default branch behind other changes'
 - The shape line reads `alone asks: through the stack's ask` where it read `refused`.
 - Six help topics (`stack`, `stack-outside`, `stack-asks`, `merge-stack-ready`, `merge-series-stack`, `stack-checks`) say the same, briefly.
 
+A prepared stack batch with one ready change behind two drafts, before and after the ask (at `d984309`):
+
+```text
+$ next
+due: CR-102 ready to merge, no stack yet, no ask yet (`asks "stack-ready-to-merge CR-102 https://github.com/o/r/pull/2"`)
+
+$ status
+stack: CR-102 ready to merge, no stack yet, no ask yet (`asks "stack-ready-to-merge CR-102 https://github.com/o/r/pull/2"`)
+
+(after the ask)  next: nothing due: wait; status: no `stack:` line
+```
+
 ## Blast radius
 
 Grade: 1. It only changes what `next`, `status` and `judge` print and which asks are counted as sent; nothing is merged, recorded or pushed differently, and the refusal of a plain `ready-to-merge` for a change that is not alone is untouched. A `git revert` restores the previous behaviour.
@@ -21,7 +33,8 @@ Grade: 1. It only changes what `next`, `status` and `judge` print and which asks
 
 ## Known gaps
 
-- **UNVERIFIED:** the check added to `scenario/run_scenario.py` (the `status` flag before and after the lone ask) has not run yet; the long gate is to run it.
+- The local Windows long gate was not run on this PR: the pipeline's `scenario (ubuntu-latest)` job is green at `d984309`, and a stack batch's Windows run belongs to the change on top of the stack.
+- After the one-PR ask is recorded, `judge <cr>` still prints `no ask:`; `next` and `status` stop listing the change.
 - The `final` delivery (one merge ask at the end) is a separate change; here `continuous-stack` is the only delivery and records no word.
 - A shrunk stack whose last change keeps its `stacked` mark, so that a plain `ready-to-merge` is refused, is left as it is; only its short-form ask now counts as named.
 
@@ -48,12 +61,12 @@ The steering session is told, in `next` and `status`, when a ready PR is owed an
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test_stack_first_ready.py` (17 cases of `next`, `status`, re-listing, names, the short form in `grown`, `judge`), `test_stack_shape.py`, `test_help_topics.py`
-- [ ] Local gates at `d984309`: None: the PR's CI is the pre-push gate (the Coder ran the fast gate, `just check-changed`, on the round's files: pass)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_stack_first_ready.py` (26 cases of `next`, `status`, re-listing, names, the short form in `grown`, `judge`), `test_stack_shape.py`, `test_help_topics.py`
+- [x] Local gates at `d984309`: None: the PR's CI is the pre-push gate (the Coder ran the fast gate, `just check-changed`, on the round's files: pass)
+- [x] Evidence: before the ask and after it, at `d984309` (the output above)
 - [x] Review: approved at `d984309` (carried from `4e31f65`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `d984309`
+- [x] CI green at `d984309`: checks on Ubuntu and Windows, both dry-runs and the Ubuntu scenario pass; the two macOS checks were still queued when this was written
 
 </details>
 

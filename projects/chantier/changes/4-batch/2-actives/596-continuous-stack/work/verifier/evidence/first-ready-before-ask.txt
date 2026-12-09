@@ -1,0 +1,17 @@
+$ next --epoch 1
+due: CR-102 ready to merge, no stack yet, no ask yet (`asks "stack-ready-to-merge CR-102 https://github.com/o/r/pull/2"`)
+
+$ status (stack: line)
+CR-101 working r0/3 https://github.com/o/r/pull/1 | long gate - | no Driver recorded | -
+CR-102 ready to merge r0/3 https://github.com/o/r/pull/2 | long gate - | -
+CR-103 working r0/3 https://github.com/o/r/pull/3 | long gate - | no Driver recorded | -
+handed back: 🟢 ready to merge CR-102 beta-two https://github.com/o/r/pull/2 | `help merge`
+stack: CR-102 ready to merge, no stack yet, no ask yet (`asks "stack-ready-to-merge CR-102 https://github.com/o/r/pull/2"`)
+
+$ status --refresh (shape line)
+shape stack: next parallel until 2 ready with a PR; stack driver: none; native stack: absent; alone asks: through the stack's ask
+
+$ judge CR-102 --epoch 1 --local-gate
+no ask: CR-102 is in batch-01's stack, not alone (open: CR-101, CR-103) and no stack stands; it is asked now as a one-PR stack ask: `asks "stack-ready-to-merge CR-102 https://github.com/o/r/pull/2"`
+for the stack's ask: CR-102=https://github.com/o/r/pull/2
+local gate CR-102: not run (no head recorded)

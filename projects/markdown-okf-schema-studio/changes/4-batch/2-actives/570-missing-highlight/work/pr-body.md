@@ -44,9 +44,9 @@ Grade: 1. Tests and a requirement only; a plain `git revert` restores the previo
 - [x] New or changed tests (they fail on the previous code): proved only that they can fail: emptying the
       phrasing-parent set in `convertThreadMarkers` makes 7 of the 36 tests of the two files fail. They pass
       on the unchanged code, which is the point of this PR.
-- [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-227 updated, markers in tests, `just requirements-update`
+- [x] Requirements: SwRS-MDOKFSTUDIO-REVIEW-227 (S1) updated, `@tests_req` markers in the new tests, no source file changed so no `@implements_req` moves, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
+- [x] Local gates: `just check` passes at 458cdc39 (unit, contracts, security, requirements lint included); the 3 touched test files: 53 tests, 0 skipped.
 - [ ] Review
 - [ ] CI green
 
@@ -61,3 +61,5 @@ Grade: 1. Tests and a requirement only; a plain `git revert` restores the previo
 ## Autonomous decisions
 
 - The change was reduced to tests and the requirement because no failing case exists.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

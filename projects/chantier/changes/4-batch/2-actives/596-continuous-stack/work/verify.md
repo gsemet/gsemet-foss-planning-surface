@@ -1,0 +1,13 @@
+Head: d984309f856a651bb3fd28e0fd40eeaf547dbaa7
+
+Method: scratch git repo (3 CRs, stack batch opened and taken with the real CLI, PRs/status/handback set in the record by hand, no forge), CLI run from the worktree at the head. Scratch removed after. Outputs: verifier/evidence/first-ready-before-ask.txt, first-ready-after-ask.txt (paths scrubbed). CI per brief notes: gh pr checks 606 at d984309 all pass (not re-run).
+
+1. [d984309] One ready CR (CR-102, base main) behind two draft PRs, no stack: `next --epoch 1` -> `due: CR-102 ready to merge, no stack yet, no ask yet (`asks "stack-ready-to-merge CR-102 https://github.com/o/r/pull/2"`)`; `status` -> same text on a `stack:` line; `judge CR-102 --epoch 1 --local-gate` -> `no ask: CR-102 is in batch-01's stack, not alone (open: CR-101, CR-103) and no stack stands; it is asked now as a one-PR stack ask: `asks "stack-ready-to-merge CR-102 ...pull/2"``, `for the stack's ask: CR-102=...pull/2`, `local gate CR-102: not run (no head recorded)`. After `asks "stack-ready-to-merge CR-102 .../pull/2"`: `next` -> `nothing due: wait`, `status | grep -c "^stack:"` -> 0. PROVED.
+   Observation, not a spec failure: `judge CR-102` after that ask still prints the `no ask:` text (spec only requires next and status to stop listing).
+2. [d984309] CR-102 the only CR with a PR (others no PR): `next` -> `due: CR-102 handed back ready-to-merge, no ask yet (`asks "ready-to-merge CR-102 ..."`)`; `status` has the same on one `stack:` line; shape line `alone asks: allowed for CR-102 only`; `judge` words the plain ask; after `asks "ready-to-merge CR-102 .../pull/2"`: `nothing due: wait`, 0 `stack:` lines. PROVED.
+3. [d984309] CR-102 based on `chantier/batch-01/cr-101-alpha-one`: `nothing due: wait`, 0 `stack:` lines. Two ready on main (CR-101, CR-102): `due: take stack now: CR-101, CR-102 ...(`take stack --epoch 1`)`, no one-PR item. PROVED.
+4. [d984309] Shape line: before the stack with 3 PRs `alone asks: through the stack's ask`; with CR-101/CR-102 stacked (record state) `native stack: present (CR-101, CR-102); alone asks: through the stack's ask`; one PR only: `allowed for CR-102 only`. PROVED.
+5. [d984309] Cards: `help stack stack-asks stack-outside merge-stack-ready merge-series-stack stack-checks --batch batch-34` exit 0, 14779 bytes; the diff of references/ at the head holds the spec's wording for each (one-PR ask on default branch not waiting, stack-asks command/gaps/clause, merge-stack-ready PR check, merge-series-stack `through the stack's ask`, stack-checks exception, stack-outside). PROVED.
+6. [d984309] Single case file tests/test_stack_first_ready.py run directly: `26 passed in 0.33s`. (Full suite is CI's.)
+
+VERIFIED

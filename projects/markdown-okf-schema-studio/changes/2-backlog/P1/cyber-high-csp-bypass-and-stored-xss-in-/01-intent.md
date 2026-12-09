@@ -1,0 +1,3 @@
+# Cyber HIGH: CSP bypass and stored XSS in injectContentSecurityPolicy
+
+Source: the HIGH finding `c7a4533f` of the scanner report in `2-backlog/P2/cyber-analysis/report.md` (the report holds 53 findings: 1 HIGH, 25 MEDIUM, 27 LOW, no critical). `injectContentSecurityPolicy` in `src/core/security/html-sanitizer.ts` can be fooled by an attribute value containing `>`, which lets content bypass the Content Security Policy and gives a stored XSS. The owner's rules (cyber-analysis/01-request.md): fix without compromising performance, maintenance or complexity, transparent for the user, no new vulnerability, no behaviour change.

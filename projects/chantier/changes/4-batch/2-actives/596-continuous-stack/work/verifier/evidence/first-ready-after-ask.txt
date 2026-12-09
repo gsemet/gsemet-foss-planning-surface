@@ -1,0 +1,4 @@
+$ next --epoch 1 (after the ask)
+nothing due: wait
+$ status | grep -c "^stack:"
+0
