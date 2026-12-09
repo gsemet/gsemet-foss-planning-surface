@@ -60,9 +60,9 @@ A new Timeline tab on the Batch page; nothing else changes. No screenshot yet (s
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `49f3ba9`: `just check` and `just eval-dry-run` pass
-- [x] Evidence: after at `49f3ba9`: the Timeline on the demo batch, `docs/web-board/batch-timeline-pc.png`
-- [x] Review: approved at `49f3ba9` (the round-3 fix reviewed on top of `604915b`; earlier rounds approved at `0fe7dff` and carried)
+- [x] Local gates at `65ca919` (carried from `49f3ba9`; CI and the long gate re-run at the pushed head): `just check` and `just eval-dry-run` pass
+- [x] Evidence: after at `65ca919` (carried from `49f3ba9`): the Timeline on the demo batch, `docs/web-board/batch-timeline-pc.png`
+- [x] Review: approved at `65ca919` (carried from `49f3ba9`: the reviewed patch is unchanged by the rebases)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -71,6 +71,7 @@ A new Timeline tab on the Batch page; nothing else changes. No screenshot yet (s
 CR-593 batch-timeline-view
 
 </details>
+
 
 
 
