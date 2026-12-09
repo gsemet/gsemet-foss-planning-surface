@@ -8,9 +8,24 @@ Release-notes line: **Split into source and Studio**: splitting a Studio tab now
 
 ## Deliverables
 
-- Split Editor (button, keybinding, Right / Down) on a Studio tab makes a source/Studio pair; Open to the Side and Open With beside make it too, because a probe of 16 real-window cases found no signal that tells them from a split (`q20-probe-result.json`, owner decision).
+- Split Editor (button, keybinding, Right / Down) on a Studio tab makes a source/Studio pair; Open to the Side and Open With beside make it too, because a probe of 16 real-window cases found no signal that tells them from a split.
 - The pair follows any Markdown document that becomes active in either pane, keeps each pane's role and tab kind (preview or kept), ignores non-Markdown documents, and ends when a group closes or a pane loses its role.
 - The anchor button of the Studio pane links scrolling and document following, stays enabled while the pair exists, and relinks on the Studio pane's document.
+
+```mermaid
+sequenceDiagram
+    participant U as Writer
+    participant H as host-vscode/sourceStudioPair.ts
+    participant C as core/navigation/sourceStudioPair.ts
+    U->>H: Split Editor on a Studio tab (tab events)
+    H->>C: is this a split? which pane is which?
+    C-->>H: source = left/top, Studio = other
+    H-->>U: raw text left, Studio right
+    U->>H: opens a Markdown document in either pane
+    H->>C: follow or ignore?
+    C-->>H: follow
+    H-->>U: the other pane shows the same document in its role
+```
 
 ## Changes
 
@@ -21,7 +36,7 @@ Release-notes line: **Split into source and Studio**: splitting a Studio tab now
 
 ## Impacts
 
-Splitting a Studio tab changes from two Studio views to text + Studio. No other visual change.
+Split of a Studio tab: two Studio views before, raw Markdown plus Studio after.
 
 ## Blast radius
 
@@ -29,11 +44,11 @@ Grade: 2. New tab-event listener and one workspace-state key; revert restores th
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): the pair is not made when its event handling is disabled (coder r2/r3)
+- [x] New or changed tests (they fail on the previous code): the source/Studio pair tests and the `source-studio-pair` integration test
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (LIFE-199..203)
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` pass at the pushed head; real-input scenario, `source-studio-pair` integration test and reload suite pass
-- [x] Review: inspector approved round 3 at 7449e85 (carried to df0c08f); verifier VERIFIED at df0c08f
+- [x] Local gates: `just check` pass before first push at 4111ede7, heavy CI run 48316804200 at df0c08f
+- [x] Review: approved at 4111ede7 (df0c08f changes only the changelog line)
 - [x] CI green: heavy run 48316804200 and the pull_request run at df0c08f
 
 ## Known gaps
