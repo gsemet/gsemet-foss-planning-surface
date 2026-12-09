@@ -1,112 +1,89 @@
-# Verification of CR-584 (PR 593)
+# Verification of CR-584 (PR 593), second pass at c607c3f
 
 Head: c607c3f82411699c72d8abdecd9476032af34158
 
-Verdict in one line: the restack onto CR-588 (ab5e3ca) keeps the patch but for one test figure hunk,
-and the local gate passes at the head; the PR's description still names d09f50a for its proofs, with
-no carry mark for the move, so NOT VERIFIED until the Driver updates it.
+Verdict in one line: the code claims, the move and the local gate stand at c607c3f; the description
+now marks its proofs `carried from d09f50a` with a reason, but its Review box claims an inspector's
+approval of the move at c607c3f that no Driver note records, so NOT VERIFIED until it is logged
+(or the clause is removed).
 
 `<worktree>` is the CR's worktree, `<CR>` the CR folder, `<ev3>` is `<CR>/work/verifier/evidence/`.
-The previous judgment (at d09f50a) is kept whole in `<CR>/work/verifier/verify-d09f50a.md`; its
-claims C1 to C11 are carried below. The worktree was left clean at c607c3f.
+The first pass at this head is kept in `<CR>/work/verifier/verify-c607c3f-pass1.md` (M2, F1, C11),
+the judgment at d09f50a in `<CR>/work/verifier/verify-d09f50a.md` (C1 to C11).
 
-## Judged at c607c3f
+## Judged at c607c3f (this pass)
 
-### M2. The move: restack from CR-587's 7fc12a6 onto CR-588's ab5e3ca (c607c3f)
+### H. Head, remote and base
 
-Commands: `git -C <worktree> range-diff d09f50aa~2..d09f50aa ab5e3ca..HEAD`;
-`git -C <worktree> diff --stat d09f50aa~2 ab5e3ca`
-
-```text
-1:  6f99a2b3 ! 1:  13b28b1e feat: ordered model lists per role
-    @@ skills/chantier/scripts/cli/tests/test_help_topics.py: _FIGURES = """
-    --cr-ship=3388 ... stack-restack=3551 ...      (context: base's cr-ship 3388 -> 3565)
-    -+cr-ship=3388 ... stack-restack=3605 ...
-    ++cr-ship=3565 ... stack-restack=3605 ...
-    - host-driver-silence=1428 host-heartbeat=1481 init-checks=1598 init-tools=1619
-    + host-driver-silence=1428 host-heartbeat=1481 init-checks=1646 init-tools=1619
-2:  d09f50aa = 2:  c607c3f8 test: raise the coder and verifier brief figures
-
-base move: .github/workflows/ci.yml, AGENTS.md, CONTRIBUTING.md, docs/gates.md, cr-driver.md,
-pr-template.md, topics/cr-ship.md, topics/init-checks.md, verifier.md, test_help_topics.py
-(10 files, 52 insertions, 27 deletions; no CLI source, config, agent file or web client file)
-```
-
-The patch's only change is the conflict hunk: the CR's line keeps the base's new `cr-ship=3565`
-and `init-checks=1646` figures with its own `stack-restack=3605`. Touched by the move: the local
-gate (cards' byte figures, brief sizes of cr-driver and verifier) and the PR description (C12);
-the AGENTS.md and CONTRIBUTING.md hunks of the CR are byte-identical in the range-diff.
-
-### F1 judged again. The local gate passes at the head: YES (c607c3f)
-
-Command (the worker's gate, AGENTS.md): `just check-changed ab5e3ca` in `<worktree>`.
-Full output: `<ev3>/check-changed-c607c3f.log`.
+Commands: `git -C <worktree> rev-parse HEAD`; `git -C <worktree> ls-remote origin <branch>`;
+`gh pr view 593 --repo gsemet/chantier --json headRefOid,baseRefName,isDraft,state`;
+`gh pr view 593 --json mergeable,mergeStateStatus`; `git merge-base --is-ancestor ab5e3ca HEAD`.
 
 ```text
-877 files already formatted
-All checks passed!
-Success: no issues found in 619 source files
-Checked 190 files in 137ms. No fixes applied.
-base ab5e3ca: 72 of 215 test files selected
-1364 passed, 1 skipped in 167.38s (0:02:47)
-release-notes: docs/release-notes/2026-12-04-v0.16.0/release-notes.md ok
-[exit 0]
+c607c3f82411699c72d8abdecd9476032af34158
+c607c3f82411699c72d8abdecd9476032af34158  refs/heads/chantier/batch-34/cr-584-model-lists-per-role-claude-first-gemini
+{"baseRefName":"chantier/batch-34/cr-588-let-ci-be-the-pre-push-gate-with-a-windo","headRefOid":"c607c3f8...","isDraft":true,"state":"OPEN"}
+{"mergeStateStatus":"UNSTABLE","mergeable":"MERGEABLE"}
+origin cr-588 = ab5e3ca58d978a5e8b2d0ad796857ffdfd0cf957; anc=0
 ```
 
-And the files the move touches, run directly:
-`uv run --no-sync pytest -q tests/test_brief_bytes.py tests/test_help_topics.py tests/test_model_lists.py tests/test_card_homes.py`
-(under `skills/chantier/scripts/cli/`): `111 passed in 38.64s`.
-
-### C11 judged again. The rules at the head (c607c3f)
-
-- `git grep -n "No model outside the role" HEAD -- AGENTS.md skills/chantier/references/floor.md`:
-  `AGENTS.md:422` and `floor.md:7: 3. No model outside the role's list without the user's yes to that model; no look-alike tool or agent.`
-- `git grep -nE fallback HEAD -- AGENTS.md CONTRIBUTING.md`: three lines left, each "not a
-  fallback" about the server's port and file notifications; no `fallback` list wording.
-- `git diff --stat ab5e3ca HEAD -- verifier.md cr-driver.md topics/cr-ship.md topics/init-checks.md ci.yml docs/gates.md`:
-  empty (the CR leaves the base's changes as they are).
+Worktree clean (`git status --short` empty).
 
 ### C12 judged again. The PR's description, as posted: FAILED (c607c3f)
 
-Commands: `gh pr view 593 --repo gsemet/chantier --json headRefOid,baseRefName,isDraft,state`;
-`gh pr view 593 --json body -q .body` saved as `<ev3>/pr-body-c607c3f.md`, diffed with
-`<CR>/work/pr-body.md` (one trailing empty line apart, identical).
+Commands: `gh pr view 593 --repo gsemet/chantier --json body -q .body` saved as
+`<ev3>/pr-body-c607c3f-v2.md`; `git diff --no-index --ignore-cr-at-eol` against
+`<CR>/work/pr-body.md`: identical but for a BOM on line 1 and one trailing empty line.
+
+Proof lines (Test plan), now:
 
 ```text
-{"baseRefName":"main","headRefOid":"c607c3f82411699c72d8abdecd9476032af34158","isDraft":true,"state":"OPEN"}
-107:- [x] Local gates at `d09f50a`: `just check` (3860 passed, 39 skipped); `just eval-dry-run` (35 cases) at `d09f50a` (carried from `b76c21b`)
-108:- [x] Evidence: host and default matrix of `playbook` and `brief` output at `d09f50a` (carried from `b76c21b`)
-109:- [x] Real Gemini start on T3 Code at `d09f50a` (carried from `b76c21b`) ...
-110:- [x] Real Fable start under Claude Code at `d09f50a` (carried from `b76c21b`) ...
+107: Local gates at `d09f50a`: `just check` (3860 passed, 39 skipped); `just eval-dry-run` (35 cases) at `c607c3f` (carried from `d09f50a`, itself from `b76c21b`: the restack on CR-588 moved one test hunk, the byte figures of `test_help_topics.py`, and no code)
+108-110: matrix, real Gemini start, real Fable start: `at c607c3f (carried from d09f50a, itself from b76c21b: <same reason>)`
+111: Review: approved at `6f99a2b` (the reviewed working tree, committed unchanged); restack move `d09f50a..c607c3f` approved by the inspector at `c607c3f`
 ```
 
-The proofs name `d09f50a`, which is no longer the head, and carry no mark for the move to
-`c607c3f` (a restack whose patch changed by one conflict hunk, M2, not a clean carry). Per
-`help verifier-description`, "a proof names no SHA: the head, or `carried from <sha7>` with its
-reason" makes the description NOT VERIFIED. The fix is the body only: name `c607c3f` (this note's
-F1, or CI at c607c3f once green) or write `carried from d09f50a: restack onto CR-588, one test figure
-hunk`. The rest of the description (changes, Known gaps, Review box at 6f99a2b, carried from
-d09f50a below) still stands.
+- Carry marks (107 to 110): PASS. Each names its SHA and the reason; the reason matches the
+  first pass's range-diff (M2: one hunk of `test_help_topics.py`, no code), and the worker's gate
+  passed at c607c3f (F1, `<ev3>/check-changed-c607c3f.log`: `1364 passed, 1 skipped`, `[exit 0]`).
+  Line 107 reads awkwardly (`Local gates at d09f50a ... at c607c3f (carried from d09f50a ...)`) but
+  states the truth.
+- Review box `approved at 6f99a2b`: PASS. `chantier log CR-584`:
+  `2026-12-09T00:22:15Z driver note note=r3 approved at 6f99a2b37fc6..., committed as d09f50aa; just check passes at d09f50a`.
+- Review box's second clause, `restack move d09f50a..c607c3f approved by the inspector at c607c3f`:
+  FAILED. No proof in the record. `chantier log CR-584` after the push
+  (`06:51:56Z driver push unit=stack ... head=c607c3f8...`) holds only the first verdict
+  (`06:57:13Z NOT VERIFIED`) and the ship (`06:58:57Z`); no note of an approved pass at c607c3f.
+  `grep -rln c607c3f` over `4-batch/` finds it only in `events.jsonl` (push, verdict, ship) and in
+  this CR's `pr-body.md`, `verify.md` and `conflict-resolver/conflicts.md` (the conflict resolver's
+  own fast gate, not an inspection). Per `help verifier-description`: "the Review box ... has no
+  Driver's note of an approved pass at its SHA (`$CHANTIER log <cr>` ...: ... the move's head ...)"
+  and "a claim stated as fact has no proof". The fix: the Driver logs the inspector's approval at
+  c607c3f (`note "move d09f50a..c607c3f approved at c607c3f..."`), or drops the clause.
+- The rest of the description (Summary, Deliverables, Changes, Known gaps, Human decisions) is
+  unchanged from the text judged against the diff at d09f50a (C1 to C10 carried below); the move
+  changed no code it describes (M2).
+
+### CI at c607c3f (forge, read only)
+
+`gh pr checks 593 --repo gsemet/chantier` (run 48247147002): `just check (ubuntu-latest) pass`,
+`just scenario (ubuntu-latest) pass`, `just eval-dry-run (ubuntu-latest) pass`; macOS 1/2, 2/2,
+Windows 1/2, 2/2 and `just eval-dry-run (windows-latest)` pending. Not mine to run; cited.
 
 ## Carried
 
-### C1 to C10
-
-carried from d09f50a: the move touched no CLI source, configuration, agent file, web client file or
-card the CR changes (M2: only the test_help_topics figure hunk in the patch; the base brought ci.yml,
-docs and cards that the probes of C1 to C10 do not run). The claims and their commands and outputs
-are in `<CR>/work/verifier/verify-d09f50a.md` (shipped lists, the host and default matrix 480 PASS,
-`fallback` refused, live lists after `open`, old record readable, team lines, format refusals, board
-view and Models tab in a browser, `fallback` change refused).
+- M2 (the move), F1 (worker's gate at c607c3f), C11 (rules at the head): carried from c607c3f's
+  first pass (`<CR>/work/verifier/verify-c607c3f-pass1.md`): same head, worktree unchanged.
+- C1 to C10: carried from d09f50a: the move touched no CLI source, configuration, agent file, web
+  client file or card the CR changes (M2); claims, commands and outputs in
+  `<CR>/work/verifier/verify-d09f50a.md`.
 
 ## Not proven by me
 
-- The two real starts (Gemini investigator on T3 Code, retro critic on Fable under Claude Code): the
-  Driver's record `<CR>/evidence/real-starts.md`, made at b76c21b; not rerun.
-- CI at c607c3f (run 48247147002): all 8 checks pending when read. The full `just check` on three
-  systems is CI's; I ran the worker's gate only.
-- `just scenario` long gate: not run; the local Windows run is owed by the stack's top (CR-589);
-  `chantier handoff CR-584` still shows `[ ] long gate passed` and `PR: ...; head d09f50a`.
+- The two real starts: the Driver's record `<CR>/evidence/real-starts.md`, made at b76c21b.
+- The full `just check` on three systems: CI's, still pending on macOS and Windows.
+- `just scenario` long gate: CI's ubuntu job passed at c607c3f; the local Windows run is owed by the
+  stack's top (CR-589); `handoff CR-584` shows `[ ] long gate passed`.
 
 ## Background tasks
 
