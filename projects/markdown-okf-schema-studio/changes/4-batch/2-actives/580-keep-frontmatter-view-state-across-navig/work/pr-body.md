@@ -35,7 +35,14 @@ viewToggle?: "descriptions" | "frontmatter"; // set only when the reader presses
 
 ## Impacts
 
-Before: moving from A to B reset the Description column to B's start state and re-expanded the properties. After: both controls stay as left, in both directions, and back on a document seen before. A jump to a property row still expands a folded table. No change to the controls' look or keyboard use; before/after captures from the Verifier will be added here.
+Page states rendered by the page harness, before (main) and after (this head), for the same walk A (both controls collapsed) then B then back on A after expanding both on B:
+
+| Step | Before | After |
+| --- | --- | --- |
+| B opened after A | Description column takes B's own start state, properties expanded | both stay collapsed |
+| Back on A after expanding both on B | A's older per-document state | both expanded |
+
+A jump to a property row still expands a folded table. No change to the controls' look or keyboard use. No window screenshot: the proof is the page-state renders and the tests.
 
 ## Blast radius
 
@@ -43,12 +50,18 @@ Grade: **1**. The change is limited to the preview's frontmatter display state a
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`, `just requirements-lint`
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code: 12 of the 13 new tests fail on main; the 13th checks a type-only field)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` (15 steps, pass at b72c731), `just requirements-lint`, `just check-no-merge-commits`, `just requirements-ids-check`
+- [x] Review: the change was reviewed and approved before the push, and checked again at 3315252
+- [x] CI green: pull request checks at 3315252; the heavy run (real-window integration, acceptance, perf, stress) green after one rerun of `static`, whose 20,000-deep nesting test timed out once under load
+
+## Known gaps
+
+- No real-window screenshot; the real-window test of the new behaviour runs only in the heavy CI run, which passed.
+- The new stakeholder user need is added to a proposed (not yet approved) stakeholder requirement; its review is the owner's.
+- Windows local run covers the static and security stages; the other stages ran in CI.
 
 ## Autonomous decisions
 
@@ -58,3 +71,5 @@ Grade: **1**. The change is limited to the preview's frontmatter display state a
 ## Internal references
 
 CR-580; stacked with CR-579 (side-by-side mode carried across navigation).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
