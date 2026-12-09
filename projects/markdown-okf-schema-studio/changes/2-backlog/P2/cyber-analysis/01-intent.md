@@ -13,3 +13,5 @@ The user's decision: this CR goes to P2 and links the other CRs opened from the 
 - `cyber-low-redos-in-src-page` (P3): the 27 LOW findings.
 
 - `cyber-high-csp-bypass-and-stored-xss-in-` (P1): the HIGH finding c7a4533f (filed 2026-12-09; the report has no critical finding).
+
+- 2026-12-09: the owner agreed to treat the MEDIUM findings of groups 1 and 4 as P1 CRs (`cyber-medium-1`, `cyber-medium-4`); ReDoS (`cyber-medium-2`, `cyber-medium-3`) only finding by finding. Leftover risk noted: the policy `script-src` allows the webview source (see `cyber-medium-1`).
