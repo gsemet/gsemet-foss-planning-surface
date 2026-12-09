@@ -55,4 +55,15 @@ PR https://github.com/gsemet/markdown-okf-schema-studio/pull/663 (draft, head = 
 
 A GitHub alert directly inside a context tag, with no blank line, empties the block and what follows it: `# T\n\n<outer>\n<middle>\n<inner>\n> [!NOTE]\n> careful\n</inner>\n</middle>\n</outer>\n\nafter\n` renders the heading only, no diagnostic (`diff-render.log`, `shallow-alert-lf`). Pre-existing content loss; worth a backlog item.
 
+## 8. Posted description, second pass at b49fa82: PASS
+
+Supersedes the stale figure of section 7 and the "rerun still to do" of section 6. `gh pr view 663 --json body,headRefOid`: head b49fa82.
+
+- Security step "about 1 to 2 minutes, most of it another test": PR run 48413556908 `check/security.log`: 57.5 s (Linux, 56.2 s in "the bundle step writes the files ...") and 79.4 s (Windows, 78.1 s); run 48411000941 about 103 and 114 s.
+- Heavy run 48413574588: attempt 2, completed, failure; the one job that failed on its own is `integration (1)` (`report` and `checks` follow it). Job logs of attempts 1 (148695474118) and 2 (148706703679): "STEP failed: comment-write ... one Undo brings the old marker back".
+- Green run 48411100591 at 866217a: success; `git diff --stat 866217aa b49fa822`: changelog, requirements and test files only, no source.
+- Other branch: run 48379955854 (CR-581, 3d3b2d80), job 148586754222: same message; 866217a is not an ancestor.
+- Autonomous decisions "None.": the spec's Chief of Staff decisions cover paths not taken. No internal reference in the body (grep: no match).
+- The heavy run at b49fa82 stays red: disclosed in Known gaps; the release gate (a green heavy run) is still open.
+
 VERIFIED
