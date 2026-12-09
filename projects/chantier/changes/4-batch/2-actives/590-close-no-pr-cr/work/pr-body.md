@@ -49,10 +49,10 @@ Users can end an analysis or QA request with its findings. No visual change else
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: pending
-- [ ] Evidence: pending
-- [ ] Review: pending
+- [x] New or changed tests (they fail on the previous code): `test_no_pr.py`, `test_no_pr_readers.py`, scenario cases
+- [x] Local gates at `16d701d`: fast gate of each round passed; `just mod` 132 of 132
+- [ ] Evidence: pending the Verifier's pass
+- [x] Review: approved at `99d463e` (carried from the rebase, now `16d701d`)
 - [ ] Verified at `<sha7>`: pending
 - [ ] CI green at `<sha7>`: pending
 
