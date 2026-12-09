@@ -1,0 +1,8 @@
+v1 renderer-output | policy metas: 1 | first element is policy: true | scripts: 0 | un-nonced non-json scripts: 0 | alert(1) present: false | script src=x present: false
+  first head element content: default-src 'none'; img-src vscode-webvi
+v1 raw-page | policy metas: 1 | first element is policy: true | scripts: 0 | un-nonced non-json scripts: 0 | alert(1) present: true | script src=x present: false
+  first head element content: default-src 'none'; img-src vscode-webvi
+v2 renderer-output | policy metas: 1 | first element is policy: true | scripts: 0 | un-nonced non-json scripts: 0 | alert(1) present: false | script src=x present: false
+  first head element content: default-src 'none'; img-src vscode-webvi
+v2 raw-page | policy metas: 1 | first element is policy: true | scripts: 0 | un-nonced non-json scripts: 0 | alert(1) present: false | script src=x present: false
+  first head element content: default-src 'none'; img-src vscode-webvi
