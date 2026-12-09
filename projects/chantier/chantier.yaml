@@ -1,5 +1,4 @@
 # The owner, 2026-12-01: on T3 Code, hard tasks escalate to Opus 5.5.
-# The owner, 2026-12-08: the retro critic and the spec critic run on Fable 5.2.
 hosts:
   t3code:
     roles:
@@ -9,7 +8,3 @@ hosts:
         escalation: claude-opus-5-5
       debugger:
         escalation: claude-opus-5-5
-      retro-critic:
-        model: claude-fable-5-2
-      spec-critic:
-        model: claude-fable-5-2
