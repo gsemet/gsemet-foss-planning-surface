@@ -37,7 +37,7 @@ Grade: 2. The save path of every Markdown document now asks for the repair edits
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, the placement, repair and session unit tests, the page test in Chromium
 - [ ] Review
 - [ ] CI green

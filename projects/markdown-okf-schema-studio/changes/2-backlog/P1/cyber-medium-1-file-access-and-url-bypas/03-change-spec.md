@@ -18,16 +18,21 @@ The owner's rules for the fix are in `cyber-analysis/01-request.md` and in the o
 - a fix that needs a choice (a limit, a behaviour, a compromise) goes to the owner as a
   question and does not block the others.
 
-Each finding is classed below as **done here** or **held for a question**.
+The owner answered the three choices of the first draft on 2026-12-09 (`02-answers.md`,
+cyber-medium-1-Q2 to Q4), each with option A. All six findings are now in this CR.
 
-| Finding | Where | Class |
+| Finding | Where | Section |
 | --- | --- | --- |
-| `5a10dd1d` `$` replacement pattern in `setPreviewStatus` | `src/core/preview/previewStatus.ts` | done here |
-| Sibling splices on `</head>`, `<body…>`, `</body>` | `src/session/webview.ts`, `src/session/webviewScripts.ts` | done here |
-| `426006b6` disguised `javascript:` URL in the HTML export | `src/core/export/exportContent.ts` | done here |
-| `9b9265a4` gaps of the PlantUML JAR include check | `src/core/render/plantUmlIncludes.ts` | done here, except the fail-open limits (Q1) |
-| `376e1f02` restricted reads not applied to the PlantUML JAR | `src/core/render/renderPipeline.ts`, `plantUmlRenderer.ts` | held (Q2) |
-| `09d0a977` schema `$ref` leaves the schema folder | `src/core/frontmatter/okfFrontmatter.ts` | held (Q3) |
+| `5a10dd1d` `$` replacement pattern in `setPreviewStatus` | `src/core/preview/previewStatus.ts` | 2 |
+| Sibling splices on `</head>`, `<body…>`, `</body>` | `src/session/webview.ts`, `src/session/webviewScripts.ts` | 1 |
+| `426006b6` disguised `javascript:` URL in the HTML export | `src/core/export/exportContent.ts` | 3 |
+| `9b9265a4` gaps of the PlantUML JAR include check | `src/core/render/plantUmlIncludes.ts` | 4 |
+| `9b9265a4` fail-open limits of that check (owner: A) | `src/core/render/plantUmlIncludes.ts` | 5 |
+| `376e1f02` restricted reads not applied to the PlantUML JAR (owner: A) | `src/core/render/renderPipeline.ts`, `plantUmlRenderer.ts`, `plantUmlIncludes.ts` | 6 |
+| `09d0a977` schema `$ref` leaves the schema folder (owner: A) | `src/core/frontmatter/okfFrontmatter.ts`, `schemaFiles.ts` | 7 |
+
+Sections 1 to 4 change nothing a user can see. Sections 5 to 7 refuse some inputs that work
+today; the owner chose these refusals.
 
 The code was read at `main` 970f3d09.
 
@@ -138,12 +143,12 @@ The fix:
 Every value that is not a script URL keeps its attribute, so the export of a normal page does
 not change. `URL_ATTRIBUTES` stays as it is.
 
-### 4. PlantUML JAR include check (`9b9265a4`, without the limits held in Q1)
+### 4. PlantUML JAR include check: the gaps (`9b9265a4`)
 
 `findEscapingPlantUmlInclude` (`src/core/render/plantUmlIncludes.ts:142-205`) runs before any
 PlantUML JAR process starts. The fixes below make the check see every include and file read
 that PlantUML acts on. An include inside the workspace is still passed through, so a diagram
-that renders today still renders.
+that renders today still renders (except under sections 5 and 6).
 
 - **Line breaks.** Split on `/\r\n|\r|\n/u`, so a lone CR is a line break. Java's `readLine`
   treats it as one.
@@ -178,19 +183,115 @@ that renders today still renders.
   The refusal message names the path, with the existing wording, for example
   `PlantUML include "../x.json" is outside the workspace folder and was not read.`
 
-The depth limit (8), the file limit (64), and the handling of an included file that is too
-large or unreadable do not change here; see Q1.
-
 The JSDoc of `findEscapingPlantUmlInclude` must list the constructs it checks. Keep the marker
 `// @implements_req SwRS-MDOKFSTUDIO-DIAG-084`.
 
 The cost is a few more scans of a diagram's text. They run only for JAR diagrams, before the
 process starts, so performance holds.
 
-### 5. Requirements (`requirements/`)
+### 5. PlantUML JAR include check: the limits fail closed (`9b9265a4`, owner's answer cyber-medium-1-Q2: A)
 
-Add a scenario to each of these four SwRS. Each new scenario goes into the frontmatter
-`scenarios:` list (one entry per heading, `project.guidelines.md`) and into `### Verification notes`.
+Today, in `findEscapingPlantUmlInclude`, the check stops reading when an include chain reaches
+`MAX_JAR_INCLUDE_DEPTH` (8) or `MAX_JAR_INCLUDED_FILES` (64), and when an included file is too
+large or unreadable (the comment "Missing, too large or unreadable: left to the JAR to report").
+It then lets the JAR render, and the JAR reads what the check did not see.
+
+The fix: the diagram is refused, before any process starts, when:
+
+- an include would be read at a depth of 8 or more (`depth >= MAX_JAR_INCLUDE_DEPTH`);
+- an include names a new file once 64 files have been read (`visited.size >= MAX_JAR_INCLUDED_FILES`);
+- `readBoundedText` answers `too-large` (the file is over the 5 MiB limit of
+  `MAX_INCLUDED_FILE_BYTES`) or `unreadable`.
+
+The limits stay at 8 and 64. A file already read (`visited.has(read.path)`) is still skipped
+without a refusal, as today; it is not a limit. A **missing** file (`missing-resource`) is still
+left to the JAR to report, as today: it reads nothing.
+
+The refusal message is:
+`PlantUML include "<name>" could not be checked (too many, too deep or too large); the diagram was not drawn.`
+It is shown in place of the picture and reported as a warning, like the other refusals of this
+check.
+
+### 6. PlantUML JAR under restricted reads (`376e1f02`, owner's answer cyber-medium-1-Q3: A)
+
+**The defect.** A standalone file in a trusted window, opened outside any workspace folder, has
+restricted reads (`src/session/sessionFactory.ts:79-80`: `restrictedReads` is true, and the
+render's `workspaceRoot` is the document's folder). The JAR still runs there. Its allowlist and
+working folder are then the document's folder, which can be the home folder. Its include check
+builds the unrestricted policy (`createPreviewResourcePolicy(files, root)` in
+`findEscapingPlantUmlInclude`), so it allows a broad folder and dot-folders such as `.aws`. A
+relative `plantuml.jarPath` (`resolvedJarPath`) or `executablePath` with a separator
+(`resolveExecutablePath`) is also resolved against that folder, so a JAR placed next to a
+downloaded file could run.
+
+**The fix: under restricted reads, the JAR gets the rules of the built-in engine.**
+
+- **Pass the flag down.** `PlantUmlRenderOptions` (`src/core/render/plantUmlRenderer.ts`) gains
+  `restrictedReads?: boolean`. `renderPreviewDocument` (`src/core/render/renderPipeline.ts`,
+  the `renderPlantUmlDiagrams` call near line 345) passes `options.restrictedReads === true`.
+  `findEscapingPlantUmlInclude` gains a fourth parameter, `restrictedReads = false`, and
+  `renderPlantUmlDiagrams` passes it.
+- **The include check uses the restricted policy.** With `restrictedReads`, the check builds
+  `createPreviewResourcePolicy(files, root, undefined, true)`, the same rules as
+  `resolvePlantUmlInclude` for the built-in engine: the document's folder and below, no
+  dot-folder, and nothing from a broad folder (the home folder, a file-system root). The two
+  refusals this policy adds, `restricted-root` and `hidden-path`, refuse the diagram, with the
+  text of `describeDiagramFileRefusal("PlantUML", name, refusal)` (`src/core/render/diagramRefusal.ts`),
+  as the built-in engine words them. Without restricted reads the policy and the messages are
+  unchanged.
+- **No relative program path.** With `restrictedReads`, a `jarPath` that is not absolute after
+  `trim()`, or an `executablePath` that holds `/` or `\` and is not absolute, is refused before
+  any process starts. Every PlantUML diagram of the page shows, and reports as a warning:
+  `The PlantUML JAR path "<path>" is relative; a file outside a workspace folder needs an absolute markdownOkfSchemaStudio.plantuml.jarPath.`
+  (for `executablePath`: `The PlantUML executable path "<path>" is relative; a file outside a workspace folder needs an absolute path.`).
+  This follows the shape of the existing `validateJarPath` refusal. A bare command name such as
+  `plantuml` (no separator) is not a relative path and is unchanged.
+- **Unchanged.** A diagram with no include still renders through the JAR, with the document's
+  folder as its working folder and allowlist path. A workspace folder (no restricted reads) sees
+  no change.
+
+The two refusals sit in `plantUmlRenderer.ts`, next to `validateJarPath`; the extra policy in
+`plantUmlIncludes.ts`. Keep `// @implements_req SwRS-MDOKFSTUDIO-DIAG-084` on both functions.
+
+### 7. Schema `$ref` stays in the schema folder (`09d0a977`, owner's answer cyber-medium-1-Q4: A)
+
+**The defect.** `refTargetExists` (`src/core/frontmatter/okfFrontmatter.ts:193-207`) resolves a
+`$ref` with `path.resolve(schemaDir, …)` and no containment check. An absolute path, a `../` path
+or a symbolic link in `_schema` can therefore inline any file the user can read. Only a trusted
+workspace reaches this code (`allowSchemaResolution: !preview.restrictedReads`). SwRS
+FMSCHEMA-023 lists it as a known issue.
+
+**The fix: the schema folder only, by real path.**
+
+- **The port.** `SchemaFiles` (`src/core/frontmatter/schemaFiles.ts`) gains
+  `realpath(path: string): string | undefined`: the real path of `path` (symbolic links
+  followed), or `undefined` when it cannot be resolved. `nodeSchemaFiles`
+  (`src/node-services/schemaFiles.ts`) implements it with `fs.realpathSync.native`, catching every
+  error. Update the port's JSDoc (every method answers "no" or empty for a path it cannot read,
+  except `readText`, which throws).
+- **The check.** In `refTargetExists`, a `$ref` whose base is an absolute path is refused. For
+  each candidate that exists, compare `files.realpath(candidate)` with `files.realpath(schemaDir)`
+  by path segments (`path.relative`, the result neither `..`, nor starting with `..` and a
+  separator, nor absolute), never by a string prefix. A candidate outside is refused. The
+  dependency recorded in `activeDependencies` also covers the real path, so moving a link is seen
+  by the schema cache.
+- **What a refused reference becomes.** The node becomes a reference to the schema root (the
+  fragment alone is kept when the reference has one), the same as a missing target today. The
+  file is never read.
+- **A warning row.** Each refused reference adds one warning row to the properties table:
+  `Schema reference "<ref>" leaves the schema folder and was not read.` The refused references
+  are found during the resolution, which `getResolvedSchema` caches; they are cached with the
+  resolved schema, so the row is shown at every analysis, not only the first.
+- **Unchanged.** A relative reference inside the schema folder, its subfolders included, is
+  inlined as today, with the same extension fallback.
+
+The JSDoc of `resolveSchemaRefs` says the references are confined to the schema folder by real
+path. Keep `// @implements_req SwRS-MDOKFSTUDIO-FMSCHEMA-023` where the markers are today.
+
+### 8. Requirements (`requirements/`)
+
+Add a scenario to each SwRS below. Each new scenario goes into the frontmatter `scenarios:` list
+(one entry per heading, `project.guidelines.md`) and into `### Verification notes`.
 
 - **SwRS-MDOKFSTUDIO-TRUST-011**
   (`requirements/tiers/swrs/trust-security/SwRS-MDOKFSTUDIO-TRUST-011.md`): add
@@ -213,25 +314,49 @@ Add a scenario to each of these four SwRS. Each new scenario goes into the front
   `javascript:` URL. None of them reaches the exported file. An ordinary `https:` link and a
   `values="0;1"` are kept.
 - **SwRS-MDOKFSTUDIO-DIAG-084**
-  (`requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-084.md`): add
-  `S9 (refusal): An escaping read hidden from a plain line check`. Its rows cover an include
-  behind a block comment, behind a line continuation or after a lone CR; a `!define` path; a
-  `#` in a folder name; `%load_json`; `!theme … from`; and `<img:…>`. Each one leaving the
-  workspace is refused before any process starts, and the same construct inside the workspace
-  renders.
+  (`requirements/tiers/swrs/diagrams/SwRS-MDOKFSTUDIO-DIAG-084.md`), three scenarios:
+  - `S9 (refusal): An escaping read hidden from a plain line check`. Its rows cover an include
+    behind a block comment, behind a line continuation or after a lone CR; a `!define` path; a
+    `#` in a folder name; `%load_json`; `!theme … from`; and `<img:…>`. Each one leaving the
+    workspace is refused before any process starts, and the same construct inside the workspace
+    renders.
+  - `S10 (refusal): An include tree the check cannot read whole`. Rows: a chain 9 includes deep;
+    65 distinct included files; an included file over 5 MiB; an included file that cannot be read.
+    Each one refuses the diagram with the "could not be checked" message and starts no process. A
+    chain 8 deep and 64 files render; a missing include is still left to the JAR.
+  - `S11 (refusal): The JAR for a file outside a workspace folder`. Rows, for a document with
+    restricted reads in a trusted window: an include in a dot-folder of the document's folder, and
+    any include when the document's folder is the home folder, are refused with the built-in
+    engine's message; a relative `jarPath` and a relative `executablePath` with a separator are
+    refused with the "is relative" message and start no process; an absolute `jarPath` with a
+    plain diagram renders.
 
-  In the second sentence of the description and the normative text, change "an include
-  directive" to "an include directive, a `%load_json`, a `!theme … from` or an `<img:…>`". Also
-  add "comments, line continuations and `!define` macros included" to that sentence.
+  In the normative text and the description: change "an include directive" to "an include
+  directive, a `%load_json`, a `!theme … from` or an `<img:…>`", and add "comments, line
+  continuations and `!define` macros included" to that sentence. Add a sentence: "It SHALL also
+  refuse a diagram whose includes cannot all be read for the check (deeper than 8, more than 64
+  files, a file over 5 MiB or unreadable). For a document with restricted reads, it SHALL apply
+  the include rules of the built-in engine and refuse a relative jarPath or executablePath."
+  The S3 row "Relative jarPath tools/plantuml.jar with a workspace folder" is unchanged.
+- **SwRS-MDOKFSTUDIO-FMSCHEMA-023**
+  (`requirements/tiers/swrs/frontmatter-schema/SwRS-MDOKFSTUDIO-FMSCHEMA-023.md`): add
+  `S11 (refusal): A reference that leaves the schema folder`. Rows: `$ref: ../../x.yaml`; an
+  absolute path; a symbolic link in the schema folder that points outside it. Each node becomes a
+  reference to the schema root, the file is not read, and one warning row
+  `Schema reference "<ref>" leaves the schema folder and was not read.` is shown. A reference to a
+  file in a subfolder of the schema folder is inlined. Remove the known issue "a reference such
+  as `../../x.yaml` is read even when it leaves the schema folder". The normative text ("other
+  files of the schema folder") already says this and is unchanged.
 
 Then:
 
 - Run `just requirements-update` and commit its generated files.
 - Add a dated entry to `requirements/tiers/log.md`: "Added TRUST-011 S3, LIFE-059 S7,
-  TOOLBAR-136 S4 and DIAG-084 S9 (cyber findings 5a10dd1d, 426006b6, 9b9265a4 and the page
-  splices)".
+  TOOLBAR-136 S4, DIAG-084 S9 to S11 and FMSCHEMA-023 S11; removed the FMSCHEMA-023 known issue on
+  references leaving the schema folder (cyber findings 5a10dd1d, 426006b6, 9b9265a4, 376e1f02,
+  09d0a977 and the page splices)".
 
-### 6. Tests
+### 9. Tests
 
 Every new test carries the `// @tests_req` of its scenario.
 
@@ -264,30 +389,54 @@ Every new test carries the `// @tests_req` of its scenario.
   snapshot (the tab, the C0 control and the SMIL `set`), plus an `animate` with
   `values="0;javascript:alert(1)"`. Check that the file holds no `javascript` text in any form,
   and that `https:` links and `values="0;1"` are kept.
-- **`test/core/render/plantUmlJarIncludes.test.ts`** (`DIAG-084#S9`): one test per row of S9,
-  using the fake files of the existing tests.
-  - Each escaping form returns a refusal.
-  - The same form pointing inside the workspace returns `undefined`.
-  - A `!define` with parameters used in an include returns the "computed" message.
+- **`test/core/render/plantUmlJarIncludes.test.ts`**, with the temporary folders and
+  `createNodeFileSystem` of the existing tests:
+  - `DIAG-084#S9`: one test per row. Each escaping form returns a refusal; the same form pointing
+    inside the workspace returns `undefined`; a `!define` with parameters used in an include
+    returns the "computed" message.
+  - `DIAG-084#S10`: one test per row, and the two rows at the limit (8 deep, 64 files) return
+    `undefined`. The unreadable row may use a folder named like a file, or be skipped where the
+    platform cannot make one, as `needsSymlinks` does for links.
+  - `DIAG-084#S11`, include rows: `findEscapingPlantUmlInclude(files, source, root, true)` refuses
+    a dot-folder include and an include when the root is a broad folder (set up as
+    `test/security/readOnlyRoot.requirements.test.ts` does for `restricted-root`); the same calls without the fourth argument
+    return what they return today.
+- **`test/core/render/plantUmlRenderer.test.ts`** (`DIAG-084#S11`, program rows): with
+  `restrictedReads: true`, a relative `jarPath` and a relative `executablePath` with a separator
+  give the "is relative" message for every diagram and the fake runner is never called; an
+  absolute `jarPath` with a plain diagram renders; without `restrictedReads` the relative
+  `jarPath` row of S3 still resolves inside the workspace folder. One test in
+  `test/core/render/diagReq.jar.requirements.test.ts` (or the render pipeline's tests) shows that
+  `renderPreviewDocument` passes `restrictedReads` to `renderPlantUmlDiagrams`.
+- **`test/core/frontmatter/okfFrontmatter.test.ts`** (`FMSCHEMA-023#S11`), in a temporary
+  folder with `nodeSchemaFiles`: `../../x.yaml`, an absolute path and an outside-pointing link
+  (under `needsSymlinks`) each give a reference to the schema root, one warning row with the
+  reference, and the outside file's content appears nowhere in the resolved schema; a subfolder
+  reference is inlined. A second analysis of the same document still shows the row (the cache).
+- **`test/node-services/schemaFiles.test.ts`**: `nodeSchemaFiles.realpath` returns the real path
+  of a file and of a link, and `undefined` for a missing path.
 
-### 7. CHANGELOG
+### 10. CHANGELOG
 
 Add the `## Unreleased` line of the fix to `CHANGELOG.md`, with its `(CR-…, PR #…)` references, as
 required by `pull-request.guidelines.md` ("CHANGELOG line") and step 2 of
-`release-process.guidelines.md`.
+`release-process.guidelines.md`. The line names the three refusals a user can meet: a PlantUML
+JAR diagram whose includes cannot all be checked, a relative JAR path for a file outside a
+workspace folder, and a schema reference leaving the schema folder.
 
-### 8. Writing skill, settings, UI
+### 11. Writing skill, settings, UI
 
-No change. No rendered syntax, setting, message or card changes; the refusal messages reuse the
-existing wording. `skills/writing-for-markdown-okf-schema-studio/` is not touched.
+No rendered syntax and no setting changes. `skills/writing-for-markdown-okf-schema-studio/` is
+not touched. The new messages are the four of sections 5, 6 and 7; the other refusals reuse the
+existing wording.
 
 ## Decisions (from `02-answers.md` and the umbrella `cyber-analysis/02-answers.md`)
 
 - **cyber-fix-Q2.** Group (1) is the HIGH finding (CR 576) plus the file-access and URL bypasses.
   This CR holds the MEDIUM findings of group (1).
 - **cyber-fix-Q3.** A fix that needs a compromise is classed "not without compromise", with the
-  reason. Then either the owner chooses (see the questions below) or the Chief of Staff files it
-  as its own CR. It never blocks the other findings.
+  reason. Then either the owner chooses or the Chief of Staff files it as its own CR. It never
+  blocks the other findings.
 - **Owner's rule (2026-12-09).** A fix with strictly no impact on behaviour, on the user's cases
   or on performance is done at once. A fix that needs a choice is put to the owner by
   AskUserQuestion, through the Chief of Staff, and does not block the others.
@@ -296,12 +445,18 @@ existing wording. `skills/writing-for-markdown-okf-schema-studio/` is not touche
   of fix (the tree, or a splice that cannot be fooled). This spec picks the splice, because it
   costs no second parse.
 - **cyber-medium-1-Q1.** The destination is the running batch batch-13, at once.
+- **cyber-medium-1-Q2 (`9b9265a4` limits): A.** Refuse a diagram past the limits (depth 8, 64
+  files, an included file over 5 MiB or unreadable), keeping the limits at 8 and 64. Joins this
+  CR (section 5).
+- **cyber-medium-1-Q3 (`376e1f02`): A.** For a file outside any workspace folder, the JAR gets the
+  restricted rules of the built-in engine, and a relative `jarPath` or `executablePath` is
+  refused. Joins this CR (section 6).
+- **cyber-medium-1-Q4 (`09d0a977`): A.** The schema folder only, by real path; `realpath` joins
+  the `SchemaFiles` port; the known issue leaves FMSCHEMA-023. Joins this CR (section 7).
 - **Spec critic:** yes (security fixes of shared code).
 
 ## Out of scope
 
-- **The held findings**, `376e1f02` (Q2), `09d0a977` (Q3) and the PlantUML limits (Q1). They join
-  this CR only on the owner's answer; otherwise each becomes its own CR.
 - **The policy's `script-src`.** It allows the webview source, so a script element that escaped
   the sanitizer could still load a workspace file. This CR closes the known escapes. Narrowing
   `script-src` is not part of it; that is the leftover risk recorded in the `cyber-analysis`
@@ -316,78 +471,60 @@ existing wording. `skills/writing-for-markdown-okf-schema-studio/` is not touche
   `cyber-low`).
 - **The preview sanitizer's own URL check.** The preview page does not keep `set` or `animate`,
   and its policy blocks `javascript:` navigation.
+- **Higher PlantUML limits** (option B of the first draft) and **turning the JAR off under
+  restricted reads** (options B and C): not chosen.
+- **The other FMSCHEMA-023 known issues** (shared inlined set, JSON pointer with a leading slash,
+  sibling keywords): unchanged.
 - **Release notes.** The release CR writes them.
 
 ## Evidence
 
-- **New tests fail before the fix and pass after it.** The new tests of section 6 fail at the
+- **New tests fail before the fix and pass after it.** The new tests of section 9 fail at the
   parent commit: the `img` vectors leave an `img`, the `$'` diagnostic copies the scripts, the
-  disguised URLs reach the export, and the S9 rows return `undefined`. They pass after the fix.
-  The Inspector or the Verifier reruns them at the parent commit.
+  disguised URLs reach the export, the S9 and S10 rows return `undefined`, the S11 rows start a
+  process, and the outside schema file is inlined. They pass after the fix. The Inspector or the
+  Verifier reruns them at the parent commit.
 - **Existing tests pass unchanged.** These are the existing tests of `test/security/`,
-  `test/core/preview/`, `test/core/export/` and `test/core/render/plantUmlJarIncludes.test.ts`,
-  plus the "normal page" test of section 6, which shows that the output is the same where the
-  input holds no fake tag.
-- **Performance.** No new parse is added. The `perf` job (`just ci-perf enforce`, on the push to
-  `main`) holds the KPI maximums. Before the merge, the evidence is a heavy run on the branch
-  (`gh workflow run ci.yml --ref <branch> -f heavy=true`), or `just perf-kpi` locally.
+  `test/core/preview/`, `test/core/export/`, `test/core/render/plantUmlJarIncludes.test.ts`,
+  `test/core/render/plantUmlRenderer.test.ts` and `test/core/frontmatter/`, plus the "normal page"
+  test of section 9, which shows that the output is the same where the input holds no fake tag.
+- **Performance.** No new parse is added; the extra PlantUML scans run only for JAR diagrams; the
+  schema check adds one `realpath` per inlined file, inside the cached resolution. The `perf` job
+  (`just ci-perf enforce`, on the push to `main`) holds the KPI maximums. Before the merge, the
+  evidence is a heavy run on the branch (`gh workflow run ci.yml --ref <branch> -f heavy=true`),
+  or `just perf-kpi` locally.
 - **Static checks.** `just check` passes: types, import boundaries (the new module is in
   `src/core/security`, and `src/session` imports from it), unused exports, markers, and the unit
   and security tests. `just requirements-lint` and the CI okfreq check pass.
 - **Completion gate.** `just preflight` passes. On Windows it runs the static and security
   stages, and CI runs the rest.
-- **Commits.** `fix(render): find the page head and body without being fooled by attribute values`,
+- **Commits.** `fix(render): find the page head and body past attribute values`,
   `fix(render): keep a dollar sign in a status message as text`,
-  `fix(render): drop disguised script URLs from the HTML export` and
-  `fix(render): check every file a PlantUML JAR diagram reads`.
+  `fix(render): drop disguised script URLs from the HTML export`,
+  `fix(render): check every file a PlantUML JAR diagram reads`,
+  `fix(render): refuse a JAR diagram whose includes cannot be checked`,
+  `fix(render): apply restricted reads to the PlantUML JAR` and
+  `fix(frontmatter): keep schema references inside the schema folder`.
 
-## Questions for the Chief of Staff (to put to the owner)
+## Questions for the Chief of Staff
 
-**Q1 (`9b9265a4`, the fail-open limits of the JAR include check).** Today the check stops when
-an include chain is deeper than 8 or reaches 64 files, or when an included file is over 5 MiB or
-unreadable. It then lets the JAR render, and the JAR reads what the check did not see. Making
-this fail closed refuses a diagram that renders today, which is a behaviour change for very
-large include trees. The options:
-
-- **(a) Recommended.** Refuse the diagram when a limit is reached, or when an included file is too
-  large or unreadable, with the message "PlantUML include "X" could not be checked (too many,
-  too deep or too large); the diagram was not drawn." Keep the limits at 8 and 64. A diagram past
-  these limits is very rare; the local C4 library stays well below them.
-- **(b)** Same as (a), with higher limits (for example a depth of 16 and 256 files).
-- **(c)** Keep the fail-open behaviour, and record it as a known issue in DIAG-084.
-
-**Q2 (`376e1f02`, restricted reads and the PlantUML JAR).** A standalone file opened outside any
-workspace folder has restricted reads, but the JAR still runs. Its allowlist and working folder
-are then the document's folder, which can be the home folder. Its include check also uses the
-unrestricted policy: it allows a broad root and dot-folders such as `.aws`. A relative
-`plantuml.jarPath` or `executablePath` is also resolved against that folder, so a JAR placed next
-to a downloaded file could run. Every fix changes what a JAR user sees on a standalone file. The
+**Q1 (found while reading `376e1f02`; not in the report, not decided by the answers).** Under
+restricted reads, the JAR's working folder stays the document's folder (section 6 keeps it). The
+command is `java` (when `JAVA_HOME` gives none, `resolveJavaCommand`) or the bare `plantuml`,
+started with that folder as `cwd`. On Windows, Node's process start (libuv) looks a bare command
+name up in the working folder before the `PATH`, as far as this writer knows; a test should
+confirm it. A `java.exe` or `plantuml.exe` placed next to a downloaded file could then run. The
 options:
 
-- **(a) Recommended.** Under restricted reads, give the JAR the built-in engine's rules. The
-  include check uses the restricted policy (`createPreviewResourcePolicy(files, root, undefined,
-  true)`): no broad root and no dot-folder. A relative `jarPath` or `executablePath` is refused
-  with a message asking for an absolute path. A plain diagram still renders through the JAR.
-- **(b)** Under restricted reads, use the built-in engine for every PlantUML diagram, whatever
-  `useJar` says.
-- **(c)** Under restricted reads, show "PlantUML JAR rendering is off for a file outside a
-  workspace folder" in place of the diagram.
+- **(a) Recommended.** Under restricted reads on Windows, resolve the bare name against the `PATH`
+  only (an absolute path to the program) before starting it, and report the existing "was not
+  found on PATH" message when there is none. Nothing changes for a user whose `java` is on the
+  `PATH`.
+- **(b)** Under restricted reads, start the process with a working folder outside the document's
+  folder (for example the extension's storage folder); the allowlist path stays the document's
+  folder.
+- **(c)** Leave it, and record it as the leftover risk of `376e1f02` in the `cyber-analysis`
+  umbrella; or file it as its own CR.
 
-**Q3 (`09d0a977`, the schema `$ref` boundary).** `refTargetExists` resolves a `$ref` with
-`path.resolve`, with no containment check. An absolute path, a `../` path or a symbolic link in
-`_schema` can therefore inline any file the user can read. This is already listed as a known
-issue in SwRS-MDOKFSTUDIO-FMSCHEMA-023 (normative text: "other files of the schema folder"). Only a
-trusted workspace reaches this code. Any boundary refuses some `$ref` that works today. The
-options:
-
-- **(a) Recommended.** Allow only the schema folder, by real path. An absolute path, a `../`
-  leaving the folder, and a symbolic link resolving outside it leave the node as an unresolved
-  reference to the schema root, the same as a missing target. A warning row names the reference.
-  The `SchemaFiles` port gains a `realpath`. The known issue is removed from FMSCHEMA-023.
-- **(b)** Allow the whole workspace folder, by real path. Shared schemas in a sibling folder keep
-  working.
-- **(c)** Allow the schema folder lexically, and keep following symbolic links. This is lighter,
-  but a symbolic link committed in a repository still escapes.
-
-Each answer either joins this CR (the Chief of Staff amends this spec before the first round) or
-becomes its own CR, by cyber-fix-Q3. The findings marked "done here" do not wait for them.
+The answer either joins this CR before the first round or becomes its own CR, by cyber-fix-Q3.
+Sections 1 to 7 do not wait for it.

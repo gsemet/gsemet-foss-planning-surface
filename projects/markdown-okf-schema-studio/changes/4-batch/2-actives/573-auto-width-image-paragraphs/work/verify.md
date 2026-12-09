@@ -1,4 +1,4 @@
-Head: d2d83472c4986dba8cdc09ee5599a84687b5ee8e
+Head: 7449e85416867f0fe1a93239c76875d0ea0bb43d
 
 # CR-573 verification at the pushed head of PR #650
 
@@ -74,4 +74,21 @@ This supersedes the Impacts remark of section 5: the posted body now has Summary
 - Images: both raw.githubusercontent.com URLs return HTTP 200 `image/png` (65251 and 40158 bytes); I opened both: striped orange, blue and green pictures on a white page, probe page text only, no username, no home folder.
 - Non-blocking: the body does not end with the Claude Code attribution line the guideline mentions after "Internal references".
 
-VERIFIED
+## 7. Restack to 7449e854 (old head d2d83472, new base 458cdc39 = CR-570 head)
+
+Judged at 7449e85416867f0fe1a93239c76875d0ea0bb43d.
+- `git range-diff 970f3d09..d2d8347 458cdc39..7449e85`: commit 1 differs only by the context of `requirements/tiers/log.md` (CR-570 entry now above), commit 2 `=`.
+- `git diff d2d8347 HEAD --name-only -- src` -> empty. `git diff d2d8347 HEAD --stat`: only `requirements/tiers/log.md`, `SwRS-MDOKFSTUDIO-REVIEW-227.md`, `test/core/render/commentMarkers.test.ts`, `test/page/commentHighlightBlocksInChromium.test.ts` (the base's CR-570 files, none run by sections 1 and 2).
+- Section 1 (unit) and 2 (Chromium): carried from d2d8347: no src or CR test file moved, the base brought only comment-highlight tests and requirements.
+- Section 4 screenshots, section 5/6 description: carried from d2d8347 (code unchanged).
+- Section 3 (requirements) judged again at 7449e85:
+  - `okfreq validate requirements --check-links --project-root .` -> exit 0, `1259 requirements, 0 errors, 41 warnings` (pass).
+  - `okfreq lint requirements --check --check-links --project-root .` -> `0 indexes would change`, `0 requirement OKF projections would change` (pass).
+  - `uv run --no-sync python scripts/requirements_log.py --check requirements/tiers/log.md` -> **`requirements-log: line 11: a heading needs exactly one blank line before it; run just requirements-update` / `requirements-log: FAILED`** (FAIL).
+    `git show 458cdc39:requirements/tiers/log.md` through the same command -> `requirements-log: passed`: the base is green, the red is this CR's. `git diff 458cdc39 HEAD -- requirements/tiers/log.md` shows the `### CR-573: ...` heading added directly after the CR-570 `- Verified:` line, with no blank line (the blank line that stood before `## 2026-12-08` in the old head went missing at the restack).
+  - CI at 7449e85 (`gh run view 48293759509 --json headSha` -> 7449e854...): `gh pr checks 650`: `static` fail, `static-windows` fail, `checks` fail; log of `static`: `check: release-tests FAILED`, `test/build/test_requirements_log.py::test_the_shipped_log_passes_the_check_and_is_not_written - AssertionError: requirements-log: line 11: a heading needs exactly one blank line before it`. security, viewer-graph, visual 1-4, report pass.
+  - Fix for the Coder: add one blank line before `### CR-573:` in `requirements/tiers/log.md` (or `just requirements-update`), then `just check`.
+
+Result at 7449e854: `just check` (requirements-lint and release-tests) is red because of the log.md line; the rest of the claims hold.
+
+NOT VERIFIED

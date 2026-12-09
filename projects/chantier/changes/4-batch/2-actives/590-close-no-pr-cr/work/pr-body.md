@@ -18,7 +18,7 @@ triage <item> --done --note "<justification>"   (no batch)
 - "Done" is a state of its own: never shown as merged, cancelled or dropped, in the CLI, the status files, the web board, the terminal client and the CR board pane.
 - Guide, do not constrain: a branch with commits of its own, a recorded PR, or a missing `VERIFIED` verdict are warnings the user sees before accepting, never refusals; chantier closes no PR and deletes no branch holding commits of its own.
 - A CR with no PR holds no place in a stack or series.
-- Diagrams updated: `docs/cr-folder-lifecycle.svg`, `cr-lifecycle.svg`, `cr-lifecycle-simple.svg`, `cr-lifecycle-line.svg`, `batch-lifecycle.svg` (images to add at the verification).
+- Diagrams updated: `docs/cr-folder-lifecycle.svg`, `cr-lifecycle.svg`, `cr-lifecycle-simple.svg`, `cr-lifecycle-line.svg`, `batch-lifecycle.svg`.
 
 ## Blast radius
 
@@ -32,7 +32,7 @@ Grade: 2. Shared lifecycle code (ended states, cleanup, history, readers of "mer
 ## Known gaps
 
 - **UNVERIFIED:** no screenshot of the pane from a real session (the pane's drawing changes).
-- **UNVERIFIED:** the web board's done state in both languages, and the five diagrams rendered in a browser, are not yet shown.
+- The images of the board's done state (both languages) and of the five rendered diagrams exist but are not attached to this description (the forge's CLI cannot upload them); the changed SVGs parse as XML and were looked at in a browser.
 
 <details>
 <summary>Details</summary>
@@ -50,11 +50,11 @@ Users can end an analysis or QA request with its findings. No visual change else
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_no_pr.py`, `test_no_pr_readers.py`, scenario cases
-- [x] Local gates at `16d701d`: fast gate of each round passed; `just mod` 132 of 132
-- [ ] Evidence: pending the Verifier's pass
-- [x] Review: approved at `99d463e` (carried from the rebase, now `16d701d`)
-- [ ] Verified at `<sha7>`: pending
-- [ ] CI green at `<sha7>`: pending
+- [x] Local gates at `97d5e4a`: fast gate of each round passed; `just mod` 132 of 132
+- [x] Evidence: the board's finished column and the trash-restore case re-proved at `97d5e4a` in a sandbox, in English and French; the rest of the flows proved at `97d5e4a` or carried from `16d701d` (patch unchanged by the rebase)
+- [x] Review: approved at `3e0b68e`, committed as `97d5e4a`
+- [x] Verified at `97d5e4a`
+- [x] CI green at `97d5e4a`: check ubuntu, windows, macos 2/2, eval-dry-run, scenario pass (macos 1/2 running at the last look)
 
 ## Internal references
 

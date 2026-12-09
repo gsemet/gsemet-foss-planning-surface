@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Close the file-access and URL bypasses of cyber group 1 (MEDIUM)",
-  "summary": "Spec written: fixes the status dollar pattern, the head/body splices (new tag scanner), disguised javascript: URLs in the export and the PlantUML JAR include-check gaps. Held for the owner: JAR limits (Q1), JAR under restricted reads (Q2), schema $ref boundary (Q3).",
+  "summary": "Spec amended with the owner's answers (all A): JAR include limits fail closed, JAR under restricted reads gets the built-in rules and refuses relative paths, schema $ref confined to the schema folder by real path. One open question: Windows bare java/plantuml lookup in the document folder.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "ca43d5c2a290e6c5b769fbe2f18828ac77de3acf205700daf73960f64bc71be2",
-    "02-answers.md": "cd4fb55a4cf6365da7b740c8e41f242e5523e36a0ce1bd4f135223251042197d",
-    "03-change-spec.md": "e179c4b76de7b8dc0a85c7401ece8773de9d9a1fbfa2593909f3f74021a3e788",
+    "02-answers.md": "9cc45df0955de0165e54dbc1a86c3cbd6b6e917e90639e4efe27d750fb996a89",
+    "03-change-spec.md": "e46d16693552d68edbd74f67c3bb81c7a1ec250f8805e59c95b3fa4ac81fd917",
     "intake/request.md": "9723f2d92a9d5138d2a52069433f28d3cdaca39f70573b3b1a6c4c85d8522183"
   },
-  "summarized": "2026-12-09T11:02:35Z"
+  "summarized": "2026-12-09T11:48:13Z"
 }
