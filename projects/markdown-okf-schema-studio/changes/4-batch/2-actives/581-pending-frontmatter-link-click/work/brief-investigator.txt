@@ -1,0 +1,9 @@
+chantier investigator for CR-581 "Follow a frontmatter link while its resolution is pending" of batch batch-13, in the project C:/Users/gaeta/Projets/markdown-okf-schema-studio.
+writes: C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-13-CR-581; C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/581-pending-frontmatter-link-click
+worktree: C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-13-CR-581 branch chantier/batch-13/cr-581-follow-a-frontmatter-link-while-its-reso base origin/main
+Read C:/Users/gaeta/Projets/gsemet-foss-planning-surface/.git/chantier/briefs/markdown-okf-schema-studio/batch-13/CR-581-investigator.md whole, first.
+=== start (not part of the prompt)
+agent: investigator
+model: claude-sonnet-5-5 next=gemini-4-hydrogen, gpt-5.6-luna
+effort: high
+offered: not told (pass --offered <provider>/<model>)
