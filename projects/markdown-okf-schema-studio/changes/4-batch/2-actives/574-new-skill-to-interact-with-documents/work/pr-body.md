@@ -27,6 +27,7 @@ sequenceDiagram
 - New `skills/review/` (`SKILL.md`, `scripts/watch.py`, `scripts/comment.py`), self-contained and run with `uv` (PEP 723) or Python 3.11.
 - Plugin manifests and README name both skills; the Codex manifest gains the `Interactive` capability.
 - Tests: `test/build/test_review_skill.py` (shape, watcher, state, reply, list), `test/core/comments/reviewSkillReply.test.ts` (the reply is read back by `readThreadSource`, LF and CRLF), and a check that the review skill exists exactly once.
+- `SECURITY.md` lists the review skill and its scripts among what reads and writes your files; `just check` runs the new skill's tests.
 - Requirements: one StRS and three SwRS in review annotations; the plugin-manifest SwRS covers both skills.
 
 ## Impacts
@@ -42,9 +43,9 @@ Grade: 1. Additive content and tests; the manifests change only their descriptio
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` (15 steps) pass at 29292c7 (carried to b84d5f4: the rebase changed only the changelog line)
-- [x] Review: inspector approved at 29292c7 (carried to b84d5f4)
-- [x] CI green at b84d5f4 (11 checks pass, heavy jobs skipped)
+- [x] Local gates: the review-skill tests, the plugin manifest tests, the Studio reply test and the plugin validation pass at the head
+- [x] Review: approved; the later rebases changed only the changelog line
+- [ ] CI green
 
 ## Known gaps
 
