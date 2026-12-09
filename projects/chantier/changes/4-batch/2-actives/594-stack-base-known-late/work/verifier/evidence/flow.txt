@@ -1,0 +1,140 @@
+## 1. B (CR-102) commits on main, A (CR-101) shipped at bd0bfc7; stack A B
+warning: in the working copy of 'b.txt', LF will be replaced by CRLF the next time Git touches it
+B head: 6e8b51ee3447970f40a66397c22bf5c3360978ce
+is A's head in B? exit 1
+$ chantier stack CR-101 CR-102
+stack order: CR-101 → CR-102
+send to the steering session: [foreman→driver CR-102] note rebase: stacked on CR-101
+[exit 0]
+
+## 2. B's head 6e8b51e lacks A's recorded head bd0bfc7: each command
+$ chantier round CR-102 --lease 1
+round 1 of 3 for CR-102
+CR-102 "Cr b" (change) working in batch batch-01 (stack)
+cli: uvx --from "C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594" chantier --skill "C:/Users/gaeta/Projets/chantier.worktrees/batch-34-CR-594/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: none
+specification: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p/.agents/changes/4-batch/2-actives/102-cr-b/03-change-spec.md
+folder: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p/.agents/changes/4-batch/2-actives/102-cr-b (work/, evidence/)
+work: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p/.agents/changes/4-batch/2-actives/102-cr-b/work
+scratch: C:/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/scratch/p/.agents/changes/4-batch/2-actives/102-cr-b/work/scratch
+worktree: C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-cr-b base chantier/batch-01/cr-101-cr-a
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-102 ok --lease <n>; none in the project's rules: handback CR-102 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-102 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-102 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+off chain: head 6e8b51e lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-102; then the long gate (`gate CR-102 ok --lease 1`)
+[exit 0]
+$ chantier note CR-102 a note --lease 1
+ok
+off chain: head 6e8b51e lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier phase CR-102 coder --lease 1
+ok
+off chain: head 6e8b51e lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+off chain: head 6e8b51e lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+[exit 0]
+$ chantier next CR-102 --lease 1
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-102; then the long gate (`gate CR-102 ok --lease 1`)
+[exit 0]
+
+## 3. B's round committed (a new commit), next
+warning: in the working copy of 'b2.txt', LF will be replaced by CRLF the next time Git touches it
+B head: 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+-- dirty first:
+$ chantier next CR-102 --lease 1
+next: commit the worktree's changes: a gate, a push and a verdict bind to a commit
+[exit 0]
+-- clean:
+$ chantier next CR-102 --lease 1
+next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
+[exit 0]
+
+## 4. gate, push, ship at B head 56c9b94 (off chain)
+$ chantier gate CR-102 ok --lease 1
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+pass python -c pass at 56c9b94
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+log C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p\.agents\changes\4-batch\2-actives\102-cr-b\work\gates\20261209-121309.log
+next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
+[exit 0]
+-- gate log:
+gate CR-102 branch chantier/batch-01/cr-102-cr-b head 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+$ python -c pass  [ok]
+result: pass at 56c9b94b0724bbab4f43e8aff2fbac645cc7946a
+-- gate event:
+{"t": "2026-12-09T11:13:10Z", "actor": "driver", "kind": "phase", "cr": "CR-102", "phase": "gate", "note": "ok"}
+{"t": "2026-12-09T11:13:11Z", "actor": "driver", "kind": "gate", "cr": "CR-102", "result": "pass", "head": "56c9b94b0724bbab4f43e8aff2fbac645cc7946a", "command": "python -c pass", "name": "ok", "run": "20261209-121309-36604", "base": "2c2ba97c115bbad77a62928230cf53d7087e592d"}
+
+$ chantier push CR-102 --lease 1
+pushed chantier/batch-01/cr-102-cr-b at 56c9b94 (new branch on origin)
+off chain: head 56c9b94 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+next: rebase onto chantier/batch-01/cr-101-cr-a (the head lacks CR-101's head bd0bfc7)
+[exit 0]
+-- ship (records before/after hashed):
+16dfc6dab3fcd1fc31b1d5820bc34855d112a1f3d21c715566acb4df29272ec6 */c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/verifier/../scratch/p/.agents/changes/4-batch/batch.json
+e2363a773f3297a0cc22188176afb20e9ea99b8d8c127c87b097359c04edd741 */c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/verifier/../scratch/p/.agents/changes/4-batch/events.jsonl
+$ chantier ship CR-102 https://forge.invalid/acme/demo/pull/2 --lease 1
+error: CR-102: branch not based on CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a, push, ship again; nothing recorded
+[exit 2]
+16dfc6dab3fcd1fc31b1d5820bc34855d112a1f3d21c715566acb4df29272ec6 */c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/verifier/../scratch/p/.agents/changes/4-batch/batch.json
+e2363a773f3297a0cc22188176afb20e9ea99b8d8c127c87b097359c04edd741 */c/Users/gaeta/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/594-stack-base-known-late/work/verifier/../scratch/p/.agents/changes/4-batch/events.jsonl
+
+## 5. phase rebase: C (CR-103) not named by stack; then a reorder A C B
+$ chantier phase CR-103 rebase --lease 1
+ok
+not placed yet: the base may change
+[exit 0]
+$ chantier stack
+the stack of batch batch-01: CR-101 → CR-102 → CR-103
+CR-101 working, PR draft not read (#1) worktree C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-cr-a base origin/main PR https://forge.invalid/acme/demo/pull/1 head bd0bfc7 restack: none
+CR-102 working worktree C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-102 branch chantier/batch-01/cr-102-cr-b base chantier/batch-01/cr-101-cr-a PR none head - restack: none
+CR-103 working worktree C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-103 branch chantier/batch-01/cr-103-cr-c base origin/main PR none head - restack: none
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+[exit 0]
+$ chantier stack CR-101 CR-103 CR-102
+stack order: CR-101 → CR-103 → CR-102
+send to the steering session: [foreman→driver CR-103] note rebase: stacked on CR-101
+[exit 0]
+$ chantier phase CR-102 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-103-cr-c
+[exit 0]
+$ chantier phase CR-103 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+off chain: head 2c2ba97 lacks CR-101's head bd0bfc7: rebase onto chantier/batch-01/cr-101-cr-a at your rebase step, before the long gate and the push (ship refuses it) (help retake-stack)
+[exit 0]
+
+## 6. C (CR-103) on the chain: commit, rebase onto A's head bd0bfc7; every command
+warning: in the working copy of 'c.txt', LF will be replaced by CRLF the next time Git touches it
+C head: c576c63a466eb1c00629feb3902265d44dac1d9b; A in C? exit 0
+$ chantier round CR-103 --lease 1
+round 1 of 3 for CR-103
+CR-103 "Cr c" (change) working in batch batch-01 (stack)
+project instructions: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-103 ok --lease <n>; none in the project's rules: handback CR-103 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-103 VERIFIED|"NOT VERIFIED")
+next: the round's Coder, then its reviews; commit in C:\Users\gaeta\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\594-stack-base-known-late\work\scratch\p.worktrees\batch-01-CR-103; then the long gate (`gate CR-103 ok --lease 1`)
+[exit 0]
+$ chantier note CR-103 x --lease 1
+ok
+[exit 0]
+$ chantier phase CR-103 rebase --lease 1
+ok
+chain base: chantier/batch-01/cr-101-cr-a
+[exit 0]
