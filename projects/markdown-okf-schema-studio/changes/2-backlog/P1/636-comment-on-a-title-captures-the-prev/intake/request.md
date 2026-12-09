@@ -1,0 +1,3 @@
+# 636 Comment on a title captures the previous end of line (issue 636)
+
+GitHub issue #636 (https://github.com/gsemet/markdown-okf-schema-studio/issues/636): Comment on a title captures the previous end of line. A comment added on a heading puts the start marker at the end of the previous line instead of before the heading text. Got: '...scanner output.<!-- COMMENT:t_x:start -->' newline newline '## References for implementation and review<!-- COMMENT:t_x:end -->'. Expected: '## <!-- COMMENT:t_x:start -->References for implementation and review<!-- COMMENT:t_x:end -->' with the previous line left untouched.
