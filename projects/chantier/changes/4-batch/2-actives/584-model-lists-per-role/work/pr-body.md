@@ -44,7 +44,7 @@ Configuration format, shipped defaults, `brief` output and the published API cha
 ## Autonomous decisions
 
 - The briefs of the spec writer, spec critic and retro critic now hold the contract lines a generic (no agent file) start needs; they never did, and a non-first list entry on Copilot is such a start.
-- Nine pinned brief sizes were raised by 100 bytes for the new rule wording and the start block.
+- Eleven pinned brief sizes were raised by 100 bytes for the new rule wording and the start block.
 - Two T3 Code host rows (the models, and the retro critic's start) are marked untested again, since the new paths were not seen.
 - The retro critic's `medium` effort applies to whichever model of its list runs.
 - The published API stays protocol 1, with the `fallback` field kept and always empty.

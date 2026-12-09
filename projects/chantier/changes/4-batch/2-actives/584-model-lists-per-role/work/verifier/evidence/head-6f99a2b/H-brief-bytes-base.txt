@@ -1,0 +1,5 @@
+export of 7fc12a6d; chantier imported from <export>\skills\chantier\scripts\cli\src\chantier\__init__.py
+$ pytest -q --tb=line skills/chantier/scripts/cli/tests/test_brief_bytes.py
+....................                                                     [100%]
+20 passed in 22.64s
+[exit 0]
