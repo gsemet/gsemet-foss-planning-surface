@@ -20,13 +20,14 @@ PASS: [desktop] multi-step block read-out: "Stack driver · Run · 09:02 → 11:
 PASS: [desktop] one tab stop among 47 blocks and heads: 1
 PASS: [desktop] Tab from the tab bar reaches the view (focus trail: [['blk', 1, 'tlb-4-0-0']])
 PASS: [desktop] arrow keys move between blocks and heads: tlb-4-0-0 -> tlb-4-1-0 -> tlb-5-0-2 -> tlb-5-0-1
-INFO: [desktop] read-out after focus moves: 'Stack driver · Run · 11:40 → now · 50 min'
+INFO: [desktop] read-out after focus moves: 'CR-145 · Coder r1 · 11:49 → 11:58 · 9 min'
 INFO: [desktop] focus ring style of the focused item (blk): ['solid', '2px', 'rgb(29, 92, 99)', 'none']
 INFO: [desktop] after one more Tab, focus is on: <a class="card card-clamp card-draft prc" href="https://github.com/example/shop-api/pull/17" target="_blank" rel="noopener" title="open the PR"><div class="card-top"><span class="tag pri-2-actives">2-actives</span><b cla
 PASS: [desktop] one more Tab leaves the view (one tab stop)
 PASS: [desktop] CR heads are links (data-open=c:CR-141)
 PASS: [desktop] the running block's point pulses (motion allowed): ['tl-pulse', '2.4s']
-FAIL: [desktop] running block has square right corners: ['4px', '4px']
+PASS: [desktop] running block keeps left radius: ['4px', '4px']
+PASS: [desktop] running block has square right corners: ['0px', '0px']
 INFO: [desktop] count chips: ['7/11']; tooltips ['7 of the 11 runs started since 07:55 have returned']
 INFO: [desktop] wait words: ['waited 9 min', 'waiting 31 min', 'waiting 24 min', 'waiting 18 min']; badges ['merged', 'ready to merge', 'ready to merge', 'blocked', 'ready to merge']
 INFO: [desktop] curves: 18, return points 7
@@ -67,7 +68,8 @@ INFO: [phone] after one more Tab, focus is on: <button type="button" class="tag 
 FAIL: [phone] one more Tab leaves the view (one tab stop)
 PASS: [phone] CR heads are links (data-open=c:CR-141)
 PASS: [phone] the running block's point pulses (motion allowed): ['tl-pulse', '2.4s']
-FAIL: [phone] running block has square right corners: ['4px', '4px']
+PASS: [phone] running block keeps left radius: ['4px', '4px']
+PASS: [phone] running block has square right corners: ['0px', '0px']
 INFO: [phone] count chips: ['7/11']; tooltips ['7 of the 11 runs started since 07:55 have returned']
 INFO: [phone] wait words: ['waited 9 min', 'waiting 31 min', 'waiting 24 min', 'waiting 18 min']; badges ['merged', 'ready to merge', 'ready to merge', 'blocked', 'ready to merge']
 INFO: [phone] curves: 18, return points 7
