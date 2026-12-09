@@ -43,7 +43,7 @@ const settings = {
   "editor.minimap.enabled": false, "workbench.editor.enablePreview": false, "window.commandCenter": false, "chat.disableAIFeatures": true,
   "workbench.layoutControl.enabled": false, "window.titleBarStyle": "custom", "breadcrumbs.enabled": false, "editor.wordWrap": "on",
   "workbench.statusBar.visible": false, "workbench.activityBar.location": "hidden", "workbench.secondarySideBar.defaultVisibility": "hidden",
-  "window.zoomLevel": 0.5, "editor.fontSize": 14, "files.eol": "\n",
+  "window.zoomLevel": 0, "editor.fontSize": 14, "files.eol": "\n",
   "workbench.editorAssociations": { "*.md": "markdown-okf-schema-studio.editor" },
 };
 writeFileSync(`${user}/User/settings.json`, JSON.stringify(settings, null, 2));
@@ -79,6 +79,9 @@ try {
   console.log("groups:", JSON.stringify(info));
   for (const f of page.frames()) { try { const n = await f.locator("[data-sphinx-preview-anchor], [title*='nchor']").count(); if (n) console.log("anchor-like in frame", f.url().slice(0, 40), n); } catch {} }
   if (probe) { const f = await studio(); console.log(await f.evaluate(() => [...document.querySelectorAll("button")].map((b) => (b.title || b.ariaLabel || b.textContent) + "|" + b.getAttribute("aria-pressed")).join("\n"))); }
+  for (const f of page.frames()) { try { const b = f.locator('button[aria-label="Show view controls"], button[title="Show view controls"]'); if (await b.count()) { await b.first().click(); await sleep(800); } } catch {} }
+  await sleep(1500);
+  { const f = await studio(); console.log("studio inner", JSON.stringify(await f.evaluate(() => [innerWidth, innerHeight, document.documentElement.scrollWidth]))); console.log("webviews", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("webview, iframe.webview")].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })))); }
   await page.screenshot({ path: out });
 } finally {
   await browser?.close().catch(() => {});
