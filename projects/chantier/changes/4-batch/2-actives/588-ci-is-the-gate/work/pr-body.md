@@ -65,9 +65,9 @@ A pull request of this repository opens sooner and its CI runs one more job. Oth
   just eval-dry-run
   dry run: 35 of 35 cases as expected   (took 387 s)
   ```
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `7fc12a6`, after at `a47bae1`: the diff of the two read file by file; the two dry-run jobs have identical steps; the Driver's and Verifier's instruction texts built from the new files carry the exception; the two size tests pass
 - [x] Review: approved at `a47bae1`
-- [ ] Verified at `<sha7>`
+- [x] Verified at `a47bae1`
 - [x] CI green at `a47bae1`: all eight jobs pass: `just check` on ubuntu, macOS (two shards) and Windows (two shards), `just scenario (ubuntu-latest)`, `just eval-dry-run (ubuntu-latest)` (2m36s) and the new `just eval-dry-run (windows-latest)` (9m23s)
 
 ## Internal references

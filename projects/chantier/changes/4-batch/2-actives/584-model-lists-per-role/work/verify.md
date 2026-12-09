@@ -1,54 +1,76 @@
 # Verification of CR-584 (PR 593)
 
-Head: 6f99a2b37fc625c2bda3cdc16916863571d435a3
+Head: d09f50aa1fad61d1a91b486f165e88499dd803fa
 
-Verdict in one line: the behaviour of the specification (with the user's correction of the critics'
-lists) holds in every probe; `just check` fails at this head, so the head is NOT VERIFIED.
+Verdict in one line: the one failure of the judgment at 6f99a2b (`just check`, and the test plan line
+claiming it) is fixed; the behaviour claims are carried; VERIFIED.
 
 `<worktree>` is the CR's worktree, `<CR>` the CR folder, `<ev>` is
-`<CR>/work/verifier/evidence/head-6f99a2b/`. Every claim below is judged at 6f99a2b unless it says
-otherwise. Probes ran on throwaway projects under `<CR>/work/scratch/` (removed), never on the real
-surface. The worktree held one uncommitted edit of the Driver's round 3
-(`skills/chantier/scripts/cli/tests/test_brief_bytes.py`, a test file only): the probes ran the
-head's CLI code, and the tests below ran from a `git archive` export of the commit.
+`<CR>/work/verifier/evidence/head-6f99a2b/`, `<ev2>` is `<CR>/work/verifier/evidence/head-d09f50a/`.
+Each claim names the SHA it was judged at. The CR's worktree was left untouched (clean, at d09f50a).
 
-## FAILED
+## Judged at d09f50a
 
-### F1. `just check` passes at the head (AGENTS.md; the PR's test plan): NO (6f99a2b)
+### M1. The move since the last judgment is one test file, on the same base (d09f50a)
 
-Command: `uv run --no-sync --project <worktree> python <CR>/work/scratch/verifier_headtest.py <worktree> 6f99a2b3 H-brief-bytes.txt skills/chantier/scripts/cli/tests/test_brief_bytes.py`
-
-```text
-E   AssertionError: ('coder', 4263)      assert 4263 <= 4200
-E   AssertionError: ('verifier', 6463)   assert 6463 <= 6400
-2 failed, 18 passed in 36.90s
-[exit 1]
-```
-
-The same file on the base commit passes (same script, `7fc12a6d`, log `H-brief-bytes-base.txt`):
-`20 passed in 22.64s [exit 0]`. So the failure is this CR on its new base.
-
-Command: `gh pr checks 593 --repo gsemet/chantier` (PR head 6f99a2b37fc625c2bda3cdc16916863571d435a3)
+Commands: `git -C <worktree> diff --stat 6f99a2b3 d09f50aa`;
+`git -C <worktree> range-diff 7fc12a6d..6f99a2b3 7fc12a6d..d09f50aa`;
+`git -C <worktree> merge-base d09f50aa 7fc12a6d`; `git -C <worktree> rev-parse origin/<CR-587 branch>`
 
 ```text
-just check (macos-latest, 1/2)     fail
-just check (ubuntu-latest)         fail
-just check (windows-latest, 1/2)   fail
-just check (macos-latest, 2/2)     pass
-just check (windows-latest, 2/2)   pass
-just eval-dry-run (ubuntu-latest)  pass
-just scenario (ubuntu-latest)      pass
+skills/chantier/scripts/cli/tests/test_brief_bytes.py | 6 +++---
+1 file changed, 3 insertions(+), 3 deletions(-)
+1:  6f99a2b3 = 1:  6f99a2b3 feat: ordered model lists per role
+-:  -------- > 2:  d09f50aa test: raise the coder and verifier brief figures
+7fc12a6de38de19adc96392c1698c07a2addc6c2   (merge base)
+7fc12a6de38de19adc96392c1698c07a2addc6c2   (CR-587's remote head)
 ```
 
-CI logs of run 48191325559: ubuntu `2 failed, 3826 passed, 71 skipped`; windows 1/2
-`2 failed, 1926 passed, 22 skipped`, only the two tests above.
+The diff raises `coder` 4_200 to 4_300 and `verifier` 6_400 to 6_500, and the docstring's "nine"
+to "eleven".
 
-The PR's test plan line "Local gates at `6f99a2b` (carried from `b76c21b`): `just check`
-(3860 passed, 39 skipped)" is therefore false at this head.
+### F1 judged again. `just check` passes at the head: YES (d09f50a)
 
-## Holds
+Command: a local clone of the repository under `<CR>/work/scratch/q`, `git checkout --detach d09f50aa`
+(removed afterwards), then `just --justfile <export>/justfile --working-directory <export> check`,
+on Windows. Full output: `<ev2>/just-check.log`.
+
+```text
+877 files already formatted
+All checks passed!
+Success: no issues found in 619 source files
+Checked 190 files in 255ms. No fixes applied.
+3860 passed, 39 skipped in 331.49s (0:05:31)
+release-notes: docs/release-notes/2026-12-04-v0.16.0/release-notes.md ok
+[exit 0]
+```
+
+Same clone, `just ... test skills/chantier/scripts/cli/tests/test_brief_bytes.py`:
+`20 passed in 60.87s` (at 6f99a2b: 2 failed, 18 passed).
+
+### C12. The PR's description, as posted (d09f50a)
+
+- Command: `gh pr view 593 --repo gsemet/chantier --json body -q .body | diff - <CR>/work/pr-body.md`:
+  the only difference is one trailing empty line. `--json headRefOid,baseRefName,isDraft,state`:
+  d09f50aa1fad61d1a91b486f165e88499dd803fa, the CR-587 branch, draft, OPEN.
+- "`just check` (3860 passed, 39 skipped)" at `d09f50a`: the same counts as F1's run.
+- "`just eval-dry-run` (35 cases) ... (carried from `b76c21b`)": `<CR>/work/eval-dry-run-prepush.log`
+  ends `dry run: 35 of 35 cases as expected`, `EXIT 0`; `gh pr checks 593` shows
+  `just eval-dry-run (ubuntu-latest) pass` on run 48195415312 at this head.
+- "Eleven pinned brief sizes were raised by 100 bytes": `git -C <worktree> diff 7fc12a6d d09f50aa --
+  .../test_brief_bytes.py` raises cr-driver, stack-driver, coder, debugger, inspector, investigator,
+  verifier, spec-writer, spec-critic, griller and foreman, each by 100.
+- "Review: approved at `6f99a2b`": `chantier log CR-584`:
+  `r3 approved at 6f99a2b37fc625c2bda3cdc16916863571d435a3, committed as d09f50aa`.
+- "Verified at the pushed head" and "CI green at the pushed head" are unchecked.
+- The proofs marked `carried from b76c21b` (matrix, the two real starts) rest on a patch the
+  rebase left unchanged (C1) plus one test-only commit (M1).
+
+## Carried
 
 ### C1. The patch is the one judged at b76c21b (6f99a2b)
+
+carried from 6f99a2b: that commit is unchanged under d09f50a (M1)
 
 Command: `git -C <worktree> range-diff 99d463eb..b76c21b 7fc12a6d..6f99a2b3`
 
@@ -61,6 +83,8 @@ justfile, pyproject.toml, uv.lock and the cards coder.md, inspector.md, verifier
 CLI source, config or agent file).
 
 ### C2. Shipped lists, before and after (6f99a2b)
+
+carried from 6f99a2b: no shipped list or agent file moved (the move is one test file, M1)
 
 Command, for each of 7fc12a6d and 6f99a2b3:
 `git -C <worktree> show <sha>:config/chantier.defaults.yml | grep -cE "model: inherit|escalation: inherit"`
@@ -77,6 +101,8 @@ retro-critic and spec-critic declare Fable 5.2 on both hosts, spec-writer and bo
 every other Claude agent claude-sonnet-5-5.
 
 ### C3. Host and default matrix, `playbook` and one `brief` start block per cell (6f99a2b)
+
+carried from 6f99a2b: no CLI source or configuration moved (the move is one test file, M1)
 
 Command: `uv run --no-sync --project <worktree> python <CR>/work/scratch/verifier_matrix_r3.py <worktree>`
 Output (`<ev>/checks.txt`, 480 PASS, 0 FAIL; full output of each cell in `<ev>/A-*` to `G-*`):
@@ -106,6 +132,8 @@ F: 87/87   G: 16/16   fallback: 33/33   live: 29/29   setup: 11/11
 
 ### C4. `fallback` is refused (6f99a2b)
 
+carried from 6f99a2b: no CLI source moved (the move is one test file, M1)
+
 Same command; `<ev>/X-fallback-{claude,copilot,t3code}.txt` (three hosts, three layers, `default`
 and `open` included):
 
@@ -120,6 +148,8 @@ chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, 
 
 ### C5. A list changed after `open` shows in the next `brief` (6f99a2b)
 
+carried from 6f99a2b: no CLI source moved (the move is one test file, M1)
+
 Same command; `<ev>/X-live-claude.txt` (and copilot, t3code), `batch.json` unchanged:
 
 ```text
@@ -130,6 +160,8 @@ Same command; `<ev>/X-live-claude.txt` (and copilot, t3code), `batch.json` uncha
 ```
 
 ### C6. A batch record of the old shape reads (6f99a2b)
+
+carried from 6f99a2b: no CLI source moved (the move is one test file, M1)
 
 `<ev>/Y-old-record.txt`: a batch opened and taken by the code of 99d463eb (record holds models,
 escalation and effort) on claude, t3code and copilot; with the head's code `status`,
@@ -147,6 +179,8 @@ escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
 
 ### C7. Team lines carry no model, escalation or effort (6f99a2b)
 
+carried from 6f99a2b: no CLI source moved (the move is one test file, M1)
+
 `verifier_team.py`, `<ev>/T-team-lines.txt`, on a configuration setting model and effort too:
 
 ```text
@@ -160,12 +194,16 @@ team: coder agent=my-coder [repository] skills=my-skill [repository]
 
 ### C8. The format refusals (6f99a2b)
 
+carried from 6f99a2b: no CLI source moved (the move is one test file, M1)
+
 `<ev>/Z-format.txt`, each `[exit 2]` naming `chantier.yaml:5: role "..."`: empty list (`"model" is an
 empty list: name at least one model`), a model twice, `inherit` in a list (`"inherit" stands alone`),
 a model unknown on Claude Code, `escalation` on a role with none and on the foreman, an ambiguous or
 malformed Copilot name and `inherit` there.
 
 ### C9. The web board: view data and Models tab, checked in a browser (6f99a2b)
+
+carried from 6f99a2b: no CLI source or web client file moved (the move is one test file, M1)
 
 Own throwaway surface, `serve --ui <worktree web> --port 0 --stop-idle --host 127.0.0.1` as a host
 background task, source `<worktree>`.
@@ -193,6 +231,8 @@ Screenshots opened and read (table rows only, no user name or home folder): `<ev
 
 ### C10. A change of `fallback` is refused; saves behave (6f99a2b)
 
+carried from 6f99a2b: no CLI source moved (the move is one test file, M1)
+
 `python verifier_api.py <worktree> put` (21 PASS, 0 FAIL, `<ev>/W-board-api-put.txt`):
 
 ```text
@@ -213,6 +253,8 @@ headless Chrome ended, scratch boxes removed.
 
 ### C11. Cards, rules and documentation (6f99a2b, spot checks by text)
 
+carried from 6f99a2b: no card, rule or documentation file moved (the move is one test file, M1)
+
 - `git -C <worktree> show 6f99a2b3:skills/chantier/references/floor.md`: `3. No model outside the
   role's list without the user's yes to that model; no look-alike tool or agent.`
 - `git grep -n "escalation: no model can start" 6f99a2b3 -- skills/chantier/references`:
@@ -225,29 +267,22 @@ headless Chrome ended, scratch boxes removed.
 - `docs/proofs/t3code.md` holds the three spelling trials and the `thought_level` values, dated
   2026-12-08.
 
-### C12. Other claims of the PR's description (6f99a2b)
-
-- "Nine pinned brief sizes raised by 100 bytes": `git diff 7fc12a6d 6f99a2b3 -- .../test_brief_bytes.py`
-  raises cr-driver, stack-driver, debugger, inspector, investigator, spec-writer, spec-critic,
-  griller and foreman by 100. coder and verifier were not raised (F1).
-- The posted body equals `<CR>/work/pr-body.md` but for one trailing empty line; PR open, draft,
-  head 6f99a2b, base the CR-587 branch.
-- Its "UNVERIFIED: the board's Models tab in a browser" is now checked (C9).
-
 ## Not proven by me
 
 - The two real starts (Gemini investigator on T3 Code, retro critic on `claude-fable-5-2` under
-  Claude Code): the Driver's record `<CR>/evidence/real-starts.md`, made at b76c21b, whose patch is
-  identical (C1). I did not rerun them or read the hosts' own records, and the earlier matrix probe
-  did not cover them.
-- `just roles`, and a local long gate: not run (no local `scenario` owed, CR-589 stacks above);
-  `chantier handoff CR-584` shows `[ ] long gate passed`; CI's scenario job passes (F1's list).
+  Claude Code): the Driver's record `<CR>/evidence/real-starts.md`, made at b76c21b. I did not rerun
+  them or read the hosts' own records, and the earlier matrix probe did not cover them.
+- CI at d09f50a: not complete when last read (ubuntu check, both Windows halves and eval-dry-run
+  pass; both macOS halves and scenario pending); the Driver reads it. `just scenario` is the pipeline's long
+  gate and I did not run it: no local run is owed here (CR-589 stacks above), and
+  `chantier handoff CR-584` shows `[ ] long gate passed`.
+- `just roles`: not run.
 
 ## Noted, no claim failed
 
 - With a `fallback` key in the file, `playbook --batch` exits 0 and prints
-  `models: not readable: <the gone line>`.
+  `models: not readable: <the gone line>` (6f99a2b).
 - `playbook --batch` still heads its output "chantier.yaml as batch-01 opened it" while the models
-  are read live.
+  are read live (6f99a2b).
 
-NOT VERIFIED
+VERIFIED
