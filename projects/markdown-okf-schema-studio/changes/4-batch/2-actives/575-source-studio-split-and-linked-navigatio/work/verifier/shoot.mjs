@@ -82,6 +82,7 @@ try {
   for (const f of page.frames()) { try { const b = f.locator('button[aria-label="Show view controls"], button[title="Show view controls"]'); if (await b.count()) { await b.first().click(); await sleep(800); } } catch {} }
   await sleep(1500);
   { const f = await studio(); console.log("studio inner", JSON.stringify(await f.evaluate(() => [innerWidth, innerHeight, document.documentElement.scrollWidth]))); console.log("webviews", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("webview, iframe.webview")].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })))); }
+  await page.mouse.move(500, 700, { steps: 8 }); await sleep(800); await page.mouse.move(520, 650, { steps: 8 }); await sleep(800); await page.mouse.move(1000, 600, { steps: 8 }); await sleep(800); await page.mouse.move(1010, 640, { steps: 8 }); await sleep(800); await page.mouse.move(1000, 500, { steps: 8 }); await sleep(1500);
   await page.screenshot({ path: out });
 } finally {
   await browser?.close().catch(() => {});
