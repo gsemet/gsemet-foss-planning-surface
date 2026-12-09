@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "An owner's @chantier in a GitHub issue starts an issue Griller",
-  "summary": "Specified: the hub polls the owner's @chantier issue comments every 30 min when listening is on; the Chief of Staff starts one issue Griller per issue, which answers in the issue and reports back; three open questions (state link, 80 % notice, model).",
+  "title": "Listen to the owner's /chantier comments on labelled GitHub issues",
+  "summary": "Part A, specified: issues on|off; the hub reads issues labelled chantier every 30 min and logs the owner's unedited /chantier comments; the Chief of Staff checks each, files the CR and answers with a marker and signature. Two open questions: answer depth before part B, label creation.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "44cb7ae322711aaaa609bc54e278bcbc6e2a371ba6cd8c3f68cf4310a67e6f8b",
-    "02-answers.md": "f5beb0ee49263bfe916f4099dd18cf416971a5b1a5c2ea267e0bc77b829dd97b",
-    "03-change-spec.md": "cc00062b5cdaaaf1f3872d72e08f1576e8bb3c1dd2a17e018d311a34323cf991",
+    "02-answers.md": "78a712d6f9149d88f0fcbdd21ccb0916cf5c703e35c9bbdde4dd041007374827",
+    "03-change-spec.md": "23fb4f5f8cb4d769e24313ea486b9e18f7b1f1d7069e6d07cf8a4fa76b26c9d2",
     "intake/request.md": "b48e6bf104ddb4efcd95162268de7908d747eb039539ca8af75c2ac615454049"
   },
-  "summarized": "2026-12-09T21:17:51Z"
+  "summarized": "2026-12-09T22:20:03Z"
 }
