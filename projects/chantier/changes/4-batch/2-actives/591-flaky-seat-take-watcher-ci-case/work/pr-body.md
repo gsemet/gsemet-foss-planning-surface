@@ -69,7 +69,7 @@ A session that loses the seat no longer reads a forge-check failure it can do no
 - [x] Evidence: before at `99d463e`, after at `0fe7dff` (carried from `57ef230`). Windows probe, 20 s of reads against a rewriting process: the old helper missed the server entry 441 times, the new one 0 times. The `surface-board` scenario part passes 395 of 395 checks at `0fe7dff` (carried from `57ef230`)
 - [x] Review: approved at `0fe7dff` (carried from `21224b9`)
 - [x] Verified at `0fe7dff` (carried from `57ef230`)
-- [ ] CI green at `0fe7dff`
+- [x] CI green at `0fe7dff` (all seven checks pass on the forge's list)
 
 ## Internal references
 
