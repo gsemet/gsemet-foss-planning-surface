@@ -1,0 +1,61 @@
+{
+  "activeGroup": 2,
+  "groups": [
+    {
+      "viewColumn": 1,
+      "isActive": false,
+      "tabs": [
+        {
+          "tab": "text:source.md",
+          "isActive": false,
+          "isPreview": false,
+          "isDirty": false
+        },
+        {
+          "tab": "text:other.md",
+          "isActive": false,
+          "isPreview": false,
+          "isDirty": false
+        },
+        {
+          "tab": "text:third.md",
+          "isActive": true,
+          "isPreview": true,
+          "isDirty": false
+        }
+      ]
+    },
+    {
+      "viewColumn": 2,
+      "isActive": true,
+      "tabs": [
+        {
+          "tab": "studio:source.md",
+          "isActive": false,
+          "isPreview": false,
+          "isDirty": false
+        },
+        {
+          "tab": "studio:other.md",
+          "isActive": false,
+          "isPreview": false,
+          "isDirty": false
+        },
+        {
+          "tab": "studio:third.md",
+          "isActive": true,
+          "isPreview": true,
+          "isDirty": false
+        }
+      ]
+    }
+  ],
+  "pair": {
+    "exists": true,
+    "linked": true,
+    "record": {
+      "sourceViewColumn": 1,
+      "studioViewColumn": 2
+    }
+  }
+}

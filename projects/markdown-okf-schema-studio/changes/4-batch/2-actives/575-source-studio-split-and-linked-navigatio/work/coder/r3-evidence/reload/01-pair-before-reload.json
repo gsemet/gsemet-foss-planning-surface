@@ -1,0 +1,16 @@
+[
+  {
+    "tabs": [
+      "pair-a.md"
+    ],
+    "active": "pair-a.md",
+    "kind": "text"
+  },
+  {
+    "tabs": [
+      "pair-a.md"
+    ],
+    "active": "pair-a.md",
+    "kind": "studio"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "activeGroup": 1,
+  "groups": [
+    {
+      "viewColumn": 1,
+      "isActive": true,
+      "tabs": [
+        {
+          "tab": "studio:source.md",
+          "isActive": true,
+          "isPreview": false,
+          "isDirty": false
+        }
+      ]
+    }
+  ],
+  "pair": {
+    "exists": false
+  }
+}
