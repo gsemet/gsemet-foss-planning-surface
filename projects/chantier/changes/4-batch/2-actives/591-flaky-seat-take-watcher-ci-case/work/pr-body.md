@@ -39,7 +39,7 @@ Grade: 1. One line of watcher output is withheld in one case, and the rest is te
 
 ## Known gaps
 
-- No test case covers the Foreman's watcher keeping the line. A one-off probe at `47afca3` (carried from `57ef230`) showed it is kept.
+- No test case covers the Foreman's watcher keeping the line. A one-off probe at `0fe7dff` (carried from `57ef230`) showed it is kept.
 - One green run does not prove a timing failure gone. The proof is the new test and a read/rewrite probe run on Windows.
 - After a seat move, the line about a pull request link that no forge connector reads is dropped too. It is the same `forge check not made` line, and merges found by that check are still told.
 - The whole end-to-end scenario was not run on Windows. Locally only its `surface-board` part ran; the whole of it ran on Linux in CI.
@@ -64,12 +64,12 @@ A session that loses the seat no longer reads a forge-check failure it can do no
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): the five cases of `test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line` fail with the watcher of `99d463e` and pass at `47afca3` (carried from `57ef230`)
-- [x] Local gates at `47afca3` (carried from `57ef230`): `just check` (3870 passed, 39 skipped) and `just eval-dry-run` (35 of 35) pass
-- [x] Evidence: before at `99d463e`, after at `47afca3` (carried from `57ef230`). Windows probe, 20 s of reads against a rewriting process: the old helper missed the server entry 441 times, the new one 0 times. The `surface-board` scenario part passes 395 of 395 checks at `47afca3` (carried from `57ef230`)
-- [x] Review: approved at `47afca3` (carried from `21224b9`)
-- [x] Verified at `47afca3` (carried from `57ef230`)
-- [ ] CI green at `47afca3`
+- [x] New or changed tests (they fail on the previous code): the five cases of `test_a_net_ask_that_fails_once_the_seat_moved_holds_no_line` fail with the watcher of `99d463e` and pass at `0fe7dff` (carried from `57ef230`)
+- [x] Local gates at `0fe7dff` (carried from `57ef230`): `just check` (3870 passed, 39 skipped) and `just eval-dry-run` (35 of 35) pass
+- [x] Evidence: before at `99d463e`, after at `0fe7dff` (carried from `57ef230`). Windows probe, 20 s of reads against a rewriting process: the old helper missed the server entry 441 times, the new one 0 times. The `surface-board` scenario part passes 395 of 395 checks at `0fe7dff` (carried from `57ef230`)
+- [x] Review: approved at `0fe7dff` (carried from `21224b9`)
+- [x] Verified at `0fe7dff` (carried from `57ef230`)
+- [ ] CI green at `0fe7dff`
 
 ## Internal references
 
