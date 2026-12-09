@@ -25,7 +25,33 @@ flowchart LR
 
 ## Impacts
 
-Screenshots before and after: none attached; the four visual scenarios (light, dark, cream, high contrast) pass in CI (UNVERIFIED by screenshot).
+Before (main) and after (this branch) of the two reference diagrams, light and dark theme, same 900 px preview pane. The state diagram is 23 % shorter (901 to 696 px) and the flow diagram 25 % shorter (1809 to 1365 px); node text is centred in its box and edge labels have no offset frame.
+
+State diagram, light:
+
+| Before | After |
+| --- | --- |
+| ![state diagram before, light](https://github.com/user-attachments/assets/78fe96eb-d287-4263-bc19-07b65ba54189) | ![state diagram after, light](https://github.com/user-attachments/assets/4eb233a6-76f5-4b93-9fc7-81a7684e36d0) |
+
+State diagram, dark:
+
+| Before | After |
+| --- | --- |
+| ![state diagram before, dark](https://github.com/user-attachments/assets/ef64ea7e-fddf-403e-8fbe-d83b0dcf05f2) | ![state diagram after, dark](https://github.com/user-attachments/assets/ea23f784-b26d-4e18-aed0-6bf645ea73a5) |
+
+Flow diagram, light:
+
+| Before | After |
+| --- | --- |
+| ![flow diagram before, light](https://github.com/user-attachments/assets/98d51af5-d6be-48fe-9fad-3e523fdb059a) | ![flow diagram after, light](https://github.com/user-attachments/assets/d43bf95f-b3dc-405d-8da0-3b4dfa746fd7) |
+
+Flow diagram, dark:
+
+| Before | After |
+| --- | --- |
+| ![flow diagram before, dark](https://github.com/user-attachments/assets/84a2ce76-6faf-45b7-95a4-cca8cabc6d28) | ![flow diagram after, dark](https://github.com/user-attachments/assets/e1266704-8744-46bd-b60f-45fefd867bde) |
+
+The four visual scenarios (light, dark, cream, high contrast) also pass in CI.
 
 ## Blast radius
 

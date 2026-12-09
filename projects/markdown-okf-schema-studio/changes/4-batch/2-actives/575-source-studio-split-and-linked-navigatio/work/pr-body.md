@@ -29,12 +29,12 @@ Grade: 2. New tab-event listener and one workspace-state key; revert restores th
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] New or changed tests (they fail on the previous code): the pair is not made when its event handling is disabled (coder r2/r3)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update` (LIFE-199..203)
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` pass at the pushed head; real-input scenario, `source-studio-pair` integration test and reload suite pass
-- [ ] Review
-- [ ] CI green
+- [x] Review: inspector approved round 3 at 7449e85 (carried to df0c08f); verifier VERIFIED at df0c08f
+- [x] CI green: heavy run 48316804200 and the pull_request run at df0c08f
 
 ## Known gaps
 
