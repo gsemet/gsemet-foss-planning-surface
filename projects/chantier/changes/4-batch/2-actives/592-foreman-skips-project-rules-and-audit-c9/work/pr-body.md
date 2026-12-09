@@ -46,6 +46,7 @@ Grade: 1. A reworded card step, one added brief line, one relabelled `status` li
 ## Changes
 
 - `skills/chantier/references/foreman.md`: the start step names the two commands.
+- `skills/chantier/roles.yaml`: `rules` joins the Foreman's command list.
 - `commands/brief.py`: the Foreman's facts gain the project rules line, the same for every host and project.
 - `status/ready_line.py`: the floor's path is labelled `floor:`.
 - `evals/kit/audit.py`: C9 skips a match whose own simple command holds `--help` or `-h`; a substitution's flag does not count, for C9 or for the calls read through a function or an alias.

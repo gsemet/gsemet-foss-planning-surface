@@ -30,7 +30,6 @@ Grade: 2
 
 - A failure may now be found by CI after the pull request exists instead of before; it then costs one more round and one more CI run.
 - The time gained is not measured by this change; it is measured on later batches of work.
-- **UNVERIFIED:** the eval dry run on a GitHub Windows runner, and how long it takes there: only the first CI run shows it.
 - The end-to-end `scenario` run was not run on Windows for this change; CI runs it on Linux.
 
 <details>
@@ -69,7 +68,7 @@ A pull request of this repository opens sooner and its CI runs one more job. Oth
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [x] Review: approved at `a47bae1`
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `a47bae1`: all eight jobs pass: `just check` on ubuntu, macOS (two shards) and Windows (two shards), `just scenario (ubuntu-latest)`, `just eval-dry-run (ubuntu-latest)` (2m36s) and the new `just eval-dry-run (windows-latest)` (9m23s)
 
 ## Internal references
 
