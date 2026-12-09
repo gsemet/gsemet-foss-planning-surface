@@ -36,12 +36,23 @@ and carries the same navigation request as a resolved link.
   into "Link unavailable"; a page reloaded after the panel was hidden receives the patched table again
   (the reloaded page used the first-paint HTML with pending links); a click on a pending link also
   schedules the enrichment.
+- `propertiesStyles.ts`: a pending link keeps the colour of the surrounding text and shows a focus ring
+  from the keyboard only; a Chromium test checks it in light and dark themes.
 - A test-only hook holds back the link enrichment so a real-window test can click a pending link.
 
 ## Impacts
 
-No visual change: the pending link keeps its look (visual scenarios of the frontmatter-schema group
-unchanged). Links no longer stay stuck on loading, and a click on a loading link works.
+No visual change: the pending link keeps its look (the loading-links visual scenario renders
+pixel-identical to the base). Links no longer stay stuck on loading, and a click on a loading link works.
+
+## Autonomous decisions
+
+- A click whose result is dropped because the document changed during the resolution stays silent.
+- A failed resolution turns each pending link into "Link unavailable" with the message "The linked
+  files could not be resolved: {error}".
+- A click on the page still shown while the preview already switches to another document is followed
+  as before.
+- Both a move to another document and back, and a Studio tab hidden then shown, are tested.
 
 ## Blast radius
 
@@ -50,12 +61,17 @@ previous behaviour.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (those of the fixed behaviour fail on the previous code; the page tests and
+      the no-op guard tests pass on both)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
-- [x] Review (approved, committed as f4b330f, rebased with the patch unchanged)
+- [x] Review (approved, committed as 5dea2a7)
 - [ ] CI green
+
+## Known gaps
+
+- In the operating system's forced-colours mode, a loading link takes the system link colour.
 
 ## Internal references
 

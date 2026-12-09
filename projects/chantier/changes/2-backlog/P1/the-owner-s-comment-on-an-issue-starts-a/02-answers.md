@@ -33,3 +33,7 @@
 - Q30 (user, 2026-12-09): the state comment links to the PR only, once it exists (no link to the planning surface).
 - Q31: the Griller warns at 80 % of the per-issue budget.
 - Q32: the issue Griller uses the board Griller's model list (Opus first).
+- Q33 (2026-12-09, checked): `@chantier` is an existing GitHub user account (created 2017), so it cannot be the trigger word. The user asked: could a label turn it on, e.g. adding `~chantier-watcher`, then writing "~chantier-watcher do XXX" in a comment? (open)
+- Q34 (user, 2026-12-09): three CRs: A listening and the Chief of Staff's answers with the docs page; B the issue Griller and its budget; C the label and state comment sync.
+- Q35: turning the listening on is the owner's yes for the Griller's answers and the state comment; the reporter's ticket summary keeps its own yes.
+- Q36: while the listening is on, the watchers are re-armed continuously (the Chief of Staff's and each live issue Griller's), the cost said when it is turned on.

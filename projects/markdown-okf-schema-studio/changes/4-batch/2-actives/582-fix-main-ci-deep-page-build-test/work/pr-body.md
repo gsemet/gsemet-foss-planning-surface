@@ -19,7 +19,7 @@ Where the time went:
 | splitting the nested context tags | 4.2 s | 24 ms |
 | page sanitizer and page build | under 25 ms | under 15 ms |
 
-The slow code was older than the test: the test showed it when its context-tag input grew from 4,000 to 20,000 levels.
+The slow code was older than the test: the test showed it when its context-tag input grew from 4,000 to 20,000 levels. The page-build test took 36 to 58 s at the commit that made the input deeper and 39 to 67 s at the next one measured, so the later changes did not slow it. The 20,000-level picture is not part of the cost: it renders in about 0.5 s before and after.
 
 ## Changes
 
