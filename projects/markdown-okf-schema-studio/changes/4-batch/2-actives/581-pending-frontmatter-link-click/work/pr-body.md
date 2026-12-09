@@ -1,0 +1,62 @@
+## Summary
+
+In the properties table, a frontmatter link could stay in its loading state (text and spinner) and a
+click on it did nothing; only a full preview refresh brought the links back. Now a pending link can be
+clicked: it resolves on its own and, when its target is valid, is followed in the same click. The
+loading state can no longer outlast the resolution: a failed resolution shows "Link unavailable", and a
+Studio tab shown again after being hidden gets its resolved table back.
+
+## Deliverables
+
+```mermaid
+sequenceDiagram
+    participant Page as Preview page
+    participant Links as LinkController.resolve
+    participant FM as FrontmatterController
+    Page->>Links: click on pending link (okf-link:...)
+    Links->>FM: analyzeLink(identity) - only that link
+    FM-->>Links: one link result
+    Links->>Links: document or revision changed? drop silently
+    Links-->>Page: follow the target, or warn with the reason
+```
+
+A pending link is now a focusable link (`<a href="#" role="link" tabindex="0">`) that keeps its spinner
+and carries the same navigation request as a resolved link.
+
+## Changes
+
+- `propertiesTable.ts`: a pending link renders as a link with the `okf-link:` navigation request,
+  `data-okf-link-status="pending"` and `aria-busy`.
+- `fileLinks.ts`, `okfFrontmatter.ts`, `frontmatter.ts`: `inspectFrontmatterLink` resolves one link
+  with the same per-link function as the whole-table inspection; the click no longer analyses (or
+  records) the whole table.
+- `links.ts`: a result computed for a document, revision or preview that changed during the resolution
+  is dropped silently.
+- `frontmatter.ts`, `rendering.ts`, `pageLoadState.ts`: a failed link resolution turns each pending link
+  into "Link unavailable"; a page reloaded after the panel was hidden receives the patched table again
+  (the reloaded page used the first-paint HTML with pending links); a click on a pending link also
+  schedules the enrichment.
+- A test-only hook holds back the link enrichment so a real-window test can click a pending link.
+
+## Impacts
+
+No visual change: the pending link keeps its look (visual scenarios of the frontmatter-schema group
+unchanged). Links no longer stay stuck on loading, and a click on a loading link works.
+
+## Blast radius
+
+Grade: 2. The properties table rendering and the link click path are shared; a revert restores the
+previous behaviour.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
+- [ ] Review
+- [ ] CI green
+
+## Internal references
+
+CR-581 (batch-13).

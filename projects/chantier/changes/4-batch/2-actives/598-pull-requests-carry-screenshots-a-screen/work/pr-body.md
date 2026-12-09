@@ -34,7 +34,7 @@ Grade: 1. Docs, cards, one script and images; `git revert` restores the previous
 - [ ] Local gates at `119e9bb`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `bf8979d`, after at `119e9bb`: the two pictures above; pair of script runs on base and head byte-identical for config and editor
 - [x] Review: approved at `119e9bb` (round 4 inspector at `285cc67`; earlier rounds carried over the clean rebase)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `119e9bb`
+- [x] CI green at `119e9bb`: all 8 jobs of `gh pr checks 610` pass
 
 </details>

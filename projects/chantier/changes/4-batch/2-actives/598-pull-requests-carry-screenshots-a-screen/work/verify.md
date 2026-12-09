@@ -1,9 +1,11 @@
-Head: 60a51cd6c689f5b30ed12df8bd9653d1f0493ea5
+Head: 119e9bba041d0c1469f5a27e99c0706f005a4296
 
-Second pass at 60a51cd6 (only change since 236b0cbc: `git diff 236b0cb HEAD --stat` = .agents/guidelines/screenshots.guidelines.md, 7+/6-).
-1. Posted PR body (`gh pr view 610 --json body`, read at 60a51cd6): caption now reads "config-pc.png as committed on main (14a0a1f, before) and as retaken by the script (60a51cd, after). The board's own code does not change in this PR": PASS (truthful, was FAIL). Both attachment links unchanged from pass 1 (200 image/png, no username/home folder). Known gaps no longer has the "images render" UNVERIFIED; only VHS (by intent) and the animated-pixel note.
-2. Guideline "How an image reaches a PR": PASS (was FAIL). `git diff 236b0cb HEAD` shows "Proved (2026-12-09, gh 2.103.3, PR 610)" with the attach result; `grep -n "UNVERIFIED\|Not proved"` on the file: no match.
-3. Carried from 236b0cbc: docs-screenshots no-argument run writes the same 31 names (claim 4); no rule still asks the pane screenshot (claim 5, guideline hunk touches neither); every kept image free of username/home (claim 6). Reason: the only diff since is the guideline text above.
-Forge checks at 60a51cd6: all 8 jobs pending at the time of reading (`gh pr checks 610`); not mine to run (CI). Not run: just check, long gate (separate). Known gap by intent: VHS not installed. No background task started.
+Third pass at 119e9bba (rebased onto origin/main bf8979d; one commit added over 60a51cd).
+1. Rebase left the CR's own files unchanged: `git diff 60a51cd HEAD --stat -- docs/web-board scripts justfile .agents AGENTS.md CONTRIBUTING.md docs/demo docs/web-board.md <the four cards> topics/verifier-before-after.md` prints nothing. So carried from 60a51cd: script output names (no-argument run writes the same names; `git ls-files docs/web-board | grep -c png` = 31), the 31 pictures (bytes identical, so the no-username/home-folder check of each kept image holds), the guideline text, AGENTS.md pane rule removal (`grep -c "no screenshot of the pane"` AGENTS.md 0, CONTRIBUTING.md 0), AGENTS.md line 428 cites the guideline.
+2. Card lines at HEAD: qa-driver.md and demo-explorer.md each carry "taken as the project's screenshot guideline says"; investigator.md and pr-template.md point at the guideline too (`grep -o` on each).
+3. Added commit: `git diff 60a51cd HEAD -- test_brief_bytes.py` raises qa-driver 3_400->3_500 and demo-explorer 2_900->3_000 and says why in the docstring (CR-598). I ran `pytest skills/chantier/scripts/cli/tests/test_brief_bytes.py -q`: 20 passed.
+4. Posted PR body (`gh pr view 610 --json body`): SHAs read `bf8979d` (before) and `119e9bb` (after); caption true (config-pc.png main vs retaken; board code unchanged); Test plan Review line names 119e9bb. Both attachment links GET 200 image/png, 359147 and 270406 bytes = the committed before and after config-pc.png sizes. I opened both: only the demo project "shop-api", no username or home folder. Known gaps: VHS (by intent) and animated-pixel note.
+5. Forge checks at 119e9bb (`gh pr checks 610`): just check x5 pass, eval-dry-run x2 pass, just scenario (ubuntu-latest) pass. Not mine to run; just check and the long gate not run by me.
+No background task started; downloaded images removed from scratch.
 
 VERIFIED
