@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "title": "Source + Studio: a linked source/Studio pair that follows documents",
-  "summary": "Specified with Q10-Q14: Open Source + Studio (palette, editor title menu); pair follows any Markdown made active in a pane; one link (scrollPreviewWithEditor + Studio pane anchor button); restored after reload; unsaved edits kept. 3 open questions; owner re-approves listed requirements.",
+  "title": "Split a Studio tab into a linked source/Studio pair",
+  "summary": "Re-specified with Q15-Q17: no command; splitting a Studio tab gives text left, Studio right; the linked pair follows any Markdown made active in a pane; the Studio pane's anchor button is the one link; simple restore on reload; ends per Q16. 2 open questions; owner re-approves listed requirements.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "bb383fc40d47de01e11ce8b995dd32f9968316616ba86024733c0cc98c6931b7",
-    "03-change-spec.md": "791c6313c2d67bde3e32923c2c15fa11ebfe51ebce817913e5e9e2383cb9a099",
+    "02-answers.md": "54a9530ef938a74e76269aa32be0ec9506b976e8f40a6510059fd125cd1017df",
+    "03-change-spec.md": "cd8433e84143cb06d4cb7dbcd364206d2693ca139d37aea18b95e43807bd0351",
     "intake/request.md": "230cbcc8de8e1540c031d5c3a1a0c31e74c766dfad01036a36d433642084e641"
   },
-  "summarized": "2026-12-09T10:23:43Z"
+  "summarized": "2026-12-09T10:31:19Z"
 }

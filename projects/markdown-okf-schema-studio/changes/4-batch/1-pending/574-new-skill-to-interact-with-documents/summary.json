@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Review skill: an agent watches Markdown files and answers comments",
+  "summary": "Spec updated with Q5-Q8: watch.py keeps state between waits (--fresh, --state-dir), inline remarks outside threads answered in chat, [inline] [file ...], 540 s timeout. comment.py list/reply, tests, new StRS + 3 SwRS. One open question: agent's own edits wake it once.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "8d0166184def5a398c8d774762e26d37e370b3e7fbc059dce2bdfa46c41e38ad",
+    "02-answers.md": "ebf95e2488a6e822667037018d3039a3c927d3ff645bb06982bb4823d1a392ed",
+    "03-change-spec.md": "bb4c35de1db6c62de1d12564b10e18cc49e3c9d477ef4809fd5e0b52e31eabdb"
+  },
+  "summarized": "2026-12-09T10:31:05Z"
+}
