@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "PRs show before and after screenshots of what they change",
+  "summary": "Specified: the Verifier takes before/after screenshots (web board by docs_screenshots.py, terminals by VHS when needed) per a project guideline cited by AGENTS.md; the pane screenshot rule is removed. Six open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "37b8d1503acf47c6e6fac53925a5f081c25942dc657db28cb8f4a60af16b71f8",
+    "02-answers.md": "8aad3842d02dbbe3a3100da9e1480845555eb033e841c0c929d22c6a2bfd97a2",
+    "03-change-spec.md": "8fcd8fc509527e55108ad0380eafb20b97b4d64d86ce032854707eaa97d06728",
+    "intake/request.md": "d2f08735a88396f05509ec971607b905acf8110793cd4adfbc2f865f2471de34"
+  },
+  "summarized": "2026-12-09T12:21:41Z"
+}
