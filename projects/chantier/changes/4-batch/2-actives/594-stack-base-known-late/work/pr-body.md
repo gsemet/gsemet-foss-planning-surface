@@ -60,10 +60,10 @@ One more printed line in a stack batch when the head is off the chain; none othe
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check`
-- [ ] Evidence: after at `<sha7>`
-- [x] Review: approved at `65d4fb7`
+- [x] New or changed tests: `tests/test_chain_lines.py`
+- [x] Local gates at `d8fba39`: `just check`, `just eval-dry-run` and the local long gate `scenario` pass
+- [x] Evidence: after at `d8fba39` (tests)
+- [x] Review: approved at `65d4fb7` (committed as `d8fba39`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
