@@ -1,6 +1,6 @@
 # CR-594 verification
 
-Head: a4b3388481960a92ef5f55206131c4626981ed3a
+Head: cc8d0e467a132f2bdc476ddca095fab5e953e246
 
 Every claim below was judged at a4b3388 (`git rev-parse HEAD` in the worktree, clean tree). The real-flow
 runs used the CLI at that head (`uv run --no-sync --project <worktree> chantier`, checked:
@@ -133,5 +133,23 @@ Renders (mermaid, sections, fold); matches the diff; decisions match `02-answers
 ## Planning folder
 
 All commands ran in scratch projects; `git -C <surface> status --porcelain projects/chantier` printed nothing after the runs. No background task started.
+
+
+## Restack delta a4b3388 -> cc8d0e4 (judged at cc8d0e4)
+
+The branch was restacked on origin/main 0fcc7bc (CR-590 merged). Command:
+`git range-diff a4b3388~1..a4b3388 0fcc7bc..cc8d0e4`: the commit differs only in the context of
+`commands/driver.py` (an import line that CR-590 added around the CR's import) and in
+`tests/test_help_topics.py` (the size figures: cr-ship 3705, retake 7309, retake-stack 2183,
+stack-restack 3778 kept; the others rebased on main's values). No other hunk of the CR changed.
+Because of that, every claim of Parts 1 to 5 and the cards claims below are carried from a4b3388:
+`carried from a4b3388: the CR's own diff is the same patch, rebased`.
+Re-run at cc8d0e4: `python -m pytest tests/test_help_topics.py tests/test_chain_lines.py
+tests/test_stack_chain.py tests/test_next_advice.py -q` -> `127 passed in 218.83s`.
+Gates at cc8d0e4: `gh pr checks 603` shows eval-dry-run (ubuntu) pass, the other jobs and
+`just scenario (ubuntu-latest)` still pending when read; the handoff's last gate log
+(20261209-130839.log, first line names head 4393106, ends mid-run waiting on CR-596's gate) holds no
+pass at cc8d0e4. The long gate has no pass at this head: a gate run of the Driver may be in
+progress, so I did not start a second one. The Driver owes it before `handback ready`.
 
 VERIFIED
