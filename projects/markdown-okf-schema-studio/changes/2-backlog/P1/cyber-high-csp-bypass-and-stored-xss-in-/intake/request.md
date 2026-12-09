@@ -1,0 +1,3 @@
+# Cyber HIGH: CSP bypass and stored XSS in injectContentSecurityPolicy
+
+The HIGH finding c7a4533f of the scanner report of CR cyber-analysis (2-backlog/P2/cyber-analysis/report.md; no critical finding in the report): CSP bypass and stored XSS via an attribute '>' breakout in injectContentSecurityPolicy, src/core/security/html-sanitizer.ts (confidence 100%). Same rules as cyber-analysis: fix without compromising performance, maintenance or complexity, transparent to the user, no new vulnerability, no behaviour change; a fix that needs a choice goes to its own CR with the reason. Umbrella and links to the MEDIUM and LOW CRs: cyber-analysis.

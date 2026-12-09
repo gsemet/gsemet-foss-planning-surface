@@ -11,3 +11,5 @@ The user's decision: this CR goes to P2 and links the other CRs opened from the 
 - `cyber-medium-3-redos-and-quadratic-scans` (P2): ReDoS and quadratic scans in comments, charts and the core.
 - `cyber-medium-4-recursion-and-data-expans` (P2): recursion and data expansion.
 - `cyber-low-redos-in-src-page` (P3): the 27 LOW findings.
+
+- `cyber-high-csp-bypass-and-stored-xss-in-` (P1): the HIGH finding c7a4533f (filed 2026-12-09; the report has no critical finding).

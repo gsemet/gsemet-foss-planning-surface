@@ -1,0 +1,8 @@
+test: keep every comment range highlighted in any block of the preview
+
+A review thread anchored in a heading, a heading that starts with a
+number, a paragraph that opens with bold text, a list item, a table cell
+or a quote keeps its highlight on the words between its markers, and
+pressing it opens the thread. The requirement now states this per block.
+
+Assisted-by: Claude:Sonnet-5.5
