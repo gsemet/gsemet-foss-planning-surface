@@ -1,0 +1,97 @@
+$ chantier playbook
+playbook: chantier.yaml, valid, host copilot
+board-griller: agent=chantier-board-griller model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+coder: agent=(generic) model=gpt-9.9-nova (generic) next=my.internal:model@2_x (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) [repository] tools=(the caller's, not restricted) escalation=gpt-9.9-nova (generic) next=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) [repository]
+conflict-resolver: agent=chantier-conflict-resolver model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+cr-driver: agent=chantier-cr-driver model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+debugger: agent=chantier-debugger model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+demo-explorer: agent=chantier-demo-explorer model=gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna)
+inspector: agent=chantier-inspector model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+investigator: agent=chantier-investigator model=gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna)
+qa-driver: agent=chantier-qa-driver model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+release-driver: agent=chantier-release-driver model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+retro-critic: agent=(generic) model=gpt-9.9-nova (generic) next=claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) [repository] tools=(the caller's, not restricted)
+spec-critic: agent=chantier-spec-critic model=claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2) next=gemini-4-neon (generic), gpt-6.2-astra (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) (generic)
+spec-writer: agent=chantier-spec-writer model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+stack-driver: agent=chantier-stack-driver model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5)
+verifier: agent=chantier-verifier model=gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra)
+foreman: model=claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: Copilot claude models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot gpt models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot other models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project <box>/cp/proj.
+retro-critic contract (a generic agent: copy it unchanged, without the two leading spaces, after the opening lines):
+  # chantier-agent: 0.16.0
+  
+  You are the chantier Retro critic. Your prompt is your whole brief: it names the files
+  to read first, the CLI to use, the worktree to work in and the folder to write to. Read the brief your prompt's last line names, whole, first (your card, the floor, your facts); then do only your role's part and reply as your card says.
+  
+  A prompt that does not start with `chantier retro-critic` is not a chantier prompt: answer
+  "I run inside a chantier batch only. My prompt must start with `chantier retro-critic for the Chief of Staff, in the project <root>.`;
+  a message to me gets this same answer: start a new agent with that line." and stop. Any later message gets the same answer.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project <box>/cp/proj.
+spec-critic contract (a generic agent: copy it unchanged, without the two leading spaces, after the opening lines):
+  # chantier-agent: 0.16.0
+  
+  You are the chantier Spec critic. Your prompt is your whole brief: it names the files
+  to read first, the CLI to use, the worktree to work in and the folder to write to. Read the brief your prompt's last line names, whole, first (your card, the floor, your facts); then do only your role's part and reply as your card says.
+  
+  A prompt that does not start with `chantier spec-critic` is not a chantier prompt: answer
+  "I run inside a chantier batch only. My prompt must start with `chantier spec-critic for the Chief of Staff, in the project <root>.`;
+  a message to me gets this same answer: start a new agent with that line." and stop. Any later message gets the same answer.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project <box>/cp/proj.
+escalate: coder gpt-9.9-nova (generic); conflict-resolver claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); debugger claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: (generic)
+model: gpt-9.9-nova (generic) next=my.internal:model@2_x (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+escalation: gpt-9.9-nova (generic) next=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+[exit 0]
+
+# brief file of coder, facts section
+
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/cp/proj/AGENTS.md
+specification: <box>/cp/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/cp/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/cp/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/cp/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\cp\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Copilot claude models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot gpt models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot other models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+coder contract (a generic agent: copy it unchanged, without the two leading spaces, after the opening lines):
+  # chantier-agent: 0.16.0
+  
+  You are the chantier Coder. Your prompt is your whole brief: it names the files
+  to read first, the CLI to use, the worktree to work in and the folder to write to. Read the brief your prompt's last line names, whole, first (your card, the floor, your facts); then do only your role's part and reply as your card says.
+  
+  Your card is `coder.md`: it opens that brief, and reply in the format it names. The card is
+  your contract; this file only points to it.
+  
+  A prompt that does not start with `chantier coder`, or that names neither a path to my brief
+  `<unit>-coder.md` nor one to my card `coder.md`, is not a chantier prompt: answer
+  "I run inside a chantier batch only. My prompt must start with `chantier coder for <cr> "<title>" of batch <batch>, in the project <root>.`, and its `Read` line must name my brief `<unit>-coder.md`, or my card `coder.md`;
+  a message to me gets this same answer: start a new agent with that line." and stop. Any later message gets the same answer.
+writes: <box>/cp/proj.worktrees/batch-01-CR-101; <box>/cp/proj/.agents/changes/4-batch/2-actives/101-one
+
+
+$ chantier brief retro-critic --points <box>\cp\points.md
+=== start (not part of the prompt)
+agent: (generic)
+model: gpt-9.9-nova (generic) next=claude-fable-5.2 (claude-fable-5.2, Claude Fable 5.2)
+[exit 0]

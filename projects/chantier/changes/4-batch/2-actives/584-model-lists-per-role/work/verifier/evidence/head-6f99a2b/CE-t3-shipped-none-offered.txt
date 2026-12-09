@@ -1,0 +1,63 @@
+$ chantier brief board-griller <box>\t3\proj\.agents\changes\1-inbox\spec-me --offered opencode/some-other-model
+error: role "board-griller": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.board-griller.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief coder CR-101 --offered opencode/some-other-model
+error: role "coder": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-sol; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief conflict-resolver CR-101 --offered opencode/some-other-model
+error: role "conflict-resolver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.conflict-resolver.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief cr-driver CR-101 --lease 1 --offered opencode/some-other-model
+error: role "cr-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief debugger CR-101 --offered opencode/some-other-model
+error: role "debugger": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.debugger.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief demo-explorer --offered opencode/some-other-model
+error: role "demo-explorer": none of its models is available: claude-sonnet-5-5, gemini-4-hydrogen, gpt-5.6-luna; add one under hosts.t3code.roles.demo-explorer.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief foreman --epoch 1 --offered opencode/some-other-model
+error: role "foreman": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief inspector CR-101 --offered opencode/some-other-model
+error: role "inspector": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-sol; add one under hosts.t3code.roles.inspector.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief investigator CR-101 --offered opencode/some-other-model
+error: role "investigator": none of its models is available: claude-sonnet-5-5, gemini-4-hydrogen, gpt-5.6-luna; add one under hosts.t3code.roles.investigator.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief qa-driver O-1 --lease 1 --offered opencode/some-other-model
+error: role "qa-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.qa-driver.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief release-driver --offered opencode/some-other-model
+error: role "release-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.release-driver.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief retro-critic --points <box>\t3\points.md --offered opencode/some-other-model
+error: role "retro-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief spec-critic <box>\t3\proj\.agents\changes\1-inbox\spec-me --offered opencode/some-other-model
+error: role "spec-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-critic.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief spec-writer <box>\t3\proj\.agents\changes\1-inbox\spec-me --offered opencode/some-other-model
+error: role "spec-writer": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief stack-driver stack --lease 1 --offered opencode/some-other-model
+error: role "stack-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.stack-driver.model, or set model: inherit there to run the parent's model
+[exit 2]
+
+$ chantier brief verifier CR-101 --offered opencode/some-other-model
+error: role "verifier": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.verifier.model, or set model: inherit there to run the parent's model
+[exit 2]

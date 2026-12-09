@@ -1,0 +1,25 @@
+$ chantier brief retro-critic --points <box>\t3\points.md --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5
+=== start (not part of the prompt)
+agent: retro-critic
+model: claudeAgent/claude-opus-5-5 skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), gpt-6.1-sol (not offered)
+effort: medium
+[exit 0]
+
+$ chantier brief spec-critic <box>\t3\proj\.agents\changes\1-inbox\spec-me --offered claudeAgent/claude-opus-5-5 --offered claudeAgent/claude-sonnet-5-5
+=== start (not part of the prompt)
+agent: spec-critic
+model: claudeAgent/claude-opus-5-5 skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), gpt-6.1-sol (not offered)
+[exit 0]
+
+$ chantier brief retro-critic --points <box>\t3\points.md --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra
+=== start (not part of the prompt)
+agent: retro-critic
+model: codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered)
+effort: medium
+[exit 0]
+
+$ chantier brief spec-critic <box>\t3\proj\.agents\changes\1-inbox\spec-me --offered codex/gpt-6.1-sol --offered codex/gpt-6.1-terra
+=== start (not part of the prompt)
+agent: spec-critic
+model: codex/gpt-6.1-sol skipped=claude-fable-5-2 (not offered), gemini-4-neon (not offered), gpt-6.2-astra (not offered), claude-opus-5-5 (not offered)
+[exit 0]
