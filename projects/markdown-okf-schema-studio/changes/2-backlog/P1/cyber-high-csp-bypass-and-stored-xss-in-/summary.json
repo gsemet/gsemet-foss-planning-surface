@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Close the CSP bypass of injectContentSecurityPolicy (cyber HIGH)",
+  "summary": "Specified: the CSP splice stays only for a bare <head> on a page with no http-equiv; any other page takes the parse5 tree path. Both vectors reproduced at 970f3d09; tests on TRUST-012 S6. Open: file the </head> and </body> sibling splices as their own CR?",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2050f9067f200e3eb22ef1ad5f058c4b8e99052132a3cf8cf3da097ae25867da",
+    "02-answers.md": "954fb46df16244541883a17d5f707fc1d6e50e9dcc0220c45e03eb3a20053c19",
+    "03-change-spec.md": "367ef936bfd32016b682a1a998726189dd7a1d8e5a7a68a8f71137bab0da2895",
+    "intake/request.md": "31de288126de2c7c1d3cefe52815aa9fafe67ad0de094ccd0bde2b9a3076db73"
+  },
+  "summarized": "2026-12-09T10:48:37Z"
+}
