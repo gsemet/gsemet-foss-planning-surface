@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Source + Studio: a linked source/Studio pair that follows documents",
-  "summary": "Specified (03-change-spec.md): Open Source + Studio command, pair follows Explorer/link/Back-Forward opens, one link setting (scrollPreviewWithEditor), unsaved changes kept, pair ends on a closed pane. 5 open questions; owner re-approves the listed requirements before a Driver.",
+  "summary": "Specified with Q10-Q14: Open Source + Studio (palette, editor title menu); pair follows any Markdown made active in a pane; one link (scrollPreviewWithEditor + Studio pane anchor button); restored after reload; unsaved edits kept. 3 open questions; owner re-approves listed requirements.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "188efb05a03caf2bccd94f6f5da3d0c62f707faa9670448fd333592391a4ff54",
-    "03-change-spec.md": "e4dd0b91a272d70edb8cb0f8e4a6d3d17b95b209f79b03da12d9acbc79e7e054",
+    "02-answers.md": "bb383fc40d47de01e11ce8b995dd32f9968316616ba86024733c0cc98c6931b7",
+    "03-change-spec.md": "791c6313c2d67bde3e32923c2c15fa11ebfe51ebce817913e5e9e2383cb9a099",
     "intake/request.md": "230cbcc8de8e1540c031d5c3a1a0c31e74c766dfad01036a36d433642084e641"
   },
-  "summarized": "2026-12-09T10:17:53Z"
+  "summarized": "2026-12-09T10:23:43Z"
 }

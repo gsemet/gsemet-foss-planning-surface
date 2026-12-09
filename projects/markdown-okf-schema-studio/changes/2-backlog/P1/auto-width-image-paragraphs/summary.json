@@ -1,12 +1,15 @@
 {
   "schema": 1,
-  "title": "Widen a linked or multi-image paragraph in the Auto width mode",
-  "summary": "Filed, not grilled, outside batch-09: in Auto width, a linked image alone or a paragraph with several images is not widened (found by CR-511).",
+  "title": "Auto width widens a linked image and a paragraph of several images",
+  "summary": "Specified for batch-13: in Auto, a linked image alone and a text-less paragraph of several images (bare or linked) widen to the widest shown image, within LAYOUT-023's single-image limits; LAYOUT-023 gains S10 and loses its Known issue. Three open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "01-intent.md": "9d01381bbb8a71ffb95ee6f4e7c969d7edbca45d35facff5b2668875715d9868",
+    "02-answers.md": "19e3d3037a9aedc20bb4a3562d57379685326e3b2239980a555c1fb604bacd14",
+    "03-change-spec.md": "c44f8b09d4332ff9f3692a4b131bf146c38fc2b71cc132b7e51b65411b166e3e",
     "intake/request.md": "b7bdbf0e53f8932d3f10ce9d290bccb6b920cec7cca4d5eb5a3e1abe39781188"
   },
-  "summarized": "2026-11-26T11:30:32Z"
+  "summarized": "2026-12-09T10:24:32Z"
 }
