@@ -1,0 +1,11 @@
+$ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: my-coder
+model: (its file's)
+[exit 0]
+
+# a model written after open, the batch holds the user's agent
+$ chantier brief coder CR-101
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:5: role "coder": Copilot cannot start a named agent with a model (references/hosts/copilot.json, row "model-at-start"): remove "model" for coder under hosts.copilot.roles, or name the model in your agent's own file
+[exit 2]

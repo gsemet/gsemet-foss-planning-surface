@@ -1,0 +1,594 @@
+A: 60/60 pass
+B: 15/15 pass
+C: 72/72 pass
+C-E: 17/17 pass
+D: 69/69 pass
+E: 71/71 pass
+F: 87/87 pass
+G: 16/16 pass
+fallback: 33/33 pass
+live: 29/29 pass
+setup: 11/11 pass
+
+PASS setup: claude: batch records host claude
+PASS A: playbook exit 0
+PASS A: brief board-griller: exit 0 model ['claude-opus-5-5'] skipped [] (want ['claude-opus-5-5'] skipped [])
+PASS A: playbook board-griller: model ['claude-opus-5-5'] layer None (want ['claude-opus-5-5'], no layer)
+PASS A: brief board-griller: no escalation line
+PASS A: brief coder: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook coder: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief coder: escalation ['claude-opus-5-5'] (want ['claude-opus-5-5'])
+PASS A: playbook coder: escalation ['claude-opus-5-5'] (want ['claude-opus-5-5'])
+PASS A: brief conflict-resolver: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook conflict-resolver: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief conflict-resolver: escalation ['claude-opus-5-5'] (want ['claude-opus-5-5'])
+PASS A: playbook conflict-resolver: escalation ['claude-opus-5-5'] (want ['claude-opus-5-5'])
+PASS A: brief cr-driver: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook cr-driver: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief cr-driver: no escalation line
+PASS A: brief cr-driver: effort medium (got medium)
+PASS A: brief debugger: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook debugger: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief debugger: escalation ['claude-opus-5-5'] (want ['claude-opus-5-5'])
+PASS A: playbook debugger: escalation ['claude-opus-5-5'] (want ['claude-opus-5-5'])
+PASS A: brief demo-explorer: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook demo-explorer: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief demo-explorer: no escalation line
+PASS A: brief foreman: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook foreman: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief foreman: no escalation line
+PASS A: brief foreman: effort medium (got medium)
+PASS A: brief inspector: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook inspector: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief inspector: no escalation line
+PASS A: brief investigator: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook investigator: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief investigator: no escalation line
+PASS A: brief qa-driver: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook qa-driver: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief qa-driver: no escalation line
+PASS A: brief qa-driver: effort medium (got medium)
+PASS A: brief release-driver: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook release-driver: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief release-driver: no escalation line
+PASS A: brief release-driver: effort medium (got medium)
+PASS A: brief retro-critic: exit 0 model ['claude-fable-5-2', 'claude-opus-5-5'] skipped [] (want ['claude-fable-5-2', 'claude-opus-5-5'] skipped [])
+PASS A: playbook retro-critic: model ['claude-fable-5-2', 'claude-opus-5-5'] layer None (want ['claude-fable-5-2', 'claude-opus-5-5'], no layer)
+PASS A: brief retro-critic: no escalation line
+PASS A: brief retro-critic: effort medium (got medium)
+PASS A: brief spec-critic: exit 0 model ['claude-fable-5-2', 'claude-opus-5-5'] skipped [] (want ['claude-fable-5-2', 'claude-opus-5-5'] skipped [])
+PASS A: playbook spec-critic: model ['claude-fable-5-2', 'claude-opus-5-5'] layer None (want ['claude-fable-5-2', 'claude-opus-5-5'], no layer)
+PASS A: brief spec-critic: no escalation line
+PASS A: brief spec-writer: exit 0 model ['claude-opus-5-5'] skipped [] (want ['claude-opus-5-5'] skipped [])
+PASS A: playbook spec-writer: model ['claude-opus-5-5'] layer None (want ['claude-opus-5-5'], no layer)
+PASS A: brief spec-writer: no escalation line
+PASS A: brief stack-driver: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook stack-driver: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief stack-driver: no escalation line
+PASS A: brief stack-driver: effort medium (got medium)
+PASS A: brief verifier: exit 0 model ['claude-sonnet-5-5'] skipped [] (want ['claude-sonnet-5-5'] skipped [])
+PASS A: playbook verifier: model ['claude-sonnet-5-5'] layer None (want ['claude-sonnet-5-5'], no layer)
+PASS A: brief verifier: no escalation line
+PASS A: brief with T3 flags: exit 2
+PASS A: playbook with T3 flags: exit 2
+PASS B: playbook retro-critic model: ['claude-opus-5-5', 'claude-sonnet-5-5'] layer repository (want ['claude-opus-5-5', 'claude-sonnet-5-5'] [repository])
+PASS B: brief retro-critic model: exit 0 ['claude-opus-5-5', 'claude-sonnet-5-5'] (want ['claude-opus-5-5', 'claude-sonnet-5-5'])
+PASS B: playbook spec-critic model: ['claude-sonnet-5-5'] layer repository (want ['claude-sonnet-5-5'] [repository])
+PASS B: brief spec-critic model: exit 0 ['claude-sonnet-5-5'] (want ['claude-sonnet-5-5'])
+PASS B: playbook coder model: ['claude-opus-5-5', 'claude-fable-5-2'] layer repository (want ['claude-opus-5-5', 'claude-fable-5-2'] [repository])
+PASS B: brief coder model: exit 0 ['claude-opus-5-5', 'claude-fable-5-2'] (want ['claude-opus-5-5', 'claude-fable-5-2'])
+PASS B: playbook coder escalation: ['claude-fable-5-2'] layer repository (want ['claude-fable-5-2'] [repository])
+PASS B: brief coder escalation: exit 0 ['claude-fable-5-2'] (want ['claude-fable-5-2'])
+PASS B: playbook foreman model: ['claude-opus-5-5', 'claude-sonnet-5-5'] layer repository (want ['claude-opus-5-5', 'claude-sonnet-5-5'] [repository])
+PASS B: brief foreman model: exit 0 ['claude-opus-5-5', 'claude-sonnet-5-5'] (want ['claude-opus-5-5', 'claude-sonnet-5-5'])
+PASS B: unset role keeps shipped, no layer
+PASS B: default brings shipped back
+PASS setup: t3code: batch records host t3code
+PASS C: playbook exit 0
+PASS C: brief board-griller: exit 0 model ['claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra'] (want ['claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra'])
+PASS C: playbook board-griller: model ['claudeAgent/claude-opus-5-5'] layer None (want ['claudeAgent/claude-opus-5-5'], no layer)
+PASS C: brief board-griller: no escalation line
+PASS C: brief coder: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-sol'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-sol'])
+PASS C: playbook coder: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief coder: escalation ['claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-opus-5-5'])
+PASS C: playbook coder: escalation ['claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-opus-5-5'])
+PASS C: brief conflict-resolver: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook conflict-resolver: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief conflict-resolver: escalation ['claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-opus-5-5'])
+PASS C: playbook conflict-resolver: escalation ['claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-opus-5-5'])
+PASS C: brief cr-driver: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook cr-driver: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief cr-driver: no escalation line
+PASS C: brief cr-driver: effort medium (got medium)
+PASS C: brief debugger: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook debugger: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief debugger: escalation ['claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-opus-5-5'])
+PASS C: playbook debugger: escalation ['claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-opus-5-5'])
+PASS C: brief demo-explorer: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-hydrogen', 'gpt-5.6-luna'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-hydrogen', 'gpt-5.6-luna'])
+PASS C: playbook demo-explorer: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief demo-explorer: no escalation line
+PASS C: brief foreman: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook foreman: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief foreman: no escalation line
+PASS C: brief foreman: effort medium (got medium)
+PASS C: brief inspector: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-sol'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-sol'])
+PASS C: playbook inspector: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief inspector: no escalation line
+PASS C: brief investigator: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-hydrogen', 'gpt-5.6-luna'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-hydrogen', 'gpt-5.6-luna'])
+PASS C: playbook investigator: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief investigator: no escalation line
+PASS C: brief qa-driver: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook qa-driver: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief qa-driver: no escalation line
+PASS C: brief qa-driver: effort medium (got medium)
+PASS C: brief release-driver: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook release-driver: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief release-driver: no escalation line
+PASS C: brief release-driver: effort medium (got medium)
+PASS C: brief retro-critic: exit 0 model ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra', 'gpt-6.1-sol'] (want ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra', 'gpt-6.1-sol'])
+PASS C: playbook retro-critic: model ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] layer None (want ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'], no layer)
+PASS C: brief retro-critic: no escalation line
+PASS C: brief retro-critic: effort medium (got medium)
+PASS C: brief spec-critic: exit 0 model ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra', 'gpt-6.1-sol'] (want ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra', 'gpt-6.1-sol'])
+PASS C: playbook spec-critic: model ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] layer None (want ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'], no layer)
+PASS C: brief spec-critic: no escalation line
+PASS C: brief spec-writer: exit 0 model ['claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra'] (want ['claudeAgent/claude-opus-5-5'] skipped ['gemini-4-neon', 'gpt-6.2-astra'])
+PASS C: playbook spec-writer: model ['claudeAgent/claude-opus-5-5'] layer None (want ['claudeAgent/claude-opus-5-5'], no layer)
+PASS C: brief spec-writer: no escalation line
+PASS C: brief stack-driver: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook stack-driver: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief stack-driver: no escalation line
+PASS C: brief stack-driver: effort medium (got medium)
+PASS C: brief verifier: exit 0 model ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'] (want ['claudeAgent/claude-sonnet-5-5'] skipped ['gemini-4-carbon', 'gpt-6.1-terra'])
+PASS C: playbook verifier: model ['claudeAgent/claude-sonnet-5-5'] layer None (want ['claudeAgent/claude-sonnet-5-5'], no layer)
+PASS C: brief verifier: no escalation line
+PASS C: user list: playbook coder ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] layer repository (want ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'])
+PASS C: user list: brief coder ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'] (want ['claudeAgent/claude-fable-5-2', 'claudeAgent/claude-opus-5-5'])
+PASS C: escalation none line printed, ordinary start kept: escalation: none of its models is available: gemini-4-neon, gpt-6.2-astra
+PASS C: playbook prints the escalation none line
+PASS C: coder: exit 2, exact stop line True, stdout empty True; stderr ['error: role "coder": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent\'s model']
+PASS C: cr-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "cr-driver": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent\'s model']
+PASS C: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error: role "foreman": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent\'s model']
+PASS C: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
+PASS C: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
+PASS C: playbook prints the stop line (exit 0)
+PASS C: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+PASS D: playbook exit 0
+PASS D: brief board-griller: exit 0 model ['antigravity/gemini-4-neon'] skipped ['claude-opus-5-5', 'gpt-6.2-astra'] (want ['antigravity/gemini-4-neon'] skipped ['claude-opus-5-5', 'gpt-6.2-astra'])
+PASS D: playbook board-griller: model ['antigravity/gemini-4-neon'] layer None (want ['antigravity/gemini-4-neon'], no layer)
+PASS D: brief board-griller: no escalation line
+PASS D: brief coder: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-sol'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-sol'])
+PASS D: playbook coder: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief coder: escalation ['antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-neon'])
+PASS D: playbook coder: escalation ['antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-neon'])
+PASS D: brief conflict-resolver: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook conflict-resolver: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief conflict-resolver: escalation ['antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-neon'])
+PASS D: playbook conflict-resolver: escalation ['antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-neon'])
+PASS D: brief cr-driver: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook cr-driver: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief cr-driver: no escalation line
+PASS D: brief cr-driver: effort medium (got medium)
+PASS D: brief debugger: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook debugger: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief debugger: escalation ['antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-neon'])
+PASS D: playbook debugger: escalation ['antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-neon'])
+PASS D: brief demo-explorer: exit 0 model ['antigravity/gemini-4-hydrogen'] skipped ['claude-sonnet-5-5', 'gpt-5.6-luna'] (want ['antigravity/gemini-4-hydrogen'] skipped ['claude-sonnet-5-5', 'gpt-5.6-luna'])
+PASS D: playbook demo-explorer: model ['antigravity/gemini-4-hydrogen'] layer None (want ['antigravity/gemini-4-hydrogen'], no layer)
+PASS D: brief demo-explorer: no escalation line
+PASS D: brief foreman: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook foreman: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief foreman: no escalation line
+PASS D: brief foreman: effort medium (got medium)
+PASS D: brief inspector: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-sol'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-sol'])
+PASS D: playbook inspector: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief inspector: no escalation line
+PASS D: brief investigator: exit 0 model ['antigravity/gemini-4-hydrogen'] skipped ['claude-sonnet-5-5', 'gpt-5.6-luna'] (want ['antigravity/gemini-4-hydrogen'] skipped ['claude-sonnet-5-5', 'gpt-5.6-luna'])
+PASS D: playbook investigator: model ['antigravity/gemini-4-hydrogen'] layer None (want ['antigravity/gemini-4-hydrogen'], no layer)
+PASS D: brief investigator: no escalation line
+PASS D: brief qa-driver: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook qa-driver: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief qa-driver: no escalation line
+PASS D: brief qa-driver: effort medium (got medium)
+PASS D: brief release-driver: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook release-driver: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief release-driver: no escalation line
+PASS D: brief release-driver: effort medium (got medium)
+PASS D: brief retro-critic: exit 0 model ['antigravity/gemini-4-neon'] skipped ['claude-fable-5-2', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'] (want ['antigravity/gemini-4-neon'] skipped ['claude-fable-5-2', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'])
+PASS D: playbook retro-critic: model ['antigravity/gemini-4-neon'] layer None (want ['antigravity/gemini-4-neon'], no layer)
+PASS D: brief retro-critic: no escalation line
+PASS D: brief retro-critic: effort medium (got medium)
+PASS D: brief spec-critic: exit 0 model ['antigravity/gemini-4-neon'] skipped ['claude-fable-5-2', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'] (want ['antigravity/gemini-4-neon'] skipped ['claude-fable-5-2', 'gpt-6.2-astra', 'claude-opus-5-5', 'gpt-6.1-sol'])
+PASS D: playbook spec-critic: model ['antigravity/gemini-4-neon'] layer None (want ['antigravity/gemini-4-neon'], no layer)
+PASS D: brief spec-critic: no escalation line
+PASS D: brief spec-writer: exit 0 model ['antigravity/gemini-4-neon'] skipped ['claude-opus-5-5', 'gpt-6.2-astra'] (want ['antigravity/gemini-4-neon'] skipped ['claude-opus-5-5', 'gpt-6.2-astra'])
+PASS D: playbook spec-writer: model ['antigravity/gemini-4-neon'] layer None (want ['antigravity/gemini-4-neon'], no layer)
+PASS D: brief spec-writer: no escalation line
+PASS D: brief stack-driver: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook stack-driver: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief stack-driver: no escalation line
+PASS D: brief stack-driver: effort medium (got medium)
+PASS D: brief verifier: exit 0 model ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'] (want ['antigravity/gemini-4-carbon'] skipped ['claude-sonnet-5-5', 'gpt-6.1-terra'])
+PASS D: playbook verifier: model ['antigravity/gemini-4-carbon'] layer None (want ['antigravity/gemini-4-carbon'], no layer)
+PASS D: brief verifier: no escalation line
+PASS D: user list: playbook coder ['antigravity/gemini-4-hydrogen', 'antigravity/gemini-4-neon'] layer repository (want ['antigravity/gemini-4-hydrogen', 'antigravity/gemini-4-neon'])
+PASS D: user list: brief coder ['antigravity/gemini-4-hydrogen', 'antigravity/gemini-4-neon'] (want ['antigravity/gemini-4-hydrogen', 'antigravity/gemini-4-neon'])
+PASS D: escalation none line printed, ordinary start kept: escalation: none of its models is available: claude-sonnet-5-5, gpt-6.1-sol
+PASS D: playbook prints the escalation none line
+PASS D: coder: exit 2, exact stop line True, stdout empty True; stderr ['error: role "coder": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent\'s model']
+PASS D: cr-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "cr-driver": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent\'s model']
+PASS D: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error: role "foreman": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent\'s model']
+PASS D: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
+PASS D: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: claude-sonnet-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
+PASS D: playbook prints the stop line (exit 0)
+PASS D: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+PASS E: playbook exit 0
+PASS E: brief board-griller: exit 0 model ['codex/gpt-6.2-astra'] skipped ['claude-opus-5-5', 'gemini-4-neon'] (want ['codex/gpt-6.2-astra'] skipped ['claude-opus-5-5', 'gemini-4-neon'])
+PASS E: playbook board-griller: model ['codex/gpt-6.2-astra'] layer None (want ['codex/gpt-6.2-astra'], no layer)
+PASS E: brief board-griller: no escalation line
+PASS E: brief coder: exit 0 model ['codex/gpt-6.1-sol'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-sol'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook coder: model ['codex/gpt-6.1-sol'] layer None (want ['codex/gpt-6.1-sol'], no layer)
+PASS E: brief coder: escalation ['codex/gpt-6.2-astra'] (want ['codex/gpt-6.2-astra'])
+PASS E: playbook coder: escalation ['codex/gpt-6.2-astra'] (want ['codex/gpt-6.2-astra'])
+PASS E: brief conflict-resolver: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook conflict-resolver: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief conflict-resolver: escalation ['codex/gpt-6.2-astra'] (want ['codex/gpt-6.2-astra'])
+PASS E: playbook conflict-resolver: escalation ['codex/gpt-6.2-astra'] (want ['codex/gpt-6.2-astra'])
+PASS E: brief cr-driver: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook cr-driver: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief cr-driver: no escalation line
+PASS E: brief cr-driver: effort medium (got medium)
+PASS E: brief debugger: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook debugger: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief debugger: escalation ['codex/gpt-6.2-astra'] (want ['codex/gpt-6.2-astra'])
+PASS E: playbook debugger: escalation ['codex/gpt-6.2-astra'] (want ['codex/gpt-6.2-astra'])
+PASS E: brief demo-explorer: exit 0 model ['codex/gpt-5.6-luna'] skipped ['claude-sonnet-5-5', 'gemini-4-hydrogen'] (want ['codex/gpt-5.6-luna'] skipped ['claude-sonnet-5-5', 'gemini-4-hydrogen'])
+PASS E: playbook demo-explorer: model ['codex/gpt-5.6-luna'] layer None (want ['codex/gpt-5.6-luna'], no layer)
+PASS E: brief demo-explorer: no escalation line
+PASS E: brief foreman: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook foreman: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief foreman: no escalation line
+PASS E: brief foreman: effort medium (got medium)
+PASS E: brief inspector: exit 0 model ['codex/gpt-6.1-sol'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-sol'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook inspector: model ['codex/gpt-6.1-sol'] layer None (want ['codex/gpt-6.1-sol'], no layer)
+PASS E: brief inspector: no escalation line
+PASS E: brief investigator: exit 0 model ['codex/gpt-5.6-luna'] skipped ['claude-sonnet-5-5', 'gemini-4-hydrogen'] (want ['codex/gpt-5.6-luna'] skipped ['claude-sonnet-5-5', 'gemini-4-hydrogen'])
+PASS E: playbook investigator: model ['codex/gpt-5.6-luna'] layer None (want ['codex/gpt-5.6-luna'], no layer)
+PASS E: brief investigator: no escalation line
+PASS E: brief qa-driver: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook qa-driver: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief qa-driver: no escalation line
+PASS E: brief qa-driver: effort medium (got medium)
+PASS E: brief release-driver: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook release-driver: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief release-driver: no escalation line
+PASS E: brief release-driver: effort medium (got medium)
+PASS E: brief retro-critic: exit 0 model ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'] skipped ['claude-fable-5-2', 'gemini-4-neon', 'claude-opus-5-5'] (want ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'] skipped ['claude-fable-5-2', 'gemini-4-neon', 'claude-opus-5-5'])
+PASS E: playbook retro-critic: model ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'] layer None (want ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'], no layer)
+PASS E: brief retro-critic: no escalation line
+PASS E: brief retro-critic: effort medium (got medium)
+PASS E: brief spec-critic: exit 0 model ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'] skipped ['claude-fable-5-2', 'gemini-4-neon', 'claude-opus-5-5'] (want ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'] skipped ['claude-fable-5-2', 'gemini-4-neon', 'claude-opus-5-5'])
+PASS E: playbook spec-critic: model ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'] layer None (want ['codex/gpt-6.2-astra', 'codex/gpt-6.1-sol'], no layer)
+PASS E: brief spec-critic: no escalation line
+PASS E: brief spec-writer: exit 0 model ['codex/gpt-6.2-astra'] skipped ['claude-opus-5-5', 'gemini-4-neon'] (want ['codex/gpt-6.2-astra'] skipped ['claude-opus-5-5', 'gemini-4-neon'])
+PASS E: playbook spec-writer: model ['codex/gpt-6.2-astra'] layer None (want ['codex/gpt-6.2-astra'], no layer)
+PASS E: brief spec-writer: no escalation line
+PASS E: brief stack-driver: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook stack-driver: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief stack-driver: no escalation line
+PASS E: brief stack-driver: effort medium (got medium)
+PASS E: brief verifier: exit 0 model ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'] (want ['codex/gpt-6.1-terra'] skipped ['claude-sonnet-5-5', 'gemini-4-carbon'])
+PASS E: playbook verifier: model ['codex/gpt-6.1-terra'] layer None (want ['codex/gpt-6.1-terra'], no layer)
+PASS E: brief verifier: no escalation line
+PASS E: user list: playbook coder ['codex/gpt-5.6-luna', 'codex/gpt-6.2-astra'] layer repository (want ['codex/gpt-5.6-luna', 'codex/gpt-6.2-astra'])
+PASS E: user list: brief coder ['codex/gpt-5.6-luna', 'codex/gpt-6.2-astra'] (want ['codex/gpt-5.6-luna', 'codex/gpt-6.2-astra'])
+PASS E: escalation none line printed, ordinary start kept: escalation: none of its models is available: claude-sonnet-5-5, gemini-4-carbon
+PASS E: playbook prints the escalation none line
+PASS E: coder: exit 2, exact stop line True, stdout empty True; stderr ['error: role "coder": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent\'s model']
+PASS E: cr-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "cr-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent\'s model']
+PASS E: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error: role "foreman": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent\'s model']
+PASS E: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
+PASS E: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: claude-sonnet-5-5, gemini-4-carbon; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
+PASS E: playbook prints the stop line (exit 0)
+PASS E: model: inherit: exit 0 model inherit (inherit, Inherit parent thread)
+PASS C-E: board-griller: exit 2, exact stop line True, stdout empty True; stderr ['error: role "board-griller": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.board-griller.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: coder: exit 2, exact stop line True, stdout empty True; stderr ['error: role "coder": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-sol; add one under hosts.t3code.roles.coder.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: conflict-resolver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "conflict-resolver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.conflict-resolver.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: cr-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "cr-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.cr-driver.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: debugger: exit 2, exact stop line True, stdout empty True; stderr ['error: role "debugger": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.debugger.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: demo-explorer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "demo-explorer": none of its models is available: claude-sonnet-5-5, gemini-4-hydrogen, gpt-5.6-luna; add one under hosts.t3code.roles.demo-explorer.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: foreman: exit 2, exact stop line True, stdout empty True; stderr ['error: role "foreman": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.foreman.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: inspector: exit 2, exact stop line True, stdout empty True; stderr ['error: role "inspector": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-sol; add one under hosts.t3code.roles.inspector.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: investigator: exit 2, exact stop line True, stdout empty True; stderr ['error: role "investigator": none of its models is available: claude-sonnet-5-5, gemini-4-hydrogen, gpt-5.6-luna; add one under hosts.t3code.roles.investigator.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: qa-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "qa-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.qa-driver.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: release-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "release-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.release-driver.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: retro-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "retro-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.retro-critic.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: spec-critic: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-critic": none of its models is available: claude-fable-5-2, gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; add one under hosts.t3code.roles.spec-critic.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: spec-writer: exit 2, exact stop line True, stdout empty True; stderr ['error: role "spec-writer": none of its models is available: claude-opus-5-5, gemini-4-neon, gpt-6.2-astra; add one under hosts.t3code.roles.spec-writer.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: stack-driver: exit 2, exact stop line True, stdout empty True; stderr ['error: role "stack-driver": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.stack-driver.model, or set model: inherit there to run the parent\'s model']
+PASS C-E: verifier: exit 2, exact stop line True, stdout empty True; stderr ['error: role "verifier": none of its models is available: claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra; add one under hosts.t3code.roles.verifier.model, or set model: inherit there to run the parent\'s model']
+PASS C: correction: retro-critic offered ['claudeAgent/claude-opus-5-5', 'claudeAgent/claude-sonnet-5-5']: ['claudeAgent/claude-opus-5-5'] (want [claudeAgent/claude-opus-5-5])
+PASS C: correction: spec-critic offered ['claudeAgent/claude-opus-5-5', 'claudeAgent/claude-sonnet-5-5']: ['claudeAgent/claude-opus-5-5'] (want [claudeAgent/claude-opus-5-5])
+PASS E: correction: retro-critic offered ['codex/gpt-6.1-sol', 'codex/gpt-6.1-terra']: ['codex/gpt-6.1-sol'] (want [codex/gpt-6.1-sol])
+PASS E: correction: spec-critic offered ['codex/gpt-6.1-sol', 'codex/gpt-6.1-terra']: ['codex/gpt-6.1-sol'] (want [codex/gpt-6.1-sol])
+PASS C-E: not told: the list as written
+PASS C: --provider preferred and the offered spelling printed
+PASS setup: copilot: batch records host copilot
+PASS F: origin/main names 16 Copilot roles
+PASS F: playbook exit 0
+PASS F: brief board-griller: exit 0 model ['claude-opus-5.5'] skipped [] (want ['claude-opus-5.5'] skipped [])
+PASS F: playbook board-griller: model ['claude-opus-5.5'] layer None (want ['claude-opus-5.5'], no layer)
+PASS F: brief board-griller: no escalation line
+PASS F: brief board-griller: no effort on Copilot (got None)
+PASS F: brief coder: exit 0 model ['gpt-6.1-sol'] skipped [] (want ['gpt-6.1-sol'] skipped [])
+PASS F: playbook coder: model ['gpt-6.1-sol'] layer None (want ['gpt-6.1-sol'], no layer)
+PASS F: brief coder: escalation ['claude-opus-5.5'] (want ['claude-opus-5.5'])
+PASS F: playbook coder: escalation ['claude-opus-5.5'] (want ['claude-opus-5.5'])
+PASS F: brief coder: no effort on Copilot (got None)
+PASS F: brief conflict-resolver: exit 0 model ['gpt-6.1-terra'] skipped [] (want ['gpt-6.1-terra'] skipped [])
+PASS F: playbook conflict-resolver: model ['gpt-6.1-terra'] layer None (want ['gpt-6.1-terra'], no layer)
+PASS F: brief conflict-resolver: escalation ['claude-opus-5.5'] (want ['claude-opus-5.5'])
+PASS F: playbook conflict-resolver: escalation ['claude-opus-5.5'] (want ['claude-opus-5.5'])
+PASS F: brief conflict-resolver: no effort on Copilot (got None)
+PASS F: brief cr-driver: exit 0 model ['claude-sonnet-5.5'] skipped [] (want ['claude-sonnet-5.5'] skipped [])
+PASS F: playbook cr-driver: model ['claude-sonnet-5.5'] layer None (want ['claude-sonnet-5.5'], no layer)
+PASS F: brief cr-driver: no escalation line
+PASS F: brief cr-driver: no effort on Copilot (got None)
+PASS F: brief debugger: exit 0 model ['gpt-6.1-terra'] skipped [] (want ['gpt-6.1-terra'] skipped [])
+PASS F: playbook debugger: model ['gpt-6.1-terra'] layer None (want ['gpt-6.1-terra'], no layer)
+PASS F: brief debugger: escalation ['claude-opus-5.5'] (want ['claude-opus-5.5'])
+PASS F: playbook debugger: escalation ['claude-opus-5.5'] (want ['claude-opus-5.5'])
+PASS F: brief debugger: no effort on Copilot (got None)
+PASS F: brief demo-explorer: exit 0 model ['gpt-5.6-luna'] skipped [] (want ['gpt-5.6-luna'] skipped [])
+PASS F: playbook demo-explorer: model ['gpt-5.6-luna'] layer None (want ['gpt-5.6-luna'], no layer)
+PASS F: brief demo-explorer: no escalation line
+PASS F: brief demo-explorer: no effort on Copilot (got None)
+PASS F: brief foreman: exit 0 model ['claude-sonnet-5.5'] skipped [] (want ['claude-sonnet-5.5'] skipped [])
+PASS F: playbook foreman: model ['claude-sonnet-5.5'] layer None (want ['claude-sonnet-5.5'], no layer)
+PASS F: brief foreman: no escalation line
+PASS F: brief foreman: no effort on Copilot (got None)
+PASS F: brief inspector: exit 0 model ['gpt-6.1-sol'] skipped [] (want ['gpt-6.1-sol'] skipped [])
+PASS F: playbook inspector: model ['gpt-6.1-sol'] layer None (want ['gpt-6.1-sol'], no layer)
+PASS F: brief inspector: no escalation line
+PASS F: brief inspector: no effort on Copilot (got None)
+PASS F: brief investigator: exit 0 model ['gpt-5.6-luna'] skipped [] (want ['gpt-5.6-luna'] skipped [])
+PASS F: playbook investigator: model ['gpt-5.6-luna'] layer None (want ['gpt-5.6-luna'], no layer)
+PASS F: brief investigator: no escalation line
+PASS F: brief investigator: no effort on Copilot (got None)
+PASS F: brief qa-driver: exit 0 model ['claude-sonnet-5.5'] skipped [] (want ['claude-sonnet-5.5'] skipped [])
+PASS F: playbook qa-driver: model ['claude-sonnet-5.5'] layer None (want ['claude-sonnet-5.5'], no layer)
+PASS F: brief qa-driver: no escalation line
+PASS F: brief qa-driver: no effort on Copilot (got None)
+PASS F: brief release-driver: exit 0 model ['claude-opus-5.5'] skipped [] (want ['claude-opus-5.5'] skipped [])
+PASS F: playbook release-driver: model ['claude-opus-5.5'] layer None (want ['claude-opus-5.5'], no layer)
+PASS F: brief release-driver: no escalation line
+PASS F: brief release-driver: no effort on Copilot (got None)
+PASS F: brief retro-critic: exit 0 model ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] skipped [] (want ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] skipped [])
+PASS F: playbook retro-critic: model ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] layer None (want ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'], no layer)
+PASS F: brief retro-critic: no escalation line
+PASS F: brief retro-critic: no effort on Copilot (got None)
+PASS F: brief spec-critic: exit 0 model ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] skipped [] (want ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] skipped [])
+PASS F: playbook spec-critic: model ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'] layer None (want ['claude-fable-5.2', 'gemini-4-neon', 'gpt-6.2-astra', 'claude-opus-5.5', 'gpt-6.1-sol'], no layer)
+PASS F: brief spec-critic: no escalation line
+PASS F: brief spec-critic: no effort on Copilot (got None)
+PASS F: brief spec-writer: exit 0 model ['claude-opus-5.5'] skipped [] (want ['claude-opus-5.5'] skipped [])
+PASS F: playbook spec-writer: model ['claude-opus-5.5'] layer None (want ['claude-opus-5.5'], no layer)
+PASS F: brief spec-writer: no escalation line
+PASS F: brief spec-writer: no effort on Copilot (got None)
+PASS F: brief stack-driver: exit 0 model ['claude-opus-5.5'] skipped [] (want ['claude-opus-5.5'] skipped [])
+PASS F: playbook stack-driver: model ['claude-opus-5.5'] layer None (want ['claude-opus-5.5'], no layer)
+PASS F: brief stack-driver: no escalation line
+PASS F: brief stack-driver: no effort on Copilot (got None)
+PASS F: brief verifier: exit 0 model ['gpt-6.1-terra'] skipped [] (want ['gpt-6.1-terra'] skipped [])
+PASS F: playbook verifier: model ['gpt-6.1-terra'] layer None (want ['gpt-6.1-terra'], no layer)
+PASS F: brief verifier: no escalation line
+PASS F: brief verifier: no effort on Copilot (got None)
+PASS F: board-griller: ordinary start not generic: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) agent chantier-board-griller
+PASS F: coder: ordinary start not generic: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) agent chantier-coder
+PASS F: conflict-resolver: ordinary start not generic: gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) agent chantier-conflict-resolver
+PASS F: cr-driver: ordinary start not generic: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5) agent chantier-cr-driver
+PASS F: debugger: ordinary start not generic: gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) agent chantier-debugger
+PASS F: demo-explorer: ordinary start not generic: gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna) agent chantier-demo-explorer
+PASS F: foreman: ordinary start not generic: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5) agent None
+PASS F: inspector: ordinary start not generic: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) agent chantier-inspector
+PASS F: investigator: ordinary start not generic: gpt-5.6-luna (gpt-5.6-luna, GPT-5.6 Luna) agent chantier-investigator
+PASS F: qa-driver: ordinary start not generic: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5) agent chantier-qa-driver
+PASS F: release-driver: ordinary start not generic: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) agent chantier-release-driver
+PASS F: retro-critic: generic marks [False, True, True, True, True] (first is the agent file's)
+PASS F: retro-critic: brief file holds the contract lines
+PASS F: spec-critic: generic marks [False, True, True, True, True] (first is the agent file's)
+PASS F: spec-critic: brief file holds the contract lines
+PASS F: spec-writer: ordinary start not generic: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) agent chantier-spec-writer
+PASS F: stack-driver: ordinary start not generic: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) agent chantier-stack-driver
+PASS F: verifier: ordinary start not generic: gpt-6.1-terra (gpt-6.1-terra, GPT-6.1 Terra) agent chantier-verifier
+PASS G: both ids are outside the catalog
+PASS G: playbook coder: exit 0 ['gpt-9.9-nova', 'my.internal:model@2_x', 'claude-opus-5.5', 'gpt-6.1-sol'] layer repository
+PASS G: brief coder: ['gpt-9.9-nova', 'my.internal:model@2_x', 'claude-opus-5.5', 'gpt-6.1-sol'] (want ['gpt-9.9-nova', 'my.internal:model@2_x', 'claude-opus-5.5', 'gpt-6.1-sol'])
+PASS G: brief coder: generic marks [True, True, True, False] (agent file: gpt-6.1-sol)
+PASS G: printed as written: gpt-9.9-nova (generic) next=my.internal:model@2_x (generic), claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic), gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+PASS G: agent line: (generic)
+PASS G: escalation: ['gpt-9.9-nova', 'gpt-6.1-sol'] generic [True, False]
+PASS G: brief file holds the contract lines
+PASS G: retro-critic user list: {'ids': ['gpt-9.9-nova', 'claude-fable-5.2'], 'generic': [True, False], 'skipped': []}
+PASS G: own agent with a model, playbook: exit 2
+PASS G: own agent with a model, brief: exit 2
+PASS G: malformed entry refused: exit 2
+PASS G: inherit entry refused: exit 2
+PASS G: slash entry refused: exit 2
+PASS setup: claude: batch records host claude
+PASS fallback: claude playbook  fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: claude brief coder fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: claude brief foreman fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: claude brief retro-critic fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: claude playbook  fallback: default: exit 2, exact line True
+PASS fallback: claude brief coder fallback: default: exit 2, exact line True
+PASS fallback: claude brief foreman fallback: default: exit 2, exact line True
+PASS fallback: claude brief retro-critic fallback: default: exit 2, exact line True
+PASS fallback: claude open: exit 2
+PASS setup: t3code: batch records host t3code
+PASS fallback: t3code playbook  fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: t3code brief coder fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: t3code brief foreman fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: t3code brief retro-critic fallback: [claude-sonnet-5-5]: exit 2, exact line True
+PASS fallback: t3code playbook  fallback: default: exit 2, exact line True
+PASS fallback: t3code brief coder fallback: default: exit 2, exact line True
+PASS fallback: t3code brief foreman fallback: default: exit 2, exact line True
+PASS fallback: t3code brief retro-critic fallback: default: exit 2, exact line True
+PASS fallback: t3code open: exit 2
+PASS setup: copilot: batch records host copilot
+PASS fallback: copilot playbook  fallback: [claude-opus-5.5]: exit 2, exact line True
+PASS fallback: copilot brief coder fallback: [claude-opus-5.5]: exit 2, exact line True
+PASS fallback: copilot brief foreman fallback: [claude-opus-5.5]: exit 2, exact line True
+PASS fallback: copilot brief retro-critic fallback: [claude-opus-5.5]: exit 2, exact line True
+PASS fallback: copilot playbook  fallback: default: exit 2, exact line True
+PASS fallback: copilot brief coder fallback: default: exit 2, exact line True
+PASS fallback: copilot brief foreman fallback: default: exit 2, exact line True
+PASS fallback: copilot brief retro-critic fallback: default: exit 2, exact line True
+PASS fallback: copilot open: exit 2
+PASS fallback: layer surface, playbook: exit 2, line ['chantier.yaml:3: hosts.claude.fallback is gone: write each role\'s list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"']
+PASS fallback: layer surface, brief: exit 2, line ['chantier.yaml:3: hosts.claude.fallback is gone: write each role\'s list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"']
+PASS fallback: layer surface project, playbook: exit 2, line ['projects/demo/chantier.yaml:3: hosts.claude.fallback is gone: write each role\'s list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"']
+PASS fallback: layer surface project, brief: exit 2, line ['projects/demo/chantier.yaml:3: hosts.claude.fallback is gone: write each role\'s list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"']
+PASS fallback: layer repository, playbook: exit 2, line ['projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback is gone: write each role\'s list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"']
+PASS fallback: layer repository, brief: exit 2, line ['projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback is gone: write each role\'s list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"']
+PASS B: layer shown: surface (surface)
+PASS B: layer shown: surface project (surface project)
+PASS B: layer shown: repository (repository)
+PASS setup: claude: batch records host claude
+PASS live: claude as opened: brief coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: claude as opened: playbook coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: claude list written after open: brief effort low
+PASS live: claude list written after open: brief coder claude-opus-5-5 (want claude-opus-5-5)
+PASS live: claude list written after open: playbook coder claude-opus-5-5 (want claude-opus-5-5)
+PASS live: claude list changed: brief coder claude-fable-5-2 (want claude-fable-5-2)
+PASS live: claude list changed: playbook coder claude-fable-5-2 (want claude-fable-5-2)
+PASS live: claude list removed: brief coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: claude list removed: playbook coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: claude: brief/playbook left batch.json as is
+PASS setup: t3code: batch records host t3code
+PASS live: t3code as opened: brief coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: t3code as opened: playbook coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: t3code list written after open: brief effort low
+PASS live: t3code list written after open: brief coder gemini-4-hydrogen (want gemini-4-hydrogen)
+PASS live: t3code list written after open: playbook coder gemini-4-hydrogen (want gemini-4-hydrogen)
+PASS live: t3code list changed: brief coder gemini-4-neon (want gemini-4-neon)
+PASS live: t3code list changed: playbook coder gemini-4-neon (want gemini-4-neon)
+PASS live: t3code list removed: brief coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: t3code list removed: playbook coder claude-sonnet-5-5 (want claude-sonnet-5-5)
+PASS live: t3code: brief/playbook left batch.json as is
+PASS setup: copilot: batch records host copilot
+PASS live: copilot as opened: brief coder gpt-6.1-sol (want gpt-6.1-sol)
+PASS live: copilot as opened: playbook coder gpt-6.1-sol (want gpt-6.1-sol)
+PASS live: copilot list written after open: brief coder gpt-9.9-nova (want gpt-9.9-nova)
+PASS live: copilot list written after open: playbook coder gpt-9.9-nova (want gpt-9.9-nova)
+PASS live: copilot list changed: brief coder gpt-6.1-terra (want gpt-6.1-terra)
+PASS live: copilot list changed: playbook coder gpt-6.1-terra (want gpt-6.1-terra)
+PASS live: copilot list removed: brief coder gpt-6.1-sol (want gpt-6.1-sol)
+PASS live: copilot list removed: playbook coder gpt-6.1-sol (want gpt-6.1-sol)
+PASS live: copilot: brief/playbook left batch.json as is
+PASS setup: claude: batch records host claude
+PASS setup: copilot: batch records host copilot
+PASS G: own agent, no model: {'agent': 'my-coder', 'model': "(its file's)"}
+PASS G: model on the batch's own agent: exit 2
+
+[claude] chantier file One -> 0
+[claude] chantier file Two -> 0
+[claude] chantier file Spec me -> 0
+[claude] chantier open <box>\cc\proj\.agents\changes\1-inbox\one <box>\cc\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[claude] chantier foreman set local_foreman_t --epoch 1 -> 0
+[claude] chantier take CR-101 --note why --epoch 1 -> 0
+[claude] chantier order qa --note test it -> 0
+[claude] chantier take stack --note why --epoch 1 -> 0
+[t3code] chantier file One -> 0
+[t3code] chantier file Two -> 0
+[t3code] chantier file Spec me -> 0
+[t3code] chantier open <box>\t3\proj\.agents\changes\1-inbox\one <box>\t3\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[t3code] chantier foreman set local_foreman_t --epoch 1 -> 0
+[t3code] chantier take CR-101 --note why --epoch 1 -> 0
+[t3code] chantier order qa --note test it -> 0
+[t3code] chantier take stack --note why --epoch 1 -> 0
+[copilot] chantier file One -> 0
+[copilot] chantier file Two -> 0
+[copilot] chantier file Spec me -> 0
+[copilot] chantier open <box>\cp\proj\.agents\changes\1-inbox\one <box>\cp\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[copilot] chantier foreman set local_foreman_t --epoch 1 -> 0
+[copilot] chantier take CR-101 --note why --epoch 1 -> 0
+[copilot] chantier order qa --note test it -> 0
+[copilot] chantier take stack --note why --epoch 1 -> 0
+[claude] chantier file One -> 0
+[claude] chantier file Two -> 0
+[claude] chantier file Spec me -> 0
+[claude] chantier open <box>\fb-cl\proj\.agents\changes\1-inbox\one <box>\fb-cl\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[claude] chantier foreman set local_foreman_t --epoch 1 -> 0
+[claude] chantier take CR-101 --note why --epoch 1 -> 0
+[claude] chantier order qa --note test it -> 0
+[claude] chantier take stack --note why --epoch 1 -> 0
+[claude] chantier file One -> 0
+[t3code] chantier file One -> 0
+[t3code] chantier file Two -> 0
+[t3code] chantier file Spec me -> 0
+[t3code] chantier open <box>\fb-t3\proj\.agents\changes\1-inbox\one <box>\fb-t3\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[t3code] chantier foreman set local_foreman_t --epoch 1 -> 0
+[t3code] chantier take CR-101 --note why --epoch 1 -> 0
+[t3code] chantier order qa --note test it -> 0
+[t3code] chantier take stack --note why --epoch 1 -> 0
+[t3code] chantier file One -> 0
+[copilot] chantier file One -> 0
+[copilot] chantier file Two -> 0
+[copilot] chantier file Spec me -> 0
+[copilot] chantier open <box>\fb-co\proj\.agents\changes\1-inbox\one <box>\fb-co\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[copilot] chantier foreman set local_foreman_t --epoch 1 -> 0
+[copilot] chantier take CR-101 --note why --epoch 1 -> 0
+[copilot] chantier order qa --note test it -> 0
+[copilot] chantier take stack --note why --epoch 1 -> 0
+[copilot] chantier file One -> 0
+[claude] chantier file One -> 0
+[claude] chantier file Two -> 0
+[claude] chantier file Spec me -> 0
+[claude] chantier open <box>\lv-cl\proj\.agents\changes\1-inbox\one <box>\lv-cl\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[claude] chantier foreman set local_foreman_t --epoch 1 -> 0
+[claude] chantier take CR-101 --note why --epoch 1 -> 0
+[claude] chantier order qa --note test it -> 0
+[claude] chantier take stack --note why --epoch 1 -> 0
+[t3code] chantier file One -> 0
+[t3code] chantier file Two -> 0
+[t3code] chantier file Spec me -> 0
+[t3code] chantier open <box>\lv-t3\proj\.agents\changes\1-inbox\one <box>\lv-t3\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[t3code] chantier foreman set local_foreman_t --epoch 1 -> 0
+[t3code] chantier take CR-101 --note why --epoch 1 -> 0
+[t3code] chantier order qa --note test it -> 0
+[t3code] chantier take stack --note why --epoch 1 -> 0
+[copilot] chantier file One -> 0
+[copilot] chantier file Two -> 0
+[copilot] chantier file Spec me -> 0
+[copilot] chantier open <box>\lv-co\proj\.agents\changes\1-inbox\one <box>\lv-co\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[copilot] chantier foreman set local_foreman_t --epoch 1 -> 0
+[copilot] chantier take CR-101 --note why --epoch 1 -> 0
+[copilot] chantier order qa --note test it -> 0
+[copilot] chantier take stack --note why --epoch 1 -> 0
+[claude] chantier file One -> 0
+[claude] chantier file Two -> 0
+[claude] chantier file Spec me -> 0
+[claude] chantier open <box>\ed\proj\.agents\changes\1-inbox\one <box>\ed\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[claude] chantier foreman set local_foreman_t --epoch 1 -> 0
+[claude] chantier take CR-101 --note why --epoch 1 -> 0
+[claude] chantier order qa --note test it -> 0
+[claude] chantier take stack --note why --epoch 1 -> 0
+edge other-host ['playbook']: exit 2: playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+edge other-host ['brief', 'coder']: exit 2: error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+edge other-host ['playbook', '--batch']: exit 0: models: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each role's list instead, hosts.copilot.roles.<role>.model: [<first>, <next>], and remove "fallback"
+limits: not readable: chantier.yaml:3: hosts.copilot.fallback is gone: write each 
+edge in-batch playbook: exit 0: models: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+limits: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+context: not readable: chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+escalate: not readable: chantier.yaml:3: hosts.claude.fallback is gone:
+[copilot] chantier file One -> 0
+[copilot] chantier file Two -> 0
+[copilot] chantier file Spec me -> 0
+[copilot] chantier open <box>\ea\proj\.agents\changes\1-inbox\one <box>\ea\proj\.agents\changes\1-inbox\two --default-branch main --slots 4 --mode stack -> 0
+[copilot] chantier foreman set local_foreman_t --epoch 1 -> 0
+[copilot] chantier take CR-101 --note why --epoch 1 -> 0
+[copilot] chantier order qa --note test it -> 0
+[copilot] chantier take stack --note why --epoch 1 -> 0

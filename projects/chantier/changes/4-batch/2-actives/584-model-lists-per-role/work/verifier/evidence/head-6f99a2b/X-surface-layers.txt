@@ -1,0 +1,42 @@
+# surface
+$ chantier --project <surface>/projects/demo playbook
+playbook: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# surface
+$ chantier --project <surface>/projects/demo brief coder
+error: brief: the configuration (chantier.yaml) is not valid (1 problems)
+chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# surface project
+$ chantier --project <surface>/projects/demo playbook
+playbook: the configuration (projects/demo/chantier.yaml) is not valid (1 problems)
+projects/demo/chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# surface project
+$ chantier --project <surface>/projects/demo brief coder
+error: brief: the configuration (projects/demo/chantier.yaml) is not valid (1 problems)
+projects/demo/chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# repository
+$ chantier --project <surface>/projects/demo playbook
+playbook: the configuration (projects/demo/.repo/chantier.yaml) is not valid (1 problems)
+projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# repository
+$ chantier --project <surface>/projects/demo brief coder
+error: brief: the configuration (projects/demo/.repo/chantier.yaml) is not valid (1 problems)
+projects/demo/.repo/chantier.yaml:3: hosts.claude.fallback is gone: write each role's list instead, hosts.claude.roles.<role>.model: [<first>, <next>], and remove "fallback"
+[exit 2]
+
+# list in surface
+coder: agent=chantier:coder model=opus (claude-opus-5-5, Claude Opus 5.5) [surface] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+# list in surface project
+coder: agent=chantier:coder model=opus (claude-opus-5-5, Claude Opus 5.5) [surface project] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+# list in repository
+coder: agent=chantier:coder model=opus (claude-opus-5-5, Claude Opus 5.5) [repository] escalation=opus (claude-opus-5-5, Claude Opus 5.5)
