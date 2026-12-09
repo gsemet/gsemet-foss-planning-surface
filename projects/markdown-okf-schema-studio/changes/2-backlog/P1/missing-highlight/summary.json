@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Highlight every comment range, in headings and bold-lead text too",
+  "summary": "Specified: every anchored thread range is highlighted in any block (heading, bold-lead paragraph, list item, table cell, quote), one Chromium test per block type plus the owner's two cases. Cause not yet reproduced; two questions open (cause first, meaning of active highlight).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "cfb78ac4f7bd7791af2089f5f8b9e3fc8acb653aa1b5e0c91426700e3a7dfce2",
+    "02-answers.md": "caf6bebbb3d6379bc93f99388368968f159b216531a788ac3483fc7719a94dfd",
+    "03-change-spec.md": "b705a4c50469f9ca76c75222af3f569e8a5a007fa90580827be89f4ba2233b4a"
+  },
+  "summarized": "2026-12-09T10:07:38Z"
+}
