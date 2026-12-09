@@ -1,0 +1,3 @@
+# Pull requests carry screenshots: a screenshot system for chantier
+
+The owner, 2026-12-09: pull requests must contain screenshots, so chantier needs a screenshot system, above all when a change touches what the user sees (the web board, the CR board pane, the docs). Today the owner does not get the good-looking screenshots they have in the markdown-okf-schema-studio project. To grill now: what a PR shows and where the images live, who takes them (which role, which tool), how the reviewer knows they are of the PR's head, and what to reuse from markdown-okf-schema-studio's way.
