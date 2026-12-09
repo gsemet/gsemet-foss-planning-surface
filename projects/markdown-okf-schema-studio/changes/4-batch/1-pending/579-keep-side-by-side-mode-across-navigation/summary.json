@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep the side-by-side mode when navigating between documents",
+  "summary": "Spec written: the panel keeps the Side-by-side choice across document moves (boot context initialSideBySide), each document gets its own baseline (cache per document), and an unavailable comparison keeps the mode on with a short message. 4 open questions for the CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "16983f7af16948adafa922158ae577b6403c3582b2eac53d10d203cccbe23e6a",
+    "02-answers.md": "4ccf170f5821a9c965e5b797cf0cca90c6a3aff50d01fdadc9681419f084c1ed",
+    "03-change-spec.md": "a68b1dcffb03e4bd7c89e4cf6414f26bf4a4cdc5b0a780b6eea67c528de3fb50"
+  },
+  "summarized": "2026-12-09T17:39:35Z"
+}

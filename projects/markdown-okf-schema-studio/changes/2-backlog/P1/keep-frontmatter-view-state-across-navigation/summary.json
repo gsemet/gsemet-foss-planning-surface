@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep frontmatter display choices when navigating between documents",
+  "summary": "Specified: the panel carries the Description column and frontmatter collapsed states across document moves, display only; the stored Description choice changes only on a press. Open: what carries (shown state or presses), same-document reloads, Studio tabs, StRS approval.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "8e099b22a7c8c52790025417a93f09eff64a0fd84b0a48ddfa9bcdee5ebd780c",
+    "02-answers.md": "837d582dff0c21ed1aca6bdcd382a9c27134e4c81817893d6c0b3bc84ec3adeb",
+    "03-change-spec.md": "782a17b02a1df3da51acd9282ab02087d91902a7b5350dd76c56fa745ce996a7"
+  },
+  "summarized": "2026-12-09T17:40:48Z"
+}
