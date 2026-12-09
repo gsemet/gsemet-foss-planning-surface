@@ -1,0 +1,27 @@
+
+> markdown-okf-schema-studio@1.15.1 check-types
+> tsc --noEmit -p .
+
+
+> markdown-okf-schema-studio@1.15.1 check:markers
+> node scripts/check-marker-companions.mjs
+
+check-markers: 13 companion file(s), 496 in-force SwRS marked, 12 files on the marker baseline
+
+> markdown-okf-schema-studio@1.15.1 check:exports
+> node scripts/check-unused-exports.mjs
+
+check-exports: no unused export in 461 module(s) of src/
+
+> markdown-okf-schema-studio@1.15.1 check:boundaries
+> node scripts/check-boundaries.mjs
+
+
+✔ no dependency violations found (543 modules, 1515 dependencies cruised)
+
+check-boundaries: passed (461 modules)
+
+> markdown-okf-schema-studio@1.15.1 check:limits
+> node scripts/check-file-sizes.mjs
+
+check-limits: passed (1588 files, 0 on the size baseline)

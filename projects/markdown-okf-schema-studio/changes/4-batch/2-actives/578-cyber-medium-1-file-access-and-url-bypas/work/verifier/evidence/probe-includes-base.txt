@@ -1,0 +1,40 @@
+ok         plain escape (control)                             REFUSED: "PlantUML include \"../outside.puml\" is outside the workspace folder and was not read."
+ok         plain inside (control)                             passed
+UNEXPECTED block comment before include                       passed
+UNEXPECTED multi-line block comment                           passed
+info       comment splitting include path (inside)            passed
+info       backslash continuation escape                      REFUSED: "PlantUML include \"..\\\" is outside the workspace folder and was not read."
+ok         backslash continuation: !inc\ lude                 REFUSED: "PlantUML include \"../out\\\" is outside the workspace folder and was not read."
+UNEXPECTED lone CR before escape                              passed
+ok         lone CR inside                                     passed
+UNEXPECTED # in folder name escape                            passed
+info       include name cut at last !: a!../../outside.puml   passed
+UNEXPECTED define object-like escape                          passed
+ok         define object-like inside                          passed
+UNEXPECTED define with params                                 passed
+UNEXPECTED definelong                                         passed
+UNEXPECTED redefined word                                     passed
+UNEXPECTED load_json escape                                   passed
+UNEXPECTED load_json single quote escape                      passed
+ok         load_json inside                                   passed
+UNEXPECTED theme from escape                                  passed
+ok         theme from inside                                  passed
+UNEXPECTED img escape                                         passed
+UNEXPECTED img with scale escape                              passed
+ok         img inside                                         passed
+ok         url passes                                         passed
+ok         stdlib passes                                      passed
+depth chain d0..d9 (10 files, 9 includes deep): undefined
+5MiB+ include: undefined
+65 files: undefined
+missing: undefined
+restricted dot-folder: undefined
+unrestricted dot-folder: undefined
+C:\Users\<user>\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\578-cyber-medium-1-file-access-and-url-bypas\work\verifier\probe-includes.cjs:63
+  console.log("restricted home folder as root:", JSON.stringify(await findEscapingPlantUmlInclude(fsx, "!include x.puml", os.homedir() === "" ? root : os.homedir().replace(/\\/g, "/"), true)).replace(/Users[\\/]+[^\\/"]+/g, "Users/<redacted>"));
+                                                                                                                                                                                               ^
+
+TypeError: Cannot read properties of undefined (reading 'replace')
+    at C:\Users\<user>\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\578-cyber-medium-1-file-access-and-url-bypas\work\verifier\probe-includes.cjs:63:192
+
+Node.js v24.22.2

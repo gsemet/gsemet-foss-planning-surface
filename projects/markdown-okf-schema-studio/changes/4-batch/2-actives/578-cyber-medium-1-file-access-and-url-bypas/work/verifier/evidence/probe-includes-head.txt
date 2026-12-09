@@ -1,0 +1,33 @@
+ok         plain escape (control)                             REFUSED: "PlantUML include \"../outside.puml\" is outside the workspace folder and was not read."
+ok         plain inside (control)                             passed
+ok         block comment before include                       REFUSED: "PlantUML include \"../outside.puml\" is outside the workspace folder and was not read."
+ok         multi-line block comment                           REFUSED: "PlantUML include \"../outside.puml\" is outside the workspace folder and was not read."
+info       comment splitting include path (inside)            passed
+info       backslash continuation escape                      REFUSED: "PlantUML include \"..\\\" is outside the workspace folder and was not read."
+ok         backslash continuation: !inc\ lude                 REFUSED: "PlantUML include \"../out\\\" is outside the workspace folder and was not read."
+ok         lone CR before escape                              REFUSED: "PlantUML include \"../outside.puml\" is outside the workspace folder and was not read."
+ok         lone CR inside                                     passed
+ok         # in folder name escape                            REFUSED: "PlantUML include \"dummy#1/../../outside.puml\" is outside the workspace folder and was not read."
+info       include name cut at last !: a!../../outside.puml   passed
+ok         define object-like escape                          REFUSED: "PlantUML include \"../outside.puml\" is outside the workspace folder and was not read."
+ok         define object-like inside                          passed
+ok         define with params                                 REFUSED: "PlantUML include \"P(inside.puml)\" is computed and cannot be checked; write the path out so it can be confir
+ok         definelong                                         REFUSED: "PlantUML include \"P\" is computed and cannot be checked; write the path out so it can be confirmed to stay i
+ok         redefined word                                     REFUSED: "PlantUML include \"P\" is computed and cannot be checked; write the path out so it can be confirmed to stay i
+ok         load_json escape                                   REFUSED: "PlantUML include \"../outside.json\" is outside the workspace folder and was not read."
+ok         load_json single quote escape                      REFUSED: "PlantUML include \"../outside.json\" is outside the workspace folder and was not read."
+ok         load_json inside                                   passed
+ok         theme from escape                                  REFUSED: "PlantUML include \"../puml-theme-evil.puml\" is outside the workspace folder and was not read."
+ok         theme from inside                                  passed
+ok         img escape                                         REFUSED: "PlantUML include \"../outside.json\" is outside the workspace folder and was not read."
+ok         img with scale escape                              REFUSED: "PlantUML include \"../outside.json\" is outside the workspace folder and was not read."
+ok         img inside                                         passed
+ok         url passes                                         passed
+ok         stdlib passes                                      passed
+depth chain d0..d9 (10 files, 9 includes deep): "PlantUML include \"d8.puml\" could not be checked (too many, too deep or too large); the diagram was not drawn."
+5MiB+ include: "PlantUML include \"big.puml\" could not be checked (too many, too deep or too large); the diagram was not drawn."
+65 files: "PlantUML include \"m64.puml\" could not be checked (too many, too deep or too large); the diagram was not drawn."
+missing: undefined
+restricted dot-folder: "PlantUML file sub/.hid/h.puml could not be read."
+unrestricted dot-folder: undefined
+restricted home folder as root: "PlantUML file x.puml could not be read."
