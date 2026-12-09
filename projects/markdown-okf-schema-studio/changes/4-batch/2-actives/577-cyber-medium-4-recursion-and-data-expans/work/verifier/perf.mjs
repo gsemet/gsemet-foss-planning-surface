@@ -16,7 +16,7 @@ const small = fs.readFileSync(path.join(root, "docs/demo-video/clips/diagram-fil
 const rows = []; for (let i = 0; rows.join(",").length < 1024 * 1024; i += 1) rows.push(JSON.stringify({ k: "row" + i, v: i, w: i * 0.5, tag: "t" + (i % 7) }));
 const big = `{"mark":"bar","data":{"values":[${rows.join(",")}]}}`;
 const deep = "{" + '"a":'.repeat(0) + `"layer":[${Array.from({ length: 4000 }, (_, i) => `{"mark":"bar","encoding":{"x":{"field":"f${i}","type":"nominal"},"y":{"field":"g${i}","type":"quantitative"}}}`).join(",")}]}`;
-let yamlBig = "base: &b {mark: bar, x: [1,2,3]}\nlayer:\n"; while (yamlBig.length < 1024 * 1024) yamlBig += "  - *b\n";
+let yamlBig = "base: &b {mark: bar}\nlayer: [*b, *b]\ndata:\n  values:\n"; for (let i = 0; yamlBig.length < 1024 * 1024; i += 1) yamlBig += `    - {k: row${i}, v: ${i}, w: ${i * 0.5}}\n`;
 const cases = { "small-fixture(422 B)": small, "json-1MiB": big, "json-1MiB-wide-layer": deep, "yaml-1MiB-aliases": yamlBig };
 const out = {};
 for (const [k, src] of Object.entries(cases)) {
