@@ -139,13 +139,18 @@ async function main() {
   const step = async (name, action, shot) => {
     await action();
     await settle();
-    console.log(`${label} ${theme} ${name}: ${JSON.stringify(await state())}`);
+    console.log(`${label} ${theme} ${name}: ${JSON.stringify(await state())} posted by the page: ${[...new Set(sent.splice(0))].join(",") || "nothing"}`);
     if (shot) await page.screenshot({ path: path.join(outDir, `${shot}-${theme}-${label}.png`) });
   };
   const link = (text) => () => page.locator("#sphinx-myst-preview-content a", { hasText: text }).first().click();
   const back = () => page.locator("[data-sphinx-preview-back]").click();
   const next = () => page.locator("[data-sphinx-preview-next]").click();
-  const toggle = () => page.locator("[data-sphinx-preview-sbs-toggle]").click();
+  // The Side-by-side button sits on the second toolbar row, shown with the view controls button.
+  const toggle = async () => {
+    const button = page.locator("[data-sphinx-preview-sbs-toggle]");
+    if (!(await button.isVisible())) await page.locator("[data-sphinx-preview-toolbar-collapse]").click();
+    await button.click();
+  };
 
   await step("1 open a.md", async () => {});
   await step("2 side-by-side on", toggle, "1-first-on");
