@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "An owner's @chantier in a GitHub issue starts an issue Griller",
+  "summary": "Specified: the hub polls the owner's @chantier issue comments every 30 min when listening is on; the Chief of Staff starts one issue Griller per issue, which answers in the issue and reports back; three open questions (state link, 80 % notice, model).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "44cb7ae322711aaaa609bc54e278bcbc6e2a371ba6cd8c3f68cf4310a67e6f8b",
+    "02-answers.md": "f5beb0ee49263bfe916f4099dd18cf416971a5b1a5c2ea267e0bc77b829dd97b",
+    "03-change-spec.md": "cc00062b5cdaaaf1f3872d72e08f1576e8bb3c1dd2a17e018d311a34323cf991",
+    "intake/request.md": "b48e6bf104ddb4efcd95162268de7908d747eb039539ca8af75c2ac615454049"
+  },
+  "summarized": "2026-12-09T21:17:51Z"
+}

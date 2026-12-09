@@ -30,3 +30,6 @@
 - Q27: the specification includes the dedicated documentation (a Markdown page on configuring a project), and the chantier skill gets a reference file explaining how to configure a project and how to turn the listening on; the listening costs GitHub API calls (rate limit), so it is not harmless.
 - Q28: the design is to be as optimal as possible, with the Fable review of it.
 - Q29: the server receives the events, as it does today for the CRs (the user's understanding, to confirm against the code).
+- Q30 (user, 2026-12-09): the state comment links to the PR only, once it exists (no link to the planning surface).
+- Q31: the Griller warns at 80 % of the per-issue budget.
+- Q32: the issue Griller uses the board Griller's model list (Opus first).
