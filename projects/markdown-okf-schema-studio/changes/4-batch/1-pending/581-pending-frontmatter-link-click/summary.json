@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Follow a frontmatter link while its resolution is pending",
+  "summary": "Specified: a pending link becomes clickable and resolves only its item; results of a page or revision changed during resolution are dropped silently; the stuck spinner's cause is proven per page change and fixed, a failed resolution shows Link unavailable. No open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "d3287e55987c8351142b6c8b53af89ca30bb1e45ba19b635c8be864cc031ef99",
+    "02-answers.md": "9139e7e6ca88455c165823f81bd1a30ae672eb09bd128d509a23eef1d5e3790b",
+    "03-change-spec.md": "b791bddb47a7a9dd6cb3f6fbc2462411bfde754f83349f5be6ab0ac0084a0d19"
+  },
+  "summarized": "2026-12-09T17:55:10Z"
+}
