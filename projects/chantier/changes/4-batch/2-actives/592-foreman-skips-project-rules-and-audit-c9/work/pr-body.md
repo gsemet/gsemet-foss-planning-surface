@@ -64,12 +64,12 @@ The Foreman's brief grows by 95 bytes (7,033 to 7,128). Every reader of `status`
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): inspector approved r3, head rebased to 77aaf0b
-- [x] Local gates: just check, just eval-dry-run and the long gate (scenario) pass at 77aaf0b
-- [x] Evidence: verify.md at 77aaf0b (brief line, card step, floor label, audit-help-call, brief size 7,128)
+- [x] New or changed tests (they fail on the previous code): inspector approved r3 at 77aaf0b; the join on CR-591 (`db86b78`) re-judged by an inspector below
+- [x] Local gates: just check, just eval-dry-run and the long gate (scenario) passed at 77aaf0b; at `db86b78` `just check-changed` on CR-591's head passes (366 passed) (carried from `77aaf0b`: the join on CR-591 at `db86b78` moved one byte figure and one test helper call; see the move note)
+- [x] Evidence: verify.md at 77aaf0b, carried to `db86b78` (brief line, card step, floor label, audit-help-call, brief size 7,128)
 - [x] Review: inspector APPROVE r3
-- [x] Verified: VERIFIED at 77aaf0b
-- [x] CI green: all 7 checks pass at 77aaf0b
+- [x] Verified: VERIFIED at 77aaf0b (to be re-judged at `db86b78`)
+- [x] CI green: all 7 checks passed at 77aaf0b (`db86b78` pending)
 
 ## Internal references
 
