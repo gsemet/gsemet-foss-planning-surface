@@ -155,6 +155,7 @@ async function main() {
     await action();
     await settle();
     console.log(`${label} ${theme} ${name}: ${JSON.stringify(await state())} posted by the page: ${[...new Set(sent.splice(0))].join(",") || "nothing"} | by the host: ${[...new Set(fromHost.splice(0))].join(",")}`);
+    if (shot) await page.mouse.move(5, 600);
     if (shot) await page.screenshot({ path: path.join(outDir, `${shot}-${theme}-${label}.png`) });
   };
   const link = (text) => () => page.locator("#sphinx-myst-preview-content a", { hasText: text }).first().click();
@@ -168,6 +169,15 @@ async function main() {
   };
 
   await step("1 open a.md", async () => {});
+  // The preview starts on its own Cream theme; the dark run picks the VS Code theme ("current"), so
+  // that the new message is also seen over dark theme colours.
+  if (theme === "dark") {
+    await step("1b preview theme to current", async () => {
+      const button = page.locator("[data-sphinx-preview-theme-toggle]");
+      if (!(await button.isVisible())) await page.locator("[data-sphinx-preview-toolbar-collapse]").click();
+      for (let clicks = 0; clicks < 6 && (await button.getAttribute("data-theme-mode")) !== "current"; clicks += 1) await button.click();
+    });
+  }
   await step("2 side-by-side on", toggle, "1-first-on");
   await step("3 link to b.md", link("Second document"), "2-second-after-link");
   await step("4 Back", back, "3-first-after-back");
