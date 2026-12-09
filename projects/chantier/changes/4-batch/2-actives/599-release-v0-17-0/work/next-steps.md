@@ -1,15 +1,14 @@
 # CR-599: where the release stands
 
-The release folder is written, uncommitted, in the worktree:
-`docs/release-notes/2026-12-10-v0.17.0/` (notes, thread, three pictures). Picture sources are in
-`work/release-src/`.
+Done: branch rebased on `origin/evals/real-foreman-run11` (8e91a84e), notes filled, `just release
+minor` passed. The release commit `075648108c1e593a91d9b3f0e36c0d493fcad852` is local only. The
+local long gate `scenario` passed at it (Windows, log `work/gates/20261210-004303.log`). The three
+pictures were read, the HTML sources pass `--scan`.
 
-Left, once the report PR of eval run 11 is open:
+Left, after the user's approval (`release go` refused the push without it):
 
-1. `git -C <worktree> rebase origin/<report branch>` (the folder is untracked and survives).
-2. In `release-notes.md`: replace `CLAIMS_PENDING` with the claims of
-   `evals/results/claims-v0.17.0.md` that are not `exercised`; update the `32 changes` count
-   (`git rev-list --no-merges --count v0.16.0..HEAD`); rename the folder if the PR opens on another
-   day than 2026-12-10.
-3. Check every `feat:` and `fix:` commit has a claims row (report a missing one, never add it).
-4. `just release minor`, push, open the version PR on `main`, then the long gate at its head.
+1. `release go`, then `push CR-599 --lease <n>`.
+2. Open the version PR on `main`, ready: description, `---`, release-notes.md, `---`, tweet.md
+   (as a draft the user posts), images linked at the head commit (`help release-notes`).
+3. `ship`, read the CI jobs at the head (`just scenario (ubuntu-latest)` and `check`).
+4. `handback ready <pr link>: waits for the merge`. A moved head means the gate runs again.
