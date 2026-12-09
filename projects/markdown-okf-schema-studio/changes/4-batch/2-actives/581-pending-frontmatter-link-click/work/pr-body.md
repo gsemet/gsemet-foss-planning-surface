@@ -67,15 +67,14 @@ previous behaviour.
       edit-mode page tests and the no-op guard tests pass on both)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` pass at 5dea2a7 (carried: patch unchanged, CI static jobs pass at 6c926a7), visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
+- [x] Local gates: `just check` pass, `just preflight` pass at 6c926a7, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
 - [x] Review (approved at 6c926a7)
-- [ ] CI green
+- [x] CI green, and the full real-window run green at 6c926a7 (run 48424529119, after one re-run of an unrelated comment-save test)
 
 ## Known gaps
 
 - In the operating system's forced-colours mode, a loading link takes the system link colour.
 - The Chromium look test is skipped in CI: it is not in the list of tests the visual job runs.
-- The full real-window CI run has not run on this commit.
 
 ## Internal references
 
