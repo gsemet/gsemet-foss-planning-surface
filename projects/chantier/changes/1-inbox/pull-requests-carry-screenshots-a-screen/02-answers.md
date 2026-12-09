@@ -35,3 +35,15 @@ No screenshot for the Claude mod: too complex (owner, 2026-12-09). The owner sug
 
 ## Q11 Where the project's guideline lives
 A rules file in the repository, cited by AGENTS.md (like markdown-okf-schema-studio's guidelines); every agent of the project (Verifier, QA Driver, demo-explorer) reads it through AGENTS.md; the distributed cards only change to say "read the project's screenshot guideline". (The owner chose the recommended option, 2026-12-09.)
+
+## Q12 The pane rule
+Removed (owner, 2026-12-09, recommended option): AGENTS.md's rule that a change to the CR board pane carries one screenshot from a real session, the "no screenshot of the pane from a real session" known gap it implies, and the part of CONTRIBUTING.md about running the PR's head in a real session for it are dropped. The hooks' tests stay the proof of the pane.
+
+## Q13 Terminal interfaces
+VHS for `chantier live` and the coloured output of commands: a still image, and a short clip only when the change moves (the Verifier chooses). Before and after, on the demo folder, with no username or home folder in the image.
+
+## Q14 Existing docs images
+Redone once, with the new means, when this CR is done (for instance `docs/web-board/config-pc.png`, which predates the editor), by the script, not by hand.
+
+## Q15 VHS is a means, not a rule (owner, 2026-12-09)
+VHS may be used to bring a terminal to the desired state before the capture, but the agent uses the right tool for the need: when VHS is not needed, it is not used. This corrects Q13: the project's guideline names the tools by need (Playwright for the web board, VHS where a terminal must be driven to a state), never VHS as the default for everything.

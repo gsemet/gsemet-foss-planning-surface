@@ -44,5 +44,5 @@ Every Mermaid diagram changes size and look; a plain `git revert` restores the p
 
 ## Known gaps
 
-- The natural size is 8 to 12 % smaller on the two reference diagrams, not 20 %: Mermaid's default layout engine ignores node and rank spacing. The 20 % test is a `todo` until decided.
+- Mermaid's default layout engine ignores node and rank spacing, so diagrams are drawn at 20px and shown at 0.7 (text reads at 14px). The scale also shrinks spacings, borders and shadows by 0.7. The two reference diagrams are about 25 to 45 % smaller (state 564x462 to 433x359, flow 501x916 to 346x688, Windows fonts).
 - The off-centre node text could not be reproduced headless; the fix targets the measured paragraph margin.
