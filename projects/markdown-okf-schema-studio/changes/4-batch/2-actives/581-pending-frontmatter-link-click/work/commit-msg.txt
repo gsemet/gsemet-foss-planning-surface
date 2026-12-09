@@ -1,0 +1,12 @@
+fix(frontmatter): follow a frontmatter link that is still loading
+
+A frontmatter link that showed its loading spinner could not be clicked,
+and some links stayed on loading until a full preview refresh. A loading
+link can now be clicked: it is resolved on its own and followed when its
+target is valid, or the usual warning explains why not.
+
+A failed link resolution now shows "Link unavailable" instead of a
+spinner, and a Studio tab shown again after being hidden gets its
+resolved links back without a refresh.
+
+Assisted-by: Claude:Sonnet-5.5

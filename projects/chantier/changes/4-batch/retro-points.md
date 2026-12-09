@@ -1,0 +1,47 @@
+# Retro points, batch-34 (2026-12-09)
+
+- [chantier] A 6 h login outage ("Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login`") lost 5 Drivers in a row (CR-584, 591, 592, 590, stack Driver) until the user logged in again: nothing tells the Foreman the cause is the user's login, not the CR.
+  - evidence: events.jsonl, the four `resume: Driver lost (authentication)` notes (events 849, 852, 855, 858)
+  - home: next: or state line
+  - count: 5 Drivers, about 6 h
+  - why not code: a start failure with that text could say once "wait for the user's login; do not restart" instead of each restart failing alone
+- [chantier] A stack Driver refuses to form a stack until the chain's bottom CR (CR-590) is ready, so ready CRs above it waited and the Foreman retook the stack by hand at each hand-back.
+  - evidence: events.jsonl around events 1000-1180 (stack Drivers 6, 10, 11, "nothing due")
+  - home: help topic
+  - count: 3 stack Driver starts
+  - why not code: the stack topic could say what a Driver does when the bottom is not ready
+- [chantier] A no-PR CR (CR-580) could not end until CR-590 merged: handback refused, the CR sat parked, then needed a take, a 4th round and A-1, A-4, A-5, A-11.
+  - evidence: asks A-1, A-4, A-5, A-11 in events.jsonl (events 93, 225, 232, 1442); CR-580 work/verify.md
+  - home: CLI
+  - count: 4 asks, about 21 h open
+  - why not code: fixed by CR-590, which merged this batch; check it ends the next such study in one step
+- [chantier] The Foreman briefed a stack Driver with `--lease 8` after `take stack` printed lease 9, and the Driver stopped with "claim lost".
+  - evidence: events.jsonl, the stack Driver 8 start; the brief file's lease line
+  - home: next: or state line
+  - count: 1
+  - why not code: `take` prints the brief command with its lease; the Foreman typed another, so the printed command should be the one copied
+- [chantier] The Drivers ended their turn while a worker ran, so status read "completed" and the lease "not confirmed" long before they resumed, and the Foreman had to check the host before every reclaim.
+  - evidence: heartbeat lines of CR-584, 589, 590 and the stack Drivers in events.jsonl
+  - home: state line
+  - count: about 8 occasions
+  - why not code: the state line could say "Driver turn ended, worker running" so the Foreman does not suspect a lost claim
+- [chantier] A stale "restack owed: CR-598" line stayed on `next` for 4 h while the draft stayed on main and no native stack was open.
+  - evidence: `next --epoch 2` output at the 17:xx to 18:xx heartbeats
+  - home: next: or state line
+  - count: about 8 heartbeats
+  - why not code: `next` knows the batch has no native stack and the CR is a blocked draft
+- [project] CR-598 ran out of rounds from its own card growth: `test_brief_bytes.py` figures (qa-driver 3445 over 3_400, demo-explorer 2919 over 2_900) went red on windows-latest at each card change, and 3 of its 4 rounds went to them.
+  - evidence: CR-598 work/ci-job-148397866183.log; ask A-14; CR-584 and CR-591's wait on the same test
+  - home: test or rule
+  - count: 3 CRs touched the same figures
+  - why not code: the test's byte figures could be derived from the cards or set with a margin so a card edit does not turn CI red
+- [project] `test_board_griller` failed on windows-latest once in CI, and CR-596's long gate `scenario` failed once at 433fb09; both passed on re-run.
+  - evidence: events.jsonl event 1426; the Foreman's earlier report of the flaky job
+  - home: test
+  - count: 2
+  - why not code: timing flakes in the board's tests, CR-591 fixed two in the surface-board scenario only
+- [chantier] A Verifier's sandbox board server for CR-590 was still running after `server.stop`, and the Foreman left it alone under floor rule 10.
+  - evidence: CR-590 work/verify.md; the Foreman's note on the server
+  - home: card line
+  - count: 1
+  - why not code: the Verifier card could say to confirm the sandbox board stopped before handing back

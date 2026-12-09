@@ -50,11 +50,11 @@ previous behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` pass, visual capture frontmatter-schema 35 scenarios pass, two real-window integration scenarios pass
+- [x] Review (approved, committed as fc667d5)
 - [ ] CI green
 
 ## Internal references
