@@ -56,12 +56,12 @@ Users who say nothing see no change. Users who pick `final` get one merge ask at
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `tests/test_stack_final.py`
-- [ ] Local gates: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `0001390` (carried from the round-2 pass over a clean rebase onto main)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `tests/test_stack_final.py`
+- [ ] Local gates: `scenario` passed at `0001390` (long gate, local run)
+- [x] Evidence: after at `0001390` (real CLI flow in a scratch project; no before: new feature)
+- [x] Review: approved at `0001390` (carried from `d984309`: the round-2 pass, over a rebase onto the restacked base that had conflicts in 5 files; fast gate passed at `0001390`)
+- [x] Verified at `0001390`
+- [x] CI green at `0001390`
 
 </details>
 

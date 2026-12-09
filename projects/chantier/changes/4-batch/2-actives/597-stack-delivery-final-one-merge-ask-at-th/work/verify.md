@@ -12,3 +12,9 @@ Judged at 0001390 (worktree head), by the real CLI in a scratch project (own git
 8. Gates: long gate `scenario` log 20261209-151810.log "result: pass at 0001390ba5475df3f3b766cdcd3d522d72a5aaf8" (Driver's note); CI, per the brief: all 8 jobs pass at 0001390. Not re-run by me.
 
 VERIFIED
+
+Description pass at 0001390 (PR 609 body, headRefOid 0001390ba5475df3f3b766cdcd3d522d72a5aaf8): renders, matches the diff list and the proofs above, boxes match recorded proof, Review SHA backed by the Driver's notes. Only wording faults:
+Wording: Test plan: "Local gates: None: the PR's CI is the pre-push gate" -> "Local gates: `scenario` passed at `0001390` (long gate, local run)" (checked)
+Wording: Test plan: "approved at `0001390` (carried from the round-2 pass over a clean rebase onto main)" -> "approved at `0001390` (carried from `d984309`: the round-2 pass, over a rebase onto the restacked CR-596 base that had conflicts in 5 files; fast gate passed at `0001390`)"
+
+VERIFIED

@@ -27,7 +27,17 @@ Before and after for a comment on the whole heading:
 
 ## Impacts
 
-Comments on a heading no longer touch the line above it. Old documents are fixed at their next save. No visual change.
+Comments on a heading no longer touch the line above it. Old documents are fixed at their next save. The rendered preview looks the same before and after (the highlight covers exactly the heading text); what changes is the written Markdown, shown above each preview below (comment markers shortened).
+
+Before (start marker ends the paragraph above the heading, light and dark):
+
+![before, light](./heading-comment-before-light.png)
+![before, dark](./heading-comment-before-dark.png)
+
+After (start marker after the `#` marks, paragraph above untouched, light and dark):
+
+![after, light](./heading-comment-after-light.png)
+![after, dark](./heading-comment-after-dark.png)
 
 ## Blast radius
 
