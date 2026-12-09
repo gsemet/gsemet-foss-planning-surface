@@ -1,0 +1,450 @@
+##### host claude
+[old] $ chantier open <box>\o-cl\proj\.agents\changes\1-inbox\one <box>\o-cl\proj\.agents\changes\1-inbox\two --default-branch main --slots 2 --mode stack
+opened batch-01 on claude: 2 CRs, 2 slots, stack, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 One: 1-inbox/one -> 4-batch/1-pending/101-one
+CR-102 Two: 1-inbox/two -> 4-batch/1-pending/102-two
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<old>" chantier --skill "<old>/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<old>" chantier --skill "<old>/skills/chantier" watch --once --after 2
+[exit 0]
+
+[old] $ chantier foreman set local_foreman_t --epoch 1
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+[exit 0]
+
+[old] $ chantier take CR-101 --note why --epoch 1
+team: coder model=opus (claude-opus-5-5, Claude Opus 5.5) [repository] effort=medium
+[exit 0]
+
+recorded by the old code (batch.json):
+{
+ "escalation": {
+  "coder": {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "start": "opus",
+   "mode": "named"
+  },
+  "conflict-resolver": {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "start": "opus",
+   "mode": "named"
+  },
+  "debugger": {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "start": "opus",
+   "mode": "named"
+  }
+ },
+ "effort": {
+  "cr-driver": {
+   "value": "medium"
+  },
+  "foreman": {
+   "value": "medium"
+  },
+  "qa-driver": {
+   "value": "medium"
+  },
+  "release-driver": {
+   "value": "medium"
+  },
+  "stack-driver": {
+   "value": "medium"
+  }
+ },
+ "playbook.roles.coder": {
+  "model": {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "start": "opus"
+  },
+  "start": "named"
+ }
+}
+[head] $ chantier status
+batch-01 running steering Foreman shape stack live 1/2 queued 1 foreman local_foreman_t e1 heartbeat never spent unknown
+batch: shape stack; slots 1/2; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: <worktree>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 2 CRs: 1 working, 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 working r0/3 - | long gate - | no Driver recorded | -
+CR-102 queued r0/3 - | long gate - | -
+another session wrote 1-inbox/one (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/two (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 2
+[exit 0]
+
+[head] $ chantier playbook --batch batch-01
+playbook: chantier.yaml as batch-01 opened it, host claude
+coder: agent=chantier:coder model=sonnet (claude-sonnet-5-5, Claude Sonnet 5.5) escalation=opus (claude-opus-5-5, Claude Opus 5.5)
+escalate: coder opus (claude-opus-5-5, Claude Opus 5.5); conflict-resolver opus (claude-opus-5-5, Claude Opus 5.5); debugger opus (claude-opus-5-5, Claude Opus 5.5)
+[exit 0]
+
+[head] $ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier:coder
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+escalation: opus (claude-opus-5-5, Claude Opus 5.5)
+effort: medium
+[exit 0]
+
+[head] $ chantier brief cr-driver CR-101 --lease 1
+=== start (not part of the prompt)
+agent: chantier:cr-driver
+model: sonnet (claude-sonnet-5-5, Claude Sonnet 5.5)
+effort: medium
+[exit 0]
+
+[head] $ chantier round CR-101 --lease 1
+round 1 of 3 for CR-101
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/o-cl/proj/AGENTS.md
+specification: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\o-cl\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+context: not measured (no agent recorded); autocompact 300000 (Claude Code compacts), maximum 400000 (current settings)
+next: the round's Coder, then its reviews; commit in <box>\o-cl\proj.worktrees\batch-01-CR-101; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+[exit 0]
+
+[head] $ chantier handoff CR-101
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/o-cl/proj/AGENTS.md
+specification: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/o-cl/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\o-cl\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease 1 of CR-101: live until 00:12:31 (renewed 00:02:31)
+[exit 0]
+
+[head] $ chantier next
+asks to carry: none
+ready: none
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 2 --stream; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 2
+[exit 0]
+
+##### host t3code
+[old] $ chantier open <box>\o-t3\proj\.agents\changes\1-inbox\one <box>\o-t3\proj\.agents\changes\1-inbox\two --default-branch main --slots 2 --mode stack
+opened batch-01 on t3code: 2 CRs, 2 slots, stack, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 One: 1-inbox/one -> 4-batch/1-pending/101-one
+CR-102 Two: 1-inbox/two -> 4-batch/1-pending/102-two
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<old>" chantier --skill "<old>/skills/chantier" watch --after 2; after the user's no, at each user message: uvx --from "<old>" chantier --skill "<old>/skills/chantier" watch --once --after 2
+[exit 0]
+
+[old] $ chantier foreman set local_foreman_t --epoch 1
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+[exit 0]
+
+[old] $ chantier take CR-101 --note why --epoch 1
+team: coder model=claude-opus-5-5 (claude-opus-5-5, claude-opus-5-5) [repository] effort=high
+[exit 0]
+
+recorded by the old code (batch.json):
+{
+ "escalation": {
+  "coder": {
+   "id": "inherit",
+   "name": "Inherit parent thread",
+   "start": "inherit",
+   "mode": "named"
+  },
+  "conflict-resolver": {
+   "id": "inherit",
+   "name": "Inherit parent thread",
+   "start": "inherit",
+   "mode": "named"
+  },
+  "debugger": {
+   "id": "inherit",
+   "name": "Inherit parent thread",
+   "start": "inherit",
+   "mode": "named"
+  }
+ },
+ "effort": {
+  "cr-driver": {
+   "value": "medium"
+  },
+  "foreman": {
+   "value": "medium"
+  },
+  "qa-driver": {
+   "value": "medium"
+  },
+  "release-driver": {
+   "value": "medium"
+  },
+  "stack-driver": {
+   "value": "medium"
+  }
+ },
+ "playbook.roles.coder": {
+  "model": {
+   "id": "claude-opus-5-5",
+   "name": "claude-opus-5-5",
+   "start": "claude-opus-5-5"
+  },
+  "start": "named"
+ }
+}
+[head] $ chantier status
+batch-01 running steering Foreman shape stack live 1/2 queued 1 foreman local_foreman_t e1 heartbeat never spent unknown
+batch: shape stack; slots 1/2; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: <worktree>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 2 CRs: 1 working, 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 working r0/3 - | long gate - | no Driver recorded | -
+CR-102 queued r0/3 - | long gate - | -
+another session wrote 1-inbox/one (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/two (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 2; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 2
+[exit 0]
+
+[head] $ chantier playbook --batch batch-01
+playbook: chantier.yaml as batch-01 opened it, host t3code
+coder: agent=coder model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+escalate: coder claude-opus-5-5; conflict-resolver claude-opus-5-5; debugger claude-opus-5-5
+[exit 0]
+
+[head] $ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: coder
+model: claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol
+escalation: claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+effort: high
+offered: not told (pass --offered <provider>/<model>)
+[exit 0]
+
+[head] $ chantier brief cr-driver CR-101 --lease 1
+=== start (not part of the prompt)
+agent: cr-driver
+model: claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra
+effort: medium
+offered: not told (pass --offered <provider>/<model>)
+[exit 0]
+
+[head] $ chantier round CR-101 --lease 1
+round 1 of 3 for CR-101
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/o-t3/proj/AGENTS.md
+specification: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\o-t3\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+context: not measured (no agent recorded); autocompact 300000 (T3 Code compacts), maximum 400000 (current settings)
+next: the round's Coder, then its reviews; commit in <box>\o-t3\proj.worktrees\batch-01-CR-101; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+[exit 0]
+
+[head] $ chantier handoff CR-101
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/o-t3/proj/AGENTS.md
+specification: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/o-t3/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\o-t3\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease 1 of CR-101: live until 00:12:46 (renewed 00:02:46)
+[exit 0]
+
+[head] $ chantier next
+asks to carry: none
+ready: none
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 2; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 2
+[exit 0]
+
+##### host copilot
+[old] $ chantier open <box>\o-co\proj\.agents\changes\1-inbox\one <box>\o-co\proj\.agents\changes\1-inbox\two --default-branch main --slots 2 --mode stack
+opened batch-01 on copilot: 2 CRs, 2 slots, stack, steering foreman
+next: complete the brief .agents/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 One: 1-inbox/one -> 4-batch/1-pending/101-one
+CR-102 Two: 1-inbox/two -> 4-batch/1-pending/102-two
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<old>" chantier --skill "<old>/skills/chantier" watch --after 2; after the user's no, at each user message: uvx --from "<old>" chantier --skill "<old>/skills/chantier" watch --once --after 2
+[exit 0]
+
+[old] $ chantier foreman set local_foreman_t --epoch 1
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+[exit 0]
+
+[old] $ chantier take CR-101 --note why --epoch 1
+team: coder agent=(generic) model=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) [repository] tools=(the caller's, not restricted)
+[exit 0]
+
+recorded by the old code (batch.json):
+{
+ "escalation": {
+  "coder": {
+   "id": "claude-opus-5.5",
+   "name": "Claude Opus 5.5",
+   "start": "claude-opus-5.5",
+   "mode": "generic"
+  },
+  "conflict-resolver": {
+   "id": "claude-opus-5.5",
+   "name": "Claude Opus 5.5",
+   "start": "claude-opus-5.5",
+   "mode": "generic"
+  },
+  "debugger": {
+   "id": "claude-opus-5.5",
+   "name": "Claude Opus 5.5",
+   "start": "claude-opus-5.5",
+   "mode": "generic"
+  }
+ },
+ "effort": {},
+ "playbook.roles.coder": {
+  "model": {
+   "id": "claude-opus-5.5",
+   "name": "Claude Opus 5.5",
+   "start": "claude-opus-5.5"
+  },
+  "start": "generic"
+ }
+}
+[head] $ chantier status
+batch-01 running steering Foreman shape stack live 1/2 queued 1 foreman local_foreman_t e1 heartbeat never spent unknown
+batch: shape stack; slots 1/2; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; rules: <worktree>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+last closed: none
+forge hub: none running; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 2 CRs: 1 working, 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: not running
+watcher: not running
+CR-101 working r0/3 - | long gate - | no Driver recorded | -
+CR-102 queued r0/3 - | long gate - | -
+another session wrote 1-inbox/one (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+another session wrote 1-inbox/two (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 2; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 2
+[exit 0]
+
+[head] $ chantier playbook --batch batch-01
+playbook: chantier.yaml as batch-01 opened it, host copilot
+coder: agent=chantier-coder model=gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol) escalation=claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+escalate: coder claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); conflict-resolver claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic); debugger claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+[head] $ chantier brief coder CR-101
+=== start (not part of the prompt)
+agent: chantier-coder
+model: gpt-6.1-sol (gpt-6.1-sol, GPT-6.1 Sol)
+escalation: claude-opus-5.5 (claude-opus-5.5, Claude Opus 5.5) (generic)
+[exit 0]
+
+[head] $ chantier brief cr-driver CR-101 --lease 1
+=== start (not part of the prompt)
+agent: chantier-cr-driver
+model: claude-sonnet-5.5 (claude-sonnet-5.5, Claude Sonnet 5.5)
+[exit 0]
+
+[head] $ chantier round CR-101 --lease 1
+round 1 of 3 for CR-101
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/o-co/proj/AGENTS.md
+specification: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\o-co\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Copilot claude models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot gpt models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot other models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+context: not measured (no agent recorded); autocompact 300000 (Copilot compacts), maximum 400000 (current settings)
+next: the round's Coder, then its reviews; commit in <box>\o-co\proj.worktrees\batch-01-CR-101; then the hand-back: chantier.yaml names no long gate: the hand-back takes --no-gate "<the project's rule>"
+[exit 0]
+
+[head] $ chantier handoff CR-101
+CR-101 "One" (change) working in batch batch-01 (stack)
+cli: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: <box>/o-co/proj/AGENTS.md
+specification: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one/03-change-spec.md
+folder: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one (work/, evidence/)
+work: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one/work
+scratch: <box>/o-co/proj/.agents/changes/4-batch/2-actives/101-one/work/scratch
+worktree: <box>\o-co\proj.worktrees\batch-01-CR-101 branch chantier/batch-01/cr-101-one base origin/main; not created yet: a Driver creates it first
+PR: none; head -
+rounds: 1 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Copilot claude models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot gpt models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+timing: Copilot other models: steering wake 4 min, cache TTL 5 min, CI re-runs 1
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease 1 of CR-101: live until 00:12:58 (renewed 00:02:58)
+[exit 0]
+
+[head] $ chantier next
+asks to carry: none
+ready: none
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --after 2; after the user's no, at each user message: uvx --from "<worktree>" chantier --skill "<worktree>/skills/chantier" watch --once --after 2
+[exit 0]
