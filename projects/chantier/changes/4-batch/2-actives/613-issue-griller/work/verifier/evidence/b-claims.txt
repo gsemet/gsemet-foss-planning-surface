@@ -1,0 +1,207 @@
+
+## before: base has no assign/claim
+$ chantier issues on    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on acme/demo for someone's /chantier comments on issues labelled chantier, every 5m
+issues: cost: while listening, the board and this session's watcher stay up with no 2 h end; the hub reads GitHub every 5m (one search of the labelled issues changed, plus one read per such issue), with your gh's rate limit; each /chantier comment wakes this session for one turn; on T3 Code each issue with a /chantier comment gets its own Griller session, which spends up to $5 before your yes; with no comment it is woken up to 48 times in 24 h (about $2.10 a day, counted in that budget), then ends
+issues: allow rules not checked on this host (t3code; help allow-rules)
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief build=base]
+usage: chantier issues [-h] [--create-label] [{on,off}]
+chantier issues: error: argument action: invalid choice: 'assign' (choose from 'on', 'off')
+(exit 2)
+
+## refusals
+$ chantier issues    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on since 2026-12-10T10:00:00Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T10:00:00Z; the hub's last error: none
+(exit 0)
+$ chantier issues assign 42 {P}/changes/1-inbox/plain    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues assign: 1-inbox/plain has no issue: line naming #42 of acme/demo
+(exit 2)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+error: issues claim: #42 has no assignment: the Chief of Staff's `issues assign` makes it
+(exit 2)
+$ chantier issues release 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+error: issues release: #42 has no claim
+(exit 2)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues budget: #42 has no entry: no Griller was assigned to it
+(exit 2)
+$ chantier issues off    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening off; your watcher keeps its 2 h end again
+(exit 0)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues assign: the listening is off (help issues)
+(exit 2)
+$ chantier issues sync {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues sync: the listening is off (help issues)
+(exit 2)
+issues.json after off: {
+  "listening": false,
+  "on_at": "2026-12-10T10:00:00Z",
+  "read_at": "2026-12-10T10:00:00Z",
+  "schema": 1
+}
+
+$ chantier issues on    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on acme/demo for someone's /chantier comments on issues labelled chantier, every 5m
+issues: cost: while listening, the board and this session's watcher stay up with no 2 h end; the hub reads GitHub every 5m (one search of the labelled issues changed, plus one read per such issue), with your gh's rate limit; each /chantier comment wakes this session for one turn; on T3 Code each issue with a /chantier comment gets its own Griller session, which spends up to $5 before your yes; with no comment it is woken up to 48 times in 24 h (about $2.10 a day, counted in that budget), then ends
+issues: allow rules not checked on this host (t3code; help allow-rules)
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)
+
+## assign, then assign again under 15 min
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:10:00Z]
+error: issues assign: a Griller is starting for #42 since 2026-12-10T10:00:00Z; it reads the whole thread at its start: nothing to do
+(exit 2)
+$ chantier issues claim 42    [host=t3code session=none clock=2026-12-10T10:10:00Z]
+error: issues claim: this session has no id, so it cannot hold an issue
+(exit 2)
+$ chantier issues claim 42    [host=claude session= clock=2026-12-10T10:10:00Z]
+error: issues claim: this session has no id, so it cannot hold an issue
+(exit 2)
+
+## claim, claim again, others refused, assign --over
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:10:00Z]
+issues: #42 claimed by session mcpthread-g1
+(exit 0)
+issues.json: {
+  "listening": true,
+  "on_at": "2026-12-10T10:00:00Z",
+  "read_at": "2026-12-10T10:00:00Z",
+  "schema": 1,
+  "issues": {
+    "42": {
+      "cr": "1-inbox/issue-42-title",
+      "assigned_at": "2026-12-10T10:00:00Z",
+      "session": "mcpthread-g1",
+      "last_at": "2026-12-10T10:10:00Z",
+      "sessions": [
+        {
+          "host": "t3code",
+          "key": "mcpthread-g1",
+          "id": "mcp:thread-g1"
+        }
+      ],
+      "raised": 0,
+      "unread_yes": null,
+      "warned": null,
+      "state_comment": null,
+      "synced": null
+    }
+  }
+}
+
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:20:00Z]
+issues: #42 claimed by session mcpthread-g1
+(exit 0)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:20:00Z]
+error: issues claim: #42 is held by session mcpthread-g1 (last answer 2026-12-10T10:20:00Z); only the Chief of Staff takes it over, with assign --over
+(exit 2)
+$ chantier issues release 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:20:00Z]
+error: issues release: #42 is held by session mcpthread-g1, not this one
+(exit 2)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:20:00Z]
+error: issues assign: #42 has its Griller (session mcpthread-g1, last answer 2026-12-10T10:20:00Z); send it the comment's link by the host's message-session row, or, when that session is gone, assign --over
+(exit 2)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title --over    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:20:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+issues.json: {
+  "listening": true,
+  "on_at": "2026-12-10T10:00:00Z",
+  "read_at": "2026-12-10T10:00:00Z",
+  "schema": 1,
+  "issues": {
+    "42": {
+      "cr": "1-inbox/issue-42-title",
+      "assigned_at": "2026-12-10T10:20:00Z",
+      "session": null,
+      "last_at": "2026-12-10T10:20:00Z",
+      "sessions": [
+        {
+          "host": "t3code",
+          "key": "mcpthread-g1",
+          "id": "mcp:thread-g1"
+        }
+      ],
+      "raised": 0,
+      "unread_yes": null,
+      "warned": null,
+      "state_comment": null,
+      "synced": null
+    }
+  }
+}
+
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:20:00Z]
+issues: #42 claimed by session mcpthread-g2
+(exit 0)
+
+## 25 h later the claim has expired: assign is allowed, another session claims
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-11T11:30:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g3 clock=2026-12-11T11:30:00Z]
+issues: #42 claimed by session mcpthread-g3
+(exit 0)
+$ chantier issues    [host=t3code session=mcp:thread-chief clock=2026-12-11T11:30:00Z]
+issues: listening on since 2026-12-10T10:00:00Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T10:00:00Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller mcpthread-g3 (last answer 2026-12-11T11:30:00Z) synced nothing
+(exit 0)
+$ chantier issues release 42    [host=t3code session=mcp:thread-g3 clock=2026-12-11T11:30:00Z]
+issues: #42 released
+(exit 0)
+$ chantier issues    [host=t3code session=mcp:thread-chief clock=2026-12-11T11:30:00Z]
+issues: listening on since 2026-12-10T10:00:00Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T10:00:00Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller none (last answer 2026-12-11T11:30:00Z) synced nothing
+(exit 0)
+issues.json: {
+  "listening": true,
+  "on_at": "2026-12-10T10:00:00Z",
+  "read_at": "2026-12-10T10:00:00Z",
+  "schema": 1,
+  "issues": {
+    "42": {
+      "cr": "1-inbox/issue-42-title",
+      "assigned_at": "2026-12-11T11:30:00Z",
+      "session": null,
+      "last_at": "2026-12-11T11:30:00Z",
+      "sessions": [
+        {
+          "host": "t3code",
+          "key": "mcpthread-g1",
+          "id": "mcp:thread-g1"
+        },
+        {
+          "host": "t3code",
+          "key": "mcpthread-g2",
+          "id": "mcp:thread-g2"
+        },
+        {
+          "host": "t3code",
+          "key": "mcpthread-g3",
+          "id": "mcp:thread-g3"
+        }
+      ],
+      "raised": 0,
+      "unread_yes": null,
+      "warned": null,
+      "state_comment": null,
+      "synced": null
+    }
+  }
+}
+
