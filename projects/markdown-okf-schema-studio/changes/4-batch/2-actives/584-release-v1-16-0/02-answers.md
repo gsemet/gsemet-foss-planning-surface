@@ -8,3 +8,4 @@ Short name: `release-1.16.0`
 4. release-Q4 (owner, 2026-12-09): a **stack topped by the release pull request** by the morning of 2026-12-10, with the long (heavy) CI green.
 Destination: running batch batch-13.
 Spec critic: no (a release CR; the project's procedure holds the steps).
+5. release-Q5 (owner, 2026-12-10): **Release gate**: "Lever le garde-fou (grant)" so that the 2 screenshots upload to PR 667 (`releases=1`, `budget=10`, the figure being the Chief of Staff's). The owner merges PR 667; that merge publishes 1.16.0. The steering session does not merge, tag or publish.
