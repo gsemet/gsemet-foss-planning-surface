@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Release branch push and PR, images included, need no go",
-  "summary": "Specified: the release cards stop calling an image upload or a push irreversible, so the release branch is pushed and its PR opened with images without the owner's word or the merge of the CRs under it; release go's refusals name it; merge, tag, publication still wait. One open question.",
+  "summary": "Specified, critic fixes applied: every procedure step named irreversible keeps release go; only the release branch push, its PR open/update and its images are carved out, in the cards and the three release go answers; merge, tag, publication still wait. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "02-answers.md": "a3deb02dbc981c9192885f96c2ec89f84c6a66f134d8932597f00c898aba861a",
-    "03-change-spec.md": "64d4a7ffe10571ca0bff230949e7452d7fe00c3fe7ca13ccd9e3bdfb25a9cba4",
+    "03-change-spec.md": "7d00bb4b1d1767472497ff6a75e55819772da8cef92e1125d6d9c2fbaffb3316",
     "intake/request.md": "77ed4bc723ef8d7ef4aed56082a97e316b5aa9a5fe2846afcb89828cc564b35f"
   },
-  "summarized": "2026-12-10T06:24:58Z"
+  "summarized": "2026-12-10T06:28:04Z"
 }
