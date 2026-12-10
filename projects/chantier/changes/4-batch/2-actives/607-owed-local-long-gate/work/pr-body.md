@@ -4,7 +4,7 @@ chantier could show a long gate as `passed` when the pass was only carried over 
 
 ## Deliverables
 
-- A carried pass that crossed another change request's commits is recorded as such and reads `carried from <sha>; run owed (across <cr>)` in `status`, the status files, the web board, the Driver's facts box, `next` and the `judge` question.
+- A carried pass that crossed another change request's commits is recorded as such. The top of each stack part (every change request in a parallel or series batch) owes a new run: `status`, the status files and the web board read `carried from <sha>; run owed (across <cr>)`, the Driver's facts box is unchecked, `next` asks for the run and the `judge` question reads `not run (carried from <sha> across <cr>)`. A change request lower in a stack only names what it was carried across.
 - Where git cannot tell what a carry crossed, it reads owed and says it could not be read.
 - A `--no-gate` hand-back that owes the local run is named in `status`'s owed lists, gets a reminder line, and a clause in `judge --local-gate`.
 - A clean rebase that crosses nothing stays carried, as before.
