@@ -1,0 +1,10 @@
+fix(render): highlight the commented passage instead of its whole block
+
+A comment now marks only the selected words in footnote definitions, tight
+list items over two lines, bare or quoted tables, paragraphs before display
+math, indented headings and blocks ending in a literal backslash. An image
+tag that closes a note or an alert keeps the highlight without extra space.
+"Copy as Markdown" takes the same words. The remaining limits are listed in
+the review comments documentation.
+
+Assisted-by: Claude:Sonnet-5.5
