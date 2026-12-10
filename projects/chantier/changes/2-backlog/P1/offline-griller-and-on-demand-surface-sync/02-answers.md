@@ -43,3 +43,7 @@ Spec critic: yes (it changes what the CLI refuses and writes, and a host behavio
 ## offline-Q9 · A live Chief of Staff whose watcher the user declined
 
 « Comme aujourd'hui »: the Griller records nothing.
+
+## offline-Q6 · Answer (supersedes offline-Q3's "after each answer")
+
+« C'est le serveur qui le fait automatiquement »: the server's writer publishes by itself, as today; the Griller runs no `sync now` after an answer.

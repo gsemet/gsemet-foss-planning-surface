@@ -11,3 +11,5 @@ Facts read before the grill (main at 9e20055e): `skills/review/scripts/watch.py`
 
 Destination: running batch batch-14.
 Spec critic: yes (the behaviour depends on what each agent host really does).
+
+The owner (2026-12-10), at watcher-Q6: "Ça c'est pour chantier par pour toi. Je suis en train de le griller avec chantier". This session stops here: no critic, no `order add`; the folder stays in the inbox.

@@ -6,7 +6,7 @@ A study or an experiment is a CR whose result is a report, never a PR. Today suc
 by the CR Driver through the whole code flow: in batch-34 the study CR-580 (cr-dev-speed) went
 through Coder, Inspector and Verifier rounds, its Coder spent 10.15 USD over 4 rounds (one on
 the escalation model), the CR 16.06 USD in all, and it then waited, with no PR, for a way to end
-(`intake/request.md`).
+(`intake/request.md`); it has since ended done in batch-34, and this CR does not touch it.
 
 The owner wants a simple study Driver of its own: it may write code for prototypes or mocks, but
 it does not follow the CR Driver's full flow (study-driver-Q2). Its code is thrown away, only the
@@ -29,6 +29,12 @@ the state **done** (☑️) (`references/topics/no-pr-handback.md`, `no-pr-accep
 | study-driver-Q3 | Its code is throwaway, in a separate space, never pushed; only the report stays. | Area 4 |
 | study-driver-Q4 | The Chief of Staff lists the report's findings and files as CRs those the user keeps. | Area 6 |
 | study-driver-Q5 | The Chief of Staff asks the user whether another model reviews the report, offering for instance Opus, Gemini Neon or Fable, each with its cost. | Area 6 |
+
+The Chief of Staff settled the writer's four questions of implementation detail (`02-answers.md`,
+last section): the study Driver takes the QA Driver's model lists (area 4); the user's pick at the
+review ask is the yes for that model and that review, passed by `--offered` limited to that model,
+with no new option (area 6); the long gate is the in-process tests, with no scenario case unless
+one is needed to cover a refusal (Evidence); CR-580 is moot, already done.
 
 ## What changes
 
@@ -94,7 +100,7 @@ the state **done** (☑️) (`references/topics/no-pr-handback.md`, `no-pr-accep
 - `config/chantier.defaults.yml`: a `study-driver` entry on each host, the same as the QA
   Driver's (Claude Code `claude-sonnet-5-5`, effort `medium`; Copilot `claude-sonnet-5.5`;
   T3 Code `[claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra]`, effort `medium`), no
-  `escalation` (Drivers never escalate). See question 1.
+  `escalation` (Drivers never escalate).
 - The card `skills/chantier/references/study-driver.md` says, and only this:
   - Goal: answer the study's question as its specification asks, and hand back a report.
   - Its unit is one CR; it holds a lease like any Driver (`lease <cr> renew`, `hold` before a
@@ -150,9 +156,16 @@ the state **done** (☑️) (`references/topics/no-pr-handback.md`, `no-pr-accep
   `not priced`, and "no review" as one choice. Only models of that list are offered (the
   floor, rule 3).
 - On a model chosen, it starts the `retro-critic` on that model with the report's findings as
-  its points (`brief retro-critic --points <CR folder>/04-study-report.md`): the critic already
-  judges "a report's suggestions", keep, merge or drop (`roles.yaml`). Its verdict is shown to
-  the user with the findings. On "no review", nothing is started.
+  its points: the critic already judges "a report's suggestions", keep, merge or drop
+  (`roles.yaml`). The user's pick at this ask is the yes for that model and for this one review
+  only (the floor, rule 3); it changes no configuration. The model is passed to `brief` by
+  `--offered` limited to it, with no new option:
+  `brief retro-critic --points <CR folder>/04-study-report.md --offered <provider>/<model>`, so
+  that the `=== start` block's `model:` line names the chosen entry even when it is not the
+  list's first (`playbook/choice.py`, `choose`). Its verdict is shown to the user with the
+  findings. On "no review", nothing is started. The card's wording of this ask and its `brief`
+  line go in `no-pr-accept.md`. On a host where `--offered` is refused (Claude Code, Copilot),
+  the means for an entry other than the list's first is open (question 1).
 - Then, as `no-pr-accept.md` already says: the user's word is `order accept`; the Chief of Staff
   lists the findings (with the critic's verdict when there was one) and files with `file`, one
   item each, those the user keeps, naming the CR and `04-study-report.md` (study-driver-Q4).
@@ -173,8 +186,8 @@ the state **done** (☑️) (`references/topics/no-pr-handback.md`, `no-pr-accep
 - CRs already in a batch keep their kind; nothing converts an older CR to a study.
 - A study's prototype kept as a file, an image or a PR: not done; only the report stays.
 - The board's display of the kind (it shows what `facts` and the record give, unchanged).
-- No `hooks/` or `types/` change (so no `just mod`), no scenario step for a study (see question
-  3).
+- No `hooks/` or `types/` change (so no `just mod`); no scenario step for a study, unless one is
+  needed to cover a refusal that the in-process tests cannot reach.
 
 ## Evidence
 
@@ -195,6 +208,9 @@ parametrized:
   files at the head under test; the brief's size figures (`test_brief_bytes.py`) and the context
   limits (`test_context_limits.py`) take the new role.
 - `help --for study-driver` lists the card's topics, each existing in `topics.json`.
+- On T3 Code, `brief retro-critic --points <report> --offered <provider>/<model>` naming an entry
+  further down the list (Opus) prints `model:` with that entry in its `=== start` block
+  (`test_brief.py`, or the model-choice tests).
 - `just check` passes on the three systems; the CR changes the CLI and the cards, so the
   pipeline's `just scenario (ubuntu-latest)` job is green at the PR's head, and the local
   `chantier gate <cr> scenario` runs before the PR is called ready to merge (AGENTS.md).
@@ -205,14 +221,11 @@ the next batch holds, which the Chief of Staff names in that batch's plan.
 
 ## Questions for the Chief of Staff
 
-1. The study Driver's default models: the spec gives it the QA Driver's lists on each host. The
-   answers name no model for it; confirm, or name others.
-2. The review model the user picks may not be the first of the `retro-critic`'s list (Opus
-   rather than Fable). The rule (AGENTS.md) takes the next entry only when the host does not
-   offer the one before. Is the user's answer at that ask the yes that lets `brief` start the
-   critic on the chosen entry, and if so by which means (a `brief` option naming the model, or
-   `--offered` limited to it)? No means is chosen here.
-3. Should `just scenario` gain a study CR (take, report, `--no-pr` hand-back, accept), or are
-   the in-process tests enough for this CR?
-4. CR-580 (cr-dev-speed), parked in batch-34 with no PR: does it stay on the CR Driver's path to
-   its end (CR-590), or is it handed to the study Driver once this CR is merged?
+1. `--offered` and `--provider` are refused on any host but T3 Code (`playbook/choice.py`,
+   `read_offered`: "--offered and --provider are for T3 Code only"). On Claude Code the
+   `retro-critic` list is `[claude-fable-5-2, claude-opus-5-5]` and on Copilot it has five
+   entries, so the settlement (pass the pick by `--offered`, no new option) gives no means there
+   when the user picks an entry other than the first. Which is wanted: offer on those hosts only
+   the list's first model (and "no review"), or let the Chief of Staff start the critic with the
+   chosen entry of the list in place of the `model:` line `brief` prints (the user's pick being
+   the yes), or allow `--offered` on those hosts for this use?

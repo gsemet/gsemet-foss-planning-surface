@@ -10,8 +10,11 @@ the store (`store/surface.py`, `check_publish`). The owner wants the Griller to 
 
 - it says it sees no Chief of Staff and offers to start the surface server for its session; the
   server's writer then publishes the Griller's files (offline-Q1, offline-Q2);
-- it publishes after each answer of the grill (offline-Q3);
-- it files and grills; the specification waits for a Chief of Staff (offline-Q4);
+- what it records is published by the server's writer, by itself, as today (within 5 minutes of a
+  change); the Griller runs no `sync now` after an answer (offline-Q6, which supersedes offline-Q3's
+  "after each answer");
+- it files and grills; the specification waits for a Chief of Staff (offline-Q4, repeated in the
+  first offline-Q6);
 - when the user says no, or the server does not start, it files and grills anyway in the normal
   Markdown layout, says nothing is published, and a server started later publishes the same files
   (offline-Q5);
@@ -27,9 +30,14 @@ usual files, and publication is the writer's usual commit, rebase and push (offl
 |---|---|---|
 | offline-Q1 | No offline mode. A Griller that sees no Chief of Staff offers to start the server for its session. A Chief of Staff started later on the machine takes the server; the Griller stops its background server and keeps or restarts its watcher. | Areas 1, 2, 3 |
 | offline-Q2 | "Démarrer le serveur": publication is the server's writer, started by the Griller. No one-shot publication command; `sync now` keeps its present behaviour. | Areas 2, 5 |
-| offline-Q3 | Publish after each answer of the grill. | Area 4 |
+| offline-Q3 | Publish after each answer of the grill. Superseded by the second offline-Q6: the cadence is the writer's own. | Area 4 |
 | offline-Q4 | An isolated Griller files and grills; no spec-writer or spec-critic until a Chief of Staff is there. | Area 1 |
 | offline-Q5 | On a no, or a server that does not start: file and grill locally, say nothing is published; a server started later publishes. | Areas 1, 5 |
+| offline-Q6 (first) | "A Griller with no Chief of Staff does not end with a spec": repeats offline-Q4. | Area 1 |
+| offline-Q6 (answer) | The server's writer publishes by itself, as today; the Griller runs no `sync now` after an answer. | Area 4 |
+| offline-Q7 | The Griller's watcher tells "the essentials": publication problems, the take-over by a Chief of Staff, and its own end. | Area 2 |
+| offline-Q8 | A host that runs the board but not the watcher: the Griller continues locally (writes, does not publish). | Areas 1, 3 |
+| offline-Q9 | A live Chief of Staff on this machine whose watcher the user declined: as today, the Griller records nothing. | Areas 1, 5 |
 
 The merged request (`intake/merged-allow-isolated-grillers-to-start-the-sur.md`) adds one
 constraint, kept: the existing publishing and collaboration safeguards stay (one writer per
@@ -60,14 +68,18 @@ to each other.
 - A yes: start the Griller's watcher by the host row (`$CHANTIER host run-watcher`), which starts
   the server (area 2). The yes holds for the session, as the Chief of Staff's does: a later start
   or restart of the Griller's server goes on without asking.
-- A no, or a server that does not come up (the watcher's line saying so): go on. The Griller files
+- A no, a server that does not come up (the watcher's line saying so), or a host whose
+  `run-watcher` row gives the Griller no way to run its watcher (offline-Q8, area 3): go on. The Griller files
   and grills as usual, and says once per episode, in one line, that its writes are kept on this
   machine and not published, and that a surface server started later (its own or a Chief of
   Staff's) publishes them.
 - The "Never" line "In a planning surface: ... with `writer: not running` or `stopped` in
   `$CHANTIER seat`, record nothing, say so in one line and wait for a Chief of Staff to start the
   server" is replaced by: commit, pull and push nothing in a planning surface; with the writer not
-  running or stopped, the Start step above applies.
+  running or stopped and no live Chief of Staff on this machine, the Start step above applies;
+  with the writer not running or stopped and a live Chief of Staff on this machine holding the
+  seat (the user declined its watcher), record nothing, say so in one line and wait for that Chief
+  of Staff to start the server, as today (offline-Q9).
 - The "Never" line "Start the board or the watcher; only the Chief of Staff does" becomes: start
   the board or the watcher only as an isolated Griller, on the user's yes (the Start step); never
   while a live Chief of Staff on this machine holds the seat.
@@ -105,10 +117,11 @@ Griller takes no seat. This CR adds a watcher that holds no seat:
   Griller's ends first, is implementation; the behaviour is: one serving process per surface and
   machine at every moment (`chantier/hub.lock`), no write lost, the Griller's session told in one
   line and grilling on.
-- **What it tells.** The Griller's watcher wakes its session only for lines about its writes and
-  its server: the writer's states that need a hand (`conflict`, `blocked`, `stopped`, `offline`),
-  the take-over line above, and its own end. It tells nothing of batches, merges, PRs or stacks
-  (those stay the Chief of Staff's and the Foreman's watchers'). See question 2.
+- **What it tells** (offline-Q7, "the essentials"). The Griller's watcher wakes its session only
+  for: publication problems (the writer's states that need a hand: `conflict`, `blocked`,
+  `stopped`, `offline`), the take-over line above, and its own end. It tells nothing else: no
+  arrivals, no board writes, no batches, merges, PRs or stacks (those stay the Chief of Staff's and
+  the Foreman's watchers').
 - **Forge.** The Griller's server reads the forge as any server does: only for a running or
   paused batch's PRs while a client is subscribed. An isolated Griller's surface usually has none.
 
@@ -118,17 +131,18 @@ The `run-watcher` and `run-board` rows list the roles that may use them (`chief-
 `foreman`, ...): add `griller` to `run-watcher` on each host whose watcher row exists, with the
 flag of area 2 named in the row's way. A host with no background command: the Griller says it in
 one line and continues locally (area 1's no path). The `run-board` row (the board alone, on a host
-that cannot run the watcher) is not opened to the Griller: see question 3.
+that cannot run the watcher) is not opened to the Griller: on such a host it continues locally,
+writing without publishing (offline-Q8).
 
-### 4. Publish after each answer (offline-Q3)
+### 4. Publication cadence: the writer's own (offline-Q6, superseding offline-Q3)
 
-With a writer running (the Griller's or a Chief of Staff's), the Griller asks it for a cycle after
-it records each answer in `02-answers.md` (and after `file`): `$CHANTIER sync now`, one call,
-whose `writer:` line it reads. A `sync now` that does not end `synced` (offline, conflict, blocked)
-does not stop the grill: the Griller says the state in one line once per episode, the next answer
-tries again, and the writer's own cycle retries within 5 minutes as today. With no writer running,
-it runs no `sync now`. See question 1 on whether this holds for every Griller or the isolated one
-only.
+The Griller adds no publication step to the grill. With a writer running (the Griller's or a
+Chief of Staff's), the server's writer publishes what the Griller records by itself, as today:
+it commits, rebases and pushes the published paths within 5 minutes of a change, and retries on
+its own after an `offline`, a `conflict` or a `blocked` state (`help writer`). The Griller runs no
+`$CHANTIER sync now` after an answer or after `file`. A publication problem reaches the Griller
+through its watcher (area 2, offline-Q7), and the Griller says it in one line once per episode and
+grills on; it never stops the grill for it.
 
 ### 5. The store's refusal with no writer (`store/surface.py`, `writer/lines.py`, `store/base.py`)
 
@@ -146,6 +160,9 @@ Chief of Staff: ..."). For offline-Q5 a Griller's own writes must go through:
   trash, `seat.json`, the project's `chantier.yaml` (board and `models set`), and a move out of the
   inbox or backlog into them. A batch, the configuration and the seat are never written unpublished.
 - A writer in `stopped` is treated as not running for this rule.
+- The store does not tell a Griller from another caller (the CLI knows no role): the case of a
+  live Chief of Staff on this machine whose watcher the user declined (offline-Q9) is held by the
+  Griller's card (area 1), which records nothing there, not by the store.
 - The writer needs no change to publish these files later: its cycle reads
   `git status --porcelain=v1 -z --untracked-files=all` on the published paths
   (`writer/git_ops.py`, `writer/paths.py`) and commits what it finds, whoever wrote it and when.
@@ -162,8 +179,10 @@ of Staff: start the watcher, ...") name the Griller's way too where a Griller re
 
 - New topic `skills/chantier/references/topics/griller-offline.md` (registered in
   `references/topics.json`, serving `griller`): the isolated Griller's question, its yes and no
-  paths, the take-over, the local line, `sync now` after each answer, and that the specification
-  waits for a Chief of Staff. `griller-skill.md` keeps one line per rule and names the topic.
+  paths (the host with no watcher row included), the take-over, the local line, what its watcher
+  tells, that publication is the writer's own (no `sync now` by the Griller), the case of a live
+  Chief of Staff with no writer (record nothing), and that the specification waits for a Chief of
+  Staff. `griller-skill.md` keeps one line per rule and names the topic.
 - `topics/writer.md`: its last sentence "A Griller with the writer not running or stopped records
   nothing." becomes "A Griller with the writer not running or stopped: `help griller-offline`."
 - `topics/seat.md`: "Only the Chief of Staff starts the board and the watcher; their lines a
@@ -186,14 +205,19 @@ and the session holds the seat ..., or by the Chief of Staff on a host that cann
 watcher, or by `chantier webui`") gains the isolated Griller's seatless watcher, its stop on a
 Chief of Staff's take-over, and the store's local write of inbox and backlog paths with no writer
 ("chantier writes only in the planning folder" is unchanged: the write is in it). The text is
-changed in the same PR, in the rule's own style, naming the owner's answers offline-Q1 to Q5
-(2026-12-10) and "no measured cost".
+changed in the same PR, in the rule's own style, naming the owner's answers offline-Q1 to Q9
+(2026-12-10) and "no measured cost". The watchers' paragraph names the Griller's seatless
+watcher's tells (offline-Q7) beside the Chief of Staff's and the Foreman's.
 
 ## Out of scope
 
 - An offline board, an offline batch, offline specification (offline-Q4) or any role but the
   Griller working with no server.
-- A one-shot publication command, or any change to `sync now` (offline-Q2).
+- A one-shot publication command, or any change to `sync now` (offline-Q2), and a `sync now` run
+  by the Griller after an answer (offline-Q6).
+- An isolated Griller on a host that can run the board but not the watcher starting the board
+  alone (offline-Q8).
+- A Griller writing beside a live Chief of Staff whose writer is not running (offline-Q9).
 - The board's Griller (`board-griller`, `griller.md` "Started from the board").
 - Two machines talking to each other: a Griller's server on machine B and a Chief of Staff on
   machine A each publish through the forge's git remote, as two writers on two machines do today;
@@ -219,12 +243,15 @@ rules ask):
 5. `test_watch_*`: a seatless watcher whose server is replaced by a Chief of Staff's (the record's
    `server` entry names a new PID, the seat now held) prints the take-over line once and links to
    the new server from its cursor; it tells a `writer` `conflict` line and does not tell a
-   `merged@1` or `checks-red@1` line.
+   `merged@1`, `checks-red@1`, `arrived@1` or `board@1` line (offline-Q7).
 6. A structure test reads the shipped `griller-skill.md`, `topics/griller-offline.md`,
    `topics/writer.md`, `topics/seat.md`, `topics/board.md` and the three host files at the head
    under test: the old "record nothing, ... wait for a Chief of Staff" sentence is gone from
-   `griller-skill.md`, `griller` is in each `run-watcher` row's roles, and `griller-offline` is in
-   `topics.json` for the role `griller`. The card size figures the tests hold are updated.
+   `griller-skill.md` in its no-Chief-of-Staff form and kept for a live Chief of Staff with no
+   writer (offline-Q9), `griller` is in each `run-watcher` row's roles and in no `run-board` row's
+   (offline-Q8), neither `griller-skill.md` nor `topics/griller-offline.md` tells the Griller to
+   run `sync now` (offline-Q6), and `griller-offline` is in `topics.json` for the role `griller`.
+   The card size figures the tests hold are updated.
 
 `just scenario` (the long gate): the scenario's surface part runs one Griller step with no server
 (file an inbox CR, record one answer, `summary set`), then starts the server and checks that the
@@ -245,19 +272,7 @@ serves after the take-over, nothing lost, no force push.
 
 ## Questions for the Chief of Staff
 
-1. Publish after each answer (offline-Q3): does the `sync now` after each answer apply to every
-   Griller whose writer runs (also beside a live Chief of Staff), or only to the isolated Griller?
-   The answer says "after each answer" without naming the case; this spec applies it to every
-   Griller with a writer running.
-2. The Griller's watcher (offline-Q1, "garde ou restart son watcher"): the answer implies the
-   Griller runs a watcher of its own. Is the list of what it tells right (the writer's states that
-   need a hand, the take-over, its end), or should it also tell the arrivals and the board's writes
-   that touch the CR it grills, as `seat` lists them today?
-3. A host that cannot run a watcher but can run the board in the background (`run-board`): may an
-   isolated Griller start the server alone there (no watcher, so with no client the server stops
-   30 minutes after its start), or does it take the local path? This spec takes the local path.
-4. A Griller on a machine where a live Chief of Staff holds the seat but declined the watcher
-   (writer not running): today it records nothing. Should it also write locally (area 5 lets the
-   store accept the write whoever runs it), say so and leave publication to that Chief of Staff,
-   or keep waiting? This spec keeps today's card rule for that case (the isolated Griller's rules
-   apply only with no live Chief of Staff here), although the store would accept the write.
+None. The four questions of the previous draft are answered by offline-Q6 (the writer's own
+cadence, no `sync now` by the Griller), offline-Q7 (what the watcher tells), offline-Q8 (local
+path on a host with the board but no watcher) and offline-Q9 (record nothing beside a live Chief
+of Staff with no writer).
