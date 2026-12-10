@@ -1,0 +1,14 @@
+b-top-heading-img-then-text: sel="\nafter" hl=[] badges=1
+b-note-heading-img-then-text: sel="\nafter" hl=[] badges=1
+b-top-indented-fence-img-then-text: sel="\nafter" hl=["<img>","after"] badges=0
+b-note-indented-fence-img-then-text: sel="\nafter" hl=["opening line","<img>","after"] badges=0
+b-top-rule-img-then-text: sel="\nafter" hl=["<img>","after"] badges=0
+b-note-rule-img-then-text: sel="\nafter" hl=["opening line","<img>","after"] badges=0
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3899.4341

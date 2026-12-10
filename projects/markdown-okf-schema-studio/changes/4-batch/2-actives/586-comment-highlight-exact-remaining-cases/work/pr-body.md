@@ -14,7 +14,7 @@ The highlight now covers only the selected passage in these cases:
 | A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole list at top level or in a quote (already exact in a note or an alert) | exact, except (for a selection on the page) words under a heading inside the item, or where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, under a block of raw HTML, or a later line starts like a numbered item (`2019. was good`) |
 | A paragraph that breaks `$…$` math or a `{code}` role over two lines | whole paragraph | exact |
 | A table without outer pipes, or inside a quote or an alert | whole block | exact |
-| A paragraph directly followed by `$$` math | whole block | exact, except, for a selection on the page, in the first paragraph of a definition in a definition list |
+| A paragraph directly followed by `$$` math | whole block | exact, except, for a selection on the page, in the first paragraph of a definition in a definition list, or in a tab item (display math in a tab item widens to the tab set, as before) |
 | A heading indented four spaces after a list item | whole block | exact |
 | A block ending in a literal backslash | whole block | exact, unless the selection ends on the backslash |
 | An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | exact, except: the other tab highlighted in a tab item, about 15px of space under the image right under an HTML comment, and a moved comment in an alert after a fenced code block taking the alert from its first line | exact, no extra space, except the known limits: whole container, a badge, or (a moved comment after raw HTML and a blank line) a badge and about 15px of space |
@@ -27,7 +27,7 @@ The remaining limits are listed under "Known limits" in
 
 - A passage that starts on an `<img>` tag closing a note, dropdown, card or tab item can still take the directive from its start, for example after a table, a `***` rule or `$$` math. The previous release does the same; the known limits give the full list.
 - An `<img>` tag right under a footnote definition still widens or loses the highlight in several forms, such as a one-token or heading definition. The previous release does the same; the known limits list them.
-- "Copy as Markdown" still copies more than the selection in two cases, as the previous release does: words under a heading that opens a tight list item copy the heading with its list marker, and a selection in the first paragraph of a definition that `$$` math follows with no blank line copies the whole definition list. The settings page lists both.
+- "Copy as Markdown" still copies more than the selection in two cases, as the previous release does: words under a heading that opens a tight list item, outside a note or an alert, copy the heading with its list marker, and a selection in the first paragraph of a definition that `$$` math follows with no blank line copies the whole definition list. The settings page lists both.
 - Some sentences of the known limits and of SwRS-MDOKFSTUDIO-REVIEW-226 say a highlight widens less than it can. For a passage selected on the page, words under a heading that opens a tight list item, or in a tab item with `$$` math inside a note, can take the whole top-level block (the whole list or the whole note), not only the item or the tab. The writing skill says the same of the tab case. This is left on purpose for a follow-up documentation change.
 - The settings page and SwRS-MDOKFSTUDIO-BLOCK-273 may also state imprecisely how much a copy takes in a definition list that `$$` math follows. This is left to the same follow-up.
 
@@ -73,7 +73,7 @@ Grade: 2
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just preflight`, which runs `just check`, passed at `8f7f7f1` (on Windows: static and security stages)
-- [x] Review: the code was reviewed before the rebase, and the conflict resolution at `8f7f7f1`; the documentation sentences listed in Known gaps were found imprecise and left as they are
+- [x] Review: the code was reviewed at `fa2f8c4`, before the rebase, and the conflict resolution at `8f7f7f1`; the documentation sentences listed in Known gaps were found imprecise and left as they are
 - [x] CI green at `8f7f7f1`
 
 ## Internal references

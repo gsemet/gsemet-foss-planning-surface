@@ -1,0 +1,1 @@
+{"log":"i-routing","steps":[{"say":"listening off then on: the running board reads at once"},{"cli":["issues","off"],"host":"claude","session":"sess-other"},{"py":"import time; time.sleep(12)"},{"cli":["issues","on"],"host":"claude","session":"sess-other"},{"py":"import time; time.sleep(30)"}]}

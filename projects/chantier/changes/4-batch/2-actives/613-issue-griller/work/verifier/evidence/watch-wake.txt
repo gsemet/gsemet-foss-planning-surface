@@ -1,0 +1,6 @@
+$ chantier watch     [host=t3code session=mcp:thread-g1]
+watch: demo from cursor 1 for project, session:mcpthread-g1
+board: watches the planning files
+/chantier comment by someone on https://github.com/acme/demo/issues/42 (1-inbox/issue-42-title): "/chantier what is the status?"; for the issue's Griller
+watch: issue #42 still listened to: for the issue Griller, start again in the background now: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 2
+(exit 0)

@@ -1,0 +1,98 @@
+
+## Blast radius claim: a revert's older code rewrites issues.json without the entries. issues.json at head, then the base build's `issues off`
+{
+  "listening": true,
+  "on_at": "2026-12-10T21:02:47Z",
+  "read_at": "2026-12-10T21:02:47Z",
+  "schema": 1,
+  "issues": {
+    "42": {
+      "cr": "1-inbox/issue-42-title",
+      "assigned_at": "2026-12-10T10:00:00Z",
+      "session": "mcpthread-g1",
+      "last_at": "2026-12-09T18:00:00Z",
+      "sessions": [
+        {
+          "host": "t3code",
+          "key": "mcpthread-g1",
+          "id": "mcp:thread-g1"
+        }
+      ],
+      "raised": 0,
+      "unread_yes": null,
+      "warned": null,
+      "state_comment": null,
+      "synced": null
+    }
+  }
+}
+
+$ chantier issues off    [host=claude session=sess-other build=base]
+issues: listening off; your watcher keeps its 2 h end again
+(exit 0)
+{
+  "schema": 1,
+  "listening": false,
+  "on_at": "2026-12-10T21:02:47Z",
+  "read_at": "2026-12-10T21:02:47Z"
+}
+
+
+## playbook's session lines: no issue-griller line (models_of only); a sync on a CR with no entry creates one (listening on again)
+$ chantier playbook    [host=t3code session=mcp:thread-chief]
+playbook: projects/demo/chantier.yaml, valid, host t3code
+offered: not told (pass --offered <provider>/<model>)
+board-griller: agent=board-griller model=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+coder: agent=coder model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+conflict-resolver: agent=conflict-resolver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+cr-driver: agent=cr-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+debugger: agent=debugger model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+demo-explorer: agent=demo-explorer model=claude-sonnet-5-5 next=gemini-4-hydrogen, gpt-5.6-luna
+inspector: agent=inspector model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol
+investigator: agent=investigator model=claude-sonnet-5-5 next=gemini-4-hydrogen, gpt-5.6-luna
+qa-driver: agent=qa-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+release-driver: agent=release-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+retro-critic: agent=retro-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol effort=medium
+spec-critic: agent=spec-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol
+spec-writer: agent=spec-writer model=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
+stack-driver: agent=stack-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+study-driver: agent=study-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+study-reviewer: agent=study-reviewer model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol effort=medium
+verifier: agent=verifier model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra
+foreman: model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
+long gate: none named in chantier.yaml (long_gate.commands)
+timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
+timing: T3 Code session: steering wake 30 min, cache TTL 5 min
+timing: T3 Code session: steering wake 30 min is above the cache TTL 5 min: each wake starts cold
+limits: specifying 4, markers 0; batch slots 4
+context: autocompact 300000, maximum 400000
+events: wake every 20s
+retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
+spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
+spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
+study-reviewer prompt, first line: chantier study-reviewer for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
+escalate: coder claude-opus-5-5; conflict-resolver claude-opus-5-5; debugger claude-opus-5-5
+(exit 0)
+$ chantier issues on    [host=claude session=sess-other]
+issues: listening on acme/demo for someone's /chantier comments on issues labelled chantier, every 5m
+issues: cost: while listening, the board and this session's watcher stay up with no 2 h end; the hub reads GitHub every 5m (one search of the labelled issues changed, plus one read per such issue), with your gh's rate limit; each /chantier comment wakes this session for one turn; on Claude Code chantier only acknowledges (no issue Griller here)
+issues: 6 of 6 commands its agents run are not allowed by your settings (~/.claude/settings.json, .claude/settings.json, .claude/settings.local.json): gh api repos/o/r/issues/comments/123 (add Bash(gh api repos/*/issues/comments/*), PowerShell(gh api repos/*/issues/comments/*)); gh issue view 7 --repo o/r --json labels,state (add Bash(gh issue view *), PowerShell(gh issue view *)); gh issue comment 7 --repo o/r --body-file work/issue-answ... (add Bash(gh issue comment *), PowerShell(gh issue comment *)); gh api repos/o/r/issues/7/comments --paginate (add Bash(gh api repos/*/issues/*/comments *), PowerShell(gh api repos/*/issues/*/comments *)); gh issue edit 7 --repo o/r --add-label P2 --remove-label P3 (add Bash(gh issue edit *), PowerShell(gh issue edit *)); gh api -X PATCH repos/o/r/issues/comments/123 -F body=@wo... (add Bash(gh api -X PATCH repos/*/issues/comments/*), PowerShell(gh api -X PATCH repos/*/issues/comments/*)); the rules are in <plugin>/skills/chantier/references/hosts/claude-code.md, "Allow rules"
+next: on the user's yes, add the allow rules named above (help allow-rules)
+watch: not running: for the Chief of Staff, start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 3 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 3
+(exit 0)
+$ chantier issues    [host=claude session=sess-other]
+issues: listening on since 2026-12-10T21:04:22Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T21:04:22Z; the hub's last error: none
+(exit 0)
+$ chantier issues sync 1-inbox/issue-42-title    [host=claude session=sess-other]
+issues: #42 (1-inbox/issue-42-title) shows nothing, to show inbox
+gh issue comment 42 --repo acme/demo --body-file C:/demo/s/projects/demo/changes/1-inbox/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 1-inbox/issue-42-title --posted <comment url>
+(exit 0)
+$ chantier issues    [host=claude session=sess-other]
+issues: listening on since 2026-12-10T21:04:22Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T21:04:22Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller none (last answer none) synced nothing
+(exit 0)

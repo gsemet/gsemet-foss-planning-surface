@@ -1,244 +1,205 @@
-# CR-586 verification (Verifier)
+# CR-586 Comment highlight: exact placement in the remaining cases
 
-Head: 41ddfae0dc986cf48c5d1f23e6fc240e43bab63c
+Head: 8f7f7f133026f2401a60058add66fb4c09a641b6
 
-Judged SHA of every claim below: 41ddfae0 (before: base 3701e616). PR 675, draft, base main.
+PR 675 (draft, base main). Judged SHA of every claim below: 8f7f7f13, unless it says `carried from`.
+Base: origin/main b425e9d6. Previous judgment: 41ddfae0, NOT VERIFIED on F1 and F2.
 
-Names used: `V` = `work/verifier/`; `VW` = my detached worktree
-`markdown-okf-schema-studio.worktrees/batch-14-CR-586-verify-base`, where `out/` is the compiled
-head and `out-base/` the compiled base. Page probes run from `VW` as
-`fnm exec -- node --import ./scripts/register-myst-patches.mjs V/<probe>.js . <out dir> ...`.
+Paths: `V` is `work/verifier`. "base" is b425e9d6 compiled in an ignored folder of the worktree's
+`out/`, removed after the run.
 
-## Result in short
+The user's decision for this CR (2026-12-10, in the Verifier's prompt and in the handoff notes): no
+further docs round; the sentences that understate how far a page selection widens, listed in the
+PR's Known gaps, are left to a follow-up documentation change. What Known gaps lists is accepted.
 
-The code fixes hold, no regression was found, and the tests fail on the previous code. The verdict is
-NOT VERIFIED on two points of the specification, both fixable with documentation and PR text only:
-F1 (shapes that still widen are not in the known limits, and a REVIEW-226 row says they are exact) and
-F2 (one "Also seen" copy case is neither fixed, documented nor listed as a gap).
+## Result
 
-## Failed claims
+F1 and F2 are cleared (documented, and listed in Known gaps). The code fixes behave after the rebase
+onto CR-588, no regression was found, CI and preflight are green at the head, and the posted
+description holds. Three wording points and one documentation point are left, none changing the
+verdict.
 
-### F1. "Document the rest as known limits" and "correct the wrong wording about the own-line img forms": not met
+## Claims
 
-Specification: highlight-Q2 "fix what stays simple and costs no performance, document the rest as known
-limits"; request "correct the wrong wording about the own-line img forms in ...review-comments.md, the
-writing skill references and SwRS-MDOKFSTUDIO-REVIEW-226". The PR's Known gaps admits the first one
-("the documented limits do not list it"). No order or note records the owner accepting either.
+### 1. Head and what moved since the last judgment
 
-Command: `probe.js . out V/cases-gaps.js V/gaps-head.json`, the same with `out-base` at 3701e616 into
-`gaps-base.json`, and `cases-gaps2.js` into `gaps2-{head,base}.json`.
+`git rev-parse HEAD` -> `8f7f7f133026f2401a60058add66fb4c09a641b6`; the same on the pushed branch
+(`git ls-remote origin`) and on the PR (`gh pr view 675 --json headRefOid`). `git merge-base
+--is-ancestor origin/main HEAD` -> contained; `git log --merges origin/main..HEAD` -> 0.
 
-Gap (a), a passage that is only an `<img>` tag closing a note, dropdown or card (head = base):
-
-```text
-a-note-table-alone:      hl=["opening line","a","b","1","2","<img>"]
-a-note-rule-alone:       hl=["opening line","<img>"]
-a-note-percent-alone:    hl=["opening line","<img>"]
-a-note-target-alone:     hl=["opening line","<img>"]
-a-note-math-blank-alone: hl=["opening line","<img>"]
-a-dropdown-table-alone:  hl=["T","opening line","a","b","1","2","<img>"]
-a-card-table-alone:      hl=["T","opening line","a","b","1","2","<img>"]
-a-note-plain-blank-alone: hl=["<img>"]            (control: exact)
-a-note-table-text:        hl=["words here","<img>"]  (words then the tag: exact)
-written, a-note-table-alone: the start marker is above ":::{note}", the end under the tag, inside the note
-```
-
-Gap (b), an `<img>` under a footnote definition holding a heading, or ending in an indented code fence
-or a rule (head = base):
+`git range-diff 3701e616..41ddfae0 origin/main..HEAD`:
 
 ```text
-b-note-heading-alone:           hl=[] badges=1
-b-top-heading-img-then-text:    hl=[] badges=1      (selected in the page, from the image into later words)
-b-note-indented-fence-alone:    hl=["opening line","second words here","<img>"]
-b-note-fence-in-def-alone:      hl=["opening line","second words here","<img>"]
-b-note-rule-alone:              hl=["opening line","second words here","<img>"]
-b-note-rule-img-then-text:      hl=["opening line","<img>","after"]
-b-*-text (words, then the tag): hl=["words here","<img>"]  (exact)
+1:  fa2f8c41 ! 1:  84bfc222 fix(render): highlight the commented passage instead of its whole block
+2:  41ddfae0 ! 2:  4e448a5f docs: name the pull request in the comment highlight changelog line
+-:  -------- > 3:  8f7f7f13 docs: list the known limits of the comment highlight and of copy
 ```
 
-Neither is in the "Known limits" of `docs/user/review-comments.md`, the skill's `examples.md` or
-REVIEW-226 (`git diff 3701e616 41ddfae0 -- docs skills requirements`). REVIEW-226 S2, the own-line
-`<img>` row, states for a tag in a note that "a start follows the S1 rule or begins the tag's line" and
-"the highlight covers the selected content only", with only the exceptions it lists: false for gap (a).
+The added and removed lines of `src` and `test` are the same before and after the rebase
+(`diff` of the changed lines of `git diff 3701e616 41ddfae0 -- src test` and of `git diff
+origin/main HEAD -- src test` -> 0 lines differ).
 
-Reach: gap (a) needs a passage that is only the tag (the page shows no Comment button for it; a comment
-moved from a comments file can be one). Gap (b) is also reached from the page, with a selection that
-starts on the image and runs into later words.
+### 2. F1 cleared: the `<img>` shapes are in the known limits and in Known gaps
 
-### F2. "Copy as Markdown" of words under a heading in a tight item: neither fixed, documented nor listed
+`V/probe.js` on `cases-gaps.js`, `cases-gaps2.js`, `cases-gapsr7.js` (outputs in `V/head-8f7/`).
+`node V/cmp.js V V/head-8f7 -head` -> `gaps: 29 cases, 0 differ`, `gaps2: 6 cases, 0 differ` against
+the results the last judgment failed on. Those shapes are now stated in
+`docs/user/review-comments.md` lines 161-193 (tag closing a directive after a table, rule, target
+line, math, `%` or link definition; tag under a footnote definition of one token, of several words,
+a heading one, after a blank line), and Known gaps bullets 1 and 2 name them. Bullet 1: an image
+closing a tab item after a table or a rule is highlighted from the start of the tab set, at head and
+base. Bullet 2: under a token footnote the tag alone shows a badge and a page selection leaves the
+image out; under a heading footnote it shows a badge.
 
-Named in the request, "Also seen, not fixed". The investigation (row `- ## Title`) said "Add to the
-docs"; only the comment limit was added. The PR's Known gaps does not name it.
+"The previous release does the same": `git diff --stat v1.16.0 3701e616 -- src` -> empty (carried
+from 41ddfae0: the release and that base do not move), and head and base b425e9d6 give the same on all
+of them (`V/base-b425/`: 29 and 6 cases, 0 differ in highlight, badge or error) for
+these shapes.
 
-Command: `probe-copy.js . out` and, at 3701e616, `probe-copy.js . out-base` (`V/copy-head.txt`,
-`copy-base.txt`). Source `- ## Title\n  plain words\n`, selection `words`:
+### 3. F2 cleared: the copy cases are listed
+
+`V/probe-copy.js` and `V/probe-copy-deflist.js` (head and base, `balanceEdges` off and on):
+
+- a word under a heading that opens a tight list item (top level, numbered, setext, nested, quote)
+  copies the heading with its marker, at head and base; inside a note it copies the word;
+- a word in the first paragraph of a definition that `$$` follows with no blank line copies the whole
+  definition list, at head and base; with a blank line it copies the word;
+- the other cases of the CR copy exactly the selected word at head.
+
+Known gaps bullet 3 and `docs/user/settings.md` list both.
+
+### 4. Known gaps bullets 4 and 5 are true
+
+`V/cases-gapsr7.js`, head and base: words under a heading opening a tight list item take the whole
+top-level list (nested too), exact inside a note; words in a tab item with `$$` inside a note take
+the whole note. Bullet 4 says so, and that the known limits and REVIEW-226 say less. Bullet 5 ("may
+also state imprecisely") agrees with the definition-list copy of claim 3.
+
+### 5. The fixes behave after the rebase onto CR-588
+
+`node V/cmp.js V V/head-8f7 -head` (this head against the results of 41ddfae0):
 
 ```text
-head: heading-in-item: word="words" copied="- ## Title"
-base: heading-in-item: word="words" copied="- ## Title"
-head: heading-in-item-loose: word="words" copied="words"
+request: 74 cases, 0 differ, 2 errors
+limits: 55 cases, 0 differ, 2 errors
+places: 24 cases, 0 differ, 0 errors
+alone: 37 cases, 0 differ, 0 errors
+gaps: 29 cases, 0 differ, 0 errors
+gaps2: 6 cases, 0 differ, 0 errors
+chip: 5 cases, 0 differ, 5 errors
+raw: 10 cases, 0 differ, 1 errors
 ```
 
-The copied text does not hold the selected word. The other half of the same request line (a paragraph
-before display math) is fixed.
+The errors are the same "no Comment button" ones as at 41ddfae0.
 
-## Claims that hold
+`V/cases-table-rows.js` (paragraph before `$$`, tight two-line item, bare table, final backslash, at
+top level and in a tab item, note, card, warning, alert): head highlights exactly the word in 23 of
+24, where base widens most of them. The 24th, `$$` in a tab item, takes the whole tab set at head and
+base (`V/cases-tabmath.js`: with or without a blank line before `$$`), the limit that
+`review-comments.md` lines 202-204 states.
 
-### Head, base, previous release
+Real page flow, `V/probe-flow.js` (select in Chromium, Comment, Save, the posted message through
+`CommentsController`, the written document rendered again), `V/head-8f7/flow.txt`:
 
-`git -C <CR worktree> rev-parse HEAD` -> `41ddfae0dc986cf48c5d1f23e6fc240e43bab63c`, `status --short`
-empty. `git diff --stat v1.16.0 3701e616 -- src` -> empty, so "the previous release does the same" is
-judged on the base.
+- code inside a code block, in 9 documents (top level, after a paragraph followed by `$$`, in a note,
+  in a quote, in a tight item, under an indented heading, in a note before an own-line `<img>`, after
+  a final backslash, second of two identical blocks): the comment is saved, the highlight is the
+  selected code in that block, no badge, the code is unchanged; the same at base (`flow-base.txt`);
+- code in a footnote definition has no Comment button, at head and base alike;
+- prose (tight item, footnote word, quoted table cell, paragraph before math, indented heading, final
+  backslash, item beside a two-line code span): the highlight is exactly the selected word.
 
-### The listed widenings are exact (page: select, Comment, Save, show)
+### 6. Tests
 
-Command: `probe.js . out V/cases-request.js` and with `out-base` (`request-{head,base}.json`). Extract:
+`STUDIO_REQUIRE_CHROMIUM=1`, compiled head, 9 files (`inFilePlacement`, `rawCopy`, `commentMarkers`,
+`mystRawHtml`, `commentInContainerInChromium`, `codeTarget`, `codeTargetComments`, `commentCompose`,
+`commentCodeTargets`): `tests 163, pass 163, fail 0` (`V/head-8f7/tests-head.txt`).
+The head tests of `inFilePlacement`, `rawCopy`, `commentMarkers`, `commentInContainerInChromium`
+against base `src`: `tests 108, pass 100, fail 8` (`tests-on-base.txt`).
 
-```text
-case                  | base highlight                      | head highlight
-footnote-second-word  | [] badge                            | ["first"]
-footnote-in-quote     | ["x","1"]                           | ["first"]
-tight-item-top        | ["first words here\nand second line","two"] | ["second"]
-quote-table           | ["alpha","bravo","one","two"]       | ["two"]
-bare-table            | ["Alpha","Beta","one","two"]        | ["two"]
-math-top / note / quote | ["plain words"]                   | ["words"]
-indented-heading      | ["item","Head title"]               | ["title"]
-list-table-backslash  | ["plain words","y\\"]               | ["words"]
-bs-before-raw-para    | ["some plain words here\\"]         | ["plain"]
-also-shortcut-ref     | ["see ","https://e.org/x"," now"]   | ["https://e.org/x"]
-kbd-item              | ["Ctrl"," first words\nand second line","two"] | ["second"]
-code/math/role over lines, in an item | whole item or list   | ["please"] / ["words"]
-```
+### 7. No regression against base b425e9d6
 
-Left unchanged at head and listed in the docs: later indented footnote or definition-list parts, footnote
-from its first character, `(tgt)=` line start, one-token footnote definition, tag line, raw HTML,
-`list-table` in a note, HTML table, backtick directive, `- one\`, `_https://`.
-
-### An own-line `<img>` closing a directive or alert: exact, no extra space
-
-Same command. Heights of the container, base -> head (plain image: 122.56 in a note, unchanged):
-
-```text
-img-note-html-comment-above 159.44 -> 145.44     img-note-math-above 172.95 -> 158.95
-img-note-linkdef-2line-above 136.56 -> 122.56    img-note-linkdef-2line-after 136.56 -> 122.56
-img-note-footdef-2line-after 136.56 -> 122.56    img-note-index-after 136.56 -> 122.56
-img-alert-html-comment-above 146.25 -> 132.25    img-alert-math-above 159.77 -> 145.77
-warning / dropdown / admonition / tab / card forms: each 14px less, highlight on the image
-```
-
-### The documented limits behave as written (sample)
-
-`probe.js . out V/cases-limits.js` (and base), `cases-places.js`, `cases-alone.js`: footnote under
-another definition, reversed order (badge), under body text, quote or list content highlighted, heading
-in a tight item, target line, closed tag line in an item (badge), link `(...)` and HTML tag over lines,
-inline `$$` in an item, numbered-like line, selection ending on a backslash, `<img>` under a one-token
-definition (badge) and under raw HTML (wider), under `[^1]: first note` (stays on the image). The
-link-definition and footnote/raw-HTML-after-blank-line limits show only for a passage that is only the
-tag; words then the tag is exact (the docs say "can").
-
-### "Copy as Markdown" follows the same fixes
-
-`copy-head.txt` against `copy-base.txt`: footnote word `first` (base: the whole definition), literal
-backslash, indented heading, paragraph before `$$`, tight item `second` (base: `- first words here`),
-bare and quoted table cell, `<kbd>` item, code and math over lines: head copies exactly the word.
-
-### New tests fail on the previous code
-
-Head's compiled tests against the base's compiled `src` (`out-hybrid`: `out-base` with head's `test/`),
-then against head, for `inFilePlacement`, `rawCopy`, `commentMarkers`, `mystRawHtml`
-(`node --import ./scripts/register-myst-patches.mjs --test ...`; `V/tests-on-base.txt`,
-`tests-on-head.txt`):
-
-```text
-base src: tests 94, pass 88, fail 6, skipped 0   (exit 1)
-head src: tests 94, pass 94, fail 0, skipped 0   (exit 0)
-```
-
-### No regression found against the base
-
-`diff-page.js` (96 adversarial sources; each shown word, word pair and first-to-last passage, posted as
-the page posts it, placed and copied by base and head; `diff-page.txt`):
+`V/diff-page-8f7.js`, `V/diff-planner-8f7.js` (96 adversarial sources), the same figures as at
+41ddfae0:
 
 ```text
 {"sources":96,"selections":691,"placedSame":392,"placedNarrower":261,"placedWorse":2,"copySame":428,"copyNarrower":235,"copyWorse":28}
+{"sources":96,"selections":713,"same":668,"narrower":0,"worse":15}
 ```
 
-- The 28 "copy longer" rows are all fixes: the base copied only the first line of a tight item; head
-  copies the selected words.
-- The 2 "placement" rows select the hidden body of an HTML-comment chip; the page shows no Comment
-  button there at head or base (`cases-chip.js`, `chip-{head,base}.json`: no button, both).
+carried from 41ddfae0 (the figures and the CR's source patch have not changed) for what the "worse"
+rows are: the 28 longer copies are fixes (base copied only the first line of a tight item); the 2
+placements select a hidden HTML-comment body that has no Comment button; the 15 are a passage
+starting at the first character of a footnote definition, the documented limit.
 
-`diff-planner.js` (same sources, source-range passages as a moved comment gives; `diff-planner.txt`):
-`{"sources":96,"selections":713,"same":668,"narrower":0,"worse":15}`. All 15 are a passage starting at
-the first character of a footnote definition, which now widens where the base wrote an end marker
-there: the documented limit.
+### 8. Documented limits sampled
 
-### No performance cost
+Start under `$$` refused; moved thread under `%` refused; after raw HTML and a blank line a badge (the
+second word exact), in a quote from the quote's start; note after a table from the note's start
+(second word exact); version note and tab with a footnote taken whole; after a footnote definition of
+several words, or a heading one, and a blank line a badge (`V/cases-after-fn.js`, head and base
+alike); first word after a fenced block in a quote or an alert highlighted from its start
+(`V/cases-quote-fence.js`, head and base alike).
 
-`perf.js` (5104-line document, median of 7; `V/perf.txt`):
+### 9. No performance cost
 
-```text
-render: base 182 ms, head 191 ms
-word mid document: 478 / 474    tight item: 451 / 455    img closing a note: 468 / 479
-footnote last word: 470 / 481   footnote first word: 477 / 698
-```
+carried from 41ddfae0: the CR's `src` patch is unchanged (claim 1). `V/perf.js`, 5104-line document,
+median of 7: render base 182 ms, head 191 ms (`V/perf.txt`). A comment starting at a footnote
+definition's first character costs one more placement attempt (about +220 ms there), once.
 
-Observation, not failed: a comment that starts at a footnote definition's first character costs one more
-placement attempt (about +220 ms on this document), once, when the comment is created.
+### 10. CI
 
-### Gates, review, CI
+`gh pr checks 675` at 8f7f7f13: checks, report, security, static, static-windows, viewer-graph,
+visual, visual-2, visual-3, visual-4, visual-scope pass; gallery, acceptance, integration, pages,
+perf, release, release-check, stress, tag-release, toc-loop skipping.
 
-- `gh pr checks 675`: checks, report, security, static, static-windows, visual 1-4, visual-scope,
-  viewer-graph pass (run 48585558953); integration, acceptance, perf, stress skipped on pull requests.
-- `handoff CR-586`: "before first push at fa2f8c4: fnm exec -- just check: pass" (log
-  `work/driver-check.log`, first line "check: format passed (0.4 s)"); "r6 inspector approved at
-  fa2f8c4168745c04e6b933351218d60282d16123".
-- `work/driver-preflight.log` ends "security-scan: passed for commit
-  41ddfae0dc986cf48c5d1f23e6fc240e43bab63c", "ci-security: passed", "exit 0" (visual, integration,
-  perf stages skipped on Windows). I did not run it.
+### 11. Preflight
 
-### PR description
+`work/gates/preflight-8f7f7f1.log`, first line `rm -rf out .artifacts`; line 41 `check: passed`; line
+72 `ci-static: passed`; line 320 `security-scan: passed for commit
+8f7f7f133026f2401a60058add66fb4c09a641b6 (blocking findings 0, failures 0)`; line 321 `ci-security:
+passed`; visual, viewer-graph, integration, acceptance, perf, report and gallery skipped on Windows.
+`handoff CR-586`: "preflight passed at 8f7f7f133026f2401a60058add66fb4c09a641b6". I did not run it.
 
-Posted body equals `work/pr-body.md` (a trailing newline apart). Deliverables rows 1 and 3 to 7, Known
-gaps (a) and (b), Changes, the test-plan boxes: hold (above). Pending, not failed (Driver's, after this
-run): "Screenshots to come" and the preflight box (preflight now passed, see above).
+### 12. Requirements update
 
-### Evidence
+`just requirements-update` -> exit 0, `0 indexes updated`, `0 requirement OKF projections updated`;
+`git status --short` empty afterwards.
 
-`V/evidence/`: 20 PNGs, `before.json`, `after.json`, `before-after.md` (before 3701e616, after
-41ddfae0). Each image opened: light theme, no username or home folder, shows its claim.
+### 13. PR description, as posted
 
-### Cannot be shown
+- `gh pr view 675 --json body` equals `work/pr-body.md` (carriage returns aside).
+- GitHub's `body_html`: 9 sections (Summary to Internal references), 17 table rows, 12 images, 6
+  boxes, all checked. No STALE mark.
+- The link to `review-comments.md` names the head; the blob there (`e9a50b49`) equals
+  `git rev-parse HEAD:docs/user/review-comments.md`.
+- Test plan: tests fail on the previous code (claim 6); requirements (claim 12); one changelog bullet
+  under Unreleased (`git diff origin/main..HEAD -- CHANGELOG.md`); preflight (claim 11); CI (claim
+  10). Review: log notes "r6 inspector approved at fa2f8c4168745c04e6b933351218d60282d16123" (`git
+  diff fa2f8c4 41ddfae0 -- src test` empty) and "move 41ddfae..8f7f7f1 (conflict) inspector approved
+  at 8f7f7f133026f2401a60058add66fb4c09a641b6".
+- Autonomous decisions: after raw HTML and a blank line, a moved thread on the tag alone in a note
+  shows a badge and the page grows by 15.6 px (`V/head-8f7/places.txt`, `note-raw-blank-alone`).
+- No `issue:` line in the request; no archive path or `delivery.md` in the diff.
+- The 12 images: downloaded, byte-identical (sha256) to the before and after PNGs of `V/evidence/`
+  (carried from 41ddfae0: captured then, before = 3701e616, code patch unchanged), and each opened
+  again: they show what their row says; no username and no home folder.
 
-A real VS Code webview, GitHub's own rendering of the Markdown markers.
+## Cannot be shown
+
+A real VS Code webview; GitHub's own rendering of the Markdown markers.
+
+## Left for the follow-up documentation change (not claims of the PR)
+
+- `docs/user/review-comments.md` lines 131-134 (and the matching REVIEW-226 text) say a passage that
+  starts right after a footnote definition and a blank line shows a badge. With a one-token
+  definition (`[^1]: note`) it is highlighted exactly, at head and base (`V/cases-after-fn.js`).
+  The limit is overstated, not hidden.
 
 ## Wording
 
-Wording: Deliverables: "exact, except where a link's `(…)` part or an HTML tag is broken across the lines" -> "exact, except words under a heading inside the item, or where a link's `(…)` part or an HTML tag is broken across the lines"
-Wording: Deliverables: "[the review comments page](docs/user/review-comments.md)" -> "[the review comments page](https://github.com/gsemet/markdown-okf-schema-studio/blob/41ddfae0dc986cf48c5d1f23e6fc240e43bab63c/docs/user/review-comments.md)"
-Wording: Known gaps: "" -> "- \"Copy as Markdown\" of words under a heading that opens a tight list item (`- ## Title`, then words) copies the heading line instead of the words; the previous release does the same."
+Wording: Deliverables: "exact, except, for a selection on the page, in the first paragraph of a definition in a definition list" -> "exact, except, for a selection on the page, in the first paragraph of a definition in a definition list, or in a tab item (display math in a tab item widens to the tab set, as before)"
+Wording: Known gaps: "words under a heading that opens a tight list item copy the heading with its list marker" -> "words under a heading that opens a tight list item, outside a note or an alert, copy the heading with its list marker"
+Wording: Test plan: "the code was reviewed before the rebase, and the conflict resolution at `8f7f7f1`" -> "the code was reviewed at `fa2f8c4`, before the rebase, and the conflict resolution at `8f7f7f1`"
 
-The relative link does not work on the PR page: the rendered body keeps `href="docs/user/review-comments.md"`
-(`gh api -H "Accept: application/vnd.github.full+json" repos/gsemet/markdown-okf-schema-studio/pulls/675 -q .body_html`),
-which from `/pull/675` leads to `/pull/new/docs%2Fuser%2Freview-comments.md` (checked with `curl -L`).
-The blob address above has the new commit's page (HTTP 200); use the new head's SHA if it moves.
-
-## To clear F1 and F2
-
-Add gaps (a) and (b) to the known limits of `docs/user/review-comments.md`, the skill's `examples.md`
-and REVIEW-226 (with its log entry), and correct the own-line `<img>` row. Put the copy case in the PR's
-Known gaps (the Wording line above) or fix it. Or the owner accepts them as they are.
-
-## Notes
-
-- Refusal met, its text with the home folder written `~`: "refused: a shell write to
-  ~/Projets/markdown-okf-schema-studio.worktrees/batch-14-CR-586-verify-base/out-hybrid is outside the
-  folders this agent may write in (~/Projets/markdown-okf-schema-studio.worktrees/batch-14-CR-586;
-  ~/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/586-comment-highlight-exact-remaining-cases;
-  ~/AppData/Local/Temp/claude/78bc118259cc4dd6/06f11efb-edd7-4c44-bbf9-35ac2d9ec6c1/scratchpad); the shell
-  follows the same rule as Write and Edit". It met an `rm -rf` of my temporary build, which I did not
-  retry. The folder went with my detached worktree, removed at the end with
-  `git worktree remove --force` (exit 0).
-- No background task was started.
-
-NOT VERIFIED
+VERIFIED
