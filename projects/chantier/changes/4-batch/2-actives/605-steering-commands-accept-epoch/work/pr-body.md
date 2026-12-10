@@ -21,6 +21,10 @@ Grade: 1
 - `log`'s handler moved next to `handoff`'s, unchanged but for the number check: its former file was at the source size limit.
 - A stale number also blocks the two read-only commands (`log`, `handoff`), the shared option's contract.
 
+## Known gaps
+
+- The direct-mode help topic on the steering number still says that any command outside its list refuses `--epoch`, which is not so for these four (nor, before this change, for `next`, `judge` and `inbox`). The specification limited card edits to the two sentences about `note`.
+
 <details>
 <summary>Details</summary>
 
@@ -41,11 +45,11 @@ A steering session may pass `--epoch` on these four. Nothing new is required of 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [x] Local gates at `b3585fa`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: tests only; no before and after capture
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Review: approved at `b3585fa` (carried from `8b9da16`)
+- [ ] Verified at `<sha7>` (pending)
+- [ ] CI green at `<sha7>` (pending)
 
 </details>
 

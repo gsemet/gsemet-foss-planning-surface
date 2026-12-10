@@ -1,0 +1,99 @@
+# CR-604 verification
+
+Head: 508a751f17884492474d59189fb65dfeede16a33
+Base: origin/main 912219faa1b1d3f202347547d788a0c6d45a7c0e. PR #617 `headRefOid` = Head.
+All runs: Windows 11, from the worktree root. `T` = `skills/chantier/scripts/cli/tests/test_board_griller.py`,
+`S` = `skills/chantier/scripts/cli/tests/griller_standin.py`.
+`moved` = `uv run --locked --group dev pytest T -k moved -q`.
+
+## 1. Evidence 1: with the temporary sleep, fails before, passes after (508a751) - PASS
+
+Probe: `git diff S` showed one added line, `time.sleep(1.0)  # PROBE`, between `move_item(...)`
+and `folder.mkdir()`.
+
+Before (`git show origin/main:T > T`; status ` M S`, ` M T`), `moved` 5 times, each:
+
+```
+>       assert (w.tmp / "confirm").is_file()  # the old path was made again before the cleanup
+E       AssertionError: assert False
+1 failed, 24 deselected in 1.87s   (then 1.91s, 2.12s, 2.04s, 2.09s)
+```
+
+After (`git checkout -- T`; status ` M S` only): see claim 2.
+
+## 2. Evidence 2: repeated with the sleep, and run time without it (508a751) - PASS
+
+With the sleep, head's test file, `moved` 20 times in a row: `passed=20 failed=0`. Each run
+`1 passed, 24 deselected`; wall times 2.57s to 45.31s (runs 8 to 16 were slow, 7 to 45 s; the
+cause was not looked into, and the case passed in each).
+
+Without the sleep, `moved --durations=0`, 7 runs each, `call` times:
+
+- head test file: 2.41 (first run) 1.18 1.00 1.10 1.01 0.98 1.06 s, median 1.06, all passed
+- origin/main test file: 0.99 1.00 1.13 0.98 1.01 0.99 1.04 s, median 1.00, all passed
+
+Difference of medians 0.06 s (limit 0.5 s).
+
+## 3. Worktree restored (508a751) - PASS
+
+`git checkout -- S`, then `git status --porcelain --untracked-files=all`: empty; `git diff HEAD --stat`:
+empty; `git rev-parse HEAD`: 508a751f17884492474d59189fb65dfeede16a33. Same after the gate of claim 5.
+
+## 4. What changes: one test, no product code, assertions unchanged (508a751) - PASS
+
+`git diff --stat origin/main...HEAD`: `T | 7 +++++--` (1 file, 5 insertions, 2 deletions).
+`git diff origin/main...HEAD`: imports `griller_files`; the moved case takes `monkeypatch` and wraps
+`has_moved` as `confirm.is_file() and real(*a)`; no assertion line changed; no sleep, retry or
+`MOVE_CHECK_S` change. The engine calls it as `files.has_moved` (`board/griller.py:344`,
+`griller_files as files`), so the patch reaches it, and the real function judges once `confirm`
+exists. `S` unchanged; its `[move]` docstring is still true of `_move`.
+
+Rebase: `git range-diff 511b6e37..055f2778 912219fa..508a751f` gives `055f2778 = 508a751f`.
+
+## 5. Evidence 3: fast gate and CI (508a751)
+
+`just check-changed origin/main`, exit 0 - PASS:
+
+```
+All checks passed!            (ruff; format: 897 files already formatted)
+Success: no issues found in 636 source files
+base origin/main: 21 of 222 test files selected
+257 passed in 22.80s
+release-notes: docs/release-notes/2026-12-10-v0.17.0/release-notes.md ok
+```
+
+The PR's `just check` jobs are CI's, judged by the Driver. `gh pr checks 617` at 2026-12-10T12:35:50Z:
+`just eval-dry-run (ubuntu-latest)` pass; pending: `just check` ubuntu, macos 1/2 and 2/2, windows
+1/2 and 2/2; `just eval-dry-run (windows-latest)`; `just scenario (ubuntu-latest)`. Not proved here.
+
+## 6. PR #617 description (508a751) - PASS
+
+- CI failure: `gh api repos/gsemet/chantier/actions/jobs/147812904285` gives run 48160927054,
+  attempt 1, `just check (windows-latest)`, failure. Its log: `assert (w.tmp / "confirm").is_file()`,
+  `AssertionError: assert False`, `FAILED ...::test_a_folder_moved_by_another_session_...`,
+  `1 failed, 3864 passed, 39 skipped`.
+- Passed on re-run: `.../runs/48160927054/attempts/2/jobs` gives `just check (windows-latest) success 2`.
+- Cause (engine stops the stand-in before `confirm`): reproduced by claim 1 with the added delay;
+  the description says no local run reproduced it without one.
+- Deliverables, Blast radius, Changes: claim 4. Nothing delivered is unmentioned.
+- Human decisions: flaky-griller-Q1 in the specification's grill table. No `issue:` line in the CR.
+- Known gaps, local scenario: `work/gates/20261210-123131.log` (head 055f277): `FAIL surface-board
+  400/401`, `FAIL parallel 324/325`; Driver's note: not completed, 30 min limit.
+  "does not run the unit tests": no pytest call in `scenario/run_scenario.py` (grep: comments only);
+  the gate runs `uv run --locked python scenario/run_scenario.py`.
+- Test plan: new/changed tests: claims 1 and 2. Local gates: claim 5 and `work/coder/r1.md`. Evidence:
+  `evidence/race-before-after.txt`. Review: `log CR-604`, "r1 approved at 511b6e3..., committed as
+  055f277", then the rebase note 055f277 -> 508a751. Verified and CI green: unchecked.
+- No image, nothing visible changed (a unit test): no screenshot owed.
+
+Wording: Test plan: "Local gates at `508a751` (carried from `055f277`)" -> "Local gates at `508a751` (carried from `055f277`: rebased onto main, same patch)"
+Wording: Test plan: "after at `508a751` (carried from `055f277`)" -> "after at `508a751` (carried from `055f277`: rebased onto main, same patch)"
+Wording: Test plan: "approved at `508a751` (carried from `055f277`)" -> "approved at `508a751` (carried from `055f277`: rebased onto main, same patch)"
+
+## Notes, outside the verdict
+
+- The long gate is not proved here (not run, as ordered): CI's `just scenario` was pending, and the
+  local Windows run at 055f277 did not complete and had two failed checks, names not captured. If
+  CR-604 owes the local Windows run as the top of the stack, no pass at this head exists.
+
+VERIFIED

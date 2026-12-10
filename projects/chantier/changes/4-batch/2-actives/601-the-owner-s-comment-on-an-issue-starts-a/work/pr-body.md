@@ -7,7 +7,7 @@ A project owner can now ask chantier a question from a GitHub issue: label the i
 - `chantier issues`, `issues on` (`--create-label` creates the missing label) and `issues off`.
 - The board server reads the labelled issues every `issues.every` (30 minutes by default) and records one event per new `/chantier` comment of `issues.owner`.
 - The Chief of Staff's watcher wakes on it and stays up while the listening is on.
-- A help topic `issues`, and a new page, [Configuring a project](docs/configuring-a-project.md).
+- A help topic `issues`, and a new page, [Configuring a project](https://github.com/gsemet/chantier/blob/6f71e75/docs/configuring-a-project.md).
 
 ```
 owner's /chantier comment ─▶ server read (gh) ─▶ issue-comment event ─▶ session checks it on the forge ─▶ one reply in the issue
@@ -29,7 +29,7 @@ Grade: 2
 ## Known gaps
 
 - **UNVERIFIED:** no real `/chantier` comment was posted on GitHub; the forge answers in the tests are prepared.
-- **UNVERIFIED:** Linux and macOS, until CI runs.
+- The long gate ran in CI on Linux only; Windows and macOS are covered by the CI checks.
 - GitLab issues are not read; `issues on` refuses a GitLab origin.
 - An `issues` key that is not a mapping is refused by code that no test covers.
 - The read cursor is the local clock and GitHub filters on its own: a local clock running ahead can skip a comment written just after a read.
@@ -68,11 +68,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (the new test files cover code that did not exist before)
-- [x] Local gates at `bed81cb`: `just check-changed origin/main` passed on this content; the PR's CI is the pre-push gate
-- [ ] Evidence: before at `511b6e3`, after at `bed81cb`: in-process tests only, no live GitHub run
-- [x] Review: approved at `bed81cb`
-- [ ] Verified at `bed81cb`
-- [ ] CI green at `bed81cb`
+- [x] Local gates at `6f71e75` (carried from `bed81cb`): `just check-changed origin/main` passed on this content; the PR's CI is the pre-push gate
+- [x] Evidence: before at `511b6e3`, after at `6f71e75` (carried from `bed81cb`): the command flow run in a scratch project with a stand-in `gh`; no live GitHub run
+- [x] Review: approved at `6f71e75` (carried from `bed81cb`)
+- [x] Verified at `6f71e75` (carried from `bed81cb`)
+- [ ] CI green at `6f71e75`
 
 </details>
 
