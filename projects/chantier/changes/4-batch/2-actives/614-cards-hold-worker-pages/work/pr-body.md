@@ -54,7 +54,7 @@ An Inspector or Verifier no longer calls `help` for these rules; `chantier help`
 - [ ] Evidence: none: only instructions and their tests change, nothing visible
 - [x] Review: approved at `4a72216`
 - [ ] Verified at: not yet
-- [ ] CI green at: not yet
+- [x] CI green at `4a72216` (one macOS shard, which never fails the run here, still pending when read)
 
 </details>
 
