@@ -1,0 +1,8 @@
+feat: stream review changes to agents with a monitor tool
+
+An agent with a tool that listens to a running command now keeps one review
+watcher running and receives each change as it is saved, with no restart
+between two comments. A saved comment reaches the agent after 3 s of quiet
+instead of 10 s.
+
+Assisted-by: Claude:Sonnet-5.5

@@ -18,6 +18,7 @@ flowchart TD
     tool -- no --> oneshot["One-shot wait: watch.py as a blocking shell call"]
     stream -- each report --> act[Agent reads the change and acts]
     stream -- ended by the tool --> restart[Start it again without --fresh]
+    restart --> stream
     oneshot -- one report, exit --> act
     act -- stream still running --> stream
     act -->|"start again without --fresh"| oneshot
