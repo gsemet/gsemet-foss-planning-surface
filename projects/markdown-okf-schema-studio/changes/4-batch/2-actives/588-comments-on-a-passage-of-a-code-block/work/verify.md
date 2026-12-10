@@ -4,8 +4,12 @@ Head: 622c5ebcb9c9d0ecc3005c85884e157b6c13d352
 
 Base: `3701e616bf936ef22ac5fc3a0afda50fc1cabebd` (`main`). PR 674, draft, `headRefOid` equal to the head.
 
-Result in short: the behaviour meets the specification at this head. The verdict is NOT VERIFIED on
-the pull request description only (two faults, "Failed claims").
+Second pass at the same head: no commit since the first one, only the PR description was edited.
+Claims 1 to 15 are carried and their commands were not rerun. Claim 16 (the posted description,
+with the two claims that failed) was judged again. Result: VERIFIED.
+
+`gh api repos/gsemet/markdown-okf-schema-studio/compare/main...622c5eb`:
+`{"ahead_by":2,"behind_by":0,"status":"ahead"}`. `git status --short` in the worktree: empty.
 
 ## How to read the commands
 
@@ -27,9 +31,11 @@ real mouse drag, and write through the product's comment controller over the mem
 
 ## Claims
 
-Every claim below was judged at 622c5ebcb9c9d0ecc3005c85884e157b6c13d352.
+Claims 1 to 15 were judged at 622c5ebcb9c9d0ecc3005c85884e157b6c13d352.
 
 ### 1. A selection inside a code block offers the Comment button (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 demo: `PASS base light/dark: no Comment button over code`, `PASS head light/dark: Comment button over
 a passage of code`, `PASS head dark: Ctrl+Alt+M opens the comment box`. Posted target:
@@ -39,12 +45,16 @@ without its line break.
 
 ### 2. Save writes block markers and a target, the code unaltered, in one undo step (met)
 
+carried from 622c5eb: same head, no commit since the first pass.
+
 demo: `PASS host accepts and creates in one undo step :: {'validMessage': True, 'results': [[True,
 None]], 'undoSteps': 1}`, `PASS code block bytes unchanged, markers around it`. The written file holds
 the start marker, the unchanged fence, the end marker and the thread block with
 `<target kind="code" block="1" start="2:12" end="2:25">`, as the PR's example shows.
 
 ### 3. The preview highlights exactly the passage, in every kind of code block (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 constructs: for each of the cases below, `host creates :: [[True, None]]`, `document otherwise
 unchanged` and `highlight is exactly the passage`: one character, one-line block of an unknown
@@ -58,6 +68,8 @@ highlight`, `click on the highlight opens the popover`.
 
 ### 4. The passage is found again, else "Target not found" (met)
 
+carried from 622c5eb: same head, no commit since the first pass.
+
 core, "finding the target again": found at start; once elsewhere after lines were inserted above;
 nearer occurrence on each side; equal distance takes the one after; not found when deleted or when the
 rank names no code block; the same text in another block never used; `block="2"` in an admonition.
@@ -67,6 +79,8 @@ the moved passage` (light and dark), `deleted passage: badge, no highlight, no o
 says Target not found above the messages`.
 
 ### 5. Where no passage comment is offered, and the 10 000 limit (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 limits: `raw HTML <pre>: same message as the base build, no target`; `footnote code: no Comment
 button`; `code inside included content: no Comment button` (the harness resolves no include: the
@@ -78,10 +92,14 @@ and a badge, without "Target not found"; a second passage of the same block give
 
 ### 6. An older version shows the thread as orphaned and never rewrites it (met)
 
+carried from 622c5eb: same head, no commit since the first pass.
+
 core: `PASS base build: orphaned, thread block not valid, file not rewritten`. demo: `PASS base build
 lists the written thread as orphaned :: the thread block is not valid`.
 
 ### 7. The host refuses a target whose text is no longer at its position (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 `node --import ./scripts/register-myst-patches.mjs <v>/host.js <head> create <char.md> <stale.json>
 <out.md>` (a posted message of the constructs run, its target text changed from `*` to `+`):
@@ -89,6 +107,8 @@ lists the written thread as orphaned :: the thread block is not valid`.
 "threads":[]}`, and `cmp` of the output with the input: unchanged.
 
 ### 8. Format: reading, validation, repair, render invariance (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 core: hostile body (`-->`, `</comment>`, `</target>`, `&amp;`, tabs, LF and CRLF, emoji) comes back
 exactly; eleven unreadable `<target>` forms give "the thread block is not valid" and are not
@@ -98,6 +118,8 @@ byte; render with and without the thread is equal for fenced, tilde, indented, `
 accepts a valid target and drops the malformed ones.
 
 ### 9. The review skill lists the target and keeps it on reply (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 `<py> -B <head>/skills/review/scripts/comment.py list <v>/skill/demo.orig.md`:
 
@@ -116,10 +138,14 @@ lines only, the target unchanged. The empty `passage` for fenced lines is the sa
 
 ### 10. Shipped examples are valid (met)
 
+carried from 622c5eb: same head, no commit since the first pass.
+
 core: `PASS docs/user/review-comments.md` and `PASS skills/writing-for-markdown-okf-schema-studio/
 references/examples.md`: one example with a target each, thread valid, target found at its start.
 
 ### 11. Autonomous decision: code blocks counted together in one page element (accepted)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 constructs: `<details>`, raw `<div>` and `+++` cases create and highlight the right passage; the other
 cases and the stale-target refusal (claim 7) show that the lowering does not accept a wrong text. Both
@@ -127,11 +153,15 @@ new tests of it fail on the earlier loop (`work/coder/r2.md`, line 37).
 
 ### 12. Autonomous decision: underline and light tint (accepted)
 
+carried from 622c5eb: same head, no commit since the first pass.
+
 colours: dark code background, tint `rgb(42, 26, 0)`, contrast 11.37 (plain 11.25); light code
 background, tint `rgb(255, 241, 184)`, 14.54 (plain 14.46); underline in every case; resolved: dotted
 underline, no tint. Images `after-light-code-open.png` and `after-light-code-resolved.png`.
 
 ### 13. Requirements, changelog, files (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 `git -C <head> diff --stat 3701e616 622c5eb`: 62 files; `SwRS-MDOKFSTUDIO-REVIEW-237` to `240` added;
 `021`, `038`, `049`, `054`, `225` to `228`, `230`, `233` changed; `StRS-MDOKFSTUDIO-REVIEW-003`
@@ -140,6 +170,8 @@ code-comments-Q1); `requirements/tiers/log.md` has the entry; the changelog line
 `(CR-588 code-comments, PR #674)`.
 
 ### 14. Gates, CI, tests and Review box (met)
+
+carried from 622c5eb: same head, no commit since the first pass.
 
 - `gh pr checks 674` at 622c5eb: `checks`, `report`, `security`, `static`, `static-windows`,
   `viewer-graph`, `visual`, `visual-2`, `visual-3`, `visual-4`, `visual-scope` pass; the real-window
@@ -164,6 +196,8 @@ code-comments-Q1); `requirements/tiers/log.md` has the entry; the changelog line
 
 ### 15. Before and after evidence
 
+carried from 622c5eb: same head, no commit since the first pass.
+
 `verifier/evidence/before-after.md` (before: 3701e616; after: 622c5eb). All 18 images opened: made-up
 content ("Rectangle helpers", author "Ada"), no user name, no home folder.
 
@@ -179,42 +213,41 @@ content ("Rectangle helpers", author "Ada"), no user name, no home folder.
 | `before-target-not-found-dark.png`, `after-target-not-found-dark.png` | The same (dark) |
 | `after-light-code-open.png`, `after-light-code-resolved.png` | Highlight on a light code background, open and resolved (after only) |
 
-### 16. The PR description renders (met)
+### 16. The posted PR description (met)
 
-The posted body renders with its nine sections; its Mermaid source, rendered with the repository's
-`mermaid.min.js`, gives the four nodes and the four labelled edges.
+Judged at 622c5ebcb9c9d0ecc3005c85884e157b6c13d352, `gh pr view 674 --json body,updatedAt`
+(`updatedAt` 2026-12-10T16:51:15Z).
 
-## Failed claims (PR description, at 622c5eb)
+- Renders: `gh api .../pulls/674` with `Accept: application/vnd.github.full+json`, `body_html`: the
+  nine sections from Summary to Internal references, the Mermaid block, 9 table rows, 18 images,
+  6 of 6 boxes checked.
+- Screenshots (first failed claim, fixed): the 18 attachment URLs were downloaded without
+  authentication to `work/scratch/pr-images-pass2/`; each one's SHA-256 equals one file of
+  `verifier/evidence/` (`images 18 matched 18 distinct 18 evidence 18`), each in the column and row
+  its name says. All 18 downloads were opened: made-up content, author "Ada", no user name, no home
+  folder. Captions match the images; "Before is `3701e61`, after is `622c5eb`" matches
+  `verifier/evidence/before-after.md`. The "(provisional)" line is gone.
+- Footnote (second failed claim, fixed): Impacts says "raw HTML code and code inside a footnote
+  definition do not"; Known gaps says "Code inside a footnote definition takes no comment on a
+  passage". Both agree with claim 5.
+- The five wording lines of the first pass are in the body: "Grade: 3"; "CI green" checked;
+  "since then only a test, the changelog line and the secrets baseline changed"; the
+  `codeSelection.ts` bullet; "(for the owner to review)".
+- Files named in Changes: `git diff --name-status 3701e616 622c5eb -- src/page src/core/comments`:
+  `A codeTarget.ts`, `A shownCode.ts`, `A codeSelection.ts`, `M commentCompose.ts`,
+  `M commentPlan.ts`. `git diff --name-only 85cc9e4 622c5eb`: `.secrets.baseline`, `CHANGELOG.md`,
+  `test/integration/commentWrite.test.ts`.
+- Test plan: `gh pr checks 674`: no failure (the real-window jobs are skipped on a pull request);
+  `gh run view 48579400191`: `workflow_dispatch`, 622c5eb, `success`; `work/security-scan.log`, last
+  line: "security-scan: passed for commit 622c5ebcb9c9d0ecc3005c85884e157b6c13d352 (blocking
+  findings 0, failures 0)".
+- Review box: `chantier log CR-588`: "r2 inspector approved at 9e20055", "move 058e717..85cc9e4
+  (conflict) inspector approved at 85cc9e4", "r3 inspector approved at 85cc9e4, committed as
+  622c5eb".
 
-### A. Screenshots of a visible change are missing
+## Failed claims
 
-`gh pr view 674 --json body`: Impacts says "Screenshots (provisional): to be added from the
-verification run, light and dark." The body holds no image and no `No screenshot:` line. The project's
-pull request guideline requires the before/after in Impacts.
-
-To fix: push the pairs of claim 15 as the guideline's "Screenshots in the PR" says, link them in
-Impacts with their captions and the SHAs `3701e61` and `622c5eb`, and remove the "(provisional)" line.
-
-### B. Code in a footnote definition is left out
-
-Impacts says "Fenced and indented code and the `{code}`, `{code-block}`, `{sourcecode}` and
-`{code-cell}` directives take a comment on a passage. Diagrams, math, included content and raw HTML
-code do not." Known gaps names raw HTML only. A fenced block inside a footnote definition takes none:
-limits, `PASS footnote code: no Comment button` (sample: `[^f]: note` followed by an indented
-```` ```python ```` fence). `SwRS-MDOKFSTUDIO-REVIEW-038` states it; the body does not, and the
-specification did not ask for it.
-
-To fix: Impacts, "Diagrams, math, included content, raw HTML code and code inside a footnote
-definition do not."; Known gaps, add "Code inside a footnote definition takes no comment on a
-passage."
-
-## Wording
-
-Wording: Blast radius: "Grade: 2" -> "Grade: 3" (the template's grade 3 covers formats: the document format gains an element and threads already written stay orphaned after a revert)
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green: pull request checks and the full run with real VS Code at `622c5eb`"
-Wording: Test plan: "`just requirements-ids-check` at `85cc9e4`;" -> "`just requirements-ids-check` at `85cc9e4` (since then only a test, the changelog line and the secrets baseline changed; CI green at `622c5eb`);"
-Wording: Changes: "New `src/page/modules/codeSelection.ts`: the Comment button over code, and the highlight." -> "New `src/page/modules/codeSelection.ts` reads a passage selected in a code block; `commentCompose.ts` offers the button over it and `commentPlan.ts` highlights it."
-Wording: Impacts: "(owner's review requested)" -> "(for the owner to review)" (`gh pr view 674 --json reviewRequests,author`: no request, the author is the owner)
+None.
 
 ## Seen, not caused by this change
 
@@ -222,5 +255,8 @@ Wording: Impacts: "(owner's review requested)" -> "(for the owner to review)" (`
   at the base and at the head (demo, the two `INFO` lines).
 - A drag that starts on the first character of a highlight selects nothing, and one that ends on a
   highlight opens its popover over the button; both happen on prose highlights at the base.
+- The screenshots are posted as GitHub attachments, while "Screenshots in the PR" of the pull request
+  guideline names raw blobs on a `-assets` side branch. They resolve and show the evidence; this
+  changes no claim of the body.
 
-NOT VERIFIED
+VERIFIED
