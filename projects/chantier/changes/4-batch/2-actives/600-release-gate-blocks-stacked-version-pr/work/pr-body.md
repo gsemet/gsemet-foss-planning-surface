@@ -18,7 +18,7 @@ In both, `release go` is left for the procedure's irreversible steps only.
 
 ## Blast radius
 
-Several release instructions and two CLI messages; no decision, budget or log of `release go` changes. A plain `git revert` restores the previous behaviour.
+Several release instructions and three CLI messages; no decision, budget or log of `release go` changes. A plain `git revert` restores the previous behaviour.
 
 Grade: 1
 
