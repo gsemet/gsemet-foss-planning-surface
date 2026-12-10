@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Performance analysis on very complex documents",
+  "summary": "Grilled 2026-12-10 (12 answers): measured report under docs/ plus one proposed CR per problem, no fix. Awaiting the owner's 'grilled enough' and destination.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "11f17a969000122a946920c2af32534b1e8a0bf1fa032646216d1f2a636aa52c",
+    "02-answers.md": "ed209d6d809a43cfa4f2132c8f1f65c08bc8cb4ef0922103f44940d41cfa5b09",
+    "intake/request.md": "fcbc3ea88dea1908f628a208cc759212fcaa74a88567c140dc237ce289ecf3f0"
+  },
+  "summarized": "2026-12-10T22:07:13Z"
+}

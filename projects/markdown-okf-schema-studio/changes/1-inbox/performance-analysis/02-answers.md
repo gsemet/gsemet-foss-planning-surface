@@ -22,3 +22,7 @@ No existing CR asks for a performance analysis. Related items:
 6. perf-Q6: **Real documents.** "Aucun": none. A generator that follows the shape of complex documents is enough.
 7. perf-Q7: **Memory and CPU.** "A et B avec mémoire et cpu": a full work session (several previews, edits, comments, then rest) and CPU while typing; both memory and CPU are measured.
 8. perf-Q8: **Machine.** The owner's Windows PC, in real VS Code windows; Linux CI is a reference for what it already measures.
+9. perf-Q9: **What counts as a problem.** Felt-latency thresholds: a gesture (typing, selection, click) over 100 ms; committing an edit or creating a comment over 500 ms; opening over 2 s; memory that grows and does not come back; CPU used at rest. The KPIs already set in CI keep their maximum.
+10. perf-Q10: **Measurement tools.** Kept in the repository: the generator of complex documents and a manual command that replays the campaign. No new blocking threshold in CI.
+11. perf-Q11: **Report location.** In the repository under `docs/`, reviewed by a pull request, dated, not published on the site.
+12. perf-Q12: **Performance items already in the backlog.** They stay as they are. The report puts figures on them, re-checks the performance findings of the October review, and proposes for each to keep, close or raise it. No duplicate CR.
