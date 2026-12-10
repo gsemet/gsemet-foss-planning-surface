@@ -8,3 +8,6 @@ Facts read before the grill (main at 9e20055e): `skills/review/scripts/watch.py`
 2. watcher-Q2: **Without a monitoring tool.** A background command is allowed (user: "Arrière-plan permis"), if the end of a command wakes the agent promptly.
 3. watcher-Q3: **Quiet delay.** 3 s (10 s today).
 4. watcher-Q4: **The late wake.** The user: it was late only because that tool wakes the agent at the end of the command. Confirmed for now: Copilot has no equivalent of Claude Code's `Monitor` tool.
+
+Destination: running batch batch-14.
+Spec critic: yes (the behaviour depends on what each agent host really does).
