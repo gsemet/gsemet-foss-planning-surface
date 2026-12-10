@@ -103,16 +103,19 @@ BUTTON = "button[data-okf-comment-create]"
 BOX = "textarea"
 
 
-def drag(page, needle: str, passage: str, nth: int = 0) -> str:
+def drag(page, needle: str, passage: str, nth: int = 0, reverse: bool = False) -> str:
   page.mouse.click(5, 5)
   page.evaluate("window.getSelection().removeAllRanges()")
   box = page.evaluate(RECTS, [needle, passage, nth])
   assert box, f"no code with {needle!r} / {passage!r}"
   page.wait_for_timeout(150)
   box = page.evaluate(RECTS, [needle, passage, nth])
-  page.mouse.move(box["x1"], box["y1"])
+  ends = [(box["x1"], box["y1"]), (box["x2"], box["y2"])]
+  if reverse:
+    ends.reverse()
+  page.mouse.move(*ends[0])
   page.mouse.down()
-  page.mouse.move(box["x2"], box["y2"], steps=8)
+  page.mouse.move(*ends[1], steps=8)
   page.mouse.up()
   page.wait_for_timeout(250)
   return page.evaluate("window.getSelection().toString()")
@@ -428,17 +431,26 @@ Footnote use[^f].
   pages = render(HEAD, RUN, ["none", "long", "written", "demo"])
   base = render(BASE, RUN, ["none"])
   head_none = render(HEAD, RUN, ["none"])
-  for needle, passage in (("raw html", "html code"), ("footed", "footed")):
-    page = open_page(browser, head_none["none", "light"])
-    try:
-      selected = drag(page, needle, passage)
-      check(f"no button: {needle}", page.locator(BUTTON).count() == 0, repr(selected))
-    except AssertionError as error:
-      check(f"no button: {needle} (not rendered as code)", True, str(error))
+  # A raw HTML <pre> never reaches the page: its text takes the comment on text it takes on the base build, with no target.
+  posted = []
+  for wt in (BASE, HEAD):
+    urls = render(wt, RUN, ["none"])
+    page = open_page(browser, urls["none", "light"])
+    drag(page, "raw html", "html code")
+    posted.append({k: v for k, v in comment(page, "x").items() if k in ("selection", "target")})
     page.close()
-  shown = open_page(browser, head_none["none", "light"])
-  print("pre elements of the 'none' page:", [t[:40] for t in codes_text(shown)])
-  shown.close()
+  check("raw HTML <pre>: same message as the base build, no target", posted[0] == posted[1] and "target" not in posted[1], posted[1])
+  page = open_page(browser, render(HEAD, RUN, ["none"])["none", "light"])
+  drag(page, "footed", "footed")
+  check("footnote code: no Comment button", page.locator(BUTTON).count() == 0)
+  page.close()
+  # The harness resolves no include: mark a rendered block as included content, as the product's render does.
+  page = open_page(browser, render(HEAD, RUN, ["demo"])["demo", "light"])
+  page.evaluate("document.querySelector('#sphinx-myst-preview-content pre').setAttribute('data-sphinx-preview-included', 'true')")
+  drag(page, "def area", "width * height")
+  check("code inside included content: no Comment button", page.locator(BUTTON).count() == 0)
+  page.close()
+  head_none = render(HEAD, RUN, ["none"])
 
   # A selection from a paragraph into code, and from code into a paragraph: same as the base build.
   cross = """([a, b]) => { const find = (t) => { const w = document.createTreeWalker(document.getElementById('sphinx-myst-preview-content'), NodeFilter.SHOW_TEXT);
@@ -506,7 +518,7 @@ Footnote use[^f].
     if passage == "width * height":
       # The passage is already highlighted: select it across the mark.
       pass
-    drag(page, "def area", passage)
+    drag(page, "def area", passage, reverse=True)
     ok = page.locator(BUTTON).count() == 1
     check(f"{name}: button on a block that already holds a thread", ok)
     message = comment(page, "second")
@@ -528,11 +540,32 @@ Footnote use[^f].
     page.close()
 
 
+def colours(browser) -> None:
+  print("== highlight colours: dark and light code backgrounds, open and resolved")
+  pages = render(HEAD, RUN, ["written"])
+  threads = json.loads(node(HEAD, "host.js", "post", RUN / "written.md"))["threads"]
+  tid = threads[0]["id"]
+  for theme in ("light", "dark"):
+    for dark_code in ("true", "false"):
+      for resolved in (False, True):
+        page = open_page(browser, pages["written", theme])
+        page.evaluate("(v) => document.documentElement.setAttribute('data-okf-code-dark-background', v)", dark_code)
+        show(page, [{**threads[0], "resolved": resolved}])
+        got = page.evaluate(CONTRAST, tid)
+        print(f"INFO page={theme} darkCode={dark_code} resolved={resolved}: {got} marked={marked(page, tid)!r}")
+        if not resolved:
+          check(f"{theme} darkCode={dark_code}: passage underlined, readable", bool(got) and all(
+            "underline" in c["decoration"] and c["marked"] >= min(4.5, c["plain"] * 0.85) for c in got), got)
+        if theme == "light" and dark_code == "false":
+          shot(page, f"after-light-code-{'resolved' if resolved else 'open'}")
+        page.close()
+
+
 def main() -> None:
   EVIDENCE.mkdir(exist_ok=True)
   with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
-    for step in (demo_flow, constructs, not_offered):
+    for step in (demo_flow, constructs, not_offered, colours):
       if len(sys.argv) > 3 and step.__name__ not in sys.argv[3:]:
         continue
       step(browser)

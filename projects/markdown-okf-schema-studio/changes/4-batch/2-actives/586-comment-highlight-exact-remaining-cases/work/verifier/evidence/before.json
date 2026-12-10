@@ -1,0 +1,127 @@
+[
+ {
+  "name": "img-note-under-html-comment",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "heightWithoutComment": 143.828125,
+  "selected": "words first\n\ncomment\n",
+  "selectionKind": "range",
+  "written": "Intro.<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img framed solid>"
+  ],
+  "badges": 0,
+  "heightWithComment": 159.4375
+ },
+ {
+  "name": "img-note-under-math",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n$$\nx = 1\n$$\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "heightWithoutComment": 157.34375,
+  "selected": "words first\n\nx = 1\n",
+  "selectionKind": "range",
+  "written": "Intro.<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n$$\nx = 1\n$$\n<img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img framed solid>"
+  ],
+  "badges": 0,
+  "heightWithComment": 172.953125
+ },
+ {
+  "name": "img-note-plain",
+  "source": "Intro.\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "heightWithoutComment": 120.953125,
+  "selected": "words first\n\n",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img framed solid>"
+  ],
+  "badges": 0,
+  "heightWithComment": 122.5625
+ },
+ {
+  "name": "tight-two-line-item",
+  "source": "Intro.\n\n- first words here\n  and second line\n- two\n",
+  "selected": "second",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\n- first words here\n  and second line\n- two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "first words here\nand second line",
+   "two"
+  ],
+  "badges": 0
+ },
+ {
+  "name": "bare-table",
+  "source": "Intro.\n\nAlpha | Beta\n--- | ---\none | two\n",
+  "selected": "two",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\nAlpha | Beta\n--- | ---\none | two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Alpha",
+   "Beta",
+   "one",
+   "two"
+  ],
+  "badges": 0
+ },
+ {
+  "name": "quoted-table",
+  "source": "Intro.\n\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n",
+  "selected": "two",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "alpha",
+   "bravo",
+   "one",
+   "two"
+  ],
+  "badges": 0
+ },
+ {
+  "name": "paragraph-before-math",
+  "source": "Intro.\n\nplain words\n$$\nx = 1\n$$\n",
+  "selected": "words",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\nplain words\n$$\nx = 1\n$$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ {
+  "name": "footnote-words",
+  "source": "Intro.\n\nx[^1]\n\n[^1]: The first note.\n",
+  "selected": "first",
+  "selectionKind": "range",
+  "written": "Intro.\n\nx[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ {
+  "name": "indented-heading",
+  "source": "Intro.\n\n1. item\n\n    ## Head title\n",
+  "selected": "title",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\n1. item\n\n    ## Head title\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "item",
+   "Head title"
+  ],
+  "badges": 0
+ },
+ {
+  "name": "trailing-backslash",
+  "source": "Intro.\n\nsome plain words here\\\n<div>raw</div>\n",
+  "selected": "plain",
+  "selectionKind": "range",
+  "written": "Intro.\n\n<!-- COMMENT:t_1:start -->\nsome plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ }
+]
