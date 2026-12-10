@@ -15,3 +15,7 @@ The owner, verbatim: « pose moi ces 5 questions une par un, avec avantage incon
 ## card-cleanup-Q6 · What the CR does now (2026-12-10)
 
 Steps 1 to 3 shipped in v0.16.0. Asked what the CR does next, the user chose « Repasser en P2 »: later, nothing in batch-35.
+
+## card-cleanup-Q7 · Check again, and start now if work remains (2026-12-10, supersedes Q6)
+
+The user verbatim: « Pour le card cleanup il faut relancer un fable pour savoir si c'est encore valable. Le but est de simplifier les cartes et le contexte. S'il reste du nettoyage il faut le lancer maintenant ».

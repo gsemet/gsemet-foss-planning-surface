@@ -47,3 +47,22 @@ use argument-hint to display completion: `/chief-of-staff [foreman|direct|factor
 Accepted as well `/chief-of-staff foreman stack final`
 
 Destination: running batch batch-35.
+
+## factory-Q4 · When the retro is written
+
+« À la fermeture »: one retro when the user closes the batch.
+
+## factory-Q5 · The batch is closed during the session
+
+« Il te demande »: the Chief of Staff asks whether to open a new empty paused batch or stop.
+
+## factory-Q6 · When the destination is asked
+
+« Au "assez grillé ?" »: as today, before the specification.
+
+## Settled by the Chief of Staff (the user chose « Les importantes seules »)
+
+- Spellings: `parallel` and `continuous-stack` only; the misspelled forms are not accepted.
+- Backlog: the CR's current priority row is marked as the recommended one.
+
+Spec critic: yes (what the user sees and decides, and the skill's arguments).

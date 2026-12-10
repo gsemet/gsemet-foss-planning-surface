@@ -35,3 +35,9 @@ Destination: running batch batch-14.
 - F6: SwRS-MDOKFSTUDIO-REVIEW-232 states the 3 s default (normative text or a scenario); name the scenario the default-delay test points at.
 - F7: do not call the two waits "forms" (SwRS-234 and StRS-019 already use "two forms" for chat and inline); say "stream wait" and "one-shot wait" in the spec, the SwRS text and the skill.
 - watcher-Q12 (settled by the Chief of Staff): a `--timeout` passed with `--stream` counts from the start, then again from each report.
+
+## Second spec critic (2026-12-10)
+
+- watcher-Q13: **No background wait.** The background form of the one-shot wait is dropped: without a per-line monitoring tool, the skill always uses a blocking shell call (chosen: "Supprimer"). This replaces watcher-Q2 and the second step of watcher-Q9.
+- watcher-Q14: **Refusal on stdout too.** With `--stream`, the refusal line is also printed on stdout, so it arrives as an event (chosen: "Aussi sur stdout").
+- Apply as written (no behaviour): F3: each file's part of a report starts at a `changed:` or `deleted:` line and one report may hold several (spec, SwRS-232, skill). F4: SwRS-234's normative text and description gain the same clause as its S1. F5: SwRS-234 (text and S1) and the skill-text test also require the order of choice, the restart without `--fresh` and the stop on leaving.

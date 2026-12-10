@@ -55,3 +55,35 @@ This CR is part B of the split (Q34, Q42). The answers below are the whole featu
 Grilled enough: yes.
 Spec critic: yes (a role's contract, host behaviour, what the user sees on the issue).
 Destination: running batch batch-35.
+
+## issue-griller-Q43 · A launch comment with no batch running
+
+« 3-ready »: the CR waits for the next batch, and the issue says so.
+
+## issue-griller-Q44 · Past the 5 $ limit
+
+The user verbatim: « Il demande dans le chat de rajouter 5$ mais ne parle pas d'argent dans le commentaire sur issue. Il dit juste qu'il est bloqué ». So the ask to add 5 $ is made in the chat; the comment on the issue says only that the Griller is blocked, with no amount or money. This supersedes Q19 and Q38 on the notice in the issue. Each yes adds 5 $.
+
+## issue-griller-Q45 · The 80 % warning
+
+« Dans le chat »: the warning is told in the chat; nothing on the issue.
+
+## Settled by the Chief of Staff (the user chose « Les importantes seules »)
+
+- A session's spend that cannot be read: the Griller stops as at the limit until the owner's yes.
+- A CR abandoned on the owner's word: the state comment says "dropped" and the P label is removed.
+
+The critic's findings are in `work/critic-findings.md`: apply them as the lines above settle them, and every other one as its stated fix.
+
+## issue-griller-Q46 · Hosts
+
+« T3 Code seul »: on the other hosts the `start-issue-griller` row says it is not done here and the Chief of Staff keeps CR-601's acknowledgement.
+
+## issue-griller-Q47 · The idle wakes
+
+« Compter et le dire »: they count in the issue's budget; the docs and the activation line state the idle cost per 24 h (not the comment on the issue, which names no money: Q44).
+
+## Settled by the recommended option
+
+- Finding 4: one more read and allow rule, shown at `issues on`, to check "never edited" on the whole thread.
+- Apply findings 3 and 5 to 10.

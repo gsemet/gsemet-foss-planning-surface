@@ -47,3 +47,14 @@ Spec critic: yes (it changes what the CLI refuses and writes, and a host behavio
 ## offline-Q6 · Answer (supersedes offline-Q3's "after each answer")
 
 « C'est le serveur qui le fait automatiquement »: the server's writer publishes by itself, as today; the Griller runs no `sync now` after an answer.
+
+## offline-Q10 · One CR or two
+
+« Deux ». This CR keeps local grilling only: the "no" path, the narrowed refusals and their texts (sections 1's local path, 5 and 6 of the drafted specification). The server a Griller starts, its watcher and the take-over (sections 2, 3, 7) are the CR `griller-starts-the-server`.
+
+## Settled by the critic's recommended option (the user chose « Les importantes seules », 2026-12-10)
+
+- Finding 4: with no writer or a stopped one, only a caller that asks for it explicitly (a flag the Griller's card names) writes the inbox and the backlog unpublished; the board and every other command keep today's refusal.
+- Apply findings 1, 6, 9 and 7 (host marks, where they stay in this part).
+
+The critic's findings are in `work/critic-findings.md`: apply them as the lines above settle them, and every other one as its stated fix.

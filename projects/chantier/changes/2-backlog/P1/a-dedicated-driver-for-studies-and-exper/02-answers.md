@@ -35,3 +35,17 @@ Destination: running batch batch-35.
 5. Hosts where `--offered` is refused (Claude Code, Copilot): offer only the retro critic list's first model, with its cost, or no review (Chief of Staff's settlement).
 
 Spec critic: yes (a new role contract and CLI refusals).
+
+## study-driver-Q6 · What the other model reviews
+
+« Tout le rapport »: method, measures, conclusion and findings, under a review text of its own.
+
+## Settled by the critic's recommended option (the user chose « Les importantes seules »)
+
+- Finding 3: the study Driver works in its own detached worktree; a study shows no `worktree:` line with a branch and records neither of the two worktree warnings.
+- Finding 4: the Chief of Staff's card alone words the review offer; `judge` only names the report and says the CR is a study.
+- Finding 5: `--offered` stays limited to the user's pick, and this CR adds that case to both `AGENTS.md` rules.
+- Finding 6: the ask shows the price per million tokens, `not priced` where chantier has none.
+- Apply findings 1 and 7 to 13.
+
+The critic's findings are in `work/critic-findings.md`: apply them as the lines above settle them, and every other one as its stated fix.

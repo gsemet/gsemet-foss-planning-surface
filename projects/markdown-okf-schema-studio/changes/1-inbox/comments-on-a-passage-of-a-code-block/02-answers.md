@@ -22,3 +22,15 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 12. code-comments-Q5: **Where "Target not found" shows.** The badge on the block and a line in the popover; not in the Orphaned comments box.
 13. code-comments-Q6: **Set target.** With the thread popover open, selecting a passage in the code block offers "Set target"; it applies to a thread whose target is not found and to a thread on the whole code block (chosen: "« Set target » (Recommended)").
 14. Settled by the Chief of Staff: two occurrences at an equal distance from the stored position, the one after is taken.
+
+## Spec critic (2026-12-10)
+
+15. code-comments-Q7: **Set target survives the popover.** A press outside closes the popover as today; "Set target" stays offered for the thread that was last open until the selection made in the block collapses (chosen: "Set target persiste").
+16. code-comments-Q8: **Code inside a container.** Found: only the target is highlighted, not the container's text. Not found: the badge sits on the code block named by `block`. "Set target" only for a thread whose two markers stand on their own lines (chosen: "Cible seule").
+17. code-comments-Q9: **Review skill.** `comment.py list` shows the target (text and position) with the passage, `SKILL.md` describes `<target>`, SwRS-MDOKFSTUDIO-REVIEW-233 is updated and a test replies into a thread with a target (chosen: "Oui, complet").
+18. code-comments-Q10: **Over 10 000 characters.** No Comment button and no "Set target"; a grip stops at the limit (chosen: "Pas de bouton").
+19. code-comments-Q11: **StRS-MDOKFSTUDIO-REVIEW-003.** The owner approves adding "or moves its target" to its normative sentence, with a path step (chosen: "J'ajoute et j'approuve").
+20. code-comments-Q12: **Two change requests, stacked in batch-14.** (1) this one: format, create, finding again, highlight, "Target not found"; (2) retarget: grips and "Set target" (chosen: "Deux CR").
+21. Settled by the Chief of Staff: the `block` rank counts only the blocks that can take a code target (fenced, tilde and indented code, `{code-block}`), never diagram fences, math or `{literalinclude}`.
+22. Settled by the Chief of Staff: the page has no read-only state; no page test of one. The host refuses as today.
+23. Scope of this change request: part (1) of code-comments-Q12 only; moving or setting a target goes to move-a-code-comment-target, which stacks on this one. Remove it from this specification.
