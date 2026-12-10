@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Comment an exact passage inside a code block",
+  "summary": "Specified: a selection in a code block takes a comment; markers stay around the block, a <target> element in the thread block names the passage to the character; target not found falls back to the block. Five questions open (approved StRS-REVIEW-003, format, Move target).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "fab340048de9d794caafce548d88734e5b88dd4aca7b88a5a320a2192f9c36a0",
+    "03-change-spec.md": "07282407cadae206caa5c49adb8f7b2038f5a6b068e954f8f51c4df78166e015",
+    "intake/request.md": "70b3fa0c99dffa24f05e183f9b3778ad99997f1b82778c7ef6bf98005939810d"
+  },
+  "summarized": "2026-12-10T10:52:29Z"
+}

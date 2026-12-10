@@ -22,6 +22,9 @@ has, not the name of its host:
 | Q2 | Without such a tool, the one-shot wait may run as a background command, provided the end of a command wakes the agent promptly; otherwise it is a blocking shell call, as today. | §2 (step 2) |
 | Q3 | Quiet delay 3 s by default (10 s today). | §1 |
 | Q4 | The late wake of the reported session came from the tool used, which wakes the agent only at the end of the command; no watcher defect to fix there. Copilot has, for now, no equivalent of Claude Code's `Monitor`, so on Copilot the skill takes the one-shot wait. | §2, Out of scope |
+| Q6 | Stream mode with no change: the stream does not apply `--timeout`; it runs until the limit of the monitoring tool. | §1, §2, §3 |
+| Q7 | No end-of-report line in stream mode. | §1 |
+| Q8 | No manual Copilot run required for the pull request; the one-shot wait is covered by tests. | Evidence |
 | Destination | Running batch batch-14. | — |
 | Spec critic | Yes (the behaviour depends on what each agent host really does). | — |
 
@@ -72,10 +75,12 @@ has, not the name of its host:
     state holds what was last reported, and the next run without `--fresh` reports any change
     saved since, as today between two one-shot waits.
 - A touch, or a change reverted to the baseline, prints nothing in stream mode either.
-- `--timeout` in stream mode: see question 1. The specification's proposal is that it keeps its
-  meaning (the stream exits with code 3 and `no change in <n> s` when `<n>` seconds pass with no
-  report, counted from the start or from the last report), so a forgotten stream does not run
-  forever.
+- A stream report is exactly the one-shot report: no end-of-report line or other marker is added
+  (Q7).
+- `--timeout` does not apply in stream mode (Q6): with no change, the stream never exits by
+  itself and never prints `no change in <n> s`; it runs until the monitoring tool's own limit
+  ends it (or the agent stops it). Passing `--timeout` with `--stream` is accepted and has no
+  effect. The usage line and docstring say so.
 - Ctrl+C or the host killing the process: exit 130 (or the signal's own end), no traceback, state
   as last written.
 - No third-party import; the PEP 723 block is unchanged (SwRS-MDOKFSTUDIO-REVIEW-234).
@@ -89,8 +94,8 @@ expose, not the name of the host"). The exact wording is the coder's; every poin
   Claude Code's `Monitor`), start `uv run <skill folder>/scripts/watch.py --stream FILE...` with
   it (`--fresh` on the first start of the review only). Each report it prints is one change: go
   to step 3, then come back to listening; do not start a second watcher. Give the tool its longest
-  allowed duration; when the tool or the watcher ends (expiry, timeout, exit), start it again
-  without `--fresh`: the watcher reports what was saved meanwhile.
+  allowed duration (the stream has no timeout of its own, Q6); when the tool ends it (expiry),
+  start it again without `--fresh`: the watcher reports what was saved meanwhile.
 - **Otherwise**, the one-shot wait of today: `uv run <skill folder>/scripts/watch.py FILE...`,
   with exit codes 0, 3 and 2 as now. Run it as a background command only if your host wakes you
   promptly when a background command ends (Q2); otherwise as a blocking shell call with a timeout
@@ -119,7 +124,9 @@ All run the shipped `skills/review/scripts/watch.py` at the head under test, nev
   stream report.
 - **Stream, refusal.** An unreadable file at start: exit 2, the message of today, state folder
   unchanged.
-- **Stream, timeout** per the answer to question 1.
+- **Stream, no timeout.** `--stream` with a short `--timeout` (for example 1 s) and no change:
+  the process is still running well after that timeout (for example at 3 s) and has printed
+  nothing (no `no change in` line); the test then stops it.
 - **Skill text.** `SKILL.md` mentions `--stream` and still has at most 160 lines (extends
   `test_skill_front_matter_and_size` or a new test under SwRS-MDOKFSTUDIO-REVIEW-234#S1).
 - The existing tests keep passing; the ones that rely on the 10 s default (none pass no
@@ -131,8 +138,9 @@ Per `requirements/guidelines/project.guidelines.md` "During a change":
 
 - **SwRS-MDOKFSTUDIO-REVIEW-232**: the normative text gains the stream form (each quiet change
   printed and flushed while the watcher keeps running, the state written after each report, the
-  reported content as the new baseline). A new scenario S5 "Stream mode reports each change and
-  keeps watching", with the kill-then-restart case. The `@tests_req` markers of §3 point at it.
+  reported content as the new baseline, no end-of-report line, no timeout in stream mode). A new
+  scenario S5 "Stream mode reports each change and keeps watching", with the kill-then-restart
+  case and the absence of a timeout. The `@tests_req` markers of §3 point at it.
   S1's "delay of 0.5 s" stays (tests pass the delay); the default of 3 s is stated where defaults
   are named, if anywhere.
 - **SwRS-MDOKFSTUDIO-REVIEW-234**: S1 THEN gains "the skill names the stream form and the
@@ -167,22 +175,11 @@ instead of 10 s).
 - A manual run, described in the PR (screenshots only if they show no username or home folder):
   in Claude Code, `/markdown-okf-schema-studio:review` on a document; the agent starts the
   watcher with `Monitor` and `--stream`; two comments saved a minute apart each wake the agent
-  about 3 s after the save, with no restart of the watcher between them. The same review on a
-  host with no monitor tool (Copilot) runs the one-shot wait and still answers both comments.
+  about 3 s after the save, with no restart of the watcher between them. No manual run on a host
+  without a monitor tool (Copilot) is required (Q8): the one-shot wait is covered by the tests of
+  §3.
 - `just preflight` passes.
 
 ## Questions for the Chief of Staff
 
-1. **`--timeout` in stream mode.** The answers do not say. Proposal above: it keeps its meaning
-   (exit 3 after `<n>` s with no report, counted from the start or the last report; default
-   540 s), so a stream the agent forgot ends by itself, and the skill restarts it on that exit as
-   on a monitor expiry. The alternative: the stream ignores `--timeout` and only the host's
-   monitor deadline (30 min at most for `Monitor`) bounds it, which wakes the agent less often
-   when nothing happens. Which one?
-2. **End of a report in stream mode.** A report is several lines; `Monitor` batches lines within
-   200 ms, so a flushed report arrives as one notification. Should each stream report also end
-   with a fixed line (for example `--- end of report`) so an agent whose tool splits lines can
-   tell where a report ends? The specification adds none unless asked.
-3. **The manual run on a host without a monitor tool.** The evidence asks for a Copilot run of
-   the one-shot wait. Is that run required for the PR, or is the Claude Code `--stream` run
-   enough, the one-shot path being covered by the existing tests?
+None: the answers settle every point of this specification.

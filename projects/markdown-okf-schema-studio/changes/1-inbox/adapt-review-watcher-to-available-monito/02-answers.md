@@ -13,3 +13,11 @@ Destination: running batch batch-14.
 Spec critic: yes (the behaviour depends on what each agent host really does).
 
 The owner (2026-12-10), at watcher-Q6: "Ça c'est pour chantier par pour toi. Je suis en train de le griller avec chantier". This session stops here: no critic, no `order add`; the folder stays in the inbox.
+
+The owner (2026-12-10) then said to finish the watcher here ("Le watcher, ici"): it joins batch-14 after all.
+
+5. watcher-Q6: **Stream mode with no change.** The stream does not apply `--timeout`: it runs until the limit of the monitoring tool.
+6. watcher-Q7 (settled by the Chief of Staff): **No end-of-report line.**
+7. watcher-Q8 (settled by the Chief of Staff): **No manual Copilot run required** for the pull request; the one-shot wait is covered by tests.
+
+Destination: running batch batch-14.
