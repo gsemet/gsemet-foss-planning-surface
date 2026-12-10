@@ -8,13 +8,13 @@ One test, `test_the_cards_stay_within_their_totals`, replaces the per-topic figu
 
 | folder | at `511b6e37` | measured by this change | figure |
 |---|---|---|---|
-| `references/topics` | 353,206 | 359,273 | 359,300 |
-| `references` | 651,601 | 669,777 | 669,800 |
+| `references/topics` | 353,206 | 361,930 | 362,000 |
+| `references` | 651,601 | 679,842 | 679,900 |
 
 When a total is passed, it fails with:
 
 ```
-references/topics: 359,301 bytes, past its figure 359,300: raise the figure in this PR, or remove as much text elsewhere
+references/topics: 362,001 bytes, past its figure 362,000: raise the figure in this PR, or remove as much text elsewhere
 ```
 
 The `review_by` mark, which no longer served, is gone from `topics.json` and from the CLI.
@@ -32,8 +32,8 @@ Grade: 1
 
 ## Known gaps
 
-- Both folders are larger than at `511b6e37` (topics +6,067, references +18,176 bytes): features merged since added more card text than the cleanups cut. The totals hold the size from here on; they do not bring it back down to that point.
-- The margins are small (27 and 23 bytes): any later change that adds card text raises a figure.
+- Both folders are larger than at `511b6e37` (topics +8,724, references +28,241 bytes): features merged since added more card text than the cleanups cut. The totals hold the size from here on; they do not bring it back down to that point.
+- The margins are small (70 and 58 bytes): any later change that adds card text raises a figure.
 - No single topic is bounded any more, apart from `cr-path`.
 
 <details>
