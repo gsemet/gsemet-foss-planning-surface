@@ -195,7 +195,20 @@ over its budget, 393.7 s > 380 s, a warning).
   `server.stop` answered 200 and 127.0.0.1:61314 closed, yet `python -m chantier serve --port 0
   --stop-idle` (PID 33924, launcher 21644) was still alive after more than 100 s. I stopped my own
   process with `Stop-Process -Id 33924` and both were gone. `help verifier-scratch` (read afterwards)
-  says to kill none and report it instead. It did not happen again in the seven later captures.
+  says to kill none and report it instead. It did not happen again in the eight later capture runs.
 - The scratch projects and the extracted base are removed; the logs stay in `work/scratch/v/`.
+
+## Verdict not recorded
+
+`verdict CR-607 VERIFIED` was refused (exit 2):
+
+    error: CR-607: the worktree has uncommitted work: a verdict binds to a head, commit first
+
+After the claims above were run, a rebase of the CR's branch onto `0a0f7d73` was started in the
+worktree (reflog, 2026-12-10 16:27:03; not by the Verifier, which touched nothing of it). It had
+conflicts in `status/due.py` and `tests/test_help_topics.py`, then showed them fixed, not yet
+continued. The published branch and PR #626 were still at 9c1d894a. This proof covers 9c1d894a only:
+the head the rebase makes is not verified, `status/due.py` (claim 1, the `next --epoch` due item)
+first.
 
 VERIFIED
