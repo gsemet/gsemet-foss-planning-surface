@@ -1,0 +1,3 @@
+> ```python
+> quoted = 1
+> ```
