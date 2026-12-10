@@ -4,7 +4,7 @@ Chantier can now listen to an owner's `/chantier` comment on a labelled GitHub i
 
 ## Deliverables
 
-- An issue Griller per listened issue (T3 Code): started once, kept while the owner writes, ends 24 h after the last comment. A later comment starts a new one that reads the thread again.
+- An issue Griller per listened issue (T3 Code): started once, ends 24 h after its last answer with no new comment. A later comment starts a new one that reads the thread again.
 - Its own budget, `issues.budget` (default $5): a warning at 80 % told in the chat, a stop at 100 % (or when the spend cannot be read) with a short "blocked" comment on the issue that names no money; one yes adds one budget.
 - New `chantier issues` actions: `assign`, `claim`, `release`, `budget [--raise]`, `sync [--posted]`.
 - The issue follows its change: a `P1`...`P4` label and one state comment edited in place, with the PR link once there is one. `status` and `next` print a reminder line when the issue is out of date.
@@ -31,7 +31,7 @@ Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host ro
 - **UNVERIFIED:** the idle cost figure ($2.10 a day) comes from other sessions' idle wakes on this machine priced at a Griller-sized context and assumes the prompt cache outlives the 30-minute wake interval; a live Griller was not measured. With a 5-minute cache a day of idle wakes would cost more than the $5 default budget.
 - The state comment body is printed in English; the steering session rewrites it in the issue's language.
 - A hand-edited `issues.json` entry with a value of the wrong type (`synced` not a map) makes `status` and `next` fail.
-- Windows, Linux and macOS: only the PR's CI covers the systems not run locally.
+- `docs/forge-connectors.md` calls `gh label create` "the one write chantier's CLI makes"; it is the one write `issues` makes, and other commands write on the forge too.
 
 <details>
 <summary>Details</summary>
@@ -58,12 +58,12 @@ Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host ro
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: not run before the push, this project takes the PR's CI as its gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] New or changed tests (they pass in CI; not run against the previous code)
+- [ ] Local gates: not run before the push, this project takes the PR's CI as its gate
+- [x] Evidence: before at `1ee0213`, after at `a80a694`
 - [x] Review: approved at `a80a694`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `a80a694`
+- [x] CI green at `a80a694`
 
 </details>
 
