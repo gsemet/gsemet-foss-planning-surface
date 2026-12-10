@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A Griller with no server: grill locally, start one to publish",
+  "summary": "Specified, 4 open questions. An isolated Griller offers to start the surface server (seatless watcher), syncs after each answer, else writes inbox/backlog locally unpublished; a Chief of Staff takes the server over. Spec waits for a CoS.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "3e49762b0350a45cae32065da2dac75de0c9204b0ab73891f476cdaa3da53546",
+    "03-change-spec.md": "582b14a5f3d2a8c7c0fd12bb6efda162fdc49c3c1c1d467e77769b257532a789",
+    "intake/merged-allow-isolated-grillers-to-start-the-sur.md": "766c3bfb41dc31d2fe27d37addbfd6872e5d0f3940e7ff0ed3cae261f3808bc7",
+    "intake/request.md": "d046b4679b5490b80e55192da2f008992a4b03c16d2f6db53569cee30ae1ebda"
+  },
+  "summarized": "2026-12-10T10:34:04Z"
+}
