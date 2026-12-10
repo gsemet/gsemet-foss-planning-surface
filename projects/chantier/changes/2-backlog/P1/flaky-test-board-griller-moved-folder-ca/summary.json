@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Make the board Griller's moved-folder test independent of timing",
+  "summary": "Specified, no open question. Cause: the board's 0.4 s move check kills the stand-in before it writes its confirm file on a slow Windows runner. Fix in the test only: has_moved is gated until the confirm file exists, then real; a temporary sleep proves the race before and gone after.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "c1826a378d8bd3743cd28cd25e7dfa66bbaeb58f297b310e6428b84b0c9b7a03",
+    "03-change-spec.md": "85f2f302ffd6d6fb30bf37cd8f9e65d9a946ab2dafb66df0bf85196ab6358776",
+    "intake/request.md": "09102704f65e9b635c42c90a604b20086a05f39d162e84d928875fb6f8361309"
+  },
+  "summarized": "2026-12-10T11:15:34Z"
+}

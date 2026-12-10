@@ -34,3 +34,4 @@ Destination: running batch batch-14.
 - F5: whenever the stream ends without the agent stopping it, start it again without `--fresh`; exit code 2 stops the review.
 - F6: SwRS-MDOKFSTUDIO-REVIEW-232 states the 3 s default (normative text or a scenario); name the scenario the default-delay test points at.
 - F7: do not call the two waits "forms" (SwRS-234 and StRS-019 already use "two forms" for chat and inline); say "stream wait" and "one-shot wait" in the spec, the SwRS text and the skill.
+- watcher-Q12 (settled by the Chief of Staff): a `--timeout` passed with `--stream` counts from the start, then again from each report.

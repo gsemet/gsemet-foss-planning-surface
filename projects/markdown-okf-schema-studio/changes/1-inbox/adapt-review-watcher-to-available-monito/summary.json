@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Review watcher: stream changes when the agent has a monitor tool",
-  "summary": "Specified: watch.py gains --stream (flushed report per quiet change, state kept, keeps running, no timeout, no end marker) chosen by the skill when the agent has a per-line monitor tool, else today's one-shot wait; default delay 3 s. No open question; no manual Copilot run.",
+  "summary": "Specified: watch.py --stream (flushed report per quiet change, state kept, no marker, timeout only if passed); skill picks stream wait, background or blocking one-shot wait by the agent's tools; delay 3 s. One question: clock start of a passed --timeout in stream.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "013308d69921b6e28aa3f7d327037a3e2f8c045d0687a57d128a9e2747b58dd7",
-    "03-change-spec.md": "9d122f014701d5592363f49b48abd81cbeaeb3e69fb9fe26635b0d12bc4a2c86",
+    "02-answers.md": "2aff128f7da12f3f65746920f3f2a338271cae0ebbe439067ffa0872fe6989f8",
+    "03-change-spec.md": "5908c063174f7939fcd28e39450b8b13566293997c9a3fecb329a93edf824cbb",
     "intake/request.md": "9e11d6bfe4d1b1cabfe2dc58aec556ddd147a3cd395cd6ea013f20ad7207b30b"
   },
-  "summarized": "2026-12-10T10:52:49Z"
+  "summarized": "2026-12-10T11:15:01Z"
 }

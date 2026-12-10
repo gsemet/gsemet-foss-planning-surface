@@ -93,9 +93,9 @@ forms of the review (SwRS-MDOKFSTUDIO-REVIEW-234, StRS-MDOKFSTUDIO-REVIEW-019).
   timeout: with no change the stream never exits by itself and never prints `no change in <n> s`;
   it runs until the monitoring tool's own limit ends it (or the agent stops it). With `--stream`
   and `--timeout <n>` passed, the timeout applies: the stream ends with `no change in <n> s` on
-  stdout and exit code 3 (`TIMED_OUT`), the state as last written. When the timeout clock starts
-  in the stream wait (at the start of the process, or again after each report) is open: see
-  Questions. Without `--stream`, `--timeout` keeps its default of 540 s. The usage line and
+  stdout and exit code 3 (`TIMED_OUT`), the state as last written. The timeout clock
+  starts with the process and starts again after each report, so the stream ends after `<n>` s
+  with no report. Without `--stream`, `--timeout` keeps its default of 540 s. The usage line and
   docstring say all of this.
 - Ctrl+C or the host killing the process: exit 130 (or the signal's own end), no traceback, state
   as last written.
@@ -228,9 +228,5 @@ review watcher streams changes to agents with a monitor tool; a comment reaches 
 
 ## Questions for the Chief of Staff
 
-1. **Start of a passed `--timeout` in the stream wait (Q10).** When `--stream` and `--timeout <n>`
-   are both passed, does the clock run from the start of the process (the stream ends `n` s after
-   it started, whatever it reported; same as the one-shot wait), or from the last report (the
-   stream ends after `n` s with no change, which matches the message `no change in <n> s`)? The
-   tests of §3 and SwRS-232 S5 need the answer; the passed-timeout test above, with no change at
-   all, holds either way.
+None. Settled: a `--timeout` passed with `--stream` counts from the start, then again from each
+report (watcher-Q12).
