@@ -10,7 +10,7 @@ A CR Driver's ordinary path (rounds, ship, CI, closing, hand-back) was spread ov
 
 | Printed size (bytes) | Before | After |
 |---|---:|---:|
-| The path: seven topics, each page printed once | 14,865 | 10,974 (`cr-path`, commit rule included) |
+| The path: seven topics, each page printed once | 14,912 | 10,974 (`cr-path`, commit rule included) |
 | `commits` alone | - | 569 |
 | CR Driver's start brief | 8,452 | 8,174 |
 
