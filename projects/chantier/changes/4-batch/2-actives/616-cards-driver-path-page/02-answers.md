@@ -12,3 +12,7 @@ Destination: running batch batch-35.
 
 - Writer question 1: (a) no CLI change; the page is named in the Driver card only.
 - Writer question 2: the card line is left as the specification says.
+
+## CR-616 size ceiling (2026-12-10, user, ask A-4)
+
+The one-page Driver path keeps every rule: the ceiling of the page is 11,000 bytes, not under 7,000 ("Plafond à 11 000").
