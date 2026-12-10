@@ -1,0 +1,3 @@
+# Adapt review watcher to available monitoring tools
+
+Priority requested: P1. The Markdown review watcher must work across coding agents according to the tools they actually expose, not the name of the host. If a streaming monitor tool delivers each output line as an event to the agent, keep watching and emit each change on stdout. If no such tool exists, report a change on stdout and end the tool call so the agent can act and immediately restart the watcher; subsequent waits must preserve the baseline so changes are not lost. The current review session detected a comment, but the delayed notification did not wake the agent promptly. Investigate rather than assume the exact host limitation. Grill the behavior before specifying it.
