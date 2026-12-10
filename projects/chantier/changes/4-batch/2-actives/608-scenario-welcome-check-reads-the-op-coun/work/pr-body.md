@@ -34,11 +34,12 @@ Adding a server op or topic no longer requires editing a figure in the scenario.
 
 ## Test plan
 
-- [ ] No behaviour change outside the scenario's own check
-- [ ] Local gates: see below
-- [ ] Review: approved
-- [ ] Verified
-- [ ] CI green
+- [x] No behaviour change in the product: only the scenario's own check and its documentation change
+- [ ] Local gates at `e5e0b67`: None: the PR's CI is the pre-push gate. Before the commit and the rebase, on the same patch: `just check-changed` passed, and `run_scenario.py --unit surface-board` passed 401/401, the `welcome` check among them.
+- [ ] Evidence: no before and after image, the change is not visible; the proof is the scenario unit above
+- [x] Review: approved at `acba73e` (carried to `e5e0b67` by a clean rebase)
+- [ ] Verified at `e5e0b67`
+- [ ] CI green at `e5e0b67`
 
 </details>
 
