@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Document the prefixed and unprefixed forms of chantier's skills",
+  "summary": "Specified, README only: a passage on the /chantier:<name> and bare /<name> skill forms, chosen by how the host discovered the skill (Copilot observation kept as one), how to tell form and source, and one form across install, init and use. Two open questions: which form, docs pages too.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "febb7445c348eaf72c355e0b012c37b0a0b248fbabe59dd76c1c40728b66c09e",
+    "03-change-spec.md": "2a2f12a1fd2a8919ef2ff68c8db8bbd1bba629c924e21d348e19de04f544ebc2",
+    "intake/request.md": "0884fa527b5b9487f709e3f2b9b18ee7b6227928c8ee82c1b8d97546a5348225"
+  },
+  "summarized": "2026-12-10T10:44:39Z"
+}

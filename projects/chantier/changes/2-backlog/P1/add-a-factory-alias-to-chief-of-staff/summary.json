@@ -1,13 +1,14 @@
 {
   "schema": 1,
   "title": "Add a factory alias to Chief of Staff",
-  "summary": "Add a Foreman-led factory with a paused empty batch, continuous-stack delivery by default, configurable next-batch modes and a destination choice after each specification, defaulting to the current batch.",
+  "summary": "/chief-of-staff factory: Foreman mode, an empty paused stack batch with continuous-stack delivery when none is open, mode words (parallel, series, stack, final-stack) for the next batch in an argument-hint, and a destination ask after each spec recommending the current batch.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "f836a93c24f083d55d8fc3f6b6e05e988457e4d66ae225289ea431864fafd630",
+    "02-answers.md": "33944193a014297c7c3940b2560a618ff62b24d527756af0efb4b4a61575ef38",
+    "03-change-spec.md": "c7e5640573bd692ee6e7af0678b83f65bc8e9bf3f99c28f8327e0b23c854c9f6",
     "intake/request.md": "fba7739f3741d91aa590b8a54e8feac4c62754b1e32d59bf7d4bf9f1afcfe5de"
   },
-  "summarized": "2026-12-10T10:03:53Z"
+  "summarized": "2026-12-10T10:44:58Z"
 }
