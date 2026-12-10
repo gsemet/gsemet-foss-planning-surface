@@ -1,0 +1,123 @@
+cli source: ~\Projets\chantier.worktrees\batch-35-CR-602\skills\chantier\scripts\cli\src\chantier\__init__.py
+
+## ordinary run: ok
+$ chantier gate CR-101 ok
+[exit 0]
+pass "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(1)" at b1a8b42
+log ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\2-actives\101-g\work\gates\20261210-122422.log
+next: `round CR-101 --lease 1` before the round's Coder
+
+gate events added: [{"kind": "gate", "result": "pass", "name": "ok"}]
+log file:
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(1)"  [ok]
+1
+result: pass at b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+
+
+## ordinary run: bad
+$ chantier gate CR-101 bad
+[exit 4]
+FAIL "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(2); raise SystemExit(3)" (exit 3) at b1a8b42
+log ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\2-actives\101-g\work\gates\20261210-122425.log
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(2); raise SystemExit(3)"  [bad]
+2
+result: FAIL "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(2); raise SystemExit(3)" (exit 3) at b1a8b42
+next: `round CR-101 --lease 1` before the round's Coder
+
+gate events added: [{"kind": "gate", "result": "fail", "name": "bad"}]
+log file:
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(2); raise SystemExit(3)"  [bad]
+2
+result: FAIL "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" -c "print(2); raise SystemExit(3)" (exit 3) at b1a8b42
+
+
+## log folder moved before the last note: late_ok
+$ chantier gate CR-101 late_ok
+[exit 0]
+--- stdout
+pass "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/late_ok.py" at b1a8b42
+log ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\2-actives\101-g\work\gates\20261210-122427.log
+next: `round CR-101 --lease 1` before the round's Coder
+--- stderr
+
+renames refused while the suite held the log: True
+Traceback in stderr: False
+gate events added: [{"kind": "gate", "result": "pass", "name": "late_ok"}]
+moved log holds a result: line: False
+moved log:
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/late_ok.py"  [late_ok]
+suite running
+
+
+## log folder moved before the last note: late_bad
+$ chantier gate CR-101 late_bad
+[exit 4]
+--- stdout
+FAIL "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/late_bad.py" (exit 3) at b1a8b42
+log ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\2-actives\101-g\work\gates\20261210-122432.log
+next: `round CR-101 --lease 1` before the round's Coder
+--- stderr
+
+renames refused while the suite held the log: True
+Traceback in stderr: False
+gate events added: [{"kind": "gate", "result": "fail", "name": "late_bad"}]
+moved log holds a result: line: False
+moved log:
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/late_bad.py"  [late_bad]
+suite running
+
+
+## log folder moved before the last note: late_ok then --stop
+gate --stop [exit 0]
+stopped the long gate of CR-101 at b1a8b42 (pg26352)
+
+$ chantier gate CR-101 late_ok
+[exit 4]
+--- stdout
+STOPPED "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/late_ok.py" at b1a8b42: no pass
+log ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\2-actives\101-g\work\gates\20261210-122438.log
+next: `round CR-101 --lease 1` before the round's Coder
+--- stderr
+
+renames refused while the suite held the log: True
+Traceback in stderr: False
+gate events added: [{"kind": "gate", "result": "stopped", "name": "late_ok"}]
+moved log holds a result: line: False
+moved log:
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/late_ok.py"  [late_ok]
+suite running
+
+
+## cancel while the gate runs
+$ chantier cancel CR-101 --epoch 1
+[exit 0]
+cancelled CR-101; stopped 1: pg18460
+paused batch-01: every CR is merged or cancelled; cost to date below
+report: ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\STATUS.md
+Spent: unknown (no Foreman transcript recorded)
+next: the retro (with its critic), then offer the close (`chantier close`, then `close --yes` on the user's yes)
+
+$ chantier gate CR-101 slow
+[exit 4]
+--- stdout
+FAIL "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/slow.py" (exit 15) at b1a8b42
+log ~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\c\.agents\changes\4-batch\2-actives\101-g\work\gates\20261210-122442.log
+next: Nothing.
+--- stderr
+
+Traceback in stderr: False
+log still at its start path: False
+cr path now: 6-trash/261210-1124-101-g
+gate events added: [{"kind": "gate", "result": "fail", "name": "slow"}]
+moved log .agents/changes/6-trash/261210-1124-101-g/work/gates/20261210-122442.log:
+gate CR-101 branch chantier/batch-01/cr-101-g head b1a8b42f77a3dc58843a19cb4a94f2d9c9534808
+$ "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/slow.py"  [slow]
+suite running
+result: FAIL "~/Projets/chantier.worktrees/batch-35-CR-602/.venv/Scripts/python.exe" "~/Projets/gsemet-foss-planning-surface/projects/chantier/changes/4-batch/2-actives/602-gate-finish-moved-folder/work/scratch/ch/slow.py" (exit 15) at b1a8b42
+

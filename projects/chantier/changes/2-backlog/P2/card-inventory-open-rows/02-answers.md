@@ -11,3 +11,7 @@ The owner, verbatim: « pose moi ces 5 questions une par un, avec avantage incon
 5. card-cleanup-Q5: **Now: the inventory's last reading, then steps 1 to 3, with a new version.** The owner chose « A. Étapes 1 à 3 (recommandé) », about 7 small CRs. The reading and the inventory's removal come before step 1, since its tests pin where each sentence lives. Steps 4 to 7 wait. No batch opens without the owner's go. The other project whose batch is open reads the cards live: the moment is to fit with it.
 
 - 2026-12-08, the user, on starting it tonight: "Pas cette nuit".
+
+## card-cleanup-Q6 · What the CR does now (2026-12-10)
+
+Steps 1 to 3 shipped in v0.16.0. Asked what the CR does next, the user chose « Repasser en P2 »: later, nothing in batch-35.

@@ -1,0 +1,12 @@
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8, split-0.11.0, xdist-3.8.0
+collected 11 items / 9 deselected / 2 selected
+
+skills\chantier\scripts\cli\tests\test_gate_refusals.py ..               [100%]
+
+============================= slowest 4 durations =============================
+1.79s setup    skills/chantier/scripts/cli/tests/test_gate_refusals.py::test_gate_ends_cleanly_when_the_crs_folder_moves_before_its_last_note[stopped]
+1.76s setup    skills/chantier/scripts/cli/tests/test_gate_refusals.py::test_gate_ends_cleanly_when_the_crs_folder_moves_before_its_last_note[its result]
+0.59s call     skills/chantier/scripts/cli/tests/test_gate_refusals.py::test_gate_ends_cleanly_when_the_crs_folder_moves_before_its_last_note[stopped]
+0.44s call     skills/chantier/scripts/cli/tests/test_gate_refusals.py::test_gate_ends_cleanly_when_the_crs_folder_moves_before_its_last_note[its result]
+======================= 2 passed, 9 deselected in 4.80s =======================

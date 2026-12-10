@@ -1,0 +1,2 @@
+log whose folder is gone: returned
+log path that is a folder: raised PermissionError
