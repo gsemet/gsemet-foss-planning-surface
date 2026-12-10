@@ -1,0 +1,58 @@
+
+## invalid budget with 2 yeses on record: the limit line keeps the shipped 5
+raised on record: 2
+$ chantier issues --spend    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on since 2026-12-10T10:00:00Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T10:00:00Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller mcpthread-g2 (last answer 2026-12-10T10:00:00Z) spent $0.00 of $15 (not all read: the issue Griller's session: chantier.yaml is not valid, the prices cannot be read) synced nothing
+(exit 0)
+
+## Claude Code session: transcript, then transcript gone
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=claude session=33333333-3333-4333-8333-333333333333 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session 33333333-3333-4333-8333-333333333333
+(exit 0)
+$ chantier issues budget 42    [host=claude session=33333333-3333-4333-8333-333333333333 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $2.01 of $5 (the issue Griller's sessions only)
+(exit 0)
+$ chantier issues budget 42    [host=claude session=33333333-3333-4333-8333-333333333333 clock=2026-12-10T10:00:00Z]
+issues: #42 spend not read: the issue Griller's session: its Claude transcript is gone
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 spend-unread, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+
+## Copilot session priced by its usage records (stand-in command)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=copilot session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=copilot session=44444444-4444-4444-8444-444444444444 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session 44444444-4444-4444-8444-444444444444
+(exit 0)
+$ chantier issues budget 42    [host=copilot session=44444444-4444-4444-8444-444444444444 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $4.50 of $5 (the issue Griller's sessions only)
+next: send the Chief of Staff [issue-griller→chief-of-staff] #42 budget-80 (help issues); say nothing of it on the issue
+(exit 0)
+$ chantier issues budget 42 --raise    [host=copilot session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 limit raised to $10
+next: send the issue Griller [chief-of-staff→issue-griller] #42 go on (host message-session)
+(exit 0)
+
+## (correction: the last --raise above ran without the usage stand-in, so the spend was unread; the same with the stand-in, spend read and under the limit)
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=copilot session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=copilot session=44444444-4444-4444-8444-444444444444 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session 44444444-4444-4444-8444-444444444444
+(exit 0)
+$ chantier issues budget 42    [host=copilot session=44444444-4444-4444-8444-444444444444 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $4.50 of $5 (the issue Griller's sessions only)
+next: send the Chief of Staff [issue-griller→chief-of-staff] #42 budget-80 (help issues); say nothing of it on the issue
+(exit 0)
+$ chantier issues budget 42 --raise    [host=copilot session=sess-chief clock=2026-12-10T10:00:00Z]
+issues budget --raise: #42 is not blocked (a yes is already recorded, or the spend is under its limit): nothing recorded
+(exit 0)

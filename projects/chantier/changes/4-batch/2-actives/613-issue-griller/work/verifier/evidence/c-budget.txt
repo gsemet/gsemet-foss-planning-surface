@@ -1,0 +1,131 @@
+
+## A. unreadable spend (no T3 store): stop as at the limit
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session mcpthread-g1
+(exit 0)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spend not read: the issue Griller's session: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 spend-unread, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+entry: {"session": "mcpthread-g1", "raised": 0, "unread_yes": null, "warned": null}
+$ chantier issues budget 42 --raise    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 limit raised to $10
+next: send the Chief of Staff [issue-griller→chief-of-staff] #42 raised, then answer the comments waiting
+(exit 0)
+entry: {"session": "mcpthread-g1", "raised": 1, "unread_yes": "mcpthread-g1", "warned": null}
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spend not read: the issue Griller's session: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)
+(exit 0)
+$ chantier issues budget 42 --raise    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues budget --raise: #42 is not blocked (a yes is already recorded, or the spend is under its limit): nothing recorded
+(exit 0)
+
+## a later Griller session whose spend is not read asks again
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title --over    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session mcpthread-g2
+(exit 0)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 spend not read: the issue Griller's session: T3 Code's store is not found (T3 Code's user data folder, or CHANTIER_T3CODE_DATA)
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 spend-unread, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+
+## B. T3 Code spend from a prepared store: under 80 %
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session mcpthread-g1
+(exit 0)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $1.01 of $5 (the issue Griller's sessions only)
+(exit 0)
+$ chantier issues budget 42 --raise    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues budget --raise: #42 is not blocked (a yes is already recorded, or the spend is under its limit): nothing recorded
+(exit 0)
+entry: {"session": "mcpthread-g1", "raised": 0, "unread_yes": null, "warned": null}
+
+## 80 %: warns once per limit
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $4.21 of $5 (the issue Griller's sessions only)
+next: send the Chief of Staff [issue-griller→chief-of-staff] #42 budget-80 (help issues); say nothing of it on the issue
+(exit 0)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $4.21 of $5 (the issue Griller's sessions only)
+(exit 0)
+entry: {"session": "mcpthread-g1", "raised": 0, "unread_yes": null, "warned": 5.0}
+
+## 100 %: blocked; raise by the claiming session; a second yes adds nothing
+
+## (the second transcript is a subagent of the same session)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $5.42 of $5 (the issue Griller's sessions only)
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 budget-limit, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+$ chantier issues budget 42 --raise    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 limit raised to $10
+next: send the Chief of Staff [issue-griller→chief-of-staff] #42 raised, then answer the comments waiting
+(exit 0)
+entry: {"session": "mcpthread-g1", "raised": 1, "unread_yes": null, "warned": 5.0}
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g1 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $5.42 of $10 (the issue Griller's sessions only)
+(exit 0)
+$ chantier issues budget 42 --raise    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues budget --raise: #42 is not blocked (a yes is already recorded, or the spend is under its limit): nothing recorded
+(exit 0)
+entry: {"session": "mcpthread-g1", "raised": 1, "unread_yes": null, "warned": 5.0}
+
+## two Griller sessions counted together; --raise run by the Chief of Staff
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title --over    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 claimed by session mcpthread-g2
+(exit 0)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $11.43 of $10 (the issue Griller's sessions only)
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 budget-limit, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+$ chantier issues budget 42 --raise    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 limit raised to $15
+next: send the issue Griller [chief-of-staff→issue-griller] #42 go on (host message-session)
+(exit 0)
+entry: {"session": "mcpthread-g2", "raised": 2, "unread_yes": null, "warned": 5.0}
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $11.43 of $15 (the issue Griller's sessions only)
+(exit 0)
+$ chantier issues --spend    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on since 2026-12-10T10:00:00Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T10:00:00Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller mcpthread-g2 (last answer 2026-12-10T10:00:00Z) spent $11.43 of $15 synced nothing
+(exit 0)
+$ chantier issues    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on since 2026-12-10T10:00:00Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T10:00:00Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller mcpthread-g2 (last answer 2026-12-10T10:00:00Z) synced nothing
+(exit 0)
+
+## configured budget 2, then an invalid one (shipped 5 kept)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 spent $11.43 of $6 (the issue Griller's sessions only)
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 budget-limit, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+$ chantier issues budget 42    [host=t3code session=mcp:thread-g2 clock=2026-12-10T10:00:00Z]
+issues: #42 spend not read: the issue Griller's session: chantier.yaml is not valid, the prices cannot be read
+next: post the blocked comment once (help issues), ask the user in this thread, send the Chief of Staff [issue-griller→chief-of-staff] #42 spend-unread, and answer nothing until the user's yes, here or in the Chief of Staff's chat
+(exit 0)
+$ chantier playbook    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+playbook: the configuration (projects/demo/chantier.yaml) is not valid (1 problems)
+projects/demo/chantier.yaml:4: issues: "budget" is a number of USD above 0, found "-3"
+(exit 2)
