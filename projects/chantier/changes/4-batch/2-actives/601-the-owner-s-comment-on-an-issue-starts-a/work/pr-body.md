@@ -72,7 +72,7 @@ Grade: 2
 - [x] Evidence: before at `511b6e3`, after at `6f71e75` (carried from `bed81cb`): the command flow run in a scratch project with a stand-in `gh`; no live GitHub run
 - [x] Review: approved at `6f71e75` (carried from `bed81cb`)
 - [x] Verified at `6f71e75` (carried from `bed81cb`)
-- [ ] CI green at `6f71e75`
+- [x] CI green at `6f71e75`
 
 </details>
 
