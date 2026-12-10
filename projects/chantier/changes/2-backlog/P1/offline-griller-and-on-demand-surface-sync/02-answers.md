@@ -19,3 +19,9 @@ In a plain session the user starts a Griller; it says it sees no Chief of Staff 
 ## offline-Q4 · How far an isolated Griller goes
 
 « Noter et griller »: it files and grills; the specification waits for a Chief of Staff.
+
+## offline-Q5 · The user refuses the server, or it does not start
+
+« Continuer en local (Recommandé) »: the Griller files and grills anyway, says nothing is published, and a server started later publishes.
+
+Destination: running batch batch-35.
