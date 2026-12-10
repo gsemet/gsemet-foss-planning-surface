@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "title": "note, log, handoff and asks refuse --epoch",
-  "summary": "Steering sessions get usage errors because some commands refuse the `--epoch` others require.",
+  "summary": "note, log, handoff and asks take the shared optional --epoch, so a steering session's calls stop failing with usage errors; a stale number exits 3, none changes nothing.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "5d587e807fb503ea0a758014f02d64ff17e8f6cb3a48437c62e10543490ececd",
+    "03-change-spec.md": "d649507430df04256e95f9e335d2d02f749eff1b787fcd191e9b777e480ca337",
     "intake/request.md": "4e58a4146ae7b200f49fb0d07f4c0858e172288193a33c5f2c6858b0eef4ae54"
   },
-  "summarized": "2026-12-04T11:18:55Z"
+  "summarized": "2026-12-10T11:02:08Z"
 }

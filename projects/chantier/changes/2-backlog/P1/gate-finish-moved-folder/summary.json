@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "gate crashes when the CR folder moves before its last log line",
-  "summary": "`commands/gate.py:_finish` raises FileNotFoundError when a cancel moves the CR folder.",
+  "title": "gate ends cleanly when a cancel moves the CR folder under its last note",
+  "summary": "A cancel moving the CR folder raced gate.py's exists-then-write of its last log note (FileNotFoundError, CR-554). _Gate.note and the log-tail read tolerate a gone log; _finish and _finish_stopped drop the exists checks; lines, exit codes and events unchanged; a unit test pins the race.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "240d3974679505c4ad4675ec5b793414d35bc3e5a21372133d4a14601d213e7c",
+    "03-change-spec.md": "3a426108d1f02fa790ace3db1d894e1ddb38172b305dcf27c263d81a3afbaec7",
     "intake/request.md": "3eb8144e851c6f320d3bdb6b43545117b23505d07d485826316ed0ee774f867a"
   },
-  "summarized": "2026-12-04T11:19:00Z"
+  "summarized": "2026-12-10T11:02:21Z"
 }
