@@ -6,9 +6,6 @@ issues: cost: while listening, the board and this session's watcher stay up with
 issues: 3 of 3 commands its agents run are not allowed by your settings (~/.claude/settings.json, .claude/settings.json, .claude/settings.local.json): gh api repos/o/r/issues/comments/123 (add Bash(gh api repos/*/issues/comments/*), PowerShell(gh api repos/*/issues/comments/*)); gh issue view 7 --repo o/r --json labels,state (add Bash(gh issue view *), PowerShell(gh issue view *)); gh issue comment 7 --repo o/r --body-file work/issue-answ... (add Bash(gh issue comment *), PowerShell(gh issue comment *)); the rules are in C:/demo/b/skills/chantier/references/hosts/claude-code.md, "Allow rules"
 next: on the user's yes, add the allow rules named above (help allow-rules)
 watch: not running: for the Chief of Staff, take the seat first (uvx --from "C:/demo/b" chantier --skill "C:/demo/b/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "C:/demo/b" chantier --skill "C:/demo/b/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/demo/b" chantier --skill "C:/demo/b/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
-   Building chantier @ file:///C:/demo/b
-      Built chantier @ file:///C:/demo/b
-Installed 26 packages in 4.06s
 (exit 0)
 gh calls: ["api", "repos/acme/demo/labels/chantier"]
 ["extension", "list"]
@@ -40,26 +37,19 @@ gh calls: ["api", "--paginate", "repos/acme/demo/labels?per_page=100"]
 ["label", "create", "P4", "--repo", "acme/demo", "--description", "chantier priority", "--color", "c2e0c6"]
 ["extension", "list"]
 
-labels now: {"labels": ["chantier", "P1", "P3", "P2", "P4"], "comments": {}}
+labels now: {"labels": ["chantier", "P1", "P3", "P2", "P4"], "comments": {}, "fail_create": false}
 
-## chantier label missing: the refusal, base and head, nothing written
-$ chantier issues on    [host=claude session=sess-chief build=base]
-issues: listening on acme/demo for someone's /chantier comments on issues labelled chantier, every 5m
-issues: cost: while listening, the board and this session's watcher stay up with no 2 h end; the hub reads GitHub every 5m (one search of the labelled issues changed, plus one read per such issue), with your gh's rate limit; each /chantier comment wakes this session for one turn
-issues: 3 of 3 commands its agents run are not allowed by your settings (~/.claude/settings.json, .claude/settings.json, .claude/settings.local.json): gh api repos/o/r/issues/comments/123 (add Bash(gh api repos/*/issues/comments/*), PowerShell(gh api repos/*/issues/comments/*)); gh issue view 7 --repo o/r --json labels,state (add Bash(gh issue view *), PowerShell(gh issue view *)); gh issue comment 7 --repo o/r --body-file work/issue-answ... (add Bash(gh issue comment *), PowerShell(gh issue comment *)); the rules are in C:/demo/b/skills/chantier/references/hosts/claude-code.md, "Allow rules"
-next: on the user's yes, add the allow rules named above (help allow-rules)
-watch: not running: for the Chief of Staff, take the seat first (uvx --from "C:/demo/b" chantier --skill "C:/demo/b/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "C:/demo/b" chantier --skill "C:/demo/b/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0 --stream; after the user's no, at each user message: uvx --from "C:/demo/b" chantier --skill "C:/demo/b/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
-(exit 0)
+## chantier label missing: refused, nothing written (base reads one label by name, which this stand-in cannot make fail, so head only)
 $ chantier issues on    [host=claude session=sess-chief]
 error: issues on: acme/demo has no label chantier; on the user's yes: chantier issues on --create-label
 (exit 2)
-issues.json exists: True
+issues.json exists: False
 
 ## chantier and every P missing, creation refused by the forge: gh's text verbatim
 $ chantier issues on --create-label    [host=claude session=sess-chief]
 error: HTTP 403: must have admin rights to Repository
 (exit 4)
-issues.json exists: True
+issues.json exists: False
 
 ## all five missing, --create-label
 $ chantier issues on --create-label    [host=claude session=sess-chief]
@@ -102,40 +92,13 @@ issues: cost: while listening, the board and this session's watcher stay up with
 issues: allow rules not checked on this host (t3code; help allow-rules)
 watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
 (exit 0)
-$ chantier playbook    [host=t3code session=mcp:thread-chief]
-playbook: projects/demo/chantier.yaml, valid, host t3code
-offered: not told (pass --offered <provider>/<model>)
-board-griller: agent=board-griller model=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
-coder: agent=coder model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
-conflict-resolver: agent=conflict-resolver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
-cr-driver: agent=cr-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
-debugger: agent=debugger model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra escalation=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
-demo-explorer: agent=demo-explorer model=claude-sonnet-5-5 next=gemini-4-hydrogen, gpt-5.6-luna
-inspector: agent=inspector model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-sol
-investigator: agent=investigator model=claude-sonnet-5-5 next=gemini-4-hydrogen, gpt-5.6-luna
-qa-driver: agent=qa-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
-release-driver: agent=release-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
-retro-critic: agent=retro-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol effort=medium
-spec-critic: agent=spec-critic model=claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol
-spec-writer: agent=spec-writer model=claude-opus-5-5 next=gemini-4-neon, gpt-6.2-astra
-stack-driver: agent=stack-driver model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
-verifier: agent=verifier model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra
-foreman: model=claude-sonnet-5-5 next=gemini-4-carbon, gpt-6.1-terra effort=medium
-long gate: none named in chantier.yaml (long_gate.commands)
-timing: T3 Code subagent: cache TTL 5 min, CI re-runs 1
-timing: T3 Code session: steering wake 30 min, cache TTL 5 min
-timing: T3 Code session: steering wake 30 min is above the cache TTL 5 min: each wake starts cold
-limits: specifying 4, markers 0; batch slots 4
-context: autocompact 300000, maximum 400000
-events: wake every 20s
-retro-critic prompt, first line: chantier retro-critic for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
-spec-critic prompt, first line: chantier spec-critic for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
-spec-writer prompt, first line: chantier spec-writer for the Chief of Staff, in the project C:/demo/s/projects/demo/.repo.
-escalate: coder claude-opus-5-5; conflict-resolver claude-opus-5-5; debugger claude-opus-5-5
-(exit 0)
 $ chantier issues on    [host=t3code session=mcp:thread-chief]
 issues: listening on acme/demo for someone's /chantier comments on issues labelled chantier, every 5m
 issues: cost: while listening, the board and this session's watcher stay up with no 2 h end; the hub reads GitHub every 5m (one search of the labelled issues changed, plus one read per such issue), with your gh's rate limit; each /chantier comment wakes this session for one turn; on T3 Code each issue with a /chantier comment gets its own Griller session, which spends up to $5 before your yes; with no comment it is woken up to 48 times in 24 h (about $2.10 a day, counted in that budget), then ends
 issues: allow rules not checked on this host (t3code; help allow-rules)
 watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
 (exit 0)
+$ chantier playbook    [host=t3code session=mcp:thread-chief]
+playbook: the configuration (projects/demo/chantier.yaml) is not valid (1 problems)
+projects/demo/chantier.yaml:4: issues: "budget" is a number of USD above 0, found "plenty"
+(exit 2)
