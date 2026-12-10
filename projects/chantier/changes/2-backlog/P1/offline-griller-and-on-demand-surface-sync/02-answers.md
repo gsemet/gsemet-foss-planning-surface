@@ -27,3 +27,19 @@ In a plain session the user starts a Griller; it says it sees no Chief of Staff 
 Destination: running batch batch-35.
 
 Spec critic: yes (it changes what the CLI refuses and writes, and a host behaviour); after the writer's next run.
+
+## offline-Q6 · Publishing after each answer: every Griller? (asked again)
+
+« Griller sans Cos ne fini pas par une spec » (repeats Q4; the question asked is still open).
+
+## offline-Q7 · What the Griller's watcher tells
+
+« L'essentiel »: publication problems, the take-over by a Chief of Staff, and its own end.
+
+## offline-Q8 · A host that runs the board but not the watcher
+
+« Continuer en local »: it writes without publishing, as the specification proposes.
+
+## offline-Q9 · A live Chief of Staff whose watcher the user declined
+
+« Comme aujourd'hui »: the Griller records nothing.

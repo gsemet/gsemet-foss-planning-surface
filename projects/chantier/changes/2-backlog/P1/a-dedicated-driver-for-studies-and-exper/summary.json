@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "A study Driver: studies and experiments that open no PR",
+  "summary": "Specified, 4 open questions. A spec line kind: study makes take start a new study-driver: throwaway detached worktree, no children or rounds, report 04-study-report.md, --no-pr hand-back; the CoS offers a retro-critic review on a priced model, then files kept findings.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f285996e604d179b12eaf029b56d0ceb60eea5e831c0ad1e04eb41076dc6e35e",
+    "03-change-spec.md": "59c0702f2b6bbeebc1df0610f9e1f4e5bb8fe819f9a7ddd68174178602e75c51",
+    "intake/request.md": "31bdb96ca339246c626a5051ddba3afdb1753ba05a840eae01cc4982d78080b0"
+  },
+  "summarized": "2026-12-10T10:37:07Z"
+}

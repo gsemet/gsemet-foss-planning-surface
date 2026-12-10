@@ -25,3 +25,10 @@ The owner, 2026-12-10, verbatim: « Le cos demande à l'utilisateur s'il faut re
 The Chief of Staff asks the user whether another model reviews the report, offering for instance Opus, Gemini Neon or Fable with their cost.
 
 Destination: running batch batch-35.
+
+## Chief of Staff's settlements of the writer's open questions (implementation detail, not the owner's words)
+
+1. Default models: the same lists as the QA Driver, as the specification proposes.
+2. A model further down the retro critic's list: the owner's pick at the ask is the yes for that model and that review; pass it by `--offered` limited to that model, with no new option.
+3. Long gate: in-process tests; add no scenario case unless one is needed to cover a refusal.
+4. CR-580: moot, it already ended done in batch-34.
