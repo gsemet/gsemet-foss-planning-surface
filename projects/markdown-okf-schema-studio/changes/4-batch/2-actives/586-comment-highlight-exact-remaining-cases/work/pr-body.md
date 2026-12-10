@@ -10,28 +10,28 @@ The highlight now covers only the selected passage in these cases:
 
 | Where the selection is | Before | After |
 | --- | --- | --- |
-| Words of a footnote definition, also in a quote or an alert (not a selection from its first character) | whole block | exact |
-| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole block | exact, except words under a heading inside the item, or where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, under a block of raw HTML, or a later line starts like a numbered item (`2019. was good`) |
+| Words of a footnote definition, also in a quote, an alert, a note or a list item (not a selection from its first character) | a badge at top level, the words that refer to the footnote in a container | exact |
+| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole list at top level or in a quote (already exact in a note or an alert) | exact, except (for a selection on the page) words under a heading inside the item, or where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, under a block of raw HTML, or a later line starts like a numbered item (`2019. was good`) |
+| A paragraph that breaks `$…$` math or a `{code}` role over two lines | whole paragraph | exact |
 | A table without outer pipes, or inside a quote or an alert | whole block | exact |
-| A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
+| A paragraph directly followed by `$$` math | whole block | exact, except, for a selection on the page, in the first paragraph of a definition in a definition list |
 | A heading indented four spaces after a list item | whole block | exact |
 | A block ending in a literal backslash | whole block | exact, unless the selection ends on the backslash |
-| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | whole block, or 14px of extra space under the image | exact, no extra space; whole block or a badge in some forms, such as the tag right under `[^1]: first` or a raw HTML block |
-| A reference link written `[URL]` that has a definition | whole paragraph | exact |
+| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | exact, except: the other tab highlighted in a tab item, about 15px of space under the image right under an HTML comment, and a moved comment in an alert after a fenced code block taking the alert from its first line | exact, no extra space, except the known limits: whole container, a badge, or (a moved comment after raw HTML and a blank line) a badge and about 15px of space |
+| A reference link written `[URL]` that has a definition, inside a sentence | whole paragraph | exact |
 
 The remaining limits are listed under "Known limits" in
 [the review comments page](https://github.com/gsemet/markdown-okf-schema-studio/blob/41ddfae0dc986cf48c5d1f23e6fc240e43bab63c/docs/user/review-comments.md).
 
 ## Known gaps
 
-- A passage that is only an `<img>` tag closing a note, dropdown or card still takes the whole block after a table, a `***` rule, a `%` comment, a `(target)=` line or a `$$` block and a blank line. The previous release does the same, and the documented limits do not list it.
-- Two footnote definition forms followed by an `<img>` tag still widen or lose the highlight. They are a definition holding a heading and one ending in an indented code fence or a rule; the previous release does the same.
-
-- "Copy as Markdown" of words under a heading that opens a tight list item (`- ## Title`, then words) copies the heading line instead of the words; the previous release does the same.
+- A passage that starts on an `<img>` tag closing a note, dropdown, card or tab item can still take the directive from its start, for example after a table, a `***` rule or `$$` math. The previous release does the same; the known limits give the full list.
+- An `<img>` tag right under a footnote definition still widens or loses the highlight in several forms, such as a one-token or heading definition. The previous release does the same; the known limits list them.
+- "Copy as Markdown" still copies more than the selection in two cases, as the previous release does: words under a heading that opens a tight list item copy the heading with its list marker, and a selection in the first paragraph of a definition that `$$` math follows with no blank line copies the whole definition list. The settings page lists both.
 
 ## Autonomous decisions
 
-- Where an exact marker would add space under an image or drop the marker, the comment takes the whole block, as before.
+- Where an exact marker would add space under an image or drop the marker, the comment takes the whole block, as before; after a block of raw HTML and a blank line, a moved comment on the tag alone shows a badge and the image keeps about 15px of space (a known limit).
 
 ## Changes
 

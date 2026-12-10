@@ -50,7 +50,7 @@ Screenshots: provisional, added once taken at the pushed head.
 
 ## Known gaps
 
-- When the target of an earlier thread overlaps the open one, the grips sit at the ends of the part of the open thread's highlight that shows.
+- When the target of an earlier thread covers all of the open thread's passage, the open thread shows only its badge while its grips stand in the code at the ends of its target.
 
 ## Blast radius
 
