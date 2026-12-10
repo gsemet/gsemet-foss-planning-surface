@@ -62,9 +62,9 @@ Grade: 1
 - [x] Changed tests: each fails on the previous test code under the forced delay and passes after
 - [x] Requirements: no behaviour change
 - [x] Changelog: no user-facing change
-- [x] Local gates: `just check` pass, `just ci-viewer-graph` pass (25 tests, 0 skipped)
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: `just check` pass, `just ci-viewer-graph` pass (25 tests, 0 skipped), `just preflight` pass on Windows (static and security stages)
+- [x] Review at 200aedf
+- [x] CI green at 200aedf: the Windows static job was run again once, after its runner stopped partway with no log
 
 ## Autonomous decisions
 

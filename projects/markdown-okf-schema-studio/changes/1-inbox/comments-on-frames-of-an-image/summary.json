@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Comment one or several frames drawn on an image",
-  "summary": "Spec revised from the answers: frames drawn on an image as an overlay, stored in native pixels in an image <target>, stacked on CR-589; create, show and Target not found only (moving goes to the next CR). 4 questions open: smaller replaced picture, drag on a frame, StRS path step, decimals.",
+  "summary": "Spec revised after the critic: frames drawn on an image or inline SVG as an overlay, native coordinates in an image <target>; create, show, Target not found; edit mode, widened markers, smaller picture settled. Stack: CR-589, this, frames move, text edges. 2 questions: inline SVG identity and units.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "a71e088de9182c6abe94b9673d7360bfdce04a1ca2ff6ba8709a8985d3f8cb58",
-    "03-change-spec.md": "5ea269fe3c3e77c2b157027b3c97546e1713324052bd6c5f294381ad745e299c",
+    "02-answers.md": "d145bb290eee3048e56cfb67c4e79af9b7677123a5a86c1e33a647ef506debd9",
+    "03-change-spec.md": "a5f65ef312ebcdee11abf6d7e285c36868c67a444696065888748cae0cb47d87",
     "intake/request.md": "7304d62c3b3812e9e2112e9f61dd583fc39d920f72347b57c7754de28b20f8d4"
   },
-  "summarized": "2026-12-10T13:03:26Z"
+  "summarized": "2026-12-10T13:10:27Z"
 }

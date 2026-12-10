@@ -123,3 +123,25 @@ empty.
 - The three `Wording:` lines of section 6 are applied in the posted body.
 
 VERIFIED
+
+## 8. Description pass after the Known gaps edit (508a751) - PASS
+
+Short pass on the posted description alone, no test or probe run.
+
+- Head: `gh pr view 617 --json headRefOid,state,baseRefName`: 508a751f17884492474d59189fb65dfeede16a33,
+  OPEN, main; `git rev-parse HEAD` in the worktree the same, `git status --porcelain` empty.
+- Only change since section 7: `userContentEdits` of PR 617, edit 2026-12-10T12:55:51Z diffed with
+  13:09:39Z: one line, the Known gaps bullet, "not diagnosed" -> "both read as timing races under load
+  that this change cannot cause". The rest is carried from 508a751 section 7: same head, same text.
+- "timing races under load": `work/debugger/diagnosis.md` and `evidence/long-gate-flakes.txt`.
+  `parallel`: lease held 3 s, `next` read it as expired; `surface-board`: watcher's forge check told
+  two merges before the record held them. Worded as a reading ("read as"): the diagnosis reproduces
+  the mechanisms (its probe), not the load; its output was not re-run here.
+- "that this change cannot cause": `git diff --stat origin/main...HEAD`:
+  `test_board_griller.py | 7 +++++--` (1 file); `git grep -nE "test_board_griller|pytest" HEAD --
+  scenario/run_scenario.py`: comment lines only, so the scenario neither runs nor imports the file.
+- Check names and counts: `work/gates/20261210-123131.log` (head 055f277): `FAIL surface-board
+  (github): 400/401`, `FAIL parallel (github): 324/325`.
+- CI box: `gh pr checks 617`: 8 of 8 pass, run 48545421909.
+
+VERIFIED
