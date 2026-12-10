@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Move or set the target of a comment on a code block",
-  "summary": "Specified, part 2 of 2, stacked on comments-on-a-passage-of-a-code-block: grips on a code target's highlight while its popover is open; Set target for a lost, whole-block or in-list/admonition thread; only <target> written, one undo; REVIEW-003 gains 'or moves its target'. 1 open question.",
+  "summary": "Specified, part 2 of 2, stacked on CR-588: grips on a code target's highlight while its popover is open (code block on its own); Set target for any targeted thread, a whole-block thread or code in a container; only <target> written, one undo; REVIEW-003 gains 'or moves its target'. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "4f1ec57b7ff9dc875ef5f1119052bc138ca6bdbffce539eeabb626ff50767cf8",
-    "03-change-spec.md": "4926d57d43d0b336a3402bd60e28b79345d9d954261c07ced2ea09fa5e1bd1fc",
+    "02-answers.md": "04a523d85eb448acffe4b384434647de21244842be2851c728bae632a4d4fb46",
+    "03-change-spec.md": "eca124ed058ce3e4eda3225e168e312a0a3e96757d314834b16c21bc0f92e4d3",
     "intake/request.md": "95346e97ce6ca634052ab28972b2b3335eef0e119a8164fce4392814c2439b0f"
   },
-  "summarized": "2026-12-10T12:01:51Z"
+  "summarized": "2026-12-10T12:25:40Z"
 }

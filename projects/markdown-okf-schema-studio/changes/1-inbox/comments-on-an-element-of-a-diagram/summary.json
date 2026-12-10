@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Comment an element of a diagram",
+  "summary": "Specified with 9 open questions: comment a box or arrow of a drawn diagram; markers around the block, a <target kind=diagram> names the element by id, text and source position; Target not found as for code. Kinds, picking, order of search and moving the target await answers.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "857a7b92fc5826bcaf852fe857752074ad65de63f44e8d0a8dcadd6f5864d548",
+    "03-change-spec.md": "4605f9d14856c076a68db23b8c95ed5a39ca25b38340b1d834b9ba957d7cc58b",
+    "intake/request.md": "bb3332ab80b36556f2d8d5d6684ed83d5cd729c8ca5dcf1eaa719f34a892546a"
+  },
+  "summarized": "2026-12-10T12:23:43Z"
+}

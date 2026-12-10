@@ -15,6 +15,7 @@ Grade: 1
 ## Known gaps
 
 - **UNVERIFIED:** the `just check` jobs on ubuntu, macOS and Windows.
+- **UNVERIFIED:** a local `just scenario` run on Windows at `055f277` (before the rebase) did not end (stopped after 30 minutes); two of the scenarios it had finished reported one failed check each (`surface-board` 400/401, `parallel` 324/325), not diagnosed. The scenario does not run the unit tests, the only thing this PR changes.
 
 <details>
 <summary>Details</summary>
@@ -33,10 +34,10 @@ None for users; developers lose one source of CI re-runs.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): with a temporary `time.sleep(1.0)` in the stand-in's move, the case failed before the change and passed after it, 20 times in a row on Windows.
-- [ ] Local gates at `055f277`: `just check-changed origin/main` (run on the diff before its commit): lint clean, 257 passed in 21 of 222 test files, release notes ok
-- [ ] Evidence: before at `511b6e3`, after at `055f277`
-- [x] Review: approved at `055f277`
+- [x] New or changed tests (they fail on the previous code): with a temporary `time.sleep(1.0)` in the stand-in's move, the case failed before the change and passed after it, 20 times in a row on Windows.
+- [x] Local gates at `508a751` (carried from `055f277`): `just check-changed origin/main` (run on the diff before its commit): lint clean, 257 passed in 21 of 222 test files, release notes ok. A local `just scenario` run on Windows was stopped by a time limit before it ended
+- [x] Evidence: before at `511b6e3`, after at `508a751` (carried from `055f277`)
+- [x] Review: approved at `508a751` (carried from `055f277`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

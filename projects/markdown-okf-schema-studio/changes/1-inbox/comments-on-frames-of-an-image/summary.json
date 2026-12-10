@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Comment one or several frames drawn on an image",
+  "summary": "Specification written: an image target (rank, src, frames in percent) in the thread block, stacked on CR-588's format; drawing, showing, moving frames and Target not found. 11 behaviour questions open for the Chief of Staff (gesture, not-found rule, split, StRS-003).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "1cda17b9ca93e0989e45f65a0f21d45ac974d62e8aa14d89ae6278e3091b5d40",
+    "03-change-spec.md": "76127366dea04b97bb79ce9c5995f22b42e9cc4f6f1527956bc805aef962d2f2",
+    "intake/request.md": "7304d62c3b3812e9e2112e9f61dd583fc39d920f72347b57c7754de28b20f8d4"
+  },
+  "summarized": "2026-12-10T12:25:03Z"
+}
