@@ -30,6 +30,7 @@ Grade: 1
 
 - No live Griller agent session was run with the server stopped: the flow is covered by tests and by the scenario's commands.
 - A seat whose session cannot be told alive is handled by the card (ask the user once); no host behaviour is claimed or tested.
+- The board's Griller is allowed `summary set` with any trailing text, so, if its writer stopped during a run, the model could add `--unpublished`; the server itself never passes it.
 - The server a Griller starts, its watcher and the take-over by a Chief of Staff are not part of this change.
 
 <details>
@@ -58,9 +59,9 @@ A Griller on a machine with no server now records its work. `writer:` and `acces
 ## Test plan
 
 - [ ] New or changed tests (writer commands, writer cycle, access, writer lines, help topics, brief sizes) and a scenario step: file with no server, then start one
-- [ ] Local gates: None yet
-- [ ] Evidence: before at `bd9f403`, after at the PR head
-- [ ] Review
+- [x] Local gates at `76f91c2`: `just check-changed origin/main`: 1004 passed, 38 skipped
+- [ ] Evidence: before at `232d91e`, after at `76f91c2`
+- [x] Review: approved at `76f91c2`
 - [ ] Verified
 - [ ] CI green
 
