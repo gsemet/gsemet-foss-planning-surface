@@ -15,6 +15,8 @@ kind: study ─► joins as study ─► take: study Driver ─► 04-study-repo
                        review? (user picks a model or none) ◄─┘ ─► order accept ─► findings filed
 ```
 
+Proved at `f2d87b8` through the CLI on a scratch project: the join as a study, the refusals, the study Driver's brief, the no-PR hand-back and acceptance, the reviewer's brief and the stack and series order.
+
 ## Blast radius
 
 Several features share the changed code (CR joining, stack ordering, hand-back, brief, host rows). A plain revert restores the previous behaviour; a batch already holding a study would need its kind handled by the reverted CLI.
@@ -28,12 +30,13 @@ Grade: 2
 - The CR-folder lookup moved out of `brief.py` into `commands/brief_folder.py` to keep the file under the size limit.
 - Brief and help-topic size figures are raised to take the new text.
 - The study Driver ships with the QA Driver's model lists, and the study reviewer with the retro critic's.
-- Where a host cannot choose a model at the start (all but T3 Code), the review ask offers only the list's first model, or no review.
+- On a host where `--offered` is refused (all but T3 Code), the review ask offers only the list's first model, or no review.
 
 ## Known gaps
 
 - **UNVERIFIED:** no real run on a host. The start rows of the study Driver and the study reviewer are marked untested; the first study taken in a batch proves them.
 - No scenario step for a study: the refusals are covered by in-process tests.
+- The local run of the long gate on Windows did not run at this head: the change on top of the stack owes it; `just scenario` ran in CI on Linux only.
 - In a series batch, a CR declared `after` a parked or held study makes the CRs above it wait too, where a parked code change would be passed over.
 
 <details>
@@ -63,10 +66,10 @@ Grade: 2
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates: None: the PR's CI is the pre-push gate
-- [ ] Evidence: in-process tests only; there is no previous behaviour to compare for a new role
+- [x] Evidence: after at `f2d87b8`, in-process tests and a CLI run on a scratch project; there is no before, the roles being new
 - [x] Review: approved at `f2d87b8`
-- [ ] Verified at `f2d87b8`
-- [ ] CI green at `f2d87b8`
+- [x] Verified at `f2d87b8`
+- [x] CI green at `f2d87b8`
 
 </details>
 
