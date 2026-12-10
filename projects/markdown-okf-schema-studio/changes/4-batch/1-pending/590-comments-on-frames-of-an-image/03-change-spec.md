@@ -450,12 +450,4 @@ broken input (a `<target>` that cannot be read), named as such.
 
 ## Questions for the Chief of Staff
 
-1. An inline SVG picture has no address, so `src` cannot tell whether it is still the one the
-   frames were drawn on. Proposed: its target writes `picture="svg"` in place of `src`, and it is
-   found when the picture of that rank between the markers is an inline SVG picture; an edit of the
-   SVG's text keeps its frames, as a file replaced under the same address does (decision 10). Or
-   should a change of its text (or of its `viewBox`) make the target not found?
-2. Frames on an inline SVG picture are "in the picture's own units" (image-comments-Q12). Proposed:
-   measured from the top-left corner of its `viewBox`, so `x` and `y` stay 0 or more even when the
-   `viewBox` starts at negative values. Or the SVG's raw user coordinates, which can be negative
-   (then `x` and `y` lose their "0 or more" rule for this kind)?
+None. Settled: both points are taken as proposed above.
