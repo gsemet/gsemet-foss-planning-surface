@@ -117,3 +117,40 @@ CR-588's lines, both kept.
 Wording: Impacts: "Older versions of the extension are unaffected by a moved target: the file format does not change." -> "Moving a target does not change the file format. Version 1.16.0 shows a thread with a target as orphaned, including a thread that gains its first target through \"Set target\"."
 
 VERIFIED
+
+## 12. Description pass on the posted body (12537e6)
+
+Scope: the description of PR #676 only, as posted after the wording line above was applied. Claims 1 to 11
+stand at the same head.
+
+- `gh pr view 676 --json headRefOid,mergeable,mergeStateStatus,isDraft` -> `12537e65...`, `MERGEABLE`,
+  `CLEAN`, draft.
+- Wording line: the second Impacts bullet is now the replacement text, word for word. `git tag
+  --sort=-v:refname` -> `v1.16.0` first; the claim about it is proved in claim 11.
+- Render: `body_html` (`scratch/body-676-12537e6-posted.html`): Summary, Deliverables, Changes, Impacts,
+  Autonomous decisions, Known gaps, Blast radius, Test plan; 2 tables, 6 images, 6 checked boxes. The mermaid
+  block is identical to the one validated earlier (`verifier/body-diagram/tiers/strs/pr-676.md`, compared by
+  shell string equality -> `mermaid identical`).
+- Against the diff: `git diff --stat origin/main...HEAD` (51 files), user doc, glossary, requirement log and
+  core diffs read; every Deliverables and Changes statement matches (one under-qualified table label, below).
+- Marks: grep of the body for `STALE|UNVERIFIED|CR[- ]?[0-9]{3}|batch|round|2-actives|\.agents/changes|Fixes #`
+  matched only the word "Around" of the table. `grep -niE issue intake/request.md STATUS.json` -> no line.
+- Decisions: the three listed are in `02-answers.md` (29, 30) and the round 1 coder note. Answers 31 and 32
+  are not listed: 31 is the refusal bullet under Changes; 32 keeps the existing draft behaviour under the
+  user's answer 15. None invented, none judged dropped. Known gap: claim 3.
+- Boxes: tests claim 7; requirements claim 8; changelog claim 9; local gates `work/preflight.log` line 41
+  `check: passed`, line 320 `security-scan: passed for commit 12537e65...`, line 322 the skipped stages;
+  Review: log note "r5 approved at d21a4d4..., committed as 12537e65..."; CI: `gh pr checks 676` -> checks,
+  report, security, static, static-windows, viewer-graph, visual 1 to 4, visual-scope pass, none failing;
+  `gh run view 48656629088` -> headSha `12537e65...`, success (integration 1 to 3, acceptance, perf,
+  stress 1 and 2 included).
+- Images: for the six, `git hash-object` of `verifier/evidence/*.png` equals the hash of the bytes `curl`
+  gets from each posted URL; each URL -> `200 image/png`. All six opened: made-up author name, no username,
+  no home folder.
+
+Wording: Deliverables: "Around the code block itself, with a target" -> "Around the code block itself, with a passage that is still found"
+Wording: Deliverables: "Around the code block itself, without a target" -> "Around the code block itself, without a target, or with a passage no longer found"
+
+(A passage no longer found has no highlight, so no grips: claim 3.)
+
+VERIFIED

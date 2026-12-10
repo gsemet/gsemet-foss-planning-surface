@@ -20,8 +20,8 @@ sequenceDiagram
 
 | Where the thread's markers are | Grips | Set target |
 | --- | --- | --- |
-| Around the code block itself, with a target | yes | yes |
-| Around the code block itself, without a target | no (nothing to drag) | yes |
+| Around the code block itself, with a passage that is still found | yes | yes |
+| Around the code block itself, without a target, or with a passage no longer found | no (nothing to drag) | yes |
 | Inside a list, admonition or quote, around the code, with or without a target | no | yes |
 | Around a list, admonition, quote or other directive holding code, with a target | no | yes, in any of its code blocks |
 | Around such a container, without a target | no | no |

@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Performance analysis on very complex documents",
-  "summary": "Study grilled 2026-12-10, for batch-14; specification being written. Report and scripts stay in its folder; performance-report-and-tools brings them into the repository.",
+  "summary": "Study specified 2026-12-10 for batch-14: real-window latency, CPU and memory on generated complex documents (4 sizes, 3 variants) at one named commit, profiles for each figure over threshold, backlog perf items re-checked. Report and experiments/ stay in its folder; 4 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "a6e011e5d1166b24eb839f0e86a8d1c1d971d3403b312250050057b086283819",
     "02-answers.md": "07558193207b7588e7c72c234f6a7f3e2fdfbcc489064538a3693afabe3b4daf",
+    "03-change-spec.md": "75540f0c5dbabb10e9b9a001ff600003449ee17c331871e6f5088aa64e953de1",
     "intake/request.md": "fcbc3ea88dea1908f628a208cc759212fcaa74a88567c140dc237ce289ecf3f0"
   },
-  "summarized": "2026-12-10T22:15:11Z"
+  "summarized": "2026-12-10T22:17:30Z"
 }
