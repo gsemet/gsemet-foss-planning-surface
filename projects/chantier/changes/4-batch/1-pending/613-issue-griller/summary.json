@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Issue Griller per listened issue, its budget, P label and state comment",
+  "summary": "Specified (B and C, after CR-601), T3 Code only: one issue Griller session per listened issue, 24 h claim, 5 USD budget with idle wakes counted; 80 % warning in the chat; raise asked in both chats, one yes recorded once; blocked comment with no money; P1-P4 label and state comment. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "44cb7ae322711aaaa609bc54e278bcbc6e2a371ba6cd8c3f68cf4310a67e6f8b",
+    "02-answers.md": "f4424e69cf1786c4adbc467618ce8f5a20cee5b0b3890e1de0a1af859a436391",
+    "03-change-spec.md": "1f4c0b1c820e595391212fb9f7213b84572851ec8d7a386b61257480f1a7b1b9",
+    "intake/merged-issue-sync.md": "68024687b35b6cb2b6f3a88978986624334de1e740ade26e54a5ce1216bb417d",
+    "intake/request.md": "fd7140f21187351b6e3a4016b8964145cac9d2de39efdb2160610d88fefe9fdb"
+  },
+  "summarized": "2026-12-10T11:53:14Z"
+}

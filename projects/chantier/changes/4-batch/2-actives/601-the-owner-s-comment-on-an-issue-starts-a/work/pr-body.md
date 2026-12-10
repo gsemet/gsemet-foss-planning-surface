@@ -34,6 +34,8 @@ Grade: 2
 - An `issues` key that is not a mapping is refused by code that no test covers.
 - The read cursor is the local clock and GitHub filters on its own: a local clock running ahead can skip a comment written just after a read.
 
+- Some secondary texts still leave out the new reads and calls: the CLI's forge-call lists in `concepts.md` and `CONTRIBUTING.md`, the hub's description in `docs/surface-server-texts.md` and its diagram, the watcher's 2 h end in `docs/web-board.md`, and the ignored files list in `docs/planning-folder.md`.
+
 <details>
 <summary>Details</summary>
 
@@ -65,12 +67,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (the new test files cover code that did not exist before)
+- [x] Local gates at `bed81cb`: `just check-changed origin/main` passed on this content; the PR's CI is the pre-push gate
+- [ ] Evidence: before at `511b6e3`, after at `bed81cb`: in-process tests only, no live GitHub run
+- [x] Review: approved at `bed81cb`
+- [ ] Verified at `bed81cb`
+- [ ] CI green at `bed81cb`
 
 </details>
 

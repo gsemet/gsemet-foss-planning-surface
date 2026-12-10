@@ -15,9 +15,9 @@ Grade: 1
 
 ## Known gaps
 
-- Other writes to the gate log (the command line written before each command, the lock's waiting note) are unchanged: they run before a command starts, or only after one succeeded.
+- The run's other writes to its log (the command line written before each command, the lock's waiting note) are unchanged: they run before a command starts, or only after one succeeded.
 - The `log <path>` line still names the path where the run started, not where the log moved.
-- The end-to-end scenario ran on Linux only (CI); the other checks ran on Linux, macOS and Windows.
+- The end-to-end scenario ran on Linux only (CI); the repository checks ran on Linux, macOS and Windows, the eval dry run on Linux and Windows.
 
 <details>
 <summary>Details</summary>
