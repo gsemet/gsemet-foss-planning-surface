@@ -35,7 +35,7 @@ Grade: 2
 ## Changes
 
 - `commands/crs.py`, `commands/carry.py`: compute the changes a carry crosses and record `gate_across` or `gate_across_unread` on the `carry` and `handback` events.
-- `status/gate.py` and its readers (`ready_line.py`, `advice.py`, `due.py`, `judge_words.py`, `steps.py`, `commands/facts.py`): one view of "run owed".
+- `status/gate.py` and its readers (`ready_line.py`, `advice.py`, `due.py`, `judge_words.py`, `steps.py`, `commands/facts.py`, `commands/facts_gate.py`): one view of "run owed".
 - `commands/judge.py`, `commands/driver.py`: the `--no-gate` reminder and clause.
 - Cards, `docs/gates.md`, the web board's gate model and strings, tests and the scenario.
 
@@ -55,12 +55,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `9c1d894`: before the push, none: the PR's CI is the pre-push gate. The local long gate has not run yet.
+- [ ] Evidence: before at `232d91e`, after at `9c1d894` (web board screenshots)
+- [x] Review: approved at `9c1d894`
+- [ ] Verified at `9c1d894`
+- [ ] CI green at `9c1d894`
 
 </details>
 
