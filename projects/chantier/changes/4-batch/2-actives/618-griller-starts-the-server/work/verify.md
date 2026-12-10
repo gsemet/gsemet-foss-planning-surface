@@ -153,7 +153,20 @@ the Griller. The structure tests of the same file (`test_only_the_watcher_row_is
   say it once per episode.
 - The conflict line the Griller receives is addressed "for the Chief of Staff".
 
-Wording: Autonomous decisions: "The two size limits on the cards' total text are raised for the new text." -> "The two size limits on the cards' total text, and the size limit of the Griller's brief, are raised for the new text."
-Wording: Test plan: "4254 passed, 39 skipped (at the same tree)" -> "4254 passed, 39 skipped"
+## 8. Description pass on the posted body (judged at af4b818)
+
+- `gh pr view 642 --json headRefOid,body,title,baseRefName`: head `af4b81835e824027caef39d64289c1916acded94`,
+  base `main`, draft. The body piped to `diff --strip-trailing-cr - work/pr-body.md` differs by one
+  trailing empty line only.
+- It renders: headings, lists, one closed code fence, one `<details>` fold with its blank lines; no image,
+  no empty section, no `STALE` mark, no path or username.
+- The two wording lines of the first pass are applied ("and the size limit of the Griller's brief";
+  "4254 passed, 39 skipped"). The other claims are those of claim 7, at the same head.
+- "CI green" box, `gh pr checks 642`: `just check` ubuntu, windows 1/2 and 2/2, macOS 1/2,
+  `just eval-dry-run` ubuntu and windows, `just scenario (ubuntu-latest)`: pass;
+  `just check (macos-latest, 2/2)`: pending, as the box says. `AGENTS.md`: macOS never fails the run.
+- "Review" box: `log CR-618` holds `move d1e0944..08f2999 (conflict) inspector approved at
+  08f2999dfa60...`; `git rev-parse "08f2999^{tree}" "af4b818^{tree}"` prints
+  `1e3aa211341253f8117e3cbdd1e87f423e02c4b2` twice.
 
 VERIFIED
