@@ -50,11 +50,11 @@ A release agent pushes and opens the version PR without stopping, and replaces a
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `643b9c0`: pending
-- [ ] Evidence: before at `e2e8b08`, after at `643b9c0`
-- [x] Review: approved at `643b9c0`
-- [ ] Verified at `643b9c0`
-- [ ] CI green at `643b9c0`
+- [ ] Local gates at `40dbe1b`: pending
+- [ ] Evidence: before at `e2e8b08`, after at `40dbe1b`
+- [x] Review: approved at `40dbe1b`
+- [ ] Verified at `40dbe1b`
+- [ ] CI green at `40dbe1b`
 
 </details>
 
