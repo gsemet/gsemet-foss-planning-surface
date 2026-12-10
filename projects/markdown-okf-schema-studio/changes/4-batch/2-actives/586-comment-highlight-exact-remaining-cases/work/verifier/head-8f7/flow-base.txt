@@ -1,0 +1,17 @@
+code-top: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-after-math-para: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-in-note: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-in-quote: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-in-tight-item: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-in-footnote: error=TimeoutError: page.click: Timeout 5000ms exceeded.
+code-under-indented-heading: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-then-img-in-note: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+code-after-backslash: sel="42" target={"block":1,"text":"42"} ok=[[true,null]] hl=["42 @pre"] badges=0 codeUnchanged=true
+two-same-blocks-second: sel="answer" target={"block":1,"text":"answer"} ok=[[true,null]] hl=["answer @pre"] badges=0 codeUnchanged=true
+prose-tight-item: sel="second" target=undefined ok=[[true,null]] hl=["first words here\nand second line","two"] badges=0 codeUnchanged=true
+prose-footnote: sel="first" target=undefined ok=[[true,null]] hl=[] badges=1 codeUnchanged=true
+prose-quoted-table: sel="two" target=undefined ok=[[true,null]] hl=["alpha","bravo","one","two"] badges=0 codeUnchanged=true
+prose-before-math: sel="words" target=undefined ok=[[true,null]] hl=["plain words"] badges=0 codeUnchanged=true
+prose-indented-heading: sel="title" target=undefined ok=[[true,null]] hl=["item","Head title"] badges=0 codeUnchanged=true
+prose-backslash: sel="plain" target=undefined ok=[[true,null]] hl=["some plain words here\\"] badges=0 codeUnchanged=true
+prose-beside-code: sel="please" target=undefined ok=[[true,null]] hl=["run ","just check"," now please","two"] badges=0 codeUnchanged=true

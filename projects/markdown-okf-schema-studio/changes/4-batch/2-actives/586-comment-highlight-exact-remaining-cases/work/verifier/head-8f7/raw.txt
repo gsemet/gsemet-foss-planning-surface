@@ -1,0 +1,18 @@
+raw-to-img-note-blank: sel="raw\n" hl=["words first","raw","<img>"] badges=0 h=143.34->144.95
+raw-to-img-note: sel="raw\n" hl=["words first","raw","<img>"] badges=0 h=143.34->144.95
+raw-to-img-top: sel="raw\n" hl=["raw","<img>"] badges=0
+raw-to-img-item-blank: sel="raw\n" hl=["words first","raw","<img>"] badges=0
+last-letter-to-img-note: sel="te\n\nwords first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+linkdef-last-letter: sel="te\n\nwords first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-two-word-fn: sel="first note " hl=["words first","Footnotes","first note","<img>"] badges=0 h=84.56->84.56
+img-top-two-word-fn: sel="note " hl=["note","<img>"] badges=0
+bold-dollars: sel="words" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+footnote-last-word-note: sel="note" hl=["note"] badges=0
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11160.0464

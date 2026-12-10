@@ -1,0 +1,24 @@
+Long gate `just scenario` on Windows, run 20261210-212732-52384, head 322f6b5, and the probes of
+work/debugger/probe.py (2026-12-10).
+
+== gate, surface-board 402/404 (896.4 s)
+FAIL A's watcher, its batch paused, ends on the board's line, with the restart of its batch:
+     2 expected lines (board wrote, cursor --after 18) plus watch: forge check: CR-102, CR-103, CR-105
+FAIL seatless_griller ran to the end: KeyError: 'seatless_griller'
+timing row: | seatless_griller | 0.0 | 0 |
+
+== probe cases (head)
+in UNITS but not in CASES: [('surface-board', 'seatless_griller')]
+def seatless_griller exists: True
+
+== probe unit seatless_griller (head, as committed)
+FAIL seatless_griller ran to the end: KeyError: 'seatless_griller'
+checks 2, passed 1
+
+== probe unit --register restart_board seatless_griller one_board (head, entry added in memory)
+checks 20, passed 20, failed [], 62.3 s
+
+== probe net, head 322f6b5 (batch-35-CR-618)
+lines told after all three are recorded: 3 (watch: forge check: CR-102, CR-103, CR-105)
+== probe net, base 08eb53e4 (batch-35-CR-610)
+lines told after all three are recorded: 3 (watch: forge check: CR-102, CR-103, CR-105)

@@ -1,0 +1,27 @@
+{
+ "item-chip-word": {
+  "source": "- alpha\n  <!-- bravo -->\n  charlie\n- delta\n",
+  "selected": "bravo",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ },
+ "item-chip-to-after": {
+  "source": "- alpha\n  <!-- bravo -->\n  charlie\n- delta\n",
+  "selected": "bravo\ncharlie",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ },
+ "para-chip-word": {
+  "source": "alpha\n<!-- bravo -->\ncharlie\n",
+  "selected": "bravo",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ },
+ "loose-chip-word": {
+  "source": "- alpha\n  <!-- bravo -->\n  charlie\n\n- delta\n",
+  "selected": "bravo",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ },
+ "oneline-chip-word": {
+  "source": "- alpha <!-- bravo --> charlie\n- delta\n",
+  "selected": "bravo",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ }
+}

@@ -1,0 +1,13 @@
+item-chip-word: sel="bravo" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+item-chip-to-after: sel="bravo\ncharlie" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+para-chip-word: sel="bravo" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+loose-chip-word: sel="bravo" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+oneline-chip-word: sel="bravo" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27877.5998
