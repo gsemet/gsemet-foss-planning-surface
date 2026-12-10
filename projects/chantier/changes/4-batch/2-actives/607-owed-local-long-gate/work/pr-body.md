@@ -40,6 +40,10 @@ Grade: 2
 - A merged change request in a stack shows the changes it was carried across with no "run owed"; in a parallel or series batch it still does.
 - The steering session's due list shows one item per ready change request that owes the run, including those held by a release.
 - The `gate.*` strings of the web board moved to `en-gate.js` and `fr-gate.js` to stay under the file size limit; the pull request list's gate cell now wraps instead of being cut off.
+- Only a change request with a pull request stacked on it takes the local run over from a `--no-gate` one.
+- Only the top of each stack part (every change request in parallel or series) reads owed; the others name what they were carried across.
+- The new due item replaces the "no question asked yet" item.
+- The reminder and owed lists appear only when the project configures a long gate, and the reminder is never printed for a release.
 
 ## Known gaps
 
@@ -61,10 +65,6 @@ Grade: 2
 - The rule stays; chantier only shows the long gate as owed until it has really run.
 - One pull request for both faults.
 - A carried pass over code it did not hold reads owed in every project, whatever its rules.
-- Only a change request with a pull request stacked on it takes the local run over from a `--no-gate` one.
-- Only the top of each stack part (every change request in parallel or series) reads owed; the others name what they were carried across.
-- The new due item replaces the "no question asked yet" item.
-- The reminder and owed lists appear only when the project configures a long gate, and the reminder is never printed for a release.
 
 ## Impacts
 
@@ -72,7 +72,7 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code, shown at `9c1d894`; carried to `391df3e`: only help size figures moved)
 - [x] Local gates at `391df3e`: before the push, none: the PR's CI is the pre-push gate. The local long gate `just scenario` passed on Windows at `391df3e`.
 - [x] Evidence: before at `232d91e`, after at `391df3e` (carried from `9c1d894`)
 - [x] Review: approved at `391df3e`

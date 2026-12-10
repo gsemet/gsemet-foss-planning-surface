@@ -148,19 +148,31 @@ last `result: pass at 391df3e7...`; it warns of units over their time budget (`p
 `gh pr checks 626` at 391df3e7: `just check` ubuntu, windows 1/2 and 2/2, macOS 1/2 and 2/2,
 `just eval-dry-run` ubuntu and windows, `just scenario` ubuntu: all pass.
 
-## 10. The PR description (no claim of the change failed; its test plan is for the closing)
+## 10. The posted PR description (VERIFIED, judged at 391df3e)
 
-Summary, Deliverables, Human decisions and Known gaps were checked against claims 1 to 7 at 9c1d894 and
-the CR's patch is unchanged (claim 0). Release, held, waived and merged-in-a-stack decisions: read in code
-with `test_gate_view.py` passing, not all run through the CLI.
+`gh pr view 626 --json body,headRefOid,baseRefName,state,isDraft` -> head `391df3e7...`, base CR-609's branch,
+open, draft. `diff` of the posted body and `pr-body.md`: one trailing blank line, no other difference.
 
-The test plan still speaks of the old head. The closing (`help closing`, step 1) rewrites it, then a
-description pass checks the posted body:
-- "The local long gate has not run yet": false now, it passed at 391df3e (claim 9).
-- "Local gates at `9c1d894`", "after at `9c1d894`", "Review: approved at `9c1d894`": the head is 391df3e;
-  the Driver's note records the move approved at 391df3e, the captures of 9c1d894 are carried (claim 7).
-- "Verified" and "CI green" are unchecked; both are recorded at 391df3e (this note, claim 9).
-- No screenshot is in the body yet.
+- Renders: markdown sections in the template's order, one `<details>` fold closed before Internal references.
+  The six images answer `200 image/png`; `sha256sum` of each download equals the evidence file of that pair
+  (`gate-{before,after}-top-pc.png`, `-ready-pc.png`, `-ready-phone.png`). All six opened as images: made-up
+  project `proj`, no username, home folder or local path. The top-crossed phone pair is not attached; it shows
+  the same words as the desktop pair.
+- Test plan: local long gate at 391df3e (`gates/20261210-163401.log`, first line and `result: pass at 391df3e7...`);
+  evidence carried from 9c1d894 (claim 7); review approved at 391df3e (`log CR-607`: "move 9c1d894..391df3e
+  (conflict) inspector approved at 391df3e7..."); verdict `result=VERIFIED head=391df3e7...` (`log CR-607`);
+  `gh pr checks 626`: all eight jobs pass, the two macOS shards included. No `STALE` or `UNVERIFIED` mark.
+- Summary, Deliverables, Autonomous decisions, Known gaps: agree with claims 1 to 7 and the diff over 0a0f7d73
+  (`owes_run`, `owes_local_run`, `_stacked_on`, `owed_runs` read for the release, held, fix-apart and merged
+  decisions). "A plain `git revert` ... new keys ... ignored": `core/record_base.py` `extra="allow"`.
+- Human and Autonomous decisions: nothing dropped or invented against `02-answers.md`; four bullets sit in the
+  wrong section (below). No `issue:` line in the CR folder, so no ticket owed.
+
+Wording: Human decisions: "Only a change request with a pull request stacked on it takes the local run over from a `--no-gate` one." -> "" (add the same under Autonomous decisions: `02-answers.md` settles it by the recommended option, not by the user)
+Wording: Human decisions: "Only the top of each stack part (every change request in parallel or series) reads owed; the others name what they were carried across." -> "" (add under Autonomous decisions, same reason)
+Wording: Human decisions: "The new due item replaces the \"no question asked yet\" item." -> "" (add under Autonomous decisions: settled by the steering side, not by the user)
+Wording: Human decisions: "The reminder and owed lists appear only when the project configures a long gate, and the reminder is never printed for a release." -> "" (add under Autonomous decisions, same reason)
+Wording: Test plan: "New or changed tests (they fail on the previous code)" -> "New or changed tests (they fail on the previous code, shown at `9c1d894`; carried to `391df3e`: only help size figures moved)"
 
 ## Not failures, for the Driver
 
