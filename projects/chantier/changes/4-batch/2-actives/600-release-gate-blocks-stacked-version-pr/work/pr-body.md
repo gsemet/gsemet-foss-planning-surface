@@ -4,7 +4,7 @@ Twice a release commit prepared "ready to release" could not finish on its own: 
 
 ## Deliverables
 
-- The release instructions (the cards the agents read) say what is irreversible once, with the exception: the push of the release branch, its PR and its images.
+- The release instructions (the cards the agents read) now say what is irreversible, with the exception: the push of the release branch, its PR and its images.
 - The three answers of `release go` that turn a release agent back now say so too, so a needless call does not end in a blocked hand-back. Their existing text is unchanged at the start.
 
 The two reported cases, replayed by reading the instructions:
@@ -44,7 +44,7 @@ Grade: 1
 
 ## Impacts
 
-A release agent pushes and opens the version PR without stopping, and replaces a picture on it while it waits for its merge. The release-agent instructions are not longer than before.
+A release agent pushes and opens the version PR without stopping, and replaces a picture on it while it waits for its merge. The release agent's start instructions are not longer; some topics it reads on demand are.
 
 ## Test plan
 
