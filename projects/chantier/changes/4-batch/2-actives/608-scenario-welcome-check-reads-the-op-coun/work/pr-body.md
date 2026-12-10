@@ -15,8 +15,8 @@ Grade: 1, a test-only change and its documentation.
 
 ## Known gaps
 
-- The scenario's `surface-board` unit ran 1061.3 s locally against its 780 s budget, which it reports as a warning, not a failure. This change adds no step to the unit.
-- The long gate, the whole scenario, ran in CI on Linux only; Windows and macOS are covered by CI's checks alone.
+- Several units of the scenario, `surface-board` among them, ran over their time budgets on the local Windows run (`surface-board`: 1123.4 s against 780 s), which is reported as a warning, not a failure. This change adds no step to them.
+- The whole scenario ran on Linux (CI) and Windows (local); macOS is covered by CI's checks alone.
 
 <details>
 <summary>Details</summary>
@@ -36,11 +36,11 @@ Adding a server op or topic no longer requires editing a figure in the scenario.
 ## Test plan
 
 - [x] No behaviour change in the product: only the scenario's own check and its documentation change
-- [x] Local gates at `37f6922`: `just check-changed` passed (232 tests). The PR's CI is the pre-push gate.
-- [x] Evidence: no before and after image, the change is not visible. The `just scenario (ubuntu-latest)` job at `37f6922` passed `surface-board` 401/401, the `welcome` check among them.
-- [x] Review: approved at `37f6922` (carried from `acba73e`)
-- [x] Verified at `37f6922`
-- [x] CI green at `37f6922`
+- [x] Local gates at `fa5639d`: the long gate (`just scenario`, the whole scenario) passed on Windows. `just check-changed` passed (232 tests) at `fa5639d` (carried from `37f6922`).
+- [x] Evidence: no before and after image, the change is not visible. The local scenario run at `fa5639d` passed `surface-board` 401/401, the `welcome` check among them.
+- [x] Review: approved at `fa5639d` (carried from `acba73e`)
+- [x] Verified at `fa5639d` (carried from `37f6922`)
+- [x] CI green at `fa5639d`
 
 </details>
 
