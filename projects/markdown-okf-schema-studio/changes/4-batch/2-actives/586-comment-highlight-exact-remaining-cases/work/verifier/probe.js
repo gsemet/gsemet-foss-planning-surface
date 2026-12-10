@@ -71,6 +71,7 @@ const height = (page, selector) => page.evaluate((s) => {
         selection = { kind: "offsets", start: at, end: at + how.offsets.length };
         result.selected = how.offsets;
       } else {
+        if (how.click) await page.click(how.click);
         result.selected = await select(page, how);
         await page.click("[data-okf-comment-create]", { timeout: 5000 });
         await page.fill("[data-okf-comment-compose-input]", "About this.");

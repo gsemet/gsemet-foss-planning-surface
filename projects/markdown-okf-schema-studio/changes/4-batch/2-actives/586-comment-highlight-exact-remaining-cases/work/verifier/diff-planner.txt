@@ -22,4 +22,4 @@ head wider: source="x[^1]\n\n[^1]: oscar *papa* `quebec` romeo.\n" sel="oscar"
 head wider: source="x[^1]\n\n[^1]: oscar *papa* `quebec` romeo.\n" sel="x[^1]\n\n[^1]: oscar"
    base="<!-- COMMENT:t_1:start -->\nx[^1]\n\n[^1]: oscar<!-- COMMENT:t_1:end --> *papa* `quebec` romeo.\n\n"
    head="<!-- COMMENT:t_1:start -->\nx[^1]\n\n[^1]: oscar *papa* `quebec` romeo.\n<!-- COMMENT:t_1:end -->\n\n"
-{"sources":70,"selections":495,"same":455,"narrower":0,"worse":15}
+{"sources":96,"selections":713,"same":668,"narrower":0,"worse":15}
