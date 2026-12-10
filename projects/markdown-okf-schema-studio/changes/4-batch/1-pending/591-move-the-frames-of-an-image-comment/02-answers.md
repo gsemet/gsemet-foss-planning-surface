@@ -33,3 +33,4 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 - F4: untouched frames are written exactly as stored; the host checks only the changed or new frame against the sent native size; a frame not drawn still counts.
 - F5: a frame shown smaller than 8 by 8 CSS pixels can be moved and removed; a resize can only grow it until 8 by 8.
 - Apply as written: F1: delete every "see question N", write each settled point as behaviour where it applies, name `picture="svg"` as CR-590's answers settle it.
+- Settled by the Chief of Staff: a picture already holding 20 frames cannot take more, so a press on it outside the frames closes the popover (as the specification writes F3).

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Move, resize and remove the frames of an image comment",
+  "summary": "Spec revised with critic F1-F5: popover open, 8 grips move/resize, remove (not last), add frames up to 20; whole-image thread only if markers wrap that one picture; press on the thread's picture keeps the popover; untouched frames kept as stored; small frames only grow. 1 question: 20 frames.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "ecc5af355bed5d2a6e045f5df70c09c8eafda176b73e7e5a25392eb37cee049d",
+    "03-change-spec.md": "32e06f7f0f24c5cb455e12c97b149cae8c2a610032305bcf8b09187c12920a47",
+    "intake/request.md": "c97161a1c7cf6c626667cf648773618ec1b17ad96724ed50c68263acbbf808b4"
+  },
+  "summarized": "2026-12-10T13:32:59Z"
+}

@@ -1,0 +1,47 @@
+## Summary
+
+The end-to-end scenario's check of the board server's `welcome` frame hard-coded the number of server ops (28) and topics (8), so each change that added an op broke the scenario. The check now reads both counts from the protocol module of the code under test.
+
+## Deliverables
+
+- `scenario/run_scenario.py`: the `welcome` check compares against `len(protocol.OPS)` and `len(protocol.TOPICS)`; its text names no number.
+- `scenario/README.md`: the matching paragraph no longer states figures.
+
+## Blast radius
+
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
+
+Grade: 1, a test-only change and its documentation.
+
+## Known gaps
+
+- The scenario's `surface-board` unit ran 1061.3 s locally against its 780 s budget, which it reports as a warning, not a failure. This change adds no step to the unit.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+`board_api` in `scenario/run_scenario.py` imports `chantier.board.api.protocol` from the checkout under test. The other conditions of the check are unchanged: protocol 1, `board.get` among the ops, and the server's PID.
+
+## Human decisions
+
+- The change fixes the test only. The request's second part, a rule that the scenario unit is run before a push, is dropped.
+
+## Impacts
+
+Adding a server op or topic no longer requires editing a figure in the scenario.
+
+## Test plan
+
+- [ ] No behaviour change outside the scenario's own check
+- [ ] Local gates: see below
+- [ ] Review: approved
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+CR-608 (welcome-ops).
