@@ -81,33 +81,6 @@ session title: [Battle] ⚙️ Demo · Issue #42
 `help <topic>...`: several in one call.
 
 
-## base has no such role
-$ chantier brief issue-griller {P}/changes/4-batch/2-actives/101-griller-demo    [host=t3code session=mcp:thread-chief build=base clock=2026-12-10T10:00:00Z]
-writes: C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo
-session title: [Battle] ⚙️ Demo · Issue #42
-Read C:/demo/s/.git/chantier/briefs/demo/batch-01/101-griller-demo-issue-griller.md whole, first.
-=== start (not part of the prompt)
-model: opus (claude-opus-5-5, Claude Opus 5.5)
-(exit 0)
-$ chantier host start-issue-griller    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
-host: claude (batch-01)
-start-issue-griller: Start an issue Griller's session (proved)
-  Not done on this host: answer the comment with the acknowledgement (help issues); start no session.
-  An issue gets no session of its own here: the acknowledgement is the whole answer.
-(exit 0)
-$ chantier host start-issue-griller    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
-host: claude (batch-01)
-start-issue-griller: Start an issue Griller's session (proved)
-  Not done on this host: answer the comment with the acknowledgement (help issues); start no session.
-  An issue gets no session of its own here: the acknowledgement is the whole answer.
-(exit 0)
-$ chantier host start-issue-griller    [host=copilot session=sess-chief clock=2026-12-10T10:00:00Z]
-host: claude (batch-01)
-start-issue-griller: Start an issue Griller's session (proved)
-  Not done on this host: answer the comment with the acknowledgement (help issues); start no session.
-  An issue gets no session of its own here: the acknowledgement is the whole answer.
-(exit 0)
-
 ## models: issue-griller reads board-griller's list; setting it is refused; setting board-griller moves both
 $ chantier models    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
 models (t3code)
@@ -182,7 +155,7 @@ hosts:
         model: claude-fable-5-2
 
 
-## (correction: the base run above carried a pinned clock, which runs the head build; base again, without it)
+## base build (no pinned clock): no such role, no such capability
 $ chantier brief issue-griller {P}/changes/4-batch/2-actives/101-griller-demo    [host=t3code session=mcp:thread-chief build=base]
 error: brief: unknown role 'issue-griller'; roles: cr-driver, release-driver, stack-driver, qa-driver, coder, conflict-resolver, debugger, inspector, investigator, verifier, spec-writer, spec-critic, board-griller, retro-critic, demo-explorer, chief-of-staff, griller, foreman
 (exit 2)

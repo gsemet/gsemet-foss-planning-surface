@@ -1,0 +1,12 @@
+{"log": "j-revert-playbook", "steps": [
+ {"say": "Blast radius claim: a revert's older code rewrites issues.json without the entries. issues.json at head, then the base build's `issues off`"},
+ {"py": "show((PROJECT/'changes/issues.json').read_text(encoding='utf-8'))"},
+ {"cli": ["issues", "off"], "build": "base", "host": "claude", "session": "sess-other"},
+ {"py": "show((PROJECT/'changes/issues.json').read_text(encoding='utf-8'))"},
+ {"say": "playbook's session lines: no issue-griller line (models_of only); a sync on a CR with no entry creates one (listening on again)"},
+ {"cli": ["playbook"], "host": "t3code", "session": "mcp:thread-chief"},
+ {"cli": ["issues", "on"], "host": "claude", "session": "sess-other"},
+ {"cli": ["issues"], "host": "claude", "session": "sess-other"},
+ {"cli": ["issues", "sync", "1-inbox/issue-42-title"], "host": "claude", "session": "sess-other"},
+ {"cli": ["issues"], "host": "claude", "session": "sess-other"}
+]}
