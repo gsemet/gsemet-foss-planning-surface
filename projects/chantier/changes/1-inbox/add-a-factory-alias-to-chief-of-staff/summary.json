@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Add a factory alias to Chief of Staff",
+  "summary": "Propose a Foreman-led factory that keeps an open batch supplied, defaults specified changes to it after a destination choice, delivers through a continuous stack, and accepts next-batch parameters; syntax remains to be clarified.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "945a2aa8802685ec50a90cb865a5e19cf24f3b40d03e08228e1863911a35813d",
+    "intake/request.md": "fba7739f3741d91aa590b8a54e8feac4c62754b1e32d59bf7d4bf9f1afcfe5de"
+  },
+  "summarized": "2026-12-10T10:00:59Z"
+}
