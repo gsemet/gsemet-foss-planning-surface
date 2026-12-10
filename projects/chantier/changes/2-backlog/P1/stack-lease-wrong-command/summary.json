@@ -1,12 +1,15 @@
 {
   "schema": 1,
-  "title": "A stack lease passed to ship or gate gets a misleading refusal",
-  "summary": "A stack driver using its lease on `ship`/`gate` reads `claim lost ... stop now` and goes on anyway.",
+  "title": "Stack lease: a clear refusal on ship/gate, no forced take-over",
+  "summary": "A stack lease number passed to ship or gate is refused as the stack's with the form to run, not claim lost; a stale stack lease with no stack driver recorded is taken by take stack with no --reclaim, and agents set stack - ends it.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "a7f08d0bc979e59147b8608882d1e4d921ca891ba446c71820d9904b4f7089b3",
+    "03-change-spec.md": "d0eda3a5e9b94f0f4168b771fd9caf2a7426c38ae5e440e820c54d0da37f9ecd",
+    "intake/merged-foreman-s-stack-lease-goes-stale-with-no.md": "4c2cdbbf886959e84afa6eab87a18a2936ada8288f99152b1e20ddc23d575866",
     "intake/request.md": "8b041a5e057582dceead4ae20c8d1c8ccfa43e6dea28572db12a4afa20820417"
   },
-  "summarized": "2026-12-04T11:18:53Z"
+  "summarized": "2026-12-10T10:54:22Z"
 }
