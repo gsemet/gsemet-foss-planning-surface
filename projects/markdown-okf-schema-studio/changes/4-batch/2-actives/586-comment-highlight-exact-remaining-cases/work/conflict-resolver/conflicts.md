@@ -21,3 +21,32 @@ The 15 other files of the commit merged without conflict.
 `check: passed`, every step passed (format, release-tests, compile, requirements-lint, check-min-vscode,
 check-boundaries, check-limits, check-exports, check-markers, check-settings, clip-kit-test, release-notes-check,
 unit, contracts, security); total wall time 230.1 s. The worktree was clean afterwards.
+
+# Second rebase, after CR-588 (PR #674) merged
+
+Rebase of 8b4c0f64 (3 commits) onto origin/main (b425e9d6). New head: 8f7f7f133026f2401a60058add66fb4c09a641b6
+(commit messages unchanged, no merge commit, not pushed). Commits: 84bfc222, 4e448a5f, 8f7f7f13.
+
+## Commit 1 (fa2f8c41 -> 84bfc222)
+
+- CHANGELOG.md, `## Unreleased`: main added the CR-588 line, the CR its CR-586 line. Both kept, text unchanged,
+  CR-586 above CR-588 (newest first).
+- SwRS-MDOKFSTUDIO-REVIEW-226.md, "Verification notes": main added a second Method line (codeTarget.test.ts),
+  the CR extended the first one. Kept the CR's first line, then main's added line.
+- requirements/tiers/log.md (auto-merged): blank line before `### CR-586` was dropped, added back.
+
+## Commit 2 (41ddfae0 -> 4e448a5f)
+
+- CHANGELOG.md: the CR added `, PR #675` to its line, next to the CR-588 line. Both kept.
+
+## Commit 3 (8b4c0f64 -> 8f7f7f13)
+
+- SwRS-MDOKFSTUDIO-REVIEW-226.md, "Verification notes": the CR added a sentence on probe checks to the first
+  Method line. Kept that line, then main's codeTarget.test.ts line. No other docs wording changed.
+
+## Fast gate (second rebase)
+
+`just check` (run with `--justfile` and `--working-directory` on the worktree), at 8f7f7f13: `check: passed`,
+no failing step (format, release-tests, compile, requirements-lint, check-min-vscode, check-boundaries,
+check-limits, check-exports, check-markers, check-settings, clip-kit-test, release-notes-check, unit, contracts,
+security); total wall time 435.3 s. The worktree was clean afterwards.
