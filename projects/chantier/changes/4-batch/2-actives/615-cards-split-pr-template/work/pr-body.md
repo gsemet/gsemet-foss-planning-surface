@@ -1,6 +1,6 @@
 ## Summary
 
-Every reviewer of a change read the whole default PR template only to get its short audit list. The list now has its own file, so each reader loads only what it needs, and both files can be asked for by name with `chantier help`.
+A reviewer of a change had to read the whole default PR template only to get its short audit list. The list now has its own file, so each reader loads only what it needs, and both files can be asked for by name with `chantier help`.
 
 ## Deliverables
 
@@ -50,11 +50,11 @@ A project's own PR guideline now starts from the two files and ranks above both.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `c981152`: `just check-changed` against the base branch, passed (284 tests)
-- [x] Evidence: before at `2e70693`, after at `c981152` (the sizes above)
-- [x] Review: approved at `c981152`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `14b78cd` (carried from `c981152`): `just check-changed` against the base branch, passed (284 tests)
+- [x] Evidence: before at `4dbf79f`, after at `14b78cd` (carried from `c981152`) (the sizes above)
+- [x] Review: approved at `14b78cd` (carried from `c981152`)
+- [x] Verified at `14b78cd` (carried from `c981152`)
+- [x] CI green at `14b78cd` (Linux and Windows; the macOS jobs were still queued, and they never fail the run)
 
 </details>
 
