@@ -2,7 +2,7 @@
 
 Two helpers compute the size of a room.
 
-<!-- COMMENT:t_3c5502d6:start -->
+<!-- COMMENT:t_ae960c52:start -->
 ```python
 def area(width, height):
     return width * height
@@ -11,10 +11,10 @@ def area(width, height):
 def volume(width, height, depth):
     return area(width, height) * depth
 ```
-<!-- COMMENT:t_3c5502d6:end -->
+<!-- COMMENT:t_ae960c52:end -->
 
-<!-- COMMENT:t_3c5502d6:thread
-<comment id="c_74db7832" name="Ada" date="2026-12-10T15:54:29.710Z">
+<!-- COMMENT:t_ae960c52:thread
+<comment id="c_a2614068" name="Ada" date="2026-12-10T15:58:28.896Z">
 Should this round the result?
 </comment>
 -->

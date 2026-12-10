@@ -234,30 +234,40 @@ def demo_flow(browser) -> None:
   print(written)
   print("--- end ---")
   check("code block bytes unchanged, markers around it", DEMO.split("```python")[1].split("```")[0] in written
-        and ":start -->\n\n```python\n" in written and "\n```\n\n<!-- COMMENT:" in written)
+        and ":start -->\n```python\n" in written and "\n```\n<!-- COMMENT:" in written)
   moved = written.replace("```python\ndef area", "```python\n# size of a room\nimport math\n\ndef area")
   gone = written.replace("    return width * height\n\n\n", "    return width * depth\n\n\n", 1)
   write("written", written)
   write("moved", moved)
   write("gone", gone)
-  # The base build cannot make a passage thread: its nearest equivalent is a thread on the whole block.
-  start, end = written.index("<target "), written.index("</target>\n") + len("</target>\n")
-  whole = written[:start] + written[end:]
-  write("whole", whole)
-  base = render(BASE, RUN, ["whole", "written"])
-  base_whole = json.loads(node(BASE, "host.js", "post", RUN / "whole.md"))["threads"]
-  base_target = json.loads(node(BASE, "host.js", "post", RUN / "written.md"))["threads"]
-  check("base build lists the passage thread as orphaned", base_target[0]["orphaned"] and base_target[0]["reason"] == "the thread block is not valid",
-        base_target[0].get("reason"))
-  for theme in ("light", "dark"):
-    page = open_page(browser, base["whole", theme])
-    show(page, base_whole)
-    badge = "[data-okf-comment-badge]"
-    check(f"base {theme}: whole-block thread shows a badge, no highlight", page.locator(badge).count() == 1 and page.locator("pre mark").count() == 0)
-    shot(page, f"before-highlight-{theme}", extra=(badge,))
-    page.click(badge)
-    page.wait_for_timeout(300)
-    shot(page, f"before-popover-{theme}", extra=(badge, "[data-okf-comment-popover]"))
+  # The base build cannot make a passage thread: "before" is the same file opened by the base build.
+  base = render(BASE, RUN, ["written", "gone"])
+  orphan = "[data-okf-comment-orphan]"
+  for name, shown in (("written", "highlight"), ("gone", "target-not-found")):
+    threads = json.loads(node(BASE, "host.js", "post", RUN / f"{name}.md"))["threads"]
+    check(f"base build lists the {name} thread as orphaned", threads[0]["orphaned"] and threads[0]["reason"] == "the thread block is not valid",
+          threads[0].get("reason"))
+    for theme in ("light", "dark"):
+      page = open_page(browser, base[name, theme])
+      show(page, threads)
+      check(f"base {theme} {name}: no highlight, no badge, entry under Orphaned comments", page.locator(orphan).count() == 1
+            and page.locator("pre mark").count() == 0 and page.locator("[data-okf-comment-badge]").count() == 0)
+      shot(page, f"before-{shown}-{theme}", extra=("[data-okf-orphans]",))
+      page.click(orphan)
+      page.wait_for_timeout(300)
+      popover = page.locator("[data-okf-comment-popover]").inner_text()
+      check(f"base {theme} {name}: popover has no Target not found line", NOT_FOUND not in popover, popover.replace("\n", " | "))
+      if name == "written":
+        shot(page, f"before-popover-{theme}", extra=("[data-okf-orphans]", "[data-okf-comment-popover]"))
+      page.close()
+  # A thread of the whole block (no target element), on both builds.
+  write("whole", written[:written.index("<target ")] + written[written.index("</target>\n") + len("</target>\n"):])
+  for label, wt in (("base", BASE), ("head", HEAD)):
+    pages = render(wt, RUN, ["whole"])
+    page = open_page(browser, pages["whole", "light"])
+    show(page, json.loads(node(wt, "host.js", "post", RUN / "whole.md"))["threads"])
+    print(f"INFO {label}: thread without a target around a fenced block: badges={page.locator('[data-okf-comment-badge]').count()} "
+          f"orphan entries={page.locator(orphan).count()}")
     page.close()
   head = render(HEAD, RUN, ["written", "moved", "gone"])
   posted = {n: json.loads(node(HEAD, "host.js", "post", RUN / f"{n}.md"))["threads"] for n in ("written", "moved", "gone")}
@@ -295,18 +305,6 @@ def demo_flow(browser) -> None:
       "(t) => { const p = document.querySelector('[data-okf-comment-popover]'); return p.innerText.includes(t) && p.innerText.indexOf(t) < p.innerText.indexOf('Should this round'); }", NOT_FOUND))
     shot(page, f"after-target-not-found-{theme}", extra=(badge, "[data-okf-comment-popover]"))
     check(f"head {theme}: no page error", not page.errors, page.errors)
-    page.close()
-  gone_whole = gone[:gone.index("<target ")] + gone[gone.index("</target>\n") + len("</target>\n"):]
-  write("gonewhole", gone_whole)
-  base = render(BASE, RUN, ["gonewhole"])
-  threads = json.loads(node(BASE, "host.js", "post", RUN / "gonewhole.md"))["threads"]
-  for theme in ("light", "dark"):
-    page = open_page(browser, base["gonewhole", theme])
-    show(page, threads)
-    page.click("[data-okf-comment-badge]")
-    page.wait_for_timeout(300)
-    shot(page, f"before-target-not-found-{theme}", extra=("[data-okf-comment-badge]", "[data-okf-comment-popover]"))
-    check(f"base {theme}: no such state", NOT_FOUND not in page.locator("[data-okf-comment-popover]").inner_text())
     page.close()
 
 

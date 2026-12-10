@@ -1,141 +1,108 @@
-# CR-611 Verifier
+# CR-611 Verifier, second pass (the move 0a5c390..8aab445)
 
-Head: 0a5c39075eb3f0705626e73aa1c017daf5d0ea75
+Head: 8aab445b25174454bc9459087df92beaf264a971
 
-Base judged: origin/main `ad127fddb9c5d0ccb96f10e82a14fac4d4d45bc3` (also the merge base). PR
-https://github.com/gsemet/chantier/pull/628: `headRefOid` is the head above, `baseRefName` `main`,
-draft. `git status --short` in the worktree is empty. `<wt>` is the CR's worktree, `<base>` a
+Base judged: `9f4b26115f314f12b63e25e30d7ac29fdcc90bd0`, the head of
+`chantier/batch-35/cr-610-a-griller-with-no-writer-files-and-grill` (local and origin). PR
+https://github.com/gsemet/chantier/pull/628: `headRefOid` is the head above, `baseRefName` that
+branch. `git status --short` in the worktree is empty. `<wt>` is the CR's worktree, `<base>` a
 detached worktree of the base (removed at the end; `git worktree list` no longer names it).
-Every claim below is judged at `0a5c390`.
+Previous judgment: VERIFIED at `0a5c390` on `ad127fd`.
 
-## 1. SKILL.md frontmatter holds the argument-hint line
+## 0. What the move changed (at 8aab445)
 
-`git -C <wt> show HEAD:skills/chief-of-staff/SKILL.md | grep -n argument-hint`:
+- `git range-diff ad127fd..0a5c390 9f4b261..8aab445`: the CR's patch differs only in context lines
+  of `test_help_topics.py` and `test_brief_bytes.py` (the griller figure 6_300 is the base's now).
+- `git diff --name-only ad127fd 9f4b261` (CR-607, CR-609, CR-610): files shared with the CR are
+  `docs/use-cases.md`, `topics.json`, `test_brief_bytes.py`, `test_help_topics.py`.
+- `git diff 9f4b261 8aab445` of those four: only the CR's own additions. The base's own are still
+  there (`griller-offline` in `topics.json`, its sentence in `use-cases.md`, griller 6_300,
+  `griller-offline=1510 writer=1669 board=1852`).
+- `git diff --stat 9f4b261 8aab445`: 21 files; the only `.py` are three tests.
 
-```
-11:argument-hint: "[foreman|direct|factory] [parallel|series|stack|continuous-stack|final-stack]"
-```
+## 1. SKILL.md argument-hint line
 
-It is the spec's part 1 line, byte for byte. The frontmatter parses with ruamel.yaml (keys
-`argument-hint`, `color`, `description`, `icon`, `name`; the value is the same string). PASS.
+At 8aab445, `git show HEAD:skills/chief-of-staff/SKILL.md | grep -n argument-hint`:
+`11:argument-hint: "[foreman|direct|factory] [parallel|series|stack|continuous-stack|final-stack]"`.
+Frontmatter parse: carried from 0a5c390: the base did not touch the file. PASS.
 
-## 2. The help topic, from the worktree's own build
+## 2. The help topic
 
-`uv run --no-sync --project <wt> python -c "import chantier;print(chantier.__file__)"` prints
-`<wt>\skills\chantier\scripts\cli\src\chantier\__init__.py`.
+At 8aab445, `<wt>`'s build: `help factory --host claude` prints the topic (points 1 to 12, 5137
+bytes); `help --for chief-of-staff` names it at line 98; `help --for griller` names no `factory`
+(count 0). `<base>`: `help factory` gives `error: no topic factory; nothing printed; help lists them
+all`, exit 2. PASS.
 
-- `chantier help factory`: exit 0, first line ``topic factory: the argument `factory`, `Factory: yes`
-  in a `brief.md` (chief-of-staff)``, then `references/topics/factory.md` whole (points 1 to 12).
-- `chantier help --for chief-of-staff`: line 98 names `factory`.
-- `chantier help --for griller`: 22 lines, none matches `factory` (grep exit 1). `--for foreman`
-  and `--for coder`: no match either.
-- On `<base>`: `error: no topic factory; nothing printed; help lists them all`, exit 2.
+## 3. Tests of part 8, and the size figures
 
-PASS.
+At 8aab445 in `<wt>`:
+`pytest test_plugin_files.py test_help_topics.py test_brief_bytes.py test_brief.py test_open_empty_batch.py -q`:
+`159 passed in 135.89s`.
 
-## 3. Tests of part 8
+The head's `test_plugin_files.py`, `test_help_topics.py`, `test_brief_bytes.py` on `<base>`:
+`3 failed, 92 passed` (`test_five_skills_the_router_and_four_thin_ones_listed_by_copilot`,
+`test_factory_is_the_chief_of_staffs_topic_only`, `test_every_topic_stays_within_its_figure`).
 
-At the head, in `<wt>`:
+Brief sizes (`pytest test_brief_bytes.py -s`) against the figures, each the measure rounded up to
+the next 100: chief-of-staff 10463 / 10_500, griller 6251 / 6_300, foreman 7446 / 7_500.
 
-- `pytest test_plugin_files.py test_help_topics.py test_brief_bytes.py test_brief.py -q`:
-  `143 passed in 98.60s`.
-- `pytest test_open_empty_batch.py -q`: `15 passed` (the CLI behaviour the factory opening relies
-  on, `open --mode <m>` with no CR, born paused; unchanged by this CR).
+Topic sizes (`help <topic> --host claude | tr -d '\r' | wc -c`) equal their figures: factory 5137,
+grill-options 1625, where-cr-goes 1837, batch-plan-mode 4444, batch-pause 1637. PASS.
 
-The head's `test_plugin_files.py`, `test_help_topics.py` and `test_brief_bytes.py` copied onto
-`<base>`: `3 failed, 91 passed`:
+## 4. Decisions of 02-answers.md in the shipped files
 
-- `test_five_skills_the_router_and_four_thin_ones_listed_by_copilot`: `KeyError: 'argument-hint'`
-- `test_factory_is_the_chief_of_staffs_topic_only`: `KeyError: 'factory'`
-- `test_every_topic_stays_within_its_figure`: extra item `'factory'`
+Carried from 0a5c390: the CR's lines outside the tests are the same (claim 0), and the base touched
+none of the files that table quotes except `use-cases.md` and `topics.json`, whose CR lines are
+unchanged. At 8aab445:
 
-`test_brief_bytes.py` passes on the base, as expected: its figures are ceilings. The spec names
-`test_brief.py` for the brief figures; they live in `test_brief_bytes.py`. PASS.
-
-## 4. Each decision of 02-answers.md in the shipped files
-
-Read in `git -C <wt> diff origin/main...HEAD` and the `help factory` output. "fN" is point N of
-`topics/factory.md`; SKILL is the last paragraph of `skills/chief-of-staff/SKILL.md`.
-
-| Decision | Shipped | Holds |
-|---|---|---|
-| Q1 alias `factory`, `factor` a typo | SKILL lists `foreman`, `direct`, `factory` only; "any other text is the user's request" | yes |
-| Q2 continuous stack by default | f1 `open --mode stack` with `--delivery continuous-stack` | yes |
-| Foreman mode, empty paused batch when none | f1 | yes |
-| Other instructions win | f4, f12 | yes |
-| Next-batch words `stack`, `parallel`, `series`, `continuous-stack` | SKILL; `topics/batch-plan-mode.md` | yes |
-| Destination ask, current batch recommended, never automatic | f7 options A to D, "Never take the recommended answer without the user's" | yes |
-| Added promptly, the Foreman takes it | f8 | yes |
-| Empty batch pauses, stays open | f9 | yes |
-| `direct` starts no Foreman and no batch | f6 | yes |
-| `foreman parallel`: note it, recommend opening paused, open on a yes | f5 | yes |
-| `argument-hint` | claim 1 | yes |
-| `factory series` overrides the default | f4 | yes |
-| Q3 hint names `stack`, `final-stack`, `continuous-stack`; `stack final` accepted | claim 1; SKILL; `batch-plan-mode.md` last line | yes |
-| Q4 one retro at the close | f9, f10; `foreman.md` "End:"; `chief-of-staff.md` "End:"; `topics/batch-pause.md` | yes |
-| Q5 batch closed in session: ask | f11 | yes |
-| Q6 destination at "grilled enough?", before the spec | f7 first line | yes |
-| Q7 the invocation is the go, plan as a report | f1 | yes |
-| Q8 backlog is specify then file; free answer files unspecified | f7 option C and the paragraph after D | yes |
-| Spellings `parallel`, `continuous-stack` only | SKILL word list | yes |
-| Present priority row recommended | f7 option C (inbox: none) | yes |
-| Finding 2 brief.md and each order say the retro waits; Foreman rule | f2; `foreman.md` | yes |
-| Finding 3 mode written in `brief.md`, read back | f2; SKILL ("At a start, reload or seat takeover"). The CLI writes `brief.md` at `open` only (`commands/opening.py:331`), so the line is not overwritten | yes |
-| Finding 5 factory ask is the Chief of Staff's only | `topics/where-cr-goes.md`, `topics/grill-options.md` | yes |
-| Finding 7 direct batch keeps its steering, switch offered | f3 | yes |
-| Findings 1, 8 to 11 | host rows (claude-code, copilot, t3code) and both proofs mark the arguments and completion unproved; tutorial and README name `factory`; every `factory` example in README is prefixed; test paths as claim 3 | yes |
-
-The commands the cards name exist at the head (`--help`): `open --mode --delivery` (no item: born
-paused), `retro draft --since 0 --epoch --write`, `triage --priority {P1..P4} | --ready`,
-`order add --note`. PASS.
-
-## 5. The PR body as posted matches the head
-
-Read with `gh pr view 628 --json body,title,headRefOid`; rendered HTML read with
-`gh api .../pulls/628` (headings, table, list, `<details>` fold and task list all render).
-
-- Deliverables table: the four invocations match SKILL and f1, f4, f5, f6.
-- Summary and the paragraph under the table: match f7, f9, f10 and the frontmatter.
-- Blast radius: `git diff --stat origin/main...HEAD` lists 21 files, all under `skills/`, `docs/`
-  and `README.md` (no `.py` outside `tests/`). A brief.md with no `Factory: yes` line changes
-  nothing.
-- Autonomous and human decisions: each found in claim 4; none invented.
-- Known gaps: the retro window after "no factory" is as stated (`commands/retro.py`, `_start`: a
-  paused batch starts at the pause before this one); the topic trigger in `topics.json` names
-  `factory` and `Factory: yes` only, as stated. The two UNVERIFIED lines stand: no real session was
-  tried, none was asked.
-- Changes: each bullet found in the diff; no delivered change is left out.
-- "New or changed tests (they fail on the previous code)": claim 3.
-- "Local gates ... None: the PR's CI is the pre-push gate": the project's rules
-  (`AGENTS.md`) and the template's wording.
-- "Review: approved": `chantier log CR-611` has `r2 inspector approved at 232d91e...` and
-  `committed as 2536e2f...`. `git patch-id --stable` of `232d91e..2536e2f` and of
-  `ad127fd..0a5c390` are both `9967d5b8c8a5cb53d05437406fe3b2eed67a5211`, so the review carries.
-- Internal references: CR and batch ids only there. Visible change: none, so no screenshot line is
-  owed.
+- Against CR-610: `topics/griller-offline.md` gives an isolated Griller no specification and no
+  `triage --ready`; the CR's "a Griller keeps today's ask" in `where-cr-goes.md` and
+  `grill-options.md` adds nothing to that, and `help --for griller` shows no factory topic.
+- The commands the factory topic names still exist (`--help`): `open --mode --delivery`,
+  `retro draft --since --epoch --write`, `triage --priority | --ready`, `order add --note`.
 
 PASS.
 
-Wording: Details/Test plan: "Review: approved at `0a5c390` (carried from 232d91e)" -> "Review: approved at `0a5c390` (carried from 2536e2f: clean rebase, the patch unchanged)"
+## 5. The PR body as posted
+
+Read with `gh pr view 628 --json body,headRefOid,baseRefName`. Only the Test plan changed since
+0a5c390; the rest and its rendering are carried from 0a5c390 (the CR's patch is the same).
+
+- "Blast radius: instructions read by the agents, docs and tests only": holds against the new base
+  (claim 0).
+- "New or changed tests (they fail on the previous code)": claim 3, on `<base>`.
+- "Local gates at `8aab445`: `just check-changed` against the branch below: pass": run here, claim 6.
+- "Review: approved at `8aab445` (carried from 259f7f6: clean rebase, the patch unchanged)":
+  `chantier log CR-611` has `move 0a5c390..259f7f6 (conflict) inspector approved at
+  259f7f6422f...`; `git patch-id --stable` of `a235fc78..259f7f64` and of `9f4b261..8aab445` are
+  both `44e978f4cfb21f9ab70de3b86c6738f2a966049c`.
+- "Evidence", "Verified", "CI green" unchecked: right at the time of reading.
+- The earlier wording note (review carried from 232d91e) is no longer relevant.
+
+PASS.
+
+## 6. Fast gate at 8aab445
+
+`just check-changed chantier/batch-35/cr-610-a-griller-with-no-writer-files-and-grill`: exit 0;
+`23 of 225 test files selected`, `327 passed in 23.45s`, `release-notes: ... ok`. Worktree still
+clean after it. PASS.
 
 ## Forge checks at the head (`gh pr checks 628`, last read)
 
-`just eval-dry-run (ubuntu-latest)` pass. Pending: `just check` (ubuntu, macOS 1/2 and 2/2,
-Windows 1/2 and 2/2), `just eval-dry-run (windows-latest)`, `just scenario (ubuntu-latest)`. None
-red. CI is not judged here; the PR's "CI green" box is rightly unchecked.
+- `just eval-dry-run (ubuntu-latest)`: pass.
+- `just check (windows-latest, 2/2)`: FAIL in 12s, at `astral-sh/setup-uv`: "no healthy upstream",
+  "Github API request failed while getting latest release". No test ran.
+- `just eval-dry-run (windows-latest)`: FAIL in 58s, at `extractions/setup-just`: "Unexpected HTTP
+  response: 504". No dry run ran.
+- Pending: `just check` (ubuntu, macOS 1/2 and 2/2, Windows 1/2), `just scenario (ubuntu-latest)`.
+
+Both failures are the forge's infrastructure, not the CR's; both jobs need a rerun. CI is not
+judged here.
 
 ## Not run
 
-- The whole suite and the scenario (evidence plan: the PR's CI does). The long gate has no pass at
-  this head and was not run here.
-- No real-session trial (not asked; UNVERIFIED in Known gaps).
-
-## Observation, no verdict effect
-
-`topics/retro.md` still says to write the retro at the pause with no factory exception; the
-exception is in `foreman.md` and `factory.md`, as the spec's part 5 sets.
-
-The Driver's log notes a rebase onto CR-610's branch after this pass: this judgment is of
-`0a5c390` on `main`.
+- The whole suite and the scenario (the Driver's note for this pass). The long gate has no pass at
+  this head; in a stack batch the Windows run is owed by the top of the stack (`AGENTS.md`).
+- No real-session trial (UNVERIFIED in the PR's Known gaps).
 
 VERIFIED
