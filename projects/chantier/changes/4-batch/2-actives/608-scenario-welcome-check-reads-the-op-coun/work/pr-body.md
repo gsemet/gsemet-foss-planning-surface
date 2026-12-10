@@ -16,6 +16,7 @@ Grade: 1, a test-only change and its documentation.
 ## Known gaps
 
 - The scenario's `surface-board` unit ran 1061.3 s locally against its 780 s budget, which it reports as a warning, not a failure. This change adds no step to the unit.
+- The long gate, the whole scenario, ran in CI on Linux only; Windows and macOS are covered by CI's checks alone.
 
 <details>
 <summary>Details</summary>
@@ -35,11 +36,11 @@ Adding a server op or topic no longer requires editing a figure in the scenario.
 ## Test plan
 
 - [x] No behaviour change in the product: only the scenario's own check and its documentation change
-- [ ] Local gates at `e5e0b67`: None: the PR's CI is the pre-push gate. Before the commit and the rebase, on the same patch: `just check-changed` passed, and `run_scenario.py --unit surface-board` passed 401/401, the `welcome` check among them.
+- [ ] Local gates at `37f6922`: None: the PR's CI is the pre-push gate. Before the commit and the rebase, on the same patch: `just check-changed` passed, and `run_scenario.py --unit surface-board` passed 401/401, the `welcome` check among them.
 - [ ] Evidence: no before and after image, the change is not visible; the proof is the scenario unit above
-- [x] Review: approved at `e5e0b67` (carried from `acba73e`)
-- [ ] Verified at `e5e0b67`
-- [ ] CI green at `e5e0b67`
+- [x] Review: approved at `37f6922` (carried from `acba73e`)
+- [ ] Verified at `37f6922`
+- [ ] CI green at `37f6922`
 
 </details>
 
