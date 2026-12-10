@@ -50,9 +50,9 @@ A stack run no longer reads a false "claim lost" on a change's command, and a st
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at the head: `just check-changed origin/main`, then the long gate
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `57d482a`: None: the PR's CI is the pre-push gate
+- [x] Review: approved at `57d482a` (carried from `59ddceb`)
 - [ ] Verified
 - [ ] CI green
 
