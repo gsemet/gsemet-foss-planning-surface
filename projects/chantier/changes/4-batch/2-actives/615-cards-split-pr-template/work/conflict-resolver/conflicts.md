@@ -39,3 +39,44 @@ Hunk 2 (last two figure lines):
 `just check-changed origin/chantier/batch-35/cr-612-a-study-driver-studies-and-experiments-t` at
 `0539229e`: pass (ruff format and check, mypy, uv lock, biome clean; 281 passed in 22 of 226 test
 files; release-notes ok).
+
+## Second rebase: 0539229e onto 2e706938 (CR-612's branch, which now holds CR-614)
+
+Result: `58db6020527f3ba7d63b0c9ab20abe7fa200e456`, plus one uncommitted line (below); not pushed.
+
+### `skills/chantier/references/topics/inspector-audit.md` (deleted by the base, edited by this CR)
+
+Kept deleted (specification, section 4). The pointer edit moved to `references/inspector.md`, in the
+`pr-body.md` bullet: `[references/pr-template.md](pr-template.md)`'s audit list is now the audit
+list (`$CHANTIER help pr-audit`), and `pr-template.md`'s "Blocking:" line is now the list's. The rule
+is otherwise unchanged.
+
+### `skills/chantier/scripts/cli/tests/test_help_topics.py`
+
+- `_FIGURES`: the base's figures (no `inspector-audit`, no `verifier-description`), with this CR's
+  `cr-ship=3752`, `pr-template=5133`, `pr-audit=1247`.
+- Test hunk: this CR's `_AUDIT` and its test, then the base's
+  `test_the_verifier_holds_the_look_of_an_image_itself`. This CR's side of the hunk also held the
+  old `test_the_verifier_names_pr_images_...`, which the base replaced: dropped.
+- `MOVED_RULES["inspector.md"]` (CR-614's pins, not a conflict marker): the two phrases that quoted
+  the old pointer now quote the new one.
+
+### Checked
+
+- Auto-merged `CONTRIBUTING.md`, `cr-driver.md`, `cr-ship.md`, `pr-template.md`, `topics.json`,
+  `test_brief_bytes.py`: staged diff read, only this CR's changes over the base.
+- No card, topic or doc names `inspector-audit` or links `pr-template.md` for its audit list
+  (only the test that asserts the page is gone).
+- Sizes (`measure_sizes.py`): `cr-ship`, `pr-template`, `pr-audit` print their figures. Six topics
+  print below theirs, none changed by this CR. `test_brief_bytes.py -s`: 22 passed; `inspector`
+  5473 (figure 5500, unchanged), `cr-driver` 8452 (8500).
+
+### Fast gate
+
+`just check-changed origin/chantier/batch-35/cr-612-a-study-driver-studies-and-experiments-t`:
+
+- at `58db6020` as committed: FAIL, ruff `line-too-long` `test_help_topics.py:300` (103 > 100),
+  the pinned phrase I had edited.
+- with that string split in two (uncommitted in the worktree, to be committed or amended by the
+  Driver): pass (ruff, mypy, uv lock, biome clean; 284 passed in 22 of 226 test files;
+  release-notes ok).
