@@ -1,6 +1,8 @@
 # CR-604 verification
 
-Head: 811bcb69beb5e28c31ff913efde428cd100e7f6a
+Current judgment: section 10, at the `Head:` below. The `Base:` line and sections 1 to 9 are history at the SHAs they name.
+
+Head: 062c88f307605fcd90a74f2e615b10ab54d45aef
 Base: origin/main 912219faa1b1d3f202347547d788a0c6d45a7c0e. PR #617 `headRefOid` = Head.
 All runs: Windows 11, from the worktree root. `T` = `skills/chantier/scripts/cli/tests/test_board_griller.py`,
 `S` = `skills/chantier/scripts/cli/tests/griller_standin.py`.
@@ -183,5 +185,47 @@ same patch; claims 6 to 8 are superseded where they differ.
   included. `git range-diff 912219fa..6f71e755 912219fa..origin/<base>` gives `6f71e755 = ba5a57ab`
   (plus two commits of main), so CR-601's patch is unchanged; the description states CR-604's own
   diff, which is right. PR 617 needs the restack onto ba5a57a before it leaves draft.
+
+VERIFIED
+
+## 10. Judgment at 062c88f, after the second restack onto CR-601's branch - PASS
+
+Head: 062c88f307605fcd90a74f2e615b10ab54d45aef (`git rev-parse HEAD`; `gh pr view 617` `headRefOid` the
+same; `git status --porcelain --untracked-files=all` empty before and after the runs). `HEAD^` =
+ba5a57abdfea2586d1b964a36643a00b62a3e5cf. `T` as above.
+
+- Same patch (claims 1 to 5, carried from 508a751: clean rebases, same patch): `git range-diff
+  6f71e755..811bcb69 ba5a57ab..062c88f3` gives `811bcb69 = 062c88f3`; `git patch-id --stable` is
+  c33de6b6 for both; `git diff --stat ba5a57ab..HEAD`: `T | 7 +++++--`, 1 file.
+- Test file at this head: `uv run --locked --group dev pytest T -q`. First run: `1 failed, 24 passed
+  in 99.04s`, the failure being `test_a_stop_and_the_time_limit_end_the_tree_and_keep_what_was_written
+  [limit]`: `FileNotFoundError: ... test_a_stop_and_the_time_limit1\\pids`. Then `-k time_limit` 5
+  times: `2 passed, 23 deselected` each; whole file again: `25 passed in 22.70s`. Not the CR's: `git
+  diff HEAD^ HEAD -- T` touches the import line and the moved case only. That case sets
+  `TURN_LIMIT_S` to 1.5 s, so on a slow first run the limit can end the stand-in before it writes
+  `pids`: another timing flake, out of this CR's scope by the specification.
+- Moved-folder case: passed in both whole-file runs; `-k moved --durations=0` 6 more times: `1 passed`
+  each, `call` 4.37 s (right after the 99 s run) then 2.10 2.02 2.06 2.05 2.15 s. The before and
+  after timing is claim 2's, carried; these are not a comparison with the old file.
+- PR diff against its base: `git diff --stat origin/<CR-601's branch> HEAD`: `T | 7 +++++--`, 1 file.
+  The base tip is now 01684639160245711f54512665cb659becc26dfd (`git ls-remote`), a rewrite of
+  ba5a57a with the same tree (`git rev-parse ba5a57ab^{tree} <base>^{tree}`: both 12353546). The
+  forge compares from the merge base 912219fa, so PR 617 shows 4 commits and 62 files (`gh pr view
+  617 --json changedFiles`: 62; draft, MERGEABLE). It shows the one file only once restacked onto
+  0168463. The content under the CR's commit is the same; this is the stack's state, not the patch.
+- Description (posted, `gh pr view 617 --json body`): `userContentEdits`, 13:27:18Z against
+  13:29:22Z: only the Test plan's SHAs (811bcb6 -> 062c88f) and the CI box, now unchecked. Local
+  gates, Evidence, Review and Verified boxes: carried by the same patch (above); `work/coder/r1.md`
+  (257 passed, 21 of 222), `evidence/race-before-after.txt`, `log CR-604` ("r1 approved at
+  511b6e3..."). Deliverables, Blast radius, Changes: the one test file. Known gaps: no local scenario
+  run ended since (`work/gates/` holds the same two logs); `git grep -nE "test_board_griller|pytest"
+  HEAD -- scenario/run_scenario.py`: comment lines only.
+- CI, not mine to judge, cited at 062c88f (`gh pr checks 617`, run 48556836226, still running): pass:
+  `just check (ubuntu-latest)`, `eval-dry-run` ubuntu and windows, `scenario (ubuntu-latest)`;
+  pending: `just check` macos 1/2 and 2/2, windows 2/2; fail: `just check (windows-latest, 1/2)`, job
+  149188258579. That red is not the CR's: it failed in `Run extractions/setup-just@v3` with
+  `Unexpected HTTP response: 504` (three tries), `Run just check` and the test step skipped (`gh api
+  .../jobs/149188258579` and its log). It needs a re-run: the specification's evidence 3 (the PR's
+  `just check` jobs on the three systems) is not yet shown at this head.
 
 VERIFIED
