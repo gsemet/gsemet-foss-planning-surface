@@ -26,11 +26,16 @@ Grade: 2
 
 - The writer sends its `sync-*` lines to a project with a seat or a running watcher, no longer with a seat only: a seatless watcher holds no seat and would otherwise never hear a publication problem.
 - The server started this way is marked by a `serve --seatless` flag, recorded in its `server.json` entry.
+- Two more marks: a seatless watcher holds a `<session>.noseat` file beside its lock, so it counts as nobody's watcher, and a server started by a seat holder is marked `seated`, so the take-over line is said only when true.
+- A seat of any project of the surface keeps the Griller's watcher from restarting a lost server, since that Chief of Staff serves the same surface.
 
 ## Known gaps
 
 - **UNVERIFIED:** no real host session was run: neither the offer by a Griller agent nor the wake of its session at a take-over. The host proof pages mark the take-over wake unproved on every host.
 - The local run of the long gate on Windows did not run at this head: the change on top of the stack owes it.
+- A Griller that becomes Chief of Staff in the same session gets `watch: not running` and undelivered messages until its seatless watcher ends.
+- A take-over of a hung server refuses only after waiting up to 120 s for it to end.
+- The seatless watcher's start line can still tell a Griller to restart a board of another version, which only a Chief of Staff does.
 
 <details>
 <summary>Details</summary>
