@@ -1,0 +1,3 @@
+# Document prefixed and unprefixed skill commands
+
+Update the README to document the forms of each Chantier skill command offered by coding harnesses, for example /chantier:chief-of-staff or /chief-of-staff. Explain that availability depends on how skills are discovered, not only on the harness name. In a Copilot session with both a plugin and personal skills of the same name, the personal skills were selected and only the non-duplicated plugin skill appeared with a prefix. Help readers identify which form and source they are using without asserting an unverified universal collision rule. Keep the installation, initialization and usage examples consistent.
