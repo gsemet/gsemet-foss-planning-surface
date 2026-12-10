@@ -67,9 +67,9 @@ A Griller on a machine with no server can publish its work. A Chief of Staff sta
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`
+- [x] Local gates at `af4b818`: `just scenario` on Windows: pass; `just check-changed origin/main`: 4254 passed, 39 skipped (at the same tree)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `af4b818` (carried from `08f2999`: same tree)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
