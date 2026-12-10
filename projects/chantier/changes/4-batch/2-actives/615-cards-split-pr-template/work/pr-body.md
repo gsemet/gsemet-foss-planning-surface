@@ -21,6 +21,7 @@ Grade: 1
 ## Autonomous decisions
 
 - The reviewer's pointer now says "the list's \"Blocking:\" line" where it said "the card's": the line is no longer on the page "card" meant.
+- The audit list stays in its own file, served by `chantier help pr-audit`; no `pr-body` alias (the specification writer's recommendation).
 
 ## Known gaps
 
@@ -41,7 +42,6 @@ Grade: 1
 ## Human decisions
 
 - Do the cleanup now.
-- The audit list stays in its own file, served by `chantier help pr-audit`; no `pr-body` alias.
 
 ## Impacts
 
