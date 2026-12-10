@@ -21,3 +21,16 @@ The owner (2026-12-10) then said to finish the watcher here ("Le watcher, ici"):
 7. watcher-Q8 (settled by the Chief of Staff): **No manual Copilot run required** for the pull request; the one-shot wait is covered by tests.
 
 Destination: running batch batch-14.
+
+## Spec critic questions (2026-12-10)
+
+- watcher-Q10: **`--timeout` applies when passed.** No timeout by default in stream mode, but `--timeout` applies when passed with `--stream` (chosen: "Appliqué si passé"). This refines watcher-Q6.
+- watcher-Q11: **No marker.** No end-of-report line; the skill says a report may come in several notifications and a new one starts at a `changed:` or `deleted:` line (chosen: "Sans marqueur").
+- watcher-Q9: **Order of choice, by the agent's own tools.** 1. a Monitor-like tool that notifies per line → `--stream`; 2. else a shell tool whose own description says the end of a background command notifies the agent → background one-shot wait; 3. else a blocking shell call (chosen: "Oui, cet ordre").
+
+## Spec critic findings that change no behaviour (apply as written, 2026-12-10)
+
+- F4: add to the skill's required points: when leaving (steps 4 and 7), stop the stream with the tool's own stop.
+- F5: whenever the stream ends without the agent stopping it, start it again without `--fresh`; exit code 2 stops the review.
+- F6: SwRS-MDOKFSTUDIO-REVIEW-232 states the 3 s default (normative text or a scenario); name the scenario the default-delay test points at.
+- F7: do not call the two waits "forms" (SwRS-234 and StRS-019 already use "two forms" for chat and inline); say "stream wait" and "one-shot wait" in the spec, the SwRS text and the skill.

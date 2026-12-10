@@ -1,3 +1,5 @@
+Short name: issue-griller.
+
 # Answers
 
 This CR is part B of the split (Q34, Q42). The answers below are the whole feature's, copied from the part A folder; keep those that bear on this part. Later answers supersede earlier ones.
@@ -45,3 +47,11 @@ This CR is part B of the split (Q34, Q42). The answers below are the whole featu
 - Q40: on the activation, the user asked whether GitHub has no completion of a label in a comment's body, as GitLab has with `~` (trigger word and label still open).
 - Q41 (user, 2026-12-09): activation: the owner puts the label `chantier` on the issue, then his comments start with `/chantier` (no "@": `@chantier` is another person's account). Only labelled issues are read. This supersedes "@chantier" everywhere above.
 - Q42 (the split, Q34): this CR is part A, listening and the Chief of Staff's answers, with the docs page. Part B (the issue Griller, its watcher and routing, claim, budget) and part C (the P1-P4 label, the state comment, the reminder lines, the PR link) are their own CRs, after A.
+
+## issue-griller · Grilled enough (2026-12-10)
+
+« Oui, batch-35 », after a restatement of parts B and C (one CR, part A is CR-601). The CR's title and summary still name part B only: the specification covers both.
+
+Grilled enough: yes.
+Spec critic: yes (a role's contract, host behaviour, what the user sees on the issue).
+Destination: running batch batch-35.

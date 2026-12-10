@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The scenario's welcome check reads its counts from protocol",
+  "summary": "Specified for batch-35: the welcome check counts protocol.OPS and protocol.TOPICS instead of 28 and 8; the scenario README loses the figures. Open: the Driver's pre-push scenario run contradicts AGENTS.md's pre-push rule.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "1fc5ea83e28abd3de594b92fbf8808240686c9c8b8b532229bb58d048ad1e3fd",
+    "03-change-spec.md": "c888ba26f23e5d1178d24b6c343ff254c811d2cc555d61b5ef67ba3ad14c494b",
+    "intake/request.md": "894f3e952ff353d59f6e43b9de91626d8675fc552054e4ace2f4882e5945cdd9"
+  },
+  "summarized": "2026-12-10T11:14:33Z"
+}
