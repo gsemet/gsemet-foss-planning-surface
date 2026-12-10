@@ -1,0 +1,4 @@
+# Answers
+
+- Q1 (owner, 2026-12-10, on the correction proposed by the Chief of Staff: "pushing the branch and opening the version PR no longer needs your word, images included; merge, tag and publication still do"): "On va faire cette release puis tu vas tout de suite faire la correction dans le même batch" ("we do this release, then you make the correction right away in the same batch"). So: the behaviour above is wanted, it goes into batch-34, after the v0.17.0 release (CR-599).
+- Q2 (scope, from intake/request.md, the owner's words): both cases are covered: the version PR on top of a stack whose CRs are not merged yet (its images and the push of the draft PR do not wait), and a release commit asked "ready to release" (no approval needed to push and open the PR). The owner does not hold an image attached to a PR to be irreversible. How the gate is changed (cards, CLI) is the agents' choice.
