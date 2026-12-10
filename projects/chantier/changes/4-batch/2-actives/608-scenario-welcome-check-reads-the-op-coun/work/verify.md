@@ -61,4 +61,19 @@ The project's long gate is the CI job of claim 3: green at the head. No local `c
 - Known gaps: 1061.3 s against 780 s is the local gate log's `over budget` line; the diff adds no `check` or step to the unit; "ran in CI on Linux only" holds at this head.
 - Verified and CI green boxes unchecked, as they should be before this note.
 
+
+## 8. Description pass on the filled body, 37f6922 - proved
+
+- `gh pr view 621 --json body --jq .body | diff --strip-trailing-cr - work/pr-body.md` -> one trailing empty line only. Sections, fold and boxes read as written; no image; no `issue:` line in the CR folder, so no ticket owed.
+- All Test plan boxes are checked. Proof of each: no product change and the diff (claims 1, 2); `just check-changed`, 232 passed (claim 4); scenario job and `surface-board` 401/401 (claim 3); Review (claim 7); Verified (`log CR-608`: `verdict result=VERIFIED head=37f6922...`).
+- "CI green at `37f6922`": `gh api repos/gsemet/chantier/commits/37f6922db0915a4ff004e8eeaae7f4487527b966/check-runs` -> all 8 `completed success` (ubuntu check, windows 1/2 and 2/2, macOS 1/2 and 2/2, scenario ubuntu, eval-dry-run ubuntu and windows; the last, macOS 2/2, at 14:23:05Z). This supersedes the pending entry of claim 5.
+- Known gaps still match: Linux-only long gate, 1061.3 s against 780 s.
+
+## 9. The remote head moved during this pass (not judged as a new head)
+
+- `gh api repos/gsemet/chantier/activity?ref=...cr-608...` -> `2026-12-10T14:23:35Z force_push 37f6922 -> fa5639dd5842e306238452e9c2d0e903d4c54a61`; `refs/pull/621/head` is fa5639dd, base CR-604's branch at 9bf1fba. Worktree and the CR's record still say 37f6922.
+- The CR's patch is unchanged: `git patch-id --stable` 6737241368e8e3b615c99164f1ab78a76474839c for both; `git range-diff` shows `1: 37f6922d = 1: fa5639dd`.
+- Content is unchanged: head trees both f376c77271b51ba380bb07a4f37d21f31e4f974e, base trees (39568d2, 9bf1fba) both 04c496f2f74993005e7eebf820bf8f1972f3882e.
+- At fa5639dd the checks are queued or in progress (`.../commits/fa5639dd.../check-runs`), so "CI green" is proved at 37f6922 only. The body names 37f6922, which is no longer in the branch's history: after the move is recorded (`ship`), its box lines owe the new head, "carried from 37f6922".
+
 VERIFIED

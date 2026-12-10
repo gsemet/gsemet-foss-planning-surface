@@ -4,7 +4,7 @@ Two faults of the stack's lease, both seen in real stack batches. A command run 
 
 ## Deliverables
 
-- `ship`, `gate`, `note` and the other commands of one change refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
+- `ship`, `gate`, `note` and the commands of the change's own agent (`round`, `handback`, `phase`, the release steps among them) refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
 - `take stack` takes over a not confirmed stack lease with no `--reclaim` when no stack agent is recorded, and `agents set stack -` ends the stack lease whether it is live or not. A live lease is still refused.
 
 ## Blast radius
@@ -30,7 +30,7 @@ Grade: 2
 ## Changes
 
 - `core/leases.py` and `core/lease_stack.py`: the refusal for a stack number on a change's command; the stale stack lease is returned with no `--reclaim`.
-- `commands/agents.py`, `commands/driver.py`, `status/due.py`: the stack lease is ended on `agents set stack -`; the `lease:` line and the due lines name the route that runs.
+- `commands/agents.py`, `commands/driver.py`, `status/due.py`: the stack lease is ended on `agents set stack -`; the `lease:` line says `ship`, `gate` and `note` take no `--lease`, and the due lines name the route that runs.
 - Cards `stack-gate`, `stack-gate-t3code`, `lease`, `lease-steering` say the same.
 - Size figures: `lease` 3052 to 3269, `stack-gate` 1477 to 1521, `stack-make` 3321 to 3365.
 

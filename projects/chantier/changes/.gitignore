@@ -27,3 +27,4 @@ forge-journal.jsonl
 .lease-hold.*.run
 **/work/**/artifacts-*/
 arrivals-told.json
+/issues.json
