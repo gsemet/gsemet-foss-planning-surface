@@ -5,7 +5,7 @@ On a machine with no surface server and no Chief of Staff, a Griller could not w
 ## Deliverables
 
 - A `--unpublished` flag on `file`, `triage --inbox` / `--priority` and `summary set`.
-- A new help topic, `griller-offline`, and two rules in the Griller's card.
+- A new help topic, `griller-offline`, and three lines in the Griller's card.
 
 ```
 no writer + flag + path in 1-inbox/ or 2-backlog/P1..P4  -> written, "not published"
@@ -24,13 +24,14 @@ Grade: 1
 
 - The flag is named `--unpublished`: it says what the write is, since the CLI knows no role.
 - The refusal of a command that declares the flag names it only when the paths qualify; other refusals keep their text.
-- `docs/use-cases.md` is updated too: it said a Griller always records nothing with no writer.
+- `docs/use-cases.md` is updated too: it said every command that writes the plan is refused with no surface server, with no exception.
 
 ## Known gaps
 
 - No live Griller agent session was run with the server stopped: the flow is covered by tests and by the scenario's commands.
 - A seat whose session cannot be told alive is handled by the card (ask the user once); no host behaviour is claimed or tested.
 - The board's Griller is allowed `summary set` with any trailing text, so, if its writer stopped during a run, the model could add `--unpublished`; the server itself never passes it.
+- The local run of the long gate on Windows did not run at this head: the change on top of the stack owes it; `just scenario` passed in CI on Linux only.
 - The server a Griller starts, its watcher and the take-over by a Chief of Staff are not part of this change.
 
 <details>
@@ -58,12 +59,12 @@ A Griller on a machine with no server now records its work. `writer:` and `acces
 
 ## Test plan
 
-- [ ] New or changed tests (writer commands, writer cycle, access, writer lines, help topics, brief sizes) and a scenario step: file with no server, then start one
-- [x] Local gates at `76f91c2`: `just check-changed origin/main`: 1004 passed, 38 skipped
-- [ ] Evidence: before at `232d91e`, after at `76f91c2`
-- [x] Review: approved at `76f91c2`
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (writer commands, writer cycle, access, writer lines, help topics, brief sizes) and a scenario step: file with no server, then start one (CI at `9f4b261`)
+- [x] Local gates: `just check-changed origin/main`: 1004 passed, 38 skipped (carried from `76f91c2`: clean rebase, patch unchanged)
+- [x] Evidence (command transcripts): before at `391df3e`, after at `9f4b261`
+- [x] Review: approved (carried from `76f91c2`: clean rebase, patch unchanged)
+- [x] Verified at `9f4b261`
+- [x] CI green at `9f4b261`
 
 </details>
 
