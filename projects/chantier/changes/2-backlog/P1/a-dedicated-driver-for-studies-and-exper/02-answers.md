@@ -32,3 +32,6 @@ Destination: running batch batch-35.
 2. A model further down the retro critic's list: the owner's pick at the ask is the yes for that model and that review; pass it by `--offered` limited to that model, with no new option.
 3. Long gate: in-process tests; add no scenario case unless one is needed to cover a refusal.
 4. CR-580: moot, it already ended done in batch-34.
+5. Hosts where `--offered` is refused (Claude Code, Copilot): offer only the retro critic list's first model, with its cost, or no review (Chief of Staff's settlement).
+
+Spec critic: yes (a new role contract and CLI refusals).

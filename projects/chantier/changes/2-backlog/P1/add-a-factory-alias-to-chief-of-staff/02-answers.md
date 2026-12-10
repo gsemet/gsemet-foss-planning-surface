@@ -45,3 +45,5 @@ The `argument-hint` names the stack choices `stack` (which means continuous-stac
 use argument-hint to display completion: `/chief-of-staff [foreman|direct|factory] [paralell|series|continue-stack|final-stack]`...
 
 Accepted as well `/chief-of-staff foreman stack final`
+
+Destination: running batch batch-35.
