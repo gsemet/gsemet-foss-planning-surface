@@ -11,12 +11,12 @@ The highlight now covers only the selected passage in these cases:
 | Where the selection is | Before | After |
 | --- | --- | --- |
 | Words of a footnote definition, also in a quote or an alert (not a selection from its first character) | whole block | exact |
-| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole block | exact, except where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, or under a block of raw HTML |
+| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole block | exact, except where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, under a block of raw HTML, or a later line starts like a numbered item (`2019. was good`) |
 | A table without outer pipes, or inside a quote or an alert | whole block | exact |
 | A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
 | A heading indented four spaces after a list item | whole block | exact |
 | A block ending in a literal backslash | whole block | exact, unless the selection ends on the backslash |
-| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | whole block, or 14px of extra space under the image | exact, no extra space (one footnote form excepted) |
+| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | whole block, or 14px of extra space under the image | exact, no extra space; whole block where the tag is part of a footnote definition or a raw HTML block above it |
 | A reference link written `[URL]` that has a definition | whole paragraph | exact |
 
 The remaining limits are listed under "Known limits" in
@@ -26,7 +26,8 @@ The remaining limits are listed under "Known limits" in
 
 - The renderer keeps a comment's end marker inside the paragraph of an own-line `<img>` tag, so the
   container's spacing rules still apply to the image. The earlier rule that widened such a comment
-  to the whole block is removed.
+  to the whole block is removed; it widens only where the renderer cannot keep the marker with the
+  image.
 - The placement of a comment in the source now reads tight list items over several lines, quoted and
   bare tables, `$$` math after a paragraph, indented headings, a final backslash and footnote text.
 - "Copy as Markdown" shares that source alignment, so what it copies follows the same fixes.
