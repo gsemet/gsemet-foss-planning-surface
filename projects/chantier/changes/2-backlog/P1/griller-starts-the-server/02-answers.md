@@ -13,3 +13,11 @@ The owner verbatim: « C'est une session brute, je fais un griller, il me dit qu
 Grilled enough: yes.
 Spec critic: yes (host behaviour and a CLI exception).
 Destination: running batch batch-35.
+
+## Settled by the critic's recommended options (the user chose « Les importantes seules », 2026-12-10)
+
+- Finding 1: a server is started only at the start the user's yes covered; after a take-over or at any restart, none while the seat names a session: the watcher ends with its line and the Griller applies the isolation test again.
+- Finding 2: a Chief of Staff's `serve --seat` takes the Griller's server over too, as its watcher would (offline-Q1: « il prend le serveur »).
+- Finding 3: with the writer `stopped`, no offer and no `watch (no seat)` line: the local path of the first part, saying a Chief of Staff restarts the board.
+- Finding 4: the end of a publication problem does not wake the Griller; it is told with the next block.
+- Apply findings 5, 6 and 7. The critic's findings are in `work/critic-findings.md`.

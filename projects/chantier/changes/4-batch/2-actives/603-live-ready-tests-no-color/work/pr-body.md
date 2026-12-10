@@ -6,6 +6,8 @@ Two cases of a `chantier live` colour test failed whenever the shell running the
 
 The test asks for colour explicitly and sets `NO_COLOR=1` itself, so every run shows it no longer depends on the shell.
 
+With `NO_COLOR=1`: 2 failures in the test file at `511b6e3`, 40 passed at `67b6676`, and the whole suite passed at `67b6676` (4057 passed, 39 skipped).
+
 ## Blast radius
 
 One test file changes; a plain `git revert` restores the previous behaviour.
@@ -29,12 +31,12 @@ Developers whose shell sets `NO_COLOR` get a passing run. Nothing changes for us
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `67b6676`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] New or changed tests (they fail on the previous code, with `NO_COLOR=1`, at `511b6e3`)
+- [x] Local gates at `67b6676`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `511b6e3`, after at `67b6676`
 - [x] Review: approved at `511b6e3` (reviewed uncommitted, committed unchanged as `67b6676`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `67b6676`
+- [x] CI green at `67b6676`
 
 </details>
 

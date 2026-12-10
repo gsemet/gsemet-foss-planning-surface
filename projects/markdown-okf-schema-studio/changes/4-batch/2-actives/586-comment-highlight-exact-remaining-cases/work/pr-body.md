@@ -1,0 +1,59 @@
+## Summary
+
+A review comment in the preview marks the passage you selected. In several shapes of Markdown it
+marked the whole block instead, or added space under a commented image. This change makes the
+highlight exact in the shapes that could be fixed simply, and documents the ones that remain.
+
+## Deliverables
+
+The highlight now covers only the selected passage in these cases:
+
+| Where the selection is | Before | After |
+| --- | --- | --- |
+| Words of a footnote definition (not its first word) | whole block, badge only | exact |
+| A list item written over two lines in a tight list, also in a quote | whole block | exact |
+| A table without outer pipes, or inside a quote or an alert | whole block | exact |
+| A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
+| A heading indented four spaces after a list item | whole block | exact |
+| A block ending in a literal backslash | whole block | exact, unless the selection ends on the backslash |
+| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | whole block, or 14px of extra space under the image | exact, no extra space (one footnote form excepted) |
+| A reference link written `[URL]` that has a definition | whole paragraph | exact |
+
+The remaining limits are listed under "Known limits" in
+[the review comments page](docs/user/review-comments.md).
+
+## Changes
+
+- The renderer keeps a comment's end marker inside the paragraph of an own-line `<img>` tag, so the
+  container's spacing rules still apply to the image. The earlier rule that widened such a comment
+  to the whole block is removed.
+- The placement of a comment in the source now reads tight list items over several lines, quoted and
+  bare tables, `$$` math after a paragraph, indented headings, a final backslash and footnote text.
+- "Copy as Markdown" shares that source alignment, so what it copies follows the same fixes.
+- User documentation, the writing skill and the requirement on comment placement say the same.
+
+## Impacts
+
+Comments created from now on are placed on the selected passage in the cases above. No change to the
+format of stored comments.
+
+## Blast radius
+
+The source alignment is shared by comment placement and "Copy as Markdown", so both can move.
+
+Grade: 2
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check`, `just preflight`
+- [ ] Review
+- [ ] CI green
+
+## Internal references
+
+- CR-586 comment-highlight-exact-remaining-cases
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

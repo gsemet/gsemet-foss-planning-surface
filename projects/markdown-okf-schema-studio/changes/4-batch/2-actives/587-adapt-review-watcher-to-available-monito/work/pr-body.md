@@ -20,7 +20,7 @@ flowchart TD
     stream -- ended by the tool --> restart[Start it again without --fresh]
     oneshot -- one report, exit --> act
     act -- stream still running --> stream
-    act -- start again without --fresh --> oneshot
+    act -->|"start again without --fresh"| oneshot
 ```
 
 A stream report is the same text as a one-shot report:
@@ -64,7 +64,20 @@ Grade: 1
 - [ ] Review
 - [ ] CI green
 
+## Autonomous decisions
+
+Taken without the user:
+
+- A report ends with no marker line: each file's part starts at a `changed:` or `deleted:` line.
+- In the stream wait, a passed `--timeout` counts from the start, then again from each report.
+- No manual run on a host without a monitor tool is required for this pull request.
+
 ## Known gaps
+
+- The manual run in Claude Code (`Monitor` with `--stream`, two comments, then leaving) has not been done
+  yet.
+- In the stream wait, a deleted file re-created empty is reported as `changed:` with the line
+  "(only the line endings changed)".
 
 - A manual run on a host with no monitor tool (for example Copilot) was not done: the one-shot wait is
   covered by the tests.

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Put the pages every worker reads into its card",
+  "summary": "Specified: inspector-audit and verifier-description move into the Inspector's and Verifier's cards, the Verifier holds the image look itself, worker-shell drops what cards and floor say; size figures and pins updated. Ready for batch-35.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "27fe274504c294ab77abe2bda4ca5ca35d7ea6d7e3f20534a2ab67656730f483",
+    "03-change-spec.md": "cf9c255658b1340ab44c1735720766bb04afd8a7a73f076ad50552043cd24d57",
+    "intake/fable-recheck.md": "42af4bab404796ff399006917794ee22398232344833f6af9edfc1a67e65990c",
+    "intake/request.md": "7fa75cd442fd9907c2d2815092264223592115a11f5daef564d4e87057ea83ae"
+  },
+  "summarized": "2026-12-10T11:54:57Z"
+}

@@ -35,3 +35,10 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 22. Settled by the Chief of Staff: the page has no read-only state; no page test of one. The host refuses as today.
 23. Scope of this change request: only the retarget part of code-comments-Q12 (answers 8-12 and 15-19 for what concerns moving or setting a target); it depends on comments-on-a-passage-of-a-code-block.
 24. Settled by the Chief of Staff: the StRS-MDOKFSTUDIO-REVIEW-003 sentence of answer 19 belongs to this change request.
+
+## Questions of the specification (2026-12-10)
+
+25. code-comments-Q13: **Grips show while the thread popover is open** (chosen: "Bulle ouverte").
+26. code-comments-Q14: **No keyboard way** to move a target; out of scope (chosen: "Hors périmètre").
+27. code-comments-Q15/Q16: **Code inside a list or admonition.** The target is always in a block (code; later diagram, image, Vega), never in the list or admonition text, and the content is not altered with HTML comments. For code inside a list or admonition the target is moved with "Set target" (no grips there); any code block between the markers can be picked. The user: "Set target uniquement sur code, diagramme image Vega. Pas sur liste ou sur admonition. Parce que l’on ne va pas altérer le contenu avec les commentaires html"; then "oui dans ce cas on va utiliser un set target".
+28. code-comments-Q17: **Prose comments** also get draggable edges, in a separate change request after this one (chosen: "Oui, CR à part"). Out of scope here. The user: "quand on sélectionne un texte mais que l’on s’est trompé on peut vouloir déplacer les bord facilement".
