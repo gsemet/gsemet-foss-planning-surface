@@ -35,3 +35,9 @@ by default, with the destination question still presented to the user.
 use argument-hint to display completion: `/chief-of-staff [foreman|direct|factory] [paralell|series|stack|continue-stack]`...
 
 resolve conflict reasonability following what the user wants (`factory series` means to use series over continuous-stack)...
+
+## factory-Q3 · Stack names in the argument hint
+
+The owner, 2026-12-10, verbatim: « Met dans la CR add-a-fsctory alias le fait de nommer stack (=continuous stack) ou final-stack ou continuous-stack dans l’argument hint. »
+
+The `argument-hint` names the stack choices `stack` (which means continuous-stack), `final-stack` and `continuous-stack`.
