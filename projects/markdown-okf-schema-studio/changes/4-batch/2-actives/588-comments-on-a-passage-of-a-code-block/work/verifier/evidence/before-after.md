@@ -26,5 +26,5 @@ After only (no counterpart): `after-light-code-open.png` and `after-light-code-r
 highlight on a light code background (white preview theme, dark code background off), open
 (amber underline, light tint) and resolved (dotted underline).
 
-The older `v40-review-threads-on-code-light-900.png` and `v41-review-threads-on-code-dark-900.png`
-in this folder were made at an earlier head and are not part of these pairs.
+The older v40 and v41 review-thread images, in the change folder's own evidence/ folder (not this
+folder), were made at an earlier head and are not part of these pairs.

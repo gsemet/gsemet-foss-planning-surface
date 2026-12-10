@@ -1,3 +1,0 @@
-> ```python
-> quoted = 1
-> ```

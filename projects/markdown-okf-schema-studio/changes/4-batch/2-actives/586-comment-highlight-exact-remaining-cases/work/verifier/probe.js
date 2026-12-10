@@ -64,12 +64,20 @@ const height = (page, selector) => page.evaluate((s) => {
       await page.waitForFunction(() => [...document.images].every((img) => img.complete));
       await drawn(page);
       const before = scope ? await height(page, scope) : undefined;
-      result.selected = await select(page, how);
-      await page.click("[data-okf-comment-create]", { timeout: 5000 });
-      await page.fill("[data-okf-comment-compose-input]", "About this.");
-      await page.click("[data-okf-comment-compose-save]");
-      const created = await page.waitForFunction(() => window.__posted.find((m) => m.type === "previewCommentCreate"), null, { timeout: 10000 });
-      const { selection } = await created.jsonValue();
+      let selection;
+      if (how.offsets) {
+        // The passage is a source range (a comment moved from a comments file): the tag alone.
+        const at = source.indexOf(how.offsets);
+        selection = { kind: "offsets", start: at, end: at + how.offsets.length };
+        result.selected = how.offsets;
+      } else {
+        result.selected = await select(page, how);
+        await page.click("[data-okf-comment-create]", { timeout: 5000 });
+        await page.fill("[data-okf-comment-compose-input]", "About this.");
+        await page.click("[data-okf-comment-compose-save]");
+        const created = await page.waitForFunction(() => window.__posted.find((m) => m.type === "previewCommentCreate"), null, { timeout: 10000 });
+        ({ selection } = await created.jsonValue());
+      }
       const placed = await planNewThread(source, selection, THREAD);
       if (!placed.edits) { result.refused = placed.refused; results[name] = result; continue; }
       const written = applyTextEdits(source, placed.edits);

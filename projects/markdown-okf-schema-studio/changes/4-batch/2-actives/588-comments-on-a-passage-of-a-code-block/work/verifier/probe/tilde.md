@@ -1,3 +1,0 @@
-~~~python
-sixth = 6
-~~~

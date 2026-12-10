@@ -23,7 +23,8 @@ async function main() {
     fs.writeFileSync(b, document.getText());
   }
   await postNow(s, preview);
-  out.threads = lastThreads(s);
+  // A refused create posts no thread list: nothing to read then.
+  try { out.threads = lastThreads(s); } catch { out.threads = []; }
   s.controller.clear(preview);
   process.stdout.write(JSON.stringify(out));
 }

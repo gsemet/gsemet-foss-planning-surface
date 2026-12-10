@@ -1,4 +1,0 @@
-```make
-all:
-	echo done
-```
