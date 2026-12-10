@@ -8,9 +8,7 @@ The alias is `/chief-of-staff factory` (`factor` was a typo).
 
 ## factory-Q2 · Continuous stack
 
-`continue` means a stack that grows as new CRs join. Chantier calls the corresponding delivery
-`continuous-stack`: the user is asked to merge as the mergeable stack grows, rather than waiting
-for one final stack.
+`continuous-stack` means a stack that grows as new CRs join: the user is asked to merge as the mergeable stack grows, rather than waiting for one final stack.
 
 ## Factory behavior
 
@@ -18,8 +16,8 @@ for one final stack.
 - By default, the batch uses stack mode with `continuous-stack` delivery. The user may give
   different instructions.
 - The Chief of Staff accepts parameters for the next batch: `stack`, `parallel`, `series` and
-  continuous-stack delivery. `stack`, `parallel` and `series` are batch modes; `continuous-stack`
-  is a stack delivery choice. The exact argument syntax is not yet fixed.
+  `continuous-stack` delivery. `stack`, `parallel` and `series` are batch modes; `continuous-stack`
+  is a stack delivery choice
 - At the end of each specification, the user is asked whether the CR goes to the current batch,
   the next batch, or the backlog at P1, P2, P3 or P4. The recommended default is the current
   batch; the user can choose another destination.
@@ -29,3 +27,11 @@ for one final stack.
 For example, `/chief-of-staff factory` starts a Foreman and, if no batch exists, opens an empty,
 paused batch with continuous-stack delivery. A specified CR is recommended for the current batch
 by default, with the destination question still presented to the user.
+
+`/chief-of-staff direct` just set the chief of staff role without start a foreman, it does not start a batch.
+
+`/chief-of-staff foreman parallel` starts a  foreman and note that the next batch will be started in parallel. The CoS recommends to start the batch in parallel in pause mode.
+
+use argument-hint to display completion: `/chief-of-staff [foreman|direct|factory] [paralell|series|stack|continue-stack]`...
+
+resolve conflict reasonability following what the user wants (`factory series` means to use series over continuous-stack)...
