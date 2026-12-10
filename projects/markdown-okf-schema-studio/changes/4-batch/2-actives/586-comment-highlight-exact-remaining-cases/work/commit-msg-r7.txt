@@ -1,0 +1,7 @@
+docs: list the known limits of the comment highlight and of copy
+
+The review comments page, the settings page and the writing skill now say
+where a comment still takes more than the selected passage, and where
+"Copy as Markdown" copies more than the selection.
+
+Assisted-by: Claude:Opus-5.5
