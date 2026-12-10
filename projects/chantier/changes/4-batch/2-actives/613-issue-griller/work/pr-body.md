@@ -61,7 +61,7 @@ Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host ro
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `<sha7>`: not run before the push, this project takes the PR's CI as its gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `6ccad22`
+- [x] Review: approved at `a80a694`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
