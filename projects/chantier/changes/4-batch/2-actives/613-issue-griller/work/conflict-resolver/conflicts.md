@@ -23,4 +23,4 @@ Old head 6ccad22a; new head a80a694e (86504611 feat, a80a694e fix). No merge com
 
 ## Fast gate
 
-`just check-changed origin/chantier/batch-35/cr-616-the-cr-driver-s-path-in-one-page`: result pending.
+`just check-changed origin/chantier/batch-35/cr-616-the-cr-driver-s-path-in-one-page`, run on a80a694e: passed, exit 0 (4215 passed, 39 skipped; release-notes ok). No failing line.
