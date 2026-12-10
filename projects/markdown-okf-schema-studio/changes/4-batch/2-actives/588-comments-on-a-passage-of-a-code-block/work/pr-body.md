@@ -1,5 +1,3 @@
-<!-- title: feat: comment an exact passage inside a code block -->
-
 ## Summary
 
 A review comment could not be started inside a code block: the reviewer could only comment on the
@@ -47,6 +45,7 @@ flowchart TD
   directives take a comment on a passage. Diagrams, math, included content and raw HTML code do not.
 - A passage over 10 000 characters offers no Comment button.
 - An older version of the extension shows such a thread as orphaned and never rewrites it.
+- Screenshots (provisional): to be added from the verification run, light and dark.
 
 **Approved requirements changed** (owner's review requested):
 `StRS-MDOKFSTUDIO-REVIEW-003`. Before: "Selections in code, diagrams, math, the properties table
@@ -78,9 +77,9 @@ Grade: 2
       `228`, `230` and `233`; code in `src/core/comments/`, `src/page/modules/` and
       `src/session/features/`, tests in `test/core/comments/`, `test/page/modules/` and
       `test/session/`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`, `just requirements-lint`
-- [ ] Review
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check`, `just requirements-lint`, `just requirements-ids-check` at `85cc9e4`
+- [x] Review: approved at `9e20055` before the rebase, conflict resolution approved at `85cc9e4`
 - [ ] CI green
 
 ## Known gaps
