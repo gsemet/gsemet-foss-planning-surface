@@ -64,31 +64,40 @@ calls and the tail read. `git status --short` in the worktree: empty.
 
 ## 6. CI at the head, and the long gate
 
-Judged: b39805a. `gh pr checks 614 -R gsemet/chantier`:
+Judged: b39805a. `gh pr checks 614` -> all nine jobs `pass`: `just check` (ubuntu, windows 1/2 and
+2/2, macos 1/2 and 2/2), `just eval-dry-run` (ubuntu, windows), `just scenario (ubuntu-latest)`.
 
-- pass: `just check (ubuntu-latest)`, `just check (windows-latest, 1/2)` and `2/2`,
-  `just check (macos-latest, 1/2)`, `just eval-dry-run` (ubuntu, windows),
-  `just scenario (ubuntu-latest)`.
-- pending when judged: `just check (macos-latest, 2/2)` (macOS never fails the run, AGENTS.md).
-- The scenario job's log (`gh api .../jobs/149110276031/logs`):
-  `ok  gates (github): 176/176 checks`, the unit that holds section 18 `cancel_during_gate`; every
-  unit ok (`verifier/evidence/ci-scenario-summary.txt`).
+The scenario job's log (`gh api .../jobs/149110276031/logs`, carried from b39805a: same run):
+`ok  gates (github): 176/176 checks`, the unit that holds section 18 `cancel_during_gate`; every
+unit ok (`verifier/evidence/ci-scenario-summary.txt`).
 
 The long gate is that pipeline job (AGENTS.md). I ran no `chantier gate CR-602 scenario`, no
-`just scenario` and no whole suite, as my prompt says; the local Windows run that the project's
-rules ask of a stack's top CR is not covered by this verdict.
+`just scenario` and no whole suite; the local Windows run that the project's rules ask of a stack's
+top CR is not covered by this verdict.
 
-## 7. The PR's description
+## 7. The PR's description (closing pass, the body as posted)
 
-Judged: b39805a, `gh pr view 614 --json body`.
+Judged: b39805a. `gh pr view 614 --json title,body,headRefOid,files`: head b39805a, two files.
+`diff` of the posted body and `pr-body.md`: one trailing newline only.
 
-- Summary, Deliverables, Changes: match the diff; proved by claims 1, 2 and 5.
-- Blast radius ("only a missing file is tolerated"): claim 4.
-- "they fail on the previous code": claim 1. Review box at `b39805a`: `$CHANTIER log CR-602` has
-  `r1 approved at 511b6e37..., committed as b39805a`.
-- Known gaps (other log writes unchanged; `log <path>` names the start path): claims 2 and 5.
-- Internal references ("Windows refuses to rename a folder holding the open log"): claim 2.
-- Unchecked boxes (local gates, evidence, verified, CI): no claim made. No image, no issue line.
+- Renders: `gh api repos/gsemet/chantier/pulls/614` (body_html): headings, lists, the fold, six
+  checked task boxes, `log <path>` kept in code. No image. No `issue:` line (`grep -i issue` on
+  `STATUS.md` and `intake/request.md`: nothing). `02-answers.md`: no decision that shapes the change.
+- Summary, Deliverables, Changes match `git diff origin/main...HEAD`: claims 1, 2, 4, 5.
+- Blast radius, one grade, explained: claim 4.
+- Known gaps: `log <path>` names the start path (claim 2). The two listed log writes run as said:
+  `gate.py` `_spawn` (`$ <cmd>`, before each command) and `LongGateLock` waiting note (before the
+  commands). Scenario on Linux only: claim 6. Wording below for the two imprecisions.
+- Test plan: tests fail on base, pass at head (claim 1); local gates "None" is what AGENTS.md says
+  for a PR; evidence (claims 1, 3); `$CHANTIER log CR-602`: `r1 approved at 511b6e37..., committed
+  as b39805a` (Review) and `verdict result=VERIFIED head=b39805a...` (Verified); CI green (claim 6).
+  No `STALE` or `UNVERIFIED` mark, none needed.
+
+Wording: Known gaps: "Other writes to the gate log (" -> "The run's other writes to its log ("
+(`commands/gate_run.py:106`, `gate --stop` on a gate whose process is gone, also writes the log, with
+its check kept).
+Wording: Known gaps: "the other checks ran on Linux, macOS and Windows." -> "the repository checks ran on Linux, macOS and Windows, the eval dry run on Linux and Windows."
+(`.github/workflows`: `eval-dry-run` has no macOS job.)
 
 ## Observations (outside the specification, no effect on the verdict)
 

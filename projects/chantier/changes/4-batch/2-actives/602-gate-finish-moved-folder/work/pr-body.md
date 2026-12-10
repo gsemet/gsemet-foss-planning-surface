@@ -5,7 +5,7 @@ Cancelling a change while its long gate runs moves its folder, log included. If 
 ## Deliverables
 
 - `chantier gate` no longer crashes when its log is moved before the last note or the log tail is read.
-- A test for both ways a run ends: with its result, and stopped.
+- A test for both ways a run ends: with its result, and stopped. Both cases fail with the previous code at `511b6e3` and pass at `b39805a`.
 
 ## Blast radius
 
@@ -17,6 +17,7 @@ Grade: 1
 
 - Other writes to the gate log (the command line written before each command, the lock's waiting note) are unchanged: they run before a command starts, or only after one succeeded.
 - The `log <path>` line still names the path where the run started, not where the log moved.
+- The end-to-end scenario ran on Linux only (CI); the other checks ran on Linux, macOS and Windows.
 
 <details>
 <summary>Details</summary>
@@ -32,11 +33,11 @@ All in `commands/gate.py`:
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `b39805a`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Local gates at `b39805a`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `511b6e3` (the new test fails, both cases), after at `b39805a` (it passes; ordinary pass and fail runs unchanged)
 - [x] Review: approved at `b39805a`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `b39805a`
+- [x] CI green at `b39805a`
 
 </details>
 

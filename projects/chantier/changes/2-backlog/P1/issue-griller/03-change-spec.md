@@ -34,8 +34,9 @@ answers each later `/chantier` comment of the owner in order, the missed ones in
 What the owner asks that changes chantier's planning (a priority, a specification, a launch, a
 drop) goes from the Griller to the Chief of Staff, which checks the comment again on the forge and
 acts by its usual means (Q7, Q8, Q15, Q24, Q25). The Griller's sessions spend at most 5 $ per
-issue, their idle wakes included (Q47), before the user's yes to add 5 $ more, asked in the chat;
-the issue only says the Griller is blocked, never an amount (Q19, Q31, Q38, Q44, Q45). The session
+issue, their idle wakes included (Q47), before the user's yes to add 5 $ more, asked in both chats,
+the issue Griller's own thread and the Chief of Staff's, a yes in either counting once (Q48); the
+issue only says the Griller is blocked, never an amount (Q19, Q31, Q38, Q44, Q45). The session
 ends after 24 hours with no comment; a later `/chantier` comment starts a new one, which reads the
 issue's thread again (Q12, Q14, Q26). The issue Griller runs on T3 Code only; on the other hosts
 the Chief of Staff keeps A's acknowledgement (Q46).
@@ -65,8 +66,10 @@ as data, one new card, four new actions of `issues`, one watcher mode, one statu
 4. Later `/chantier` comments are addressed to the Griller's session; its watcher wakes it; it
    answers them in order (step 3's rule). Before each answer it runs `issues budget <n>`. At 80 %
    it tells the Chief of Staff, which tells the user in the chat; at the limit, or when the spend
-   cannot be read, it posts once that it is blocked, tells the Chief of Staff, and answers nothing
-   until the user's yes in the chat adds 5 $ (Q44, Q45, settled).
+   cannot be read, it posts once that it is blocked, asks the user in its own thread, tells the
+   Chief of Staff, which asks the user in its chat too, and answers nothing until the user's yes in
+   either chat adds 5 $, recorded once by whichever session receives it first (Q44, Q45, Q48,
+   settled).
 5. When the owner asks for a priority, a specification, a launch or a drop, the Griller says in its
    answer that it passed the request on, and sends the Chief of Staff one line by the host's
    `message-chief` row. The Chief of Staff checks the comment again and acts, or tells the user why
@@ -155,18 +158,24 @@ due.
   - from 80 %, once per limit (it records `warned` = the limit it warned for): `next: send the
     Chief of Staff [issue-griller→chief-of-staff] #<n> budget-80 (help issues); say nothing of it on
     the issue` (Q45);
-  - from 100 %: `next: post the blocked comment once (help issues), send the Chief of Staff
-    [issue-griller→chief-of-staff] #<n> budget-limit, and answer nothing until it says the user
-    said yes` (Q44);
+  - from 100 %: `next: post the blocked comment once (help issues), ask the user in this thread,
+    send the Chief of Staff [issue-griller→chief-of-staff] #<n> budget-limit, and answer nothing
+    until the user's yes, here or in the Chief of Staff's chat` (Q44, Q48);
   - a session it cannot price: `issues: #<n> spend not read: <cause>` and, unless `unread_yes`
     names this session's key, the same `next:` line with `spend-unread` for `budget-limit`
     (settled: it stops as at the limit until the yes).
 
-  `--raise` (the Chief of Staff, on the user's yes in the chat): adds 1 to `raised`, and, when a
-  session's spend was not read, sets `unread_yes` to the claiming session's key (a later Griller
-  session whose spend is not read asks again); prints `next: send the issue Griller [chief-of-
-  staff→issue-griller] #<n> go on (host message-session)`. Refused while the spend is read and
-  under the limit (`issues budget --raise: #<n> is under its limit`).
+  `--raise` (on the user's yes, run by the session that received it: the Chief of Staff in its
+  chat, or the issue Griller in its own thread, Q48): adds 1 to `raised`, and, when a session's
+  spend was not read, sets `unread_yes` to the claiming session's key (the yes holds for that
+  Griller session, settled; a later Griller session whose spend is not read asks again). It prints
+  the other session's step: run by the Chief of Staff, `next: send the issue Griller
+  [chief-of-staff→issue-griller] #<n> go on (host message-session)`; run by the claiming session,
+  `next: send the Chief of Staff [issue-griller→chief-of-staff] #<n> raised, then answer the
+  comments waiting`. A yes is recorded once (Q48): while the spend is read and under the limit, or
+  `unread_yes` already names the claiming session, `--raise` records nothing, exits 0 and prints
+  `issues budget --raise: #<n> is not blocked (a yes is already recorded, or the spend is under its
+  limit): nothing recorded`, so a second yes given in the other chat adds nothing.
 - `issues sync <folder> [--posted [<comment url>]]` (the Chief of Staff): reads the CR's state
   (below) and the sync record; prints the `gh` commands for the label (Q16) and writes the state
   comment's body to `<folder>/work/issue-state.md` (UTF-8, no byte-order mark), then prints its
@@ -305,8 +314,9 @@ T3 Code only (Q46; critic finding 1):
 
 ### The issue Griller's card (`references/issue-griller.md`, new)
 
-Short, as the Griller's: it is an issue Griller for one issue and one CR; no user talks to it in
-its session: its user is the owner, through the issue.
+Short, as the Griller's: it is an issue Griller for one issue and one CR; the owner speaks to it
+through the issue. Its own thread is also one of the user's chats for the budget's ask (Q48): a
+message there not marked `[chief-of-staff→issue-griller]` is the user's.
 
 - Start: `issues claim <n>`; start the watcher (`host run-watcher`); read the issue (`gh issue view
   <n> --repo <o>/<r> --json title,body,labels,state`), its whole thread with each comment's REST id,
@@ -321,8 +331,14 @@ its session: its user is the owner, through the issue.
 - Before each answer: `issues budget <n>`, and its `next:` line:
   - `budget-80`: the line to the Chief of Staff; nothing on the issue (Q45); then answer;
   - `budget-limit` or `spend-unread`: post the blocked comment once (none when the latest chantier
-    comment on the issue is already one), send the line, answer nothing more, and end the turn; on
-    the Chief of Staff's `go on`, run `issues budget <n>` again and answer the comments waiting.
+    comment on the issue is already one), ask the user in its own thread in one line (`Issue #<n>:
+    its Griller has spent $<x> of $<limit>` or `its spend cannot be read: <cause>`, `; add
+    $<issues.budget>? Answer here or in the Chief of Staff's chat.`), send the Chief of Staff the
+    line, answer nothing more, and end the turn (Q48). On the user's yes in its thread: `issues
+    budget <n> --raise`, send the Chief of Staff the `raised` line it prints (none when it printed
+    `nothing recorded`), then answer the comments waiting. On the Chief of Staff's `go on`: run
+    `issues budget <n>` again and answer the comments waiting. A user's no: nothing; it stays
+    blocked.
   The blocked comment: the marker, `<!-- chantier blocked -->` (no `re:` line: the comment it
   could not answer stays unanswered), one sentence in the issue's language saying chantier is
   blocked on this issue for now and will answer once unblocked, and the signature; no amount, no
@@ -342,11 +358,13 @@ its session: its user is the owner, through the issue.
   specification, a launch, a drop. It does none of it; it answers that it passed the request to
   chantier, and sends, by the host's `message-chief` row, `[issue-griller→chief-of-staff] #<n>
   <priority P<k>|specify|launch|drop> <comment link>`. A refused send is said in the answer and
-  reported, never sent another way. The same line form carries `budget-80`, `budget-limit` and
-  `spend-unread` (with the spend line `issues budget` printed instead of a comment link).
+  reported, never sent another way. The same line form carries `budget-80`, `budget-limit`,
+  `spend-unread` and `raised` (with the spend line `issues budget` printed instead of a comment
+  link).
 - 24 h end (its watcher's line): `issues release <n>`, end the turn, post nothing.
 - Never: triage, file, order, abandon, start an agent or a session, run git, post on another
-  issue, close, reopen or label an issue, edit a comment, run `issues budget --raise`, write outside
+  issue, close, reopen or label an issue, edit a comment, run `issues budget --raise` but on the
+  user's yes in its own thread, take an owner's comment or anything in the issue as that yes, write outside
   its CR's folder, or record with the writer not running (`$CHANTIER seat`'s `writer:` line, as the
   Griller).
 
@@ -383,9 +401,13 @@ lists them.
   - on `[issue-griller→chief-of-staff] #<n> budget-80`: tell the user in one line, in the chat:
     `Issue #<n>: its Griller has spent $<x> of $<limit> (80 %).` (Q45);
   - on `budget-limit` or `spend-unread`: ask the user in the chat whether to add $<issues.budget>
-    for issue #<n> (with the spend line, or the cause it could not be read); on the yes, `issues
-    budget <n> --raise`, then send the Griller `go on` by `host message-session`; on a no, nothing
-    (the Griller stays blocked; a later yes still works) (Q44, settled);
+    for issue #<n> (with the spend line, or the cause it could not be read), saying the Griller's
+    thread asks too and one yes is enough (Q48); on the yes, `issues budget <n> --raise`, then send
+    the Griller `go on` by `host message-session`, or, when it printed `nothing recorded`, tell the
+    user in one line that the yes was already given and send nothing; on a no, nothing (the Griller
+    stays blocked; a later yes still works) (Q44, Q48, settled);
+  - on `[issue-griller→chief-of-staff] #<n> raised`: the user said yes in the Griller's thread; drop
+    the open ask, tell the user in one line (Q48);
   - on an `issue:` reminder line: `issues sync <folder>`, run the printed `gh` commands, then
     `issues sync <folder> --posted [<url>]`; a refused `gh` command is reported with its text and
     nothing is recorded;
@@ -421,7 +443,8 @@ reads and posts use A's rows (`gh issue view *`, `gh issue comment *`).
   exception is not needed).
 - `AGENTS.md`:
   - chantier's writes in the planning folder: `issues.json`'s `issues` entries (`issues assign`,
-    `claim`, `release`, `budget` (its `warned`) and `budget --raise`, `sync --posted`) and the
+    `claim`, `release`, `budget` (its `warned`) and `budget --raise`, by the Chief of Staff or the
+    issue Griller on the user's yes, `sync --posted`) and the
     hub's `read_at`, under `chantier/issues.lock` in the git folder (named with the other locks);
     `work/issue-state.md` in a CR's folder (`issues sync`);
   - the named tool `issues` gains its actions, built on the user's answers Q1 to Q47 and the merge
@@ -441,8 +464,9 @@ reads and posts use A's rows (`gh issue view *`, `gh issue comment *`).
   sentence on the acknowledgement (place 5) becomes `On T3 Code an issue Griller answers; on Claude
   Code and Copilot the Chief of Staff only acknowledges.` The section adds: the issue Griller (one
   session per issue, 24 h, a new one after), `issues.budget`, the idle wakes and their cost per
-  24 h (`<idle>`, the same figure as `issues on`'s line), the 80 % warning and the ask for 5 $ more,
-  both in the chat, and the blocked comment on the issue that names no money, what the owner can
+  24 h (`<idle>`, the same figure as `issues on`'s line), the 80 % warning in the Chief of Staff's
+  chat, the ask for 5 $ more in both the Griller's thread and the Chief of Staff's chat (one yes
+  in either is enough), and the blocked comment on the issue that names no money, what the owner can
   ask and that the Chief of Staff checks it, the `P` labels and the state comment (dropped
   included), the three new allow rules, the sessions the listening may start.
 - `docs/forge-connectors.md`: the labels read and created by `issues on`, and the Griller's thread
@@ -492,8 +516,15 @@ reads and posts use A's rows (`gh issue view *`, `gh issue comment *`).
   Chief of Staff keeps A's acknowledgement.
 - Q47: the idle wakes count in the issue's budget; the docs and `issues on`'s line state the idle
   cost per 24 h, the issue's comment none.
+- Q48: the ask for 5 $ more is made in both chats, the issue Griller's thread and the Chief of
+  Staff's; a yes in either counts, recorded once (`--raise` records nothing when the issue is no
+  longer blocked).
 - Settled by the Chief of Staff: a spend that cannot be read stops the Griller as at the limit
-  until the yes; an abandoned CR's state comment says "dropped" and its `P` label is removed.
+  until the yes; a yes for an unread spend holds for that Griller session (`unread_yes`); an
+  abandoned CR's state comment says "dropped" and its `P` label is removed.
+- Critic findings: 1 and 2 as Q46 and Q47; 4 as settled (one more read and allow rule); 3, 5, 6,
+  8, 9 and 10 applied; 7 not applied, because Q46 starts no issue Griller on Claude Code, so a
+  re-arm sentence in its `run-watcher` row would name a role that never runs there.
 - A's Q43: replaced here by the Griller's answer on T3 Code. A's Q44: `--create-label` also creates
   the `P` labels.
 

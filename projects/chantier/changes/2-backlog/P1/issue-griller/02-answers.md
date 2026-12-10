@@ -87,3 +87,11 @@ The critic's findings are in `work/critic-findings.md`: apply them as the lines 
 
 - Finding 4: one more read and allow rule, shown at `issues on`, to check "never edited" on the whole thread.
 - Apply findings 3 and 5 to 10.
+
+## issue-griller-Q48 · Which chat asks for the 5 $ more
+
+The user verbatim: « Le griller et le cos. ». The ask is made in both chats: the issue Griller's session asks, and the Chief of Staff is told and asks too; a yes in either one counts, recorded once.
+
+## Settled by the Chief of Staff
+
+- A yes for an unread spend holds for that Griller session, as written.

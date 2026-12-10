@@ -1,0 +1,72 @@
+## Summary
+
+The `review` skill waits for comments in Markdown files with a small watcher script. It ended after
+each change, so an agent had to restart it between two comments, even when the agent has a tool that
+can listen to a running command. A saved comment also took 10 s of quiet before it reached the agent.
+
+An agent with such a tool now keeps one watcher running and receives each change as it is saved,
+after 3 s of quiet.
+
+## Deliverables
+
+The skill tells the agent to choose by the tools it has, not by the name of its host:
+
+```mermaid
+flowchart TD
+    start[Wait for a comment] --> tool{A tool wakes the agent on each output line?}
+    tool -- yes --> stream["Stream wait: watch.py --stream, keeps running"]
+    tool -- no --> oneshot["One-shot wait: watch.py as a blocking shell call"]
+    stream -- each report --> act[Agent reads the change and acts]
+    stream -- ended by the tool --> restart[Start it again without --fresh]
+    oneshot -- one report, exit --> act
+    act -- stream still running --> stream
+    act -- start again without --fresh --> oneshot
+```
+
+A stream report is the same text as a one-shot report:
+
+```text
+changed: /path/to/doc.md
+--- ...
++++ ...
+@@ ... @@
+```
+
+## Changes
+
+- `skills/review/scripts/watch.py`: new `--stream` option. Each report is flushed, then recorded as
+  what was last reported, so a stream killed at any time loses no change. With `--stream` there is no
+  timeout unless `--timeout` is passed (counted from the start and again from each report), and a file
+  that cannot be read at the start is also said on stdout. The default quiet delay is 3 s.
+- `skills/review/SKILL.md`: the order of choice between the two waits, restarting an ended stream
+  without `--fresh`, and stopping the stream when leaving the review.
+- Tests of the shipped scripts and the matching requirements.
+
+## Impacts
+
+No visual change: only the agent skill and its watcher script change. A comment reaches the agent
+after 3 s of quiet instead of 10 s. Without `--stream`, the watcher behaves as before apart from that
+delay.
+
+## Blast radius
+
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour. Only the `review`
+  skill and its watcher are touched, not the extension.
+
+Grade: 1
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Known gaps
+
+- A manual run on a host with no monitor tool (for example Copilot) was not done: the one-shot wait is
+  covered by the tests.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
