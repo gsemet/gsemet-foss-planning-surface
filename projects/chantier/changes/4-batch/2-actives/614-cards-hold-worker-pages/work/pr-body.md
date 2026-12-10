@@ -41,7 +41,7 @@ Grade: 1
 
 ## Human decisions
 
-- The scope is the first part of the card recheck's plan, nothing more.
+- The user asked for this cleanup now; its scope is to move the pages every worker reads into their cards, nothing more.
 
 ## Impacts
 
@@ -49,12 +49,12 @@ An Inspector or Verifier no longer calls `help` for these rules; `chantier help`
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `4a72216`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: none: only instructions and their tests change, nothing visible
 - [x] Review: approved at `4a72216`
-- [ ] Verified at: not yet
-- [x] CI green at `4a72216` (one macOS shard, which never fails the run here, still pending when read)
+- [x] Verified at `4a72216`
+- [x] CI green at `4a72216`
 
 </details>
 
