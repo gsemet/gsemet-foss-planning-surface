@@ -20,3 +20,5 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 10. code-comments-Q3: **Move or resize.** By dragging the ends of the highlight ("Tirer les bords"), not by a Move target button.
 11. code-comments-Q4: **Passage found several times.** Take the occurrence nearest to the stored position ("La plus proche"), not "not found".
 12. code-comments-Q5: **Where "Target not found" shows.** The badge on the block and a line in the popover; not in the Orphaned comments box.
+13. code-comments-Q6: **Set target.** With the thread popover open, selecting a passage in the code block offers "Set target"; it applies to a thread whose target is not found and to a thread on the whole code block (chosen: "« Set target » (Recommended)").
+14. Settled by the Chief of Staff: two occurrences at an equal distance from the stored position, the one after is taken.

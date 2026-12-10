@@ -16,7 +16,8 @@ as today, and the thread block carries a target that names the exact passage (an
 preview highlights exactly that passage inside the code. When the code moves, the highlight follows
 the passage; when the passage can no longer be found, the thread stays on the whole block with a
 "target not found" mention (answers 6 and 12). The reviewer moves or resizes the target by dragging
-the ends of its highlight (answers 6 and 10).
+the ends of its highlight (answers 6 and 10), and gives a not-found or whole-block thread a new
+target with "Set target" from a selection (answer 13).
 
 ## Decisions of the grill (02-answers.md)
 
@@ -41,6 +42,11 @@ the ends of its highlight (answers 6 and 10).
     position, the occurrence nearest to the stored position is the target, not "not found".
 12. code-comments-Q5: "Target not found" shows as the badge on the block and a line in the popover;
     the thread is not listed in the Orphaned comments box.
+13. code-comments-Q6: with a thread's popover open, selecting a passage in its code block offers
+    "Set target". It applies to a thread whose target is not found and to a whole-block thread on a
+    code block.
+14. Settled by the Chief of Staff: two occurrences at an equal distance from the stored position,
+    the one after is taken.
 
 What CR-543 (`comment-threads-in-file`) settled still holds unless this specification says
 otherwise: the `COMMENT` format, the states and orphan reasons, the writes through the editor buffer
@@ -113,7 +119,8 @@ and gives the thread one of two target states:
   - it is not there but occurs elsewhere in that block: the occurrence nearest to the stored
     position is used (answer 11). Distance is the number of code points between the stored `start`
     and the occurrence's first character in the block's text. One occurrence is the case of the code
-    having moved; several are resolved the same way.
+    having moved; several are resolved the same way. Two occurrences at the same distance, one
+    before and one after the stored position: the one after is used (answer 14).
 - **not found**: the block named by `block` is missing or is no longer a code block, or the text
   does not occur in that block.
 
@@ -154,7 +161,16 @@ reason as today; its target is not resolved.
 - A thread with a target not found shows today's badge on the block; its popover shows the line
   "Target not found: the commented passage is no longer in this code block." above the messages
   (answer 12). It is not listed in the Orphaned comments box: the thread is anchored on its block.
-  How the reviewer sets a new target on such a thread, which has no highlight to drag, is Question 1.
+- **Set target** (answer 13): while the popover of a thread is open, and the thread is either a
+  thread whose target is not found or a whole-block thread whose markers hold at least one code
+  block, a non-collapsed selection whose two ends are inside the content of one code block between
+  that thread's markers turns the Comment button into "Set target" (same place, same
+  Cmd/Ctrl+Alt+M shortcut). Choosing it posts `previewCommentRetarget` with the block's rank among
+  the code blocks between the thread's markers, the positions and the text, exactly as a create
+  does. A selection in a code block outside the thread's markers offers the Comment button as
+  usual, never "Set target". A thread with a found target is changed by dragging its grips, not by
+  "Set target". "Set target" is not offered with `preview.showComments` off, in a read-only preview,
+  in an open block editor, or for a thread whose block is not valid.
 
 ### Host (`src/session/features/comments.ts`, `documentComments.ts`)
 
@@ -169,8 +185,11 @@ reason as today; its target is not resolved.
 - The new page-to-host message `previewCommentRetarget` (thread ID, new target) replaces the
   `<target>` element of that thread block, one undo step, same text check and refusals as Reply,
   refused for a thread block that is not valid with "Fix the thread block in the Markdown source
-  first.", refused with `preview.showComments` off with CR-543's text. Whether it may also insert a
-  `<target>` into a whole-block thread is Question 1.
+  first.", refused with `preview.showComments` off with CR-543's text. For a whole-block thread
+  ("Set target", answer 13) it inserts the `<target>` element after the thread block's header line,
+  before its first `<comment>`, one undo step; the rank must name a code block between that
+  thread's markers, otherwise the message is refused with "The document changed meanwhile. Try
+  again.".
 - Reply, Resolve, Reopen and Delete are unchanged; Delete removes the target with its block.
 - `previewComments` carries, per thread, its target (`kind`, the resolved range in the block's text
   when found) and `targetNotFound` when not found.
@@ -212,7 +231,8 @@ change") first.
 - New SwRS (`okfreq new … --lifecycle proposed`, scope review-annotations): the code target format
   and its validation; finding the target again (at its position, nearest occurrence, not found, never
   outside its block); the highlight of the exact characters without changing the code's text;
-  dragging an end of the highlight retargets the thread; "Target not found" on the badge and in the
+  dragging an end of the highlight retargets the thread; "Set target" on a not-found or whole-block
+  thread; "Target not found" on the badge and in the
   popover, not in the Orphaned comments box.
 - `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
 
@@ -220,13 +240,14 @@ change") first.
 
 - `docs/user/review-comments.md`: commenting a passage of code, the `<target>` element with the
   example above, how the passage is found again, "Target not found", dragging the ends of the
-  highlight.
+  highlight, "Set target".
 - Writing skill `skills/writing-for-markdown-okf-schema-studio/` (constitution 6): the Review row of
   `SKILL.md` and an example in `references/examples.md` with a code target, rendered by the skill
   test (markers hidden, thread block not a chip, code unchanged).
 - `.agents/glossary/common.md`: new terms "Target" (the precise part of a block a thread is about,
-  stored in its thread block), "Target not found" and "Target grip" (the handle at each end of a
-  target's highlight).
+  stored in its thread block), "Target not found", "Target grip" (the handle at each end of a
+  target's highlight) and "Set target" (the popover action that gives a thread a new target from a
+  selection).
 - `CHANGELOG.md` `## Unreleased`: one `feat` line ending with the CR reference
   (`CR-<number> code-comments`) and the PR.
 
@@ -241,12 +262,14 @@ Every check reads the shipped files at the head under test (`references/examples
   the BMP (an emoji counts one column) comes back exactly; each unreadable `<target>` form makes the
   block not valid; a block without `<target>` reads as a whole-block thread.
 - **Finding again** (core): found at `start`; found once elsewhere after lines were inserted above;
-  found twice, none at `start`: the nearer one is used, on each side of the stored position; not
+  found twice, none at `start`: the nearer one is used, on each side of the stored position; two
+  at the same distance: the one after is used; not
   found when deleted and when the rank names no code block; the same text in another code block is
   never used; `block="2"` in an admonition holding two code blocks.
 - **Edit plans** (core): create writes block markers around the code block (or its top-level
   container), the code bytes unchanged; retarget changes only the `<target>` lines; the rest of the
-  document byte for byte the same; line ending kept.
+  document byte for byte the same; "Set target" on a whole-block thread inserts only the `<target>`
+  lines; line ending kept.
 - **Render invariance**: the document rendered with the thread equals the document rendered without
   it, marker elements removed, for a fenced block, a tilde fence, an indented block, a
   `{code-block}` directive, a code block in a list item and in an admonition.
@@ -256,14 +279,19 @@ Every check reads the shipped files at the head under test (`references/examples
   unchanged; dragging the end grip one line down posts the new positions and text; dragging the start
   past the end swaps them; Escape cancels with no message; a grip dragged outside the block stops at
   its edge; no grip with the setting off or in a read-only preview; a not-found thread shows the badge
-  and the mention, not an Orphaned entry.
-- **Host** (`test/session/`, `src/host-memory/`): create, retarget and their refusals (changed
-  text, open edit, read-only file, setting off, block not valid) with their texts, one undo step
-  each.
+  and the mention, not an Orphaned entry; with a not-found thread's popover open, a selection in its
+  code block shows "Set target" and posts the retarget, and the same for a whole-block thread on a
+  code block; a selection in a code block outside the thread's markers shows Comment, not "Set
+  target"; no "Set target" for a found target, with the setting off or in a read-only preview.
+- **Host** (`test/session/`, `src/host-memory/`): create, retarget (replacing a target and
+  inserting one into a whole-block thread) and their refusals (changed text, a rank naming no code
+  block between the markers, open edit, read-only file, setting off, block not valid) with their
+  texts, one undo step each.
 - **Real VS Code** (`test/integration/`): select a passage in a code block, Comment, save: the file
   holds the markers around the block, the target and the code unchanged; edit a line above in the
   text editor, the highlight follows; drag the end grip, the file's `<target>` changes and one undo
-  restores it; delete the passage, the badge and the mention show. These run in CI only on `main` or
+  restores it; delete the passage, the badge and the mention show; open its popover, select a
+  passage, "Set target": the file's `<target>` changes and the highlight returns. These run in CI only on `main` or
   a dispatch: `gh workflow run ci.yml --ref <branch> -f heavy=true` before the PR is ready.
 - **Visual**: `test/visual/fixtures/45-review-threads.md` gains a code-target thread (with its grips
   shown) and a not-found one; the visual jobs run because `src/page/` changes.
@@ -272,11 +300,4 @@ Every check reads the shipped files at the head under test (`references/examples
 
 ## Questions for the Chief of Staff
 
-1. **New target for a "target not found" thread, and for a whole-block thread.** Answer 6 says the
-   user can move or resize the target afterwards, and answer 10 chose dragging the highlight's ends.
-   A not-found thread has no highlight to drag. Proposed: in its popover, the reviewer selects a
-   passage in the same code block and the Comment button turns into "Set target", which posts
-   `previewCommentRetarget`. Should the same apply to a whole-block thread on a code block (giving it
-   a target)? Or should such threads only be re-targeted in the Markdown source?
-2. **Two occurrences at the same distance** from the stored position (one before, one after).
-   Proposed: the one after. Confirm, or name another rule (the one before, or "not found").
+None: answers 13 and 14 settled the two questions of the previous draft.

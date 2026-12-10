@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Comment an exact passage inside a code block",
-  "summary": "Specified with the owner's answers: comment a code passage to the character; markers around the block, a <target> names the passage; nearest occurrence if moved; dragging the highlight's ends retargets. Two questions open: retargeting a not-found thread, tie between occurrences.",
+  "summary": "Specified, no open question: comment a code passage to the character; markers around the block, a <target> names the passage; nearest occurrence if moved (tie: the one after); drag the highlight's ends to retarget; Set target for a not-found or whole-block thread.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "dc5af781a3a87758f5a73feee542a0039505158e7620c0eed0b2d2c735cb963a",
-    "03-change-spec.md": "95f9446cec81d0bf01415fd0915ef6f1c09c4118c888c40d6ea0a399069474b9",
+    "02-answers.md": "c7eb00c1df7ea646398855b459dc9eaa08932a6ef7877757cc60e8cf5432d9eb",
+    "03-change-spec.md": "a310bde1cc7aea1fe1fc0676723fa1b139e1a9eb8ed717af9bd34955c2927a8a",
     "intake/request.md": "70b3fa0c99dffa24f05e183f9b3778ad99997f1b82778c7ef6bf98005939810d"
   },
-  "summarized": "2026-12-10T11:00:42Z"
+  "summarized": "2026-12-10T11:06:07Z"
 }
