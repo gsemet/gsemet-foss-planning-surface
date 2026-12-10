@@ -24,6 +24,7 @@ Grade: 2
 
 - `topics/restart.md` pointed at `help closing`; it now names `help cr-path`.
 - Two repeats of the card were dropped from the page: "never `-A` or `.`" and "never your edit".
+- No CLI line names the new page: the Driver's card does. The card's compaction line is unchanged.
 - The list of step names `phase` records is now "Before any other".
 
 ## Known gaps
@@ -42,7 +43,6 @@ Grade: 2
 ## Human decisions
 
 - Do the remaining card cleanup now.
-- No CLI line names the new page: the Driver's card does. The card's compaction line is unchanged.
 
 ## Impacts
 
@@ -50,12 +50,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `0e425ae`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `ad127fd`, after at `0e425ae`
+- [x] Review: approved at `0e425ae`
+- [ ] Verified at `0e425ae`
+- [ ] CI green at `0e425ae`
 
 </details>
 
