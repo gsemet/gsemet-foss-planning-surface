@@ -1,0 +1,67 @@
+## Summary
+
+chantier could show a long gate as `passed` when the pass was only carried over a rebase from a head that did not hold code the new head holds (a lower pull request added or changed below in a stack, for instance). A "ready to merge" question once went out on such a pass. It could also stay silent when a hand-back skipped the local run with `--no-gate` although the project asks for it. Both are now shown as owed until the run has really happened. Nothing new is refused.
+
+## Deliverables
+
+- A carried pass that crossed another change request's commits is recorded as such and reads `carried from <sha>; run owed (across <cr>)` in `status`, the status files, the web board, the Driver's facts box, `next` and the `judge` question.
+- Where git cannot tell what a carry crossed, it reads owed and says it could not be read.
+- A `--no-gate` hand-back that owes the local run is named in `status`'s owed lists, gets a reminder line, and a clause in `judge --local-gate`.
+- A clean rebase that crosses nothing stays carried, as before.
+
+## Blast radius
+
+Several commands and every surface that shows the gate share the changed view; records written before this change have none of the new keys and read as before. A plain `git revert` restores the previous behaviour, new keys in old event lines being ignored.
+
+Grade: 2
+
+## Autonomous decisions
+
+- A release change request stacked above another does not take over its local run: a release runs no local gate for this rule.
+- A head with a real run or a clean carry owes nothing after `--no-gate`.
+- A merged change request in a stack shows the changes it was carried across with no "run owed"; in a parallel or series batch it still does.
+- The steering session's due list shows one item per ready change request that owes the run, including those held by a release.
+- The `gate.*` strings of the web board moved to `en-gate.js` and `fr-gate.js` to stay under the file size limit; the pull request list's gate cell now wraps instead of being cut off.
+
+## Known gaps
+
+- When a later `ship` of a ready change request at a new head fails to carry the pass, the older hand-back fallback may still show "carried"; this predates the change and is outside its specification.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `commands/crs.py`, `commands/carry.py`: compute the changes a carry crosses and record `gate_across` or `gate_across_unread` on the `carry` and `handback` events.
+- `status/gate.py` and its readers (`ready_line.py`, `advice.py`, `due.py`, `judge_words.py`, `steps.py`, `commands/facts.py`): one view of "run owed".
+- `commands/judge.py`, `commands/driver.py`: the `--no-gate` reminder and clause.
+- Cards, `docs/gates.md`, the web board's gate model and strings, tests and the scenario.
+
+## Human decisions
+
+- The rule stays; chantier only shows the long gate as owed until it has really run.
+- One pull request for both faults.
+- A carried pass over code it did not hold reads owed in every project, whatever its rules.
+- Only a change request with a pull request stacked on it takes the local run over from a `--no-gate` one.
+- Only the top of each stack part (every change request in parallel or series) reads owed; the others name what they were carried across.
+- The new due item replaces the "no question asked yet" item.
+- The reminder and owed lists appear only when the project configures a long gate, and the reminder is never printed for a release.
+
+## Impacts
+
+`status`, `next`, `ship`, `handback`, `judge` and the web board show new "run owed" wording in the cases above.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `<sha7>`:
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+- CR-607 (owed-local-long-gate).

@@ -11,7 +11,7 @@ The highlight now covers only the selected passage in these cases:
 | Where the selection is | Before | After |
 | --- | --- | --- |
 | Words of a footnote definition, also in a quote or an alert (not a selection from its first character) | whole block | exact |
-| A list item written over two lines in a tight list, also in a quote, also with a code span or math broken across the lines or a leading `<kbd>` | whole block | exact, except where a link's `(…)` part or an HTML tag is broken across the lines, or under a block of raw HTML |
+| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole block | exact, except where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, or under a block of raw HTML |
 | A table without outer pipes, or inside a quote or an alert | whole block | exact |
 | A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
 | A heading indented four spaces after a list item | whole block | exact |
