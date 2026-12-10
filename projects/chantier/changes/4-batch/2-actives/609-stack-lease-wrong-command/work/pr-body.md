@@ -4,7 +4,7 @@ Two faults of the stack's lease, both seen in real stack batches. A command run 
 
 ## Deliverables
 
-- For a change in the stack's chain, `ship`, `gate`, `note`, `round`, `handback`, `phase`, `push`, `lease <cr> renew|hold`, `msg steering` and the release steps refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
+- For a change in the stack's chain, `ship`, `gate`, `note`, `round`, `handback`, `phase`, `push`, `lease <cr> renew|hold`, `msg steering` and the release steps refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. On a handed-back change, `round`, `handback` and `phase` still refuse on the change's status, as before. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
 - `take stack` takes over a not confirmed stack lease with no `--reclaim` when no stack agent is recorded, and `agents set stack -` ends the stack lease whether it is live or not. A live lease is still refused.
 
 ## Blast radius
@@ -15,9 +15,9 @@ Grade: 2
 
 ## Autonomous decisions
 
-- The refusal's words live in a new module, `core/lease_stack.py`, because `core/leases.py` passed the 400-line limit.
+- The refusal's words live in a new module, `core/lease_stack.py`, because `core/leases.py` would have passed the 400-line limit.
 - `next <cr> --lease` and `access <cr> --lease` answer the stack's number as the other commands do.
-- A change's own lease that is not ended but not confirmed gets the same "its holder runs it" ending as a live one.
+- A change's own lease that is not ended but not confirmed gets the same "its Driver runs it" ending as a live one.
 - `push` keeps saying `pushed … but nothing was recorded` when the lease ends in the middle of a push.
 
 ## Known gaps
@@ -53,8 +53,8 @@ A stack run no longer reads a false "claim lost" on a change's command, and a st
 - [x] New or changed tests (they fail on the previous code)
 - [ ] Local gates at `57d482a`: None: the PR's CI is the pre-push gate
 - [x] Review: approved at `57d482a` (carried from `59ddceb`)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `57d482a`
+- [x] CI green at `57d482a`
 
 </details>
 

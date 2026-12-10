@@ -21,13 +21,13 @@ Grade: 1
 
 ## Autonomous decisions
 
-- The factory mode is recorded as one line in the batch's brief, so it survives a reload or a seat takeover; no CLI state or option is added.
-- An open batch that carries that line is treated as a factory batch even with no word typed.
-- Misspelled batch words are not accepted: they stay part of the request.
-- When filing in the backlog, the change's present priority is marked as recommended.
-- Only the factory Chief of Staff asks the new destination question; a Griller, and a session outside factory mode, keep today's.
-- An open batch steered directly keeps its steering; the switch to a Foreman is only offered.
-- The batch pause instructions also name the factory exception, so no retrospective is offered there.
+- The factory mode is recorded as one line in the batch's brief, so it survives a reload or a seat takeover; no CLI state or option is added, so the rules stay in the instructions.
+- An open batch that carries that line is treated as a factory batch even with no word typed, because a reload carries no words.
+- Misspelled batch words are not accepted: they stay part of the request, as any other text does today.
+- When filing in the backlog, the change's present priority is marked as recommended, since keeping it is the likeliest choice.
+- Only the factory Chief of Staff asks the new destination question; a Griller, and a session outside factory mode, keep today's, because only that one runs a factory.
+- An open batch steered directly keeps its steering; the switch to a Foreman is only offered, since steering changes only on the user's word.
+- The batch pause instructions also name the factory exception, so no retrospective is offered there against the factory rules.
 
 ## Known gaps
 
@@ -67,12 +67,12 @@ Users get one command for a continuous flow. Without it, behaviour is unchanged 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: pending
-- [ ] Evidence: pending
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `0a5c390`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: pending verification
+- [x] Review: approved at `0a5c390` (carried from 232d91e)
+- [ ] Verified at `0a5c390`
+- [ ] CI green at `0a5c390`
 
 </details>
 

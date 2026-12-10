@@ -78,8 +78,10 @@ Grade: 2
       `src/session/features/`, tests in `test/core/comments/`, `test/page/modules/` and
       `test/session/`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check`, `just requirements-lint`, `just requirements-ids-check` at `85cc9e4`
-- [x] Review: approved at `9e20055` before the rebase, conflict resolution approved at `85cc9e4`
+- [x] Local gates: `just check`, `just requirements-lint`, `just requirements-ids-check` at `85cc9e4`;
+      `just security-scan` at `622c5eb`
+- [x] Review: approved at `9e20055` before the rebase, conflict resolution approved at `85cc9e4`,
+      the last fix approved before its commit `622c5eb`
 - [ ] CI green
 
 ## Known gaps
