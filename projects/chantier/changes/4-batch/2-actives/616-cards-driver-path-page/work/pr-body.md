@@ -10,7 +10,7 @@ A CR Driver read seven help pages of one ordinary path (rounds, ship, CI, closin
 
 | Printed size (bytes) | Before | After |
 |---|---:|---:|
-| The path: seven pages, one read each | 16,387 | 10,658 (`cr-path`, commit rule included) |
+| The path: seven topics, each page printed once | 14,865 | 10,658 (`cr-path`, commit rule included) |
 | `commits` alone | - | 569 |
 | CR Driver's start brief | 8,373 | 8,095 |
 
