@@ -1,1 +1,7 @@
 document: 43588 characters, 5104 lines
+render: base 182 ms, head 191 ms (median of 7)
+word mid document: base 478 ms, head 474 ms (median of 7)
+tight item: base 451 ms, head 455 ms (median of 7)
+img closing a note: base 468 ms, head 479 ms (median of 7)
+footnote first word: base 477 ms, head 698 ms (median of 7)
+footnote last word: base 470 ms, head 481 ms (median of 7)
