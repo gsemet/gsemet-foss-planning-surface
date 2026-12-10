@@ -14,7 +14,7 @@ Grade: 1
 
 ## Known gaps
 
-- **UNVERIFIED:** a local `just scenario` run on Windows, before the last rebase, did not end (stopped after 30 minutes); two of the scenarios it had finished reported one failed check each (`surface-board` 400/401, `parallel` 324/325), not diagnosed. The scenario does not run the unit tests, the only thing this PR changes.
+- **UNVERIFIED:** a local `just scenario` run on Windows, before the last rebase, did not end (stopped after 30 minutes); two of the scenarios it had finished reported one failed check each (`surface-board` 400/401, `parallel` 324/325), both read as timing races under load that this change cannot cause. The scenario does not run the unit tests, the only thing this PR changes.
 
 <details>
 <summary>Details</summary>

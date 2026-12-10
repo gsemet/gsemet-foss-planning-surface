@@ -70,7 +70,8 @@ Grade: 1
       rest); `just check` passed at 64e795d (6259 unit tests, none failed; 732 release tests passed)
 - [x] Review: approved at 9e20055 (the change as then uncommitted, committed as 64e795d); d898327 only adds
       this pull request's number to the changelog
-- [x] CI green at d898327 (the visual and real-window jobs are skipped: no path of theirs changed)
+- [x] CI green at d898327 (the visual jobs are skipped: no path of theirs
+      changed; the real-window jobs do not run on a pull request)
 
 ## Human decisions
 
@@ -92,6 +93,9 @@ Taken without the user:
 
 - In the stream wait, a deleted file re-created empty is reported as `changed:` with the line
   "(only the line endings changed)".
+- If a host kills only the `uv` launcher of a stream and keeps its output open without reading it, the
+  watcher lives on and records a later save as reported. Stopping the monitor in Claude Code left no such
+  process.
 - A manual run on a host with no monitor tool (for example Copilot) was not done: the one-shot wait is
   covered by the tests.
 
