@@ -40,6 +40,7 @@ stops a server or a watcher.
 | offline-Q10 | Two CRs; this one keeps local grilling only (the drafted spec's section 1's local path, 5 and 6). | Whole spec. |
 | Critic, finding 4 (the user's « Les importantes seules ») | With no writer or a stopped one, only a caller asking for it explicitly, by a flag the Griller's card names, writes the inbox and the backlog unpublished; the board and every other command keep today's refusal. | Area 2. |
 | Critic, findings 1, 6, 9, 7 | Applied as their stated fixes (below). | Areas 2, 3, Evidence. |
+| After the second critic run (the user's « Les importantes seules ») | A Griller that cannot tell whether the seat's session is alive on this machine asks the user once and follows the answer. | Words, areas 1, 4, Evidence 7. |
 
 The merged request (`intake/merged-allow-isolated-grillers-to-start-the-sur.md`) adds one
 constraint, kept: the publishing and collaboration safeguards stay (one writer per surface and
@@ -53,8 +54,13 @@ other.
   machine never shows in it.
 - **Isolated Griller**: a Griller session whose `$CHANTIER seat` shows the writer `not running` or
   `stopped`, and whose seat is free or names a session the host's reference
-  (`$CHANTIER host list-sessions`, `help seat`) does not show alive. A seat whose session the
-  Griller cannot tell alive or stopped: the question at the end.
+  (`$CHANTIER host list-sessions`, `help seat`) does not show alive.
+- **A seat it cannot tell.** The `list-sessions` row cannot always say whether the seat's session
+  is alive here (Copilot: "the seat's session always looks stopped"; Claude Code: untested, no
+  tool recorded). Then the Griller asks the user once, in the shape of the Chief of Staff's "looks
+  stopped" line (`session-start.md`), whether that session still runs on this machine, and
+  follows the answer: yes, it is live (record nothing, offline-Q9); no, it is isolated (the local
+  path, offline-Q5). It asks again only when the seat names another session.
 - **Unpublished write**: a write of the planning folder made with no live writer, kept on this
   machine; the surface's writer commits and pushes it at its first cycle once a server runs.
 
@@ -72,6 +78,8 @@ other.
     and that a surface server started later publishes them (`help griller-offline`). With the seat
     naming a live session (the Chief of Staff whose watcher the user declined, offline-Q9): record
     nothing, say so in one line and wait for that Chief of Staff to start the server, as today.
+    With a seat whose session it cannot tell alive: ask the user once, as "Words" says, and follow
+    the answer.
 - **How far an isolated Griller goes** (offline-Q4), one line in "How you grill": an isolated
   Griller files, triages to the inbox or a priority row and grills; at "grilled enough" it records
   the destination as usual, then tells the user the specification waits for a Chief of Staff, and
@@ -154,7 +162,8 @@ Each names the exception in its own words ("but the inbox's and the backlog's, w
 
 Registered in `references/topics.json` for the role `griller` (with its `trigger`: "the surface's
 writer not running or stopped, in a Griller"). It says, short: who is an isolated Griller (the
-seat is this machine's; free or not alive); the flag and the commands that take it; the one line
+seat is this machine's; free or not alive; a seat it cannot tell: ask the user once and follow
+the answer); the flag and the commands that take it; the one line
 per episode; that the Griller writes `01-intent.md` and `02-answers.md` as usual; no `sync now`
 (offline-Q6); no spec-writer, spec-critic or `triage --ready` (offline-Q4); a live Chief of Staff
 with no writer: record nothing (offline-Q9); a server started later, by any session, publishes
@@ -195,7 +204,8 @@ Tests (`skills/chantier/scripts/cli/tests/`, few, parametrized, in-process):
 7. A structure test reading the shipped files at the head under test (`griller-skill.md`,
    `topics/griller-offline.md`, `topics/writer.md`, `topics/board.md`, `topics.json`): the
    Griller card's "record nothing ... wait for a Chief of Staff" sentence is kept only for a live
-   seat (offline-Q9); the card names the flag and `help griller-offline`; neither the card nor the
+   seat (offline-Q9); the card or the topic says that a seat whose session cannot be told alive
+   is asked of the user once; the card names the flag and `help griller-offline`; neither the card nor the
    topic tells the Griller to run `sync now` (offline-Q6); `griller-offline` is registered for
    `griller`. The card and topic size figures the tests hold are updated.
 
@@ -215,12 +225,5 @@ publishes them. Examples 3 and 5 belong to `griller-starts-the-server`.
 
 ## Questions for the Chief of Staff
 
-1. **A seat the Griller cannot tell alive or stopped** (critic finding 2, which bears on this part
-   too: it decides between offline-Q9's "record nothing" and offline-Q5's local path). The
-   `list-sessions` row lists only `chief-of-staff` on every host; Copilot's says liveness is not
-   known ("the seat's session always looks stopped"), Claude Code's is untested. When the seat
-   names a session the Griller cannot tell alive on this machine, what does it do?
-   - A. (Recommended, and the option `griller-starts-the-server` applied) Ask the user once, as the
-     Chief of Staff's "looks stopped" line does, and follow the answer.
-   - B. Treat it as live: record nothing (offline-Q9).
-   - C. Treat it as absent: write locally (offline-Q5).
+None. The last open point (a seat whose session cannot be told alive) was settled after the
+second critic run: ask the user once and follow the answer ("Words", areas 1 and 4).

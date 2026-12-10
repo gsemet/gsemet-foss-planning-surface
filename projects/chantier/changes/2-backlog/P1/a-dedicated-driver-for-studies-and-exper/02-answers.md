@@ -49,3 +49,11 @@ Spec critic: yes (a new role contract and CLI refusals).
 - Apply findings 1 and 7 to 13.
 
 The critic's findings are in `work/critic-findings.md`: apply them as the lines above settle them, and every other one as its stated fix.
+
+## Settled after the second run (the user chose « Les importantes seules »)
+
+- The review is a new read-only critic role, `study-reviewer`, with its own card, as written.
+
+## study-driver-Q7 · A CR declared `after` a study
+
+« Oui, elle attend »: it waits until the study is findings ready or ended; only the stack's chain skips a study.

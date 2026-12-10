@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Stack lease: a clear refusal on ship/gate, no forced take-over",
+  "summary": "A stack lease number given to a CR's ship, gate or note is refused as the stack's with the form to run (and a stop for an old Driver whose ended number it was), not claim lost; a stale stack lease is taken by take stack with no --reclaim, and agents set stack - ends it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "48cc11f5cc9207b02397c60efe5da7c05bf34630e7eec49b920e3b87d82c6dd4",
+    "03-change-spec.md": "0a31e1b589e306f7cce2755efdef751563d34fb97d2d49e89f300d22f0f118f7",
+    "intake/merged-foreman-s-stack-lease-goes-stale-with-no.md": "4c2cdbbf886959e84afa6eab87a18a2936ada8288f99152b1e20ddc23d575866",
+    "intake/request.md": "8b041a5e057582dceead4ae20c8d1c8ccfa43e6dea28572db12a4afa20820417"
+  },
+  "summarized": "2026-12-10T11:32:35Z"
+}

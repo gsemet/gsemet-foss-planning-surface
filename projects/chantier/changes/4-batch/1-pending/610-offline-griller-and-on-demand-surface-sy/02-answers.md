@@ -58,3 +58,7 @@ Spec critic: yes (it changes what the CLI refuses and writes, and a host behavio
 - Apply findings 1, 6, 9 and 7 (host marks, where they stay in this part).
 
 The critic's findings are in `work/critic-findings.md`: apply them as the lines above settle them, and every other one as its stated fix.
+
+## Settled after the second run (the user chose « Les importantes seules »)
+
+- A Griller that cannot tell whether the seat's session is alive on this machine asks the user once and follows the answer.

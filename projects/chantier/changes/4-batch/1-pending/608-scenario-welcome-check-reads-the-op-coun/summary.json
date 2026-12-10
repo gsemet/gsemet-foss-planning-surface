@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The scenario's welcome check reads its counts from protocol",
+  "summary": "Specified for batch-35: the scenario's welcome check counts protocol.OPS and protocol.TOPICS instead of 28 and 8, and the scenario README drops the figures. The Driver's pre-push scenario run is dropped (welcome-ops-Q2): the CR fixes the test only.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "d8dea86047b10eaef017eb6e930ee2adbbdf92420242ec1f40b64558e95c2e1b",
+    "03-change-spec.md": "feb02491549a23a674cd1ab9bc5e1ca381fe47dc1e9a08a8c6f7b9db69a54865",
+    "intake/request.md": "894f3e952ff353d59f6e43b9de91626d8675fc552054e4ace2f4882e5945cdd9"
+  },
+  "summarized": "2026-12-10T11:32:35Z"
+}

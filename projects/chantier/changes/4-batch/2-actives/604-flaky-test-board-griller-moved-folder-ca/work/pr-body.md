@@ -34,9 +34,9 @@ None for users; developers lose one source of CI re-runs.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): with a temporary `time.sleep(1.0)` in the stand-in's move, the case failed before the change and passed after it, 20 times in a row on Windows.
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `511b6e3`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [ ] Local gates at `055f277`: `just check-changed origin/main` (run on the diff before its commit): lint clean, 257 passed in 21 of 222 test files, release notes ok
+- [ ] Evidence: before at `511b6e3`, after at `055f277`
+- [x] Review: approved at `055f277`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

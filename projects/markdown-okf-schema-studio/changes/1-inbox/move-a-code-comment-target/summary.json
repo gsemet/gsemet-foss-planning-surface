@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Move or set the target of a comment on a code block",
+  "summary": "Specified, part 2 of 2, stacked on comments-on-a-passage-of-a-code-block: grips at the ends of a code target's highlight move it; Set target for a lost or whole-block thread; only <target> written, one undo step; REVIEW-003 gains 'or moves its target'. 3 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "dd7e28267a9ec5ddf7ed4ca557ae3dcc5eaed270ce1607e43f5ae9c878c7023a",
+    "03-change-spec.md": "0e61728f5634dc78b29d8df8d49a89e05d4c10aae11df8a73bf40fc02c5616aa",
+    "intake/request.md": "95346e97ce6ca634052ab28972b2b3335eef0e119a8164fce4392814c2439b0f"
+  },
+  "summarized": "2026-12-10T11:32:31Z"
+}

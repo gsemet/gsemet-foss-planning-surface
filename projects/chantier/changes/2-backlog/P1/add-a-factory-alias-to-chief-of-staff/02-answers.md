@@ -66,3 +66,21 @@ Destination: running batch batch-35.
 - Backlog: the CR's current priority row is marked as the recommended one.
 
 Spec critic: yes (what the user sees and decides, and the skill's arguments).
+
+## factory-Q7 · A further yes at the opening
+
+« Oui »: typing the command is the user's go; the plan is shown as a report.
+
+## factory-Q8 · "Backlog" at "grilled enough?" in factory mode
+
+« Spécifier puis ranger »: the CR is specified, then filed P1 to P4; filing it with no specification stays reachable by a free answer.
+
+## Settled by the critic's recommended options (the user chose « Les importantes seules »)
+
+- Finding 2: the Chief of Staff says in the batch's `brief.md` and in each order it relays that the retro waits for the close; the Foreman's card gains the rule.
+- Finding 3: the factory mode is written in the batch's `brief.md` and read back from it.
+- Finding 5: the factory ask is the Chief of Staff's only; the Griller keeps today's.
+- Finding 7: an open direct-mode batch keeps its steering; the Chief of Staff says so and offers the switch.
+- Apply findings 1, 8 to 11.
+
+The critic's findings are in `work/critic-findings.md`: apply them as the lines above and the answers settle them.
