@@ -49,12 +49,12 @@ A release agent pushes and opens the version PR without stopping, and replaces a
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `40dbe1b`: pending
-- [ ] Evidence: before at `e2e8b08`, after at `40dbe1b`
+- [x] New tests of the card words and of the three answers fail at `e2e8b08` and pass at `40dbe1b`; the stack ship and hand-back test and the size limits pass on both (coverage)
+- [x] Long gate `scenario` passed locally on Windows at `40dbe1b`
+- [x] Evidence: before at `e2e8b08`, after at `40dbe1b`
 - [x] Review: approved at `40dbe1b`
 - [ ] Verified at `40dbe1b`
-- [ ] CI green at `40dbe1b`
+- [x] CI green at `40dbe1b`
 
 </details>
 
