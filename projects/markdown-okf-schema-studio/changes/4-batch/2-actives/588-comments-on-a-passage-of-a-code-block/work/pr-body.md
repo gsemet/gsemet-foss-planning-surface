@@ -52,19 +52,19 @@ Before is `3701e61`, after is `622c5eb`.
 
 | What changes | Before | After |
 | --- | --- | --- |
-| Selecting code: no Comment button before, one after (light) | ![before, comment-button, light](verifier/evidence/before-comment-button-light.png) | ![after, comment-button, light](verifier/evidence/after-comment-button-light.png) |
-| Selecting code: no Comment button before, one after (dark) | ![before, comment-button, dark](verifier/evidence/before-comment-button-dark.png) | ![after, comment-button, dark](verifier/evidence/after-comment-button-dark.png) |
-| The passage is highlighted; an older version lists the thread as orphaned (light) | ![before, highlight, light](verifier/evidence/before-highlight-light.png) | ![after, highlight, light](verifier/evidence/after-highlight-light.png) |
-| The passage is highlighted; an older version lists the thread as orphaned (dark) | ![before, highlight, dark](verifier/evidence/before-highlight-dark.png) | ![after, highlight, dark](verifier/evidence/after-highlight-dark.png) |
-| The thread opens from the highlighted code (light) | ![before, popover, light](verifier/evidence/before-popover-light.png) | ![after, popover, light](verifier/evidence/after-popover-light.png) |
-| The thread opens from the highlighted code (dark) | ![before, popover, dark](verifier/evidence/before-popover-dark.png) | ![after, popover, dark](verifier/evidence/after-popover-dark.png) |
-| The passage is gone: badge on the block and "Target not found" (light) | ![before, target-not-found, light](verifier/evidence/before-target-not-found-light.png) | ![after, target-not-found, light](verifier/evidence/after-target-not-found-light.png) |
-| The passage is gone: badge on the block and "Target not found" (dark) | ![before, target-not-found, dark](verifier/evidence/before-target-not-found-dark.png) | ![after, target-not-found, dark](verifier/evidence/after-target-not-found-dark.png) |
+| Selecting code: no Comment button before, one after (light) | ![before, comment-button, light](https://github.com/user-attachments/assets/b8e5b7be-5a6c-4aac-a0b4-2f008bf7b13d) | ![after, comment-button, light](https://github.com/user-attachments/assets/e13d9e34-c119-4794-b403-857078e59d39) |
+| Selecting code: no Comment button before, one after (dark) | ![before, comment-button, dark](https://github.com/user-attachments/assets/c52f9ffe-c805-43b5-82ae-b8025ef4b722) | ![after, comment-button, dark](https://github.com/user-attachments/assets/c1e41434-4604-49dd-8443-4236c1f64ee1) |
+| The passage is highlighted; an older version lists the thread as orphaned (light) | ![before, highlight, light](https://github.com/user-attachments/assets/41158ffb-6cb8-429a-af49-738712ce9773) | ![after, highlight, light](https://github.com/user-attachments/assets/32fa989e-0cc3-41c8-b792-337b2fc9a2af) |
+| The passage is highlighted; an older version lists the thread as orphaned (dark) | ![before, highlight, dark](https://github.com/user-attachments/assets/833ae161-45ce-4204-b93b-1b2ae60f1461) | ![after, highlight, dark](https://github.com/user-attachments/assets/6b199e7a-4d4e-4b86-9e95-c340e698204b) |
+| The thread opens from the highlighted code (light) | ![before, popover, light](https://github.com/user-attachments/assets/22454b8d-6004-4faa-9a0d-cfa0610e78fb) | ![after, popover, light](https://github.com/user-attachments/assets/03db7bca-6b48-4810-8cfe-33619efbc77a) |
+| The thread opens from the highlighted code (dark) | ![before, popover, dark](https://github.com/user-attachments/assets/f619e591-81ff-4219-b69a-49355e68eeba) | ![after, popover, dark](https://github.com/user-attachments/assets/752a1fdc-d8cc-4065-ad34-f33072d28df5) |
+| The passage is gone: badge on the block and "Target not found" (light) | ![before, target-not-found, light](https://github.com/user-attachments/assets/3a7361b1-e7e6-4d54-8d48-2e62c9310fe6) | ![after, target-not-found, light](https://github.com/user-attachments/assets/c4d6c350-d000-4b94-84fc-1093c7ba85d5) |
+| The passage is gone: badge on the block and "Target not found" (dark) | ![before, target-not-found, dark](https://github.com/user-attachments/assets/dcb899f7-9a7a-4aa4-872a-4c130952db0d) | ![after, target-not-found, dark](https://github.com/user-attachments/assets/82442c0b-dfeb-4862-b199-04690f3e2e16) |
 
 On a light code background (after only), open and resolved:
 
-![light code background, open](verifier/evidence/after-light-code-open.png)
-![light code background, resolved](verifier/evidence/after-light-code-resolved.png)
+![light code background, open](https://github.com/user-attachments/assets/7a060b69-7712-40f8-8445-c72e37adc481)
+![light code background, resolved](https://github.com/user-attachments/assets/dec97125-a8cd-4145-a9b5-359440894ff1)
 
 **Approved requirements changed** (for the owner to review):
 `StRS-MDOKFSTUDIO-REVIEW-003`. Before: "Selections in code, diagrams, math, the properties table
@@ -99,7 +99,7 @@ Grade: 3
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, `just requirements-lint`, `just requirements-ids-check` at `85cc9e4` (since then only a test, the changelog line and the
       secrets baseline changed; CI green at `622c5eb`);
-      `just security-scan` at `622c5eb`
+      `just preflight` at `622c5eb` (static and security stages on Windows; CI runs the others)
 - [x] Review: approved at `9e20055` before the rebase, conflict resolution approved at `85cc9e4`,
       the last fix approved before its commit `622c5eb`
 - [x] CI green: pull request checks and the full run with real VS Code at `622c5eb`
@@ -112,3 +112,4 @@ Grade: 3
 ## Internal references
 
 CR-588 code-comments
+

@@ -4,9 +4,9 @@ Head: 622c5ebcb9c9d0ecc3005c85884e157b6c13d352
 
 Base: `3701e616bf936ef22ac5fc3a0afda50fc1cabebd` (`main`). PR 674, draft, `headRefOid` equal to the head.
 
-Second pass at the same head: no commit since the first one, only the PR description was edited.
-Claims 1 to 15 are carried and their commands were not rerun. Claim 16 (the posted description,
-with the two claims that failed) was judged again. Result: VERIFIED.
+Third pass at the same head: no commit, one line added to the PR description (`just preflight` in
+the test plan). Claims 1 to 15 are carried and their commands were not rerun. Claim 16 is carried,
+with claim 17 for the added line. Result: VERIFIED.
 
 `gh api repos/gsemet/markdown-okf-schema-studio/compare/main...622c5eb`:
 `{"ahead_by":2,"behind_by":0,"status":"ahead"}`. `git status --short` in the worktree: empty.
@@ -215,6 +215,9 @@ content ("Rectangle helpers", author "Ada"), no user name, no home folder.
 
 ### 16. The posted PR description (met)
 
+carried from 622c5eb: same head; the body gained the line judged in claim 17 (posted `updatedAt`
+2026-12-10T17:04:13Z), the rest was judged at the `updatedAt` below.
+
 Judged at 622c5ebcb9c9d0ecc3005c85884e157b6c13d352, `gh pr view 674 --json body,updatedAt`
 (`updatedAt` 2026-12-10T16:51:15Z).
 
@@ -244,6 +247,28 @@ Judged at 622c5ebcb9c9d0ecc3005c85884e157b6c13d352, `gh pr view 674 --json body,
 - Review box: `chantier log CR-588`: "r2 inspector approved at 9e20055", "move 058e717..85cc9e4
   (conflict) inspector approved at 85cc9e4", "r3 inspector approved at 85cc9e4, committed as
   622c5eb".
+
+### 17. Test plan: "`just preflight` at `622c5eb` (static and security stages on Windows; CI runs the others)" (met)
+
+Judged at 622c5ebcb9c9d0ecc3005c85884e157b6c13d352.
+
+- Posted: `gh pr view 674 --json body,updatedAt,headRefOid`: head 622c5eb, `updatedAt`
+  2026-12-10T17:04:13Z, body equal to `work/pr-body-live.md`. `body_html`: the line is inside the
+  "Local gates" item, the sections and the checked boxes render, 18 `<img>`.
+- `work/preflight.log`, first line `rm -rf out .artifacts` (the `clean` dependency, no SHA there);
+  line 6 "check-no-merge-commits: passed (2 commits since origin/main, no merge commit)", line 72
+  "ci-static: passed", line 320 "security-scan: passed for commit
+  622c5ebcb9c9d0ecc3005c85884e157b6c13d352 (blocking findings 0, failures 0)", line 321
+  "ci-security: passed", line 322 "preflight: visual, viewer-graph, integration, acceptance, perf,
+  report and gallery stages skipped on Windows; CI runs them". No failed step.
+- The log was last written 2026-12-10 18:04:05 +0100, after the commit (16:17:38 +0100);
+  `git rev-parse HEAD`: 622c5eb; `git status --short`: empty.
+- `chantier handoff CR-588`: "before ready at 622c5eb: just preflight: pass (static and security
+  stages on Windows)"; PR 674, head 622c5eb.
+- "CI runs the others": claim 14 (`gh pr checks 674` rerun: visual jobs and viewer-graph pass; heavy
+  run 48579400191 for the real-window jobs).
+- Images unchanged: the 18 files of `work/scratch/pr-images-pass2/`, in body order, each hash to the
+  evidence file their column and row name (`sha256sum`).
 
 ## Failed claims
 

@@ -99,7 +99,7 @@ Grade: 3
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check`, `just requirements-lint`, `just requirements-ids-check` at `85cc9e4` (since then only a test, the changelog line and the
       secrets baseline changed; CI green at `622c5eb`);
-      `just security-scan` at `622c5eb`
+      `just preflight` at `622c5eb` (static and security stages on Windows; CI runs the others)
 - [x] Review: approved at `9e20055` before the rebase, conflict resolution approved at `85cc9e4`,
       the last fix approved before its commit `622c5eb`
 - [x] CI green: pull request checks and the full run with real VS Code at `622c5eb`
@@ -112,4 +112,5 @@ Grade: 3
 ## Internal references
 
 CR-588 code-comments
+
 
