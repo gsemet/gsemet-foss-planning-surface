@@ -20,7 +20,7 @@ Grade: 1
 
 ## Autonomous decisions
 
-- The reviewer's pointer now says "the list's \"Blocking:\" line" where it said "the card's": the line is no longer on the page "card" meant.
+- The reviewer's pointer now says "the list's \"Blocking:\" line" where it named `pr-template.md`: the line moved.
 - The audit list stays in its own file, served by `chantier help pr-audit`; no `pr-body` alias (the specification's recommended option).
 
 ## Known gaps
@@ -50,9 +50,9 @@ A project's own PR guideline now starts from the two files and ranks above both.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `0539229`: `just check-changed` against the base branch, passed (281 tests)
-- [x] Evidence: before at `f2d87b8`, after at `0539229` (the sizes above)
-- [x] Review: approved at `0539229`
+- [x] Local gates at `c981152`: `just check-changed` against the base branch, passed (284 tests)
+- [x] Evidence: before at `2e70693`, after at `c981152` (the sizes above)
+- [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
