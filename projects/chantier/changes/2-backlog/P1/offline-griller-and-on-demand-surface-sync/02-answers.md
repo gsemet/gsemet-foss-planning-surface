@@ -25,3 +25,5 @@ In a plain session the user starts a Griller; it says it sees no Chief of Staff 
 « Continuer en local (Recommandé) »: the Griller files and grills anyway, says nothing is published, and a server started later publishes.
 
 Destination: running batch batch-35.
+
+Spec critic: yes (it changes what the CLI refuses and writes, and a host behaviour); after the writer's next run.
