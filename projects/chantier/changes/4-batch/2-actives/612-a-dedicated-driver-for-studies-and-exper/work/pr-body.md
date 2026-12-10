@@ -56,7 +56,7 @@ Grade: 2
 
 ## Impacts
 
-- A study reads findings ready with no "no verdict" qualifier.
+- A study reads "no verdict" nowhere: not at findings ready, not in its status files nor in the batch history.
 - The board's excerpt of a specification skips a `kind:` line.
 
 ## Test plan
@@ -64,9 +64,9 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates: None: the PR's CI is the pre-push gate
 - [ ] Evidence: in-process tests only; there is no previous behaviour to compare for a new role
-- [x] Review: approved at `eebf808`
-- [ ] Verified at `eebf808`
-- [ ] CI green at `eebf808`
+- [x] Review: approved at `f2d87b8`
+- [ ] Verified at `f2d87b8`
+- [ ] CI green at `f2d87b8`
 
 </details>
 
