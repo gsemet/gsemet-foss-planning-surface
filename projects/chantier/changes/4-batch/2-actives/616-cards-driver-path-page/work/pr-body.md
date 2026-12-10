@@ -31,6 +31,7 @@ Grade: 2
 ## Known gaps
 
 - `help cr-path` prints 10,974 bytes, close under its 11,000-byte ceiling: a rule added to the page needs room made first.
+- Two small wordings of the old pages are not restored: the matrix checklist says "flow that proves it" rather than "the real flow", and the matrix probe no longer says to check its reply as a Verifier's.
 
 <details>
 <summary>Details</summary>
@@ -53,11 +54,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `4090cdf`: None: the PR's CI is the pre-push gate
-- [ ] Evidence
+- [x] Local gates at `4090cdf`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `14b78cd`, after at `4090cdf`
 - [x] Review: approved at `4090cdf`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `4090cdf`
+- [x] CI green at `4090cdf`
 
 </details>
 
