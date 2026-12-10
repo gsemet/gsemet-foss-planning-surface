@@ -44,12 +44,12 @@ A steering session may pass `--epoch` on these four. Nothing new is required of 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code), at `b3585fa`
 - [x] Local gates at `b3585fa`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: tests only; no before and after capture
+- [x] Evidence: before at `912219f`, after at `b3585fa` (command runs, no capture)
 - [x] Review: approved at `b3585fa` (carried from `8b9da16`)
-- [ ] Verified at `<sha7>` (pending)
-- [ ] CI green at `<sha7>` (pending)
+- [x] Verified at `b3585fa`
+- [x] CI green at `b3585fa`
 
 </details>
 

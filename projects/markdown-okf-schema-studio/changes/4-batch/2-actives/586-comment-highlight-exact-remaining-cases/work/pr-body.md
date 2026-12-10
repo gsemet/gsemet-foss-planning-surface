@@ -10,7 +10,7 @@ The highlight now covers only the selected passage in these cases:
 
 | Where the selection is | Before | After |
 | --- | --- | --- |
-| Words of a footnote definition (not its first word) | whole block, badge only | exact |
+| Words of a footnote definition, also in a quote or an alert (not a selection from its first character) | whole block, badge only | exact |
 | A list item written over two lines in a tight list, also in a quote | whole block | exact |
 | A table without outer pipes, or inside a quote or an alert | whole block | exact |
 | A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
@@ -39,7 +39,8 @@ format of stored comments.
 
 ## Blast radius
 
-The source alignment is shared by comment placement and "Copy as Markdown", so both can move.
+The source alignment is shared by comment placement and "Copy as Markdown", so both can move. A
+plain `git revert` restores the previous placement; comments already written stay valid.
 
 Grade: 2
 
