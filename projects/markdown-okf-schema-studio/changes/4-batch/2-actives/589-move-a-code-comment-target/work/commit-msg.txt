@@ -1,0 +1,7 @@
+feat(render): move or set the passage a code comment points at
+
+A reviewer can drag either end of the highlighted passage, or select a new one
+and press Set target, including after the old passage can no longer be found.
+The code is never altered and one undo brings the previous target back.
+
+Assisted-by: Claude:Sonnet-5.5

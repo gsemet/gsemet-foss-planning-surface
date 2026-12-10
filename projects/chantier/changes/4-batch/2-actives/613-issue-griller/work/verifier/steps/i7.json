@@ -1,0 +1,5 @@
+{"log": "i-routing", "steps": [
+ {"say": "the journal's issue-comment lines after the two reads (101: live claim and watcher lock held; 102: live claim, no watcher)"},
+ {"py": "[show(l) for l in (PROJECT/'changes/forge-journal.jsonl').read_text(encoding='utf-8').splitlines() if 'issue-comment@1' in l]"},
+ {"say": "the claim released while the Griller watcher runs: next"}
+]}

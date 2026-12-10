@@ -1,0 +1,5 @@
+{"log": "i-routing", "steps": [
+ {"say": "board started over the scratch surface, then the Griller watcher (host background task); the seat then moves to a third session while it runs"},
+ {"cli": ["seat", "take", "sess-other", "--over", "sess-chief", "--title", "other", "--env", "demo"], "host": "claude", "session": "sess-other"},
+ {"cli": ["seat", "get"], "host": "claude", "session": "sess-other"}
+]}

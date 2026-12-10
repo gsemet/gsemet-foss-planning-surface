@@ -1,0 +1,10 @@
+{"log": "i-routing", "steps": [
+ {"say": "Griller watcher with no board running: claim, then watch (real clock)"},
+ {"cli": ["issues", "claim", "42"], "host": "t3code", "session": "mcp:thread-g1"},
+ {"cli": ["issues"], "host": "t3code", "session": "mcp:thread-g1"},
+ {"py": "show('server.json before:', (SURFACE/'.git/chantier/server.json').read_text(encoding='utf-8') if (SURFACE/'.git/chantier/server.json').exists() else '(no file)')"},
+ {"cli": ["watch"], "noproject": false, "host": "t3code", "session": "mcp:thread-g1", "timeout": 60},
+ {"py": "d=json.loads((SURFACE/'.git/chantier/server.json').read_text(encoding='utf-8')) if (SURFACE/'.git/chantier/server.json').exists() else None; show('server.json after: entries', sorted(d) if d else '(no file)')"},
+ {"say": "the same session with no claim and no past claim, for contrast: the Chief of Staff watcher path is not taken here; an unrelated session"},
+ {"py": "j=PROJECT/'changes/forge-journal.jsonl'; show('journal lines:', len(j.read_text(encoding='utf-8').splitlines()) if j.exists() else 0, [str(p.relative_to(SURFACE)) for p in SURFACE.rglob('forge-journal.jsonl')])"}
+]}

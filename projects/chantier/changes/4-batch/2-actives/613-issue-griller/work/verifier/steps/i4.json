@@ -1,0 +1,7 @@
+{"log": "i-routing", "steps": [
+ {"say": "more than 10 s (the watcher's seat check) after the seat moved: the Griller watcher still holds its lock. Then listening off, to make the board read at once when it is turned on again"},
+ {"py": "import time; show('now', time.strftime('%H:%M:%SZ', time.gmtime()), '; watcher lock files:', sorted(p.name for p in (SURFACE/'.git/chantier/watch-demo').iterdir()))"},
+ {"cli": ["status"], "host": "claude", "session": "sess-other"},
+ {"cli": ["issues", "off"], "host": "claude", "session": "sess-other"},
+ {"py": "p=ROOT/'gh.json'; d=json.loads(p.read_text(encoding='utf-8')); d['comments']={'42':[{'id':101,'html_url':'https://github.com/acme/demo/issues/42#issuecomment-101','user':{'login':'someone'},'created_at':'2026-12-10T23:59:00Z','updated_at':'2026-12-10T23:59:00Z','body':'/chantier what is the status?'}]}; p.write_text(json.dumps(d), encoding='utf-8'); show('gh stand-in now holds one owner comment 101 on #42')"}
+]}
