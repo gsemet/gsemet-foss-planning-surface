@@ -86,10 +86,10 @@ Readers see one written form for skill commands and learn why their host may sho
 
 - [x] No behaviour change
 - [x] Local gates at `acba73e`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `912219f`, after at `acba73e`
+- [x] Evidence: before at `912219f`, after at `acba73e`
 - [x] Review: approved at `acba73e`
-- [ ] Verified at `acba73e`
-- [ ] CI green at `acba73e`
+- [x] Verified at `acba73e`
+- [ ] CI green at `acba73e`: every job passed but `just check (macos-latest, 1/2)`, still running when this was written
 
 </details>
 
