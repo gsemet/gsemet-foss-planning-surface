@@ -4,14 +4,14 @@ chantier could show a long gate as `passed` when the pass was only carried over 
 
 ## Deliverables
 
-- A carried pass that crossed another change request's commits is recorded as such. The top of each stack part (every change request in a parallel or series batch), releases and change requests with a waived or exempt gate aside, owes a new run: `status`, the status files and the web board read `carried from <sha>; run owed (across <cr>)`, the Driver's facts box is unchecked, `next` asks for the run and the `judge` question reads `not run (carried from <sha> across <cr>)`. A change request lower in a stack only names what it was carried across.
+- A carried pass that crossed another change request's commits is recorded as such. The top of each stack part (every change request in a parallel or series batch), releases and change requests with a waived or exempt gate aside, owes a new run: `status`, the status files and the web board read `carried from <sha>; run owed (across <cr>)`, the Driver's facts box is unchecked, `next` asks for the run and `judge --local-gate` reads `not run (carried from <sha> across <cr>)`. A change request lower in a stack only names what it was carried across.
 - Where git cannot tell what a carry crossed, a change request that owes the run reads owed and says it could not be read.
 - A `--no-gate` hand-back that owes the local run is named in `status`'s owed lists and gets a reminder line; `judge` words the local run as not run only with `--local-gate`.
 - A clean rebase that crosses nothing stays carried, as before.
 
 ## Blast radius
 
-Several commands and every surface that shows the gate share the changed view; Records written before carry no crossing keys, but an earlier `--no-gate` hand-back now shows as owed in `status` and `judge`. A plain `git revert` restores the previous behaviour, new keys in old event lines being ignored.
+Several commands and every surface that shows the gate share the changed view. Records written before carry no crossing keys, but an earlier `--no-gate` hand-back now shows as owed in `status` and `judge`. A plain `git revert` restores the previous behaviour, new keys in old event lines being ignored.
 
 Grade: 2
 

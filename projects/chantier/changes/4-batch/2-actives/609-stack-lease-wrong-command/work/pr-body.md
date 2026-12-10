@@ -1,37 +1,63 @@
 ## Summary
 
-Two faults of the stack's lease, corrected together.
+Two faults of the stack's lease, both seen in real stack batches. A command run on one change with the stack's lease number answered `claim lost: … stop now`, although nothing was lost. And a stack lease gone stale with nobody holding it could only be taken again by a forced take-over that the advised command then refused.
 
-- **A stack number on a CR's command.** `ship`, `gate`, `note` and the other CR commands answered `claim lost: … stop now` to a stack driver that passed its stack lease number. They now refuse with a text of their own (exit 2, nothing recorded) that says the number is the stack's and what to run. When the number is also the CR's own ended lease, the text keeps the old Driver's stop clause first.
-- **A stale stack lease.** `take stack` now takes over a not confirmed stack lease when no stack driver is recorded, with no `--reclaim`, and `agents set stack -` ends the stack lease whether it is live or not confirmed. A live lease is still refused. The texts for a stale stack lease name `agents set stack - --epoch <n>` then `take stack --epoch <n>`.
+## Deliverables
 
-CR and QA order leases keep their rules.
+- `ship`, `gate`, `note` and the other commands of one change refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
+- `take stack` takes over a not confirmed stack lease with no `--reclaim` when no stack agent is recorded, and `agents set stack -` ends the stack lease whether it is live or not. A live lease is still refused.
 
-## Changes
+## Blast radius
 
-- New module `core/lease_stack.py` for the refusal's words (`core/leases.py` passed the 400-line limit).
-- `next <cr> --lease` refuses the stack's number as `round` does.
-- `access <cr> --lease` agrees with the refusal for a working CR.
-- The stack driver's `lease:` line and the `stack-gate` cards say `ship`, `gate` and `note` take no `--lease`; `lease` and `lease-steering` topics updated.
-- Size figures: `lease` 3052 to 3269, `stack-gate` 1477 to 1521, `stack-make` 3321 to 3365.
+Several commands share the lease claim path; a plain revert restores the previous behaviour, and the record's format does not change.
 
-## Test plan
+Grade: 2
 
-- [x] In-process tests in `test_lease_commands.py` for the refusals, the take-over, `access` and the due texts
-- [x] `just check-changed origin/main`
-- [ ] Long gate `scenario`
-- [ ] Verifier at the pushed head
+## Autonomous decisions
 
-## Review
-
-- [ ] Inspector
+- The refusal's words live in a new module, `core/lease_stack.py`, because `core/leases.py` passed the 400-line limit.
+- `next <cr> --lease` and `access <cr> --lease` answer the stack's number as the other commands do.
+- A change's own lease that is not ended but not confirmed gets the same "its holder runs it" ending as a live one.
+- `push` keeps saying `pushed … but nothing was recorded` when the lease ends in the middle of a push.
 
 ## Known gaps
 
-None.
+- `take stack` can now take over from a stack agent that was started but not yet recorded; its next command then reads `claim lost` and it stops.
 
-## Merge note
+<details>
+<summary>Details</summary>
 
-The pending `owed-local-long-gate` CR edits the same two `stack-gate` topics and size figures: whichever lands second sets the figures again on the rebased head.
+## Changes
+
+- `core/leases.py` and `core/lease_stack.py`: the refusal for a stack number on a change's command; the stale stack lease is returned with no `--reclaim`.
+- `commands/agents.py`, `commands/driver.py`, `status/due.py`: the stack lease is ended on `agents set stack -`; the `lease:` line and the due lines name the route that runs.
+- Cards `stack-gate`, `stack-gate-t3code`, `lease`, `lease-steering` say the same.
+- Size figures: `lease` 3052 to 3269, `stack-gate` 1477 to 1521, `stack-make` 3321 to 3365.
+
+## Human decisions
+
+- Both faults are corrected here: no forced take-over for a stale stack lease, and the refusal names the command to run.
+- One refusal covers a number that is both the change's ended lease and the stack's live one, and `note` refuses as `ship` and `gate` do.
+- Once the host shows the stack agent ended: `agents set stack -`, then `take stack`. `--reclaim` is only for a live lease, on the user's word.
+- Only the stack lease changes; the other leases keep their rules.
+- The risk of taking over a stack agent not yet recorded is accepted.
+
+## Impacts
+
+A stack run no longer reads a false "claim lost" on a change's command, and a stale stack lease no longer needs an answer from the user. `ship`, `gate` and `note` still do not accept the stack's number.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at the head: `just check-changed origin/main`, then the long gate
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+CR-609 "stack lease: a clear refusal, no forced take-over", batch-35. The pending `owed-local-long-gate` change edits the same two `stack-gate` topics and size figures: whichever lands second sets the figures again on the rebased head.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
