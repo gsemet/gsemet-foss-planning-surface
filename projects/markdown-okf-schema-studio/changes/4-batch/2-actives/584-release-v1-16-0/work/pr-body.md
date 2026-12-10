@@ -36,7 +36,7 @@ Grade: 3. A release is published to both registries and cannot be unpublished by
 - [x] Changelog: lines moved under `## 1.16.0`
 - [x] Local gates: `just check` passed; `just preflight` (static and security stages on Windows) passed on the same sources with the pictures
 - [ ] Review
-- [x] CI green on 7dd3450, including the heavy run (integration, acceptance, perf, both stress legs)
+- [ ] CI green on f34dd62, including the heavy run (the same files passed it before the rebase)
 
 ---
 
