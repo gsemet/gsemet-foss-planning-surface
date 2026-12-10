@@ -1,0 +1,58 @@
+{
+ "b-top-heading-img-then-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "\nafter",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n<img src=\"a.png\" alt=\"alt text\">\n\nafter<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "b-note-heading-img-then-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nafter words\n",
+  "selected": "\nafter",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nafter<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "b-top-indented-fence-img-then-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "\nafter",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n        code\n<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\">\n\nafter<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "<img>",
+   "after"
+  ],
+  "badges": 0
+ },
+ "b-note-indented-fence-img-then-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nafter words\n",
+  "selected": "\nafter",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nafter<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "opening line",
+   "<img>",
+   "after"
+  ],
+  "badges": 0
+ },
+ "b-top-rule-img-then-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "\nafter",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ***\n<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\">\n\nafter<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "<img>",
+   "after"
+  ],
+  "badges": 0
+ },
+ "b-note-rule-img-then-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nafter words\n",
+  "selected": "\nafter",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nafter<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "opening line",
+   "<img>",
+   "after"
+  ],
+  "badges": 0
+ }
+}

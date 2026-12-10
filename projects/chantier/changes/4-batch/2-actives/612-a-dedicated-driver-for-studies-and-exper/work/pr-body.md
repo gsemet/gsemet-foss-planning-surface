@@ -27,6 +27,8 @@ Grade: 2
 - The study reviewer's card carries the standard worker `Shell:` line, required of every role.
 - The CR-folder lookup moved out of `brief.py` into `commands/brief_folder.py` to keep the file under the size limit.
 - Brief and help-topic size figures are raised to take the new text.
+- The study Driver ships with the QA Driver's model lists, and the study reviewer with the retro critic's.
+- Where a host cannot choose a model at the start (all but T3 Code), the review ask offers only the list's first model, or no review.
 
 ## Known gaps
 
