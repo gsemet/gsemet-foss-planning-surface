@@ -35,6 +35,7 @@ Grade: 1
 - Both folders are larger than at `511b6e37` (topics +8,724, references +28,241 bytes): features merged since added more card text than the cleanups cut. The totals hold the size from here on; they do not bring it back down to that point.
 - The margins are small (70 and 58 bytes): any later change that adds card text raises a figure.
 - No single topic is bounded any more, apart from `cr-path`.
+- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
 
 <details>
 <summary>Details</summary>
@@ -58,9 +59,9 @@ A change that grows the help pages or role cards past a total fails the tests un
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): on a scratch copy with one page grown past the topics figure, the new test fails with the line above
-- [ ] Local gates at `<sha7>`:
+- [x] Local gates at `db66052`: `just scenario` passed on Windows (every unit; `parallel` 325/325, over its time budget); the PR's CI is the pre-push gate for the rest
 - [ ] Evidence: `help session-shell` prints the same text before and after; `rg review_by skills/` finds nothing
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `db66052`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

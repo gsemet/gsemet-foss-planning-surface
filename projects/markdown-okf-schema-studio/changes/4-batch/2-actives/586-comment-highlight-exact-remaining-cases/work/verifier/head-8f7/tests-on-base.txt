@@ -120,7 +120,7 @@
 test at out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:542:22
 ✖ an end on an img block that closes a directive or an alert stays right after the image (15.5259ms)
   AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt\">\n:::\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n\nAfter.\n" holds "<img src=\"a.png\" alt=\"alt\">\n<!-- COMMENT:t_1:end -->\n:::"
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:571:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:571:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
@@ -134,7 +134,7 @@ test at out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:542:22
 test at out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:590:22
 ✖ an end on an img tag that a footnote or raw HTML holds widens out of the directive or the alert (17.7988ms)
   AssertionError [ERR_ASSERTION]: "Intro.\n\n:::{dropdown} Mine<!-- COMMENT:t_1:start -->\nwords first x[^1]\n\n[^1]: first\n    second\n<img src=\"a.png\" alt=\"alt\">\n<!-- COMMENT:t_1:end -->\n:::\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n\nAfter.\n" holds "<img src=\"a.png\" alt=\"alt\">\n:::\n<!-- COMMENT:t_1:end -->"
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:602:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:602:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
@@ -148,7 +148,7 @@ test at out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:590:22
 test at out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:626:22
 ✖ footnote words, tight items, tables, math, headings, backslashes and shortcut links take inline markers (10.5ms)
   AssertionError [ERR_ASSERTION]: "Intro.\n\n<!-- COMMENT:t_1:start -->\n> x[^1]\n>\n> [^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n<!-- COMMENT:t_1:thread\n<comment id=\"c_1\" name=\"Ada\" date=\"2026-12-03T13:00:00.000Z\">\nwhy?\n</comment>\n-->\n\nAfter.\n" holds "> [^1]: The <!-- COMMENT:t_1:start -->first<!-- COMMENT:t_1:end --> note."
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:677:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\comments\inFilePlacement.test.js:677:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
@@ -170,7 +170,7 @@ test at out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:291:22
   + '[^1]: The first note.'
   - 'first'
   
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:298:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:298:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
@@ -192,7 +192,7 @@ test at out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:302:22
   + 'Alpha | Beta\n--- | ---\none | two'
   - 'two'
   
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:325:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:325:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
@@ -206,7 +206,7 @@ test at out\verify-hybrid\out\test\core\mapping\rawCopy.test.js:302:22
 test at out\verify-hybrid\out\test\core\render\commentMarkers.test.js:368:22
 ✖ an end marker on the line under an img that closes a container goes into the image's paragraph (2.5777ms)
   AssertionError [ERR_ASSERTION]: <aside class="admonition note" data-line="1" data-end-line="6"><p class="admonition-title" data-okf-generated-title="">Note</p><p data-line="2" data-end-line="2">words</p><p class="okf-html-block" data-okf-tag="<img src=&#x22;a.png&#x22; alt=&#x22;alt&#x22;>" data-line="4" data-end-line="4"><img src="a.png" alt="alt"></p><div hidden data-okf-comment-end="t_1"></div></aside>
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\render\commentMarkers.test.js:375:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\core\render\commentMarkers.test.js:375:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
@@ -223,9 +223,9 @@ test at out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:484
   Call log:
   [2m  - waiting for locator('mark[data-okf-comment-thread=t_1]') to be visible[22m
   
-      at highlights (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:122:16)
-      at async commentOn (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:144:34)
-      at async TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:495:24) {
+      at highlights (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:122:16)
+      at async commentOn (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:144:34)
+      at async TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:495:24) {
     name: 'TimeoutError',
     log: [ "  - waiting for locator('mark[data-okf-comment-thread=t_1]') to be visible" ]
   }
@@ -233,7 +233,7 @@ test at out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:484
 test at out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:504:22
 ✖ a passage that ends on an img closing a note is framed there and adds no space under the image (1395.7927ms)
   AssertionError [ERR_ASSERTION]: the note is 143.828125px high without markers and 159.4375px with them
-      at TestContext.<anonymous> (C:\Users\gaeta\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:526:16)
+      at TestContext.<anonymous> (<home>\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-586\out\verify-hybrid\out\test\page\commentInContainerInChromium.test.js:526:16)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
     generatedMessage: false,
