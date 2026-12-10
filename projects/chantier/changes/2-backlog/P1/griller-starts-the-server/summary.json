@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "An isolated Griller starts the surface server with its own watcher",
+  "summary": "Specified: a seatless watcher (watch --no-seat) an isolated Griller runs on the user's yes starts the server; it tells only writer problems, the take-over and its end; a Chief of Staff's watcher takes that server over cleanly. Builds on CR 610. One open question: depends on 610.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "76f9cb17b2849bd1065831c30f4a859aa679cd1ede8bb3ed7443b9f4567cd139",
+    "03-change-spec.md": "48190c1d46806dcd74e4f5b0079880ef50525b63126c833ba78b6966fe9a18c0",
+    "intake/critic-findings.md": "64ed12b8369f2c5582ef0f524000e4a88097b962165ccaf3fa464612d9602c2e",
+    "intake/first-part-spec-before-split.md": "adcc15798c6a242f639a3eb92faee019c54cf77717d8953be39d5dfd90911770",
+    "intake/request.md": "6df7387636147d68a1b90eba72343cd872dfded23c875642576d06b3a15f7918"
+  },
+  "summarized": "2026-12-10T11:37:17Z"
+}
