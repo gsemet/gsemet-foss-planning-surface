@@ -50,11 +50,11 @@ An Inspector or Verifier no longer calls `help` for these rules; `chantier help`
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `4a72216`: None: the PR's CI is the pre-push gate
+- [x] Local gates at `7c31540`: `just scenario` on Windows: pass (carried: clean rebase, the patch unchanged)
 - [ ] Evidence: none: only instructions and their tests change, nothing visible
-- [x] Review: approved at `4a72216`
-- [x] Verified at `4a72216`
-- [x] CI green at `4a72216`
+- [x] Review: approved at `7c31540` (carried: clean rebase, the patch unchanged)
+- [ ] Verified at `7c31540`
+- [ ] CI green at `7c31540`
 
 </details>
 

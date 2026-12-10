@@ -165,3 +165,26 @@ Every claim holds at 2e706938; the conflict resolutions break neither the study 
 CR-607, CR-610, CR-611 and CR-614 brought in the places checked.
 
 VERIFIED
+
+## 11. Description pass on the posted body (judged at 2e706938; no code re-proof, claims 1-10 stand)
+
+    gh pr view 630 --json headRefOid,body
+    -> head 2e706938f9791cd5f4e236e1611c6e2b72384803; body kept in work/verifier/posted-body.md
+    diff work/pr-body.md work/verifier/posted-body.md   -> one trailing empty line only
+    gh pr checks 630   -> all 8 pass (macos 1/2 and 2/2 included; closes claim 10's pending read)
+    log CR-612         -> move inspector approved at 2e706938 (Review box); verdict VERIFIED at 2e706938
+    git diff --stat 6481eb41 HEAD -> 73 files, +907 -182 (the CR's own diff, as judged before)
+    grep "^issue:" on the CR folder -> none, so no ticket is owed
+
+- The six Wording lines of claim 10 are applied: every SHA reads 2e70693, and the `Shell:` bullet
+  says "every worker card".
+- Rendering: headings, the code block and the one fold are well formed; no image; no STALE mark.
+- The price claim matches `chief-of-staff.md` line 5; the AGENTS.md bullet matches its diff.
+- The `**UNVERIFIED:**` real-run claim and the Windows long gate are in Known gaps.
+
+Outside the description (for the Driver): `git ls-remote origin` shows CR-614's branch now at
+7c315408 (it was 6481eb41), and `gh pr view 630` reads `CONFLICTING` / `DIRTY`, 100 files against
+that moved base. The PR's head has not moved; a restack is owed, and a move after it is a new
+judgment.
+
+VERIFIED

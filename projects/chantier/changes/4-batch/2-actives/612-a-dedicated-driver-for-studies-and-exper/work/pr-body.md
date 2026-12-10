@@ -15,7 +15,7 @@ kind: study ─► joins as study ─► take: study Driver ─► 04-study-repo
                        review? (user picks a model or none) ◄─┘ ─► order accept ─► findings filed
 ```
 
-Proved at `f2d87b8` through the CLI on a scratch project: the join as a study, the refusals, the study Driver's brief, the no-PR hand-back and acceptance, the reviewer's brief and the stack and series order.
+Proved at `2e70693` through the CLI on a scratch project: the join as a study, the refusals, the study Driver's brief, the no-PR hand-back and acceptance, the reviewer's brief and the stack and series order.
 
 ## Blast radius
 
@@ -26,7 +26,7 @@ Grade: 2
 ## Autonomous decisions
 
 - The study Driver's card also says to restore what it changed and delete what it added before `git worktree remove`, which refuses a dirty tree.
-- The study reviewer's card carries the standard worker `Shell:` line, required of every role.
+- The study reviewer's card carries the same `Shell:` line as every worker card.
 - The CR-folder lookup moved out of `brief.py` into `commands/brief_folder.py` to keep the file under the size limit.
 - Brief and help-topic size figures are raised to take the new text.
 - The study Driver ships with the QA Driver's model lists, and the study reviewer with the retro critic's.
@@ -66,10 +66,10 @@ Grade: 2
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates: None: the PR's CI is the pre-push gate
-- [x] Evidence: after at `f2d87b8`, in-process tests and a CLI run on a scratch project; there is no before, the roles being new
-- [x] Review: approved at `f2d87b8`
-- [x] Verified at `f2d87b8`
-- [x] CI green at `f2d87b8`
+- [x] Evidence: after at `2e70693`, in-process tests and a CLI run on a scratch project; there is no before, the roles being new
+- [x] Review: approved at `2e70693`
+- [x] Verified at `2e70693`
+- [x] CI green at `2e70693`
 
 </details>
 
