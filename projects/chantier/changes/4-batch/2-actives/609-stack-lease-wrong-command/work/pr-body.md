@@ -4,7 +4,7 @@ Two faults of the stack's lease, both seen in real stack batches. A command run 
 
 ## Deliverables
 
-- `ship`, `gate`, `note`, `round`, `handback`, `phase` and the release steps refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
+- For a change in the stack's chain, `ship`, `gate`, `note`, `round`, `handback`, `phase`, `push`, `lease <cr> renew|hold`, `msg steering` and the release steps refuse the stack's number with a text of their own (exit 2, nothing recorded) that says it is the stack's and what to run. When the number was also that change's own ended lease, the text keeps the "stop" instruction for its former holder.
 - `take stack` takes over a not confirmed stack lease with no `--reclaim` when no stack agent is recorded, and `agents set stack -` ends the stack lease whether it is live or not. A live lease is still refused.
 
 ## Blast radius
@@ -23,6 +23,7 @@ Grade: 2
 ## Known gaps
 
 - `take stack` can now take over from a stack agent that was started but not yet recorded; its next command then reads `claim lost` and it stops.
+- The `agents set` help still says `-` ends the unit's live lease; for the stack it now also ends a not confirmed one.
 
 <details>
 <summary>Details</summary>
