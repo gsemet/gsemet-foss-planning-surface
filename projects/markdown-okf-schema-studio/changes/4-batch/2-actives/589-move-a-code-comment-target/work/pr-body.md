@@ -72,8 +72,8 @@ Grade: 2. It adds a write path into the reviewed document and touches the commen
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` and `just preflight` run; preflight fails on its security stage only (an outdated allowlist entry)
-- [x] Review: approved at d9ee601; 67983e2 adds only the pull request number to the changelog line
-- [ ] CI green
+- [x] Local gates: `just check` passes (also part of `just preflight`); `just preflight` passes at 12537e6 on Windows, which runs the static and security stages only
+- [x] Review: approved, committed as 12537e6
+- [x] CI green at 12537e6, real VS Code jobs included
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
