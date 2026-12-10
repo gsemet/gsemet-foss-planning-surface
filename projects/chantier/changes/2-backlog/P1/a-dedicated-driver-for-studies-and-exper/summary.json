@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "A study Driver: studies and experiments that open no PR",
-  "summary": "Specified, 2 open questions. kind: study in the spec makes take start a study-driver: detached throwaway worktree, no rounds or children, report 04-study-report.md, --no-pr hand-back without worktree warnings; the CoS offers a priced review by a new study-reviewer, then files kept findings.",
+  "summary": "Specified, no open question. kind: study makes take start a study-driver: detached throwaway worktree, no rounds, report 04-study-report.md, --no-pr hand-back; skipped by the stack chain, an after CR waits for it; the CoS offers a priced review by a new study-reviewer, then files kept findings.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "ea71cf6ff25901a09212691662815c51cb117c034f2d8ba03e4ddbba5075ec33",
-    "03-change-spec.md": "4894beb843436749d1e4d5badfa4920ed9356072e57f34fda759f53b2f695960",
+    "02-answers.md": "ad6e675004ac046efdc3c48d10d0d3093435c106f8403c6b448deef2c5a55ff2",
+    "03-change-spec.md": "3ed8a695dc5d7f445cc4ab66b4684ce079fdd98b8d6b980d9a4b65415b801239",
     "intake/request.md": "31bdb96ca339246c626a5051ddba3afdb1753ba05a840eae01cc4982d78080b0"
   },
-  "summarized": "2026-12-10T11:30:30Z"
+  "summarized": "2026-12-10T11:35:03Z"
 }

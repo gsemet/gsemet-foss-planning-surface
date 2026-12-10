@@ -31,6 +31,7 @@ The end of a CR that opens no PR already exists and is reused in its principle:
 | study-driver-Q4 | The Chief of Staff lists the report's findings and files as CRs those the user keeps. | Area 6 |
 | study-driver-Q5 | The Chief of Staff asks the user whether another model reviews the report, offering for instance Opus, Gemini Neon or Fable, each with its cost. | Area 6 |
 | study-driver-Q6 | The other model reviews the whole report (method, measures, conclusion and findings) under a review text of its own. | Areas 6, 7 |
+| study-driver-Q7 | A CR declared `after` a study waits until the study is findings ready or ended; only the stack's chain skips a study. | Area 2 |
 
 The Chief of Staff's settlements (`02-answers.md`, implementation detail):
 
@@ -54,6 +55,9 @@ The critic's findings the user settled ("Les importantes seules", `02-answers.md
   (area 8).
 - The ask shows each model's price per million tokens, or `not priced` where chantier has none
   (area 6).
+
+Settled after the second critic run ("Les importantes seules", `02-answers.md`): the review is a
+new read-only critic role, `study-reviewer`, with its own card (area 7).
 
 ## What changes
 
@@ -86,12 +90,16 @@ The critic's findings the user settled ("Les importantes seules", `02-answers.md
   `order add --fix-for` (`commands/orders_apply.py`, `add_cr(kind="fix")`):
   `refused: CR-<n> is a study (kind: study in its specification); it cannot join as a <release|fix>`.
 - `facts` already prints the kind (`commands/facts.py`: `CR-<n> "<title>" (study) ...`).
-- A study takes no place in a stack or a series in any state, as a findings ready CR takes none:
-  `core/no_pr.py` `holds_no_place` is true for a CR of kind `study`, so `stack_chain.py`,
-  `stacks.py` (`chain`, `forming`, the next merge) skip it and `take stack` never takes it.
-  Because `out_of_place` reads `holds_no_place`, a CR listed `after` a study does not wait for
-  the study's end (`stacks.py`, `_open_after`): a study's outcome reaches the code only through
-  the CRs filed from its findings (question 1).
+- A study stands in no chain, in any state (study-driver-Q7): `stacks.py` `in_order` leaves out
+  a CR of kind `study`, so the chain, the series order, `forming`, `next_merge` and
+  `stack_chain.py` skip it, no CR stands on its branch (`_below_with_pr`, `_start_owner`), and
+  `take stack` never takes it. This is a test on the kind, beside `out_of_place`; it is not done
+  through `holds_no_place`.
+- `core/no_pr.py` `holds_no_place` and `out_of_place` stay as today (findings ready or done;
+  ended), so a CR listed `after` a study (`depends.json`) still waits for it until the study is
+  findings ready or ended (study-driver-Q7): `stacks.py` `_open_after` and `board/crs.py`
+  `_open_after` keep the study among a CR's open dependencies while it is taken, blocked or
+  parked, and `forming` does not offer the waiting CR to a stack before then.
 
 ### 3. `take <cr>` of a study names the study Driver
 
@@ -314,8 +322,10 @@ parametrized:
   with the line of area 5. `handback ready --no-pr` is accepted with no worktree on disk and
   records none of `no verdict`, `no worktree at`, `own commits not counted`; the CR reads
   `findings ready` with no qualifier.
-- A stack batch holding a study: `take stack` does not take it, the chain skips it, and a CR
-  listed `after` it is not held by it.
+- A stack batch holding a study: the chain, `forming` and `next_merge` skip it in every state and
+  `take stack` does not take it. A CR listed `after` it waits while the study is taken (it is an
+  open dependency, and `forming` does not offer the CR), and no longer waits once the study is
+  findings ready, then done (one parametrized case per state).
 - `judge` on a findings ready study names the study and `04-study-report.md`, and no model.
 - The board's excerpt of a spec whose first lines are a title and `kind: study` is the next
   paragraph.
@@ -341,11 +351,4 @@ batch's plan.
 
 ## Questions for the Chief of Staff
 
-1. A CR listed `after` a study (`depends.json`): with a study taking no place in any state
-   (area 2), such a CR no longer waits for the study's end. Is that wanted, or should it wait
-   until the study is findings ready or ended (then `holds_no_place` would stay as today, and
-   only the chain, `forming` and the next merge would skip a study by its kind)?
-2. The study reviewer is a new critic role (area 7), since the retro critic's card judges only
-   proposed changes and the owner chose a review text of its own (study-driver-Q6). Its list is
-   shipped equal to the retro critic's. Confirm the new role, rather than a second card for the
-   retro critic, which `roles.yaml` (one card per role) does not allow today.
+None: study-driver-Q7 and the second critic run's settlement answered the two questions left.
