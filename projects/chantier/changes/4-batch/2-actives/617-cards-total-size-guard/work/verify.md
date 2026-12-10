@@ -152,4 +152,19 @@ Wording: Test plan: "[ ] Evidence: `help session-shell` prints the same text bef
 Wording: Test plan: "[ ] Verified at `<sha7>`" -> "[x] Verified at `db66052`"
 Wording: Test plan: "[ ] CI green at `<sha7>`" -> "[x] CI green at `db66052`"
 
+## 8. Description pass on the posted body (db66052)
+
+No test run again. The eight `Wording:` lines of section 7 are applied: they quote the earlier text, none is open.
+
+- `gh pr view 639 --json headRefOid,body`: head `db66052060a8b1210865633da99023e4e60fb2ba`; the posted body equals
+  `work/pr-body.md` (`diff` with CR and trailing blank lines dropped: `same`).
+- `gh api repos/gsemet/chantier/pulls/639` (`body_html`): headings, table, code block, lists, `<details>` fold and six
+  checked boxes render. No image, no `STALE` mark.
+- `git diff --stat a80a694e db66052`: the same 5 files as section 7; `git ls-remote origin`: base `a80a694e`, head
+  `db66052`, neither moved.
+- Checked boxes: sections 1 and 5 (tests), 6 (local gate, CI), 3 (evidence). Review: `log CR-617` note
+  `move 160f5d1..db66052 (conflict) inspector approved at db66052...`. Verified: `log CR-617`
+  `verdict result=VERIFIED head=db66052...`. CI: `gh pr checks 639`: all 8 checks `pass`, macOS included.
+- Human decisions match `02-answers.md`; the gaps match sections 2, 4 and 6.
+
 VERIFIED
