@@ -11,3 +11,11 @@ Grilled with the study `performance-analysis`, 2026-12-10, where the full record
 Spec critic: no, it moves a report and manual tools into the repository, with no change of behaviour.
 
 Destination: running batch batch-14.
+
+## Specification questions, 2026-12-10
+
+4. The study's campaign was reduced after the first specification (study answers perf-Q23, perf-Q24): the mixed documents are about 500 KB and 2 MB, the one-factor variants are at 2 MB only, and the work session lasts 10 minutes. The study's `03-change-spec.md` is the reference for the documents, journeys and thresholds.
+5. perf-tools-Q2: **Off the site.** The report is under `docs/performance/`, with a small exclusion in the site builder, its SwRS and its test.
+6. perf-tools-Q3: **Systems.** The command is proven on Windows only; the documentation says the others are untested.
+7. perf-tools-Q4: **CPU profiles.** If the study scripted them, they come in as an option of the command, off by default.
+8. perf-tools-Q5: **Names.** `just perf-campaign` and `docs/performance/<YYYY-MM-DD>-performance-analysis.md`.

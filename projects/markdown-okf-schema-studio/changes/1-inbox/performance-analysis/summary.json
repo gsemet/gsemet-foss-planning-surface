@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Performance analysis on very complex documents",
-  "summary": "Study specified 2026-12-10 for batch-14: real-window latency, CPU and memory on generated complex documents (4 sizes, 3 variants) at one named commit, profiles for each figure over threshold, backlog perf items re-checked. Report and experiments/ stay in its folder; 4 open questions.",
+  "summary": "Study specified 2026-12-10 for batch-14: real-window latency, CPU and memory on generated complex documents (500 KB and 2 MB, 2 MB variants only where over threshold), built-in PlantUML, 10-min session, about 1 h, one named commit; profiles, backlog perf re-check. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "a6e011e5d1166b24eb839f0e86a8d1c1d971d3403b312250050057b086283819",
-    "02-answers.md": "07558193207b7588e7c72c234f6a7f3e2fdfbcc489064538a3693afabe3b4daf",
-    "03-change-spec.md": "75540f0c5dbabb10e9b9a001ff600003449ee17c331871e6f5088aa64e953de1",
+    "02-answers.md": "60de3e00fcbf69132742c4bf9d6ffa318b38adc0a4dbc6f5bff02d3c16326828",
+    "03-change-spec.md": "564c57e640cef6fb2bdb49f62c1dfdc7d243fc40e885cdf179a5da39da550277",
     "intake/request.md": "fcbc3ea88dea1908f628a208cc759212fcaa74a88567c140dc237ce289ecf3f0"
   },
-  "summarized": "2026-12-10T22:17:30Z"
+  "summarized": "2026-12-10T22:25:53Z"
 }
