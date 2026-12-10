@@ -52,7 +52,7 @@ A project's own PR guideline now starts from the two files and ranks above both.
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `c981152`: `just check-changed` against the base branch, passed (284 tests)
 - [x] Evidence: before at `2e70693`, after at `c981152` (the sizes above)
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `c981152`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
