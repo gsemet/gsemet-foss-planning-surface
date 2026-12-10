@@ -4,20 +4,21 @@ chantier could show a long gate as `passed` when the pass was only carried over 
 
 ## Deliverables
 
-- A carried pass that crossed another change request's commits is recorded as such. The top of each stack part (every change request in a parallel or series batch) owes a new run: `status`, the status files and the web board read `carried from <sha>; run owed (across <cr>)`, the Driver's facts box is unchecked, `next` asks for the run and the `judge` question reads `not run (carried from <sha> across <cr>)`. A change request lower in a stack only names what it was carried across.
-- Where git cannot tell what a carry crossed, it reads owed and says it could not be read.
-- A `--no-gate` hand-back that owes the local run is named in `status`'s owed lists, gets a reminder line, and a clause in `judge --local-gate`.
+- A carried pass that crossed another change request's commits is recorded as such. The top of each stack part (every change request in a parallel or series batch), releases and change requests with a waived or exempt gate aside, owes a new run: `status`, the status files and the web board read `carried from <sha>; run owed (across <cr>)`, the Driver's facts box is unchecked, `next` asks for the run and the `judge` question reads `not run (carried from <sha> across <cr>)`. A change request lower in a stack only names what it was carried across.
+- Where git cannot tell what a carry crossed, a change request that owes the run reads owed and says it could not be read.
+- A `--no-gate` hand-back that owes the local run is named in `status`'s owed lists and gets a reminder line; `judge` words the local run as not run only with `--local-gate`.
 - A clean rebase that crosses nothing stays carried, as before.
 
 ## Blast radius
 
-Several commands and every surface that shows the gate share the changed view; records written before this change have none of the new keys and read as before. A plain `git revert` restores the previous behaviour, new keys in old event lines being ignored.
+Several commands and every surface that shows the gate share the changed view; Records written before carry no crossing keys, but an earlier `--no-gate` hand-back now shows as owed in `status` and `judge`. A plain `git revert` restores the previous behaviour, new keys in old event lines being ignored.
 
 Grade: 2
 
 ## Autonomous decisions
 
-- A release change request stacked above another does not take over its local run: a release runs no local gate for this rule.
+- A release change request never owes a carried run, and one stacked above another does not take over its local run: a release runs no local gate for this rule.
+- A held change request of a stack owes no carried run until `order unhold` puts it back as a top; a fix of a release standing apart in a stack does owe it.
 - A head with a real run or a clean carry owes nothing after `--no-gate`.
 - A merged change request in a stack shows the changes it was carried across with no "run owed"; in a parallel or series batch it still does.
 - The steering session's due list shows one item per ready change request that owes the run, including those held by a release.
@@ -25,6 +26,7 @@ Grade: 2
 
 ## Known gaps
 
+- In a stack with change requests still to come, the top of the mergeable part may be told the part top's run covers it, while the stack-gate card has it run the gate.
 - When a later `ship` of a ready change request at a new head fails to carry the pass, the older hand-back fallback may still show "carried"; this predates the change and is outside its specification.
 
 <details>
