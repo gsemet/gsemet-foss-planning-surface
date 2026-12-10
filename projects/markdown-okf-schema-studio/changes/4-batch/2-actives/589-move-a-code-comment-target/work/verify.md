@@ -1,141 +1,119 @@
 # CR-589 verification
 
-Head: 67983e2d3ef6fe41950ef5c60ce66e3148d8febf
+Head: 12537e6573144292c36f137ac8e5c90c5b1b66bc
 
-Base b425e9d69e32d2a3780418e012dbc2298e729df2 (origin/main and merge base). Draft PR #676.
+Base 2a9a2de780ea74d7d439bf1f78394e45b49f9dd3 (origin/main, CR-586 merged). Draft PR #676.
+Previous judgment: 67983e2d3ef6fe41950ef5c60ce66e3148d8febf on base b425e9d69e32d2a3780418e012dbc2298e729df2.
 
-Result: the code meets the specification on every claim judged. The posted description fails on one
-item: its Impacts section has no screenshots.
+Result: every claim holds, and the posted description matches the diff and its proofs.
 
-Not judged, as the brief says: the red CI `security` job and `checks` roll-up (stale detect-secrets
-allowance, `test/core/preview/commentStyles.test.ts:17`; a fix round is requested). A new head needs
-a new pass.
-
-Paths below: `wt` = `C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-14-CR-589`;
-`verifier/` is relative to this file.
+Paths: `wt` = `C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/batch-14-CR-589`;
+`verifier/` and `scratch/` are relative to this file.
 
 ## Claims
 
-### 1. Head and scope (67983e2)
-- `git -C wt rev-parse HEAD` -> `67983e2d...`; `git -C wt status --short` -> empty.
-- `gh pr view 676 --json headRefOid,baseRefName,isDraft,state` -> head `67983e2d...`, base `main`, draft, open.
-- `git diff origin/main...HEAD --stat` -> 50 files, +2521/-78.
+### 1. Head, scope and the move (12537e6)
+- `git -C wt rev-parse HEAD` -> `12537e65...`; `git status --short` -> empty, before and after my runs.
+- `gh pr view 676` -> head `12537e65...`, base `main`, draft, open, `MERGEABLE`, `CLEAN`.
+- `git log --oneline origin/main..HEAD` -> `432a7853` feat, `d21a4d4e` docs, `12537e65` chore.
+- `git diff --stat 2a9a2de7..HEAD` -> 51 files, +2522/-79.
+- Rebase: `git diff b425e9d 67983e2 -- . ':!CHANGELOG.md' | git patch-id --stable` and the same for
+  `2a9a2de7 d21a4d4e` both give `fa45b754530384cf6897116203c85b040a4233aa`: only CHANGELOG.md differs.
+- `git diff d21a4d4e 12537e65` -> one `hashed_secret` line of `.secrets.baseline`
+  (`test/core/preview/commentStyles.test.ts`).
+- The base brought `inFilePlacement.ts`, `rawCopy*.ts`, `mystRawHtml.ts`, `blockQuoteRange.ts` (CR-586) and
+  no `src/page/` file (`git diff --name-only b425e9d 2a9a2de7`). So the behaviour claims are judged again below.
 
-### 2. A grip at each end of a found code target, popover open (b425e9d / 67983e2)
-- `npm run visual:render`, then `test/visual/capture.py --scenario` v42 and v43.
-- Base: `failed`, "the highlight has one grip at each end, each drawn: expression is false" (`verifier/base-capture.log`).
-- Head: `passed` for both, light and dark (`verifier/head-capture.log`). Images in `verifier/evidence/`, opened and checked.
+### 2. Retarget in a real VS Code window (12537e6)
+- `gh run view 48656629088 --json headSha,event,conclusion,jobs` -> headSha `12537e65...`, workflow_dispatch,
+  success: integration (1) to (3), acceptance (trust-security), perf, stress (1), (2), static, static-windows,
+  security, viewer-graph, visual 1 to 4, report, gallery, checks.
+- `gh run view 48656629088 --job 149546102413 --log` (integration 2, checkout `12537e65...`):
+  `passed: real-input/comment-retarget (3558 ms)` (`scratch/artifacts-48656629088/job-149546102413.log:1172`).
+- That case (`test/integration/realInput/codeRetarget.ts`, read) drags the end grip, compares the whole
+  buffer, undoes once, removes the passage, presses "Set target" on a mouse selection, and checks the
+  highlight and that the badge goes.
 
-### 3. "Set target" beside "Comment" for the thread whose target is not found (b425e9d / 67983e2)
-- Same commands, v44. Base: `failed`, "expected 1 match(es), found 0 ([data-okf-comment-retarget] button)". Head: `passed`.
-- The popover is closed in that frame: the press that selects closed it, and the button stays offered.
+### 3. Unit and page tests at the head (12537e6)
+- `npm run visual:render` (compiles), then `node scripts/node-test.mjs unit` on retargetPlan, codeRetarget,
+  retargetComments, pageToHost, commentStyles, and CR-586's inFilePlacement and commentMarkers:
+  exit 0, tests 131, pass 131, fail 0 (`verifier/head12537e6-unit.log`).
+- Covers the specification's page behaviour: grips only for a found target on the code block itself, drag
+  across tokens and lines, the stops, send on release, Escape, refusal put back with an alert, "Set target"
+  offers and non-offers, the known gap (`with an earlier passage over all of it ...`).
+- Only the `<target>` changes, one undo step, refusals with their texts: retargetPlan and retargetComments.
 
-### 4. The new tests fail on the previous code and pass at the head
-- Base with the head's `retargetPlan`, `codeRetarget` (page), `retargetComments` and `pageToHost` tests:
-  `npm run compile` exit 2 (8 type errors); `node scripts/node-test.mjs unit <the four out/ files>` ->
-  tests 51, pass 39, fail 12 (`verifier/base-unit.log`; the page test file fails as a whole).
-- Head, same four files: tests 68, pass 68, fail 0 (`verifier/head-unit.log`).
-
-### 5. Only the `<target>` element of the stored file changes, in one undo step (67983e2)
-- Head unit run: `retargetPlan.test.ts` compares the whole text (replace with LF, CRLF, CR; insert with LF, CRLF);
-  `retargetComments.test.ts` compares the whole document, one applied edit with `{ownUndoStep: true}`, and each refusal.
-- `node --import wt/scripts/register-myst-patches.mjs verifier/probe-retarget.cjs wt`: every accepted case,
-  LF and CRLF, `written, only <target> differs`.
-
-### 6. Who gets grips and "Set target", by marker location (67983e2)
-Same probe (posted `retarget`, and what the host writes or refuses), LF and CRLF alike:
+### 4. Marker locations after CR-586 (12537e6)
+`node --import wt/scripts/register-myst-patches.mjs verifier/probe-retarget.cjs wt`, LF and CRLF alike; same
+results as at 67983e2:
 
 | Markers | with a target | without a target |
 | --- | --- | --- |
-| around the code block, also in a `+++` section | codeBlock, written | codeBlock, written |
+| around the code block, also in a `+++` section | codeBlock, only `<target>` differs | codeBlock, written |
 | inside list, admonition, quote, card, tab, figure, around the code | innerCodeBlock, written | innerCodeBlock, written |
 | around list, admonition, quote, card, tab, figure holding code | content, written | nothing posted, refused "The document changed meanwhile. Try again." |
 | inside a line of text | nothing posted, refused | nothing posted, refused |
 
-The page side (grips only for `codeBlock` with a found target) is covered by the head unit run
-(`codeRetarget.test.ts`, 241#S6, 242#S1 to S3). This matches the description's table and its second
-and third autonomous decisions.
+### 5. Highlight and grips agree on the new base (12537e6)
+- `.venv/Scripts/python.exe test/visual/capture.py --scenario` v42, v43, v44: `passed` three times
+  (`verifier/head12537e6-capture.log`). v42 and v43 assert one drawn grip at each end, standing at the left of
+  the first highlight mark and the right of the last.
+- PIL `ImageChops.difference` of each new frame against the posted after image: bbox `None` for
+  `grips-after-light`, `grips-after-dark`, `set-target-after-light` (1800x2000).
+- CI at the head: visual, visual-2, visual-3, visual-4 pass.
 
-### 7. Page behaviour of the specification (67983e2)
-Head unit run, `codeRetarget.test.ts`: drag across tokens and a line break; stops (block ends, one
-character short of the other end, 10 000 UTF-16 units, by code point); send on release; Escape and a
-release at the start send nothing; refusal restores the highlight with an alert; "Set target" survives
-a press outside and a reply draft; not offered over 10 000, for text threads, mermaid, container text
-or hidden comments; waiting and no-answer states.
+### 6. Posted screenshots are still true (12537e6)
+- After images: claim 5, pixel-identical at the head.
+- Before images: carried from 67983e2: the move changed no `src/page/` file and not the fixture, and the after
+  frames, rendered through the same moved base code, did not change by a pixel.
+- `git ls-tree 4c8a7a08` blobs equal `git hash-object` of the six files of `verifier/evidence/`; `curl` of the
+  six raw URLs -> 200 image/png; `git ls-remote` -> `...-assets` branch holds `4c8a7a08`.
+- Look: the six opened as images; made-up author name, no username, no home folder.
 
-### 8. Autonomous decisions and known gap (67983e2)
-- Popover hidden during a drag: `reviewCommentStyles.ts:217-219` (`visibility: hidden`); coder note r1, open point 1.
-- Quote, card, tab, figure and the no-target container: claim 6.
-- Known gap (earlier thread covering all of the passage: badge only, grips at the stored ends): head unit
-  run, `with an earlier passage over all of it ...` (own marks empty, grips at 6 and 15).
+### 7. New tests fail on the previous code
+Carried from 67983e2: patch unchanged (claim 1) and the new base still has none of it: `git grep -nE
+"planRetarget|codeRetarget|previewCommentRetarget|data-okf-comment-grip" 2a9a2de7 -- src test` -> no line.
+Then: compile exit 2, 12 of 51 tests fail (`verifier/base-unit.log`); v42 to v44 fail on the base
+(`verifier/base-capture.log`).
 
-### 9. Description's "Changes" (67983e2)
-- Planner byte for byte: claim 5.
-- One new message validated like a new comment's target: `pageToHost.ts:378` and `:390` both call
-  `isCodeTarget`; the malformed fields are refused (head unit run, `pageToHost.test.ts`).
-- Refusal text: claims 5 and 6.
-- Offer computed once in core: `inFileSource.ts` `findRetargetable`; `documentComments.ts` posts it
-  (`postedDocumentThreads`) and applies it (`planCodeRetarget`); the page only reads `thread.retarget`.
-- New module `codeRetarget.ts`; the rendered HTML does not change: the only renderer change,
-  `mystBlockTransforms.ts`, moves the `<details>` pairing loop into `detailsClose` with the same
-  matching; the four visual jobs pass at the head (claim 12).
-- "Pointer only": `codeRetarget.ts` adds pointer, mouse, selection and click listeners, no key listener.
-- "File format does not change": `planRetarget` writes through `serializeTarget`, the writer of a new comment.
+### 8. Requirements, documentation, glossary (12537e6)
+- Content carried from 67983e2: patch unchanged (claim 1): StRS-REVIEW-003 as specified, SwRS-241 to 244
+  proposed, updated SwRS, user doc, glossary, log entry.
+- Merged with CR-586's requirement edits: `work/preflight.log` `check: requirements-lint passed`,
+  `check: check-markers passed`, `check-requirement-ids: passed (4 ids added, 38 refs compared)`.
 
-### 10. Requirements, documentation, glossary, changelog (67983e2)
-- Diff read: StRS-REVIEW-003 sentence, description, rationale line, diagram and path steps as specified,
-  `approved_at` set again; SwRS-REVIEW-241 to 244 and the updated ones (054, 086, 152, 218, 228, 230,
-  240) are `req_lifecycle: proposed`, so StRS-003 is the only approved requirement changed.
-- `docs/user/review-comments.md`, glossary "Grip" and "Set target", log entry present.
-- CHANGELOG line ends `(CR-589 code-comments, PR #676)`, the format of the pull request guideline.
-- `work/preflight.log` (Driver's run, line 322 names 67983e2): `check: requirements-lint passed`
-  (validate, log check, `lint --check`, `update-coverage --check`), `check: unit passed`,
-  `ci-static: passed`; only `ci-security` fails.
+### 9. CHANGELOG (12537e6)
+`CHANGELOG.md` lines 5 to 7: the CR-589 line, ending `(CR-589 code-comments, PR #676)`, above CR-586's and
+CR-588's lines, both kept.
 
-### 11. Pre-push check (carried)
-`before first push at 04b0f1b: just check: pass` (chantier log). Carried from 04b0f1b: its tree
-9fdab4de equals d9ee601's (`git rev-parse <sha>^{tree}`), and `git diff --stat d9ee601 67983e2` is the
-CHANGELOG line only. No long gate exists (`handoff CR-589`: "none in chantier.yaml").
+### 10. Local gates and CI (12537e6)
+- No long gate exists (`handoff CR-589`: "none in chantier.yaml").
+- Driver's `work/preflight.log`: `check: passed`, `ci-static: passed`, line 320 `security-scan: passed for
+  commit 12537e6573144292c36f137ac8e5c90c5b1b66bc (blocking findings 0, failures 0)`, `ci-security: passed`,
+  line 322 the visual and real-window stages skipped on Windows.
+- `gh pr checks 676`: security, static, static-windows, viewer-graph, visual 1 to 4, visual-scope, report,
+  checks pass; the others skipped (run by the heavy run, claim 2). The 67983e2 security failure is gone.
+- Before the push: `just check passed at d21a4d4` (chantier log); `12537e6` adds the baseline line only.
+- Review: log, "r5 approved at d21a4d4..., committed as 12537e6573144292c36f137ac8e5c90c5b1b66bc", and
+  "move 67983e2..d21a4d4 (conflict) inspector approved at d21a4d4...".
 
-### 12. CI at the head, real window included (67983e2)
-- `gh pr view 676 --json statusCheckRollup`: static, static-windows, visual-scope, viewer-graph, visual,
-  visual-2, visual-3, visual-4, report success; security, checks FAILURE (not judged); others skipped.
-- `gh run view 48637645818 --json headSha,jobs` (headSha 67983e2, workflow_dispatch): integration (1),
-  (2), (3), acceptance (trust-security), perf, stress (1), (2), static, static-windows, viewer-graph,
-  visual 1 to 4, report, gallery success; security, checks failure.
-- Log of integration (2), job 149478298263: `passed: real-input/comment-retarget (3451 ms)`. That case
-  (`test/integration/realInput/codeRetarget.ts`) drags a grip, compares the whole buffer, undoes once,
-  and sets a lost target with "Set target".
-
-### 13. The posted description renders and carries no stale mark (67983e2)
-- `gh api repos/gsemet/markdown-okf-schema-studio/pulls/676` with `Accept: application/vnd.github.full+json`:
-  `body_html` has every section heading, the table, the mermaid block and six checkboxes, no image.
-- The mermaid source parses: `node scripts/check-use-case-diagrams.mjs verifier/body-diagram` ->
-  "1 StRS checked, all parse (Mermaid 12.4.1)".
-- No `STALE`, no `UNVERIFIED`, no CR number or planning path in the body.
-- Checked boxes: tests (claim 4), requirements (claim 10), changelog (claim 10).
-
-## FAILED: Impacts has no screenshots
-
-Posted: "Screenshots: provisional, added once taken at the pushed head." The change is visible, and the
-pull request guideline fails an Impacts with neither before/after nor a "No visual change" line.
-
-To attach (all in `work/verifier/evidence/`), as the guideline's "Screenshots in the PR" says, replacing
-that line:
-
-| Files (before, after) | Caption |
-| --- | --- |
-| `grips-before-light.png`, `grips-after-light.png` | Popover of a comment on a passage of code, light theme. Before (b425e9d): no grip. After (67983e2): a grip at each end of the highlight. |
-| `grips-before-dark.png`, `grips-after-dark.png` | The same, dark theme. Before (b425e9d): no grip. After (67983e2): a grip at each end of the highlight. |
-| `set-target-before-light.png`, `set-target-after-light.png` | A passage selected in a code block after opening a comment whose passage is no longer found (the selecting press closed its popover). Before (b425e9d): only "Comment". After (67983e2): "Set target" beside "Comment". |
-
-If a fix round moves the head without touching the page, the images stay valid at their SHAs.
+### 11. The posted description (12537e6)
+- `body_html` (`scratch/body-676-12537e6.html`): the eight sections, 2 tables, 6 images, the mermaid block,
+  6 boxes, all checked. The mermaid source is the one that parsed at 67983e2.
+- No `STALE`, `UNVERIFIED`, CR number or planning path in the body (`grep -nE`, no line). No `issue:` line in
+  `intake/request.md`.
+- Deliverables table: claim 4. Changes: claims 1, 3, 4 (patch unchanged). Autonomous decisions and known
+  gap: claims 3 and 4. Impacts: claims 5 and 6.
+- The `.secrets.baseline` line and the test's pinned digest are not listed under Changes: scan bookkeeping,
+  nothing a reader gets; judged not a missing delivered change.
+- "Older versions ... unaffected by a moved target": `git show v1.16.0:src/core/comments/inFileThreads.ts`,
+  `readThreadBlock` marks any line that is not a `<comment>` as `valid = false`, so a thread with a
+  `<target>` is orphaned there before and after a move alike; `planRetarget` writes through
+  `serializeTarget` (claim 3). See the wording line.
+- Test plan: tests claim 7; requirements claim 8; changelog claim 9; local gates, review and CI claim 10.
 
 ## Wording (does not change the verdict)
 
-Wording: Test plan: "- [ ] Local gates:" -> "- [ ] Local gates: `just check` passes at 67983e2; `just preflight` fails at 67983e2 on its security stage only"
-Wording: Test plan: "- [ ] Review" -> "- [x] Review: approved at d9ee601; 67983e2 adds only the pull request number to the changelog line"
+Wording: Impacts: "Older versions of the extension are unaffected by a moved target: the file format does not change." -> "Moving a target does not change the file format. Version 1.16.0 shows a thread with a target as orphaned, including a thread that gains its first target through \"Set target\"."
 
-Both depend on the head: redo them after a fix round.
-
-NOT VERIFIED
+VERIFIED

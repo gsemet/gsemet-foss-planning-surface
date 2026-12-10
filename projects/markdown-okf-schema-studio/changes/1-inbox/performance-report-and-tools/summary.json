@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Keep the performance report and tools in the repository",
+  "summary": "For batch-14, after the study performance-analysis; specification being written.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "5deabdc22903df62f0ca005ce3407995232297eead00eb6c1f4f374f44c77e43",
+    "02-answers.md": "3f25e29ecb6f4db853d9979cf1cfb65e070467d70be259708e1aaccbf112a2a6",
+    "intake/request.md": "7fe1d9e6b0a254b723c95eb27ecb4038fbb2fa439cf411afc99bd0e57a724e9e"
+  },
+  "summarized": "2026-12-10T22:16:08Z"
+}

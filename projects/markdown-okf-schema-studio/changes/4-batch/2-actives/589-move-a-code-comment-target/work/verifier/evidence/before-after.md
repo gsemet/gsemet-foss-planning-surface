@@ -29,3 +29,9 @@ On the base the scenarios do not exist: copy the head's `test/visual/scenarioDef
 `scenarioAssertions.ts` and `scenarioIds.ts` into a detached worktree of the base (page code stays the
 base's), then run the same two commands. The capture fails its assertions there (no grip, no
 "Set target"), which is the before state: log `../base-capture.log`; after: `../head-capture.log`.
+
+## At 12537e6573144292c36f137ac8e5c90c5b1b66bc (base 2a9a2de7)
+
+The three after frames were taken again at this head and are pixel-identical to the files above
+(log `../head12537e6-capture.log`). The before frames are carried: the base move changed no
+`src/page/` file and not the fixture.

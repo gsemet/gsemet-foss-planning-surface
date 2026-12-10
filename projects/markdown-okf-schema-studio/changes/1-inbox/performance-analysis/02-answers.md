@@ -30,3 +30,16 @@ No existing CR asks for a performance analysis. Related items:
 14. Owner message, same day, verbatim: "rebase toi sur le code qui a evoluer en main et capture bien le sha1 pour ton rapport." The report names the exact commit measured. `main` is at `2a9a2de780ea74d7d439bf1f78394e45b49f9dd3` at the time of the grill (5 commits after `3701e616`).
 
 Destination: running batch batch-14.
+
+## Method grill, 2026-12-10
+
+This CR is a **study**: its specification carries `kind: study` under its title.
+
+Method put to the owner and not changed: generated documents; latency measured in a real VS Code window with real mouse and keyboard (the existing `perf-547` harness), from the gesture to the result on screen, median and p95 over 3 launches; CPU and memory of the extension host, the webview (JS heap, element count) and child processes such as PlantUML; a scripted session of about 20 minutes in cycles (open, edit, comment, close), memory read after each cycle for its slope, then 2 minutes of rest for the CPU; machine, versions, commit and load written in the report.
+
+15. perf-Q14: **Documents matrix.** Four sizes (about 100 KB, 500 KB, 1 MB, 2 MB) with the same mix, plus one-factor variants (diagrams only, nesting only, comments only).
+16. perf-Q15: **Cause.** For each figure over its threshold, a CPU profile that names the function or style responsible.
+17. perf-Q17: **When to measure.** On an idle machine: scripts written now, the campaign run once the other CRs of the batch are finished. The campaign opens real windows: the PC stays unlocked and unused meanwhile.
+18. perf-Q16, perf-Q18, perf-Q19: **Report and tools.** The study opens no pull request: its report (`04-study-report.md`) and its scripts (`experiments/`) stay in its folder, which replaces perf-Q10 and perf-Q11 for the study itself. A second, ordinary CR beside it, `performance-report-and-tools`, delivers them to the repository by pull request. The owner, verbatim, correcting an earlier "study only": "pardon. etude + CR a coté pour garder les tools". A request that chantier let a study end with a PR is filed in chantier's inbox (`study-may-end-with-a-pr`).
+
+Spec critic: no, a study changes no code and its report can be reviewed by the study reviewer.

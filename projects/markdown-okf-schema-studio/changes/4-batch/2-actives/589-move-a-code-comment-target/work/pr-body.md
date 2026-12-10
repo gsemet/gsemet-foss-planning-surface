@@ -47,7 +47,7 @@ Approved requirements changed (owner review requested): `StRS-MDOKFSTUDIO-REVIEW
 | A passage selected after opening a comment whose passage is no longer found: "Set target" joins "Comment" | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/set-target-before-light.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/set-target-after-light.png) |
 
 - Pointer only: there is no keyboard way to move a target.
-- Older versions of the extension are unaffected by a moved target: the file format does not change.
+- Moving a target does not change the file format. Version 1.16.0 shows a thread with a target as orphaned, including a thread that gains its first target through "Set target".
 
 ## Autonomous decisions
 

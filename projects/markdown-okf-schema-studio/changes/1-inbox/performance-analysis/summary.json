@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Performance analysis on very complex documents",
-  "summary": "Grilled 2026-12-10 (12 answers): measured report under docs/ plus one proposed CR per problem, no fix. Awaiting the owner's 'grilled enough' and destination.",
+  "summary": "Study grilled 2026-12-10, for batch-14; specification being written. Report and scripts stay in its folder; performance-report-and-tools brings them into the repository.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "01-intent.md": "11f17a969000122a946920c2af32534b1e8a0bf1fa032646216d1f2a636aa52c",
-    "02-answers.md": "ed209d6d809a43cfa4f2132c8f1f65c08bc8cb4ef0922103f44940d41cfa5b09",
+    "01-intent.md": "a6e011e5d1166b24eb839f0e86a8d1c1d971d3403b312250050057b086283819",
+    "02-answers.md": "07558193207b7588e7c72c234f6a7f3e2fdfbcc489064538a3693afabe3b4daf",
     "intake/request.md": "fcbc3ea88dea1908f628a208cc759212fcaa74a88567c140dc237ce289ecf3f0"
   },
-  "summarized": "2026-12-10T22:07:13Z"
+  "summarized": "2026-12-10T22:15:11Z"
 }
