@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Keep the performance report and tools in the repository",
-  "summary": "Spec written, 5 open questions. After study performance-analysis: its report to docs/performance/ (dated, commit SHA, left out of the site by a new SwRS), its generator to test/probe/, a manual just perf-campaign. No CI threshold, no fix.",
+  "summary": "Spec final, no open question. After study performance-analysis: report to docs/performance/<date>-performance-analysis.md, left out of the site (new SwRS); 500 KB/2 MB generator in test/probe/; manual just perf-campaign, Windows proven, CPU profiles opt-in. No CI threshold, no fix.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "5deabdc22903df62f0ca005ce3407995232297eead00eb6c1f4f374f44c77e43",
-    "02-answers.md": "3f25e29ecb6f4db853d9979cf1cfb65e070467d70be259708e1aaccbf112a2a6",
-    "03-change-spec.md": "c319209ce477daf171ee25fb8c6ffb8504a3c59b48be19597eb8a4b8993974f2",
+    "02-answers.md": "cecbd80713a78ce703cd200f042516a889f2cb1a5c14fe53b3bc277a9025aa92",
+    "03-change-spec.md": "04ed5edcf9b1cb9e20e6ceb9ea316fed62bbc99f5b6e38d92ae17af6a88ce7aa",
     "intake/request.md": "7fe1d9e6b0a254b723c95eb27ecb4038fbb2fa439cf411afc99bd0e57a724e9e"
   },
-  "summarized": "2026-12-10T22:19:40Z"
+  "summarized": "2026-12-10T22:27:53Z"
 }
