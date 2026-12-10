@@ -44,6 +44,12 @@ already merged, so `_unmerged` was not the block here. The push waited about six
 
 Unblocked by order O-47 on 2026-12-10; the version PR is https://github.com/gsemet/chantier/pull/612.
 
+The owner's answer to this explanation, 2026-12-10, verbatim: "Mais de quoi tu parles ? Envoyer une image
+attaché dans une PR n'est pas irréversible ?" (they do not hold an image attached to a PR to be an
+irreversible action). The inconsistency to settle: every other CR uploads PR screenshots without asking
+(`.agents/guidelines/screenshots.guidelines.md`, PR 610), while the release-driver card makes any image
+upload need the owner's word, and here it also held back the push of a branch holding committed images.
+
 Wanted as well: a request for the release commit and its PR "ready to release" is enough to push the branch
 and open the version PR, or the steering session asks for that word at the time of the request, not after the
 work. Merge, tag and publication keep waiting for the owner's word.
