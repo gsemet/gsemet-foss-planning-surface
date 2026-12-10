@@ -35,6 +35,7 @@ Grade: 1
 - Release instructions under `skills/chantier/references/`: the release agent's card and the evidence, ship, take and chief-of-staff topics.
 - `rails_release.py` and `commands/release.py`: the same clause appended to the three refusals.
 - `docs/protective-rules.md` row A25 rewritten; `docs/use-cases-foreman.md` gains half a sentence.
+- The size limits the tests set for five of those topics are raised to their new size.
 - Tests: the cards say the exception and none calls an upload or a push irreversible; the three answers carry the clause; in a stack, a release over a ready, unmerged change is shipped and handed back with no `release go`.
 
 ## Human decisions
