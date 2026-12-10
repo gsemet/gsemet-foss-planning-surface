@@ -34,6 +34,7 @@ Grade: 2
 
 - **UNVERIFIED:** no real run on a host. The start rows of the study Driver and the study reviewer are marked untested; the first study taken in a batch proves them.
 - No scenario step for a study: the refusals are covered by in-process tests.
+- In a series batch, a CR declared `after` a parked or held study makes the CRs above it wait too, where a parked code change would be passed over.
 
 <details>
 <summary>Details</summary>
@@ -60,12 +61,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: None: the PR's CI is the pre-push gate
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates: None: the PR's CI is the pre-push gate
 - [ ] Evidence: in-process tests only; there is no previous behaviour to compare for a new role
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Review: approved at `eebf808`
+- [ ] Verified at `eebf808`
+- [ ] CI green at `eebf808`
 
 </details>
 

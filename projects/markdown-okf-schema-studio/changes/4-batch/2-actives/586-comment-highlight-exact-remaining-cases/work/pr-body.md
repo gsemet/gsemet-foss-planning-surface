@@ -11,7 +11,7 @@ The highlight now covers only the selected passage in these cases:
 | Where the selection is | Before | After |
 | --- | --- | --- |
 | Words of a footnote definition, also in a quote or an alert (not a selection from its first character) | whole block | exact |
-| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole block | exact, except where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, under a block of raw HTML, or a later line starts like a numbered item (`2019. was good`) |
+| A list item written over two lines in a tight list, also in a quote, also with a code span or `$…$` math broken across the lines or a leading `<kbd>` | whole block | exact, except words under a heading inside the item, or where a link's `(…)` part or an HTML tag is broken across the lines, the item holds `$$` math inside a line, under a block of raw HTML, or a later line starts like a numbered item (`2019. was good`) |
 | A table without outer pipes, or inside a quote or an alert | whole block | exact |
 | A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
 | A heading indented four spaces after a list item | whole block | exact |
@@ -20,12 +20,14 @@ The highlight now covers only the selected passage in these cases:
 | A reference link written `[URL]` that has a definition | whole paragraph | exact |
 
 The remaining limits are listed under "Known limits" in
-[the review comments page](docs/user/review-comments.md).
+[the review comments page](https://github.com/gsemet/markdown-okf-schema-studio/blob/41ddfae0dc986cf48c5d1f23e6fc240e43bab63c/docs/user/review-comments.md).
 
 ## Known gaps
 
 - A passage that is only an `<img>` tag closing a note, dropdown or card still takes the whole block after a table, a `***` rule, a `%` comment, a `(target)=` line or a `$$` block and a blank line. The previous release does the same, and the documented limits do not list it.
 - Two footnote definition forms followed by an `<img>` tag still widen or lose the highlight. They are a definition holding a heading and one ending in an indented code fence or a rule; the previous release does the same.
+
+- "Copy as Markdown" of words under a heading that opens a tight list item (`- ## Title`, then words) copies the heading line instead of the words; the previous release does the same.
 
 ## Autonomous decisions
 
@@ -44,7 +46,14 @@ The remaining limits are listed under "Known limits" in
 
 ## Impacts
 
-Screenshots to come.
+| Selection | Before | After |
+| --- | --- | --- |
+| Second item of a tight list | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/before-tight-two-line-item.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/after-tight-two-line-item.png) |
+| Cell of a quoted table | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/before-quoted-table.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/after-quoted-table.png) |
+| Word of a footnote definition | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/before-footnote-words.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/after-footnote-words.png) |
+| Paragraph before `$$` math | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/before-paragraph-before-math.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/after-paragraph-before-math.png) |
+| Indented heading | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/before-indented-heading.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/after-indented-heading.png) |
+| Image closing a note, under an HTML comment (no more extra space) | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/before-img-note-under-html-comment.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/57b0b66f7dc23994816f28e6a1282d55a610bc03/after-img-note-under-html-comment.png) |
 
 Comments created from now on are placed on the selected passage in the cases above. No change to the
 format of stored comments.
@@ -61,7 +70,7 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` passed at `fa2f8c4`; `just preflight` to run before ready
+- [x] Local gates: `just check` passed at `fa2f8c4`; `just preflight` passed at `41ddfae` (on Windows: static and security stages)
 - [x] Review at `fa2f8c4`
 - [x] CI green at `41ddfae`
 

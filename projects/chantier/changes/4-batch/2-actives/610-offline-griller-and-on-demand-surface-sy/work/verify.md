@@ -116,24 +116,23 @@ SHA `9f4b26115f314f12b63e25e30d7ac29fdcc90bd0`.
   behind other CRs' gates and the Driver stopped it). The project owes the stack's Windows run on
   the top CR only (CR-611), so none is run or claimed here.
 
-## 7. PR description
+## 7. PR description, as posted
 
-- Table, blast radius, Changes, Human decisions and Known gaps agree with the diff (unchanged
-  patch) and claims 1-4.
-- "Local gates at `76f91c2`: 1004 passed, 38 skipped" and "Review: approved at `76f91c2`": recorded
-  in the Driver's notes of 14:58:16Z and 15:01:23Z; both carry to `9f4b261` (clean rebase, patch
-  unchanged), and the lines do not say so yet (Wording below). `ship` flags these SHAs as outside
-  the head's history.
-- No visible change (plain command lines and card text): no screenshot line is owed. No `issue:`
-  line, so no ticket is missing.
+SHA `9f4b26115f314f12b63e25e30d7ac29fdcc90bd0` (`gh api repos/gsemet/chantier/pulls/627`: head the
+same, base `chantier/batch-35/cr-607-say-a-long-gate-is-owed-until-it-has-rea`). This pass replaces
+the earlier one: its `Wording:` lines are all applied in the posted text.
 
-Wording: Deliverables: "two rules in the Griller's card" -> "three lines in the Griller's card"
-Wording: Autonomous decisions: "it said a Griller always records nothing with no writer" -> "it said every command that writes the plan is refused with no surface server, with no exception"
-Wording: Test plan: "- [ ] New or changed tests (writer commands, writer cycle, access, writer lines, help topics, brief sizes) and a scenario step: file with no server, then start one" -> "- [x] New or changed tests (writer commands, writer cycle, access, writer lines, help topics, brief sizes) and a scenario step: file with no server, then start one (CI at `9f4b261`)"
-Wording: Test plan: "- [x] Local gates at `76f91c2`: `just check-changed origin/main`: 1004 passed, 38 skipped" -> "- [x] Local gates: `just check-changed origin/main`: 1004 passed, 38 skipped (carried from `76f91c2`: clean rebase, patch unchanged)"
-Wording: Test plan: "- [ ] Evidence: before at `232d91e`, after at `76f91c2`" -> "- [x] Evidence (command transcripts): before at `391df3e`, after at `9f4b261`"
-Wording: Test plan: "- [x] Review: approved at `76f91c2`" -> "- [x] Review: approved (carried from `76f91c2`: clean rebase, patch unchanged)"
-Wording: Test plan: "- [ ] Verified" -> "- [x] Verified at `9f4b261`"
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green at `9f4b261`"
+- Render: `body_html` has the sections, the code block, the task list and the Details fold; no image.
+- `gh pr view 627 --json body` differs from `work/pr-body.md` by one trailing blank line only.
+- Diff (`git diff 391df3e7..9f4b2611`, 27 files): Deliverables (the flag on `file`, `triage
+  --inbox`/`--priority`, `summary set`; the topic; three added lines in `griller-skill.md`),
+  Changes, Autonomous decisions (`store/surface.py` `hint=local and self.unpublished is False`;
+  `docs/use-cases.md`) and Known gaps (`board/griller_host.py` allows `summary set <cr> --title *`)
+  agree with it. Human decisions agree with `02-answers.md`.
+- Test plan: `gh pr checks 627` -> the 8 jobs pass, `just scenario` among them; 1004 passed, 38
+  skipped is in `work/conflict-resolver/conflicts.md` at `76f91c2`; `log CR-610` has the approved
+  pass at `76f91c223acd0362007c3b32aea01d4af5856338`, carried with the patch unchanged (above);
+  before and after: `verifier/evidence/before-after.md`.
+- No `UNVERIFIED` claim, no failed claim, no `issue:` line.
 
 VERIFIED

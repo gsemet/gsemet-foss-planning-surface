@@ -231,11 +231,14 @@ Known gaps (the Wording line above) or fix it. Or the owner accepts them as they
 
 ## Notes
 
-- Refusal met (home folder written `~`): "refused: a shell write to
+- Refusal met, its text with the home folder written `~`: "refused: a shell write to
   ~/Projets/markdown-okf-schema-studio.worktrees/batch-14-CR-586-verify-base/out-hybrid is outside the
-  folders this agent may write in (...); the shell follows the same rule as Write and Edit", on an
-  `rm -rf` of my temporary build. The command was not run again another way; the folder is inside the
-  detached worktree that the card has me remove at the end.
+  folders this agent may write in (~/Projets/markdown-okf-schema-studio.worktrees/batch-14-CR-586;
+  ~/Projets/gsemet-foss-planning-surface/projects/markdown-okf-schema-studio/changes/4-batch/2-actives/586-comment-highlight-exact-remaining-cases;
+  ~/AppData/Local/Temp/claude/78bc118259cc4dd6/06f11efb-edd7-4c44-bbf9-35ac2d9ec6c1/scratchpad); the shell
+  follows the same rule as Write and Edit". It met an `rm -rf` of my temporary build, which I did not
+  retry. The folder went with my detached worktree, removed at the end with
+  `git worktree remove --force` (exit 0).
 - No background task was started.
 
 NOT VERIFIED

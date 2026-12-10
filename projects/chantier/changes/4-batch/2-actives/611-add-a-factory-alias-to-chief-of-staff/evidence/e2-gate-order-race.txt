@@ -1,0 +1,15 @@
+CR-611 at 8aab445: scenario check `gates` E2 is a race (probe: work/debugger/probe_e2.py)
+
+Red long gate (log 20261210-165644):
+  FAIL E2: ... the waiters took a slot in arrival order: ['CR-103', 'CR-105', 'CR-104', 'CR-102']
+  (second, fourth, third, first)
+
+Probe, delay 0 (control):
+  ok   E2: the second gate ran with no waiting line and ended before the first; a third waited ...
+  suite a4 (4th CR) started +0.21 s after suite a3 (3rd CR)
+  delay 0.0: 23/23 checks
+
+Probe, delay 3 s between the third gate's slot release and its event:
+  FAIL E2: ... ['CR-102', 'CR-104', 'CR-103', 'CR-101']   (second, fourth, third, first)
+  suite a4 (4th CR) started +0.30 s after suite a3 (3rd CR)   <- slot order was right
+  delay 3.0: 22/23 checks
