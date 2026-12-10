@@ -68,11 +68,11 @@ Users get one command for a continuous flow. Without it, behaviour is unchanged 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `0a5c390`: None: the PR's CI is the pre-push gate
+- [x] Local gates at `8aab445`: `just check-changed` against the branch below: pass
 - [ ] Evidence: pending verification
-- [x] Review: approved at `0a5c390` (carried from 232d91e)
-- [ ] Verified at `0a5c390`
-- [ ] CI green at `0a5c390`
+- [x] Review: approved at `8aab445` (carried from 259f7f6: clean rebase, the patch unchanged)
+- [ ] Verified at `8aab445`
+- [ ] CI green at `8aab445`
 
 </details>
 
