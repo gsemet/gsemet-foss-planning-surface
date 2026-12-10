@@ -120,6 +120,7 @@ def clean(text: str) -> str:
         text = re.sub(r"(?:\\\\|[\\/])".join(parts), lambda _: made, text, flags=re.I)
         slug = re.sub(r"[^A-Za-z0-9]", "-", str(real))
         text = text.replace(slug, "<slug>")
+    text = re.sub(r"\?k=[\w-]+", "?k=<key>", text)
     return re.sub(re.escape(user), "user", text, flags=re.I) if user else text
 
 
