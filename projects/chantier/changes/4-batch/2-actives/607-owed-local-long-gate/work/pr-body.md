@@ -9,6 +9,23 @@ chantier could show a long gate as `passed` when the pass was only carried over 
 - A `--no-gate` hand-back that owes the local run is named in `status`'s owed lists and gets a reminder line; `judge` words the local run as not run only with `--local-gate`.
 - A clean rebase that crosses nothing stays carried, as before.
 
+Web board, the long gate cell: before at `232d91e`, after at `391df3e` (carried from `9c1d894`).
+
+A stack top that crossed an inserted change request, desktop:
+
+![before-top-desktop](https://github.com/user-attachments/assets/846cb6e1-1b1d-488a-a9b2-08c3ecba684e)
+![after-top-desktop](https://github.com/user-attachments/assets/a5070976-0440-494a-8ae2-e9bfe7b15061)
+
+A stack handed back, desktop:
+
+![before-handback-desktop](https://github.com/user-attachments/assets/50b3005a-d470-4b14-a9ee-771a5d89b378)
+![after-handback-desktop](https://github.com/user-attachments/assets/280a1575-0d0e-4966-b59b-08436e808ee1)
+
+The same, phone:
+
+![before-handback-phone](https://github.com/user-attachments/assets/5684bb8c-f583-469d-b519-4da644e365db)
+![after-handback-phone](https://github.com/user-attachments/assets/b5381117-3972-4799-93d1-058e20a2099d)
+
 ## Blast radius
 
 Several commands and every surface that shows the gate share the changed view. Records written before carry no crossing keys, but an earlier `--no-gate` hand-back now shows as owed in `status` and `judge`. A plain `git revert` restores the previous behaviour, new keys in old event lines being ignored.
@@ -56,11 +73,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `9c1d894`: before the push, none: the PR's CI is the pre-push gate. The local long gate has not run yet.
-- [ ] Evidence: before at `232d91e`, after at `9c1d894` (web board screenshots)
-- [x] Review: approved at `9c1d894`
-- [ ] Verified at `9c1d894`
-- [ ] CI green at `9c1d894`
+- [x] Local gates at `391df3e`: before the push, none: the PR's CI is the pre-push gate. The local long gate `just scenario` passed on Windows at `391df3e`.
+- [x] Evidence: before at `232d91e`, after at `391df3e` (carried from `9c1d894`)
+- [x] Review: approved at `391df3e`
+- [x] Verified at `391df3e`
+- [x] CI green at `391df3e`
 
 </details>
 

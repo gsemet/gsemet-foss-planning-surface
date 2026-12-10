@@ -122,6 +122,10 @@ def drag(page, needle: str, passage: str, nth: int = 0, reverse: bool = False) -
 
 
 def comment(page, body: str) -> dict:
+  # A drag that ends on a highlight opens its popover over the button (base too): close it first.
+  if page.locator("[data-okf-comment-popover]").count():
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(150)
   page.click(BUTTON)
   page.wait_for_timeout(150)
   page.fill(BOX, body)
@@ -549,7 +553,11 @@ def colours(browser) -> None:
     for dark_code in ("true", "false"):
       for resolved in (False, True):
         page = open_page(browser, pages["written", theme])
+        print("INFO body class", page.evaluate("document.body.className"), page.evaluate("document.documentElement.getAttribute('data-sphinx-preview-theme-mode')"))
         page.evaluate("(v) => document.documentElement.setAttribute('data-okf-code-dark-background', v)", dark_code)
+        if dark_code == "false":
+          # A light code background: the white preview theme.
+          page.evaluate("(t) => document.documentElement.setAttribute('data-sphinx-preview-theme-mode', t === 'light' ? 'white' : 'current')", theme)
         show(page, [{**threads[0], "resolved": resolved}])
         got = page.evaluate(CONTRAST, tid)
         print(f"INFO page={theme} darkCode={dark_code} resolved={resolved}: {got} marked={marked(page, tid)!r}")
