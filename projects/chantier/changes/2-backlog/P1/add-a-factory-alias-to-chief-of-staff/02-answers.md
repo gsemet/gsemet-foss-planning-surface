@@ -41,3 +41,7 @@ resolve conflict reasonability following what the user wants (`factory series` m
 The owner, 2026-12-10, verbatim: « Met dans la CR add-a-fsctory alias le fait de nommer stack (=continuous stack) ou final-stack ou continuous-stack dans l’argument hint. »
 
 The `argument-hint` names the stack choices `stack` (which means continuous-stack), `final-stack` and `continuous-stack`.
+
+use argument-hint to display completion: `/chief-of-staff [foreman|direct|factory] [paralell|series|continue-stack|final-stack]`...
+
+Accepted as well `/chief-of-staff foreman stack final`
