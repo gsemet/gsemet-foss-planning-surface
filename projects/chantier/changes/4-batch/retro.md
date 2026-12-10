@@ -10,3 +10,7 @@
 ## 2026-12-10: CR-598, CR-599
 
 - nothing worth changing (critic: 3 points dropped)
+
+## 2026-12-10: CR-600
+
+- nothing worth changing (critic: 1 point dropped)

@@ -14,3 +14,7 @@
 - Version PR push needed an approval the user thought implied: dropped, the open item `2-backlog/P1/release-gate-blocks-stacked-version-pr` records this night and asks that such a request cover the push.
 - `--wait approval` refused with no recorded PR: dropped, cost nothing (hand-back went through 10 s later, A-16 sent); the same open item lists it.
 - Six Release Driver starts: dropped, covered by the open item `2-backlog/P1/release-driver-resumed`.
+
+## 2026-12-10: CR-600
+
+- CI red on test_every_topic_stays_within_its_figure after check-changed passed: dropped, same defect and fix as the point kept in the 2026-12-09 section (no inbox or backlog item holds it yet); it only adds a 4th CR (CR-600) to that count.
