@@ -16,7 +16,7 @@ The highlight now covers only the selected passage in these cases:
 | A paragraph directly followed by `$$` math | whole block | exact, except in a definition list's first paragraph |
 | A heading indented four spaces after a list item | whole block | exact |
 | A block ending in a literal backslash | whole block | exact, unless the selection ends on the backslash |
-| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | whole block, or 14px of extra space under the image | exact, no extra space; whole block where the tag is part of a footnote definition or a raw HTML block above it |
+| An `<img>` tag on its own line that closes a note, tab, card, dropdown or alert | whole block, or 14px of extra space under the image | exact, no extra space; whole block in some forms, such as the tag right under `[^1]: first` or a raw HTML block |
 | A reference link written `[URL]` that has a definition | whole paragraph | exact |
 
 The remaining limits are listed under "Known limits" in
