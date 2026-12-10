@@ -53,7 +53,7 @@ A release agent pushes and opens the version PR without stopping, and replaces a
 - [x] Long gate `scenario` passed locally on Windows at `40dbe1b`
 - [x] Evidence: before at `e2e8b08`, after at `40dbe1b`
 - [x] Review: approved at `40dbe1b`
-- [ ] Verified at `40dbe1b`
+- [x] Verified at `40dbe1b`
 - [x] CI green at `40dbe1b`
 
 </details>

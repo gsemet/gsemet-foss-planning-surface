@@ -2,8 +2,8 @@
 
 Head: 40dbe1b051777cce666bcdbf62626df024e060b8
 
-Verdict: NOT VERIFIED, on the PR description only (claim 7: the Review box). Claims 1 to 6, the code
-and cards against the specification, hold at this head.
+Verdict: VERIFIED. Claims 1 to 6 (code and cards against the specification) were judged at this head
+in the full pass; claim 7 (the PR description) was judged again at this head, alone.
 
 Base for before and after: `e2e8b0857686dbc1e011468892a0803340e922b4` (origin/main, release v0.17.0),
 in a detached worktree under `work/scratch`, removed after use. `<worktree>` is the CR's worktree.
@@ -104,23 +104,29 @@ specification chose this).
 - `gh pr checks 613`: `just check` (ubuntu, macOS 1/2 and 2/2, Windows 1/2 and 2/2), `just eval-dry-run`
   (ubuntu, Windows), `just scenario (ubuntu-latest)`: all `pass`, headRefOid 40dbe1b.
 
-## 7. PR description (as posted, 40dbe1b): NOT VERIFIED
+## 7. PR description (as posted, judged again at 40dbe1b): VERIFIED
 
-Renders (sections, table, fold); no image, nothing visible to capture. Its claims match the diff and
-claims 1 to 6.
+`git rev-parse HEAD` and `gh pr view 613 --json headRefOid,body`: both
+`40dbe1b051777cce666bcdbf62626df024e060b8`; `git status --short` empty.
 
-Failed: Test plan "- [x] Review: approved at `40dbe1b`" is checked, and `chantier log CR-600` holds no
-Driver's note of an approved pass at 40dbe1b. The notes are `r2 approved at e2e8b08..., committed as
-643b9c08` and `r3 inspector approved at 643b9c081611456153a75e455d17e4d2ed904a23`; no
-`committed as 40dbe1b`, no `carried from`. Remedy, no code change: the Driver records
-`note CR-600 "r3 approved at 643b9c081611456153a75e455d17e4d2ed904a23, committed as 40dbe1b" --lease <n>`
-(the commit's content is r3's, claim 5), then a description pass.
+- Renders: sections, two-row table, fold with a blank line after its summary; no image; no section
+  left empty.
+- Against the diff (`git diff e2e8b085 40dbe1b`, 13 files): six release cards and topics
+  (release-driver, release-evidence, release-ship, release-take, release-chief,
+  release-chief-approve), the clause on three refusals (`rails_release.py`, `commands/release.py`),
+  `docs/protective-rules.md` A25, half a sentence in `docs/use-cases-foreman.md`, five topic figures
+  raised, the new tests: all stated, nothing claimed that is not there.
+- Decisions: Q1, Q2 and the decision on finding 1 of `03-change-spec.md` are all there, none added.
+  No `issue:` line in the CR folder (`grep -rn "^issue:"`: no match).
+- Test plan: New tests (claim 3); long gate `work/gates/20261210-091021.log`, first line at head
+  40dbe1b, `chantier handoff CR-600`: `[x] long gate passed`; before and after (claims 1 and 3);
+  Review: `chantier log CR-600` now holds `r3 approved at 643b9c081611456153a75e455d17e4d2ed904a23,
+  committed as 40dbe1b` (the failure of the earlier pass is lifted); CI: `gh pr checks 613`, eight
+  jobs `pass`.
+- No gap to declare: no `UNVERIFIED` claim, no accepted failure.
 
-Wording (the boxes are unchecked, their proof now recorded):
+Wording (this pass is the proof of the one unchecked box):
 
-Wording: Test plan: "New or changed tests (they fail on the previous code)" -> "New tests of the card words and of the three answers fail at `e2e8b08` and pass at `40dbe1b`; the stack ship and hand-back test and the size limits pass on both (coverage)", checked
-Wording: Test plan: "Local gates at `40dbe1b`: pending" -> "Long gate `scenario` passed locally on Windows at `40dbe1b`", checked
-Wording: Test plan: "Evidence: before at `e2e8b08`, after at `40dbe1b`" -> same text, checked
-Wording: Test plan: "CI green at `40dbe1b`" -> same text, checked
+Wording: Test plan: "Verified at `40dbe1b`" -> same text, checked
 
-NOT VERIFIED
+VERIFIED
