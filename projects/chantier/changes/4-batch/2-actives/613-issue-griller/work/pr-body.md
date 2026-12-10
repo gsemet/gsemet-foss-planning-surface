@@ -20,9 +20,14 @@ owner: /chantier ... ──▶ forge hub ──▶ issue Griller (live claim)  �
 
 Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host rows). It only acts for a project that turned `issues on`; a plain revert restores the previous behaviour, but the older code rewrites `issues.json` without the new `issues` entries, so claims, recorded sessions and budget raises are lost.
 
+## Autonomous decisions
+
+- A spend that cannot be read stops the Griller as at the limit, until a yes.
+- A dropped change says "dropped" on the issue and loses its `P` label.
+
 ## Known gaps
 
-- **UNVERIFIED:** no live trial: starting an issue Griller on T3 Code, its watcher re-arming on a real thread, answering a real labelled issue, the 24 h end, a blocked comment and a raise from each chat. The new host rows are marked untested.
+- **UNVERIFIED:** no live trial: starting an issue Griller on T3 Code, its watcher re-arming on a real thread, answering a real labelled issue, the 24 h end, a blocked comment and a raise from each chat. The new T3 Code and Copilot rows are marked untested.
 - **UNVERIFIED:** the idle cost figure ($2.10 a day) comes from other sessions' idle wakes on this machine priced at a Griller-sized context and assumes the prompt cache outlives the 30-minute wake interval; a live Griller was not measured. With a 5-minute cache a day of idle wakes would cost more than the $5 default budget.
 - The state comment body is printed in English; the steering session rewrites it in the issue's language.
 - Windows, Linux and macOS: only the PR's CI covers the systems not run locally.
@@ -42,7 +47,7 @@ Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host ro
 - Griller on T3 Code only; other hosts keep the acknowledgement.
 - Budget $5 per issue, idle wakes counted; the ask for more is made in both chats and one yes counts.
 - No money, cost or internal reference ever on the issue.
-- The state comment shows the state and the PR link only; a dropped change says "dropped" and loses its `P` label.
+- The state comment shows the state, the priority and the PR link, nothing else.
 - A launch with no running batch waits for the next one.
 
 ## Impacts
