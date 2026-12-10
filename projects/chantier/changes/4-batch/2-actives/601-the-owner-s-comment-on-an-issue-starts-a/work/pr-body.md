@@ -7,7 +7,7 @@ A project owner can now ask chantier a question from a GitHub issue: label the i
 - `chantier issues`, `issues on` (`--create-label` creates the missing label) and `issues off`.
 - The board server reads the labelled issues every `issues.every` (30 minutes by default) and records one event per new `/chantier` comment of `issues.owner`.
 - The Chief of Staff's watcher wakes on it and stays up while the listening is on.
-- A help topic `issues`, and a new page, [Configuring a project](https://github.com/gsemet/chantier/blob/ba5a57a/docs/configuring-a-project.md).
+- A help topic `issues`, and a new page, [Configuring a project](https://github.com/gsemet/chantier/blob/0168463/docs/configuring-a-project.md).
 
 ```
 owner's /chantier comment ─▶ server read (gh) ─▶ issue-comment event ─▶ session checks it on the forge ─▶ one reply in the issue
@@ -68,11 +68,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (the new test files cover code that did not exist before)
-- [x] Local gates at `ba5a57a` (carried from `6f71e75`): `just check-changed origin/main` passed on this content; the PR's CI is the pre-push gate
-- [x] Evidence: before at `511b6e3`, after at `ba5a57a` (carried from `6f71e75`): the command flow run in a scratch project with a stand-in `gh`; no live GitHub run
-- [x] Review: approved at `ba5a57a` (carried from `6f71e75`)
-- [x] Verified at `ba5a57a` (carried from `6f71e75`)
-- [ ] CI green at `ba5a57a`
+- [x] Local gates at `0168463` (carried from `ba5a57a`): `just check-changed origin/main` passed on this content; the PR's CI is the pre-push gate
+- [x] Evidence: before at `511b6e3`, after at `0168463` (carried from `ba5a57a`): the command flow run in a scratch project with a stand-in `gh`; no live GitHub run
+- [x] Review: approved at `0168463` (carried from `ba5a57a`)
+- [x] Verified at `0168463` (carried from `ba5a57a`)
+- [x] CI green at `0168463`
 
 </details>
 
