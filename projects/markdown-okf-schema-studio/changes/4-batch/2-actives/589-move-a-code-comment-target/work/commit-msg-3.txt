@@ -1,0 +1,6 @@
+chore: allow the new pinned digest of the comment stylesheet
+
+The security scan passes again: the test that pins the comment stylesheet
+holds a digest, not a secret.
+
+Assisted-by: Claude:Opus-5.5
