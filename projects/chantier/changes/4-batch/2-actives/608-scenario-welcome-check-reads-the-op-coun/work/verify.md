@@ -1,8 +1,8 @@
 # CR-608 verification
 
-Head: 37f6922db0915a4ff004e8eeaae7f4487527b966
+Head: fa5639dd5842e306238452e9c2d0e903d4c54a61
 
-Base: 39568d209de53500e5ce1b81d7e54c0fad81e0bf (CR-604's branch). All claims below are judged at 37f6922 unless a line says otherwise. Commands run in the worktree.
+Base: 9bf1fba7b63c0d74a876b90dba24c487b1c3832f (CR-604's branch; 39568d2 when claims 0-9 were judged). Claims 0-9 are judged at 37f6922 unless a line says otherwise, and are carried from 37f6922: clean restack, same patch id, identical head and base trees (claim 9). Claim 10 is judged at fa5639d. Commands run in the worktree.
 
 ## 0. Head and diff
 
@@ -75,5 +75,17 @@ The project's long gate is the CI job of claim 3: green at the head. No local `c
 - The CR's patch is unchanged: `git patch-id --stable` 6737241368e8e3b615c99164f1ab78a76474839c for both; `git range-diff` shows `1: 37f6922d = 1: fa5639dd`.
 - Content is unchanged: head trees both f376c77271b51ba380bb07a4f37d21f31e4f974e, base trees (39568d2, 9bf1fba) both 04c496f2f74993005e7eebf820bf8f1972f3882e.
 - At fa5639dd the checks are queued or in progress (`.../commits/fa5639dd.../check-runs`), so "CI green" is proved at 37f6922 only. The body names 37f6922, which is no longer in the branch's history: after the move is recorded (`ship`), its box lines owe the new head, "carried from 37f6922".
+
+## 10. Description pass on the body re-posted at fa5639d - proved (judged at fa5639d)
+
+- `git rev-parse HEAD` -> `fa5639dd5842e306238452e9c2d0e903d4c54a61`; `git status --short` empty; `ls-remote` and PR 621's `headRefOid` give the same SHA, base CR-604's branch at 9bf1fba.
+- `gh pr view 621 --json body --jq .body | diff --strip-trailing-cr - work/pr-body.md` -> one trailing empty line only. Sections, fold and boxes read as written; no image; `grep -n "issue:"` on the CR folder's notes finds nothing (exit 1).
+- Diff: `git diff --stat 9bf1fba...HEAD` -> the same 2 files, 11 insertions, 6 deletions; `git diff 37f6922 fa5639d` empty; `git patch-id --stable` 6737241368e8e3b615c99164f1ab78a76474839c for 20b1037, 37f6922 and fa5639d. Summary, Deliverables, Changes, Impacts, Blast radius and Human decisions (`02-answers.md`, welcome-ops-Q2) match.
+- Long gate (local, Windows): `work/gates/20261210-152530.log`, first line `gate CR-608 branch ... head fa5639dd5842e306238452e9c2d0e903d4c54a61`, `uv run --locked python scenario/run_scenario.py` (no unit filter), `result: pass at fa5639d`; `handoff CR-608` shows the box checked. This supersedes claim 6.
+- Evidence box: `surface-board (github): 401/401 checks, 1123.4 s` in that log; `scenario/results/scenario-20261210-152533-2356.md:19397` is `- [x] the WebSocket ... gets welcome: protocol 1, the ops and topics of protocol.OPS and protocol.TOPICS, ...`.
+- Known gaps: the log's `WARN surface-board (github) over its budget: 1123.4 s > 780 s`, with other units over budget; the diff adds no step. Linux: CI job 149225256978, `Merge fa5639d... into 4d8d045` (4d8d045 merges 9bf1fba into main, tree 04c496f2, equal to the base's), all nine units ok, `surface-board` 401/401. macOS has the `check` jobs only.
+- `just check-changed` 232 passed: claim 4, carried from 37f6922, as the body says.
+- Review box: `log CR-608` `r1 inspector approved at acba73e9...`, `committed as 20b1037`, same patch id as fa5639d. Verified box: `log CR-608` `carry head=fa5639dd... verdict_from=37f6922...`.
+- CI box: `gh api repos/gsemet/chantier/commits/fa5639dd.../check-runs` -> all 8 `completed success` (the last, macOS 2/2, 14:49:07Z). This supersedes the queued entry of claim 9.
 
 VERIFIED
