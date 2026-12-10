@@ -1,0 +1,11 @@
+~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\src\chantier\commands\gate.py:347: in gate
+~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\src\chantier\commands\gate.py:227: in _finish
+E       FileNotFoundError: [Errno 2] No such file or directory: '~\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-38689\\test_gate_ends_cleanly_when_th0\\proj\\.agents\\changes\\4-batch\\2-actives\\101-gate-one\\work\\gates\\20261210-123644.log'
+~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\src\chantier\commands\gate.py:97: FileNotFoundError
+~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\src\chantier\commands\gate.py:347: in gate
+~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\src\chantier\commands\gate.py:151: in _finish_stopped
+E       FileNotFoundError: [Errno 2] No such file or directory: '~\\AppData\\Local\\Temp\\pytest-of-gaeta\\pytest-38689\\test_gate_ends_cleanly_when_th1\\proj\\.agents\\changes\\4-batch\\2-actives\\101-gate-one\\work\\gates\\20261210-123647.log'
+~\Projets\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\src\chantier\commands\gate.py:97: FileNotFoundError
+FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\tests\test_gate_refusals.py::test_gate_ends_cleanly_when_the_crs_folder_moves_before_its_last_note[its result]
+FAILED ..\..\gsemet-foss-planning-surface\projects\chantier\changes\4-batch\2-actives\602-gate-finish-moved-folder\work\scratch\base\skills\chantier\scripts\cli\tests\test_gate_refusals.py::test_gate_ends_cleanly_when_the_crs_folder_moves_before_its_last_note[stopped]
+2 failed, 9 deselected in 147.55s (0:02:27)

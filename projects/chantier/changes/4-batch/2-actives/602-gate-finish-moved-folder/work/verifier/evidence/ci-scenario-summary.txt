@@ -1,0 +1,21 @@
+         ok  gates (github): 176/176 checks, 237.7 s
+         ok  release (github): 233/233 checks, 301.8 s
+         ok  stack (github): 307/307 checks, 410.5 s
+         ok  parallel (github): 325/325 checks, 228.1 s
+         ok  series-deps (github): 136/136 checks, 190.0 s
+         ok  qa-driver (github): 98/98 checks, 98.1 s
+         ok  gitlab (gitlab): 48/48 checks, 52.1 s
+         ok  surface-board (github): 401/401 checks, 572.5 s
+         ok  direct (github): 146/146 checks, 115.9 s
+
+| unit | forge | checks | commands | seconds | budget | status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| parallel | github | 325/325 | 560 | 228.1 | 380 | ok |
+| stack | github | 307/307 | 1040 | 410.5 | 750 | ok |
+| release | github | 233/233 | 842 | 301.8 | 585 | ok |
+| gates | github | 176/176 | 627 | 237.7 | 610 | ok |
+| series-deps | github | 136/136 | 496 | 190.0 | 380 | ok |
+| direct | github | 146/146 | 361 | 115.9 | 220 | ok |
+| surface-board | github | 401/401 | 848 | 572.5 | 780 | ok |
+| qa-driver | github | 98/98 | 259 | 98.1 | 255 | ok |
+| gitlab | gitlab | 48/48 | 152 | 52.1 | 130 | ok |

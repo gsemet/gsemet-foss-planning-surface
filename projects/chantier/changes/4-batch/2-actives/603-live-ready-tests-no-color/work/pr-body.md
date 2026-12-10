@@ -30,9 +30,9 @@ Developers whose shell sets `NO_COLOR` get a passing run. Nothing changes for us
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: <!-- pending -->
+- [ ] Local gates at `67b6676`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `511b6e3` (reviewed uncommitted, committed unchanged as `67b6676`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
