@@ -1,0 +1,236 @@
+--- 2a-before-forced.log
+✖ the Videos page loads no video file until a click on a picture, which plays that video (4189.3881ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+ℹ skipped 0
+✖ failing tests:
+✖ the Videos page loads no video file until a click on a picture, which plays that video (4189.3881ms)
+  AssertionError [ERR_ASSERTION]: the picture moves
+    actual: false,
+    expected: true,
+--- 2a-after-forced.log
+✔ the Videos page loads no video file until a click on a picture, which plays that video (6000.7502ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 0
+--- 2a-repeats.log: 20 of 20 runs with fail 0
+--- 4a-before-forced.log
+✖ one search per wikilink name runs at a time (121.2787ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+ℹ skipped 0
+✖ failing tests:
+✖ one search per wikilink name runs at a time (121.2787ms)
+  AssertionError [ERR_ASSERTION]: a request after the search ended runs a new one
+  3 !== 2
+    actual: 3,
+    expected: 2,
+--- 4a-after-forced.log
+✔ one search per wikilink name runs at a time (114.5288ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 0
+--- 4a-repeats.log: 20 of 20 runs with fail 0
+--- 4b-before-forced.log
+✖ a missing source that comes back renders again by itself (5035.2853ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+ℹ skipped 0
+✖ failing tests:
+✖ a missing source that comes back renders again by itself (5035.2853ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Returned text\./u. Input:
+--- 4b-after-forced.log
+✔ a missing source that comes back renders again by itself (4543.5406ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 0
+--- 4b-repeats.log: 20 of 20 runs with fail 0
+--- 3-forced.log
+✔ CR-550: a scenario logs one passed line with its duration and one failed line with its message (1.6606ms)
+✔ CR-550: the default real-input run has unique kebab-case scenario names, one per scenario (0.3501ms)
+✔ CR-550: the runner names the handles that still hold it, then exits with the run's exit code (9.8219ms)
+✖ CR-550: a launch whose root process is gone on two polls is lost at once and names its last step (20013.5211ms)
+✖ CR-550: a root process missing on one poll only is not lost, and a deadline names the step (20417.6365ms)
+ℹ tests 5
+ℹ pass 3
+ℹ fail 2
+ℹ skipped 0
+✖ failing tests:
+✖ CR-550: a launch whose root process is gone on two polls is lost at once and names its last step (20013.5211ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /LAUNCH LOST: reload-suite: the VS Code process 4242 exited/u. Input:
+--- 3-repeats.log: 20 of 20 runs with fail 0
+--- part1-runs.log
+run 1: exit 0, 60 s
+run 2: exit 1, 32 s
+run 3: exit 1, 31 s
+run 4: exit 0, 48 s
+run 5: exit 0, 43 s
+run 6: exit 1, 29 s
+run 7: exit 0, 42 s
+run 8: exit 0, 42 s
+run 9: exit 0, 44 s
+run 10: exit 0, 45 s
+run 11: exit 0, 44 s
+run 12: exit 1, 32 s
+run 13: exit 0, 46 s
+run 14: exit 0, 47 s
+run 15: exit 0, 43 s
+run 16: exit 0, 42 s
+run 17: exit 1, 30 s
+run 18: exit 0, 42 s
+run 19: exit 0, 41 s
+run 20: exit 0, 42 s
+run 21: exit 0, 43 s
+run 22: exit 0, 41 s
+run 23: exit 0, 42 s
+run 24: exit 0, 44 s
+run 25: exit 0, 45 s
+run 26: exit 0, 44 s
+run 27: exit 1, 33 s
+run 28: exit 0, 46 s
+run 29: exit 0, 45 s
+run 30: exit 0, 44 s
+run 31: exit 0, 54 s
+run 32: exit 1, 37 s
+run 33: exit 1, 35 s
+run 34: exit 0, 50 s
+run 35: exit 0, 63 s
+run 36: exit 1, 58 s
+run 37: exit 0, 78 s
+--- diag-part1-first14.log
+2026-12-10T11:06:14.729Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-cxmsFa\review.md
+2026-12-10T11:06:14.741Z holders: no holder (after 12 ms)
+2026-12-10T11:06:14.741Z file writable again 12 ms after the failure
+2026-12-10T11:06:46.483Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-LI7uHo\review.md
+2026-12-10T11:06:46.495Z holders: no holder (after 12 ms)
+2026-12-10T11:06:46.496Z file writable again 13 ms after the failure
+2026-12-10T11:08:47.064Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-RciM8c\review.md
+2026-12-10T11:08:47.074Z holders: no holder (after 10 ms)
+2026-12-10T11:08:47.074Z file writable again 10 ms after the failure
+2026-12-10T11:12:55.447Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-6Ila5B\review.md
+2026-12-10T11:12:55.462Z holders: no holder (after 15 ms)
+2026-12-10T11:12:55.463Z file writable again 16 ms after the failure
+--- diag-part1-rest.log
+2026-12-10T11:17:23.404Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-uHsvnH\review.md
+2026-12-10T11:17:23.404Z file writable again 0 ms after the failure
+2026-12-10T11:17:24.911Z restart manager: no holder
+2026-12-10T11:17:24.912Z watch (413 polls, 0 errors): no process seen
+2026-12-10T11:24:31.485Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-1IxEKl\review.md
+2026-12-10T11:24:31.489Z file writable again 4 ms after the failure
+2026-12-10T11:24:33.006Z restart manager: no holder
+2026-12-10T11:24:33.007Z watch (74 polls, 0 errors): no process seen
+2026-12-10T11:28:15.784Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-j5FQAe\review.md
+2026-12-10T11:28:15.812Z file writable again 28 ms after the failure
+2026-12-10T11:28:17.339Z restart manager: no holder
+2026-12-10T11:28:17.341Z watch (7 polls, 0 errors): no process seen
+2026-12-10T11:28:53.402Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-ZYMHNK\review.md
+2026-12-10T11:28:53.403Z file writable again 1 ms after the failure
+2026-12-10T11:28:54.917Z restart manager: no holder
+2026-12-10T11:28:54.917Z watch (134 polls, 0 errors): no process seen
+2026-12-10T11:31:29.334Z write failed: EBUSY c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\comments-8BwMqL\review.md
+2026-12-10T11:31:29.335Z file writable again 1 ms after the failure
+2026-12-10T11:31:31.290Z restart manager: no holder
+2026-12-10T11:31:31.291Z watch (5 polls, 0 errors): no process seen
+--- holders-positive-control.log
+2026-12-10T11:15:10.233Z write failed: EBUSY C:\Users\USER\Projets\gsemet-foss-planning-surface\projects\markdown-okf-schema-studio\changes\4-batch\2-actives\585-flaky-and-windows-test-failures\work\scratch\held.txt
+2026-12-10T11:15:18.003Z file writable again 7770 ms after the failure
+2026-12-10T11:15:18.003Z restart manager: 31568:Windows PowerShell�5.1
+2026-12-10T11:15:18.003Z watch (492 polls, 0 errors): 31568:powershell 10-1502ms
+--- part2-runs.log
+run 1: exit 0, 81 s
+run 2: exit 0, 79 s
+run 3: exit 0, 71 s
+run 4: exit 0, 61 s
+run 5: exit 0, 114 s
+run 6: exit 0, 60 s
+run 7: exit 0, 55 s
+run 8: exit 0, 54 s
+run 9: exit 1, 15 s
+run 10: exit 0, 51 s
+run 11: exit 0, 44 s
+run 12: exit 0, 42 s
+run 13: exit 0, 75 s
+run 14: exit 0, 95 s
+run 15: exit 0, 48 s
+run 16: exit 0, 60 s
+run 17: exit 0, 116 s
+run 18: exit 0, 71 s
+run 19: exit 1, 53 s
+run 20: exit 0, 45 s
+--- part 2 run 9, diagnostic lines (copied from the session output; the log file was removed in cleanup; long values cut)
+11:43:21.515Z previewFrame: host {"phase":"ready","webviewReady":false,"documentVersion":1,"requestId":1,"htmlLength":108425, "documentUri": ".../frontmatter-edit-gol5lM/finding.md"}
+11:43:21.519Z previewFrame: frame {"url":"vscode-file://vscode-app/...","content":false,"documentId":null,"version":null,"requestId":null}
+11:43:21.558Z previewFrame: frame {"url":"vscode-webview://.../index.html","content":false,"documentId":null,"version":null,"requestId":null,"visible":true}
+--- part2-fail-9.log
+STEP start: setup
+STEP done: setup (53 ms)
+STEP start: preview-smoke
+STEP done: preview-smoke (910 ms)
+STEP start: preview-editing
+STEP failed: preview-editing (6423 ms): Timed out waiting for the rendered Studio webview.
+Error: Timed out waiting for the rendered Studio webview.
+--- part2-fail-19.log
+STEP start: setup
+STEP done: setup (49 ms)
+STEP start: preview-smoke
+STEP done: preview-smoke (1003 ms)
+STEP start: preview-editing
+fixture folder not removed: Error: EPERM, Permission denied: 'c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\frontmatter-edit-Wqj8Uc'
+STEP done: preview-editing (46982 ms)
+Error: 1 fixture folder(s) not removed: Error: EPERM, Permission denied: 'c:\Users\USER\Projets\markdown-okf-schema-studio.worktrees\batch-14-CR-585\test\integration\fixtures\frontmatter-edit-Wqj8Uc'
+--- 2b-load32-runs.log
+run 1: exit 0, 149 s
+run 2: exit 0, 146 s
+run 3: exit 0, 177 s
+run 4: exit 0, 137 s
+run 5: exit 0, 154 s
+--- 2b-load64-runs.log
+run 1: exit 0, 173 s
+run 2: exit 0, 174 s
+run 3: exit 0, 570 s
+--- gate-just-check.log
+check: format passed (1.0 s)
+check: release-notes-check passed (3.7 s)
+check: check-min-vscode passed (7.9 s)
+check: check-limits passed (7.2 s)
+check: check-settings passed (6.3 s)
+check: check-exports passed (8.3 s)
+check: compile passed (14.2 s)
+check: check-markers passed (14.9 s)
+check: clip-kit-test passed (14.4 s)
+check: contracts passed (5.9 s)
+check: check-boundaries passed (54.4 s)
+check: security passed (159.1 s)
+check: release-tests passed (246.7 s)
+check: unit passed (256.8 s)
+check: requirements-lint passed (403.8 s)
+check: summary
+check:   format                 passed   1.0 s
+check:   release-tests          passed   246.7 s
+check:   compile                passed   14.2 s
+check:   requirements-lint      passed   403.8 s
+check:   check-min-vscode       passed   7.9 s
+check:   check-boundaries       passed   54.4 s
+check:   check-limits           passed   7.2 s
+check:   check-exports          passed   8.3 s
+check:   check-markers          passed   14.9 s
+check:   check-settings         passed   6.3 s
+check:   clip-kit-test          passed   14.4 s
+check:   release-notes-check    passed   3.7 s
+check:   unit                   passed   256.8 s
+check:   contracts              passed   5.9 s
+check:   security               passed   159.1 s
+check: total wall time 406.5 s
+check: passed
+--- gate-ci-viewer-graph.log
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ skipped 0
+ci-viewer-graph: passed
