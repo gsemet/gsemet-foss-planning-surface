@@ -1,8 +1,8 @@
 # CR-604 verification
 
-Current judgment: section 10, at the `Head:` below. The `Base:` line and sections 1 to 9 are history at the SHAs they name.
+Current judgment: section 11, at the `Head:` below. The `Base:` line and sections 1 to 10 are history at the SHAs they name.
 
-Head: 062c88f307605fcd90a74f2e615b10ab54d45aef
+Head: 39568d209de53500e5ce1b81d7e54c0fad81e0bf
 Base: origin/main 912219faa1b1d3f202347547d788a0c6d45a7c0e. PR #617 `headRefOid` = Head.
 All runs: Windows 11, from the worktree root. `T` = `skills/chantier/scripts/cli/tests/test_board_griller.py`,
 `S` = `skills/chantier/scripts/cli/tests/griller_standin.py`.
@@ -227,5 +227,37 @@ ba5a57abdfea2586d1b964a36643a00b62a3e5cf. `T` as above.
   `Unexpected HTTP response: 504` (three tries), `Run just check` and the test step skipped (`gh api
   .../jobs/149188258579` and its log). It needs a re-run: the specification's evidence 3 (the PR's
   `just check` jobs on the three systems) is not yet shown at this head.
+
+VERIFIED
+
+## 11. Description pass at 39568d2, after the rebase onto CR-601's head 0168463 - PASS
+
+Head: 39568d209de53500e5ce1b81d7e54c0fad81e0bf (the `Head:` line at the top). Short pass on the posted
+description alone, no test or probe run.
+
+- Head: `git rev-parse HEAD` in the worktree, `git ls-remote` of the CR's branch and `ship`'s record
+  agree; `git status --porcelain --untracked-files=all` empty. `HEAD^` =
+  01684639160245711f54512665cb659becc26dfd, the tip of CR-601's branch (`git ls-remote`).
+- Same patch (claims 1 to 5, carried from 508a751: clean rebases, same patch): `git range-diff
+  ba5a57ab..062c88f3 01684639..39568d20` gives `062c88f3 = 39568d20`; `git patch-id --stable` is
+  c33de6b6 for 062c88f's, 39568d2's and `511b6e37..055f2778`'s diff.
+- Base move: `git rev-parse "ba5a57ab^{tree}" "01684639^{tree}"` are equal (12353546), and so are
+  062c88f's and 39568d2's trees (04c496f2): the head's content is the one section 10 judged and ran.
+- Diff: `git diff --stat 01684639 HEAD`: `test_board_griller.py | 7 +++++--` (1 file), as Deliverables,
+  Blast radius and Changes say. `gh pr view 617`: 1 commit, 1 changed file, MERGEABLE (section 10's
+  62-file state is gone).
+- Body: `userContentEdits` of PR 617, 13:29:22Z (the version section 10 judged) against 14:18:05Z: only
+  the Test plan's SHAs (062c88f -> 39568d2), the Verified box's carry ("from `062c88f`") and the CI box,
+  now checked. The other sections are carried from 062c88f: same text, same sources.
+- Renders: `body_html`: nine headings, one fold, 6 of 6 boxes checked, no image, no `STALE`.
+- Local gates, Evidence and Review boxes: carried by the same patch (above); `work/coder/r1.md`,
+  `evidence/race-before-after.txt`, `log CR-604` ("r1 approved at 511b6e3...").
+- Verified box, "carried from `062c88f`": `log CR-604`: `verdict result=VERIFIED head=062c88f...` and
+  `carry head=39568d2... verdict_from=062c88f...`.
+- CI box: `gh pr checks 617`: 8 of 8 pass (`just check` ubuntu, macos 1/2 and 2/2, windows 1/2 and 2/2;
+  `eval-dry-run` ubuntu and windows; `scenario` ubuntu), run 48561672051, whose `head_sha` is 39568d2
+  and conclusion success. The specification's evidence 3 (`just check` jobs on the three systems) is
+  shown at this head; section 10's red windows 1/2 job (a 504 installing `just`) is superseded.
+- Known gaps: no later local scenario run ended (`work/gates/` holds the same two logs).
 
 VERIFIED

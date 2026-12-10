@@ -1,0 +1,8 @@
+feat(render): comment on an exact passage inside a code block
+
+A reviewer can now point at one argument of one line instead of the whole
+block. The preview highlights exactly that passage and follows it when the
+code moves; when it is gone, the thread stays on the block and says so. The
+code of the document is never altered.
+
+Assisted-by: Claude:Sonnet-5.5

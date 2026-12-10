@@ -38,7 +38,7 @@ None for users; developers lose one source of CI re-runs.
 - [x] Evidence: before at `511b6e3`, after at `39568d2` (carried from `055f277`: clean rebases, same patch)
 - [x] Review: approved at `39568d2` (carried from `055f277`: clean rebases, same patch)
 - [x] Verified at `39568d2` (carried from `062c88f`)
-- [ ] CI green at `39568d2`
+- [x] CI green at `39568d2`
 
 </details>
 

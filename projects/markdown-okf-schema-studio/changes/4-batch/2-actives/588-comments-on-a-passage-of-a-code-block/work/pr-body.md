@@ -54,6 +54,15 @@ and open editors offer no comment." After: "Selections in diagrams, math, the pr
 open editors offer no comment; a selection inside one code block comments on that exact passage, the
 code left unchanged."
 
+## Autonomous decisions
+
+- A page element made of several source blocks (raw HTML or a `<details>` section holding Markdown,
+  a `+++` section) counts their code blocks together. For those only, the host subtracts the code
+  blocks standing before the thread's start marker from the sent rank, then still requires the
+  passage at its positions. Every other mismatch is refused as before.
+- In code, the highlight is an underline with a light tint, so that the code stays readable on both
+  light and dark code backgrounds.
+
 ## Blast radius
 
 The comment thread format written in documents gains an element; a revert leaves such threads shown
@@ -64,7 +73,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Requirements: SwRS updated and added, markers in code and tests, `just requirements-update`
+- [x] Requirements: SwRS updated and added, markers in code and tests, `just requirements-update`.
+      Added `SwRS-MDOKFSTUDIO-REVIEW-237` to `240`, changed `021`, `038`, `049`, `054`, `225` to
+      `228`, `230` and `233`; code in `src/core/comments/`, `src/page/modules/` and
+      `src/session/features/`, tests in `test/core/comments/`, `test/page/modules/` and
+      `test/session/`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check`, `just requirements-lint`
 - [ ] Review
