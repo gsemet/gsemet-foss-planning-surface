@@ -1,174 +1,167 @@
-# CR-612 verification, second pass (the move eebf808..f2d87b8)
+# CR-612 verification, third pass (the move f2d87b8..2e706938, a conflict rebase)
 
-Head: f2d87b8b39d3b237e94f37f22f636888f8964e37
+Head: 2e706938f9791cd5f4e236e1611c6e2b72384803
 
-PR https://github.com/gsemet/chantier/pull/630 (draft, base main, head f2d87b8). The move is one
-commit, `git diff eebf808 f2d87b8 --name-only`: `commands/no_pr.py`, `core/no_pr_record.py`
-(comment), `history.py`, `tests/test_study.py`. `git merge-base origin/main HEAD` is ad127fdd, as
-at the first pass: the base brought nothing.
+PR https://github.com/gsemet/chantier/pull/630 (draft, MERGEABLE, base
+`chantier/batch-35/cr-614-put-the-pages-every-worker-reads-into-it`, head 2e706938). The move
+rebases the CR from main (ad127fdd) onto CR-614's branch (6481eb41), which also brought CR-607,
+CR-609, CR-610 and CR-611.
 
-Method: the worktree's CLI (`uv run --no-sync --project <wt> chantier`; `chantier.__file__` is under
-`<wt>`) on scratch git repositories `<f>/p1`, `p2`, `p3` under `work/scratch/f` (in-project planning
-folders, bare local `origin`, own HOME and CHANTIER_CONFIG_HOME, CHANTIER_HOST=claude, no board),
-removed after the run. `<wt>` is the CR's worktree.
+Method: the worktree's CLI (the worktree venv's Python on `<wt>`'s source) on scratch git
+repositories with bare local origins under the CR folder's `work/scratch/v` (own HOME,
+CHANTIER_CONFIG_HOME and empty GH_CONFIG_DIR, CHANTIER_HOST=claude, no board), removed after the
+run. The base CLI, where named, is a `git archive` of 6481eb41. `<wt>` is the CR's worktree, `<p>`
+a scratch project. Unless a claim says carried, it was judged at 2e706938.
 
-## 1. Holds now: a study reads "no verdict" nowhere (judged at f2d87b8)
+## 1. The move: conflict resolutions only (judged at 2e706938)
 
-Spec area 5; PR Impacts: "A study reads "no verdict" nowhere".
+    git range-diff ad127fdd..f2d87b8 6481eb41..2e706938
+    -> commit 1 differs by the conflict resolutions, their context and the study reviewer's Shell
+       line (CR-614's wording); commit 2 identical
+    git show <sha> | git patch-id   (f2d87b8 and 2e706938)  -> 39cc4b920dff for both
+    git diff --stat 6481eb41 2e706938   -> 73 files, +907 -182
+    git status --short                  -> empty
 
-p1, one study: `open` -> `take CR-101 --epoch 1` ->
-`handback CR-101 ready 04-study-report.md --no-pr --lease 1` -> `status`, `judge`, `next`,
-`order accept CR-101 --note ok` -> `status`, `log`, `retro draft`.
+## 2. The conflicted places keep both sides (judged at 2e706938)
 
-    CR-101 STATUS.md, findings ready:  - [x] Handed back: findings ready, no PR: 04-study-report.md
-    CR-101 STATUS.md, done:            - [x] Handed back: findings ready, no PR: 04-study-report.md
-    CR-101 STATUS.json:                "verdict": ""
-    events.jsonl:  {"kind": "handback", "cr": "CR-101", "result": "ready", "note": "04-study-report.md", "no_pr": true, "head": ""}
-    history lines (chantier.history cr_entry + table_lines on the record on disk):
-      - CR-101 done with no PR, "ok". Findings: 04-study-report.md
-    sweep p1 planning folder at findings ready: 0 line(s) with 'no verdict'
-    sweep p1 planning folder at the end:        0 line(s) with 'no verdict'
-    sweep p1 command outputs:                   0 line(s) with 'no verdict'
+Files from `work/conflict-resolver/conflicts.md`.
 
-p3, a study blocked, taken again, handed back ready: planning folder sweep 0 lines.
+- `griller-skill.md` lines 22-23 hold both bullets: the study (CR-612) and the isolated Griller
+  (CR-610). No conflict marker in the tree; no reference to the topics CR-614 removed
+  (`inspector-audit`, `verifier-description`).
+- `commands/facts.py`: the `gate_lines` call (CR-607) sits under `not no_pr.is_study(c)`. On `<p>`,
+  `take` of the change CR-103 prints `gates before handback ready` with the long gate and the
+  verdict boxes; `take` of the study CR-101 prints none (claim 5).
+- `status/advice.py`, `test_brief_bytes.py`, `test_help_topics.py`: covered by the tests of claim 9.
+- CR-611: `help factory no-pr-accept` prints both topics.
+- A batch with no study reads as on the base. Stack, two changes, long gate `scenario` named,
+  CR-101 working: `status`, `status --since 0`, `handoff CR-101`, `handoff CR-102`,
+  `judge --epoch 1`, `next`, `next --epoch 1`, base 6481eb41 CLI against head CLI -> identical
+  output.
 
-Control, p2 (stack): the same study CR-101 next to a change CR-102 handed back `--no-pr` the same
-way. Every `no verdict` line found (6 in the folder at the end, 13 in the outputs) is CR-102's:
+## 3. A `kind: study` specification joins as study, any other as change (judged at 2e706938)
 
-    - [x] Handed back no verdict: findings ready, no PR: 04-study-report.md      (CR-102 STATUS.md)
-    - [x] Handed back: findings ready, no PR: 04-study-report.md                 (CR-101 STATUS.md)
-    - CR-101 done with no PR, "ok". Findings: 04-study-report.md
-    - CR-102 done with no PR, "ok". Findings: 04-study-report.md; verdict: no verdict
-    CR-101 delivery.md: no Verdict line; CR-102 delivery.md: - Verdict: no verdict
+    open <CR-101 study> <CR-102 change after it> <CR-103 change>  (stack)
+    -> kinds in the record: study, change, change
+    order add --note <later study>  -> CR-104 study ;  <plain add>  -> CR-105 change
 
-`close` was not completed: `close` refused in p1 and p2 (rc=2, "its final cost cannot be priced
-(no Foreman transcript recorded). Nothing was deleted."), and `--yes` is the user's word. The
-history line is the CLI's own history functions on the real record.
+carried from eebf808: a `kind: study` line below a `##` heading joins as change; `joining.py` and
+`core/no_pr.py` were not touched by the move (claim 1).
 
-## 5. Commands on a study: refusals, hand-back, next, judge, accept: holds (judged at f2d87b8)
+## 4. A study is refused as a release, nothing changed (judged at 2e706938)
 
-p3, each with `--lease 1`: `round`, `ship <url>`, `gate scenario`, `push`, `handback ready`,
-`handback ready --no-gate x`: each rc=2, record hash unchanged (e066b03f708f -> e066b03f708f):
+    order add --note <later study> --release   rc=2, record unchanged
+    refused: CR-104 is a study (...); it cannot join as a release
+    open <study> --release 1                   rc=2, no batch.json
+
+The `--fix-for` refusal was not rerun through the CLI: `test_study.py` covers it and passes at this
+head (claim 9).
+
+## 5. `take`, the study Driver's brief, its refusals and its hand-back (judged at 2e706938)
+
+    take CR-102 (study queued)   rc=2: waits for CR-101 queued
+    take CR-101                  (study)
+      worktree: <p>.worktrees\batch-01-CR-101 (detached, the study Driver's own, removed at its end)
+      no gate, writes or workers lines
+    brief study-driver  -> agent: chantier:study-driver; model: sonnet (claude-sonnet-5-5); effort: medium
+
+`round`, `ship <url>`, `gate scenario`, `push`, `handback ready`, `handback ready --no-gate x`,
+each rc=2 with the record's sha256 unchanged:
 
     refused: CR-101 is a study: it opens no PR; its Driver hands back with handback CR-101 ready <report> --no-pr
 
-    next CR-101 --lease 1  (no report):  next: answer the question in your detached worktree, then write the report .../04-study-report.md
-    next CR-101 --lease 1  (written):    next: remove your worktree, then `handback CR-101 ready "04-study-report.md" --no-pr --lease 1`, ...
+After `git worktree add --detach`:
 
-p1, hand-back with no worktree on disk, rc=0, no warning line:
+    next CR-101 --lease 1 (no report): answer the question in your detached worktree, then write the report .../04-study-report.md
+    next CR-101 --lease 1 (written):   remove your worktree, then `handback CR-101 ready "04-study-report.md" --no-pr --lease 1`, then send its line to the Foreman
+    git branch                      -> main only
 
+    handback CR-101 ready 04-study-report.md --no-pr --lease 1   rc=0
     CR-101 findings ready: it opens no PR; the user's `order accept CR-101` ends it done
-    status: CR-101 findings ready r0/3 - | long gate exempt: no PR: nothing is delivered | a study: its report is its result | -
-    judge:  ask: findings-ready CR-101 look-into-it findings: 04-study-report.md a study; its report: <f>/p1/.../04-study-report.md; accept: `order accept CR-101 --note ...`
-    next --epoch 1: due: CR-101 handed back findings-ready, no ask yet
+    status:  long gate owed: none ; CR-101 findings ready ... long gate exempt: no PR: nothing is delivered | a study: its report is its result
+    judge CR-101 --epoch 1:  ask: findings-ready CR-101 look-into-it findings: 04-study-report.md a study; its report: ...; accept: ...
+    next --epoch 1:  take CR-102 due; CR-101 findings-ready, no ask yet
+    order accept CR-101 --note ok  -> done, moved to 3-done, no `kept:` line
+    record: no_pr verdict "" warnings [] ; planning folder sweep for "no verdict": 0 lines
 
-p1 `order accept CR-101 --note ok` -> done, `4-batch/3-done/101-look-into-it`; p2: `done CR-101:
-accepted with no PR (ok)`, `cleanup: CR-101 worktree and branch already gone`, no `kept:` line for
-it (the change CR-102's is kept, as before).
+## 6. The study reviewer's brief and the user's pick (judged at 2e706938)
 
-## 2. A `kind: study` specification joins as study, any other as change: holds
+On a project with no open batch, `brief study-reviewer <inbox study>`:
 
-carried from eebf808: the move touches no joining code (`take` at f2d87b8 still prints
-`CR-101 "Look into it" (study)` and `CR-102 "Change it" (change)`, p2).
+    t3code, no offer:  model: claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; effort: medium
+    t3code --offered p/claude-opus-5-5:  model: p/claude-opus-5-5 skipped=claude-fable-5-2 (not offered), ...
+    claude, no offer:  model: fable (claude-fable-5-2) next=opus
+    claude --offered:  rc=2, --offered and --provider are for T3 Code only: this host is Claude Code
 
-    open <look-into-it> <change-it> --default-branch main
-    -> record: CR-101 study (CRLF spec), CR-102 change (its `kind: study` sits below a `##` heading)
-    order add --note <words> <later-study> -> CR-104 study;  <plain-add> -> CR-105 change
+A study's folder in `4-batch/1-pending` is accepted; a change's folder in `4-batch` is refused ("is
+not a CR folder"). The brief's `Shell:` line carries CR-614's wording. `help --for study-driver`
+lists session-shell, lease, steering-messages (no qa-results); `help --for study-reviewer` lists
+worker-shell.
 
-## 3. A study is refused as a release or a fix, one line, nothing changed: holds
+## 7. Stack and series leave a study out of the chain; a CR `after` it waits (judged at 2e706938)
 
-carried from eebf808: the move touches no joining or order code.
+    stack, after CR-101's findings ready:
+      take CR-102   -> taken, base origin/main
+      take stack    -> CR-102 -> CR-103
+    series:
+      take CR-103 (after the study)  refused: waits for CR-102 queued, CR-101 queued
+      study CR-102 is taken while CR-101 below it is queued
+      after the study's findings ready, CR-103 waits for CR-101 only
 
-    order add --note <words> <later-study> --release          rc=2, record hash unchanged
-    refused: CR-103 is a study (kind: study in its specification); it cannot join as a release
-    order add --fix-for CR-103 --note <words> <later-study>   rc=2, record hash unchanged
-    refused: CR-104 is a study (...); it cannot join as a fix
-    open <study> --release 1                                  rc=2, no batch.json
-    refused: CR-101 is a study (...); it cannot join as a release
+## 8. Cards (judged at 2e706938)
 
-A study fix file inside a release's folder is refused the same way.
+`griller.md`, `chief-of-staff.md` (line 5) and `foreman.md` (line 13) hold the study text after the
+move. These are card texts, not run live.
 
-## 4. `take` and the study Driver's brief: holds
+## 9. Tests (judged at 2e706938)
 
-carried from eebf808: no brief, card or take code moved (`take` output at f2d87b8 shows the same
-`worktree: <path> (detached, the study Driver's own, removed at its end)`, no branch, p1).
+    uv run --no-sync --project <wt> pytest -q -p no:cacheprovider <wt>/skills/chantier/scripts/cli/tests/
+      {test_study, test_brief_bytes, test_help_topics, test_triage_moves, test_carry_restack,
+       test_cli_units, test_gate_view, test_judge, test_next_advice, test_ready_line,
+       test_roles_data, test_plugin_files, test_model_lists}.py
+    -> 383 passed, 1 skipped in 163.24s ; worktree clean after
 
-    take CR-101 --epoch 1 -> no branch, `not created yet`, writes, Team, Rewrites or gate line
-    brief study-driver CR-101 --lease 1 --batch batch-01   (claude)
-    chantier study-driver for CR-101 "Look into it" of batch batch-01, ...
-    === start: agent: chantier:study-driver; model: sonnet (claude-sonnet-5-5); effort: medium
+carried from eebf808: on the pre-change code (ad127fdd) `test_study.py` fails
+(`10 failed, 2 passed`, first error `brief: unknown role 'study-reviewer'`); the move does not
+change what that run shows. The whole suite is CI's.
 
-The brief holds the card, floor, facts, host rows. `models` (t3code): `study-driver:
-claude-sonnet-5-5, gemini-4-carbon, gpt-6.1-terra (defaults)`. `help --for study-driver` lists
-session-shell, lease, steering-messages, no qa-results. The card's `git worktree add --detach` and
-`git worktree remove` were run: no branch made, removal refused while an untracked file remains.
+## 10. PR, review, CI (judged at 2e706938)
 
-## 6. The study reviewer's brief and the user's pick: holds
+- `gh pr view 630`: head 2e706938f9791cd5f4e236e1611c6e2b72384803, base CR-614's branch. PR 632
+  (CR-615) bases on CR-612's branch, so CR-612 is not the stack's top and owes no local Windows
+  long gate.
+- `log CR-612`: "move f2d87b8..2e70693 (conflict) inspector approved at 2e706938...".
+- The description matches the diff but for the Wording lines below.
+- `gh pr checks 630`, last read: pass: just check ubuntu, windows 1/2 and 2/2; just eval-dry-run
+  ubuntu and windows; just scenario ubuntu (the long gate). Pending: just check macos 1/2 and 2/2.
 
-carried from eebf808: no brief, model-choice or configuration file moved.
+Wording: Summary: "Proved at `f2d87b8`" -> "Proved at `2e70693`"
+Wording: Test plan: "Evidence: after at `f2d87b8`" -> "Evidence: after at `2e70693`"
+Wording: Test plan: "Review: approved at `f2d87b8`" -> "Review: approved at `2e70693`"
+Wording: Test plan: "Verified at `f2d87b8`" -> "Verified at `2e70693`"
+Wording: Test plan: "CI green at `f2d87b8`" -> "CI green at `2e70693`"
+Wording: Autonomous decisions: "required of every role" -> "which every worker card carries"
 
-    brief study-reviewer <inbox study>
-    t3code, no offer:   model: claude-fable-5-2 next=gemini-4-neon, gpt-6.2-astra, claude-opus-5-5, gpt-6.1-sol; effort: medium
-    t3code --offered p/claude-opus-5-5:
-        model: p/claude-opus-5-5 skipped=claude-fable-5-2 (not offered), gemini-4-neon (...), gpt-6.2-astra (...), gpt-6.1-sol (...)
-    t3code --offered p/claude-sonnet-5-5: error: role "study-reviewer": none of its models is available
-    claude, no offer:   model: fable (claude-fable-5-2) next=opus (claude-opus-5-5); effort: medium
-    claude --offered:   error: --offered and --provider are for T3 Code only: this host is Claude Code  (rc=2)
-
-A study's folder in `4-batch/2-actives` is accepted; a change's folder there is refused (rc=2,
-"... is not a CR folder of 1-inbox, 2-backlog/P1..P4 or 3-ready"). The brief holds card and floor.
-
-## 7. Stack and series leave a study out of the chain; a CR `after` it waits: holds
-
-carried from eebf808: stacks, rails and `holds_no_place` did not move; the move changes only the
-verdict word recorded for a study, which none of them reads.
-
-    stack, CR-101 study, CR-102 change after it, CR-103 change:
-    take CR-102 (study working) -> error: CR-102 waits for CR-101 working: ...
-    take stack                  -> the stack of batch batch-01: CR-102 -> CR-103
-    (study findings ready) take CR-102 -> took CR-102, base origin/main
-
-Series: a study not taken does not hold the CR above it; a CR `after` it waits until its hand-back.
-
-## 8. Tests
-
-At f2d87b8: `pytest .../tests/test_study.py::test_a_study_reads_no_verdict_on_its_page_or_in_the_history_and_a_change_does`
--> `1 passed in 1.95s` (the case the move adds). Its study assertions are what eebf808 failed
-(first pass, claim 1: that head printed `Handed back no verdict` for a study).
-
-carried from eebf808: the rest of `test_study.py` (12 passed there; on the base ad127fdd
-`10 failed, 2 passed`, first error `brief: unknown role 'study-reviewer'`), including the board
-excerpt case (`_first_paragraph` skips the `kind:` line; `board/backlog.py` did not move). The
-whole suite is CI's.
-
-## 9. PR description, review, gates (judged at f2d87b8)
-
-- `gh pr view 630 --json body -q .body | diff - work/pr-body.md` -> one trailing blank line only.
-- Against the diff (73 files from origin/main): the move's change is what Changes ("records no
-  verdict or worktree warning") and Impacts ("reads "no verdict" nowhere", claim 1) say. Checked
-  at this head: the card's restore-and-delete step before `git worktree remove`; the reviewer
-  card's `Shell:` line; `commands/brief_folder.py`; size figures changed in `test_brief_bytes.py`
-  and `test_help_topics.py`; `start-study-reviewer` rows on three hosts, not marked proved.
-- Review box checked "approved at f2d87b8": `handoff CR-612` notes "r3 approved at eebf8088...,
-  committed as f2d87b8". "Verified" and "CI green" are unchecked.
-- `gh pr view 630 --json headRefOid` -> f2d87b8b39d3b237e94f37f22f636888f8964e37.
-
-Wording: Autonomous decisions: "Where a host cannot choose a model at the start (all but T3 Code)" -> "On a host where `--offered` is refused (all but T3 Code)"
+(The last one: the Driver cards, `study-driver.md` included, have no `Shell:` line.)
 
 ## UNVERIFIED
 
-- **CI at f2d87b8**: `gh pr checks 630`, last read: `just eval-dry-run (ubuntu-latest)` pass;
-  the 7 others `pending` (just check ubuntu, windows 1/2 and 2/2, macos 1/2 and 2/2; just
-  eval-dry-run windows; just scenario ubuntu, the project's long gate). Not judged.
-- The local Windows long gate `scenario` was not run: `handoff CR-612` records no pass. AGENTS.md
-  asks it of the top CR of a stack only; PR 630's base is still main (`gh pr list`), not yet on the
-  batch's stack. If it is stacked on top, it owes the run at that head.
+- CI `just check (macos-latest, 1/2 and 2/2)`: pending at the last read (macOS does not fail the
+  run, AGENTS.md).
+- The local Windows long gate `scenario`: not run, not owed while CR-615 sits on top.
 - A real run of the study Driver and the study reviewer on any host (the PR's Known gaps).
 - The Chief of Staff's review offer and the grill's kind question: card text, not run live.
-- `close` completed on a batch holding a done study (see claim 1).
+- `close` completed on a batch holding a done study (refused in the first pass for a missing cost,
+  and `--yes` is the user's word).
+- An extra base-against-head comparison of shipped and gate-passed states was not run: on a scratch
+  project, `ship` and `gate` stopped (rc=4) with the text below. No workaround was taken; no claim
+  above rests on it.
+
+      error: git rev-list --count b1565cd7ba6dd43f88e93b4466703b18fbabab6c..5bb03ea63cfd4d6bf5a549fffc68d84ba39e8815: fatal: failed to stat 'b1565cd7ba6dd43f88e93b4466703b18fbabab6c..5bb03ea63cfd4d6bf5a549fffc68d84ba39e8815': Filename too long
 
 ## Verdict
 
-Claim 1 holds at this head; claim 5 judged again, holds; claims 2, 3, 4, 6, 7 carried.
+Every claim holds at 2e706938; the conflict resolutions break neither the study flow nor what
+CR-607, CR-610, CR-611 and CR-614 brought in the places checked.
 
 VERIFIED
