@@ -1,0 +1,77 @@
+<h2 dir="auto">Summary</h2>
+<p dir="auto">A CR Driver's ordinary path (rounds, ship, CI, closing, hand-back) was spread over seven help pages, and it read several of them more than once. This change makes them one page, <code class="notranslate">help cr-path</code>, without what the CLI's own <code class="notranslate">next:</code> lines already say.</p>
+<h2 dir="auto">Deliverables</h2>
+<ul dir="auto">
+<li><code class="notranslate">help cr-path</code>: one page for workers and prompts, a round and its review steps, commit, push and PR, the closing and the ready hand-back. It is read once, before the first step; the CR Driver's card says so.</li>
+<li><code class="notranslate">help commits</code>: the commit-message rule, on its own short page, for the Stack Driver and the Release Driver. The CR Driver reads it at the end of <code class="notranslate">cr-path</code>.</li>
+<li>The seven old topic names are gone, with no alias.</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Printed size (bytes)</th>
+<th align="right">Before</th>
+<th align="right">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The path: seven topics, each page printed once</td>
+<td align="right">14,912</td>
+<td align="right">10,974 (<code class="notranslate">cr-path</code>, commit rule included)</td>
+</tr>
+<tr>
+<td><code class="notranslate">commits</code> alone</td>
+<td align="right">-</td>
+<td align="right">569</td>
+</tr>
+<tr>
+<td>CR Driver's start brief</td>
+<td align="right">8,452</td>
+<td align="right">8,174</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">Blast radius</h2>
+<p dir="auto">Text of the plugin's cards, one scenario check, one docs table and the tests that read them; one docstring. A plain <code class="notranslate">git revert</code> restores the previous pages.</p>
+<p dir="auto">Grade: 2</p>
+<h2 dir="auto">Autonomous decisions</h2>
+<ul dir="auto">
+<li><code class="notranslate">topics/restart.md</code> pointed at <code class="notranslate">help closing</code>; it now names <code class="notranslate">help cr-path</code>.</li>
+<li>Two repeats of the card were dropped from the page: "never <code class="notranslate">-A</code> or <code class="notranslate">.</code>" and "never your edit".</li>
+<li>No CLI line names the new page: the Driver's card does. The card's compaction line is unchanged.</li>
+<li>The page no longer names the steps <code class="notranslate">phase</code> records; it says "Before any other".</li>
+<li>The page still gives the order from the rebase to the <code class="notranslate">verifier</code>: <code class="notranslate">next</code> has no step for the ordinary rebase or the checks before the first push.</li>
+</ul>
+<h2 dir="auto">Known gaps</h2>
+<ul dir="auto">
+<li><code class="notranslate">help cr-path</code> prints 10,974 bytes, close under its 11,000-byte ceiling: a rule added to the page needs room made first.</li>
+<li>Two small wordings of the old pages are not restored: the matrix checklist says "flow that proves it" rather than "the real flow", and the matrix probe no longer says to check its reply as a Verifier's.</li>
+</ul>
+<details>
+<summary>Details</summary>
+<h2 dir="auto">Changes</h2>
+<ul dir="auto">
+<li><code class="notranslate">skills/chantier/references/topics/cr-path.md</code> and <code class="notranslate">commits.md</code> (new); seven pages deleted; <code class="notranslate">topics.json</code> updated.</li>
+<li>Pointers updated in the Driver, Stack Driver and Release Driver cards, <code class="notranslate">concepts.md</code>, <code class="notranslate">restart.md</code>, <code class="notranslate">docs/protective-rules.md</code> and a docstring.</li>
+<li>Tests pin one phrase per protective rule in the new pages; the scenario's closing check reads <code class="notranslate">cr-path.md</code>.</li>
+</ul>
+<h2 dir="auto">Human decisions</h2>
+<ul dir="auto">
+<li>Do the remaining card cleanup now.</li>
+<li>The page keeps every protective rule, under a ceiling of 11,000 bytes rather than the 7,000 first planned.</li>
+</ul>
+<h2 dir="auto">Impacts</h2>
+<p dir="auto"><code class="notranslate">help cr-ship</code>, <code class="notranslate">help closing</code> and the five other old names are now unknown topics.</p>
+<h2 dir="auto">Test plan</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> New or changed tests (they fail on the previous code)</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Local gates at <code class="notranslate">4090cdf</code>: None: the PR's CI is the pre-push gate</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Evidence: before at <code class="notranslate">14b78cd</code>, after at <code class="notranslate">4090cdf</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Review: approved at <code class="notranslate">4090cdf</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> Verified at <code class="notranslate">4090cdf</code></li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Completed task" checked=""> CI green at <code class="notranslate">4090cdf</code></li>
+</ul>
+</details>
+<h2 dir="auto">Internal references</h2>
+<p dir="auto">CR-616 (batch-35).</p>
