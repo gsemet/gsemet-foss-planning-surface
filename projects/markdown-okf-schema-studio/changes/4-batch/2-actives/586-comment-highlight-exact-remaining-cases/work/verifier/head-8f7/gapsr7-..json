@@ -1,0 +1,242 @@
+{
+ "kg-heading-item-top": {
+  "source": "- ## Title\n  plain words\n- second item\n\nAfter.\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n- ## Title\n  plain words\n- second item\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Title",
+   "plain words",
+   "second item"
+  ],
+  "badges": 0
+ },
+ "kg-heading-item-nested": {
+  "source": "- zero item\n- one item\n  - ## Title\n    plain words\n- last item\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n- zero item\n- one item\n  - ## Title\n    plain words\n- last item\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "zero item",
+   "one item",
+   "Title",
+   "plain words",
+   "last item"
+  ],
+  "badges": 0
+ },
+ "kg-heading-item-in-note": {
+  "source": ":::{note}\n- ## Title\n  plain words\n- second item\n:::\n",
+  "selected": "words",
+  "written": ":::{note}\n- ## Title\n  plain <!-- COMMENT:t_1:start -->words<!-- COMMENT:t_1:end -->\n- second item\n:::\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
+ },
+ "kg-tab-math-in-note": {
+  "source": ":::::{note}\nintro text\n\n::::{tab-set}\n:::{tab-item} A\nplain words\n\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n:::::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::::{note}\nintro text\n\n::::{tab-set}\n:::{tab-item} A\nplain words\n\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n:::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "A",
+   "B",
+   "plain words",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "kg-tab-math-tight-in-note": {
+  "source": ":::::{note}\nintro text\n\n::::{tab-set}\n:::{tab-item} A\nplain words\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n:::::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::::{note}\nintro text\n\n::::{tab-set}\n:::{tab-item} A\nplain words\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n:::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "A",
+   "B",
+   "plain words\n",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "kg-tab-math-top": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nplain words\n\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nplain words\n\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "plain words",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "kg-img-tab-table": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nopening line\n\n| a | b |\n| - | - |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nopening line\n\n| a | b |\n| - | - |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "opening line",
+   "a",
+   "b",
+   "1",
+   "2",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "kg-img-tab-rule": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nopening line\n\n***\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nopening line\n\n***\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "opening line",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "kg-img-under-token-fn": {
+  "source": "x[^1]\n\n[^1]: first\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: first\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "kg-img-under-token-fn-page": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "words here\n\nafter words\n\nFootnotes\nfirst ",
+  "written": "x[^1]\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words here"
+  ],
+  "badges": 0
+ },
+ "kg-img-under-heading-fn": {
+  "source": "x[^1]\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "doc-start-under-math-top": {
+  "source": "$$\nx = 1\n$$\nplain words\n",
+  "selected": "plain",
+  "refused": "The comment cannot be placed here."
+ },
+ "doc-start-under-percent-moved": {
+  "source": "% c\nplain words\n",
+  "selected": "plain",
+  "refused": "The comment cannot be placed here."
+ },
+ "doc-start-after-raw-blank": {
+  "source": "<div>raw</div>\n\nplain words\n",
+  "selected": "plain",
+  "written": "<div>raw</div>\n<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "doc-start-after-raw-blank-second": {
+  "source": "<div>raw</div>\n\nplain words\n",
+  "selected": "words",
+  "written": "<div>raw</div>\n\nplain <!-- COMMENT:t_1:start -->words<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
+ },
+ "doc-start-after-raw-blank-quote": {
+  "source": "> <div>raw</div>\n>\n> plain words\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> <div>raw</div>\n>\n> plain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "raw",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "doc-start-note-after-table": {
+  "source": ":::{note}\n| a | b |\n| - | - |\n| 1 | 2 |\n\nplain words\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\n| a | b |\n| - | - |\n| 1 | 2 |\n\nplain<!-- COMMENT:t_1:end --> words\n:::\n\n",
+  "highlight": [
+   "a",
+   "b",
+   "1",
+   "2",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "doc-start-note-after-table-second": {
+  "source": ":::{note}\n| a | b |\n| - | - |\n| 1 | 2 |\n\nplain words\n:::\n",
+  "selected": "words",
+  "written": ":::{note}\n| a | b |\n| - | - |\n| 1 | 2 |\n\nplain <!-- COMMENT:t_1:start -->words<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
+ },
+ "doc-start-quote-after-fence": {
+  "source": "> ```\n> code\n> ```\n>\n> plain words\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> ```\n> code\n> ```\n>\n> plain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "plain"
+  ],
+  "badges": 0
+ },
+ "doc-start-after-fn-blank": {
+  "source": "x[^1]\n\n[^1]: note\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: note\n\n<!-- COMMENT:t_1:start -->\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "plain"
+  ],
+  "badges": 0
+ },
+ "doc-version-note": {
+  "source": ":::{versionadded} 1.0\nplain words\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{versionadded} 1.0\nplain words\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Added in version 1.0",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "doc-tab-footnote": {
+  "source": "x[^1]\n\n::::{tab-set}\n:::{tab-item} A\nplain words\n\n[^1]: The note.\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n",
+  "selected": "words",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nplain words\n\n[^1]: The note.\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "plain words",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "doc-raw-in-item-ends-after": {
+  "source": "- <div>alpha\n  </div>\n\n  tail words\n",
+  "selected": "alpha\ntail",
+  "written": "<!-- COMMENT:t_1:start -->\n- <div>alpha\n  </div>\n\n  tail<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "alpha\n",
+   "tail"
+  ],
+  "badges": 0
+ },
+ "doc-img-closing-note-after-target-blank-quote": {
+  "source": "> (tgt)=\n>\n> <img src=\"a.png\" alt=\"alt text\">\n> more words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "<!-- COMMENT:t_1:start -->\n> (tgt)=\n>\n> <img src=\"a.png\" alt=\"alt text\">\n> more words\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "<img>",
+   "more words"
+  ],
+  "badges": 0
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "math-top": {
+  "source": "plain words\n$$\nx = 1\n$$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\nplain words\n$$\nx = 1\n$$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "item-top": {
+  "source": "- first words here\n  and second line\n- two\n",
+  "selected": "second",
+  "written": "<!-- COMMENT:t_1:start -->\n- first words here\n  and second line\n- two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "first words here\nand second line",
+   "two"
+  ],
+  "badges": 0
+ },
+ "bare-top": {
+  "source": "Alpha | Beta\n--- | ---\none | plain\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\nAlpha | Beta\n--- | ---\none | plain\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Alpha",
+   "Beta",
+   "one",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "slash-top": {
+  "source": "some plain words here\\\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\nsome plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "math-tab": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nplain words\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nplain words\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "plain words\n",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "item-tab": {
+  "source": "::::{tab-set}\n:::{tab-item} A\n- first words here\n  and second line\n- two\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "second",
+  "written": "::::{tab-set}\n:::{tab-item} A\n- first words here\n  and <!-- COMMENT:t_1:start -->second<!-- COMMENT:t_1:end --> line\n- two\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\n",
+  "highlight": [
+   "second"
+  ],
+  "badges": 0
+ },
+ "bare-tab": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nAlpha | Beta\n--- | ---\none | plain\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nAlpha | Beta\n--- | ---\none | plain\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "Alpha",
+   "Beta",
+   "one",
+   "plain",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "slash-tab": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nsome plain words here\\\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nsome plain words here\\\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "some plain words here\\",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "math-note": {
+  "source": ":::{note}\nintro text\n\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nintro text\n\nplain words\n$$\nx = 1\n$$\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "item-note": {
+  "source": ":::{note}\nintro text\n\n- first words here\n  and second line\n- two\n:::\n",
+  "selected": "second",
+  "written": ":::{note}\nintro text\n\n- first words here\n  and <!-- COMMENT:t_1:start -->second<!-- COMMENT:t_1:end --> line\n- two\n:::\n\n",
+  "highlight": [
+   "second"
+  ],
+  "badges": 0
+ },
+ "bare-note": {
+  "source": ":::{note}\nintro text\n\nAlpha | Beta\n--- | ---\none | plain\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nintro text\n\nAlpha | Beta\n--- | ---\none | plain\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "Alpha",
+   "Beta",
+   "one",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "slash-note": {
+  "source": ":::{note}\nintro text\n\nsome plain words here\\\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nintro text\n\nsome plain words here\\\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "math-card": {
+  "source": ":::{card} Title\nintro text\n\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{card} Title\nintro text\n\nplain words\n$$\nx = 1\n$$\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Title",
+   "intro text",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "item-card": {
+  "source": ":::{card} Title\nintro text\n\n- first words here\n  and second line\n- two\n:::\n",
+  "selected": "second",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{card} Title\nintro text\n\n- first words here\n  and second line\n- two\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Title",
+   "intro text",
+   "first words here\nand second line",
+   "two"
+  ],
+  "badges": 0
+ },
+ "bare-card": {
+  "source": ":::{card} Title\nintro text\n\nAlpha | Beta\n--- | ---\none | plain\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{card} Title\nintro text\n\nAlpha | Beta\n--- | ---\none | plain\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Title",
+   "intro text",
+   "Alpha",
+   "Beta",
+   "one",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "slash-card": {
+  "source": ":::{card} Title\nintro text\n\nsome plain words here\\\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{card} Title\nintro text\n\nsome plain words here\\\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Title",
+   "intro text",
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "math-warning": {
+  "source": ":::{warning}\nintro text\n\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{warning}\nintro text\n\nplain words\n$$\nx = 1\n$$\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "item-warning": {
+  "source": ":::{warning}\nintro text\n\n- first words here\n  and second line\n- two\n:::\n",
+  "selected": "second",
+  "written": ":::{warning}\nintro text\n\n- first words here\n  and <!-- COMMENT:t_1:start -->second<!-- COMMENT:t_1:end --> line\n- two\n:::\n\n",
+  "highlight": [
+   "second"
+  ],
+  "badges": 0
+ },
+ "bare-warning": {
+  "source": ":::{warning}\nintro text\n\nAlpha | Beta\n--- | ---\none | plain\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{warning}\nintro text\n\nAlpha | Beta\n--- | ---\none | plain\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "Alpha",
+   "Beta",
+   "one",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "slash-warning": {
+  "source": ":::{warning}\nintro text\n\nsome plain words here\\\n:::\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{warning}\nintro text\n\nsome plain words here\\\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "intro text",
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "math-alert": {
+  "source": "> [!NOTE]\n> plain words\n> $$\n> x = 1\n> $$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> plain words\n> $$\n> x = 1\n> $$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "item-alert": {
+  "source": "> [!NOTE]\n> - first words here\n>   and second line\n> - two\n",
+  "selected": "second",
+  "written": "> [!NOTE]\n> - first words here\n>   and <!-- COMMENT:t_1:start -->second<!-- COMMENT:t_1:end --> line\n> - two\n\n",
+  "highlight": [
+   "second"
+  ],
+  "badges": 0
+ },
+ "bare-alert": {
+  "source": "> [!NOTE]\n> Alpha | Beta\n> --- | ---\n> one | plain\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> Alpha | Beta\n> --- | ---\n> one | plain\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Alpha",
+   "Beta",
+   "one",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "slash-alert": {
+  "source": "> [!NOTE]\n> some plain words here\\\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> some plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ }
+}

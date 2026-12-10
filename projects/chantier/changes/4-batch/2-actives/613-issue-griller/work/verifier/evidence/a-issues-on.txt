@@ -37,7 +37,7 @@ gh calls: ["api", "--paginate", "repos/acme/demo/labels?per_page=100"]
 ["label", "create", "P4", "--repo", "acme/demo", "--description", "chantier priority", "--color", "c2e0c6"]
 ["extension", "list"]
 
-labels now: {"labels": ["chantier", "P1", "P3", "P2", "P4"], "comments": {}, "fail_create": false}
+labels now: {"labels": ["chantier", "P1", "P3", "P2", "P4"], "comments": {}}
 
 ## chantier label missing: refused, nothing written (base reads one label by name, which this stand-in cannot make fail, so head only)
 $ chantier issues on    [host=claude session=sess-chief]

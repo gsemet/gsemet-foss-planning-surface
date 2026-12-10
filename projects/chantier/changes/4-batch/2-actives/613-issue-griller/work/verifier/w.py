@@ -27,7 +27,7 @@ SURFACE = ROOT / "s"
 PROJECT = SURFACE / "projects" / "demo"
 CLONE = PROJECT / ".repo"
 CHANGES = PROJECT / "changes"
-BASE_SHA = "079d1a3ca16e07c5390543a1e5fc58befeac296b"
+BASE_SHA = "1ee02132f6b0f56f7221fb0eba261fa1db677ba7"
 
 GH_PY = r'''
 import json, os, sys, time

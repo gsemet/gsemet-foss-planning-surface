@@ -1,7 +1,0 @@
-## one test case, run at 6ccad22a5bd3da9d1fda97762f2937c92dca3453 (the expired half of the routing: claim and lock held, 25 h later -> project)
-$ uv run --locked --project <worktree> python -m pytest "skills/chantier/scripts/cli/tests/test_issues_griller.py::test_a_comment_s_line_goes_to_the_griller_that_holds_and_watches_the_issue" -v -p no:cacheprovider
-[True-True-2026-12-05T00:00:00Z-True] PASSED    (live claim, lock held -> session:<key>)
-[True-True-2026-12-06T01:00:00Z-False] PASSED   (claim 25 h old, lock held -> project)
-[True-False-2026-12-05T00:00:00Z-False] PASSED  (live claim, no watcher -> project)
-[False-True-2026-12-05T00:00:00Z-False] PASSED  (no claim, lock held -> project)
-4 passed in 197.33s
