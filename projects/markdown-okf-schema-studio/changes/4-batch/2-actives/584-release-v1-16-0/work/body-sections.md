@@ -16,8 +16,6 @@ The version bump to 1.16.0, the changelog heading, and the release notes and ann
 
 See the release notes. No change of its own.
 
-**Pictures to add before the merge:** two screenshots are prepared and not uploaded yet, so the notes and the thread have none: `split-source-and-studio.png` (the Markdown text beside Studio) and `mermaid-before-after.png` (the same diagram before and after). Adding them changes the head, so the long CI runs again.
-
 No picture for the review skill (a chat exchange) or the speed of deep documents (a timing).
 
 **Check before merging:**
@@ -34,6 +32,6 @@ Grade: 3. A release is published to both registries and cannot be unpublished by
 - [ ] New or changed tests: none
 - [x] Requirements: no behaviour change
 - [x] Changelog: lines moved under `## 1.16.0`
-- [x] Local gates: `just check` passed; `just preflight` (static and security stages on Windows) passed on the same sources with the pictures
+- [x] Local gates: `just check` passed; `just preflight` (static and security stages on Windows) passed on the same sources
 - [ ] Review
-- [ ] CI green on f34dd62, including the heavy run (the same files passed it before the rebase)
+- [ ] CI green on 13733df, including the heavy run

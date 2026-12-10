@@ -16,8 +16,6 @@ The version bump to 1.16.0, the changelog heading, and the release notes and ann
 
 See the release notes. No change of its own.
 
-**Pictures to add before the merge:** two screenshots are prepared and not uploaded yet, so the notes and the thread have none: `split-source-and-studio.png` (the Markdown text beside Studio) and `mermaid-before-after.png` (the same diagram before and after). Adding them changes the head, so the long CI runs again.
-
 No picture for the review skill (a chat exchange) or the speed of deep documents (a timing).
 
 **Check before merging:**
@@ -34,9 +32,9 @@ Grade: 3. A release is published to both registries and cannot be unpublished by
 - [ ] New or changed tests: none
 - [x] Requirements: no behaviour change
 - [x] Changelog: lines moved under `## 1.16.0`
-- [x] Local gates: `just check` passed; `just preflight` (static and security stages on Windows) passed on the same sources with the pictures
+- [x] Local gates: `just check` passed; `just preflight` (static and security stages on Windows) passed on the same sources
 - [ ] Review
-- [ ] CI green on f34dd62, including the heavy run (the same files passed it before the rebase)
+- [ ] CI green on 13733df, including the heavy run
 
 ---
 
@@ -63,6 +61,8 @@ Grade: 3. A release is published to both registries and cannot be unpublished by
 
 Splitting a Studio tab now opens the Markdown text beside it. Both panes scroll together and follow the next file you open.
 
+![The Markdown text on the left and the same document in Studio on the right](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/13733df09461a928daf39ab06df6c1d5f825f2bf/docs/releases-notes/2026-12-10-v1.16.0/split-source-and-studio.png)
+
 ## 🤖 Let your agent answer your review comments
 
 The new `review` skill watches the files an agent edited and answers your comments, in the chat or in the comment thread.
@@ -70,6 +70,8 @@ The new `review` skill watches the files an agent edited and answers your commen
 ## 📐 Read smaller, cleaner Mermaid diagrams
 
 Diagrams are smaller by default and cleaner in every theme.
+
+![The same state diagram before, on the left, and now smaller, on the right](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/13733df09461a928daf39ab06df6c1d5f825f2bf/docs/releases-notes/2026-12-10-v1.16.0/mermaid-before-after.png)
 
 ## ⚡ Open very deeply nested documents without freezing
 
@@ -128,6 +130,8 @@ Changed: a schema `$ref` that leaves the schema folder is no longer read; move t
 ## 1/
 
 An agent had written me a long design note, and I wanted to fix the wording in the source while reading the rendered page. In 1.16, splitting the tab gives me the Markdown on the left and Studio on the right, and they scroll together. A new review skill lets the agent answer the comments I leave on that note, and Mermaid diagrams are smaller and cleaner.
+
+Image: ![split-source-and-studio.png](https://media.githubusercontent.com/media/gsemet/markdown-okf-schema-studio/13733df09461a928daf39ab06df6c1d5f825f2bf/docs/releases-notes/2026-12-10-v1.16.0/split-source-and-studio.png)
 
 ## 2/
 

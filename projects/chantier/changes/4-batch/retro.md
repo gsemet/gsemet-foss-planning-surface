@@ -6,3 +6,7 @@
   - why not code: the fast gate's test selection could read card paths, not only Python imports
   - evidence: CR-598 work/ci-job-148397866183.log; ask A-14 (event 1587); CR-584 and CR-591 notes
   (critic: kept 1, dropped 8)
+
+## 2026-12-10: CR-598, CR-599
+
+- nothing worth changing (critic: 3 points dropped)

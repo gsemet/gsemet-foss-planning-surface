@@ -8,3 +8,9 @@
 - Stale "restack owed: CR-598": dropped, the cited `next` output is in no readable source, and the restack was truly owed (event 1595), done in round 4.
 - Flaky `test_board_griller` and CR-596's scenario failure: dropped, the flake is open in `flaky-test-board-griller-moved-folder-ca`; the scenario failure is a single one (event 1426).
 - Verifier's sandbox board server left running: dropped, `verifier.md` line 9 already says to stop its own background tasks, confirm each ended and note any that did not, which CR-590's Verifier did in `work/verify.md`.
+
+## 2026-12-10: CR-598, CR-599
+
+- Version PR push needed an approval the user thought implied: dropped, the open item `2-backlog/P1/release-gate-blocks-stacked-version-pr` records this night and asks that such a request cover the push.
+- `--wait approval` refused with no recorded PR: dropped, cost nothing (hand-back went through 10 s later, A-16 sent); the same open item lists it.
+- Six Release Driver starts: dropped, covered by the open item `2-backlog/P1/release-driver-resumed`.
