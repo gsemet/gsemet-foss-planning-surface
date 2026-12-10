@@ -11,7 +11,7 @@ Running a continuous flow of changes took several instructions at every session:
 | `/chantier:chief-of-staff foreman parallel` | Foreman mode; the next batch is parallel, opened only on a yes |
 | `/chantier:chief-of-staff direct` | direct mode, nothing opened |
 
-In factory mode, each change that is specified enough is offered to the current batch first (recommended, never taken without an answer), then the next batch or the backlog. The retrospective waits until the user closes the batch. The skill also declares an `argument-hint` for completion.
+In factory mode, each change called grilled enough is offered, before its specification is written, to the current batch first (recommended, never taken without an answer), then the next batch or the backlog. The retrospective waits until the user closes the batch. The skill also declares an `argument-hint` for completion.
 
 ## Blast radius
 
@@ -23,6 +23,9 @@ Grade: 1
 
 - The factory mode is recorded as one line in the batch's brief, so it survives a reload or a seat takeover; no CLI state or option is added.
 - An open batch that carries that line is treated as a factory batch even with no word typed.
+- Misspelled batch words are not accepted: they stay part of the request.
+- When filing in the backlog, the change's present priority is marked as recommended.
+- The batch pause instructions also name the factory exception, so no retrospective is offered there.
 
 ## Known gaps
 
@@ -36,7 +39,7 @@ Grade: 1
 
 - The Chief of Staff skill reads `factory` and the batch words, and points at a new help topic, `factory`, which holds the rules.
 - The Foreman's card writes the one retrospective of a factory batch at its close instead of at each pause.
-- The topics on the batch plan, the destination of a change and its options each gain a sentence.
+- The topics on the batch plan, the batch pause, the destination of a change and its options each gain a sentence.
 - README, use cases, tutorial, host rows and proofs name the new invocation.
 - Tests cover the `argument-hint` line, the new topic and the grown card sizes.
 
@@ -46,7 +49,7 @@ Grade: 1
 - Default delivery is a continuous stack; `stack`, `final-stack`, `continuous-stack` and `stack final` are accepted.
 - One retrospective, at the close.
 - A batch closed during the session: the agent asks whether to open another.
-- The destination is asked when the change is specified enough; typing the command is the go to open the batch.
+- The destination is asked at "grilled enough?", before the specification; typing the command is the go to open the batch.
 - "Backlog" means specify then file; filing without a specification stays possible through a free answer.
 
 ## Impacts
