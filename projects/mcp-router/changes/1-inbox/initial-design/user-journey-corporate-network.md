@@ -95,7 +95,13 @@ authority is already installed. No environment variable, no certificate file.
 ```
 
 The diagnosis stops at the first stage that fails. It is a network problem, so the router did not
-ask Ada to sign in again, and an agent that calls this connector gets the same answer:
+ask Ada to sign in again, and an <!-- COMMENT:t_a9c3ad46:start -->agent that calls this connector<!-- COMMENT:t_a9c3ad46:end --> gets the same answer:
+
+<!-- COMMENT:t_a9c3ad46:thread
+<comment id="c_57c2a113" name="az02065" date="2026-12-10T09:10:17.178Z">
+how does the agent calls? with a special parameter?
+</comment>
+-->
 
 ```json
 {
