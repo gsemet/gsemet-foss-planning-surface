@@ -1,0 +1,4 @@
+{"log": "i-routing", "steps": [
+ {"say": "release while a Griller watcher runs, redone alone (the watcher above met the 25 h claim made before its next check, so it printed the 24 h line from a running watcher): claim again, start the watcher, release"},
+ {"cli": ["issues", "claim", "42"], "host": "t3code", "session": "mcp:thread-g1"}
+]}

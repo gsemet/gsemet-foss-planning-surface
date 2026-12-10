@@ -90,3 +90,30 @@ gh stand-in now holds one owner comment 102 on #42
 {"v":2,"seq":4,"t":"2026-12-10T19:53:18Z","type":"issue-comment@1","source":"hub","audience":["project"],"repository":"acme/demo","issue":"https://github.com/acme/demo/issues/42","number":42,"comment":"https://github.com/acme/demo/issues/42#issuecomment-102","author":"someone","at":"2026-12-10T23:59:10Z","text":"/chantier second question","folders":["1-inbox/issue-42-title"]}
 
 ## the claim released while the Griller watcher runs: next
+now 19:53:31Z held watcher locks before release: ['mcpthread-g1']
+$ chantier issues release 42    [host=t3code session=mcp:thread-g1]
+issues: #42 released
+(exit 0)
+
+## expired claim: claimed with the CLI's clock pinned 25 h back, then the same session runs its watcher
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1 clock=2026-12-09T18:00:00Z]
+issues: #42 claimed by session mcpthread-g1
+(exit 0)
+$ chantier issues    [host=t3code session=mcp:thread-g1]
+issues: listening on since 2026-12-10T19:52:13Z
+issues: repository acme/demo, owner someone, every 5m
+issues: read_at 2026-12-10T19:53:17Z; the hub's last error: none
+#42 1-inbox/issue-42-title griller mcpthread-g1 (last answer 2026-12-09T18:00:00Z) synced nothing
+(exit 0)
+$ chantier watch    [host=t3code session=mcp:thread-g1]
+watch: issue #42: no /chantier comment for 24 h: chantier issues release 42, then end
+(exit 0)
+
+## release while a Griller watcher runs, redone alone (the watcher above met the 25 h claim made before its next check, so it printed the 24 h line from a running watcher): claim again, start the watcher, release
+$ chantier issues claim 42    [host=t3code session=mcp:thread-g1]
+issues: #42 claimed by session mcpthread-g1
+(exit 0)
+now 19:54:03Z held watcher locks before release: ['mcpthread-g1']
+$ chantier issues release 42    [host=t3code session=mcp:thread-g1]
+issues: #42 released
+(exit 0)

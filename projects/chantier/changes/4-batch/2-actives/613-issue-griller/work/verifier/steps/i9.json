@@ -1,0 +1,6 @@
+{"log": "i-routing", "steps": [
+ {"say": "expired claim: claimed with the CLI's clock pinned 25 h back, then the same session runs its watcher"},
+ {"cli": ["issues", "claim", "42"], "host": "t3code", "session": "mcp:thread-g1", "at": "2026-12-09T18:00:00Z"},
+ {"cli": ["issues"], "host": "t3code", "session": "mcp:thread-g1"},
+ {"cli": ["watch"], "host": "t3code", "session": "mcp:thread-g1", "timeout": 90}
+]}

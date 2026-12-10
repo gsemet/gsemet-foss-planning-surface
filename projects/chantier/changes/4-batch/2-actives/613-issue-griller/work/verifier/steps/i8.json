@@ -1,0 +1,4 @@
+{"log": "i-routing", "steps": [
+ {"py": "import subprocess, time; p=subprocess.run(['uv','run','--no-sync','--project',str(WT),'python','-c','import sys,pathlib; from chantier.hub import lock; print(sorted(lock.watchers(pathlib.Path(sys.argv[1]), \"demo\")))', str(SURFACE/'.git')], capture_output=True, text=True); show('now', time.strftime('%H:%M:%SZ', time.gmtime()), 'held watcher locks before release:', p.stdout.strip())"},
+ {"cli": ["issues", "release", "42"], "host": "t3code", "session": "mcp:thread-g1"}
+]}
