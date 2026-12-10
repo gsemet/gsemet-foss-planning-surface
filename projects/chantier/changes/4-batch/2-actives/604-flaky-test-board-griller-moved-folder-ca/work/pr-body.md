@@ -34,11 +34,11 @@ None for users; developers lose one source of CI re-runs.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): with a temporary `time.sleep(1.0)` in the stand-in's move, the case failed before the change and passed after it, 20 times in a row on Windows.
-- [x] Local gates at `811bcb6` (carried from `055f277`: clean rebases, same patch): `just check-changed origin/main` (run on the diff before its commit): lint clean, 257 passed in 21 of 222 test files, release notes ok. A local `just scenario` run on Windows was stopped by a time limit before it ended
-- [x] Evidence: before at `511b6e3`, after at `811bcb6` (carried from `055f277`: clean rebases, same patch)
-- [x] Review: approved at `811bcb6` (carried from `055f277`: clean rebases, same patch)
-- [x] Verified at `811bcb6` (carried from `508a751`)
-- [x] CI green at `811bcb6`
+- [x] Local gates at `062c88f` (carried from `055f277`: clean rebases, same patch): `just check-changed origin/main` (run on the diff before its commit): lint clean, 257 passed in 21 of 222 test files, release notes ok. A local `just scenario` run on Windows was stopped by a time limit before it ended
+- [x] Evidence: before at `511b6e3`, after at `062c88f` (carried from `055f277`: clean rebases, same patch)
+- [x] Review: approved at `062c88f` (carried from `055f277`: clean rebases, same patch)
+- [x] Verified at `062c88f` (carried from `508a751`)
+- [ ] CI green at `062c88f`
 
 </details>
 

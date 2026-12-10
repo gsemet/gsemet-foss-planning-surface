@@ -1,6 +1,6 @@
 # CR-604 verification
 
-Head: 508a751f17884492474d59189fb65dfeede16a33
+Head: 811bcb69beb5e28c31ff913efde428cd100e7f6a
 Base: origin/main 912219faa1b1d3f202347547d788a0c6d45a7c0e. PR #617 `headRefOid` = Head.
 All runs: Windows 11, from the worktree root. `T` = `skills/chantier/scripts/cli/tests/test_board_griller.py`,
 `S` = `skills/chantier/scripts/cli/tests/griller_standin.py`.
@@ -143,5 +143,45 @@ Short pass on the posted description alone, no test or probe run.
 - Check names and counts: `work/gates/20261210-123131.log` (head 055f277): `FAIL surface-board
   (github): 400/401`, `FAIL parallel (github): 324/325`.
 - CI box: `gh pr checks 617`: 8 of 8 pass, run 48545421909.
+
+VERIFIED
+
+## 9. Description pass at 811bcb6, after the rebase onto CR-601's branch - PASS
+
+Head: 811bcb69beb5e28c31ff913efde428cd100e7f6a (the `Head:` line at the top). Short pass on the posted
+description alone, no test or probe run. Claims 1 to 5 above are carried from 508a751: clean rebase,
+same patch; claims 6 to 8 are superseded where they differ.
+
+- Head: `gh pr view 617`: `headRefOid` 811bcb69beb5e28c31ff913efde428cd100e7f6a, OPEN, draft, base
+  `chantier/batch-35/cr-601-listen-to-the-owner-s-chantier-comments-`; `git rev-parse HEAD` the same,
+  `git status --porcelain --untracked-files=all` empty. `HEAD^` = 6f71e7550a9b582cfd7acaa0f0773e4e8969d0f8.
+- Same patch: `git range-diff 912219fa..508a751f 6f71e755..811bcb69` gives `508a751f = 811bcb69`;
+  `git patch-id --stable` is c33de6b6 for `511b6e37..055f2778`, 508a751f and 811bcb69. `log CR-604`:
+  `carry head=811bcb6... base=6f71e75... verdict_from=508a751...`.
+- Base move: `git diff --name-only 912219fa 6f71e755` over the test, the stand-in, `board/` and
+  `scenario/run_scenario.py`: empty. It does change `hub/journal.py` and `hub/schemas.py`, which the
+  test's `board@1` line goes through; the PR's `just check` jobs pass at 811bcb6 (below).
+- Diff: `git show 811bcb69` is the one test file, as Deliverables, Blast radius and Changes say.
+- Body: `userContentEdits` of PR 617, the 13:27:18Z version against the one claim 8 judged
+  (13:09:39Z): only the Test plan's SHAs and carry reasons changed. Other sections carried from
+  508a751: same text, same sources.
+- Local gates, Evidence and Review boxes at `811bcb6` carried from `055f277`: same patch-id (above);
+  `work/coder/r1.md` (257 passed, 21 of 222), `evidence/race-before-after.txt`; `log CR-604`: "r1
+  approved at 511b6e3..., committed as 055f2778...".
+- Verified box, "carried from `508a751`": `verdict result=VERIFIED head=508a751f...` and the `carry`
+  event above.
+- CI box: `gh pr checks 617` at 811bcb6: 8 of 8 pass (`just check` ubuntu, macos 1/2 and 2/2, windows
+  1/2 and 2/2; `eval-dry-run` ubuntu and windows; `scenario` ubuntu), run 48553465909.
+- Known gaps: no later local scenario run ended: `work/gates/20261210-135754.log` (508a751) holds
+  only "waiting for the long gate of CR-601".
+
+## Note at 811bcb6, outside the description
+
+- The base branch moved after this head was pushed: `git ls-remote` gives CR-601's branch at
+  ba5a57abdfea2586d1b964a36643a00b62a3e5cf, not 6f71e75. The forge therefore shows PR 617 with 2
+  commits and 50 files (`gh pr view 617 --json changedFiles`: 50), CR-601's old commit 6f71e75
+  included. `git range-diff 912219fa..6f71e755 912219fa..origin/<base>` gives `6f71e755 = ba5a57ab`
+  (plus two commits of main), so CR-601's patch is unchanged; the description states CR-604's own
+  diff, which is right. PR 617 needs the restack onto ba5a57a before it leaves draft.
 
 VERIFIED
