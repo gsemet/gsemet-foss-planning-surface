@@ -43,3 +43,13 @@ Method put to the owner and not changed: generated documents; latency measured i
 18. perf-Q16, perf-Q18, perf-Q19: **Report and tools.** The study opens no pull request: its report (`04-study-report.md`) and its scripts (`experiments/`) stay in its folder, which replaces perf-Q10 and perf-Q11 for the study itself. A second, ordinary CR beside it, `performance-report-and-tools`, delivers them to the repository by pull request. The owner, verbatim, correcting an earlier "study only": "pardon. etude + CR a coté pour garder les tools". A request that chantier let a study end with a PR is filed in chantier's inbox (`study-may-end-with-a-pr`).
 
 Spec critic: no, a study changes no code and its report can be reviewed by the study reviewer.
+
+## Specification questions, 2026-12-10
+
+19. perf-Q20: **Opening threshold.** The 2 s apply to the first readable content shown; the time to the preview complete with every diagram drawn is also measured and reported.
+20. perf-Q21: **Live update.** A keystroke in the source editor to the change shown in the preview is a gesture: 100 ms.
+21. perf-Q22: **PlantUML.** The built-in engine only (the default; Java is not installed on the machine); the report says so.
+22. perf-Q23: **Duration.** Reduce the campaign to about one hour.
+23. perf-Q24: **The reduction.** Two sizes, about 500 KB and 2 MB (replaces the four sizes of perf-Q14); one-factor variants at 2 MB only, run for the figures over their threshold; the work session lasts 10 minutes (replaces about 20).
+
+Destination: running batch batch-14.
