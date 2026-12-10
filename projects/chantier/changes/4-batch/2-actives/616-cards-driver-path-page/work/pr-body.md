@@ -16,7 +16,7 @@ A CR Driver's ordinary path (rounds, ship, CI, closing, hand-back) was spread ov
 
 ## Blast radius
 
-Text of the plugin's cards and the tests that read them; one docstring. A plain `git revert` restores the previous pages.
+Text of the plugin's cards, one scenario check, one docs table and the tests that read them; one docstring. A plain `git revert` restores the previous pages.
 
 Grade: 2
 
@@ -25,7 +25,7 @@ Grade: 2
 - `topics/restart.md` pointed at `help closing`; it now names `help cr-path`.
 - Two repeats of the card were dropped from the page: "never `-A` or `.`" and "never your edit".
 - No CLI line names the new page: the Driver's card does. The card's compaction line is unchanged.
-- The list of step names `phase` records is now "Before any other".
+- The page no longer names the steps `phase` records; it says "Before any other".
 - The page still gives the order from the rebase to the `verifier`: `next` has no step for the ordinary rebase or the checks before the first push.
 
 ## Known gaps
@@ -53,9 +53,9 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates: None: the PR's CI is the pre-push gate
+- [ ] Local gates at `4090cdf`: None: the PR's CI is the pre-push gate
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `4090cdf`
 - [ ] Verified
 - [ ] CI green
 

@@ -50,10 +50,10 @@ An Inspector or Verifier no longer calls `help` for these rules; `chantier help`
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `7c31540`: `just scenario` on Windows: pass (carried: clean rebase, the patch unchanged)
+- [x] Local gates at `7c31540`: `just scenario` on Windows: pass (carried from `6481eb4`: clean rebase, the patch unchanged)
 - [ ] Evidence: none: only instructions and their tests change, nothing visible
-- [x] Review: approved at `7c31540` (carried: clean rebase, the patch unchanged)
-- [ ] Verified at `7c31540`
+- [x] Review: approved at `7c31540` (carried from `6481eb4`: clean rebase, the patch unchanged)
+- [x] Verified at `7c31540`
 - [x] CI green at `7c31540`
 
 </details>
