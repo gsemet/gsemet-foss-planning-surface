@@ -38,7 +38,7 @@ None for users; developers lose one source of CI re-runs.
 - [x] Evidence: before at `511b6e3`, after at `811bcb6` (carried from `055f277`: clean rebases, same patch)
 - [x] Review: approved at `811bcb6` (carried from `055f277`: clean rebases, same patch)
 - [x] Verified at `811bcb6` (carried from `508a751`)
-- [ ] CI green at `811bcb6`
+- [x] CI green at `811bcb6`
 
 </details>
 
