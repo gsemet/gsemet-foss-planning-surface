@@ -1,0 +1,18 @@
+CI red at 85cc9e4c, replayed locally on Windows (2026-12-10)
+
+## just security-scan
+detect-secrets 1.5.0: 12 high (new 1, allowed 11, stale allowances 1)
+semgrep 1.188.0: 0 ERROR, 14 WARNING, 0 INFO; 1566 files scanned, scan warnings: 9
+stale allowance (reported): detect-secrets: test/core/preview/commentStyles.test.ts: Hex High Entropy String
+BLOCKING detect-secrets: test/core/preview/commentStyles.test.ts:17: Hex High Entropy String (not allowed)
+security-scan: FAILED for commit 85cc9e4c5d90df69923192a171ea7d8bde0826b4 (blocking findings 1, failures 0)
+
+## integration step comment-write, headless replay
+create result: ok=true kind=create threadId=undefined reason=undefined
+start marker before block, threadId of the result (what the test does): false
+start marker before block, id read from the document: true
+code unchanged: true
+target element: true
+after create (test expects 10..16): {"kind":"code","block":1,"from":10,"to":16} targetNotFound=undefined
+line added above (test expects 29..35): {"kind":"code","block":1,"from":29,"to":35} targetNotFound=undefined
+passage gone (test expects targetNotFound): {"kind":"code","block":1} targetNotFound=true

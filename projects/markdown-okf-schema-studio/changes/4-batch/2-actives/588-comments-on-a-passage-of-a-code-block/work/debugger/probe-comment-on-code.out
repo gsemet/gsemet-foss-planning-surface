@@ -1,0 +1,8 @@
+create result: ok=true kind=create threadId=undefined reason=undefined
+start marker before block, threadId of the result (what the test does): false
+start marker before block, id read from the document: true
+code unchanged: true
+target element: true
+after create (test expects 10..16): {"kind":"code","block":1,"from":10,"to":16} targetNotFound=undefined
+line added above (test expects 29..35): {"kind":"code","block":1,"from":29,"to":35} targetNotFound=undefined
+passage gone (test expects targetNotFound): {"kind":"code","block":1} targetNotFound=true
