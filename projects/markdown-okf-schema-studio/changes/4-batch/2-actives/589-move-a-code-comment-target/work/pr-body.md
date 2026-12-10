@@ -22,6 +22,7 @@ sequenceDiagram
 | --- | --- | --- |
 | Around the code block itself, with a target | yes | yes |
 | Around the code block itself, without a target | no (nothing to drag) | yes |
+| Inside a list, admonition or quote, around the code, with a target | no | yes |
 | Around a list, admonition, quote or other directive holding code, with a target | no | yes, in any of its code blocks |
 | Around such a container, without a target | no | no |
 | Inside a line of text | no | no |
@@ -47,6 +48,8 @@ Screenshots: provisional, added once taken at the pushed head.
 ## Autonomous decisions
 
 - While a grip is dragged, the popover stays open but is hidden, so that the code under it can be seen and reached by the pointer; it comes back on release.
+- Code held in a quote, card, tab or figure behaves like code in a list or an admonition: "Set target", no grips.
+- A thread with no target whose markers wrap such a container is offered neither.
 
 ## Known gaps
 
