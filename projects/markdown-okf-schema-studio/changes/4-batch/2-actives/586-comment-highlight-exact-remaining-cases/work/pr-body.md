@@ -22,6 +22,15 @@ The highlight now covers only the selected passage in these cases:
 The remaining limits are listed under "Known limits" in
 [the review comments page](docs/user/review-comments.md).
 
+## Known gaps
+
+- A passage that is only an `<img>` tag closing a note, dropdown or card still takes the whole block after a table, a `***` rule, a `%` comment, a `(target)=` line or a `$$` block and a blank line. The previous release does the same, and the documented limits do not list it.
+- Two footnote definition forms followed by an `<img>` tag still widen or lose the highlight. They are a definition holding a heading and one ending in an indented code fence or a rule; the previous release does the same.
+
+## Autonomous decisions
+
+- Where an exact marker would add space under an image or drop the marker, the comment takes the whole block, as before.
+
 ## Changes
 
 - The renderer keeps a comment's end marker inside the paragraph of an own-line `<img>` tag, so the
@@ -35,6 +44,8 @@ The remaining limits are listed under "Known limits" in
 
 ## Impacts
 
+Screenshots to come.
+
 Comments created from now on are placed on the selected passage in the cases above. No change to the
 format of stored comments.
 
@@ -47,11 +58,11 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check`, `just preflight`
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates: `just check` passed at `fa2f8c4`; `just preflight` to run before ready
+- [x] Review at `fa2f8c4`
 - [ ] CI green
 
 ## Internal references
