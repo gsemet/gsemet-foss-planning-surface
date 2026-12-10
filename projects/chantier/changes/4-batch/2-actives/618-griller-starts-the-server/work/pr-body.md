@@ -29,12 +29,13 @@ Grade: 2
 - Two more marks: a seatless watcher holds a `<session>.noseat` file beside its lock, so it counts as no Chief of Staff's or Foreman's watcher, and a server started by a seat holder is marked `seated`, so the take-over line is said only when true.
 - A seat of any project of the surface keeps the Griller's watcher from restarting a lost server, since that Chief of Staff serves the same surface.
 - A seatless watcher ignores an issue claim held by its session; an issue Griller's watcher takes no server over and starts none.
-- The two size limits on the cards' total text are raised for the new text.
+- The two size limits on the cards' total text, and the size limit of the Griller's brief, are raised for the new text.
 
 ## Known gaps
 
-- **UNVERIFIED:** no real host session was run: neither the offer by a Griller agent nor the wake of its session at a take-over. The host proof pages mark the take-over wake unproved on every host.
+- **UNVERIFIED:** no real host session was run: neither the offer by a Griller agent nor the wake of its session at a take-over. The host proof pages mark the take-over wake unproved on every host. The specification asks for this manual check before the change is called ready: it is still owed.
 - A Griller that becomes Chief of Staff in the same session gets `watch: not running` and undelivered messages until its seatless watcher ends.
+- A take-over during a publication conflict makes the new server report the conflict again, and the conflict line the Griller receives is still worded for a Chief of Staff.
 - A take-over of a hung server refuses only after waiting up to 120 s for it to end.
 - The seatless watcher's start line can still tell a Griller to restart a board of another version, which only a Chief of Staff does.
 
@@ -66,12 +67,12 @@ A Griller on a machine with no server can publish its work. A Chief of Staff sta
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `af4b818`: `just scenario` on Windows: pass; `just check-changed origin/main`: 4254 passed, 39 skipped (at the same tree)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `af4b818`: `just scenario` on Windows: pass; `just check-changed origin/main`: 4254 passed, 39 skipped
+- [x] Evidence: before at `cd0e3b2`, after at `af4b818` (command transcripts on a throwaway surface)
 - [x] Review: approved at `af4b818` (carried from `08f2999`: same tree)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `af4b818`
+- [x] CI green at `af4b818`: every check passes but `just check (macos-latest, 2/2)`, still pending when this was posted (a macOS job does not fail the run in this project)
 
 </details>
 

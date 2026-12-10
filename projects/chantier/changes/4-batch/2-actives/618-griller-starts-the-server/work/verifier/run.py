@@ -20,7 +20,7 @@ from pathlib import Path
 WORK = Path(__file__).resolve().parents[1]
 BASE = WORK / "scratch" / "verifier"
 SURFACE = BASE / "v" / "s"
-HEAD = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-35-CR-618")
+HEAD = Path.home() / "Projets/chantier.worktrees/batch-35-CR-618"
 
 
 def env_of(session: str) -> dict[str, str]:
