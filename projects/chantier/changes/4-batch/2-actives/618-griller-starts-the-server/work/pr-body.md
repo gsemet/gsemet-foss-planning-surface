@@ -1,0 +1,73 @@
+## Summary
+
+A Griller in a plain session, on a machine where no surface server runs, could file and grill only locally. It now offers to start the server for its session: on a yes it runs a watcher of its own, which starts the server, whose writer publishes what the Griller records. A Chief of Staff that starts later on the same machine takes that server over.
+
+## Deliverables
+
+- `chantier watch --no-seat`: a watcher that takes no seat, starts the server when none runs, and wakes its session only for publication problems, the take-over and its own end.
+- `chantier seat` prints the command when no server runs.
+- A Chief of Staff's watcher or `serve --seat` stops a server started this way and starts its own.
+
+```
+no server, Griller's yes         -> watch --no-seat -> server (no seat) -> writer publishes
+Chief of Staff starts later      -> old server stops cleanly -> Chief of Staff's server serves
+Griller's watcher                -> one line, relinks, keeps watching
+server with no live writer, no,
+or no watcher on the host        -> local, unpublished, as before
+```
+
+## Blast radius
+
+Shared code of the watcher, the server start and the writer's choice of which projects hear its lines. A plain `git revert` restores the previous behaviour; servers and watchers already running keep the new code until restarted.
+
+Grade: 2
+
+## Autonomous decisions
+
+- The writer sends its `sync-*` lines to a project with a seat or a running watcher, no longer with a seat only: a seatless watcher holds no seat and would otherwise never hear a publication problem.
+- The server started this way is marked by a `serve --seatless` flag, recorded in its `server.json` entry.
+
+## Known gaps
+
+- **UNVERIFIED:** no real host session was run: neither the offer by a Griller agent nor the wake of its session at a take-over. The host proof pages mark the take-over wake unproved on every host.
+- The local run of the long gate on Windows did not run at this head: the change on top of the stack owes it.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- The watcher gains the seatless mode: a start that ignores the seat once, no later start while the seat names a session, its own filter of journal lines and its end rules (`hub/watch_seatless.py`).
+- The take-over reuses the clean `server.stop` of `serve --restart`.
+- The Griller's card and topic, the three host rows, the seat, board and watcher topics, the project rules and the docs describe it.
+
+## Human decisions
+
+- No offline mode: a Griller with no Chief of Staff offers to start the server; a Chief of Staff started later takes it, and the Griller keeps or restarts its watcher.
+- Publication is the server's writer; there is no one-shot publication command and the Griller runs no `sync now`.
+- An isolated Griller files and grills only; the specification waits for a Chief of Staff.
+- On a no, a server that does not start, or a host that cannot run the watcher: continue locally.
+- A live Chief of Staff on this machine with no watcher: the Griller records nothing.
+- The Griller's watcher tells only publication problems, the take-over and its own end; the end of a problem does not wake it.
+- A server is started only at the start the user's yes covered, never after a take-over or restart while the seat names a session.
+- A Chief of Staff's `serve --seat` takes the server over too.
+- A server with a stopped writer gets no offer.
+
+## Impacts
+
+A Griller on a machine with no server can publish its work. A Chief of Staff starting on that machine replaces the server and says so in its start line.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `<sha7>`
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+CR-618, batch-35. Stacked on CR-610.
