@@ -15,7 +15,7 @@ owner's /chantier comment ─▶ server read (gh) ─▶ issue-comment event ─
 
 ## Blast radius
 
-Off by default: with no `issues on`, the server reads no issue and the watcher keeps its 2 h end. A revert restores the previous behaviour; a local `issues.json` left behind is then ignored by the code but no longer ignored by git.
+Off by default: with no `issues on`, the server reads no issue and the watcher keeps its 2 h end. A revert restores the previous behaviour; a local `issues.json` left behind is then ignored by the code, and stays ignored by git (the `.gitignore` line remains).
 
 Grade: 2
 
@@ -31,7 +31,8 @@ Grade: 2
 - **UNVERIFIED:** no real `/chantier` comment was posted on GitHub; the forge answers in the tests are prepared.
 - **UNVERIFIED:** Linux and macOS, until CI runs.
 - GitLab issues are not read; `issues on` refuses a GitLab origin.
-- A shipped-defaults `issues` key that is not a mapping is refused by code that no test covers.
+- An `issues` key that is not a mapping is refused by code that no test covers.
+- The read cursor is the local clock and GitHub filters on its own: a local clock running ahead can skip a comment written just after a read.
 
 <details>
 <summary>Details</summary>
@@ -54,6 +55,8 @@ Grade: 2
 - An edited comment does not trigger.
 - Until the next part, the reply only acknowledges; no analysis of its own.
 - `issues on --create-label` creates the label, on the owner's yes.
+- The cost is said when the listening is turned on.
+- The allow rules are shown at `issues on` and added only on the owner's yes.
 
 ## Impacts
 

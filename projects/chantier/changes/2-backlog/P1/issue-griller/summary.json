@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Issue Griller per listened issue, its budget, P label and state comment",
+  "summary": "Specified (parts B and C, after CR-601): one issue Griller session per listened issue, routed comments, 24 h claim, 5 USD budget with 80 % warning; P1-P4 label and one state comment synced by the Chief of Staff. Four open questions for the Chief of Staff; spec critic due.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "44cb7ae322711aaaa609bc54e278bcbc6e2a371ba6cd8c3f68cf4310a67e6f8b",
+    "02-answers.md": "edacc9bc94a261f9b8c232d06dc06059301ffd74a01448ea5d092efa4b93a9cc",
+    "03-change-spec.md": "cbccbfab2d985949fa1b716e832c5788bd0fea3df5fc7791426c23afd70d2767",
+    "intake/merged-issue-sync.md": "68024687b35b6cb2b6f3a88978986624334de1e740ade26e54a5ce1216bb417d",
+    "intake/request.md": "fd7140f21187351b6e3a4016b8964145cac9d2de39efdb2160610d88fefe9fdb"
+  },
+  "summarized": "2026-12-10T11:20:28Z"
+}

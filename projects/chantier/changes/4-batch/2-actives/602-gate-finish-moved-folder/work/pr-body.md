@@ -15,7 +15,7 @@ Grade: 1
 
 ## Known gaps
 
-- Other writes to the gate log (the first note, the command line written before each command, the lock's waiting note) are unchanged: they run before a command starts, or only after one succeeded.
+- Other writes to the gate log (the command line written before each command, the lock's waiting note) are unchanged: they run before a command starts, or only after one succeeded.
 - The `log <path>` line still names the path where the run started, not where the log moved.
 
 <details>
@@ -29,16 +29,12 @@ All in `commands/gate.py`:
 - Both ends of a run write their note with no prior existence check.
 - The log tail printed after a failed run is empty when the log is gone, with no prior existence check.
 
-## Impacts
-
-None on output, exit codes or recorded events.
-
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [x] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `b39805a`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `b39805a`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
