@@ -54,7 +54,7 @@ An Inspector or Verifier no longer calls `help` for these rules; `chantier help`
 - [ ] Evidence: none: only instructions and their tests change, nothing visible
 - [x] Review: approved at `7c31540` (carried: clean rebase, the patch unchanged)
 - [ ] Verified at `7c31540`
-- [ ] CI green at `7c31540`
+- [x] CI green at `7c31540`
 
 </details>
 
