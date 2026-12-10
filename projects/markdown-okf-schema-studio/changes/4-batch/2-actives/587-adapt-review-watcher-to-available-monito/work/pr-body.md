@@ -66,9 +66,11 @@ Grade: 1
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at 64e795d (6259 unit tests, none failed; 732 release tests passed)
-- [x] Review: approved
-- [ ] CI green
+- [x] Local gates: `just preflight` passed at d898327 (on Windows: static checks and security scan; CI runs the
+      rest); `just check` passed at 64e795d (6259 unit tests, none failed; 732 release tests passed)
+- [x] Review: approved at 9e20055 (the change as then uncommitted, committed as 64e795d); d898327 only adds
+      this pull request's number to the changelog
+- [x] CI green at d898327 (the visual and real-window jobs are skipped: no path of theirs changed)
 
 ## Human decisions
 

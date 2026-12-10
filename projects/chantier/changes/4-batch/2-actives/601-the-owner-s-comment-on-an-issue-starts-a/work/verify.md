@@ -1,6 +1,6 @@
 # CR-601 verification
 
-Head: bed81cb041a41d5036481d023edb2b6f5e3d4baa
+Head: 6f71e7550a9b582cfd7acaa0f0773e4e8969d0f8
 
 PR https://github.com/gsemet/chantier/pull/616 (draft). `git rev-parse HEAD` gives the head above, `git status --short` is empty, `origin/main` is an ancestor (one commit above it). Every claim below is judged at bed81cb.
 
@@ -134,5 +134,15 @@ No real `/chantier` comment on GitHub and no real forge answer (the spec leaves 
 ## Cleanup
 
 Each board was stopped with its own `server.stop` (200) or ended with exit 0; its `server` entry is gone, none of its ports listens, no process names the scratch folder. The probe's one forced end was of its own child watcher (the one of C7, by its PID). `work/scratch/` removed.
+
+## Description pass at 6f71e75
+
+C1 to C10 are judged at bed81cb, carried from bed81cb: clean rebase, `git range-diff bed81cb~1..bed81cb 6f71e75~1..6f71e75` prints `1:  bed81cb0 = 1:  6f71e755`.
+
+C13 (6f71e75). Posted body (`gh pr view 616 --json body`) equals `work/pr-body.md` but for a trailing newline. Sections render; the link to `docs/configuring-a-project.md` is absolute at 6f71e75 (the earlier wording note is applied). Known gaps still true: `docs/web-board.md` line 249 keeps the 2 h end; `docs/planning-folder.md`'s ignored list (lines 60-65) has no `issues.json`.
+
+C14 (6f71e75). Boxes: `gh pr checks 616`: 9 of 9 pass (`just check` x5, `just scenario (ubuntu-latest)`, `just eval-dry-run` x2). `log CR-601`: `r2 coded: ...; just check-changed origin/main pass`; `r2 inspector approved at 511b6e3` then `committed as bed81cb`; `carry head=6f71e75 verdict_from=bed81cb`.
+
+C15 (base 511b6e3). The "before" of the Evidence box had no record; captured now: `chantier issues` at the base answers `invalid choice: 'issues'`, exit 2 (`verifier/evidence/before-after.md`).
 
 VERIFIED
