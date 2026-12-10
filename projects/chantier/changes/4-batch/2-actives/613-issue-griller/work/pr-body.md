@@ -30,6 +30,7 @@ Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host ro
 - **UNVERIFIED:** no live trial: starting an issue Griller on T3 Code, its watcher re-arming on a real thread, answering a real labelled issue, the 24 h end, a blocked comment and a raise from each chat. The new T3 Code and Copilot rows are marked untested.
 - **UNVERIFIED:** the idle cost figure ($2.10 a day) comes from other sessions' idle wakes on this machine priced at a Griller-sized context and assumes the prompt cache outlives the 30-minute wake interval; a live Griller was not measured. With a 5-minute cache a day of idle wakes would cost more than the $5 default budget.
 - The state comment body is printed in English; the steering session rewrites it in the issue's language.
+- A hand-edited `issues.json` entry with a value of the wrong type (`synced` not a map) makes `status` and `next` fail.
 - Windows, Linux and macOS: only the PR's CI covers the systems not run locally.
 
 <details>
@@ -58,9 +59,9 @@ Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host ro
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [ ] Local gates at `<sha7>`: not run before the push, this project takes the PR's CI as its gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `6ccad22`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
