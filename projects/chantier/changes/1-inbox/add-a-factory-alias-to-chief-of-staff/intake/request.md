@@ -1,0 +1,3 @@
+# Add a factory alias to Chief of Staff
+
+Add /chief-of-staff factory as an alias for a continuous change-request workflow. It selects Foreman mode, opens a batch when none exists and leaves a new empty batch paused. By default, specified CRs are intended for the current batch, but the user may give different instructions. At the end of each specification, ask whether the CR goes to the current batch, the next batch, or the backlog at P1, P2, P3 or P4; the current batch is the default, not an automatic answer. When approved for the current batch, add it promptly and let the Foreman take it. When the batch becomes empty, pause it and keep it open awaiting another entry. The user can override the default. Preserve existing batch and approval safeguards.
