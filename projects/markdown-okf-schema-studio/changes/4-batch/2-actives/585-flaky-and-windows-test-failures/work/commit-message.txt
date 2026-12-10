@@ -1,0 +1,6 @@
+test: stop three tests from failing on a slow or busy machine
+
+Contributors no longer see the video gallery, wikilink search and missing
+source tests fail only because the machine was slow.
+
+Assisted-by: Claude:Sonnet-5.5
