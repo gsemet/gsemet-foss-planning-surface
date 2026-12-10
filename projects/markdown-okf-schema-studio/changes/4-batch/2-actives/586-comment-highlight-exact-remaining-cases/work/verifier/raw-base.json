@@ -1,0 +1,113 @@
+{
+ "raw-to-img-note-blank": {
+  "source": ":::{note}\nwords first\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "raw\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "raw",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   143.34,
+   144.95
+  ]
+ },
+ "raw-to-img-note": {
+  "source": ":::{note}\nwords first\n\n<div>raw</div>\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "raw\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n<div>raw</div>\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "raw",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   143.34,
+   144.95
+  ]
+ },
+ "raw-to-img-top": {
+  "source": "words first\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n",
+  "selected": "raw\n",
+  "written": "words first\n\n<!-- COMMENT:t_1:start -->\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "raw",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "raw-to-img-item-blank": {
+  "source": "- words first\n\n  <div>raw</div>\n\n  <img src=\"a.png\" alt=\"alt text\">\n",
+  "selected": "raw\n",
+  "written": "<!-- COMMENT:t_1:start -->\n- words first\n\n  <div>raw</div>\n\n  <img src=\"a.png\" alt=\"alt text\">\n  <!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "raw",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "last-letter-to-img-note": {
+  "source": ":::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "te\n\nwords first\n\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   122.56
+  ]
+ },
+ "linkdef-last-letter": {
+  "source": ":::{note}\nwords first\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "te\n\nwords first\n\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   122.56
+  ]
+ },
+ "img-note-two-word-fn": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n[^1]: first note\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "first note ",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n[^1]: first note\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first"
+  ],
+  "badges": 0,
+  "height": [
+   84.56,
+   84.56
+  ]
+ },
+ "img-top-two-word-fn": {
+  "source": "x[^1]\n\n[^1]: first note\n<img src=\"a.png\" alt=\"alt text\">\n",
+  "selected": "note ",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: first note\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "bold-dollars": {
+  "source": "a $$x + y$$ now words\n",
+  "selected": "words",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ },
+ "footnote-last-word-note": {
+  "source": "x[^1]\n\n[^1]: The first note.\n",
+  "selected": "note",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ }
+}
