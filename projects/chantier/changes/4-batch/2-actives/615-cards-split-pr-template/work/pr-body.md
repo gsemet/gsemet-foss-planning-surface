@@ -36,7 +36,7 @@ Grade: 1
 - `references/pr-template.md`: "The audit" section removed; the opening line and "A customised version" name the new file.
 - New `references/pr-audit.md`.
 - `references/topics.json`: topics `pr-template` and `pr-audit`.
-- The pointers in the reviewer's and the CR Driver's pages and `CONTRIBUTING.md`.
+- The pointers in the reviewer's and the PR author's pages and `CONTRIBUTING.md`.
 - Tests: the audit list is compared line by line with its earlier text; byte figures updated.
 
 ## Human decisions

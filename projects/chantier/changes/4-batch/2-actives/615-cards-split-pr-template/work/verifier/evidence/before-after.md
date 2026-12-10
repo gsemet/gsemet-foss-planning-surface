@@ -1,6 +1,7 @@
 # CR-615: before and after
 
 Before: `2e70693` (base). After: `c981152` (pushed head). Text output only, so no screenshot.
+Carried to before `4dbf79f`, after `14b78cd`: `git rev-parse <sha>^{tree}` gives the same tree for each pair.
 Reproduce: `uv run --locked --project <checkout> chantier help <name>` in a checkout of each.
 
 | what | before `2e70693` | after `c981152` |
