@@ -12,3 +12,13 @@ Short name: `diagram-comments`
 
 Destination: running batch batch-14.
 Spec critic: yes (what the user sees, a stored format, several areas).
+
+## Questions of the specification (2026-12-10): out of batch-14, backlog P2
+
+- diagram-comments-Q1/Q2: **No element picking in diagrams for now.** Precise targets in batch-14 are for images, SVG (inline or external) and code only. Every other diagram type is P2; a comment selects the whole diagram until then. The user: "Pas dans cette CR. Image et svg inline ou extérieur et code uniquement"; "Pas dans un diagramme. En P2 pour tous les autres types de diagramme. Ça sélectionne tout le diagramme pour l'instant".
+- diagram-comments-Q3: **One element per thread.**
+- diagram-comments-Q5: "Pas ici" (arrows to be asked again).
+- Still open: diagram-comments-Q7 (change the element afterwards), Q9 (StRS text).
+- Owner (2026-12-10): take it out of the batch.
+
+Destination: backlog P2.

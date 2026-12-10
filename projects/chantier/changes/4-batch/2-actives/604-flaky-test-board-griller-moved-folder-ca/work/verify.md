@@ -97,3 +97,29 @@ Wording: Test plan: "approved at `508a751` (carried from `055f277`)" -> "approve
   CR-604 owes the local Windows run as the top of the stack, no pass at this head exists.
 
 VERIFIED
+
+## 7. Description pass on the posted PR #617 body (508a751) - PASS
+
+Short pass on the posted description alone, no test run. Supersedes section 6 and the notes above
+where they differ. `gh pr view 617`: `headRefOid` 508a751f17884492474d59189fb65dfeede16a33,
+updated 2026-12-10T12:55:51Z; `git rev-parse HEAD` in the worktree is the same, `git status --short`
+empty.
+
+- Renders: `gh api repos/gsemet/chantier/pulls/617` (html): sections, the fold, six checked boxes;
+  no image.
+- Diff: `git diff --stat origin/main...HEAD` is `test_board_griller.py | 7 +++++--` (1 file), as
+  Deliverables, Blast radius and Changes say. Grade 1 fits (`pr-template.md`).
+- Summary, Human decisions, Known gaps: carried from 508a751 section 6: same head, same text and
+  sources (CI run log, `02-answers.md`, gate log). No `STALE` mark.
+- Local gates box: section 5 above ran `just check-changed origin/main` at 508a751 (257 passed);
+  `git range-diff 511b6e37..055f2778 912219fa..508a751f` gives `055f2778 = 508a751f`. The local
+  scenario is stated as not ended, not as passed.
+- Test plan and Evidence boxes: sections 1 and 2; `evidence/race-before-after.txt`.
+- Review box: `log CR-604`: "r1 approved at 511b6e3..., committed as 055f2778...", then "rebased
+  clean onto origin/main, 055f277 -> 508a751".
+- Verified box: `log CR-604`: `verdict result=VERIFIED head=508a751f...`.
+- CI box: `gh pr checks 617`: 8 of 8 pass (`just check` ubuntu, macos 1/2 and 2/2, windows 1/2 and
+  2/2; `eval-dry-run` ubuntu and windows; `scenario` ubuntu), run 48545421909.
+- The three `Wording:` lines of section 6 are applied in the posted body.
+
+VERIFIED

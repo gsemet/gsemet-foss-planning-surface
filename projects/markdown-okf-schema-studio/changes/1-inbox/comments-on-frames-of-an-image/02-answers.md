@@ -12,3 +12,4 @@ Short name: `image-comments`
 
 Destination: running batch batch-14.
 Spec critic: yes (what the user sees, a stored format, several areas).
+- Owner (2026-12-10): precise targets cover images, and SVG inline or external ("Image et svg inline ou extérieur et code uniquement").
