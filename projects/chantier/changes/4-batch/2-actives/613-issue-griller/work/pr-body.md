@@ -18,7 +18,7 @@ owner: /chantier ... ──▶ forge hub ──▶ issue Griller (live claim)  �
 
 ## Blast radius
 
-Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host rows). It only acts for a project that turned `issues on`; a plain revert restores the previous behaviour, and the extra `issues` key in `issues.json` is ignored by older code that rewrites the file.
+Grade: 2. Changes shared code (watcher, `issues.json` writes, role data, host rows). It only acts for a project that turned `issues on`; a plain revert restores the previous behaviour, but the older code rewrites `issues.json` without the new `issues` entries, so claims, recorded sessions and budget raises are lost.
 
 ## Known gaps
 
