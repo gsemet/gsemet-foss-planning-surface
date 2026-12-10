@@ -1,0 +1,72 @@
+## Summary
+
+A study or an experiment is a change request whose result is a report, never a PR. Until now it went through the whole code flow (rounds, review, proof, ship), which is costly for work whose code is thrown away. This adds a study Driver of its own, and a read-only reviewer for its report.
+
+## Deliverables
+
+- A `kind: study` line in a specification, asked at the grill and recorded as the CR's kind when it joins a batch.
+- A **study Driver**: it works in a detached worktree of its own, writes `04-study-report.md` and hands back with `--no-pr`. No rounds, gate, ship, push or PR.
+- A **study reviewer**: when a study reads findings ready, the user is asked whether another model reviews the whole report, with each offered model's price.
+- `round`, `ship`, `gate`, `push` and `handback ready` without `--no-pr` are refused on a study with one line naming its way.
+
+```
+kind: study ─► joins as study ─► take: study Driver ─► 04-study-report.md ─► findings ready
+                                                              │
+                       review? (user picks a model or none) ◄─┘ ─► order accept ─► findings filed
+```
+
+## Blast radius
+
+Several features share the changed code (CR joining, stack ordering, hand-back, brief, host rows). A plain revert restores the previous behaviour; a batch already holding a study would need its kind handled by the reverted CLI.
+
+Grade: 2
+
+## Autonomous decisions
+
+- The study Driver's card also says to restore what it changed and delete what it added before `git worktree remove`, which refuses a dirty tree.
+- The study reviewer's card carries the standard worker `Shell:` line, required of every role.
+- The CR-folder lookup moved out of `brief.py` into `commands/brief_folder.py` to keep the file under the size limit.
+- Brief and help-topic size figures are raised to take the new text.
+
+## Known gaps
+
+- **UNVERIFIED:** no real run on a host. The start rows of the study Driver and the study reviewer are marked untested; the first study taken in a batch proves them.
+- No scenario step for a study: the refusals are covered by in-process tests.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- CLI: the kind is recorded at the join (`commands/joining.py`) and refused for a release or a fix; a study holds no place in a stack (`stacks.py`) while a CR listed `after` it still waits; the no-PR hand-back records no verdict or worktree warning for it.
+- Roles: `study-driver` and `study-reviewer` in `roles.yaml`, with their cards, agent files for both hosts, default model lists and host rows.
+- Cards: the grill, the specification writer, the Foreman, the Chief of Staff, the no-PR acceptance topic.
+- `AGENTS.md`: the two rules on model choice name the user's pick at a study's review ask.
+- Eval kit: the audit and role lists know the new roles.
+
+## Human decisions
+
+- The grill decides with the user that a CR is a study; the Foreman then starts the study Driver by itself.
+- The study Driver may code prototypes or mocks but does not follow the code flow; that code is thrown away and only the report stays.
+- The user is asked whether another model reviews the whole report, with each model's cost; the findings the user keeps are filed as change requests.
+- A CR declared `after` a study waits for it; only the stack's chain skips a study.
+
+## Impacts
+
+- A study reads findings ready with no "no verdict" qualifier.
+- The board's excerpt of a specification skips a `kind:` line.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates: None: the PR's CI is the pre-push gate
+- [ ] Evidence: in-process tests only; there is no previous behaviour to compare for a new role
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+CR-612, batch-35.

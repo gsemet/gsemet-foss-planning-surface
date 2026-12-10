@@ -1,0 +1,803 @@
+{
+ "later-footnote-para": {
+  "source": "x[^1]\n\n[^1]: First.\n\n    Second plain words here\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: First.\n\n    Second plain words here\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "later-footnote-img": {
+  "source": "x[^1]\n\n[^1]: First.\n\n    See ![alt](a.png) now\n",
+  "selected": "See",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: First.\n\n    See ![alt](a.png) now\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "later-footnote-url": {
+  "source": "x[^1]\n\n[^1]: First.\n\n    See https://example.com/x now\n",
+  "selected": "now",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: First.\n\n    See https://example.com/x now\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "later-footnote-heading": {
+  "source": "x[^1]\n\n[^1]: First.\n\n    ## Head title\n",
+  "selected": "title",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: First.\n\n    ## Head title\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "later-deflist-para": {
+  "source": "Term\n: First.\n\n    Second plain words here\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\nTerm\n: First.\n\n    Second plain words here\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Term",
+   "First.",
+   "Second plain words here"
+  ],
+  "badges": 0
+ },
+ "later-deflist-heading": {
+  "source": "Term\n: First.\n\n    ## Head title\n",
+  "selected": "title",
+  "written": "<!-- COMMENT:t_1:start -->\nTerm\n: First.\n\n    ## Head title\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Term",
+   "First.",
+   "Head title"
+  ],
+  "badges": 0
+ },
+ "later-footnote-table": {
+  "source": "x[^1]\n\n[^1]: First.\n\n    | cell words | y |\n    | --- | --- |\n    | a | b |\n",
+  "selected": "words",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: First.\n\n    | cell words | y |\n    | --- | --- |\n    | a | b |\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "footnote-second-word": {
+  "source": "x[^1]\n\n[^1]: The first note.\n",
+  "selected": "first",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "footnote-last-word": {
+  "source": "x[^1]\n\n[^1]: The first note.\n",
+  "selected": "note",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "footnote-from-first-char": {
+  "source": "x[^1]\n\n[^1]: The first note.\n",
+  "selected": "The",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "footnote-in-quote": {
+  "source": "> x[^1]\n>\n> [^1]: The first note.\n",
+  "selected": "first",
+  "written": "<!-- COMMENT:t_1:start -->\n> x[^1]\n>\n> [^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "x",
+   "1"
+  ],
+  "badges": 0
+ },
+ "footnote-in-alert": {
+  "source": "x[^1]\n\n> [!NOTE]\n> body\n>\n> [^1]: The first note.\n",
+  "selected": "first",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> body\n>\n> [^1]: The first note.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "body"
+  ],
+  "badges": 0
+ },
+ "tight-item-top": {
+  "source": "- first words here\n  and second line\n- two\n",
+  "selected": "second",
+  "written": "<!-- COMMENT:t_1:start -->\n- first words here\n  and second line\n- two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "first words here\nand second line",
+   "two"
+  ],
+  "badges": 0
+ },
+ "tight-item-quote": {
+  "source": "> - first words here\n>   and second line\n> - two\n",
+  "selected": "second",
+  "written": "<!-- COMMENT:t_1:start -->\n> - first words here\n>   and second line\n> - two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "first words here\nand second line",
+   "two"
+  ],
+  "badges": 0
+ },
+ "tight-item-first-line": {
+  "source": "- first words here\n  and second line\n- two\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n- first words here\n  and second line\n- two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "first words here\nand second line",
+   "two"
+  ],
+  "badges": 0
+ },
+ "bare-table": {
+  "source": "Alpha | Beta\n--- | ---\none | two\n",
+  "selected": "two",
+  "written": "<!-- COMMENT:t_1:start -->\nAlpha | Beta\n--- | ---\none | two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Alpha",
+   "Beta",
+   "one",
+   "two"
+  ],
+  "badges": 0
+ },
+ "quote-table": {
+  "source": "> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n",
+  "selected": "two",
+  "written": "<!-- COMMENT:t_1:start -->\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "alpha",
+   "bravo",
+   "one",
+   "two"
+  ],
+  "badges": 0
+ },
+ "alert-table": {
+  "source": "> [!NOTE]\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n",
+  "selected": "two",
+  "written": "<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "alpha",
+   "bravo",
+   "one",
+   "two"
+  ],
+  "badges": 0
+ },
+ "alert-table-header": {
+  "source": "> [!NOTE]\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n",
+  "selected": "bravo",
+  "written": "<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> | alpha | bravo |\n> | --- | --- |\n> | one | two |\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "alpha",
+   "bravo",
+   "one",
+   "two"
+  ],
+  "badges": 0
+ },
+ "math-top": {
+  "source": "plain words\n$$\nx = 1\n$$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\nplain words\n$$\nx = 1\n$$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-quote": {
+  "source": "> plain words\n> $$\n> x = 1\n> $$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n> plain words\n> $$\n> x = 1\n> $$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-note": {
+  "source": ":::{note}\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{note}\nplain words\n$$\nx = 1\n$$\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-warning": {
+  "source": ":::{warning}\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{warning}\nplain words\n$$\nx = 1\n$$\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-dropdown": {
+  "source": ":::{dropdown} Title\n:open:\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{dropdown} Title\n:open:\nplain words\n$$\nx = 1\n$$\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Title",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-deflist": {
+  "source": "Term\n: plain words\n  $$\n  x = 1\n  $$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\nTerm\n: plain words\n  $$\n  x = 1\n  $$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "Term",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-loose-list": {
+  "source": "- plain words\n  $$\n  x = 1\n  $$\n\n- two\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n- plain words\n  $$\n  x = 1\n  $$\n\n- two\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words\n",
+   "two"
+  ],
+  "badges": 0
+ },
+ "math-item-second-para": {
+  "source": "- one\n\n  plain words\n  $$\n  x = 1\n  $$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n- one\n\n  plain words\n  $$\n  x = 1\n  $$\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "one",
+   "plain words"
+  ],
+  "badges": 0
+ },
+ "math-tight-first": {
+  "source": "- words\n  $$\n  x = 1\n  $$\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n- words<!-- COMMENT:t_1:end -->\n  $$\n  x = 1\n  $$\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
+ },
+ "indented-heading": {
+  "source": "1. item\n\n    ## Head title\n",
+  "selected": "title",
+  "written": "<!-- COMMENT:t_1:start -->\n1. item\n\n    ## Head title\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "item",
+   "Head title"
+  ],
+  "badges": 0
+ },
+ "list-table-backslash": {
+  "source": ":::{list-table}\n* - plain words\n  - y\\\n:::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{list-table}\n* - plain words\n  - y\\\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words",
+   "y\\"
+  ],
+  "badges": 0
+ },
+ "list-table-backslash-dash": {
+  "source": "```{list-table}\n- - plain words\n  - y\\\n```\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n```{list-table}\n- - plain words\n  - y\\\n```\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words",
+   "y\\"
+  ],
+  "badges": 0
+ },
+ "target-in-item": {
+  "source": "- one\n\n  (tgt)=\n  alpha words\n",
+  "selected": "words",
+  "written": "- one\n\n  (tgt)=\n  alpha <!-- COMMENT:t_1:start -->words<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
+ },
+ "bs-before-raw-para": {
+  "source": "some plain words here\\\n<div>raw</div>\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\nsome plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "bs-before-raw-heading": {
+  "source": "## some plain words here\\\n<div>raw</div>\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n## some plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "bs-before-raw-item": {
+  "source": "- some plain words here\\\n<div>raw</div>\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n- some plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "bs-end-of-doc": {
+  "source": "some plain words here\\\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\nsome plain words here\\\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "some plain words here\\"
+  ],
+  "badges": 0
+ },
+ "older-token-footnote": {
+  "source": "x[^1]\n\n[^1]: Word.\n",
+  "selected": "Word",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n[^1]: Word.\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "older-tag-line": {
+  "source": "<img src=\"a.png\">\ncaption words\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n\n<img src=\"a.png\">\ncaption words\n\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "<img>",
+   "caption words"
+  ],
+  "badges": 0
+ },
+ "older-raw-html": {
+  "source": "<div>hello world</div>\n",
+  "selected": "world",
+  "written": "<!-- COMMENT:t_1:start -->\n<div>hello world</div>\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "older-listtable-note": {
+  "source": "::::{note}\n:::{list-table}\n* - plain words\n  - y\n:::\n::::\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{note}\n:::{list-table}\n* - plain words\n  - y\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "plain words",
+   "y"
+  ],
+  "badges": 0
+ },
+ "older-html-table": {
+  "source": "<table>\n<tr><td>cell words</td></tr>\n</table>\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n<table>\n<tr><td>cell words</td></tr>\n</table>\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "older-glued-url": {
+  "source": "See ab_https://example.com/x now\n",
+  "selected": "https://example.com/x",
+  "written": "See ab<!-- COMMENT:t_1:start -->_https://example.com/x<!-- COMMENT:t_1:end --> now\n\n",
+  "highlight": [
+   "_https://example.com/x"
+  ],
+  "badges": 0
+ },
+ "older-after-backslash": {
+  "source": "- one\\\n- two words\n",
+  "selected": "two",
+  "written": "- one<!-- COMMENT:t_1:start -->\\\n- two<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "\\",
+   "two"
+  ],
+  "badges": 0
+ },
+ "older-backtick-note": {
+  "source": "```{note}\nSee <img src=\"a.png\"> now words\n```\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n```{note}\nSee <img src=\"a.png\"> now words\n```\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "See ",
+   "<img>",
+   " now words"
+  ],
+  "badges": 0
+ },
+ "also-url-in-link-text": {
+  "source": "[https://e.org/path/page docs](b.md)\n",
+  "selected": "path",
+  "written": "[https://e.org/<!-- COMMENT:t_1:start -->path<!-- COMMENT:t_1:end -->/page docs](b.md)\n\n",
+  "highlight": [
+   "path"
+  ],
+  "badges": 0
+ },
+ "also-shortcut-ref": {
+  "source": "see [https://e.org/x] now\n\n[https://e.org/x]: https://e.org/y\n",
+  "selected": "e.org",
+  "written": "<!-- COMMENT:t_1:start -->\nsee [https://e.org/x] now\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "see ",
+   "https://e.org/x",
+   " now"
+  ],
+  "badges": 0
+ },
+ "img-note-html-comment-above": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   143.83,
+   159.44
+  ]
+ },
+ "img-note-math-above": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n$$\nx = 1\n$$\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\nx = 1\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n$$\nx = 1\n$$\n<img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   172.95
+  ]
+ },
+ "img-note-linkdef-2line-above": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n[l]:\nb.md\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   136.56
+  ]
+ },
+ "img-note-linkdef-title-below-above": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n[l]: b.md\n\"title\"\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n[l]: b.md\n\"title\"\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   136.56
+  ]
+ },
+ "img-note-linkdef-2line-after": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n\n[l]:\nb.md\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n[l]:\nb.md\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   136.56
+  ]
+ },
+ "img-note-footdef-2line-above": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n[^1]: first\n    second\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n[^1]: first\n    second\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   122.56
+  ]
+ },
+ "img-note-footdef-2line-right-above": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n[^1]: first\n    second\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\nAfter.\n\nFootnotes\nfirst second ",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n[^1]: first\n    second\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first"
+  ],
+  "badges": 0,
+  "height": [
+   84.56,
+   84.56
+  ]
+ },
+ "img-note-footdef-2line-after": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n\n[^1]: first\n    second\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n[^1]: first\n    second\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   136.56
+  ]
+ },
+ "img-note-index-after": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n\n```{index} term\n```\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n```{index} term\n```\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   136.56
+  ]
+ },
+ "img-note-plain": {
+  "source": "x[^1]\n\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nwords first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   122.56
+  ]
+ },
+ "img-alert-html-comment-above": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> <!-- c -->\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> <!-- c -->\n> <img src=\"a.png\" alt=\"alt text\">\n> <!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   130.64,
+   146.25
+  ]
+ },
+ "img-alert-math-above": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> $$\n> x = 1\n> $$\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\nx = 1\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> $$\n> x = 1\n> $$\n> <img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   144.16,
+   159.77
+  ]
+ },
+ "img-alert-linkdef-2line-above": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> [l]:\n> b.md\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> [l]:\n> b.md\n> <img src=\"a.png\" alt=\"alt text\">\n> <!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   123.38
+  ]
+ },
+ "img-alert-linkdef-title-below-above": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> [l]: b.md\n> \"title\"\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> [l]: b.md\n> \"title\"\n> <img src=\"a.png\" alt=\"alt text\">\n> <!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   123.38
+  ]
+ },
+ "img-alert-linkdef-2line-after": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n>\n> [l]:\n> b.md\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n> <!-- COMMENT:t_1:end -->\n>\n> [l]:\n> b.md\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   123.38
+  ]
+ },
+ "img-alert-footdef-2line-above": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> [^1]: first\n>     second\n>\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> words first\n>\n> [^1]: first\n>     second\n>\n> <img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   109.38
+  ]
+ },
+ "img-alert-footdef-2line-right-above": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> [^1]: first\n>     second\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\nAfter.\n\nFootnotes\nfirst second ",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> words first\n>\n> [^1]: first\n>     second\n> <img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first"
+  ],
+  "badges": 0,
+  "height": [
+   71.38,
+   71.38
+  ]
+ },
+ "img-alert-footdef-2line-after": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n>\n> [^1]: first\n>     second\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n> <!-- COMMENT:t_1:end -->\n>\n> [^1]: first\n>     second\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   123.38
+  ]
+ },
+ "img-alert-index-after": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n>\n> ```{index} term\n> ```\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]<!-- COMMENT:t_1:start -->\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n> <!-- COMMENT:t_1:end -->\n>\n> ```{index} term\n> ```\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   123.38
+  ]
+ },
+ "img-alert-plain": {
+  "source": "x[^1]\n\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "words first\n\n",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> words first\n>\n> <img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   107.77,
+   109.38
+  ]
+ },
+ "img-warning-comment-above": {
+  "source": ":::{warning}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{warning}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   143.83,
+   159.44
+  ]
+ },
+ "img-dropdown-comment-above": {
+  "source": ":::{dropdown} T\n:open:\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{dropdown} T\n:open:\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   136.83,
+   152.44
+  ]
+ },
+ "img-admonition-comment-above": {
+  "source": ":::{admonition} T\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": ":::{admonition} T<!-- COMMENT:t_1:start -->\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   143.83,
+   159.44
+  ]
+ },
+ "img-tab-comment-above": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n::::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n::::\n\n",
+  "highlight": [
+   "A",
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   140.27,
+   155.88
+  ]
+ },
+ "img-card-body-comment-above": {
+  "source": ":::{card} T\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{card} T\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   135.44,
+   151.05
+  ]
+ },
+ "img-card-header-comment-above": {
+  "source": ":::{card}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n^^^\nbody\n:::\n\nAfter.\n",
+  "selected": "words first\n\ncomment\n",
+  "written": "<!-- COMMENT:t_1:start -->\n:::{card}\nwords first\n\n<!-- c -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n^^^\nbody\n:::\n\n",
+  "highlight": [
+   "words first",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   137.14,
+   152.75
+  ]
+ },
+ "img-only-note": {
+  "source": ":::{note}\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\nAfter.\n",
+  "selected": "",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ },
+ "img-only-alert": {
+  "source": "> [!NOTE]\n> <img src=\"a.png\" alt=\"alt text\">\n\nAfter.\n",
+  "selected": "",
+  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+ }
+}

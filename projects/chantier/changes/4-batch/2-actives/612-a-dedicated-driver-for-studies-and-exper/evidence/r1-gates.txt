@@ -1,0 +1,9 @@
+$ just check-changed origin/main
+2042 passed, 1 skipped in 212.43s (0:03:32)
+release-notes: docs/release-notes/2026-12-10-v0.17.0/release-notes.md ok
+
+$ pytest (35 unselected test files that read cards or data)
+733 passed in 78.26s (0:01:18)
+
+$ python scripts/roles_check.py
+roles: 20 roles, 17 wrappers on 2 hosts agree
