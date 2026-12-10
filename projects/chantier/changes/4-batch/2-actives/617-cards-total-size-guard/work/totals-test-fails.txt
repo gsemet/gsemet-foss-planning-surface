@@ -1,0 +1,8 @@
+== the copy as it is: exit 0
+1 passed, 26 deselected in 3.04s
+== topics/lease.md grown by 28 bytes, one past the topics figure 359300: exit 1
+skills\chantier\scripts\cli\tests\test_help_topics.py:206: in test_the_cards_stay_within_their_totals
+E   AssertionError: references/topics: 359,301 bytes, past its figure 359,300: raise the figure in this PR, or remove as much text elsewhere
+E     references: 669,805 bytes, past its figure 669,800: raise the figure in this PR, or remove as much text elsewhere
+E   assert not ['references/topics: 359,301 bytes, past its figure 359,300: raise the figure in this PR, or remove as much text elsew...', 'references: 669,805 bytes, past its figure 669,800: raise the figure in this PR, or remove as much text elsewhere']
+1 failed, 26 deselected in 6.07s

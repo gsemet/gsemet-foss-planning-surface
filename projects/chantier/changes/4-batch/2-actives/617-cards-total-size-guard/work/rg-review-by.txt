@@ -1,0 +1,2 @@
+$ rg review_by skills/
+exit 1
