@@ -64,12 +64,24 @@ setting a target is the next change request.
 20. code-comments-Q12: two change requests stacked in batch-14; this one is the format, creation,
     finding again, the highlight and "Target not found".
 21. Settled by the Chief of Staff: the `block` rank counts only the blocks that can take a code
-    target: fenced code (backtick or tilde), indented code and `{code-block}`; never diagram fences,
-    math or `{literalinclude}`.
+    target: fenced code (backtick or tilde), indented code and the code directives of answer 26;
+    never diagram fences, math or `{literalinclude}`.
 22. Settled by the Chief of Staff: the page has no read-only state, so no page test of one; the host
     refuses a write to a read-only file as today.
 23. Scope: part (1) of answer 20 only. Moving or setting a target is removed from this
     specification.
+24. Settled by the Chief of Staff: the "or moves its target" sentence of answer 19 belongs to
+    `move-a-code-comment-target`, not here.
+25. Settled by the Chief of Staff: included content and raw HTML `<pre><code>` offer no Comment
+    button, as today (`SKIP`, `SwRS-MDOKFSTUDIO-REVIEW-038`).
+26. Settled by the Chief of Staff: every directive the preview renders as a highlighted code block
+    from the document's own source takes a code target and counts in the `block` rank. Checked in
+    the code: `{code}`, `{code-block}` and `{sourcecode}` (one directive of `myst-directives`, its
+    two aliases) and `{code-cell}` (its input; the output placeholder is not code) all render as a
+    `code` node, highlighted with `.myst-code-line` spans (`test/core/render/mystFeatures.test.ts`).
+27. Settled by the Chief of Staff: the 10 000 limit of answer 18 is on the selected passage, not on
+    the block, in the unit `MAX_BODY_LENGTH` uses today: the JavaScript string length, that is
+    UTF-16 code units.
 
 What CR-543 (`comment-threads-in-file`) settled still holds unless this specification says
 otherwise: the `COMMENT` format, the states and orphan reasons, the writes through the editor buffer
@@ -108,19 +120,22 @@ Should this round the result?
   version older than this change, which therefore shows the thread orphaned and never rewrites it
   (answer 9).
 - **`block`**: the 1-based rank, in source order, of the code block among the blocks between the
-  thread's two markers that can take a code target: fenced code (backtick or tilde), indented code
-  and `{code-block}` (answer 21). Diagram fences, math and `{literalinclude}` are not counted. It is
+  thread's two markers that can take a code target: fenced code (backtick or tilde), indented code,
+  `{code}`, `{code-block}`, `{sourcecode}` and `{code-cell}` (answers 21 and 26). Diagram fences,
+  math and `{literalinclude}` are not counted. It is
   `1` when the markers wrap one code block; it matters when the markers widen to a top-level
   container (an admonition, a list, a quote) that holds several code blocks.
 - **`start`** and **`end`**: `line:column` of the first and of the last selected character, both
   included, 1-based, counted in the block's content as the preview shows it: the lines between the
-  fences (or of an indented block, or of a `{code-block}` body), without the container's indentation
+  fences (or of an indented block, or of a code directive's body), without the container's indentation
   or `>` prefixes and without the fence and option lines. A column counts Unicode code points, so
   an agent counting characters gets the same number as the Studio. A target spans one or several
   lines; a line break inside it is part of the passage.
 - **Body**: the exact selected text, escaped as a message body (`&amp;`, `&lt;`, `&gt;`), lines
-  joined by the document's line ending. It is what finds the passage again. It holds 1 to 10 000
-  characters (`MAX_BODY_LENGTH` of `src/core/comments/commentModel.ts`).
+  joined by the document's line ending. It is what finds the passage again. Its unescaped text has a
+  length of 1 to 10 000 in the unit of `MAX_BODY_LENGTH` (`src/core/comments/commentModel.ts`): the
+  JavaScript string length, UTF-16 code units (answer 27). Columns count code points; the limit
+  counts code units, as every comment body does today.
 - **At most one** `<target>` per thread for kind `code` (answer 5: "the exact passage"). A thread
   block with no `<target>` is a whole-block thread, as today.
 - **Several threads on one code block** (answer 1, "le ou les thread"): each thread has its own pair
@@ -162,16 +177,20 @@ with its reason as today; its target is not resolved.
 - `commentCompose.ts`: a non-collapsed selection whose two ends are inside the content of the same
   code block (`pre > code`, its `.myst-code-line` spans of `src/core/render/highlight.ts`) offers the
   Comment button and Cmd/Ctrl+Alt+M. The page sends the block's rank (answer 21) and the selected
-  passage as `line:column` positions in the block's text, with the text itself (each
-  `.myst-code-line` carries its text and its newline, so the text of the block is its source text).
-  Line numbers and the filename label are not part of the text. A selection that starts or ends
-  outside the code block behaves as today.
-- A selection inside a code block longer than 10 000 characters offers no Comment button and no
-  shortcut action (answer 18).
+  passage as `line:column` positions in the block's text, with the text itself. Positions are read
+  from the text of the `code` element, with or without `.myst-code-line` spans: a block of two lines
+  or more, or with a known language, has one span per line carrying its text and its newline
+  (`wrapCodeLines` of `highlight.ts`); a one-line block of an unknown language keeps its plain text
+  and has none. Either way the text of the `code` element is the block's source text. Line numbers
+  and the filename label are not part of the text. A selection that starts or ends outside the code
+  block behaves as today.
+- A selected passage in a code block longer than 10 000 (UTF-16 code units, answer 27) offers no
+  Comment button and no shortcut action, whatever the block's own length (answer 18).
 - Not offered: in a diagram fence (`mermaid`, PlantUML, Vega and the other diagram figures, the
-  diagram change request), in math, in `{literalinclude}` output (its text is in another file), in an
-  open block editor, with `preview.showComments` off. These keep today's behaviour. The page has no
-  read-only state (answer 22): a create on a read-only file is refused by the host as today.
+  diagram change request), in math, in `{literalinclude}` output (its text is in another file), in
+  included content and raw HTML `<pre><code>` (answer 25: `SKIP`, `REVIEW-038`), in an open block
+  editor, with `preview.showComments` off. These keep today's behaviour. The page has no read-only
+  state (answer 22): a create on a read-only file is refused by the host as today.
 - `commentPlan.ts` and `commentPlacements.ts`: a thread with a found target highlights exactly the
   target's characters inside the code, across token spans and lines, without changing the code's
   text content (copy button, find, Copy as Markdown read the same text). In a container, only the
@@ -183,14 +202,17 @@ with its reason as today; its target is not resolved.
   the line "Target not found: the commented passage is no longer in this code block." above the
   messages (answer 12). It is not listed in the Orphaned comments box: the thread is anchored on its
   block.
-- CR-586 (`comment-highlight-exact-placement`, batch-14) also changes `commentPlacements.ts`: the
-  coder rebases on it if it merges first.
+- Overlaps in batch-14: CR-586 (`comment-highlight-exact-placement`) changes
+  `src/core/comments/inFilePlacement.ts`, `docs/user/review-comments.md`, the writing skill's
+  `references/examples.md` and `SwRS-MDOKFSTUDIO-REVIEW-226`; it may also touch the page modules
+  above. CR-587 changes `skills/review/SKILL.md` and `test/build/test_review_skill.py`. Whichever
+  merges first, this change rebases on it.
 
 ### Host (`src/session/features/comments.ts`, `documentComments.ts`)
 
 - The create message carries the code target; `src/core/protocol/pageToHost.ts` validates it
-  (positions, rank, text of 1 to 10 000 characters) and drops a malformed one, as for the other
-  comment messages (`REVIEW-069`).
+  (positions, rank, text of length 1 to 10 000 by `MAX_BODY_LENGTH`) and drops a malformed one, as
+  for the other comment messages (`REVIEW-054`; `REVIEW-069` is deprecated).
 - Create writes the block markers around the top-level block that holds the code block (today's
   widening), the thread block with its `<target>` and the first message, in one edit list, one undo
   step, through the existing path. Before writing, the host checks that the text at the sent
@@ -241,8 +263,8 @@ change") first.
   requirements" says, the PR body lists it under "Approved requirements changed", and the owner's
   review is requested.
 - SwRS to update, markers moved with the code: `REVIEW-038` (Comment button over code, not over
-  10 000 characters), `-049` (the passage and target sent), `-069` (validation of the create
-  message), `-225` (the `<target>` element read), `-226` (code blocks: markers around the whole
+  10 000 in the passage; included content and raw HTML code still none), `-049` (the passage and
+  target sent), `-054` (validation of the create message; not the deprecated `-069`), `-225` (the `<target>` element read), `-226` (code blocks: markers around the whole
   block, target inside, code unchanged), `-227` (target states posted), `-228` (create with a target,
   one undo step), `-021` (a code highlight opens the popover), `-233` (the comment CLI lists the
   target and keeps it on reply, answer 17); every SwRS whose `@implements_req` sits in a touched
@@ -262,8 +284,9 @@ change") first.
   `SKILL.md` and an example in `references/examples.md` with a code target, rendered by the skill
   test (markers hidden, thread block not a chip, code unchanged).
 - Review skill: see "Review skill" above.
-- `.agents/glossary/common.md`: new terms "Target" (the precise part of a block a thread is about,
-  stored in its thread block) and "Target not found".
+- `.agents/glossary/common.md`: new terms "Comment target" (the precise part of a block a thread is
+  about, stored as `<target>` in its thread block) and "Comment target not found" (the state of a
+  thread whose target is no longer in its block). The UI text stays "Target not found".
 - `CHANGELOG.md` `## Unreleased`: one `feat` line ending with the CR reference
   (`CR-<number> code-comments`) and the PR.
 
@@ -283,16 +306,23 @@ such.
   found twice, none at `start`: the nearer one is used, on each side of the stored position; two at
   the same distance: the one after is used; not found when deleted and when the rank names no code
   block; the same text in another code block is never used; `block="2"` in an admonition holding two
-  code blocks; a mermaid fence and a math block between the markers are not counted by the rank.
+  code blocks; a mermaid fence, a math block and a `{literalinclude}` between the markers are not
+  counted by the rank, and a `{code}`, a `{sourcecode}` and a `{code-cell}` are.
+- **Shipped examples**: a check reads the `<target>` example of each of the two shipped files,
+  `docs/user/review-comments.md` and the writing skill's `references/examples.md`, at the head under
+  test, and asserts that its thread block is valid and its target found at its `start`.
 - **Edit plans** (core): create writes block markers around the code block (or its top-level
   container) and the thread block with its target, the code bytes unchanged, the rest of the
   document byte for byte the same, line ending kept.
 - **Render invariance**: the document rendered with the thread equals the document rendered without
   it, marker elements removed, for a fenced block, a tilde fence, an indented block, a
-  `{code-block}` directive, a code block in a list item and in an admonition.
+  `{code-block}`, a `{code}`, a `{sourcecode}` and a `{code-cell}` directive, a code block in a list
+  item and in an admonition.
 - **Page** (`test/page/modules/`): a selection inside a code block shows the Comment button and
-  posts the rank, positions and text; a selection in a mermaid fence does not; a selection over
-  10 000 characters in a code block does not; the highlight covers exactly the target characters
+  posts the rank, positions and text, in a multi-line highlighted block and in a one-line block of
+  an unknown language (no `.myst-code-line` span); a selection in a mermaid fence, in included
+  content and in a raw HTML `<pre><code>` does not; a selected passage over 10 000 code units does
+  not, and one of 10 000 in a longer block does; the highlight covers exactly the target characters
   across two token spans and two lines, and the block's `textContent` is unchanged; in an admonition,
   only the target is highlighted; a not-found thread shows the badge on its code block and the
   mention in the popover, not an Orphaned entry.

@@ -265,7 +265,4 @@ broken input (a thread block that is not valid), named as such.
 
 ## Questions for the Chief of Staff
 
-1. **Other containers.** Answer 27 names lists and admonitions. Part (1) also widens the markers
-   to a quote (`>`) and to other directives that hold a code block (a card, a tab, a figure).
-   The specification treats them the same way: grips only when the markers wrap the code block
-   itself, "Set target" otherwise. Confirm, or name the containers that should keep grips?
+None. Settled: every container holding a code block is treated like lists and admonitions.

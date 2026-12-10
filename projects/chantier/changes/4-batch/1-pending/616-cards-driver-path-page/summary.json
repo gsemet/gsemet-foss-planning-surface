@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "One page for the CR Driver's path",
+  "summary": "Specified: the seven Driver path topics become one page, cr-path (about 6 KB, under 7,000 bytes), with the commit rule in a small commits page; each protective line given a new home and pinned by a test. Open: whether the CLI names the page (Q1), reread after compaction (Q2).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "79c58e84da2c96a29367156ea7268ddd8cdad41367d11f9cef7a9020ef239228",
+    "03-change-spec.md": "8be456efccc0bcf722cc81d080a171300f0d026ea604310c8ce2f12525f627c3",
+    "intake/fable-recheck.md": "42af4bab404796ff399006917794ee22398232344833f6af9edfc1a67e65990c",
+    "intake/request.md": "85c9a88598f50c54964976be92ecc580dd75a51386588b63d7d5db647a14bbe4"
+  },
+  "summarized": "2026-12-10T12:01:57Z"
+}

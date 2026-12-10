@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "An isolated Griller starts the surface server with its own watcher",
+  "summary": "Specified: an isolated Griller's seatless watcher (watch --no-seat) starts the server only at a covered start; no offer with the writer stopped; it wakes only on writer problems, the take-over and its end; a Chief of Staff's watcher or serve --seat takes it over. After CR 610. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "d88932697196f25f0f0586004a0a2ad5a56a37225a701c1253273c9915e41559",
+    "03-change-spec.md": "20ff32ff3e2b93c6b2291eb48c8adb9d88b39453e2e66360c662aad018be7a4d",
+    "intake/critic-findings.md": "64ed12b8369f2c5582ef0f524000e4a88097b962165ccaf3fa464612d9602c2e",
+    "intake/first-part-spec-before-split.md": "adcc15798c6a242f639a3eb92faee019c54cf77717d8953be39d5dfd90911770",
+    "intake/request.md": "6df7387636147d68a1b90eba72343cd872dfded23c875642576d06b3a15f7918"
+  },
+  "summarized": "2026-12-10T12:03:51Z"
+}

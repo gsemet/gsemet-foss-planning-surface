@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Comment an exact passage inside a code block",
-  "summary": "Specified, part 1 of 2: comment a code passage to the character; markers around the block, a <target> names it; nearest occurrence if moved (tie: after); highlight only the target; Target not found on badge and popover; comment.py lists targets. Grips and Set target: move-a-code-comment-target.",
+  "summary": "Specified, part 1 of 2: comment a code passage to the character in fences, indented code and {code}/{code-block}/{sourcecode}/{code-cell}; markers around the block, a <target> names it; nearest occurrence if moved (tie: after); Target not found on badge and popover. Grips, Set target: next CR.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "f4c053c1a026276e9dba7241432505bfd9891ad51c0f5301dcda064be0ed5ad9",
-    "03-change-spec.md": "01fe3fb29ce2111247a6fbea4d441669a1ebbfdebeb57839cca845fb3b59f0f3",
+    "02-answers.md": "eb812c632a4eff0ee6ee5ab6e2e0bf434f0241326f2ce9e9491107ff0b7f196e",
+    "03-change-spec.md": "8513034f7951f6c72b2b06c1ea2398130e49a276647ce45cce05ec597d9d11fd",
     "intake/request.md": "70b3fa0c99dffa24f05e183f9b3778ad99997f1b82778c7ef6bf98005939810d"
   },
-  "summarized": "2026-12-10T11:29:20Z"
+  "summarized": "2026-12-10T12:05:02Z"
 }

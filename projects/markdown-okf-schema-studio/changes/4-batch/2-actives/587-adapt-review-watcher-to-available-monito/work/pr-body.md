@@ -60,15 +60,24 @@ Grade: 1
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [ ] Local gates: `just check`, `just requirements-lint` and `just requirements-ids-check` passed on the
+      uncommitted change
 - [ ] Review
 - [ ] CI green
+
+## Human decisions
+
+- A `--stream` option, picked when the agent has a tool that wakes it on each output line; otherwise a
+  blocking shell call, never a background one.
+- A quiet delay of 3 s.
+- No marker line ends a report: each file's part starts at a `changed:` or `deleted:` line.
+- With `--stream` there is no timeout by default, and a passed `--timeout` applies.
+- A file that cannot be read is also said on stdout in the stream wait.
 
 ## Autonomous decisions
 
 Taken without the user:
 
-- A report ends with no marker line: each file's part starts at a `changed:` or `deleted:` line.
 - In the stream wait, a passed `--timeout` counts from the start, then again from each report.
 - No manual run on a host without a monitor tool is required for this pull request.
 
@@ -78,7 +87,6 @@ Taken without the user:
   yet.
 - In the stream wait, a deleted file re-created empty is reported as `changed:` with the line
   "(only the line endings changed)".
-
 - A manual run on a host with no monitor tool (for example Copilot) was not done: the one-shot wait is
   covered by the tests.
 
