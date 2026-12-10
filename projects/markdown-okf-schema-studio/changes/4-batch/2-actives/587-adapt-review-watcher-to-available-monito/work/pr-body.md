@@ -49,6 +49,11 @@ No visual change: only the agent skill and its watcher script change. A comment 
 after 3 s of quiet instead of 10 s. Without `--stream`, the watcher behaves as before apart from that
 delay.
 
+Tried by hand in a Claude Code session: the watcher run under `Monitor` with `--stream` reported two comments
+saved a minute apart, each 3 to 4 s after its save, from the same process, the second diff taken against the
+first report. The first report arrived in two notifications. The session then stopped the monitor. The skill's
+`/markdown-okf-schema-studio:review` command itself was not invoked.
+
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous behaviour. Only the `review`
@@ -84,8 +89,6 @@ Taken without the user:
 
 ## Known gaps
 
-- The manual run in Claude Code (`Monitor` with `--stream`, two comments, then leaving) has not been done
-  yet.
 - In the stream wait, a deleted file re-created empty is reported as `changed:` with the line
   "(only the line endings changed)".
 - A manual run on a host with no monitor tool (for example Copilot) was not done: the one-shot wait is
