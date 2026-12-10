@@ -311,7 +311,7 @@ def demo_flow(browser) -> None:
 F = "```"
 CASES: dict[str, tuple[str, str, str, int]] = {
   # name: (source, text naming the code element, passage, nth code element holding that text)
-  "lines": (f"{F}python\nalpha = 1\nbeta = alpha + 2\n\ngamma = beta\n{F}\n", "alpha = 1", "alpha + 2\n\ngamma", 0),
+  "lines": (f"One.\n\nTwo.\n\nThree.\n\nFour.\n\n{F}python\nalpha = 1\nbeta = alpha + 2\n\ngamma = beta\n{F}\n", "alpha = 1", "alpha + 2\n\ngamma", 0),
   "char": (f"{F}python\nalpha = 1 * 2\n{F}\n", "alpha = 1", "*", 0),
   "oneline": (f"{F}zzz\nrun beta gamma now\n{F}\n", "run beta", "beta gamma", 0),
   "nolang": (f"{F}\nrun beta gamma now\n{F}\n", "run beta", "beta gamma", 0),
@@ -341,13 +341,17 @@ CASES: dict[str, tuple[str, str, str, int]] = {
 }
 
 
+ONLY = [a[5:] for a in sys.argv if a.startswith("case:")]
+
+
 def constructs(browser) -> None:
   print("== every kind of code block: select, comment, host create, shown again")
-  for name, (source, *_rest) in CASES.items():
+  cases = {n: c for n, c in CASES.items() if not ONLY or n in ONLY}
+  for name, (source, *_rest) in cases.items():
     write(name, source)
-  pages = render(HEAD, RUN, list(CASES))
+  pages = render(HEAD, RUN, list(cases))
   sent: dict[str, tuple[str, str]] = {}
-  for name, (source, needle, passage, nth) in CASES.items():
+  for name, (source, needle, passage, nth) in cases.items():
     page = open_page(browser, pages[name, "light"])
     try:
       selected = drag(page, needle, passage, nth)

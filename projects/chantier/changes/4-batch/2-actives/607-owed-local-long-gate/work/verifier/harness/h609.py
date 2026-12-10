@@ -58,7 +58,7 @@ w.chantier("next", t, "--lease", n, expect=None, lease=False)
 h.say("the stack lease not confirmed (prepared state: its expiry set in the scratch record)")
 record = w.folder() / "batch.json"
 data = json.loads(record.read_text("utf-8"))
-data["stack_lease"]["expires"] = "2026-01-01T00:00:00+00:00"
+data["stack_lease"]["expires"] = "2026-01-01T00:00:00Z"
 record.write_text(json.dumps(data), "utf-8")
 w.chantier("next", "--epoch", 1)
 w.chantier("status", "--refresh", "--epoch", 1)

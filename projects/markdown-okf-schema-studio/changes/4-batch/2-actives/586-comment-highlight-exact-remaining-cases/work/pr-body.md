@@ -63,7 +63,7 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` passed at `fa2f8c4`; `just preflight` to run before ready
 - [x] Review at `fa2f8c4`
-- [ ] CI green
+- [x] CI green at `41ddfae`
 
 ## Internal references
 
