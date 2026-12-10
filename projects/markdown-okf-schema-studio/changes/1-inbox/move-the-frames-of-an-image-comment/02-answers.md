@@ -25,3 +25,11 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 - Scope here: only the second change request of image-comments-Q8 (moving, resizing, removing frames; frames on an existing whole-image thread).
 - image-comments-Q12 (from CR-590): **Inline SVG is in** (an `svg` fence and a raw `<svg>` block take frames); this replaces the earlier exclusion.
 - Settled by the Chief of Staff: eight grips per frame, drag the frame to move it, a remove control; the last frame has no remove control (as removing a target is out of scope for code); StRS-MDOKFSTUDIO-REVIEW-003 unchanged here; adding frames to a framed thread (up to 20) and replacing a not-found target are in.
+
+## Spec critic (2026-12-10), settled by the Chief of Staff
+
+- F2: only a thread with no target whose markers wrap that one picture and nothing else (picture alone, `{figure}`, `{image}`, `svg` block) can get frames; the host refuses the others (as CR-589 for code).
+- F3: on a picture the open thread can take frames on, a press never closes the popover and a drag adds a frame; elsewhere it is a press outside as today and draws nothing in that gesture.
+- F4: untouched frames are written exactly as stored; the host checks only the changed or new frame against the sent native size; a frame not drawn still counts.
+- F5: a frame shown smaller than 8 by 8 CSS pixels can be moved and removed; a resize can only grow it until 8 by 8.
+- Apply as written: F1: delete every "see question N", write each settled point as behaviour where it applies, name `picture="svg"` as CR-590's answers settle it.
