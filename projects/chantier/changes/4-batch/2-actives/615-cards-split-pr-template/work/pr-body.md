@@ -21,7 +21,7 @@ Grade: 1
 ## Autonomous decisions
 
 - The reviewer's pointer now says "the list's \"Blocking:\" line" where it said "the card's": the line is no longer on the page "card" meant.
-- The audit list stays in its own file, served by `chantier help pr-audit`; no `pr-body` alias (the specification writer's recommendation).
+- The audit list stays in its own file, served by `chantier help pr-audit`; no `pr-body` alias (the specification's recommended option).
 
 ## Known gaps
 
@@ -49,10 +49,10 @@ A project's own PR guideline now starts from the two files and ranks above both.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before and after
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `46c29c4`: None: the PR's CI is the pre-push gate
+- [x] Evidence: before at `ad127fd`, after at `46c29c4` (the sizes above)
+- [x] Review: approved at `46c29c4`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
