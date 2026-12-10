@@ -1,0 +1,91 @@
+copy: copy longer: source="- set {alpha\n  bravo} charlie\n- delta\n" sel=["alpha","bravo"]
+   base="- set {alpha"
+   head="alpha\n  bravo"
+copy: copy longer: source="- set {alpha\n  bravo} charlie\n- delta\n" sel=["bravo","charlie"]
+   base="- set {alpha"
+   head="bravo} charlie"
+copy: copy longer: source="- alpha\n  bravo\n  - charlie\n    delta\n" sel=["alpha","bravo"]
+   base="- alpha"
+   head="alpha\n  bravo"
+copy: copy longer: source="- alpha\n  bravo\n  - charlie\n    delta\n" sel=["charlie","delta"]
+   base="  - charlie"
+   head="charlie\n    delta"
+copy: copy longer: source="1. echo\n   foxtrot\n2. golf\n" sel=["echo","foxtrot"]
+   base="1. echo"
+   head="echo\n   foxtrot"
+copy: copy longer: source="- [ ] hotel\n  india juliet\n- [x] kilo\n" sel=["hotel","india"]
+   base="- [ ] hotel"
+   head="hotel\n  india"
+copy: copy longer: source="- [ ] hotel\n  india juliet\n- [x] kilo\n" sel=["india","juliet"]
+   base="- [ ] hotel"
+   head="india juliet"
+copy: copy longer: source="- juliet\nkilo lima\n- mike\n" sel=["juliet","kilo"]
+   base="- juliet"
+   head="juliet\nkilo"
+copy: copy longer: source="- juliet\nkilo lima\n- mike\n" sel=["kilo","lima"]
+   base="- juliet"
+   head="kilo lima"
+copy: copy longer: source="- *lima\n  mike* november\n- oscar\n" sel=["november","november"]
+   base="- *lima"
+   head="november"
+copy: copy longer: source="- *lima\n  mike* november\n- oscar\n" sel=["lima","mike"]
+   base="- *lima"
+   head="lima\n  mike"
+copy: copy longer: source="- *lima\n  mike* november\n- oscar\n" sel=["mike","november"]
+   base="- *lima"
+   head="mike* november"
+copy: copy longer: source="- [oscar\n  papa](b.md) quebec\n- romeo\n" sel=["oscar","papa"]
+   base="- [oscar"
+   head="oscar\n  papa"
+copy: copy longer: source="- [oscar\n  papa](b.md) quebec\n- romeo\n" sel=["papa","quebec"]
+   base="- [oscar"
+   head="papa](b.md) quebec"
+copy: copy longer: source="- ![romeo\n  sierra](a.png) tango uniform\n- victor\n" sel=["tango","uniform"]
+   base="- ![romeo"
+   head="tango uniform"
+copy: copy longer: source="- uniform[^1]\n  victor whisky\n\n[^1]: w\n" sel=["uniform","victor"]
+   base="- uniform[^1]"
+   head="uniform[^1]\n  victor"
+copy: copy longer: source="- xray  \n  yankee zulu\n- a1\n" sel=["xray","yankee"]
+   base="- xray  "
+   head="xray  \n  yankee"
+copy: copy longer: source="- xray  \n  yankee zulu\n- a1\n" sel=["yankee","zulu"]
+   base="- xray  "
+   head="yankee zulu"
+copy: copy longer: source="- xray  \n  yankee zulu\n- a1\n" sel=["xray","zulu"]
+   base="- xray  "
+   head="xray  \n  yankee zulu"
+copy: copy longer: source="- alpha\n  <br>\n  bravo\n- charlie\n" sel=["alpha","bravo"]
+   base="- alpha"
+   head="alpha\n  <br>\n  bravo"
+place: head leaves the selection outside: source="- alpha\n  <!-- bravo -->\n  charlie\n- delta\n" sel=["bravo","bravo"]
+   base="<!-- COMMENT:t_1:start -->\n- alpha\n  <!-- bravo -->\n  charlie\n- delta\n<!-- COMMENT:t_1:end -->\n\n"
+   head="<!-- COMMENT:t_1:start -->\n- alpha<!-- COMMENT:t_1:end -->\n  <!-- bravo -->\n  charlie\n- delta\n\n"
+place: head leaves the selection outside: source="- alpha\n  <!-- bravo -->\n  charlie\n- delta\n" sel=["bravo","charlie"]
+   base="<!-- COMMENT:t_1:start -->\n- alpha\n  <!-- bravo -->\n  charlie\n- delta\n<!-- COMMENT:t_1:end -->\n\n"
+   head="- alpha\n  <!-- bravo --><!-- COMMENT:t_1:start -->\n  charlie<!-- COMMENT:t_1:end -->\n- delta\n\n"
+copy: copy longer: source="- alpha $x$ bravo\n  ![c](a.png) delta\n- echo\n" sel=["bravo","delta"]
+   base="- alpha $x$ bravo"
+   head="bravo\n  ![c](a.png) delta"
+copy: copy longer: source="- alpha bravo\n  charlie delta\n  echo foxtrot\n- golf\n" sel=["bravo","charlie"]
+   base="- alpha bravo"
+   head="bravo\n  charlie"
+copy: copy longer: source="> - alpha bravo\n>   charlie delta\n> - echo\n" sel=["bravo","charlie"]
+   base="> - alpha bravo"
+   head="bravo\n>   charlie"
+copy: copy longer: source="- alpha\n  bravo $x +\n  y$ charlie\n- delta\n" sel=["alpha","bravo"]
+   base="- alpha"
+   head="alpha\n  bravo"
+copy: copy longer: source="- alpha\n  bravo $x +\n  y$ charlie\n- delta\n" sel=["bravo","charlie"]
+   base="- alpha"
+   head="bravo $x +\n  y$ charlie"
+copy: copy longer: source="- alpha `bravo\n  charlie` delta\n- echo\n" sel=["bravo","charlie"]
+   base="- alpha `bravo"
+   head="bravo\n  charlie"
+copy: copy longer: source="1. alpha\n   - bravo\n     charlie\n   delta\n" sel=["bravo","charlie"]
+   base="   - bravo"
+   head="bravo\n     charlie"
+copy: copy longer: source="1. alpha\n   - bravo\n     charlie\n   delta\n" sel=["charlie","delta"]
+   base="   - bravo"
+   head="charlie\n   delta"
+{"sources":96,"selections":691,"placedSame":392,"placedNarrower":261,"placedWorse":2,"copySame":428,"copyNarrower":235,"copyWorse":28}
