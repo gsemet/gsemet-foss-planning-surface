@@ -1,0 +1,64 @@
+## Summary
+
+A CR Driver read seven help pages of one ordinary path (rounds, ship, CI, closing, hand-back), several of them more than once. This change makes them one page, `help cr-path`, without what the CLI's own `next:` lines already say.
+
+## Deliverables
+
+- `help cr-path`: one page for workers and prompts, a round and its review steps, commit, push and PR, the closing and the ready hand-back. It is read once, before the first step; the CR Driver's card says so.
+- `help commits`: the commit-message rule, on its own short page, for the Stack Driver and the Release Driver. The CR Driver reads it as the second half of `cr-path`.
+- The seven old topic names are gone, with no alias.
+
+| Printed size (bytes) | Before | After |
+|---|---:|---:|
+| The path: seven pages, one read each | 16,387 | 10,658 (`cr-path`, commit rule included) |
+| `commits` alone | - | 569 |
+| CR Driver's start brief | 8,373 | 8,095 |
+
+## Blast radius
+
+Text of the plugin's cards and the tests that read them; one docstring. A plain `git revert` restores the previous pages.
+
+Grade: 2
+
+## Autonomous decisions
+
+- `topics/restart.md` pointed at `help closing`; it now names `help cr-path`.
+- Two repeats of the card were dropped from the page: "never `-A` or `.`" and "never your edit".
+- The list of step names `phase` records is now "Before any other".
+
+## Known gaps
+
+- `help cr-path` prints 10,658 bytes, above the 7,000-byte ceiling the change was planned with: keeping every protective rule does not fit under it. The test of that ceiling fails until the ceiling is decided.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `skills/chantier/references/topics/cr-path.md` and `commits.md` (new); seven pages deleted; `topics.json` updated.
+- Pointers updated in the Driver, Stack Driver and Release Driver cards, `concepts.md`, `restart.md`, `docs/protective-rules.md` and a docstring.
+- Tests pin one phrase per protective rule in the new pages; the scenario's closing check reads `cr-path.md`.
+
+## Human decisions
+
+- Do the remaining card cleanup now.
+- No CLI line names the new page: the Driver's card does. The card's compaction line is unchanged.
+
+## Impacts
+
+`help cr-ship`, `help closing` and the five other old names are now unknown topics.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+CR-616 (batch-35).

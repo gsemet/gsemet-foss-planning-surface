@@ -50,9 +50,9 @@ A project's own PR guideline now starts from the two files and ranks above both.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `46c29c4`: None: the PR's CI is the pre-push gate
-- [x] Evidence: before at `ad127fd`, after at `46c29c4` (the sizes above)
-- [x] Review: approved at `46c29c4`
+- [x] Local gates at `0539229`: `just check-changed` against the base branch, passed (281 tests)
+- [x] Evidence: before at `f2d87b8`, after at `0539229` (the sizes above)
+- [x] Review: approved at `0539229`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
