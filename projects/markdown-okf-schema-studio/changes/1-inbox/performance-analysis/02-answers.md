@@ -26,3 +26,7 @@ No existing CR asks for a performance analysis. Related items:
 10. perf-Q10: **Measurement tools.** Kept in the repository: the generator of complex documents and a manual command that replays the campaign. No new blocking threshold in CI.
 11. perf-Q11: **Report location.** In the repository under `docs/`, reviewed by a pull request, dated, not published on the site.
 12. perf-Q12: **Performance items already in the backlog.** They stay as they are. The report puts figures on them, re-checks the performance findings of the October review, and proposes for each to keep, close or raise it. No duplicate CR.
+13. perf-Q13: **Enough grilled?** Free answer, verbatim: "pour moi il faut qu l'on revoit plus ensemble COMMENT tu vas tester les perfs et lancer la CR d'exploration maintenant, dans le batch. attention d'utiliser le nouveau role (donc pas un worker)". So: the measurement method is grilled further; the CR then goes to the running batch; it is run by the new study role (a study CR, `kind: study`), not by a worker.
+14. Owner message, same day, verbatim: "rebase toi sur le code qui a evoluer en main et capture bien le sha1 pour ton rapport." The report names the exact commit measured. `main` is at `2a9a2de780ea74d7d439bf1f78394e45b49f9dd3` at the time of the grill (5 commits after `3701e616`).
+
+Destination: running batch batch-14.
