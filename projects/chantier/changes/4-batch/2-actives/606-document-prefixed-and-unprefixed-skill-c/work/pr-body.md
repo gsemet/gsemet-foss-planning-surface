@@ -57,7 +57,7 @@ No screenshot: only Markdown text changes.
 
 ## Blast radius
 
-One Markdown page; no code, skill, agent or CLI change.
+One Markdown page; no code, skill, agent or CLI change. A plain `git revert` restores the previous text.
 
 Grade: 1
 
@@ -68,7 +68,7 @@ Grade: 1
 
 ## Known gaps
 
-- Other documentation pages still write bare skill names in places (for instance `docs/use-cases-foreman.md`).
+- `docs/use-cases-foreman.md` still writes `/chief-of-staff` bare.
 - Only the Claude Code prefixed form, the T3 Code links and one GitHub Copilot session are described; how other hosts resolve a name clash is not stated.
 
 <details>
@@ -84,12 +84,12 @@ Readers see one written form for skill commands and learn why their host may sho
 
 ## Test plan
 
-- [ ] No behaviour change
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before and after quoted above
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] No behaviour change
+- [x] Local gates at `acba73e`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `912219f`, after at `acba73e`
+- [x] Review: approved at `acba73e`
+- [ ] Verified at `acba73e`
+- [ ] CI green at `acba73e`
 
 </details>
 
