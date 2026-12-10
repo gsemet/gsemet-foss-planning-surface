@@ -1,7 +1,7 @@
 # CR-613 before and after
 
-Before: 079d1a3ca16e07c5390543a1e5fc58befeac296b (merge base with origin/main).
-After: 6ccad22a5bd3da9d1fda97762f2937c92dca3453 (PR 637 head).
+Before: 1ee02132f6b0f56f7221fb0eba261fa1db677ba7 (the PR's base, CR-616's head).
+After: a80a694e640a8c466d348d1b9ad25d31dd34dff8 (PR 637 head).
 
 All captures are the real CLI on a made-up external planning surface with a `gh` stand-in
 (`../w.py`, steps in `../steps/`). No real repository, surface or issue. Paths read `C:/demo`.
@@ -17,7 +17,7 @@ No before pair (new behaviour only, the base has no such command): `claim`, `rel
 
 Reproduce, from `work/verifier/`:
 
-    git -C <checkout> worktree add --detach <cr-folder>/work/scratch/v/b 079d1a3ca16e07c5390543a1e5fc58befeac296b
+    git -C <checkout> worktree add --detach <cr-folder>/work/scratch/v/b 1ee02132f6b0f56f7221fb0eba261fa1db677ba7
     python w.py setup
     python w.py run steps/a-issues-on.json    (then b-claims.json, g.json, h.json)
 

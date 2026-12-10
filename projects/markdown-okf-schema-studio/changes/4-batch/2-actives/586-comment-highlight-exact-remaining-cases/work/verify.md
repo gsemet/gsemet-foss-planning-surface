@@ -17,7 +17,7 @@ PR's Known gaps, are left to a follow-up documentation change. What Known gaps l
 F1 and F2 are cleared (documented, and listed in Known gaps). The code fixes behave after the rebase
 onto CR-588, no regression was found, CI and preflight are green at the head, and the posted
 description holds. Three wording points and one documentation point are left, none changing the
-verdict.
+verdict. The three wording points were applied since: see claim 14.
 
 ## Claims
 
@@ -196,10 +196,31 @@ A real VS Code webview; GitHub's own rendering of the Markdown markers.
   definition (`[^1]: note`) it is highlighted exactly, at head and base (`V/cases-after-fn.js`).
   The limit is overstated, not hidden.
 
-## Wording
+## Description pass after the wording changes (claim 14)
 
-Wording: Deliverables: "exact, except, for a selection on the page, in the first paragraph of a definition in a definition list" -> "exact, except, for a selection on the page, in the first paragraph of a definition in a definition list, or in a tab item (display math in a tab item widens to the tab set, as before)"
-Wording: Known gaps: "words under a heading that opens a tight list item copy the heading with its list marker" -> "words under a heading that opens a tight list item, outside a note or an alert, copy the heading with its list marker"
-Wording: Test plan: "the code was reviewed before the rebase, and the conflict resolution at `8f7f7f1`" -> "the code was reviewed at `fa2f8c4`, before the rebase, and the conflict resolution at `8f7f7f1`"
+Judged SHA 8f7f7f133026f2401a60058add66fb4c09a641b6; only the posted description of PR 675.
+
+- Head: `git rev-parse HEAD` in the worktree and `gh pr view 675 --json headRefOid` -> `8f7f7f13`;
+  `git status --short` empty; the PR is a draft on `main`, `MERGEABLE`, title unchanged.
+- Posted body = `work/pr-body.md` (`git diff --no-index --ignore-space-at-eol` -> one trailing blank
+  line added by the fetch only).
+- Against the body judged in claim 13 (GitHub's `userContentEdits`, edit of 20:43:36Z;
+  `work/scratch/body-judged.md`, `body-posted.md`), `git diff --no-index --word-diff` -> three
+  changes, the three Wording lines of the previous pass, nothing else:
+  1. Deliverables, `$$` row: adds "or in a tab item (display math in a tab item widens to the tab
+     set, as before)". Proof: claim 5, `V/cases-tabmath.js` (head and base).
+  2. Known gaps bullet 3: adds "outside a note or an alert". Proof:
+     `node --import <worktree>/scripts/register-myst-patches.mjs V/probe-copy-alert.js <worktree> out`
+     -> `heading-item-top: off="- ## Title" on="- ## Title"`; `heading-item-note` and
+     `heading-item-alert-{note,tip,important,warning,caution}`: `off="words" on="- words"` (no
+     heading copied).
+  3. Test plan, Review: adds "at `fa2f8c4`". Proof: `log CR-586` "r6 inspector approved at
+     fa2f8c4168745c04e6b933351218d60282d16123".
+- GitHub's `body_html`: 9 sections (Summary to Internal references), 2 tables, 17 rows, 12 images
+  served, 6 boxes all checked, no fold, no STALE mark, no unrendered table row.
+- The 12 image attachments are the ones of claim 13 (no URL in the word diff): the look is carried
+  from 8f7f7f1: same immutable attachments, already opened at this head.
+- `gh pr checks 675`: checks, report, security, static, static-windows, viewer-graph, visual,
+  visual-2, visual-3, visual-4, visual-scope pass; the others skipping.
 
 VERIFIED
