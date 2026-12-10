@@ -50,12 +50,12 @@ The remaining limits are listed under "Known limits" in
 
 | Selection | Before | After |
 | --- | --- | --- |
-| Second item of a tight list | ![before](./verifier/evidence/before-tight-two-line-item.png) | ![after](./verifier/evidence/after-tight-two-line-item.png) |
-| Cell of a quoted table | ![before](./verifier/evidence/before-quoted-table.png) | ![after](./verifier/evidence/after-quoted-table.png) |
-| Word of a footnote definition | ![before](./verifier/evidence/before-footnote-words.png) | ![after](./verifier/evidence/after-footnote-words.png) |
-| Paragraph before `$$` math | ![before](./verifier/evidence/before-paragraph-before-math.png) | ![after](./verifier/evidence/after-paragraph-before-math.png) |
-| Indented heading | ![before](./verifier/evidence/before-indented-heading.png) | ![after](./verifier/evidence/after-indented-heading.png) |
-| Image closing a note, under an HTML comment (no more extra space) | ![before](./verifier/evidence/before-img-note-under-html-comment.png) | ![after](./verifier/evidence/after-img-note-under-html-comment.png) |
+| Second item of a tight list | ![before](https://github.com/user-attachments/assets/7b9aec5f-5f93-4ae3-89e2-494a21fb50f9) | ![after](https://github.com/user-attachments/assets/2f3ecb21-5472-4c97-ac42-dec657ca6fc6) |
+| Cell of a quoted table | ![before](https://github.com/user-attachments/assets/2a5dd154-e2e1-4d66-a09c-5a82f16e3e97) | ![after](https://github.com/user-attachments/assets/d85ac45f-d07b-4aff-ac64-c64881cd4b16) |
+| Word of a footnote definition | ![before](https://github.com/user-attachments/assets/444edb9a-1d5a-432f-9873-43381cc8a889) | ![after](https://github.com/user-attachments/assets/0fe9dd2f-3e66-48df-b909-9bf55b9278b5) |
+| Paragraph before `$$` math | ![before](https://github.com/user-attachments/assets/0dd093c2-399f-46cb-9dd4-c3f2f3c54a03) | ![after](https://github.com/user-attachments/assets/01fec417-e395-458a-bbfc-dc31ddf565a3) |
+| Indented heading | ![before](https://github.com/user-attachments/assets/85d4a493-efa3-48d5-82a4-403a66a6f08e) | ![after](https://github.com/user-attachments/assets/fa15d34f-d11c-4661-80e3-5b3827f919da) |
+| Image closing a note, under an HTML comment (no more extra space) | ![before](https://github.com/user-attachments/assets/a2b776d8-d36d-48a1-8917-a6b08e9ee286) | ![after](https://github.com/user-attachments/assets/9830d272-e861-43b5-9b07-8a4f1aec792f) |
 
 Comments created from now on are placed on the selected passage in the cases above. No change to the
 format of stored comments.
@@ -72,12 +72,13 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed at `fa2f8c4`; `just preflight` passed at `41ddfae` (on Windows: static and security stages)
-- [x] Review at `fa2f8c4`
-- [x] CI green at `41ddfae`
+- [x] Local gates: `just preflight`, which runs `just check`, passed at `8f7f7f1` (on Windows: static and security stages)
+- [x] Review: the code was reviewed before the rebase, and the conflict resolution at `8f7f7f1`; the documentation sentences listed in Known gaps were found imprecise and left as they are
+- [x] CI green at `8f7f7f1`
 
 ## Internal references
 
 - CR-586 comment-highlight-exact-remaining-cases
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+

@@ -1,0 +1,17 @@
+CHANGELOG.md
+docs/user/review-comments.md
+requirements/tiers/log.md
+requirements/tiers/swrs/block-editing/SwRS-MDOKFSTUDIO-BLOCK-273.md
+requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-054.md
+requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md
+skills/writing-for-markdown-okf-schema-studio/references/examples.md
+src/core/comments/inFilePlacement.ts
+src/core/mapping/rawCopy.ts
+src/core/mapping/rawCopyAlignment.ts
+src/core/mapping/rawCopyTree.ts
+src/core/render/mystRawHtml.ts
+src/core/syntax/blockQuoteRange.ts
+test/core/comments/inFilePlacement.test.ts
+test/core/mapping/rawCopy.test.ts
+test/core/render/commentMarkers.test.ts
+test/page/commentInContainerInChromium.test.ts
