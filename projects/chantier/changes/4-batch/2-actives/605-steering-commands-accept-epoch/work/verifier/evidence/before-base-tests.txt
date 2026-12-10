@@ -1,0 +1,9 @@
+FAILED skills/chantier/scripts/cli/tests/test_steering_epoch.py::test_an_epoch_is_optional_and_a_stale_one_is_refused[asks an ask]
+FAILED skills/chantier/scripts/cli/tests/test_steering_epoch.py::test_an_epoch_is_optional_and_a_stale_one_is_refused[note {cr} a note]
+FAILED skills/chantier/scripts/cli/tests/test_steering_epoch.py::test_an_epoch_is_optional_and_a_stale_one_is_refused[log {cr}]
+FAILED skills/chantier/scripts/cli/tests/test_steering_epoch.py::test_an_epoch_is_optional_and_a_stale_one_is_refused[handoff {cr}]
+FAILED skills/chantier/scripts/cli/tests/test_near_misses.py::test_normalize_rewrites_only_the_near_misses
+FAILED skills/chantier/scripts/cli/tests/test_steering_epoch.py::test_an_epoch_is_optional_and_a_stale_one_is_refused[asks]
+FAILED skills/chantier/scripts/cli/tests/test_near_misses.py::test_an_epoch_before_the_command_is_read_before_handoff_too
+FAILED skills/chantier/scripts/cli/tests/test_help_topics.py::test_every_topic_stays_within_its_figure
+8 failed, 58 passed in 16.35s

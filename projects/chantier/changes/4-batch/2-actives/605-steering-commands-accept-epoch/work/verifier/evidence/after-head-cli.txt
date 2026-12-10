@@ -1,0 +1,203 @@
+cli source: chantier/scripts/cli/src/chantier under skills
+setup: took CR-101 (1 of 2 slots held), lease 1 until 13:13:26
+foreman_epoch: 1
+
+== stale number (9, then 0)
+$ chantier note CR-101 a note --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier note CR-101 a note --epoch 0
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°0 of batch-01, which is now at Foreman n°1; stop now
+$ chantier log CR-101 --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier log CR-101 --epoch 0
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°0 of batch-01, which is now at Foreman n°1; stop now
+$ chantier handoff CR-101 --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier handoff CR-101 --epoch 0
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°0 of batch-01, which is now at Foreman n°1; stop now
+$ chantier asks --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier asks --epoch 0
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°0 of batch-01, which is now at Foreman n°1; stop now
+$ chantier asks an ask --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier asks an ask --epoch 0
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°0 of batch-01, which is now at Foreman n°1; stop now
+
+== stale number before the command name
+$ chantier --epoch 9 note CR-101 a note
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier --epoch 9 log CR-101
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier --epoch 9 handoff CR-101
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier --epoch 9 asks
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier --epoch 9 asks an ask
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier handoff CR-101 --log --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier --epoch 9 handoff CR-101 --log
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+
+== stale number with a live --lease (lease not renewed)
+$ chantier note CR-101 a note --lease 1 --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier log CR-101 --lease 1 --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier handoff CR-101 --lease 1 --epoch 9
+  exit 3; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+
+== right number
+$ chantier note CR-101 a note --epoch 1
+  exit 0; notes,asks (0, 0)->(1, 0); planning folder changed
+  | ok
+$ chantier log CR-101 --epoch 1
+  exit 0; notes,asks (1, 0)->(1, 0); planning folder unchanged
+  | 2026-12-10T13:03:25Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+$ chantier handoff CR-101 --epoch 1
+  exit 0; notes,asks (1, 0)->(1, 0); planning folder unchanged
+  | CR-101 "One" (change) working in batch batch-01 (parallel)
+$ chantier asks --epoch 1
+  exit 0; notes,asks (1, 0)->(1, 0); planning folder unchanged
+  | no unread ask
+$ chantier asks an ask --epoch 1
+  exit 0; notes,asks (1, 0)->(1, 1); planning folder changed
+  | [foreman→chief-of-staff] ask A-1: an ask
+
+== right number before the command name
+$ chantier --epoch 1 note CR-101 a note
+  exit 0; notes,asks (1, 1)->(2, 1); planning folder changed
+  | ok
+$ chantier --epoch 1 log CR-101
+  exit 0; notes,asks (2, 1)->(2, 1); planning folder unchanged
+  | 2026-12-10T13:03:25Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+$ chantier --epoch 1 handoff CR-101
+  exit 0; notes,asks (2, 1)->(2, 1); planning folder unchanged
+  | CR-101 "One" (change) working in batch batch-01 (parallel)
+$ chantier --epoch 1 asks
+  exit 0; notes,asks (2, 1)->(2, 1); planning folder unchanged
+  | A-1: an ask
+$ chantier --epoch 1 asks an ask
+  exit 0; notes,asks (2, 1)->(2, 2); planning folder changed
+  | [foreman→chief-of-staff] ask A-2: an ask
+
+== no number
+$ chantier note CR-101 a note
+  exit 0; notes,asks (2, 2)->(3, 2); planning folder changed
+  | ok
+$ chantier log CR-101
+  exit 0; notes,asks (3, 2)->(3, 2); planning folder unchanged
+  | 2026-12-10T13:03:25Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+$ chantier handoff CR-101
+  exit 0; notes,asks (3, 2)->(3, 2); planning folder unchanged
+  | CR-101 "One" (change) working in batch batch-01 (parallel)
+$ chantier asks
+  exit 0; notes,asks (3, 2)->(3, 2); planning folder unchanged
+  | A-1: an ask
+$ chantier asks an ask
+  exit 0; notes,asks (3, 2)->(3, 3); planning folder changed
+  | [foreman→chief-of-staff] ask A-3: an ask
+
+== right number with --lease; wrong lease with right number
+$ chantier note CR-101 a note --lease 1 --epoch 1
+  exit 0; notes,asks (3, 3)->(4, 3); planning folder changed
+  | ok
+$ chantier note CR-101 a note --lease 7 --epoch 1
+  exit 3; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | error: claim lost: CR-101 was taken again (lease 1) at 13:03; stop now: nothing recorded (`help lease`)
+$ chantier log CR-101 --lease 1 --epoch 1
+  exit 0; notes,asks (4, 3)->(4, 3); planning folder changed
+  | 2026-12-10T13:03:25Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+$ chantier log CR-101 --lease 7 --epoch 1
+  exit 3; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | error: claim lost: CR-101 was taken again (lease 1) at 13:03; stop now: nothing recorded (`help lease`)
+$ chantier handoff CR-101 --lease 1 --epoch 1
+  exit 0; notes,asks (4, 3)->(4, 3); planning folder changed
+  | CR-101 "One" (change) working in batch batch-01 (parallel)
+$ chantier handoff CR-101 --lease 7 --epoch 1
+  exit 3; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | error: claim lost: CR-101 was taken again (lease 1) at 13:03; stop now: nothing recorded (`help lease`)
+
+== other written forms of note and asks, stale then right
+$ chantier note CR-101 --draft <scratch>/head/p\draft.md --epoch 9
+  exit 3; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier asks --read A-1 --epoch 9
+  exit 3; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | error: stale Foreman: Foreman n°9 of batch-01, which is now at Foreman n°1; stop now
+$ chantier asks --read A-1 --epoch 1
+  exit 0; notes,asks (4, 3)->(4, 3); planning folder changed
+  | read 1
+
+== handoff --log folds to log and prints the CR's events
+$ chantier handoff CR-101 --log --epoch 1
+  exit 0; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | 2026-12-10T13:03:25Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+  | 2026-12-10T13:03:27Z foreman take lease=1
+  | 2026-12-10T13:03:38Z driver note note=a note
+  | 2026-12-10T13:03:42Z driver note note=a note
+  | 2026-12-10T13:03:46Z driver note note=a note
+  | 2026-12-10T13:03:49Z driver note note=a note
+  | 2026-12-10T13:03:50Z driver lease lease=1
+  | 2026-12-10T13:03:51Z driver lease lease=1
+$ chantier --epoch 1 handoff CR-101 --log
+  exit 0; notes,asks (4, 3)->(4, 3); planning folder unchanged
+  | 2026-12-10T13:03:25Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+  | 2026-12-10T13:03:27Z foreman take lease=1
+  | 2026-12-10T13:03:38Z driver note note=a note
+  | 2026-12-10T13:03:42Z driver note note=a note
+  | 2026-12-10T13:03:46Z driver note note=a note
+  | 2026-12-10T13:03:49Z driver note note=a note
+  | 2026-12-10T13:03:50Z driver lease lease=1
+  | 2026-12-10T13:03:51Z driver lease lease=1
+
+== same output with and without the right number (read-only commands)
+log CR-101: identical=True exit=0
+handoff CR-101: identical=True exit=0
+asks: identical=True exit=0
+
+== --help
+note --help exit 0:
+  | usage: chantier note [-h] [--batch BATCH] [--epoch EPOCH] [--draft DRAFT]
+  | --epoch EPOCH  the steering session's number in the batch (Foreman n°<n>):
+  | missing on a steering command exits 2, stale exits 3
+  | lease; a valid one renews it, a stale one exits 3 (`claim
+  | `--epoch N` before the command name
+log --help exit 0:
+  | usage: chantier log [-h] [--batch BATCH] [--epoch EPOCH] [--lease N] cr
+  | --epoch EPOCH  the steering session's number in the batch (Foreman n°<n>):
+  | missing on a steering command exits 2, stale exits 3
+  | --lease N      accepted on this command too: a valid one renews, a stale one
+  | `--epoch N` before the command name
+handoff --help exit 0:
+  | usage: chantier handoff [-h] [--batch BATCH] [--epoch EPOCH] [--lease N]
+  | --epoch EPOCH  the steering session's number in the batch (Foreman n°<n>):
+  | missing on a steering command exits 2, stale exits 3
+  | --lease N      accepted on this command too: a valid one renews, a stale one
+  | `--epoch N` before the command name
+asks --help exit 0:
+  | usage: chantier asks [-h] [--batch BATCH] [--epoch EPOCH] [--read A-k|all]
+  | --epoch EPOCH         the steering session's number in the batch (Foreman
+  | n°<n>): missing on a steering command exits 2, stale
+  | `--epoch N` before the command name

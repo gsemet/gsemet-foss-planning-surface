@@ -1,0 +1,220 @@
+cli source: chantier/scripts/cli/src/chantier under skills
+setup: took CR-101 (1 of 2 slots held), lease 1 until 13:14:03
+foreman_epoch: 1
+
+== stale number (9, then 0)
+$ chantier note CR-101 a note --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier note CR-101 a note --epoch 0
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 0
+$ chantier log CR-101 --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier log CR-101 --epoch 0
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 0
+$ chantier handoff CR-101 --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier handoff CR-101 --epoch 0
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 0
+$ chantier asks --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch
+$ chantier asks --epoch 0
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch
+$ chantier asks an ask --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier asks an ask --epoch 0
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 0
+
+== stale number before the command name
+$ chantier --epoch 9 note CR-101 a note
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '9' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 9 log CR-101
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '9' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 9 handoff CR-101
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '9' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 9 asks
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '9' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 9 asks an ask
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '9' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier handoff CR-101 --log --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier --epoch 9 handoff CR-101 --log
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '9' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+
+== stale number with a live --lease (lease not renewed)
+$ chantier note CR-101 a note --lease 1 --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier log CR-101 --lease 1 --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+$ chantier handoff CR-101 --lease 1 --epoch 9
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 9
+
+== right number
+$ chantier note CR-101 a note --epoch 1
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier log CR-101 --epoch 1
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier handoff CR-101 --epoch 1
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier asks --epoch 1
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch
+$ chantier asks an ask --epoch 1
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+
+== right number before the command name
+$ chantier --epoch 1 note CR-101 a note
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '1' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 1 log CR-101
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '1' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 1 handoff CR-101
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '1' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 1 asks
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '1' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+$ chantier --epoch 1 asks an ask
+  exit 2; notes,asks (0, 0)->(0, 0); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: argument <command>: invalid choice: '1' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+
+== no number
+$ chantier note CR-101 a note
+  exit 0; notes,asks (0, 0)->(1, 0); planning folder changed
+  | ok
+$ chantier log CR-101
+  exit 0; notes,asks (1, 0)->(1, 0); planning folder unchanged
+  | 2026-12-10T13:04:01Z chief-of-staff add title=One path=4-batch/1-pending/101-one origin=1-inbox/one
+$ chantier handoff CR-101
+  exit 0; notes,asks (1, 0)->(1, 0); planning folder unchanged
+  | CR-101 "One" (change) working in batch batch-01 (parallel)
+$ chantier asks
+  exit 0; notes,asks (1, 0)->(1, 0); planning folder unchanged
+  | no unread ask
+$ chantier asks an ask
+  exit 0; notes,asks (1, 0)->(1, 1); planning folder changed
+  | [foreman→chief-of-staff] ask A-1: an ask
+
+== right number with --lease; wrong lease with right number
+$ chantier note CR-101 a note --lease 1 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier note CR-101 a note --lease 7 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier log CR-101 --lease 1 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier log CR-101 --lease 7 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier handoff CR-101 --lease 1 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier handoff CR-101 --lease 7 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch 1
+
+== other written forms of note and asks, stale then right
+$ chantier note CR-101 --draft <scratch>/base/p\draft.md --epoch 9
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  |                 [--skill SKILL]
+  |                 <command> ...
+  | chantier: error: unrecognized arguments: --epoch
+$ chantier asks --read A-1 --epoch 9
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch
+$ chantier asks --read A-1 --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  | chantier: error: unrecognized arguments: --epoch
+
+== handoff --log folds to log and prints the CR's events
+$ chantier handoff CR-101 --log --epoch 1
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  |                 [--skill SKILL]
+  |                 <command> ...
+  | chantier: error: unrecognized arguments: --epoch 1
+$ chantier --epoch 1 handoff CR-101 --log
+  exit 2; notes,asks (1, 1)->(1, 1); planning folder unchanged
+  | usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+  |                 [--skill SKILL]
+  |                 <command> ...
+  | chantier: error: argument <command>: invalid choice: '1' (choose from 'preflight', 'init', 'file', 'triage', 'abandon', 'restore', 'open', 'order', 'park', 'foreman', 'seat', 'serve', 'webui', 'live',
+
+== same output with and without the right number (read-only commands)
+log CR-101: identical=False exit=0
+handoff CR-101: identical=False exit=0
+asks: identical=False exit=0
+
+== --help
+note --help exit 0:
+  | lease; a valid one renews it, a stale one exits 3 (`claim
+log --help exit 0:
+  | --lease N      accepted on this command too: a valid one renews, a stale one
+handoff --help exit 0:
+  | --lease N      accepted on this command too: a valid one renews, a stale one
+asks --help exit 0:

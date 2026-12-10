@@ -67,4 +67,21 @@ Read `scripts/install_t3code_skills.py` (`_remove` unlinks only a symlink that r
 
 No local `scenario` long gate was run: the project asks none of a docs-only change before its PR, and `status` reads `long gate owed: none`. If CR-606 ends as the top of a stack, the project's Windows run is owed then.
 
+## 9. Short pass: the description as posted now (boxes and CI sentence)
+
+Judged at acba73e9ce327c0ef970481bb3483cc6a82ae6c7. This replaces claim 7's remark that the Evidence, Verified and CI green boxes are unchecked: the body was posted again since. Claims 1 to 6 were not rerun.
+
+- `git rev-parse HEAD`, `gh pr view 618 --json headRefOid`: both acba73e9ce327c0ef970481bb3483cc6a82ae6c7; the PR's only commit.
+- `gh pr view 618 --json body | diff --strip-trailing-cr - work/pr-body.md`: one trailing blank line only.
+- Rendering (`gh api .../pulls/618`, `body_html`): headings, quotes, list, table, six task boxes and the fold render. No image.
+- Text against `git diff origin/main...HEAD`: passage, Install before and after, the two Use rows, Changes list, Blast radius and Autonomous decisions match the diff; nothing delivered is unmentioned. Decisions match `02-answers.md`. `STATUS.md` and the request name no issue ticket.
+- Known gaps: `git grep` shows the bare `/chief-of-staff` at `docs/use-cases-foreman.md:12`.
+- Box "No behaviour change" (checked): claim 1.
+- Box "Local gates at acba73e: None" (checked): the project's AGENTS.md makes the PR's CI the pre-push gate.
+- Box "Evidence: before at 912219f, after at acba73e" (checked): claim 7's script found both texts in `git show` of the two SHAs; 912219f is the base in `chantier log CR-606`'s verdict line.
+- Box "Review: approved at acba73e" (checked): `chantier log CR-606`: `r1 approved at 912219f..., committed as acba73e9`.
+- Box "Verified at acba73e" (checked): `chantier log CR-606`: `verdict result=VERIFIED head=acba73e9...`.
+- Box "CI green" (unchecked) and its sentence: `gh pr checks 618` at acba73e: `just check (macos-latest, 1/2) pending`; ubuntu, macos 2/2, windows 1/2 and 2/2, eval-dry-run (ubuntu, windows) and scenario all `pass`. The sentence is true.
+- No wording fault noted.
+
 VERIFIED
