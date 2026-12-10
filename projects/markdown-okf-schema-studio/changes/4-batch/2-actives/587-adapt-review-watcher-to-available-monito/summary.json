@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Review watcher: stream changes when the agent has a monitor tool",
+  "summary": "Specified: watch.py --stream (flushed report per quiet change, state kept, no marker, timeout only if passed, refusal also on stdout); skill picks stream wait with a per-line monitor tool, else blocking one-shot wait (no background); delay 3 s. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "49fc53a53b0ddddd8cd98c00106f99cea8b8808121379ca524c14194671fe0cc",
+    "03-change-spec.md": "fca35a5601c09cb7f0a048479382f45a256909c71d034097f722dafa91693302",
+    "intake/request.md": "9e11d6bfe4d1b1cabfe2dc58aec556ddd147a3cd395cd6ea013f20ad7207b30b"
+  },
+  "summarized": "2026-12-10T11:28:33Z"
+}

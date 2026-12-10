@@ -34,3 +34,4 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 21. Settled by the Chief of Staff: the `block` rank counts only the blocks that can take a code target (fenced, tilde and indented code, `{code-block}`), never diagram fences, math or `{literalinclude}`.
 22. Settled by the Chief of Staff: the page has no read-only state; no page test of one. The host refuses as today.
 23. Scope of this change request: part (1) of code-comments-Q12 only; moving or setting a target goes to move-a-code-comment-target, which stacks on this one. Remove it from this specification.
+24. Settled by the Chief of Staff: the StRS-MDOKFSTUDIO-REVIEW-003 sentence of answer 19 belongs to move-a-code-comment-target, not here.

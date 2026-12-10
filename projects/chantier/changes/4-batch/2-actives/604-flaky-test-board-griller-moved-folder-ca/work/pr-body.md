@@ -1,0 +1,47 @@
+## Summary
+
+The board Griller test for a folder moved by another session depended on timing: it failed once on windows-latest (CI run 48160927054, attempt 1) and passed on re-run. The stand-in host has about one move-check interval to finish its writes after the folder is renamed; on a slow runner the engine stopped it first, so the test's first assertion (the `confirm` file) failed. The engine behaves as specified; the defect is the test's race. The cause is read from the code and the CI log; no local run reproduced it without an added delay.
+
+## Deliverables
+
+The moved-folder test now lets the engine judge the move only once the stand-in has written its last file, whatever the runner's speed. The real check, the stop, the message and the cleanup are still what the test proves, and its assertions are unchanged.
+
+## Blast radius
+
+One test; no product code.
+
+Grade: 1
+
+## Known gaps
+
+- **UNVERIFIED:** the `just check` jobs on ubuntu, macOS and Windows.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+`skills/chantier/scripts/cli/tests/test_board_griller.py`: the test wraps `griller_files.has_moved` with `monkeypatch` so that it returns `False` until the stand-in's `confirm` file exists, then calls the real function.
+
+## Human decisions
+
+Find the cause of the flaky case on windows-latest and fix it.
+
+## Impacts
+
+None for users; developers lose one source of CI re-runs.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): with a temporary `time.sleep(1.0)` in the stand-in's move, the case failed before the change and passed after it, 20 times in a row on Windows.
+- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: before at `511b6e3`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+CR-604 (batch-35).

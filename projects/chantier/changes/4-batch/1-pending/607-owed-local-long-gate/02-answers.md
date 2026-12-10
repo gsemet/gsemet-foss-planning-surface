@@ -30,3 +30,9 @@ Destination: running batch batch-35.
 - Apply findings 5, 6, 7, 8 and 13.
 
 The critic's findings are in `work/critic-findings.md`: apply them as the lines above settle them, and every other one as its stated fix.
+
+## Settled by the Chief of Staff after the second run (the user chose « Les importantes seules »)
+
+- The new due item replaces the "handed back …, no ask yet" item, as written.
+- The `--no-gate` reminder and the owed lists appear only when `chantier.yaml` names a long gate, as written.
+- No second critic pass: the changes are the critic's own recommended options.

@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "A Griller with no server: grill locally, start one to publish",
-  "summary": "Specified, no open question. An isolated Griller offers to start the surface server (seatless watcher telling only publication problems, take-over, end), else writes inbox/backlog locally unpublished; the writer publishes on its own cadence; a Chief of Staff takes the server over. No spec w/o CoS.",
+  "title": "A Griller with no writer files and grills locally, unpublished",
+  "summary": "Specified (part 1 of 2). With no writer, a Griller passes --unpublished to file, triage to inbox/P1-P4 and summary set; those paths only are written locally and a later writer publishes them. Board, CoS, others refused as today. No spec without a CoS. One open question: untellable seat.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "b4230719ed2755bc6d9f07837e5881de0a07027a1d41164ba8b167dc486f0b7c",
-    "03-change-spec.md": "adcc15798c6a242f639a3eb92faee019c54cf77717d8953be39d5dfd90911770",
+    "02-answers.md": "2d75093bd1a8d7e5fd738494b61dd727e4547fa6221c4af3ea33a85a925d255b",
+    "03-change-spec.md": "ce84d07dc5f709fc943c23634818b85c2853015ec9f39e9a19bb1251e1cfd405",
     "intake/merged-allow-isolated-grillers-to-start-the-sur.md": "766c3bfb41dc31d2fe27d37addbfd6872e5d0f3940e7ff0ed3cae261f3808bc7",
     "intake/request.md": "d046b4679b5490b80e55192da2f008992a4b03c16d2f6db53569cee30ae1ebda"
   },
-  "summarized": "2026-12-10T10:39:41Z"
+  "summarized": "2026-12-10T11:30:06Z"
 }

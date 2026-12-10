@@ -1,0 +1,19 @@
+CR-604 moved-folder test, Windows 11, round 1
+Command: uv run --locked --group dev pytest skills/chantier/scripts/cli/tests/test_board_griller.py -k moved -q
+Probe (temporary, removed, never committed): time.sleep(1.0) in griller_standin._move,
+between move_item(...) and folder.mkdir().
+
+1. Probe in place, test unchanged:
+>       assert (w.tmp / "confirm").is_file()  # the old path was made again before the cleanup
+E       AssertionError: assert False
+1 failed, 24 deselected in 2.68s
+
+2. Probe in place, test changed:
+1 passed, 24 deselected in 3.26s
+
+3. Probe in place, test changed, 20 runs in a row:
+passed=20 failed=0
+
+4. No probe, test call time (--durations=3), 5 runs each:
+before the change: 1.64 2.27 1.97 2.18 2.14 s (median 2.14)
+after the change:  1.04 1.30 1.88 1.76 1.95 s (median 1.76)

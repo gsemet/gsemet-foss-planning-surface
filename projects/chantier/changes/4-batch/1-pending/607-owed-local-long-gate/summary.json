@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Say a long gate is owed until it has really run",
+  "summary": "A pass carried across a CR below reads 'not run', run owed, at each part's top and every parallel CR (ship and handback record the CRs crossed); status, next and judge say it. A --no-gate hand-back with no PR stacked on it gets a local-run reminder. Nothing new refused.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "42752a01f8aa98aa810998e26e5d4762bc4d9bca656f1a4eef3af2ecf732c40d",
+    "03-change-spec.md": "0495797e09db8ac60d585f02e26af8e82afdbe052de0bd35f3e78cc38bf00146",
+    "intake/request.md": "ff99553d86cae850ce54927a62bebcc502ac75c254ff1bfacf8853639ae060e3"
+  },
+  "summarized": "2026-12-10T11:29:57Z"
+}

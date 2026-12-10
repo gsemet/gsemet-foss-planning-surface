@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "A study Driver: studies and experiments that open no PR",
-  "summary": "Specified, 1 open question. A spec line kind: study makes take start a new study-driver (QA Driver models): throwaway worktree, no children or rounds, report 04-study-report.md, --no-pr hand-back; the CoS offers a priced retro-critic review via --offered, then files kept findings.",
+  "summary": "Specified, 2 open questions. kind: study in the spec makes take start a study-driver: detached throwaway worktree, no rounds or children, report 04-study-report.md, --no-pr hand-back without worktree warnings; the CoS offers a priced review by a new study-reviewer, then files kept findings.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "0eaaeea6bbba8c24771ffa2f01d8863c3b96d2efb7705202e3ab25dd92ddd0a3",
-    "03-change-spec.md": "5e2aa39f79049fa58c35c6f6ad06aacb5adafb2d3edf72d1a5f6e7d175487e98",
+    "02-answers.md": "ea71cf6ff25901a09212691662815c51cb117c034f2d8ba03e4ddbba5075ec33",
+    "03-change-spec.md": "4894beb843436749d1e4d5badfa4920ed9356072e57f34fda759f53b2f695960",
     "intake/request.md": "31bdb96ca339246c626a5051ddba3afdb1753ba05a840eae01cc4982d78080b0"
   },
-  "summarized": "2026-12-10T10:39:17Z"
+  "summarized": "2026-12-10T11:30:30Z"
 }
