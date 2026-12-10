@@ -12,3 +12,11 @@ Short name: `code-comments`
 
 Destination: running batch batch-14.
 Spec critic: yes (what the user sees, a stored format, several areas).
+
+## Questions of the specification (2026-12-10)
+
+8. code-comments-Q1: **Approved StRS.** The owner approves the new text of StRS-MDOKFSTUDIO-REVIEW-003 as written in the specification: "Selections in diagrams, math, the properties table and open editors offer no comment; a selection inside one code block comments on that exact passage, the code left unchanged." (chosen: "J'approuve").
+9. code-comments-Q2: **Older versions.** Showing such a thread as orphaned, never rewritten, is acceptable.
+10. code-comments-Q3: **Move or resize.** By dragging the ends of the highlight ("Tirer les bords"), not by a Move target button.
+11. code-comments-Q4: **Passage found several times.** Take the occurrence nearest to the stored position ("La plus proche"), not "not found".
+12. code-comments-Q5: **Where "Target not found" shows.** The badge on the block and a line in the popover; not in the Orphaned comments box.
