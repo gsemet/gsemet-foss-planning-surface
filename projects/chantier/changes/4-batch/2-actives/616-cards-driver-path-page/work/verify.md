@@ -1,47 +1,37 @@
-# CR-616 verification, full pass
+# CR-616 verification, pass after a move
 
-Head: 0e425aee65e587ec359cf0c493b921993238e714
+Head: 4090cdf424d1e50d29bd5a90c405d04e4f71fa33
 
-Verdict: VERIFIED. The specification's 7,000-byte ceiling is not met; it is asked to the user, named in Known gaps, and by the Driver's note does not fail the verdict.
+Verdict: VERIFIED.
 
-`git rev-parse HEAD`, `gh pr view 634 --json headRefOid` and `handoff CR-616` all give this head (`PR: .../pull/634; head 0e425ae`). `git status --porcelain` is empty at the end. Base: `git merge-base origin/main HEAD` = `ad127fddb9c5d0ccb96f10e82a14fac4d4d45bc3`.
+Previous judgment: VERIFIED at `0e425ae`. Move `0e425ae..4090cdf`: rebase onto CR-615 (old base `ad127fdd`, new base `14b78cd2`) with conflicts resolved (`ee1868c`), then one commit (`4090cdf`). Each claim the move touched is judged again at `4090cdf`.
 
-`<wt>` is the CR's worktree, `<base>` a detached worktree of the base under `work/scratch/` (removed). The CLI was run from the tree under test: `uv run --project <wt or base> chantier`. Logs are in `work/verifier/`. All claims judged at `0e425ae`.
+`git rev-parse HEAD`, `gh pr view 634 --json headRefOid` and the remote branch all give this head; `git merge-base HEAD <base branch>` and the PR's `baseRefOid` give `14b78cd278c3b979413e6509f45c44d9589efc4f`. `git status --porcelain` is empty after the test runs.
+
+`<wt>` is the CR's worktree, `<base>` a detached worktree of `14b78cd2` under `work/scratch/` (removed). The CLI was run from the tree under test (`uv run --project <wt or base> chantier`). Logs are in `work/verifier/r3/`.
 
 ## Claims
 
-1. `help cr-path` prints the page and the commit rule, each under its header, 10,833 bytes LF.
-   - `help cr-path --host claude`: exit 0; line 1 `topic cr-path: your path: ...  (cr-driver)`, line 2 `--- references/topics/cr-path.md ---`, line 71 `--- references/topics/commits.md ---`; raw 10,907, CR stripped 10,833 (`help-cr-path.log`).
-2. The topic lists (`help-for-*.log`).
-   - `help --for cr-driver`: `cr-path` listed; grep for the seven old names and `commits` finds no other line.
-   - `help --for stack-driver` and `--for release-driver`: `commits: a commit message` listed; no `cr-ship`.
-3. Each old name is an unknown topic (`old-names.log`): `help cr-workers|cr-rounds|cr-review-step|cr-ship|cr-handback|closing|cr-prompt` each `error: no topic <name>...; nothing printed`, exit 2. A mixed call `help cr-path closing` prints nothing else, exit 2.
-   - No pointer is left: grep for the seven names outside `evals/results/` finds only `ONE_PAGE` in `test_help_topics.py`.
-4. `help commits`: exit 0, 569 bytes LF, header `(stack-driver, release-driver)`. The bullet equals the base's `topics/cr-ship.md` bullet (`diff` of the `- Commits` lines: same).
-5. Printed sizes before and after: base `help` gives cr-workers 3,347, cr-rounds 2,854, cr-review-step 997, cr-ship 3,705, cr-handback 1,960, closing 2,002 = 14,865 (`cr-prompt` 1,522 is already inside `cr-workers`); head 10,833 (`old-sizes-base.log`).
-6. CR Driver start brief 8,373 before, 8,095 after; Stack Driver 7,926 and Release Driver 7,734 both sides (`brief-bytes-base.log`, `brief-bytes-head.log`: `18 passed` each).
-7. The changed tests pass at the head (`tests-head.log`): `pytest test_help_topics.py test_help_pages.py test_card_homes.py test_step_folds.py test_brief_bytes.py` = `143 passed`.
-8. The new tests fail on the previous code (`tests-head-on-base.log`): the four changed test files of the head copied into `<base>`, same command: `8 failed, 135 passed` (figures, pinned rules, old names present, `cr-path.md` missing in the starter, gate and phase tests, brief 8373 > 8100).
-9. Rules of the specification's table. The seven base pages were read whole against the new page and the card.
-   - Every `cr-path`/`commits` row of the table is in its page and has a pinned phrase in `PATH_RULES`.
-   - Rows sent to the card, floor or CLI, spot-checked: the round refusal names its three ways out (`rails_round.py` line 49); `core/driver_steps.py` says a red CI, a failed gate and `NOT VERIFIED` are a new round; the card holds push, `gate` and compaction lines.
-   - "worktree against base" left the page and is still in `inspector.md` line 3.
-   - Observation, no failure: the matrix checklist line says "flow that proves it" where the base said "the real flow"; `cr-driver.md` still asks the evidence plan "by the real flow".
-   - The page keeps the order sentence (rebase ... verifier) that the table said to drop: nothing lost, and `DRIVER_STEPS` has no step for the ordinary rebase or the pre-push checks.
-10. The cards and pointers: the diff of `cr-driver.md` is the added `help cr-path` sentence and six Rare cases entries removed (14 left); `stack-driver.md` and `release-driver.md` change `cr-ship` to `commits` only; `topics.json` drops seven entries and adds two; `concepts.md`, `restart.md`, `docs/protective-rules.md` A21 and the `handback_text.py` docstring point at `cr-path`. `grep cr-path` in the CLI source: that docstring only, so no CLI line names the page.
-11. The scenario's closing spans are in `cr-path.md` (python check: the six `closing:`/context spans and the A21 span `True`; context figure `[]`).
-12. Long gate and CI, forge check list at the head (`pr-checks.log`): `just scenario (ubuntu-latest)` pass (8m24s, job 149371834519); `just check` ubuntu, windows 1/2 and 2/2, macOS 2/2 pass; `just eval-dry-run` ubuntu and windows pass; `just check (macos-latest, 1/2)` still pending (macOS never fails the run, by the project's rules). No local gate was run by me.
-13. PR description (`pr-view.log`): the posted body equals `work/pr-body.md` line for line (python compare: True); draft, base `main`.
-   - Counts of run 11 (`figures/help_topics`): closing 7, cr-rounds 6, cr-ship 6, cr-workers 5, cr-handback 4.
-   - Table figures: claims 5 and 6. Seven names gone: claim 3. Pointers: claim 10. Known gaps' 10,833 and 10,900: claim 1 and `PATH_CEILING = 10_900`.
-   - `git diff HEAD~1 HEAD | git apply -R --check` passes (revert).
-   - Review box: checked "approved at `0e425ae`"; log notes `r2 inspector approved at ad127fd...` and `r2 approved at ad127fd, committed as 0e425ae`. Test plan's checked "fail on the previous code": claim 8. Other boxes unchecked.
-   - No visible change, so no screenshot is asked.
-
-## Wording (description, verdict unchanged)
-
-Wording: Summary: "A CR Driver read seven help pages of one ordinary path (rounds, ship, CI, closing, hand-back), several of them more than once." -> "A CR Driver's ordinary path (rounds, ship, CI, closing, hand-back) was spread over seven help pages, and it read several of them more than once."
-Wording: Deliverables: "The CR Driver reads it as the second half of `cr-path`." -> "The CR Driver reads it at the end of `cr-path`."
-Wording: Autonomous decisions: "" -> "- The page still gives the order from the rebase to the `verifier`: `next` has no step for the ordinary rebase or the checks before the first push."
+1. (`4090cdf`) The move loses nothing from either side.
+   - `git diff ad127fdd 14b78cd2` over the seven retired pages and the Driver card: only `cr-ship.md` (`help pr-template`, `help pr-audit`) and the card's `pr-template` and `pr-audit` entries changed.
+   - Both are carried: `cr-path.md` "The PR" bullet names both topics; `git diff 14b78cd2 HEAD -- cr-driver.md` keeps both entries on the `Rare cases` line. `help pr-template pr-audit` exits 0 (`help-pr.log`).
+   - The base's `driver_steps.py` change adds the two study steps only; `handback_text.py` gains `local_run_reminder`. No rule the table sends to the CLI moved.
+2. (`4090cdf`) `help cr-path --host claude` prints the page and the commit rule, under their headers, 10,974 bytes LF, under the user's ceiling of 11,000 (`02-answers.md`): exit 0, raw 11,048, CR stripped 10,974, `--- references/topics/cr-path.md ---` line 2, `--- references/topics/commits.md ---` line 71 (`help-cr-path.log`).
+3. (`4090cdf`) The four restored wordings match the base pages: "host or shipped defaults", "(its own repository, every call naming it)" and "never discard the worktree's work" (base `cr-rounds.md` lines 3, 5, 9); "When the base is the default branch" (base `closing.md` line 6). `git show HEAD -- cr-path.md` changes those four lines and nothing else.
+4. (`4090cdf`) Topic lists (`help-for-*.log`): `--for cr-driver` lists `cr-path`, `pr-template`, `pr-audit`; `--for stack-driver` and `--for release-driver` list `commits`; none of the five lists run (also `study-driver`, `qa-driver`) names an old topic.
+5. (`4090cdf`) The seven old names are unknown topics (`old-names.log`): each `error: no topic <name>...; nothing printed`, exit 2; `help cr-path closing` exit 2. `git grep` for the names, `help closing` and `topics/closing` outside `evals/results/`, on the whole tree with the new base's files, finds only `ONE_PAGE` in `test_cr_path.py`.
+6. (`4090cdf`) `help commits`: exit 0, 569 bytes LF, header `(stack-driver, release-driver)` (`help-commits.log`).
+7. (`4090cdf`) Sizes. At `<base>` (`old-sizes-base.log`): cr-workers 3,347, cr-rounds 2,854, cr-review-step 997, cr-ship 3,752, cr-handback 1,960, closing 2,002 = 14,912 (`cr-prompt` 1,522 is inside `cr-workers`). At the head 10,974.
+8. (`4090cdf`) Briefs (`brief-bytes-base.log`, `tests-head.log`): CR Driver 8,452 before, 8,174 after (figure 8,200); Stack Driver 7,982 and Release Driver 7,734 on both sides.
+9. (`4090cdf`) The tests the move touched pass: `pytest test_help_topics.py test_cr_path.py test_help_pages.py test_card_homes.py test_step_folds.py test_brief_bytes.py test_code_targets.py` = `154 passed` (`tests-head.log`). The split holds the 400-line rule: `test_help_topics.py` 386 lines, `test_cr_path.py` 84.
+10. (`4090cdf`) The new tests fail on the previous code (`tests-head-on-base.log`): the head's five changed test files copied into `<base>`: `8 failed, 141 passed` (figures, pinned rules, old names present, `cr-path.md` missing in the starter, gate and phase tests, CR Driver brief over its figure).
+11. (carried from 0e425ae: the five lines the last commit changed in `cr-path.md` are claim 3, the conflict's are claim 1; `rails_round.py` is unchanged by the new base) The rules of the specification's table are in the page, the card, the floor or the CLI. Its pinned phrases pass at `4090cdf` (claim 9). The specification's 7,000-byte ceiling is replaced by the user's 11,000.
+12. (`4090cdf`) Pointers: `stack-driver.md` and `release-driver.md` change `cr-ship` to `commits` only; `concepts.md` names `help cr-path`; `restart.md` named `help closing` at `<base>` and names `help cr-path` at the head; `docs/protective-rules.md` A21 and the `handback_text.py` docstring point at `cr-path.md`; `scenario/run_scenario.py` reads `topics/cr-path.md`; `topics.json` drops seven entries and adds two. The scenario's six closing spans and the A21 span are in the page (`True` each), no context figure (`[]`).
+13. (`4090cdf`) Long gate and CI, forge check list at the head (`pr-checks.log`, read about 18:40Z): `just scenario (ubuntu-latest)` **pass** (8m17s, job 149402904715); `just eval-dry-run` ubuntu and windows pass; `just check (windows-latest, 1/2)` pass; `just check` ubuntu, windows 2/2 and macOS 1/2, 2/2 **still pending**. This verdict does not claim those four jobs green. No local gate was run by me.
+14. (`4090cdf`) PR description: the posted body equals `work/pr-body.md` (python compare, line ends normalised: `True`, `pr-body-posted.md`); draft, base CR-615's branch, `MERGEABLE` (`pr-view.log`).
+    - Table figures: claims 7, 6, 8. Seven names gone: claims 5. Pointers: claim 12. Known gaps' 10,974 and 11,000: claim 2 and `PATH_CEILING = 11_000`. Autonomous decisions: claim 1 and 12, and `cr-path.md` lacks "never `-A`" and "never your edit". Human decisions: `02-answers.md`.
+    - `git diff 14b78cd2 HEAD | git apply -R --check` passes (revert).
+    - Review box, "approved at `4090cdf`": `log CR-616` has `r3 body re-inspection approved at ee1868c...`, `move 0e425ae..ee1868c (conflict) inspector approved at ee1868c...` and `r3 approved at ee1868c, committed as 4090cdf`. Test plan's checked "fail on the previous code": claim 10. Other boxes unchecked.
+    - No visible change, so no screenshot is asked.
 
 VERIFIED
