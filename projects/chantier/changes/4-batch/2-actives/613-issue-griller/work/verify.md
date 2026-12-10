@@ -106,9 +106,12 @@ All commands ran with the real CLI on a made-up external planning surface (`C:/d
 - An invalid `issues.budget` keeps the shipped 5 as the limit, but any invalid `chantier.yaml` stops pricing (an existing rule), so `issues budget` then says the spend is not read and the Griller stops until a yes (`evidence/d-budget-hosts.txt`). The PR does not say it.
 - A `issues.json` that is not JSON gives no reminder line and no message in `next`.
 
-## Wording
+## 11. Description pass on the re-posted body - holds (a80a694)
 
-Wording: Deliverables: "kept while the owner writes, ends 24 h after the last comment" -> "ends 24 h after its last answer with no new comment"
-Wording: docs/forge-connectors.md line 37: "(`gh label create`): the one write chantier's CLI makes." -> "(`gh label create`): the one write `issues` makes."
+- Command: `gh pr view 637 --repo gsemet/chantier --json body,title,headRefOid,baseRefName`: head `a80a694e640a8c466d348d1b9ad25d31dd34dff8`, base CR-616's branch. This supersedes claim 9's note on unchecked placeholder boxes.
+- The first wording line of the previous pass is applied: "ends 24 h after its last answer with no new comment".
+- `docs/forge-connectors.md` line 37 still says "the one write chantier's CLI makes" (`git grep -n "one write" -- docs/forge-connectors.md`); the body lists it in Known gaps.
+- Checked boxes: Evidence (before `1ee0213`, claims above; after `a80a694`), Review (`chantier log CR-613`: `move 6ccad22..a80a694 (conflict) inspector approved at a80a694e...`), Verified (`verdict result=VERIFIED head=a80a694e...`), CI green (`gh pr checks 637`: all 8 checks pass, macos included). No `STALE` mark, no image.
+- The two unchecked boxes state why on their line.
 
 VERIFIED
