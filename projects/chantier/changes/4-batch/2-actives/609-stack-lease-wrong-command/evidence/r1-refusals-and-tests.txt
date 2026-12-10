@@ -1,0 +1,38 @@
+Refusals of a CR's command given the stack's lease number (CR-609 as the example).
+
+## stack only, CR handed back: stack 18, CR's own lease 7
+exit 2: ship CR-609: lease 18 is the stack's, not CR-609's: run `ship CR-609 <pr link>` with no --lease (nothing recorded; `help lease`)
+exit 2: gate CR-609: lease 18 is the stack's, not CR-609's: run `gate CR-609 <name>…` with no --lease (nothing recorded; `help lease`)
+exit 2: note CR-609: lease 18 is the stack's, not CR-609's: run `note CR-609 …` with no --lease (nothing recorded; `help lease`)
+exit 2: lease 18 is the stack's: `round CR-609` is CR-609's Driver's; the stack's number goes on the stack's commands (`stack`, `forge-stack`, `push <cr> --unit stack`, `lease stack`, among others) (nothing recorded; `help lease`)
+
+## both numbers: stack 7, CR's own lease 7
+exit 2: ship CR-609: CR-609's lease 7 ended: if it was yours, stop at once, nothing recorded; if you are the stack driver, run `ship CR-609 <pr link>` with no --lease (`help lease`)
+exit 2: gate CR-609: CR-609's lease 7 ended: if it was yours, stop at once, nothing recorded; if you are the stack driver, run `gate CR-609 <name>…` with no --lease (`help lease`)
+exit 2: note CR-609: CR-609's lease 7 ended: if it was yours, stop at once, nothing recorded; if you are the stack driver, run `note CR-609 …` with no --lease (`help lease`)
+exit 2: CR-609's lease 7 ended: if it was yours, stop at once, nothing recorded; lease 7 is the stack's: `round CR-609` is CR-609's Driver's; the stack's number goes on the stack's commands (`stack`, `forge-stack`, `push <cr> --unit stack`, `lease stack`, among others) (`help lease`)
+
+## CR lease live: stack 18, CR's own lease 7
+exit 2: ship CR-609: lease 18 is the stack's, not CR-609's: CR-609's lease 7 is live: its Driver runs it (nothing recorded; `help lease`)
+exit 2: gate CR-609: lease 18 is the stack's, not CR-609's: CR-609's lease 7 is live: its Driver runs it (nothing recorded; `help lease`)
+exit 2: note CR-609: lease 18 is the stack's, not CR-609's: CR-609's lease 7 is live: its Driver runs it (nothing recorded; `help lease`)
+exit 2: lease 18 is the stack's: `round CR-609` is CR-609's Driver's; the stack's number goes on the stack's commands (`stack`, `forge-stack`, `push <cr> --unit stack`, `lease stack`, among others) (nothing recorded; `help lease`)
+
+## Tests of the new behaviour and the refusal gate
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_check_free_names_the_command_of_the_units_kind[O-1-False-then `agents set O-1 <id> --reclaim --epoch <n>`] PASSED [  6%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_check_free_names_the_command_of_the_units_kind[stack-True-`agents set stack - --epoch <n>` ends it; `take stack --reclaim] PASSED [ 13%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_check_free_names_the_command_of_the_units_kind[O-1-True-`agents set O-1 - --epoch <n>` ends it; `agents set O-1 <id> --reclaim] PASSED [ 20%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_a_cr_refusal_and_the_ship_with_no_lease_name_their_commands PASSED [ 26%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_the_stacks_number_on_a_crs_command_names_what_to_run[stack-only] PASSED [ 33%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_the_stacks_number_on_a_crs_command_names_what_to_run[both-numbers] PASSED [ 40%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_the_stacks_number_on_a_crs_command_names_what_to_run[cr-lease-live] PASSED [ 46%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_the_stacks_number_on_a_drivers_command_and_any_other_number PASSED [ 53%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_a_not_confirmed_stack_lease_is_taken_over_with_no_reclaim[take-stack] PASSED [ 60%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_a_not_confirmed_stack_lease_is_taken_over_with_no_reclaim[agents-set-dash-first] PASSED [ 66%]
+skills/chantier/scripts/cli/tests/test_lease_commands.py::test_a_stale_stack_lease_with_a_recorded_driver_names_the_route_that_runs PASSED [ 73%]
+skills/chantier/scripts/cli/tests/test_refusal_gate.py::test_M9_the_reclaim_helper_returns_a_command[CR-101] PASSED [ 86%]
+skills/chantier/scripts/cli/tests/test_refusal_gate.py::test_M9_the_reclaim_helper_returns_a_command[stack] PASSED [ 93%]
+skills/chantier/scripts/cli/tests/test_refusal_gate.py::test_M9_the_reclaim_helper_returns_a_command[O-1] PASSED [100%]
+exit code: 0
+
+refusal gate (M9): 38 refusals scanned in 5 files (core/lease_stack.py included), 6 allow-listed: PASSED
