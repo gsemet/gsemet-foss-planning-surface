@@ -15,7 +15,7 @@ kind: study ─► joins as study ─► take: study Driver ─► 04-study-repo
                        review? (user picks a model or none) ◄─┘ ─► order accept ─► findings filed
 ```
 
-Proved at `2e70693` through the CLI on a scratch project: the join as a study, the refusals, the study Driver's brief, the no-PR hand-back and acceptance, the reviewer's brief and the stack and series order.
+Proved at `4dbf79f` (carried from `2e70693`) through the CLI on a scratch project: the join as a study, the refusals, the study Driver's brief, the no-PR hand-back and acceptance, the reviewer's brief and the stack and series order.
 
 ## Blast radius
 
@@ -66,10 +66,10 @@ Grade: 2
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates: None: the PR's CI is the pre-push gate
-- [x] Evidence: after at `2e70693`, in-process tests and a CLI run on a scratch project; there is no before, the roles being new
-- [x] Review: approved at `2e70693`
-- [x] Verified at `2e70693`
-- [x] CI green at `2e70693`
+- [x] Evidence: after at `4dbf79f` (carried from `2e70693`), in-process tests and a CLI run on a scratch project; there is no before, the roles being new
+- [x] Review: approved at `4dbf79f` (carried from `2e70693`)
+- [x] Verified at `4dbf79f` (carried from `2e70693`)
+- [x] CI green at `4dbf79f`
 
 </details>
 
