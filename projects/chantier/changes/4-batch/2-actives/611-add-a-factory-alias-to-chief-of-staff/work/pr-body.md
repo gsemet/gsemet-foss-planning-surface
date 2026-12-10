@@ -25,11 +25,15 @@ Grade: 1
 - An open batch that carries that line is treated as a factory batch even with no word typed.
 - Misspelled batch words are not accepted: they stay part of the request.
 - When filing in the backlog, the change's present priority is marked as recommended.
+- Only the factory Chief of Staff asks the new destination question; a Griller, and a session outside factory mode, keep today's.
+- An open batch steered directly keeps its steering; the switch to a Foreman is only offered.
 - The batch pause instructions also name the factory exception, so no retrospective is offered there.
 
 ## Known gaps
 
 - **UNVERIFIED:** `/chantier:chief-of-staff factory`, the batch words and the resulting destination question were not tried in a real session on any host (Claude Code, Copilot, T3 Code).
+- After "no factory" on a paused batch, the next retrospective covers only events since the previous pause, so the earlier factory pauses are left out of it.
+- The new help topic's one-line trigger names `factory` but not the batch words after `foreman` or `direct`, which the skill also routes to it.
 - **UNVERIFIED:** whether Claude Code, Copilot or T3 Code show the `argument-hint` completion.
 
 <details>
@@ -40,6 +44,7 @@ Grade: 1
 - The Chief of Staff skill reads `factory` and the batch words, and points at a new help topic, `factory`, which holds the rules.
 - The Foreman's card writes the one retrospective of a factory batch at its close instead of at each pause.
 - The topics on the batch plan, the batch pause, the destination of a change and its options each gain a sentence.
+- The Chief of Staff's card lists the new topic and offers no retrospective or close at a factory pause.
 - README, use cases, tutorial, host rows and proofs name the new invocation.
 - Tests cover the `argument-hint` line, the new topic and the grown card sizes.
 
@@ -50,7 +55,11 @@ Grade: 1
 - One retrospective, at the close.
 - A batch closed during the session: the agent asks whether to open another.
 - The destination is asked at "grilled enough?", before the specification; typing the command is the go to open the batch.
-- "Backlog" means specify then file; filing without a specification stays possible through a free answer.
+- "Backlog" means specify then file, with a priority from P1 to P4; filing without a specification stays possible through a free answer.
+- The current batch is the recommended destination, never taken without an answer.
+- An empty batch pauses and stays open for the next change.
+- `direct` starts nothing; `foreman <mode>` opens a batch only on a yes.
+- The user's words override these defaults.
 
 ## Impacts
 

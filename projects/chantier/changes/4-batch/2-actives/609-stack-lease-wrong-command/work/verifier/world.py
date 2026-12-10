@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-35-CR-609")
+WT = Path.home() / "Projets/chantier.worktrees/batch-35-CR-609"
 HERE = Path(__file__).resolve().parent
 SCRATCH = HERE.parent / "scratch"
 PR = "https://example.invalid/pr/1"
