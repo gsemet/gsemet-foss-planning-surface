@@ -29,9 +29,23 @@ def lf(data):
     return len(data.replace(b"\r\n", b"\n"))
 
 
+SIZES: dict = {}
+
+
 def measure(rev, folder):
-    names = [n for n in git("ls-tree", "-r", "-z", "--name-only", rev, "--", folder).decode().split("\0") if n]
-    return sum(lf(git("cat-file", "blob", f"{rev}:{n}")) for n in names), len(names)
+    entries = [e.split("\t", 1) for e in git("ls-tree", "-r", "-z", rev, "--", folder).decode().split("\0") if e]
+    shas = [meta.split()[2] for meta, _ in entries]
+    missing = sorted(set(shas) - set(SIZES))
+    if missing:
+        out = subprocess.run(["git", "-C", str(wt), "cat-file", "--batch"], input="\n".join(missing).encode() + b"\n",
+                             check=True, capture_output=True).stdout
+        pos = 0
+        for sha in missing:
+            nl = out.index(b"\n", pos)
+            n = int(out[pos:nl].split()[2])
+            SIZES[sha] = lf(out[nl + 1 : nl + 1 + n])
+            pos = nl + 1 + n + 1
+    return sum(SIZES[x] for x in shas), len(shas)
 
 
 def disk(root, folder):

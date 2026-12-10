@@ -1,0 +1,11 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________________ test_the_cards_stay_within_their_totals ___________________
+skills\chantier\scripts\cli\tests\test_help_topics.py:206: in test_the_cards_stay_within_their_totals
+    assert not grown, "\n".join(grown)
+E   AssertionError: references/topics: 362,001 bytes, past its figure 362,000: raise the figure in this PR, or remove as much text elsewhere
+E     references: 679,913 bytes, past its figure 679,900: raise the figure in this PR, or remove as much text elsewhere
+E   assert not ['references/topics: 362,001 bytes, past its figure 362,000: raise the figure in this PR, or remove as much text elsew...', 'references: 679,913 bytes, past its figure 679,900: raise the figure in this PR, or remove as much text elsewhere']
+=========================== short test summary info ===========================
+FAILED skills/chantier/scripts/cli/tests/test_help_topics.py::test_the_cards_stay_within_their_totals
+1 failed in 0.41s
