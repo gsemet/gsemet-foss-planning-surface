@@ -105,4 +105,37 @@ judged here.
   this head; in a stack batch the Windows run is owed by the top of the stack (`AGENTS.md`).
 - No real-session trial (UNVERIFIED in the PR's Known gaps).
 
+## Third pass: the posted description of PR 628 alone, at 8aab445
+
+The sections above are the second pass; their "Forge checks" and the unchecked boxes of claim 5 are
+superseded here. Nothing else was rerun (`help verifier-description`: check only the description).
+
+`gh pr view 628 --json headRefOid,baseRefName,isDraft,body`: head
+`8aab445b25174454bc9459087df92beaf264a971`, base
+`chantier/batch-35/cr-610-a-griller-with-no-writer-files-and-grill`, draft. `git rev-parse HEAD` is the
+same and `git status --short` is empty. The posted body differs from `work/pr-body.md` only by a
+trailing blank line. Rendered HTML (`gh api repos/gsemet/chantier/pulls/628` as `html+json`): 10
+`h2`, the table, the `details` fold with its summary, 6 checkboxes all checked; no image.
+
+Text against the diff (`git diff --stat HEAD~1 HEAD`: 21 files): carried from 0a5c390: the CR's
+patch is the same (claim 0) and only the Test plan changed in the body since (claim 5).
+
+Checked boxes at 8aab445:
+
+- New or changed tests fail on the previous code: claim 3.
+- Local gates, `just check-changed`: pass: claim 6.
+- `just scenario` on Windows: pass: `work/gates/20261210-173229.log`; `handoff CR-611`: `result: pass
+  at 8aab445b25174454bc9459087df92beaf264a971`, long gate checked. `log CR-611`: run
+  20261210-165644 failed at this head, run 20261210-173229 passed (`work/debugger/diagnosis.md`:
+  timing race in the scenario's E2 check, not this CR).
+- Evidence (topic absent at `9f4b261`, printed and listed for the Chief of Staff only at `8aab445`):
+  claim 2.
+- Review approved at `8aab445`, carried from 259f7f6: `log CR-611` move note; same patch-id (claim 5).
+- Verified at `8aab445`: `log CR-611`: `verdict result=VERIFIED head=8aab445b...`.
+- CI green at `8aab445`: `gh pr checks 628`: 8 of 8 `pass` (check ubuntu, macOS 1/2 and 2/2,
+  Windows 1/2 and 2/2; eval-dry-run ubuntu and windows; scenario ubuntu).
+
+Known gaps: the real-session trial and the `argument-hint` completion are still marked
+**UNVERIFIED**; no `before-after.md` pair is claimed. PASS.
+
 VERIFIED

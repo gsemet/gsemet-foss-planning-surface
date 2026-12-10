@@ -50,11 +50,11 @@ An Inspector or Verifier no longer calls `help` for these rules; `chantier help`
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: not yet
-- [ ] Evidence: not yet
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [ ] Local gates at `4a72216`: None: the PR's CI is the pre-push gate
+- [ ] Evidence: none: only instructions and their tests change, nothing visible
+- [x] Review: approved at `4a72216`
+- [ ] Verified at: not yet
+- [ ] CI green at: not yet
 
 </details>
 
