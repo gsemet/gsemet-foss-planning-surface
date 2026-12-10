@@ -1,0 +1,63 @@
+fd-right-under-def: sel="Beta" hl=["↩","Beta"] badges=0
+fd-right-under-def-token-above: sel="Beta" hl=["Footnotes","Word. ","↩","Beta"] badges=0
+fd-reversed-order: sel="Beta" hl=[] badges=1
+fd-under-body-text: sel="The" hl=["Footnotes","The"] badges=0
+fd-in-quote-with-content: sel="The" hl=["x","1"] badges=0
+fd-in-list-with-content: sel="The" hl=["x","1"] badges=0
+fd-right-under-def-second-word: sel="note" hl=["note"] badges=0
+heading-in-tight-item: sel="plain" hl=["Title","plain words"] badges=0
+heading-in-tight-item-word2: sel="words" hl=["Title","plain words"] badges=0
+target-item-first: sel="alpha" hl=["one","alpha"] badges=0
+target-quote-first: sel="alpha" hl=["one","alpha"] badges=0
+target-note-first: sel="alpha" hl=["one","alpha"] badges=0
+tag-line-closed-in-item: sel="more" hl=[] badges=1
+link-paren-over-lines: sel="now" hl=["see ","docs"," now"] badges=0
+html-tag-over-lines: sel="now" hl=["see ","x"," now"] badges=0
+dollars-inline: sel="now" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+dollars-inline-item: sel="now" hl=["a "," now"] badges=0
+numbered-like-para: sel="good" hl=["some words here\n2019. was good"] badges=0
+numbered-like-first-line: sel="some" hl=["some words here\n2019. was good"] badges=0
+numbered-like-quote: sel="some" hl=["some words here\n2) was good"] badges=0
+numbered-like-item: sel="some" hl=["some words here\n2019. was good"] badges=0
+bs-selection-ends-on-it: sel="here\\" hl=["some words here\\"] badges=0
+bs-item-next: sel="two" hl=["\\","two"] badges=0
+raw-html-around: sel="before text\n\nhello world\nafter" hl=["before text","hello world","after"] badges=0
+shortcut-url: sel="https://e.org/x" hl=["https://e.org/x"] badges=0
+kbd-item: sel="second" hl=["second"] badges=0
+code-over-lines: sel="please" hl=["please"] badges=0
+math-over-lines: sel="words" hl=["words"] badges=0
+code-over-lines-item: sel="please" hl=["please"] badges=0
+math-over-lines-item: sel="words" hl=["words"] badges=0
+role-over-lines: sel="please" hl=["please"] badges=0
+img-under-token-fn-top: sel="first " hl=[] badges=1
+img-under-token-fn-title: sel="first “t” " hl=[] badges=1
+img-under-token-fn-indented: sel="second " hl=[] badges=1
+img-under-two-word-fn: sel="notes\nfirst note " hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+img-under-token-fn-note: sel="words first\n\nFootnotes\nfirst " hl=["words first"] badges=0 h=84.56->84.56
+img-under-raw-top: sel="words first\n\nraw\n" hl=[] badges=1
+img-under-raw-quote: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0
+img-under-raw-alert: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0
+img-under-raw-item: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0
+img-under-raw-note: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0 h=143.34->144.95
+img-end-note-linkdef: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-note-linkdef-blank: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-note-raw-blank: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0 h=143.34->144.95
+img-end-note-fn-blank: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-tab-linkdef: sel="words first\n\n" hl=["A","words first","<img>"] badges=0 h=117.39->119
+img-end-item-raw-blank: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0
+img-end-alert-linkdef-blank: sel="words first\n\n" hl=["words first","<img>"] badges=0
+img-end-alert-raw-blank: sel="words first\n\nraw\n" hl=["words first","raw","<img>"] badges=0
+img-end-note-after-table: sel="words first\n\na\nb\n" hl=["words first","a","b","<img>"] badges=0 h=215.48->217.09
+img-end-note-after-rule: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=163.95->165.56
+img-end-note-after-code: sel="words first\n\ncode\n" hl=["words first","<img>"] badges=0 h=177.64->179.25
+img-end-note-after-heading-item: sel="words first\n\nitem\n\n" hl=["words first","item","<img>"] badges=0 h=157.34->158.95
+img-end-quote: sel="words first\n\n" hl=["words first","<img>"] badges=0
+img-fn-from-footnote-text: sel="second " hl=["words first"] badges=0
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44555.7906

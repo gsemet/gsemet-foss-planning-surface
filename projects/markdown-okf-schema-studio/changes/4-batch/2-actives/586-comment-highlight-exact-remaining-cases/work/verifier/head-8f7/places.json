@@ -1,0 +1,308 @@
+{
+ "note-linkdef-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "note-linkdef-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "dropdown-linkdef-text": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   150.34,
+   151.95
+  ]
+ },
+ "dropdown-linkdef-alone": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[l]: https://e.org\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   150.34,
+   151.95
+  ]
+ },
+ "item-linkdef-text": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  [l]: https://e.org\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n- opening line\n\n  second <!-- COMMENT:t_1:start -->words here\n\n  [l]: https://e.org\n  <img src=\"a.png\" alt=\"alt text\">\n  <!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "item-linkdef-alone": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  [l]: https://e.org\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n- opening line\n\n  second words here\n\n  [l]: https://e.org\n  <!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "note-linkdef-blank-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "note-linkdef-blank-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "dropdown-linkdef-blank-text": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   150.34,
+   151.95
+  ]
+ },
+ "dropdown-linkdef-blank-alone": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[l]: https://e.org\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   150.34,
+   151.95
+  ]
+ },
+ "item-linkdef-blank-text": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  [l]: https://e.org\n\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n- opening line\n\n  second <!-- COMMENT:t_1:start -->words here\n\n  [l]: https://e.org\n\n  <img src=\"a.png\" alt=\"alt text\">\n  <!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "item-linkdef-blank-alone": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  [l]: https://e.org\n\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n- opening line\n\n  second words here\n\n  [l]: https://e.org\n\n  <!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "note-fn-blank-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "note-fn-blank-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "dropdown-fn-blank-text": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   150.34,
+   151.95
+  ]
+ },
+ "dropdown-fn-blank-alone": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n[^1]: first\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   150.34,
+   151.95
+  ]
+ },
+ "item-fn-blank-text": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  [^1]: first\n\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n- opening line\n\n  second <!-- COMMENT:t_1:start -->words here\n\n  [^1]: first\n\n  <img src=\"a.png\" alt=\"alt text\">\n  <!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "item-fn-blank-alone": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  [^1]: first\n\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n- opening line\n\n  second words here\n\n  [^1]: first\n\n  <!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "note-raw-blank-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\nraw\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "raw",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   179.73,
+   181.34
+  ]
+ },
+ "note-raw-blank-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n<div>raw</div>\n<!-- COMMENT:t_1:start -->\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [],
+  "badges": 1,
+  "height": [
+   179.73,
+   195.34
+  ]
+ },
+ "dropdown-raw-blank-text": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\nraw\n",
+  "written": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "raw",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   172.73,
+   174.34
+  ]
+ },
+ "dropdown-raw-blank-alone": {
+  "source": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n<div>raw</div>\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n:::{dropdown} T\n:open:\nopening line\n\nsecond words here\n\n<div>raw</div>\n<!-- COMMENT:t_1:start -->\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [],
+  "badges": 1,
+  "height": [
+   172.73,
+   174.34
+  ]
+ },
+ "item-raw-blank-text": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  <div>raw</div>\n\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "words here\n\nraw\n",
+  "written": "x[^1]\n\n- opening line\n\n  second <!-- COMMENT:t_1:start -->words here\n\n  <div>raw</div>\n\n  <img src=\"a.png\" alt=\"alt text\">\n  <!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "words here",
+   "raw",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "item-raw-blank-alone": {
+  "source": "x[^1]\n\n- opening line\n\n  second words here\n\n  <div>raw</div>\n\n  <img src=\"a.png\" alt=\"alt text\">\n\n- next\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n- opening line\n\n  second words here\n\n  <div>raw</div>\n\n  <!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n- next\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ }
+}

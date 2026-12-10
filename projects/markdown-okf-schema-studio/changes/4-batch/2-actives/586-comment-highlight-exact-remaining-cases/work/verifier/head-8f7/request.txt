@@ -1,0 +1,82 @@
+later-footnote-para: sel="plain" hl=[] badges=1
+later-footnote-img: sel="See" hl=[] badges=1
+later-footnote-url: sel="now" hl=[] badges=1
+later-footnote-heading: sel="title" hl=[] badges=1
+later-deflist-para: sel="plain" hl=["Term","First.","Second plain words here"] badges=0
+later-deflist-heading: sel="title" hl=["Term","First.","Head title"] badges=0
+later-footnote-table: sel="words" hl=[] badges=1
+footnote-second-word: sel="first" hl=["first"] badges=0
+footnote-last-word: sel="note" hl=["note"] badges=0
+footnote-from-first-char: sel="The" hl=[] badges=1
+footnote-in-quote: sel="first" hl=["first"] badges=0
+footnote-in-alert: sel="first" hl=["first"] badges=0
+tight-item-top: sel="second" hl=["second"] badges=0
+tight-item-quote: sel="second" hl=["second"] badges=0
+tight-item-first-line: sel="words" hl=["words"] badges=0
+bare-table: sel="two" hl=["two"] badges=0
+quote-table: sel="two" hl=["two"] badges=0
+alert-table: sel="two" hl=["two"] badges=0
+alert-table-header: sel="bravo" hl=["bravo"] badges=0
+math-top: sel="words" hl=["words"] badges=0
+math-quote: sel="words" hl=["words"] badges=0
+math-note: sel="words" hl=["words"] badges=0
+math-warning: sel="words" hl=["words"] badges=0
+math-dropdown: sel="words" hl=["words"] badges=0
+math-deflist: sel="words" hl=["Term","plain words"] badges=0
+math-loose-list: sel="words" hl=["words"] badges=0
+math-item-second-para: sel="words" hl=["words"] badges=0
+math-tight-first: sel="words" hl=["words"] badges=0
+indented-heading: sel="title" hl=["title"] badges=0
+list-table-backslash: sel="words" hl=["words"] badges=0
+list-table-backslash-dash: sel="words" hl=["words"] badges=0
+target-in-item: sel="words" hl=["words"] badges=0
+bs-before-raw-para: sel="plain" hl=["plain"] badges=0
+bs-before-raw-heading: sel="plain" hl=["plain"] badges=0
+bs-before-raw-item: sel="plain" hl=["plain"] badges=0
+bs-end-of-doc: sel="plain" hl=["plain"] badges=0
+older-token-footnote: sel="Word" hl=[] badges=1
+older-tag-line: sel="words" hl=["<img>","caption words"] badges=0
+older-raw-html: sel="world" hl=[] badges=1
+older-listtable-note: sel="words" hl=["plain words","y"] badges=0
+older-html-table: sel="words" hl=[] badges=1
+older-glued-url: sel="https://example.com/x" hl=["_https://example.com/x"] badges=0
+older-after-backslash: sel="two" hl=["\\","two"] badges=0
+older-backtick-note: sel="words" hl=["See ","<img>"," now words"] badges=0
+also-url-in-link-text: sel="path" hl=["path"] badges=0
+also-shortcut-ref: sel="e.org" hl=["https://e.org/x"] badges=0
+img-note-html-comment-above: sel="words first\n\ncomment\n" hl=["words first","<img>"] badges=0 h=143.83->145.44
+img-note-math-above: sel="words first\n\nx = 1\n" hl=["words first","<img>"] badges=0 h=157.34->158.95
+img-note-linkdef-2line-above: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-linkdef-title-below-above: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-linkdef-2line-after: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-footdef-2line-above: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-footdef-2line-right-above: sel="words first\n\nAfter.\n\nFootnotes\nfirst second " hl=["words first"] badges=0 h=84.56->84.56
+img-note-footdef-2line-after: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-index-after: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-note-plain: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-alert-html-comment-above: sel="words first\n\ncomment\n" hl=["words first","<img>"] badges=0 h=130.64->132.25
+img-alert-math-above: sel="words first\n\nx = 1\n" hl=["words first","<img>"] badges=0 h=144.16->145.77
+img-alert-linkdef-2line-above: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-alert-linkdef-title-below-above: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-alert-linkdef-2line-after: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-alert-footdef-2line-above: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-alert-footdef-2line-right-above: sel="words first\n\nAfter.\n\nFootnotes\nfirst second " hl=["words first"] badges=0 h=71.38->71.38
+img-alert-footdef-2line-after: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-alert-index-after: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-alert-plain: sel="words first\n\n" hl=["words first","<img>"] badges=0 h=107.77->109.38
+img-warning-comment-above: sel="words first\n\ncomment\n" hl=["words first","<img>"] badges=0 h=143.83->145.44
+img-dropdown-comment-above: sel="words first\n\ncomment\n" hl=["T","words first","<img>"] badges=0 h=136.83->138.44
+img-admonition-comment-above: sel="words first\n\ncomment\n" hl=["words first","<img>"] badges=0 h=143.83->145.44
+img-tab-comment-above: sel="words first\n\ncomment\n" hl=["A","words first","<img>"] badges=0 h=140.27->141.88
+img-card-body-comment-above: sel="words first\n\ncomment\n" hl=["T","words first","<img>"] badges=0 h=135.44->137.05
+img-card-header-comment-above: sel="words first\n\ncomment\n" hl=["words first","<img>"] badges=0 h=137.14->138.75
+img-only-note: sel="" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+img-only-alert: sel="" hl=undefined badges=undefined error=TimeoutError: page.click: Timeout 5000ms exceeded.
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53833.23

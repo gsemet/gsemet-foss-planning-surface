@@ -1,0 +1,375 @@
+{
+ "a-note-table-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "a",
+   "b",
+   "1",
+   "2",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   215.48,
+   217.09
+  ]
+ },
+ "a-note-rule-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n***\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n***\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   163.95,
+   165.56
+  ]
+ },
+ "a-note-percent-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n% hidden\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n% hidden\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   122.56
+  ]
+ },
+ "a-note-target-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n(tgt)=\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n(tgt)=\n<img src=\"a.png\" alt=\"alt text\">\n:::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "opening line",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   120.95,
+   122.56
+  ]
+ },
+ "a-note-math-blank-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n$$\nx = y\n$$\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\n$$\nx = y\n$$\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "a-note-plain-blank-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nplain words\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nplain words<!-- COMMENT:t_1:start -->\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "a-dropdown-table-alone": {
+  "source": "x\n\n:::{dropdown} T\n:open:\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x\n\n<!-- COMMENT:t_1:start -->\n:::{dropdown} T\n:open:\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "opening line",
+   "a",
+   "b",
+   "1",
+   "2",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   208.48,
+   210.09
+  ]
+ },
+ "a-card-table-alone": {
+  "source": "x\n\n:::{card} T\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x\n\n<!-- COMMENT:t_1:start -->\n:::{card} T\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "T",
+   "opening line",
+   "a",
+   "b",
+   "1",
+   "2",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   null,
+   null
+  ]
+ },
+ "a-note-table-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\nlast words here\n\n<img src=\"a.png\" alt=\"alt text\">\n:::\n\n[^1]: n\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\nlast <!-- COMMENT:t_1:start -->words here\n\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   251.88,
+   253.48
+  ]
+ },
+ "b-note-heading-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-note-heading-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n<img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [],
+  "badges": 1,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-top-heading-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-top-heading-alone": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: ## Title\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "b-note-heading-later-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-note-heading-later-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-top-heading-later-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-top-heading-later-alone": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ## Title\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ## Title\n<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-note-indented-fence-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-note-indented-fence-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-top-indented-fence-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-top-indented-fence-alone": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n        code\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n        code\n<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-note-fence-in-def-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-note-fence-in-def-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-top-fence-in-def-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-top-fence-in-def-alone": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ```\n    code\n    ```\n<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-note-rule-text": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\n:::{note}\nopening line\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-note-rule-alone": {
+  "source": "x[^1]\n\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n:::\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\n<!-- COMMENT:t_1:start -->\n:::{note}\nopening line\n\nsecond words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n:::\n\n",
+  "highlight": [
+   "opening line",
+   "second words here",
+   "<img>"
+  ],
+  "badges": 0,
+  "height": [
+   157.34,
+   158.95
+  ]
+ },
+ "b-top-rule-text": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "words here\n\n",
+  "written": "x[^1]\n\nsecond <!-- COMMENT:t_1:start -->words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words here",
+   "<img>"
+  ],
+  "badges": 0
+ },
+ "b-top-rule-alone": {
+  "source": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ***\n<img src=\"a.png\" alt=\"alt text\">\n\nafter words\n",
+  "selected": "<img src=\"a.png\" alt=\"alt text\">",
+  "written": "x[^1]\n\nsecond words here\n\n[^1]: first\n\n    ***\n<!-- COMMENT:t_1:start --><img src=\"a.png\" alt=\"alt text\"><!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "<img>"
+  ],
+  "badges": 0
+ }
+}

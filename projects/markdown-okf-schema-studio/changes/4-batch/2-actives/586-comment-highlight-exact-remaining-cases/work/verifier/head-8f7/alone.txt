@@ -1,0 +1,45 @@
+img-under-token-fn-top: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1
+img-under-token-fn-title: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1
+img-under-token-fn-indented: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1
+img-under-two-word-fn: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+img-under-token-fn-note: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first"] badges=0 h=84.56->84.56
+img-under-raw-top: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1
+img-under-raw-quote: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","raw","<img>"] badges=0
+img-under-raw-alert: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","raw","<img>"] badges=0
+img-under-raw-item: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","raw","<img>"] badges=0
+img-under-raw-note: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","raw","<img>"] badges=0 h=143.34->144.95
+img-end-note-linkdef: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-note-linkdef-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-note-raw-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1 h=143.34->158.95
+img-end-note-fn-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-tab-linkdef: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["A","words first","<img>"] badges=0 h=117.39->119
+img-end-item-raw-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+img-end-alert-linkdef-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+img-end-alert-raw-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+img-end-note-after-table: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","a","b","<img>"] badges=0 h=215.48->217.09
+img-end-note-after-rule: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=163.95->165.56
+img-end-note-after-code: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=177.64->179.25
+img-end-note-after-heading-item: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=157.34->158.95
+img-end-quote: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+img-fn-from-footnote-text: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first"] badges=0
+img-end-note-plain: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=120.95->122.56
+img-end-note-comment: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=143.83->145.44
+img-end-note-math: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=157.34->158.95
+img-only-note: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=84.56->86.17
+img-only-alert: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=71.38->72.98
+img-end-note-after-math-blank: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=157.34->158.95
+img-end-note-after-percent: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-note-after-target: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-dropdown-after-rule: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["T","words first","<img>"] badges=0 h=156.95->158.56
+img-end-card-after-table: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["a","b","<img>"] badges=0 h=133.33->134.94
+img-end-def-heading: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0 h=84.56->86.17
+img-end-def-fence: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+img-end-def-rule: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["words first","<img>"] badges=0 h=120.95->122.56
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17981.0715

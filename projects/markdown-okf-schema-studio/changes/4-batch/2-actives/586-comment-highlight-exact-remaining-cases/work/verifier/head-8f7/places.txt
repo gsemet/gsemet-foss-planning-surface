@@ -1,0 +1,32 @@
+note-linkdef-text: sel="words here\n\n" hl=["words here","<img>"] badges=0 h=157.34->158.95
+note-linkdef-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["opening line","second words here","<img>"] badges=0 h=157.34->158.95
+dropdown-linkdef-text: sel="words here\n\n" hl=["words here","<img>"] badges=0 h=150.34->151.95
+dropdown-linkdef-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["T","opening line","second words here","<img>"] badges=0 h=150.34->151.95
+item-linkdef-text: sel="words here\n\n" hl=["words here","<img>"] badges=0
+item-linkdef-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+note-linkdef-blank-text: sel="words here\n\n" hl=["words here","<img>"] badges=0 h=157.34->158.95
+note-linkdef-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["opening line","second words here","<img>"] badges=0 h=157.34->158.95
+dropdown-linkdef-blank-text: sel="words here\n\n" hl=["words here","<img>"] badges=0 h=150.34->151.95
+dropdown-linkdef-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["T","opening line","second words here","<img>"] badges=0 h=150.34->151.95
+item-linkdef-blank-text: sel="words here\n\n" hl=["words here","<img>"] badges=0
+item-linkdef-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+note-fn-blank-text: sel="words here\n\n" hl=["words here","<img>"] badges=0 h=157.34->158.95
+note-fn-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["opening line","second words here","<img>"] badges=0 h=157.34->158.95
+dropdown-fn-blank-text: sel="words here\n\n" hl=["words here","<img>"] badges=0 h=150.34->151.95
+dropdown-fn-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["T","opening line","second words here","<img>"] badges=0 h=150.34->151.95
+item-fn-blank-text: sel="words here\n\n" hl=["words here","<img>"] badges=0
+item-fn-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+note-raw-blank-text: sel="words here\n\nraw\n" hl=["words here","raw","<img>"] badges=0 h=179.73->181.34
+note-raw-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1 h=179.73->195.34
+dropdown-raw-blank-text: sel="words here\n\nraw\n" hl=["words here","raw","<img>"] badges=0 h=172.73->174.34
+dropdown-raw-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=[] badges=1 h=172.73->174.34
+item-raw-blank-text: sel="words here\n\nraw\n" hl=["words here","raw","<img>"] badges=0
+item-raw-blank-alone: sel="<img src=\"a.png\" alt=\"alt text\">" hl=["<img>"] badges=0
+ℹ tests 0
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13094.3553

@@ -40,7 +40,11 @@ Approved requirements changed (owner review requested): `StRS-MDOKFSTUDIO-REVIEW
 
 ## Impacts
 
-Screenshots: provisional, added once taken at the pushed head.
+| | Before | After |
+| --- | --- | --- |
+| A grip at each end of the highlight (light) | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/grips-before-light.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/grips-after-light.png) |
+| The same, dark theme | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/grips-before-dark.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/grips-after-dark.png) |
+| A passage selected after opening a comment whose passage is no longer found: "Set target" joins "Comment" | ![before](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/set-target-before-light.png) | ![after](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/4c8a7a08f656dd325a77193f7c5fe525d62bf2e0/set-target-after-light.png) |
 
 - Pointer only: there is no keyboard way to move a target.
 - Older versions of the extension are unaffected by a moved target: the file format does not change.
@@ -68,8 +72,8 @@ Grade: 2. It adds a write path into the reviewed document and touches the commen
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [ ] Local gates: `just check` and `just preflight` run; preflight fails on its security stage only (an outdated allowlist entry)
+- [x] Review: approved at d9ee601; 67983e2 adds only the pull request number to the changelog line
 - [ ] CI green
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
