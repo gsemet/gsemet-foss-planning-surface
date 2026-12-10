@@ -2,16 +2,362 @@
   "schema": 1,
   "batch": "batch-13",
   "number": 13,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-09T10:08:39Z",
-  "closed": null,
+  "closed": "2026-12-10T09:21:26Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 135.4517,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-570",
+      "title": "Highlight every comment range, in headings and bold-lead text too",
+      "result": "merged",
+      "archive": "5-archives/261209-1340-570-missing-highlight",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/649",
+      "rounds": 1,
+      "cost_usd": 4.2572,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T13:40:10Z",
+      "shipped": "2026-12-09T10:46:08Z",
+      "version": null
+    },
+    {
+      "cr": "CR-573",
+      "title": "Auto width widens a linked image and a paragraph of several images",
+      "result": "merged",
+      "archive": "5-archives/261209-1614-573-auto-width-image-paragraphs",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/650",
+      "rounds": 4,
+      "cost_usd": 5.8462,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T16:14:40Z",
+      "shipped": "2026-12-09T11:09:18Z",
+      "version": null
+    },
+    {
+      "cr": "CR-578",
+      "title": "Close the file-access and URL bypasses of cyber group 1 (MEDIUM)",
+      "result": "merged",
+      "archive": "5-archives/261209-2114-578-cyber-medium-1-file-access-and-url-bypas",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/659",
+      "rounds": 5,
+      "cost_usd": 11.6632,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T21:14:27Z",
+      "shipped": "2026-12-09T16:17:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-582",
+      "title": "Fix the main CI: the 20,000-deep page-build test times out",
+      "result": "merged",
+      "archive": "5-archives/261210-0617-582-fix-main-ci-deep-page-build-test",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/663",
+      "rounds": 2,
+      "cost_usd": 5.2763,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T06:17:21Z",
+      "shipped": "2026-12-09T21:36:34Z",
+      "version": null
+    },
+    {
+      "cr": "CR-584",
+      "title": "Release v1.16.0",
+      "result": "merged",
+      "archive": "5-archives/261210-0804-584-release-v1-16-0",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/667",
+      "rounds": 0,
+      "cost_usd": 2.9638,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-578",
+        "CR-579",
+        "CR-581",
+        "CR-582",
+        "CR-583"
+      ],
+      "kind": "release",
+      "ended": "2026-12-10T08:04:43Z",
+      "shipped": "2026-12-10T00:15:49Z",
+      "version": "https://github.com/gsemet/markdown-okf-schema-studio/releases/tag/v1.16.0"
+    },
+    {
+      "cr": "CR-571",
+      "title": "Comment on a title: start marker after the # marks, old ones repaired",
+      "result": "merged",
+      "archive": "5-archives/261209-1614-571-comment-on-a-title-captures-the-prev",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/652",
+      "rounds": 5,
+      "cost_usd": 6.9745,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T16:14:44Z",
+      "shipped": "2026-12-09T11:48:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-580",
+      "title": "Keep frontmatter display choices when navigating between documents",
+      "result": "merged",
+      "archive": "5-archives/261209-2004-580-keep-frontmatter-view-state-across-navig",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/662",
+      "rounds": 3,
+      "cost_usd": 4.8295,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T20:04:08Z",
+      "shipped": "2026-12-09T19:06:39Z",
+      "version": null
+    },
+    {
+      "cr": "CR-581",
+      "title": "Follow a frontmatter link while its resolution is pending",
+      "result": "merged",
+      "archive": "5-archives/261210-0617-581-pending-frontmatter-link-click",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/661",
+      "rounds": 4,
+      "cost_usd": 13.8932,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T06:17:22Z",
+      "shipped": "2026-12-09T18:55:34Z",
+      "version": null
+    },
+    {
+      "cr": "CR-572",
+      "title": "Mermaid diagrams: smaller by default and cleaner in every theme",
+      "result": "merged",
+      "archive": "5-archives/261209-1614-572-mermaid-too-big",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/654",
+      "rounds": 4,
+      "cost_usd": 11.6301,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T16:14:47Z",
+      "shipped": "2026-12-09T12:27:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-579",
+      "title": "Keep the side-by-side mode when navigating between documents",
+      "result": "merged",
+      "archive": "5-archives/261209-2219-579-keep-side-by-side-mode-across-navigation",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/660",
+      "rounds": 3,
+      "cost_usd": 10.4894,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T22:19:33Z",
+      "shipped": "2026-12-09T18:42:49Z",
+      "version": null
+    },
+    {
+      "cr": "CR-583",
+      "title": "Fix the comment-write save timeout of the integration run",
+      "result": "merged",
+      "archive": "5-archives/261210-0617-583-flaky-comment-write-save-timeout",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/665",
+      "rounds": 2,
+      "cost_usd": 8.4493,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T06:17:23Z",
+      "shipped": "2026-12-09T22:46:05Z",
+      "version": null
+    },
+    {
+      "cr": "CR-574",
+      "title": "Review skill: an agent watches Markdown files and answers comments",
+      "result": "merged",
+      "archive": "5-archives/261209-1614-574-new-skill-to-interact-with-documents",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/651",
+      "rounds": 3,
+      "cost_usd": 6.0059,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T16:14:52Z",
+      "shipped": "2026-12-09T11:46:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-575",
+      "title": "Split a Studio tab into a linked source/Studio pair",
+      "result": "merged",
+      "archive": "5-archives/261209-1614-575-source-studio-split-and-linked-navigatio",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/657",
+      "rounds": 3,
+      "cost_usd": 9.6966,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T16:14:56Z",
+      "shipped": "2026-12-09T13:49:55Z",
+      "version": null
+    },
+    {
+      "cr": "CR-577",
+      "title": "Bound recursion and data expansion in SVG, charts and context tags",
+      "result": "merged",
+      "archive": "5-archives/261209-1615-577-cyber-medium-4-recursion-and-data-expans",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/656",
+      "rounds": 3,
+      "cost_usd": 5.9235,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T16:15:00Z",
+      "shipped": "2026-12-09T13:21:01Z",
+      "version": null
+    },
+    {
+      "cr": "CR-576",
+      "title": "Close the CSP bypass of injectContentSecurityPolicy (cyber HIGH)",
+      "result": "merged",
+      "archive": "5-archives/261209-1347-576-cyber-high-csp-bypass-and-stored-xss-in",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/655",
+      "rounds": 4,
+      "cost_usd": 3.9611,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T13:47:48Z",
+      "shipped": "2026-12-09T12:49:39Z",
+      "version": null
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 16.42,
+      "calls": 614,
+      "unpriced": {},
+      "wakes": 134,
+      "context_avg": 157800
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 119.03,
+        "calls": 4820,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 16.42,
+        "calls": 614,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 42.41,
+        "calls": 1671,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 76.62,
+        "calls": 3149,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 5358,
+        "usd": 130.78,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 53,
+        "usd": 2.76,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-fable-5-2",
+        "calls": 23,
+        "usd": 1.91,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 6.6272,
+        "calls": 166,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 5.6836,
+        "calls": 202,
+        "unpriced": {}
+      }
+    }
+  },
+  "report": "batch-13.md"
 }

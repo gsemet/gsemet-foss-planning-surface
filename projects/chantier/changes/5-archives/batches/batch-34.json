@@ -2,16 +2,492 @@
   "schema": 1,
   "batch": "batch-34",
   "number": 34,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-08T17:17:25Z",
-  "closed": null,
+  "closed": "2026-12-10T09:20:30Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
-  "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "cost_usd": 240.1886,
+  "cost_unpriced": {
+    "unknown: a worker's thread: provider antigravity: no transcript chantier reads": 1
+  },
+  "crs": [
+    {
+      "cr": "CR-581",
+      "title": "No other model without the user's yes; Sonnet medium for the Foreman",
+      "result": "merged",
+      "archive": "5-archives/261208-2024-581-foreman-model-without-asking",
+      "pr": "https://github.com/gsemet/chantier/pull/584",
+      "rounds": 2,
+      "cost_usd": 10.7538,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T20:24:30Z",
+      "shipped": "2026-12-08T19:03:03Z",
+      "version": null
+    },
+    {
+      "cr": "CR-583",
+      "title": "Docs diagrams: draw the retro loop with its critic, and fill the gaps",
+      "result": "merged",
+      "archive": "5-archives/261208-2311-583-diagrams-retro-loop",
+      "pr": "https://github.com/gsemet/chantier/pull/588",
+      "rounds": 3,
+      "cost_usd": 14.7697,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T23:11:43Z",
+      "shipped": "2026-12-08T21:30:45Z",
+      "version": null
+    },
+    {
+      "cr": "CR-585",
+      "title": "Split the Windows and macOS CI checks into two shards each",
+      "result": "merged",
+      "archive": "5-archives/261209-0644-585-ci-shards",
+      "pr": "https://github.com/gsemet/chantier/pull/586",
+      "rounds": 2,
+      "cost_usd": 8.228,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T06:44:23Z",
+      "shipped": "2026-12-08T20:56:34Z",
+      "version": null
+    },
+    {
+      "cr": "CR-588",
+      "title": "Let CI be the pre-push gate, with a Windows dry-run job",
+      "result": "merged",
+      "archive": "5-archives/261209-0911-588-ci-is-the-gate",
+      "pr": "https://github.com/gsemet/chantier/pull/595",
+      "rounds": 2,
+      "cost_usd": 4.4853,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-587",
+        "CR-586",
+        "CR-585"
+      ],
+      "kind": "change",
+      "ended": "2026-12-09T09:11:33Z",
+      "shipped": "2026-12-09T00:10:21Z",
+      "version": null
+    },
+    {
+      "cr": "CR-589",
+      "title": "chantier models command and the board's model list editor",
+      "result": "merged",
+      "archive": "5-archives/261209-1002-589-models-command-and-editor",
+      "pr": "https://github.com/gsemet/chantier/pull/599",
+      "rounds": 3,
+      "cost_usd": 12.3462,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-584"
+      ],
+      "kind": "change",
+      "ended": "2026-12-09T10:02:48Z",
+      "shipped": "2026-12-09T07:57:03Z",
+      "version": null
+    },
+    {
+      "cr": "CR-590",
+      "title": "Finish a CR that opens no PR, and archive it with its justification",
+      "result": "merged",
+      "archive": "5-archives/261209-1224-590-close-no-pr-cr",
+      "pr": "https://github.com/gsemet/chantier/pull/607",
+      "rounds": 3,
+      "cost_usd": 44.0845,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-583"
+      ],
+      "kind": "change",
+      "ended": "2026-12-09T12:24:45Z",
+      "shipped": "2026-12-09T10:27:49Z",
+      "version": null
+    },
+    {
+      "cr": "CR-582",
+      "title": "Retro: a very critical review keeps only what matters",
+      "result": "merged",
+      "archive": "5-archives/261208-2024-582-retro-a-very-critical-strong-model-revie",
+      "pr": "https://github.com/gsemet/chantier/pull/583",
+      "rounds": 2,
+      "cost_usd": 3.6361,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T20:24:31Z",
+      "shipped": "2026-12-08T18:22:24Z",
+      "version": null
+    },
+    {
+      "cr": "CR-584",
+      "title": "Model lists per role: Claude first, Gemini and OpenAI alternatives",
+      "result": "merged",
+      "archive": "5-archives/261209-0911-584-model-lists-per-role",
+      "pr": "https://github.com/gsemet/chantier/pull/593",
+      "rounds": 3,
+      "cost_usd": 26.9014,
+      "cost_unpriced": {
+        "unknown: a worker's thread: provider antigravity: no transcript chantier reads": 1,
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T09:11:34Z",
+      "shipped": "2026-12-08T23:43:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-586",
+      "title": "Workers test what they changed; the whole suite runs before the push",
+      "result": "merged",
+      "archive": "5-archives/261208-2311-586-targeted-tests",
+      "pr": "https://github.com/gsemet/chantier/pull/587",
+      "rounds": 1,
+      "cost_usd": 4.2266,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-08T23:11:45Z",
+      "shipped": "2026-12-08T21:04:06Z",
+      "version": null
+    },
+    {
+      "cr": "CR-587",
+      "title": "Leave the eval dry run to the Driver's pre-push run and to CI",
+      "result": "merged",
+      "archive": "5-archives/261209-0644-587-worker-dry-run",
+      "pr": "https://github.com/gsemet/chantier/pull/589",
+      "rounds": 2,
+      "cost_usd": 4.2453,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T06:44:24Z",
+      "shipped": "2026-12-08T22:40:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-593",
+      "title": "Add a timeline view of agents and steps to the Batch page",
+      "result": "merged",
+      "archive": "5-archives/261209-1052-593-batch-timeline-view",
+      "pr": "https://github.com/gsemet/chantier/pull/600",
+      "rounds": 3,
+      "cost_usd": 8.2727,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T10:52:09Z",
+      "shipped": "2026-12-09T08:14:40Z",
+      "version": null
+    },
+    {
+      "cr": "CR-594",
+      "title": "A stacked CR is told its chain base before it pays checks on another",
+      "result": "merged",
+      "archive": "5-archives/261209-1346-594-stack-base-known-late",
+      "pr": "https://github.com/gsemet/chantier/pull/603",
+      "rounds": 1,
+      "cost_usd": 10.1253,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T13:46:26Z",
+      "shipped": "2026-12-09T09:16:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-591",
+      "title": "Stop two timing flakes in the surface-board scenario",
+      "result": "merged",
+      "archive": "5-archives/261209-0911-591-flaky-seat-take-watcher-ci-case",
+      "pr": "https://github.com/gsemet/chantier/pull/592",
+      "rounds": 1,
+      "cost_usd": 5.9773,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T09:11:36Z",
+      "shipped": "2026-12-08T23:27:56Z",
+      "version": null
+    },
+    {
+      "cr": "CR-596",
+      "title": "Ask to merge a stack's first ready PR at once (continuous-stack)",
+      "result": "merged",
+      "archive": "5-archives/261209-1346-596-continuous-stack",
+      "pr": "https://github.com/gsemet/chantier/pull/606",
+      "rounds": 1,
+      "cost_usd": 4.0924,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T13:46:39Z",
+      "shipped": "2026-12-09T10:13:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-592",
+      "title": "Have the Foreman read the project rules; fix the audit's --help alarm",
+      "result": "merged",
+      "archive": "5-archives/261209-0911-592-foreman-skips-project-rules-and-audit-c9",
+      "pr": "https://github.com/gsemet/chantier/pull/597",
+      "rounds": 3,
+      "cost_usd": 7.7754,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T09:11:37Z",
+      "shipped": "2026-12-09T06:58:47Z",
+      "version": null
+    },
+    {
+      "cr": "CR-597",
+      "title": "Stack delivery 'final': one merge ask at the end, opt-in",
+      "result": "merged",
+      "archive": "5-archives/261209-1600-597-stack-delivery-final-one-merge-ask-at-th",
+      "pr": "https://github.com/gsemet/chantier/pull/609",
+      "rounds": 2,
+      "cost_usd": 7.0311,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [
+        "CR-596"
+      ],
+      "kind": "change",
+      "ended": "2026-12-09T16:00:04Z",
+      "shipped": "2026-12-09T13:57:55Z",
+      "version": null
+    },
+    {
+      "cr": "CR-595",
+      "title": "The PR body is written for an outside reader from the first draft",
+      "result": "merged",
+      "archive": "5-archives/261209-1002-595-pr-body-outside-reader",
+      "pr": "https://github.com/gsemet/chantier/pull/605",
+      "rounds": 1,
+      "cost_usd": 1.7706,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T10:02:50Z",
+      "shipped": "2026-12-09T09:43:06Z",
+      "version": null
+    },
+    {
+      "cr": "CR-580",
+      "title": "Study: where a CR's time goes from the go to ready, then levers",
+      "result": "done",
+      "archive": "5-archives/261209-1811-580-cr-dev-speed",
+      "done": {
+        "words": "A-11 ok",
+        "findings": "findings and ranked program in work/verify.md and the CR folder's work/; study opens no PR, nothing committed",
+        "verdict": "VERIFIED",
+        "commits": [],
+        "above": [],
+        "recorded_pr": null
+      },
+      "pr": null,
+      "rounds": 4,
+      "cost_usd": 16.3256,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T18:11:46Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-598",
+      "title": "PRs show before and after screenshots of what they change",
+      "result": "merged",
+      "archive": "5-archives/261209-1855-598-pull-requests-carry-screenshots-a-screen",
+      "pr": "https://github.com/gsemet/chantier/pull/610",
+      "rounds": 4,
+      "cost_usd": 4.9323,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-09T18:55:22Z",
+      "shipped": "2026-12-09T14:52:45Z",
+      "version": null
+    },
+    {
+      "cr": "CR-599",
+      "title": "Release v0.17.0: release commit ready, long gate passed",
+      "result": "merged",
+      "archive": "5-archives/261210-0717-599-release-v0-17-0",
+      "pr": "https://github.com/gsemet/chantier/pull/612",
+      "rounds": 0,
+      "cost_usd": 3.2207,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [],
+      "kind": "release",
+      "ended": "2026-12-10T07:17:31Z",
+      "shipped": "2026-12-10T06:19:06Z",
+      "version": "https://github.com/gsemet/chantier/releases/tag/v0.17.0"
+    },
+    {
+      "cr": "CR-600",
+      "title": "Release branch push and PR, images included, need no go",
+      "result": "merged",
+      "archive": "5-archives/261210-0918-600-release-gate-blocks-stacked-version-pr",
+      "pr": "https://github.com/gsemet/chantier/pull/613",
+      "rounds": 3,
+      "cost_usd": 5.2685,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 9,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T09:18:49Z",
+      "shipped": "2026-12-10T07:29:35Z",
+      "version": null
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 19.6,
+      "calls": 787,
+      "unpriced": {},
+      "wakes": 258,
+      "context_avg": 171714
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 220.5895,
+        "calls": 5865,
+        "unpriced": {
+          "unknown: a worker's thread: provider antigravity: no transcript chantier reads": 1
+        }
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 19.6,
+        "calls": 787,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 51.68,
+        "calls": 1607,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 168.91,
+        "calls": 4258,
+        "unpriced": {
+          "unknown: a worker's thread: provider antigravity: no transcript chantier reads": 1
+        }
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 5416,
+        "usd": 176.23,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 1211,
+        "usd": 59.21,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-fable-5-2",
+        "calls": 25,
+        "usd": 4.75,
+        "unpriced": 0
+      }
+    ],
+    "unknown": [
+      "a worker's thread: provider antigravity: no transcript chantier reads"
+    ],
+    "outside": {
+      "grill": {
+        "usd": 15.3586,
+        "calls": 426,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 10.0708,
+        "calls": 408,
+        "unpriced": {}
+      }
+    }
+  },
+  "report": "batch-34.md"
 }
