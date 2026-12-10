@@ -10,9 +10,9 @@ A CR Driver's ordinary path (rounds, ship, CI, closing, hand-back) was spread ov
 
 | Printed size (bytes) | Before | After |
 |---|---:|---:|
-| The path: seven topics, each page printed once | 14,865 | 10,833 (`cr-path`, commit rule included) |
+| The path: seven topics, each page printed once | 14,865 | 10,974 (`cr-path`, commit rule included) |
 | `commits` alone | - | 569 |
-| CR Driver's start brief | 8,373 | 8,095 |
+| CR Driver's start brief | 8,452 | 8,174 |
 
 ## Blast radius
 
@@ -30,7 +30,7 @@ Grade: 2
 
 ## Known gaps
 
-- `help cr-path` prints 10,833 bytes, above the 7,000-byte ceiling the change was planned with: keeping every protective rule does not fit under it. The size is still to be decided; meanwhile the test holds the page under 10,900 bytes.
+- `help cr-path` prints 10,974 bytes, close under its 11,000-byte ceiling: a rule added to the page needs room made first.
 
 <details>
 <summary>Details</summary>
@@ -44,6 +44,7 @@ Grade: 2
 ## Human decisions
 
 - Do the remaining card cleanup now.
+- The page keeps every protective rule, under a ceiling of 11,000 bytes rather than the 7,000 first planned.
 
 ## Impacts
 
@@ -52,11 +53,11 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `0e425ae`: None: the PR's CI is the pre-push gate
-- [x] Evidence: before at `ad127fd`, after at `0e425ae`
-- [x] Review: approved at `0e425ae`
-- [x] Verified at `0e425ae`
-- [ ] CI green at `0e425ae`
+- [ ] Local gates: None: the PR's CI is the pre-push gate
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
 
 </details>
 
