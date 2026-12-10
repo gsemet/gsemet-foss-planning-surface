@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "A total size test that keeps the cards from growing back",
+  "summary": "Specified: one test holds two byte totals (references/topics and references), set at the measure on top of the three cleanup CRs; the per-topic figures and the review_by mark are removed. Ready for batch-35, top of the stack.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "32540f761d3261299e983808f9716befceac1af92958e2cb0a982f7399277561",
+    "03-change-spec.md": "487fea6d1abd967d0a1de11c22b9871cc1cbd988eedd42723b922aa7620226d2",
+    "intake/fable-recheck.md": "42af4bab404796ff399006917794ee22398232344833f6af9edfc1a67e65990c",
+    "intake/request.md": "d286b0d9c15678ce74b261d52539bfed0d392319d23a0494fd151df542f5c00d"
+  },
+  "summarized": "2026-12-10T11:59:18Z"
+}

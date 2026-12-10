@@ -16,10 +16,11 @@ recreated by deleting the thread and losing its discussion.
 After this change the reviewer:
 
 - **drags the ends of the highlight** of a found target to move or resize it, to the character,
-  inside the same code block (answer 10, "Tirer les bords");
-- **uses "Set target"**: with the thread popover open, selects a passage in the code block and
-  presses "Set target", for a thread whose target is not found or a thread on the whole code block
-  (answer 13).
+  inside the same code block, while the thread popover is open (answers 10 and 25, "Tirer les
+  bords", "Bulle ouverte");
+- **uses "Set target"**: with the thread popover open, selects a passage in a code block and
+  presses "Set target", for a thread whose target is not found, a thread on the whole code block
+  (answer 13), or a thread on code inside a list or an admonition, which has no grips (answer 27).
 
 Either way the code is never altered: only the thread's `<target>` element is written, as one undo
 step, and the markers stay around the whole block (answer 1).
@@ -48,13 +49,15 @@ step, and the markers stay around the whole block (answer 1).
     and its grips show.
 12. code-comments-Q6: "Set target" is offered, with the thread popover open, when a passage is
     selected in the code block; it applies to a thread whose target is not found and to a thread on
-    the whole code block. A thread with a found target is retargeted by its grips.
+    the whole code block. A thread with a found target is retargeted by its grips, except for code
+    inside a list or an admonition (decision 24).
 13. code-comments-Q7: a press outside closes the popover as today (`REVIEW-218`); "Set target" stays
     offered for the thread that was last open until the selection made in the block collapses.
-14. code-comments-Q8, code inside a container: a found target's grips sit on the target only, never
-    on the container's text; "Set target" is offered only for a thread whose two markers stand on
-    their own lines (block markers, `WHOLE_BLOCKS` of `src/core/comments/inFilePlacement.ts`), never
-    for a thread whose markers sit inside a line of text.
+14. code-comments-Q8, code inside a container: the target is always in a code block, never in the
+    container's text (part 1 highlights only the target); "Set target" is offered only for a thread
+    whose two markers stand on their own lines (block markers, as `WHOLE_BLOCKS` and the widening to
+    a top-level block of `src/core/comments/inFilePlacement.ts` write them), never for a thread
+    whose markers sit inside a line of text. Decision 24 says how a target in a container moves.
 15. code-comments-Q9, review skill: delivered by part (1); a retarget changes nothing the skill
     reads (`comment.py` reads the `<target>` as part (1) defines it).
 16. code-comments-Q10, over 10 000 characters: a selection in a code block longer than 10 000
@@ -72,6 +75,15 @@ step, and the markers stay around the whole block (answer 1).
     host as today. No page test of a read-only state.
 21. Answer 23: only the retarget part; the format, creation, finding again, highlight and "Target
     not found" are part (1).
+22. code-comments-Q13 (answer 25): the grips show only while the thread's popover is open, never on
+    a highlight whose popover is closed.
+23. code-comments-Q14 (answer 26): no keyboard way to move a target; pointer only, out of scope.
+24. code-comments-Q15/Q16 (answer 27): code inside a list or an admonition takes no grips; its
+    target, found or not, is moved with "Set target", and any code block between the thread's
+    markers can be picked (the `block` rank of part 1's format). The list or admonition text never
+    takes a target, and the content is never altered by an HTML comment.
+25. code-comments-Q17 (answer 28): draggable edges for prose comments are a separate change
+    request, after this one; out of scope here.
 
 What CR-543 and part (1) settled still holds: writes through the editor buffer as one undo step,
 the refusals and their texts, `preview.showComments`, and a target never looked for outside its
@@ -81,11 +93,15 @@ thread's own code block by a read.
 
 ### Grips (`src/page/modules/`)
 
-- A thread with a found code target shows a grip at each end of its highlight: one before the
-  first character, one after the last, inside the code (`commentPlacements.ts`, beside the
-  highlight part (1) adds). The grips are offered where the popover offers Reply (the writable
-  hooks of `installCommentThreads` in `commentThreads.ts`), never while comments are hidden
-  (toolbar Comments off or `preview.showComments` off, `REVIEW-230`).
+- While the popover of a thread with a found code target is open, its highlight shows a grip at
+  each end: one before the first character, one after the last, inside the code
+  (`commentPlacements.ts`, beside the highlight part (1) adds). Closing the popover hides them
+  (decision 22). The grips are offered where the popover offers Reply (the writable hooks of
+  `installCommentThreads` in `commentThreads.ts`), never while comments are hidden (toolbar
+  Comments off or `preview.showComments` off, `REVIEW-230`).
+- Grips are offered only when the thread's markers wrap the code block itself. When the markers
+  wrap a list or an admonition that holds the code block (or another container, see question 1),
+  the highlight takes no grips and the target is moved with "Set target" (decision 24).
 - Dragging a grip moves that end to the character under the pointer, across token spans and lines,
   the highlight following live. The end stops:
   - at the first and last character of the code block's text (a target stays in its code block);
@@ -97,22 +113,26 @@ thread's own code block by a read.
   answers, the highlight stays at the new place; a refusal puts it back at the stored target and
   shows the reason as an alert, like a refused Resolve (`REVIEW-086`). Releasing where the drag
   started sends nothing. Escape during a drag cancels it and sends nothing.
-- In a container (answer 14), the grips sit on the target only; the container's text takes none.
-- Pressing a grip does not open or close the popover and does not start a text selection.
+- Pressing a grip does not close the popover and does not start a text selection; the popover
+  stays open during and after the drag.
+- Pointer only: no keyboard way to move a grip (decision 23).
 
 ### Set target (`src/page/modules/commentCompose.ts`, `commentThreads.ts`)
 
 - With the popover of a thread open, a non-collapsed selection whose two ends are in the text of
   one code block offers a "Set target" button beside the Comment button, when that thread:
-  - has a code target that is not found, or has no target (a thread on the whole block); and
-  - has its two markers on their own lines (answer 14); and
-  - holds that code block between its markers.
+  - has a code target that is not found, or has no target (a thread on the whole block), or has a
+    found target in a code block inside a list or an admonition (decision 24); and
+  - has its two markers on their own lines (decision 14); and
+  - holds that code block between its markers. In a list or an admonition with several code
+    blocks, any of them can be picked; the target moves to that block's rank.
 - Pressing outside the popover to select closes it as today; "Set target" stays offered for the
   thread that was last open until the selection collapses (answer 13). Opening another thread's
   popover makes that thread the one "Set target" applies to.
 - Not offered: a selection over 10 000 characters (answer 16), a selection that leaves the code
-  block, a selection in a diagram fence, math or `{literalinclude}` output, a thread with a found
-  target (its grips do it), with comments hidden.
+  block, a selection in the text of a list or an admonition, a selection in a diagram fence, math
+  or `{literalinclude}` output, a thread with a found target whose markers wrap the code block
+  itself (its grips do it), with comments hidden.
 - Pressing "Set target" sends the thread id and the target (rank, `start`, `end`, text) to the
   host; the button waits for the answer, a refusal shows its reason as an alert and changes
   nothing.
@@ -153,6 +173,9 @@ Nothing changes in the rendered HTML: the grips and the "Set target" button are 
 - Retargeting a text thread (markers inside a line) or a thread of a `.comments.json` file.
 - Removing a target to turn a thread back into a whole-block thread.
 - Showing grips in VS Code's text editor.
+- A keyboard way to move a target (decision 23).
+- Draggable edges for prose comments: a separate change request, after this one (decision 25).
+- Grips on code inside a list or an admonition (decision 24: "Set target" there).
 
 ## Requirements (`requirements/`)
 
@@ -171,9 +194,11 @@ change", "Approved requirements") first.
   - `approved_by` and `approved_at` are set as "Approved requirements" says, the PR body lists it
     under "Approved requirements changed", and the owner's review is requested.
 - New SwRS (`okfreq new … --lifecycle proposed`, scope review-annotations, deriving from
-  `StRS-MDOKFSTUDIO-REVIEW-003`): the grips (where they show, the stops, live highlight, send on
-  release, refusal puts back, Escape cancels); "Set target" (when offered, the thread it applies to
-  surviving the popover, not offered over 10 000 characters or for a text thread); the
+  `StRS-MDOKFSTUDIO-REVIEW-003`): the grips (only while the popover is open, none on code in a list
+  or an admonition, the stops, live highlight, send on release, refusal puts back, Escape
+  cancels); "Set target" (when offered, found targets in a list or an admonition included, any
+  code block between the markers, the thread it applies to surviving the popover, not offered over
+  10 000 characters or for a text thread); the
   `previewCommentRetarget` message and its validation; the host's retarget write (only the
   `<target>`, one undo step, its refusals).
 - SwRS to update, markers moved with the code: `REVIEW-230` (no grip or "Set target" with comments
@@ -185,8 +210,9 @@ change", "Approved requirements") first.
 
 ## Documentation, glossary, changelog
 
-- `docs/user/review-comments.md`: moving or resizing a code target with the grips, and "Set
-  target" for a lost target or a whole-block thread.
+- `docs/user/review-comments.md`: moving or resizing a code target with the grips while the
+  popover is open, and "Set target" for a lost target, a whole-block thread or code inside a list
+  or an admonition.
 - Writing skill: unchanged, no rendered syntax changes (the `<target>` element is part (1)'s).
 - `.agents/glossary/common.md`: new terms "Grip" (an end of a code target's highlight that can be
   dragged) and "Set target".
@@ -206,39 +232,40 @@ broken input (a thread block that is not valid), named as such.
   a position that is not `line:column`, `end` before `start`, empty and 10 001-character text, no
   thread id) is dropped.
 - **Page** (`test/page/modules/`):
-  - a found target shows two grips; dragging the end grip across a token span and a line break
-    sends the new positions and text; the start grip stops one character short of the end, at the
-    block's first character, and at 10 000 characters; Escape cancels and sends nothing; a refusal
-    puts the highlight back and shows the reason; the block's `textContent` is unchanged;
-  - in an admonition, the grips sit on the target only;
+  - a found target shows no grip with its popover closed and two grips with it open; closing the
+    popover hides them; dragging the end grip across a token span and a line break sends the new
+    positions and text and leaves the popover open; the start grip stops one character short of
+    the end, at the block's first character, and at 10 000 characters; Escape cancels and sends
+    nothing; a refusal puts the highlight back and shows the reason; the block's `textContent` is
+    unchanged;
+  - a found target in a code block inside an admonition, and one inside a list item, show no grips
+    with the popover open; a selection in that code block offers "Set target" and sends the
+    thread id and target; with two code blocks in the admonition, a selection in the second sends
+    rank 2; a selection in the admonition's text offers no "Set target";
   - no grips with comments hidden;
   - with the popover of a not-found thread open, a selection in its code block offers "Set target"
     beside Comment; after a press outside closed the popover, it is still offered for that thread
     until the selection collapses; it sends the thread id and target;
-  - "Set target" is offered for a whole-block thread, and not for a thread with a found target, a
-    text thread, a selection over 10 000 characters, or a selection in a mermaid fence.
+  - "Set target" is offered for a whole-block thread, and not for a thread with a found target whose
+    markers wrap the code block itself, a text thread, a selection over 10 000 characters, or a
+    selection in a mermaid fence.
 - **Host** (`test/session/`, `src/host-memory/`): a retarget by grip and a "Set target" on a
-  whole-block thread write the `<target>` in one undo step; refusals with their texts: changed
-  text, a code block outside the markers, a text thread, an open edit, a read-only file, comments
-  turned off.
+  whole-block thread write the `<target>` in one undo step; a "Set target" on a thread whose
+  markers wrap an admonition with two code blocks writes `block="2"` when the second is picked;
+  refusals with their texts: changed text, a code block outside the markers, a text thread, an
+  open edit, a read-only file, comments turned off.
 - **Real VS Code** (`test/integration/`): drag the end grip of a code target, the file holds the
   new `<target>` and the code unchanged, one undo restores it; delete the passage, "Set target" on
   a new selection, the badge goes and the highlight shows. These run in CI only on `main` or a
   dispatch: `gh workflow run ci.yml --ref <branch> -f heavy=true` before the PR is ready.
 - **Visual**: `test/visual/fixtures/45-review-threads.md` shows the grips of the code-target
-  thread part (1) adds; the visual jobs run because `src/page/` changes.
+  thread part (1) adds, with its popover open; the visual jobs run because `src/page/` changes.
 - **Performance**: `REVIEW-223`, `-224` and `-231` still pass.
 - `just requirements-lint`, `just requirements-update` and `just preflight`.
 
 ## Questions for the Chief of Staff
 
-1. **When the grips show.** Always on a found code target's highlight, or only while its popover
-   is open? The answers say "drag the ends of the highlight" and leave this open; showing them
-   only with the popover open keeps the code readable, always showing them makes the move
-   discoverable.
-2. **Keyboard.** The grips are pointer only as written. Is a keyboard way to move a found target
-   needed (for example Shift+arrow keys on a focused grip), or is it out of scope here?
-3. **A selection in another code block of the same container.** For a whole-block thread whose
-   markers wrap a container with several code blocks, the specification lets "Set target" pick any
-   code block between the markers (the `block` rank of the format). Confirm, or limit it to the
-   code block the thread's badge sits on?
+1. **Other containers.** Answer 27 names lists and admonitions. Part (1) also widens the markers
+   to a quote (`>`) and to other directives that hold a code block (a card, a tab, a figure).
+   The specification treats them the same way: grips only when the markers wrap the code block
+   itself, "Set target" otherwise. Confirm, or name the containers that should keep grips?

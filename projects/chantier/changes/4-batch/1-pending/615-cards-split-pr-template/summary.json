@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Split the PR template between the Driver and the Inspector",
+  "summary": "Specified: pr-template.md keeps the Driver's template and rules; its audit list moves to a new pr-audit.md; help topics pr-template and pr-audit; Inspector and cr-ship point at them. Two open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "2dfbcef6dc8e923a88926c02034aa07d45346722f47efde0cc58bf1dec83cd1c",
+    "03-change-spec.md": "b3b4b3bab8ed14bea47f9d561c9832882f9e01257a350cbd4b21453f44c7e219",
+    "intake/fable-recheck.md": "42af4bab404796ff399006917794ee22398232344833f6af9edfc1a67e65990c",
+    "intake/request.md": "63edff68e0522cb97f7618d0fae423350143f7ac56a10784cf64da8a97245124"
+  },
+  "summarized": "2026-12-10T11:58:38Z"
+}

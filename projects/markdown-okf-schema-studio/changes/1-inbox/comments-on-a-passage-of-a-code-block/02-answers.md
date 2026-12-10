@@ -35,3 +35,13 @@ Spec critic: yes (what the user sees, a stored format, several areas).
 22. Settled by the Chief of Staff: the page has no read-only state; no page test of one. The host refuses as today.
 23. Scope of this change request: part (1) of code-comments-Q12 only; moving or setting a target goes to move-a-code-comment-target, which stacks on this one. Remove it from this specification.
 24. Settled by the Chief of Staff: the StRS-MDOKFSTUDIO-REVIEW-003 sentence of answer 19 belongs to move-a-code-comment-target, not here.
+
+## Second spec critic (2026-12-10)
+
+Settled by the Chief of Staff (routine edge cases):
+
+25. Included content and raw HTML `<pre><code>`: no Comment button, as today (`SKIP`, REVIEW-038).
+26. Every directive the preview renders as a highlighted code block from the document's own source (`{code}`, `{sourcecode}`, `{code-cell}`, `{code-block}`) takes a code target and counts in the `block` rank; check which ones actually do. This completes answer 21.
+27. The 10 000 limit of answer 18 is on the selected passage, not on the block, in the unit `MAX_BODY_LENGTH` uses today.
+
+Apply as written (no behaviour): F1: REVIEW-069 is deprecated, use REVIEW-054 in both places. F5: CR-586 overlaps are `inFilePlacement.ts`, `docs/user/review-comments.md`, the writing skill's `references/examples.md` and SwRS-226; page modules only possible. F6: name the CR-587 overlap on `skills/review/SKILL.md` and `test/build/test_review_skill.py`, rebase if it merges first. F7: add a check reading the `<target>` example of each of the two shipped files and asserting the thread is valid with its target found at `start`. F8: positions are read from the `code` element's text with or without line spans; add a one-line block to the evidence. F9: glossary entries "Comment target" and "Comment target not found"; the UI text "Target not found" stays.

@@ -11,3 +11,7 @@ Destination: running batch batch-35.
 ## card-cleanup-Q8 · What the guard holds
 
 « Totaux seuls »: limits on the totals only; the per-page figures that exist are not kept as the guard.
+
+## Settled (2026-12-10, by the writer's recommended options)
+
+- Writer question 1: nothing is written in `cognitive-load-budget`.

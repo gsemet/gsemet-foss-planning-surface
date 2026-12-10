@@ -7,3 +7,8 @@ The user verbatim, 2026-12-10: « S'il reste du nettoyage il faut le lancer main
 Grilled enough: yes.
 Spec critic: no (card text moved or a size test; the recheck reviewed the scope).
 Destination: running batch batch-35.
+
+## Settled (2026-12-10, by the writer's recommended options)
+
+- Writer question 1: the audit list stays in its own file `pr-audit.md`, served by `help pr-audit` (as the specification says).
+- Writer question 2: no `pr-body` alias; the unknown-topic suggestion is enough.
