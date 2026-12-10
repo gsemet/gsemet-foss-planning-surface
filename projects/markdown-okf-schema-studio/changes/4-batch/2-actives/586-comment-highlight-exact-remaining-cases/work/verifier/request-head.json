@@ -68,7 +68,11 @@
  "footnote-last-word": {
   "source": "x[^1]\n\n[^1]: The first note.\n",
   "selected": "note",
-  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+  "written": "x[^1]\n\n[^1]: The first <!-- COMMENT:t_1:start -->note<!-- COMMENT:t_1:end -->.\n\n",
+  "highlight": [
+   "note"
+  ],
+  "badges": 0
  },
  "footnote-from-first-char": {
   "source": "x[^1]\n\n[^1]: The first note.\n",
@@ -195,9 +199,13 @@
   "badges": 0
  },
  "math-dropdown": {
-  "source": ":::{dropdown} Title\nplain words\n$$\nx = 1\n$$\n:::\n",
-  "selected": "",
-  "error": "TimeoutError: page.click: Timeout 5000ms exceeded."
+  "source": ":::{dropdown} Title\n:open:\nplain words\n$$\nx = 1\n$$\n:::\n",
+  "selected": "words",
+  "written": ":::{dropdown} Title\n:open:\nplain <!-- COMMENT:t_1:start -->words<!-- COMMENT:t_1:end -->\n$$\nx = 1\n$$\n:::\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
  },
  "math-deflist": {
   "source": "Term\n: plain words\n  $$\n  x = 1\n  $$\n",
