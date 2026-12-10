@@ -1,0 +1,15 @@
+Local long gate `just scenario` on Windows, run 20261210-123136-29180 (head 055f277). Excerpts.
+
+parallel-github.md (324/325 checks, 1074.6 s)
+    $ chantier lease CR-111 hold --lease 1 --minutes 1  -> exit 0
+      lease 1 of CR-111: live until 11:58:14 (renewed 11:58:11)
+    $ chantier next --epoch 1  -> exit 0
+      due: CR-111: lease not confirmed since 11:58 (0 min ago); check with the host ...
+- [ ] a live lease is never named
+
+surface-board-github.md (400/401 checks, 1287.6 s)
+- [ ] A's watcher, its batch paused, ends on the board's line, with the restart of its batch
+    got: 'board wrote (new): new idea in 1-inbox/rescan-idea-one; ...'
+         'watch: forge check: CR-103 .../pull/912 merged on the forge at 2026-11-16T10:01:30Z into main, not recorded: ...'
+         'watch: forge check: CR-105 .../pull/914 merged on the forge at 2026-11-16T10:03:00Z into main, not recorded: ...'
+         'watch: batch-01 still running: for the Chief of Staff, start again in the background now: ... watch --after 18 --stream'
