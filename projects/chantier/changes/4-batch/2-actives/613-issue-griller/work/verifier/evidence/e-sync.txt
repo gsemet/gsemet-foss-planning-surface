@@ -1,0 +1,188 @@
+
+## inbox: first sync, no label, comment posted with gh issue comment
+$ chantier issues sync {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (1-inbox/issue-42-title) shows nothing, to show inbox
+gh issue comment 42 --repo acme/demo --body-file C:/demo/s/projects/demo/changes/1-inbox/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 1-inbox/issue-42-title --posted <comment url>
+(exit 0)
+work/issue-state.md bytes: b'<!-' bom=False
+<!-- chantier -->
+<!-- chantier state -->
+State: inbox
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/1-inbox/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues sync: give the state comment's link `gh issue comment` printed: --posted <comment url>
+(exit 2)
+$ chantier issues sync {P}/changes/1-inbox/issue-42-title --posted https://github.com/acme/demo/issues/41#issuecomment-1    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues sync: not a comment's link of #42 on acme/demo: https://github.com/acme/demo/issues/41#issuecomment-1
+(exit 2)
+$ chantier issues sync {P}/changes/1-inbox/issue-42-title --posted https://github.com/acme/demo/issues/42    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues sync: not a comment's link of #42 on acme/demo: https://github.com/acme/demo/issues/42
+(exit 2)
+entry: {"cr": "1-inbox/issue-42-title", "state_comment": null, "synced": null, "pending": {"state": "inbox", "label": null, "pr": null}}
+$ chantier issues sync {P}/changes/1-inbox/issue-42-title --posted https://github.com/acme/demo/issues/42#issuecomment-9001    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+entry: {"cr": "1-inbox/issue-42-title", "state_comment": "https://github.com/acme/demo/issues/42#issuecomment-9001", "synced": {"state": "inbox", "label": null, "pr": null}, "pending": null}
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier next    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+no running batch
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)
+
+## the CR goes to backlog P2: status and next remind; sync prints the label and the PATCH
+(CR moved: 1-inbox/issue-42-title -> 2-backlog/P2/issue-42-title)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier next    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+no running batch
+issue: #42 (2-backlog/P2/issue-42-title) shows inbox, now backlog, P2: chantier issues sync 2-backlog/P2/issue-42-title
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)
+$ chantier issues sync {P}/changes/2-backlog/P2/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (2-backlog/P2/issue-42-title) shows inbox, to show backlog, P2
+gh issue edit 42 --repo acme/demo --add-label P2
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/2-backlog/P2/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 2-backlog/P2/issue-42-title --posted
+(exit 0)
+work/issue-state.md bytes: b'<!-' bom=False
+<!-- chantier -->
+<!-- chantier state -->
+State: backlog. Priority: P2
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/2-backlog/P2/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+entry: {"cr": "2-backlog/P2/issue-42-title", "state_comment": "https://github.com/acme/demo/issues/42#issuecomment-9001", "synced": {"state": "backlog", "label": "P2", "pr": null}, "pending": null}
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier next    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+no running batch
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)
+
+## P2 -> P3
+(CR moved: 2-backlog/P2/issue-42-title -> 2-backlog/P3/issue-42-title)
+$ chantier issues sync {P}/changes/2-backlog/P3/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (2-backlog/P3/issue-42-title) shows backlog, P2, to show backlog, P3
+gh issue edit 42 --repo acme/demo --add-label P3 --remove-label P2
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/2-backlog/P3/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 2-backlog/P3/issue-42-title --posted
+(exit 0)
+$ chantier issues sync {P}/changes/2-backlog/P3/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+
+## 3-ready: the last label stays
+(CR moved: 2-backlog/P3/issue-42-title -> 3-ready/issue-42-title)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier issues sync {P}/changes/3-ready/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (3-ready/issue-42-title) shows backlog, P3, to show waiting for the next batch, P3
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/3-ready/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 3-ready/issue-42-title --posted
+(exit 0)
+$ chantier issues sync {P}/changes/3-ready/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+
+## 4-batch
+(CR moved: 3-ready/issue-42-title -> 4-batch/2-actives/issue-42-title)
+$ chantier issues sync {P}/changes/4-batch/2-actives/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (4-batch/2-actives/issue-42-title) shows waiting for the next batch, P3, to show in a batch, P3
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/4-batch/2-actives/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 4-batch/2-actives/issue-42-title --posted
+(exit 0)
+$ chantier issues sync {P}/changes/4-batch/2-actives/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+
+## archived with a PR in delivery.md: delivered, PR link
+(CR moved: 4-batch/2-actives/issue-42-title -> 5-archives/issue-42-title)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier issues sync {P}/changes/5-archives/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (5-archives/issue-42-title) shows in a batch, P3, to show delivered, P3
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/5-archives/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 5-archives/issue-42-title --posted
+(exit 0)
+work/issue-state.md bytes: b'<!-' bom=False
+<!-- chantier -->
+<!-- chantier state -->
+State: delivered. Priority: P3
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/5-archives/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+
+## trash: dropped, the P label is removed
+(CR moved: 5-archives/issue-42-title -> 6-trash/issue-42-title)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier issues sync {P}/changes/6-trash/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (6-trash/issue-42-title) shows delivered, P3, to show dropped
+gh issue edit 42 --repo acme/demo --remove-label P3
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/6-trash/issue-42-title/work/issue-state.md
+next: run them, then chantier issues sync 6-trash/issue-42-title --posted
+(exit 0)
+work/issue-state.md bytes: b'<!-' bom=False
+<!-- chantier -->
+<!-- chantier state -->
+State: dropped
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/6-trash/issue-42-title --posted    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+
+## a CR with no issue: line is refused
+$ chantier issues sync {P}/changes/1-inbox/plain    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: issues sync: 1-inbox/plain has no issue: line naming an issue of acme/demo
+(exit 2)
+
+## one entry that cannot be read does not hide the other
+$ chantier issues assign 42 {P}/changes/1-inbox/issue-42-title    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/issue-42-title
+next: chantier brief issue-griller 1-inbox/issue-42-title, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier next    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+no running batch
+issue: #1 reminder not read: path must be inside the planning folder: C:\outside\the\planning\folder
+issue: #42 (1-inbox/issue-42-title) shows nothing, now inbox: chantier issues sync 1-inbox/issue-42-title
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)
+
+## Known gap as PR words it: a wrong-typed value (synced not a map)
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+
+## issues.json not JSON at all: the views still run
+$ chantier status    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+error: no running batch: run `chantier open` first; no batch closed yet
+(exit 2)
+$ chantier issues on    [host=t3code session=mcp:thread-chief clock=2026-12-10T10:00:00Z]
+issues: listening on acme/demo for someone's /chantier comments on issues labelled chantier, every 5m
+issues: cost: while listening, the board and this session's watcher stay up with no 2 h end; the hub reads GitHub every 5m (one search of the labelled issues changed, plus one read per such issue), with your gh's rate limit; each /chantier comment wakes this session for one turn; on T3 Code each issue with a /chantier comment gets its own Griller session, which spends up to $5 before your yes; with no comment it is woken up to 48 times in 24 h (about $2.10 a day, counted in that budget), then ends
+issues: allow rules not checked on this host (t3code; help allow-rules)
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 0; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 0
+(exit 0)

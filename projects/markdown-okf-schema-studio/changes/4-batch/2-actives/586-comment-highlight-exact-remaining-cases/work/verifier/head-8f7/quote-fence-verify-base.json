@@ -1,0 +1,41 @@
+{
+ "quote-fence-first-page": {
+  "source": "> intro text\n>\n> ```\n> code\n> ```\n>\n> plain words\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> intro text\n>\n> ```\n> code\n> ```\n>\n> plain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "intro text",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "quote-fence-first-moved": {
+  "source": "> intro text\n>\n> ```\n> code\n> ```\n>\n> plain words\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> intro text\n>\n> ```\n> code\n> ```\n>\n> plain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "intro text",
+   "plain"
+  ],
+  "badges": 0
+ },
+ "quote-fence-second-page": {
+  "source": "> intro text\n>\n> ```\n> code\n> ```\n>\n> plain words\n",
+  "selected": "words",
+  "written": "> intro text\n>\n> ```\n> code\n> ```\n>\n> plain <!-- COMMENT:t_1:start -->words<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "words"
+  ],
+  "badges": 0
+ },
+ "alert-fence-first-page": {
+  "source": "> [!NOTE]\n> intro text\n>\n> ```\n> code\n> ```\n>\n> plain words\n",
+  "selected": "plain",
+  "written": "<!-- COMMENT:t_1:start -->\n> [!NOTE]\n> intro text\n>\n> ```\n> code\n> ```\n>\n> plain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "intro text",
+   "plain"
+  ],
+  "badges": 0
+ }
+}

@@ -1,0 +1,1 @@
+{"log": "prep", "steps": [{"py": "for d,l in (('issue-42-title','issue: https://github.com/acme/demo/issues/42\\n'),('plain','')):\n    write(CHANGES/'1-inbox'/d/'01-intent.md', '# From the issue\\n'+l+'\\nDo it.\\n')"}, {"cli": ["issues", "on"], "host": "claude", "session": "sess-chief"}]}

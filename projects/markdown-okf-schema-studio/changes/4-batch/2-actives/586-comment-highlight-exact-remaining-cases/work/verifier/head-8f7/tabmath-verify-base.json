@@ -1,0 +1,38 @@
+{
+ "tab-math-blank": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nplain words\n\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nplain words\n\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "plain words",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "tab-math-before": {
+  "source": "::::{tab-set}\n:::{tab-item} A\n$$\nx = 1\n$$\n\nplain words\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\n$$\nx = 1\n$$\n\nplain words\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "plain words",
+   "other tab"
+  ],
+  "badges": 0
+ },
+ "tab-math-tight": {
+  "source": "::::{tab-set}\n:::{tab-item} A\nplain words\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n\nAfter.\n",
+  "selected": "words",
+  "written": "<!-- COMMENT:t_1:start -->\n::::{tab-set}\n:::{tab-item} A\nplain words\n$$\nx = 1\n$$\n:::\n:::{tab-item} B\nother tab\n:::\n::::\n<!-- COMMENT:t_1:end -->\n\n",
+  "highlight": [
+   "A",
+   "B",
+   "plain words\n",
+   "other tab"
+  ],
+  "badges": 0
+ }
+}

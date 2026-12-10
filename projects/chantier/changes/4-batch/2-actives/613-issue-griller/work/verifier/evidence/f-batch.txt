@@ -1,0 +1,253 @@
+
+## a real batch: file a CR whose spec names issue 42
+$ chantier file griller demo    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+filed projects/demo/changes/1-inbox/griller-demo; write the intent and grill the CR here
+writer: blocked: not pushed yet (not-a-branch)
+(exit 0)
+$ chantier issues assign 42 {P}/changes/1-inbox/700-griller-demo    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 assigned to 1-inbox/700-griller-demo
+next: chantier brief issue-griller 1-inbox/700-griller-demo, then start it as chantier host start-issue-griller says
+(exit 0)
+$ chantier issues sync {P}/changes/1-inbox/700-griller-demo    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (1-inbox/700-griller-demo) shows nothing, to show inbox
+gh issue comment 42 --repo acme/demo --body-file C:/demo/s/projects/demo/changes/1-inbox/700-griller-demo/work/issue-state.md
+next: run them, then chantier issues sync 1-inbox/700-griller-demo --posted <comment url>
+(exit 0)
+$ chantier issues sync {P}/changes/1-inbox/700-griller-demo --posted https://github.com/acme/demo/issues/42#issuecomment-9001    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+$ chantier open {P}/changes/1-inbox/700-griller-demo --default-branch main    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+opened batch-01 on claude: 1 CRs, 4 slots, parallel, steering foreman
+next: complete the brief projects/demo/changes/4-batch/brief.md, then start the Foreman: its first step is `brief foreman --batch <b> --epoch <n>`
+CR-101 Griller demo: 1-inbox/700-griller-demo -> 4-batch/1-pending/101-griller-demo
+writer: blocked: not pushed yet (not-a-branch)
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+$ chantier open {P}/changes/1-inbox/700-griller-demo --default-branch main    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+error: prepared CR not found: C:/demo\s\projects\demo\changes\1-inbox\700-griller-demo
+(exit 1)
+$ chantier status --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+batch-01 running steering Foreman shape parallel live 0/4 queued 1 foreman none e0 heartbeat never spent unknown
+batch: shape parallel; slots 0/4; steering Foreman; rounds 3; budget none (spent unknown); long gate owed: none; merges: the user; floor: <plugin>/skills/chantier/references/floor.md (after a compaction, run your brief again)
+writer: blocked (not-a-branch): the default branch cannot be read (origin/HEAD is unset): run `git remote set-head origin -a` in the surface's checkout; for the Chief of Staff: check out the default branch
+last closed: none
+forge hub: PID 51292, the surface server, last read none yet; its last read of the forge is none yet, so a merge since then is not shown here
+figures: 1 CRs: 1 queued; started 0 min ago; spent unknown; no merged CR priced yet
+merged in this batch: none yet
+server: running, PID 51292, chantier 0.17.0, <plugin>/skills/chantier/scripts/cli/src/chantier, read-only: http://127.0.0.1:49455/?k=<key> (it shows the board and acts on nothing; it can be shared)
+watcher: not running
+CR-101 queued r0/3 - | long gate - | -
+issue: #42 (4-batch/1-pending/101-griller-demo) shows inbox, now in a batch: chantier issues sync 4-batch/1-pending/101-griller-demo
+another session wrote 1-inbox/griller-demo (new in 1-inbox); for the Chief of Staff: tell the user, act on nothing
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+issue: #42 (4-batch/1-pending/101-griller-demo) shows inbox, now in a batch: chantier issues sync 4-batch/1-pending/101-griller-demo
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+$ chantier foreman set local_foreman_t --epoch 1 --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+foreman local_foreman_t epoch 1
+next: $CHANTIER brief foreman --batch batch-01 --epoch 1
+(exit 0)
+$ chantier take CR-101 --epoch 1 --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+took CR-101 (1 of 4 slots held), lease 1 until 10:10:00
+CR-101 "Griller demo" (change) working in batch batch-01 (parallel)
+cli: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" <command> --batch batch-01
+brief: `brief <role> <cr>` gives each role its card, the floor and its facts; the project's rules rank above them: `rules`
+project instructions: C:/demo/s/projects/demo/.repo/AGENTS.md
+specification: C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo/03-change-spec.md
+folder: C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo (work/, evidence/)
+work: C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo/work
+scratch: C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo/work/scratch
+worktree: C:/demo\wt\batch-01-CR-101 branch chantier/batch-01/cr-101-griller-demo base origin/main
+clone: C:/demo/s/projects/demo/.repo (`git -C` it to create the worktree)
+archive: not in the PR
+archive rule: no archive in the worktree, no `.agents/changes/` path in the diff, no `delivery.md`
+PR: none; head -
+rounds: 0 of 3
+notes: none
+gates before handback ready, at the PR's head not shipped yet (full SHA: gate log's first line):
+  [ ] long gate passed (gate CR-101 <name> --lease <n> (none in chantier.yaml: ask the steering session); none in the project's rules: handback CR-101 ready --no-gate "<rule>")
+  [ ] verdict VERIFIED (the Verifier: verdict CR-101 VERIFIED|"NOT VERIFIED")
+timing: Claude Code subagent: cache TTL 5 min, CI re-runs 1
+timing: Claude Code session: steering wake 55 min, cache TTL 60 min
+workers: $CHANTIER brief <role> CR-101 --batch batch-01 (roles: coder, conflict-resolver, debugger, inspector, investigator, verifier)
+lease: 1 (pass --lease 1 on your commands, each renews it; at a wake that runs none: lease CR-101 renew --lease 1)
+brief: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" brief cr-driver CR-101 --lease 1 --batch batch-01
+writer: blocked: not pushed yet (not-a-branch)
+next: run it; pass its output above `=== start`, unchanged, as the Driver's whole prompt, and start it with the model and effort of the start block
+(exit 0)
+$ chantier ship CR-101 https://github.com/acme/demo/pull/7 --lease 1 --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+error: git rev-parse HEAD: fatal: gitfile does not point to a valid repository: C:/demo/wt/batch-01-CR-101/.git
+(exit 4)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+issue: #42 (4-batch/2-actives/101-griller-demo) shows inbox, now in a batch: chantier issues sync 4-batch/2-actives/101-griller-demo
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+$ chantier issues sync {P}/changes/4-batch/2-actives/101-griller-demo --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+chantier: error: unrecognized arguments: --batch batch-01
+(exit 2)
+work/issue-state.md:
+<!-- chantier -->
+<!-- chantier state -->
+State: inbox
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/4-batch/2-actives/101-griller-demo --posted --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+usage: chantier [-h] [--version] [--project PROJECT] [--profile PROFILE]
+                [--skill SKILL]
+                <command> ...
+chantier: error: unrecognized arguments: --batch batch-01
+(exit 2)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+issue: #42 (4-batch/2-actives/101-griller-demo) shows inbox, now in a batch: chantier issues sync 4-batch/2-actives/101-griller-demo
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+
+## (--batch is not an argument of issues; again without it, once the CR's PR is recorded)
+(worktree made, one commit)
+$ chantier ship CR-101 https://github.com/acme/demo/pull/7 --lease 1 --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+error: CR-101: cannot check 27339fe for a merge commit: git could not read origin/main..27339fe: fatal: ambiguous argument 'origin/main..27339febdf08b45823cd9ab26cfec0d8e8a62ca1': unknown revision or path not in the working tree.; fetch and ship again
+(exit 2)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+issue: #42 (4-batch/2-actives/101-griller-demo) shows inbox, now in a batch: chantier issues sync 4-batch/2-actives/101-griller-demo
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+$ chantier issues sync {P}/changes/4-batch/2-actives/101-griller-demo    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (4-batch/2-actives/101-griller-demo) shows inbox, to show in a batch
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo/work/issue-state.md
+next: run them, then chantier issues sync 4-batch/2-actives/101-griller-demo --posted
+(exit 0)
+work/issue-state.md:
+<!-- chantier -->
+<!-- chantier state -->
+State: in a batch
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/4-batch/2-actives/101-griller-demo --posted    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+
+## (the clone needs origin/main for ship; then the PR is recorded and the issue shows it)
+$ chantier ship CR-101 https://github.com/acme/demo/pull/7 --lease 1 --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+recorded https://github.com/acme/demo/pull/7 (base ? (not read from https://github.com/acme/demo/pull/7: 'base'), head 27339fe, draft not read)
+off: origin/chantier/batch-01/cr-101-griller-demo is not pushed, not this head: push it with chantier push CR-101 --lease <n>, then ship again
+off: no long gate passed at 27339fe (`chantier gate`)
+next: `round CR-101 --lease 1` before the round's Coder
+(exit 0)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+issue: #42 (4-batch/2-actives/101-griller-demo) shows in a batch, now in a batch, PR https://github.com/acme/demo/pull/7: chantier issues sync 4-batch/2-actives/101-griller-demo
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+$ chantier issues sync {P}/changes/4-batch/2-actives/101-griller-demo    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #42 (4-batch/2-actives/101-griller-demo) shows in a batch, to show in a batch, PR https://github.com/acme/demo/pull/7
+gh api -X PATCH repos/acme/demo/issues/comments/9001 -F body=@C:/demo/s/projects/demo/changes/4-batch/2-actives/101-griller-demo/work/issue-state.md
+next: run them, then chantier issues sync 4-batch/2-actives/101-griller-demo --posted
+(exit 0)
+work/issue-state.md:
+<!-- chantier -->
+<!-- chantier state -->
+State: in a batch. Pull request: https://github.com/acme/demo/pull/7
+— chantier (reply with a comment starting /chantier to continue)
+
+$ chantier issues sync {P}/changes/4-batch/2-actives/101-griller-demo --posted    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+
+(exit 0)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+
+## Known gap as the PR words it: a wrong-typed value (synced not a map); batch open
+synced before: {'state': 'batch', 'label': None, 'pr': 'https://github.com/acme/demo/pull/7'}
+$ chantier status --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; from chantier.core import clock; clock.fix(sys.argv.pop(1)); from chantier.cli import main; sys.exit(main())
+                                                                                                                     ~~~~^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\cli.py", line 298, in main
+    result: Any = args.fn(args)
+                  ~~~~~~~^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\commands\registry.py", line 30, in run
+    return handler(args)
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\commands\batch_status.py", line 245, in status
+    return lines + _issue_reminders(repo, d) + extra + closing_lines(repo), code
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\commands\batch_status.py", line 250, in _issue_reminders
+    return [] if records_foreman(d) else reminders(repo)
+                                         ~~~~~~~~~^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\lifecycle\issue_sync.py", line 190, in reminders
+    lines.append(_reminder(repo, number, held))
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\lifecycle\issue_sync.py", line 169, in _reminder
+    want = wanted(repo, held)._asdict()
+           ~~~~~~^^^^^^^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\lifecycle\issue_sync.py", line 159, in wanted
+    label = before.get("label")
+            ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+(exit 1)
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; from chantier.core import clock; clock.fix(sys.argv.pop(1)); from chantier.cli import main; sys.exit(main())
+                                                                                                                     ~~~~^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\cli.py", line 298, in main
+    result: Any = args.fn(args)
+                  ~~~~~~~^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\commands\registry.py", line 30, in run
+    return handler(args)
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\commands\next_advice.py", line 45, in next_
+    return chief_view(repo, args.batch)
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\commands\next_advice.py", line 98, in chief_view
+    return [*out, *reminders(repo), *not_running_line(repo)]
+                   ~~~~~~~~~^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\lifecycle\issue_sync.py", line 190, in reminders
+    lines.append(_reminder(repo, number, held))
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\lifecycle\issue_sync.py", line 169, in _reminder
+    want = wanted(repo, held)._asdict()
+           ~~~~~~^^^^^^^^^^^^
+  File "<plugin>\skills\chantier\scripts\cli\src\chantier\lifecycle\issue_sync.py", line 159, in wanted
+    label = before.get("label")
+            ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+(exit 1)
+
+## issues.json not JSON
+$ chantier next --batch batch-01    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+asks to carry: none
+ready: none
+watch: not running: for the Chief of Staff, take the seat first (uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" seat take <session id>), then start in the background: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --after 1 --stream; after the user's no, at each user message: uvx --from "<plugin>" chantier --skill "<plugin>/skills/chantier" --project "C:/demo/s/projects/demo" watch --once --after 1
+(exit 0)
+
+## archived CR, PR read from delivery.md (`- PR:` line)
+$ chantier issues sync {P}/changes/5-archives/old    [host=claude session=sess-chief clock=2026-12-10T10:00:00Z]
+issues: #43 (5-archives/old) shows nothing, to show delivered, PR https://github.com/acme/demo/pull/8
+gh issue comment 43 --repo acme/demo --body-file C:/demo/s/projects/demo/changes/5-archives/old/work/issue-state.md
+next: run them, then chantier issues sync 5-archives/old --posted <comment url>
+(exit 0)
+<!-- chantier -->
+<!-- chantier state -->
+State: delivered. Pull request: https://github.com/acme/demo/pull/8
+— chantier (reply with a comment starting /chantier to continue)
+

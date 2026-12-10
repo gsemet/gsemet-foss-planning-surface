@@ -1,0 +1,129 @@
+{
+ "note-blank-para-page": {
+  "source": "x[^1]\n\n[^1]: note\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: note\n\n<!-- COMMENT:t_1:start -->\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "plain"
+  ],
+  "badges": 0
+ },
+ "note-blank-para-moved": {
+  "source": "x[^1]\n\n[^1]: note\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: note\n\n<!-- COMMENT:t_1:start -->\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [
+   "plain"
+  ],
+  "badges": 0
+ },
+ "note-blank-item-page": {
+  "source": "x[^1]\n\n[^1]: note\n\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: note\n\n<!-- COMMENT:t_1:start -->\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [
+   "plain"
+  ],
+  "badges": 0
+ },
+ "note-blank-item-moved": {
+  "source": "x[^1]\n\n[^1]: note\n\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: note\n\n<!-- COMMENT:t_1:start -->\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [
+   "plain"
+  ],
+  "badges": 0
+ },
+ "words-blank-para-page": {
+  "source": "x[^1]\n\n[^1]: The first note.\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: The first note.<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "words-blank-para-moved": {
+  "source": "x[^1]\n\n[^1]: The first note.\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: The first note.<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "words-blank-item-page": {
+  "source": "x[^1]\n\n[^1]: The first note.\n\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: The first note.<!-- COMMENT:t_1:start -->\n\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "words-blank-item-moved": {
+  "source": "x[^1]\n\n[^1]: The first note.\n\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: The first note.<!-- COMMENT:t_1:start -->\n\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "heading-blank-para-page": {
+  "source": "x[^1]\n\n[^1]: ## Title\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "heading-blank-para-moved": {
+  "source": "x[^1]\n\n[^1]: ## Title\n\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "heading-under-para-page": {
+  "source": "x[^1]\n\n[^1]: ## Title\nplain words\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "heading-blank-item-page": {
+  "source": "x[^1]\n\n[^1]: ## Title\n\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "heading-blank-item-moved": {
+  "source": "x[^1]\n\n[^1]: ## Title\n\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "heading-under-item-page": {
+  "source": "x[^1]\n\n[^1]: ## Title\n- plain words\n- two\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n[^1]: ## Title<!-- COMMENT:t_1:start -->\n- plain<!-- COMMENT:t_1:end --> words\n- two\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "words-blank-para-no-ref": {
+  "source": "[^1]: The first note.\n\nplain words\n\nx[^1]\n",
+  "selected": "plain",
+  "written": "[^1]: The first note.<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "words-blank-in-note-page": {
+  "source": "x[^1]\n\n:::{note}\n[^1]: The first note.\n\nplain words\n:::\n",
+  "selected": "plain",
+  "written": "x[^1]\n\n:::{note}\n[^1]: The first note.<!-- COMMENT:t_1:start -->\n\nplain<!-- COMMENT:t_1:end --> words\n:::\n\n",
+  "highlight": [],
+  "badges": 1
+ },
+ "words-blank-in-quote-page": {
+  "source": "> x[^1]\n>\n> [^1]: The first note.\n>\n> plain words\n",
+  "selected": "plain",
+  "written": "> x[^1]\n>\n> [^1]: The first note.<!-- COMMENT:t_1:start -->\n>\n> plain<!-- COMMENT:t_1:end --> words\n\n",
+  "highlight": [],
+  "badges": 1
+ }
+}
