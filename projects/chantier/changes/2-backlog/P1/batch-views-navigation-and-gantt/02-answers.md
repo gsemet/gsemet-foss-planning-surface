@@ -13,3 +13,4 @@ Short name: `views`
 Destination: running batch batch-35.
 Spec critic: yes (three views, what the user sees).
 - Spec questions settled by the Chief of Staff as implementation details, each as the draft proposes: arrows keep their Timeline meaning on a block or head and pan when the box has the focus; the Gantt's end mark and cross keep their state colours; zoom from "whole batch fits" to four times today's scale; no zoom on the Kanban.
+- views-Q6 (PR column at 1100 px or less): **a collapsible panel above the view**, closed by default; nothing under the view.
