@@ -8,19 +8,20 @@ On the web board's Batch page, the Timeline, Gantt and Kanban views could only b
 - **Pan sideways.** Drag the background (mouse or pen), left and right buttons (shown only when there is something to scroll), Left and Right keys on the focused view, Shift + wheel, and the finger on a phone. A bare vertical wheel is never turned sideways.
 - **Zoom** on the Timeline and Gantt: buttons, Ctrl + wheel, trackpad pinch. From "the whole batch fits" to four times today's scale.
 - **PR column** at 1100px and below on these three tabs: a collapsible panel above the view, closed by default.
-- The hint lines and the Timeline's read-out are one line above the view.
+- The hint lines, which now say how to pan and zoom, and the Timeline's read-out are one line above the view.
 
 ## Blast radius
 
-The change is in the web client only; no server, protocol, record or command changes. A plain `git revert` restores the previous behaviour.
+The change is in the web client only; no server, protocol, record or command changes. The shell's height rule is shared by every page of the board. A plain `git revert` restores the previous behaviour.
 
-Grade: 1
+Grade: 2
 
 ## Autonomous decisions
 
 - The new behaviour lives in `js/ui/pan.js` (with the drag in `pan-drag.js` and the Timeline's zoom in `batch-timeline-zoom.js`) and one new sheet, `css/views/batch-views.css`.
 - The Gantt's buttons are shown whenever its box overflows, which includes a phone and widths near 761px at zoom 1.
-- On a very low window a view keeps a minimum height of 200px, and the page may then scroll.
+- The main area is now as tall as the window, never as the sidebar. On a window lower than the sidebar, the whole shell scrolls to the sidebar's end while the main area stays at the top.
+- On a very low window a view, the PR column and Triage's columns keep a minimum height of 200px and an open PR panel 160px; the main area then scrolls to them.
 - The PR panel's header counts the PRs to review, not the drafts.
 - A phone's two-finger pinch stays the browser's own; the buttons zoom there.
 
@@ -39,6 +40,7 @@ Grade: 1
 - `js/ui/pan.js`, `js/ui/pan-drag.js`: drag, buttons, arrows, wheel, gestures.
 - `js/model/timeline.js`: the scale takes a zoom; ticks are thinned at low zoom.
 - `js/views/batch*.js`: bindings for the three views (the Kanban gains one), zoom, one-line hints, PR panel.
+- `css/shell.css`, `css/views/triage.css`: the main area takes the window's height; floors for low windows.
 - Sheets, English and French strings, `DESIGN.md`, `docs/web-board.md`, and a new test of the shipped files.
 
 ## Human decisions

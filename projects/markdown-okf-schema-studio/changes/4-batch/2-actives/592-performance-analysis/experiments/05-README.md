@@ -56,6 +56,13 @@ node scripts/perf-complex.mjs one session '{"size":"500k","variant":"mix","journ
 SHA-256) and `<name>.log` (one line per sample), plus `launches.jsonl` (load before and after,
 duration, exit code of every launch).
 
+## Pooled figures
+
+Copy `06-aggregate.py` to `scripts/perf-complex-aggregate.py` and run
+`python -I scripts/perf-complex-aggregate.py`: median and p95 of the samples of the launches of each
+group. The launch names it expects are those of the campaign (2 MB editing: `2m-mix-edit-4` to `-6`,
+run with `"journeys":["type","live"]`; variants: `2m-<variant>-1` to `-3`).
+
 ## The documents alone
 
 `node out/test/probe/perfComplexDocument.js <folder>` writes the five documents and prints their

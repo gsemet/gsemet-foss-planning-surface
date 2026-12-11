@@ -20,8 +20,8 @@ causes it?
   host's 2 s to acknowledge the in-place patch, and the host then **reloads the whole page**.
 - Memory does not grow with use over 11 minutes (host heap and webview heap are flat). CPU at rest is
   small.
-- One factor explains opening and the Comment box: **diagrams**. Saving, committing and live typing
-  grow with **size**, whatever the content.
+- **Diagrams** are the largest single factor in the time to complete a document and to open the
+  Comment box. Saving, committing and live typing grow with **size**, whatever the content.
 
 ## Method
 
@@ -132,7 +132,7 @@ editor, 1 block edit, revert, close everything.
 | host RSS (MB) | 261 | 308 | 296 | 298 | 297 |
 | webview JS heap, previews open (MB) | | 51.4 | 51.6 | 51.6 | |
 | webview elements | | 15703 | 15703 | 15703 | |
-| three renderer processes, closed (MB) | 644 (two) | 1178 | 1252 | 1194 | 1123 |
+| three renderer processes, closed (MB) | 644 (two) | 1178 | 1256 | 1194 | 1123 |
 
 - Heaps and element counts are flat after the first cycle: no growth per cycle.
 - The renderer processes gain about 480 MB in the first cycle and keep it with every editor closed.
@@ -143,7 +143,8 @@ editor, 1 block edit, revert, close everything.
 
 ## Where the time goes (CPU profiles, 2 MB mix)
 
-Self time of the hottest functions during one run of each journey. `preview.js` is minified; the
+Self time of the hottest functions during one run of each journey (one comment, one commit, two
+live keystrokes). `preview.js` is minified; the
 source named in brackets is read from the code at that position. The profiles were taken with
 `"profile": true` (one more launch each at 500 kB and 2 MB); the 500 kB profiles show the same
 functions in smaller amounts. The raw traces are not kept: the command in the README makes them
@@ -166,7 +167,7 @@ V8 script parsing in the background, longest 5.5 s (diagram engines)
 host      garbage collector                         518 ms
 host      extension.js:199:27943 (unist visit)      508 ms
 host      extension.js:6685:3684 (comment anchoring) 201 ms
-host      parse5 tokenizer and source locations     ~470 ms
+host      parse5 tokenizer and source locations     ~520 ms
 renderer  preview.js:108:770 (contentMorph.replace) 107 ms
 renderer  getBoundingClientRect 155, getAttribute 116, preview.js:90:4566 (comment text walk) 99
 ```
@@ -247,7 +248,7 @@ textarea autosize forces a layout on each key. Scrolling and selecting stay unde
 | `edit-mode-restyle-after-a-live-update` (P2) | yes: `[data-sphinx-source-file]:hover + .sphinx-preview-insert-point button` (`editModeStyles.ts`), `tableRowMove.refresh` removes and rebuilds every handle | restyle 1.7 s, 304383 elements in the editing profile | **raise**, with finding 7 |
 | `toolbar-float-has-rule-slows-huge-pages` (P3) | no: the root `:has()` became an attribute set at render (`contentLayoutStyles.ts`) | no `:has` cost in the open profile | **close** |
 | PERF-01 render on the host thread | no: `node-services/renderWorker.ts` renders in a worker; patch planning stays on the host thread | host profile of live typing | **close** (rest is finding 2) |
-| PERF-02 repeated parses | yes: sanitiser parse and `contentPatch.analyze` | parse5 about 1.4 s of a live keystroke | **raise**, finding 2 |
+| PERF-02 repeated parses | yes: sanitiser parse and `contentPatch.analyze` | parse5 about 1.5 s of the 6.7 s sampled over two live keystrokes | **raise**, finding 2 |
 | PERF-03 one JVM per diagram | no: `svgCache`, `PLANTUML_MAX_CONCURRENT_RENDERS = 2`, timeout; the default engine has no process | no Java seen | **close** |
 | PERF-04 highlight and math recomputed | no: `highlightCache`, `typesetCache` | not in the hot list | **close** |
 | PERF-05 document replaced per keystroke | mostly no: content patches; yes through the 2 s fallback | finding 1 | **close** (finding 1 covers the rest) |
