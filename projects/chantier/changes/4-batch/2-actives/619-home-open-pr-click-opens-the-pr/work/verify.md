@@ -133,20 +133,23 @@ Run https://github.com/gsemet/chantier/actions/runs/48730758511. The long gate i
 - Known gaps: aligned rows (claim 5); committed `docs/web-board/` screenshots unchanged (claim 8, 0 `*.png`). The third bullet is now false (Wording below).
 - "fail on the previous code": claim 7. "Local gates ... the PR's CI is the pre-push gate": `AGENTS.md` and claim 9. "Review: approved at b4629c1": `chantier log CR-619`, 2026-12-11T06:44:47Z "r2 approved at 2b2a9bc, committed as b4629c1e".
 
-Screenshots are not in Deliverables yet. The pairs now exist (`verifier/evidence/before-after.md`, "For the PR's Deliverables"): they must be attached, captioned `2b2a9bc` and `b4629c1`, before the description pass.
+The bullets above judged the first posting (no image, a bullet and boxes to fix). The current posting is judged in claim 12, which replaces the render and Known gaps bullets.
 
 ## 11. The look of the evidence images
 
 All 14 images of `verifier/evidence/` opened: only `/home/demo/...` paths and `github.com/demo/...` addresses; no username, no home folder.
 
-## Wording
+## 12. Description pass on the new posting, at b4629c1
 
-Wording: Known gaps: "Not yet checked in a browser, phone width included." -> ""
-Wording: Test plan: "[ ] Evidence: before at `<sha7>`, after at `<sha7>`" -> "[x] Evidence: before at `2b2a9bc`, after at `b4629c1`"
-Wording: Test plan: "[ ] Verified at `<sha7>`" -> "[x] Verified at `b4629c1`"
-Wording: Test plan: "[ ] CI green at `<sha7>`" -> "[x] CI green at `b4629c1`"
+`gh pr view 643 --json headRefOid,body`: head `b4629c1edac251dbb62d75a7831b310fdcce86a4`, equal to `git rev-parse HEAD`. The body equals `work/pr-body.md` (one trailing blank line apart). No new browser run, test or server in this pass.
 
-(Check the Evidence box only once the screenshots are attached.)
+Renders (`gh api repos/gsemet/chantier/pulls/643`, `body_html`): 10 headings, 4 tables, 8 images, one `<details>` fold, 6 task boxes all checked, no stray `**`.
+
+Images: the 8 links answer `200 image/png`. Each download (`work/scratch/pr-images-643/`) has the same sha256 as the file of that name in `verifier/evidence/` (`home-pc`, `full-shop-api-pc`, `full-all-projects-phone`, `full-shop-api-phone`, before and after), so no pair is swapped. Each was opened again: `/home/demo/...` paths and `github.com/demo/...` addresses only; no username, no home folder. They show what the Deliverables say; the blank under the Project card (Known gaps) shows in `after-full-shop-api-pc`.
+
+`.agents/guidelines/screenshots.guidelines.md`: the images are in Deliverables, each pair captioned before `2b2a9bc`, after `b4629c1`, laptop and phone.
+
+The four wordings of the first pass are applied: the browser bullet is gone from Known gaps; Evidence, Verified and CI green are checked with their SHAs. "CI green at `b4629c1`": `gh pr checks 643` shows the 8 jobs of claim 9 as `pass`, macOS included. "Review: approved at `b4629c1`": `chantier log CR-619`, as in claim 10. "Verified at `b4629c1`": this file. The rest of the text is as judged in claim 10. No wording left.
 
 ## Note for the Driver: two scratch boards still run
 
