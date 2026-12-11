@@ -25,3 +25,9 @@ Owner's order given with the grill request (2026-12-11): schedule right after th
 10. embed-Q10: **Enough grilled.** Specify, for the running batch ("Batch en cours (batch-14)").
 
 Destination: running batch batch-14.
+
+## Spec critic (2026-12-11)
+
+Spec critic: yes, because the change spans several areas and fixes a public API and host behaviour.
+Also check this specification against the three sibling parts (folders embed-core, embed-page, embed-host, make-the-studio-embeddable-in-a-web-appl, beside this one): work claimed twice, work no part claims, and promises one part makes about another that the other does not keep.
+Run no build, test or browser: this machine is being measured.
