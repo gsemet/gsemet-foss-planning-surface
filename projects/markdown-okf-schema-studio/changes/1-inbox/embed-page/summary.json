@@ -1,15 +1,16 @@
 {
   "schema": 1,
   "title": "Embeddable Studio 2/4: a standalone, self-contained editor page",
-  "summary": "Grilled; specification being written for batch-14. After embed-core.",
+  "summary": "Specified for batch-14, after embed-core: page in a sandboxed srcdoc frame (frame transport), assets as inline JS modules per engine, standalone light/dark theme, own CSP with no 'self', draw.io storage stand-in; VS Code unchanged. 4 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "f84faaa57b00ec1a11037d114d505e77754337adeb401705a7c93ca65ddad475",
     "02-answers.md": "8e2172bcbc41d59dcc82acd1e6458c2b47c1671bb900aead105785facee76714",
+    "03-change-spec.md": "a900f52b990f9af98f10e4a6fea6cf73b62a6ca7657e57b997853642d6a1294d",
     "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
     "intake/request.md": "c1f2c46f85ddc38f099269b03800ce1514da8c5ca1b9b1797436026264e7b810"
   },
-  "summarized": "2026-12-11T10:19:01Z"
+  "summarized": "2026-12-11T10:23:27Z"
 }
