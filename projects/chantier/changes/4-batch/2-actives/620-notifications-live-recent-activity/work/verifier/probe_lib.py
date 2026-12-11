@@ -117,7 +117,12 @@ class Board:
         if self.proc is None:
             return
         self.call("server.stop", {})
-        self.proc.wait(timeout=90)
+        try:
+            self.proc.wait(timeout=90)
+        except subprocess.TimeoutExpired:
+            say(f"[board] did not exit after server.stop; ending my own process tree {self.proc.pid}")
+            subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], check=False)
+            self.proc.wait(timeout=30)
         with socket.socket() as s:
             s.settimeout(2)
             refused = s.connect_ex(("127.0.0.1", self.port)) != 0

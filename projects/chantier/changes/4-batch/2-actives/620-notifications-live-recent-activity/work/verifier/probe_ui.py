@@ -160,7 +160,6 @@ def filtering(browser, board, errors) -> None:
     start = field(page)
     note("CARET line while editing", cr="CR-145")
     page.wait_for_timeout(2500)
-    note("CARET2 for the filtered CR", cr="CR-150") if False else None
     board.idea("caret-j")
     page.wait_for_timeout(1500)
     check("caret and focus kept across redraws", field(page) == start, field(page))
@@ -334,6 +333,7 @@ def french(browser, board, errors) -> None:
     page.context.close()
     # all projects with no batch anywhere: "no line yet"
     kept = SCRATCH / "closed"
+    kept.mkdir(exist_ok=True)
     for lang, word in (("fr", "Aucune ligne pour le moment"), ("en", "No line yet")):
         for name in ("batch.json", "events.jsonl"):
             shutil.move(BATCH / name, kept / name)
