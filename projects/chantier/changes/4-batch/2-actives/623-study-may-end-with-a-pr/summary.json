@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Let a study end with a pull request",
+  "summary": "Specified: a study marked pr: yes ends with its own PR (report copy, its new tools, archive), checked as a CR's (Inspector, the project's review steps, Verifier, CI, gate), study review then the owner's merge; nothing to deliver ends with no PR and a warning. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f915e32cda776ec8533fdf9d0fc046bcb34acde1bd5f7631ddc2c14299d8a0cb",
+    "02-answers.md": "244381015ae8b891ffd3ea7116561af035557efe478b959560f2304ee774af4e",
+    "03-change-spec.md": "c3116530ebd990856724dc7a58ec1887c4d33c5a2dac923e121fbbadaeadc831",
+    "intake/request.md": "51be74256c62b146d01f0a628cc39d1e74eb3afa542f20dfa6fe923da40179e6"
+  },
+  "summarized": "2026-12-11T09:31:41Z"
+}

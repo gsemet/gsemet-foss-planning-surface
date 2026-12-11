@@ -31,3 +31,4 @@ Settled by the Chief of Staff (implementation): the Inspector alone holds the PR
 8. The study Driver writes `work/pr-body.md` from the template, opens the PR as a draft and turns it ready before the hand-back.
 9. Order the steps as `cr-path` does (round, write, Inspector, commit, gate, push, PR, ship, CI) and say what phase a study's round records.
 10. Also change `concepts.md:151` ("a CR with no rounds"), `roles.yaml`'s study-driver description and `core/driver_steps.py` `STUDY_WRITE`.
+- study-pr-Q9 (a project's own review steps, `Team:` lines): yes, a study with a PR passes them too, as any CR. Apply this to the specification; nothing else changes.
