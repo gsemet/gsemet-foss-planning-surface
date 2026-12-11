@@ -30,6 +30,9 @@ def test_closes_probe(repo_template: Path, tmp_path: Path, monkeypatch: pytest.M
 
     monkeypatch.setattr(ws.Connection, "close", timed)
     with board(repo_template, tmp_path / "proj", "0.2:30:5:1") as (stub, thread), deaf_socket(stub):
+        for _ in range(6):
+            stub.ctx.sockets[0].post({"t": "tick", "now": "x" * (8 * 1024 * 1024)})
+        time.sleep(1)
         for proto in list(stub.server.server_state.connections):
             writable = getattr(proto, "writable", None)
             print(
@@ -39,5 +42,5 @@ def test_closes_probe(repo_template: Path, tmp_path: Path, monkeypatch: pytest.M
             )
         start = time.monotonic()
         stub.ctx.stop()
-        thread.join(WAIT_S)
+        thread.join(30)
         print(f"server thread alive: {thread.is_alive()} after {time.monotonic() - start:.2f} s; {took}")
