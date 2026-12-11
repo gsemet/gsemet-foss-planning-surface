@@ -1,6 +1,6 @@
 # Answers
 
-Short name: `embed-host`
+Short name: `embed-page`
 
 Copied from the grill of the whole request (short name `embed`, folder of part 4), 2026-12-11. References `embed-Q<n>` are those answers.
 
@@ -61,3 +61,13 @@ R7. Before the first `createStudio`, the application downloads a thin entry only
 R8. `out/embed/**` in `.vscodeignore` belongs to part 2; `docs/embed/**` and `examples/**` to part 4. The VSIX keeps the same files.
 R9. CHANGELOG, commit types and CI jobs follow the project's guidelines (`pull-request.guidelines.md`, `ci.guidelines.md`). Mermaid and KaTeX in the VSIX do not change. The page's saved state goes through the parent.
 R10. Backlog item 544 (Copilot canvas) touches the same lines (`HOSTS`, the `test:unit` glob, CI): note the overlap; whichever lands second rebases.
+
+## Series 6 (2026-12-11)
+
+21. embed-Q21: **`setMode` with an unresponsive page** (leaving `readwrite`, flush bound exceeded): `setMode` rejects, the mode stays `readwrite`, the typed text is kept; same rule as `dispose()`.
+
+## Griller's closing rulings
+
+R11. The `embed` CI job (part 4) runs on every pull request, as its specification proposes.
+R12. `noSchemaFiles` (part 1) stays: small, tested, and it answers backlog item 544.
+R13. The comment on issue 413 is a draft in part 4: it is shown and posted by the Chief of Staff, with the owner's approval, once the stack merges. It is not a specification question.

@@ -258,13 +258,12 @@ that part's branch (rebased), never into this one.
 - CI (R9, `.agents/guidelines/ci.guidelines.md`): a new job `embed` in `.github/workflows/ci.yml`,
   `just dev-ci visual` then `just ci-embed`, Ubuntu, `timeout-minutes: 15` (to recalibrate at about
   twice the first healthy run, CI rule 11), reports uploaded, added to the `needs` of `checks`. It
-  needs no VS Code window, so it is a simulated job in the sense of CI rule 13; when it runs on a
-  pull request is open question 1. `just preflight` runs `just ci-embed` after `ci-viewer-graph`,
+  needs no VS Code window, so it is a simulated job in the sense of CI rule 13; it runs on every
+  pull request (ruling R11). `just preflight` runs `just ci-embed` after `ci-viewer-graph`,
   skipped on Windows like the other browser stages (CI rule 7); `test/build/test_workflows.py`
   checks both.
 - The texts that list jobs and stages name the new job and target:
-  - CI rule 13 of `.agents/guidelines/ci.guidelines.md`, among the jobs a pull request runs (or
-    skips, per open question 1);
+  - CI rule 13 of `.agents/guidelines/ci.guidelines.md`, among the jobs a pull request runs (ruling R11);
   - `AGENTS.md`, "Main targets": the target `just ci-embed` and `just package-embed`, and the job
     `embed` in the list of CI jobs;
   - the Windows skip message of `just preflight` (`preflight: visual, viewer-graph, …, embed, …
@@ -350,13 +349,6 @@ justfile and `package.json`'s scripts. Whichever lands second rebases and keeps 
 - The PR body states the measured sizes (package, thin entry, host chunk, worker, each engine chunk,
   gzipped).
 
-## Open questions for the Chief of Staff
+## Open questions
 
-1. **When the `embed` job runs.** It needs no VS Code window, so CI rule 13 allows it on a pull
-   request. On every pull request (proposed: it runs in about the time of `viewer-graph`), only in
-   the visual scope (adding `examples/`, `scripts/embed-package.mjs` and `src/host-web/` to
-   `scripts/visual-scope-paths.txt`), or only on pushes to `main` like the heavy jobs?
-2. **Comment on issue 413.** Post, once this PR merges (issue in English): "The Studio can now be
-   embedded in a web application: an experimental package is attached to each GitHub release from
-   vX.Y.Z on, with a Vite sample application. See docs/embed/README.md." Approve or change the text;
-   close the issue then?
+None. The `embed` job runs on every pull request (R11). The comment on issue 413 is a draft in `work/issue-413-comment.md`, posted only with the owner's approval (R13).

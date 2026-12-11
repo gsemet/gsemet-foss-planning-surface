@@ -404,12 +404,6 @@ No commit is `feat` or `fix`, so the pull request adds no `## Unreleased` line t
 its Changelog checkbox says "No user-facing change" (`pull-request.guidelines.md`). One commit per
 area is acceptable; history stays linear.
 
-## Open questions for the Chief of Staff
+## Open questions
 
-- Q1. Sibling specifications: `embed-page` (section 5, "No page code needs a worker: the MyST
-  render worker belongs to the host side (part 1 and part 3)") and `embed-host` (section 1,
-  `previewRenderer`, and its open question 6) predate R1. This spec gives the worker's text module
-  to part 2, per R1. Should their writers align them, and does part 2 own the esbuild build of
-  that text module (reusing `browserBundleOptions` of this part) or only its asset row?
-- Q2. `noSchemaFiles` (area 7) answers critic fix 10 with an export no host of the stack uses yet.
-  Keep it, or drop it and leave "a host without schemas" to backlog item 544?
+None. Sibling alignment is done (R1: part 2 emits the worker's text module); `noSchemaFiles` stays (R12).

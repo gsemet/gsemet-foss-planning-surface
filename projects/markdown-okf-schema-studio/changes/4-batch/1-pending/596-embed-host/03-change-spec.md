@@ -199,7 +199,9 @@ interface StudioFiles {
 - A change from `readwrite` to another mode while edit mode is on (embed-Q11): the Studio first writes
   the typed text of the open block, with the flush of section 4 (`onChange` if the text changed),
   then leaves edit mode and applies the new mode. `setMode` returns a promise that resolves once the
-  new mode applies. What `setMode` does when the flush bound is exceeded is open question 3.
+  new mode applies. When the flush bound is
+  exceeded, `setMode` rejects, the mode stays `readwrite` and the typed text is kept (embed-Q21), the
+  same rule as `dispose()`.
 
 ### 4. The public API: `createStudio`
 
@@ -519,16 +521,6 @@ browser ran (the machine was being measured). Each new test fails on the code be
    `scripts/visual-scope-paths.txt` (`src/session/`, `src/core/`, and the new `src/host-web/`,
    `test/host-web/`).
 
-## Questions for the Chief of Staff
+## Open questions
 
-1. Part 2's asset table: R1 gives part 2 the render worker's text module, and this part also needs
-   `@studio/embed-page-assets` to resolve to part 2's built index `out/embed/page/index.js`. The
-   current `embed-page` specification lists neither the worker row nor that index path by name;
-   confirm both land in `embed-page`, or this part's build step adds the worker row.
-2. Part 4's scenario 5 says the Edit button is "absent or disabled" in `limited`; embed-Q17 rules it
-   absent. Part 4's specification should follow.
-3. `setMode` during an edit whose flush exceeds the bound (embed-Q11 says write first, embed-Q15
-   covers only `dispose()`): should `setMode` reject and keep `readwrite`, the typed text kept, as
-   `dispose()` does (proposed: nothing is lost and the application learns it), or apply the new mode
-   and leave the text that did not arrive to the existing detached-edit recovery ("Copy text",
-   `detachedEdits.ts`), as VS Code does when leaving edit mode with a page that does not answer?
+None. Part 2 lists `render-worker` and `out/embed/page/index.js`; part 4 says the Edit button is absent; `setMode` is settled by embed-Q21.

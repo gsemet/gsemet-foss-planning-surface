@@ -350,18 +350,6 @@ Host matrix: the page runs in two hosts, one line each.
 - Standalone sandboxed `srcdoc` frame in Chromium, parent served over http (inline mode): items 1
   to 3.
 
-## Open questions for the Chief of Staff
+## Open questions
 
-1. **"No eval" between parts 2 and 4.** This part proves "no eval" by the CSP at run time and lets
-   an asset module hold the tokens `eval` or `Function(` in code that never runs (spec-critic fix
-   5). Part 4's specification has a build check that "fails when the output holds ... an
-   `eval`/`new Function` call". If a bundled engine (Mermaid, Vega, the vendored draw.io viewer)
-   holds such a token, part 4's check fails on this part's assets. Should part 4's check become the
-   same run-time CSP proof (or an allow-list of known tokens per asset)?
-2. **`.vscodeignore` claimed twice.** Ruling R8 gives `out/embed/**` to this part; part 4's
-   specification still writes that `.vscodeignore` "excludes `out/embed/**` and the sample
-   application folder". Part 4's line should keep only its own folders (`docs/embed/**`,
-   `examples/**`).
-3. **`render-worker` named in part 4.** Part 4's specification says the worker's source is "a
-   module of its own"; this part names it `render-worker` in `out/embed/page/index.js`. Part 3 and
-   part 4 should take that name (or tell this part another) so the three specifications agree.
+None. Part 4 limits its text check to its own code and leaves `out/embed/**` to this part; the worker module is `render-worker`.

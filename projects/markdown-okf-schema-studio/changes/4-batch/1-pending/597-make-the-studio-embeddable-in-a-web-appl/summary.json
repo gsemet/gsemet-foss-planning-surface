@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Embeddable Studio 4/4: package and sample application",
-  "summary": "Specified for batch-14, after embed-host: ESM package markdown-okf-schema-studio-embed (thin entry, one chunk per engine, notices) on each GitHub release, API snapshot rule, Vite sample under the CSP proved in Chromium (14 scenarios), sizes reported. 2 open questions. Absorbs issue 413.",
+  "summary": "Part 4/4: specification final (critic applied, no open question). Marked for batch-14; waits for the Chief of Staff to add it.",
   "origin": {
     "kind": "github",
     "ref": "#413",
@@ -9,10 +9,10 @@
   },
   "sources": {
     "01-intent.md": "7fcd721dc6f373328fc01d77160583a2f1237f3b1de54888f50a2b22f46da408",
-    "02-answers.md": "f55dfe72df343f0323b103afdf65da0071c1e190e120d22fc98199228a19a56e",
-    "03-change-spec.md": "299d005824629f5ed17cfbdec27f81fbf0ed3c107d51800f7b08a2850ec4ea44",
+    "02-answers.md": "74351b702a9b36c34aaa763da46da97b3a082c0064c9664f6e93b914a73caa33",
+    "03-change-spec.md": "369611be22c201665adc97f6d304fde1c68e6bfb194f5fc1cfebddcdbb3720d7",
     "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
     "intake/request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88"
   },
-  "summarized": "2026-12-11T10:44:57Z"
+  "summarized": "2026-12-11T10:52:06Z"
 }
