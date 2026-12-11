@@ -56,7 +56,7 @@ async function colours(page, hover) {
       const code = pre.querySelector("code");
       const r = code && code.getBoundingClientRect();
       return {
-        left: box.left, innerRight: box.left + pre.clientLeft + pre.clientWidth, width: box.width, y: r && r.top + 6,
+        left: box.left, top: box.top, innerRight: box.left + pre.clientLeft + pre.clientWidth, width: box.width, y: r && r.top + 6,
         em: parseFloat(getComputedStyle(pre).fontSize), display: getComputedStyle(pre).display,
         cover: getComputedStyle(pre, "::after").content,
       };
@@ -66,7 +66,7 @@ async function colours(page, hover) {
     await settle(page);
     const x = Math.floor(g.innerRight - g.em - 4);
     const png = readPng(await page.screenshot({ clip: { x, y: Math.round(g.y), width: Math.floor(g.innerRight) - x, height: 1 } }));
-    const own = colourAt(png, 0, 0);
+    const own = colourAt(readPng(await page.screenshot({ clip: { x: x + 4 + Math.floor(g.em / 2), y: Math.round(g.top) + 3, width: 1, height: 1 } })), 0, 0);
     const margin = colourAt(png, 4 + Math.floor(g.em / 2), 0);
     found.push({
       at, display: g.display, cover: g.cover !== "none", same: sameColour(own, margin, 2),
