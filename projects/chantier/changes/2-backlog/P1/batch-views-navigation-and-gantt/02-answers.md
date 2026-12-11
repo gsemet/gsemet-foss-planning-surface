@@ -6,3 +6,9 @@ Short name: `views`
 - views-Q2 (Gantt colours): **by agent, as the Timeline**.
 - views-Q3 (wheel): **Shift scrolls sideways, Ctrl zooms** (and the trackpad pinch).
 - views-Q4 (phone): the owner answered (French): "je pensais aussi limiter le viewport verticalement pour qu'il n'y a rien en dessous" (bound the view's height so there is nothing under it). To restate and confirm.
+- views-Q1, answered after the interactive mock: **rendering 3** (line 1: CR, state badge, PR; line 2: title on the full width).
+- views-Q4, settled: **the three views (Timeline, Gantt, Kanban) fill the window height**, on a computer and a phone, with nothing under them; they scroll inside, so the horizontal bar and the swipe stay reachable.
+- views-Q5, grilled enough: specify, for the running batch.
+
+Destination: running batch batch-35.
+Spec critic: yes (three views, what the user sees).
