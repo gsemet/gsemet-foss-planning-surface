@@ -4,7 +4,7 @@ A study measured where the extension is slow or heavy on very complex documents,
 
 ## Deliverables
 
-- The report of the campaign: `docs/performance/2026-12-11-performance-analysis.md`. It is not a page of the published site.
+- The report of the campaign: `docs/performance/2026-12-11-performance-analysis.md`. It is not a page of the published site and is not in the extension package.
 - A deterministic generator of very complex documents (many diagrams, nested blocks, length, many saved comments).
 - `just perf-campaign`: real VS Code windows, manual, never in CI, and a figure over its threshold never fails it.
 
@@ -29,6 +29,7 @@ just perf-campaign --document 500k --journey comment --profile  # adds CPU profi
 - `test/integration/perfComplex.ts` (the real-window journeys), `perfCampaign.ts` (launches, choice of variants, exit code) and `perfCampaignReport.ts` (figures, thresholds, Markdown).
 - A launch mode of the test runner that keeps its reports under `out/reports/perf-campaign/`, apart from those of the end-to-end and CI performance runs.
 - The site builder renders no page from `docs/performance/` (new requirement SwRS-MDOKFSTUDIO-CORE-101).
+- `.vscodeignore` keeps `docs/performance/` out of the VSIX, checked by the package contract test (SwRS-MDOKFSTUDIO-TRUST-092).
 - Documentation: "Performance campaign" in `CONTRIBUTING.md`, a line in `AGENTS.md`, a row and a section in `docs/how-we-test.md`, a line in `CHANGELOG.md`.
 
 The report is the study's text. Its only edits:
@@ -40,13 +41,13 @@ The report is the study's text. Its only edits:
 
 ## Impacts
 
-No visual change: this adds test tooling and a document that the published site leaves out. Nothing in the extension changes.
+No visual change: this adds test tooling and a document that the published site and the extension package leave out. The extension's code and behaviour do not change.
 
 **UNVERIFIED:** the summary of a three-launch run on the committed head is not yet quoted here.
 
 ## Blast radius
 
-Grade: 1. Test tooling and documentation, plus a small exclusion in the site builder; no change in `src/` or `.github/`. A plain `git revert` restores the previous behaviour.
+Grade: 1. Test tooling and documentation, plus a small exclusion in the site builder and one in the package; no change in `src/` or `.github/`. A plain `git revert` restores the previous behaviour.
 
 ## Autonomous decisions
 
@@ -69,7 +70,7 @@ git diff -U0 origin/main...HEAD | grep -E '^\+' | grep -nE '[A-Za-z]:[\\/]Users[
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, markers in code and tests, `just requirements-update`
+- [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, SwRS-MDOKFSTUDIO-TRUST-092 updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates:
 - [ ] Review

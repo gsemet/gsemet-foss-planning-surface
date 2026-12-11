@@ -1,0 +1,15 @@
+Package contract test with the assertion added, before the .vscodeignore line:
+
+x CR 135: the VSIX leaves out source maps, internal docs, agent files and the Python project file
+  AssertionError [ERR_ASSERTION]: .vscodeignore must exclude docs/performance/**
+x the .vscodeignore contract fails when out is excluded or source maps are kept
+  AssertionError [ERR_ASSERTION]: .vscodeignore must exclude docs/performance/**
+
+vsce listFiles() at that point, Markdown under docs/ outside docs/user/:
+  [ 'docs/performance/2026-12-11-performance-analysis.md' ]
+
+After adding docs/performance/** to .vscodeignore:
+  package-contract.test.js: tests 17, pass 17, fail 0
+  builtPackage.test.js: tests 1, pass 1, fail 0
+  vsce listFiles(), files under docs/performance: []
+  vsce listFiles(), changed or new files of this change: [ 'CHANGELOG.md' ] (shipped before this change)
