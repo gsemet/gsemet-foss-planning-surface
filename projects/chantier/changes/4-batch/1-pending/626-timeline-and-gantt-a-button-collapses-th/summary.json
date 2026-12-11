@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Timeline and Gantt: a button collapses the CR column",
+  "summary": "Specified: one button per view collapses the CR column to the chip, shared choice kept in the browser, collapsed by default at 760px or less; a tap on a collapsed head shows its title, a second opens the folder. Three open questions for the Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "81bcd3c10db6010b385b2bde6c9c4638920d38ff82a960eff15e424e6e290599",
+    "02-answers.md": "092aba4d07204e785c6d23fd8bbab4119fa50c239e343f7fcd7824a792806098",
+    "03-change-spec.md": "6272496bc024d7bce63ebbf3234de90e2406494312da4c21a7dc52b064aaea35",
+    "intake/request.md": "4343a0eeb6fcc203abc497fb8339d5c2f085f8ceff4e8448083aefd6a98dfd02"
+  },
+  "summarized": "2026-12-11T22:57:05Z"
+}

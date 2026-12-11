@@ -10,3 +10,10 @@ Short name: `cost-shares`
 Settled by the Chief of Staff (not asked): colours (a rising share is overhead, red; falling, green); with no previous closed batch, or a share that cannot be told, no trend is shown and a share not measured says "not measured", never 0; the layout.
 - Destination: running (paused) batch batch-35, after phone-views and costs-badge (cost-shares, grilled-enough: B).
 Spec critic: yes (the Driver roles must be told apart from the record; a wrong share would mislead).
+
+Settled by the Chief of Staff after the spec-writer's open questions (no question to the user; each reads the user's cost-shares-Q1: the Foreman and the CR Drivers that drive sub-agents, not the QA or study driver):
+- cost-shares-S1: the release driver counts as orchestration (it is the Driver of a release CR, which drives its sub-agents).
+- cost-shares-S2: the stack driver counts (it drives the conflict resolvers and the restack of the CRs).
+- cost-shares-S3: agents not tied to a CR on T3 Code (their spend may hold a Driver's): when any spent money, the share reads "at least N %" (the project's floor wording, "au moins"), with the cause in its tooltip; with none, a plain "N %". Never "not measured" when a figure can be given.
+- cost-shares-S4: in direct mode the Chief of Staff's steering inside the batch counts in orchestration, and the line then reads "steering + CR Drivers"; the Chief of Staff's own share is then only its lines outside the budget.
+- cost-shares-S5: the Foreman's own sub-agents stay in orchestration, as in today's ratio; only workers are out.

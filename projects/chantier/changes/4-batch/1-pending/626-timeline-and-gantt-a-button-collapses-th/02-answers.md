@@ -17,3 +17,8 @@ Settled by the Chief of Staff (the same reading as in phone-views, no question t
 - Acceptance: the Verifier proves it on a touch emulation and the PR says "not tried on a real phone"; the user tries it on their phone before their yes to merge.
 - Destination: running (paused) batch batch-35, first of the two (before phone-views).
 Spec critic: no (small, no touch gesture).
+
+Settled by the Chief of Staff after the spec-writer's open questions (no question to the user; the spec already reads them this way):
+- column-collapse-S1: with no kept choice, the default follows the window and is read each time the view is drawn (a phone turned to landscape, a window dragged across 760px).
+- column-collapse-S2: once the button is pressed, the kept choice applies at every width in that browser.
+- column-collapse-S3: collapsed, a Gantt row drops its PR link ("only CR-xxx stays").

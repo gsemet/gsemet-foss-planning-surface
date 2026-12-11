@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Phone: batch views take the whole screen",
+  "summary": "Spec final, after column-collapse: on a narrow touch screen (<=1100px, coarse pointer) the Timeline, Gantt and Kanban scroll to fill the screen (tablet: the main area beside the sidebar), a 32px top bar leads out, one finger pans without chaining, two fingers zoom (not the Kanban).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c308965f9627821c474df7b5fd2ce77fa2d8a43b99b4bc882cd013a6efd43f9e",
+    "02-answers.md": "833e9b9b8347e0a9a5219c0a30b2beedbf276908bb31180781b7890d14c56348",
+    "03-change-spec.md": "abfcb835aff616d5612855aa1e70bb89fa1812669ccda64d66080e5b31d51b20",
+    "intake/request.md": "b7c14dfac41f6e757fa9c1d021dc0c214dbdf9c1d70917b287123bc14ad94369"
+  },
+  "summarized": "2026-12-11T22:56:57Z"
+}

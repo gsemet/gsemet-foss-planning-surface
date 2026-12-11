@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Costs: orchestration and Chief of Staff shares, with their trend",
+  "summary": "Specified: orchestration (Foreman + CR Drivers, told from the record, T3 Code included) and Chief of Staff (outside-budget lines) shares over the batch spend, with a trend vs the previous closed batch, on the receipt, Costs top and Home. 5 open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "144ef839f57cdce26b29f5ae7e87bd4db546ad0e644dd11323b917b06f2e6c9f",
+    "02-answers.md": "eb6f7ea78022c79c67226e7c7cfddf23f1c1bbad0b58773321041d670635691e",
+    "03-change-spec.md": "33ea12d2f5c650616a3ab64c9d3418d75a720eb1e2a88493232aaa883b22ca56",
+    "intake/request.md": "7b71ed22df3146267adb062c0f2ee473c815ac71ae0cb4b66ee5595a2615ebe2"
+  },
+  "summarized": "2026-12-11T22:56:50Z"
+}
