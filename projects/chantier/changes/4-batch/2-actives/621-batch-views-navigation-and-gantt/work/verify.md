@@ -1,4 +1,4 @@
-# CR-621 verification (second pass)
+# CR-621 verification
 
 Head: dc60d6817c702d427ad5cad5bfb7b0da2dd9f1d6
 
@@ -33,8 +33,8 @@ detached worktree of `cc93c3f`, removed after the pass. Boxes are `[top, bottom]
 
 19 images in `work/verifier/evidence/{before,after}/` (`before-after.md`), `cc93c3f` against
 `dc60d68`, laptop, phone, 1000px with the panel closed and open, 1280x560. Each opened: legible,
-made-up data, no user name, no home folder. They show what the description says. The Driver
-attaches them after this pass; the box "Evidence" is unchecked in the posted body.
+made-up data, no user name, no home folder. They show what the description says (attached to
+the PR since; third pass below).
 
 ## What the move touches (`dc60d68`)
 
@@ -100,19 +100,26 @@ attaches them after this pass; the box "Evidence" is unchecked in the posted bod
   invented; the CR has no `issue:` line; web client, `docs/web-board.md` and tests only
   (`git diff --stat cc93c3f dc60d68`, 25 files, no server, protocol, record or CLI code).
 
-## Description (as posted, equal to `work/pr-body.md`)
+## Description (third pass, as posted, judged at `dc60d68`)
 
-- Sections and fold render; its statements match the diff at `dc60d68` and the proofs above,
-  including the two new Autonomous decisions and the new Impacts sentence. `DESIGN.md` "The shell's
-  height" and "The Batch views" match what was measured (shell moves once the main area is at its
-  end, Triage and PR column 200px, panel 160px or its content).
-- "Review: approved at `dc60d68`": `log CR-621` has `r3 inspector approved at 7fb7f77` (10:32:50Z,
-  on the uncommitted round) and `r3 approved at 7fb7f77, committed` (10:32:53Z); `dc60d68` is that
-  commit (10:32:52Z, one commit, parent `7fb7f77`), the move's head.
-- "Local gates at `dc60d68`": below; `work/coder/r3.md` records `just check-changed origin/main`
-  pass (274 tests) before the commit.
-- "New or changed tests (they fail on the previous code)": below.
-- "Verified", "CI green", "Evidence" unchecked.
+Head unchanged (`git rev-parse HEAD`, PR `headRefOid`: `dc60d68`). No behaviour proof was run again.
+
+- `gh pr view 646 --json title,body,...` (`work/verifier/pr646.json`) against `work/pr-body.md`,
+  line ends aside: `posted==pr-body.md True`; no `STALE`.
+- Render, `gh api repos/gsemet/chantier/pulls/646` as HTML: 1 table, 10 rows, 17 images, 1 fold,
+  every section heading present.
+- Statements match the diff and the proofs here. Both wordings of the second pass are applied
+  ("except on a very low window"; "CI green" checked).
+- Screenshot table: the 17 links answered `200 image/png`; each file's SHA-256 equals the file of
+  the same side and name in `work/verifier/evidence/{before,after}/` (`same` 17 of 17), so before is
+  `cc93c3f` and after `dc60d68`, as the column heads say. Each was opened: its row's view and window
+  match, before and after are not swapped, the panel-open row is after only (no panel at the base),
+  no user name and no home folder. Copies: `work/scratch/pr646-images/`.
+- Test plan, every box checked, each with its proof: tests and local gates below; "Evidence" the
+  images above; "Review: approved at `dc60d68`": `log CR-621` has `r3 inspector approved at 7fb7f77`
+  and `r3 approved at 7fb7f77, committed`, `dc60d68` being that commit and the move's head;
+  "Verified at `dc60d68`": `log CR-621` has `verdict result=VERIFIED head=dc60d68...` (11:20:03Z);
+  "CI green": `gh pr checks 646` lists 8 checks, all `pass`.
 
 ## Tests and gates (`dc60d68`)
 
@@ -137,10 +144,5 @@ attaches them after this pass; the box "Evidence" is unchecked in the posted bod
 - Trackpad pinch on real hardware, Safari's `gesture*` path, a real finger (CDP touch emulation
   only), Shift+wheel on macOS, Firefox, a real two-finger pinch on a phone. The description's Known
   gaps names all of them.
-
-## Wording
-
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green: the 8 checks pass at `dc60d68`"
-Wording: Deliverables: "The page does not scroll there." -> "The page does not scroll there, except on a very low window (see Autonomous decisions)."
 
 VERIFIED
