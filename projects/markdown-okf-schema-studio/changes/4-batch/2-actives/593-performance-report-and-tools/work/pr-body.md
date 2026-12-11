@@ -30,6 +30,7 @@ just perf-campaign --document 500k --journey comment --profile  # adds CPU profi
 - A launch mode of the test runner that keeps its reports under `out/reports/perf-campaign/`, apart from those of the end-to-end and CI performance runs.
 - The site builder renders no page from `docs/performance/` (new requirement SwRS-MDOKFSTUDIO-CORE-101).
 - `.vscodeignore` keeps `docs/performance/` out of the VSIX, checked by the package contract test (SwRS-MDOKFSTUDIO-TRUST-092).
+- `.secrets.baseline` marks five pinned test values (one stub commit SHA, four shortened SHA-256 digests of generated documents) as audited non-secrets for the security scan.
 - Documentation: "Performance campaign" in `CONTRIBUTING.md`, a line in `AGENTS.md`, a row and a section in `docs/how-we-test.md`, a line in `CHANGELOG.md`.
 
 The report is the study's text. Its only edits:
@@ -74,8 +75,8 @@ git diff -U0 origin/main...HEAD | grep -E '^\+' | grep -nE '[A-Za-z]:[\\/]Users[
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, SwRS-MDOKFSTUDIO-TRUST-092 updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `279317d`: `just check` and `just requirements-ids-check` passed; `just preflight` not run yet
-- [x] Review: approved at `279317d`
+- [ ] Local gates at `c2f9f0e`: `just preflight` running
+- [x] Review: approved; the last pass covers the change committed as `c2f9f0e`
 - [ ] CI green
 
 ## Internal references

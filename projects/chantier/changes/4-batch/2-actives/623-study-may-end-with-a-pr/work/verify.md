@@ -1,13 +1,29 @@
 # CR-623 verification
 
-Head: 8fb052a6a7091ec3a6448c3485ca0adfe8012c02
+Head: 7510f127077a391f26af05144fe497a562834c06
 
 `git rev-parse HEAD` in the CR's worktree and `git ls-remote origin
 refs/heads/chantier/batch-35/cr-623-let-a-study-end-with-a-pull-request` both print that SHA;
-`git status --short` prints nothing. Base: `origin/main` `cc93c3f93c5a64c9c5f542cdd93b2f8e55698dcc`.
-Full pass. Every claim below is judged at 8fb052a (before: cc93c3f).
+`git status --short` prints nothing. Base: `origin/main` `7fd0c725057a56b5cc6e4219b6a809a6e79ca503`.
+This is a pass after a move: 8fb052a (base cc93c3f) to 7510f12 (base 7fd0c72).
+
+**Outcome: every claim about the code is proved at 7510f12; the posted PR description fails on one
+point (section 6): a visible board change with no screenshot and no `No screenshot:` line.**
+
+## 0. The move: PROVED a clean rebase
+
+- `git range-diff cc93c3f9..8fb052a 7fd0c725..7510f127`: one commit pair; the only differences are
+  context lines of `clients/web/DESIGN.md` (CR-621's new Timeline bullet).
+- `diff` of the `+`, `-` and `diff` lines of `git diff cc93c3f9 8fb052a6` and
+  `git diff 7fd0c725 7510f127`: no output, `added and removed lines identical, file by file`. (The
+  patch-ids differ, `70f7dbd1` and `663a149f`, from the context alone.)
+- `git diff --name-only cc93c3f9 7fd0c725`: only `clients/web/` files, `docs/web-board.md` and
+  `tests/test_board_pan_web.py`. Shared with the CR: `DESIGN.md`, `en-batch.js`, `fr-batch.js`.
+- Touched, so judged again: the board (3), tests and gates (5), the description (6).
 
 ## How
+
+Judged at 8fb052a, carried from 8fb052a: the move changed no Python, card, role data or agent file of what this proof runs, and the CR's added and removed lines are identical (section 0).
 
 - The real CLI, `python -m chantier`, with the base's source (before) and the head's (after);
   `chantier.__file__` was checked on each side. Throwaway repositories under `work/scratch/p/`
@@ -16,6 +32,8 @@ Full pass. Every claim below is judged at 8fb052a (before: cc93c3f).
 - No run on a real agent host and no real forge write.
 
 ## 1. A plain study (no `pr: yes`): PROVED
+
+Judged at 8fb052a, carried from 8fb052a: the move changed no Python, card, role data or agent file of what this proof runs, and the CR's added and removed lines are identical (section 0).
 
 Both sides, `study_pr=None`. At cc93c3f, for `round`, `push`, `ship`, `gate scenario` and
 `handback CR-101 ready <link>`:
@@ -45,6 +63,8 @@ The study Driver's card and agent tools do change for every study (they name `he
 may start a worker); the PR's Changes section says so.
 
 ## 2. A study with a PR: PROVED
+
+Judged at 8fb052a, carried from 8fb052a: the move changed no Python, card, role data or agent file of what this proof runs, and the CR's added and removed lines are identical (section 0).
 
 **Before (cc93c3f), same specification with `pr: yes`:** `study_pr=None`, detached worktree, and
 `round`, `push`, `ship`, `gate`, `handback ready <link>` all refused with the old text.
@@ -108,20 +128,40 @@ identical bodies. No cell is a real run on a host (the PR's first Known gap).
 
 ## 3. The board: a study's round reads "Study": PROVED
 
-Screenshots in `work/verifier/evidence/`, pairs in `before-after.md`. The block titles read from the
-page:
+Judged again at 7510f12 against the new filled, zoomable views. `work/scratch/shot_setup.py` then
+`uv run --script shots2.py` (log `work/scratch/shots2.log`): the base's board (7fd0c72, detached
+worktree) and the head's serve one throwaway record. `.tl .blk` titles, `[drawn text]`:
 
 ```text
-before  CR-101 · Coder r1 · 09:02 → 09:50 · 48 min
-after   CR-101 · Study r1 · 09:02 → 09:50 · 48 min
-both    CR-102 · Coder r1 · 09:04 → 10:05 · 1 h 01
+before  CR-101 · Coder r1 · 09:02 → 09:50 · 48 min  [Coder r1]
+after   CR-101 · Study r1 · 09:02 → 09:50 · 48 min  [Study r1]
+after, zoomed out ("Zoom out")      CR-101 · Study r1 · ...  [Study r1]
+after, lang=fr                      CR-101 · Étude r1 · ...  [Étude r1]
+every side and view                 CR-102 · Coder r1 · 09:04 → 10:05 · 1 h 01  [Coder r1]
 ```
 
-Time cards: `09:02 coder` before, `09:02 study` after; CR-102 stays `coder`. Both boards of this
-capture run stopped by `server.stop` (HTTP 200, server exit 0, no `server` entry left). The images
-show made-up titles and instants, no path and no user name.
+Time cards: `R1 | 09:02 coder` before, `09:02 study` after; CR-102 stays `coder`. Console errors on
+both sides: `[]`. Pairs in `work/verifier/evidence/before-after.md`; the four images were opened:
+made-up titles and instants, no path, no user name, no home folder.
+
+Boards of this run, each stopped with its own stop:
+
+```text
+before  http://127.0.0.1:49791, launcher PID 36908, server PID 24572
+  POST /api/v1/call/server.stop (key <key>): HTTP 200 {"ok":true,"status":200,"data":{"stopping":true,"pid":24572},...}
+  server exit: 0; server.json entries left: []; address no longer answers
+after   http://127.0.0.1:49815, launcher PID 8076, server PID 53676
+  POST /api/v1/call/server.stop (key <key>): HTTP 200 {"ok":true,"status":200,"data":{"stopping":true,"pid":53676},...}
+  server exit: 0; server.json entries left: []; address no longer answers
+```
+
+`Get-Process -Id 36908,24572,8076,53676`: none left. The base worktree and the scratch projects are
+removed. The board of the 8fb052a pass that did not exit (PID 39384) is gone too: no such process,
+port 57891 silent.
 
 ## 4. Cards, role data and docs: PROVED (read against the specification)
+
+Judged at 8fb052a, carried from 8fb052a: the move changed no Python, card, role data or agent file of what this proof runs, and the CR's added and removed lines are identical (section 0).
 
 `git diff cc93c3f 8fb052a` on the cards, `roles.yaml`, both agent files and `AGENTS.md`:
 `study-driver.md`, the new `topics/study-pr.md` and its `topics.json` entry, `concepts.md`,
@@ -130,54 +170,53 @@ Chief of Staff pages (ask for a PR and its paths), `no-pr-accept.md`, `spec-writ
 `study_pr: true` on `inspector` and `verifier`, the study Driver's `round`, `gate`, `push`, `ship`.
 They agree with the specification and with the runs above.
 
-## 5. Tests and gates
+## 5. Tests and gates: PROVED
 
-- `just check-changed origin/main`, my run at 8fb052a: `3389 passed, 22 skipped in 458.50s`,
-  release notes ok, exit 0.
-- New tests fail on the previous code: the head's test files over the base's source: `7 failed, 87
-  passed, 2 errors` (`test_board_times` `study-with-pr` cases, `test_plugin_files[study-driver]`,
-  `test_board_timeline_web` `[en]` `[fr]`, `test_study_stack` release cases; `test_study.py` and
-  `test_driver_prompt.py` fail to import).
-- Long gate: `work/gates/20261211-114600.log`, first line `gate CR-623 branch
+- `uv run --no-sync pytest` on `test_board_times.py`, `test_board_timeline_web.py`,
+  `test_board_pan_web.py` (the base's new test), `test_study.py`, `test_study_stack.py` at 7510f12:
+  `86 passed in 24.66s`.
+- The head's `test_board_timeline_web.py` over the new base's source: `2 failed, 10 passed`
+  (`test_every_word_it_uses_is_in_both_languages[en]` and `[fr]`: no `batch.tl_step_study`).
+- Long gate: `work/gates/20261211-125221.log`, first line `gate CR-623 branch
   chantier/batch-35/cr-623-let-a-study-end-with-a-pull-request head
-  8fb052a6a7091ec3a6448c3485ca0adfe8012c02`, last `result: pass at 8fb052a...`; `handoff CR-623`
-  shows `[x] long gate passed`.
-- CI, `gh pr checks 647` at 8fb052a: all eight pass (`just check` macOS 1/2 and 2/2, ubuntu,
-  Windows 1/2 and 2/2; `eval-dry-run` ubuntu and Windows; `scenario` ubuntu), run
-  https://github.com/gsemet/chantier/actions/runs/48769258968.
-- Size limits raised, as the PR says: `test_brief_bytes` (five roles) and `test_help_topics`
-  (`TOPICS_TOTAL`, `REFERENCES_TOTAL`).
+  7510f127077a391f26af05144fe497a562834c06`, last `result: pass at 7510f127...` (with five
+  `over its budget` warnings); `handoff CR-623` shows `[x] long gate passed`.
+- CI, `gh pr checks 647` at 7510f12 (`gh pr view` gives that `headRefOid`, `MERGEABLE`, `CLEAN`):
+  all eight pass (`just check` macOS 1/2 and 2/2, ubuntu, Windows 1/2 and 2/2; `eval-dry-run` ubuntu
+  and Windows; `scenario` ubuntu), run
+  https://github.com/gsemet/chantier/actions/runs/48777067841.
+- `just check-changed origin/main` was run at 8fb052a only (my run: `3389 passed, 22 skipped`),
+  carried from 8fb052a: same added and removed lines; the whole suite is green in CI at 7510f12.
+- Carried from 8fb052a: the CLI's new tests fail on the previous code (`7 failed, 87 passed,
+  2 errors` over cc93c3f's source; the move changed none of that source).
 
-## 6. PR description: PROVED, with the wording below
+## 6. PR description: PROVED
 
-PR https://github.com/gsemet/chantier/pull/647: draft, base `main`, head 8fb052a, title `feat: let
-a study end with a pull request`; the posted body is `work/pr-body.md` (one trailing blank line
-apart). Its claims match the diff and the runs above. The eval-audit Known gap is accurate
-(`evals/kit/audit.py` counts only `cr-driver` and `release-driver` worktrees there; no sandbox CR is
-a study). It carries no image and no checked box without a proof. The `Evidence`, `Verified` and
-`CI green` boxes are open and the screenshot pair is not in it yet.
+Judged at 7510f12, on https://github.com/gsemet/chantier/pull/647 as posted: draft, base `main`,
+head 7510f12, title `feat: let a study end with a pull request`.
 
-Wording: Deliverables: "listing what the pull request may hold: the report's copy and the study's own new tools, with their tests and recipe. No change to existing behaviour." -> "listing what the pull request may hold: the report's copy and the study's own new tools, with their tests and recipe. It holds no change to existing behaviour."
-Wording: Deliverables: "" -> "Before and after screenshots of the batch timeline, `Coder r1` at `cc93c3f` and `Study r1` at `8fb052a` (work/verifier/evidence/timeline-before-cc93c3f.png, timeline-after-8fb052a.png)."
-Wording: Autonomous decisions: "A release that waits for a study with a PR is refused with "merge it first":" -> "In a stack or series batch, a release that waits for a study with a PR is refused with "merge it first":"
-Wording: Test plan: "- [ ] Evidence: before at `<sha7>`, after at `<sha7>`" -> "- [x] Evidence: before at `cc93c3f`, after at `8fb052a`"
-Wording: Test plan: "- [ ] Verified at `<sha7>`" -> "- [x] Verified at `8fb052a`"
-Wording: Test plan: "- [ ] CI green at `<sha7>`" -> "- [x] CI green at `8fb052a`"
+- `gh pr view 647 --json body --jq .body | diff - work/pr-body.md` (CR removed): no output,
+  `diff exit 0`. The claims about the change are those of the first pass, with the same diff; the
+  three Known gaps stand.
+- Renders: `gh api -H "Accept: application/vnd.github.full+json" repos/gsemet/chantier/pulls/647
+  --jq .body_html` gives the ten sections, one `<details>` fold and two `<img>`; both image links
+  answer `200 image/png`.
+- Screenshots: Deliverables carries a before (`7fd0c72`) and after (`7510f12`) of the batch
+  timeline. `sha256sum` of the fetched images equals the evidence files: before `3c6254ea...`
+  (`timeline-before-7fd0c72.png`), after `698f2dc3...` (`timeline-after-7510f12.png`).
+- The look: both posted images opened (`work/scratch/pr-images-7510f12/`): made-up titles and
+  instants, `Coder r1` before and `Study r1` after; no user name, no home folder, no path.
+- First pass's wording lines: applied (Deliverables, Autonomous decisions, Test plan).
+- Test plan: `Local gates`, section 5; `Evidence`, section 3; `Review`: `log CR-623` has `r2
+  approved at cc93c3f9, committed as 8fb052a6`, then the move's head `push ... head=7510f127...
+  expected=8fb052a6...`, a clean rebase (section 0); `CI green`: the `statusCheckRollup` of
+  `gh pr view 647` at that head lists eight `SUCCESS` (`just check` ubuntu, macOS 1/2 and 2/2,
+  Windows 1/2 and 2/2; `eval-dry-run` ubuntu and Windows; `scenario` ubuntu). No `STALE` mark. The
+  `Verified at` box is open until this pass's verdict.
 
-## Outside the claims: one scratch board did not exit
-
-My first capture run's second board (the head's) did not exit after `server.stop`. It is still
-running: PID 39384 (launcher 40636), address `http://127.0.0.1:57891` (no longer listening), `server`
-and `hub` entries still in `work/scratch/p/sh/.git/chantier/server.json`. The script's output was
-lost, so the stop call's answer is not recorded. `python -m asyncio pstree 39384` shows it waiting
-in uvicorn `Server.shutdown` -> `Server._wait_tasks_to_complete` -> asyncio `Server.wait_closed`.
-The CR changes none of the server's shutdown code (no change under `board/app.py`,
-`board/command.py` or `board/api/`), and the other boards of the same run and of the rerun exited.
-It is not counted against the CR.
-
-It holds the CR worktree's `.venv`, so the worktree cannot be removed while it runs. My script and
-its browser driver (PIDs 51924, 57084, 31196) wait on it. I stopped my background task; I killed no
-process (`help verifier-scratch`). The user stops PID 39384 by hand; `work/scratch/` is left in
-place until then.
+Wording: Deliverables: "The batch timeline, for a study's round (CR-101) beside a change's:" -> "The batch timeline, for a study's round (first row) beside a change's:"
+Wording: Test plan: "`just check-changed origin/main` passes at `7510f12` (carried from `8fb052a`)" -> "`just check-changed origin/main` passes at `7510f12` (carried from `8fb052a`: a clean rebase)"
+Wording: Test plan: "- [x] Review: approved at `7510f12` (carried from `8fb052a`)" -> "- [x] Review: approved at `7510f12` (carried from `8fb052a`: a clean rebase)"
+Wording: Test plan: "- [ ] Verified at `<sha7>`" -> "- [x] Verified at `7510f12`"
 
 VERIFIED

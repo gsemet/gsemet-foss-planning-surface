@@ -4,7 +4,7 @@ A study's result is a report, and until now a study could never open a pull requ
 
 ## Deliverables
 
-- A `pr: yes` line under a study's title, next to `kind: study`, with a `## Delivered by the PR` section listing what the pull request may hold: the report's copy and the study's own new tools, with their tests and recipe. No change to existing behaviour.
+- A `pr: yes` line under a study's title, next to `kind: study`, with a `## Delivered by the PR` section listing what the pull request may hold: the report's copy and the study's own new tools, with their tests and recipe. It holds no change to existing behaviour.
 - The study Driver works on its own branch, opens the pull request at the end, has it reviewed (Inspector and the project's own review steps) and verified, follows CI and the long gate, and rebases its own branch.
 - The steering session sees it as any change ready to merge; its ask names the report and the delivered paths. The study report review still comes before the merge ask.
 - A new help page, `help study-pr`, gives the study Driver its path.
@@ -17,6 +17,16 @@ plain study:     write the report ──> handback --no-pr ──> findings read
 study with a PR: round ──> report + files ──> review ──> push, PR, CI ──> verify ──> owner merges
 ```
 
+The batch timeline, for a study's round (CR-101) beside a change's:
+
+Before (`7fd0c72`):
+
+![Timeline before: the study's round reads Coder r1](https://github.com/user-attachments/assets/861ffe62-908e-4209-b54c-eaa414118066)
+
+After (`7510f12`):
+
+![Timeline after: the study's round reads Study r1](https://github.com/user-attachments/assets/3667997b-c24e-4123-aa9f-df1baa4df971)
+
 ## Blast radius
 
 The change touches the CLI's lifecycle rules, the role data, the cards and the board's timeline. Plain studies and other change requests keep their path. A plain `git revert` restores the previous behaviour; a batch that recorded a study with a PR would need it finished or cancelled first.
@@ -27,7 +37,7 @@ Grade: 2
 
 - The study Driver keeps no `writes:` rule in the role data, so the write guard does not refuse its own worktree; its `writes:` line comes from the Driver prompt of a study with a PR.
 - A study with a PR handed back with none, after commits of its own, keeps its branch at the batch's end instead of losing it.
-- A release that waits for a study with a PR is refused with "merge it first": such a study stands in no stack, so only its merge puts its work under the release.
+- In a stack or series batch, a release that waits for a study with a PR is refused with "merge it first": such a study stands in no stack, so only its merge puts its work under the release.
 - The ask to merge reads the delivered paths from the specification in the planning folder.
 - The size limits of the cards and of some role briefs are raised by the measured growth.
 
@@ -64,14 +74,15 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `8fb052a`: `just check-changed origin/main` and the long gate `scenario` (Windows) pass
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved, committed as `8fb052a`
+- [x] Local gates at `7510f12`: the long gate `scenario` (Windows) passes; `just check-changed origin/main` passes at `7510f12` (carried from `8fb052a`)
+- [x] Evidence: before at `7fd0c72`, after at `7510f12`
+- [x] Review: approved at `7510f12` (carried from `8fb052a`)
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `7510f12`
 
 </details>
 
 ## Internal references
 
 CR-623 "Let a study end with a pull request", batch-35.
+
