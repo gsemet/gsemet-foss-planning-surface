@@ -38,7 +38,7 @@ flowchart LR
 
 ## Impacts
 
-Before is the main branch, where a thread with frames shows as orphaned and a drag draws nothing.
+Before is the main branch at 0c1d79a, where a thread with frames shows as orphaned and a drag draws nothing; after is b2fce84.
 
 Drawing two frames:
 

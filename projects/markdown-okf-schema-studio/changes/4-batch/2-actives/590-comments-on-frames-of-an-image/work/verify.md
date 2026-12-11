@@ -64,3 +64,21 @@ Wording: Test plan: "- [ ] Review" -> "- [x] Review: approved at a62b23e"
 Wording: Test plan: "- [ ] CI green" -> "- [x] CI green: pull request checks at b2fce84; real VS Code integration, acceptance, performance and stress at a62b23e (b2fce84 differs by one changelog line)"
 
 VERIFIED
+
+## Short pass on the posted description (b2fce848c6c2ceff10bec2ceb550689b0e557ca2)
+
+Everything above is the full pass, kept as written; its seven Wording lines are applied in the posted body. Only the
+PR #677 description is judged here, at $H = b2fce84.
+
+- Head: `git rev-parse HEAD` = b2fce848c6c2ceff10bec2ceb550689b0e557ca2; `gh pr view 677`: `headRefOid` the same, draft, `MERGEABLE`/`CLEAN`; `origin/main` still 0c1d79a.
+- Posted body ($H): `diff` with `work/pr-body.md` differs by one trailing empty line. `diff` with `verifier/pr-body-posted.md` (the body of the full pass): only Impacts and the six Test plan boxes changed.
+- Renders ($H, `gh api .../pulls/677` full media type, `body_html`): the eight sections, the Mermaid block, two image tables, ten `<img>`, six checked boxes.
+- Image links ($H): the ten raw URLs answer `200 image/png`. `gh api .../git/trees/d8cccd325e7b6e92c198ee10648323b941abba60` blob SHAs equal `git hash-object --no-filters` of the same-named files of `verifier/evidence/` (10 of 10 same). `git ls-remote origin`: d8cccd3 is the head of `chantier/batch-14/cr-590-comment-one-or-several-frames-drawn-on-a-assets`.
+- Captions ($H, the ten images opened): drawing before has no frame, after has two frames, remove controls and "2 frames on The settings page", light and dark; saved at 70 % before lists four orphaned threads, after shows the frames, light and dark; 200 % shows the frames over the same areas; the popover reads "Target not found: the framed image is no longer here."
+- Look ($H): no username or home folder in the ten images, nor in the body (`grep` for the login, `C:\`, `Users\`: nothing).
+- Test plan against the record: tests, item "New tests" ($H); requirements, `work/coder/r2.md` and `requirements-lint` in `preflight-a62b23e7.log` (it runs `update-coverage --check` and `lint --check`); changelog, `git diff a62b23e b2fce84` = `CHANGELOG.md` only, the line gains `PR #677`; local gates, `work/gates/preflight-a62b23e7.log` and `ids-a62b23e7.log`; review, driver notes `r3 inspector approved at a62b23e...` and `r3 approved at a62b23e, committed as b2fce848` (`log CR-590`); CI, `gh pr checks 677` at $H: all run jobs pass, and `gh run view 48685277347`: headSha a62b23e, success (integration 1-3, acceptance, perf, stress 1-2).
+- Pre-post audit (chantier `references/pr-audit.md`, items 1-9, under the PR template): English; no empty or "None" section; no CR number, chantier role, planning path or `STALE` mark (`grep`); no `issue:` ticket due; one explained blast radius grade; no claimed change missing from the diff (full pass); nothing blocking.
+
+Wording: Impacts: "Before is the main branch, where a thread with frames shows as orphaned and a drag draws nothing." -> "Before is the main branch at 0c1d79a, where a thread with frames shows as orphaned and a drag draws nothing; after is b2fce84."
+
+VERIFIED
