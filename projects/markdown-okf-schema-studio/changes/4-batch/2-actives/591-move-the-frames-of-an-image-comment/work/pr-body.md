@@ -62,6 +62,8 @@ Grade: 2
 
 - A mouse click on a picture the open comment can take frames on, or on one of its frames, leaves
   the popover open (it closed it before). Enter and Space still open and close it.
+- The popover of an image comment goes beside its pictures, else below or above them (shorter if
+  needed) so the frames stay reachable; when no side has room it can still cover them.
 - Dragging, rather than clicking, another picture of the open comment closes the popover like a
   press outside it.
 - The zoom and width checks of a moved frame run in a Chromium page test
