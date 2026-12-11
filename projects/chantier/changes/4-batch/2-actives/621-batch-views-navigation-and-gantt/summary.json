@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch views: fill the window, pan and zoom without a sideways wheel",
+  "summary": "Specified, navigation half: Timeline, Gantt and Kanban fill the window under figures and tabs; drag, buttons, arrows, Shift+wheel and swipe pan; Ctrl+wheel, pinch and buttons zoom (not Kanban); PR column a closed panel above at 1100px; hints and read-out one line atop the view.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "1027fd0aaf19b25a1c7b43da2d39d4fb3b960a3238c49f870164472d356af20d",
+    "02-answers.md": "a08d5ea8b127c8edf495b9ccb96f65ffba547190a8355b99d69984945474a5cc",
+    "03-change-spec.md": "fc75e99c3ec7f93f3d0e4abdf5e13a9dcc07c3b8607c04113c06ec470db2d386",
+    "intake/request.md": "81615977d68f1bf917a9707791e53f9d53b37062b386753a3392f4b31e6762a7"
+  },
+  "summarized": "2026-12-11T08:26:21Z"
+}

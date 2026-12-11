@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch Gantt: two-line rows, agent colours and a tooltip",
+  "summary": "Specified: Gantt rows on two lines (CR, badge, PR; title), no folder chip; bars in the CR's Timeline lane colour (neutral ink with no lane), end mark and cross in state colours; a board tooltip on hover and tap. Stacked on batch-views-navigation-and-gantt. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c8577de499089becf806a83087ece33a824f012e1df2e21723cae9b6bdbb996b",
+    "02-answers.md": "82f179d8601dea6d1755e6b3f53c143cc669a4ae4a3cff7e2fe7e32e79f606fb",
+    "03-change-spec.md": "727ba4877eff55b691ed80b9e0bd061a338a52a66c1bc77229de3135637d15af",
+    "intake/request.md": "3ab2b45b6bb8542aee67dcbc63b59a5c557ebfc6cd5e120f290b3dd6885a7924"
+  },
+  "summarized": "2026-12-11T08:26:38Z"
+}

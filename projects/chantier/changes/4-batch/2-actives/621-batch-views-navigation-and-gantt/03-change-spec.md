@@ -49,7 +49,8 @@ server, protocol, record, CLI or card change.
 - **The lines under the views today.** Three lines sit under the views today: the Gantt's hint
   `batch.hover`, the Timeline's hint `batch.tl_hint` and the Timeline's read-out
   (`.readout[data-key="tl-readout"]`). They move into the view's frame, as one line above the box. The
-  read-out keeps `aria-live="polite"`. This placement is a proposal; see open question Q1.
+  read-out keeps `aria-live="polite"`. The hints stay words on that line; they do not move into the
+  buttons' `title` (settled by the Chief of Staff, `02-answers.md`).
 - **What is unchanged.** The Graph and the time cards tabs keep today's layout: the page scrolls there,
   and the PR column sits beside the view or below it.
 
@@ -171,6 +172,8 @@ The three boxes of §1 share the same means, in one new module, `js/ui/pan.js`:
   - Zoom runs from "whole batch fits" to four times today's scale: §3.
   - There is no zoom on the Kanban: §3.
   - The end mark and the cross keep their state colours: Gantt CR, not here.
+  - The hints and the Timeline's read-out become one line at the top of the view's frame, and the
+    draft's other choices stand: §1.
 - Critic findings:
   - Finding 2 (the phone pinch stays the browser's; the Safari gesture path is trackpad only and
     unproved): §3.
@@ -235,9 +238,9 @@ The three boxes of §1 share the same means, in one new module, `js/ui/pan.js`:
   `just docs-screenshots-pr <out> <checkout> batch,batch-timeline,batch-gantt` at laptop and phone size,
   and put them in the PR's Deliverables.
 
+- **The lines' place.** The browser check also finds the hint line and, on the Timeline, the read-out
+  above the box, inside the view's frame, and nothing of the page under the box.
+
 ## Open questions for the Chief of Staff
 
-- **Q1 (the lines under the views).** Today the hints (`batch.tl_hint`, `batch.hover`) and the
-  Timeline's read-out sit under the view. "Nothing under the view" (views-Q4, Q6) moves them. Proposed:
-  one line at the top of the view's frame, above the box, with the read-out keeping `aria-live`. Is
-  that the owner's wish, or should the hints go (into the buttons' `title`, for instance)?
+None.

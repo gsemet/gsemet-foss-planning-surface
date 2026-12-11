@@ -10,3 +10,4 @@ Short name: `gantt`
 
 Destination: running batch batch-35.
 Spec critic: no (the draft it comes from was critiqued).
+- gantt spec questions, settled by the Chief of Staff as the draft proposes: a started CR with no lane gets a neutral ink, never a state colour; the end mark's tooltip shows the CR, the end state and the end time, no duration.

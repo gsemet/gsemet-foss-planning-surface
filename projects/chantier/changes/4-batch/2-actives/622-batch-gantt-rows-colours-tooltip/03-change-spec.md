@@ -50,11 +50,15 @@ server, protocol, record, CLI or card change: the data it needs is already in th
 
 - A CR's bar takes the colour pair of that CR's lane on the Timeline: with `i` the index in
   `state.data.batch.timeline.lanes` of the lane whose `unit` is the CR's id, the bar is drawn under
-  the class `l${(i % 6) + 1}`, read as `currentColor` (`--lane-N` ink, `--lane-N-tint` fill), the
-  same rule and the same index as `laneOf` in `js/views/batch-timeline-lanes.js` (the six pairs
-  cycle in lane order, the lanes sorted by their first start, `board/times.py`). The same CR has
-  the same colour on both tabs. The rule is read from one place both views share, not copied
-  (a small exported helper, e.g. in `js/model/timeline.js`, that `laneOf` uses too).
+  the class `l${(i % COLORS) + 1}` (`COLORS = 6`), read as `currentColor` (`--lane-N` ink,
+  `--lane-N-tint` fill), the same rule and the same index as `laneOf` in
+  `js/views/batch-timeline-lanes.js` (the six pairs cycle in lane order, the lanes sorted by their
+  first start, `board/times.py`). The same CR has the same colour on both tabs. The rule is read
+  from one place both views share, not copied (a small exported helper, e.g. in
+  `js/model/timeline.js`, that `laneOf` uses too).
+- A started CR whose id names no lane in `batch.timeline.lanes` (or a snapshot with no `timeline`)
+  has no lane colour: its bar is drawn in the neutral ink (`--ink3`, with `--line` as its tint),
+  never a state colour (`02-answers.md`, settled by the Chief of Staff).
 - The `--state-*` colour rules of the bars go (`.batch .gt-svg .blocked` to `.merged, .done` in
   `css/views/batch-gantt.css`): the colour says whose bar it is, the row's badge says how it went
   (DESIGN.md "The Batch Timeline": never a state colour on a lane).
@@ -73,9 +77,11 @@ server, protocol, record, CLI or card change: the data it needs is already in th
 - Hovering a part of a bar (a segment, the end mark, the cross) shows a tooltip drawn by the board,
   and the SVG `<title>` elements of those parts go (`segment()`, `cross()`). The tooltip says:
   - on a segment: the CR, the state's word (`state.*`), the span (`batch.gantt_span`, "now" for the
-    open segment, `batch.gantt_now`) and how long it lasted (an hours-and-minutes length, from the
-    same formatting as the Timeline's `batch.tl_hm`);
-  - on the end mark: the CR, the end state's word and the end time;
+    open segment, `batch.gantt_now`) and how long it lasted, formatted by the Timeline's own
+    `dur()` (exported by `js/views/batch-timeline-lanes.js`: "under 1 min", "36 min", "1 h 44"),
+    not a copy of it;
+  - on the end mark: the CR, the end state's word and the end time, with no length (the segments
+    carry it; `02-answers.md`, settled by the Chief of Staff);
   - on the cross: the CR and `batch.gantt_not_started`.
 - It opens on hover and on a tap (a phone has no hover); a tap elsewhere, or leaving the part,
   closes it. No keyboard focus on bar parts (`02-answers.md`): the SVG stays `aria-hidden`, and the
@@ -113,6 +119,8 @@ server, protocol, record, CLI or card change: the data it needs is already in th
   focus on bar parts: §3.
 - Spec critic finding 8, `gantt` out of the list of
   `test_a_batch_view_draws_the_batch_folder_chip_not_a_priority`: §1.
+- A started CR with no lane: neutral ink, never a state colour: §2.
+- The end mark's tooltip: the CR, the end state and the end time, no length: §3.
 - Destination batch-35; no spec critic for this CR (`02-answers.md`).
 
 ## Out of scope
@@ -145,7 +153,9 @@ server, protocol, record, CLI or card change: the data it needs is already in th
   laptop 1400x860 and phone 375x812, on the Gantt tab:
   - each row is two lines (line 1 CR, badge, PR; line 2 title), and a row is shorter than today's
     card (its height measured before and after);
-  - a CR's bar has the same computed ink as that CR's lane on the Timeline tab;
+  - a CR's bar has the same computed ink as that CR's lane on the Timeline tab; a started CR with
+    no lane (a fixture snapshot with it removed from `timeline.lanes`) has the `--ink3` ink;
+  - the end mark's tooltip shows the CR, the end state and the end time, and no length;
   - hovering a segment (laptop) and tapping one (phone, touch emulated) shows the board's tooltip
     with the CR, the state and the span, within the window's bounds; a tap elsewhere closes it;
   - a click on a row opens the CR's folder; a click on its PR number does not.
@@ -155,8 +165,5 @@ server, protocol, record, CLI or card change: the data it needs is already in th
 
 ## Open questions for the Chief of Staff
 
-- Q1 (a bar with no lane). A started CR whose id names no lane in `batch.timeline.lanes` (or a
-  snapshot with no `timeline`) has no lane colour. Proposed: its bar is drawn in the neutral ink
-  (`--ink3`, `--line` tint), never a state colour. Fine?
-- Q2 (end mark's tooltip). Proposed: the end mark's tooltip says the CR, the end state's word and
-  the end time, with no length (the segments carry it). Fine?
+None: the draft's two questions (a bar with no lane, the end mark's tooltip) are settled in
+`02-answers.md` and written in §2 and §3.
