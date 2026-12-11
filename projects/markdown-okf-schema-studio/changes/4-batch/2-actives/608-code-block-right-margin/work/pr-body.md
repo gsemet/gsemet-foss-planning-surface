@@ -39,6 +39,7 @@ flowchart LR
 - In a block that is not a diff, a line highlight now covers the whole long line, not only the visible width.
 - A file name longer than a block that scrolls now stays on one line and scrolls with the code.
 - The HTML export shares the same stylesheet.
+- The "after" images were taken at `a760cc0` and hold at `da6104c`: the restack since then changed no source file.
 
 Dark numbered block, scrolled to its end. Before, the text touches the right border; after, it stops 1em before it.
 
@@ -82,9 +83,9 @@ Grade: 2. The styles apply to every code block of the preview and of the HTML ex
 - [x] New or changed tests (they fail on the previous code, except the two guards of the cover colour and of the file name width)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` passed at `a760cc0` (on Windows it runs the static and security stages; CI runs the visual and real VS Code stages)
-- [x] Review: approved, committed as `a760cc0`
-- [x] CI green at `a760cc0` (the real VS Code jobs are skipped on pull requests)
+- [x] Local gates: `just preflight` passed at `da6104c` (on Windows it runs the static and security stages; CI runs the visual and real VS Code stages)
+- [x] Review: approved, committed as `a760cc0`, carried to `da6104c` (restack: only `CHANGELOG.md` lines were resolved by hand, the rest of the patch is unchanged)
+- [x] CI green at `da6104c` (the real VS Code jobs are skipped on pull requests)
 
 ## Internal references
 
