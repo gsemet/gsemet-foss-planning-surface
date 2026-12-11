@@ -1,0 +1,3 @@
+# Make SECURITY.md exact and drop stray files from the VSIX
+
+Follow-up of CR-599 (PR #681), approved by the user (2026-12-11), to run after everything else in batch-14. Gaps reported at hand-back: SECURITY.md overstates two PlantUML restrictions (an inherited PLANTUML_ALLOWLIST_URL would reach PlantUML; a PATH plantuml gets the ALLOWLIST profile by environment only); no test proves the host makes no network request, or covers the inherited environment; release-notes.md, .python-version and tsconfig.vscode-min.json ship in the VSIX and probably should not. CR-605 filters the PlantUML environment and may close part of this.
