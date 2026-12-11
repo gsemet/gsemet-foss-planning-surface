@@ -1,4 +1,3 @@
-# /script
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["playwright>=1.49"]
@@ -134,7 +133,8 @@ def show(name, value):
         print(f"  {value}")
 
 
-with sync_playwright() as pw:
+def main():
+  with sync_playwright() as pw:
     browser = pw.chromium.launch()
     with board() as (url, _):
         for size, tab in ((PC, "timeline"), (PC, "gantt"), (PC, "kanban"), (PHONE, "timeline"), (PHONE, "gantt"), (PHONE, "kanban")):
@@ -194,3 +194,7 @@ with sync_playwright() as pw:
             print("  page scrollTop after all:", main_top(page), "console errors:", errors)
             ctx.close()
     browser.close()
+
+
+if __name__ == "__main__":
+    main()
