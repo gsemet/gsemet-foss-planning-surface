@@ -43,7 +43,7 @@ Sizes of the asset modules, as printed by the new Chromium test (bytes, gzip):
 - `src/host-api/assetResolver.ts` (`inlineBundles`), `src/session/webview.ts`, `webviewScripts.ts`, `src/core/render/mathRenderer.ts`, and the three status-page call sites (`pageDocument.ts`, `rendering.ts`, `sessionFactory.ts`).
 - `src/core/preview/standalonePage.ts`: the pure assembler. It replaces only placeholders that carry the page nonce, escapes `</script`, `<!--` and `</style` in asset text, and puts the engines after the runtime (inline scripts cannot defer).
 - `src/core/security/csp.ts`: `createStandaloneContentSecurityPolicy`.
-- `src/page/modules/drawioPrologue.ts`, `drawioPreview.ts`: an in-memory storage stand-in installed only when reading the real storage throws, and given back afterwards.
+- `src/page/modules/drawioPrologue.ts`, `drawioPreview.ts` (and the marker files `drawioBundle.markers.ts`, `excalidrawBundle.markers.ts`, moved to the new `esbuild.mjs` lines): an in-memory storage stand-in installed only when reading the real storage throws, and given back afterwards.
 - `src/core/preview/themeTokens.ts`, `standaloneTheme.ts`, `src/page/features/themeMode.ts`, `src/core/preview/contentPatch.ts` (the theme element and body theme class are out of the shell key, so a theme change still patches in place), `src/core/preview/pageBuildEntry.ts` (standalone KaTeX stylesheet).
 - `esbuild.mjs`, `scripts/drawio-bundle.mjs`, `scripts/embed-page-assets.mjs`, `.vscodeignore` (`out/embed/**`), `scripts/visual-scope-paths.txt`.
 - `package.json` and `test/build/test_workflows.py`: the new Chromium tests join `test:breakout`.
@@ -81,7 +81,7 @@ Grade: 2. The builders and the draw.io prologue are shared with the VS Code page
 - The status pages (pending, missing source, failure) are not themed in standalone mode: their call sites pass no theme kind, so they use the unthemed fallback colours.
 - The frame logs an `unload` listener warning from the link navigation code, left as is to keep the VS Code behaviour unchanged.
 - A click on an in-page anchor inside the frame is neither specified nor tested; the web host change handles links.
-- The whole visual stage and `just preflight` were not run locally; CI runs them.
+- The visual stage and the real-window stages were not run locally (`just preflight` skips them on Windows); CI runs them.
 
 ## Test plan
 
@@ -89,7 +89,7 @@ Grade: 2. The builders and the draw.io prologue are shared with the VS Code page
 - [x] Requirements: six SwRS added, markers in code and tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
 - [x] Local gates at `f959e14`: `just check` and `just preflight` (static and security stages on Windows) passed; earlier at the same tree: `tsc`, the unit tests of the touched areas and the full unit glob (6455 pass, 0 fail), the three standalone Chromium test files with Chromium required (13 of 13), `just requirements-lint`, `just check`
-- [x] Review: approved at `f959e14` (carried from `77370537`)
+- [x] Review: approved at `77370537`, committed as `0cbe6dd8` (same tree as `f959e14`)
 - [x] Verified at `f959e14`
 - [x] CI green at `f959e14`: every listed check passes (static, static-windows, security, visual x4, viewer-graph), and the heavy run at the same head
 

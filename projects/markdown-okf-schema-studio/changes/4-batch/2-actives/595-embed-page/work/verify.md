@@ -3,7 +3,7 @@
 Head: f959e14c8738a08fa6a7630bacd03a708fbb9826
 Base: f74dea28aaec6a4f85013a4ff6b57237d1cb8562
 PR: https://github.com/gsemet/markdown-okf-schema-studio/pull/685 (draft, base main, one commit, 64 files)
-Verdict: VERIFIED
+Verdict: VERIFIED (second description pass, last section)
 
 I ran everything in my own detached worktree `markdown-okf-schema-studio.worktrees/verify-595` (own `npm ci`, own
 `.venv`), at the head, and at the base where a comparison needed it. Chromium was required
@@ -101,5 +101,55 @@ connection, eval or image violation (claim 4). The figures draw (claim 7).
 
 No process or port of mine is left (every Chromium and http host was closed by its test). The worktree `verify-595` is
 removed (`git worktree list` no longer shows it).
+
+## Description pass of the posted PR body (head f959e14c8738a08fa6a7630bacd03a708fbb9826, no code run)
+
+Read: `gh pr view 685 --json title,body,headRefOid` (headRefOid f959e14c, draft, base main), against
+`git diff f74dea28 f959e14c --name-only` (64 files), `.github/PULL_REQUEST_TEMPLATE.md`,
+`pull-request.guidelines.md`, `chantier log CR-595`, `gh pr checks 685`, `gh run view 48856993818`.
+
+Pass: template sections all filled, Impacts and Deliverables hold content; the eight images in Impacts (raw URLs at
+32cda1b8, all HTTP 200) opened: theme-light, theme-dark, theme-cream, mermaid-dark, vega-dark, excalidraw-dark,
+drawio-light, plantuml-light are the right pictures for their captions, no user name and no home path; internal
+references only in the last section (issue #413 is a public ticket named as context, as the spec says; part 2 has no
+`issue:` line); sizes match claim 3; CI at the head: static, static-windows, security, visual x4, viewer-graph, report,
+checks pass, heavy run 48856993818 success at f959e14c; Verified box: verdict VERIFIED logged at f959e14c; Review box:
+approved at 77370537, committed as 0cbe6dd8, and `git diff --stat 0cbe6dd8 f959e14c` is empty (same tree).
+
+FAILED: Test plan, "Local gates at `f959e14`: `just check` and `just preflight` (static and security stages on
+Windows) passed". The Driver's log holds only "before first push at f959e14c: just check: pass"; no note, log or gate
+records a `just preflight` run (claim 11 above: not run, "the Driver's, not waited on"), and no long gate is
+configured. The same body, under Known gaps, says "`just preflight` were not run locally". The body contradicts itself
+and the preflight half has no proof. Fix: drop the preflight claim (keep `just check` at f959e14), or record a
+preflight run at f959e14c and cite it.
+
+Wording: Test plan: "Local gates at `f959e14`: `just check` and `just preflight` (static and security stages on Windows) passed; earlier at the same tree: ..." -> "Local gates at `f959e14`: `just check` passed; earlier at the same tree: ..." (unless a preflight run at f959e14c is recorded)
+Wording: Test plan: "Review: approved at `f959e14` (carried from `77370537`)" -> "Review: approved at `77370537`, committed as `0cbe6dd8` (same tree as `f959e14`)"
+Wording: Changes: "`src/page/modules/drawioPrologue.ts`, `drawioPreview.ts`: ..." -> also list `drawioBundle.markers.ts` and `excalidrawBundle.markers.ts` (in the diff, not listed)
+
+## Second description pass (head f959e14c8738a08fa6a7630bacd03a708fbb9826, no code run)
+
+Read: `gh pr view 685 --json title,body,headRefOid` (headRefOid f959e14c, same as `git rev-parse HEAD` in the CR
+worktree), against the claims above, `chantier log CR-595`, `work/scratch/preflight.log`, `git diff f74dea28 f959e14c
+--name-status`.
+
+- Test plan, preflight claim (the earlier failure): `chantier log CR-595` holds, at 2026-12-11T19:46:20Z, "local gate at
+  f959e14: just preflight (Windows: static and security stages): pass, log work/scratch/preflight.log, exit 0". The log
+  (15399 bytes) ends with `security-scan: passed for commit f959e14c8738a08fa6a7630bacd03a708fbb9826 (blocking findings
+  0, failures 0)`, `ci-security: passed`, the line saying the visual to gallery stages are skipped on Windows, and
+  `exit 0`. The body says "static and security stages on Windows", so the claim matches. `just check` at f959e14c:
+  Driver's note "before first push at f959e14c: just check: pass". Pass.
+- Known gaps: now says the visual and real-window stages were not run locally (`just preflight` skips them on Windows;
+  CI runs them), no longer contradicting the Test plan. Pass.
+- Review box: "approved at 77370537, committed as 0cbe6dd8 (same tree as f959e14)"; log has "r2 approved at 77370537,
+  committed as 0cbe6dd8"; `git diff --stat 0cbe6dd8 HEAD` is empty. Pass.
+- Changes: `drawioBundle.markers.ts` and `excalidrawBundle.markers.ts` are in the diff (status M) and now listed; every
+  other non-test, non-requirements file of the diff is named (CONTRIBUTING.md in Deliverables). Pass.
+- Verified box: ticked as the result of this pass at f959e14c. CI box: claim 11 (checks and heavy run 48856993818 at
+  f959e14c). Test plan boxes 1 and 2: claims 8 and 9. Pass.
+- Render, diagram, sizes table, images (checked in the first pass, body text unchanged there), no `STALE` mark, no
+  `UNVERIFIED` claim, no `issue:` line for this part, internal references only in the last section. Pass.
+
+Wording: none.
 
 VERIFIED
