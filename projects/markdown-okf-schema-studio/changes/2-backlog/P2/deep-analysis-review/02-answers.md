@@ -34,3 +34,5 @@ Most serious first: SEC-02, SEC-08, SEC-09.
 - Caps as in the review: 64 KiB read from a linked file, 1 MiB for editedText and originalText, 1024 characters for fieldName.
 - An edit over the cap is refused with a message the editor shows; the editor stays open with the text.
 - A host without SettingScopes treats bundleRoot and projectRoot as workspace values.
+
+- This folder now holds part A only: settings and process (spec sections 1, 5 and 9). Parts B, C and D are the CRs bound-preview-sizes, narrow-frontmatter-and-watch-work and fix-security-docs-and-package-check.

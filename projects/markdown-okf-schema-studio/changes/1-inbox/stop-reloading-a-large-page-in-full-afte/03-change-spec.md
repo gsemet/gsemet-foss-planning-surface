@@ -11,9 +11,11 @@ opened in the meantime is destroyed. The performance study CR-592 (finding 1 of 
 took under 2 s showed at 3515 ms. It also made the first three 2 MB editing launches fail their
 typing and live journeys.
 
-After this change, a page that is alive and applying a patch is never reloaded for being slow. The
-full reload stays for the cases it exists for: a page that never received the patch, refused it, or
-failed while applying it. Nothing else the user sees or can do changes (02-answers: "No visible
+After this change, a page that confirmed receipt of a patch and is applying it is not reloaded for
+being slow: it has 30 s from its receipt to report ready. The full reload stays for the cases it
+exists for: a page that never received the patch, refused it, failed while applying it, or confirmed
+receipt and then reported neither ready nor failure within 30 s (02-answers, answer of the user).
+Nothing else the user sees or can do changes (02-answers: "No visible
 behaviour change other than speed, and the end of unwanted page reloads").
 
 ### Dependencies
@@ -94,29 +96,45 @@ of section 3 still covers it). Nothing the user sees changes in the page.
 In `src/session/features/pageDocument.ts`, `src/session/features/pageLoadState.ts` and
 `src/session/pageMessages.ts`. `PageLoadState` records the receipt (for example
 `receivedRequestId`), cleared with the other fields when a new document is assigned
-(`assignWebviewHtml`). The 2 s wait (`CONTENT_PATCH_ACK_TIMEOUT_MS`, unchanged value) now covers
-only the delivery of the newest posted patch, and it never runs while the page is inside a patch it
-acknowledged (received, not yet reported ready or failed):
+(`assignWebviewHtml`). Two waits, never running together:
+
+- the delivery wait, 2 s (`CONTENT_PATCH_ACK_TIMEOUT_MS`, unchanged value): it now covers only the
+  delivery of the newest posted patch, and it never runs while the page is inside a patch it
+  acknowledged (received, not yet reported ready or failed);
+- the apply guard, 30 s (a new constant beside it in `pageLoadState.ts`, for example
+  `CONTENT_PATCH_APPLY_TIMEOUT_MS = 30_000`): it runs while the page is inside an acknowledged
+  patch, from that patch's receipt, and loads the full document when it expires (02-answers, answer
+  of the user: "the full page is loaded again if neither a ready report nor a failure report comes
+  within 30 s of the receipt").
+
+The rules:
 
 - Posting a patch: if the page is not inside an acknowledged patch, the 2 s wait for this patch
   starts, as today. If it is (a chain: the page acknowledged an earlier patch and has not reported
-  ready for it), no wait starts.
-- A receipt for any patch of the current chain (the newest or an earlier one) stops the wait: the
-  page is now inside that patch.
-- The ready report of an earlier patch of the chain ends that patch: if the newest patch is not yet
-  acknowledged, its 2 s wait starts from that report. This replaces today's restart of LIFE-071 S6
-  ("a ready report for the first restarts the wait for the newest"), which is kept as a
-  consequence. The page handles messages in order, so the newest patch is delivered only after the
-  earlier ones are applied; its 2 s therefore count only the delivery that follows the last
-  earlier patch.
-- A receipt for the newest patch, then no wait at all until its ready report or failure: however
-  long the page takes, the host never assigns the document for slowness.
-- `previewContentPatchFailed` for any patch of the chain loads the full document at once, as the
-  timer does today (`freshNonceRecord`, then `assignWebviewHtml`), and ends every wait.
+  ready for it), no delivery wait starts; the apply guard of that earlier patch keeps running.
+- A receipt for any patch of the current chain (the newest or an earlier one) stops the delivery
+  wait and starts the apply guard, 30 s from this receipt: the page is now inside that patch. A
+  receipt for a later patch of the chain replaces the guard of an earlier one, starting again from
+  the new receipt.
+- The ready report of an earlier patch of the chain ends that patch and stops its apply guard: if
+  the newest patch is not yet acknowledged, its 2 s wait starts from that report. This replaces
+  today's restart of LIFE-071 S6 ("a ready report for the first restarts the wait for the newest"),
+  which is kept as a consequence. The page handles messages in order, so the newest patch is
+  delivered only after the earlier ones are applied; its 2 s therefore count only the delivery that
+  follows the last earlier patch.
+- A receipt for the newest patch, then only the apply guard until its ready report or failure: a
+  page that reports ready within 30 s of the receipt keeps its document, however long the work
+  took.
+- The apply guard expires (30 s after a receipt, with neither a ready report nor a failure report
+  for that patch or a later one of the chain): the full document is loaded, as the timer does today
+  (`freshNonceRecord`, then `assignWebviewHtml`), and every wait ends. An editor opened in the page
+  is lost with it, as with any full reload today.
+- `previewContentPatchFailed` for any patch of the chain loads the full document at once, the same
+  way, and ends every wait.
 - A newest patch the page does not acknowledge within its 2 s (lost message, refused patch, page that
   was destroyed) gets the full document as today. `reportsReloadedDocument` (LIFE-071 S7) is
-  unchanged.
-- `previewReady` for the newest stage clears everything as today.
+  unchanged, and it is also how the reload of an expired apply guard is reported.
+- `previewReady` for the newest stage clears everything (both waits) as today.
 - A receipt or failure report whose identifiers belong to no patch of the current chain (another
   document, an older document) changes nothing.
 
@@ -155,10 +173,12 @@ Extending CR-593's command in this CR is accepted by the Chief of Staff.
 - SwRS-MDOKFSTUDIO-LIFE-071 (`requirements/tiers/swrs/lifecycle-sync/`): scenario S6 is renamed (for
   example "The wait of 2 seconds for a patch to reach the page") and its rows become:
   - a posted patch the page never acknowledges, 2000 ms pass: the page document is assigned;
-  - a page that acknowledges the patch in time and reports ready much later: the page keeps its
-    document, and no wait runs between the receipt and the ready report;
-  - a chain of patches: while the page is inside an acknowledged patch no wait runs; the 2 second
-    wait for the newest patch starts from the ready report of the patch before it;
+  - a page that acknowledges the patch in time and reports ready later, within 30 seconds of the
+    receipt: the page keeps its document;
+  - a page that acknowledges the patch and reports neither ready nor failure within 30000 ms of the
+    receipt: the page document is assigned;
+  - a chain of patches: while the page is inside an acknowledged patch no 2 second wait runs; the
+    2 second wait for the newest patch starts from the ready report of the patch before it;
   - a failure report for a patch of the chain: the page document is assigned at once;
   - a ready report that names the newest stage: the wait is cleared and the document is kept.
   Its verification notes name the new tests. No new requirement id (`just requirements-ids-check`).
@@ -169,7 +189,8 @@ Extending CR-593's command in this CR is accepted by the Chief of Staff.
 - `requirements/tiers/log.md`: a dated entry; `just requirements-update`.
 - `CHANGELOG.md`, "Unreleased": one `fix:` line in the file's wording (a large page is no longer
   reloaded in full when it takes more than 2 s to apply an update, and an editor opened meanwhile
-  stays open), naming the CR and the PR. Per the owner's rule on performance fixes, the release
+  stays open; a page that confirmed an update and gives no news for 30 s is still reloaded),
+  naming the CR and the PR. Per the owner's rule on performance fixes, the release
   notes of the next version give it a highlight with the figures of E5.
 - The `just perf-campaign` documentation CR-593 adds gets the reload count, the receipt gaps and
   the launch parameter of section 5, if any.
@@ -198,6 +219,10 @@ Extending CR-593's command in this CR is accepted by the Chief of Staff.
 5. Runs after CR-594 to CR-597; names behaviour and seams, not line numbers; covers the web host as
    well as VS Code. Applied: "Dependencies", section 4, and this document cites functions and files
    only. The dependency on CR-593 is stated beside it (Chief of Staff, below).
+6. Answer of the user (2026-12-11): a page that confirms receipt of a patch and then hangs without
+   an error gets the full page again if neither a ready report nor a failure report comes within
+   30 s of the receipt. Applied: Goal, section 3 (the apply guard), the LIFE-071 S6 rows of
+   section 6, the `CHANGELOG.md` line, and evidence E1 (was Q2).
 
 ### Technical points settled by the Chief of Staff (spec-critic round, 2026-12-11)
 
@@ -218,7 +243,7 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
 - Making the patch itself cheaper on a large page (host analysis, morph, measuring every block,
   restyle): study findings 2, 4, 5 and 7, their own inbox items.
 - The slow edit-mode toggle after several commits (finding 8, its own item).
-- A different value of `CONTENT_PATCH_ACK_TIMEOUT_MS`, or a wait scaled with the page or patch size:
+- A different value of `CONTENT_PATCH_ACK_TIMEOUT_MS` or of the 30 s apply guard, or a wait scaled with the page or patch size:
   if E0 fails, that is a new decision, not this CR's work.
 - An immediate full reload when the page refuses a patch (it still waits 2 s, as today).
 - A CI threshold on any of these figures.
@@ -241,11 +266,17 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
     document: no assignment (this test fails on the code before the change, constitution section 3);
   - a patch never acknowledged gets the full document at 2 000 ms and not at 1 999 ms (the existing
     test, unchanged);
+  - a patch acknowledged at time R that gets neither a ready report nor a failure report gets the
+    full document, with a fresh nonce, at R + 30 000 ms and not at R + 29 999 ms, and no later timer
+    assigns it again; the same patch reporting ready at R + 29 999 ms keeps its document;
   - a chain of two patches: the page acknowledges the first, the second is posted, the page stays
     inside the first for 10 000 ms: no assignment; then the first reports ready at time T and the
     second is never acknowledged: the full document comes at T + 2 000 ms and not at T + 1 999 ms;
   - the same chain, the second acknowledged at T + 1 999 ms and ready 10 000 ms later: no
     assignment;
+  - the same chain, the first acknowledged at R1 and the second acknowledged (with no ready report
+    for the first) at R1 + 20 000 ms, then silence: the full document comes at R1 + 50 000 ms, not at
+    R1 + 30 000 ms (the later receipt restarts the guard);
   - a failure report for the newest stage, and one for an earlier patch of the chain, each assign
     the full document at once, with a fresh nonce, and no later timer assigns it again;
   - a receipt for a stage outside the current chain (another document) changes nothing.
@@ -273,7 +304,9 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
     least one reload; if it shows none in 3 launches, the condition does not reproduce finding 1, and
     the coder reports the figures to the Chief of Staff instead of claiming the fix;
   - after: the PR head, the same figures; required: a reload count of 0 in every launch and every
-    launch completing both journeys;
+    launch completing both journeys. A reload by the 30 s apply guard counts as a reload: if one
+    happens, the coder reports the "receipt to ready" gaps of the run to the Chief of Staff instead
+    of claiming the fix;
   - reported, not required: the commit p95 against the "before" one and the study's 35 493 ms, the
     500 ms block commit limit and the 100 ms live keystroke limit;
   - both Markdown summaries quoted in the PR body, without home paths. The reload count of every
@@ -284,6 +317,4 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
 
 ## Questions for the Chief of Staff
 
-- Q2, a page that acknowledged a patch and then hangs without throwing: with this design it is never
-  reloaded for slowness. Is that acceptable, or should a long guard (a value to give) still load the
-  full document after the receipt? (Open for the owner.)
+None.
