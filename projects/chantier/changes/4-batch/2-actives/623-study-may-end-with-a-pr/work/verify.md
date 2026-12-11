@@ -7,8 +7,13 @@ refs/heads/chantier/batch-35/cr-623-let-a-study-end-with-a-pull-request` both pr
 `git status --short` prints nothing. Base: `origin/main` `7fd0c725057a56b5cc6e4219b6a809a6e79ca503`.
 This is a pass after a move: 8fb052a (base cc93c3f) to 7510f12 (base 7fd0c72).
 
-**Outcome: every claim about the code is proved at 7510f12; the posted PR description fails on one
-point (section 6): a visible board change with no screenshot and no `No screenshot:` line.**
+**Outcome: every claim about the code and the posted PR description are proved at 7510f12.**
+
+Second pass at this head: only the posted description changed since the first
+(`verifier/verify-7510f12-first.md`, `NOT VERIFIED` on the missing screenshots), so section 6 is
+judged again and sections 0 to 5 are carried from that pass at 7510f12: same head, same base.
+Checked again here: `git rev-parse HEAD` prints `7510f127...`, `git status --short` nothing, and
+`gh pr view 647` gives `headRefOid` `7510f127077a391f26af05144fe497a562834c06`.
 
 ## 0. The move: PROVED a clean rebase
 

@@ -17,7 +17,7 @@ plain study:     write the report ──> handback --no-pr ──> findings read
 study with a PR: round ──> report + files ──> review ──> push, PR, CI ──> verify ──> owner merges
 ```
 
-The batch timeline, for a study's round (CR-101) beside a change's:
+The batch timeline, for a study's round (first row) beside a change's:
 
 Before (`7fd0c72`):
 
@@ -74,10 +74,10 @@ Grade: 2
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `7510f12`: the long gate `scenario` (Windows) passes; `just check-changed origin/main` passes at `7510f12` (carried from `8fb052a`)
+- [x] Local gates at `7510f12`: the long gate `scenario` (Windows) passes; `just check-changed origin/main` passes at `7510f12` (carried from `8fb052a`: a clean rebase)
 - [x] Evidence: before at `7fd0c72`, after at `7510f12`
-- [x] Review: approved at `7510f12` (carried from `8fb052a`)
-- [ ] Verified at `<sha7>`
+- [x] Review: approved at `7510f12` (carried from `8fb052a`: a clean rebase)
+- [x] Verified at `7510f12`
 - [x] CI green at `7510f12`
 
 </details>
