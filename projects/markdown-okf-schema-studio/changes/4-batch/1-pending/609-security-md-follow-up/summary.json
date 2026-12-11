@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make SECURITY.md exact and drop stray files from the VSIX",
+  "summary": "After CR-605: SECURITY.md says the PlantUML profile goes through the environment only, drops an inherited PLANTUML_ALLOWLIST_URL if needed, a new StRS/SwRS and build test prove no network call (host bundles, shipped Python), three dev files leave the VSIX.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "38babd83076f6b5c125ec5533d105d09a4924c535d66397cf802cdc1761b9c7a",
+    "02-answers.md": "faa189354ecab62ee37af38bc0c1dea478b4a34fb7708d7baac26b3b493bf68a",
+    "03-change-spec.md": "c55f9805bdf75f3d897b6dcc910bf151cfe520534cba14b8ada09a090ca305ee",
+    "intake/request.md": "c57d7ac53c66625696709dd27b2f7092e67e4723ddc43ced51567beda561ef9f"
+  },
+  "summarized": "2026-12-11T14:25:58Z"
+}
