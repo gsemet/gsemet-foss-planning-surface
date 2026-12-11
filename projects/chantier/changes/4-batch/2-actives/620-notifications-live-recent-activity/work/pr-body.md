@@ -7,6 +7,21 @@ The web board's Notifications page lists what needs the user, but following what
 - A Recent activity card under the Notifications list, on a project and on All projects: the current batch's last 40 record events, then each new one, and the journal lines from the moment the page is opened, newest first, with its time, who, and the event with its details (a note shows its author and text). On All projects it names the project when more than one is watched.
 - A text filter, and a scroll hold: while scrolled down, new lines are counted in a button instead of moving what is being read.
 
+Before `2b2a9bc`, after `20e09d6`, on the demo data.
+
+| View | Before (`2b2a9bc`) | After (`20e09d6`) |
+|---|---|---|
+| Project, 1400 px | <img src="https://github.com/user-attachments/assets/149b5908-3614-4ce1-9b2d-19711b935ae3" alt="before inbox pc" width="400"> | <img src="https://github.com/user-attachments/assets/91a23eac-ac62-47f3-9244-ddc270e6ffe8" alt="after inbox pc" width="400"> |
+| Project, 375 px | <img src="https://github.com/user-attachments/assets/31b0481c-f1fb-42f5-b2c9-169410625cf9" alt="before inbox phone" width="400"> | <img src="https://github.com/user-attachments/assets/d0060932-3842-4239-827d-0cb25527b94c" alt="after inbox phone" width="400"> |
+| All projects, 1400 px | <img src="https://github.com/user-attachments/assets/8b721170-514f-4c1d-8639-84ddbd96b114" alt="before inbox all pc" width="400"> | <img src="https://github.com/user-attachments/assets/15743256-81e0-42eb-a91c-4830f357992b" alt="after inbox all pc" width="400"> |
+| All projects, 375 px | <img src="https://github.com/user-attachments/assets/368e74b2-80ff-4dfd-b236-4cb40832a8c8" alt="before inbox all phone" width="400"> | <img src="https://github.com/user-attachments/assets/e0b49d6c-4c8d-4d2e-96f3-effbf275259e" alt="after inbox all phone" width="400"> |
+
+Scrolled down, new lines are counted (after only, `20e09d6`):
+
+| 1400 px | 375 px |
+|---|---|
+| <img src="https://github.com/user-attachments/assets/5d5e8292-7818-4126-b6fc-2c03bcb40b26" alt="new lines pc" width="400"> | <img src="https://github.com/user-attachments/assets/cb095ae3-9048-47a4-b10e-e11a58216d1e" alt="new lines phone" width="400"> |
+
 ## Blast radius
 
 The web client only: the server, its API and its topics are unchanged. One change is shared by every view: the redraw now keeps a text field's caret. Roll back with a plain `git revert`.
