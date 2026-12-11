@@ -32,3 +32,10 @@ Destination: running batch batch-14.
 Spec critic: yes, because the change spans several areas and fixes a public API and host behaviour.
 Also check this specification against the three sibling parts (folders embed-core, embed-page, embed-host, make-the-studio-embeddable-in-a-web-appl, beside this one): work claimed twice, work no part claims, and promises one part makes about another that the other does not keep.
 Run no build, test or browser: this machine is being measured.
+
+## Series 4 (2026-12-11, on the specifications)
+
+11. embed-Q11: **Mode change during an edit.** The Studio saves the typed text first, then changes mode.
+12. embed-Q12: **Undo after `setText`.** The history is cleared: the application's text is the reference.
+13. embed-Q13: **Undo step.** As in VS Code: one step per autosave.
+14. embed-Q14: **StRS.** Approved: a new StRS "Embed the Studio in a web application", drafted by part 3 (`embed-host`) and proved by the sample application in Chromium (outside real VS Code, with the bench exception that needs).

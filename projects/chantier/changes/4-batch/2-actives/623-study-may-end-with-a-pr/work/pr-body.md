@@ -34,7 +34,7 @@ Grade: 2
 ## Known gaps
 
 - No real run on a host of a study Driver starting an Inspector and a Verifier.
-- In a stack or series, a change request that comes after a study with a PR can start before that pull request is merged. Only a release waits for the merge.
+- In any batch mode, a change request that comes after a study with a PR can start before that pull request is merged. Only a release waits for the merge.
 - The eval kit's audit does not count a worktree made by a study Driver; no frozen eval has a study today, and one that merged a study with a PR would fail that check.
 
 <details>
