@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix the security evidence and check the VSIX entries against a list",
+  "summary": "Part D of deep-analysis-review: deletes the test-only build modules, rewrites docs/security-evidence.md to the shipped code (parts A/B update it later), rewords the release-evidence.md line that points to it, and makes the package step fail on a VSIX entry outside an allowlist. Specified.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "2cc06be31af39b72fd0eb9202aec53abe9d58b36f7825a3b07a683a5ccb08e86",
+    "02-answers.md": "ae9e5d494727d020b9cbe4b2858c9a2af616da745e82485a30d2c5b46e5ccbff",
+    "03-change-spec.md": "ddccbc17be023cb81422ccd7d42cf65fd4fe98755d3489f9cce555f0a5996476",
+    "intake/request.md": "758dea87099af1f41a95836c46c622d2f7243519965650b155c1833eb9f34083"
+  },
+  "summarized": "2026-12-11T11:14:31Z"
+}

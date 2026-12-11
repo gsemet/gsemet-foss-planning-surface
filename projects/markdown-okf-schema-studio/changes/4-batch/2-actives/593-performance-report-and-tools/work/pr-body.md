@@ -1,0 +1,78 @@
+## Summary
+
+A study measured where the extension is slow or heavy on very complex documents, but its report and its tools lived outside the repository. A later fix could not be measured before and after in the same way. This change keeps the dated report under `docs/performance/` and adds a manual command, `just perf-campaign`, that generates the same documents and replays the campaign.
+
+## Deliverables
+
+- The report of the campaign: `docs/performance/2026-12-11-performance-analysis.md`. It is not a page of the published site.
+- A deterministic generator of very complex documents (many diagrams, nested blocks, length, many saved comments).
+- `just perf-campaign`: real VS Code windows, manual, never in CI, and a figure over its threshold never fails it.
+
+```mermaid
+flowchart LR
+  recipe["just perf-campaign"] --> orchestrator["perfCampaign.ts"]
+  orchestrator --> launch["run-tests.js --campaign-only (real window)"]
+  launch --> scenario["perfComplex.ts"]
+  scenario --> generator["perfComplexDocument.ts"]
+  orchestrator --> report["out/reports/perf-campaign/ (JSON, Markdown)"]
+```
+
+```sh
+just perf-campaign                                      # the whole campaign, about one hour
+just perf-campaign --document 500k --journey comment    # one subset, to compare before and after
+just perf-campaign --document 500k --journey comment --profile  # adds CPU profile summaries
+```
+
+## Changes
+
+- `test/probe/perfComplexDocument.ts` and `perfComplexMeasure.ts`: the generator and the measures of the study. The generator writes the same bytes as the study's.
+- `test/integration/perfComplex.ts` (the real-window journeys), `perfCampaign.ts` (launches, choice of variants, exit code) and `perfCampaignReport.ts` (figures, thresholds, Markdown).
+- A launch mode of the test runner that keeps its reports under `out/reports/perf-campaign/`, apart from those of the end-to-end and CI performance runs.
+- The site builder renders no page from `docs/performance/` (new requirement SwRS-MDOKFSTUDIO-CORE-101).
+- Documentation: "Performance campaign" in `CONTRIBUTING.md`, a line in `AGENTS.md`, a row and a section in `docs/how-we-test.md`, a line in `CHANGELOG.md`.
+
+The report is the study's text. Its only edits:
+
+1. A line under the title with the campaign date, the full commit measured (`c0d08b2fbf665b5f54eb7c2d3c3d2ddf57bacdfa`), the machine, versions, PlantUML engine and load.
+2. The path of the document generator now points to `test/probe/perfComplexDocument.ts`.
+3. The replay and aggregation instructions now point to `just perf-campaign` and `test/integration/perfCampaignReport.ts`.
+4. The way to make the CPU profiles again is now `just perf-campaign --profile`.
+
+## Impacts
+
+No visual change: this adds test tooling and a document that the published site leaves out. Nothing in the extension changes.
+
+**UNVERIFIED:** the summary of a three-launch run on the committed head is not yet quoted here.
+
+## Blast radius
+
+Grade: 1. Test tooling and documentation, plus a small exclusion in the site builder; no change in `src/` or `.github/`. A plain `git revert` restores the previous behaviour.
+
+## Autonomous decisions
+
+- One launch per document runs every journey. The study ran the editing journeys on the 2 MB document apart, so a comparison with its 2 MB editing figures is approximate.
+- The command reads the machine load from Node and waits for a quiet machine, with a cap set by `--max-wait-minutes`.
+- `--session-minutes` and `--rest-seconds` shorten the work session, to prove it in a short run.
+
+## Known gaps
+
+- The command is proven on Windows only; Linux and macOS are untested.
+- The whole one-hour campaign has not been replayed with this command. The choice of the one-factor variants is proven by unit tests only.
+- The CPU profile option records hot-spot summaries, not raw traces.
+- The report's row "admonition stacks" counts admonitions (36, and 144 at 2 MB), that is 12 and 48 stacks of three. The report text is left as it was.
+- A search of the added files for home paths, user names and email addresses finds one kind of hit: the owner field that the requirements tool writes into every requirement file, the new one included.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, markers in code and tests, `just requirements-update`
+- [ ] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates:
+- [ ] Review
+- [ ] CI green
+
+## Internal references
+
+- CR-593 performance-report-and-tools, from the study CR-592 performance-analysis.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

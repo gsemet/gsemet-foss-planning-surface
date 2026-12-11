@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Bound the sizes read and written by the preview",
+  "summary": "Spec written (part B of deep-analysis-review): bounded schema patterns (warning, no native dep), 64 KiB linked-file read, 1 MiB/1024 caps on edit messages with an editor message, nonce-only script-src, relative link tooltips. No open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "3f1c27e4973bd4e8e9f72631bee6805138a1e9907683219d4ebfb4329557605c",
+    "02-answers.md": "0c75c88cd43346b5e77dc94e80fdd0ed1e7a1efc987f33f63cc492f8d5e71083",
+    "03-change-spec.md": "fcd3d473e9fa7a0f74301429fd7d11ab150108a8c642185b809d6d7d32aee778",
+    "intake/request.md": "f8ef013fefd430005d51b20945b4a00e56faada5911d4ecdd1e907dccb6e565e"
+  },
+  "summarized": "2026-12-11T11:13:14Z"
+}

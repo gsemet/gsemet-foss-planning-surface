@@ -36,3 +36,7 @@ Most serious first: SEC-02, SEC-08, SEC-09.
 - A host without SettingScopes treats bundleRoot and projectRoot as workspace values.
 
 - This folder now holds part A only: settings and process (spec sections 1, 5 and 9). Parts B, C and D are the CRs bound-preview-sizes, narrow-frontmatter-and-watch-work and fix-security-docs-and-package-check.
+
+## Settled by the Chief of Staff (2026-12-11)
+
+- This part updates docs/security-evidence.md for what it changes (part D rewrites that document first).

@@ -1,0 +1,9 @@
+Site test before the exclusion (renderedMarkdownFiles() without isPerformanceReport):
+
+x a performance report under docs/performance is not a site page; the other docs pages are
+  AssertionError: Expected values to be strictly deep-equal:
+  actual:   [ 'docs/performance/2026-12-11-performance-analysis.md' ]
+  expected: []
+  tests 1, pass 0, fail 1
+
+After: node scripts/node-test.mjs on siteClips.test.js and howWeTest.test.js: tests 41, pass 41, fail 0.

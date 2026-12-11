@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Analyse the frontmatter once per edit and watch only what a render reads",
+  "summary": "Specified: part C of deep-analysis-review (PERF-14, PERF-16). One frontmatter analysis and one link resolution per revision; per-folder non-recursive watches of the render's dependencies instead of **/* on the root. Runs after the performance rework; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "9a468ac825acd129fe4057013119d001d52a1a513a56cf241108ad9a7ab19888",
+    "02-answers.md": "59a3cb5340e04c054654b8b5bad444febe3404c1534d0923d493e1cba39409df",
+    "03-change-spec.md": "650d4b434825c77b6e5c9c646897893fab4b42de8bac4190a1f96f0429dd90c5",
+    "intake/request.md": "ae8189a2824f69fe8fadadfe7ce0a5367d4f8e24f4f5a498e0c28cf867e9f771"
+  },
+  "summarized": "2026-12-11T11:13:17Z"
+}
