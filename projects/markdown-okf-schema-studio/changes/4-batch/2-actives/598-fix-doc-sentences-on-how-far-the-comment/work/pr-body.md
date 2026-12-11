@@ -10,7 +10,7 @@ Corrected known limits, for the same behaviour as before:
 | --- | --- | --- |
 | Words under a heading that opens an item of a tight list | the highlight starts at the heading, or at the item above it in a nested list | the highlight can take the whole list or quote around it |
 | A tab item with display math, inside a note | the tab item is highlighted alone, with its label | the highlight can take the whole note |
-| A definition list where display math follows a first paragraph ("Copy as Markdown") | a selection in the term or in that paragraph copies the whole list | a selection anywhere in that list can copy the whole list |
+| A definition list where display math follows a first paragraph ("Copy as Markdown") | a selection in the term or in that paragraph copies the whole list | a selection in that list, in another of its definitions too, can copy the whole list |
 
 ## Changes
 
@@ -34,11 +34,11 @@ Grade: 1. Text only; a plain `git revert` restores the previous sentences.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): no behaviour change
-- [x] Requirements: wording of two SwRS and the log updated; `just requirements-update`, `just requirements-lint`
+- [x] Requirements: wording of two SwRS and the log updated; `just requirements-update`, `just requirements-lint` passed at `f16d169`
 - [ ] Changelog: no user-facing change
 - [x] Local gates at `f16d169`: `just preflight` passed (on Windows, its static and security stages)
 - [x] Review: approved, committed as `f16d169`
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `f16d169`
+- [x] CI green at `f16d169`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
