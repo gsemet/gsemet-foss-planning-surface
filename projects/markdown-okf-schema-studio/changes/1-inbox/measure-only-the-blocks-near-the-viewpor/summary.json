@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Measure only the blocks near the viewport",
-  "summary": "Spec drafted, 2 open questions. Page measures only mapped blocks in a band around the viewport, others on demand (scroll, sync, navigation, pin, marker); no visible change. New LIFE-119 scenario; Chromium tests incl. web host; before/after with just perf-campaign. After CR 593-597.",
+  "summary": "Spec after critic, 4 open questions. Page measures only mapped blocks of a measured zone around the viewport, others on demand; geometry reads don't grow with block count; no visible change. LIFE-119 new scenario, S8 reworded; Chromium tests in test:breakout incl. web host. After CR 593-597.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "ce19abec64a7f7be2a66ac861d15e1f3f46c0390a8dfafe6ea2579e38ccad03d",
     "02-answers.md": "8185f22f0d051b17e7a7482595bcca4a8a2393f3b63aea83395d7d426c943768",
-    "03-change-spec.md": "1c481760c25d2407593b8ab9e1e662e1dc12c1057f74f3a34cc37dc254d8695a",
+    "03-change-spec.md": "4320dcdc1c32a6ada0d37a9015b47a8d95905cd42ffd990f23a828b008d6023e",
     "intake/request.md": "ddd56695872ce324669944bd1c9e16c53a382ad288921839f52e90fec51b3c8b"
   },
-  "summarized": "2026-12-11T10:57:37Z"
+  "summarized": "2026-12-11T11:02:12Z"
 }

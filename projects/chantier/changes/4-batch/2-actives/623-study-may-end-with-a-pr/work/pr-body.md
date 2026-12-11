@@ -63,10 +63,10 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`:
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `8fb052a`: `just check-changed origin/main` and the long gate `scenario` (Windows) pass
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved, committed as `8fb052a`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Keep edit-mode restyle small on a live update of a large document",
-  "summary": "Spec drafted, 3 open questions. Bar hover by a page-set attribute, no :hover sibling rule; a content patch keeps the handles of kept tables. Two new SwRS, no visible change, no CI threshold; figures before/after in Chromium and just perf-campaign.",
+  "summary": "Spec revised after critic, 4 open questions. Bar hover by a page-set attribute (also after scroll and key E), no :hover sibling rule; kept tables keep their handles. Ships alone, after CR-593 merged. No visible change, no CI threshold; figures via Chromium and just perf-campaign.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "9eb484a12a207dd916b8be6ee8a9359054b0891e2af58c509ae0cfb5f4ba42c5",
     "02-answers.md": "8185f22f0d051b17e7a7482595bcca4a8a2393f3b63aea83395d7d426c943768",
-    "03-change-spec.md": "3e15e92ee9248da4b8fc00e1439d123beff113c3b5a371b513f25c475db782f9",
+    "03-change-spec.md": "ccae965990246c175a39498811bba311849071a6f91d84c0606bfc3f73b079dd",
     "intake/request.md": "76a13f3d6e8b816b0f9284f7de388b63ae84f9913b85603e0997974c36456594"
   },
-  "summarized": "2026-12-11T10:57:49Z"
+  "summarized": "2026-12-11T11:04:08Z"
 }
