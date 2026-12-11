@@ -53,7 +53,7 @@ The popover of an image comment being edited is placed beside its picture, or ab
 that, when there is room, it does not cover the frames. No rendered syntax changes: files written by the previous version
 are read as before.
 
-| Open popover | Before (`b2fce84`) | After (`9a0b9e6`) |
+| Open popover | Before (`c0d08b2`) | After (`721251e`, carried from `9a0b9e6`) |
 | --- | --- | --- |
 | Light | ![before light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/before-popover-light-b2fce84.png) | ![after light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/after-popover-light-9a0b9e6.png) |
 | Dark | ![before dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/before-popover-dark-b2fce84.png) | ![after dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/after-popover-dark-9a0b9e6.png) |
@@ -92,10 +92,11 @@ Grade: 2
       the real VS Code scenario ran at the head only)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: not yet run at the rebased head
-- [ ] Review: not yet at the rebased head
+- [x] Local gates at `721251e`: `just preflight` passed (on Windows: static and security stages),
+  `just requirements-ids-check` passed
+- [x] Review: approved, committed as `721251e`
 - [ ] Verified: not yet
-- [ ] CI green: not yet at the rebased head
+- [ ] CI green at `721251e`: pull request checks pass; the full run is not finished yet
 
 ## Internal references
 
