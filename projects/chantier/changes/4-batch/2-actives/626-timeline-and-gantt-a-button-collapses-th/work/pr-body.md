@@ -9,8 +9,17 @@ On the board's Timeline and Gantt, the left column (the Gantt's two-line CR rows
 - Collapsed Gantt: each row shows the CR chip alone and the column narrows; the bars are redrawn against the rows.
 - Collapsed Timeline: a CR lane head shows its colour square and chip; a lane with no CR number keeps its colour square alone; the head's set-back near "now" uses the narrower width.
 - A tooltip naming the task on a collapsed head (the board's `.gt-tip` element, now on the Timeline too): on hover for a mouse or pen; on touch, the first tap shows it and opens nothing, a second tap on the same CR opens its folder, a tap on another CR moves it. A click, Enter and an open column behave as before.
-- Not tried on a real phone.
 - `DESIGN.md` and a few parametrized tests updated.
+- Before (3c72735) and after (702554a) screenshots of the Timeline and the Gantt, phone then laptop:
+
+| | Before | After |
+|---|---|---|
+| Gantt, phone | ![before gantt phone](./before-batch-gantt-phone.png) | ![after gantt phone](./after-batch-gantt-phone.png) |
+| Timeline, phone | ![before timeline phone](./before-batch-timeline-phone.png) | ![after timeline phone](./after-batch-timeline-phone.png) |
+| Gantt, laptop | ![before gantt laptop](./before-batch-gantt-pc.png) | ![after gantt laptop](./after-batch-gantt-pc.png) |
+| Timeline, laptop | ![before timeline laptop](./before-batch-timeline-pc.png) | ![after timeline laptop](./after-batch-timeline-pc.png) |
+
+- Not tried on a real phone.
 
 ## Blast radius
 
@@ -44,12 +53,12 @@ Board users see the new button; phone users see the two views collapsed by defau
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at 702554a: none; the PR's CI is the pre-push gate (8 of 8 green)
+- [x] Evidence: before at 3c72735, after at 702554a
+- [x] Review: approved at 3c72735, committed as 702554a
+- [x] Verified at 702554a
+- [x] CI green at 702554a
 
 </details>
 

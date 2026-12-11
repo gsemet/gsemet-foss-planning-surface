@@ -39,10 +39,10 @@ behaviour.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): seen failing first on the unchanged skill (5
+- [x] New or changed tests (they fail on the previous code): seen failing first on the unchanged skill (5
       failures), then passing
-- [ ] Requirements: SwRS CORE-073 updated, `just requirements-update` run
+- [x] Requirements: SwRS CORE-073 updated, `just requirements-update` run
 - [x] Changelog: No user-facing change (a `docs` change adds no line)
-- [ ] Local gates: `npm run compile` and `writingSkill.test.js` (15 pass) run by the coder; long gate pending
-- [ ] Review
+- [x] Local gates at `49ebd02`: `just check` pass (its release-tests step run after installing its Python groups: 752 passed)
+- [x] Review: approved at `c9d7510` (committed as `49ebd02`)
 - [ ] CI green
