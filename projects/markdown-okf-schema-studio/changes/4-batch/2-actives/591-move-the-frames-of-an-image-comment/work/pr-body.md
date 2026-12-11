@@ -5,6 +5,8 @@ for life: a frame drawn a little off, one too many, or a picture replaced under 
 only be fixed by deleting the thread and losing its discussion. This pull request lets the reviewer
 correct the frames of a saved comment, with the pointer, while its popover is open.
 
+It is stacked on #677, which adds the frames; only the commit on top of that branch is new here.
+
 ## Deliverables
 
 With the popover of an image comment open, the reviewer can:
@@ -49,8 +51,6 @@ The popover of an image comment being edited is placed beside its picture, or ab
 that it does not cover the frames. No rendered syntax changes: files written by the previous version
 are read as before.
 
-<!-- before/after screenshots -->
-
 ## Blast radius
 
 Several features share the comment popover and the thread block writer, so a revert needs the
@@ -71,14 +71,21 @@ Grade: 2
 
 ## Known gaps
 
-- Pointer only: there is no keyboard way to move, resize, remove or draw a frame.
+- Mouse or pen only: frames cannot be moved, resized or drawn by touch, and there is no keyboard
+  way to change them.
+- After a refused change, the reason can still show when the same comment is opened again.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `e47ed71`: `just preflight` passed (on Windows: static and security stages),
+  `just requirements-ids-check` passed
+- [x] Review: approved at `e47ed71`
 - [ ] Verified
 - [ ] CI green
+
+## Internal references
+
+CR-591 `image-comments`.
