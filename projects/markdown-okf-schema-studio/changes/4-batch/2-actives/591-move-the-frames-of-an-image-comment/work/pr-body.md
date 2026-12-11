@@ -5,7 +5,7 @@ for life: a frame drawn a little off, one too many, or a picture replaced under 
 only be fixed by deleting the thread and losing its discussion. This pull request lets the reviewer
 correct the frames of a saved comment, with the pointer, while its popover is open.
 
-It is stacked on #677, which adds the frames; only the commits on top of that branch are new here.
+It builds on the frames added by #677, now merged.
 
 ## Deliverables
 
@@ -81,8 +81,6 @@ Grade: 2
 
 - Mouse or pen only: frames cannot be moved, resized or drawn by touch, and there is no keyboard
   way to change them.
-- **To fix before merge:** the user guide says each change "is written to the file at once". It
-  edits the open document; the file is not saved until you or autosave save it.
 - After a refused change, opening another comment from its highlight, badge or entry and coming back
   can show the old reason again.
 - The user guide does not say that a click on a frame of the open comment does not follow the link
@@ -94,11 +92,10 @@ Grade: 2
       the real VS Code scenario ran at the head only)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `9a0b9e6`: `just preflight` passed (on Windows: static and security stages),
-  `just requirements-ids-check` passed
-- [x] Review: approved, committed as `9a0b9e6`
-- [ ] Verified: not yet, one sentence of the user guide is wrong (see Known gaps)
-- [x] CI green: pull request checks and the full run 48715246754 at `9a0b9e6`
+- [ ] Local gates: not yet run at the rebased head
+- [ ] Review: not yet at the rebased head
+- [ ] Verified: not yet
+- [ ] CI green: not yet at the rebased head
 
 ## Internal references
 
