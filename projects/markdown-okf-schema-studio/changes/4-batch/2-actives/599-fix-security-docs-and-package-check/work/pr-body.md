@@ -36,11 +36,7 @@ No visual change: no extension behaviour changes. A contributor who adds a file 
 
 Packaging and the release go through the new check: a file missing from the list stops them. A plain `git revert` restores the previous behaviour.
 
-- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
-- **2**: several features or shared code; revert is possible but needs checks or follow-ups.
-- **3**: wide impact (data, formats, CI, release, public API); rollback is complex or partial.
-
-Grade: 2
+Grade: 2 (shared packaging and release step; revert is possible but needs checks).
 
 ## Autonomous decisions
 
