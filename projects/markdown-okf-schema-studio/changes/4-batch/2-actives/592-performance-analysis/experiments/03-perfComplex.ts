@@ -116,7 +116,10 @@ async function settled(document: vscode.TextDocument): Promise<void> {
       since = Date.now();
     }
     return preview?.documentUri === document.uri.toString() && preview.phase === "ready" && !preview.deferredWorkPending
-      && preview.documentVersion === document.version && Date.now() - since >= 1_000;
+      // The model of a closed document can be disposed and opened again: ask the one that is open now.
+      && preview.documentVersion === (vscode.workspace.textDocuments
+        .find((item) => item.uri.toString() === document.uri.toString()) ?? document).version
+      && Date.now() - since >= 1_000;
   }).catch(failed);
 }
 
@@ -475,11 +478,25 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
     context.log(`type ${round}: keys done, renders ${JSON.stringify(renders())}`);
     typingCpu = cpuBetween(before, await tree(), (Date.now() - start) / 1000);
     longTasks.push(...await takeLong(context));
+    // What the host does between the commit and the rendered block, for the report.
+    const timeline: string[] = [];
+    let seen = "";
+    const pressed = Date.now();
+    const watch = setInterval(() => {
+      const preview = getActivePreviewForTests();
+      const now = `loads ${preview?.htmlAssignments} patches ${preview?.contentPatches} `
+        + `${preview?.phase} pageReady ${preview?.webviewReady}`;
+      if (now !== seen) timeline.push(`${Date.now() - pressed} ms: ${now}`);
+      seen = now;
+    }, 50);
     const done = await timed(context, {
       start: "keydown",
       until: { kind: "paragraph", starts: block.starts, contains: " zq", editorGone: true },
       timeoutMs: LONG,
     }, () => page.keyboard.press("Control+Enter"));
+    await quiet(context);
+    clearInterval(watch);
+    context.log(`type ${round}: commit shown at ${Math.round(done.ms)} ms; host: ${timeline.join("; ")}`);
     committed.push(done.ms);
     if (done.reloaded) reloaded += 1;
     context.log(`type ${round}: open ${Math.round(block.ms)} ms, commit ${Math.round(committed[round]!)} ms, `
