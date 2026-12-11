@@ -1,0 +1,27 @@
+test/core/preview/standaloneTheme.test.ts(13,8): error TS2307: Cannot find module '../../../src/core/preview/standaloneTheme' or its corresponding type declarations.
+test/core/preview/standaloneTheme.test.ts(15,3): error TS2305: Module '"../../../src/core/preview/themeTokens"' has no exported member 'STANDALONE_THEME_CLASSES'.
+test/core/preview/standaloneTheme.test.ts(16,3): error TS2305: Module '"../../../src/core/preview/themeTokens"' has no exported member 'STANDALONE_THEMES'.
+test/core/preview/standaloneTheme.test.ts(20,3): error TS2305: Module '"../../../src/core/preview/themeTokens"' has no exported member 'standaloneThemeCss'.
+test/core/preview/standaloneTheme.test.ts(21,3): error TS2305: Module '"../../../src/core/preview/themeTokens"' has no exported member 'standaloneThemeOf'.
+test/page/frameTransport.test.ts(8,53): error TS2307: Cannot find module '../../src/core/protocol/framePage' or its corresponding type declarations.
+test/page/frameTransport.test.ts(9,92): error TS2307: Cannot find module '../../src/page/frameTransport' or its corresponding type declarations.
+test/page/frameTransport.test.ts(68,60): error TS7006: Parameter 'data' implicitly has an 'any' type.
+test/page/frameTransport.test.ts(83,60): error TS7006: Parameter 'data' implicitly has an 'any' type.
+test/page/standaloneEnginesInChromium.test.ts(13,40): error TS2307: Cannot find module '../../src/core/preview/standalonePage' or its corresponding type declarations.
+test/page/standaloneEnginesInChromium.test.ts(14,10): error TS2305: Module '"../../src/core/preview/themeTokens"' has no exported member 'STANDALONE_THEMES'.
+test/page/standaloneFrameHarness.ts(20,48): error TS2307: Cannot find module '../../src/core/preview/standalonePage' or its corresponding type declarations.
+test/page/standaloneFrameHarness.ts(21,31): error TS2307: Cannot find module '../../src/core/protocol/framePage' or its corresponding type declarations.
+test/page/standaloneFrameHarness.ts(81,105): error TS2353: Object literal may only specify known properties, and 'inlineBundles' does not exist in type 'AssetResolver'.
+test/page/standaloneFrameInChromium.test.ts(14,40): error TS2307: Cannot find module '../../src/core/preview/standalonePage' or its corresponding type declarations.
+test/page/standaloneFrameInChromium.test.ts(83,95): error TS2554: Expected 2-4 arguments, but got 5.
+test/page/standaloneThemeInChromium.test.ts(12,40): error TS2307: Cannot find module '../../src/core/preview/standalonePage' or its corresponding type declarations.
+test/page/standaloneThemeInChromium.test.ts(13,31): error TS2305: Module '"../../src/core/preview/themeTokens"' has no exported member 'STANDALONE_THEMES'.
+test/session/standalonePage.test.ts(14,10): error TS2305: Module '"../../src/core/preview/pageBuildEntry"' has no exported member 'standaloneKatexStylesheet'.
+test/session/standalonePage.test.ts(15,78): error TS2307: Cannot find module '../../src/core/preview/standalonePage' or its corresponding type declarations.
+test/session/standalonePage.test.ts(17,38): error TS2307: Cannot find module '../../src/core/protocol/framePage' or its corresponding type declarations.
+test/session/standalonePage.test.ts(45,42): error TS2353: Object literal may only specify known properties, and 'inlineBundles' does not exist in type 'AssetResolver'.
+test/session/standalonePage.test.ts(150,63): error TS7006: Parameter 'name' implicitly has an 'any' type.
+test/session/standalonePage.test.ts(180,53): error TS7006: Parameter 'name' implicitly has an 'any' type.
+test/session/standalonePage.test.ts(205,76): error TS2554: Expected 2-4 arguments, but got 5.
+test/session/standalonePage.test.ts(214,92): error TS2554: Expected 2-4 arguments, but got 5.
+test/session/standaloneTheme.test.ts(26,42): error TS2353: Object literal may only specify known properties, and 'inlineBundles' does not exist in type 'AssetResolver'.
