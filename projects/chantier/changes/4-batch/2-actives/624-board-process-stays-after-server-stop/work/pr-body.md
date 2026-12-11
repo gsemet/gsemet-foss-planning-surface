@@ -5,7 +5,7 @@ After `server.stop`, the board answered and closed its port, but its process cou
 ## Deliverables
 
 - The board's process ends within a bounded time after `server.stop`.
-- A probe on Windows (5 runs, each with 4 pages opened and closed, then `server.stop`, 30 s wait): before the fix, 1 of 5 processes was still running, stuck in uvicorn's wait for open connections; with the fix, 0 of 5.
+- A probe on Windows (5 runs, each with 4 pages opened and closed, then `server.stop`, 30 s wait): before the fix (at `d7c924c`), 1 of 5 processes was still running, stuck in uvicorn's wait for open connections; with the fix (at `0c14dc5`), 0 of 5.
 
 ## Blast radius
 
@@ -25,7 +25,8 @@ Grade: 1
 
 - A request still running when the stop arrives is waited for until it ends. The bound does not cut a call that a worker thread is already running.
 - A stop can wait on clients twice, so up to about 10 s before the writer's last cycle. This is still far under the 120 s that `serve --restart` waits.
-- Past the bound, uvicorn may print on the board's error output that it cancelled running tasks. It is left as it is.
+- Past the bound, uvicorn may print on the board's error output that it cancelled running tasks, with their tracebacks. It is left as it is.
+- No test fails on Windows if only the bound on the WebSocket closes is removed: the test queues too little to block a close there. The bound was checked by hand with more queued.
 
 <details>
 <summary>Details</summary>
@@ -43,12 +44,12 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests: pass at `0c14dc5`, fail on the previous code (`6a0e121`)
 - [x] Local gates at `0c14dc5`: `just scenario` passed (Windows); some units ran over their time budget, which only warns
-- [ ] Evidence
-- [x] Review: approved at `0c14dc5` (carried from `a04ad58`)
-- [ ] Verified
-- [ ] CI green
+- [x] Evidence: 5-run probe on Windows at `0c14dc5`, 0 of 5 still running
+- [x] Review: approved at `0c14dc5` (carried from `a04ad58`: rebase, same patch)
+- [x] Verified at `0c14dc5`
+- [x] CI green at `0c14dc5`
 
 </details>
 

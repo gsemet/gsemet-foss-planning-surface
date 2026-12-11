@@ -61,7 +61,7 @@ PR: https://github.com/gsemet/chantier/pull/649 (base main 6a0e121). No earlier 
 - Long gate `scenario`: `gates/20261211-151002.log`, first line `... head 0c14dc5b34ba55471efb06fda8bf250f66f47edd`, last `result: pass at 0c14dc5...` (some units over budget, `WARN`); `handoff CR-624` shows `[x] long gate passed`. Not run again.
 - `gh pr checks 649` at head 0c14dc5: `just check` ubuntu, windows 1/2 and 2/2, macos 1/2 and 2/2 `pass`; `just eval-dry-run` ubuntu and windows `pass`; `just scenario (ubuntu-latest)` `pass`.
 
-## The PR's description (posted body equals `pr-body.md`)
+## The PR's description (as first judged)
 
 - Renders; no image. "No screenshot" does not apply: nothing visible changes.
 - Summary: the stay and `serve --restart` giving up (base rows above); the bound, pages connected, after the writer's last cycle (head rows).
@@ -78,6 +78,14 @@ Wording: Test plan: "Review: approved at `0c14dc5` (carried from `a04ad58`)" -> 
 Wording: Test plan: "- [ ] Evidence" -> "- [x] Evidence: 5-run probe on Windows at `0c14dc5`, 0 of 5 still running"
 Wording: Test plan: "- [ ] CI green" -> "- [x] CI green at `0c14dc5`"
 Wording: Known gaps: "that it cancelled running tasks. It is left as it is." -> "that it cancelled running tasks, with their tracebacks. It is left as it is."
+
+## Description pass (posted body only, no probe or test run again)
+
+- SHA 0c14dc5: `gh pr view 649 --json headRefOid,body,title` gives head `0c14dc5b34ba55471efb06fda8bf250f66f47edd`, as `git rev-parse HEAD` does; no move since the judgment above.
+- The six `Wording:` lines below are all applied in the posted body.
+- Boxes now checked. Evidence: my probe, `0 of 5 still running`. Verified: `chantier log CR-624` has `verdict result=VERIFIED head=0c14dc5...`. CI green: `gh pr checks 649` shows 8 of 8 `pass`.
+- New Known gaps bullet (no test fails on Windows without the bound on the WebSocket closes; checked by hand with more queued): proven by `mutate.py` (`3 passed`), the closes probe and the first Note below.
+- The rest renders and matches the diff as judged above; no image.
 
 ## Notes (not a failed claim)
 
