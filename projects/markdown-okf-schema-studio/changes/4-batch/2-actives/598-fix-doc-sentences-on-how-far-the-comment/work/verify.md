@@ -117,16 +117,23 @@ line 28 `check: requirements-lint passed 406.4 s`, lines 25 to 39 every `check` 
 `gh pr checks 679` at head f16d169: static, static-windows, security, viewer-graph, visual-scope, checks
 pass; the others skipped. No long gate is configured; none run.
 
-## PR #679, as posted (`gh pr view 679`, draft, head f16d169)
+## PR #679, as posted: description pass (`gh pr view 679`, draft, head f16d169)
 
-Body identical to `work/pr-body.md`; sections and table well formed; title matches the commit. The
-three "Before" cells match the removed sentences of the diff, the "After" cells are C1, C3, C4. "No
-visual change" with its reason; no image. "Review: approved, committed as f16d169" matches `chantier log`
-(r2 inspector approved at 170f3d3d; approved at 170f3d3d, committed as f16d169). No `issue:` line. No
-internal reference.
+All lines below are judged at `f16d169` (`git rev-parse HEAD` and `git ls-remote origin` agree; `main` is
+170f3d3d). The three Wording lines of the first pass are applied in the posted body, which is identical to
+`work/pr-body.md`. Headings, table, list and checkboxes are well formed; no image; title matches the commit.
 
-Wording: Deliverables: "a selection anywhere in that list can copy the whole list" -> "a selection in that list, in another of its definitions too, can copy the whole list"
-Wording: Test plan: "- [x] Requirements: wording of two SwRS and the log updated; `just requirements-update`, `just requirements-lint`" -> "- [x] Requirements: wording of two SwRS and the log updated; `just requirements-update`, `just requirements-lint` passed at `f16d169`"
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green at `f16d169`"
+| Claim of the body | Proof |
+| --- | --- |
+| Summary, Deliverables, Changes | `git diff origin/main...HEAD`: the three "Before" cells are the removed sentences, the "After" cells the added ones and C1, C3, C4; two SwRS, the log entry, the writing skill; no code or test |
+| Impacts, Blast radius | same diff: six Markdown files, text only |
+| Autonomous decisions | `02-answers.md` (general wording settled by the Chief of Staff, not the user); "can copy": log note r1, probe C5. `01-intent.md` holds no `issue:` line |
+| `just requirements-update` passed | run by this pass: exit 0, "requirements-log: unchanged", "0 files updated", "0 indexes updated", "0 requirement OKF projections updated"; `git status --porcelain` empty after it |
+| `just requirements-lint`, `just preflight` passed | E4: `work/gates/preflight-f16d169.log` |
+| Review approved, committed as f16d169 | `chantier log CR-598`: "r2 inspector approved at 170f3d3d...", "r2 approved at 170f3d3d, committed as f16d169" |
+| Verified at f16d169 | this file; `chantier log`: verdict VERIFIED at f16d169 |
+| CI green at f16d169 | `gh pr view 679` statusCheckRollup: static, static-windows, security, visual-scope, viewer-graph, checks SUCCESS; the others SKIPPED |
+
+No internal reference, no gap left out (no UNVERIFIED claim, no before and after due).
 
 VERIFIED

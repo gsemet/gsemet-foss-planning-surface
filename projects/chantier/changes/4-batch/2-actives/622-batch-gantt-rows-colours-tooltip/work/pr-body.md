@@ -49,14 +49,14 @@ Grade: 1
 ## Impacts
 
 - Users of the web board see the new rows, colours and tooltip on the Gantt tab.
-- Stacked on the pull request that makes the Batch views fill the window with pan and zoom; it lands after it.
+- Builds on the merged change that made the Batch views fill the window with pan and zoom.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: none yet
+- [x] Local gates at `25b2f0a`: `just scenario` passed (Windows); the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `25b2f0a` (carried from `81604c1`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
@@ -64,4 +64,4 @@ Grade: 1
 
 ## Internal references
 
-CR-622 `batch-gantt-rows-colours-tooltip` of batch-35, stacked on CR-621.
+CR-622 `batch-gantt-rows-colours-tooltip` of batch-35, stacked on CR-621 (merged).
