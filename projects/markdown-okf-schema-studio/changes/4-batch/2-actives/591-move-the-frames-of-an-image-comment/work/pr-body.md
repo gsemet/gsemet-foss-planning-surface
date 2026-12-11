@@ -5,7 +5,7 @@ for life: a frame drawn a little off, one too many, or a picture replaced under 
 only be fixed by deleting the thread and losing its discussion. This pull request lets the reviewer
 correct the frames of a saved comment, with the pointer, while its popover is open.
 
-It is stacked on #677, which adds the frames; only the commit on top of that branch is new here.
+It is stacked on #677, which adds the frames; only the commits on top of that branch are new here.
 
 ## Deliverables
 
@@ -43,13 +43,20 @@ sequenceDiagram
 - Protocol: the existing `previewCommentRetarget` message accepts an image target.
 - Host: `src/session/features/imageComments.ts` plans the write. A frame equal to a stored one is
   written as stored, byte for byte; only changed or new frames are checked against the picture size.
+- A new frame drawn to the edge of a picture whose size has more than two decimals can now be
+  saved (it was refused).
 - User guide, glossary and requirements updated.
 
 ## Impacts
 
 The popover of an image comment being edited is placed beside its picture, or above or below it, so
-that it does not cover the frames. No rendered syntax changes: files written by the previous version
+that, when there is room, it does not cover the frames. No rendered syntax changes: files written by the previous version
 are read as before.
+
+| Open popover | Before (`b2fce84`) | After (`9a0b9e6`) |
+| --- | --- | --- |
+| Light | ![before light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/before-popover-light-b2fce84.png) | ![after light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/after-popover-light-9a0b9e6.png) |
+| Dark | ![before dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/before-popover-dark-b2fce84.png) | ![after dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/after-popover-dark-9a0b9e6.png) |
 
 ## Blast radius
 
@@ -74,6 +81,8 @@ Grade: 2
 
 - Mouse or pen only: frames cannot be moved, resized or drawn by touch, and there is no keyboard
   way to change them.
+- **To fix before merge:** the user guide says each change "is written to the file at once". It
+  edits the open document; the file is not saved until you or autosave save it.
 - After a refused change, opening another comment from its highlight, badge or entry and coming back
   can show the old reason again.
 - The user guide does not say that a click on a frame of the open comment does not follow the link
@@ -81,14 +90,15 @@ Grade: 2
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code, except one session guard that already passed;
+      the real VS Code scenario ran at the head only)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `9a0b9e6`: `just preflight` passed (on Windows: static and security stages),
   `just requirements-ids-check` passed
 - [x] Review: approved, committed as `9a0b9e6`
-- [ ] Verified
-- [ ] CI green
+- [ ] Verified: not yet, one sentence of the user guide is wrong (see Known gaps)
+- [x] CI green: pull request checks and the full run 48715246754 at `9a0b9e6`
 
 ## Internal references
 
