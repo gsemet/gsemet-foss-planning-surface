@@ -18,12 +18,20 @@ flowchart LR
 - A line that fitted the block but ended within the right 1em now scrolls, with a horizontal scrollbar. In Auto width, a top-level block widens by 1em instead, while there is room.
 - A find match or a navigated range in a code block is scrolled far enough to the side that the margin does not hide it.
 
+## Autonomous decisions
+
+- A light diff block gets the right margin only; it has no left inset, which is unchanged and out of scope.
+- The horizontal scrollbar stays on the bottom border of the block, so the block stays the scroll box.
+- In a block that is not a diff, a line highlight spans the whole long line, because the line is now part of the scrollable width.
+- A find match or navigated range in a code block is revealed with a margin of at least one font size, so the right margin cannot hide it.
+
 ## Changes
 
 - `src/core/preview/styles/codeBlockStyles.ts`: the margin, for plain and diff blocks, with forced-colour rules.
 - `src/core/preview/styles/contentBlockStyles.ts`, `src/core/directives/admonition.ts`: colour variables so that the cover matches the background behind it.
 - `src/page/modules/revealInline.ts`: the reveal margin in a code block is at least one font size.
 - Tests: a new real-browser test, `test/page/codeBlockRightMargin.test.ts`, plus new cases in the stylesheet, Auto width and find tests, and one visual scenario.
+- Existing tests change only as follows: the Auto width test gains assertions; the find test's fake computed style also returns a font size, which the reveal now reads; the code block comfort fixture has one more block, so its counts go up by one and the scenario total goes from 562 to 563; the `test:breakout` script lists one more file.
 
 ## Impacts
 
@@ -37,6 +45,7 @@ Grade: 2. The styles apply to every code block of the preview and of the HTML ex
 ## Known gaps
 
 - A real VS Code window was not checked by hand.
+- The HTML export was not checked by itself.
 - A long file name above a code block inside a table cell or a flex item can make that block wider.
 - During the highlight animation of an updated block, the 1em strip on the right is not tinted.
 - On a tinted diff line, the strip can differ from the line by one colour level.
