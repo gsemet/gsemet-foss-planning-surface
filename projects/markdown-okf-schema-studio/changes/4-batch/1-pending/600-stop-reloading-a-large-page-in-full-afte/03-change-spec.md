@@ -8,8 +8,11 @@ assigns the whole page document again: the reader waits for a second full load, 
 opened in the meantime is destroyed. The performance study CR-592 (finding 1 of its
 `04-study-report.md`, measured on `c0d08b2f`) saw it on the 2 MB mixed document: patch posted at
 1958 ms, full reload at 4014 ms, page ready at 5442 ms, shown at 6135 ms, where a commit whose patch
-took under 2 s showed at 3515 ms. It also made the first three 2 MB editing launches fail their
-typing and live journeys.
+took under 2 s showed at 3515 ms. In the study's first three 2 MB editing launches the page was
+reloaded under the journey and the typing and live journeys failed; the study does not isolate why
+those launches reloaded: they ran without waiting for the page at rest before each edit, and the
+first 2 MB editing launches ran under 53 % and 83 % load (study report, "Load and duration" and the
+note under "Measures").
 
 After this change, a page that confirmed receipt of a patch and is applying it is not reloaded for
 being slow: it has 30 s from its receipt to report ready. The full reload stays for the cases it
@@ -26,6 +29,13 @@ behaviour change other than speed, and the end of unwanted page reloads").
 - CR-593 (performance report and tools): it brings `just perf-campaign`, the measure of the figures
   to improve (02-answers), which this CR extends (section 5) and uses for evidence E0 and E5. This CR
   runs after CR-593 is on `main`.
+- Runs before `make-a-source-editor-keystroke-cheap-on-` and `save-a-comment-without-rendering-the-who`
+  (02-answers, "Settled by the Chief of Staff under the delegation of the user": order). The wait of
+  `save-a-comment-without-rendering-the-who` (its section on the host: the page's confirmation of a
+  thread-only update within the 2 s of `CONTENT_PATCH_ACK_TIMEOUT_MS`) keeps its own meaning: 2 s
+  for the page's confirmation of that update, not the delivery wait or the 30 s apply guard of
+  section 3. This CR keeps the constant's value at 2 000 ms, so that specification stays true; if
+  that CR reuses the constant, it does not inherit the receipt rules of this one.
 
 ## Where the time goes today (read at `170f3d3d`)
 
@@ -54,7 +64,7 @@ behaviour change other than speed, and the end of unwanted page reloads").
 The request proposes two mechanisms: acknowledge the receipt of a patch apart from its completion,
 or scale the wait with the page size. The Chief of Staff chose the receipt, under a condition proved
 first (evidence E0): on the 2 MB document in a real window, the host must get the receipt before it
-gets the ready report. If it does not, the CR stops before any other work and comes back with the
+gets the ready report, and within the 2 s delivery wait of section 3. If it does not, the CR stops before any other work and comes back with the
 figure; scaling the wait is not done in this CR.
 
 ### Order of work
@@ -138,9 +148,10 @@ The rules:
 - A receipt or failure report whose identifiers belong to no patch of the current chain (another
   document, an older document) changes nothing.
 
-The edit lock is untouched: the page that applied the patch reports ready with `blockEditOpen` as
-today, so an editor the user opened during a slow patch stays open and the host keeps holding later
-renders for it (STAB-03).
+The edit lock is untouched: `applyContentPatch` closes the page's editors before it applies the
+patch and reports ready with `blockEditOpen` as today. An editor the user opens after that ready
+report, even one that came more than 2 s after the post, is no longer destroyed by a reload, since no
+2 s timer is left to fire; the host holds later renders for it (STAB-03) as for any open editor.
 
 ### 4. Both hosts
 
@@ -162,11 +173,15 @@ Extending CR-593's command in this CR is accepted by the Chief of Staff.
 - Receipt timing, for E0: the probe records, per content patch, the host time at which the patch was
   posted, the receipt arrived and the ready report arrived (only while the test hooks are on, as the
   rest of the probe). `just perf-campaign` reports, for the block commit and source-editor live
-  keystroke journeys, per patch the two gaps "post to receipt" and "receipt to ready", and how many
-  patches had their receipt arrive at the host before their ready report.
+  keystroke journeys, per patch the three gaps "post to receipt", "delivery" (from the start of the
+  patch's delivery wait as section 3 defines it, that is its post, or the ready report of the patch
+  before it in a chain when that report came later, to its receipt) and "receipt to ready", how many
+  patches had their receipt arrive at the host before their ready report, and how many had a
+  delivery gap over 2 000 ms.
 - Launch condition of section E5: if `just perf-campaign` can only wait for the page at rest before
   each edit, this CR adds a parameter (off by default) that issues each edit as soon as the previous
-  one has shown, the condition of the study's first three 2 MB launches.
+  one has shown, one of the two conditions of the study's first three 2 MB launches (the other,
+  the load, is not reproduced on purpose).
 
 ### 6. Requirements and documents
 
@@ -181,15 +196,31 @@ Extending CR-593's command in this CR is accepted by the Chief of Staff.
     2 second wait for the newest patch starts from the ready report of the patch before it;
   - a failure report for a patch of the chain: the page document is assigned at once;
   - a ready report that names the newest stage: the wait is cleared and the document is kept.
-  Its verification notes name the new tests. No new requirement id (`just requirements-ids-check`).
-  The page side of the receipt goes in the same requirement, with `@implements_req` on
-  `applyContentPatch` and the host handlers.
+  Its verification notes name the new tests (E1, `@tests_req SwRS-MDOKFSTUDIO-LIFE-071#S6`). No new
+  requirement id (`just requirements-ids-check`). The host handlers of the two messages
+  (`src/session/pageMessages.ts`, `src/session/features/pageDocument.ts`) carry
+  `@implements_req SwRS-MDOKFSTUDIO-LIFE-071`.
+- SwRS-MDOKFSTUDIO-LIFE-069 (`requirements/tiers/swrs/lifecycle-sync/`) states the page's two
+  reports, in scenario S5 "Ready report after a patch" (renamed, for example "Receipt and ready
+  report after a patch"), whose GIVEN/WHEN/THEN becomes rows:
+  - a patch moving the page from request 1 to request 2, accepted by the page: it posts
+    `previewContentPatchReceived` for request 2 before any other work, then `previewReady` for
+    request 2 with its reading state (and `blockEditOpen` false if a block editor was open when the
+    patch arrived, as today);
+  - an accepted patch whose application throws: it posts `previewContentPatchFailed` for request 2
+    and no `previewReady`;
+  - a patch the page's host message filter refuses: it posts neither.
+  `applyContentPatch` (`src/page/features/contentPatch.ts`) carries
+  `@implements_req SwRS-MDOKFSTUDIO-LIFE-069`; the test of E2 carries
+  `@tests_req SwRS-MDOKFSTUDIO-LIFE-069#S5`, beside the existing S5 test of
+  `test/page/runtimeContentPatch.test.ts`; the verification notes name it.
 - StRS-MDOKFSTUDIO-LIFE-005 is not changed: "A page that does not answer an update in time gets the
   whole page" stays true.
 - `requirements/tiers/log.md`: a dated entry; `just requirements-update`.
 - `CHANGELOG.md`, "Unreleased": one `fix:` line in the file's wording (a large page is no longer
-  reloaded in full when it takes more than 2 s to apply an update, and an editor opened meanwhile
-  stays open; a page that confirmed an update and gives no news for 30 s is still reloaded),
+  reloaded in full when it takes more than 2 s to apply an update, so an editor opened after the
+  update is no longer destroyed by the reload; a page that confirmed an update and gives no news for
+  30 s is still reloaded), claiming nothing more about editors,
   naming the CR and the PR. Per the owner's rule on performance fixes, the release
   notes of the next version give it a highlight with the figures of E5.
 - The `just perf-campaign` documentation CR-593 adds gets the reload count, the receipt gaps and
@@ -224,19 +255,22 @@ Extending CR-593's command in this CR is accepted by the Chief of Staff.
    30 s of the receipt. Applied: Goal, section 3 (the apply guard), the LIFE-071 S6 rows of
    section 6, the `CHANGELOG.md` line, and evidence E1 (was Q2).
 
-### Technical points settled by the Chief of Staff (spec-critic round, 2026-12-11)
+### Settled by the Chief of Staff under the delegation of the user (02-answers, 2026-12-11)
 
-Under the owner's delegation ("je te laisse finaliser et planifier"):
+7. Mechanism: the page posts a receipt; the first evidence is a real-window measure on the 2 MB
+   document, and the CR stops with the figures if a receipt does not arrive in time. Applied:
+   "What changes" (order of work), sections 1 to 3, evidence E0 (in time: before the ready report
+   and within the 2 s delivery wait).
+8. No wait runs while the page is inside a patch it acknowledged. Applied: section 3 (in a chain,
+   the 2 s wait of the newest patch runs only from the ready report of the patch before it).
+9. CR-593 is a dependency, and this CR extends `just perf-campaign` with the reload count. Applied:
+   "Dependencies", section 5.
+10. Order: this CR runs before `make-a-source-editor-keystroke-cheap-on-` and
+    `save-a-comment-without-rendering-the-who`. Applied: "Dependencies".
 
-- Mechanism: the receipt, proved first by E0; if the receipt does not reach the host before the
-  patch work ends, the CR stops and comes back with the figure (was Q1).
-- In a chain, the 2 s wait of the newest patch runs only from the ready report (or failure) of the
-  patch before it; no wait runs while the page is inside a patch it acknowledged (section 3).
-- E5 measures the reload count before and after, and names the launch condition under which
-  "before" shows at least one reload.
-- CR-593 is a dependency; the reload count is reported for every journey of the campaign;
-  extending `just perf-campaign` in this CR is accepted (was Q3).
-- The live source-editor keystroke journey is part of decision 4 and E5.
+Further, from the Chief of Staff's spec-critic round (2026-12-11), as details of 7 to 9: the reload
+count is reported for every journey of the campaign; E5 measures it before and after under a stated
+launch condition; the live source-editor keystroke journey is part of decision 4 and E5.
 
 ## Out of scope
 
@@ -254,12 +288,18 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
   recording of section 3 in place, `just perf-campaign` on the Windows PC (screen unlocked, load
   under 20 % as the study did), the 2 MB mixed document, the block commit and source-editor live
   keystroke journeys, 3 launches each. For every content patch: the host times of post, receipt and
-  ready report, and the gaps "post to receipt" and "receipt to ready" (section 5). Holds when, for
-  every patch whose ready report came more than 2 s after it was posted, the receipt reached the
-  host before the ready report. If any such patch has its receipt arrive with or after its ready
-  report (the page's message is held until the synchronous work ends), the CR stops: the coder
-  reports the figures (median and maximum of both gaps, the count of patches concerned) to the
-  Chief of Staff and does no further work. The figures are quoted in the PR body either way.
+  ready report, and the gaps "post to receipt", "delivery" and "receipt to ready" (section 5). Holds
+  when both are true:
+  - for every patch whose ready report came more than 2 s after it was posted, the receipt reached
+    the host before the ready report;
+  - for every patch, the receipt came within the delivery wait as section 3 defines it: a delivery
+    gap (from its post, or from the ready report of the patch before it in a chain when that came
+    later, to its receipt) of at most 2 000 ms.
+  If either fails for any patch (a receipt with or after its ready report: the page's message is
+  held until the synchronous work ends; or a delivery gap over 2 000 ms: the 2 s wait would still
+  reload), the CR stops: the coder reports the figures (median and maximum of the three gaps, the
+  count of patches concerned for each condition) to the Chief of Staff and does no further work.
+  The figures are quoted in the PR body either way.
 - E1, host, fake timers (`test/host/previewTiming.test.ts`, beside the existing LIFE-071 S6 tests,
   carrying `@tests_req SwRS-MDOKFSTUDIO-LIFE-071#S6`):
   - a patched page that acknowledges the patch at 1 999 ms and reports ready at 10 000 ms keeps its
@@ -279,8 +319,14 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
     R1 + 30 000 ms (the later receipt restarts the guard);
   - a failure report for the newest stage, and one for an earlier patch of the chain, each assign
     the full document at once, with a fresh nonce, and no later timer assigns it again;
-  - a receipt for a stage outside the current chain (another document) changes nothing.
-- E2, page (`test/page/runtimeContentPatch.test.ts`): an accepted patch posts
+  - a receipt for a stage outside the current chain (another document) changes nothing;
+  - an editor opened after a late ready report: the page acknowledges a patch at 1 999 ms and
+    reports ready at 3 000 ms (more than 2 s after the post), then opens a block editor (its block
+    edit message, which takes the edit lock); 30 000 ms more pass: no assignment, the edit lock is
+    still held (`pageEditorOpen` true), and a render that finishes meanwhile is held for it, not
+    posted.
+- E2, page (`test/page/runtimeContentPatch.test.ts`, carrying
+  `@tests_req SwRS-MDOKFSTUDIO-LIFE-069#S5`): an accepted patch posts
   `previewContentPatchReceived` with the `next` identifiers before `previewReady`; a patch the filter
   refuses posts neither; a patch whose apply throws (a stubbed part that throws) posts
   `previewContentPatchFailed` and no `previewReady`.
@@ -294,9 +340,9 @@ Under the owner's delegation ("je te laisse finaliser et planifier"):
   the 2 MB mixed document, the block commit and source-editor live keystroke journeys, 3 launches
   each, in the launch condition below:
   - launch condition: each edit issued as soon as the previous one has shown, without waiting for
-    the page at rest (the condition of the study's first three 2 MB launches, in which every launch
-    reloaded the page and failed its typing and live journeys); section 5 adds the parameter if
-    CR-593's command lacks it;
+    the page at rest (one condition of the study's first three 2 MB launches; the study does not say
+    whether this or the load of those launches caused their reloads), load under 20 %; section 5
+    adds the parameter if CR-593's command lacks it;
   - before: the PR's base commit with only the measuring part of section 5 applied on top (reload
     count and, if added, the launch parameter; none of sections 1 to 3), so the reload count is
     measured the same way on both sides; median, p95 and sample count of both journeys, the reload
