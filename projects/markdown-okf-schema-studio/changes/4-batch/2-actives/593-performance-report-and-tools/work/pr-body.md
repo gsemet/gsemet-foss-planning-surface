@@ -72,12 +72,12 @@ git diff -U0 origin/main...HEAD | grep -E '^\+' | grep -nE '[A-Za-z]:[\\/]Users[
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, SwRS-MDOKFSTUDIO-TRUST-092 updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `c2f9f0e`: `just preflight` running
-- [x] Review: approved; the last pass covers the change committed as `c2f9f0e`
-- [ ] CI green
+- [x] New or changed tests; the site and package exclusion tests fail without their change
+- [x] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, SwRS-MDOKFSTUDIO-TRUST-092 updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `8809b06`: `just preflight` passed (on Windows: the static and security stages)
+- [x] Review: approved at `8809b06`
+- [x] CI green at `8809b06`
 
 ## Internal references
 

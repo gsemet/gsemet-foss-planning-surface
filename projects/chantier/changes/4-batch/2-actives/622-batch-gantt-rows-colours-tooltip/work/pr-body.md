@@ -8,6 +8,21 @@ The Gantt tab of the web board's Batch page was tall and spoke another colour la
 - Each bar takes the colour pair of that change's agent, the same as its lane on the Timeline. The end mark and the "not started" cross keep their state colours.
 - Hovering or tapping a part of a bar opens the board's own tooltip: the change, the state, the span and how long it lasted.
 
+Laptop, before `7fd0c72` then after `a8be038`:
+
+![Gantt on a laptop, before](https://github.com/user-attachments/assets/03a63cd0-67eb-4a0c-84c4-51468375a0e1)
+![Gantt on a laptop, after](https://github.com/user-attachments/assets/c66d15a0-7282-43f2-b8ea-639babbdbd4b)
+
+Phone, before `7fd0c72` then after `a8be038`:
+
+<img alt="Gantt on a phone, before" width="300" src="https://github.com/user-attachments/assets/316b31ce-7e51-45ed-b39a-d6a346eeff6f"> <img alt="Gantt on a phone, after" width="300" src="https://github.com/user-attachments/assets/a08292a2-e08f-432b-aa52-21c899aa507f">
+
+The tooltip at `a8be038`, on hover and on a tap (before `7fd0c72` there was only the browser's own):
+
+![The board's tooltip on a bar](https://github.com/user-attachments/assets/7d1693dc-e847-4de7-a6ba-d136decc9521)
+
+<img alt="The tooltip after a tap on a phone" width="300" src="https://github.com/user-attachments/assets/f267db9c-310a-4d1e-8d1b-08d8401d3daa">
+
 ## Blast radius
 
 - **1**: local and isolated; a plain `git revert` restores the previous behaviour.
@@ -26,10 +41,9 @@ Grade: 1
 
 ## Known gaps
 
-- **UNVERIFIED:** the tooltip, row and PR clicks, the phone size, the French words, a bar with no lane and the PR link's colour were not checked in a browser.
 - The bar parts take no keyboard focus: the row stays the keyboard's reading of a change.
 - In a narrow row a long state word is cut with an ellipsis; its full text is a hover title, which a touch screen does not show.
-- `docs/web-board/batch-gantt-pc.png` still shows the previous Gantt; the board pictures are retaken before a release.
+- `docs/web-board/batch-gantt-pc.png` still shows the previous Gantt.
 
 <details>
 <summary>Details</summary>
@@ -54,12 +68,12 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (`test_board_gantt_web.py` fails on the previous code)
+- [x] New or changed tests (`test_board_gantt_web.py` fails on the previous code, seen at `25b2f0a`; it passes at `a8be038`)
 - [x] Local gates at `a8be038`: `just scenario` passed (Windows); the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `7fd0c72`, after at `a8be038`
 - [x] Review: approved at `a8be038` (carried from `2419398`)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `a8be038`
+- [x] CI green at `a8be038`
 
 </details>
 

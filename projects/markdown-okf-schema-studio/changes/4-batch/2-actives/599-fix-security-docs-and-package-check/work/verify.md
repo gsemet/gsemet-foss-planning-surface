@@ -176,3 +176,57 @@ Wording: Test plan: "New or changed tests (they fail on the previous code): `tes
 Wording: Test plan: "Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`" -> "Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`; requirements lint and id check passed at `767f026`"
 
 VERIFIED
+
+## Description pass, after the Wording fixes
+
+Judged SHA: `767f0267`. The posted body alone, PR 681; the findings above are unchanged.
+
+- `gh pr view 681 --json title,body,headRefOid,isDraft,baseRefName,state`: `headRefOid`
+  `767f0267b24c038e3a8ebdccc91d3d07e96bd98e` (the worktree's `HEAD`), base `main`, open, draft.
+- Renders (`gh api repos/gsemet/markdown-okf-schema-studio/pulls/681`, `body_html`): every section
+  heading, the lists, seven checked task boxes and the Mermaid block (sent to GitHub's mermaid
+  renderer, not opened in a browser). No image, so no image look.
+- Both Wording lines above are in the posted Test plan as written.
+- Matches the diff: `git diff --stat e6191726..HEAD`, 17 files, the same as audited above;
+  `git diff e6191726..HEAD -- CHANGELOG.md` adds one `## Unreleased` entry.
+- "4 failed without the check script (at fce6a26 ...)": `verifier/tests-base.log`, `4 failed`;
+  `git diff --stat fce6a264 767f0267 -- scripts test src package.json .vscodeignore justfile
+  .github` is empty.
+- "requirements lint and id check passed at 767f026", "just preflight passed":
+  `gates/preflight-767f026.log` (points 6 and 7 above).
+- "CI green at 767f026": `gh pr checks 681`, every check run passes, the real VS Code and release
+  jobs skipped.
+- "Review: approved at 767f026": `$CHANTIER log CR-599`, 13:23:30Z "move b12d39d..767f026
+  (conflict) inspector approved at 767f0267...".
+- "Verified at 767f026": `$CHANTIER log CR-599`, 13:41:37Z `verdict result=VERIFIED
+  head=767f0267...`; the full pass above.
+- Known gaps and autonomous decisions as audited above; no `**UNVERIFIED:**` claim, no `STALE`
+  mark, no `issue:` line in the CR folder.
+
+No new Wording line.
+
+VERIFIED
+
+## Second description pass, after the first Test plan line changed
+
+Judged SHA: `767f0267`. The posted body alone, PR 681; the findings above are unchanged.
+
+- `git rev-parse HEAD`, `gh pr view 681 --json headRefOid,isDraft,state`, `git ls-remote origin
+  <branch>`: all at `767f0267b24c038e3a8ebdccc91d3d07e96bd98e`; open, draft.
+- `gh pr view 681 --json body --jq .body | diff - work/pr-body.md`: the one difference is the
+  trailing blank line of the command's output.
+- Renders (`gh api repos/gsemet/markdown-okf-schema-studio/pulls/681`, `body_html`): the headings,
+  lists, seven checked task boxes and the Mermaid block. No image, so no image look.
+- "4 failed without the check script (run before the last rebase; test, script and allowlist
+  unchanged since)": `verifier/tests-base.log`, header `head fce6a264..., check script removed`,
+  `4 failed`, file time 12:36Z; the log of `$CHANTIER log CR-599` puts the last rebase after it
+  (13:15Z to 13:23Z). `git diff --stat fce6a264 767f0267 -- scripts test src package.json
+  .vscodeignore justfile .github`: empty. The claim holds.
+- The line carries its reason and names the earlier run by its place in time, not by SHA. No Wording
+  line: `fce6a26` is not in the head's history and `ship` flags a body that names it
+  (`$CHANTIER log CR-599`, 13:42:42Z); the SHA stays recorded here.
+- The rest of the body: `git diff --stat e6191726..HEAD`, the same 17 files; `gh pr checks 681`,
+  every check run passes, the real VS Code, release and gallery jobs skipped. The other claims are
+  as judged in the pass above, at the same head.
+
+VERIFIED

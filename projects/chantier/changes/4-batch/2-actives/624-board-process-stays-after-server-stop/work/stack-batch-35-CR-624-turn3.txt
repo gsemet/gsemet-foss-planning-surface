@@ -1,0 +1,9 @@
+└── (T) Task-1
+    └──  Server.serve ~\Projets\chantier.worktrees\batch-35-CR-624\.venv\Lib\site-packages\uvicorn\server.py:90
+        └──  Server._serve ~\Projets\chantier.worktrees\batch-35-CR-624\.venv\Lib\site-packages\uvicorn\server.py:109
+            └──  make_server.<locals>.Server.shutdown ~\Projets\chantier.worktrees\batch-35-CR-624\skills\chantier\scripts\cli\src\chantier\board\app.py:82
+                └──  Server.shutdown ~\Projets\chantier.worktrees\batch-35-CR-624\.venv\Lib\site-packages\uvicorn\server.py:297
+                    └──  wait_for ~\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\tasks.py:495
+                        └──  Server._wait_tasks_to_complete ~\Projets\chantier.worktrees\batch-35-CR-624\.venv\Lib\site-packages\uvicorn\server.py:329
+                            └──  Server.wait_closed ~\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\base_events.py:418
+warning: `VIRTUAL_ENV=~\scoop\persist\uv\cache\environments-v2\stop-check-4dd51fc7b6afed46` does not match the project environment path `~\Projets\chantier.worktrees\batch-35-CR-624\.venv` and will be ignored; use `--active` to target the active environment instead
