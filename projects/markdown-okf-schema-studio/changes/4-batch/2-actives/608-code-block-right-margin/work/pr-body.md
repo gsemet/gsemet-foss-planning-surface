@@ -32,7 +32,7 @@ flowchart LR
 - `src/core/preview/styles/contentBlockStyles.ts`, `src/core/directives/admonition.ts`, `tableStyles.ts`, `htmlBlockStyles.ts`, `incomingChangeStyles.ts`: colour variables so that the cover matches the background behind it.
 - `src/page/modules/revealInline.ts`: the reveal margin in a code block is at least one font size.
 - Tests: a new real-browser test, `test/page/codeBlockRightMargin.test.ts`, plus new cases in the stylesheet, Auto width and find tests, and one visual scenario.
-- Existing tests change only as follows: the Auto width test gains assertions; the find test's fake computed style also returns a font size, which the reveal now reads; the code block comfort fixture has one more block, so its counts go up by one and the scenario total goes from 562 to 563; the `test:breakout` script lists one more file; the pinned length and digest of the comment stylesheet change with two new colour lines.
+- Existing tests change only as follows: the Auto width test gains assertions; the find test's fake computed style also returns a font size, which the reveal now reads; the code block comfort fixture has one more block, so its counts go up by one and the scenario total goes from 562 to 563; the `test:breakout` script lists one more file; the pinned length and digest of the comment stylesheet change with two new colour lines, and the secret scan allowance for that digest follows.
 
 ## Impacts
 
