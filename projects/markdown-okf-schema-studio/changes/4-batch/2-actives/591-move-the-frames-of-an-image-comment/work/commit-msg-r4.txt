@@ -1,0 +1,6 @@
+docs(render): say a frame change edits the open document
+
+The guide said each change was written to the file at once, but the file
+is not saved until the user or autosave saves it.
+
+Assisted-by: Claude:Opus-5.5

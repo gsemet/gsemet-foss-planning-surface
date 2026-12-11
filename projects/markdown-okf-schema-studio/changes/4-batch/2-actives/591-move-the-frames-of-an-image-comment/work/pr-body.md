@@ -24,7 +24,7 @@ sequenceDiagram
     participant Reviewer
     participant Page as Preview page
     participant Host as Extension
-    participant File as Markdown file
+    participant File as Open Markdown document
     Reviewer->>Page: drag a frame, release
     Page->>Host: previewCommentRetarget (rank, picture, native size, frames)
     Host->>Host: check the picture, check changed or new frames
