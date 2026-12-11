@@ -505,6 +505,35 @@ def scopes(browser, board, errors) -> None:
     page.context.close()
 
 
+def forge_words(browser, board, errors) -> None:
+    say("\n== French event wording, then a GitLab project (the record's PR links turned into MR links)")
+    page = open_page(browser, board, lang="fr", errors=errors)
+    kinds = {}
+    for x in lines(page):
+        kinds.setdefault(x.split(" | ")[2][:1], x)
+    say("fr, one line per mark:", list(kinds.values()))
+    page.context.close()
+    changed = 0
+    for f in (LIVE / "projects" / "shop-api").rglob("*.json*"):
+        s = f.read_text(encoding="utf-8")
+        new = s.replace("github.com/example/shop-api/pull/", "gitlab.com/example/shop-api/-/merge_requests/")
+        if new != s:
+            f.write_text(new, encoding="utf-8", newline="\n")
+            changed += 1
+    say("files changed:", changed)
+    time.sleep(8)
+    for lang, project in (("en", "shop-api"), ("fr", "shop-api"), ("en", "*")):
+        page = open_page(browser, board, project=project, lang=lang, errors=errors)
+        got = sorted({x.split(" | ")[-1] for x in lines(page) if "\u21ea" in x})
+        say(f"{lang} {project} ship lines:", got[:3])
+        if project == "*":
+            check("All projects: a GitLab project's ship line reads (observation)", bool(got), got[:2])
+        else:
+            check(f"{lang} on a GitLab project the card says MR, not PR",
+                  bool(got) and all("MR !" in x and "PR " not in x for x in got), got[:2])
+        page.context.close()
+
+
 def main() -> None:
     only = sys.argv[1:]
     surface()
@@ -516,7 +545,7 @@ def main() -> None:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             sections = [(f.__name__, f) for f in (filtering, french, closing, many, refusal, limits,
-                                                  other_pages, scopes)]
+                                                  other_pages, scopes, forge_words)]
             if not only or "hold" in only:
                 hold_and_count(browser, board, errors, False)
                 hold_and_count(browser, board, errors, True)
