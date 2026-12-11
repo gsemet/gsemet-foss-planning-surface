@@ -77,11 +77,11 @@ Windows 11, CPython 3.15.2, Chromium (Playwright). Probes in `work/verifier/` (`
 
 - GitLab (record PR links turned into MR links): on the project, `CR-141 MR !12 pushed` / `MR !12
   poussée`; on All projects the same line reads `PR !12 pushed` (the words follow the shown
-  project's forge, none on All). The spec asks `eventLine`'s words, so not a failed claim; to
-  state in Known gaps (Wording).
+  project's forge, none on All). The spec asks `eventLine`'s words, so not a failed claim; stated
+  in the description's Known gaps.
 - Input method (`Input.imeSetComposition`, emulated): without a line, `round` commits; a line
   arriving mid-composition empties the field's uncommitted `ro` (the redraw replaces the field).
-  No real input method tried. To state in Known gaps (Wording).
+  No real input method tried. Stated in the description's Known gaps.
 - Not the CR's: a board sometimes does not exit after `server.stop` (port closed, process stays),
   4 of 5 at base `2b2a9bc`, 3 of 5 at head: `work/verifier/server-stop-hang.md`. Worth an inbox item.
 
@@ -95,25 +95,25 @@ Windows 11, CPython 3.15.2, Chromium (Playwright). Probes in `work/verifier/` (`
   card; after shows it, with the note line `chief-of-staff CR-145 note · the user: the express
   date must not promise Sunday`. The PR's two docs pictures opened: same, pass.
 
-## PR description (PR 644, head `20e09d6`, draft)
+## PR description (PR 644 as posted, head `20e09d6`, draft): description pass
 
-`gh pr view 644`: body equal to `work/pr-body.md`; renders; matches the diff; no invented or
-dropped decision; no issue ticket. Nothing refuses it. To attach in Deliverables, captioned
-before `2b2a9bc`, after `20e09d6`: `inbox-pc`, `inbox-phone`, `inbox-all-pc`, `inbox-all-phone`
-pairs; after only: `new-lines-pc`, `new-lines-phone`.
+No behaviour probe rerun.
 
-Wording: Known gaps: "**UNVERIFIED:** the HTTP long-poll link, a socket reconnect, a batch closing with the page open, more than 15 projects, the French and GitLab wording, and typing with an input method." -> "**UNVERIFIED:** typing with a real input method (only Chromium's emulated composition was tried)."
-Wording: Known gaps: "" -> "- On All projects, a GitLab project's pushed line reads \"PR !n\", where the project's own page reads \"MR !n\"."
-Wording: Known gaps: "" -> "- A line that arrives while an input method is composing drops the filter's uncommitted characters (seen with an emulated composition)."
-Wording: Test plan: "- [ ] Evidence: before and after" -> "- [x] Evidence: before at `2b2a9bc`, after at `20e09d6`"
-Wording: Test plan: "- [ ] Verified" -> "- [x] Verified at `20e09d6`"
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green at `20e09d6`"
-
-## Probe processes
-
-The probe boards were children of foreground probe scripts, not host background tasks. All are
-ended (`server.stop`, or `taskkill /PID <own launcher> /T /F` for those that stayed); no
-`serve` process of the head or base worktree remains. The base worktree and `work/scratch/` files
-are removed; the CR's worktree is clean.
+- Head: `gh pr view 644 --json headRefOid` -> `20e09d60b6152013dc374083c6e1fb53b607a977`, equal to
+  `git rev-parse HEAD`; `gh pr checks 644` -> 8 pass.
+- Renders: the forge's `body_html` shows the sections, both tables, the task list and the Details
+  fold; the 10 image links answer 200.
+- Images: the 10 downloaded have the same SHA-256 as `work/verifier/evidence/` (`before/` 4,
+  `after/` 4 pairs' halves and the two `new-lines-*`); each opened again: no username, no home
+  folder (only the demo's `/home/demo/...`). The downloads are removed.
+- Matches the diff (`git diff origin/main...HEAD`, 15 files): every claimed change is there, none
+  delivered is left out. Facts have their proof above. The Known gaps include the one
+  `UNVERIFIED` claim and the GitLab and input-method findings.
+- Checked boxes: tests (above), local gate (gate log), evidence (`before-after.md`), Review (`log
+  CR-620`: `r2 inspector approved at 2b2a9bc7...`, `r2 approved at 2b2a9bc, committed as
+  20e09d60`), Verified (`verdict result=VERIFIED head=20e09d6...`), CI (8 pass).
+- Decisions: the Human one is the spec's D2; the Autonomous ones match `work/coder/r1.md` and the
+  diff. No `issue:` line in the CR folder, so no ticket.
+- The six Wording lines of the pass before the post are applied in the posted body. No new one.
 
 VERIFIED
