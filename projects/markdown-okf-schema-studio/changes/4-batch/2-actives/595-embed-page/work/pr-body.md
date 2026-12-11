@@ -27,7 +27,7 @@ Sizes of the asset modules, as printed by the new Chromium test (bytes, gzip):
 
 | asset | bytes | gzip |
 | --- | --- | --- |
-| runtime | 573913 | 188471 |
+| runtime | 577884 | 189471 |
 | styles | 240153 | 41816 |
 | katex | 368894 | 264108 |
 | mermaid | 5564639 | 1608611 |
@@ -62,6 +62,8 @@ Grade: 2. The builders and the draw.io prologue are shared with the VS Code page
 - The new SwRS are `proposed`, as the project guideline says, not "draft".
 - A missing asset shows what each kind shows today: Excalidraw and draw.io show "renderer is not available", Mermaid, PlantUML and Vega keep their source, KaTeX leaves the formula unstyled.
 - The inlined engines are placed after the runtime: inline scripts cannot defer, and an engine running first would miss the runtime's listener.
+- The token sets sit in their own nonce `<style>` element written in inline mode, not in `preview.css`, so the VS Code page and the export are unchanged; the theme kinds high contrast and high contrast light map to dark and light; the theme element and body theme class are left out of the content-patch shell key.
+- The Chromium tests build the asset modules in a temporary folder from the sources at the head under test, rather than reading a possibly stale `out/embed/page/`.
 - The Chromium tests allow the known `style-src` inline violations for Mermaid and PlantUML only (they also occur under VS Code's policy); no other engine may report one.
 
 ## Known gaps
@@ -74,9 +76,9 @@ Grade: 2. The builders and the draw.io prologue are shared with the VS Code page
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): frame transport, assembler and inline builders, draw.io prologue, `.vscodeignore` contract, visual scope, and the Chromium sandboxed-frame test (added to `test:breakout`)
-- [ ] Requirements: four SwRS added, markers in code and tests, `just requirements-update` run
+- [ ] Requirements: six SwRS added, markers in code and tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [ ] Local gates:
+- [ ] Local gates: `tsc`, the unit tests of the touched areas and the full unit glob (6455 pass, 0 fail), the three standalone Chromium test files with Chromium required (13 of 13), `just requirements-lint`, `just check`
 - [ ] Review
 - [ ] CI green
 
