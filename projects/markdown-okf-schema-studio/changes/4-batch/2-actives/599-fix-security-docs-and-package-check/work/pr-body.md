@@ -49,6 +49,8 @@ Grade: 2 (shared packaging and release step; revert is possible but needs checks
 - `SECURITY.md` says a PlantUML diagram is allowed no address, but the process inherits the extension host's environment, so a `PLANTUML_ALLOWLIST_URL` set there would reach PlantUML. Not tried against a real PlantUML.
 - `SECURITY.md` says an installed PlantUML runs under the `ALLOWLIST` profile; a `plantuml` command from `PATH` gets it through its environment only, so only a recent PlantUML honours it.
 - No test or requirement checks that the extension host makes no network request, so the evidence document claims this for the page only.
+- No test or requirement proves that the PlantUML process inherits the extension host's whole environment, so the evidence document does not state it, although it does.
+- For a file outside any workspace, PlantUML runs in and allows the folder of the document, where the requirement and the evidence document say "workspace folder".
 
 ## Test plan
 
