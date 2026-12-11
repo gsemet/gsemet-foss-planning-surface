@@ -44,7 +44,8 @@ Known gaps:
 
 - Frames cannot be drawn by touch; a mouse or a pen is needed.
 - The frames come after the page content in the Tab order.
-- A comment on a footnote whose whole content is a picture is refused ("The comment cannot be placed here.").
+- A picture that begins its line of a footnote takes no frame.
+- A drag started in about the first second of a preview, while the toolbar hint is shown, can place the frame lower than pressed or draw none.
 - Frames of a saved comment cannot be moved, resized or removed yet.
 
 ## Blast radius
