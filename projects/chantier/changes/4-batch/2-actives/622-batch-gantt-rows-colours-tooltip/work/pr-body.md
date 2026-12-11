@@ -28,6 +28,7 @@ Grade: 1
 
 - **UNVERIFIED:** the tooltip, row and PR clicks, the phone size, the French words, a bar with no lane and the PR link's colour were not checked in a browser.
 - The bar parts take no keyboard focus: the row stays the keyboard's reading of a change.
+- In a narrow row a long state word is cut with an ellipsis; its full text is a hover title, which a touch screen does not show.
 - `docs/web-board/batch-gantt-pc.png` still shows the previous Gantt; the board pictures are retaken before a release.
 
 <details>
