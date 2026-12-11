@@ -8,3 +8,5 @@ Short name: `cost-shares`
 4. cost-shares-Q4: **Where.** The cost receipt, the top of the Costs page, and the Home. Not the Batch page.
 
 Settled by the Chief of Staff (not asked): colours (a rising share is overhead, red; falling, green); with no previous closed batch, or a share that cannot be told, no trend is shown and a share not measured says "not measured", never 0; the layout.
+- Destination: running (paused) batch batch-35, after phone-views and costs-badge (cost-shares, grilled-enough: B).
+Spec critic: yes (the Driver roles must be told apart from the record; a wrong share would mislead).

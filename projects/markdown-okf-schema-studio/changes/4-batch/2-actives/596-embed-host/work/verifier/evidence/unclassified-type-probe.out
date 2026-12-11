@@ -1,0 +1,2 @@
+before: every registered type is classified: pass
+after adding an unclassified type: FAIL as intended: one class per validator

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Writing skill: always write radio groups with list markers",
+  "summary": "Spec final: Radio groups section with one example and Common mistakes, reworded Choices row, Taste pointer, user's open-examples sentence as written; limit raised to 180 (test, SwRS, guideline); 100-column test on the new section; docs commit, no CHANGELOG. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f8401478753a810d0946e37ce247b26e5c48bd000053ac802a9654575c58b2ff",
+    "02-answers.md": "155b07894eb494094a326e8a3ab66a05d2b143eb501ba70068b82c851a792eb2",
+    "03-change-spec.md": "83506dd4b67a656cc071c07b20cb6d18741be0078e8c8dfe6ccb429756afac22",
+    "intake/request.md": "f2e69e3d53374ac7933712e957aa22a7192de247ad796a90f892ebb73bbf3180"
+  },
+  "summarized": "2026-12-11T22:55:42Z"
+}
