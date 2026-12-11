@@ -48,6 +48,8 @@ Grade: 2. Shared session and protocol code changes; the VS Code host always sets
 ## Known gaps
 
 - Only Chromium is proven; Firefox and Safari are not claimed.
+- The Chromium host tests skip with a message in `just check` and `just preflight` when `out/embed/host/` is not built; they run in the `visual` jobs.
+- The image-drawing entry is not marked unavailable in `readonly`; the session refuses its writes.
 - **UNVERIFIED:** the CI-only jobs (integration, acceptance, perf, stress) were not run locally on Windows.
 
 <details>
@@ -55,14 +57,14 @@ Grade: 2. Shared session and protocol code changes; the VS Code host always sets
 
 ## Human decisions
 
-Three modes replace a read-only flag; `.comments.json` threads are not shown; a mode change or `dispose` during an edit writes the typed text first and rejects if the page does not answer; `setText` clears the undo history; the API is experimental.
+Three modes replace a read-only flag; `.comments.json` threads are not shown; a mode change or `dispose` during an edit writes the typed text first and rejects if the page does not answer; `setText` clears the undo history; the API is experimental; preferences are kept in the host page's `localStorage`; Ctrl/Cmd+S writes the open block then hands the key back.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: new StRS and SwRS, markers in code and tests, `just requirements-update` run
 - [ ] Changelog: no user-facing line; the feature is announced by the package part
-- [ ] Local gates: `just check`, `just requirements-lint`, Chromium tests, `just preflight` static and security stages (coder report)
+- [ ] Local gates: `just check`, `just requirements-lint`, Chromium tests, `just preflight` static and security stages, 10 Chromium tests
 - [ ] Review
 - [ ] CI green
 
