@@ -1,0 +1,9 @@
+feat(render): comment on frames drawn on an image
+
+A reviewer can drag one or several frames on a picture in the preview and
+comment on them, so that a remark names the exact part of a screenshot. The
+frames are drawn over the unchanged picture and kept in the Markdown file,
+in the picture's own pixels, SVG pictures included. A picture that is no
+longer there keeps its comment, with a "Target not found" mention.
+
+Assisted-by: Claude:Sonnet-5.5

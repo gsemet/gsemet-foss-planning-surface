@@ -42,7 +42,7 @@ Screenshots are added before this pull request is marked ready.
 
 Known gaps:
 
-- Frames cannot be drawn by touch; a mouse or a pen is needed.
+- Frames are drawn with a mouse or a pen only, not by touch or keyboard.
 - The frames come after the page content in the Tab order.
 - A picture that begins its line of a footnote takes no frame.
 - A drag started in about the first second of a preview, while the toolbar hint is shown, can place the frame lower than pressed or draw none.
@@ -52,7 +52,7 @@ Known gaps:
 
 - **2**: several features or shared code; revert is possible but needs checks or follow-ups.
 
-Grade: 2. The comment format, the preview's pointer handling and the review script change. After a revert, a thread with frames written by this version shows as orphaned and is not rewritten.
+Grade: 2. The preview's pointer handling and the review script change, and the comment format only gains an element, so existing files read as before. After a revert, a thread with frames written by this version shows as orphaned and is not rewritten.
 
 ## Autonomous decisions
 
@@ -64,6 +64,7 @@ Grade: 2. The comment format, the preview's pointer handling and the review scri
 - An inline SVG picture is found by its position among the pictures, with no address, and its frames are measured from the top-left of its `viewBox`.
 - A comment with frames marks nothing else between its markers; frames can also be drawn in edit mode, and where the markers must widen to the whole block.
 - The review skill lists the frames and keeps them on reply, as it does for a code passage.
+- Pictures inside containers (`<details>`, tabs, sections) carry two invisible line attributes in the preview, removed from the export, so that their frames can be saved.
 
 ## Approved requirements changed
 
