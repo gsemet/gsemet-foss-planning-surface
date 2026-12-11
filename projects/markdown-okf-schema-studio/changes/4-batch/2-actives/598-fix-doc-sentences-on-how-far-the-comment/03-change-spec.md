@@ -82,7 +82,8 @@ which the general wording still covers.
   change to "a selection in the term or in the first paragraph of a definition that display math
   (`$$`) follows with no blank line copies the whole definition list", in substance: "in a
   definition list where display math (`$$`) follows the first paragraph of a definition with no
-  blank line, a selection in that list can copy the whole list."
+  blank line, a selection in that list copies the whole list." Both files use the same modality,
+  "copies", as the intake states the limit (not "can copy").
 
 The tight-list copy limit of the same S2 scenario and of `settings.md` is not part of this change.
 
@@ -100,7 +101,7 @@ The tight-list copy limit of the same S2 scenario and of `settings.md` is not pa
 
 - One commit, type `docs` with no scope (scopes are for `feat` and `fix` only), per
   `.agents/guidelines/git-commit-message.guidelines.md`, for example
-  `docs: say how far a comment highlight can widen in four known limits`.
+  `docs: say how far a comment highlight or a copy can widen`.
 - No `CHANGELOG.md` line: the CHANGELOG line is for `feat` and `fix` pull requests
   (`.agents/guidelines/pull-request.guidelines.md`, "CHANGELOG line").
 - The writing skill change is wording of a known limit, not a rendered syntax: no other file of
@@ -120,7 +121,7 @@ The tight-list copy limit of the same S2 scenario and of `settings.md` is not pa
 
 Read at the head under test, not from a copy:
 
-- E1. `git grep -n -i -e "highlighted alone" -e "item above it" -e "starts at the heading" -e "item from its heading" -e "term or in the first paragraph" -e "term or in that paragraph" -- docs requirements skills`
+- E1. `git grep -n -i -e "highlighted alone" -e "item above it" -e "highlight starts at the heading" -e "item from its heading" -e "term or in the first paragraph" -e "term or in that paragraph" -- docs requirements skills`
   prints nothing.
 - E2. `git diff origin/main --stat` lists only `docs/user/review-comments.md`, `docs/user/settings.md`,
   `requirements/tiers/swrs/review-annotations/SwRS-MDOKFSTUDIO-REVIEW-226.md`,
