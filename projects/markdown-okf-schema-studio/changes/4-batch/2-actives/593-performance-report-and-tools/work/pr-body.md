@@ -74,8 +74,8 @@ git diff -U0 origin/main...HEAD | grep -E '^\+' | grep -nE '[A-Za-z]:[\\/]Users[
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS-MDOKFSTUDIO-CORE-101 added, SwRS-MDOKFSTUDIO-TRUST-092 updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [ ] Local gates at `279317d`: `just check` and `just requirements-ids-check` passed; `just preflight` not run yet
+- [x] Review: approved at `279317d`
 - [ ] CI green
 
 ## Internal references
