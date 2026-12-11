@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 import threading
 import time
 
@@ -216,6 +217,7 @@ def limits(browser, board, errors) -> None:
         for i in range(45):
             f.write(json.dumps({"t": f"2026-06-18T11:{i:02d}:00Z", "actor": "driver", "kind": "note",
                                 "cr": "CR-144", "note": f"CAP-{i:02d}"}) + "\n")
+    time.sleep(8)
     page = open_page(browser, board, phone=True, errors=errors)
     got = lines(page)
     check("a fresh page shows the last 40 record events", len(got) == 40
@@ -445,6 +447,7 @@ def other_pages(browser, board, errors) -> None:
     say("\n== the redraw on another page (a number input, a text area)")
     page = open_page(browser, board, errors=errors)
     page.locator('button[data-view="config"]').locator("visible=true").first.click()
+    page.locator('[data-tab="limits"]').locator("visible=true").first.click()
     page.wait_for_selector('input[type="number"]')
     page.locator('input[type="number"]').first.focus()
     before = len(errors)
@@ -460,6 +463,7 @@ def other_pages(browser, board, errors) -> None:
 
 
 def main() -> None:
+    only = sys.argv[1:]
     surface()
     SHOTS.mkdir(parents=True, exist_ok=True)
     board = Board()
@@ -468,15 +472,14 @@ def main() -> None:
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            hold_and_count(browser, board, errors, False)
-            hold_and_count(browser, board, errors, True)
-            filtering(browser, board, errors)
-            french(browser, board, errors)
-            closing(browser, board, errors)
-            many(browser, board, errors)
-            refusal(browser, board, errors)
-            limits(browser, board, errors)
-            other_pages(browser, board, errors)
+            sections = [(f.__name__, f) for f in (filtering, french, closing, many, refusal, limits,
+                                                  other_pages)]
+            if not only or "hold" in only:
+                hold_and_count(browser, board, errors, False)
+                hold_and_count(browser, board, errors, True)
+            for name, section in sections:
+                if not only or name in only:
+                    section(browser, board, errors)
             check("no page error in the whole run", not errors, errors)
             browser.close()
     finally:
