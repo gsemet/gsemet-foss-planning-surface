@@ -1,0 +1,9 @@
+feat(render): move, resize and remove the frames of an image comment
+
+A reviewer can correct the frames of a saved image comment while its popover
+is open: drag a frame or one of its grips, remove one, or draw more. A comment
+on a whole picture can be narrowed to frames, and one whose picture is no
+longer found takes a new one. Only the thread's target changes in the file,
+as one undo step.
+
+Assisted-by: Claude:Sonnet-5.5
