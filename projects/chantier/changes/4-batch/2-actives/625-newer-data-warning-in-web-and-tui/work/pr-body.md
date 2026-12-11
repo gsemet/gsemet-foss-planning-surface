@@ -65,12 +65,12 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
-- [ ] Evidence
-- [ ] Review
-- [ ] Verified
-- [ ] CI green
+- [x] New tests in `tests/test_newer_data.py` (they fail on the previous code)
+- [x] Local gates at `0d41fc7`: `just scenario` passed
+- [ ] Evidence: before at `6a0e121`, after at `0d41fc7`
+- [x] Review: approved at `0d41fc7` (carried from `d9d8f9d`)
+- [ ] Verified at `0d41fc7`
+- [ ] CI green at `0d41fc7`
 
 </details>
 
