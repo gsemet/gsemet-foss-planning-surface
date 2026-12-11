@@ -1,37 +1,70 @@
 ## Summary
 
-A web application can show and edit one Markdown file with the Studio, text in and changes out, without VS Code. This part adds the session-side foundation: three modes (`readonly`, `limited`, `readwrite`) enforced by the session, and the protocol messages a browser host needs. The browser host and `createStudio` follow in later commits of this pull request.
+A web application can now show and edit one Markdown file with the Studio, text in and changes out, without VS Code. This part delivers the browser host (`src/host-web/`), the public `createStudio(container, options)` API, and three modes (`readonly`, `limited`, `readwrite`) that the session enforces. The VS Code extension behaves as before.
 
 ## Deliverables
 
-- A mode edit policy on the preview session, set by the host. The VS Code host always sets `readwrite`, so the extension behaves as today.
-- One table in the page-message gate classifying every page-to-host message as no write, reading-mode write or edit-mode message; a unit test fails on any unclassified type.
-- New protocol messages with validators (mode change, notices, confirmations, file picker, key hand-back, asset failure).
-- The Edit button is absent in `limited` and `readonly`; the stored edit mode is neither read nor written there.
-- A `src/host-web/` layer boundary in the dependency rules, with no exception entry.
+```mermaid
+flowchart LR
+  App[Web application] -->|createStudio| API[host-web/index.ts]
+  API -->|dynamic import| Web[webStudio + web host]
+  Web --> Session[PreviewSession + mode gate]
+  Web -->|srcdoc, sandbox=allow-scripts| Frame[Studio page]
+  Frame -->|page messages| Gate{mode gate table}
+  Gate --> Session
+  Web --> Files[application files: read, list, url, find]
+  Web --> Worker[shared render worker]
+```
+
+| Mode | Edit button | Reading-mode writes (checkbox, comments) | Undo/redo |
+| --- | --- | --- | --- |
+| `readwrite` | shown | yes | yes |
+| `limited` | absent | yes | yes |
+| `readonly` | absent | no (refused by the session) | none |
+
+- `createStudio` with `setText`, `setTheme`, `setMode`, `refresh`, `dispose`; `onChange` after every change the Studio makes, `onOpen` for followed links, key hand-back as a synthetic `keydown`.
+- A web document store with undo and redo, a root-confined files adapter, preferences in `localStorage` with a memory fallback, in-page notices, confirmations and file picker.
+- One page-message gate table classifies every page-to-host message by mode; a unit test fails on an unclassified type.
+- One render worker shared by every instance of the window.
+- Chromium tests over `http://127.0.0.1` and a new use case, "Embed the Studio in a web application".
+
+## Changes
+
+- `src/session/`: mode edit policy, gate table, instance-targeted flush, `setMode` that writes typed text first.
+- `src/core/protocol/` and `src/page/`: new messages with validators, mode in the boot context, refused controls shown unavailable.
+- `src/host-web/`: the web host, `webStudio.ts`, thin `index.ts`.
+- `scripts/web-host-bundle.mjs`, `bundle:web-host`, browser check, test lists, visual scope paths.
+- `.dependency-cruiser.cjs` and `CONTRIBUTING.md`: the new layer. The build alias `@studio/embed-page-assets` is declared as resolvable in the hygiene rule `not-to-unresolvable`; no layer exception is added.
+- Requirements: a new StRS, new SwRS, the bench exception for the Chromium acceptance, glossary terms.
+
+## Impacts
+
+No visual change in VS Code. In a web application: the Edit button is absent in `limited` and `readonly`.
 
 ## Blast radius
 
-Grade: 2. Shared session and protocol code changes; the VS Code host sets `readwrite` and its page carries no new control. Revert is possible but the protocol additions need checking.
+Grade: 2. Shared session and protocol code changes; the VS Code host always sets `readwrite` and its page gets no new control. Revert is possible but the protocol additions need checks.
 
 ## Known gaps
 
-- **UNVERIFIED:** the browser host, `createStudio`, the bundle and the Chromium tests are not yet in this pull request.
+- Only Chromium is proven; Firefox and Safari are not claimed.
+- **UNVERIFIED:** the CI-only jobs (integration, acceptance, perf, stress) were not run locally on Windows.
 
 <details>
 <summary>Details</summary>
 
-## Changes
+## Human decisions
 
-Mode policy and gate in `src/session/`, new messages in `src/core/protocol/`, page-side handling in `src/page/`, layer rules in `.dependency-cruiser.cjs` and `CONTRIBUTING.md`.
+Three modes replace a read-only flag; `.comments.json` threads are not shown; a mode change or `dispose` during an edit writes the typed text first and rejects if the page does not answer; `setText` clears the undo history; the API is experimental.
 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: `just check` (coder report)
-- [ ] Review: approved at
-- [ ] Verified at
-- [ ] CI green at
+- [ ] Requirements: new StRS and SwRS, markers in code and tests, `just requirements-update` run
+- [ ] Changelog: no user-facing line; the feature is announced by the package part
+- [ ] Local gates: `just check`, `just requirements-lint`, Chromium tests, `just preflight` static and security stages (coder report)
+- [ ] Review
+- [ ] CI green
 
 </details>
 
