@@ -84,9 +84,9 @@ Grade: 2
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `e47ed71`: `just preflight` passed (on Windows: static and security stages),
+- [x] Local gates at `9a0b9e6`: `just preflight` passed (on Windows: static and security stages),
   `just requirements-ids-check` passed
-- [ ] Review
+- [x] Review: approved, committed as `9a0b9e6`
 - [ ] Verified
 - [ ] CI green
 
