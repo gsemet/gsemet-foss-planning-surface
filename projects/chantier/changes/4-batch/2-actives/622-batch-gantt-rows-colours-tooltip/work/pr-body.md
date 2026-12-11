@@ -21,9 +21,13 @@ Grade: 1
 - A started change with no lane on the Timeline gets a neutral ink, never a state colour.
 - The end mark's tooltip shows the change, the end state and the end time, with no duration: the bar's segments carry it.
 - The tooltip lives in its own module, because the Gantt module passed the linter's file size limit.
+- The end mark and the "not started" cross keep their state colours, since they are markers and not bars.
+- The tooltip opens on hover and on tap, with no keyboard focus on bar parts.
 
 ## Known gaps
 
+- **UNVERIFIED:** not yet checked in a browser.
+- A source comment on the page's legend still says the Gantt's segments use the state colours.
 - The bar parts take no keyboard focus: the row stays the keyboard's reading of a change.
 - `docs/web-board/batch-gantt-pc.png` still shows the previous Gantt; the board pictures are retaken before a release.
 
@@ -41,7 +45,6 @@ Grade: 1
 
 - Row layout: line 1 identifier, state badge, pull request; line 2 the title on the full width.
 - Bar colours by agent, as on the Timeline.
-- The tooltip opens on hover and on tap; no keyboard focus on bar parts.
 
 ## Impacts
 
