@@ -1,0 +1,6 @@
+docs: say how far a comment highlight or a copy can widen
+
+Readers now learn that some page selections can highlight, or copy, more
+than the passage they selected, up to the whole block around it.
+
+Assisted-by: Claude:Sonnet-5.5
