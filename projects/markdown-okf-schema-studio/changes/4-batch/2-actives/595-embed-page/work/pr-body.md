@@ -78,7 +78,7 @@ Grade: 2. The builders and the draw.io prologue are shared with the VS Code page
 - [ ] New or changed tests (they fail on the previous code): frame transport, assembler and inline builders, draw.io prologue, `.vscodeignore` contract, visual scope, and the Chromium sandboxed-frame test (added to `test:breakout`)
 - [ ] Requirements: six SwRS added, markers in code and tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [ ] Local gates: `tsc`, the unit tests of the touched areas and the full unit glob (6455 pass, 0 fail), the three standalone Chromium test files with Chromium required (13 of 13), `just requirements-lint`, `just check`
+- [x] Local gates at `f959e14`: `just check` passed; earlier at the same tree: `tsc`, the unit tests of the touched areas and the full unit glob (6455 pass, 0 fail), the three standalone Chromium test files with Chromium required (13 of 13), `just requirements-lint`, `just check`
 - [ ] Review
 - [ ] CI green
 
