@@ -1,0 +1,6 @@
+build: check that the preview engine builds for a browser
+
+The repository check now fails when the preview engine or its session stops
+building for a browser.
+
+Assisted-by: Claude:Sonnet-5.5

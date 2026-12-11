@@ -1,0 +1,7 @@
+refactor: let the preview engine and session run without Node
+
+A host with no disk and no Node, such as a web application reading a remote
+server, can now supply files asynchronously and render in a web worker.
+Nothing changes in VS Code.
+
+Assisted-by: Claude:Sonnet-5.5
