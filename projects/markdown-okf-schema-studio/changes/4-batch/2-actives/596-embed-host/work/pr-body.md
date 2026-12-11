@@ -64,7 +64,7 @@ Three modes replace a read-only flag; `.comments.json` threads are not shown; a 
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: new StRS and SwRS, markers in code and tests, `just requirements-update` run
 - [ ] Changelog: no user-facing line; the feature is announced by the package part
-- [ ] Local gates: `just check`, `just requirements-lint`, Chromium tests, `just preflight` static and security stages, 10 Chromium tests
+- [ ] Local gates at `c9d7510`: `just check` passed after the rebase; earlier at the pre-rebase head, `just requirements-lint`, Chromium tests, `just preflight` static and security stages, 10 Chromium tests
 - [ ] Review
 - [ ] CI green
 
