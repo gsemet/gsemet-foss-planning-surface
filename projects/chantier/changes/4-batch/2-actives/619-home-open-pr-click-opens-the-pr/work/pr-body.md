@@ -40,6 +40,7 @@ Grade: 1
 
 ## Human decisions
 
+- A project's Home shows Project card and Open PRs, then current and earlier batches, then Recent activity and Pipeline with Last merged.
 - A click on an open PR's line of the all-projects Home opens the PR.
 - On All projects, Recent activity is on the left (wide) and Open PRs on the right (narrow).
 - The two columns keep their unequal split (7/12 and 5/12).
@@ -52,10 +53,10 @@ Users of the web board see the blocks of both Home pages in a new order.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: None: the PR's CI is the pre-push gate
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `b4629c1`: None: the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `b4629c1`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
