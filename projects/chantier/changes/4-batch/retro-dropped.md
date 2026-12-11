@@ -7,3 +7,8 @@
 - Stray script outside the worktree: once, nothing lost; the same guard gap is open in `write-guard-git-gh-and-glab-can-redirect`.
 - Impossible size target for the CR-616 page: once, one ask while the Driver kept working.
 - `forge-stack show --epoch` refused: real, but each case costs one repeated read call.
+
+## 2026-12-11: CR-619 to CR-625
+
+- `order add` printing the CRs a new specification names: happened once, no round lost, and `order after` already sets the order.
+- `watch` accepting `--batch`: real but seen once; it costs one repeated call, which the next heartbeat repairs.
