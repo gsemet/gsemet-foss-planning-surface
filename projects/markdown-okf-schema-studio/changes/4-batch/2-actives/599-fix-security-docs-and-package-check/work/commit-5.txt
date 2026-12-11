@@ -1,0 +1,6 @@
+docs: say images follow their own folder rule in Restricted Mode
+
+The security evidence no longer says a document in the home folder shows no
+image.
+
+Assisted-by: Claude:Sonnet-5.5
