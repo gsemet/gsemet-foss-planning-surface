@@ -607,7 +607,11 @@ const summary = (list: ProcessInfo[]): unknown[] =>
   list.map(({ role, pid, workingSetMB, privateMB }) => ({ role, pid, workingSetMB, privateMB }));
 
 async function session(context: Context, other: vscode.TextDocument): Promise<void> {
-  const { page, document, run } = context;
+  const { page, run } = context;
+  // VS Code disposes the model of a closed document after a while: each cycle opens it again.
+  const uri = context.document.uri;
+  const otherUri = other.uri;
+  let document = context.document;
   const cycles: unknown[] = [];
   const minutes = run.sessionMinutes ?? 10;
   const result: Record<string, unknown> = { minutes, atStart: { host: await hostMemory(), processes: summary(await tree()) }, cycles };
@@ -616,6 +620,9 @@ async function session(context: Context, other: vscode.TextDocument): Promise<vo
   for (let cycle = 0; Date.now() - started < minutes * 60_000; cycle += 1) {
     const cycleStart = Date.now();
     const before = await tree();
+    document = await vscode.workspace.openTextDocument(uri);
+    other = await vscode.workspace.openTextDocument(otherUri);
+    context.document = document;
     await openSidePreview(document);
     await settled(document);
     await live(context, 3);
@@ -653,6 +660,7 @@ async function session(context: Context, other: vscode.TextDocument): Promise<vo
   };
   result.restClosed = await rest();
   context.save();
+  document = await vscode.workspace.openTextDocument(uri);
   await openSidePreview(document);
   await settled(document);
   const webview = await webviewMemory(page, await previewFrame(page));
