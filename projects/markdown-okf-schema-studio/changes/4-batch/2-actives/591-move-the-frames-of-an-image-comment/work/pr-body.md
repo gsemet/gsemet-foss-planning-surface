@@ -96,7 +96,7 @@ Grade: 2
   `just requirements-ids-check` passed
 - [x] Review: approved, committed as `721251e`
 - [ ] Verified: not yet
-- [ ] CI green at `721251e`: pull request checks pass; the full run is not finished yet
+- [x] CI green at `721251e`: pull request checks and the full run 48730441056
 
 ## Internal references
 
