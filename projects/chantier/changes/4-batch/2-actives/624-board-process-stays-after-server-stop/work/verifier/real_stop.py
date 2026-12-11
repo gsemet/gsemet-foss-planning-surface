@@ -53,7 +53,7 @@ class Board:
         self.url = self.key = ""
         self.port = 0
         self.proc = subprocess.Popen(
-            [*CLI, "serve", "--host", "127.0.0.1", "--port", "0", "--stop-idle", *extra],
+            [*CLI, "serve", "--host", "127.0.0.1", "--port", "0", *(extra or ("--stop-idle",))],
             cwd=lib.LIVE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace",
         )
