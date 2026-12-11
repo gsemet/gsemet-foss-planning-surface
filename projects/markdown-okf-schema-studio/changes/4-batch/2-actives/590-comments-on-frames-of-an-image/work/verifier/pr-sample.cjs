@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const [tree, bodyFile, shot] = process.argv.slice(2);
 const { chromium } = require(path.join(tree, "node_modules", "playwright-core"));
-const { readThreadSource } = require(path.join(tree, "out", "src", "core", "comments", "inFileThreads"));
+const { readThreadSource } = require(path.join(tree, "out", "src", "core", "comments", "inFileSource"));
 const body = fs.readFileSync(bodyFile, "utf8").replace(/\r\n/g, "\n");
 const fence = (language) => body.match(new RegExp("```" + language + "\\n([\\s\\S]*?)\\n```"))[1];
 
