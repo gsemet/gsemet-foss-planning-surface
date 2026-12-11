@@ -1,0 +1,31 @@
+# CR-627 investigation
+
+All paths under `skills/chantier/scripts/cli/src/chantier/clients/web/` (`web/`) unless noted. Read from the worktree (base: CR-626, column collapse, already adds `cr-column.js` and the column button in `panControls`).
+
+## Map
+- Height today: `css/views/batch-views.css` top rules (`.view:has(> .batch.fill)` flex 1 1 0, `.batch.fill` flex column, `[role=tabpanel]` min-height 200px, `.vframe` flex). The page never scrolls; `.main` (>760px, sticky, `height:100dvh`, `overflow-y:auto`) or `.app` (<=760px, scroller; `.main` static) hold it. `css/shell.css` lines 1-30 and 134-150.
+- `js/views/batch.js`: `FILL_TABS`, `narrow()` = `(max-width: 1100px)` only (PR panel above the view), `render` adds `.fill`. Add the new constant `NARROW_TOUCH` in a small module (e.g. `js/views/batch-touch.js`) with the same text as the new `@media` in `batch-views.css`.
+- `.head` is sticky in `.main` (or `.app`) so it covers the view's top: on narrow touch + `.fill` set `.head { position: static }` (or `.batch.fill` marker on `.view`/`body` via `:has`) so it scrolls away.
+- Frames: `batch-timeline.js:133`, `batch-gantt.js:96`, `batch-kanban.js:44` each draw `.vframe > .vbar + box`. A shared helper `leaveBar()` (button + up arrow + `aria-label` `t('batch.view_leave')`) prepended inside `.vframe` before `.vbar`; hidden by CSS outside the query (spec says "no bar is drawn": better to render it only when `matchMedia(NARROW_TOUCH).matches`, `mount` in `batch.js` already redraws on a media change; extend that listener to the new query). Tap: scroll the scroller (`.main` above 760px, `.app` at 760px or less; find with `closest` of the first scrollable ancestor) `scrollTo({top:0, behavior})`, `auto` under `prefers-reduced-motion`.
+- Pan: `ui/pan.js` (wheel, gestures only `!('ontouchstart' in window)`), `ui/pan-drag.js` ignores touch (`pointerType === 'touch'`, so one finger already scrolls natively). Add a pinch module (e.g. `ui/pan-pinch.js`) bound from `bindPan` when `zoom` and `NARROW_TOUCH` matches: pointer events, track two pointers, `zoom.by(dist/prev, midX)`; on a second finger cancel nothing native since the box sets `touch-action: pan-x pan-y` ... caveat below. Gantt zoom `batch-gantt.js:101`, Timeline `batch-timeline-zoom.js:29`, both already `by(factor, clientX)`. Kanban passes no zoom (`bindPan(root)`), so no pinch there.
+- `js/main.js:89` resets `.main` only: also `$('.app').scrollTop = 0`. `js/core/paint.js` `scrollsOf` already keeps ancestors' scroll (`.main`, `.app`) by reference and `data-scroll` boxes: the redraw keeps both; verify with `.app`.
+- i18n: `js/i18n/en-batch.js`, `fr-batch.js` new key `batch.view_leave`. `DESIGN.md`: sections around lines 61-72 and the "Batch views" section (~418) get the whole-screen view, bar (32px), pinch, query; narrow "the page does not scroll".
+- `scripts/docs_screenshots.py`: `tab()` returns at `size != "pc"`; STEPS has no Kanban step. Add `batch-kanban` step and phone variants (scroll `.app` so the frame's top is at the top before `shot`).
+
+## Smallest change
+Under `@media (max-width:1100px) and (pointer:coarse)` and `.batch.fill`: let the page scroll (`.view:has(> .batch.fill)` `flex: none`, `.batch.fill .vframe` `height: calc(100dvh - var(--bar-height))` at <=760px and `100dvh` for 761-1100px; `scroll-snap-type: y proximity` on the scroller with `.vframe { scroll-snap-align: start }`; `.head` static; `.batch .vbar`'s box `overscroll-behavior: contain; touch-action: pan-x pan-y`; `.leave { min-height: 32px }`). Bar button in the three views, pinch in `pan.js`, `draw` reset, words, DESIGN, screenshots, tests.
+
+## Risks
+- `.main` is sticky at 100dvh and the scroller above 760px; the frame's `100dvh` must be the scroller's visible height: the `.head` removal (static) matters or the frame is `100dvh` minus nothing but a sticky head overlays; test at 1024x768.
+- Scroll-snap on `.main`/`.app` with `proximity` interacts with `prefers-reduced-motion` and with `paint.js` restoring `scrollTop` (a snap can re-settle after restore; set the restore before the snap, or check no jump on a live update).
+- `touch-action: pan-x pan-y` disables the browser pinch in the box, which is intended; but `pan-x pan-y` also blocks double-tap zoom: fine. Pointer events fire `pointercancel` if the browser takes the gesture: with `pan-x pan-y` it will take a one-finger pan and cancel its pointer; pinch (two pointers) is delivered to JS only when the start is not taken: confirm by emulation that two-finger events arrive (Chromium does send them with `pan-x pan-y`).
+- `batch.js` `narrow()` (max-width 1100px only) drives the PR panel and stays; do not conflate with `NARROW_TOUCH`. Search `1100px` and `100dvh` for other derived values: `css/views/batch.css` (PR column breakpoint), `shell.css`, `batch-views.css`.
+- The existing `test_board_pan_web.py` check that no views sheet uses `100vh`; keep it; `.tl .vbody` and `.gscroll` rely on `flex: 1 1 0`, which under a fixed-height frame still works.
+- Chromium touch emulation matches `(pointer: coarse)` only with touch on: the screenshot script already sets `has_touch` for phone, but not for a 1024px tablet.
+- Hover/tap behaviours of CR-626's button and tips must not break; the sticky `gt-labels` is inside the box and unaffected.
+
+## Questions for the user
+None.
+
+## Evidence plan
+Kind: visible UI change, touch-only. Screenshots by `just docs-screenshots-pr` (guideline `.agents/guidelines/screenshots.guidelines.md`), views `batch-timeline,batch-gantt` and the new `batch-kanban`, phone (375x812, page scrolled so the view fills the screen, bar at top) before and after, plus the pc ones unchanged. Pinch, snap, tap and drag on the bar, live-update stability, tablet 1024x768 and the desktop (no bar) are checked by the Verifier on a Playwright touch emulation (CDP touch events for the pinch), logged in the PR as text. Pytest shipped-file tests listed in the spec (media query text equal, `dvh`, `overscroll`/`touch-action`, pinch into `zoom.by`, bar button with aria-label and 32px, `main.js` reset, i18n keys, DESIGN words). Cannot be shown: a real phone (browser toolbar showing and hiding, real pinch, snap feel); the PR says "not tried on a real phone".
