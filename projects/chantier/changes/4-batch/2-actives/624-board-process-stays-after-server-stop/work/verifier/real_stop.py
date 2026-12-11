@@ -58,7 +58,7 @@ class Board:
             text=True, encoding="utf-8", errors="replace",
         )
         threading.Thread(target=self._read, daemon=True).start()
-        if not self.ready.wait(90):
+        if not self.ready.wait(200 if "--restart" in extra else 90):
             raise RuntimeError(clean("".join(x for _, x in self.out)))
 
     def _read(self) -> None:
@@ -222,9 +222,12 @@ with sync_playwright() as pw:
         status, answer = board.call("server.stop", {})
         say(f"server.stop: {status} {answer.get('data', answer)}")
     else:
-        second = Board("--restart")
-        say(f"serve --restart: the new board announced after {time.monotonic() - start:.2f} s")
-        say("".join(line for _, line in second.out[:2]).strip())
+        try:
+            second = Board("--restart")
+            say(f"serve --restart: the new board announced after {time.monotonic() - start:.2f} s")
+            say("".join(line for _, line in second.out[:2]).strip())
+        except RuntimeError as e:
+            say(f"serve --restart gave up after {time.monotonic() - start:.2f} s: {str(e).strip()[:400]}")
     try:
         code = board.proc.wait(timeout=45)
         say(f"old board process exited {code} {time.monotonic() - start:.2f} s after the stop was asked")
@@ -239,7 +242,7 @@ with sync_playwright() as pw:
     say(f"origin/main moved: {before != after}; holds the new item: {'verifier-last-cycle' in names}")
     if before != after:
         say(f"last commit on origin made {int(git('log', '-1', '--format=%ct', 'main', repo=lib.SCRATCH / 'origin.git')) - wall:.0f} s after the stop was asked: {git('log', '-1', '--format=%s', 'main', repo=lib.SCRATCH / 'origin.git')}")
-    if second is None:
+    if mode == "stop":
         record = json.loads((lib.LIVE / ".git" / "chantier" / "server.json").read_text(encoding="utf-8"))
         say(f"server.json entries after: {sorted(record)}")
         with socket.socket() as s:
@@ -248,7 +251,7 @@ with sync_playwright() as pw:
         if not stayed:  # the surface's lock is free: a new board starts and serves
             second = Board()
             say(f"a new board starts over the same surface: pid changed {pid_of() != old_pid}")
-    else:
+    elif second is not None:
         say(f"server.json names the new board: {pid_of() != old_pid}")
     ended = sorted({log[-1][1] for log in polls if log})
     say(f"the {len(polls)} long-poll clients ended on: {ended}")
