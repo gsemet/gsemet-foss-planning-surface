@@ -43,10 +43,10 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `0c14dc5`: `just scenario` passed (Windows); some units ran over their time budget, which only warns
 - [ ] Evidence
-- [ ] Review
+- [x] Review: approved at `0c14dc5` (carried from `a04ad58`)
 - [ ] Verified
 - [ ] CI green
 
