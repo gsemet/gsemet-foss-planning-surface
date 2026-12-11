@@ -49,11 +49,20 @@ Known gaps:
 
 ## Blast radius
 
-- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
 - **2**: several features or shared code; revert is possible but needs checks or follow-ups.
-- **3**: wide impact (data, formats, CI, release, public API); rollback is complex or partial.
 
 Grade: 2. The comment format, the preview's pointer handling and the review script change. After a revert, a thread with frames written by this version shows as orphaned and is not rewritten.
+
+## Autonomous decisions
+
+- Several frames can be drawn while the comment box is open; a plain click on an image inside a link still follows the link.
+- At most 20 frames per comment, each at least 8 by 8 pixels as shown, values stored with at most two decimals.
+- A picture replaced by a smaller one keeps its frames, cut to the picture; a frame wholly outside it is not drawn and the whole picture is outlined instead.
+- A drag that starts on a saved frame, with no popover open, draws a new frame.
+- A broken picture and a picture with no native size take no frame.
+- An inline SVG picture is found by its position among the pictures, with no address, and its frames are measured from the top-left of its `viewBox`.
+- A comment with frames marks nothing else between its markers; frames can also be drawn in edit mode, and where the markers must widen to the whole block.
+- The review skill lists the frames and keeps them on reply, as it does for a code passage.
 
 ## Approved requirements changed
 
