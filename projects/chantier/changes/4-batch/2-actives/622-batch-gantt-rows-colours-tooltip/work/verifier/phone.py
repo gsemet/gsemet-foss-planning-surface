@@ -133,10 +133,12 @@ with sync_playwright() as pw:
     page.wait_for_timeout(300)
     print("  ", page.evaluate(TIP))
     shoot(page, OUT / "after" / "batch-gantt-pc-tooltip.png")
+    page.locator(".gt-frame").screenshot(path=str(OUT / "after" / "batch-gantt-tooltip-frame.png"), animations="disabled")
+    print("   wrote after batch-gantt-tooltip-frame.png", page.evaluate(TIP) is not None)
     ctx.close()
 
-    print("== base (7fd0c72)")
-    for size, name in ((c.PHONE, "phone"), (c.PC, "pc")):
+    print("== base (7fd0c72)" if BASE != "-" else "== base: not rerun")
+    for size, name in ((c.PHONE, "phone"), (c.PC, "pc")) if BASE != "-" else ():
         ctx, page = c.open_page(browser, BASE, size=size)
         heights = page.eval_on_selector_all(".gt-labels [data-id]", "els => els.map(e => Math.round(e.getBoundingClientRect().height))")
         print(" ", name, "card heights", heights, "titles in svg", page.locator(".gt-svg title").count())

@@ -103,6 +103,4 @@ bound after its writer's last cycle, even with clients connected.
 
 ## Questions for the Chief of Staff
 
-1. If the hang does not reproduce at the base on this machine (the Chief of Staff did not see it
-   either), does the CR still ship the bound (2) and its test (3, 4) on the strength of CR-620's
-   Verifier evidence alone? The specification assumes yes.
+None.

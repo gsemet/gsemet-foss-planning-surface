@@ -1,175 +1,103 @@
-# CR-599 verification, full pass
+# CR-599 verification, full pass after the move
 
-Head: fce6a26415d0af9e9d182c0ce48bb4a1399c24ce
+Head: 767f0267b24c038e3a8ebdccc91d3d07e96bd98e
 
-Base: `170f3d3d7b088c82eb21a7023def3e3a4933ba70`. PR: https://github.com/gsemet/markdown-okf-schema-studio/pull/681 (draft).
+Base: `origin/main` at `e6191726c8a11194947d97a99b508c07400b9da6`. PR:
+https://github.com/gsemet/markdown-okf-schema-studio/pull/681 (draft). The remote branch is at the
+same head (`git ls-remote origin`).
 
-Runs were made in a detached worktree of the head (set up with `just dev-ci security` and
-`uv sync --group docs --group release --group requirements --inexact`, both exit 0), except where a
-claim cites the preflight log or CI. Logs are in `verifier/`.
+Previous judgment: `verify-fce6a264.md` (NOT VERIFIED: one claim). Logs of this pass are in
+`verifier/` (`*-767f026.log`).
 
-## Summary
+## The move
 
-One claim fails: the Restricted Mode section of `docs/security-evidence.md` says something false
-about images. Everything else of evidence points 1 to 7 is proven.
+Judged SHA: `767f0267`.
 
-## Failed claim: the Restricted Mode statement of the security evidence (point 2)
+`git range-diff 170f3d3d..fce6a264 e6191726..767f0267`: commits 1, 2 and 4 identical; commit 3
+differs only in the context of `requirements/tiers/log.md`; one new commit, `767f0267` (the docs
+fix). `git diff --stat fce6a264 767f0267 -- scripts test src package.json .vscodeignore justfile
+.github` is empty: the 7 files that moved are Markdown (`docs/`, `requirements/`, `skills/`).
 
-Judged SHA: `fce6a264`.
+`git diff --stat 16d38c1b 767f0267`: one line of `requirements/tiers/log.md` (the restored blank
+line). `git diff e6191726..HEAD -- requirements/tiers/log.md` adds the CR-599 entry only, apart
+from the CR-598 entry and separated from it and from CR-591 by blank lines.
 
-Command: `sed -n 73,82p docs/security-evidence.md`
+## The failed claim: the Restricted Mode bullets (point 2)
 
-```
-What the preview reads and runs is narrowed:
+Judged SHA: `767f0267`. Fixed.
 
-- includes and other resources come from the folder of the document, never below a dot-directory,
-  and none when that folder is the home folder, a folder that holds it or a file-system root
-  (SwRS-MDOKFSTUDIO-TRUST-002, `test/security/readOnlyRoot.requirements.test.ts`);
-- images also come from the workspace folder, unless that folder is broad
-  (SwRS-MDOKFSTUDIO-TRUST-091, `test/session/readOnlyImages.test.ts`);
-```
-
-The two bullets say images are among the "resources" of the first one ("images also come from the
-workspace folder"), so that a document in the home folder loads none. That is false, and the two
-requirements the bullets cite say otherwise.
-
-Command: `grep -n SHALL requirements/tiers/swrs/trust-security/SwRS-MDOKFSTUDIO-TRUST-002.md .../SwRS-MDOKFSTUDIO-TRUST-091.md`
+Command: `cat docs/security-evidence.md`
 
 ```
-TRUST-002: ... SHALL read includes and resources other than images from the folder of the document
-  only, and none of them when that folder is the home folder of the user, a folder that contains it
-  or a file-system root ... The images of such a preview are SwRS-MDOKFSTUDIO-TRUST-091.
-TRUST-091: ... the extension SHALL load it from the folder of the document, even when that folder is
-  broad, and from the workspace folder unless that is broad ... and SHALL grant the webview those
-  folders as local resource roots.
+- includes and resources other than images come from the folder of the document only, never
+  through a dot-segment below it (such as `.ssh/` or `.env`), and none when that folder is broad:
+  the home folder, a folder that holds it or a file-system root (SwRS-MDOKFSTUDIO-TRUST-002, ...)
+- images (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp` and `.svg` files) come from the folder of the
+  document, even a broad one, and from the workspace folder unless that is broad, never through a
+  dot-segment below the folder they come from (SwRS-MDOKFSTUDIO-TRUST-091, ...)
 ```
 
-Command: `node --test` on the compiled `test/session/readOnlyImages.test.ts`
-(`verifier/readonly-images-head.log`)
+Checked against the normative text of TRUST-002 and TRUST-091 and against `evaluate` in
+`src/core/security/resource-policy.ts` (lines 377 to 429: images reach all roots, other files the
+document folder only; a broad root serves only the images of the document folder; dot-segments
+are refused before and after links).
+
+Command: `node scripts/node-test.mjs unit out/test/session/readOnlyImages.test.js ...` and
+`... security out/test/security/readOnlyRoot.requirements.test.js ...`
+(`verifier/tests-767f026.log`)
 
 ```
-a restricted-reads preview of a document in the home folder shows the images of its own folder only  (pass)
-a restricted-reads preview still refuses an include in the home folder  (pass)
-tests 7, pass 7, fail 0
+a restricted-reads preview of a document in the home folder shows the images of its own folder only   (pass)
+a restricted-reads preview refuses an image outside the document folder when the workspace root is the home folder   (pass)
+a restricted-reads preview still refuses an include in the home folder   (pass)
+unit: tests 8, pass 8, fail 0 (with marketplaceReadme)
+security: tests 28, pass 28, fail 0
 ```
-
-The document therefore states a stronger restriction than the code has: from a document in the
-home folder the webview is granted that folder for images. A fix that matches both requirements:
-"includes and resources other than images come from the folder of the document, ... and none when
-that folder is the home folder, ...;" then "images come from the folder of the document, even a
-broad one, and from the workspace folder unless that is broad".
 
 ## Point 1: the four dead modules are gone and the checks pass
 
-Judged SHA: `fce6a264`.
+Judged SHA: `767f0267`.
 
-Command: `git ls-tree -r --name-only HEAD src/node-services/build test/node-services/build`
-
-```
-src/node-services/build/buildQueue.ts
-test/node-services/build/buildQueue.test.ts
-```
-
-Command: `git grep -nE "snapshotWorkspace|sourceTransforms" HEAD -- .` returned no line (exit 1).
-At the base, `git grep -nE "implements_req|tests_req" 170f3d3d -- <the four files>` returned no line
-(exit 1), and the only imports found in `src`, `test`, `scripts`, `*.json`, `*.mjs` and the
-`justfile` are inside those four files.
-
-`just check` (TypeScript, boundaries, unused exports, unit): `gates/preflight-fce6a26.log`
-
-```
-check: compile passed (11.2 s)
-check: check-boundaries passed (16.1 s)
-check: check-exports passed (3.8 s)
-check: unit passed (145.6 s)
-check: passed
-```
+`git ls-tree -r --name-only HEAD src/node-services/build test/node-services/build` gives
+`buildQueue.ts` and `buildQueue.test.ts` only; `git grep -nE "snapshotWorkspace|sourceTransforms"
+HEAD` returns no line (exit 1). `just check` (compile, boundaries, unused exports, unit):
+`gates/preflight-767f026.log` lines 10 to 42, `check: passed`.
 
 ## Point 2: the rest of the document
 
-Judged SHA: `fce6a264`. All claims other than the failed one above.
-
-Commands: extract every `test/...` path and every requirement id from
-`docs/security-evidence.md`, then `git cat-file -e HEAD:<path>` and
-`git ls-files requirements/tiers/*/<id>.md`.
+Judged SHA: `767f0267`.
 
 ```
-test files named: 26, missing: 0
-requirement ids named: 26, missing: 0
+test files named: 26, missing: 0        (git cat-file -e HEAD:<path>)
+requirement ids named: 26, missing: 0   (git ls-files requirements/tiers/*/*/<id>.md)
+git grep -nEi "sphinx|stag|spawn|isolated" HEAD -- docs/security-evidence.md   -> no line (exit 1)
+git grep -n "security-evidence" HEAD -- .                                      -> no line (exit 1)
 ```
 
-Command: `git grep -nEi "sphinx|stag|spawn|isolated" HEAD -- docs/security-evidence.md` returned no
-line (exit 1).
+`git diff e6191726..HEAD -- docs/release-evidence.md` removes only "and the source/dependency
+search recorded in `security-evidence.md`".
 
-Command: `git grep -n "security-evidence" HEAD -- .` returned no line (exit 1): nothing points at a
-section the rewrite removed. `git diff 170f3d3d..HEAD -- docs/release-evidence.md` changes one
-sentence only:
-
-```
--the focused mapping test's no-preview HTML comparison and the source/dependency search recorded
--in `security-evidence.md`.
-+the focused mapping test's no-preview HTML comparison.
-```
-
-Read against the code at the head: the CSP directives match `src/core/security/csp.ts`; the
-`limited` support and the five restricted settings match `package.json`; the PlantUML variables,
-Java lookup and restricted lookup match `src/core/render/plantUmlRenderer.ts`; no shell is used
-(`src/node-services/processRunner.ts`). The tests the document names that need a real VS Code
-window (`test/integration/untrusted-suite.ts`) were checked to exist, not run.
+The other statements of the document (CSP, sanitizer, Restricted Mode settings, PlantUML,
+package) carried from fce6a264: their lines, the code and the tests they cite are unchanged.
 
 ## Point 3: an extra entry is refused and named; nothing refused it before
 
-Judged SHA: `fce6a264`.
+Judged SHA: `767f0267`.
 
-The real VSIX of the head with one added entry, then unaltered, then a missing file
-(`uv run --no-sync python scripts/package_content_check.py --vsix <file>`,
-`verifier/refusal-altered-vsix.log`):
+`pytest test/build/test_package_content_check.py test/build/test_package_secret_scan.py`
+(`verifier/tests-767f026.log`): `15 passed`. The test file is on the `release-tests` line of the
+`justfile` (line 284), and `release-tests` passed in the preflight log.
 
-```
-package content check: unexpected entry extension/verifier-extra/draft.md
-package content check: 1 of 264 entries on no pattern of package-content-allowlist.txt
-exit=1
-package content check: 263 entries checked, all on the allowlist
-exit=0
-package content check: cannot read out\nothing.vsix: [Errno 2] No such file or directory
-exit=2
-```
-
-The real `just package` with a new file `verifier-extra/draft.md` in the worktree, removed after
-(`verifier/package-head-extra-file.log`):
-
-```
-DONE  Packaged: out/reports/package/markdown-okf-schema-studio.vsix (264 files, 13.81 MB)
-package secret scan: no finding in 264 files (223 rules)
-package content check: unexpected entry extension/verifier-extra/draft.md
-package content check: 1 of 264 entries on no pattern of package-content-allowlist.txt
-error: recipe `package` failed on line 855 with exit code 1
-```
-
-The same check refused my own two log files the first time, when they sat under `out/`
-(`verifier/package-head-own-logs-refused.log`).
-
-Tests at the head (`pytest test/build/test_package_content_check.py
-test/build/test_package_secret_scan.py`, `verifier/tests-head.log`): `15 passed`.
-`marketplaceReadme.test.ts`: `pass 1, fail 0`.
-
-They fail without the change (`verifier/tests-base.log`):
-
-```
-head, check script removed: 4 failed in 0.33s
-base 170f3d3d with the head's test files: collection error, package-content-allowlist.txt not found;
-  marketplaceReadme.test.js: fail 1 (ENOENT content-arguments.txt)
-base 170f3d3d, `just package` with verifier-extra/draft.md: 264 files, secret scan no finding, exit=0
-```
-
-The new test is on the `justfile` line (`git diff 170f3d3d..HEAD -- justfile` adds
-`test/build/test_package_content_check.py` to `release-tests`).
+Refusal on a real VSIX, and the failure without the check (4 failed; base `170f3d3d` packaged an
+extra file with exit 0): carried from fce6a264: script, allowlist, `package-extension.mjs` and
+tests unchanged (empty diff above); logs `verifier/refusal-altered-vsix.log`,
+`verifier/package-head-extra-file.log`, `verifier/tests-base.log`.
 
 ## Point 4: the shipped VSIX
 
-Judged SHA: `fce6a264`.
+Judged SHA: `767f0267`.
 
-`just package`, exit 0 (`verifier/package-head.log`; listing in `verifier/evidence/vsix-listing-head.txt`):
+`just package`, exit 0 (`verifier/package-767f026.log`):
 
 ```
 DONE  Packaged: out/reports/package/markdown-okf-schema-studio.vsix (263 files, 13.81 MB)
@@ -177,88 +105,74 @@ package secret scan: no finding in 263 files (223 rules)
 package content check: 263 entries checked, all on the allowlist
 ```
 
-`just security-scan`, exit 0 (`verifier/security-scan-head.log`):
+`just security-scan` at the head (`gates/preflight-767f026.log`, lines 189 to 322):
 
 ```
-package secret scan: no finding in 263 files (223 rules)
 package content check: 263 entries checked, all on the allowlist
-security-scan: passed for commit fce6a26415d0af9e9d182c0ce48bb4a1399c24ce (blocking findings 0, failures 0)
+security-scan: passed for commit 767f0267b24c038e3a8ebdccc91d3d07e96bd98e (blocking findings 0, failures 0)
 ```
 
 ## Point 5: the TRUST-092 tests pass unchanged
 
-Judged SHA: `fce6a264`.
+Judged SHA: `767f0267`.
 
-`git diff --stat 170f3d3d..HEAD -- test/security .vscodeignore` is empty; `builtPackage` and
-`package-contract` tests: `tests 18, pass 18, fail 0` (`verifier/tests-head.log`).
+`git diff --stat e6191726..HEAD -- test/security .vscodeignore SECURITY.md` is empty;
+`builtPackage` and `package-contract` pass (in the 28 security tests above).
 
 ## Point 6: requirements
 
-Judged SHA: `fce6a264`.
+Judged SHA: `767f0267`.
 
-`just requirements-lint`, exit 0 (`verifier/requirements-head.log`):
-
-```
-0 files would change
-main paths: 101 StRS checked, 679 SwRS citations, all valid
-```
-
-`just requirements-ids-check`, exit 0: `check-requirement-ids: passed (1 ids added, 45 refs compared)`.
-
-Markers (`grep -n "implements_req\|tests_req"`): `scripts/package_content_check.py:38` and
-`scripts/package-extension.mjs:32` carry `@implements_req SwRS-MDOKFSTUDIO-TRUST-095`;
-`test/build/test_package_content_check.py` carries `@tests_req` for S1, S2 and S3.
+`gates/preflight-767f026.log`: `check-requirement-ids: passed (1 ids added, 45 refs compared)`,
+`check: requirements-lint passed (334.8 s)`. Markers carried from fce6a264: the marked files are
+unchanged.
 
 ## Point 7: preflight
 
-Judged SHA: `fce6a264`.
+Judged SHA: `767f0267`.
 
-Gate log `gates/preflight-fce6a26.log`, first line `fce6a26415d0af9e9d182c0ce48bb4a1399c24ce`;
-`$CHANTIER handoff CR-599` shows the same head and this log as the last gate log.
+`gates/preflight-767f026.log`, first line `767f0267b24c038e3a8ebdccc91d3d07e96bd98e`, last line
+`exit=0`; run by hand (the project names no `chantier gate`, so `$CHANTIER handoff CR-599` still
+shows the older log as the last gate log and its notes record this pass).
 
 ```
 ci-static: passed
-security-scan: passed for commit fce6a26415d0af9e9d182c0ce48bb4a1399c24ce (blocking findings 0, failures 0)
+security-scan: passed for commit 767f0267b24c038e3a8ebdccc91d3d07e96bd98e (blocking findings 0, failures 0)
 ci-security: passed
 preflight: visual, viewer-graph, integration, acceptance, perf, report and gallery stages skipped on Windows; CI runs them
 ```
 
 CI at the head (`gh pr checks 681`): `static`, `static-windows`, `security`, `visual`, `visual-2`,
-`visual-3`, `visual-4`, `visual-scope`, `viewer-graph`, `report`, `checks` pass; `integration`,
-`acceptance`, `perf`, `stress` and the release jobs are skipped on a pull request.
+`visual-3`, `visual-4`, `visual-scope`, `viewer-graph`, `report`, `checks` pass; the real VS Code
+and release jobs are skipped.
 
 ## No visual change
 
-Judged SHA: `fce6a264`. No screenshot taken: `git diff --stat 170f3d3d..HEAD` (17 files) touches
-no extension behaviour. Under `src/` it only deletes the two unused modules; the rest is
-packaging, tests, requirements, documentation and the changelog.
+Judged SHA: `767f0267`. No screenshot: the CR's diff on `e6191726` (17 files) changes no extension
+behaviour; under `src/` it only deletes the two unused modules.
 
 ## PR description audit
 
-Judged SHA: `fce6a264`, the posted body read with `gh pr view 681 --json body,headRefOid`.
+Judged SHA: `767f0267`, the posted body read with `gh pr view 681 --json body,headRefOid`
+(`headRefOid` is the head).
 
-- Renders: the sections are there, one Mermaid flowchart with valid syntax, no image.
-- Matches the diff: check script and allowlist, `package-extension.mjs`, test and `justfile` line,
-  `marketplaceReadme.test.ts`, `SwRS-MDOKFSTUDIO-TRUST-095`, the document rewrite, the one
-  sentence of `release-evidence.md`, the four deleted files.
-- "Both package checks always run": `package-extension.mjs` runs both and sets
-  `process.exitCode = scan || content` (`git diff 170f3d3d..HEAD -- scripts/package-extension.mjs`).
-- "4 failed without the check script": `verifier/tests-base.log`.
-- `release-notes.md` on the allowlist: `.github/workflows/release.yml` lines 86 to 108 write and
-  read `release-notes.md`; allowlist line 18.
-- `.python-version` and `tsconfig.vscode-min.json` ship today: lines 3 and 9 of the VSIX listing.
-- Known gaps: `SECURITY.md:51-52` ("allows it no address"); `processRunner.ts:19`
-  (`{ ...process.env, ...options.env }`); `grep -c env test/node-services/processRunner.test.ts`
-  gives 0; `sessionFactory.ts:80` (document folder under restricted reads). One bullet is out of
-  date since `fce6a264` (first Wording line below; `pr-body.md` of this folder already holds the
-  new sentence, the posted body does not).
-- Review box: the record holds "r2 approved at 170f3d3, committed as aca2aad7", then "r3 inspector
-  approved at aca2aad" and the push of `fce6a264` (`$CHANTIER log CR-599`). The box names the
-  older commit (second Wording line).
-- "Local gates" and "CI green" are unchecked, to be completed after this pass with points 7 above.
+- Renders: headings, lists, check boxes and one Mermaid flowchart of valid syntax; no image.
+- Matches the diff (`git diff --stat e6191726..HEAD`): check script and allowlist,
+  `package-extension.mjs`, test and `justfile` line, `marketplaceReadme.test.ts`,
+  `SwRS-MDOKFSTUDIO-TRUST-095`, the document rewrite, one sentence of `release-evidence.md`, the
+  four deleted files, the CHANGELOG line.
+- The new known gap: `package.json` (`untrustedWorkspaces.description`) and
+  `docs/user/editing.md` name no broad-folder or dot-name exception, `docs/known-limitations.md`
+  names them for images only; `docs/security-evidence.md` states both for both.
+- The other known gaps and autonomous decisions: carried from fce6a264: `SECURITY.md`, `src/` and
+  the release workflow are unchanged. The two Wording points of that pass are fixed in the body.
+- "Local gates at 767f026": point 7. "CI green at 767f026": the check list above. "Review:
+  approved at 767f026": `$CHANTIER log CR-599`, "move b12d39d..767f026 (conflict) inspector
+  approved at 767f026...".
+- No `STALE` mark, no image.
 
-Wording: Known gaps: "For a file outside any workspace, PlantUML runs in and allows the folder of the document, where the requirement and the evidence document say "workspace folder"." -> "For a file outside any workspace, PlantUML runs in and allows the folder of the document, where the requirement says "workspace folder" and the evidence document names the folder only for a document of a workspace folder."
+Wording: Test plan: "New or changed tests (they fail on the previous code): `test/build/test_package_content_check.py`, 4 failed without the check script" -> "New or changed tests (they fail on the previous code): `test/build/test_package_content_check.py`, 4 failed without the check script (at `fce6a26`; test, script and allowlist unchanged since)"
 
-Wording: Test plan: "Review: approved, committed as `aca2aad`" -> "Review: approved, committed as `fce6a264`"
+Wording: Test plan: "Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`" -> "Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`; requirements lint and id check passed at `767f026`"
 
-NOT VERIFIED
+VERIFIED

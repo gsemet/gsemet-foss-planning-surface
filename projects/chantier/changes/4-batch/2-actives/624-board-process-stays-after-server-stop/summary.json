@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "The board's process ends within a bounded time after server.stop",
+  "summary": "Specified for batch-35: reproduce the hang first (CR-620's probe), then bound uvicorn's graceful shutdown (timeout_graceful_shutdown, new STOP_GRACE_S) so the process ends after its writer's last cycle even with pages connected; ships even if the hang does not reproduce.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "95d66cfffd2427bfeae42af51d5ccfe72f97df3f0a27c0b2dd8b6e48a7b66137",
+    "02-answers.md": "c43a08090555c990f6d04e292af4462ba27757e3a0ff319ad6b3593d67b89829",
+    "03-change-spec.md": "29ef25b3c2c46585df3ab934600093dfb90d9c66f92ae8ec7e6672d1ecad8089"
+  },
+  "summarized": "2026-12-11T13:39:49Z"
+}
