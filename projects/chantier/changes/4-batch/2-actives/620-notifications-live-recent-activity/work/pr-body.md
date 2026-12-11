@@ -9,9 +9,9 @@ The web board's Notifications page lists what needs the user, but following what
 
 ## Blast radius
 
-The web client only: the server, its API and its topics are unchanged. The one shared-code change keeps a text field's caret across the page's redraw. Roll back with a plain `git revert`.
+The web client only: the server, its API and its topics are unchanged. One change is shared by every view: the redraw now keeps a text field's caret. Roll back with a plain `git revert`.
 
-Grade: 1
+Grade: 2
 
 ## Autonomous decisions
 
