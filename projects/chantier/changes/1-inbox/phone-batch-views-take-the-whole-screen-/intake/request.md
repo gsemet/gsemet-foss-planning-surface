@@ -1,0 +1,3 @@
+# Phone: batch views take the whole screen, narrower CR column
+
+Phone: the Timeline, Gantt and Kanban views of a live batch cannot be scrolled up to take the whole viewport, so the header, figures and tabs eat the screen. Wanted: scroll the page down until the view fills the whole viewport, then pan both ways inside it and zoom with two fingers and with a zoom button, and leave the view by scrolling up from a clearly visible point. Also: on the Timeline and the Gantt, the left column takes much room; add a button to collapse it so only the CR-xxx number stays.
