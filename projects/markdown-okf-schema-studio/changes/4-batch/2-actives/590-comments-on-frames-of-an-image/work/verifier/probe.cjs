@@ -50,7 +50,7 @@ async function buildPage(name, markdown, extraFiles = {}) {
   return { pagePath, documentPath, resources: built.resources, markdown };
 }
 
-async function open(browser, built, themeId, viewport = { width: 1000, height: 900 }) {
+async function open(browser, built, themeId, viewport = { width: 1000, height: 900 }, duringHint = false) {
   const page = await browser.newPage({ viewport });
   const problems = [];
   page.on("pageerror", (e) => problems.push(String(e)));
@@ -69,7 +69,8 @@ async function open(browser, built, themeId, viewport = { width: 1000, height: 9
     document.body.classList.add(dark ? "vscode-dark" : "vscode-light");
     document.documentElement.setAttribute("data-sphinx-preview-theme", dark ? "2" : "1");
   }, { variables: theme.variables, dark: themeId === "dark" });
-  await page.waitForFunction(() => !document.querySelector("[data-sphinx-preview-toolbar-hint], [data-sphinx-preview-toolbar-animating]"));
+  if (duringHint) await page.waitForFunction(() => document.querySelector("[data-sphinx-preview-toolbar-hint]") && !document.querySelector("[data-sphinx-preview-toolbar-animating]"));
+  else await page.waitForFunction(() => !document.querySelector("[data-sphinx-preview-toolbar-hint], [data-sphinx-preview-toolbar-animating]"));
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => undefined))));
   page.problems = problems;
   await settle(page);
@@ -269,11 +270,37 @@ async function native(browser) {
   await page.close();
 }
 
+/** Log only: the same drag during the load hint of the toolbar and after it. */
+async function hint(browser) {
+  const picture = await settingsPicture(browser);
+  const built = await buildPage("hint", "![The settings page](images/settings.png)\n\n" + "Text.\n\n".repeat(30) + "", { "images/settings.png": picture });
+  for (const during of [true, false]) {
+    const page = await open(browser, built, "light", { width: 900, height: 700 }, during);
+    const loc = page.locator("img[alt=\"The settings page\"]");
+    console.log("state", during, await page.evaluate(() => ({ hint: document.documentElement.getAttribute("data-sphinx-preview-toolbar-hint"), top: document.querySelector("img").getBoundingClientRect().top, scroll: window.scrollY })));
+    const r = await loc.boundingBox();
+    await page.mouse.move(r.x + r.width * 0.2, r.y + r.height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(r.x + r.width * 0.6, r.y + r.height * 0.7, { steps: 6 });
+    await page.mouse.up();
+    await settle(page);
+    const state = await composeState(page);
+    let frame;
+    if (state.box) {
+      await page.fill("[data-okf-comment-compose-input]", "x");
+      await page.click("[data-okf-comment-compose-save]");
+      frame = await page.evaluate(() => window.__posted.filter((m) => m.type === "previewCommentCreate").at(-1).target.frames[0]);
+    }
+    console.log(during ? "drag during the hint:" : "drag after the hint:", "pressed at native y", 0.4 * 360, "box", state.box, "frame", JSON.stringify(frame), "picture top before", Math.round(r.y), "after", Math.round((await loc.boundingBox()).y));
+    await page.close();
+  }
+}
+
 (async () => {
   fs.mkdirSync(shotsDir, { recursive: true });
   const browser = await chromium.launch();
   try {
-    await { saved, draw, native }[mode](browser);
+    await { saved, draw, native, hint }[mode](browser);
   } finally {
     await browser.close();
   }
