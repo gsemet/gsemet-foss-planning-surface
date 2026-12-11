@@ -9,8 +9,8 @@ import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-WT = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-35-CR-621")
-BASE = Path("C:/Users/gaeta/Projets/chantier.worktrees/batch-35-CR-621-verifier-base")
+WT = (Path.home() / "Projets/chantier.worktrees/batch-35-CR-621")
+BASE = (Path.home() / "Projets/chantier.worktrees/batch-35-CR-621-verifier-base")
 
 spec = importlib.util.spec_from_file_location("ds", WT / "scripts" / "docs_screenshots.py")
 ds = importlib.util.module_from_spec(spec)
