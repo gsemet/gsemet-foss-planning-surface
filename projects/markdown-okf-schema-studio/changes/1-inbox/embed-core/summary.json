@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Embeddable Studio 1/4: core and session build for the browser",
+  "summary": "Grilled; specification being written for batch-14. After performance-report-and-tools.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "67bdfc5f2c5d70b09f108fddadcedc51fa13f0eb735b2b21671f0cc8e3edb045",
+    "02-answers.md": "562d8eebf2f46467bc6046fa30686e51c43c25453cb2a3e5bd5bee50bdcd946d",
+    "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
+    "intake/request.md": "3ef3f660112dc0d786bcdc3a6bbb069ed05912d73d8d5f320b14574ff98e80ce"
+  },
+  "summarized": "2026-12-11T10:19:01Z"
+}

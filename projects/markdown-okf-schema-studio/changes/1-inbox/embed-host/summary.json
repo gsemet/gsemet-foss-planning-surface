@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Embeddable Studio 3/4: web host, createStudio and three modes",
+  "summary": "Grilled; specification being written for batch-14. After embed-page.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c65ddd97a4eeb585d0b3d5191a4c53deac86f0ab491c15a5dbef1fc0cccaba38",
+    "02-answers.md": "fd42646908b1360e722f09ab28acb2dcbb68faa421b5f89aef046706801a11f3",
+    "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
+    "intake/request.md": "d19d6205e7e58dabf055b6ac919d6ea8830f9cb6382d73ee7dc0f52893868457"
+  },
+  "summarized": "2026-12-11T10:19:02Z"
+}

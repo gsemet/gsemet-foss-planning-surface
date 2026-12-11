@@ -10,3 +10,18 @@ Owner's order given with the grill request (2026-12-11): schedule right after th
 2. embed-Q2: **Issue 413.** This CR absorbs `browser-capable-host` (https://github.com/gsemet/markdown-okf-schema-studio/issues/413); the old CR is closed. The standalone harness (web-host-Q2) becomes the Vite sample application.
 3. embed-Q3: **Split.** Four stacked CRs: (1) core and session build for the browser; (2) standalone page (transport, theme, fonts, engines loaded without URL); (3) web host, `createStudio`, undo/redo; (4) package on the GitHub release and sample application under the CSP.
 4. embed-Q4: **`.comments.json` threads.** Not shown ("Non affichés"): the web application ignores the sidecar file; the API gets no write.
+
+## Series 2 (2026-12-11)
+
+5. embed-Q5: **Three modes**, not a boolean (owner, verbatim): "il faut 3 etats: - readonly pur - limited (checkbox, radiobutton, comments) => bouton edition desactivé - readwrite => bouton edition activé". This replaces `readOnly` / `setReadOnly` of the request (names free).
+6. embed-Q6: **Browsers.** Chromium (Electron, Chrome, Edge) is proved; Firefox and Safari are neither blocked nor claimed.
+7. embed-Q7: **Preferences** survive a reload: the Studio keeps them in the host page's `localStorage`, with nothing asked of the application.
+8. embed-Q8: **Support level.** Experimental, published with every release, same version number as the extension; the API may change between releases, breaks noted in the release notes.
+
+## Series 3 (2026-12-11)
+
+9. embed-Q9: **Limited mode** is VS Code's reading (preview) mode without the edit button: checkboxes, radio buttons, comments and every other write gesture reading mode already offers.
+
+10. embed-Q10: **Enough grilled.** Specify, for the running batch ("Batch en cours (batch-14)").
+
+Destination: running batch batch-14.
