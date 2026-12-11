@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Costs: orchestration and Chief of Staff shares, with their trend",
+  "summary": "Specified: orchestration share (Foreman or direct steering + CR, release, stack Drivers; roles.yaml data) and Chief of Staff outside-budget share, floors as at least, trend vs previous closed batch (none in batch-35), on receipt, Costs top, Home. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "144ef839f57cdce26b29f5ae7e87bd4db546ad0e644dd11323b917b06f2e6c9f",
+    "02-answers.md": "1a3e5cd3bf41344fada7d8f519e17d38e92cf40891efdca01f1e4c3b20604482",
+    "03-change-spec.md": "e151bbe9270a5e3832ac37da8dcc00a37d7e9d29e346b4e4c1e8b16823f48893",
+    "intake/request.md": "7b71ed22df3146267adb062c0f2ee473c815ac71ae0cb4b66ee5595a2615ebe2"
+  },
+  "summarized": "2026-12-11T23:05:08Z"
+}
