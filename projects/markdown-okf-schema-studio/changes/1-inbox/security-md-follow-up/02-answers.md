@@ -14,3 +14,7 @@
 
 - This CR runs after CR-605. If an inherited PLANTUML_ALLOWLIST_URL still reaches PlantUML then, the CR makes the small change itself (the renderer drops or overrides it).
 - The no-network build test covers the code that runs in the extension only; the preview page is bounded by its Content Security Policy, already tested.
+
+## Answer of the user (2026-12-11)
+
+- A new StRS in trust-security carries the no-network promise; approved text: "The extension collects no data and makes no network call of its own."
