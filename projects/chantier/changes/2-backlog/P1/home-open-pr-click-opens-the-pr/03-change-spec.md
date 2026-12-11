@@ -31,7 +31,7 @@ After:
 - The CR's number on this line opens nothing of its own: the CR belongs to another project, whose
   folder this page does not open (as the all-projects History, `DESIGN.md` "History").
 - A line whose PR has no web address keeps today's behaviour: a `div.x[data-project]` that opens
-  the project (see question Q2).
+  the project (the Chief of Staff's ruling, `02-answers.md`).
 - `mount` keeps a click on a link from reaching a `[data-project]` element (today
   `a.prlink`, which the projects table's CR links still use); the new `a.x` lines need no handler
   of their own. The keyboard: the link is focusable as any link; Enter opens it.
@@ -94,7 +94,12 @@ After, under the tiles, three rows of the same 12-column grid, left 7/12 (`.wide
   (Open PRs) is still drawn; the grid's auto-placement may then put it on the left: accepted, as
   today's page has the same case.
 - On a phone the grid is one column, as today, in the reading order above: Project card, Open
-  PRs, Current batch, Earlier batches, Recent activity, Pipeline and Last merged (see question Q1).
+  PRs, Current batch, Earlier batches, Recent activity, Pipeline and Last merged (home-Q3): Open
+  PRs and Earlier batches come up and Current batch goes down compared with today; no phone-only
+  order rule.
+- The rows stay aligned (home-Q2): each row of the grid takes its taller block's height, so a long
+  Open PRs list leaves a blank under the Project card before Current batch; accepted, the columns
+  do not flow on their own.
 - `css/views/home.css`'s header comment names the new order.
 
 ### 4. `DESIGN.md`
@@ -120,6 +125,11 @@ After, under the tiles, three rows of the same 12-column grid, left 7/12 (`.wide
   (ask tool).
 - home-Q1 (2026-12-11): grilled enough; specified for the running batch, batch-35. No spec critic
   (layout and one click, one area).
+- home-Q2 (2026-12-11): on a project's Home, the rows stay aligned; the blank beside a long Open
+  PRs list is accepted.
+- home-Q3 (2026-12-11): on a phone, the blocks follow the new reading order.
+- An all-projects open PR line with no web address keeps today's behaviour, opening the project
+  (settled by the Chief of Staff as an implementation detail, `02-answers.md`).
 
 ## Out of scope
 
@@ -158,13 +168,4 @@ After, under the tiles, three rows of the same 12-column grid, left 7/12 (`.wide
 
 ## Questions for the Chief of Staff
 
-- Q1. On a phone, the blocks follow the new reading order (Project card, Open PRs, Current batch,
-  Earlier batches, Recent activity, Pipeline), so Open PRs and Earlier batches come up and Current
-  batch goes down compared with today. Keep that, or keep today's phone order (which needs a
-  phone-only order rule in `home.css`)?
-- Q2. On the all-projects Home, an open PR line with no web address (a PR recorded as a local
-  number): keep it opening the project, as today, or make it open nothing, as on a project's Home?
-- Q3. On a project's Home, a long Open PRs list beside the short Project card leaves a blank under
-  the Project card before Current batch (each row of the grid takes its taller block's height).
-  Accept it, as the owner's table reads, or let each column flow on its own (two stacked columns
-  instead of three rows)?
+None: the three open points are settled in `02-answers.md`.

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Home pages: a PR click opens the PR; new layout of both Homes",
-  "summary": "Specified for batch-35: an all-projects Open PRs line becomes one link to the PR; Project card on top there, Activity left 7/12, PRs right 5/12; project Home in three rows (Project|PRs, Batch|Earlier, Activity|Pipeline). 3 open questions.",
+  "summary": "Specified for batch-35: an all-projects Open PRs line becomes one link to the PR; Project card on top there, Activity left 7/12, PRs right 5/12; project Home in three aligned rows (Project|PRs, Batch|Earlier, Activity|Pipeline), phone in that order. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6e8fcb520068ae8b4792a949a0f6abd0d8662b7b944d15182a781fc9b78239a7",
-    "02-answers.md": "3fdd92c83e2595a271988024549cb1024a023d2177ac2007a77ee43591364166",
-    "03-change-spec.md": "a27ef8666f1df87d194931adf49620206962c0c990e3779b26246508d9f1628e",
+    "02-answers.md": "1d7548a416cd86a94b21441dda9b770fc7dbb1c360a7e0f006f51632ee576ef3",
+    "03-change-spec.md": "d2e8e813af26508a309dd98cacb29fc3bbbaee7352801abd9be7d4dd1d37e485",
     "intake/request.md": "8debddc5a6ed7c792a39908165a93bfb036184eb17c203cd5d3e07463250e752"
   },
-  "summarized": "2026-12-11T06:25:03Z"
+  "summarized": "2026-12-11T06:27:59Z"
 }

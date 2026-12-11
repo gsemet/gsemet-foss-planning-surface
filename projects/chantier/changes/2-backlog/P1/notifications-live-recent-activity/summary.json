@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Notifications: a live Recent activity card, like the TUI's Flow",
+  "summary": "Specified for batch-35: under Notifications, a live card of the current batch's record events and journal lines (time, project, who, event with note text), per project or all projects, with a filter and a scroll hold counting new lines. Web client only.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "5f33815a3d864c3619c4748dfaeab99b5cfb19d5f4f6260fae8326a20ce97fcb",
+    "02-answers.md": "2d9b616e574a60d33e999d2d05607c2ee2846f554ee093a314b4a6144e168dcc",
+    "03-change-spec.md": "eee20f576faf9d62e9b6fb1bd4495c7338aca6bacd9605abe62c4492da803e92",
+    "intake/request.md": "3148ffa03a56b0f06d98385701cb50581c78e5b6eacb4fdb7cff284a771e1992"
+  },
+  "summarized": "2026-12-11T06:28:36Z"
+}
