@@ -17,3 +17,7 @@ Settled by the Chief of Staff after the spec-writer's open questions (no questio
 - cost-shares-S3: agents not tied to a CR on T3 Code (their spend may hold a Driver's): when any spent money, the share reads "at least N %" (the project's floor wording, "au moins"), with the cause in its tooltip; with none, a plain "N %". Never "not measured" when a figure can be given.
 - cost-shares-S4: in direct mode the Chief of Staff's steering inside the batch counts in orchestration, and the line then reads "steering + CR Drivers"; the Chief of Staff's own share is then only its lines outside the budget.
 - cost-shares-S5: the Foreman's own sub-agents stay in orchestration, as in today's ratio; only workers are out.
+
+Settled by the Chief of Staff after the spec-writer's second open questions (no question to the user):
+- cost-shares-S6: when a share is a lower bound, the trend is still shown in points, marked as a lower bound in its tooltip (as the spec reads); the user wants the trend, and batch-35's own share will be a lower bound on T3 Code.
+- cost-shares-S7: the Chief of Staff's share reads "at least N %" when one of its lines outside the budget has calls not priced and the batch total is fully priced (as the spec reads).
