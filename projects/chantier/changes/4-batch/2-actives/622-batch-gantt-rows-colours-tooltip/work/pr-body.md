@@ -27,7 +27,6 @@ Grade: 1
 ## Known gaps
 
 - **UNVERIFIED:** not yet checked in a browser.
-- A source comment on the page's legend still says the Gantt's segments use the state colours.
 - The bar parts take no keyboard focus: the row stays the keyboard's reading of a change.
 - `docs/web-board/batch-gantt-pc.png` still shows the previous Gantt; the board pictures are retaken before a release.
 
@@ -54,9 +53,9 @@ Grade: 1
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [x] Local gates at `25b2f0a`: `just scenario` passed (Windows); the PR's CI is the pre-push gate
+- [ ] Local gates at `<sha7>`: none yet
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [x] Review: approved at `25b2f0a` (carried from `81604c1`)
+- [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
