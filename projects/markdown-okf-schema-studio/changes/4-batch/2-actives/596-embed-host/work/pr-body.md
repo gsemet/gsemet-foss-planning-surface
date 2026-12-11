@@ -50,7 +50,6 @@ Grade: 2. Shared session and protocol code changes; the VS Code host always sets
 - Only Chromium is proven; Firefox and Safari are not claimed.
 - The Chromium host tests skip with a message in `just check` and `just preflight` when `out/embed/host/` is not built; they run in the `visual` jobs.
 - The image-drawing entry is not marked unavailable in `readonly`; the session refuses its writes.
-- **UNVERIFIED:** the integration, acceptance, perf and stress jobs did not run on this head (skipped in the pull request CI, not run locally on Windows).
 
 <details>
 <summary>Details</summary>
@@ -67,7 +66,7 @@ Three modes replace a read-only flag; `.comments.json` threads are not shown; a 
 - [x] Local gates at `c9d7510`: `just check` passed after the rebase; at the pre-rebase head `f959e14c`: `just requirements-lint`, the Chromium tests (10 new ones), and the static and security stages of `just preflight`
 - [x] Review: approved at `c9d7510` (carried from `f959e14`)
 - [x] Verified at `c9d7510`
-- [x] CI green at `c9d7510`
+- [x] CI green at `c9d7510` (pull request checks, and a branch run with the real VS Code jobs enabled)
 
 </details>
 

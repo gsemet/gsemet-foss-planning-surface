@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Release the work of batch-14",
+  "summary": "Specified: version PR on top of the batch-14 stack, version proposed by the Release driver, perf figures only with before/after, heavy run green before ready (again after remarks); after the owner's merge, each re-run, tag or publication on approval. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c61335799237c2f4fd8ef168c5bc0b2d5c0bca31e226b339aa1d08b11d56b865",
+    "02-answers.md": "b46bc32da0ce53c9145009174a694e020f44ec2f440ffafcfb6ac6df48fa4fea",
+    "03-change-spec.md": "573fd24dc3e6cef6aa6a4a8a29dd003932462209ff84a488e0436f0a5d0f1982",
+    "intake/request.md": "00f498faaa8bd15ccdece2712bfd7e84a5687cbff0c8d67e3e5164875bc7ab23"
+  },
+  "summarized": "2026-12-11T23:18:06Z"
+}
