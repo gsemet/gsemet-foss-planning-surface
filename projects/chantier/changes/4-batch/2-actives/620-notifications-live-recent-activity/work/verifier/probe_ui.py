@@ -462,6 +462,49 @@ def other_pages(browser, board, errors) -> None:
     page.context.close()
 
 
+def scopes(browser, board, errors) -> None:
+    say("\n== each scope keeps its lines; leaving All projects ends both subscriptions")
+    wire: list[str] = []
+    page = open_page(browser, board, errors=errors, wire=wire)
+    board.idea("scope-shop")
+    wait_line(page, "scope-shop")
+
+    def go(project: str) -> None:
+        page.locator('button[data-project], [data-menu="toggle"]').locator("visible=true").first.click()
+        page.locator(f'button[data-project="{project}"]').locator("visible=true").first.click()
+        page.wait_for_timeout(2000)
+
+    def live() -> list[str]:
+        subs = {}
+        for w in wire:
+            if w.startswith("sent "):
+                f = json.loads(w[5:])
+                if f.get("t") == "sub":
+                    subs[f["id"]] = f"{f['topic']} {f.get('args', {}).get('project', '')}"
+                elif f.get("t") == "unsub":
+                    subs.pop(f["id"], None)
+        return sorted(subs.values())
+
+    go("*")
+    board.idea("scope-all", "docs-portal")
+    wait_line(page, "scope-all")
+    check("All projects keeps its own lines: no journal line of the project scope's",
+          count(page, "scope-shop") == 0, lines(page)[:2])
+    page.locator('button[data-view="home"]').locator("visible=true").first.click()
+    page.wait_for_timeout(2000)
+    check("leaving Notifications on All projects ends every project and events subscription",
+          not [x for x in live() if x.startswith("events")]
+          and not [x for x in live() if x.startswith("project ") and not x.endswith(" shop-api")],
+          live())
+    page.locator('button[data-view="inbox"]').locator("visible=true").first.click()
+    page.wait_for_timeout(2000)
+    check("back on All projects: its line is still there, once", count(page, "scope-all") == 1)
+    go("shop-api")
+    check("back on the project: its own line is still there, once, none of All's",
+          count(page, "scope-shop") == 1 and count(page, "scope-all") == 0, lines(page)[:3])
+    page.context.close()
+
+
 def main() -> None:
     only = sys.argv[1:]
     surface()
@@ -473,7 +516,7 @@ def main() -> None:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             sections = [(f.__name__, f) for f in (filtering, french, closing, many, refusal, limits,
-                                                  other_pages)]
+                                                  other_pages, scopes)]
             if not only or "hold" in only:
                 hold_and_count(browser, board, errors, False)
                 hold_and_count(browser, board, errors, True)
