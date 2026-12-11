@@ -48,10 +48,10 @@ Grade: 2
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: markers moved with the code, one scenario updated for the new `check` step, `just requirements-update`
-- [ ] Changelog: No user-facing change
-- [ ] Local gates
-- [ ] Review
+- [x] Requirements: markers moved with the code, one scenario updated for the new `check` step, `just requirements-update`
+- [x] Changelog: No user-facing change
+- [x] Local gates at `b068eef`: `just preflight` passed (on Windows, its static and security stages); the packaged extension holds the same 263 file names as before
+- [x] Review: approved, committed as `b068eef`
 - [ ] CI green
 
 ## Autonomous decisions
