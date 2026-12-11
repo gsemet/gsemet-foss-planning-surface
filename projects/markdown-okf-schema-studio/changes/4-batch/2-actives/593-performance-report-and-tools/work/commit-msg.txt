@@ -1,0 +1,9 @@
+test: keep the performance report and add a campaign to replay it
+
+A maintainer can read the dated performance report under docs/performance/
+and measure a fix before and after with `just perf-campaign`, on the same
+generated documents, in real VS Code windows. The command is manual, enforces
+no threshold and is proven on Windows only. The report is part of neither the
+published site nor the extension package.
+
+Assisted-by: Claude:Sonnet-5.5

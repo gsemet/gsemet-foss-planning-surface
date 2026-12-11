@@ -34,9 +34,11 @@ Grade: 1. Text only; a plain `git revert` restores the previous sentences.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): no behaviour change
-- [ ] Requirements: wording of two SwRS and the log updated; `just requirements-update`, `just requirements-lint`
+- [x] Requirements: wording of two SwRS and the log updated; `just requirements-update`, `just requirements-lint`
 - [ ] Changelog: no user-facing change
-- [ ] Local gates:
-- [ ] Review
+- [x] Local gates at `f16d169`: `just preflight` passed (on Windows, its static and security stages)
+- [x] Review: approved, committed as `f16d169`
 - [ ] Verified
 - [ ] CI green
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -51,12 +51,14 @@ Grade: 1. Test tooling and documentation, plus a small exclusion in the site bui
 
 ## Autonomous decisions
 
+- The report is also left out of the extension package; the specification asked only for the site.
 - One launch per document runs every journey. The study ran the editing journeys on the 2 MB document apart, so a comparison with its 2 MB editing figures is approximate.
 - The command reads the machine load from Node and waits for a quiet machine, with a cap set by `--max-wait-minutes`.
 - `--session-minutes` and `--rest-seconds` shorten the work session, to prove it in a short run.
 
 ## Known gaps
 
+- The contributing guide links to the report, and the site's Contributing page therefore links to the report file on GitHub. The site renders no page from it.
 - The command is proven on Windows only; Linux and macOS are untested.
 - The whole one-hour campaign has not been replayed with this command. The choice of the one-factor variants is proven by unit tests only.
 - The CPU profile option records hot-spot summaries, not raw traces.
