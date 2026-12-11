@@ -57,9 +57,9 @@ On the three tabs the page no longer scrolls: the view does. Zoom is kept until 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test_board_pan_web.py`
-- [x] Local gates at `7fb7f77` (carried from `4fe08c7`): `just scenario` passed on Windows; `just check-changed` passed on the same tree before the commit
+- [x] Local gates at `dc60d68`: `just scenario` passed on Windows; `just check-changed` passed on the same tree before the commit
 - [ ] Evidence: before and after screenshots
-- [x] Review: approved at `7fb7f77` (carried from `4fe08c7`)
+- [x] Review: approved at `dc60d68`
 - [ ] Verified
 - [ ] CI green
 
