@@ -45,23 +45,23 @@ Grade: 2 (shared packaging and release step; revert is possible but needs checks
 
 ## Known gaps
 
-- **To fix before merge:** the Restricted Mode section of `docs/security-evidence.md` reads as if a document in the home folder loads no image. It does load the images of its own folder; only includes and resources other than images are refused.
 - The three files above probably should not ship; this change does not alter what the package holds.
 - `SECURITY.md` says a PlantUML diagram is allowed no address, but the process inherits the extension host's environment, so a `PLANTUML_ALLOWLIST_URL` set there would reach PlantUML. Not tried against a real PlantUML.
 - `SECURITY.md` says an installed PlantUML runs under the `ALLOWLIST` profile; a `plantuml` command from `PATH` gets it through its environment only, so only a recent PlantUML honours it.
 - No test or requirement checks that the extension host makes no network request, so the evidence document claims this for the page only.
 - No test or requirement proves that the PlantUML process inherits the extension host's whole environment, so the evidence document does not state it, although it does.
 - For a file outside any workspace, PlantUML runs in and allows the folder of the document, where the requirement says "workspace folder" and the evidence document names the folder only for a document of a workspace folder.
+- Outside this change, `docs/known-limitations.md`, the Restricted Mode description in `package.json` and `docs/user/editing.md` summarise the include and image rules without every exception for broad folders or dot-prefixed names; `docs/security-evidence.md` states them.
 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `test/build/test_package_content_check.py`, 4 failed without the check script
 - [x] Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `fce6a26`: `just preflight` passed (Windows: static and security stages), `just package`, `just security-scan` and `just requirements-ids-check` passed
-- [x] Review: approved, committed as `fce6a26`
-- [x] CI green at `fce6a26` (real VS Code jobs are skipped on pull requests)
-- [ ] Verified: **not verified** at `fce6a26`, see the first known gap
+- [ ] Local gates
+- [ ] Review
+- [ ] CI green
+- [ ] Verified
 
 ## Internal references
 
