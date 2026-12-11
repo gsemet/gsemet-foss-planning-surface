@@ -1,0 +1,96 @@
+{
+  "theme-light": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "theme-dark": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "theme-cream": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "theme-dark-after-themeChanged": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "mermaid-light": [
+    "console error: Permissions policy violation: unload is not allowed in this document.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-oDIngHB7KRqjGmVmrQ3axVh+FTyQyxKYV2Hxa6blg10='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-E7LqcIzBurgjAe4SO48c+mdwuXOAatkO4Ewbp4exmSk='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-elem inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-QbgF6nrAFOI1VumLs3RwKgg0Qmj5JImgLwiAhJOUoeQ='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-dlAeRfn570g8Uowvn8l16gwy''. Either the 'unsafe-inline' keyword, a hash ('sha256-akNLnKRF0VIt1YmxptCTM2U8jhO4DCsywpOdxIlZmsU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline"
+  ],
+  "mermaid-dark": [
+    "console error: Permissions policy violation: unload is not allowed in this document.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-oDIngHB7KRqjGmVmrQ3axVh+FTyQyxKYV2Hxa6blg10='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-FBI7csQ0NY/LhfYkLms8ucpvfR6jfGpiDlF0Hty5jLw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-elem inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-QbgF6nrAFOI1VumLs3RwKgg0Qmj5JImgLwiAhJOUoeQ='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-gpAwrXzXeQhQvtu9KwDL_Ba2''. Either the 'unsafe-inline' keyword, a hash ('sha256-akNLnKRF0VIt1YmxptCTM2U8jhO4DCsywpOdxIlZmsU='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline"
+  ],
+  "plantuml-light": [
+    "console error: Permissions policy violation: unload is not allowed in this document.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-kU-LupUr_4CdKDKJV-B8dXyv''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-kU-LupUr_4CdKDKJV-B8dXyv''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-kU-LupUr_4CdKDKJV-B8dXyv''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-kU-LupUr_4CdKDKJV-B8dXyv''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-kU-LupUr_4CdKDKJV-B8dXyv''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline"
+  ],
+  "plantuml-dark": [
+    "console error: Permissions policy violation: unload is not allowed in this document.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-fB_oqojfQZ2fOj8Tm3n1vHMu''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-fB_oqojfQZ2fOj8Tm3n1vHMu''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-fB_oqojfQZ2fOj8Tm3n1vHMu''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-fB_oqojfQZ2fOj8Tm3n1vHMu''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: Applying inline style violates the following Content Security Policy directive 'style-src 'nonce-fB_oqojfQZ2fOj8Tm3n1vHMu''. Either the 'unsafe-inline' keyword, a hash ('sha256-HKUd5PpYnXidtaGPY/HUnPf7XvJnSuJMqusXttreQC0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline",
+    "console error: securitypolicyviolation style-src-attr inline"
+  ],
+  "vega-light": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "vega-dark": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "excalidraw-light": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "excalidraw-dark": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "drawio-light": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ],
+  "drawio-dark": [
+    "console error: Permissions policy violation: unload is not allowed in this document."
+  ]
+}

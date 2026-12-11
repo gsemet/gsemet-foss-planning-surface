@@ -33,10 +33,10 @@ const SAMPLE = "# Standalone page\n\nA formula $a^2 + b^2 = c^2$ and a [link](ht
 test("screenshots", { timeout: 600000 }, async (t) => {
   const report = {};
   for (const [theme, kind] of [["light", 1], ["dark", 2]]) {
-    report[`theme-${theme}`] = await shoot(t, `theme-${theme}`, SAMPLE, { themeKind: kind }, async (o) => { await o.frame().waitForSelector(".katex"); });
+    report[`theme-${theme}`] = await shoot(t, `theme-${theme}`, SAMPLE, { themeKind: kind, previewThemeMode: "current" }, async (o) => { await o.frame().waitForSelector(".katex"); });
   }
   report["theme-cream"] = await shoot(t, "theme-cream", SAMPLE, { themeKind: 1, previewThemeMode: "cream" }, async (o) => { await o.frame().waitForSelector(".katex"); });
-  report["theme-dark-after-themeChanged"] = await shoot(t, "theme-light-then-dark-no-reload", SAMPLE, { themeKind: 1 }, async (o) => {
+  report["theme-dark-after-themeChanged"] = await shoot(t, "theme-light-then-dark-no-reload", SAMPLE, { themeKind: 1, previewThemeMode: "current" }, async (o) => {
     await o.frame().waitForSelector(".katex");
     await o.send({ type: "themeChanged", ...IDENTITY, themeKind: 2 });
     await o.frame().waitForFunction(() => document.body.classList.contains("vscode-dark"));
@@ -44,7 +44,7 @@ test("screenshots", { timeout: 600000 }, async (t) => {
   for (const engine of h.ENGINES) {
     const md = `# ${engine} in the sandboxed frame\n\nA formula $a^2$ above the figure.\n\n${h.FENCES[engine]}`;
     for (const [theme, kind] of [["light", 1], ["dark", 2]]) {
-      report[`${engine}-${theme}`] = await shoot(t, `${engine}-${theme}`, md, { themeKind: kind }, async (o) => {
+      report[`${engine}-${theme}`] = await shoot(t, `${engine}-${theme}`, md, { themeKind: kind, previewThemeMode: "current" }, async (o) => {
         await h.rendered(o.frame(), engine);
         await o.frame().locator(`.myst-${engine}-diagram`).first().scrollIntoViewIfNeeded();
       });
