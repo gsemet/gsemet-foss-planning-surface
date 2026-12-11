@@ -304,7 +304,7 @@ export function perfComplexDocument(
   const lines: string[] = [...head];
   const marks: { line: number; quote: string; cell: boolean }[] = [];
   const includedBytes = (): number => Object.entries(files)
-    .filter(([name]) => name.endsWith(".md")).reduce((sum, [, content]) => sum + content.length, 0);
+    .filter(([name]) => name.startsWith("include/")).reduce((sum, [, content]) => sum + content.length, 0);
   const push = (block: Block): void => {
     for (const mark of block.marks) marks.push({ line: lines.length + mark.offset + 1, quote: mark.quote, cell: mark.cell });
     lines.push(...block.lines);

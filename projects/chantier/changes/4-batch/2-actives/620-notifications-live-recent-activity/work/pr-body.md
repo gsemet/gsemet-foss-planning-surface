@@ -49,10 +49,10 @@ The Notifications page opens one more subscription per project shown (two on All
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates
+- [x] New or changed tests (they fail on the previous code): `tests/test_board_activity_client.py`
+- [x] Local gates at `20e09d6`: `just scenario` pass; none other before the push: the PR's CI is the pre-push gate
 - [ ] Evidence: before and after
-- [ ] Review
+- [x] Review: approved at `2b2a9bc` (the reviewed working tree, committed as `20e09d6`)
 - [ ] Verified
 - [ ] CI green
 
