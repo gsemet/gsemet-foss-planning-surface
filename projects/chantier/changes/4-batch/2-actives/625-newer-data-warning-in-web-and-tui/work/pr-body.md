@@ -21,6 +21,40 @@ board.newer set --> banner (web, chantier live) + write ops refused (409)
 chantier serve --restart on the newer build --> finding gone
 ```
 
+Home page
+
+| Before (`6a0e121`) | After (`0d41fc7`) |
+|---|---|
+| ![before-home-pc](https://github.com/user-attachments/assets/6faa455f-2718-41f3-b93a-a633fa86f6fc) | ![after-home-pc](https://github.com/user-attachments/assets/49c4e6ff-8716-4bc6-9c92-83d6e8845bad) |
+
+Triage page
+
+| Before (`6a0e121`) | After (`0d41fc7`) |
+|---|---|
+| ![before-triage-pc](https://github.com/user-attachments/assets/df04ea20-5bae-4e4a-a7a2-00f35ead7340) | ![after-triage-pc](https://github.com/user-attachments/assets/b1e7f014-5a6f-4cd6-bb9a-bc409c7fe1ad) |
+
+Configuration page
+
+| Before (`6a0e121`) | After (`0d41fc7`) |
+|---|---|
+| ![before-config-pc](https://github.com/user-attachments/assets/f8330b0c-10aa-43d0-9027-18109baca573) | ![after-config-pc](https://github.com/user-attachments/assets/9d7a115c-5bee-4226-b922-7f52828b4ae8) |
+
+Phone width
+
+| Before (`6a0e121`) | After (`0d41fc7`) |
+|---|---|
+| ![before-home-phone](https://github.com/user-attachments/assets/26eb5272-911b-4f70-a20c-25ac65923a53) | ![after-home-phone](https://github.com/user-attachments/assets/b5942992-818d-4d27-b3bd-e4e76edb0c3b) |
+
+`chantier live --once`
+
+| Before (`6a0e121`) | After (`0d41fc7`) |
+|---|---|
+| ![before-tui-live-once](https://github.com/user-attachments/assets/6241e1d0-abef-4363-a923-ff3a7f1d7039) | ![after-tui-live-once](https://github.com/user-attachments/assets/ba7e2fd8-d3d4-4bc9-a380-e4cac099c3b4) |
+
+A `chantier live` older than its board (after, `0d41fc7`; the base has no such line):
+
+![after-tui-own-older](https://github.com/user-attachments/assets/accd58b1-dab7-4f0b-ba14-2d78e23b0d49)
+
 ## Blast radius
 
 Writes to the board go through one new check, and several record readers report a higher version. A wrong finding would make a board read-only until restarted; `chantier serve --restart` and reverting the commit both undo it. No file format changes.
@@ -38,7 +72,7 @@ Grade: 2
 - A newer installed plugin copy updated by a host may not be found through the build's own version: only a checkout is proved. The other causes still apply.
 - A build whose files change at the same version number is not detected, on purpose.
 - Keyboard shortcuts that reach a write are not all disabled in the web client; the server refuses them.
-- **UNVERIFIED:** the web client's tests are static (markup, translation keys, refreshed fields); no test runs its JavaScript.
+- The web client's tests are static (markup, translation keys, refreshed fields): no test runs its JavaScript. The banner and the disabled controls were checked in a browser at `0d41fc7`.
 
 <details>
 <summary>Details</summary>
@@ -67,10 +101,10 @@ Grade: 2
 
 - [x] New tests in `tests/test_newer_data.py` (they fail on the previous code)
 - [x] Local gates at `0d41fc7`: `just scenario` passed
-- [ ] Evidence: before at `6a0e121`, after at `0d41fc7`
+- [x] Evidence: before at `6a0e121`, after at `0d41fc7`
 - [x] Review: approved at `0d41fc7` (carried from `d9d8f9d`)
-- [ ] Verified at `0d41fc7`
-- [ ] CI green at `0d41fc7`
+- [x] Verified at `0d41fc7`
+- [x] CI green at `0d41fc7`
 
 </details>
 
