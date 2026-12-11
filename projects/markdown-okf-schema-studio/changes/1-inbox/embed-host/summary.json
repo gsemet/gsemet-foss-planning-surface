@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "title": "Embeddable Studio 3/4: web host, createStudio and three modes",
-  "summary": "Part 3/4 of the embeddable Studio, specified: a browser host src/host-web/ over the app's read/list/url/find, createStudio with setText, setTheme, setMode, refresh, dispose, onChange, onOpen; modes readonly/limited/readwrite; document undo/redo; prefs in localStorage. 7 open questions.",
+  "summary": "Part 3/4, specified after spec critic: src/host-web/ over read/list/url/find, createStudio (thin entry), 3 modes gated per message, Edit button absent outside readwrite, undo per autosave cleared by setText, dispose rejects past flush bound, keys re-sent, StRS proposed. 3 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "c65ddd97a4eeb585d0b3d5191a4c53deac86f0ab491c15a5dbef1fc0cccaba38",
-    "02-answers.md": "fd42646908b1360e722f09ab28acb2dcbb68faa421b5f89aef046706801a11f3",
-    "03-change-spec.md": "aa47d00bc1d31cca61aa233e2a4f3aa6b62baf309fe7b7d66027df0570f1c933",
+    "02-answers.md": "b64939e694fc813cdfe82fee6860cb775e027c68a41c689c151621280460b039",
+    "03-change-spec.md": "018e8edb7a0d88c301c438118df78ac7536c3e4658c30385ab1ee110398fdadd",
     "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
     "intake/request.md": "d19d6205e7e58dabf055b6ac919d6ea8830f9cb6382d73ee7dc0f52893868457"
   },
-  "summarized": "2026-12-11T10:25:37Z"
+  "summarized": "2026-12-11T10:45:45Z"
 }

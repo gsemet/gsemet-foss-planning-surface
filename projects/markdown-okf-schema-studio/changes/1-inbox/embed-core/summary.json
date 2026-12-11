@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "title": "Embeddable Studio 1/4: core and session build for the browser",
-  "summary": "Specified for batch-14, after performance-report-and-tools: browser build check in just check, path shim, no process or Buffer in core/session, preloaded SchemaFiles, web-worker render; VS Code unchanged. 4 open questions (schema preload vs async, shim source, worker bundle, SwRS).",
+  "summary": "Specified for batch-14 with critic fixes: browser build check in just check, in-repo path shim, no process/Buffer in core/session, schema preload (refresh without mtime, outside $ref refused), web-worker render code (part 2 ships it); VS Code unchanged. 2 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "67bdfc5f2c5d70b09f108fddadcedc51fa13f0eb735b2b21671f0cc8e3edb045",
-    "02-answers.md": "562d8eebf2f46467bc6046fa30686e51c43c25453cb2a3e5bd5bee50bdcd946d",
-    "03-change-spec.md": "347ef69fd91d88526b3d67ff6988bb85c46e4198c1836a1fb055643eadd9ec8b",
+    "02-answers.md": "9e332679dafc83f76aed147eea8974c913ec530a5f5fb8d816bc9e5f1e24b0eb",
+    "03-change-spec.md": "ec2cc2608986f0f56f7f4c797ee9009f838387540172e3b63e66210d889c1694",
     "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
     "intake/request.md": "3ef3f660112dc0d786bcdc3a6bbb069ed05912d73d8d5f320b14574ff98e80ce"
   },
-  "summarized": "2026-12-11T10:26:46Z"
+  "summarized": "2026-12-11T10:45:28Z"
 }
