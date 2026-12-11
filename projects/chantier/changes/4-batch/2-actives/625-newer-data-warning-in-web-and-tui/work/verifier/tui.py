@@ -43,7 +43,7 @@ if len(sys.argv) > 3:
     page_html = console.export_html(inline_styles=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1040, "height": 600}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1300, "height": 600}, device_scale_factor=1)
         page.set_content(page_html)
         page.add_style_tag(content="body{margin:12px} pre{margin:0;line-height:1.2}")
         page.locator("pre").first.screenshot(path=sys.argv[3])
