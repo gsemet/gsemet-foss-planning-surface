@@ -39,6 +39,7 @@ flowchart LR
 - In a block that is not a diff, a line highlight now covers the whole long line, not only the visible width.
 - A file name longer than a block that scrolls now stays on one line and scrolls with the code.
 - The HTML export shares the same stylesheet.
+- Before and after screenshots follow.
 
 ## Blast radius
 
@@ -55,11 +56,11 @@ Grade: 2. The styles apply to every code block of the preview and of the HTML ex
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just preflight` passed at `a506e39` (on Windows it runs the static and security stages; CI runs the visual and real VS Code stages)
+- [x] Review: approved, committed as `a506e39`
 - [ ] CI green
 
 ## Internal references
