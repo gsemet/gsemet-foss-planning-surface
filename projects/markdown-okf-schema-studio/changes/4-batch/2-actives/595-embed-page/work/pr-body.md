@@ -19,6 +19,7 @@ flowchart LR
 - A frame transport (`createFrameTransport`): posts to the parent in an envelope `{ channel: "studio-page", kind, payload }`, hears only messages whose source is the parent frame, and hands its saved state to the parent. `main.ts` uses it when `acquireVsCodeApi` is absent.
 - An inline mode of `AssetResolver`: the builders write an inert placeholder (same marker attribute as today) where they write a bundle URL, and `assembleStandalonePage` replaces each with an inline nonce `<script>` or `<style>`.
 - `scripts/embed-page-assets.mjs` writes ES modules under `out/embed/page/`, one per asset (`runtime`, `styles`, `katex`, `mermaid`, `plantuml`, `vega`, `excalidraw`, `drawio`, `render-worker`), an index that imports each lazily, and the list of bundled npm packages next to each.
+- A theme contract for a host that is not VS Code: light and dark `--studio-*` token sets (Light Modern and Dark Modern values), a body class and theme kind put on the page in inline mode, and a `themeChanged` message that switches all three with no reload; the forced modes keep working on top. It is written down in `CONTRIBUTING.md`, "The theme of a page".
 - A standalone CSP (nonce-only scripts and styles, `data:` fonts and images, everything else `'none'`, no `eval`, no WebAssembly compilation).
 - Chromium tests that run every engine in a sandboxed `srcdoc` frame under a host policy, with no request leaving the frame.
 
@@ -43,16 +44,32 @@ Sizes of the asset modules, as printed by the new Chromium test (bytes, gzip):
 - `src/core/preview/standalonePage.ts`: the pure assembler. It replaces only placeholders that carry the page nonce, escapes `</script`, `<!--` and `</style` in asset text, and puts the engines after the runtime (inline scripts cannot defer).
 - `src/core/security/csp.ts`: `createStandaloneContentSecurityPolicy`.
 - `src/page/modules/drawioPrologue.ts`, `drawioPreview.ts`: an in-memory storage stand-in installed only when reading the real storage throws, and given back afterwards.
+- `src/core/preview/themeTokens.ts`, `standaloneTheme.ts`, `src/page/features/themeMode.ts`, `src/core/preview/contentPatch.ts` (the theme element and body theme class are out of the shell key, so a theme change still patches in place), `src/core/preview/pageBuildEntry.ts` (standalone KaTeX stylesheet).
 - `esbuild.mjs`, `scripts/drawio-bundle.mjs`, `scripts/embed-page-assets.mjs`, `.vscodeignore` (`out/embed/**`), `scripts/visual-scope-paths.txt`.
-- Requirements: new SwRS TRUST-096, TRUST-097, DIAG-144 and MYST-103 (status `proposed`, under existing StRS), with their markers, and a log entry.
+- `package.json` and `test/build/test_workflows.py`: the new Chromium tests join `test:breakout`.
+- Requirements: new SwRS TRUST-096, TRUST-097, DIAG-144, MYST-103, THEME-057 and THEME-058 (status `proposed`, under existing StRS), with their markers, and a log entry.
 
 ## Impacts
 
-No visual change in VS Code and no user-facing change: the VS Code page HTML holds no placeholder and no page-state element, and the VSIX keeps the same files. The standalone page has no host yet; the theme contract (light and dark token sets, theme change without reload) is the next commit of this change.
+No visual change in VS Code and no user-facing change: the VS Code page HTML holds no placeholder and no page-state element, and the VSIX keeps the same files. The standalone page has no host yet: the web host that fills the frame comes in a later change.
 
 ## Blast radius
 
 Grade: 2. The builders and the draw.io prologue are shared with the VS Code page, so a regression would show there; the inline branch is taken only when the resolver sets `inlineBundles`, and a revert restores the previous behaviour.
+
+## Autonomous decisions
+
+- The new SwRS are `proposed`, as the project guideline says, not "draft".
+- A missing asset shows what each kind shows today: Excalidraw and draw.io show "renderer is not available", Mermaid, PlantUML and Vega keep their source, KaTeX leaves the formula unstyled.
+- The inlined engines are placed after the runtime: inline scripts cannot defer, and an engine running first would miss the runtime's listener.
+- The Chromium tests allow the known `style-src` inline violations for Mermaid and PlantUML only (they also occur under VS Code's policy); no other engine may report one.
+
+## Known gaps
+
+- The status pages (pending, missing source, failure) are not themed in standalone mode: their call sites pass no theme kind, so they use the unthemed fallback colours.
+- The frame logs an `unload` listener warning from the link navigation code, left as is to keep the VS Code behaviour unchanged.
+- A click on an in-page anchor inside the frame is neither specified nor tested; the web host change handles links.
+- The whole visual stage and `just preflight` were not run locally; CI runs them.
 
 ## Test plan
 
