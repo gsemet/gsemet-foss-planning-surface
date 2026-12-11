@@ -1,0 +1,8 @@
+fix(render): keep a right margin in code blocks
+
+A long line no longer runs into the right border of a code block: the same
+margin as on the left stays at every scroll position and in every width
+mode. A line that ends within that margin now scrolls sideways, or widens
+the block in Auto width.
+
+Assisted-by: Claude:Sonnet-5.5

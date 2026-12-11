@@ -24,6 +24,7 @@ flowchart LR
 - The horizontal scrollbar stays on the bottom border of the block, so the block stays the scroll box.
 - In a block that is not a diff, a line highlight spans the whole long line, because the line is now part of the scrollable width.
 - A find match or navigated range in a code block is revealed with a margin of at least one font size, so the right margin cannot hide it.
+- A file name stays on one line in a block that scrolls: letting it wrap made a block in a table cell or a flex item wider than before.
 
 ## Changes
 
@@ -36,6 +37,7 @@ flowchart LR
 ## Impacts
 
 - In a block that is not a diff, a line highlight now covers the whole long line, not only the visible width.
+- A file name longer than a block that scrolls now stays on one line and scrolls with the code.
 - The HTML export shares the same stylesheet.
 
 ## Blast radius
