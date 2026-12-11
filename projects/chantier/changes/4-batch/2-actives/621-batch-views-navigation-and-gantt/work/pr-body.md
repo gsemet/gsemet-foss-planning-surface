@@ -22,11 +22,13 @@ Grade: 1
 - The Gantt's buttons are shown whenever its box overflows, which includes a phone and widths near 761px at zoom 1.
 - On a very low window a view keeps a minimum height of 200px, and the page may then scroll.
 - The PR panel's header counts the PRs to review, not the drafts.
+- A phone's two-finger pinch stays the browser's own; the buttons zoom there.
 
 ## Known gaps
 
 - **UNVERIFIED:** the trackpad pinch, Safari's `gesture*` path, a real finger on a phone, Shift + wheel on macOS and Firefox. Checks ran in headless Chromium only.
 - The zoomed Gantt keeps hourly ticks, so at high zoom the visible part can show no axis label.
+- A view that overflows only vertically can be dragged, with no grab cursor.
 - On a phone the hint is mostly cut by its ellipsis, and a touch screen does not show the full tip.
 
 <details>
@@ -44,7 +46,6 @@ Grade: 1
 - Shift + wheel scrolls sideways; Ctrl + wheel and the trackpad pinch zoom.
 - The three views fill the window height, on a computer and a phone, with nothing under them; the page does not scroll on these tabs.
 - At 1100px and below the PR column is a collapsible panel above the view, closed by default.
-- A phone's two-finger pinch stays the browser's own.
 - The work is split in two changes: navigation first (this one), the Gantt's rows, colours and tooltip stacked on it.
 
 ## Impacts
