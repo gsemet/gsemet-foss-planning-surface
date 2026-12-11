@@ -61,7 +61,7 @@ Grade: 2
 
 ## Impacts
 
-- A logged-in remote CLI or a newer client connecting with the private key makes the board read-only for everyone until its restart.
+- A remote CLI or other chantier client of a higher version, connecting with the private key, makes the board read-only for everyone until its restart.
 
 ## Test plan
 

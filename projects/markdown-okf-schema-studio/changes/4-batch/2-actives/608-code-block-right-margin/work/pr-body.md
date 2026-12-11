@@ -28,10 +28,10 @@ flowchart LR
 ## Changes
 
 - `src/core/preview/styles/codeBlockStyles.ts`: the margin, for plain and diff blocks, with forced-colour rules.
-- `src/core/preview/styles/contentBlockStyles.ts`, `src/core/directives/admonition.ts`: colour variables so that the cover matches the background behind it.
+- `src/core/preview/styles/contentBlockStyles.ts`, `src/core/directives/admonition.ts`, `tableStyles.ts`, `htmlBlockStyles.ts`, `incomingChangeStyles.ts`: colour variables so that the cover matches the background behind it.
 - `src/page/modules/revealInline.ts`: the reveal margin in a code block is at least one font size.
 - Tests: a new real-browser test, `test/page/codeBlockRightMargin.test.ts`, plus new cases in the stylesheet, Auto width and find tests, and one visual scenario.
-- Existing tests change only as follows: the Auto width test gains assertions; the find test's fake computed style also returns a font size, which the reveal now reads; the code block comfort fixture has one more block, so its counts go up by one and the scenario total goes from 562 to 563; the `test:breakout` script lists one more file.
+- Existing tests change only as follows: the Auto width test gains assertions; the find test's fake computed style also returns a font size, which the reveal now reads; the code block comfort fixture has one more block, so its counts go up by one and the scenario total goes from 562 to 563; the `test:breakout` script lists one more file; the pinned length and digest of the comment stylesheet change with two new colour lines.
 
 ## Impacts
 
@@ -46,7 +46,8 @@ Grade: 2. The styles apply to every code block of the preview and of the HTML ex
 
 - A real VS Code window was not checked by hand.
 - The HTML export was not checked by itself.
-- A long file name above a code block inside a table cell or a flex item can make that block wider.
+- A file name wider than a block that scrolls no longer wraps: it stays on one line and scrolls with the code.
+- With a translucent code colour and two nested tinted boxes around a block, only the innermost tint shows in the margin.
 - During the highlight animation of an updated block, the 1em strip on the right is not tinted.
 - On a tinted diff line, the strip can differ from the line by one colour level.
 
