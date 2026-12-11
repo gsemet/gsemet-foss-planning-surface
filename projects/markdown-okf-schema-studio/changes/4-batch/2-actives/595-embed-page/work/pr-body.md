@@ -51,6 +51,16 @@ Sizes of the asset modules, as printed by the new Chromium test (bytes, gzip):
 
 ## Impacts
 
+The standalone page in a sandboxed `srcdoc` frame, built from the head `f959e14` (the base has no such page, so there is no "before"; the VS Code page HTML is byte-identical at the base `f74dea2` and at the head):
+
+| Light | Dark | Forced cream |
+| --- | --- | --- |
+| ![light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/theme-light.png) | ![dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/theme-dark.png) | ![cream](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/theme-cream.png) |
+
+| Mermaid | Vega | Excalidraw | draw.io | PlantUML |
+| --- | --- | --- | --- | --- |
+| ![mermaid](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/mermaid-dark.png) | ![vega](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/vega-dark.png) | ![excalidraw](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/excalidraw-dark.png) | ![drawio](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/drawio-light.png) | ![plantuml](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/32cda1b848d358969b806ad2a9dab96970d076e7/plantuml-light.png) |
+
 No visual change in VS Code and no user-facing change: the VS Code page HTML holds no placeholder and no page-state element, and the VSIX keeps the same files. The standalone page has no host yet: the web host that fills the frame comes in a later change.
 
 ## Blast radius
@@ -75,12 +85,13 @@ Grade: 2. The builders and the draw.io prologue are shared with the VS Code page
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): frame transport, assembler and inline builders, draw.io prologue, `.vscodeignore` contract, visual scope, and the Chromium sandboxed-frame test (added to `test:breakout`)
-- [ ] Requirements: six SwRS added, markers in code and tests, `just requirements-update` run
+- [x] New or changed tests (they fail on the previous code): frame transport, assembler and inline builders, draw.io prologue, `.vscodeignore` contract, visual scope, and the Chromium sandboxed-frame test (added to `test:breakout`)
+- [x] Requirements: six SwRS added, markers in code and tests, `just requirements-update` run
 - [x] Changelog: No user-facing change
-- [x] Local gates at `f959e14`: `just check` passed; earlier at the same tree: `tsc`, the unit tests of the touched areas and the full unit glob (6455 pass, 0 fail), the three standalone Chromium test files with Chromium required (13 of 13), `just requirements-lint`, `just check`
-- [ ] Review
-- [ ] CI green
+- [x] Local gates at `f959e14`: `just check` and `just preflight` (static and security stages on Windows) passed; earlier at the same tree: `tsc`, the unit tests of the touched areas and the full unit glob (6455 pass, 0 fail), the three standalone Chromium test files with Chromium required (13 of 13), `just requirements-lint`, `just check`
+- [x] Review: approved at `f959e14` (carried from `77370537`)
+- [x] Verified at `f959e14`
+- [x] CI green at `f959e14`: every listed check passes (static, static-windows, security, visual x4, viewer-graph), and the heavy run at the same head
 
 ## Internal references
 
