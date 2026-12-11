@@ -47,7 +47,7 @@ Grade: 2
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code, at `7737053`)
 - [x] Requirements: markers moved with the code, one scenario updated for the new `check` step, `just requirements-update`
 - [x] Changelog: No user-facing change
 - [x] Local gates at `7737053`: `just preflight` passed (on Windows, its static and security stages); the packaged extension holds the same 263 file names as before
