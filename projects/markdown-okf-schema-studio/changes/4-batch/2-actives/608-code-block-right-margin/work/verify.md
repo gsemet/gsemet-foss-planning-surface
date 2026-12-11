@@ -115,7 +115,26 @@ The 8 images of `evidence/` (list and captions in `evidence/before-after.md`) we
 user name or home folder path; same crop in each pair; before shows the text at or cut by the border,
 after shows the margin.
 
+### 13. Description pass on the posted body, with images (a760cc0)
+
+Supersedes the last bullet of claim 11 (images not yet posted).
+- `gh pr view 682`: head a760cc0fe35b8107a7d421817a61c996d724b388, title unchanged; `diff --strip-trailing-cr
+  work/pr-body.md <posted body>` exit 0.
+- Rendered body (`gh api .../pulls/682`, `body_html`): headings Summary, Deliverables, Autonomous decisions,
+  Changes, Impacts, Blast radius, Known gaps, Test plan, Internal references; 4 tables, the Mermaid block,
+  6 of 6 boxes checked.
+- `posted_images.py`: 8 images, each HTTP 200 image/png and byte-identical to the evidence file its alt text
+  names (before and after in the right columns). All 8 opened as downloaded: no user name or home folder;
+  each shows what its sentence says (text at or cut by the border before, margin after).
+- The five wording lines below are applied as written. No `STALE` mark.
+- Review box: `log CR-608`: "r3 inspector approved at a506e399df157af27d03b827d95736e16407d85e, committed as
+  a760cc0". Local gates box: first line of `work/gates/preflight.log` is a760cc0. CI box: `gh pr checks 682`
+  all pass or skipped.
+- No new wording fault.
+
 ## Wording
+
+Applied in the posted body (claim 13).
 
 Wording: Deliverables: "In Auto width, a top-level block widens by 1em instead, while there is room." -> "In Auto width, a top-level block widens by up to 1em instead, while there is room."
 Wording: Test plan: "New or changed tests (they fail on the previous code)" -> "New or changed tests (they fail on the previous code, except the two guards of the cover colour and of the file name width)"
