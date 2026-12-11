@@ -73,7 +73,6 @@ Grade: 2
 
 - Mouse or pen only: frames cannot be moved, resized or drawn by touch, and there is no keyboard
   way to change them.
-- After a refused change, the reason can still show when the same comment is opened again.
 
 ## Test plan
 
@@ -82,7 +81,7 @@ Grade: 2
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates at `e47ed71`: `just preflight` passed (on Windows: static and security stages),
   `just requirements-ids-check` passed
-- [x] Review: approved at `e47ed71`
+- [ ] Review
 - [ ] Verified
 - [ ] CI green
 
