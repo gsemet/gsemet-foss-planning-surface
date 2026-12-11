@@ -23,7 +23,9 @@ Grade: 2
 
 - If the batch changes and empties the list while the reader is scrolled down, new lines may wait until the new-lines button is clicked.
 - Over HTTP, a project the server refuses fails the whole long poll instead of being dropped from the card (it is dropped over the WebSocket); this is how every topic behaves today.
-- **UNVERIFIED:** the HTTP long-poll link, a socket reconnect, a batch closing with the page open, more than 15 projects, the French and GitLab wording, and typing with an input method.
+- On All projects, a GitLab project's pushed line reads "PR !n", where the project's own page reads "MR !n".
+- A line that arrives while an input method is composing drops the filter's uncommitted characters (seen with an emulated composition).
+- **UNVERIFIED:** typing with a real input method (only Chromium's emulated composition was tried).
 
 <details>
 <summary>Details</summary>
@@ -51,10 +53,10 @@ The Notifications page opens one more subscription per project shown (two on All
 
 - [x] New or changed tests (they fail on the previous code): `tests/test_board_activity_client.py`
 - [x] Local gates at `20e09d6`: `just scenario` pass; none other before the push: the PR's CI is the pre-push gate
-- [ ] Evidence: before and after
+- [x] Evidence: before at `2b2a9bc`, after at `20e09d6`
 - [x] Review: approved at `2b2a9bc` (the reviewed working tree, committed as `20e09d6`)
-- [ ] Verified
-- [ ] CI green
+- [x] Verified at `20e09d6`
+- [x] CI green at `20e09d6`
 
 </details>
 
