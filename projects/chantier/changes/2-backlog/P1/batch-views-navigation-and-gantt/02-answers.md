@@ -15,3 +15,6 @@ Spec critic: yes (three views, what the user sees).
 - Spec questions settled by the Chief of Staff as implementation details, each as the draft proposes: arrows keep their Timeline meaning on a block or head and pan when the box has the focus; the Gantt's end mark and cross keep their state colours; zoom from "whole batch fits" to four times today's scale; no zoom on the Kanban.
 - views-Q6 (PR column at 1100 px or less): **a collapsible panel above the view**, closed by default; nothing under the view.
 - views-Q7: **split in two CRs** (navigation first, the Gantt stacked on it).
+- views-Q8 (height, the figures above the tabs): **A, the view takes what is left under the figures and the tabs**; the page does not scroll on these three tabs.
+- Spec critic's other findings, settled by the Chief of Staff as told to the owner: apply fixes 3, 4, 6, 8, 9, 10; finding 2: a phone's two-finger pinch stays the browser's (buttons zoom the view), the Safari gesture path is trackpad only and said unproved; finding 5: left and right buttons hidden when there is nothing to scroll sideways; finding 7: the tooltip opens on hover and tap, no keyboard focus on bar parts.
+- **This CR now holds the navigation half only** (height, pan, zoom on the three views: sections 1 to 3). The Gantt half (rows, colours by agent, tooltip) is the CR `batch-gantt-rows-colours-tooltip`.
