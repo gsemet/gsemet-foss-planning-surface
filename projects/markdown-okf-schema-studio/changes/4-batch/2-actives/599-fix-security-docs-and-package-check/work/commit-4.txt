@@ -1,0 +1,6 @@
+docs: say which folder a PlantUML diagram runs in
+
+The security evidence names the folder only where it is the workspace folder,
+and the changelog line points to its pull request.
+
+Assisted-by: Claude:Sonnet-5.5
