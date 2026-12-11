@@ -58,9 +58,9 @@ Grade: 2 (shared packaging and release step; revert is possible but needs checks
 - [x] New or changed tests (they fail on the previous code): `test/build/test_package_content_check.py`, 4 failed without the check script
 - [x] Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
-- [ ] CI green
+- [x] Local gates at `767f026`: `just preflight` passed (Windows: static and security stages, the security stage packaging the VSIX with both checks)
+- [x] Review: approved at `767f026`
+- [x] CI green at `767f026` (real VS Code jobs are skipped on pull requests)
 - [ ] Verified
 
 ## Internal references
