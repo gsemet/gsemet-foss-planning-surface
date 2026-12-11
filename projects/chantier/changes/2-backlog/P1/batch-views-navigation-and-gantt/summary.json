@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "Batch views: sideways navigation and zoom, denser Gantt with tooltip",
-  "summary": "Specified: Timeline, Gantt and Kanban fill the window height; drag, buttons, arrows and Shift+wheel pan; Ctrl+wheel, pinch and buttons zoom; Gantt rows on two lines, bars coloured by agent, a board tooltip. Five open questions for the Chief of Staff.",
+  "title": "Batch views: fill the window, pan and zoom without a sideways wheel",
+  "summary": "Specified, navigation half: Timeline, Gantt and Kanban fill the window under figures and tabs; drag, buttons, arrows, Shift+wheel and swipe pan; Ctrl+wheel, pinch and buttons zoom (not Kanban); PR column a closed panel above at 1100px. One open question: the hints' place.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "1027fd0aaf19b25a1c7b43da2d39d4fb3b960a3238c49f870164472d356af20d",
-    "02-answers.md": "dd296b0f0a322f1e8e8a54fabdd1f44474e61cd55f3d6c3356c961de3af34a46",
-    "03-change-spec.md": "4f003e874e4342abc12b0086080274010b76846523eae7dabfc80124205eabc3",
+    "02-answers.md": "dbdddc92a0abcae6644cab7a4026bf752a6db5e400c0b3de4b7159e3d0e52842",
+    "03-change-spec.md": "e4a2c2083a8d043eca4f99869baf9d059da6d50434273ac2516b7172d1a83a95",
     "intake/request.md": "81615977d68f1bf917a9707791e53f9d53b37062b386753a3392f4b31e6762a7"
   },
-  "summarized": "2026-12-11T06:25:28Z"
+  "summarized": "2026-12-11T08:07:32Z"
 }
