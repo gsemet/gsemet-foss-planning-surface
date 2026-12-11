@@ -534,6 +534,61 @@ def forge_words(browser, board, errors) -> None:
         page.context.close()
 
 
+def caret_elsewhere(browser, board, errors) -> None:
+    say("\n== the caret in a text field of another page, across redraws (Configuration, an agent)")
+    page = open_page(browser, board, errors=errors)
+    page.locator('button[data-view="config"]').locator("visible=true").first.click()
+    sel = 'input[type="text"][data-key="agent"]'
+    page.wait_for_selector(sel)
+    box = page.locator(sel).first
+    box.click()
+    page.keyboard.type("abcdef")
+    for _ in range(3):
+        page.keyboard.press("ArrowLeft")
+    page.evaluate("""() => { window.__muts = 0;
+        new MutationObserver(m => window.__muts += m.length).observe(document.body,
+            { subtree: true, childList: true, characterData: true, attributes: true }); }""")
+    read = lambda: page.evaluate("""() => { const e = document.activeElement;
+        return [e.value, e.selectionStart, e.selectionEnd]; }""")  # noqa: E731
+    before = read()
+    for i in range(3):
+        note(f"CARET-CFG-{i}")
+        page.wait_for_timeout(2500)
+    check("Configuration: value and caret kept while the record changes", read() == before,
+          (before, read(), "mutations seen", page.evaluate("window.__muts")))
+    page.context.close()
+
+
+def ime(browser, board, errors) -> None:
+    say("\n== an input method composition (Chromium's Input.imeSetComposition, emulated)")
+    for interrupted in (False, True):
+        page = open_page(browser, board, errors=errors)
+        cdp = page.context.new_cdp_session(page)
+        page.click(INPUT)
+
+        def compose(text):
+            cdp.send("Input.imeSetComposition",
+                     {"text": text, "selectionStart": len(text), "selectionEnd": len(text)})
+            page.wait_for_timeout(300)
+
+        compose("ro")
+        say("composing:", field(page))
+        if interrupted:
+            note(f"IME line during composition")
+            page.wait_for_timeout(2500)
+            say("after a line arrived mid-composition:", field(page))
+        compose("roun")
+        cdp.send("Input.insertText", {"text": "round"})
+        page.wait_for_timeout(800)
+        got = field(page)
+        say(("with" if interrupted else "without") + " a line mid-composition, committed:", got,
+            "lines shown:", len(lines(page)))
+        if not interrupted:
+            check("composition committed with no line arriving: the filter holds the word",
+                  got["value"] == "round" and all("round" in x.lower() for x in lines(page)), got)
+        page.context.close()
+
+
 def main() -> None:
     only = sys.argv[1:]
     surface()
@@ -545,7 +600,7 @@ def main() -> None:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             sections = [(f.__name__, f) for f in (filtering, french, closing, many, refusal, limits,
-                                                  other_pages, scopes, forge_words)]
+                                                  other_pages, scopes, forge_words, caret_elsewhere, ime)]
             if not only or "hold" in only:
                 hold_and_count(browser, board, errors, False)
                 hold_and_count(browser, board, errors, True)
