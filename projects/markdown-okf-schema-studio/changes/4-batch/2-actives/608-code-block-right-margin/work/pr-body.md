@@ -15,7 +15,7 @@ flowchart LR
   pre --> cover["pre::after: 1em sticky cover in the block's own background"]
 ```
 
-- A line that fitted the block but ended within the right 1em now scrolls, with a horizontal scrollbar. In Auto width, a top-level block widens by 1em instead, while there is room.
+- A line that fitted the block but ended within the right 1em now scrolls, with a horizontal scrollbar. In Auto width, a top-level block widens by up to 1em instead, while there is room.
 - A find match or a navigated range in a code block is scrolled far enough to the side that the margin does not hide it.
 
 ## Autonomous decisions
@@ -39,7 +39,30 @@ flowchart LR
 - In a block that is not a diff, a line highlight now covers the whole long line, not only the visible width.
 - A file name longer than a block that scrolls now stays on one line and scrolls with the code.
 - The HTML export shares the same stylesheet.
-- Before and after screenshots follow.
+
+Dark numbered block, scrolled to its end. Before, the text touches the right border; after, it stops 1em before it.
+
+| Before (`12fa1ad`) | After (`a760cc0`) |
+| --- | --- |
+| ![Before: dark-numbered-end](https://github.com/user-attachments/assets/cf4f73e3-d23b-438f-bc75-79c460403d08) | ![After: dark-numbered-end](https://github.com/user-attachments/assets/0a370054-7f5b-447e-ac1f-468bf66cd500) |
+
+Dark numbered block at the start of its scroll. Before, lines are cut at the border; after, 1em before it.
+
+| Before (`12fa1ad`) | After (`a760cc0`) |
+| --- | --- |
+| ![Before: dark-numbered-start](https://github.com/user-attachments/assets/f31540b5-439a-4ad4-9c78-9c7a365971e6) | ![After: dark-numbered-start](https://github.com/user-attachments/assets/821f879b-b30b-48cc-afc4-b8cea9e096c7) |
+
+Light numbered block, scrolled to its end. Before, no right margin; after, 1em.
+
+| Before (`12fa1ad`) | After (`a760cc0`) |
+| --- | --- |
+| ![Before: light-numbered-end](https://github.com/user-attachments/assets/028a68f2-8a9a-45a3-8f82-152b784aa047) | ![After: light-numbered-end](https://github.com/user-attachments/assets/006723e8-9d9e-49a6-937a-b0668c29d297) |
+
+Light numbered block at the start of its scroll. Before, cut at the border; after, 1em before it.
+
+| Before (`12fa1ad`) | After (`a760cc0`) |
+| --- | --- |
+| ![Before: light-numbered-start](https://github.com/user-attachments/assets/7f0b47d0-10b9-4d98-8d32-27224db4c53c) | ![After: light-numbered-start](https://github.com/user-attachments/assets/49c18395-877d-4d3f-ae49-02b7dee441eb) |
 
 ## Blast radius
 
@@ -56,15 +79,16 @@ Grade: 2. The styles apply to every code block of the preview and of the HTML ex
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code, except the two guards of the cover colour and of the file name width)
 - [x] Requirements: SwRS updated, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just preflight` passed at `a506e39` (on Windows it runs the static and security stages; CI runs the visual and real VS Code stages)
-- [x] Review: approved, committed as `a506e39`
-- [ ] CI green
+- [x] Local gates: `just preflight` passed at `a760cc0` (on Windows it runs the static and security stages; CI runs the visual and real VS Code stages)
+- [x] Review: approved, committed as `a760cc0`
+- [x] CI green at `a760cc0` (the real VS Code jobs are skipped on pull requests)
 
 ## Internal references
 
 CR-608 code-block-right-margin
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
