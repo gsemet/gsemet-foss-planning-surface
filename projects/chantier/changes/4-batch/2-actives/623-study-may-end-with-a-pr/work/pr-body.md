@@ -2,10 +2,6 @@
 
 A study's result is a report, and until now a study could never open a pull request: putting its report or the tools it wrote in the repository took a second change request. A study whose specification says `pr: yes` now ends with a pull request, checked like any other and merged only by the owner.
 
-## Issues References
-
-None: this change has no source ticket.
-
 ## Deliverables
 
 - A `pr: yes` line under a study's title, next to `kind: study`, with a `## Delivered by the PR` section listing what the pull request may hold: the report's copy and the study's own new tools, with their tests and recipe. No change to existing behaviour.

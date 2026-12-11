@@ -21,13 +21,13 @@ Grade: 2
 - The new behaviour lives in `js/ui/pan.js` (with the drag in `pan-drag.js` and the Timeline's zoom in `batch-timeline-zoom.js`) and one new sheet, `css/views/batch-views.css`.
 - The Gantt's buttons are shown whenever its box overflows, which includes a phone and widths near 761px at zoom 1.
 - The main area is now as tall as the window, never as the sidebar. On a window lower than the sidebar, the whole shell scrolls to the sidebar's end while the main area stays at the top.
-- On a very low window a view, the PR column and Triage's columns keep a minimum height of 200px and an open PR panel 160px; the main area then scrolls to them.
+- On a very low window a view, the PR column and Triage's columns keep a minimum height of 200px and an open PR panel 160px (a shorter one keeps its content's height); the main area then scrolls to them.
 - The PR panel's header counts the PRs to review, not the drafts.
 - A phone's two-finger pinch stays the browser's own; the buttons zoom there.
 
 ## Known gaps
 
-- **UNVERIFIED:** the trackpad pinch, Safari's `gesture*` path, a real finger on a phone, Shift + wheel on macOS and Firefox. Checks ran in headless Chromium only.
+- **UNVERIFIED:** the trackpad pinch, Safari's `gesture*` path, a real finger on a phone, Shift + wheel on macOS, a real two-finger pinch on a phone, and Firefox. Checks ran in headless Chromium only.
 - The zoomed Gantt keeps hourly ticks, so at high zoom the visible part can show no axis label.
 - A view that overflows only vertically can be dragged, with no grab cursor.
 - On a phone the hint is mostly cut by its ellipsis, and a touch screen does not show the full tip.
@@ -52,7 +52,7 @@ Grade: 2
 
 ## Impacts
 
-On the three tabs the page no longer scrolls: the view does. Zoom is kept until the page is reloaded.
+On the three tabs the page no longer scrolls: the view does. Zoom is kept until the page is reloaded. On every page, a window lower than the sidebar now scrolls the whole shell to the sidebar's end.
 
 ## Test plan
 
