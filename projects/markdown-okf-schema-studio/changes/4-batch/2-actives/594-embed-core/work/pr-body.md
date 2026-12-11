@@ -63,12 +63,13 @@ Grade: 2
 
 - Firefox and Safari are not covered: the browser test runs in Chromium only.
 - Nothing ships the browser worker yet.
+- The tests that need a real VS Code window do not run on a pull request; they run after the merge.
 - When a host gives no modification time, a schema changed without changing its size shows only at the next explicit refresh.
 - An explicit refresh forgets every preloaded schema, so another open preview has none until its next render.
 - A schema folder nested in another, whose `$ref` names a file of the outer one, can leave that file unreadable until a document of the outer folder is rendered again.
 
 ## Internal references
 
-CR-594 `embed-core`, part 1 of 4 of the embeddable Studio, stacked on CR-593. The later parts must use `scripts/tsconfig.browser.json` and `.artifacts/browser-build/`.
+CR-594 `embed-core`, part 1 of 4 of the embeddable Studio, rebased on main after CR-593 and CR-608. The later parts must use `scripts/tsconfig.browser.json` and `.artifacts/browser-build/`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
