@@ -1,0 +1,5 @@
+docs: make the security evidence describe the preview that ships
+
+Each statement names the test or requirement that proves it.
+
+Assisted-by: Claude:Sonnet-5.5

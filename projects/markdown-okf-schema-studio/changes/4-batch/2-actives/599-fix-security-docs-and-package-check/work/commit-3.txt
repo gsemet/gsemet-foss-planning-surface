@@ -1,0 +1,6 @@
+build: refuse a VSIX that holds a file outside the shipped list
+
+Packaging now fails and names the file, so an unexpected file cannot ship
+unnoticed.
+
+Assisted-by: Claude:Sonnet-5.5

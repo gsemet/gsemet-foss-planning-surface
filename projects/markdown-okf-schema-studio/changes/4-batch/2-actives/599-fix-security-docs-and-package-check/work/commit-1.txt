@@ -1,0 +1,6 @@
+build: remove two build modules nothing used
+
+Contributors no longer meet a staged-build path that the extension does not
+run.
+
+Assisted-by: Claude:Sonnet-5.5
