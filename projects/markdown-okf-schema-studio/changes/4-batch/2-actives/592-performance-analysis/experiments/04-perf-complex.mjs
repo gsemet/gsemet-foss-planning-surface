@@ -27,10 +27,21 @@ function load() {
   return { cpuPercent: Number(percent), freeMemoryGB: Math.round((os.freemem() / 2 ** 30) * 10) / 10 };
 }
 
+/** Waits for three samples in a row, 10 s apart, under 20 % of load (at most 30 minutes). */
+function waitQuiet() {
+  const started = Date.now();
+  for (let calm = 0; calm < 3 && Date.now() - started < 30 * 60_000;) {
+    calm = load().cpuPercent < 20 ? calm + 1 : 0;
+    if (calm < 3) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10_000);
+  }
+  return Math.round((Date.now() - started) / 1000);
+}
+
 function launch(name, run) {
   fs.mkdirSync(out, { recursive: true });
   const output = path.join(out, `${name}.json`);
   fs.rmSync(output, { force: true });
+  const waitedSeconds = waitQuiet();
   const before = load();
   const started = Date.now();
   console.log(`perf-complex: ${name}, load before ${JSON.stringify(before)}`);
@@ -47,7 +58,7 @@ function launch(name, run) {
   });
   fs.writeFileSync(path.join(out, `${name}.log`), `${result.stdout}\n${result.stderr}`);
   const seconds = Math.round((Date.now() - started) / 1000);
-  const entry = { name, exit: result.status, seconds, loadBefore: before, loadAfter: load(), startedAt: new Date(started).toISOString() };
+  const entry = { name, exit: result.status, seconds, waitedSeconds, loadBefore: before, loadAfter: load(), startedAt: new Date(started).toISOString() };
   fs.appendFileSync(path.join(out, "launches.jsonl"), `${JSON.stringify(entry)}\n`);
   console.log(`perf-complex: ${name} exit ${result.status} in ${seconds} s`);
 }

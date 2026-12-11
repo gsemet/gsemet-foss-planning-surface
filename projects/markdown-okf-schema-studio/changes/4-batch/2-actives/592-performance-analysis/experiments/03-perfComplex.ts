@@ -104,6 +104,9 @@ async function until(what: string, holds: () => boolean | Promise<boolean>, time
 async function settled(document: vscode.TextDocument): Promise<void> {
   let last = "";
   let since = Date.now();
+  const failed = (error: unknown): never => {
+    throw new Error(`${String(error)} (${document.uri.path.split("/").slice(-2).join("/")} v${document.version}; preview ${last.replace(/file:[^"]*perf-complex[^/"]*\//gu, "")})`);
+  };
   await until("the preview to settle", () => {
     const preview = getActivePreviewForTests();
     const now = JSON.stringify([preview?.documentUri, preview?.htmlAssignments, preview?.contentPatches,
@@ -114,6 +117,26 @@ async function settled(document: vscode.TextDocument): Promise<void> {
     }
     return preview?.documentUri === document.uri.toString() && preview.phase === "ready" && !preview.deferredWorkPending
       && preview.documentVersion === document.version && Date.now() - since >= 1_000;
+  }).catch(failed);
+}
+
+/**
+ * The host has done no full load and no patch for 8 s, the preview is settled and no diagram is
+ * pending: the state a user waits for before the next edit. A late full reload is thus not hit.
+ */
+async function quiet(context: Context): Promise<void> {
+  let last = "";
+  let since = Date.now();
+  await until("the preview to stay quiet", async () => {
+    const now = JSON.stringify(renders());
+    if (now !== last) {
+      last = now;
+      since = Date.now();
+    }
+    if (Date.now() - since < 8_000) return false;
+    await settled(context.document);
+    return (await (await frameOf(context)).evaluate(readPageState))?.pendingDiagrams === 0
+      && JSON.stringify(renders()) === last;
   });
 }
 
@@ -422,8 +445,12 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
   let typingCpu: unknown;
   const longTasks: number[] = [];
   for (let round = 0; round < commits; round += 1) {
+    await quiet(context);
     toggle.push(await setEditMode(context, true));
+    context.log(`type ${round}: opening a block, reloads ${renders().reloads}, edit mode `
+      + `${await (await frameOf(context)).evaluate(() => document.documentElement.getAttribute("data-sphinx-preview-edit-mode"))}`);
     const block = await openBlock(context, 20 + round * 13);
+    context.log(`type ${round}: block open in ${Math.round(block.ms)} ms`);
     opened.push(block.ms);
     const frame = await frameOf(context);
     await page.keyboard.press("Control+End");
@@ -435,9 +462,17 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
     for (let key = 0; key < keys; key += 1) {
       await arm(frame, { start: "keydown", until: { kind: "event", type: "input" }, timeoutMs: LONG });
       await page.keyboard.press("abcdefghijklmnopqrstuvwxyz"[key % 26]!);
-      typed.push((await awaitProbe(frame)).ms);
+      typed.push((await awaitProbe(frame).catch(async (error: unknown) => {
+        const state = await (await frameOf(context)).evaluate((selector) => ({
+          editor: document.querySelector(selector) !== null, focused: document.activeElement?.tagName,
+          mode: document.documentElement.getAttribute("data-sphinx-preview-edit-mode"),
+        }), EDITOR);
+        throw new Error(`key ${key} of round ${round} never reached an editor (${String(error)}): `
+          + `${JSON.stringify(state)}, renders ${JSON.stringify(renders())}`);
+      })).ms);
       await pause(120);
     }
+    context.log(`type ${round}: keys done, renders ${JSON.stringify(renders())}`);
     typingCpu = cpuBetween(before, await tree(), (Date.now() - start) / 1000);
     longTasks.push(...await takeLong(context));
     const done = await timed(context, {
@@ -451,9 +486,7 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
       + `keys median ${series(typed.slice(-keys)).median} ms`);
     await settled(context.document);
   }
-  // A reload that follows the last commit has ended before the toggle.
-  await pause(3_000);
-  await settled(context.document);
+  await quiet(context);
   toggle.push(await setEditMode(context, false));
   context.report.type = {
     editModeToggle: toggle.map(Math.round), blockOpen: series(opened), keyToCharacter: series(typed),
@@ -464,6 +497,7 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
 
 async function live(context: Context, count = SAMPLES.live): Promise<void> {
   const { page, document } = context;
+  await quiet(context);
   const editor = await vscode.window.showTextDocument(document, vscode.ViewColumn.One);
   const line = document.getText().split("\n").findIndex((text) => text.startsWith("Livemarker paragraph."));
   assert.ok(line >= 0);
