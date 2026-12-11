@@ -9,6 +9,30 @@ On the web board's all-projects Home, a click on a line of "Open PRs" opened the
 - A project's Home: three rows, wide left and narrow right: Project card and Open PRs, Current batch and Earlier batches, Recent activity and Pipeline with Last merged. On a phone the blocks stack in that order.
 - On a phone, Open PRs and Pipeline with Last merged are no longer hidden on the Home pages: a rule meant to hide the sidebar also matched them.
 
+**All projects, laptop**: before `2b2a9bc`, after `b4629c1`
+
+| Before | After |
+| --- | --- |
+| ![before-home-pc](https://github.com/user-attachments/assets/8264f6aa-8e27-43eb-9ed4-313abdeeb793) | ![after-home-pc](https://github.com/user-attachments/assets/f3943644-1fcf-467f-99d3-acb1f451f31d) |
+
+**A project's Home, laptop**: before `2b2a9bc`, after `b4629c1`
+
+| Before | After |
+| --- | --- |
+| ![before-full-shop-api-pc](https://github.com/user-attachments/assets/9de0a3e2-4606-4d6e-9329-3d4066ebbdc9) | ![after-full-shop-api-pc](https://github.com/user-attachments/assets/ec498190-a657-47cd-9a91-d89c2291b73f) |
+
+**All projects, phone**: before `2b2a9bc`, after `b4629c1`
+
+| Before | After |
+| --- | --- |
+| ![before-full-all-projects-phone](https://github.com/user-attachments/assets/49b216f4-0b6a-4a20-914c-de26030eb548) | ![after-full-all-projects-phone](https://github.com/user-attachments/assets/98cf284a-a321-4444-a605-eb995e61e0a6) |
+
+**A project's Home, phone**: before `2b2a9bc`, after `b4629c1`
+
+| Before | After |
+| --- | --- |
+| ![before-full-shop-api-phone](https://github.com/user-attachments/assets/4f285d8f-1d87-414f-9595-0e4f630d658c) | ![after-full-shop-api-phone](https://github.com/user-attachments/assets/7771c052-b927-45ca-871d-6d01988ab949) |
+
 ## Blast radius
 
 Local to two pages of the web board; no server, CLI or data change. A plain `git revert` restores the previous layout.
@@ -25,7 +49,6 @@ Grade: 1
 
 - On a project's Home the rows stay aligned, so a long Open PRs list leaves a blank under the Project card.
 - The committed screenshots of `docs/web-board/` still show the previous layout.
-- Not yet checked in a browser, phone width included.
 
 <details>
 <summary>Details</summary>
@@ -55,10 +78,10 @@ Users of the web board see the blocks of both Home pages in a new order.
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `b4629c1`: None: the PR's CI is the pre-push gate
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `2b2a9bc`, after at `b4629c1`
 - [x] Review: approved at `b4629c1`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `b4629c1`
+- [x] CI green at `b4629c1`
 
 </details>
 

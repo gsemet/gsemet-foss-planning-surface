@@ -28,7 +28,7 @@ import {
   PERF_COMPLEX_FILE, perfComplexDigest, perfComplexDocument, type PerfComplexSize, type PerfComplexVariant,
 } from "../probe/perfComplexDocument";
 import {
-  arm, awaitProbe, CONTENT, cpuBetween, hotSpotsOf, pause, previewFrame, processTree, profileRenderer, readPageState,
+  arm, awaitProbe, type ProbeRequest, CONTENT, cpuBetween, hotSpotsOf, pause, previewFrame, processTree, profileRenderer, readPageState,
   series, takeLongTasks, watchLongTasks, webviewMemory, type CpuNode, type PageState, type ProcessInfo,
 } from "../probe/perfComplexMeasure";
 
@@ -135,6 +135,44 @@ async function centreOf(frame: Frame, selector: string): Promise<{ x: number; y:
   }, selector);
 }
 
+/** The preview frame of the context's document. */
+const frameOf = (context: Context): Promise<Frame> => previewFrame(context.page, context.document.uri.toString());
+
+/** Full reloads and in-place patches the host did on the active preview so far. */
+const renders = (): { reloads: number; patches: number } => ({
+  reloads: getActivePreviewForTests()?.htmlAssignments ?? 0, patches: getActivePreviewForTests()?.contentPatches ?? 0,
+});
+
+/**
+ * Arms `request` in the preview, makes the gesture and gives the ms to its result. When the host
+ * reloads the page meanwhile (the in-page probe is lost), the result is awaited in the new page and
+ * timed from just before the gesture, and `reloaded` is true.
+ */
+async function timed(context: Context, request: ProbeRequest, gesture: () => Promise<unknown>):
+  Promise<{ ms: number; start: number; end: number; reloaded: boolean }> {
+  const frame = await frameOf(context);
+  await arm(frame, request);
+  const sent = Date.now();
+  const before = renders().reloads;
+  await gesture();
+  try {
+    const result = await awaitProbe(frame);
+    return { ...result, reloaded: renders().reloads > before };
+  } catch (error) {
+    if (!/detached|destroyed|Cannot find context/iu.test(String(error))) throw error;
+  }
+  for (;;) {
+    try {
+      const next = await frameOf(context);
+      await arm(next, { until: request.until, timeoutMs: LONG });
+      const result = await awaitProbe(next);
+      return { ms: result.end - sent, start: sent, end: result.end, reloaded: true };
+    } catch (error) {
+      if (!/detached|destroyed|Cannot find context/iu.test(String(error))) throw error;
+    }
+  }
+}
+
 // -------------------------------------------------------------------------------------- journeys
 
 /** Opens the side preview and times the first readable content and the complete preview. */
@@ -206,9 +244,12 @@ async function open(context: Context): Promise<void> {
   };
 }
 
+/** The long tasks the page saw since `watchLongTasks`; none when the page was reloaded since. */
+const takeLong = async (context: Context): Promise<number[]> => (await frameOf(context)).evaluate(takeLongTasks);
+
 async function scroll(context: Context, count = SAMPLES.scroll): Promise<void> {
   const { page } = context;
-  const frame = await previewFrame(page);
+  const frame = await frameOf(context);
   await frame.evaluate(() => window.scrollTo(0, 0));
   const box = await frameBox(frame);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -263,8 +304,9 @@ async function clearSelection(frame: Frame): Promise<void> {
 }
 
 /** Drags over a probe paragraph; the ms from the release to the Comment button. */
-async function selectOnce(page: Page, index: number, words: boolean): Promise<number> {
-  const frame = await previewFrame(page);
+async function selectOnce(context: Context, index: number, words: boolean): Promise<number> {
+  const { page } = context;
+  const frame = await frameOf(context);
   await clearSelection(frame);
   await frame.evaluate(probeTarget, { index, words });
   await pause(600);
@@ -289,55 +331,57 @@ async function select(context: Context, count = SAMPLES.select): Promise<void> {
   const frame = await previewFrame(context.page);
   await frame.evaluate(watchLongTasks);
   for (let index = 0; index < count; index += 1) {
-    samples.push(await selectOnce(context.page, 3 + index * 7, false));
+    samples.push(await selectOnce(context, 3 + index * 7, false));
     context.log(`select ${index}: ${Math.round(samples[index]!)} ms`);
   }
-  context.report.select = { releaseToButton: series(samples), longTasks: await frame.evaluate(takeLongTasks) };
+  context.report.select = { releaseToButton: series(samples), longTasks: await takeLong(context) };
   await clearSelection(frame);
 }
 
-async function commentOnce(page: Page, index: number): Promise<{ saveToMark: number; open: number }> {
-  await selectOnce(page, index, true);
-  let frame = await previewFrame(page);
+async function commentOnce(context: Context, index: number): Promise<{ saveToMark: number; open: number; reloaded: boolean }> {
+  const { page } = context;
+  await selectOnce(context, index, true);
+  const frame = await frameOf(context);
   await arm(frame, { start: "click", until: { kind: "selector", selector: BOX }, timeoutMs: LONG });
   await frame.locator(BUTTON).click({ timeout: LONG });
   const open = (await awaitProbe(frame)).ms;
   await frame.locator("[data-okf-comment-compose-input]").fill(`Lorem ipsum review comment ${index}.`);
   await pause(300);
   const before = (await frame.evaluate(readPageState))!.marks;
-  await arm(frame, {
+  const saved = await timed(context, {
     start: "click", startOn: "[data-okf-comment-compose-save]",
     until: { kind: "moreMarks", box: BOX, before }, timeoutMs: LONG,
-  });
-  await frame.locator("[data-okf-comment-compose-save]").click({ timeout: LONG });
-  const saveToMark = (await awaitProbe(frame)).ms;
-  frame = await previewFrame(page);
+  }, () => frame.locator("[data-okf-comment-compose-save]").click({ timeout: LONG }));
   await pause(1_500);
-  return { saveToMark, open };
+  return { saveToMark: saved.ms, open, reloaded: saved.reloaded };
 }
 
 async function comment(context: Context, count = SAMPLES.comment): Promise<void> {
   const samples: number[] = [];
   const opens: number[] = [];
-  const frame = await previewFrame(context.page);
+  let reloaded = 0;
+  const counted = renders();
+  const frame = await frameOf(context);
   await frame.evaluate(watchLongTasks);
   const before = await tree();
   const start = Date.now();
   for (let index = 0; index < count; index += 1) {
-    const result = await commentOnce(context.page, 11 + index * 9);
+    const result = await commentOnce(context, 11 + index * 9);
+    if (result.reloaded) reloaded += 1;
     samples.push(result.saveToMark);
     opens.push(result.open);
     context.log(`comment ${index}: box ${Math.round(result.open)} ms, save ${Math.round(result.saveToMark)} ms`);
     await settled(context.document);
   }
   context.report.comment = {
-    buttonToBox: series(opens), saveToHighlight: series(samples), longTasks: await frame.evaluate(takeLongTasks),
+    buttonToBox: series(opens), saveToHighlight: series(samples), longTasks: await takeLong(context),
+    reloadedDuringSave: reloaded, renders: { before: counted, after: renders() },
     cpu: cpuBetween(before, await tree(), (Date.now() - start) / 1000),
   };
 }
 
-async function setEditMode(page: Page, on: boolean): Promise<number> {
-  const frame = await previewFrame(page);
+async function setEditMode(context: Context, on: boolean): Promise<number> {
+  const frame = await frameOf(context);
   const wanted = on ? "on" : "off";
   if (await frame.evaluate(() => document.documentElement.getAttribute("data-sphinx-preview-edit-mode")) === wanted) return 0;
   await arm(frame, {
@@ -350,8 +394,9 @@ async function setEditMode(page: Page, on: boolean): Promise<number> {
 }
 
 /** Clicks probe paragraph `index` in edit mode; the ms from the click to its textarea. */
-async function openBlock(page: Page, index: number): Promise<{ ms: number; starts: string }> {
-  const frame = await previewFrame(page);
+async function openBlock(context: Context, index: number): Promise<{ ms: number; starts: string }> {
+  const { page } = context;
+  const frame = await frameOf(context);
   await frame.evaluate(probeTarget, { index, words: false });
   await pause(800);
   const target = await frame.evaluate(probeTarget, { index, words: false });
@@ -367,7 +412,9 @@ async function openBlock(page: Page, index: number): Promise<{ ms: number; start
 
 async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.commit): Promise<void> {
   const { page } = context;
-  const toggle = [await setEditMode(page, true)];
+  const counted = renders();
+  let reloaded = 0;
+  const toggle = [await setEditMode(context, true)];
   await settled(context.document);
   const opened: number[] = [];
   const typed: number[] = [];
@@ -375,9 +422,10 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
   let typingCpu: unknown;
   const longTasks: number[] = [];
   for (let round = 0; round < commits; round += 1) {
-    const block = await openBlock(page, 20 + round * 13);
+    toggle.push(await setEditMode(context, true));
+    const block = await openBlock(context, 20 + round * 13);
     opened.push(block.ms);
-    const frame = await previewFrame(page);
+    const frame = await frameOf(context);
     await page.keyboard.press("Control+End");
     await page.keyboard.type(" zq");
     await pause(500);
@@ -391,22 +439,26 @@ async function type(context: Context, keys = SAMPLES.type, commits = SAMPLES.com
       await pause(120);
     }
     typingCpu = cpuBetween(before, await tree(), (Date.now() - start) / 1000);
-    longTasks.push(...await frame.evaluate(takeLongTasks));
-    await arm(frame, {
+    longTasks.push(...await takeLong(context));
+    const done = await timed(context, {
       start: "keydown",
       until: { kind: "paragraph", starts: block.starts, contains: " zq", editorGone: true },
       timeoutMs: LONG,
-    });
-    await page.keyboard.press("Control+Enter");
-    committed.push((await awaitProbe(frame)).ms);
+    }, () => page.keyboard.press("Control+Enter"));
+    committed.push(done.ms);
+    if (done.reloaded) reloaded += 1;
     context.log(`type ${round}: open ${Math.round(block.ms)} ms, commit ${Math.round(committed[round]!)} ms, `
       + `keys median ${series(typed.slice(-keys)).median} ms`);
     await settled(context.document);
   }
-  toggle.push(await setEditMode(page, false));
+  // A reload that follows the last commit has ended before the toggle.
+  await pause(3_000);
+  await settled(context.document);
+  toggle.push(await setEditMode(context, false));
   context.report.type = {
     editModeToggle: toggle.map(Math.round), blockOpen: series(opened), keyToCharacter: series(typed),
-    commitToRender: series(committed), longTasks, typingCpu,
+    commitToRender: series(committed), longTasks, typingCpu, reloadedDuringCommit: reloaded,
+    renders: { before: counted, after: renders() },
   };
 }
 
@@ -428,9 +480,11 @@ async function live(context: Context, count = SAMPLES.live): Promise<void> {
   await page.keyboard.type(" ");
   await pause(1_000);
   await settled(document);
-  const frame = await previewFrame(page);
+  const frame = await frameOf(context);
   await frame.evaluate(() => window.scrollTo(0, 0));
   await pause(500);
+  const counted = renders();
+  let reloaded = 0;
   const samples: number[] = [];
   let typed = "";
   await frame.evaluate(watchLongTasks);
@@ -439,18 +493,19 @@ async function live(context: Context, count = SAMPLES.live): Promise<void> {
   for (let index = 0; index < count; index += 1) {
     const letter = "qzxkwvjyfg"[index % 10]!;
     typed += letter;
-    await arm(frame, {
+    const probe = await timed(context, {
       until: { kind: "paragraph", starts: "Livemarker paragraph.", contains: typed, editorGone: false }, timeoutMs: LONG,
-    });
-    await page.keyboard.press(letter);
-    const probe = await awaitProbe(frame);
+    }, () => page.keyboard.press(letter));
+    if (probe.reloaded) reloaded += 1;
     const key = await page.evaluate(() => (window as unknown as { __key: number }).__key);
     samples.push(probe.end - key);
     context.log(`live ${index}: ${Math.round(samples[index]!)} ms`);
+    await pause(2_500);
     await settled(document);
   }
   context.report.live = {
-    keyToPreview: series(samples), longTasks: await frame.evaluate(takeLongTasks),
+    keyToPreview: series(samples), longTasks: await takeLong(context), reloadedDuringKey: reloaded,
+    renders: { before: counted, after: renders() },
     cpu: cpuBetween(before, await tree(), (Date.now() - start) / 1000),
   };
 }
@@ -534,7 +589,7 @@ async function session(context: Context, other: vscode.TextDocument): Promise<vo
     await openStudioEditor(other.uri);
     await pause(3_000);
     await settled(other);
-    await type(context, 8, 1);
+    await type({ ...context, document: other, report: {} }, 8, 1);
     const frame = await previewFrame(page, other.uri.toString());
     const webview = await webviewMemory(page, frame);
     const open = await tree();
