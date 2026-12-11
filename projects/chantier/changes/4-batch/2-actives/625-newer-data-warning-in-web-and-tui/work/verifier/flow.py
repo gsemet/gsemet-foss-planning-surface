@@ -20,6 +20,7 @@ import docs_screenshots as ds  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 P = "shop-api"
+ds.Cfg.only = set()  # the script's own pictures are not wanted
 MOVE = {"project": P, "to": "P4", "items": ["typo-confirmation-email"]}
 BACK = {**MOVE, "to": "inbox"}
 errors: list[str] = []
@@ -82,7 +83,7 @@ def config_controls(page):
     }
 
 
-record = common.record(surface)
+record = common.ready(surface)
 url = f"{common.base(surface)}/?k={record['key']}"
 source = Path(record["server"]["source"])
 say("served build is the throwaway checkout:", source.is_relative_to(checkout),

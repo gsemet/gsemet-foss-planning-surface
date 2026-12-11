@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -33,6 +34,22 @@ def env(surface: Path, home: Path) -> dict[str, str]:
 
 def record(surface: Path) -> dict:
     return json.loads((surface / ".git" / "chantier" / "server.json").read_text("utf-8"))
+
+
+def ready(surface: Path, not_pid: int = 0, within: float = 120) -> dict:
+    """The record once a board (another than `not_pid`) answers, waited for at most `within` s."""
+    until = time.monotonic() + within
+    while True:
+        try:
+            held = record(surface)
+            if held.get("server") and held["server"]["pid"] != not_pid:
+                urllib.request.urlopen(base(surface) + "/api/v1/call/board.get", timeout=5)
+        except urllib.error.HTTPError:
+            return record(surface)  # it answers (401 without a key)
+        except (OSError, ValueError, KeyError):
+            pass
+        assert time.monotonic() < until, "no board answered"
+        time.sleep(0.5)
 
 
 def base(surface: Path) -> str:
