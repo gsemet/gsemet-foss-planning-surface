@@ -193,19 +193,27 @@ live board; the new test cases for them were run (section 10).
   6a0e121..0d41fc7` gives `1: d9d8f9d3 = 1: 0d41fc79` (identical); the log notes `r1 inspector
   approved at d7c924c7` and `r1 approved at d7c924c7, committed as d9d8f9d`.
 
-## 11. The PR description, as posted (updated 2026-12-11T15:04:59Z)
+## 11. The PR description, as posted (description pass)
 
-It renders, matches the diff and the human answers (newer-data-Q1 to Q4), and states its gaps. It
-carries no screenshot yet and no `No screenshot:` line: the change can be seen, so the Deliverables
-must hold the five pairs of `before-after.md` (each captioned with `6a0e121` and `0d41fc7`) before
-the description pass, which checks them. Images: the eleven files of `work/verifier/evidence/`, each
-opened, none shows a username or a home folder.
+SHA `0d41fc7`. Command: `gh pr view 650 --repo gsemet/chantier --json headRefOid,body`: head
+`0d41fc79...`. Changed since the full verification: the Test plan boxes, one Known gaps bullet and
+the five pairs in Deliverables; the rest was judged there.
 
-Wording: Test plan: "- [ ] Evidence: before at `6a0e121`, after at `0d41fc7`" -> "- [x] Evidence: before at `6a0e121`, after at `0d41fc7`"
-Wording: Test plan: "- [ ] Verified at `0d41fc7`" -> "- [x] Verified at `0d41fc7`"
-Wording: Test plan: "- [ ] CI green at `0d41fc7`" -> "- [x] CI green at `0d41fc7`"
-
-(The first one applies once the images are attached.)
+- Renders: `gh api repos/gsemet/chantier/pulls/650` as HTML: 10 sections, 5 tables, the fold, 11
+  images. Each image downloads (200, image/png) and has the SHA-256 of the evidence file of the same
+  name. No flow was rerun.
+- Look: the 11 downloaded images, each opened: made-up `/home/demo/...` paths only, no username, no
+  home folder.
+- Deliverables: the five pairs of `before-after.md` and the own-older image, captioned `6a0e121` and
+  `0d41fc7`; no pair is listed as not captured.
+- Known gaps, web tests: `test_newer_data.py` lines 219-226 only read the web client's files
+  (markup, translation keys, `DESIGN.md`, the refreshed field); no `playwright` or `node` run in
+  `tests/`. The browser check at `0d41fc7` is sections 3 and 4.
+- Test plan, all six boxes checked: new tests (section 10), `just scenario` (section 1), before and
+  after (`before-after.md`), Review (section 10, `chantier log CR-625`: `r1 inspector approved at
+  d7c924c7`, `committed as d9d8f9d`), Verified (verdict in the log at `0d41fc7`), CI (`gh pr checks
+  650`: the 8 jobs, macOS 2/2 included, `pass`).
+- No wording change left; the three of the earlier pass are applied.
 
 ## Outside this CR: a board can fail to end on `server.stop` (Windows), already on the base
 
