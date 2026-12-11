@@ -54,9 +54,9 @@ Grade: 1
 ## Test plan
 
 - [x] New or changed tests (11 fail on the files of `7fd0c72`, 11 pass at `25b2f0a`)
-- [ ] Local gates at `<sha7>`: none yet
+- [x] Local gates at `c11f0d0`: `just scenario` passed (Windows); the PR's CI is the pre-push gate
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `c11f0d0`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
