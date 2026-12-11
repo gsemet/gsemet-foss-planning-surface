@@ -13,3 +13,10 @@ Settled by the Chief of Staff (routine):
 ## Answer of the user (2026-12-11)
 
 - A page that confirms receipt of a patch and then hangs without an error: the full page is loaded again if neither a ready report nor a failure report comes within 30 s of the receipt.
+
+## Settled by the Chief of Staff under the delegation of the user (2026-12-11)
+
+- Mechanism: the page posts a receipt; the first evidence is a real-window measure on the 2 MB document, and the CR stops with the figures if a receipt does not arrive in time.
+- No wait runs while the page is inside a patch it acknowledged.
+- CR-593 is a dependency, and this CR extends just perf-campaign with the reload count.
+- Order: this CR runs before make-a-source-editor-keystroke-cheap-on- and save-a-comment-without-rendering-the-who.

@@ -40,3 +40,7 @@ Most serious first: SEC-02, SEC-08, SEC-09.
 ## Settled by the Chief of Staff (2026-12-11)
 
 - This part updates docs/security-evidence.md for what it changes (part D rewrites that document first).
+
+## Settled by the Chief of Staff (2026-12-11)
+
+- On a host without SettingScopes (memory host, web host), useJar, jarPath and allowOutsideWorkspaceLinks are read as today, with no diagnostic: their values come from the host application, not from a repository.

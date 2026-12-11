@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "title": "Close the points the deep analysis review left open",
-  "summary": "Spec revised after the spec-critic: 12 remaining review points (repo-set PlantUML and link settings, schema regex bound, linked-file cap, nonce-only scripts, minimal PlantUML env, caps, relative tooltips, one analysis, no recursive watch, docs, VSIX check). 9 open questions.",
+  "title": "Keep PlantUML and link-root settings out of a repository's hands",
+  "summary": "Part A of the review split: useJar, jarPath, allowOutsideWorkspaceLinks get scope machine; a workspace value is ignored with a preview diagnostic (a host without SettingScopes reads them as today); relative jarPath refused; repo bundleRoot/projectRoot confined; PATH lookup; minimal PlantUML env.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "9d364edaca6400ea21c6ca2ae4165ad8a8dd82e1a473046a95bdbc7614170027",
-    "02-answers.md": "932701e5276a3082872477c8ae26651b4f597977152c5365526b66b55cf32a89",
-    "03-change-spec.md": "2235f0ea96dc94086f04ab3fa05c4d91d9d7d9a81fb1195cfd48ce2c51c6410c"
+    "02-answers.md": "c22c8573392625ee882992b3df409292b953e276e8aac3ee1aab27a139e2fe57",
+    "03-change-spec.md": "d57e95b0c2baf2d99e61689c8161a37eb68a53e0c22122130c5f1a67b957e84d"
   },
-  "summarized": "2026-12-11T11:05:28Z"
+  "summarized": "2026-12-11T11:16:10Z"
 }

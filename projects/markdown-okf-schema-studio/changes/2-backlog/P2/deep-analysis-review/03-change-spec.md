@@ -31,7 +31,7 @@ Other items touch the same code:
   adapts: the `PATH` lookup of point 1 reads `PATH` and the platform from them, and the allowlist
   of point 3 filters that `environment`, never `process.env`.
 - CR-596 brings a web host with no `SettingScopes` port. Like the memory host, it follows the
-  settled rule for a host without `SettingScopes` (point 2).
+  settled rules for a host without `SettingScopes` (points 1 and 2).
 
 ## What changes
 
@@ -79,6 +79,11 @@ port (point 2), never a `vscode` import below `src/host-vscode`. VS Code may dro
 value of a workspace file before `inspect` returns it; the coder proves in a real window which
 source carries it (Evidence 6) and makes the VS Code host read that source.
 
+A host without the `SettingScopes` port (the memory host, the web host of CR-596) reads `useJar`,
+`jarPath` and `allowOutsideWorkspaceLinks` as today, with no diagnostic: their values come from
+the host application, not from a repository. The relative `jarPath` refusal and the absolute
+`PATH` lookup above apply on every host.
+
 SwRS: `SwRS-MDOKFSTUDIO-DIAG-084` (program lookup), `SwRS-MDOKFSTUDIO-DIAG-089` (JAR path, now
 absolute only), and the SwRS of the restricted settings and their diagnostic (a new one with
 `okfreq new` if none says it).
@@ -94,7 +99,7 @@ Change:
 
 - `allowOutsideWorkspaceLinks` gets the scope `machine`, like point 1. A workspace or folder value
   is ignored with the same diagnostic: it names the setting and says to set it in the user
-  settings.
+  settings. A host without `SettingScopes` reads it as today (point 1).
 - A `bundleRoot` or `projectRoot` value from a workspace or folder settings file counts only when
   it resolves inside a workspace folder. Otherwise it is ignored (the root is resolved as if the
   setting were unset) and the preview shows a diagnostic that names the setting and says it must
@@ -171,7 +176,9 @@ Each check fails on `170f3d3d` and passes at the head under test.
 4. Ignored workspace values: a session test with the memory host and a fake `SettingScopes` sets a
    workspace (then a folder) value of each of the three restricted settings and asserts the
    preview's status region holds the diagnostic naming that setting and the user settings, and that
-   it leaves after the value is removed and the settings change event fires.
+   it leaves after the value is removed and the settings change event fires. With no
+   `SettingScopes` port, a value of each of the three is read as set (`useJar` true starts the
+   JAR, `allowOutsideWorkspaceLinks` true resolves an outside link) and no diagnostic shows.
 5. Link roots: unit tests of the root resolution: a workspace-level and a folder-level `bundleRoot`
    outside every workspace folder are ignored with their diagnostic, one inside is used, a
    user-level one outside is used; the same for `projectRoot`; with no `SettingScopes` port, a
@@ -190,10 +197,3 @@ Each check fails on `170f3d3d` and passes at the head under test.
    `node -e` through the runner prints its environment to prove nothing else is inherited.
 8. `just preflight` passes (static and security stages on Windows; CI runs the rest, including the
    integration and acceptance jobs with `heavy=true` on the branch).
-
-## Questions for the Chief of Staff
-
-- Q1: a host without the `SettingScopes` port cannot tell a workspace value of `useJar`, `jarPath`
-  or `allowOutsideWorkspaceLinks` from a user one, and has no `machine` scope of its own. Does it
-  read them as today (no diagnostic), or ignore them (defaults) the way `bundleRoot` and
-  `projectRoot` are confined? `02-answers.md` settles only the two roots.
