@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "Embeddable Studio 4/4: package and sample application",
-  "summary": "Grilled; specification being written for batch-14. After embed-host. Absorbs browser-capable-host (issue 413).",
+  "summary": "Specified for batch-14, after embed-host: ESM package (.d.ts, licences, one chunk per engine) attached to each GitHub release, API snapshot and release-notes rule, Vite sample under the CSP proved in Chromium by a new embed CI job. 5 open questions. Absorbs issue 413.",
   "origin": {
     "kind": "github",
     "ref": "#413",
@@ -10,8 +10,9 @@
   "sources": {
     "01-intent.md": "7fcd721dc6f373328fc01d77160583a2f1237f3b1de54888f50a2b22f46da408",
     "02-answers.md": "3fe1fa0d7dec6551b2a892496ec340d13611655d82b1bc46bcc373ddb9ba0b0e",
+    "03-change-spec.md": "6ca2eb6c6778fb2e7bb060b9c96ea50bf1e79d78fb81bc0bef2433e9d7e67de8",
     "intake/original-request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88",
     "intake/request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88"
   },
-  "summarized": "2026-12-11T10:19:03Z"
+  "summarized": "2026-12-11T10:22:06Z"
 }
