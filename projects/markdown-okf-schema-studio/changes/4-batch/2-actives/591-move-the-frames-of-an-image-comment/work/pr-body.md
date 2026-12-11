@@ -53,7 +53,7 @@ The popover of an image comment being edited is placed beside its picture, or ab
 that, when there is room, it does not cover the frames. No rendered syntax changes: files written by the previous version
 are read as before.
 
-| Open popover | Before (`c0d08b2`) | After (`721251e`, carried from `9a0b9e6`) |
+| Open popover | Before (`c0d08b2`, carried from `b2fce84`: same tree) | After (`721251e`, carried from `9a0b9e6`: only a user guide sentence changed) |
 | --- | --- | --- |
 | Light | ![before light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/before-popover-light-b2fce84.png) | ![after light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/after-popover-light-9a0b9e6.png) |
 | Dark | ![before dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/before-popover-dark-b2fce84.png) | ![after dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/2cabda4a4832fdb5c1c6d2ba2f14c89855007477/after-popover-dark-9a0b9e6.png) |
@@ -95,7 +95,7 @@ Grade: 2
 - [x] Local gates at `721251e`: `just preflight` passed (on Windows: static and security stages),
   `just requirements-ids-check` passed
 - [x] Review: approved, committed as `721251e`
-- [ ] Verified: not yet
+- [x] Verified at `721251e`
 - [x] CI green at `721251e`: pull request checks and the full run 48730441056
 
 ## Internal references

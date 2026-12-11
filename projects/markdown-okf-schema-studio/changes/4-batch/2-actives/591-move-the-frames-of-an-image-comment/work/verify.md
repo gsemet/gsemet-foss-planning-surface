@@ -1,30 +1,167 @@
 # CR-591 verification
 
-Head: 9a0b9e60a067a37dc35cb083f751a6dad1de4739
+Head: 721251e30e10ec010a33aae5f9fbeb6d849be043
 
-Result: NOT VERIFIED. The code claims of the specification hold. Three claims fail: one in the user
-guide, two in the PR description (see "Failed" at the end).
+Result: VERIFIED. The previous judgment (`verify-9a0b9e6.md`, NOT VERIFIED at 9a0b9e6) failed one
+user guide sentence and two PR description claims; all three hold now. Two wording lines, below.
 
 Paths: `<H>` is the CR worktree, `<W>` is this CR folder's `work/`. Probe scripts are in
-`<W>/scratch/verifier/`; they take the worktree as an argument.
+`<W>/scratch/verifier/`. Claims D1 to D7 are judged at `721251e`. Claims C2 to C13 are carried from
+the previous judgment; each says its SHA and why.
 
-Every claim below is judged at `9a0b9e6` unless it names another SHA.
+## D1. Head, base, and what the move changed (721251e)
 
-## C1. Head, tree, base (9a0b9e6)
-
-Command: `git rev-parse HEAD; git status --porcelain; git log --oneline b2fce848..HEAD; gh pr view 677 --json headRefOid`
+`git rev-parse HEAD; git status --porcelain; git ls-remote origin refs/heads/main <branch>`:
 
 ```
-9a0b9e60a067a37dc35cb083f751a6dad1de4739
-(status: empty)
-9a0b9e60 fix(render): drop a refused frame change's reason once its popover closes
-e47ed719 feat(render): move, resize and remove the frames of an image comment
-{"headRefOid":"b2fce848c6c2ceff10bec2ceb550689b0e557ca2", ...}
+721251e30e10ec010a33aae5f9fbeb6d849be043   (HEAD and the remote branch; status empty)
+c0d08b2fbf665b5f54eb7c2d3c3d2ddf57bacdfa   refs/heads/main (also the merge base; no merge commit)
 ```
 
-No file under `src/core/render/` changes (`git diff --stat b2fce848..HEAD`).
+`git rev-parse b2fce848^{tree} c0d08b2f^{tree}`: both `b0a94a5afc8f600cafb6a3e70156a721bb43e62c`.
+
+`git range-diff b2fce848..9a0b9e60 c0d08b2f..721251e3`:
+
+```
+1:  e47ed719 = 1:  8daef528 feat(render): move, resize and remove the frames of an image comment
+2:  9a0b9e60 = 2:  e9a9db92 fix(render): drop a refused frame change's reason once its popover closes
+-:  -------- > 3:  721251e3 docs(render): say a frame change edits the open document
+```
+
+`git patch-id --stable`: e47ed719 and 8daef528 both `803979a09cf8...`; 9a0b9e60 and e9a9db92 both
+`52ddfee6423f...`.
+
+`git diff --stat 9a0b9e60 721251e3`: `docs/user/review-comments.md | 2 +-`, 1 file. So code, tests,
+requirements, CHANGELOG and glossary are the ones judged at 9a0b9e6, on the same base tree.
+
+## D2. User guide: the new sentence (721251e)
+
+`docs/user/review-comments.md:366`: "Each change edits the open document at once, as one step of the
+editor's undo, and only the `<target>` element changes." It agrees with lines 46-47 of the same
+guide. It holds:
+
+`node --import ./scripts/register-myst-patches.mjs <W>/scratch/verifier/probe_save.js <H>`:
+
+```
+results [[true,null]]; edit lists 1; save calls 0; document dirty true
+```
+
+`node --import ./scripts/register-myst-patches.mjs --test out/test/session/imageRetarget.test.js
+out/test/core/comments/imageRetargetPlan.test.js` (`out/` built after the head commit):
+
+```
+✔ only the target element changes, and an untouched frame keeps its text, whatever the line endings
+✔ changed frames are written into the target element alone, in one undo step, whatever the render
+✔ a thread on a whole picture takes a target, and the picture's line stays
+✔ a change of frames that cannot be written is refused and changes nothing
+tests 13, pass 13, fail 0, skipped 0
+```
+
+Code: `comments.ts` `handleRetarget` -> `planImageRetarget` -> `editDocument` ->
+`applyWrittenEdits` -> `documents.applyEdits(..., { ownUndoStep: true })`; in
+`src/host-vscode/documents.ts` that is `editor.edit` (undo stops both sides) or
+`workspace.applyEdit`; neither saves. `save` is a separate method, not on this path.
+
+The other rows of the guide table are carried (C12 below).
+
+## D3. Local gates and CI at the head (721251e)
+
+Local, cited not rerun: `<W>/gates/preflight-721251e.log` (not a `chantier gate` log; first line
+`rm -rf out .artifacts`; none in `chantier.yaml`); `chantier handoff CR-591` shows
+`before first push at 721251e: just preflight: pass` and
+`before first push at 721251e: just requirements-ids-check origin/main: pass`.
+
+```
+line 8:   check-requirement-ids: passed (4 ids added, 43 refs compared)
+line 41:  check: passed
+line 320: security-scan: passed for commit 721251e30e10ec010a33aae5f9fbeb6d849be043 (blocking findings 0, failures 0)
+line 321: ci-security: passed
+line 322: preflight: visual, viewer-graph, integration, acceptance, perf, report and gallery stages skipped on Windows; CI runs them (...)
+```
+
+`gh pr checks 678`: `checks`, `report`, `security`, `static`, `static-windows`, `viewer-graph`,
+`visual`, `visual-2`, `visual-3`, `visual-4`, `visual-scope` pass; the heavy jobs skip there.
+
+`gh run view 48730441056`: `721251e30e10ec010a33aae5f9fbeb6d849be043 workflow_dispatch success`;
+`integration (1)`, `(2)`, `(3)`, `acceptance (trust-security)`, `stress (1)`, `(2)`, `perf`,
+`static`, `static-windows`, `security`, the four visual jobs, `report`, `gallery`, `checks` success.
+
+## D4. Real VS Code, visual and performance at the head (721251e)
+
+`gh run view 48730441056 --log` (`<W>/scratch/artifacts-48730441056/run.log`):
+
+```
+integration (2) 2026-12-11T06:46:02Z passed: real-input/comment-frames (2352 ms)
+integration (2) 2026-12-11T06:46:05Z passed: real-input/comment-frames-change (2734 ms)
+visual-4        2026-12-11T06:47:28Z passed: review-annotations/v48-image-frames-popover-light-900
+perf            2026-12-11T06:47:56Z perf KPI: all 2 KPIs within their maximums
+```
+
+What the change scenario drives is described under C8 of the previous judgment (same test code, D1):
+drag one of two frames, remove the other, check the image line, one undo restores it, change the
+image address, draw a frame.
+
+## D5. PR description, as posted (721251e)
+
+`gh pr view 678 --json headRefOid,baseRefName,isDraft,title,body,mergeStateStatus`: head `721251e`,
+base `main`, draft, `CLEAN`. The posted body equals `<W>/pr-body.md` (`diff`: only a trailing blank
+line). `gh pr view 677`: `MERGED`, merge commit `c0d08b2f`, so "It builds on the frames added by
+#677, now merged" holds.
+
+| Posted claim | Proof |
+| --- | --- |
+| Summary, Deliverables, Changes against the diff | D1 (the new commit is the guide sentence, under "User guide ... updated"), C3, C5, C7 |
+| "A new frame drawn to the edge of a picture ... can now be saved" (was missing) | C13 |
+| Impacts has before and after pictures (were missing) | D6 |
+| Popover placement; files of the previous version read as before | C5 probe L, C7 |
+| Blast radius, Autonomous decisions, Known gaps | C5, C6, C7, C12 |
+| Tests fail on the previous code, one guard excepted (checked) | C2 |
+| Requirements and Changelog boxes (checked) | C11, D1 |
+| Local gates at `721251e` (checked) | D3 |
+| Review: approved, committed as `721251e` (checked) | `chantier log CR-591`: `r4 inspector approved at e9a9db92c09335b2266225a000753fa44901528c`, `r4 approved at e9a9db92, committed as 721251e30e10ec010a33aae5f9fbeb6d849be043` |
+| "Verified: not yet" (unchecked) | this judgment |
+| CI green at `721251e`, full run 48730441056 (checked) | D3 |
+| Internal references; no `issue:` line in the specification | spec folder searched for `^issue`: none |
+
+Rendering: the sections, the mermaid block and the table have their line breaks; the four image URLs
+answer HTTP 200 `image/png` (D6). No `STALE` mark.
+
+## D6. Pictures in the PR (b2fce84 and 9a0b9e6, carried to 721251e)
+
+`git ls-remote origin`: `2cabda4a4832...` is
+`refs/heads/chantier/batch-14/cr-591-move-resize-and-remove-the-frames-of-an--assets` (the screenshot
+branch of the pull-request guideline). Each posted URL was downloaded to
+`<W>/scratch/verifier/pr-images-721251e/`; `git hash-object` of the download equals that of the file
+in `<W>/verifier/evidence/`:
+
+```
+before-popover-light-b2fce84 200 image/png  38085081fba7  same
+after-popover-light-9a0b9e6  200 image/png  03c15307a9a8  same
+before-popover-dark-b2fce84  200 image/png  a2b3c7742dd8  same
+after-popover-dark-9a0b9e6   200 image/png  471fbba7fe8b  same
+```
+
+Carried: the "before" shots were taken at b2fce84, whose tree is c0d08b2f's; the "after" shots at
+9a0b9e6, and only a user guide sentence changed since (D1). Look at this head: the four images
+opened; made-up fixture names only, no user name, no home folder. They show what their captions say
+(before: no grip, popover over the picture; after: 16 grips, 2 remove controls, popover below).
+
+## D7. Wording (721251e)
+
+- Wording: Impacts: "Before (`c0d08b2`)" -> "Before (`c0d08b2`, carried from `b2fce84`: same tree)"
+- Wording: Impacts: "carried from `9a0b9e6`)" -> "carried from `9a0b9e6`: only a user guide sentence changed)"
+
+---
+
+# Carried claims
+
+Carried from the judgment of 2026-12-11 at 9a0b9e6 (`verify-9a0b9e6.md`). The only change since is
+one sentence of the user guide (D1), which none of these proofs exercises. C8, C9, C10 and C14 of that
+judgment were judged again at 721251e (D3, D4, D6).
 
 ## C2. Focused tests pass at the head, fail on the base
+
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
 
 Command at the head (after `npm run compile && npm run bundle`):
 
@@ -46,6 +183,8 @@ never rewritten`, already passes on the base. The real VS Code scenario was not 
 
 ## C3. Evidence "Edit plan" (9a0b9e6)
 
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
+
 Command: C2 at the head. Passing tests:
 
 ```
@@ -60,10 +199,14 @@ a thread block that is not valid is never rewritten
 
 ## C4. Evidence "Message" (9a0b9e6)
 
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
+
 Command: C2 at the head. `CR 591: previewCommentRetarget validates a picture target` passes (fails
 at b2fce84).
 
 ## C5. Evidence "Page" (9a0b9e6)
+
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
 
 Command: C2 at the head. Passing tests:
 
@@ -115,6 +258,8 @@ The 20-frame limit and the draft kept are asserted by the page tests above.
 
 ## C6. Evidence "Real Chromium page": zoom and width (9a0b9e6)
 
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
+
 The specification names `test/visual/capture_comment_checks.py`; it is delivered as the page test
 `the same move sends the same native frame at every zoom and width`
 (`test/page/modules/imageRetarget.test.ts:743`), declared in the PR's autonomous decisions. It
@@ -141,6 +286,8 @@ linked, outline of a not-found thread: posted []; popover open
 
 ## C7. Evidence "Host" (9a0b9e6)
 
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
+
 Command: C2 at the head. Passing tests:
 
 ```
@@ -158,39 +305,9 @@ printed for the first frame on a whole-picture thread and for a not-found replac
 `results [[true,null]]; applied edit lists 1; options [{"ownUndoStep":true}]`. The same probe: the
 b2fce84 parser reads the head-written file (target and frames read, no reason).
 
-## C8. Evidence "Real VS Code" (9a0b9e6)
-
-CI only. Command: `gh run view 48715246754 --json headSha,event,conclusion,jobs`:
-`9a0b9e60a067a37dc35cb083f751a6dad1de4739 workflow_dispatch success`, jobs `integration (1)`, `(2)`,
-`(3)`, `acceptance`, `stress (1)`, `(2)`, `perf` all success. Job log:
-
-```
-integration (2) ... 2026-12-11T04:46:42Z passed: real-input/comment-frames-change (2989 ms)
-```
-
-The scenario that ran (`test/integration/realInput/imageFrames.ts`, `scenarioCommentFramesChange`)
-drags one of two frames, removes the other (no remove control left), checks the image line, one undo
-restores the removed frame, changes the image address, draws a frame, and the mention goes.
-
-## C9. Evidence "Visual", before and after (b2fce84, 9a0b9e6)
-
-Job `visual-4` of run 48715246754: `passed: review-annotations/v48-image-frames-popover-light-900`.
-
-Own pairs, same page action on both (see `<W>/verifier/evidence/before-after.md`):
-
-- `<W>/verifier/evidence/before-popover-light-b2fce84.png` / `after-popover-light-9a0b9e6.png`
-- `<W>/verifier/evidence/before-popover-dark-b2fce84.png` / `after-popover-dark-9a0b9e6.png`
-
-Capture facts: before, grips 0, remove controls 0, the popover covers the picture; after, 16 grips,
-2 remove controls, popover below the picture, covering none of it. The four images were opened: no
-user name, no home path.
-
-## C10. Evidence "Performance" (9a0b9e6)
-
-Run 48715246754: `perf KPI: all 2 KPIs within their maximums` (SwRS-231); the SwRS-223 and -224
-tests run in job `static` (success).
-
 ## C11. Evidence requirements and gates (9a0b9e6)
+
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
 
 `just requirements-lint` (run here): `main paths: 101 StRS checked, 679 SwRS citations, all valid`,
 `use case diagrams: 99 StRS checked, all parse`, exit 0.
@@ -216,6 +333,8 @@ proof.
 
 ## C12. User guide claims, "Change the frames of a saved comment" (9a0b9e6)
 
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
+
 | Claim | Verdict | Proof |
 | --- | --- | --- |
 | Open thread, resolved or not | holds | C5 probe I, test `saved frames: ... resolved` |
@@ -231,27 +350,11 @@ proof.
 | Escape drops; a refusal puts frames back and says why | holds | C5 probes D and G |
 | Whole-picture comment takes frames; not-found takes a new one | holds | C3, C5, C7 |
 
-The failing line (`docs/user/review-comments.md:366`): "Each change is written to the file at once,
-as one step of the editor's undo". The Studio does not save the file: the change goes to the open
-document, which stays unsaved. The same guide says so at lines 46-47: "Each action edits the open
-document, as one undo step. The Studio does not save the file: save it yourself, or let autosave do
-it."
+The row marked FAILS was judged again at 721251e and holds (D2).
 
-Command, from `<H>`:
-`node --import ./scripts/register-myst-patches.mjs <W>/scratch/verifier/probe_save.js <H>`
+## C13. The edge fix to drawing a new frame, now named in the PR description (b2fce84, 9a0b9e6)
 
-```
-results [[true,null]]; edit lists 1; save calls 0; document dirty true
-```
-
-Code: `src/session/features/documentComments.ts:154` calls `applyWrittenEdits`
-(`src/session/sessionDocuments.ts:101`), which calls `documents.applyEdits` only.
-
-Suggested text: "Each change edits the open document at once, as one step of the editor's undo ..."
-
-The CHANGELOG line (with `PR #678`) and the glossary "Grip" entry match the diff.
-
-## C13. A delivered change the PR description does not mention (b2fce84, 9a0b9e6)
+Judged at 9a0b9e6; carried from 9a0b9e6: only docs/user/review-comments.md:366 changed since, on the same base tree (D1).
 
 `nativeFrame` (`src/page/modules/imagePictures.ts`) now keeps a drawn frame inside the native size
 floored to two decimals. This changes the creation of an image comment (CR-590), not only the edit.
@@ -264,43 +367,8 @@ b2fce84: {119.05, 119.06, 476.23, 301.88}  right 595.28 > 595.276  accepted by i
 9a0b9e6: {119.05, 119.06, 476.22, 301.88}  right 595.27            accepted by isPageToHostMessage: true
 ```
 
-So at b2fce84 such a comment could not be saved, and at the head it can. The PR description says
-nothing about it.
+So at b2fce84 such a comment could not be saved, and at the head it can.
 
-## C14. CI at the head (9a0b9e6)
 
-Command: `gh pr checks 678`: `checks`, `report`, `security`, `static`, `static-windows`,
-`viewer-graph`, `visual`, `visual-2`, `visual-3`, `visual-4`, `visual-scope` pass; the heavy jobs
-skip there and passed in run 48715246754 (C8).
 
-## PR description
-
-Command: `gh pr view 678 --json headRefOid,title,body,isDraft`: head 9a0b9e6, draft, body equal to
-`<W>/pr-body.md`.
-
-Checked and consistent with the diff: Summary (but see Wording), Deliverables, Changes, Blast
-radius (files stay readable, C7), Autonomous decisions (C5, C6 and the page tests, drag on another
-picture included), Known gaps (C5 K and G2, C12), Local gates box (C11), Review box
-(`r3 inspector approved at e47ed719`, `committed as 9a0b9e60`), Internal references.
-
-## Failed
-
-- Failed: user guide: "Each change is written to the file at once" is false, the Studio does not save
-  the file (C12); fix `docs/user/review-comments.md:366`.
-- Failed: PR evidence: Impacts has no before/after screenshots and no "No visual change" line while
-  the change is visible (`pull-request.guidelines.md`); attach the two pairs of C9 to Impacts,
-  captioned `b2fce84` and `9a0b9e6`.
-- Failed: PR against diff: the edge fix to drawing a new frame (C13) is not mentioned; add to
-  Changes: "A new frame drawn to the edge of a picture whose size has more than two decimals can now
-  be saved (it was refused)."
-
-## Wording
-
-- Wording: Summary: "only the commit on top of that branch is new here" -> "only the commits on top of that branch are new here"
-- Wording: Impacts: "so
-that it does not cover the frames" -> "so
-that, when there is room, it does not cover the frames"
-- Wording: Test plan: "New or changed tests (they fail on the previous code)" -> "New or changed tests (they fail on the previous code, except one session guard that already passed; the real VS Code scenario ran at the head only)"
-- Wording: Test plan: "- [ ] CI green" -> "- [x] CI green: PR checks and dispatch run 48715246754 at `9a0b9e6`"
-
-NOT VERIFIED
+VERIFIED
