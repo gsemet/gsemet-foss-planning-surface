@@ -26,7 +26,7 @@ Grade: 1
 
 ## Known gaps
 
-- **UNVERIFIED:** not yet checked in a browser.
+- **UNVERIFIED:** the tooltip, row and PR clicks, the phone size, the French words, a bar with no lane and the PR link's colour were not checked in a browser.
 - The bar parts take no keyboard focus: the row stays the keyboard's reading of a change.
 - `docs/web-board/batch-gantt-pc.png` still shows the previous Gantt; the board pictures are retaken before a release.
 
@@ -39,6 +39,7 @@ Grade: 1
 - `js/views/batch-gantt-tip.js` (new): the tooltip, one element, placed inside the Gantt and the window.
 - `js/model/timeline.js`: the lane colour class, shared with the Timeline.
 - `css/views/batch-gantt.css`, `DESIGN.md`, `docs/web-board.md`, the English and French words.
+- Tests: `test_board_gantt_web.py` (new), `test_board_design.py`, `test_board_pan_web.py`.
 
 ## Human decisions
 
@@ -52,7 +53,7 @@ Grade: 1
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (11 fail on the files of `7fd0c72`, 11 pass at `25b2f0a`)
 - [ ] Local gates at `<sha7>`: none yet
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
