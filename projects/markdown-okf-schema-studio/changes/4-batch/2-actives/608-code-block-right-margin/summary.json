@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Keep a right margin in code blocks",
+  "summary": "Specified: a 1em right margin in every code block, every scroll position and width mode (Auto block 1em wider); pre stays the scroll box, scrollbar on the border; a line ending in the margin now scrolls. CODE-007 gains S6, S4 restated; LAYOUT-023 S8 follows. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a3e217b69ddbe7c3dd0a27f0b3ac809346515500a13f431d8088e1a5dfe6d8aa",
+    "02-answers.md": "fd9c216071680a8aaa3e149341002104cee01191a9d0a0d1cd76430c3e22debb",
+    "03-change-spec.md": "df66dfe4a8b440107a23aee284d033dcc6bdf032815d7dbc009615aee48a6442",
+    "intake/request.md": "d962b9baa131786a09af01d62f0608a713078cfc8500d86e02419e75903675c3"
+  },
+  "summarized": "2026-12-11T13:09:30Z"
+}
