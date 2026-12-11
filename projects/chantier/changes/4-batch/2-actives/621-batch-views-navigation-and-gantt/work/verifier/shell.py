@@ -101,22 +101,23 @@ def run():
     return out
 
 
-out = run()
-for size in SIZES:
-    print(f"== {size[0]}x{size[1]}")
-    for view, project in PAGES:
-        b, h = out[("base", size, view, project)], out[("head", size, view, project)]
-        same = b["geo"] == h["geo"]
-        flags = []
-        if h["geo"]["appX"] > 0:
-            flags.append(f"shell sideways {h['geo']['appX']}")
-        if h["mainEnd"][0] > h["mainEnd"][1] + 1:
-            flags.append(f"page end below floor {h['mainEnd']}")
-        if h["sideEnd"] and h["sideEnd"][0] and h["sideEnd"][0] > h["sideEnd"][1] + 1:
-            flags.append(f"sidebar end below floor {h['sideEnd']}")
-        if h["sideEnd"] and h["sideEnd"][2] != 0:
-            flags.append(f"main area moved from the top {h['sideEnd']}")
-        print(f"{view:18} {project:9} {'same' if same else 'DIFF'} head={json.dumps(h['geo'])}"
-              + ("" if same else f"\n{'':28}base={json.dumps(b['geo'])}")
-              + f"\n{'':28}mainEnd head={h['mainEnd']} base={b['mainEnd']}\n{'':28}sideEnd head={h['sideEnd']} base={b['sideEnd']}"
-              + ("\n" + " " * 28 + "FLAG " + "; ".join(flags) if flags else ""))
+if __name__ == "__main__":
+    out = run()
+    for size in SIZES:
+        print(f"== {size[0]}x{size[1]}")
+        for view, project in PAGES:
+            b, h = out[("base", size, view, project)], out[("head", size, view, project)]
+            same = b["geo"] == h["geo"]
+            flags = []
+            if h["geo"]["appX"] > 0:
+                flags.append(f"shell sideways {h['geo']['appX']}")
+            if h["mainEnd"][0] > h["mainEnd"][1] + 1:
+                flags.append(f"page end below floor {h['mainEnd']}")
+            if h["sideEnd"] and h["sideEnd"][0] and h["sideEnd"][0] > h["sideEnd"][1] + 1:
+                flags.append(f"sidebar end below floor {h['sideEnd']}")
+            if h["sideEnd"] and h["sideEnd"][2] != 0:
+                flags.append(f"main area moved from the top {h['sideEnd']}")
+            print(f"{view:18} {project:9} {'same' if same else 'DIFF'} head={json.dumps(h['geo'])}"
+                  + ("" if same else f"\n{'':28}base={json.dumps(b['geo'])}")
+                  + f"\n{'':28}mainEnd head={h['mainEnd']} base={b['mainEnd']}\n{'':28}sideEnd head={h['sideEnd']} base={b['sideEnd']}"
+                  + ("\n" + " " * 28 + "FLAG " + "; ".join(flags) if flags else ""))

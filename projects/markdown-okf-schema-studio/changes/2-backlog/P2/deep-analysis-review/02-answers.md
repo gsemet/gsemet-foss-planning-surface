@@ -20,3 +20,17 @@ Result: elements remain, so the item is scheduled after the performance rework. 
 12. SUP-03 (rest): `.vscodeignore` is a deny-list; no check fails the build on unexpected files in the VSIX.
 
 Most serious first: SEC-02, SEC-08, SEC-09.
+
+## Answers of the user (2026-12-11)
+
+- A workspace value of useJar, jarPath or allowOutsideWorkspaceLinks is ignored and the preview shows a diagnostic naming the setting and saying to set it in the user settings.
+- A workspace value of bundleRoot or projectRoot counts only inside a workspace folder; a user value stays free.
+- Delivered as four CRs: (A) settings and process: points SEC-01, SEC-02, SEC-04 (spec sections 1, 5, 9); (B) bounds: spec sections 2, 3, 10, plus 4 and 11 on the page side; (C) performance: spec sections 7 and 8, after the performance rework; (D) documentation and packaging: spec sections 6 and 12, no src behaviour, can run now.
+
+## Settled by the Chief of Staff under the delegation of the user
+
+- Restricted settings get scope machine; a relative jarPath is refused with the same diagnostic.
+- A schema pattern is bounded without a new native dependency (the coder picks the way); over the bound it is a warning, the field shown as not checked.
+- Caps as in the review: 64 KiB read from a linked file, 1 MiB for editedText and originalText, 1024 characters for fieldName.
+- An edit over the cap is refused with a message the editor shows; the editor stays open with the text.
+- A host without SettingScopes treats bundleRoot and projectRoot as workspace values.

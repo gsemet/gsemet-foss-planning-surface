@@ -9,3 +9,7 @@ Settled by the Chief of Staff (routine):
 - No visible behaviour change other than speed, and the end of unwanted page reloads. A change of what the user sees or can do is a question, not a default.
 - The target is the study's threshold for the journeys this item touches; where it cannot be reached by this item alone, the specification states the figure to improve and how it is measured before and after, with the campaign tools CR-593 brings (`just perf-campaign`). No new blocking threshold in CI.
 - It runs after the web embedding change requests (CR-594 to CR-597), which change the same session and page code: the specification names behaviour and seams, not line numbers, and covers the web host as well as VS Code.
+
+## Answer of the user (2026-12-11)
+
+- A page that confirms receipt of a patch and then hangs without an error: the full page is loaded again if neither a ready report nor a failure report comes within 30 s of the receipt.
