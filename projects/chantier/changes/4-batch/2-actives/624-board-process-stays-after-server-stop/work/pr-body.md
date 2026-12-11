@@ -1,0 +1,59 @@
+## Summary
+
+After `server.stop`, the board answered and closed its port, but its process could stay alive and keep the surface's lock, so `chantier serve --restart` gave up on it. The server's shutdown now has a bound, so the process ends by itself, even with web pages connected before or still connected, after the writer's last cycle.
+
+## Deliverables
+
+- The board's process ends within a bounded time after `server.stop`.
+- A probe on Windows (5 runs, each with 4 pages opened and closed, then `server.stop`, 30 s wait): before the fix, 1 of 5 processes was still running, stuck in uvicorn's wait for open connections; with the fix, 0 of 5.
+
+## Blast radius
+
+The change touches only how the board's server stops.
+
+- **1**: local and isolated; a plain `git revert` restores the previous behaviour.
+
+Grade: 1
+
+## Autonomous decisions
+
+- A held long-poll is answered at once when the server stops, with the events it has, rather than cut at the bound: cancelling its task does not end the worker thread that holds it, and that thread would keep the process.
+- The wait for the WebSocket closes has its own bound, since a client that reads nothing never takes its close frame.
+
+## Known gaps
+
+- A stop can wait on clients twice, so up to about 10 s before the writer's last cycle. This is still far under the 120 s that `serve --restart` waits.
+- Past the bound, uvicorn may print on the board's error output that it cancelled running tasks. It is left as it is.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `board/api/times.py`: new `STOP_GRACE_S` (5 s).
+- `board/app.py`: uvicorn's `timeout_graceful_shutdown` is set to it, and the closing of the WebSockets is bounded by it.
+- `board/api/push.py`: `PushLoop.release()` answers every held long-poll and holds none after.
+- `docs/server-api.md`: the `server.stop` row says the board ends within a bounded time.
+
+## Human decisions
+
+- The process is ended from inside, by a bounded shutdown, never by killing it from outside.
+
+## Impacts
+
+- `server.stop` and `serve --restart` end the old board even with clients connected. What they refuse is unchanged.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates
+- [ ] Evidence
+- [ ] Review
+- [ ] Verified
+- [ ] CI green
+
+</details>
+
+## Internal references
+
+- CR-624, `server-stop`.
