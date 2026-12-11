@@ -40,7 +40,7 @@ HOME_PATH = os.path.expanduser("~")
 
 
 def clean(text: str) -> str:
-    text = re.sub(r"(key=|#k=|#)[A-Za-z0-9_\-]{16,}", r"\1<key>", text)
+    text = re.sub(r"([?&#]k=|key=)[A-Za-z0-9_\-]{16,}", r"\1<key>", text)
     for form in (HOME_PATH, HOME_PATH.replace("\\", "/")):
         text = text.replace(form, "~")
     return text.replace(Path(HOME_PATH).name, "user")
