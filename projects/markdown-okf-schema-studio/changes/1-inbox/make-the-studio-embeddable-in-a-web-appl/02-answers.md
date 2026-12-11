@@ -38,3 +38,25 @@ Run no build, test or browser: this machine is being measured.
 12. embed-Q12: **Undo after `setText`.** The history is cleared: the application's text is the reference.
 13. embed-Q13: **Undo step.** As in VS Code: one step per autosave.
 14. embed-Q14: **StRS.** Approved: a new StRS "Embed the Studio in a web application", drafted by part 3 (`embed-host`) and proved by the sample application in Chromium (outside real VS Code, with the bench exception that needs).
+
+## Series 5 (2026-12-11, on the spec critic's findings)
+
+15. embed-Q15: **`dispose()` with an unresponsive page** (flush bound exceeded): `dispose()` rejects and the instance stays; nothing is lost silently.
+16. embed-Q16: **Ctrl/Cmd+S**: the Studio writes the open block (`onChange`), then hands the key back to the application.
+17. embed-Q17: **Edit button** in `limited` and `readonly`: absent.
+18. embed-Q18: **KaTeX and the code highlighter** may sit in the render worker and load at the first `createStudio` in v1; the worker size is reported on its own line. KaTeX styles and fonts stay a lazy chunk.
+19. embed-Q19: **Desktop application** loads its pages over http(s) or a scheme that behaves like it: Chromium over http is the proof.
+20. embed-Q20: **Package name**: `markdown-okf-schema-studio-embed`.
+
+## Griller's rulings on technical points (2026-12-11, open to the owner's change at review)
+
+R1. The text module of the browser render worker is emitted by part 2 (a row of its asset table and index); part 1 makes the code build for the browser, part 3 puts it in a `blob:` worker, part 4 only packages it.
+R2. `schemaFiles` and `paths`: preload approach; part 1 says exactly what the web host must provide or leave absent, and part 3 matches it. Without modification times, a changed schema shows at `refresh()`. A `$ref` to an existing file outside the schema folder is refused as in VS Code.
+R3. The browser path module is written in the repository, no new dependency; one worker file is fine in part 1; part 1 adds no SwRS.
+R4. In `limited`, the session also refuses the messages only edit mode sends, as it refuses writes in `readonly`.
+R5. Unhandled keys are re-sent as a `keydown` on the container (a synthetic event: say so). Omitted `mode` means `readwrite`. A refused clipboard keeps the existing "Could not copy." message; part 3 or 4 proves copy and paste.
+R6. The StRS and its SwRS are created `proposed` by part 3 in `lifecycle-sync`, with the bench exception in part 3, accepted by part 3's Chromium tests; part 4 moves or adds the acceptance to the sample-application scenarios. Part 2's SwRS take existing parents. Part 4 creates SwRS only for what is its own.
+R7. Before the first `createStudio`, the application downloads a thin entry only; host, session and core load on the first call. Part 4 adds one smoke scenario under the Vite dev server. Part 4 measures sizes and enforces no maximum.
+R8. `out/embed/**` in `.vscodeignore` belongs to part 2; `docs/embed/**` and `examples/**` to part 4. The VSIX keeps the same files.
+R9. CHANGELOG, commit types and CI jobs follow the project's guidelines (`pull-request.guidelines.md`, `ci.guidelines.md`). Mermaid and KaTeX in the VSIX do not change. The page's saved state goes through the parent.
+R10. Backlog item 544 (Copilot canvas) touches the same lines (`HOSTS`, the `test:unit` glob, CI): note the overlap; whichever lands second rebases.
