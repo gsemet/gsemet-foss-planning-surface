@@ -38,7 +38,29 @@ flowchart LR
 
 ## Impacts
 
-Screenshots are added before this pull request is marked ready.
+Before is the main branch, where a thread with frames shows as orphaned and a drag draws nothing.
+
+Drawing two frames:
+
+| | Before | After |
+| --- | --- | --- |
+| Light | ![before drawing light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/before-drawing-light.png) | ![after drawing light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/after-drawing-light.png) |
+| Dark | ![before drawing dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/before-drawing-dark.png) | ![after drawing dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/after-drawing-dark.png) |
+
+Saved comments at zoom 70 %:
+
+| | Before | After |
+| --- | --- | --- |
+| Light | ![before saved 70 light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/before-saved-70-light.png) | ![after saved 70 light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/after-saved-70-light.png) |
+| Dark | ![before saved 70 dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/before-saved-70-dark.png) | ![after saved 70 dark](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/after-saved-70-dark.png) |
+
+At zoom 200 % the frames stay over the same areas:
+
+![after saved 200 light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/after-saved-200-light.png)
+
+A picture that is no longer there:
+
+![after notfound popover 70 light](https://raw.githubusercontent.com/gsemet/markdown-okf-schema-studio/d8cccd325e7b6e92c198ee10648323b941abba60/after-notfound-popover-70-light.png)
 
 Known gaps:
 
@@ -72,11 +94,11 @@ StRS-MDOKFSTUDIO-REVIEW-003: "selects text" becomes "selects text or draws frame
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS added and updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): at b2fce84
+- [x] Requirements: SwRS added and updated, markers in code and tests, `just requirements-update`: at a62b23e
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`: at b2fce84
+- [x] Local gates: `just preflight` and `just requirements-ids-check origin/main` at a62b23e (on Windows the visual, integration, acceptance and performance stages are left to CI)
+- [x] Review: approved at a62b23e
+- [x] CI green: pull request checks at b2fce84; real VS Code integration, acceptance, performance and stress at a62b23e (b2fce84 differs by one changelog line)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
