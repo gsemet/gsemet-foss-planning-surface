@@ -1,0 +1,6 @@
+fix(render): drop a refused frame change's reason once its popover closes
+
+A reviewer who closes an image comment after a refused change no longer
+finds the old reason when opening it again.
+
+Assisted-by: Claude:Sonnet-5.5

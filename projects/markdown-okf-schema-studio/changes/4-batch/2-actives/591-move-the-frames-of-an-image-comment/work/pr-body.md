@@ -61,7 +61,8 @@ Grade: 2
 ## Autonomous decisions
 
 - A mouse click on a picture the open comment can take frames on, or on one of its frames, leaves
-  the popover open (it closed it before). Enter and Space still open and close it.
+  the popover open (it closed it before). Enter and Space still open and close it. On a linked
+  picture, such a click on the open comment's highlight, outline or frame does not follow the link.
 - The popover of an image comment goes beside its pictures, else below or above them (shorter if
   needed) so the frames stay reachable; when no side has room it can still cover them.
 - Dragging, rather than clicking, another picture of the open comment closes the popover like a
@@ -73,6 +74,10 @@ Grade: 2
 
 - Mouse or pen only: frames cannot be moved, resized or drawn by touch, and there is no keyboard
   way to change them.
+- After a refused change, opening another comment from its highlight, badge or entry and coming back
+  can show the old reason again.
+- The user guide does not say that a click on a frame of the open comment does not follow the link
+  of a linked picture.
 
 ## Test plan
 
