@@ -50,9 +50,9 @@ Grade: 2
 - [ ] New or changed tests (they fail on the previous code)
 - [x] Requirements: markers moved with the code, one scenario updated for the new `check` step, `just requirements-update`
 - [x] Changelog: No user-facing change
-- [x] Local gates at `b068eef`: `just preflight` passed (on Windows, its static and security stages); the packaged extension holds the same 263 file names as before
-- [x] Review: approved, committed as `b068eef`
-- [ ] CI green
+- [x] Local gates at `7737053`: `just preflight` passed (on Windows, its static and security stages); the packaged extension holds the same 263 file names as before
+- [x] Review: approved at `7737053` (code approved before a rebase on `main`, whose conflict resolution was reviewed)
+- [x] CI green at `7737053`
 
 ## Autonomous decisions
 
