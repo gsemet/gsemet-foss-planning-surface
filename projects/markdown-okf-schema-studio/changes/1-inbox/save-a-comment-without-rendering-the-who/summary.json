@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Save a comment without rendering the whole document again",
-  "summary": "Spec written: a comment action that changes only comment text updates the shown page in place (line shift, markers, threads) with no render or patch; else today's path. Target 500 ms at 500 kB, 2 MB before/after via just perf-campaign. 3 open questions for the CoS.",
+  "summary": "Spec final: a review-comment action whose change is thread-only updates the shown page in place (line renumbering, markers, threads), confirmed by the page within 2 s, else today's render. After CR-593 and the two P1 perf CRs. Target 500 ms at 500 kB; 2 MB before/after via just perf-campaign.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "307932bcdda8a1b343e4e9311d21cd14bc389969f247cdfca926809654061e09",
     "02-answers.md": "8185f22f0d051b17e7a7482595bcca4a8a2393f3b63aea83395d7d426c943768",
-    "03-change-spec.md": "72ee3db9f37fbb12ff42852b278cd578328a7deff750101c2b26ce453f5477e7",
+    "03-change-spec.md": "4887cb55a298a3f3050f4f3cb7ab8c60395c9a36c682c41f87a513387da97ad6",
     "intake/request.md": "ebbeca7f9ed202c090d63d2c9266d5dd8f42856fedc7d9fb57b90e89bf5d3719"
   },
-  "summarized": "2026-12-11T11:00:22Z"
+  "summarized": "2026-12-11T11:06:02Z"
 }

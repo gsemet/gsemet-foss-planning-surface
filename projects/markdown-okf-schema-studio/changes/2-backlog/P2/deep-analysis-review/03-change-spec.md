@@ -22,6 +22,27 @@ The CR runs after the performance rework (`02-answers.md`). The line numbers bel
 has already closed at that head is said so in the pull request, with the file and line that close
 it, and gets no change.
 
+Other items touch the same code. CR-594 to CR-597 (the embeddable Studio, batch-14) are already
+in a batch, so this CR runs after them and adapts to them. Backlog item 544 (the Copilot App
+canvas) is not ordered against this CR: whichever lands second adapts. Point by point:
+
+- Point 1 and point 9: CR-594 gives the `ProcessRunner` port (`src/host-api/processRunner.ts`) the
+  read-only `environment` and `platform`, filled by `createNodeProcessRunner` from `process.env`
+  and `process.platform`. This CR adapts: the `PATH` lookup of point 1 reads `PATH` and the platform
+  from them, and the allowlist of point 9 filters that `environment`, never `process.env`.
+- Point 4: CR-595 adds a standalone CSP for its page and says VS Code's
+  `createContentSecurityPolicy` is unchanged. This CR adapts: it changes that VS Code function only;
+  the standalone CSP of CR-595 is not touched.
+- Point 8: CR-596 brings a web host with `watch: false`, and item 544 a canvas host whose
+  `watcher.watch(base, pattern)` is a recursive `fs.watch`. This CR adapts to CR-596: a host with
+  `watch: false` creates no dependency watch, as today. If 544 lands first, this CR's per-folder
+  non-recursive patterns go through 544's watcher like any other; if it lands second, 544 adapts.
+- Point 12: CR-595 adds the `.vscodeignore` line `out/embed/**` and an `assertIgnoreContract`
+  assertion in `test/security/package-contract.test.ts`; CR-597 adds `docs/embed/**` and
+  `examples/**`; item 544 adds `out/copilot-canvas/**`. This CR keeps those lines and that
+  assertion. Its allowlist lists the VSIX entries, so a line that excludes files needs no allowlist
+  change; an item that ships a new file adds it to the allowlist (544 does so if it lands second).
+
 ## What changes
 
 Order: most serious first, as `02-answers.md` ranks them (SEC-02, SEC-08, SEC-09, then the rest).
@@ -51,6 +72,9 @@ Change:
   `!include` rules (`plantUmlIncludes.ts`) depend on it, and with an absolute program path it no
   longer chooses the program.
 - Whether a relative `jarPath` stays resolved from the workspace folder is question Q1.
+
+- A real VS Code window proves VS Code itself ignores a workspace value of these settings (see
+  point 5 and Evidence 14).
 
 SwRS: `SwRS-MDOKFSTUDIO-DIAG-084` (program lookup), `SwRS-MDOKFSTUDIO-DIAG-089` (JAR path), and
 the SwRS of the setting scopes (a new one with `okfreq new` if none says it).
@@ -95,8 +119,17 @@ Change:
   `img-src`, `style-src`, `font-src`, `media-src` keep `cspSource`.
 - Every script the host adds (the runtime, `src/session/webview.ts:92`; the diagram bundles,
   `src/session/webviewScripts.ts`) keeps its nonce and still loads.
-- The unused `allowExternalScripts` option of the sanitizer (`html-sanitizer.ts:44`,
-  `webview.ts:183,254`) is removed.
+- `allowExternalScripts` is ignored by the sanitizer (its doc comment says so,
+  `html-sanitizer.ts:43-44`): the sanitizer removes every document script whatever its value. The
+  option and the `allowExternalScripts` parameter of `buildPreviewWebviewHtml`
+  (`src/session/webview.ts:183`, passed on at line 254) are removed. Their callers drop the
+  argument: `src/session/features/rendering.ts:275` (`!preview.restrictedReads`),
+  `src/session/features/baselineDiff.ts:61` (`false`), `test/security/html-policy.test.ts:95`,
+  `test/visual/renderFixtures.ts:164`, and the test callers of `buildPreviewWebviewHtml` that pass
+  it positionally (`test/page/`, `test/core/preview/`, `test/security/trustReq.pageBuild.requirements.test.ts`
+  and the others `grep` finds). Their assertions keep their intent: the html-policy test still
+  proves a document `<script src>` is removed with its `blocked-script` diagnostic, and the visual
+  fixtures of an untrusted page still render as before.
 
 SwRS: `SwRS-MDOKFSTUDIO-TRUST-012`.
 
@@ -111,11 +144,20 @@ Change:
 
 - `allowOutsideWorkspaceLinks` gets a scope that a workspace or folder settings file cannot set
   (same choice as Q1).
-- A `bundleRoot` or `projectRoot` set in a workspace or folder settings file is used only when it
+- Proposal, to confirm (questions Q6 to Q8): a `bundleRoot` or `projectRoot` set in a workspace or folder settings file is used only when it
   resolves inside a workspace folder; otherwise it is ignored, with a diagnostic that names the
   setting and says why. A value from the user settings keeps today's behaviour, absolute paths
   outside the workspace included. Reading which level a value comes from goes through the host
-  port (`inspect` in `src/host-vscode/`), never a `vscode` import below it.
+  port, never a `vscode` import below it.
+- The `SettingScopes` port (`src/host-api/settingScopes.ts`) gains the folder level: `inspect`
+  takes the resource the setting applies to (the document) and also returns the folder value
+  (`workspaceFolderValue` in `createVscodeSettingScopes`, `src/host-vscode/vscodeHost.ts:158`, read
+  from `getConfiguration(section, resource)`); `SettingScope` for `write` stays `user | workspace`.
+  Its doc comment changes: it is no longer read only by the association migration
+  (`src/session/associationMigration.ts`), the link roots read it too. The memory host and the test
+  fakes that implement it follow.
+- A real VS Code window proves a workspace `.vscode/settings.json` value of the restricted settings
+  is ignored (Evidence 14).
 
 SwRS: `SwRS-MDOKFSTUDIO-FMSCHEMA-050` and the SwRS of the setting scopes.
 
@@ -157,10 +199,22 @@ home folder when the document sits there). Every event of a checkout or a build 
 
 Change: a preview watches only what its render depends on: the active document, its includes, its
 local images and the other files of the stage's dependencies, with one non-recursive pattern per
-folder, rebuilt when the dependencies change. The existing behaviours stay: a deleted active
-document shows the missing-source state, a recreated one recovers, a changed include or image
-refreshes the preview. The linked-target watches of the frontmatter (`sharedWatchers.ts:142`) are
-unchanged.
+folder, rebuilt when the dependencies change. The existing behaviours stay:
+
+- a deleted active document shows the missing-source state, a recreated one recovers;
+- a changed include or image refreshes the preview;
+- an include or image that is missing refreshes the preview once it is created (its folder is
+  watched even while the file does not exist);
+- a changed PlantUML include tells the page to read its diagrams' files again
+  (`SwRS-MDOKFSTUDIO-DIAG-053`, `session.plantUml.includeWatch`, `hostEvents.ts:131-135`), so the
+  PlantUML includes are part of the watched set;
+- the preview-wide watch backs up the per-target watches of the frontmatter links, which arm
+  asynchronously (`watchesLinkedTarget` then `scheduleLinkEnrichment`, `hostEvents.ts:127-130`):
+  the linked targets are part of the watched set;
+- an event on a watched file still calls `sharedRenders.invalidate()` (`hostEvents.ts:103`), so a
+  finished render of the same revision that read that file is not reused.
+
+The linked-target watches of the frontmatter (`sharedWatchers.ts:142`) are unchanged.
 
 SwRS: the SwRS that the code at `sessionFactory.ts:159` and `hostEvents.ts:98` implements (the
 coder names them), plus a new one if none says "no recursive watch".
@@ -187,7 +241,8 @@ Today `editedText`, `originalText` (`previewEditSave`, `src/core/protocol/pageTo
 `fieldName` (`isEditRequest`, line 236) have no length bound, while other fields do.
 
 Change: each of these fields gets an upper bound in the validator; a message over a bound is
-refused like any invalid message. The bound values are question Q4. The page's own editors stay
+refused like any invalid message (what the user sees is question Q9). The bound values are
+question Q4. The page's own editors stay
 far below them on any real document.
 
 SwRS: `SwRS-MDOKFSTUDIO-BLOCK-259`, `SwRS-MDOKFSTUDIO-FMEDIT-016`.
@@ -208,17 +263,22 @@ SwRS: `SwRS-MDOKFSTUDIO-TOOLBAR-085`, `SwRS-MDOKFSTUDIO-TOOLBAR-079`.
 ### 12. SUP-03 (rest): the build fails on an unexpected VSIX file
 
 Today `.vscodeignore` is a deny-list: a new file in the working tree ships unless someone thinks of
-excluding it, and nothing fails.
+excluding it, and nothing fails. What exists covers `out/` and a few patterns only:
+`SwRS-MDOKFSTUDIO-TRUST-092` is proven by `test/security/builtPackage.test.ts:193` (the packaged
+files under `out/` are exactly `out/bundle` without its source maps, and no `.map` ships) and by
+`test/security/package-contract.test.ts:409-431` (`assertIgnoreContract`: `.vscodeignore` holds
+`**/*.map`, `.claude/**`, `pyproject.toml`, `docs/*.md`, and does not exclude `out/bundle` or the
+user docs). Neither fails on a new file outside `out/`, for example a new top-level folder.
 
 Change: `scripts/package-extension.mjs` (run by `just package`, and so by `just security-scan`)
 checks the entry list of the packaged VSIX against an allowlist of path patterns kept in the
 repository, after `vsce package` and with the secret scan. An entry that matches no pattern fails
-the packaging with its name. The allowlist is written from the current VSIX listing; whether
-`.vscodeignore` itself also becomes an allowlist (`**` then re-includes) is the coder's choice, as
-long as the VSIX content is the same.
+the packaging with its name. The allowlist is written from the current VSIX listing. This covers
+what the two tests above do not: every entry outside `out/`. `.vscodeignore` stays a deny list,
+unchanged by this CR; both existing tests stay as they are.
 
-SwRS: next to `SwRS-MDOKFSTUDIO-TRUST-093` (the secret scan of the VSIX), a new SwRS for the
-content check.
+SwRS: next to `SwRS-MDOKFSTUDIO-TRUST-092` (the package content) and `SwRS-MDOKFSTUDIO-TRUST-093`
+(the secret scan of the VSIX), a new SwRS for the content check.
 
 ### Across the points
 
@@ -247,9 +307,12 @@ Each check fails on `170f3d3d` and passes at the head under test.
    and a `PATH` holding a fake `plantuml`/`java` asserts the spawned command is that absolute path,
    on `linux` and `win32` platforms, trusted and restricted; a name missing from the `PATH` gives
    no spawn and the "not found" message.
-2. SEC-08: a unit test validates a frontmatter value of 50 characters against `^(a+)+$` and
-   asserts that the result arrives within the bound plus a margin, with the "not checked"
-   diagnostic, and that another field of the same frontmatter is still validated.
+2. SEC-08: a unit test validates against `^(a+)+$` a frontmatter value that does not match: a run
+   of `a` followed by `!`. Its length is sized, by a measure on `170f3d3d` written in the test's
+   comment, so that the old code returns only after several seconds. The test asserts that the
+   result arrives within the bound plus a margin (on `170f3d3d` it fails on that elapsed time),
+   with the "not checked" diagnostic, and that another field of the same frontmatter is still
+   validated.
 3. SEC-09: a unit test of the link enrichment with a target bigger than the cap asserts that at
    most the cap is read (counting file port), that a target whose frontmatter ends inside the cap
    shows its fields, and one whose frontmatter ends after it shows them unavailable with the reason.
@@ -267,8 +330,11 @@ Each check fails on `170f3d3d` and passes at the head under test.
    value gives no new link resolution.
 8. PERF-16: a session test with the memory host (`src/host-memory`) asserts that no watch is
    created with a recursive pattern, that an event on a file outside the dependencies triggers no
-   refresh and no `realpath`, and that the deleted, recreated, changed-include and changed-image
-   cases still behave as today.
+   refresh and no `realpath`, and that these cases still behave as today: the deleted and recreated
+   active document; a changed include and a changed image; a missing include and a missing image
+   refreshed once created; a changed PlantUML include notifies the page (DIAG-053); a change of a
+   linked target before its own watch arms schedules the link enrichment; an event on a watched
+   file calls `sharedRenders.invalidate()`. With a host of `watch: false`, no watch is created.
 9. SEC-01: a unit test of the Node runner and of the renderer: with a canary variable
    (`STUDIO_CANARY_TOKEN`) and `JAVA_TOOL_OPTIONS` in the host environment, the spawned process's
    environment holds neither, and holds `PATH` and the `PLANTUML_*` variables; one real spawn of
@@ -279,10 +345,18 @@ Each check fails on `170f3d3d` and passes at the head under test.
     are relative, with no absolute prefix, for a file inside the workspace and for a standalone
     document.
 12. SUP-03: a Python test (in `test/build/`, added to the list of the `justfile` line that runs
-    them) packs a VSIX with an extra entry and asserts the check fails and names it; `just package`
-    on the head passes, which checks the shipped VSIX itself.
+    them) packs a VSIX with an extra entry outside `out/` and asserts the check fails and names it;
+    `just package` on the head passes, which checks the shipped VSIX itself; the TRUST-092 tests of
+    `builtPackage.test.ts` and `package-contract.test.ts` still pass unchanged.
 13. `just preflight` passes (static and security stages on Windows; CI runs the rest, including
     the integration, acceptance and visual jobs with `heavy=true` on the branch).
+14. SEC-02 and SEC-04 in a real window: an integration test (`test/integration/`, run by
+    `just ci-integration`, so on the branch with `gh workflow run ci.yml --ref <branch> -f heavy=true`)
+    opens a workspace whose `.vscode/settings.json` sets `plantuml.useJar` to true, a `jarPath`,
+    `allowOutsideWorkspaceLinks` to true and a `bundleRoot` outside the workspace. It asserts that
+    the extension reads the defaults for the three restricted settings, that a PlantUML diagram is
+    drawn without starting the JAR, and that a frontmatter link that only the outside `bundleRoot`
+    would resolve is not resolved and shows the diagnostic of point 5.
 
 ## Questions for the Chief of Staff
 
@@ -303,3 +377,16 @@ Each check fails on `170f3d3d` and passes at the head under test.
   has today.
 - Q5: one pull request for the 12 points, or several (for example security settings and process;
   page and messages; frontmatter and watcher performance; documentation and packaging)?
+- Q6 (SEC-02, SEC-04): what does the user see when a workspace or folder value of a restricted
+  setting is ignored: nothing (VS Code's own greyed-out setting only), a line in the output log, a
+  diagnostic in the preview, or a notification?
+- Q7 (SEC-04): the confinement rule for `bundleRoot` and `projectRoot` written in point 5 (a
+  workspace or folder value is used only inside a workspace folder, else ignored with a diagnostic;
+  a user value unchanged) is a proposal: confirm it, or keep these two settings as they are, or
+  give them the scope of Q1 too?
+- Q8 (SEC-04): a host with no `SettingScopes` port (`HostServices.settingScopes` is optional; the
+  web host of CR-596, the memory host): is every `bundleRoot`/`projectRoot` value treated as a
+  workspace value (confined), or as a user value (as today)?
+- Q9 (SEC-10): an edit whose `editedText` or `originalText` is over the cap: refused silently like
+  any invalid message (point 10 as written), or with a message to the user that the edit was too
+  big to save from the preview?

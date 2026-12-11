@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Close the points the deep analysis review left open",
-  "summary": "Spec written: 12 remaining review points (repo-set PlantUML and link-root settings, schema regex time bound, linked-file read cap, nonce-only scripts, minimal PlantUML env, message caps, relative tooltips, one frontmatter analysis, no recursive watcher, docs, VSIX check). 5 open questions.",
+  "summary": "Spec revised after the spec-critic: 12 remaining review points (repo-set PlantUML and link settings, schema regex bound, linked-file cap, nonce-only scripts, minimal PlantUML env, caps, relative tooltips, one analysis, no recursive watch, docs, VSIX check). 9 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "9d364edaca6400ea21c6ca2ae4165ad8a8dd82e1a473046a95bdbc7614170027",
     "02-answers.md": "932701e5276a3082872477c8ae26651b4f597977152c5365526b66b55cf32a89",
-    "03-change-spec.md": "bb3db6fe8a5e05230913489860b6050426ddb74192ea13f945cca86de0c894e8"
+    "03-change-spec.md": "2235f0ea96dc94086f04ab3fa05c4d91d9d7d9a81fb1195cfd48ce2c51c6410c"
   },
-  "summarized": "2026-12-11T10:58:03Z"
+  "summarized": "2026-12-11T11:05:28Z"
 }
