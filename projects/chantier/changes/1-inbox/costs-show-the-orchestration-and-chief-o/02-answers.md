@@ -21,3 +21,10 @@ Settled by the Chief of Staff after the spec-writer's open questions (no questio
 Settled by the Chief of Staff after the spec-writer's second open questions (no question to the user):
 - cost-shares-S6: when a share is a lower bound, the trend is still shown in points, marked as a lower bound in its tooltip (as the spec reads); the user wants the trend, and batch-35's own share will be a lower bound on T3 Code.
 - cost-shares-S7: the Chief of Staff's share reads "at least N %" when one of its lines outside the budget has calls not priced and the batch total is fully priced (as the spec reads).
+
+5. cost-shares-Q5: **No trend in batch-35?** A. Accepted. batch-34's total is a floor (one worker thread on another provider was not read), so both its shares are "not measured" and no trend shows before batch-36; the spec says so.
+6. cost-shares-Q6: **With no receipt computed yet (a paused batch after a board restart).** B. A dash with "not computed yet", distinct from "not measured".
+
+Settled by the Chief of Staff after the spec critic (no question to the user):
+- cost-shares-S8: which Driver roles count as orchestration (CR, release and stack in; QA and study out) is role data in `roles.yaml` (the CLI reads roles as data), not a new exception in AGENTS.md.
+- The critic's points 3, 4 and 5 are fixes for the writer: `outside.steering` being `None` counts as zero (a direct batch), a part of the Chief of Staff's thread not read on T3 Code makes its share a floor, and the spec lists the tests, the scenario line, the cards and docs that quote the old wording.
