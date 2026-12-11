@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Release the work of batch-14",
-  "summary": "Specified: version PR on top of the batch-14 stack (all merged and queued CRs), version picked by the Release driver, notes with perf highlights, heavy run green on the top branch before ready; no merge, tag or publication. 4 open questions.",
+  "summary": "Specified: version PR on top of the batch-14 stack, version picked by the Release driver, perf highlights with figures, heavy run green before ready; after the owner's merge, version run, registries, report and issue comments, each irreversible step on approval. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "c61335799237c2f4fd8ef168c5bc0b2d5c0bca31e226b339aa1d08b11d56b865",
-    "02-answers.md": "19c28b063af799a1b59940bb033d37155a9ac727af077a0d72deed24972777f0",
-    "03-change-spec.md": "d4903d529b5b4bcb05cef366cd29389975f5e7a8150672629683f45b4336d71b",
+    "02-answers.md": "4ad45801316bae67026c9f682a376755f2ee5edcb71a1277e4d4cfc54a91ca9b",
+    "03-change-spec.md": "f53679b45f783050b5b2ea545e07d4ad76b09dcfd5e30dd0a0aef56800ad9895",
     "intake/request.md": "00f498faaa8bd15ccdece2712bfd7e84a5687cbff0c8d67e3e5164875bc7ab23"
   },
-  "summarized": "2026-12-11T23:13:12Z"
+  "summarized": "2026-12-11T23:14:40Z"
 }

@@ -50,7 +50,7 @@ Grade: 2. Shared session and protocol code changes; the VS Code host always sets
 - Only Chromium is proven; Firefox and Safari are not claimed.
 - The Chromium host tests skip with a message in `just check` and `just preflight` when `out/embed/host/` is not built; they run in the `visual` jobs.
 - The image-drawing entry is not marked unavailable in `readonly`; the session refuses its writes.
-- **UNVERIFIED:** the CI-only jobs (integration, acceptance, perf, stress) were not run locally on Windows.
+- **UNVERIFIED:** the integration, acceptance, perf and stress jobs did not run on this head (skipped in the pull request CI, not run locally on Windows).
 
 <details>
 <summary>Details</summary>
@@ -61,12 +61,13 @@ Three modes replace a read-only flag; `.comments.json` threads are not shown; a 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: new StRS and SwRS, markers in code and tests, `just requirements-update` run
-- [ ] Changelog: no user-facing line; the feature is announced by the package part
-- [ ] Local gates at `c9d7510`: `just check` passed after the rebase; earlier at the pre-rebase head, `just requirements-lint`, Chromium tests, `just preflight` static and security stages, 10 Chromium tests
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: new StRS and SwRS, markers in code and tests, `just requirements-update` run
+- [x] Changelog: no user-facing line; the feature is announced by the package part
+- [x] Local gates at `c9d7510`: `just check` passed after the rebase; at the pre-rebase head `f959e14c`: `just requirements-lint`, the Chromium tests (10 new ones), and the static and security stages of `just preflight`
+- [x] Review: approved at `c9d7510` (carried from `f959e14`)
+- [x] Verified at `c9d7510`
+- [x] CI green at `c9d7510`
 
 </details>
 
