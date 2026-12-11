@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Batch navigator: \"Go to latest\" instead of the Latest badge",
+  "summary": "Specified: the batch navigator's Latest/Dernier pill becomes a 'Go to latest' / 'Aller au dernier' action, shown only on an older batch, opening the latest. Two open questions: restyle beyond the label, and the Batch and PRs pages sharing it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4a76929529ac8e520ef11cb5617a13fc3eea7b1ea00998424aa5d4067bc55e43",
+    "02-answers.md": "85308081baba450b32b9ffe13028357d2fa5d500de8362142ff67622c0f0a6c8",
+    "03-change-spec.md": "3747e02faffbc7beebdc7eef8970f5b234ee9c1dded8a7333d1b9d3831d79c29",
+    "intake/request.md": "af9b4cefe16dbe616cf22dfb1aadca1b90f728b127cc79656e0703386887eba2"
+  },
+  "summarized": "2026-12-11T21:26:33Z"
+}

@@ -12,3 +12,11 @@ Also asked by the user in the request (not a question): inside the full-screen v
 Settled by the Chief of Staff (implementation, not asked): how the view catches the top of the screen, how a gesture is told from the page's scroll, the exact bar and button design.
 - Destination: running (paused) batch batch-35 (phone-views, grilled-enough: B).
 Spec critic: yes (touch gestures have traps: browser bar, scroll chaining).
+
+Settled by the Chief of Staff after the spec-writer's open questions (implementation or plain reading of the user's words; no question to the user):
+- phone-views-S1 (which screens): "phone and touch tablet" = `(max-width: 1100px) and (pointer: coarse)` for the page scroll, the bar and the gestures; the collapsed default of the CR column is 760px or less. The desktop and a narrow desktop window with a mouse stay as they are.
+- phone-views-S2 (Kanban zoom): none. The user asked for zoom on the views that have it (Timeline, Gantt); the Kanban keeps no zoom.
+- phone-views-S3 (collapse button on desktop): the button is offered at every width on the Timeline and the Gantt ("open elsewhere" means open by default, not without the button).
+- phone-views-S4 (Timeline lanes with no CR number: the lead, the stack driver, the QA drivers): when collapsed they keep their colour square alone; a tap shows their full name in the same tooltip.
+- phone-views-S5 (one choice or two): one choice, shared by the Timeline and the Gantt, kept in the browser.
+- phone-views-S6 (tap on a collapsed CR): the first tap shows the tooltip (the CR's title), a second tap on the same CR opens its folder as today.
