@@ -66,3 +66,22 @@ for (const [i, set] of head.fit.entries()) {
 
 console.log("\n== features");
 for (const l of [base, head]) console.log(l.label, JSON.stringify(l.features, (k, v) => (typeof v === "number" ? Math.round(v * 100) / 100 : v)));
+
+console.log("\n== 1100 px pane");
+for (const l of [base, head]) {
+  for (const mode of ["margin", "auto", "full"]) {
+    const rows = l.wide.filter((r) => r.mode === mode && r.kind !== "other" && r.scrollWidth > r.clientWidth);
+    const ends = rows.filter((r) => r.position === "end").map((r) => r.innerRight - r.textRight);
+    console.log(`${l.label} ${mode}: scrolling readings ${rows.length}; drawn within 1em: ${rows.filter((r) => r.drawnGap < r.em - 1).length}; end gap ${Math.min(...ends).toFixed(2)}..${Math.max(...ends).toFixed(2)}; page overflow ${l.wide.filter((r) => r.mode === mode && r.pageOverflow > 0).length}; widths ${[...new Set(l.wide.filter((r) => r.mode === mode).map((r) => Math.round(r.box.w)))].join(",")}`);
+  }
+}
+console.log("\n== blocks left out of the margin");
+for (const l of [base, head]) console.log(l.label, JSON.stringify(l.excluded));
+
+const { readPng } = require(path.join(process.cwd(), "out/test/page/pngPixels"));
+console.log("\n== left 60 px of the block at scroll start (inset, line numbers), base against head");
+for (let at = 0; at < 3; at += 1) {
+  const [a, b] = ["base", "head"].map((l) => readPng(fs.readFileSync(path.join(dir, `left-${l}-${at}.png`))));
+  const same = a.width === b.width && a.height === b.height && JSON.stringify(a) === JSON.stringify(b);
+  console.log(`block ${at}: ${a.width}x${a.height} and ${b.width}x${b.height}, identical pixels: ${same}`);
+}

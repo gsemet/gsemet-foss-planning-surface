@@ -68,6 +68,8 @@ const setMode = async (page, mode) => {
     await settle(page);
   }
   await settle(page);
+  const got = await page.evaluate(() => document.documentElement.getAttribute("data-sphinx-preview-width"));
+  if (got !== mode) throw new Error(`width mode ${mode} not reached: ${got}`);
 };
 
 const PRE = "#sphinx-myst-preview-content pre";
@@ -259,6 +261,31 @@ async function features(browser, report) {
   await close();
 }
 
+/** A 1100 px pane, where Margin, Auto and Full width differ; and the blocks the spec leaves out. */
+async function wideAndExcluded(browser, report) {
+  for (const dark of [true, false]) {
+    const { page, close } = await openPage(browser, KINDS_DOC.replace(/abcdefghi (?=abcdefghi)/g, "abcdefghi abcdefghi "), { dark, pane: 1100 });
+    const count = await page.locator(PRE).count();
+    for (const mode of ["margin", "auto", "full"]) {
+      await setMode(page, mode);
+      for (let at = 0; at < count; at += 1) {
+        for (const [where, name] of [[0, "start"], [1, "end"]]) {
+          report.wide.push({ dark, mode, at, position: name, ...(await read(page, at, where)) });
+        }
+      }
+    }
+    await close();
+  }
+  const doc = ["# Left out", "", "```{unknown-thing}", "word ".repeat(40), "```", "", "```mermaid", "flowchart LR", "  A -->", "```", ""].join("\n");
+  const { page, close } = await openPage(browser, doc);
+  await page.waitForTimeout(1500);
+  report.excluded = await page.evaluate((PRE) => [...document.querySelectorAll(PRE)].map((pre) => ({
+    parent: pre.parentElement.className, cls: pre.className, display: getComputedStyle(pre).display,
+    whiteSpace: getComputedStyle(pre).whiteSpace, after: getComputedStyle(pre, "::after").content,
+  })), PRE);
+  await close();
+}
+
 // The block of the user's screenshot: dark, numbered, lines 7 and 13 long.
 const SHOT_DOC = [
   "# A long line", "", ...Array.from({ length: 3 }, (_, i) => `Paragraph ${i + 1}.\n`),
@@ -295,12 +322,13 @@ async function shots(browser) {
 
 (async () => {
   const browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
-  const report = { label, version: browser.version(), matrix: [], fit: [], features: null };
+  const report = { label, version: browser.version(), matrix: [], fit: [], features: null, wide: [], excluded: null };
   try {
     await shots(browser);
     await matrix(browser, report);
     await fit(browser, report);
     await features(browser, report);
+    await wideAndExcluded(browser, report);
   } finally {
     await browser.close();
   }
