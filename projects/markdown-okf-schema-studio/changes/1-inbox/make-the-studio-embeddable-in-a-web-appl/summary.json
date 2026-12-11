@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Make the Studio embeddable in a web application",
+  "summary": "Being grilled: a createStudio package to display and edit Markdown in a React/Vite web or Electron app. Series 1 asked (engines in v1, issue 413, split, sidecar comments).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "8a7026ed1a844563af5f4d485cbd6e70ddc4333fcf3e45d2ac90ed2cb6f955eb",
+    "intake/request.md": "3a1967893071788e3a6f1a534d72d51f7210f11c5c5537c2c0d5e91bbd14cf88"
+  },
+  "summarized": "2026-12-11T10:06:15Z"
+}
