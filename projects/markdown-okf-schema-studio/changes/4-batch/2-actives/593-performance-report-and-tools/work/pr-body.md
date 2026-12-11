@@ -105,7 +105,7 @@ Grade: 1. Test tooling and documentation, plus a small exclusion in the site bui
 
 - The contributing guide links to the report, and the site's Contributing page therefore links to the report file on GitHub. The site renders no page from it.
 - The command is proven on Windows only; Linux and macOS are untested.
-- The whole one-hour campaign has not been replayed with this command. The choice of the one-factor variants is proven by unit tests only.
+- The whole one-hour campaign has not been replayed with this command. The choice of the single-kind documents (diagrams only, nesting only, comments only) is proven by unit tests only.
 - The CPU profile option records hot-spot summaries, not raw traces.
 - The report's row "admonition stacks" counts admonitions (36, and 144 at 2 MB), that is 12 and 48 stacks of three. The report text is left as it was.
 - A search of the lines this change adds, for home paths, user names and email addresses, finds one kind of new hit: the owner field that the requirements tool writes into every requirement file, the new one included. The search:
