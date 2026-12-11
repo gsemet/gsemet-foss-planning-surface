@@ -54,11 +54,11 @@ Grade: 2 (shared packaging and release step; revert is possible but needs checks
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): `test/build/test_package_content_check.py`, 4 failed without the check script
+- [x] Requirements: `SwRS-MDOKFSTUDIO-TRUST-095` added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one line under `## Unreleased` in `CHANGELOG.md`
+- [ ] Local gates at `aca2aad`: `just check` passed, `just requirements-ids-check` passed (1 id added)
+- [x] Review: approved, committed as `aca2aad`
 - [ ] CI green
 
 ## Internal references
