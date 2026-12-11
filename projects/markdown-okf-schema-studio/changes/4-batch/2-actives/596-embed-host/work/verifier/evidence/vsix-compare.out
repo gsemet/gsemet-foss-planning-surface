@@ -1,0 +1,5 @@
+files base: 263 head: 263
+names differ after hash normalisation (base minus head): {}
+names differ after hash normalisation (head minus base): {}
+unhashed names identical: True
+same name, different content (not hash-named): ['extension/out/bundle/extension.js', 'extension/out/bundle/mermaidPreview.js', 'extension/out/bundle/preview.css', 'extension/out/bundle/preview.js', 'extension/package.json']
