@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make a source editor keystroke cheap on large documents",
+  "summary": "Spec drafted, 3 open questions (E5 gain bar, order with finding-5 CR, CR-593 dependency). Page builder describes its content; planner and math pass stop reparsing the page: one host parse per render, same page and patch decisions. Measured with just perf-campaign before/after.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "335cdda877139477121b184226eb9feb023d24228af557666d4e7a710db5b6e0",
+    "02-answers.md": "8185f22f0d051b17e7a7482595bcca4a8a2393f3b63aea83395d7d426c943768",
+    "03-change-spec.md": "aea804cb881b42312e697ad9af59c0516e74ecc5fccbcd9d1cc50ab24cc7781f",
+    "intake/request.md": "b3875026c6db0c013e67c5d9f31061e507e23b4d71cf2f237ac1fa92795ce8a7"
+  },
+  "summarized": "2026-12-11T10:57:23Z"
+}

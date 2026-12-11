@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix doc sentences on how far the comment highlight widens",
+  "summary": "Specified: docs-only fix of 4 sentences (review-comments.md, SwRS REVIEW-226, writing-skill examples) and the definition-list copy limit (BLOCK-273, settings.md), stated generally as widening to the whole block. No CR-590/591 sentence found false. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ae5eba8e341fba72925584c0b2a6fb4f406416b9df7f5bcce0ffc41eeb5b2f5c",
+    "02-answers.md": "b2381b46d87fbb102065e09dd11fd0e53ff205684490ca71f27ad2495cfea83a",
+    "03-change-spec.md": "eb2cf697f6994e5e6295b843ff15bf2e373a8696a3f0b08a39955eac250caae9",
+    "intake/request.md": "f7449ab9c8114bef1b52b44a9061492e0715b58f60fffb2e3617ccee67ab77e4"
+  },
+  "summarized": "2026-12-11T10:58:24Z"
+}
