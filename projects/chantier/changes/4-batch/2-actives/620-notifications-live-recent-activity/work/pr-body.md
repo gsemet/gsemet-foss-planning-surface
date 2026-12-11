@@ -4,7 +4,7 @@ The web board's Notifications page lists what needs the user, but following what
 
 ## Deliverables
 
-- A Recent activity card under the Notifications list, on a project and on All projects: one line per event of the current batch's record and per journal line, newest first, with its time, who, and the event with its details (a note shows its author and text). On All projects it names the project when more than one is watched.
+- A Recent activity card under the Notifications list, on a project and on All projects: the current batch's last 40 record events, then each new one, and the journal lines from the moment the page is opened, newest first, with its time, who, and the event with its details (a note shows its author and text). On All projects it names the project when more than one is watched.
 - A text filter, and a scroll hold: while scrolled down, new lines are counted in a button instead of moving what is being read.
 
 ## Blast radius
@@ -21,6 +21,7 @@ Grade: 2
 
 ## Known gaps
 
+- If the batch changes and empties the list while the reader is scrolled down, new lines may wait until the new-lines button is clicked.
 - Over HTTP, a project the server refuses fails the whole long poll instead of being dropped from the card (it is dropped over the WebSocket); this is how every topic behaves today.
 - **UNVERIFIED:** the HTTP long-poll link, a socket reconnect, a batch closing with the page open, more than 15 projects, the French and GitLab wording, and typing with an input method.
 
@@ -35,7 +36,8 @@ Grade: 2
 - `js/views/inbox.js`, `js/core/store.js`, `css/views/inbox.css`, the English and French words: the card's wiring and layout.
 - `js/core/paint.js`: the caret and selection survive a redraw.
 - `DESIGN.md`, `docs/web-board.md`: the card described.
-- `scripts/docs_screenshots.py`: views that show the card.
+- `scripts/docs_screenshots.py`: views that show the card; the two Notifications pictures of the docs retaken.
+- `tests/test_board_activity_client.py` (new).
 
 ## Human decisions
 
