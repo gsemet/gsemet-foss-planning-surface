@@ -1,0 +1,7 @@
+test: accept the document digests of the campaign in the secret scan
+
+The security scan passes again: the pinned values of the campaign tests are
+digests of generated documents, not secrets. The changelog line names its
+pull request.
+
+Assisted-by: Claude:Sonnet-5.5
