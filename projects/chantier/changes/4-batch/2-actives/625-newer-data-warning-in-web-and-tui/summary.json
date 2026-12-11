@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Warn on data from a newer chantier; the board goes read-only",
+  "summary": "Specified: a higher version (the board's own build on disk, a newer record or journal line, a private-key client) gives a permanent banner in the web UI and live; the board refuses writes and cli.run until serve --restart. Same-version changes count for nothing. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6a42a63f13767ebdfe0b53df92e1bebbc056a1a124287d844f34b3c4eeb3f5c5",
+    "02-answers.md": "ac67e4e994f9bc272514e253af98d2e95f9f33504cb20a1c3867a63ba2f3c841",
+    "03-change-spec.md": "2040242e41cbcfef43d87bfdfa20ef817b209d1bea9bc73ee6330dd88007213c"
+  },
+  "summarized": "2026-12-11T13:46:55Z"
+}

@@ -68,10 +68,10 @@ Grade: 1
 
 ## Test plan
 
-- [x] New or changed tests (`test_board_gantt_web.py` fails on the previous code, seen at `25b2f0a`; it passes at `a8be038`)
+- [x] New or changed tests (`test_board_gantt_web.py` fails on the previous code, seen at `25b2f0a`, carried since the later base change adds nothing these assertions read; it passes at `a8be038`)
 - [x] Local gates at `a8be038`: `just scenario` passed (Windows); the PR's CI is the pre-push gate
 - [x] Evidence: before at `7fd0c72`, after at `a8be038`
-- [x] Review: approved at `a8be038` (carried from `2419398`)
+- [x] Review: approved at `a8be038` (carried from `2419398`: the rebase kept the same patch)
 - [x] Verified at `a8be038`
 - [x] CI green at `a8be038`
 

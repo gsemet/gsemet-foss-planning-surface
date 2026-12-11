@@ -52,16 +52,20 @@ carried from `c11f0d0`: round 3 and the rebase change neither `batch-gantt.js` n
 ### 10. The new test file fails on the base's files
 carried from `25b2f0a` (base `7fd0c72`: `11 failed`): the merged base change adds nothing to the Gantt that those assertions read.
 
-### B. The draft description (`<work>/pr-body.md`), its claims about the code
-`a8be038`. Summary, Deliverables, Blast radius, Autonomous decisions, Human decisions, Changes and Impacts hold against `git diff d7c924c7..a8be038` and claims 1 to 7 and A. "No server, protocol, record or CLI change": `git diff --stat` lists only the web client, `docs/web-board.md` and tests. "passed the linter's file size limit": `biome.json` `noExcessiveLinesPerFile` 300, `wc -l` 269 + 107. The end mark, cross, hover and tap decisions are the Chief of Staff's in `02-answers.md`, the row layout and colours the user's. `docs/web-board/batch-gantt-pc.png` is unchanged by the diff. The posted body is the old one and is judged by a later pass, after the Driver posts the draft.
+### B. The description's claims about the code
+`a8be038`. Summary, Deliverables, Blast radius, Autonomous decisions, Human decisions, Changes and Impacts hold against `git diff d7c924c7..a8be038` and claims 1 to 7 and A. "No server, protocol, record or CLI change": `git diff --stat` lists only the web client, `docs/web-board.md` and tests. "passed the linter's file size limit": `biome.json` `noExcessiveLinesPerFile` 300, `wc -l` 269 + 107. The end mark, cross, hover and tap decisions are the Chief of Staff's in `02-answers.md`, the row layout and colours the user's. `docs/web-board/batch-gantt-pc.png` is unchanged by the diff.
 
-Wording: Known gaps: "**UNVERIFIED:** the tooltip, row and PR clicks, the phone size, the French words, a bar with no lane and the PR link's colour were not checked in a browser." -> remove (checked at `a8be038`)
-Wording: Known gaps: "`docs/web-board/batch-gantt-pc.png` still shows the previous Gantt; the board pictures are retaken before a release." -> "`docs/web-board/batch-gantt-pc.png` still shows the previous Gantt."
-Wording: Deliverables: "" -> the before and after screenshots (laptop pair, phone pair, the tooltip), each pair captioned "before `7fd0c72`, after `a8be038`"
-Wording: Test plan: "- [x] New or changed tests (`test_board_gantt_web.py` fails on the previous code)" -> "- [x] New or changed tests (`test_board_gantt_web.py` fails on the previous code, seen at `25b2f0a`; it passes at `a8be038`)"
-Wording: Test plan: "- [ ] Evidence: before at `<sha7>`, after at `<sha7>`" -> "- [x] Evidence: before at `7fd0c72`, after at `a8be038`"
-Wording: Test plan: "- [ ] Verified at `<sha7>`" -> "- [x] Verified at `a8be038`"
-Wording: Test plan: "- [ ] CI green at `<sha7>`" -> "- [x] CI green at `a8be038`"
+### C. The description as posted (description pass, no browser run, no tests, no new capture)
+`a8be038`.
+- `gh pr view 648 --json body,headRefOid,title`: `headRefOid` `a8be038ac9e78d14662327e11a06cb93ce1030b5`, equal to the worktree's `git rev-parse HEAD`. Title matches the diff. `diff` of the posted body and `work/pr-body.md` (CR stripped): one trailing empty line only.
+- Renders: `gh api ... pulls/648` with `Accept: application/vnd.github.full+json`, `body_html`: all sections, the fold, six task boxes and six images; no empty section.
+- Images: `curl -sSL <attachment> | sha256sum` for the six: each `200 image/png`, and the first 16 hex digits equal those of `evidence/before/batch-gantt-pc.png`, `after/batch-gantt-pc.png`, `before/batch-gantt-phone.png`, `after/batch-gantt-phone.png`, `after/batch-gantt-tooltip-frame.png`, `after/batch-gantt-phone-tooltip.png`, in the body's order.
+- The look: the six files opened: fictional `shop-api` demo, no username, no home folder. Pairs captioned with both SHAs, in Deliverables.
+- Facts: no `UNVERIFIED` claim and no pair left uncaptured (`before-after.md`); the three Known gaps hold (claims A, 1 to 7, B); no `issue:` line in `STATUS.md` or `01-intent.md` (`grep -i issue`: nothing); decisions match `02-answers.md`.
+- Test plan: tests (claims 9 and 10), local gate (claim 9), evidence, Verified (`log CR-622`: `verdict result=VERIFIED head=a8be038...`), CI (`gh pr checks 648`: all eight `pass`), Review (`log CR-622`: `r3 approved at c11f0d0, committed as 2419398`, then `r3 head a8be038`; same patch id, claim 9).
+
+Wording: Test plan: "(carried from `2419398`)" -> "(carried from `2419398`: the rebase kept the same patch)"
+Wording: Test plan: "seen at `25b2f0a`; it passes at `a8be038`" -> "seen at `25b2f0a`, carried since the later base change adds nothing these assertions read; it passes at `a8be038`"
 
 ## My scratch board
 
