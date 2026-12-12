@@ -33,7 +33,17 @@ A8. Renamed, "migrating all the cards and the rest well. No backward compatibili
 Q9. The diagram `docs/surface-server.svg` and its file name?
 A9. Renamed `docs/chantier-board.svg`. Rebuilt (not patched) to remove the sentences. The redesign and the sync with the code are done by an Opus sub-agent.
 
+## Round 3 (user, 2026-12-13)
+
+Q10. New command names?
+A10. `chantier board` (was `serve`), `chantier web` (was `webui`), `chantier live` unchanged. Confirmed. No old name kept.
+
+Q11. The user's allow rules in `~/.claude/settings.json` (written by the Chief of Staff, preflight P10) name the old commands: what happens?
+A11. The Chief of Staff migrates them on the user's yes: it sees the old rules, proposes the new ones, replaces them on the yes, and touches nothing else.
+
+Q12. The server's files in the git folder (`chantier/server.json`, `hub.lock`, `writer.lock`): renamed too?
+A12. Yes, renamed, but the code reads the old names and migrates to the new ones (a data migration, unlike the commands, which keep no old name).
+
 ## Open
 
-- New command names: proposed `chantier board` (was `serve`), `chantier web` (was `webui`), `chantier live` unchanged. To confirm.
-- A command rename reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (the long gate), and the user's allow rules in `~/.claude/settings.json` that preflight P10 wrote (they name the commands). The spec must list them; with no old name kept, a user's old rule stops matching.
+- The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
