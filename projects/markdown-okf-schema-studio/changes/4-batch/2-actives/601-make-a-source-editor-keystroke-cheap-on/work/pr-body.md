@@ -53,10 +53,17 @@ Grade: 2. The page builder and the patch planner are shared by every host, so a 
 
 - **UNVERIFIED:** the keystroke figures (before and after) are not measured yet.
 - **UNVERIFIED:** the page built is byte-identical to the previous one on the fixtures; this is not compared yet.
+- With the JAR PlantUML engine, a page with diagrams has no description, so each keystroke still parses the new page once through the fallback; this engine's own parses stay.
+- The math head assets are built by hand to match the previous parser output; the equality check must confirm it (**UNVERIFIED** above).
 - The remaining parses (sanitiser priming passes, frontmatter, JAR engine, baseline diff) stay on purpose.
 
 <details>
 <summary>Details</summary>
+
+## Human decisions
+
+- The study's threshold (100 ms) is a target this change alone does not reach; the figure to improve is the keystroke median measured by the performance campaign.
+
 </details>
 
 ## Internal references
