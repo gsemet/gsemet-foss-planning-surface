@@ -46,7 +46,7 @@ Grade: **1**. Documentation, tests, and three lines of packaging configuration; 
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code): renderer and runner PlantUML environment tests, build network scan with counter-cases, package contract rows
-- [ ] Local gates at `8443677`: `just check` pass; `just requirements-ids-check` pass
+- [ ] Local gates at `79348385`: `just check` pass; `just requirements-ids-check` pass
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
