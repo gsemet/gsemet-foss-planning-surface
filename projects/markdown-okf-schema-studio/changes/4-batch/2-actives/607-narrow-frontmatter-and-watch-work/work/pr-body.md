@@ -45,7 +45,7 @@ for (const folder of folders) sharedWatchers.acquire(folder, "*", handlers);
 
 Grade: 2
 
-The cache and the narrower watch sit on the path of every render and every file event, so a missing folder in the watched set would silently lose a refresh. The set is exactly what `concerns` answered before (the shown file, the stage dependencies, the linked targets, the PlantUML includes), every source has a test, and the frontmatter cache is forced fresh by every event that can change a result without a text edit. A `git revert` restores the previous behaviour.
+The cache and the narrower watch sit on the path of every render and every file event, so a missing folder in the watched set would silently lose a refresh. The set is exactly what `concerns` answered before (the shown file, the stage dependencies, the linked targets, the PlantUML includes), the main sources (shown file, include, linked target, PlantUML include) have a test, and the frontmatter cache is forced fresh by every event that can change a result without a text edit. A `git revert` restores the previous behaviour.
 
 ## Autonomous decisions
 
@@ -55,7 +55,10 @@ The cache and the narrower watch sit on the path of every render and every file 
 
 ## Known gaps
 
-- The specification listed a changed image, a missing image and a missing include refreshed once created as behaviours to keep; the code never did that, so none is claimed or tested.
+- A changed image, a missing image and a missing include created later never refreshed the preview, and still do not: they are not render dependencies, and this change does not add them.
+- On a host that preloads the schema (web, memory), a change to a schema file can show one revision late, because the render reuses the analysis the refresh made just before.
+- No test covers the preview following another document, nor the render-then-refresh order of the analysis, nor toctree targets and missing diagram candidates on their own; the watched set includes them.
+- One requirement (the first-paint wording of the link requirement) still says every link is pending on the first paint, where a reused resolution may now show links already resolved.
 - A linked target created or deleted with no host event on a watched path is shown late, as described above.
 
 <details>
@@ -79,7 +82,7 @@ No visual change: the properties table and the preview are the same. Fewer analy
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `<sha7>`:
+- [ ] Local gates at `37d203f`: `just check` pass (format, compile, requirements lint, boundaries, limits, unit, contracts, security)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
