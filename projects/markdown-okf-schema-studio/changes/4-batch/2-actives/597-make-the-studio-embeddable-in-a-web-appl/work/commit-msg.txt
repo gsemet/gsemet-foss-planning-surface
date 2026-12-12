@@ -1,0 +1,6 @@
+build: keep the embeddable package's own scan free of scanner alerts
+
+The release security scan passes again on the embeddable package and
+its sample application, and the changelog line names the pull request.
+
+Assisted-by: Claude:Sonnet-5.5
