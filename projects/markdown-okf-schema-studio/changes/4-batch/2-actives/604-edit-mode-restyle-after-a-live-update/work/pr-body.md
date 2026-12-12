@@ -38,17 +38,21 @@ Grade: 2. Shared page runtime and stylesheet (VS Code webview and web host); a r
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [ ] New or changed tests (they fail on the previous code): `test/page/insertHoverInChromium.test.ts` (SwRS-MDOKFSTUDIO-BLOCK-290), `test/page/runtimeTableHandlesKept.test.ts` (SwRS-MDOKFSTUDIO-TABLE-127), `test/core/preview/blockReq.requirements.test.ts` (BLOCK-290, BLOCK-087, BLOCK-109), `test/core/preview/previewStylesGutter.test.ts`, `test/page/commentRestyle.test.ts`
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [ ] Local gates: `just check` (17 steps pass); Chromium page tests 98 of 98 and 33 of 33 pass
 - [ ] Review
 - [ ] CI green
 
+## Autonomous decisions
+
+- The measured case is a content patch of one paragraph, not a comment save: a comment save no longer patches content on this base (24 elements before, 21 after), so it cannot show the cause; the "with edit mode on" case of the existing comment-restyle test covers both.
+- The page-state comparison of the thread-change tests ignores the hover mark, because the mark follows the pointer and is not content.
+
 ## Known gaps
 
 - **UNVERIFIED:** the figures of `just perf-campaign --document 500k,2m --journey type,live` (before and after) are not in this PR: the command needs a real VS Code window on an idle, unlocked machine.
-- The restyle count of a comment save did not reproduce the request's 3,200 on this base (24 elements before, 21 after, the save is now an in-place update), so the figure given is that of a content patch.
 - With a width-mode layout pass on a pushed table, the push of `data-okf-row-shift` is still removed, read and set on a content patch.
 - The list item handles and the `:has(+ ...)` rules of the table edit styles are not changed; the limit of REVIEW-223 is still not asserted with edit mode on.
 
