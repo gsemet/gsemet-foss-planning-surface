@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Docs: the Pruning Driver in the pages and the two full diagrams",
+  "summary": "Specified, not started. Docs-only follow-up of CR-632: adds the Pruning driver next to the CR driver in how-chantier-works.svg and cr-lifecycle.svg (and their texts), and to the Driver lists of agents-and-models.md and CONTRIBUTING.md. Two open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b785887ae524c3cd66039a9d12bf9e2eb6f490cdfd090722a15c6a713e56e3bb",
+    "02-answers.md": "eadcec9c328bd532386e2cbc81dc95ede7f3d79407ad5948eea4f3d1f3ebd23a",
+    "03-change-spec.md": "207865e9a062d50b8c3e64cc79b2db7b5a6d7d0026817b7182efddb73fdeb993",
+    "intake/request.md": "843f1e921aa6aafba5a9a165ad584c1a7888cb4bfba05e48656210ea6d353801"
+  },
+  "summarized": "2026-12-12T14:30:56Z"
+}
