@@ -13,3 +13,7 @@
   home: CLI
   count: every T3 Code Foreman session
   why not code: it is a code fix
+
+## 2026-12-12: CR-626 to CR-633 (critic: kept 0, dropped 2)
+
+(no point kept)
