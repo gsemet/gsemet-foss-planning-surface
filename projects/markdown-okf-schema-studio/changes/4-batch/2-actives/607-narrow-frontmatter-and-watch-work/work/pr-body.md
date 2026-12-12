@@ -58,7 +58,6 @@ The cache and the narrower watch sit on the path of every render and every file 
 - A changed image, a missing image and a missing include created later never refreshed the preview, and still do not: they are not render dependencies, and this change does not add them.
 - On a host that preloads the schema (web, memory), a change to a schema file can show one revision late, because the render reuses the analysis the refresh made just before.
 - No test covers the preview following another document, nor the render-then-refresh order of the analysis, nor toctree targets and missing diagram candidates on their own; the watched set includes them.
-- One requirement (the first-paint wording of the link requirement) still says every link is pending on the first paint, where a reused resolution may now show links already resolved.
 - A linked target created or deleted with no host event on a watched path is shown late, as described above.
 
 <details>
@@ -71,6 +70,7 @@ The cache and the narrower watch sit on the path of every render and every file 
 - `src/core/render/buildQueue.ts`, `src/core/render/plantUmlIncludes.ts`: expose the dependency list and the include paths the set is built from.
 - `src/session/sharedWatchers.ts`: the comment on the linked-target watches no longer says they ride on a recursive workspace watcher.
 - Requirements: LIFE-044, LIFE-143, DIAG-053, FMSCHEMA-043, FMSCHEMA-063 and FMSCHEMA-073 reworded, a new LIFE-218, markers moved with the code, an entry in the requirements log.
+- `src/core/state/editLock.ts`, `src/session/features/blockEdits.ts`: with links now shown resolved at once, the preview-editing step's wait returned before the page's first ready report, and that report released the edit lock just taken, so the next document change rendered once more; the report of a page that is not yet ready no longer releases a lock opened after the render it answers (`editLockReadyRace.test.ts`).
 - Tests: `frontmatterOnce.test.ts` and `dependencyWatch.test.ts` (new, with a fake watcher), and the existing tests that named `**/*` or called the changed functions.
 
 ## Impacts
@@ -82,7 +82,7 @@ No visual change: the properties table and the preview are the same. Fewer analy
 - [ ] New or changed tests (they fail on the previous code)
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `37d203f`: `just check` pass (format, compile, requirements lint, boundaries, limits, unit, contracts, security)
+- [ ] Local gates at `55b0cad`: `just check` pass (format, compile, requirements lint, boundaries, limits, unit, contracts, security)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
