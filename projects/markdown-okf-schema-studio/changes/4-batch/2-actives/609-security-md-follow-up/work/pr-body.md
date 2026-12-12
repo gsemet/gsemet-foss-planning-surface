@@ -47,10 +47,10 @@ Grade: **1**. Documentation, tests, and three lines of packaging configuration; 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): renderer and runner PlantUML environment tests, build network scan with counter-cases, package contract rows
-- [x] Local gates at `7934838`: `just check` pass; `just requirements-ids-check` pass
+- [x] Local gates: `just check` pass at `8443677`; `just requirements-ids-check` pass at `7934838`
 - [x] Evidence: before at `29a10d1`, after at `7934838`: the package of the base holds the three files, the package at the head holds none; no screenshot, nothing visual changes
 - [x] Review: approved at `79e9214` (committed as `8443677`)
-- [ ] Verified at `7934838`
+- [x] Verified at `7934838`
 - [x] CI green at `7934838`
 
 </details>
