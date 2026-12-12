@@ -2,8 +2,8 @@
 
 Saving, answering, resolving, reopening or deleting a review comment edits only the comment
 text of the Markdown file, yet Studio rendered and patched the whole document again: 1.6 s on a
-500 kB document and 5.7 s on a 2 MB one before the highlight showed. A comment action that changes
-nothing of the page but its comments, on a document with included files or without them, now tells
+500 kB document and 5.4 s on a 2 MB one before the highlight showed. A comment action that changes
+nothing of the page but its comments, now tells
 the preview what changed, and the page places the comment in place, without a render of the
 document. A new comment on a document governed by a `conf.py` that enables MyST extensions still
 renders (see Known gaps).
@@ -48,10 +48,10 @@ sequenceDiagram
 No visual change: the page is the page a render of the new text shows; only the time and the end of
 unwanted page reloads change. Save to highlight, median of 15 saves over 3 launches
 (`just perf-campaign --journey comment`, before at the base, after at the head, in this repository,
-whose `sphinx/conf.py` enables MyST extensions): 500 kB mix 1579.6 ms before, 850.1 ms after; 2 MB
-mix 5382.2 ms before, 3678.2 ms after; 2 MB comments variant 3952.5 ms before, 2884.2 ms after.
+whose `sphinx/conf.py` enables MyST extensions): 500 kB mix 1579.6 ms before, 875.1 ms after; 2 MB
+mix 5382.2 ms before, 4110.6 ms after (it varies by about 10 % between runs); 2 MB comments variant 3952.5 ms before, 2962.4 ms after.
 With that `conf.py` hidden during the run, no save renders (0 content patches for 5 saves in 9
-launches) and the medians are 419.9 ms, 1520.1 ms and 1151.9 ms. Page document assignments during
+launches) and the medians are 427.8 ms, 1577.7 ms and 1168.3 ms. Page document assignments during
 the journey: 0 before, 0 after.
 
 ## Blast radius
@@ -66,8 +66,8 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
       equivalence with a render, page refusal, protocol, web host, restyle limit.
 - [x] Requirements: SwRS added and updated, `just requirements-update`.
 - [x] Changelog: line under `## Unreleased`, with the pull request number and the figures.
-- [x] Local gates: `just check` passed on the round 4 tree (cef236c).
-- [x] Review: inspector approved round 4, committed as cef236c
+- [x] Local gates: `just check` passed on the tree before its commit; CI `static` passes at cef236c.
+- [x] Review: approved, committed as cef236c
 - [x] CI green at cef236c
 
 ## Autonomous decisions
@@ -80,10 +80,12 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
 
 ## Known gaps
 
-- The 500 ms target is not met in this repository: 850.1 ms median at 500 kB, 3678.2 ms at 2 MB. A
+- The 500 ms target is not met in this repository: 875.1 ms median at 500 kB, 4110.6 ms at 2 MB. A
   new comment on a document governed by a `conf.py` that enables MyST extensions still renders,
-  because the placement check renders without that `conf.py`; with it hidden, 500 kB reaches 419.9 ms
-  and 2 MB stays at 1520.1 ms.
+  because the placement check renders without that `conf.py`; with it hidden, 500 kB reaches 427.8 ms
+  and 2 MB stays at 1577.7 ms.
+- Reply, resolve, reopen and delete are not timed by the campaign (its comment journey creates
+  comments); their update path is shown by tests, not by a measure.
 - A whole-list selection, a raw HTML table selection, an orphan move, a delete next to a list,
   quote or code block, and a stage with a diagnostic on or below the first changed line still
   render as before.

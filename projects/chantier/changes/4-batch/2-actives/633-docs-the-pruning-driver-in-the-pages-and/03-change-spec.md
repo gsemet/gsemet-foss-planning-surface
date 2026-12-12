@@ -118,6 +118,16 @@ cover it; the five other SVGs and their texts (the two simple `how-chantier-work
 `cr-lifecycle-simple`, `cr-lifecycle-line`, `batch-*`, `release-driver`, `surface-server`,
 `cr-folder-lifecycle`, `planning-modes`); the release notes.
 
+### 4. The pointer from "mutation testing" (docs-pruning-driver-Q3)
+
+Wherever the Pruning Driver is presented by name in a list or table this CR edits, and in the
+Pruning Driver row of `skills/chantier/references/concepts.md`'s role table, add "(mutation
+testing)" in parentheses right after the name, e.g. `Pruning driver (mutation testing)`. In the
+two diagrams the box label stays short: the parenthesis goes in the texts files' heading line and
+in the description sentence. Nothing else: no new section, no new rule. This overrides Q1's "no
+release-notes entry" only in that the release notes name the role, which the release CR holds,
+not this one.
+
 ## Decisions of `02-answers.md`
 
 - docs-pruning-driver-Q0: this CR exists on the user's word ("ok fait la CR de doc").
