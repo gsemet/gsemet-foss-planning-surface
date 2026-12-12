@@ -43,9 +43,9 @@ Users of the web board see the new wording on the three batch pages.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just check-changed` on the base
+- [x] Local gates at `7e99a1b`: `just check-changed` on the base: pass; local long gate `just scenario` at `7e99a1b`: pass
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `7e99a1b`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
