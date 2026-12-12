@@ -7,7 +7,19 @@ On the board's batch pages, the small "Latest" / "Dernier" pill beside the batch
 - The label of the navigator's action changes in both languages. The navigator is one shared component, so the new wording shows on the Costs, Batch and PRs pages alike.
 - The action keeps its pill style; only the words change.
 - A new test reads the shipped client files and checks both labels, that the action is rendered only when the page is not on the latest batch, and that it opens the latest batch.
-- No screenshot yet: pending.
+- Screenshots, before at `702554a` and after at `7e99a1b` (Costs page, demo data):
+
+![Before 702554a: Costs, older batch, French, 360 px](https://github.com/user-attachments/assets/866f94ba-ef17-4f27-8d2f-12b5013d9f24)
+
+![After 7e99a1b: Costs, older batch, French, 360 px](https://github.com/user-attachments/assets/35d96324-24a5-48e6-959e-618247ec4bca)
+
+![Before 702554a: Costs, older batch, French, desktop](https://github.com/user-attachments/assets/95be02d6-46ae-4940-8f20-6760eb55c657)
+
+![After 7e99a1b: Costs, older batch, French, desktop](https://github.com/user-attachments/assets/dc8e1339-b0a6-497c-90a2-6452447759d3)
+
+![Before 702554a: Costs, latest batch, French, 360 px](https://github.com/user-attachments/assets/75d6f64d-dd0f-4e69-bc80-be6a41be803c)
+
+![After 7e99a1b: Costs, latest batch, French, 360 px](https://github.com/user-attachments/assets/62b94a21-e1e0-476a-a14e-c6a85f8e03c4)
 
 ## Blast radius
 
@@ -17,11 +29,6 @@ Grade: 1. Two label strings, comments and a test; a plain `git revert` restores 
 
 - The i18n key keeps its name (`batchnav.latest`) to keep the change to the words only.
 - The look stays a pill (no restyle) since the request is about the words.
-
-## Known gaps
-
-- **UNVERIFIED:** the longer French label fitting a 360 px phone row without wrapping the arrows or the id.
-- No screenshots before and after yet.
 
 <details>
 <summary>Details</summary>
@@ -42,12 +49,12 @@ Users of the web board see the new wording on the three batch pages.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
+- [x] New or changed tests (they fail on the previous code): 3 fail at `702554a`, pass at `7e99a1b`
 - [x] Local gates at `7e99a1b`: `just check-changed` on the base: pass; local long gate `just scenario` at `7e99a1b`: pass
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `702554a`, after at `7e99a1b`
 - [x] Review: approved at `7e99a1b`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `7e99a1b`
+- [x] CI green at `7e99a1b`
 
 </details>
 
