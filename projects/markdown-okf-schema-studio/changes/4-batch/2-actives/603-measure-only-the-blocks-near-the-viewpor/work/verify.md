@@ -1,6 +1,6 @@
 # Verify CR-603 "Measure only the blocks near the viewport"
 
-Head: 5951d7ea5392762f242c80c2fd603890334745ea
+Head: 67cd743464509f8cd319e71ee4197bb5c13e0036
 
 PR: https://github.com/gsemet/markdown-okf-schema-studio/pull/696 (draft, base main, head 5951d7ea, `gh pr view 696 --json headRefOid`). Base origin/main = merge-base = 5dd56f09 (`git fetch; git rev-parse origin/main; git merge-base HEAD origin/main`). Worktree clean (`git status --short`: 0 lines) before and after my runs.
 
@@ -52,4 +52,27 @@ Wording: Known gaps: "A height change outside the measured zone is seen by a pen
 
 Background tasks started: none. Detached base worktree created and removed (`git worktree list` no longer shows it); evidence logs redacted of the home path.
 
+## Second pass at 67cd743 (full SHA above)
+
+Claims above keep their SHA 5951d7e (judged there); E1, E2/E3 and the code claims are `carried from 5951d7e: the only commit since touches CHANGELOG.md`.
+
+### Delta is CHANGELOG.md only (judged at 67cd743)
+- `git diff 5951d7e 67cd743 --stat` -> ` CHANGELOG.md | 3 +--` (1 insertion, 2 deletions). The diff replaces `PR <PR-LINK-TO-FILL>; <FIGURES-TO-FILL: ...>` by `PR #696`. `grep TO-FILL CHANGELOG.md` -> no match. The worktree is clean (`git status --short`: 0 lines); `git rev-parse HEAD` = 67cd743464509f8cd319e71ee4197bb5c13e0036. The changelog claim of the first pass (placeholders left) is now closed; the line gives no figure, which matches the Known gaps (E5 not run).
+
+### CI at 67cd743 (judged at 67cd743)
+- `gh pr checks 696`: checks, embed, report, security, static, static-windows, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope all `pass` (run 48996741931); acceptance, gallery, integration, pages, perf, release, release-check, stress, tag-release, toc-loop `skipping` (heavy jobs, not run on a PR). Driver's note: `CI: gh pr checks 696 at 67cd743: all non-skipped jobs pass`.
+- Heavy run 48994634291 (`gh run view`): headSha 5951d7ea5392762f242c80c2fd603890334745ea, status completed, conclusion success; every job success (integration 1-3, stress 1-2, acceptance, perf, visual, static...), only release-check, toc-loop, tag-release, release, pages skipped, gallery success. This closes the first pass's "in progress".
+
+### PR description as posted at 67cd743 (`gh pr view 696 --json body`, draft, head 67cd743)
+- Renders (sections, table, mermaid, no image). Deliverables, Changes, Impacts match the diff as judged in the first pass (the second commit adds nothing but the changelog line).
+- Test plan boxes: new tests "6 of 11 unit tests fail on the previous code", carried to 67cd743: E1 base `pass 5, fail 6` of 11 (above) holds. Requirements box: holds (first pass). Changelog box: holds, the line under Unreleased, no placeholder, ends `PR #696`. Local gates at 5951d7e: `just check` pass (Driver note `before first push at 5951d7e: just check: pass`), requirements-update no diff, Chromium 17 of 17: holds (first pass). CI green at 67cd743: holds (above). Heavy run green at 5951d7e: holds (above).
+- Known gaps: UNVERIFIED perf-campaign timings stated and the changelog gives no figure (matches the CHANGELOG diff); heavy run link given and "the head of this PR differs only by the changelog line" holds (stat above). The other gaps are the first pass's, unchanged.
+- Review box (checked): `chantier log`: `r1 approved at cef236c, committed as 5515143`; `r2 inspector approved at 5951d7e (CHANGELOG-only diff)`; `r2 approved at 5951d7e, committed as 67cd743`. The note names 5951d7e and 67cd743 (`committed as`), so the box has a Driver's approved-pass note at the SHAs it names. The round 1 approval at cef236c has no `carried` note to 5951d7e (rebase), see Wording.
+- Internal references only in their section; no `issue:` (none needed); no image; draft.
+
+Wording: Test plan: "- [x] Review: approved at 5951d7e and, for the changelog line, at 67cd743" -> "- [x] Review: approved (round 1 at cef236c, rebased onto main as 5951d7e; round 2, the changelog line, approved at 5951d7e and committed as 67cd743)"
+
+Background tasks started: none. No Chromium run (carried).
+
 VERIFIED
+
