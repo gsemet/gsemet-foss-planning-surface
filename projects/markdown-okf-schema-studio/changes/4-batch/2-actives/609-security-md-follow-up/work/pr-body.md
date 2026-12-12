@@ -20,7 +20,7 @@ after   VSIX holds: none of the three (contract test + package content check)
 - `test/security/networkScan.ts` (pure scan), `networkScan.test.ts` (its counter-cases), `builtPackage.test.ts` (the build scan).
 - `test/core/render/plantUmlRenderer.test.ts`, `test/node-services/processRunner.test.ts` (PlantUML environment).
 - `.vscodeignore`, `scripts/package-content-allowlist.txt`, `test/security/package-contract.test.ts`.
-- Requirements: a new user requirement for the no-network promise (approved 2026-12-11), a new software requirement derived from it with its marker companion `src/node-services/hostBundle.markers.ts`, a new scenario on the PlantUML environment requirement, the package-content requirement extended, and a log entry.
+- Requirements: a new scenario on the PlantUML environment requirement (an inherited `PLANTUML_*` variable does not reach PlantUML), a new user requirement for the no-network promise (approved 2026-12-11), a new software requirement derived from it with its marker companion `src/node-services/hostBundle.markers.ts`, the package-content requirement extended, and a log entry.
 
 ## Impacts
 
