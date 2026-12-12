@@ -1,0 +1,30 @@
+extensionHost profiledMs 5106
+   {"fn":"(garbage collector)","at":"native","selfMs":477}
+   {"fn":"_callState","at":"extension.js:148:3534","selfMs":459}
+   {"fn":"writeChannelMessage","at":"serialization:121:22","selfMs":414}
+   {"fn":"advance","at":"extension.js:144:51459","selfMs":370}
+   {"fn":"writeUtf8String","at":"native","selfMs":245}
+   {"fn":"rLe","at":"extension.js:7008:3684","selfMs":216}
+   {"fn":"updateNodeSourceCodeLocation","at":"extension.js:148:54922","selfMs":213}
+   {"fn":"post","at":"node:inspector:115:7","selfMs":186}
+   {"fn":"_leaveAttrName","at":"extension.js:147:285","selfMs":156}
+   {"fn":"_runParsingLoop","at":"extension.js:144:101359","selfMs":108}
+   {"fn":"_flushRun","at":"extension.js:147:1007","selfMs":103}
+   {"fn":"_extendRun","at":"extension.js:147:1319","selfMs":94}
+renderer profiledMs 2503
+   {"fn":"(anonymous)","at":"index.html:64:16","selfMs":687}
+   {"fn":"replace","at":"preview.js:108:770","selfMs":241}
+   {"fn":"getBoundingClientRect","at":"native","selfMs":153}
+   {"fn":"querySelectorAll","at":"native","selfMs":109}
+   {"fn":"(anonymous)","at":"preview.js:108:1068","selfMs":104}
+   {"fn":"(garbage collector)","at":"native","selfMs":103}
+   {"fn":"closest","at":"native","selfMs":96}
+   {"fn":"(anonymous)","at":"preview.js:108:349","selfMs":91}
+   {"fn":"(anonymous)","at":"preview.js:81:8946","selfMs":72}
+   {"fn":"getClientRects","at":"native","selfMs":54}
+   {"fn":"$","at":"preview.js:101:19210","selfMs":50}
+   {"fn":"ur","at":"preview.js:101:12234","selfMs":49}
+   {"fn":"querySelector","at":"native","selfMs":46}
+   {"fn":"getAttribute","at":"native","selfMs":45}
+   {"fn":"Nh","at":"preview.js:106:33391","selfMs":42}
+[2641.2,2688.7] [428,62,429,76]
