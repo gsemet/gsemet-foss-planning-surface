@@ -21,7 +21,7 @@ Grade: 2. Cost code shared by `cost`, `close` and the board, plus roles data; a 
 
 ## Known gaps
 
-- **UNVERIFIED:** the long gate `scenario` assertion for the new wording was edited, not yet run at this head.
+- No screenshots: see Deliverables.
 
 <details>
 <summary>Details</summary>
@@ -41,9 +41,9 @@ Users see the two shares and trends on the receipt, the Costs page and the Home;
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates: `just check-changed origin/main` pass, `just roles` pass
+- [ ] Local gates at `9e78f69`: `just check-changed origin/main` pass, `just roles` pass, long gate `just scenario` pass
 - [ ] Evidence: after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [ ] Review: approved at `a22c3c4` and `9e78f69`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
