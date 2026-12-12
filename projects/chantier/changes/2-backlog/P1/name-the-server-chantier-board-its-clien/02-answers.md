@@ -60,6 +60,14 @@ A15. One CR, priority P1.
 Q16. The SVGs and their simplification, by Opus?
 A16. Included, as asked in A9: the diagrams are in the CR's scope (`chantier-board.svg` rebuilt and simplified, with fewer sentences; `how-chantier-works.svg` and `batch-flow-server.svg` take the new names), and the redesign and the sync with the code are done by an Opus sub-agent. The user's yes names Opus for this work (AGENTS.md: no model outside a role's list without the user's yes).
 
+## Round 6 (user, 2026-12-13, said while the spec was being written)
+
+Q17. The lock files' new names?
+A17. `hub.lock` and `writer.lock` become `board-*.lock` (for instance `board-hub.lock`, `board-writer.lock`); the old names are read and migrated (A12).
+
+Q18. Anything to keep in mind?
+A18. There is a degraded mode in which the Griller uses only the writer. The rename and the vocabulary must keep that mode working and named: the spec must find it in the code and cards, and say what it is called afterwards. (The user's words; the exact mode is for the spec-writer to find.)
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
