@@ -1,0 +1,8 @@
+perf: plan the preview patch without parsing the page again
+
+Typing in the source editor of a large document is quicker to show in
+the preview: the page is no longer parsed again, with source locations,
+to decide whether it can be patched, and math no longer makes the page
+go through a second parse and serialisation.
+
+Assisted-by: Claude:Sonnet-5.5
