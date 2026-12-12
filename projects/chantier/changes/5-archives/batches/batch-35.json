@@ -2,16 +2,700 @@
   "schema": 1,
   "batch": "batch-35",
   "number": 35,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-10T10:20:52Z",
-  "closed": null,
+  "closed": "2026-12-12T19:51:06Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 289.375,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-605",
+      "title": "note, log, handoff and asks accept --epoch",
+      "result": "merged",
+      "archive": "5-archives/261210-1323-605-steering-commands-accept-epoch",
+      "pr": "https://github.com/gsemet/chantier/pull/619",
+      "rounds": 1,
+      "cost_usd": 3.3641,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T13:23:04Z",
+      "shipped": "2026-12-10T12:36:39Z",
+      "version": null
+    },
+    {
+      "cr": "CR-606",
+      "title": "Document the prefixed and unprefixed forms of chantier's skills",
+      "result": "merged",
+      "archive": "5-archives/261210-1424-606-document-prefixed-and-unprefixed-skill-c",
+      "pr": "https://github.com/gsemet/chantier/pull/618",
+      "rounds": 1,
+      "cost_usd": 1.9291,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T14:24:07Z",
+      "shipped": "2026-12-10T12:33:52Z",
+      "version": null
+    },
+    {
+      "cr": "CR-609",
+      "title": "Stack lease: a clear refusal on ship/gate, no forced take-over",
+      "result": "merged",
+      "archive": "5-archives/261210-1804-609-stack-lease-wrong-command",
+      "pr": "https://github.com/gsemet/chantier/pull/625",
+      "rounds": 2,
+      "cost_usd": 7.6436,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T18:04:19Z",
+      "shipped": "2026-12-10T14:35:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-610",
+      "title": "A Griller with no writer files and grills locally, unpublished",
+      "result": "merged",
+      "archive": "5-archives/261210-1957-610-offline-griller-and-on-demand-surface-sy",
+      "pr": "https://github.com/gsemet/chantier/pull/627",
+      "rounds": 1,
+      "cost_usd": 7.2891,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T19:57:16Z",
+      "shipped": "2026-12-10T15:01:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-612",
+      "title": "A study Driver: studies and experiments that open no PR",
+      "result": "merged",
+      "archive": "5-archives/261210-2142-612-a-dedicated-driver-for-studies-and-exper",
+      "pr": "https://github.com/gsemet/chantier/pull/630",
+      "rounds": 3,
+      "cost_usd": 15.6863,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T21:42:03Z",
+      "shipped": "2026-12-10T16:33:46Z",
+      "version": null
+    },
+    {
+      "cr": "CR-619",
+      "title": "Home pages: a PR click opens the PR; new layout of both Homes",
+      "result": "merged",
+      "archive": "5-archives/261211-0912-619-home-open-pr-click-opens-the-pr",
+      "pr": "https://github.com/gsemet/chantier/pull/643",
+      "rounds": 2,
+      "cost_usd": 5.7839,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T09:12:49Z",
+      "shipped": "2026-12-11T06:45:08Z",
+      "version": null
+    },
+    {
+      "cr": "CR-624",
+      "title": "The board's process ends within a bounded time after `server.stop`",
+      "result": "merged",
+      "archive": "5-archives/261211-1658-624-board-process-stays-after-server-stop",
+      "pr": "https://github.com/gsemet/chantier/pull/649",
+      "rounds": 1,
+      "cost_usd": 4.9921,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T16:58:12Z",
+      "shipped": "2026-12-11T14:37:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-626",
+      "title": "Timeline and Gantt: a button collapses the CR column",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-626-timeline-and-gantt-a-button-collapses-th",
+      "pr": "https://github.com/gsemet/chantier/pull/652",
+      "rounds": 1,
+      "cost_usd": 3.3025,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:23Z",
+      "shipped": "2026-12-11T23:16:30Z",
+      "version": null
+    },
+    {
+      "cr": "CR-601",
+      "title": "Listen to the owner's /chantier comments on labelled GitHub issues",
+      "result": "merged",
+      "archive": "5-archives/261210-1424-601-the-owner-s-comment-on-an-issue-starts-a",
+      "pr": "https://github.com/gsemet/chantier/pull/616",
+      "rounds": 2,
+      "cost_usd": 10.0791,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T14:24:08Z",
+      "shipped": "2026-12-10T11:53:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-602",
+      "title": "gate ends cleanly when a cancel moves the CR folder under its last note",
+      "result": "merged",
+      "archive": "5-archives/261210-1223-602-gate-finish-moved-folder",
+      "pr": "https://github.com/gsemet/chantier/pull/614",
+      "rounds": 1,
+      "cost_usd": 3.1825,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T12:23:40Z",
+      "shipped": "2026-12-10T11:21:23Z",
+      "version": null
+    },
+    {
+      "cr": "CR-607",
+      "title": "Say a long gate is owed until it has really run",
+      "result": "merged",
+      "archive": "5-archives/261210-1804-607-owed-local-long-gate",
+      "pr": "https://github.com/gsemet/chantier/pull/626",
+      "rounds": 3,
+      "cost_usd": 16.7846,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T18:04:20Z",
+      "shipped": "2026-12-10T14:40:21Z",
+      "version": null
+    },
+    {
+      "cr": "CR-611",
+      "title": "Add a factory alias to Chief of Staff",
+      "result": "merged",
+      "archive": "5-archives/261210-1957-611-add-a-factory-alias-to-chief-of-staff",
+      "pr": "https://github.com/gsemet/chantier/pull/628",
+      "rounds": 2,
+      "cost_usd": 6.5647,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T19:57:25Z",
+      "shipped": "2026-12-10T15:22:11Z",
+      "version": null
+    },
+    {
+      "cr": "CR-615",
+      "title": "Split the PR template between the Driver and the Inspector",
+      "result": "merged",
+      "archive": "5-archives/261210-2142-615-cards-split-pr-template",
+      "pr": "https://github.com/gsemet/chantier/pull/632",
+      "rounds": 1,
+      "cost_usd": 5.7877,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T21:42:04Z",
+      "shipped": "2026-12-10T17:00:34Z",
+      "version": null
+    },
+    {
+      "cr": "CR-620",
+      "title": "Notifications: a live Recent activity card, like the TUI's Flow",
+      "result": "merged",
+      "archive": "5-archives/261211-0912-620-notifications-live-recent-activity",
+      "pr": "https://github.com/gsemet/chantier/pull/644",
+      "rounds": 2,
+      "cost_usd": 8.4821,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T09:12:51Z",
+      "shipped": "2026-12-11T07:08:23Z",
+      "version": null
+    },
+    {
+      "cr": "CR-625",
+      "title": "Warn on data from a newer chantier; the board goes read-only",
+      "result": "merged",
+      "archive": "5-archives/261211-1658-625-newer-data-warning-in-web-and-tui",
+      "pr": "https://github.com/gsemet/chantier/pull/650",
+      "rounds": 1,
+      "cost_usd": 11.4871,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T16:58:14Z",
+      "shipped": "2026-12-11T15:05:06Z",
+      "version": null
+    },
+    {
+      "cr": "CR-627",
+      "title": "Phone: batch views take the whole screen",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-627-phone-batch-views-take-the-whole-screen",
+      "pr": "https://github.com/gsemet/chantier/pull/653",
+      "rounds": 1,
+      "cost_usd": 3.2764,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:24Z",
+      "shipped": "2026-12-12T00:15:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-603",
+      "title": "Make the live-ready colour test pass when NO_COLOR is set",
+      "result": "merged",
+      "archive": "5-archives/261210-1223-603-live-ready-tests-no-color",
+      "pr": "https://github.com/gsemet/chantier/pull/615",
+      "rounds": 1,
+      "cost_usd": 1.9105,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T12:23:45Z",
+      "shipped": "2026-12-10T11:40:28Z",
+      "version": null
+    },
+    {
+      "cr": "CR-604",
+      "title": "Make the board Griller's moved-folder test independent of timing",
+      "result": "merged",
+      "archive": "5-archives/261210-1520-604-flaky-test-board-griller-moved-folder-ca",
+      "pr": "https://github.com/gsemet/chantier/pull/617",
+      "rounds": 1,
+      "cost_usd": 4.4757,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T15:20:38Z",
+      "shipped": "2026-12-10T12:26:07Z",
+      "version": null
+    },
+    {
+      "cr": "CR-614",
+      "title": "put the pages every worker reads into its card",
+      "result": "merged",
+      "archive": "5-archives/261210-1957-614-cards-hold-worker-pages",
+      "pr": "https://github.com/gsemet/chantier/pull/631",
+      "rounds": 1,
+      "cost_usd": 4.9972,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T19:57:38Z",
+      "shipped": "2026-12-10T16:46:57Z",
+      "version": null
+    },
+    {
+      "cr": "CR-616",
+      "title": "the CR Driver's path in one page",
+      "result": "merged",
+      "archive": "5-archives/261210-2142-616-cards-driver-path-page",
+      "pr": "https://github.com/gsemet/chantier/pull/634",
+      "rounds": 3,
+      "cost_usd": 9.291,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T21:42:05Z",
+      "shipped": "2026-12-10T17:44:58Z",
+      "version": null
+    },
+    {
+      "cr": "CR-628",
+      "title": "Batch navigator: \"Go to latest\" instead of the Latest badge",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-628-costs-page-change-the-latest-badge-of-th",
+      "pr": "https://github.com/gsemet/chantier/pull/654",
+      "rounds": 1,
+      "cost_usd": 1.8165,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:26Z",
+      "shipped": "2026-12-12T00:29:02Z",
+      "version": null
+    },
+    {
+      "cr": "CR-608",
+      "title": "The scenario's welcome check reads its counts from protocol",
+      "result": "merged",
+      "archive": "5-archives/261210-1520-608-scenario-welcome-check-reads-the-op-coun",
+      "pr": "https://github.com/gsemet/chantier/pull/621",
+      "rounds": 1,
+      "cost_usd": 3.3034,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T15:20:39Z",
+      "shipped": "2026-12-10T13:55:56Z",
+      "version": null
+    },
+    {
+      "cr": "CR-613",
+      "title": "Issue Griller per listened issue, its budget, P label and state comment",
+      "result": "merged",
+      "archive": "5-archives/261210-2142-613-issue-griller",
+      "pr": "https://github.com/gsemet/chantier/pull/637",
+      "rounds": 4,
+      "cost_usd": 26.2996,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T21:42:06Z",
+      "shipped": "2026-12-10T19:08:56Z",
+      "version": null
+    },
+    {
+      "cr": "CR-629",
+      "title": "Costs: orchestration and Chief of Staff shares, with their trend",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-629-costs-show-the-orchestration-and-chief-o",
+      "pr": "https://github.com/gsemet/chantier/pull/656",
+      "rounds": 3,
+      "cost_usd": 6.8071,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:27Z",
+      "shipped": "2026-12-12T01:54:37Z",
+      "version": null
+    },
+    {
+      "cr": "CR-617",
+      "title": "A total size test that keeps the cards from growing back",
+      "result": "merged",
+      "archive": "5-archives/261210-2142-617-cards-total-size-guard",
+      "pr": "https://github.com/gsemet/chantier/pull/639",
+      "rounds": 1,
+      "cost_usd": 3.747,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [
+        "CR-614",
+        "CR-616",
+        "CR-615"
+      ],
+      "kind": "change",
+      "ended": "2026-12-10T21:42:07Z",
+      "shipped": "2026-12-10T21:01:46Z",
+      "version": null
+    },
+    {
+      "cr": "CR-630",
+      "title": "release of batch-35",
+      "result": "merged",
+      "archive": "5-archives/261212-1851-630-release-v0-17-x-after-the-closing-cost-e",
+      "pr": "https://github.com/gsemet/chantier/pull/662",
+      "rounds": 0,
+      "cost_usd": 2.5355,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [
+        "CR-626",
+        "CR-627",
+        "CR-628",
+        "CR-629",
+        "CR-631",
+        "CR-632",
+        "CR-633"
+      ],
+      "kind": "release",
+      "ended": "2026-12-12T18:51:17Z",
+      "shipped": "2026-12-12T17:42:05Z",
+      "version": "https://github.com/gsemet/chantier/releases/tag/v0.18.0"
+    },
+    {
+      "cr": "CR-618",
+      "title": "An isolated Griller starts the surface server with its own watcher",
+      "result": "merged",
+      "archive": "5-archives/261210-2253-618-griller-starts-the-server",
+      "pr": "https://github.com/gsemet/chantier/pull/642",
+      "rounds": 3,
+      "cost_usd": 18.1607,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [
+        "CR-610"
+      ],
+      "kind": "change",
+      "ended": "2026-12-10T22:53:47Z",
+      "shipped": "2026-12-10T22:31:30Z",
+      "version": null
+    },
+    {
+      "cr": "CR-621",
+      "title": "Batch views: fill the window, pan and zoom without a sideways wheel",
+      "result": "merged",
+      "archive": "5-archives/261211-1149-621-batch-views-navigation-and-gantt",
+      "pr": "https://github.com/gsemet/chantier/pull/646",
+      "rounds": 3,
+      "cost_usd": 13.3492,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T11:49:26Z",
+      "shipped": "2026-12-11T09:23:16Z",
+      "version": null
+    },
+    {
+      "cr": "CR-622",
+      "title": "Batch Gantt: two-line rows, agent colours and a tooltip",
+      "result": "merged",
+      "archive": "5-archives/261211-1403-622-batch-gantt-rows-colours-tooltip",
+      "pr": "https://github.com/gsemet/chantier/pull/648",
+      "rounds": 3,
+      "cost_usd": 10.5964,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T14:03:54Z",
+      "shipped": "2026-12-11T12:04:44Z",
+      "version": null
+    },
+    {
+      "cr": "CR-623",
+      "title": "Let a study end with a pull request",
+      "result": "merged",
+      "archive": "5-archives/261211-1319-623-study-may-end-with-a-pr",
+      "pr": "https://github.com/gsemet/chantier/pull/647",
+      "rounds": 2,
+      "cost_usd": 16.0308,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 9,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T13:19:17Z",
+      "shipped": "2026-12-11T11:02:27Z",
+      "version": null
+    },
+    {
+      "cr": "CR-631",
+      "title": "a language button on the phone",
+      "result": "merged",
+      "archive": "5-archives/261212-0940-631-phone-a-language-button-the-sidebar-s-is",
+      "pr": "https://github.com/gsemet/chantier/pull/658",
+      "rounds": 1,
+      "cost_usd": 1.9542,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 10,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T09:40:41Z",
+      "shipped": "2026-12-12T08:19:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-632",
+      "title": "Pruning Driver: remove useless tests and keep the safety threshold",
+      "result": "merged",
+      "archive": "5-archives/261212-1233-632-mutation-testing-driver",
+      "pr": "https://github.com/gsemet/chantier/pull/659",
+      "rounds": 2,
+      "cost_usd": 4.4053,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 11,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T12:33:53Z",
+      "shipped": "2026-12-12T11:21:04Z",
+      "version": null
+    },
+    {
+      "cr": "CR-633",
+      "title": "Docs: the Pruning Driver in the pages and the two full diagrams",
+      "result": "merged",
+      "archive": "5-archives/261212-1518-633-docs-the-pruning-driver-in-the-pages-and",
+      "pr": "https://github.com/gsemet/chantier/pull/660",
+      "rounds": 3,
+      "cost_usd": 2.7271,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 12,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-12T15:18:14Z",
+      "shipped": "2026-12-12T14:55:45Z",
+      "version": null
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 24.54,
+      "calls": 967,
+      "unpriced": {},
+      "wakes": 344,
+      "context_avg": 170897
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 264.8339,
+        "calls": 7569,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 24.54,
+        "calls": 967,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 68.51,
+        "calls": 2104,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 196.33,
+        "calls": 5465,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 8500,
+        "usd": 283.47,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-fable-5-2",
+        "calls": 36,
+        "usd": 5.91,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 12.6784,
+        "calls": 318,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 14.1866,
+        "calls": 580,
+        "unpriced": {}
+      }
+    },
+    "shares": {
+      "orchestration": {
+        "pct": 30,
+        "floor": true,
+        "cause": "agents not tied to a CR may hold a Driver's spend"
+      },
+      "chief": {
+        "pct": 9,
+        "floor": false,
+        "cause": null
+      }
+    }
+  },
+  "report": "batch-35.md"
 }
