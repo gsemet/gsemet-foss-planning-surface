@@ -24,3 +24,15 @@ Wording: Test plan: "- [ ] CI green" -> checked, proof: gh pr checks 698 and run
 Wording: Blast radius: "Grade: 2." -> "Grade 2 of the repository's blast-radius scale."
 
 VERIFIED
+
+
+# Second pass at c2ea191
+
+Head: c2ea1919c52791fffdb4e3cbab4a94a3d1f84060
+
+- Diff since the judged head: `git diff c58ccbf c2ea191` touches only CHANGELOG.md, one line: `(CR-606 bound-the-sizes-read-and-written-by-the-)` -> `(PR #698)`. Items 1-5 above carried from c58ccbf: code unchanged (no suite re-run, as asked).
+- CI: `gh pr checks 698` at headRefOid c2ea1919 (run 49014692008): checks, embed, report, security, static, static-windows, viewer-graph, visual 1-4, visual-scope all pass; the rest skipping as on a PR. Heavy run 49011795253 at c58ccbf success (same code).
+- Description (`gh pr view 698 --json title,body`), judged alone: renders (sections, bullets, boxes); deliverables, known gaps and decisions match the diff and proofs 1-5; the two boxes ticked have proof (items 1-6 above, run above), the grade sentence applied. No internal reference (CR, batch, round, role) in title, body or the CHANGELOG line (`PR #698` only). Review box: `$CHANTIER log CR-606`: "r2 approved at f117d09, committed as 669fc86e" and "r3 approved at c58ccbf, committed as c2ea1919"; records exist.
+Wording: Test plan: "Review: approved at `c58ccbf`, committed as `669fc86`" -> "Review: approved at `f117d09`, committed as `669fc86`" (the record says f117d09 for round 2; c58ccbf is the rebased head, approved in round 3)
+
+VERIFIED

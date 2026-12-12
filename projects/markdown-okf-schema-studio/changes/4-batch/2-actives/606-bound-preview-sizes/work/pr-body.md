@@ -12,7 +12,7 @@ The preview read and wrote some things without a size bound, and one tooltip lea
 
 ## Blast radius
 
-Grade: 2. Touches the file port (every host implementation), the page CSP and the page message validator. Revert is possible with a plain `git revert`.
+Grade 2 of the repository's blast-radius scale. Touches the file port (every host implementation), the page CSP and the page message validator. Revert is possible with a plain `git revert`.
 
 ## Autonomous decisions
 
@@ -31,9 +31,9 @@ Grade: 2. Touches the file port (every host implementation), the page CSP and th
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS FMSCHEMA-093 and BLOCK-291 added; FMSCHEMA-084, FMSCHEMA-067, TRUST-012, TOOLBAR-079, TOOLBAR-085 updated; `just requirements-update`
-- [ ] Changelog: one line under `## Unreleased`
-- [ ] Local gates: `just check` (17 steps)
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): on the base, `^(a+)+$` validation took 53 s, at the head 51 ms (`669fc86`..`c2ea191`, code unchanged since `c58ccbf`)
+- [x] Requirements: SwRS FMSCHEMA-093 and BLOCK-291 added; FMSCHEMA-084, FMSCHEMA-067, TRUST-012, TOOLBAR-079, TOOLBAR-085 updated; `just requirements-update`
+- [x] Changelog: one line under `## Unreleased`
+- [x] Local gates: `just check` (17 steps) at `f117d09` plus the round's changes, pass
+- [x] Review: approved at `f117d09`, committed as `669fc86`; the changelog line approved, committed as `c2ea191`
+- [x] CI green: `gh pr checks 698` all pass at `c2ea191`; heavy run at `c58ccbf` (same code) success
