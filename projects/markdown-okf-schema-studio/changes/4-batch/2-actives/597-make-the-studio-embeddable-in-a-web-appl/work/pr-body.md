@@ -85,13 +85,13 @@ them.
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code): the `embed` job (19 tests, 18 pass, 1 todo) and the build tests pass at 197c7f4; `test/embed/` (14 scenarios),
+- [x] New or changed tests (they fail on the previous code): the `embed` job (19 tests, 18 pass, 1 todo) and the build tests pass at 6db2fae (carried from 197c7f4); `test/embed/` (14 scenarios),
       `test/build/test_release.py`, `test_workflows.py`, `test_embed_workflow.py`, the gitleaks tests
 - [x] Requirements: SwRS LIFE-212 to LIFE-217 added, markers in code and tests, `just requirements-update` clean
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates: `just check` passed before the push at 197c7f4; the PR's CI runs the rest
-- [x] Review: inspector approved the round 4 diff at 6d9fe504, committed as 197c7f4
-- [x] CI green: every job that runs on a pull request passes at 197c7f4
+- [x] Local gates: `just check` passed before the push, carried from 197c7f4 (restacked on CR-610 at 6db2fae, only a context line of `requirements/tiers/log.md` differs); the PR's CI runs the rest
+- [x] Review: inspector approved the round 4 diff, carried from 197c7f4, and approved the restack at 6db2fae
+- [x] CI green: every job that runs on a pull request passes at 6db2fae
 
 <details>
 <summary>Internal references</summary>

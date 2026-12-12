@@ -1,8 +1,8 @@
 # Verify CR-597 (PR 689, draft)
 
-Head: 197c7f40c60825c5956a65e61d8a83cb9ad4c317
+Head: 6db2fae5635f0ec309c785cf7f07712eebe68930
 
-All claims judged at 197c7f40 unless said. Machine: Windows (no `just ci-embed`, no Chromium run here; the forge's `embed`
+All claims below were judged at 197c7f40 and are `carried from 197c7f4` to the head 6db2fae by the restack pass at the end of this file (a rebase that changed only a context line of requirements/tiers/log.md). Unless said. Machine: Windows (no `just ci-embed`, no Chromium run here; the forge's `embed`
 job is the proof of the scenarios). Scratch (CI artifact, logs, unpacked package) is under `work/scratch/`, not published.
 Evidence kept: `verifier/evidence/size.json` (from the `embed` job's artifact `reports-embed-attempt-1`, run 48910311748).
 
@@ -102,6 +102,28 @@ Wording: Test plan: "- [ ] Changelog: ..." -> checked; the CHANGELOG line names 
 Wording: Impacts: "No visual change." -> keep (VSIX file list identical to the base outside `out/`, section 4)
 Wording: docs/embed/README.md: "| Package, `.tgz` | 9.6 MB | 9.6 MB |" -> state the unit (MiB, 1024 bytes) or the decimal figure (10.1 MB)
 
+## Restack pass (head 6db2fae5635f0ec309c785cf7f07712eebe68930; move 197c7f4..6db2fae, base c9d7510 -> 49ebd02)
+
+Pushed head: `gh pr view 689 --json headRefOid` -> 6db2fae5635f0ec309c785cf7f07712eebe68930; `git rev-parse origin/chantier/batch-14/cr-597-...` -> same.
+
+- Patch unchanged except one context: `git range-diff c9d7510..197c7f4 49ebd02c..6db2fae` -> `1: 3683d034 = 1: 576954f7`, `2: 6d9fe504 ! 2: 11b56e73` (only the requirements/tiers/log.md hunk: the `## 2026-12-12` heading is no longer added because the base has it), `3: 197c7f40 = 3: 6db2fae5`. `git diff c9d7510 197c7f4 --name-status` equals `git diff 49ebd02c 6db2fae --name-status` (82 files; 4211 against 4209 insertions = the two lines of that heading). Every file of the CR other than log.md has the same blob id at 197c7f4 and 6db2fae (loop of `git rev-parse <sha>:<file>`: no DIFF printed).
+- Base brought (`git diff --name-only c9d7510 49ebd02c`): the writing-skill guideline, SKILL.md and examples.md of the skill, `test/core/render/writingSkill.test.ts`, SwRS CORE-073 and log.md. None is a file the CR touches or its proofs exercise (package, sample, release, scan) other than log.md.
+- log.md: `uv run --no-sync python scripts/requirements_log.py --check requirements/tiers/log.md` -> `requirements-log: passed`; `just requirements-lint` -> last line `use case diagrams: 100 StRS checked, all parse (Mermaid 12.4.1)`; `git diff --check 49ebd02c 6db2fae` -> clean. Head of the file: `# Update Log`, `## 2026-12-12`, CR-610 entry, blank line, `### CR-597 ...` entry.
+- Forge at 6db2fae: `gh run list` run 48913068364 headSha 6db2fae5635f0ec309c785cf7f07712eebe68930, conclusion success. `gh pr checks 689`: pass: embed (2m21s), security (3m58s), static (7m11s), static-windows (8m36s), visual, visual-2, visual-3, visual-4, viewer-graph, visual-scope, report, checks; skipping by design: integration, acceptance, perf, stress, gallery, pages, release, release-check, tag-release, toc-loop. The embed job's 14 scenarios and the security scan pass again at this head, so the carried claims hold.
+- Pre-push note: none for 6db2fae in `chantier log CR-597` (the last `before first push` note is at 197c7f4: `just check: pass`); not re-run (a Driver step), carried from 197c7f4 because only the log.md context moved and its two checks above pass.
+- Long gate: none at 6db2fae (handoff `[ ] long gate passed`); CI is the gate for this CR per the Driver's `no_gate` note.
+- Failed claims F1 and F2 (section 6): description-only, fixed in the posted body, carried from 197c7f4.
+
+### Description at 6db2fae: NOT VERIFIED
+
+`gh pr view 689 --json body` -> the body is the one posted at 197c7f4. `grep -n "197c7f4\|6d9fe50"` on it: lines 88, 92, 93, 94 (Test plan) name 197c7f4 and 6d9fe504, neither in the history of 6db2fae. The ship line at 86b2039 already listed the same four lines (`names 197c7f4, not in 86b2039's history`). The head moved past those proofs and the body says neither the new head nor that they are carried (rule "the head moved past a proof"). `chantier log CR-597` at 6db2fae holds no `carried from 197c7f4` note of the Driver for the review claim (last lines: the pushes of 86b2039 and 6db2fae).
+
+Wording: Test plan: "the `embed` job (19 tests, 18 pass, 1 todo) and the build tests pass at 197c7f4" -> "the `embed` job (19 tests, 18 pass, 1 todo) and the build tests pass at 6db2fae"
+Wording: Test plan: "`just check` passed before the push at 197c7f4; the PR's CI runs the rest" -> "`just check` passed before the push at 197c7f4 (carried to 6db2fae: the rebase onto the new base changed one line of `requirements/tiers/log.md`, whose checks pass); the PR's CI runs the rest"
+Wording: Test plan: "inspector approved the round 4 diff at 6d9fe504, committed as 197c7f4" -> "inspector approved the round 4 diff at 6d9fe504, committed as 197c7f4 (carried to 6db2fae: same patch after the rebase)", with a Driver log note `carried from 197c7f4` added first
+Wording: Test plan: "every job that runs on a pull request passes at 197c7f4" -> "every job that runs on a pull request passes at 6db2fae"
+Wording: docs/embed/README.md: "| Package, `.tgz` | 9.6 MB | 9.6 MB |" -> state the unit (MiB) or 10.1 MB (open from the first pass; not a blocker)
+
 ## Verdict
 
-VERIFIED
+NOT VERIFIED (the code and the checks hold at 6db2fae; the posted description still cites 197c7f4 and 6d9fe504 as proofs, and the Review claim has no carry note in the log).
