@@ -44,6 +44,22 @@ A11. The Chief of Staff migrates them on the user's yes: it sees the old rules, 
 Q12. The server's files in the git folder (`chantier/server.json`, `hub.lock`, `writer.lock`): renamed too?
 A12. Yes, renamed, but the code reads the old names and migrates to the new ones (a data migration, unlike the commands, which keep no old name).
 
+## Round 4 (user, 2026-12-13)
+
+Q13. Old texts no longer edited (published release notes, CR archives, eval reports)?
+A13. Left with the old names: history is not touched. Only living texts change.
+
+Q14. The board's Griller?
+A14. Keeps its name: "the Griller of the Chantier Board". The role and its `board-griller` agent do not change; only the text says "of the Chantier Board".
+
+Q15. One CR or several?
+A15. One CR, priority P1.
+
+## Round 5 (user, 2026-12-13)
+
+Q16. The SVGs and their simplification, by Opus?
+A16. Included, as asked in A9: the diagrams are in the CR's scope (`chantier-board.svg` rebuilt and simplified, with fewer sentences; `how-chantier-works.svg` and `batch-flow-server.svg` take the new names), and the redesign and the sync with the code are done by an Opus sub-agent. The user's yes names Opus for this work (AGENTS.md: no model outside a role's list without the user's yes).
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
