@@ -43,7 +43,7 @@ Grade: 2. The scroll core is shared by scroll sync, the line marker, navigation 
 - [ ] New or changed tests (they fail on the previous code): `runtimeBlockLayout.test.ts`, the Chromium tests `longPageInChromium.test.ts` (page and web host)
 - [ ] Requirements: SwRS-MDOKFSTUDIO-LIFE-119 updated, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one performance line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [ ] Local gates: `just check` pass; `just requirements-update` leaves no diff; Chromium page and web host tests (17 of 17) pass
 - [ ] Review
 - [ ] CI green
 
@@ -51,6 +51,10 @@ Grade: 2. The scroll core is shared by scroll sync, the line marker, navigation 
 
 - **UNVERIFIED:** the before and after timings of opening, block open, edit-mode toggle and commit on the 500 kB and 2 MB documents (`just perf-campaign`), and the run of the real VS Code groups of scroll sync.
 - The sticky heading band still reads every heading's rectangle; it is out of scope here.
+- The web host test checks the reading line and the anchor through `createStudio`, but not a reported line or a comparison with a whole-zone page: the web host posts no scroll message, and the whole-zone comparison runs in the page tests only.
+- The zone search assumes that the blocks' tops follow DOM order (true for flow, floats, flex and grid rows); a page layout that breaks it (multi-column, `order`, positioned blocks) could place the zone wrongly. The long-page tests cover a card grid and a float.
+- A height change outside the measured zone is seen by a pending scroll only through the content height, as before this change in effect; a change that leaves the content height the same is seen at the next measure of that part of the page.
+- A long run of blocks that are only `visibility: hidden` or of zero height, with no hidden ancestor, is still skipped one block at a time, so its reads grow with that run.
 
 ## Internal references
 
