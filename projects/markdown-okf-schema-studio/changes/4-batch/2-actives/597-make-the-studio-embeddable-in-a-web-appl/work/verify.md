@@ -1,0 +1,93 @@
+# Verify CR-597 (PR 689, draft)
+
+Head: 197c7f40c60825c5956a65e61d8a83cb9ad4c317
+
+All claims judged at 197c7f40 unless said. Machine: Windows (no `just ci-embed`, no Chromium run here; the forge's `embed`
+job is the proof of the scenarios). Scratch (CI artifact, logs, unpacked package) is under `work/scratch/`, not published.
+Evidence kept: `verifier/evidence/size.json` (from the `embed` job's artifact `reports-embed-attempt-1`, run 48910311748).
+
+## 1. Forge checks at the head (197c7f40)
+
+Command: `gh pr checks 689` and `gh run view 48910311748 --json headSha` -> headSha 197c7f40c60825c5956a65e61d8a83cb9ad4c317.
+
+- pass: embed (2m4s), security (3m0s), static (7m53s), static-windows (6m54s), visual, visual-2, visual-3, visual-4, viewer-graph, visual-scope, report, checks.
+- skipping by design: integration, acceptance, perf, stress, gallery, pages, release, release-check, tag-release, toc-loop.
+- `embed` job log (`gh run view 48910311748 --job 150423686055 --log`): `ci-embed: passed`; `ℹ tests 19, pass 18, fail 0, todo 1`.
+  The 14 scenarios all appear: 1 (thin entry), 2 (text only), 3 (full document, pass) plus "scenario 3 (open)" (todo), 4 (two tests),
+  5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (Vite dev server), plus 3 package tests (name and version, licences, JS only and no URL loading).
+- The todo is the Ajv gap: `# gap in the core: Ajv compiles with the Function constructor` and the printed text `✖ Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'`.
+- `security` job log: `plugin-scanner 3.61.0: 0 critical, 5 high ... (new 0, allowed 5, stale allowances 0)`; `gitleaks: 2 findings in unpacked embed package, 2 allowed`; `security-scan: passed ... (blocking findings 0, failures 0)`. No DANGEROUS_DYNAMIC_EXECUTION finding is new: the round-4 fix holds.
+- Pre-push note: `before first push at 197c7f4: just check: pass` (cited, not re-run).
+- Long gate: none run at this head (`handoff CR-597`: `[ ] long gate passed`; the `ship` log line says `off=['no long gate passed at 197c7f4']`). Not run by me: no gate name is configured.
+
+## 2. `just package-embed` at the head (run here, Windows)
+
+Command: `just package-embed` -> exit 0, last lines `embed-package: 248 source files of the package scanned for dynamic code evaluation`, `embed-package: out/reports/package/markdown-okf-schema-studio-embed-1.16.0.tgz`.
+Unpacked with `tar -xzf` into `work/scratch/unpack/`:
+
+- Files: `index.js` (310 bytes), `index.d.ts`, `LICENSE`, `THIRD-PARTY-NOTICES.md`, `package.json`, 17 other `.js` chunks (chunk-*, dist-*, drawio, excalidraw, katex, mermaid, page, plantuml, render-worker, runtime, styles, vega, webStudio). Extension count: 19 js, 1 json, 1 md, 1 ts, LICENSE. No other file type.
+- `index.js` is `import"./chunk-YVSA2ZOB.js";async function n(t){...await import("./page-M6PAG2BE.js")...}async function s(t,e){let{createWebStudio:i}=await import("./webStudio-R6KDVTS5.js");...}export{s as createStudio};` -> thin entry, host loaded by dynamic `import()` at the first call.
+- `package.json`: name `markdown-okf-schema-studio-embed`, version `1.16.0` (equal to the root's), `type: module`, `exports["."]` with `types` and `import`, `sideEffects: false`, `license: MIT`, no `dependencies`, description says "Experimental".
+- `grep -rl "import\.meta\.url" .` -> no file.
+- `index.d.ts`: 110 lines, `grep -E "^\s*(import|export .* from)"` -> none: one file.
+- `THIRD-PARTY-NOTICES.md`: 301 entries (`## name@version (licence)`), including katex, @excalidraw/excalidraw, draw.io@v32.7.10, @plantuml/core, ajv; 41 entries say "This package ships no licence file" (the PR's 41 is right).
+- `new Function(`/`eval(` text in the built chunks: found in `webStudio-*.js`, `render-worker-*.js`, `drawio-*.js`, `vega-*.js`; the hit in webStudio and the worker is Ajv (`this.opts.code.process ... new Function`), i.e. a vendored package, not `src/`. The build check scans the 248 `src/` input files of the metafile only (as the spec says); none matched. No unit test covers the eval check or the licence check (only import.meta.url and the allowed-files check have one): `test/build/embedPackageChecks.test.ts`, 2 tests.
+- Unit tests: `node --test out/test/build/embedPackageChecks.test.js out/test/build/checkMarkers.test.js out/test/build/unitGlobs.test.js` -> `tests 17, pass 17, fail 0`.
+
+## 3. `just embed-api-check`
+
+- Green: `embed-api-check: docs/embed/api.d.ts matches the declaration of the sources`.
+- Red: appended `export type Extra = string;` to `docs/embed/api.d.ts` (backup restored afterwards): output `docs/embed/api.d.ts differs from the declaration of the sources ...` with the diff `-export type Extra = string;`, `error: recipe embed-api-check failed ... exit code 1`.
+- Restored: `git status --short` empty; second run green again.
+
+## 4. Claims of the spec and of the PR Deliverables
+
+| Claim | Judged at | Proof |
+| --- | --- | --- |
+| Package built by `just package-embed`, ESM only, thin `index.js`, one `index.d.ts`, chunks by dynamic `import()`, LICENSE, notices | 197c7f40 | section 2 |
+| Build checks (import.meta.url, allowed files, eval / new Function in `src/` code, d.ts imports, licence) | 197c7f40 | code `scripts/embed-package.mjs` (`buildChecks`, `ownSources`, `apiDeclaration`, notices fail on missing licence); unit tests for the first two only; the build passes (section 2) |
+| API snapshot `docs/embed/api.d.ts` and `just embed-api-check` (in `just check`) | 197c7f40 | section 3; justfile line 250 `embed-api-check:format` in the `check` step list |
+| Release-notes rule "Embedding API" | 197c7f40 | `uv run --no-sync pytest test/build/test_release.py test/build/test_workflows.py test/build/test_embed_workflow.py test/build/test_gitleaks_binary.py test/build/test_security_scan_summary.py test/build/test_visual_scope.py -q` -> `383 passed`; new tests in the diff: refused without section, accepted with it (2 headings), unchanged needs none, first snapshot refused, tagged version not checked |
+| Release workflow builds the package and attaches the `.tgz` before Open VSX | 197c7f40 | diff of `.github/workflows/release.yml`: step `npm run package:embed` after `npm run package`, `out/reports/package/markdown-okf-schema-studio-embed-*.tgz` in the attach step's `files`; `test_release_builds_the_embed_package_and_attaches_its_tgz` passes. A real run and a real GitHub release: **UNVERIFIED** (cannot be run here) |
+| Security scan scans the `.tgz` | 197c7f40 | `security` job log: `gitleaks: 2 findings in unpacked embed package, 2 allowed`; locally `scripts/gitleaks_scan.py --embed <tgz>` -> `out/security/embed`, `leaks found: 2` (the two allowed by the two `.gitleaks.toml` allowances in the diff) |
+| Sample app `examples/embed-vite` (React + Vite, exact versions, no vite config, `serve.mjs` CSP, no CORS, second origin) | 197c7f40 | `package.json`: react 19.3.1, react-dom 19.3.1, vite 8.4.2; folder holds no `vite.config.*`; `serve.mjs` header comment; the 14 scenarios pass in CI (section 1) |
+| `just ci-embed` and the `embed` job, `size.json`, a screenshot per step | 197c7f40 | section 1; artifact holds `embed/size.json`, `embed/screenshots/*`, `embed/logs/*` |
+| `docs/embed/README.md`, README line, CHANGELOG line with PR #689 | 197c7f40 | diff read; CHANGELOG line names `PR #689, issue #413` |
+| SwRS LIFE-212 to LIFE-217 | 197c7f40 | six files present, markers in `src/host-web/index.ts`, `scripts/embed-package.mjs`, `scripts/release_notes.py`, `test/embed/*`, `test/build/*`; `just requirements-lint` ran (last line `use case diagrams: 100 StRS checked, all parse`); `just requirements-update` clean is a CI `static` proof |
+| `.vscodeignore` keeps `docs/embed` and `examples` out of the VSIX; VSIX unchanged | 197c7f40 | `vsce ls --no-dependencies` at the head and on an export of the base branch (`git archive`): the list outside `out/` is identical (74 files each), no `docs/embed` or `examples/` path in the head's list |
+| Dependabot, `just dev/update/audit` cover the sample's lock | 197c7f40 | diff: `.github/dependabot.yml` second npm entry `/examples/embed-vite`, `justfile` lines 52, 84, 147-149, 258 |
+| Autonomous decision: no `packageEntry.ts`, `src/host-web/index.ts` is the entry | 197c7f40 | spec says `packageEntry.ts`; diff of `src/` is one marker line in `index.ts`; stated in the PR body. Accepted as a disclosed deviation |
+
+## 5. The Known gap (Ajv under the CSP, scenario 3 todo)
+
+Accurate in the PR body and in `docs/embed/README.md` ("Known limit: schema validation under a policy without 'unsafe-eval'"): CI log shows the exact text `Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'`; the artifact's `03-schema-and-policy.console.log` holds `Error compiling schema, function code` and `securitypolicyviolation script-src eval`; screenshot `03-full-document/01-full-document-drawn.png` shows the red line and the badge `✖ 1`. The doc says it is reported "without failing the job", which is what the `todo` does.
+
+## 6. Failed claims
+
+### F1. Stated size of the package is wrong
+
+PR body, Impacts: "package `.tgz` 9.8 MB". Measured: `verifier/evidence/size.json` `tgz.raw` = 10057269 bytes (10.1 MB; 9.6 MiB); the local build prints `9821.6 kB` where kB is 1024 bytes (the number 9.8 comes from dividing 9821.6 by 1000). `docs/embed/README.md` says 9.6 MB for the same file. The host (4.1 MB, 776 kB) and the worker (4.2 MB, 759 kB) figures match `size.json` in decimal units (4133138 / 775980; 4247920 / 759306). So the PR body and the doc use different units (decimal against binary, both written MB / kB), and the PR's tgz figure matches neither.
+
+### F2. The scenario 3 assertion is narrower than the spec, and the PR body does not say so
+
+Spec scenario 3: "no CSP violation in the console (this is the proof that no engine needs `unsafe-eval`)". The test (`test/embed/rendering.test.ts`, `unexpectedProblems` in `test/embed/sampleHarness.ts`) drops every `style-src` violation and the Permissions-policy `unload` message. In the artifact `embed/logs/03-full-document.console.log` there are 13 `Applying inline style violates ... style-src 'nonce-...'` or `securitypolicyviolation style-src-attr/elem inline` lines. SwRS LIFE-215 (normative text and scenario S1) and the PR's "Known gaps" say the only violation is the schema validator. The comment in the harness says Mermaid and PlantUML set inline styles "in VS Code as well", but this decision (and the 13 violations) appears nowhere in the PR body (Autonomous decisions, Known gaps) or the docs (`docs/embed/README.md` says "No engine needs 'unsafe-eval'", true, and does not mention the inline-style violations of the frame). A decision that narrows a spec'd assertion is undisclosed.
+
+## 7. Unverified here
+
+- A real release workflow run and a real GitHub release with the `.tgz` attached.
+- `just ci-embed` end to end on this machine (Linux job only); I rely on the forge's job log and artifact at this head.
+- `just requirements-update` clean and `just check` (CI `static` and the Driver's pre-push note).
+- The spec's VSIX evidence compares file lists only outside `out/`; a built VSIX was not compared.
+
+## Wording
+
+Wording: Impacts: "package `.tgz` 9.8 MB" -> "package `.tgz` 10.1 MB"
+Wording: Test plan: "- [ ] Local gates: None: the PR's CI is the pre-push gate" -> "- [x] Local gates: `just check` passed before the push at 197c7f4; the PR's CI runs the rest"
+Wording: Test plan: "- [ ] New or changed tests (they fail on the previous code): ..." -> checked, the `embed` job and the build tests pass at 197c7f40 (proof: sections 1 and 4)
+Wording: Test plan: "- [ ] CI green" -> "- [x] CI green" (all jobs pass at 197c7f40, section 1)
+Wording: Summary: "under the desktop application's CSP and without CORS" -> "under the desktop application's content security policy (CSP) and without cross-origin resource sharing (CORS) headers"
+Wording: docs/embed/README.md: "| Package, `.tgz` | 9.6 MB | 9.6 MB |" -> state the unit (MiB, 1024 bytes) or use the decimal figures of the PR (10.1 MB)
+
+## Verdict
+
+NOT VERIFIED

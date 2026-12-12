@@ -3,8 +3,8 @@
 A web application (React and Vite, or an Electron app) could not install the Studio and use it
 like a text editor. This last part of the embedding work packages what the earlier parts built as
 one installable file, releases it with every version of the extension, and adds a sample Vite
-application that proves the whole request in Chromium, under the desktop application's CSP and
-without CORS.
+application that proves the whole request in Chromium, under the desktop application's content security policy (CSP) and
+without cross-origin resource sharing (CORS) headers.
 
 Fixes #413
 
@@ -52,6 +52,9 @@ Fixes #413
 - `index.d.ts` is one file: `StudioMode` is inlined and the build fails if any import remains.
 - 41 bundled packages ship no licence file: `THIRD-PARTY-NOTICES.md` then gives their SPDX id,
   author and repository, and the build still fails when a package declares none.
+- Scenario 3 tolerates the inline-style violations (`style-src`) of the Mermaid and PlantUML engines in the
+  sandboxed frame (13 lines in the `embed` job's console log) and
+  fails on any other violation (including `script-src`).
 - Two `.gitleaks.toml` allowances cover false `generic-api-key` findings in the vendored PlantUML and
   Mermaid chunks of the package.
 
@@ -61,12 +64,16 @@ Fixes #413
   fails (Ajv builds validators with `new Function`); the sample's scenario 3 records it as a todo
   until the earlier part is fixed (a follow-up change will validate without `new Function`).
   The documentation states this limit.
+- Scenario 3 and the SwRS SwRS-MDOKFSTUDIO-LIFE-215 say the schema validator is the only policy violation. The
+  console also shows 13 inline-style (`style-src`) violations from the Mermaid and PlantUML engines, which the
+  test does not count; they do not block rendering, and neither that SwRS nor `docs/embed/README.md` mentions
+  them yet.
 
 ## Impacts
 
 No visual change. The extension and its VSIX are unchanged.
 
-Measured sizes (gzip in parentheses, never enforced): package `.tgz` 9.8 MB; host chunk 4.1 MB
+Measured sizes (gzip in parentheses, never enforced): package `.tgz` 10.1 MB (9.6 MiB; `docs/embed/README.md` gives it as 9.6 MB); host chunk 4.1 MB
 (776 kB); render worker 4.2 MB (759 kB), the full per-chunk list is in `size.json` of the `embed` job.
 
 ## Blast radius
@@ -81,9 +88,9 @@ them.
       `test/build/test_release.py`, `test_workflows.py`, `test_embed_workflow.py`, the gitleaks tests
 - [ ] Requirements: SwRS LIFE-212 to LIFE-217 added, markers in code and tests, `just requirements-update` clean
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: None: the PR's CI is the pre-push gate
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: `just check` passed before the push at 197c7f4; the PR's CI runs the rest
+- [x] Review: inspector approved the round 4 diff at 6d9fe504, committed as 197c7f4
+- [x] CI green: every job that runs on a pull request passes at 197c7f4
 
 <details>
 <summary>Internal references</summary>

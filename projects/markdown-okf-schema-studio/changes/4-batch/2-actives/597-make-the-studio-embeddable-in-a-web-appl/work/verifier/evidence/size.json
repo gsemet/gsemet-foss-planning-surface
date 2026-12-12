@@ -1,0 +1,161 @@
+{
+  "tgz": {
+    "raw": 10057269,
+    "gzip": 10054389
+  },
+  "unpacked": {
+    "raw": 31241077
+  },
+  "thinEntry": {
+    "raw": 310,
+    "gzip": 237
+  },
+  "host": [
+    {
+      "file": "assets/webStudio-R6KDVTS5-DxxOnllI.js",
+      "kind": "host",
+      "raw": 4133138,
+      "gzip": 775980
+    }
+  ],
+  "worker": [
+    {
+      "file": "assets/render-worker-7ZGA4ROD-BXdnWZf1.js",
+      "kind": "worker",
+      "raw": 4247920,
+      "gzip": 759306
+    }
+  ],
+  "engines": [
+    {
+      "file": "assets/drawio-FKNWH4OV-CInus4Z4.js",
+      "kind": "drawio",
+      "raw": 9255086,
+      "gzip": 4169274
+    },
+    {
+      "file": "assets/excalidraw-T4QZM4IL-DUAZf4_Y.js",
+      "kind": "excalidraw",
+      "raw": 1654000,
+      "gzip": 744211
+    },
+    {
+      "file": "assets/mermaid-56A3NJNV-DAIp9ftW.js",
+      "kind": "mermaid",
+      "raw": 5590074,
+      "gzip": 1610740
+    },
+    {
+      "file": "assets/plantuml-3ZTBN3LU-BoDzSgJP.js",
+      "kind": "plantuml",
+      "raw": 3348446,
+      "gzip": 1029860
+    },
+    {
+      "file": "assets/vega-COZOZZZT-LGwgRLfm.js",
+      "kind": "vega",
+      "raw": 898468,
+      "gzip": 307193
+    }
+  ],
+  "katexStyles": [
+    {
+      "file": "assets/katex-ZWGMG4MI-CIV27lqc.js",
+      "kind": "katex",
+      "raw": 368924,
+      "gzip": 264137
+    }
+  ],
+  "chunks": [
+    {
+      "file": "assets/chunk-HSAKBDKP-CuMfPyjO.js",
+      "kind": "other (chunk)",
+      "raw": 46247,
+      "gzip": 15222
+    },
+    {
+      "file": "assets/dist-PIU55Z3C-DmGG8Tw5.js",
+      "kind": "other (dist)",
+      "raw": 75987,
+      "gzip": 24340
+    },
+    {
+      "file": "assets/dist-VSCULMA3-DkNPoRtf.js",
+      "kind": "other (dist)",
+      "raw": 238829,
+      "gzip": 82238
+    },
+    {
+      "file": "assets/drawio-FKNWH4OV-CInus4Z4.js",
+      "kind": "drawio",
+      "raw": 9255086,
+      "gzip": 4169274
+    },
+    {
+      "file": "assets/excalidraw-T4QZM4IL-DUAZf4_Y.js",
+      "kind": "excalidraw",
+      "raw": 1654000,
+      "gzip": 744211
+    },
+    {
+      "file": "assets/index-D9xs_0yK.js",
+      "kind": "application",
+      "raw": 229052,
+      "gzip": 71671
+    },
+    {
+      "file": "assets/katex-ZWGMG4MI-CIV27lqc.js",
+      "kind": "katex",
+      "raw": 368924,
+      "gzip": 264137
+    },
+    {
+      "file": "assets/mermaid-56A3NJNV-DAIp9ftW.js",
+      "kind": "mermaid",
+      "raw": 5590074,
+      "gzip": 1610740
+    },
+    {
+      "file": "assets/page-M6PAG2BE-BYH68TZ2.js",
+      "kind": "other (page)",
+      "raw": 644,
+      "gzip": 351
+    },
+    {
+      "file": "assets/plantuml-3ZTBN3LU-BoDzSgJP.js",
+      "kind": "plantuml",
+      "raw": 3348446,
+      "gzip": 1029860
+    },
+    {
+      "file": "assets/render-worker-7ZGA4ROD-BXdnWZf1.js",
+      "kind": "worker",
+      "raw": 4247920,
+      "gzip": 759306
+    },
+    {
+      "file": "assets/runtime-GDS4VP22-7lsAiR0S.js",
+      "kind": "page runtime",
+      "raw": 589799,
+      "gzip": 192886
+    },
+    {
+      "file": "assets/styles-7JPWWA3O-yefXeYoY.js",
+      "kind": "page styles",
+      "raw": 243642,
+      "gzip": 42315
+    },
+    {
+      "file": "assets/vega-COZOZZZT-LGwgRLfm.js",
+      "kind": "vega",
+      "raw": 898468,
+      "gzip": 307193
+    },
+    {
+      "file": "assets/webStudio-R6KDVTS5-DxxOnllI.js",
+      "kind": "host",
+      "raw": 4133138,
+      "gzip": 775980
+    }
+  ]
+}
