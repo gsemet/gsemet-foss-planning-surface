@@ -1,6 +1,8 @@
 # Verify CR-601 (PR 693)
 
-Head: 6d6a8df34dfc5a1561a56c4020134d1d48651783
+Head: 8b9e5f7a4d44874a72696f78980bf9c7cdb9c477
+
+Short pass at 8b9e5f7a (changelog-only commit above 6d6a8df3): proof in `work/verify-short.md`. Every claim below is judged at 6d6a8df34dfc5a1561a56c4020134d1d48651783 and carried from 6d6a8df: `git diff 6d6a8df 8b9e5f7 --stat` shows CHANGELOG.md alone (1 line), so no code, test or measured page changed.
 Base (before): dd67399184eee52d369eb263d88be0e673d525b5 (origin/main; head contains it). The previous verdict (NOT VERIFIED at e3fcc3cf) is kept whole in `work/verifier/verify-e3fcc3cf.md`. This pass redoes what the move e3fcc3cf..6d6a8df3 (one commit, `reusePageNonce` keeps the page description, `contextWindow` in `pageDescription.ts`) can change.
 
 Machine: AMD Ryzen 7 7800X3D, 16 logical processors, 31 GB, Windows 11; VS Code 1.150.0. Evidence: `work/verifier/evidence/`; throwaway scripts: `work/scratch/e5-head2.sh`, `e1b/`, `sumlog.cjs`, `prof.cjs`.

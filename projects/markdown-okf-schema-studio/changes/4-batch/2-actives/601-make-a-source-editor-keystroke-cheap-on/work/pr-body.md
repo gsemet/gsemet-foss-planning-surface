@@ -60,7 +60,6 @@ Grade: 2. The page builder and the patch planner are shared by every host, so a 
 - With the JAR PlantUML engine, a page with diagrams has no description, so each keystroke still parses the new page once through the fallback; this engine's own parses stay.
 - A page with math differs from the previous page by empty attributes written bare instead of `=""`; parsed, the two pages are equal. The math head assets are built by hand.
 - The remaining parses (sanitiser priming passes, JAR engine, baseline diff) stay on purpose.
-- The `## Unreleased` line of `CHANGELOG.md` still has placeholders for the pull request number and the figures; they are `#693` and the medians above.
 
 <details>
 <summary>Details</summary>
@@ -73,11 +72,11 @@ Grade: 2. The page builder and the patch planner are shared by every host, so a 
 
 - [x] New or changed tests (they fail on the previous code): planner against the analysis on pairs of pages, and session tests counting parses with the in-memory host, including a document with a diagram engine script on the second and third keystroke.
 - [x] Requirements: SwRS-MDOKFSTUDIO-LIFE-069 rewritten, markers moved, `just requirements-update`.
-- [ ] Changelog: one line under `## Unreleased`, figures still to fill in.
-- [x] Local gates at `6d6a8df`: `just check` pass.
-- [x] Review: approved at `e3fcc3c` plus the round 3 diff, committed as `6d6a8df`
-- [x] Verified at `6d6a8df`
-- [x] CI green at `6d6a8df` (pull request checks and the heavy run; one unrelated real-window test, open-at-line, was re-run once after a timeout)
+- [x] Changelog: one line under `## Unreleased`, with `#693` and the 500 kB and 2 MB medians.
+- [x] Local gates at `8b9e5f7`: `just check` pass.
+- [x] Review: approved at `e3fcc3c` plus the round 3 diff, committed as `6d6a8df`; the changelog commit `8b9e5f7` approved after it
+- [x] Verified at `6d6a8df`; the one commit above it only changes `CHANGELOG.md`
+- [x] CI green at `8b9e5f7` (pull request checks) and at `6d6a8df` (pull request checks and the heavy run; one unrelated real-window test, open-at-line, was re-run once after a timeout)
 
 </details>
 
