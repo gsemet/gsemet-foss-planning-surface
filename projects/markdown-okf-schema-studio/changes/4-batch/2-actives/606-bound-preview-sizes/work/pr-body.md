@@ -24,7 +24,9 @@ Grade: 2. Touches the file port (every host implementation), the page CSP and th
 
 - A polynomial-time pattern is not refused and runs on up to 2048 characters.
 - On virtual file systems the 64 KiB cap bounds the decode, not necessarily the read.
-- No page test drives the frontmatter key editor over the cap; the validator tests cover its bound.
+- The `workspace.fs` fallback of the VS Code prefix read is not unit tested (the harness has no `vscode`).
+- A value over 2048 characters skips every schema pattern, safe ones included, and gets the "not checked" warning.
+- The guard also refuses some safe shapes such as `^([a-z]+-)*[a-z]+$`; this only gives the warning. A schema author can rewrite the pattern without a repeated group.
 - List-item and table-row drags over the cap show no message.
 
 ## Test plan
