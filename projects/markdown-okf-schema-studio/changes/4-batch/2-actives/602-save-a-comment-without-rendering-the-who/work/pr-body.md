@@ -35,6 +35,8 @@ sequenceDiagram
 - `src/page/features/threadChange.ts`: applies the update in one task (renumbers every source-line
   attribute and id, adds and removes markers, places the threads, answers) or refuses and changes
   nothing.
+- Create, move and retarget: `threadCreateChange.ts` and `threadHtmlScan.ts` find where each new marker goes in the page from the placement check's rendered pages, which `inFilePlacement.ts` now keeps instead of discarding.
+- The record of the shown page is marked outdated after an update (`webview.ts`, `pageDocument.ts`, `hostEvents.ts`), so the next content patch is planned from a render, never from a stale record.
 - Protocol, message gates and the web host's mode classification name the three messages.
 - Requirements: new SwRS-MDOKFSTUDIO-REVIEW-257; REVIEW-223, REVIEW-224, LIFE-039 and TRUST-065
   updated.
@@ -67,6 +69,8 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
   still renders the document twice. **UNVERIFIED:** figures pending.
 - A whole-list selection, a raw HTML table selection, an orphan move, a delete next to a list,
   quote or code block, and a stage with diagnostics or included files still render as before.
+- A marker line that touches text in a list item, and block markers around a list, quote, table or code block, still render on delete.
+- The page's real render is not fingerprinted against the raw render used to place a create, beyond the conf-extensions guard; the equality is shown by tests in Chromium only.
 - Undo and redo of a comment action, and the inline thread chips, render as before.
 
 ## Internal references
