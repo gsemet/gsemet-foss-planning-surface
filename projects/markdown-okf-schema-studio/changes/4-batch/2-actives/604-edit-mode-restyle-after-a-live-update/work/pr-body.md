@@ -41,7 +41,7 @@ Grade: 2. Shared page runtime and stylesheet (VS Code webview and web host); a r
 - [ ] New or changed tests (they fail on the previous code): `test/page/insertHoverInChromium.test.ts` (SwRS-MDOKFSTUDIO-BLOCK-290), `test/page/runtimeTableHandlesKept.test.ts` (SwRS-MDOKFSTUDIO-TABLE-127), `test/core/preview/blockReq.requirements.test.ts` (BLOCK-290, BLOCK-087, BLOCK-109), `test/core/preview/previewStylesGutter.test.ts`, `test/page/commentRestyle.test.ts`
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` (17 steps pass); Chromium page tests 98 of 98 and 33 of 33 pass
+- [ ] Local gates: `just check` (17 steps pass); the changed Chromium page tests pass (43 of 43 in the last run, 98 of 98 and 33 of 33 over the page test files in the first)
 - [ ] Review
 - [ ] CI green
 
@@ -54,6 +54,7 @@ Grade: 2. Shared page runtime and stylesheet (VS Code webview and web host); a r
 
 - **UNVERIFIED:** the figures of `just perf-campaign --document 500k,2m --journey type,live` (before and after) are not in this PR: the command needs a real VS Code window on an idle, unlocked machine.
 - With a width-mode layout pass on a pushed table, the push of `data-okf-row-shift` is still removed, read and set on a content patch.
+- The visual scenarios (no screenshot change) and the real-input integration scenarios of the bar and the table handles, and the web host's Chromium tests, are left to the PR's CI.
 - The list item handles and the `:has(+ ...)` rules of the table edit styles are not changed; the limit of REVIEW-223 is still not asserted with edit mode on.
 
 <details>
