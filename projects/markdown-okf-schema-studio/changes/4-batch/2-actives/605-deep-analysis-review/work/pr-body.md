@@ -10,6 +10,14 @@ A repository the user opens and trusts could, through its own `.vscode/settings.
 - `frontmatter.bundleRoot` and `frontmatter.projectRoot` from a workspace or folder settings file count only when they resolve inside a workspace folder; otherwise they are ignored with a diagnostic. User settings stay free. A host with no `SettingScopes` port confines every value.
 - The PlantUML process receives only an allowlist of variables (path, Java home, temporary folder, home and profile, locale, the Windows system ones) plus its `PLANTUML_*` variables. `JAVA_TOOL_OPTIONS` and `_JAVA_OPTIONS` are never passed.
 
+```mermaid
+flowchart LR
+  V[VS Code settings + workspace settings files] --> S[SettingScopes.inspect]
+  S --> R[session reader: user value only]
+  R --> P[PlantUML renderer / link roots]
+  R --> D[status-region diagnostic]
+```
+
 ## Changes
 
 - Registry and manifest: scope `machine`, descriptions, `just generate-settings`.
