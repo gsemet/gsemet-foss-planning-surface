@@ -6,7 +6,6 @@ On a phone the board's sidebar is hidden, and the language switch lives at the f
 
 - A language button at the end of the phone's top bar, shown wherever the sidebar is hidden (760px or less). It switches French and English exactly as the desktop button does and names the other language. It takes no slot of the bottom bar.
 - On a desktop nothing changes: one button only is visible per screen. The choice is kept as before, and `?lang=` still sets it.
-- No screenshot: <to be attached before the PR is ready>
 
 ## Blast radius
 
@@ -39,7 +38,7 @@ Phone users can switch language from any page.
 ## Test plan
 
 - [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
+- [ ] Local gates at `5377c0b`: `just check-changed origin/main` pass; long gate `just scenario` pass
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
