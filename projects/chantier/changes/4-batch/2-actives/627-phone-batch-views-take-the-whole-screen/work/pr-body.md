@@ -56,7 +56,7 @@ Phone and touch-tablet users of a live batch.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): shipped-file tests in `test_board_pan_web.py` and `test_board_phone.py`
-- [x] Local gates at 622ae60: `just check-changed` and the long gate `just scenario` pass; CI's results are in the box below
+- [x] Local gates at 622ae60: `just check-changed` and the long gate `just scenario` pass; CI's results are in the last box
 - [x] Evidence: before at `702554a`, after at `622ae60`
 - [x] Review: approved at `702554a`, committed as `622ae60`
 - [x] Verified at 622ae60
