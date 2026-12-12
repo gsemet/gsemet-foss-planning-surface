@@ -45,9 +45,13 @@ Grade: 2. The page builder and the patch planner are shared by every host, so a 
 - [ ] New or changed tests (they fail on the previous code): planner against the analysis on pairs of pages, and a session test counting parses with the in-memory host.
 - [ ] Requirements: SwRS-MDOKFSTUDIO-LIFE-069 rewritten, markers moved, `just requirements-update`.
 - [ ] Changelog: one line under `## Unreleased` (figures to fill in once measured).
-- [ ] Local gates: `just check` pass (not at a committed head yet)
+- [ ] Local gates at `bccc889`: `just check` pass (a first run failed one unrelated screenshot test of the requirements viewer; the rerun passed)
 - [ ] Review
 - [ ] CI green
+
+## Autonomous decisions
+
+- A description is used only when it describes exactly the recorded page text; any other page is analysed as before. This makes a missed edit site slow, never wrong.
 
 ## Known gaps
 
