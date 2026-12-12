@@ -83,10 +83,10 @@ No visual change: the properties table and the preview are the same. Fewer analy
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `29a10d1`: `just check` pass (before the push)
-- [ ] Evidence: before at `500e902`, after at `29a10d1`: the new session tests fail on the base and pass at the head
+- [x] Local gates: `just check` pass on the round-4 tree (coder's run, `work/coder/r4.md`), committed unchanged as `29a10d1`; before that at `55b0cad` (17 steps)
+- [x] Evidence: before at `500e902`, after at `fc42656` (carried) and `29a10d1`: the new session tests fail on the base and pass at the head
 - [x] Review: approved at `b3a0ed6`, committed as `29a10d1`
-- [ ] Verified at `29a10d1`
+- [x] Verified at `29a10d1`
 - [x] CI green at `29a10d1`: pull request checks; the heavy run (integration, acceptance) was green at `55b0cad` before the rebase on CR-605
 
 </details>
