@@ -17,6 +17,7 @@ A repository the user opens and trusts could, through its own `.vscode/settings.
 - `SettingScopes.inspect` takes the document and returns the folder level; a session reader filters the three settings and the root levels and builds the diagnostics shown at preview time (never baked into the shared render).
 - `src/core/frontmatter/`: root confinement.
 - `src/node-services/settingsFiles.ts`, `jsonc.ts`, `src/host-vscode/workspaceSettingsFiles.ts`: the host reader above.
+- `docs/security-evidence.md`: the lines this change alters, with the new SwRS ids.
 - Requirements: new SwRS for the restricted settings and for the process environment; DIAG-084, DIAG-089, DIAG-097, FMSCHEMA-050 and others updated, markers moved.
 
 Decisions taken without the user:
