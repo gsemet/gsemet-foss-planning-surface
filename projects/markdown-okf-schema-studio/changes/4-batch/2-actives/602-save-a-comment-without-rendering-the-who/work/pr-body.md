@@ -3,8 +3,10 @@
 Saving, answering, resolving, reopening or deleting a review comment edits only the comment
 text of the Markdown file, yet Studio rendered and patched the whole document again: 1.6 s on a
 500 kB document and 5.7 s on a 2 MB one before the highlight showed. A comment action that changes
-nothing of the page but its comments now tells the preview what changed, and the page places the
-comment in place, without a render of the document.
+nothing of the page but its comments, on a document with included files or without them, now tells
+the preview what changed, and the page places the comment in place, without a render of the
+document. A new comment on a document governed by a `conf.py` that enables MyST extensions still
+renders (see Known gaps).
 
 ## Deliverables
 
@@ -44,8 +46,13 @@ sequenceDiagram
 ## Impacts
 
 No visual change: the page is the page a render of the new text shows; only the time and the end of
-unwanted page reloads change. Measures (`just perf-campaign`, before at the base, after at the head):
-**UNVERIFIED:** to be added once measured.
+unwanted page reloads change. Save to highlight, median of 15 saves over 3 launches
+(`just perf-campaign --journey comment`, before at the base, after at the head, in this repository,
+whose `sphinx/conf.py` enables MyST extensions): 500 kB mix 1579.6 ms before, 850.1 ms after; 2 MB
+mix 5382.2 ms before, 3678.2 ms after; 2 MB comments variant 3952.5 ms before, 2884.2 ms after.
+With that `conf.py` hidden during the run, no save renders (0 content patches for 5 saves in 9
+launches) and the medians are 419.9 ms, 1520.1 ms and 1151.9 ms. Page document assignments during
+the journey: 0 before, 0 after.
 
 ## Blast radius
 
@@ -55,11 +62,11 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): classifier, session, Chromium
+- [x] New or changed tests (they fail on the previous code): classifier, session, Chromium
       equivalence with a render, page refusal, protocol, web host, restyle limit.
-- [ ] Requirements: SwRS added and updated, `just requirements-update`.
-- [ ] Changelog: line under `## Unreleased`.
-- [ ] Local gates: not recorded yet.
+- [x] Requirements: SwRS added and updated, `just requirements-update`.
+- [x] Changelog: line under `## Unreleased`, with the pull request number and the figures.
+- [ ] Local gates: `just check` passed at the round 4 head.
 - [ ] Review
 - [ ] CI green
 
@@ -68,13 +75,18 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
 - Delete and create take the update path only where equality with a render can be shown; anything
   else renders as before, to keep the page identical to a render.
 - The page refuses an update while a block editor is open, and the host then renders.
+- A stage with included files takes the update path (their lines are shifted like any other); a
+  diagnostic above the first changed line stays, a diagnostic on or below it renders as before.
 
 ## Known gaps
 
-- At 500 kB the 500 ms target may not be met by this change alone: the placement check of a create
-  still renders the document twice. **UNVERIFIED:** figures pending.
+- The 500 ms target is not met in this repository: 850.1 ms median at 500 kB, 3678.2 ms at 2 MB. A
+  new comment on a document governed by a `conf.py` that enables MyST extensions still renders,
+  because the placement check renders without that `conf.py`; with it hidden, 500 kB reaches 419.9 ms
+  and 2 MB stays at 1520.1 ms.
 - A whole-list selection, a raw HTML table selection, an orphan move, a delete next to a list,
-  quote or code block, and a stage with diagnostics or included files still render as before.
+  quote or code block, and a stage with a diagnostic on or below the first changed line still
+  render as before.
 - A marker line that touches text in a list item, and block markers around a list, quote, table or code block, still render on delete.
 - The page's real render is not fingerprinted against the raw render used to place a create, beyond the conf-extensions guard; the equality is shown by tests in Chromium only.
 - Undo and redo of a comment action, and the inline thread chips, render as before.
