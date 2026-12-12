@@ -8,6 +8,8 @@ Prepares chantier 0.18.0: the release folder `docs/release-notes/2026-12-12-v0.1
 
 **Checks.** `just release minor` passed `just check` locally. The long gate `just scenario` passed at the release commit before the push (a first run at the notes commit failed one timing check of the `surface-board` unit with every unit over budget; the re-run passed). The rebase onto `main` after that run's report merged added only that report.
 
+**CI** at `71ccd59`, `gh pr checks 662`: `just check` on ubuntu, macOS and Windows (shards included), `just eval-dry-run` on ubuntu and Windows and `just scenario (ubuntu-latest)` all pass. The long gate `just scenario` also passed locally on Windows at this head.
+
 ## Known gaps
 
 - no picture for the Pruning Driver: nothing in the sources shows it, and it has no visible surface to capture.
