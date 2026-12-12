@@ -59,3 +59,5 @@ Grade: 2. The scroll core is shared by scroll sync, the line marker, navigation 
 ## Internal references
 
 - Change request CR-603, batch batch-14, after CR-602.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
