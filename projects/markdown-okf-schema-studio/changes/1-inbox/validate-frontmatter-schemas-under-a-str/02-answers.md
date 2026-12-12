@@ -15,3 +15,13 @@
 - One validator in both hosts: accepted. Two validators that can disagree are worse than one change, and the parity corpus against Ajv, with the stop rule (the CR lists the cases it cannot match for the owner and ships no difference), guards the extension.
 - `ajv` stays a development dependency used only by the parity test: accepted.
 - The extended "no eval" scan covers the package's own bundle with the `node_modules` it pulls in, not the engine bundles (Mermaid, draw.io, Excalidraw, PlantUML, Vega, KaTeX): they stay with the browser check of scenario 3, as CR-597 decided. The allowlist stays for occurrences that never run, nothing on the validation path.
+
+## Settled after the spec critic (2026-12-12)
+
+- Order (replaces "after CR-597" above): this CR waits for CR-609, the last CR before the release, so it comes after CR-606 and CR-609 and before CR-611. It therefore carries the pattern bound of CR-606 (SEC-08, same `schemaValidator.ts`, same FMSCHEMA-084) and the parity baseline, and it drops or updates the allowlist entry of CR-609 that names the `ajv` runtime modules (critic 5 and 6).
+- Proof first (critic 1): the CR's first evidence is the parity corpus plus the eval-free run on the new validator alone; if differences appear, it stops there with the list for the owner before any other section is built.
+- Meta-schema (critic 2): name the source of the 2020-12 meta-schema the validator uses and its licence line in the third-party notices, compatible with the check that no bundle input comes from `node_modules/ajv/`.
+- Corpus (critic 3): add the cases the corpus never exercised: an unknown format ignored, an unknown keyword ignored, `x-okf-link` passing, a `$schema` other than 2020-12, `$id` and `$anchor`, and the older-draft keywords `definitions` and `dependencies` that `strict: false` lets through today.
+- Formats (critic 4): "per format of `fullFormats`, a passing and a failing value of the format's own type"; section 1 notes that `int32`, `int64`, `float` and `double` apply to numbers.
+- Readers (critic 7): `okfFrontmatter.ts` is the only reader of `errors`; `frontmatterValidate.ts` and `fileLinkAnnotations.ts` read the boolean only.
+- Production tree (critic 8): `ajv` leaves the bundles (metafile check), not the production dependency tree, because `ajv-formats` declares it.
