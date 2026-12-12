@@ -6,7 +6,7 @@ CR-632 (merged 2026-12-12, commit `d5da937f`) added the `pruning` change kind, t
 role (`pruning-driver`), its card `skills/chantier/references/pruning-driver.md` and both host
 wrappers. The pages that count or list the Drivers still show only the CR, stack, QA, study and
 release Drivers. This CR names the Pruning Driver there, with a few well-placed notes, no more.
-It is docs-only: no code, no card (`skills/` is untouched), no role data, no release-notes entry
+It is docs-only: no code, no card (but for one parenthesis in `concepts.md`, Q5), no role data, no release-notes entry
 (the release CR names the role in the release notes: docs-pruning-driver-Q1 and Q3), and no
 redrawn diagram (docs-pruning-driver-Q4: a note is enough).
 
@@ -38,6 +38,13 @@ intake as inbox items on the user's word.
 - No box is drawn, no arrow, no legend change; the SVGs' shapes and their other texts are not
   touched.
 
+### 1b. `skills/chantier/references/concepts.md`, one parenthesis (docs-pruning-driver-Q5)
+
+In the role table's `pruning-driver` row (and the Drivers list line that names it), write
+`pruning-driver (mutation testing)`: the parenthesis only, no other word of the file changes.
+The user waives the long gate for this file (see Evidence): it is a card-side file, so AGENTS.md
+would otherwise owe it.
+
 ### 2. The pages that list the Drivers
 
 - `docs/agents-and-models.md`, "The Drivers' context limits": "the CR, stack, release, QA and
@@ -57,8 +64,7 @@ intake as inbox items on the user's word.
 - Q0: this CR exists on the user's word. Q1: docs-only; the release notes are the release CR's.
 - Q2: which pages list the Drivers is the writer's to find: section 2 names them.
 - Q3: "(mutation testing)" after the role's name where it is presented: sections 1 and 2.
-  Not in `skills/chantier/references/concepts.md`: that file is a card-side reference, and
-  editing it would make this CR no longer docs-only (a separate card CR if the user wants it).
+  Also in `skills/chantier/references/concepts.md` (Q5, section 1b), with the long gate waived.
 - Q4 (the Fable review, the user's wish "a few notes are enough"): no redrawn diagram.
 
 ## Out of scope
@@ -70,11 +76,12 @@ SVG; the Study Driver in any SVG; the other SVGs; a release-notes entry; a use-c
 ## Evidence
 
 - `just check` passes (the PR's `check` jobs on the three systems); it includes
-  `test_doc_pages.py`. No long gate (docs alone, AGENTS.md).
+  `test_doc_pages.py`. No long gate, no local Windows `scenario` run: the user's explicit waiver
+  (Q5, 2026-12-12) for the one-parenthesis edit of `concepts.md`, the rest being docs alone.
 - Both SVGs still parse as XML, and in each the `<desc>` equals the intro paragraph of its
   `*-texts.md`, word for word, and contains "Pruning driver".
 - `grep -n "Pruning driver\|pruning-driver\|pruning Drivers\|pruning and release" docs/agents-and-models.md CONTRIBUTING.md`
   finds the four page edits; the table row matches `config/chantier.defaults.yml` at the head.
 - `git diff --stat <base>...HEAD` lists only `docs/how-chantier-works.svg`,
   `docs/how-chantier-works-texts.md`, `docs/cr-lifecycle.svg`, `docs/cr-lifecycle-texts.md`,
-  `docs/agents-and-models.md` and `CONTRIBUTING.md`.
+  `docs/agents-and-models.md`, `CONTRIBUTING.md` and `skills/chantier/references/concepts.md`.
