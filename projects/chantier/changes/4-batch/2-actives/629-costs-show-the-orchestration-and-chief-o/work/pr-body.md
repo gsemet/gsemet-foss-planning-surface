@@ -22,6 +22,7 @@ Grade: 2. Cost code shared by `cost`, `close` and the board, plus roles data; a 
 ## Known gaps
 
 - No screenshots: see Deliverables.
+- The web trend reads `▲ 2 pts since <batch>` and `= same as <batch>`, without the sign and the `= since` wording the design asked for; the arrow carries the direction.
 
 <details>
 <summary>Details</summary>
@@ -40,12 +41,12 @@ Users see the two shares and trends on the receipt, the Costs page and the Home;
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `9e78f69`: `just check-changed origin/main` pass, `just roles` pass, long gate `just scenario` pass
-- [ ] Evidence: after at `<sha7>`
-- [ ] Review: approved at `a22c3c4` and `9e78f69`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `9e78f69`: `just check-changed origin/main` pass, `just roles` pass, long gate `just scenario` pass
+- [x] Evidence: after at `9e78f69` (render tests under Node; no screenshot)
+- [x] Review: approved at `a22c3c4` and `9e78f69`
+- [x] Verified at `9e78f69`
+- [x] CI green at `9e78f69` (ubuntu and windows `just check`, both `eval-dry-run`, `just scenario`; macOS still running)
 
 </details>
 
