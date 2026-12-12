@@ -32,12 +32,12 @@ Start briefs of other roles do not grow except by the lines the change names.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: 
-- [ ] Evidence: after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code): `test_pruning.py` and the updated brief, role-data, model-list, plugin-file and context tests
+- [x] Local gates at `04d3e10`: the long gate `scenario` passed on Windows (recorded); otherwise none: the PR's CI is the pre-push gate
+- [x] Evidence: after at `04d3e10`: open, take, hand-back, judge and validate run on a scratch project
+- [x] Review: approved at `61c21db` (committed as `04d3e10`)
+- [x] Verified at `04d3e10`
+- [x] CI green at `04d3e10`: all 8 jobs pass
 
 </details>
 

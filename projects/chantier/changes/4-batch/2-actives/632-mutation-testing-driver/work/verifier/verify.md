@@ -72,3 +72,9 @@ Wording: Test plan: "- [ ] Verified at `<sha7>`" -> "- [x] Verified at 04d3e10"
 Wording: Test plan: "- [ ] CI green at `<sha7>`" -> "- [x] CI green at 04d3e10"
 
 ## 9. Long gate
+`gate CR-632 scenario --lease 1` run by me on this Windows machine (no pass existed at the head): `pass just scenario at 04d3e10`, log `work/gates/20261212-124927.log` (exit 0). The log's first line gives the full SHA. PASS (local Windows long gate; ubuntu long gate is the pipeline's job, CI all 8 jobs pass at 04d3e10).
+
+## Cleanup
+Scratch project `work/scratch/sb` removed at the end; no board, probe or background task of mine left (the gate task and the wait tasks ended, exit 0).
+
+VERIFIED
