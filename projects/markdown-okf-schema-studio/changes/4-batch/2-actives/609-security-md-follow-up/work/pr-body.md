@@ -1,0 +1,59 @@
+## Summary
+
+`SECURITY.md` overstated what external PlantUML is held to, and nothing proved that the extension makes no network call of its own. The package also shipped three development files no run reads. This makes the security text say only what the code does and a test proves, and drops the three files from the extension package.
+
+## Deliverables
+
+- **PlantUML text.** The `ALLOWLIST` security profile reaches PlantUML through its environment (`PLANTUML_SECURITY_PROFILE`), for the configured JAR and for a `plantuml` command on `PATH` alike. For the JAR, Java properties only set the readable folder and the size limit. A PlantUML too old to read the variable, or a launcher that drops the environment, does not apply the profile. `docs/security-evidence.md` says the same.
+- **No inherited PlantUML variables, proved.** The previous environment filter already keeps `PLANTUML_*` host variables out, so no source change was needed. Two tests now prove it: the renderer test checks what the renderer hands over for both paths, the runner test spawns a real process and checks the environment it receives.
+- **No network call of its own, proved.** A build test reads a rebuild of the head (bundle step, then the packaging tool's file list), not the VSIX file `just package` writes. It scans the host bundles `extension.js`, `renderWorker.js`, `lazy/highlight.js`, `lazy/katex.js` and every shipped `.py` file, and fails, naming the file and the module or call, on a network module, a call of `fetch`, `WebSocket` or `XMLHttpRequest`, or a Python network import. The page bundles are bounded by the Content Security Policy instead.
+- **Three files out of the package.** `release-notes.md`, `.python-version` and `tsconfig.vscode-min.json` join `.vscodeignore` and leave the package content allowlist; the package contract test fails if one of the three lines is removed.
+
+```text
+before  VSIX holds: release-notes.md, .python-version, tsconfig.vscode-min.json
+after   VSIX holds: none of the three (contract test + package content check)
+```
+
+## Changes
+
+- `SECURITY.md`, `docs/security-evidence.md`, `CHANGELOG.md`.
+- `test/security/networkScan.ts` (pure scan), `networkScan.test.ts` (its counter-cases), `builtPackage.test.ts` (the build scan).
+- `test/core/render/plantUmlRenderer.test.ts`, `test/node-services/processRunner.test.ts` (PlantUML environment).
+- `.vscodeignore`, `scripts/package-content-allowlist.txt`, `test/security/package-contract.test.ts`.
+- Requirements: a new user requirement for the no-network promise (approved 2026-12-11), a new software requirement derived from it with its marker companion `src/node-services/hostBundle.markers.ts`, a new scenario on the PlantUML environment requirement, the package-content requirement extended, and a log entry.
+
+## Impacts
+
+No visual change. The extension package is slightly smaller; `SECURITY.md` is more precise and its claims are backed by tests.
+
+## Blast radius
+
+Grade: **1**. Documentation, tests, and three lines of packaging configuration; no runtime source changed. A plain `git revert` restores the previous state.
+
+## Autonomous decisions
+
+- The PlantUML environment point needed no code: the existing filter already drops inherited `PLANTUML_*` variables, so only tests and text were added.
+- `node:child_process` stays on the network-module allowlist of the build test, with its reason in the test: its only use is the opt-in external PlantUML.
+
+## Known gaps
+
+- The approval time of day of the new user requirement was not recorded (the answer has the date only); it is recorded as 2026-12-11T00:00:00+01:00 and the owner may correct it.
+- The `CHANGELOG.md` line carries `PR #NNN` until the pull request number exists.
+
+<details>
+<summary>Details</summary>
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code): renderer and runner PlantUML environment tests, build network scan with counter-cases, package contract rows
+- [ ] Local gates at `<sha7>`:
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+CR-609, follow-up of CR-599 (PR #681).
