@@ -20,6 +20,13 @@ Fixes #413
 - A committed API snapshot, `docs/embed/api.d.ts`, checked by `just embed-api-check` (run by
   `just check`), and a release-notes rule: while the current version has no tag, a changed
   snapshot needs an "Embedding API" section in its release notes.
+- A sample React and Vite application, `examples/embed-vite/`, with an in-memory `files` API, fixtures
+  for every engine, and a static server that serves it under the desktop application's CSP, with
+  no CORS header and a second origin for images.
+- `just ci-embed` (and the `embed` CI job, on every pull request): builds and packs the package,
+  installs it in a copy of the sample, runs a standard `vite build`, and runs 14 scenarios in
+  Chromium; it reports a screenshot per step, the console and network logs and `size.json`
+  (sizes measured, never enforced).
 - The release workflow builds the package and attaches the `.tgz` to the GitHub release (not
   published to the npm registry); the security scan also scans the unpacked `.tgz` for leaked
   credentials.
@@ -30,7 +37,16 @@ Fixes #413
 - `scripts/release_notes.py` (the "Embedding API" rule), `.github/workflows/release.yml`,
   `scripts/gitleaks_scan.py` and `just security-scan`; tests in `test/build/`.
 - `.vscodeignore`: `docs/embed/**` and `examples/**` stay out of the VSIX.
+- `examples/embed-vite/`, `scripts/embed-sample.mjs`, `test/embed/`, `just ci-embed`, the `embed` job
+  of `ci.yml`, its place in `just preflight` (skipped on Windows), and the sample's lock file in
+  `just dev`, `just update`, `just audit` and Dependabot.
 - Release documentation: `CONTRIBUTING.md` ("How to Release") and the release-process guideline.
+
+## Known gaps
+
+- **UNVERIFIED:** under the desktop CSP the front matter schema validation of the properties table
+  fails (Ajv builds validators with `new Function`); the sample's scenario 3 records it as a todo
+  until the earlier part is fixed.
 
 ## Impacts
 

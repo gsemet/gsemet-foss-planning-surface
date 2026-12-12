@@ -1,0 +1,7 @@
+# Validate frontmatter schemas under a strict CSP in the embed
+
+The embedded Studio must validate a document's frontmatter under a strict Content Security Policy, with no `unsafe-eval`.
+
+Found by the Driver of CR-597 (embeddable Studio 4/4: package and sample application): the sample application under the desktop CSP (`script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`) shows "Schema validation failed to run: Evaluating a string as JavaScript violates ... 'unsafe-eval'". The cause is `src/core/frontmatter/schemaValidator.ts`: the Ajv compile builds the validator with `new Function`, and the error surfaces at `okfFrontmatter.ts:653`. It works with no CSP. The code comes from CR-594 (embed-core), already merged. The existing "no unsafe-eval" check scans `src/` only, not `node_modules`, so it missed it.
+
+Wanted: frontmatter schema validation that runs under that CSP in the embedded Studio (the web host and the sample application), with the same results as today for every schema the VS Code extension accepts. The schemas are supplied at run time, so a precompiled (standalone) Ajv is not enough on its own: the CR picks an eval-free validator or another approach and says why, with the bundle size and any difference in supported keywords. The "no unsafe-eval" check must also cover what the bundle pulls from `node_modules`, so this cannot come back unseen. CR-597 keeps its CSP scenario as a `todo:` until this CR lands, then this CR turns it on.
