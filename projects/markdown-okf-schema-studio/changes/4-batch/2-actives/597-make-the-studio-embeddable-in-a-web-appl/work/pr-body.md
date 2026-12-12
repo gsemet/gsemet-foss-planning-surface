@@ -45,6 +45,16 @@ Fixes #413
   StRS moved to the sample's scenarios (`test/embed` joins the acceptance directories outside VS Code).
 - Release documentation: `CONTRIBUTING.md` ("How to Release") and the release-process guideline.
 
+## Autonomous decisions
+
+- The package entry is `src/host-web/index.ts`, which already defers loading the host; no extra
+  `packageEntry.ts` wrapper was added.
+- `index.d.ts` is one file: `StudioMode` is inlined and the build fails if any import remains.
+- 41 bundled packages ship no licence file: `THIRD-PARTY-NOTICES.md` then gives their SPDX id,
+  author and repository, and the build still fails when a package declares none.
+- Two `.gitleaks.toml` allowances cover false `generic-api-key` findings in the vendored PlantUML and
+  Mermaid chunks of the package.
+
 ## Known gaps
 
 - **UNVERIFIED:** under the desktop CSP the front matter schema validation of the properties table
@@ -56,6 +66,9 @@ Fixes #413
 
 No visual change. The extension and its VSIX are unchanged.
 
+Measured sizes (gzip in parentheses, never enforced): package `.tgz` 9.8 MB; host chunk 4.1 MB
+(776 kB); render worker 4.2 MB (759 kB), the full per-chunk list is in `size.json` of the `embed` job.
+
 ## Blast radius
 
 Grade: 3. It touches the release workflow, the CI scan and a new public package, so a release
@@ -64,18 +77,17 @@ them.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test/build/test_release.py`,
-      `test/build/test_workflows.py`, the gitleaks tests
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [ ] New or changed tests (they fail on the previous code): `test/embed/` (14 scenarios),
+      `test/build/test_release.py`, `test_workflows.py`, `test_embed_workflow.py`, the gitleaks tests
+- [ ] Requirements: SwRS LIFE-212 to LIFE-217 added, markers in code and tests, `just requirements-update` clean
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates:
+- [ ] Local gates: None: the PR's CI is the pre-push gate
 - [ ] Review
 - [ ] CI green
 
 <details>
 <summary>Internal references</summary>
 
-Embeddable Studio, part 4 of 4 (package and sample application). This body describes the round in
-progress; the sample application and its end-to-end proof follow in later commits of this PR.
+Embeddable Studio, part 4 of 4 (package and sample application), last of a stack of four.
 
 </details>
