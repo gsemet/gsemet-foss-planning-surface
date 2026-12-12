@@ -24,19 +24,14 @@ Base for before: d8633688 (parent of 834162f), a detached worktree with the head
    - `grep -rnE ':hover(\([^)]*\))?\s*[+~]' src sphinx`: one hit, a comment in src/page/features/insertHover.ts.
 5. All page tests at the head: `STUDIO_REQUIRE_CHROMIUM=1 node scripts/node-test.mjs pg "out/test/page/*.test.js"`: tests 1628, pass 1628, fail 0, skipped 0.
 6. Gates. `$CHANTIER handoff CR-604`: note `before first push at 834162f: just check: pass`; head f117d09 differs from 834162f by the changelog line only (commit f117d09f, docs). The project's rules name no long gate (the handoff shows none). `gh pr checks`/status rollup at f117d09: checks, static, static-windows, security, visual x4, embed, viewer-graph, report: success.
-7. Heavy run 49003770071 at f117d09 (workflow_dispatch, heavy=true), completed with conclusion failure.
-   - Success: acceptance, stress (1) and (2), perf, integration (2) and (3), static, static-windows, security, embed, viewer-graph, visual x4.
-   - FAILED: `integration (1)`: `STEP failed: stock-coexistence (1631 ms): Open With of the delayed document left a ready preview active` (test/integration/stockCoexistence.test.ts:243, a 1 s vs 2 s render-delay race). `checks` and `report` fail as a consequence. Main's last push run (48999912338 at d863368) was green, so the red is not main's. The test does not touch the hover mark or the table handles and looks like a timing flake, but nothing at hand proves it: the spec's E6 asks the real-input scenarios to pass in the heavy run, and that run is red at this head. A rerun of the job at this head is needed.
-8. PR body (`gh pr view 697`) against the diff: Summary, deliverables, changes list, tests, glossary, REVIEW-223 figures, changelog line and `package.json`/`test_workflows.py` additions all match the diff. The `**UNVERIFIED:**` perf-campaign gap (E5) is declared in Known gaps, not mine to run; the changelog line carries E4 figures only (spec asks E5 figures too: declared gap). Boxes all unchecked; Review not checked.
+7. Second pass at f117d09. `gh run view 49003770071` (workflow_dispatch, heavy=true): integration (1), (2), (3), perf, stress (1) and (2), acceptance, static, static-windows, security, embed, viewer-graph, visual x4, report, gallery, checks: all success (integration (1) rerun green; toc-loop, release-check, tag-release, pages, release skipped as on any branch). `gh pr checks 697`: checks, static, static-windows, security, visual x4, embed, viewer-graph, visual-scope, report pass; the rest skipping. Head on the forge: f117d09feac0ac52038e14faec3e2526b6c57521 (`gh pr view 697` headRefOid).
+8. PR body as posted (`gh pr view 697`) against the diff (git diff --stat origin/main...HEAD, 28 files): deliverables, changes list, tests, glossary, requirements, REVIEW-223, changelog, package.json and test_workflows.py match; the previous Wording lines on the figure (3,973), the test-plan figure (1,628 of 1,628) and "they fail on the previous code" are applied; boxes checked have proof (claims 1-7; Review: notes `r3 approved at 834162f, committed as f117d09`). The `**UNVERIFIED:**` perf-campaign gap is declared in Known gaps. No STALE mark. Internal references sit in the folded section only.
 9. Not run by me: E5 (`just perf-campaign`), visual and real-input scenarios (CI), `just check` (Driver's pre-push note).
 
 ## Verdict
 
-NOT VERIFIED: claim 7, the heavy run at the head is red on integration (1) and not shown unrelated.
+VERIFIED (second pass, f117d09: heavy run green, PR checks green, description matches the diff).
 
 ## Wording
 
-Wording: Summary: "Elements restyled by a content patch of one paragraph of the generated review document (3,983 elements)" -> "(3,973 elements)" (the content-patch diagnostic prints 3973; 3,983 is the comment-save case)
-Wording: Changes: "(they fail on the previous code)" in Test plan names `previewStylesGutter.test.ts` and `commentRestyle.test.ts`: both fail on the base only in the cases changed (T28, the edit mode on patch case); say so or leave as is.
-Wording: Test plan: "43 of 43 in the last run, 98 of 98 and 33 of 33 over the page test files in the first" -> "1,628 of 1,628 over the page test files at the head" (the only figure proven here)
-Wording: Internal references: the changelog line holds "CR-604 keep-edit-mode-restyle-small-on-a-live-u" outside Internal references -> "(PR #697)" (the spec asked to name the CR and the PR; the branch-name fragment is cut mid-word)
+Wording: Changelog (CHANGELOG.md line): "CR-604 keep-edit-mode-restyle-small-on-a-live-u" -> "(PR #697)" (left on purpose by the Driver: guideline format, no round left)

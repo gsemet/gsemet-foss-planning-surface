@@ -38,12 +38,12 @@ Grade: 2. Shared page runtime and stylesheet (VS Code webview and web host); a r
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test/page/insertHoverInChromium.test.ts` (SwRS-MDOKFSTUDIO-BLOCK-290), `test/page/runtimeTableHandlesKept.test.ts` (SwRS-MDOKFSTUDIO-TABLE-127), `test/core/preview/blockReq.requirements.test.ts` (BLOCK-290, BLOCK-087, BLOCK-109), `test/core/preview/previewStylesGutter.test.ts`, `test/page/commentRestyle.test.ts`
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` (17 steps pass); the Chromium page tests pass (1,628 of 1,628 over the page test files at the head)
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): `test/page/insertHoverInChromium.test.ts` (SwRS-MDOKFSTUDIO-BLOCK-290), `test/page/runtimeTableHandlesKept.test.ts` (SwRS-MDOKFSTUDIO-TABLE-127), `test/core/preview/blockReq.requirements.test.ts` (BLOCK-290, BLOCK-087, BLOCK-109), `test/core/preview/previewStylesGutter.test.ts`, `test/page/commentRestyle.test.ts`
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates: `just check` (17 steps pass); the Chromium page tests pass (1,628 of 1,628 over the page test files at the head)
+- [x] Review: approved at 834162f (r2, r3)
+- [x] CI green at f117d09 (visual jobs, static, security, embed; heavy run green after a rerun of one flaky job)
 
 ## Autonomous decisions
 
