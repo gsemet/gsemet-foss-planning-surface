@@ -63,6 +63,12 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
 - [ ] Review
 - [ ] CI green
 
+## Autonomous decisions
+
+- Delete and create take the update path only where equality with a render can be shown; anything
+  else renders as before, to keep the page identical to a render.
+- The page refuses an update while a block editor is open, and the host then renders.
+
 ## Known gaps
 
 - At 500 kB the 500 ms target may not be met by this change alone: the placement check of a create
