@@ -48,9 +48,9 @@ Shared code: the settings registry and `package.json` manifest, the `SettingScop
 - [x] New or changed tests (they fail on the previous code): unit, session, manifest and runner tests, plus a real-window scenario `restricted-settings`
 - [x] Requirements: SwRS updated or added (new TRUST-102 and DIAG-145), markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `34b9470`: `just check` pass (unit 6785 pass, 0 fail), `just requirements-ids-check origin/main` pass; the test canary values are built at run time so the security scan does not read them as credentials
-- [x] Review: approved at `1113244` (round 4 inspector; rounds 1-3 carried from `f117d09`)
-- [x] CI green: `gh pr checks 700` at `1113244`, `security`, `static`, `static-windows`, `visual` 1-4, `embed`, `viewer-graph` pass; the real-window jobs are skipped on a pull request
+- [x] Local gates at `1096d32`: `just check` pass (unit 6785 pass, 0 fail), `just requirements-ids-check origin/main` pass; the test canary values are built at run time so the security scan does not read them as credentials
+- [x] Review: approved at `1096d32` (round 5 inspector and conflict-move inspector; rounds 1-4 carried)
+- [x] CI green: `gh pr checks 700` at `1096d32`, `security`, `static`, `static-windows`, `visual` 1-4, `embed`, `viewer-graph` pass; heavy run 49019669827 at `1096d32` (integration 1-3, acceptance, perf, stress) pass
 
 ## Known gaps
 
