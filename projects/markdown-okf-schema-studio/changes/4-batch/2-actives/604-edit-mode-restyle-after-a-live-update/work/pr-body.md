@@ -17,7 +17,7 @@ flowchart LR
   T -->|new or changed table| N[new handles]
 ```
 
-Elements restyled by a content patch of one paragraph of the generated review document (3,983 elements) in Chromium, edit mode on: 1,840 on the base, 359 at the head (3 with edit mode off). 285 of 285 handles and 112 of 115 bars are kept by the patch at the head, 0 handles before.
+Elements restyled by a content patch of one paragraph of the generated review document (3,973 elements) in Chromium, edit mode on: 1,840 on the base, 359 at the head (3 with edit mode off). 285 of 285 handles and 112 of 115 bars are kept by the patch at the head, 0 handles before.
 
 ## Changes
 
@@ -41,7 +41,7 @@ Grade: 2. Shared page runtime and stylesheet (VS Code webview and web host); a r
 - [ ] New or changed tests (they fail on the previous code): `test/page/insertHoverInChromium.test.ts` (SwRS-MDOKFSTUDIO-BLOCK-290), `test/page/runtimeTableHandlesKept.test.ts` (SwRS-MDOKFSTUDIO-TABLE-127), `test/core/preview/blockReq.requirements.test.ts` (BLOCK-290, BLOCK-087, BLOCK-109), `test/core/preview/previewStylesGutter.test.ts`, `test/page/commentRestyle.test.ts`
 - [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` (17 steps pass); the changed Chromium page tests pass (43 of 43 in the last run, 98 of 98 and 33 of 33 over the page test files in the first)
+- [ ] Local gates: `just check` (17 steps pass); the Chromium page tests pass (1,628 of 1,628 over the page test files at the head)
 - [ ] Review
 - [ ] CI green
 
