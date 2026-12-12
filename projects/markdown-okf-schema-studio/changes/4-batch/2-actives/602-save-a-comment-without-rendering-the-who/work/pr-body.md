@@ -66,9 +66,9 @@ host. A change that is not provably thread-only, an undo, a hidden panel or
       equivalence with a render, page refusal, protocol, web host, restyle limit.
 - [x] Requirements: SwRS added and updated, `just requirements-update`.
 - [x] Changelog: line under `## Unreleased`, with the pull request number and the figures.
-- [ ] Local gates: `just check` passed at the round 4 head.
-- [ ] Review
-- [ ] CI green
+- [x] Local gates: `just check` passed on the round 4 tree (cef236c).
+- [x] Review: inspector approved round 4, committed as cef236c
+- [x] CI green at cef236c
 
 ## Autonomous decisions
 
