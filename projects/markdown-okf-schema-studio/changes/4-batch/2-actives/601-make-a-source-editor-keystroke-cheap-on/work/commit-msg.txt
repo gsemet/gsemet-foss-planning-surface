@@ -1,8 +1,7 @@
-perf: plan the preview patch without parsing the page again
+perf: keep the page description across a nonce change
 
-Typing in the source editor of a large document is quicker to show in
-the preview: the page is no longer parsed again, with source locations,
-to decide whether it can be patched, and math no longer makes the page
-go through a second parse and serialisation.
+Typing in the source editor of a large document with a diagram engine
+no longer makes the host parse the whole page again on each keystroke:
+the preview patch is planned from what the page builder already knows.
 
 Assisted-by: Claude:Sonnet-5.5
