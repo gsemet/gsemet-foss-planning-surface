@@ -53,8 +53,9 @@ Fixes #413
 - 41 bundled packages ship no licence file: `THIRD-PARTY-NOTICES.md` then gives their SPDX id,
   author and repository, and the build still fails when a package declares none.
 - Scenario 3 tolerates the inline-style violations (`style-src`) of the Mermaid and PlantUML engines in the
-  sandboxed frame (13 lines in the `embed` job's console log) and
-  fails on any other violation (including `script-src`).
+  sandboxed frame (13 violations, each logged twice, in the `embed` job's console log) and
+  fails on any other violation (including `script-src`), but the schema validator's `script-src` eval one (see
+  Known gaps) and the frame's `unload` permissions-policy message.
 - Two `.gitleaks.toml` allowances cover false `generic-api-key` findings in the vendored PlantUML and
   Mermaid chunks of the package.
 
@@ -84,10 +85,10 @@ them.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `test/embed/` (14 scenarios),
+- [x] New or changed tests (they fail on the previous code): the `embed` job (19 tests, 18 pass, 1 todo) and the build tests pass at 197c7f4; `test/embed/` (14 scenarios),
       `test/build/test_release.py`, `test_workflows.py`, `test_embed_workflow.py`, the gitleaks tests
-- [ ] Requirements: SwRS LIFE-212 to LIFE-217 added, markers in code and tests, `just requirements-update` clean
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Requirements: SwRS LIFE-212 to LIFE-217 added, markers in code and tests, `just requirements-update` clean
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
 - [x] Local gates: `just check` passed before the push at 197c7f4; the PR's CI runs the rest
 - [x] Review: inspector approved the round 4 diff at 6d9fe504, committed as 197c7f4
 - [x] CI green: every job that runs on a pull request passes at 197c7f4

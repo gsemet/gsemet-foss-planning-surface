@@ -79,15 +79,29 @@ Spec scenario 3: "no CSP violation in the console (this is the proof that no eng
 - `just requirements-update` clean and `just check` (CI `static` and the Driver's pre-push note).
 - The spec's VSIX evidence compares file lists only outside `out/`; a built VSIX was not compared.
 
+## Description pass (short, at 197c7f40, body read with `gh pr view 689 --json body,headRefOid`: headRefOid 197c7f40c60825c5956a65e61d8a83cb9ad4c317)
+
+Earlier failed claims F1 and F2 (section 6) concerned the description only; no code moved since (`git rev-parse HEAD` = 197c7f40...).
+
+- F1 fixed: body says "package `.tgz` 10.1 MB (9.6 MiB; `docs/embed/README.md` gives it as 9.6 MB)". `size.json` tgz.raw = 10057269: /1e6 = 10.06 -> 10.1 MB; /1048576 = 9.59 -> 9.6 MiB. README line 163 (`| Package, .tgz | 9.6 MB | 9.6 MB |`) read at the head: the body's statement about the doc is true. Host 4.1 MB (776 kB) and worker 4.2 MB (759 kB) already matched (section 6).
+- F2 fixed: body now has an Autonomous decision (scenario 3 tolerates `style-src` violations of Mermaid and PlantUML in the frame) and a Known gap naming 13 inline-style violations, the SwRS LIFE-215 text and `docs/embed/README.md` not mentioning them. Proof: artifact `embed/logs/03-full-document.console.log` (CI run 48910311748 at 197c7f40): 13 lines `Applying inline style violates ... style-src` (lines 6-11, 18-24) and 13 `securitypolicyviolation style-src-attr/elem inline` lines (12-17, 25-31); `unexpectedProblems` in `test/embed/sampleHarness.ts` drops every `style-src` directive line; `test/embed/rendering.test.ts` line 72-74 tolerates only those plus the Ajv eval lines. The README grep for `style-src`/inline: only the policy string at line 121, no mention of the violations: the body's "neither ... mentions them yet" is true.
+- Review box: `chantier log CR-597`: `r4 inspector approved at 6d9fe504`, `r4 approved at 6d9fe504, committed as 197c7f40` (01:00:01Z, 01:00:11Z): the box text is proved.
+- Local gates box: log `before first push at 197c7f4: just check: pass` (01:04:06Z). CI box: `gh pr checks 689` at 197c7f4, section 1 (all PR jobs pass, others skipped by design).
+- `Fixes #413`: the ticket is present. Body renders (headings, lists, details block); no image. Deliverables and Changes match the diff read in section 4. Known gaps carry the `**UNVERIFIED:**` Ajv claim; the release run is not claimed anywhere in the body beyond "The release workflow builds ... and attaches" (Deliverables), proved by the diff and test, run itself unverified (section 4).
+- Decisions: no packageEntry.ts, one d.ts, 41 packages without licence, gitleaks allowances, scenario 3 tolerance: all in the diff, none invented.
+
+Result: every stated fact is proved by this file or the forge; no gap is left out; the two fixes are accurate.
+
 ## Wording
 
-Wording: Impacts: "package `.tgz` 9.8 MB" -> "package `.tgz` 10.1 MB"
-Wording: Test plan: "- [ ] Local gates: None: the PR's CI is the pre-push gate" -> "- [x] Local gates: `just check` passed before the push at 197c7f4; the PR's CI runs the rest"
-Wording: Test plan: "- [ ] New or changed tests (they fail on the previous code): ..." -> checked, the `embed` job and the build tests pass at 197c7f40 (proof: sections 1 and 4)
-Wording: Test plan: "- [ ] CI green" -> "- [x] CI green" (all jobs pass at 197c7f40, section 1)
-Wording: Summary: "under the desktop application's CSP and without CORS" -> "under the desktop application's content security policy (CSP) and without cross-origin resource sharing (CORS) headers"
-Wording: docs/embed/README.md: "| Package, `.tgz` | 9.6 MB | 9.6 MB |" -> state the unit (MiB, 1024 bytes) or use the decimal figures of the PR (10.1 MB)
+Wording: Autonomous decisions: "13 lines in the `embed` job's console log" -> "13 violations, each logged twice, in the `embed` job's console log" (the log holds 26 lines with `style-src`)
+Wording: Autonomous decisions: "fails on any other violation (including `script-src`)" -> "fails on any other violation (including `script-src`), but the schema validator's `script-src` eval one (see Known gaps) and the frame's `unload` permissions-policy message" (rendering.test.ts line 17 AJV_EVAL, sampleHarness.ts line 317)
+Wording: Test plan: "- [ ] New or changed tests (they fail on the previous code): ..." -> checked; proof: the `embed` job (19 tests, 18 pass, 1 todo) and 383 build tests at 197c7f40 (sections 1 and 4)
+Wording: Test plan: "- [ ] Requirements: SwRS LIFE-212 to LIFE-217 added ..." -> checked for the six SwRS and markers (section 4); `just requirements-update` clean is the CI `static` job's proof
+Wording: Test plan: "- [ ] Changelog: ..." -> checked; the CHANGELOG line names `PR #689, issue #413` (section 4)
+Wording: Impacts: "No visual change." -> keep (VSIX file list identical to the base outside `out/`, section 4)
+Wording: docs/embed/README.md: "| Package, `.tgz` | 9.6 MB | 9.6 MB |" -> state the unit (MiB, 1024 bytes) or the decimal figure (10.1 MB)
 
 ## Verdict
 
-NOT VERIFIED
+VERIFIED
