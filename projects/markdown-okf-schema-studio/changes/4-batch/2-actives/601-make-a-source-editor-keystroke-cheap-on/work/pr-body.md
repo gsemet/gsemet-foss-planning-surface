@@ -45,7 +45,7 @@ Grade: 2. The page builder and the patch planner are shared by every host, so a 
 - [ ] New or changed tests (they fail on the previous code): planner against the analysis on pairs of pages, and a session test counting parses with the in-memory host.
 - [ ] Requirements: SwRS-MDOKFSTUDIO-LIFE-069 rewritten, markers moved, `just requirements-update`.
 - [ ] Changelog: one line under `## Unreleased` (figures to fill in once measured).
-- [ ] Local gates at `bccc889`: `just check` pass (a first run failed one unrelated screenshot test of the requirements viewer; the rerun passed)
+- [ ] Local gates at `e3fcc3c`: `just check` pass (at the previous head `bccc889` a first run failed one unrelated screenshot test of the requirements viewer; the rerun passed)
 - [ ] Review
 - [ ] CI green
 
