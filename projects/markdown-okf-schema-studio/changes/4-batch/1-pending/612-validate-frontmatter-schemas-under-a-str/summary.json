@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Validate frontmatter schemas under a strict CSP in the embed",
+  "summary": "Spec final after critic: waits for CR-609 (after 606, 609; before 611). Proof first: parity corpus + eval-free run on @cfworker/json-schema alone, stop on any difference. Keeps CR-606 pattern bound; vendored BSD 2020-12 meta-schema; ajv out of bundles, drops CR-609 ajv entry. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6348def55551f7493a5e7be0261ee54a705b567f153727c30c30d8ef213efc83",
+    "02-answers.md": "34c0da34b137110229756fdebe9e83f612a0c6e4ef828c19a37322dc9de8e6df",
+    "03-change-spec.md": "b8f00e50e740a504169c27aba784c01439d0be9803f763efa2352d9ee1911afa",
+    "intake/request.md": "6ed2f977ea877fd14331f88db8b8dd7ed68650a237280d5b863284542dafbc99"
+  },
+  "summarized": "2026-12-12T00:23:24Z"
+}
