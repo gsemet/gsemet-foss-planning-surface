@@ -1,0 +1,1 @@
+- [chantier] The release brief's worktree sat on the old release branch after the merge, so the notes script had to run from the main checkout at the tag: `release go`/publication could name the checkout holding the tagged tree.
