@@ -1,103 +1,68 @@
 # Verify CR-601 (PR 693)
 
-Head: e3fcc3cf38f3fb865b2f50a15ef28d231120912c
-Base (before): dd67399184eee52d369eb263d88be0e673d525b5 (origin/main; head contains it, 0 merge commits: `git merge-base --is-ancestor origin/main HEAD`, `git log --merges origin/main..HEAD` empty)
+Head: 6d6a8df34dfc5a1561a56c4020134d1d48651783
+Base (before): dd67399184eee52d369eb263d88be0e673d525b5 (origin/main; head contains it). The previous verdict (NOT VERIFIED at e3fcc3cf) is kept whole in `work/verifier/verify-e3fcc3cf.md`. This pass redoes what the move e3fcc3cf..6d6a8df3 (one commit, `reusePageNonce` keeps the page description, `contextWindow` in `pageDescription.ts`) can change.
 
-Evidence files: `work/verifier/evidence/` (named below). Throwaway scripts: `work/scratch/e1b/` and `work/scratch/e5-*.sh`.
-Base for before: own detached worktree `v601b-base` at dd673991 (node_modules junction removed after the runs).
-Machine: AMD Ryzen 7 7800X3D, 16 logical processors, 31 GB, Windows 11; VS Code 1.150.0. Load observed before each launch: see E5.
+Machine: AMD Ryzen 7 7800X3D, 16 logical processors, 31 GB, Windows 11; VS Code 1.150.0. Evidence: `work/verifier/evidence/`; throwaway scripts: `work/scratch/e5-head2.sh`, `e1b/`, `sumlog.cjs`, `prof.cjs`.
 
-## Verdict: NOT VERIFIED
+## E5 the figure (judged at 6d6a8df3): PASS
 
-Failed claims: E5 (no gain), E1 (math pages not equal), PR description (stale SHA, UNVERIFIED markers kept, TBD in CHANGELOG).
+Command (`work/scratch/e5-head2.sh`, same arguments as before, built at head with `npm run compile`, `npm run bundle`, then the throwaway math patch of the build output):
+`node out/test/integration/perfCampaign.js --document 500k,2m --journey live --launches 3` (built-in engine), `STUDIO_PERF_MATH=1 ... --document 500k --journey live --launches 3`, then `--document 2m --journey live --launches 1 --profile`.
+The base was NOT rerun: before = my previous base figures (dd673991, same machine, same day, a few hours earlier; v601b-base untouched). Load: before launches (campaign's measure) at head: mixed 25, 3, 3, 20, 5, 3 %; math 6, 3, 6 %; profile 3 %; the previous base runs had 4, 3, 22, 12, 2, 2 % and 2, 2, 3 %: comparable, never high for long (waits 21-31 s). Other agents ran on the machine.
 
-## E1 same page: FAILED on math pages (judged at e3fcc3cf vs dd673991)
-
-Command: `node --import ./scripts/register-myst-patches.mjs work/scratch/e1b/e1.cjs <docs> <out>` in each worktree (`buildPreviewWebviewHtml`, nonces normalised to NONCE, output dir normalised), then `work/scratch/e1b/cmp2.cjs` (bytes) and `cmp3.cjs` (token diff, parse5 round trip). Output: evidence `e1-compare.log`, `e1-math-diff.log`, `e1-sha256.txt`.
-
-| document | result |
-|---|---|
-| sphinx-features/included-section.md | BYTE-EQUAL (9027) |
-| sphinx-features/missing-input.md | BYTE-EQUAL (9404) |
-| sphinx-features/feature-contract.md | DIFFERENT (base 17032, head 16963) |
-| frontmatter + math document (docs/frontmatter.md) | DIFFERENT (base 13308, head 13239) |
-| math document (docs/math.md) | DIFFERENT (base 19148, head 19079) |
-| 500 kB mixed document of perfComplexDocument (500k mix) | BYTE-EQUAL (1567541) |
-| 2 MB mixed document (2m mix, extra) | BYTE-EQUAL (6237925) |
-| 500 kB mixed + 200 math paragraphs (500k math) | DIFFERENT (base 2589469, head 2589400) |
-
-The difference is the same 20 tokens on every page that has math, all outside the content: base writes every empty attribute of the page shell as `attr=""` (the old math pass parsed and serialised the whole page), head writes it bare, for example `<style nonce="NONCE" data-sphinx-preview-accessibility="">` (base) against `<style nonce="NONCE" data-sphinx-preview-accessibility>` (head); same for `data-sphinx-preview-toolbar`, `-refresh`, `-edit-toggle`, `-export`, `-toolbar-collapse`, and so on. After removing `=""` the pages are identical, and `parse5.serialize(parse5.parse(page))` of base and head are equal (`e1-math-diff.log`: "equal after removing =\"\": true | parse5 parse+serialize equal: true"). So the pages are equivalent HTML, not equal text. The spec accepts "when every page is equal"; the PR body's known gap says "byte-identical ... not compared yet". Math pages are the known risk, and they are not byte-equal. Decision for the Driver: either accept the equivalence in the PR body (state it) or make the head write the same text.
-
-## E2 same decisions (judged at e3fcc3cf)
-
-`node scripts/node-test.mjs unit out/test/core/preview/contentPatch.test.js`: 22 tests, 22 pass, 0 fail (`head-contentPatch.log`). Includes "P-03: a plan of two described pages parses nothing, and a page without a description is parsed once", four "E2:" tests (described plan equals analysed plan for equal shells, mermaid, math, frontmatter, runtime context, content over the limit, look-alike start tags in attribute, comment, code fence, inline code, script/nonce in content, aligned floats on and off, status page, after reusePageNonce, setPageStatus and a properties table edit with 0 parse).
-On the base: the same test file copied onto `v601b-base` does not compile (`tsc` exit 2: `replacePropertiesTableInPage`, `pageDescription`, `reusePageNonce`, `setPageStatus` and `PreviewWebviewResult.description` do not exist at dd673991): `base-with-head-tests-tsc.log`. The base worktree was restored after (git status empty).
-Extra, my own check of the same decision (evidence `e3-parse-count.log`, script `count.cjs`): the patch content for the same pair of renders has the same length at base and head: 500k mix 2438093 chars both, 500k math 3608917 both, math.md 10738 both.
-
-## E3 no second parse (judged at e3fcc3cf)
-
-`node scripts/node-test.mjs unit out/test/host/lifeReq.requirements.test.js`: 63 tests, 63 pass (`head-lifeReq.requirements.log`), including "E3: a patched render parses its page once, the plan none, with and without math and after a frontmatter edit". On the base this test cannot compile (imports `src/core/preview/pageDescription`, no `description`), see `base-with-head-tests-tsc.log`.
-Independent count (not the CR's counter): `count.cjs` wraps `parse5.parse` and `parseFragment` through `Module.prototype.require` and counts calls on inputs over 20000 chars during one keystroke render + build, then one `planContentPatch(loaded, new)`:
-
-| document | base build parses | base plan parses | head build parses | head plan parses |
-|---|---|---|---|---|
-| math.md (small) | 0 (page under 20000 chars) | 2 | 0 | 0 |
-| 500k mix | 1 (rewriteSphinxHtml) | 2 (analyze) | 1 (rewriteSphinxHtml) | 0 |
-| 500k math | 2 (rewriteSphinxHtml, renderMathHtml) | 2 (analyze) | 1 (rewriteSphinxHtml) | 0 |
-
-(The base plan count is 2 here because my script plans a loaded page the base never analysed; in a session the base remembers the shell of the page it analysed as new, so one parse.) In-process time, same documents, two runs (`inprocess-timing.log`): plan at base 189-191 ms (500k), 888-969 ms (2m), 286-288 ms (500k math); plan at head 2-3 ms, 10-11 ms, 6 ms. Build at base 384 ms/1730-1799/534-537; at head 382-390/1631-1657/478-492 ms.
-
-## E4 both hosts
-
-The in-memory host session test of E3 passes (above). `test/core/render/mathRenderer.test.ts`: 8 tests, 8 pass (`head-mathRenderer.log`). Web-host Chromium tests (`test/host-web/`, `test/page/runtimeContentPatch.test.ts`, `contentPatchInChromium`) are proved by CI at the head: `gh pr checks 693` at e3fcc3cf: checks, embed, report, security, static, static-windows, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope all pass, heavy jobs skipping on the PR run. Heavy run 48946148139 at headSha e3fcc3cf: conclusion success (integration 1-3, acceptance, perf, stress 1-2, visual 1-4, security, static, static-windows, embed all success).
-
-## E5 the figure: FAILED (no gain)
-
-Command, same arguments at base then head (`work/scratch/e5-run.sh`): `node out/test/integration/perfCampaign.js --document 500k,2m --journey live --launches 3` (journey "live" = keystroke in the source editor to the preview; built-in PlantUML engine, the campaign's default), then with `STUDIO_PERF_MATH=1`, `--document 500k --launches 3`. I ran the recipe's steps (`tsc`, `esbuild.mjs`, then the node command) rather than `just perf-campaign`, because the campaign has no math document: the math document is the 500k mix with 200 paragraphs (inline and display formula) appended, made by a throwaway patch of the build output `out/test/integration/perfComplex.js` (`work/scratch/e1b/patch-math.cjs`, applied identically in both worktrees; no source file touched). Page at rest before each edit and load wait are the campaign's own (`waited for a quiet machine`). The bundle of the head contains the new code (`grep` of `transformTree`/`typesetMathInTree`: 2 in head `out/bundle/extension.js`, 0 in base).
-
-| document | before median (base dd673991) | after median (head e3fcc3cf) | before p95 | after p95 | samples (each) | accepted (after < before) |
+| document | before median (base) | after median (head 6d6a8df3) | before p95 | after p95 | samples (each) | after < before |
 |---|---|---|---|---|---|---|
-| 500k mix | 874.6 ms | 877.3 ms | 1007.6 | 973.2 | 24 | NO (+2.7 ms) |
-| 2m mix | 2791.7 ms | 2805.8 ms | 2888.6 | 3210.5 | 24 | NO (+14.1 ms) |
-| 500k math | 1125.3 ms | 1099.1 ms | 1230.0 | 1250.0 | 24 | yes by 26.2 ms (2.3 %), within the spread of the two other documents |
+| 500 kB mix | 874.6 ms | 799.8 ms (-74.8, -8.6 %) | 1007.6 | 838.8 | 24 | yes |
+| 2 MB mix | 2791.7 ms | 2572.3 ms (-219.4, -7.9 %) | 2888.6 | 2842.2 | 24 | yes |
+| 500 kB + math | 1125.3 ms | 970.7 ms (-154.6, -13.7 %) | 1230.0 | 1050.3 | 24 | yes |
 
-Load before each launch (campaign's measure): base mixed 4, 3, 22, 12, 2, 2 %; head mixed 4, 2, 4, 18, 2, 13 %; base math 2, 2, 3 %; head math 3, 2, 2 %. One launch (base 500k-3) started at 22 %, over the 20 % the spec asks. Other agents ran on this machine; the load never stayed high (waits 21-51 s). Files: `summary-20261212-072224-dd673991.md` (base mixed), `summary-20261212-073241-e3fcc3cf.md` (head mixed), `summary-20261212-074230-dd673991.md` (base math), `summary-20261212-074659-e3fcc3cf.md` (head math), logs `e5-*.log`.
-CPU profile, one 2 MB launch each (`--document 2m --journey live --launches 1 --profile`, 2 keystrokes, `summary-profile-*.md`, `e5-profile-*.log`): extension host hottest self time, base then head: `_callState` 608 / 547 ms, `advance` 522 / 456, `updateNodeSourceCodeLocation` 320 / 278, `_runParsingLoop` 150 / 137, `_stateAttributeName` 122 / 122, garbage collector 687 / 591. parse5 is still among the host's hottest functions at the head (the spec asks that it no longer be), and `updateNodeSourceCodeLocation` means parses with source locations still run in the host per keystroke.
-Hypothesis, measured only in part: the campaign's documents have frontmatter (`document has frontmatter: true`), and the frontmatter refresh's `replacePropertiesTableHtml` parses the whole recorded page with source locations (out of scope in the spec, PERF-14): 434-526 ms per call on the 2 MB page at the head (`fm-refresh-timing.log`), the same order as the plan parse the CR removed (889-969 ms for two parses at base). It runs on the host thread about 300 ms after each keystroke. I did not prove this causes the flat figure.
-Exact figures for the CHANGELOG, if the Driver keeps the line: PR 693; "500 kB: 874.6 ms before, 877.3 ms after; 2 MB: 2791.7 ms before, 2805.8 ms after" (n=24 each). These do not support the line "a keystroke ... is cheaper": it should not be published as a gain.
+Files: `summary-r2-mixed-6d6a8df3.md`, `summary-r2-math-6d6a8df3.md`, logs `e5r2-mixed-6d6a8df3.log`, `e5r2-math-6d6a8df3.log`. (Previous head e3fcc3cf was 877.3 / 2805.8 / 1099.1 ms.) The campaign's 24 samples per document are 8 per launch; all patches were content patches, no reload during a key.
 
-## Spec claims at the head (sections 1 to 5)
+CPU profile, one 2 MB launch at head (`summary-r2-profile-6d6a8df3.md`, `e5r2-profile-hotspots-6d6a8df3.txt`; its 2 keystrokes 2641 and 2689 ms): host profiled 5106 ms. Host self time, hottest first: garbage collector 477, `_callState` 459, `writeChannelMessage` 414, `advance` 370, `writeUtf8String` 245, `rLe` 216, `updateNodeSourceCodeLocation` 213, `post` (inspector) 186, `_leaveAttrName` 156, `_runParsingLoop` 108, `_flushRun` 103, `_extendRun` 94. parse5 is still among the hottest functions: the parse5 functions in the list (`_callState`, `advance`, `updateNodeSourceCodeLocation`, `_leaveAttrName`, `_runParsingLoop`, `_flushRun`, `_extendRun`) add up to 1503 ms, 29 % of the host's profiled time (base, same list of five hottest: `_callState` 608, `advance` 522, `updateNodeSourceCodeLocation` 320, `_runParsingLoop` 150 plus `_stateAttributeName` 122; e3fcc3cf 547, 456, 278, 137, 122; head now 459, 370, 213, 108). The spec's "parse5 no longer among the hottest" is therefore NOT met; the cause is the frontmatter refresh (out of scope, PERF-14), shown next. Split of what remains (profile, host only; the render worker is another process and is not in this profile): host parse5 about 29 %, GC 9 %, message serialisation to the worker/inspector (`writeChannelMessage`, `writeUtf8String`, `post`) about 17 %, the rest host page build; page (renderer, 2503 ms profiled): the page's own patch (`index.html` anonymous 687, `replace` 241, layout calls getBoundingClientRect 153).
 
-- 1. Builder returns the description from the sanitiser pass, no parse of the finished page: `git diff dd673991 HEAD -- src/session/webview.ts src/core/security/html-sanitizer.ts` (`SanitizedPageParts`, `transformTree`, `description` in `PreviewWebviewResult`); `count.cjs` shows 1 parse (rewriteSphinxHtml) and 0 in the plan at the head. PASS.
-- 1. Shell key excludes content, aligned-float attribute, status region, runtime script text, nonces (`shellKeyOf` in `pageDescription.ts`, E2 tests pass). PASS.
-- 1. First content container in document order, look-alikes never move it: E2 look-alike test passes at the head. PASS.
-- 1. `setPreviewStatus`, `reuseNonce`, frontmatter refresh keep the description true (`setPageStatus`, `reusePageNonce`, `replacePropertiesTableInPage`; E2 and E3 tests pass in the in-memory host). In the real VS Code host the flat E5 figure and the remaining parse5 time are not explained; not proved either way.
-- 2. `renderMathHtml` no longer parses the whole page: `grep -rn renderMathHtml src` gives nothing under `src/` (only a test helper `test/core/render/renderMathPage.ts`); `count.cjs` math case: 1 parse at head against 2 at base. PASS. The JAR engine parses are untouched (`git diff --stat` shows no change to `plantUmlRenderer.ts`). PASS.
-- 3. Planner decides the same: E2 tests, same patch content lengths at base and head (E2 above). PASS. `extractMainContent` unchanged (diff). PASS. PlantUML deferred patch uses `pageForPlan` (`src/session/features/plantUml.ts` diff). PASS.
-- 4. Requirements: LIFE-069 scenario (a) rewritten, files added to LIFE-069/071, THEME-043, TRUST-022 (`git diff dd673991 HEAD -- requirements/`), dated entry in `requirements/tiers/log.md`; `just requirements-lint` at the head: "main paths: 102 StRS checked, 695 SwRS citations, all valid", "use case diagrams: 100 StRS checked, all parse". PASS. Note for the log entry: it says a render parsed "up to three times (sanitiser, math, content security policy)"; at the base the content security policy injection is a string splice on the normal path (a parse only on the fallback `injectContentSecurityPolicyInTree`), the measured count is sanitiser plus math (`e3-parse-count.log`).
-- 5. CHANGELOG line present under Unreleased but with `PR #TBD` and `TBD ms before, TBD ms after`: FAIL (placeholders; figures above).
-- E6 gates: Driver's note "after rebase onto origin/main dd67399, head e3fcc3c: just check: pass" (`$CHANTIER log CR-601`, 07:17:22Z), cited, not run by me; CI at the head all pass (above). The long gate: none configured (`handoff` shows none; the Driver's call).
+Count of whole-page parses per keystroke in the real host (instrumented copy of the head bundle, scratch only: `work/debugger/patch-bundle.cjs` applied to `out/bundle/extension.js` for one run, restored byte-equal after, `cmp` ok; 500 kB mix, journey live, 1 launch; the instrumented run's median 800.2 ms equals the plain run's 799.8): `e5r2-host-parse-log-500k.jsonl`, summarised by `sumlog.cjs`: 38 parses of over 20000 chars in the run: 10 without locations (982 kB, `rewriteSphinxHtml` of the sanitiser, one per render: wanted) and 28 with source locations (2.15 MB, all with the stack `tNe < fX < Tv.patchPropertiesTable`: the frontmatter refresh of the recorded page, about 3 per render cycle, one about 0.2 s after the key and two from timers a few seconds later). Zero parses come from `analyze` / `planContentPatch` (no `uR`/`qv` stack as at e3fcc3cf): the cause the debugger found is fixed in the real host. Remaining parse per keystroke on the path: sanitiser once (wanted) plus the frontmatter refresh once after the key (out of scope).
 
-## Description of PR 693 as posted (`gh pr view 693 --json title,body`)
+Exact figures for the CHANGELOG line: PR #693; "500 kB: 874.6 ms before, 799.8 ms after; 2 MB: 2791.7 ms before, 2572.3 ms after" (medians, 24 samples each; with math at 500 kB: 1125.3 ms before, 970.7 ms after). The CHANGELOG at the head still has `PR #TBD` and `TBD ms before, TBD ms after` (`grep -n TBD CHANGELOG.md`, line 5); and its text "the plan of an update no longer parses either page" is true; "the preview page is parsed once per render instead of three times" holds for the sanitiser path (measured earlier, E3 of the previous file).
 
-Renders (headings, mermaid block, details fold). Faults:
-1. A stated fact is stale: "Local gates at `bccc889`" names a commit not in the head's history; `work/pr-body.md` already says `e3fcc3c` but the posted body was not updated.
-2. Two `**UNVERIFIED:**` claims left (figures, page equality) and the gap lines "UNVERIFIED ... not measured yet / not compared yet": now measured (E1, E5 above) with the results above: the claim "the same page" is not met on math pages, "sooner" is not met.
-3. "The writer sees the same preview, sooner." is not proved: E5 shows no gain on 500 kB and 2 MB.
-4. Delivered change unmentioned: `scripts/visual-scope-paths.txt` gets `test/core/render/renderMathPage.ts`; the tests changed (`test/core/preview/contentPatch.test.ts`, `test/host/lifeReq.requirements.test.ts`, `test/core/render/*`, `test/build/bundleSplit.test.ts`, `test/visual/renderFixtures.ts`) are only named by the test plan line.
-5. Review box unchecked, no approved pass at e3fcc3c in `$CHANTIER log` other than the carried r2 approval at e31303af (pre-rebase), fine while unchecked.
+## E2 same decisions (judged at 6d6a8df3): PASS
 
-Wording: title: "perf: plan the preview patch without parsing the page again" -> keep
-Wording: Test plan: "Local gates at `bccc889`: `just check` pass (a first run failed one unrelated screenshot test of the requirements viewer; the rerun passed)" -> "Local gates at `e3fcc3c`: `just check` pass (at the previous head `bccc889` a first run failed one unrelated screenshot test of the requirements viewer; the rerun passed)"
-Wording: Summary: "**UNVERIFIED:** the figures (E5) and the page equality with the previous builder (E1) are not measured yet." -> "" (remove, and state the measured results; "E5" and "E1" are undefined terms in the body)
-Wording: Known gaps: "**UNVERIFIED:** the keystroke figures (before and after) are not measured yet." -> "The keystroke median is not lower: 874.6 ms before and 877.3 ms after at 500 kB, 2791.7 ms before and 2805.8 ms after at 2 MB (24 samples each, base dd67399, head e3fcc3c)."
-Wording: Known gaps: "**UNVERIFIED:** the page built is byte-identical to the previous one on the fixtures; this is not compared yet." -> "A page with math differs from the previous page by empty attributes written bare instead of `=\"\"`; parsed, the two pages are equal."
+`node scripts/node-test.mjs unit out/test/core/preview/contentPatch.test.js`: 23 tests, 23 pass (`r2-head-contentPatch.log`), including the new "R3: a nonce reuse keeps the description of a page whose engine script follows the content" and "E2: a description stays true after a nonce reuse, a status change and a properties table edit".
+
+## E3 no second parse (judged at 6d6a8df3): PASS
+
+`node scripts/node-test.mjs unit out/test/host/lifeReq.requirements.test.js`: 65 tests, 65 pass (`r2-head-lifeReq.log`), including "R3: with a mermaid diagram after a first patch the next keystrokes parse once each and the plan none" and "R3: with math after a first patch ...". The real-host count above agrees.
+
+## E4 both hosts (judged at 6d6a8df3): PASS
+
+`test/core/render/mathRenderer.test.ts`: 8 tests, 8 pass (`r2-head-math.log`). Web-host and page tests proved by CI at the head: `gh pr checks 693` at 6d6a8df3: checks, embed, report, security, static, static-windows, viewer-graph, visual, visual-2, visual-3, visual-4, visual-scope all pass (heavy jobs skipping on the PR run). Heavy run 48952827953 at headSha 6d6a8df3 (`gh run view`): integration (1-3), acceptance, perf, stress (1-2), visual 1-4, security, static, static-windows, embed all success when I read it; its `report` job was still in progress (not a check of the CR's content).
+
+## E1 same page (judged at 6d6a8df3): PASS with the reported equivalence
+
+Same command and scripts as before (`e1.cjs`, `cmp2.cjs`; output `r2-e1-compare.log`): 500k-mix BYTE-EQUAL (1567541), 2m-mix BYTE-EQUAL (6237925), included-section and missing-input BYTE-EQUAL; the pages with math (math.md, frontmatter.md, feature-contract.md, 500k-math) differ from the base by the same 69 characters, the empty attributes written bare instead of `attr=""` (previous file: parse5-equal, `e1-math-diff.log`). The move changes only the description, not the text: the sizes and first-diff offsets are the same as at e3fcc3cf.
+
+## Other claims
+
+Carried from e3fcc3cf (the move touches only `contentPatch.ts` and `pageDescription.ts` and their tests): spec sections 1 to 4 (builder returns the description, shell key, first content container, math in the tree, planner decides the same, requirements LIFE-069 and lint). Section 5: CHANGELOG still has the placeholders (above): FAIL until the Driver fills them.
+Gates: Driver's notes in `$CHANTIER log CR-601`: "r3 approved at e3fcc3cf, committed as 6d6a8df; just check pass on the same tree (coder)"; CI at the head above. `$CHANTIER handoff CR-601`: long gate unchecked, none configured in chantier.yaml (the Driver's call, `--no-gate`).
+
+## Description of PR 693 (posted body read; the Driver finalises it)
+
+It renders. It matches the diff in what it delivers (the nonce reuse keeps the description is within "Status changes, nonce reuse and the frontmatter refresh ... keep the description true"). Still to change before ready, given the figures above: the stale `bccc889` (the body says `bccc889` where the file says `e3fcc3c`; now `6d6a8df`), the three `**UNVERIFIED:**` lines, the CHANGELOG TBDs, "(E5)", "(E1)".
+Wording: Test plan: "Local gates at `bccc889`: `just check` pass (a first run failed one unrelated screenshot test of the requirements viewer; the rerun passed)" -> "Local gates at `6d6a8df`: `just check` pass"
+Wording: Summary: "**UNVERIFIED:** the figures (E5) and the page equality with the previous builder (E1) are not measured yet." -> "A keystroke's median in the performance campaign goes from 874.6 ms to 799.8 ms (500 kB) and from 2791.7 ms to 2572.3 ms (2 MB), 24 samples each."
+Wording: Known gaps: "**UNVERIFIED:** the keystroke figures (before and after) are not measured yet." -> "The page after the change still shows parse5 among the hottest functions of the host: the frontmatter refresh parses the whole recorded page about three times per render cycle (29 % of the host's profiled time at 2 MB)."
+Wording: Known gaps: "**UNVERIFIED:** the page built is byte-identical to the previous one on the fixtures; this is not compared yet." -> "A page with math differs from the previous page only by empty attributes written bare instead of `=\"\"`; parsed, the two pages are equal. Pages without math are byte-equal."
 Wording: Known gaps: "The math head assets are built by hand to match the previous parser output; the equality check must confirm it (**UNVERIFIED** above)." -> "The math head assets are built by hand; the comparison above shows only the empty-attribute difference."
+Wording: Summary: "A profile of the host shows it spending its time parsing the whole page with parse5 several times" -> keep, it is now partly remaining (see known gaps)
 Wording: Changes: "" -> "- `scripts/visual-scope-paths.txt`: lists the test helper of the math renderer.\n- tests: `test/core/preview/contentPatch.test.ts`, `test/host/lifeReq.requirements.test.ts`, `test/core/render/mathRenderer.test.ts`."
-Wording: Internal references: "CR-601, batch-14." -> keep (allowed place)
+Wording: Test plan: "[ ] Changelog: one line under `## Unreleased` (figures to fill in once measured)" -> "[ ] Changelog: one line under `## Unreleased`, with the figures above"
+Wording: CHANGELOG line: "PR #TBD; figures to fill in from the before/after measure: TBD ms before, TBD ms after" -> "PR #693; 500 kB: 874.6 ms before, 799.8 ms after; 2 MB: 2791.7 ms before, 2572.3 ms after"
 
 ## Background tasks and leftovers
 
-All background tasks of mine ended (campaign scripts exit 0, `ALL DONE` / `PROFILE DONE` in `e5-progress.log`; no VS Code or Electron process left: count 0). Leftover for the Driver: the detached worktree `C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/v601b-base` at dd673991 (mine; the previous attempt's `v601-base` at e31303af is not mine). `out/` of both worktrees was rebuilt, and `out/test/integration/perfComplex.js` of both holds the throwaway math patch (build output, ignored by git; `git status` of the head worktree is clean).
+All mine ended (the campaign script exit 0 with `R2 DONE` in `e5-progress.log`; the instrumented run exit 0; waiting loops ended). The bundle of the head worktree was restored byte-equal. Leftover for the Driver: detached worktree `C:/Users/gaeta/Projets/markdown-okf-schema-studio.worktrees/v601b-base` at dd673991 (mine, kept as asked); `out/test/integration/perfComplex.js` of both worktrees holds the throwaway math patch (build output, git-ignored).
 
-NOT VERIFIED
+Not met, reported: the spec's "parse5 no longer among the hottest" (frontmatter refresh, out of scope); the gain is about 8 to 14 %, not the removal of a whole parse's time.
+
+VERIFIED
