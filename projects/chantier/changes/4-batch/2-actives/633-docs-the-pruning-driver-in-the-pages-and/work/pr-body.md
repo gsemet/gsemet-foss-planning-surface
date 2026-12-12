@@ -35,7 +35,7 @@ Readers of the docs find the Pruning driver next to the other Drivers.
 - [ ] Evidence: no screenshot, the drawings are unchanged
 - [x] Review: approved (committed as `1bee9da`)
 - [x] Verified at `1bee9da`
-- [ ] CI green at `<sha7>`
+- [x] CI green at `1bee9da`
 
 </details>
 
