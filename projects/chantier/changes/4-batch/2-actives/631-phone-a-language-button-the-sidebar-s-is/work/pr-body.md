@@ -48,10 +48,10 @@ Phone users can switch language from any page.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code)
-- [x] Local gates at `5377c0b`: `just check-changed origin/main` pass; long gate `just scenario` pass
+- [x] Local gates: `just check-changed origin/main` pass (run on the same content before its commit); long gate `just scenario` pass at `5377c0b`
 - [x] Evidence: before at `bcf51c1`, after at `5377c0b`
 - [x] Review: approved at `bcf51c1` (committed as `5377c0b`)
-- [ ] Verified at `5377c0b`
+- [x] Verified at `5377c0b`
 - [x] CI green at `5377c0b`
 
 </details>

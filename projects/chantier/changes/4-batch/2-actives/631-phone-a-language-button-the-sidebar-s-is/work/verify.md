@@ -18,4 +18,13 @@ Wording: Test plan: "- [ ] Evidence: before at `<sha7>`, after at `<sha7>`" -> "
 Wording: Test plan: "- [ ] CI green at `<sha7>`" -> "- [x] CI green at `5377c0b`"
 Wording: Test plan: "- [ ] Local gates at `5377c0b`..." -> "- [x] Local gates at `5377c0b`..." (long gate pass in the log)
 
-NOT VERIFIED
+## Description pass at 5377c0b09683c8223eb25ce909a58d453fc298f7 (items 1-6 carried from the pass above, same SHA, code unchanged)
+
+Command: gh pr view 658 --json headRefOid,body -> headRefOid 5377c0b09683c8223eb25ce909a58d453fc298f7.
+7'. Label wording: body says "with the same label" as the desktop button and records "names the other language" under Autonomous decisions, matching probe-after.json (label "English" in en, "Francais" in fr, same as the desktop's). PASS.
+8'. Screenshots: body holds 4 user-attachments images (grep -c on body: 4), each fetched with an authenticated GET: 200 image/png (unauthenticated GET of one: 200). sha256 of the 4 downloads equal the 4 files in verifier/evidence (before-en c3a1e3c0, after-en bdc894c9, before-fr 273e97f2, after-fr f52e2160), which passed the look (no username, no home folder). Captions "before bcf51c1, after 5377c0b" match. PASS.
+9'. Stale UNVERIFIED gap: gone; Known gaps restates the click as proved on a 390px touch emulation at 5377c0b, not by the suite, and "not tried on a real phone". PASS.
+10. Test plan boxes: tests (coder/r1.md, structure test); local gates: check-changed pass recorded in work/coder/r1.md, long gate pass at 5377c0b (gate log 20261212-090628.log, driver gate event); evidence: before-after.md; review: Driver notes "r1 approved at bcf51c12, committed as 5377c0b0"; CI: 8 jobs pass noted; Verified box unchecked. PASS.
+Wording: Test plan: "Local gates at `5377c0b`: `just check-changed origin/main` pass" -> "Local gates: `just check-changed origin/main` pass (run on the same content before its commit); long gate `just scenario` pass at `5377c0b`"
+
+VERIFIED
