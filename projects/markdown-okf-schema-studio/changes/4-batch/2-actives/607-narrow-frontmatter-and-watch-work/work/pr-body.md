@@ -45,7 +45,7 @@ for (const folder of folders) sharedWatchers.acquire(folder, "*", handlers);
 
 Grade: 2
 
-The cache and the narrower watch sit on the path of every render and every file event, so a missing folder in the watched set would silently lose a refresh. The set is exactly what `concerns` answered before (the shown file, the stage dependencies, the linked targets, the PlantUML includes), the main sources (shown file, include, linked target, PlantUML include) have a test, and the frontmatter cache is forced fresh by every event that can change a result without a text edit. A `git revert` restores the previous behaviour.
+The cache and the narrower watch sit on the path of every render and every file event, and the edit lock fix on the path of every block edit, so a missing folder in the watched set would silently lose a refresh. The set is exactly what `concerns` answered before (the shown file, the stage dependencies, the linked targets, the PlantUML includes), the main sources (shown file, include, linked target, PlantUML include) have a test, and the frontmatter cache is forced fresh by every event that can change a result without a text edit. A `git revert` restores the previous behaviour.
 
 ## Autonomous decisions
 
@@ -65,13 +65,13 @@ The cache and the narrower watch sit on the path of every render and every file 
 
 ## Changes
 
-- `src/session/features/frontmatter.ts`, `src/session/features/rendering.ts`: the analysis without links is kept per document, revision and settings and used by both the render and the refresh; the link resolution is kept in the preview state and reused unless the link signature (`frontmatterLinkSignature`, `src/core/frontmatter/fileLinks.ts`) or the settings changed. A linked-target change, a save, a file-name index change, a click's link analysis and an explicit refresh force a fresh resolution.
+- `src/session/features/frontmatter.ts`, `src/session/features/rendering.ts`, `src/session/features/links.ts`, `src/session/features/plantUml.ts`: the analysis without links is kept per document, revision and settings and used by both the render and the refresh; the link resolution is kept in the preview state and reused unless the link signature (`frontmatterLinkSignature`, `src/core/frontmatter/fileLinks.ts`) or the settings changed. A linked-target change, a save, a file-name index change, a click's link analysis and an explicit refresh force a fresh resolution.
 - `src/session/dependencyWatch.ts` (new), `src/session/sessionFactory.ts`, `src/session/hostEvents.ts`, `src/session/previewManager.ts`, `src/session/previewSession.ts`: the `**/*` watch is replaced by one `*` watch per folder of the last good render's dependencies, the linked targets and the PlantUML includes, through the existing shared watchers; a host with `watch: false` creates none; an event outside the set is dropped before `invalidate()` and `realpath`.
 - `src/core/render/buildQueue.ts`, `src/core/render/plantUmlIncludes.ts`: expose the dependency list and the include paths the set is built from.
 - `src/session/sharedWatchers.ts`: the comment on the linked-target watches no longer says they ride on a recursive workspace watcher.
-- Requirements: LIFE-044, LIFE-143, DIAG-053, FMSCHEMA-043, FMSCHEMA-063 and FMSCHEMA-073 reworded, a new LIFE-218, markers moved with the code, an entry in the requirements log.
+- Requirements: LIFE-044, LIFE-143, DIAG-053, FMSCHEMA-043, FMSCHEMA-063, FMSCHEMA-073 and BLOCK-191 reworded, a new LIFE-218, markers moved with the code, an entry in the requirements log.
 - `src/core/state/editLock.ts`, `src/session/features/blockEdits.ts`: with links now shown resolved at once, the preview-editing step's wait returned before the page's first ready report, and that report released the edit lock just taken, so the next document change rendered once more; the report of a page that is not yet ready no longer releases a lock opened after the render it answers (`editLockReadyRace.test.ts`).
-- Tests: `frontmatterOnce.test.ts` and `dependencyWatch.test.ts` (new, with a fake watcher), and the existing tests that named `**/*` or called the changed functions.
+- Tests: `frontmatterOnce.test.ts`, `dependencyWatch.test.ts` (new, with a fake watcher) and `editLockReadyRace.test.ts` (new), a case added to `editLock.test.ts`, and the existing tests that named `**/*` or called the changed functions.
 
 ## Impacts
 
@@ -79,14 +79,14 @@ No visual change: the properties table and the preview are the same. Fewer analy
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `55b0cad`: `just check` pass (format, compile, requirements lint, boundaries, limits, unit, contracts, security)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `55b0cad`: `just check` pass (17 steps, before the push)
+- [x] Evidence: before at `500e902`, after at `fc42656`: the new session tests fail on the base and pass at the head
+- [x] Review: approved at `55b0cad`
+- [x] Verified at `fc42656`
+- [x] CI green at `fc42656`: pull request checks, and the heavy run at `55b0cad` (a changelog-only commit above it)
 
 </details>
 
