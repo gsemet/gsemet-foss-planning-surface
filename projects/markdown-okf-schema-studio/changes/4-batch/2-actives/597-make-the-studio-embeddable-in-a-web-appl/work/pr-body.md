@@ -40,13 +40,17 @@ Fixes #413
 - `examples/embed-vite/`, `scripts/embed-sample.mjs`, `test/embed/`, `just ci-embed`, the `embed` job
   of `ci.yml`, its place in `just preflight` (skipped on Windows), and the sample's lock file in
   `just dev`, `just update`, `just audit` and Dependabot.
+- `docs/embed/README.md` (install, API, modes, `files` contract, CSP, browsers, sizes), a README
+  line, the CHANGELOG line; new SwRS for the package and the `@tests_req` acceptance of the embedding
+  StRS moved to the sample's scenarios (`test/embed` joins the acceptance directories outside VS Code).
 - Release documentation: `CONTRIBUTING.md` ("How to Release") and the release-process guideline.
 
 ## Known gaps
 
 - **UNVERIFIED:** under the desktop CSP the front matter schema validation of the properties table
   fails (Ajv builds validators with `new Function`); the sample's scenario 3 records it as a todo
-  until the earlier part is fixed.
+  until the earlier part is fixed (a follow-up change will validate without `new Function`).
+  The documentation states this limit.
 
 ## Impacts
 
