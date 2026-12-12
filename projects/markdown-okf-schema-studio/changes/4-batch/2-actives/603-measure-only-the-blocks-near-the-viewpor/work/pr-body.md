@@ -40,12 +40,12 @@ Grade: 2. The scroll core is shared by scroll sync, the line marker, navigation 
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code): `runtimeBlockLayout.test.ts`, the Chromium tests `longPageInChromium.test.ts` (page and web host)
-- [ ] Requirements: SwRS-MDOKFSTUDIO-LIFE-119 updated, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one performance line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates: `just check` pass; `just requirements-update` leaves no diff; Chromium page and web host tests (17 of 17) pass
-- [ ] Review
-- [ ] CI green
+- [x] New or changed tests (they fail on the previous code): `runtimeBlockLayout.test.ts`, the Chromium tests `longPageInChromium.test.ts` (page and web host), verified at 5951d7e (6 of 11 unit tests fail on the previous code), carried to 67cd743 (changelog line only)
+- [x] Requirements: SwRS-MDOKFSTUDIO-LIFE-119 updated, markers in code and tests, `just requirements-update`
+- [x] Changelog: one performance line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at 5951d7e: `just check` pass; `just requirements-update` leaves no diff; Chromium page and web host tests (17 of 17) pass
+- [x] Review: approved at 5951d7e and, for the changelog line, at 67cd743
+- [x] CI green at 67cd743; heavy run (real VS Code groups) green at 5951d7e
 
 ## Known gaps
 
