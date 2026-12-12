@@ -71,6 +71,7 @@ The cache and the narrower watch sit on the path of every render and every file 
 - `src/session/sharedWatchers.ts`: the comment on the linked-target watches no longer says they ride on a recursive workspace watcher.
 - Requirements: LIFE-044, LIFE-143, DIAG-053, FMSCHEMA-043, FMSCHEMA-063, FMSCHEMA-073 and BLOCK-191 reworded, a new LIFE-218, markers moved with the code, an entry in the requirements log.
 - `src/core/state/editLock.ts`, `src/session/features/blockEdits.ts`: with links now shown resolved at once, the preview-editing step's wait returned before the page's first ready report, and that report released the edit lock just taken, so the next document change rendered once more; the report of a page that is not yet ready no longer releases a lock opened after the render it answers (`editLockReadyRace.test.ts`).
+- `src/session/features/frontmatter.ts`: the analysis key also carries the bundle root, the project root and where each setting came from, so a change of a link root cannot serve a stale analysis (`frontmatterOnce.test.ts`).
 - Tests: `frontmatterOnce.test.ts`, `dependencyWatch.test.ts` (new, with a fake watcher) and `editLockReadyRace.test.ts` (new), a case added to `editLock.test.ts`, and the existing tests that named `**/*` or called the changed functions.
 
 ## Impacts
@@ -82,11 +83,11 @@ No visual change: the properties table and the preview are the same. Fewer analy
 - [x] New or changed tests (they fail on the previous code)
 - [x] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
 - [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [x] Local gates at `55b0cad`: `just check` pass (17 steps, before the push)
-- [x] Evidence: before at `500e902`, after at `fc42656`: the new session tests fail on the base and pass at the head
-- [x] Review: approved at `55b0cad`
-- [x] Verified at `fc42656`
-- [x] CI green at `fc42656`: pull request checks, and the heavy run at `55b0cad` (a changelog-only commit above it)
+- [x] Local gates at `29a10d1`: `just check` pass (before the push)
+- [ ] Evidence: before at `500e902`, after at `29a10d1`: the new session tests fail on the base and pass at the head
+- [x] Review: approved at `b3a0ed6`, committed as `29a10d1`
+- [ ] Verified at `29a10d1`
+- [x] CI green at `29a10d1`: pull request checks; the heavy run (integration, acceptance) was green at `55b0cad` before the rebase on CR-605
 
 </details>
 
