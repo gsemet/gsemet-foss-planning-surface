@@ -45,11 +45,11 @@ Shared code: the settings registry and `package.json` manifest, the `SettingScop
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Requirements: SwRS updated or added, markers in code and tests, `just requirements-update`
-- [ ] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
-- [ ] Local gates at `<sha7>`:
-- [ ] Review
+- [x] New or changed tests (they fail on the previous code): unit, session, manifest and runner tests, plus a real-window scenario `restricted-settings`
+- [x] Requirements: SwRS updated or added (new TRUST-102 and DIAG-145), markers in code and tests, `just requirements-update`
+- [x] Changelog: one user-facing line under `## Unreleased` in `CHANGELOG.md`
+- [x] Local gates at `34b9470`: `just check` pass (unit 6785 pass, 0 fail), `just requirements-ids-check origin/main` pass
+- [ ] Review: approved at `34b9470` (carried from `f117d09`)
 - [ ] CI green
 
 ## Known gaps
