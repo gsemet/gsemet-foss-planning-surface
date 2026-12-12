@@ -1,0 +1,52 @@
+{
+ "phone_en": {
+  "lang_attr": "en",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "English"
+  },
+  "phone_btn": null,
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_fr_by_query": {
+  "lang_attr": "fr",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "Fran\u00e7ais"
+  },
+  "phone_btn": null,
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_query_fr": {
+  "lang_attr": "fr",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "Fran\u00e7ais"
+  },
+  "phone_btn": null,
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_no_query_after_choice": {
+  "lang_attr": "fr",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "Fran\u00e7ais"
+  },
+  "phone_btn": null,
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "desktop": {
+  "lang_attr": "en",
+  "sidebar_btn": {
+   "visible": true,
+   "text": "English"
+  },
+  "phone_btn": null,
+  "bnav_children": 10,
+  "h1": "Home"
+ }
+}

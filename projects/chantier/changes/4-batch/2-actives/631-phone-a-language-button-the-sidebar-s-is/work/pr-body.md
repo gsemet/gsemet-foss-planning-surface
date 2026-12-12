@@ -4,8 +4,17 @@ On a phone the board's sidebar is hidden, and the language switch lives at the f
 
 ## Deliverables
 
-- A language button at the end of the phone's top bar, shown wherever the sidebar is hidden (760px or less). It switches French and English exactly as the desktop button does and names the other language. It takes no slot of the bottom bar.
+- A language button at the end of the phone's top bar, shown wherever the sidebar is hidden (760px or less). It switches French and English exactly as the desktop button does, with the same label. It takes no slot of the bottom bar.
 - On a desktop nothing changes: one button only is visible per screen. The choice is kept as before, and `?lang=` still sets it.
+- Phone Home, English, before `bcf51c1`, after `5377c0b`:
+
+  ![phone, English, before](https://github.com/user-attachments/assets/e5633a87-d7b7-4e51-8cdd-093eb6fafdd6)
+  ![phone, English, after](https://github.com/user-attachments/assets/d703644e-2ddc-44de-a110-ebc6eda800d5)
+
+- Phone Home, French, before `bcf51c1`, after `5377c0b`:
+
+  ![phone, French, before](https://github.com/user-attachments/assets/3433f26e-f72a-412a-a8f4-ebef96e37645)
+  ![phone, French, after](https://github.com/user-attachments/assets/bdee1f3e-f11b-4fba-9dce-16028b54d419)
 
 ## Blast radius
 
@@ -13,12 +22,13 @@ Grade: 1. A markup line, a paint call and a few CSS lines in the web client; a p
 
 ## Autonomous decisions
 
+- The specification says the button names the other language; the desktop button, which this one must match exactly, shows the label of its own `lang.switch` word, so the phone's copy does the same.
 - The phone's button reuses the existing `lang.switch` words and the existing `data-lang` click delegation, so no new string and no new handler.
 
 ## Known gaps
 
 - Not tried on a real phone.
-- The suite has no browser harness: the test checks the shipped files' structure, not a click at 390px on a touch emulation. **UNVERIFIED:** the click itself, until the Verifier proves it.
+- The suite has no browser harness: the test checks the shipped files' structure, not a click at 390px on a touch emulation. The click is proved on a 390px touch emulation at `5377c0b`, but not by the suite.
 
 <details>
 <summary>Details</summary>
@@ -37,11 +47,11 @@ Phone users can switch language from any page.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `5377c0b`: `just check-changed origin/main` pass; long gate `just scenario` pass
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `5377c0b`: `just check-changed origin/main` pass; long gate `just scenario` pass
+- [x] Evidence: before at `bcf51c1`, after at `5377c0b`
+- [x] Review: approved at `bcf51c1` (committed as `5377c0b`)
+- [ ] Verified at `5377c0b`
+- [x] CI green at `5377c0b`
 
 </details>

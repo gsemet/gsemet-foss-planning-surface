@@ -1,0 +1,206 @@
+{
+ "phone_en": {
+  "lang_attr": "en",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "English"
+  },
+  "phone_btn": {
+   "visible": true,
+   "text": "English",
+   "last_child_of_phonebar": true,
+   "rect": {
+    "x": 216.0625,
+    "y": 14.5,
+    "width": 80.90625,
+    "height": 20,
+    "top": 14.5,
+    "right": 296.96875,
+    "bottom": 34.5,
+    "left": 216.0625
+   },
+   "phonebar_rect": {
+    "x": 12,
+    "y": 0,
+    "width": 284.96875,
+    "height": 49,
+    "top": 0,
+    "right": 296.96875,
+    "bottom": 49,
+    "left": 12
+   }
+  },
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_after_tap_1": {
+  "lang_attr": "fr",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "Fran\u00e7ais"
+  },
+  "phone_btn": {
+   "visible": true,
+   "text": "Fran\u00e7ais",
+   "last_child_of_phonebar": true,
+   "rect": {
+    "x": 179.15625,
+    "y": 14.5,
+    "width": 88.03125,
+    "height": 20,
+    "top": 14.5,
+    "right": 267.1875,
+    "bottom": 34.5,
+    "left": 179.15625
+   },
+   "phonebar_rect": {
+    "x": 12,
+    "y": 0,
+    "width": 255.1875,
+    "height": 49,
+    "top": 0,
+    "right": 267.1875,
+    "bottom": 49,
+    "left": 12
+   }
+  },
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_after_tap_2": {
+  "lang_attr": "en",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "English"
+  },
+  "phone_btn": {
+   "visible": true,
+   "text": "English",
+   "last_child_of_phonebar": true,
+   "rect": {
+    "x": 216.0625,
+    "y": 14.5,
+    "width": 80.90625,
+    "height": 20,
+    "top": 14.5,
+    "right": 296.96875,
+    "bottom": 34.5,
+    "left": 216.0625
+   },
+   "phonebar_rect": {
+    "x": 12,
+    "y": 0,
+    "width": 284.96875,
+    "height": 49,
+    "top": 0,
+    "right": 296.96875,
+    "bottom": 49,
+    "left": 12
+   }
+  },
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_query_fr": {
+  "lang_attr": "fr",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "Fran\u00e7ais"
+  },
+  "phone_btn": {
+   "visible": true,
+   "text": "Fran\u00e7ais",
+   "last_child_of_phonebar": true,
+   "rect": {
+    "x": 179.15625,
+    "y": 14.5,
+    "width": 88.03125,
+    "height": 20,
+    "top": 14.5,
+    "right": 267.1875,
+    "bottom": 34.5,
+    "left": 179.15625
+   },
+   "phonebar_rect": {
+    "x": 12,
+    "y": 0,
+    "width": 255.1875,
+    "height": 49,
+    "top": 0,
+    "right": 267.1875,
+    "bottom": 49,
+    "left": 12
+   }
+  },
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "phone_no_query_after_choice": {
+  "lang_attr": "fr",
+  "sidebar_btn": {
+   "visible": false,
+   "text": "Fran\u00e7ais"
+  },
+  "phone_btn": {
+   "visible": true,
+   "text": "Fran\u00e7ais",
+   "last_child_of_phonebar": true,
+   "rect": {
+    "x": 179.15625,
+    "y": 14.5,
+    "width": 88.03125,
+    "height": 20,
+    "top": 14.5,
+    "right": 267.1875,
+    "bottom": 34.5,
+    "left": 179.15625
+   },
+   "phonebar_rect": {
+    "x": 12,
+    "y": 0,
+    "width": 255.1875,
+    "height": 49,
+    "top": 0,
+    "right": 267.1875,
+    "bottom": 49,
+    "left": 12
+   }
+  },
+  "bnav_children": 10,
+  "h1": "Home"
+ },
+ "desktop": {
+  "lang_attr": "en",
+  "sidebar_btn": {
+   "visible": true,
+   "text": "English"
+  },
+  "phone_btn": {
+   "visible": false,
+   "text": "English",
+   "last_child_of_phonebar": true,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "phonebar_rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   }
+  },
+  "bnav_children": 10,
+  "h1": "Home"
+ }
+}
