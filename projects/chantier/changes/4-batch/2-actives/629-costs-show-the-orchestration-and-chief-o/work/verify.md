@@ -24,3 +24,10 @@ Wording: Test plan: "- [ ] Verified at `<sha7>`" -> "- [x] Verified at `9e78f69`
 No background task started by me remains (pytest runs ended, exit 0).
 
 VERIFIED
+
+Closing pass on the posted description (gh pr view 656 --json body), judged at 9e78f697d432225155032ffd461678d78a0cce18 (Head: 9e78f697d432225155032ffd461678d78a0cce18):
+- Renders (sections, details fold); no image; no STALE, no UNVERIFIED; Known gaps names the trend wording (matches claim 5 note) and no screenshots.
+- Boxes: tests (claim 2); gates: `just check-changed origin/main` re-run at 9e78f697 -> `4413 passed, 39 skipped`, release-notes ok, exit 0; `just roles` (claim 1); long gate pass at 9e78f697 (log: gate pass head=9e78f697, run 20261212-023210-20508); Evidence (claim 5); Review: log `r3 approved at a22c3c4, committed as 9e78f697`; Verified: log `verdict VERIFIED head=9e78f697`; CI: gh pr checks 656 at 9e78f697: ubuntu/windows check x3, both eval-dry-run, scenario pass, macOS pending (as stated).
+- Claims vs diff: matches claims 1-6. Internal references only in the Internal references section.
+
+VERIFIED
