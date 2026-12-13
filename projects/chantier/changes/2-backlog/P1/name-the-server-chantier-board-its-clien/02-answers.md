@@ -68,6 +68,17 @@ A17. `hub.lock` and `writer.lock` become `board-*.lock` (for instance `board-hub
 Q18. Anything to keep in mind?
 A18. There is a degraded mode in which the Griller uses only the writer. The rename and the vocabulary must keep that mode working and named: the spec must find it in the code and cards, and say what it is called afterwards. (The user's words; the exact mode is for the spec-writer to find.)
 
+## Round 7 (user, 2026-12-13, on the spec-writer's open questions)
+
+Q19. `chantier board` already exists as a group (`board serve|webui|live|login|logout|watch`): what shape?
+A19. The group goes: `chantier board` is the server; `live`, `login`, `logout` and `watch` stay top-level.
+
+Q20. Screenshots of `docs/web-board/` and the page names `docs/web-board.md`, `docs/boards.md`?
+A20. All in this CR: screenshots redone with the "Chantier Web" header, pages renamed after the new names, links fixed.
+
+Q21. The other server files (`server.json`, `server.json.lock`, `writer.wake`)?
+A21. The user asked back "is the hub the agents' state?" Not answered yet; asked again after the explanation.
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
