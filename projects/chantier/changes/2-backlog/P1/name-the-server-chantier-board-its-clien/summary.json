@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Name the server Chantier Board, its clients Chantier Web and Live",
-  "summary": "Specified: serve -> chantier board, webui -> web, /chantier-board -> /chantier-pane; forge reader, planning sync renamed in code, API, STATUS.json; board-*.lock, board.json migrated; old builds never serve beside it; diagrams delivered in work/diagrams/ before the batch.",
+  "summary": "Specified: serve -> chantier board, webui -> web, /chantier-board -> /chantier-pane; forge reader, planning sync renamed in code, API, STATUS.json (old keys read, never rewritten); board-*.lock, board.json migrated; no double with old builds; P10 fixes user rules in 3 files.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6f47ff7146a865006a7b6ea6ccfbc422825cf7d31e98a3702a241dcb0f982343",
-    "02-answers.md": "49736591bd6e34bcb7e0c151a129380e89dd86cb6d9c14339977a8a335b05b7f",
-    "03-change-spec.md": "d1718f49d0d2ef3a6f8bee1fe293ebfa72d594bd6cd97bf540cffbfffa27db1b",
+    "02-answers.md": "05c6d379ecbc907637de1538ccc14e200f1af58f5ac0f9a151a0e50c29d36be9",
+    "03-change-spec.md": "2763b47e07871527ebf210d126dc412475dd6f3e6393055a07c8990fcd664d71",
     "intake/request.md": "eefae245f773cd22c8f69fa0d9435b9eb36a776675d7e90c1c139bb62fe8be3f"
   },
-  "summarized": "2026-12-13T01:36:19Z"
+  "summarized": "2026-12-13T07:22:13Z"
 }
