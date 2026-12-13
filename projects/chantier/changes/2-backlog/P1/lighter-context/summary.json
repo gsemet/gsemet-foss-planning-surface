@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Lighter context: a short AGENTS.md, lean Driver threads, terse returns",
+  "summary": "From the batch-35 cost study: AGENTS.md cut to essentials with a size guard, Driver threads with only their tools, short worker verdicts and short CLI outputs in the Driver loop. Agreed 2026-12-13, not grilled.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a10ebb75ffd8fc926aafbcad3ed5aedee9c4a732bca24d6844fa4a71c96117ea",
+    "02-answers.md": "6dd30f1cd07c8baed44fed2c4847f4e6ba2f1a471e9c10c2e852e3295c6ab5a0",
+    "intake/request.md": "5f6388971aeab6fea2630de323d51c7b011b24896f7e1f0471229d6e88cbfb18"
+  },
+  "summarized": "2026-12-13T10:24:04Z"
+}
