@@ -20,5 +20,11 @@ Short name: `systemic-review`
 18. systemic-review-Q18: **The explorer role is shared.** 2026-12-13, the user: the systemic review uses it, and the other roles (Driver, Chief of Staff, Griller) may use it to read in bulk without paying for a large model.
 19. systemic-review-Q19: **The profile also guides the retro.** 2026-12-13, the user: the retro critic judges each retro point against the team's profile too, and drops a point that works against the team's objective. The retro stays small but pulls the same way.
 20. systemic-review-Q20: **All three hosts from the first version.** 2026-12-13, the user: Claude Code, T3 Code and Copilot, like the other sessions.
+21. systemic-review-Q21: **The systemic review is not shipped; the roles and a retro duty are.** 2026-12-13, the user (in French), stopping the grill: "ca va pas on arrete parce que systemique review ne doit pas etre livré dans chantier. c'est un skill special de chantier, et ce qui est livré c'est les expore et advisor role, et rajoute juste l intension de maintenir les AGENTS.md et guidelines et cartes customs dans la retro livré par chantier, avec le critique qui doit faire la mesure entre rajouter des contraintes vs surcahrgé le context". Restated:
+    - The systemic review is a special skill of chantier's own project, for working on chantier itself. It is not part of the shipped plugin.
+    - Shipped in the plugin: the `explorer` role (Q13, Q18) and the `advisor` role (Q17).
+    - Shipped in the retro: a duty to maintain the project's AGENTS.md, its guidelines and its custom cards (keep them short, move rules into topic guidelines). The retro critic weighs each added constraint against the context it loads into every session.
+    - This supersedes Q8 (a target project's scope), Q9 (the mention of chantier), Q11 (writing a profile into a project's `chantier.yaml`) and Q19 (the retro critic judging against a profile). Whether the three-axis profile survives, and where, is open; the user did not answer that question.
+22. systemic-review-Q22: **The report is kept in the planning folder.** 2026-12-13, the user: the systemic review's report is kept, dated, in a dedicated folder of the planning folder, where the next review finds it (Q16).
 
-Being grilled; no intent written, no specification.
+Grill stopped by the user at Q21; no intent written, no specification.
