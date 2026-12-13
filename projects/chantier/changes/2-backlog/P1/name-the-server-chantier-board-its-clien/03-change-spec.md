@@ -17,8 +17,8 @@ everywhere it is living text, the code included:
 - **Chantier Web**: the page in the browser, a client of the Board. Command: `chantier web`.
 - **Chantier Live**: the terminal client, a client of the Board. Command: `chantier live`
   (unchanged).
-- **The CR pane** (was "the CR board"; "panneau CR" in French): the read-only pane over the planning
-  folder in Claude Code. Only the word changes, because "board" now means the server.
+- **Chantier Pane** (was "the CR board"): the read-only pane over the planning folder in Claude
+  Code. Command: `/chantier-pane` (was `/chantier-board`). It works only in Claude Code for now.
 
 "Surface" alone means only the planning surface (the repository). The commands are renamed with
 no backward compatibility: no alias, no old name accepted. What is already on disk (the Board's
@@ -44,12 +44,12 @@ re-read against the new names when they are specified.
 | A27 | The printed line is `planning sync: ...` (not `sync:`, not `writer:`), so it is not mistaken for uv's `sync pending:`. This replaces the Round 9 `sync:` consequence. |
 | A28 | The help topics `writer` and `writer-off` become `planning-sync` and `planning-sync-off`; `help sync` stays the checkout's sync. |
 | A9, A16, A34 | `docs/surface-server.svg` is renamed `docs/chantier-board.svg`, rebuilt (not patched) and simplified, with fewer sentences; the other two diagrams take the new names. The redesign and the sync with the code are made before the batch, outside this CR, by an Opus sub-agent the Chief of Staff starts (the user's yes names Opus for it); this CR only places and checks the result. |
-| A20, A29 | In this CR: `docs/web-board.md` becomes `docs/chantier-web.md`, its screenshots folder `docs/web-board/` becomes `docs/chantier-web/` and the screenshots are redone with the "Chantier Web" header; `docs/boards.md` becomes `docs/views.md`; every link fixed. Claude Code's pane is "the CR pane". |
-| A32 | "CR pane" is the English text, "panneau CR" its French: the same pane, only the word changes. How far its rename goes (the title and messages only, or also the command and the pane's id) is pending the user's answer. |
+| A20, A29 | In this CR: `docs/web-board.md` becomes `docs/chantier-web.md`, its screenshots folder `docs/web-board/` becomes `docs/chantier-web/` and the screenshots are redone with the "Chantier Web" header; `docs/boards.md` becomes `docs/views.md`; every link fixed. (A29's "CR pane" is replaced by A36.) |
+| A32, A36 | Claude Code's pane is "Chantier Pane", everywhere, with its command: `/chantier-board` becomes `/chantier-pane` (no old name), the title "CR board" becomes "Chantier Pane", the pane id follows; its screenshots (`docs/board-mod-*.png`) are redone; the docs say it works only in Claude Code for now. A36 replaces A32's "CR pane" wording. |
 | A11, A35 | P10 names a user's own allow rule that names `chantier serve` or `chantier webui`, with its replacement; the Chief of Staff replaces it on the user's yes and touches nothing else; `AGENTS.md`, `allow-rules.md` and the Chief of Staff's card permit that one replacement. |
 | A12, A17, A22, A24, A25 | One file per lock, each `board-<function>.lock`: `hub.lock` becomes `board-forge.lock`, `writer.lock` becomes `board-sync.lock`; `server.json` becomes `board.json`, `server.json.lock` becomes `board.json.lock`, `writer.wake` becomes `board-sync.wake`. The code reads the old names and migrates to the new ones. |
 | A31 | The new Board prevents any double: an older build never serves the same surface, so never two Boards or two planning syncs; the old watchers end with a line telling the session to restart. |
-| A33 | `STATUS.json`'s `services.server`, `.hub`, `.writer` (read by the Claude Code pane): the new keys are the final state, written and described; the old keys are read once, on the first read, and replaced. |
+| A33 | `STATUS.json`'s `services.server`, `.hub`, `.writer` (read by Chantier Pane): the new keys are the final state, written and described; the old keys are read once, on the first read, and replaced. |
 | Chief of Staff's consequences (Round 9, from A6 and A23) | `started_by: [surface-server]` in `roles.yaml` and `roles_data.py` becomes `board`; the journal's `sync-*@1` lines keep their names. (Its `sync:` line is replaced by A27.) |
 | A30 | The API op `server.stop` becomes `board.stop`; the new client falls back to `server.stop` when an old board refuses `board.stop` as unknown, so the first `chantier board --restart` after the update can stop a board still on the old build. |
 | A13 | History is not touched: published release notes, CR archives, eval reports and results keep the old names. Only living texts change. |
@@ -181,7 +181,7 @@ style; none keeps "hub" or "writer" for these functions, nor "surface server".
 
 - Migration: a reader that finds the new name absent and the old one present reads the old one; the
   next write under the lock writes the new name. `writer.wake` and `server.json.lock` are removed
-  once migrated; `hub.lock`, `writer.lock` and `server.json` serve the guard below.
+  once migrated; `hub.lock`, `writer.lock` and `server.json` serve the guard of section 4.
 - Every reader follows: `board/command.py`, `board/context.py`, `board/key.py`, `board/running.py`,
   `board/start_lines.py`, `board/watch_files.py`, `board/claim.py`, `commands/live.py`,
   `hub/cycle.py`, `hub/feed.py`, `hub/issues_file.py`, `hub/loop.py`, `hub/watch_confirm.py`,
@@ -279,8 +279,8 @@ Read `clients/web/DESIGN.md` first and keep it true.
 - `clients/web/js/i18n/en.js`, `fr.js`, `en-help.js`, `fr-help.js`: "surface server" and "the board"
   meaning the server say "the Chantier Board"; `chantier serve --restart` says `chantier board
   --restart`; the page itself is "Chantier Web"; "forge hub" says "forge reader", "writer" says
-  "planning sync" (the writer page's label included). `clients/web/js/views/help-topics.js` links the
-  renamed docs pages.
+  "planning sync" (the writer page's label included); "CR board" (Claude Code's pane) says "Chantier
+  Pane". `clients/web/js/views/help-topics.js` links the renamed docs pages.
 - `clients/tui/screen.py` header `chantier live` becomes `Chantier Live`; `clients/tui/model.py`'s
   newer-version line says "restart Chantier Live"; module docstrings say "Chantier Live, a client of
   the Chantier Board" (`clients/tui/__init__.py`, `clients/__init__.py`).
@@ -288,15 +288,25 @@ Read `clients/web/DESIGN.md` first and keep it true.
   `.agents/guidelines/screenshots.guidelines.md` (the page header and tab, the planning sync page,
   Chantier Live's header).
 
-### 8. The CR pane (A29, A32)
+### 8. Chantier Pane (A36)
 
-- The pane's title and messages say "CR pane" (`hooks/register.tsx`: `TITLE = 'CR board'`, the
-  command's description "Show or hide the chantier CR board", "CR board closed.", "CR board opened on
-  the machine running this session...", "The CR board could not be placed here.", the header comment
-  at line 1), and every living text that says "CR board" (`docs/views.md`, `status/figures.py`'s
-  docstring, the cards) says "CR pane"; `just mod`.
-- The pane's command (`COMMAND`) and its id (`PANE = 'cr-board'`): decision pending (the user is
-  asked); this CR does not change them until that answer is recorded in `02-answers.md`.
+- `hooks/register.tsx`: `COMMAND = 'chantier-board'` becomes `'chantier-pane'`, so the command is
+  `/chantier-pane`, and `/chantier-board` is no longer registered (no old name); `TITLE = 'CR board'`
+  becomes `'Chantier Pane'`; `PANE = 'cr-board'` takes the pane's new id (`'chantier-pane'`, or the
+  Coder's spelling in the new vocabulary). Its texts follow: the command's description "Show or hide
+  the chantier CR board" ("Show or hide Chantier Pane"), "CR board closed.", "CR board opened on the
+  machine running this session...", "The CR board could not be placed here.", the header comment at
+  line 1. `hooks/register.test.tsx` (its `PANE` fixture) follows; `just mod`.
+- Every living text that says "CR board", "the CR pane" or `/chantier-board` (`docs/views.md`,
+  `status/figures.py`'s docstring, the cards, the web client's i18n) says "Chantier Pane" and
+  `/chantier-pane`.
+- The docs say Chantier Pane works only in Claude Code for now (`docs/views.md`'s section, and
+  wherever a page offers the pane).
+- Its screenshots `docs/board-mod-batch.png`, `board-mod-batch-prs-light.png`,
+  `board-mod-waiting-light.png`, `board-mod-merged-light.png` and `board-mod-batch-done.png` (shown by
+  `docs/views.md`) are redone with the "Chantier Pane" title; their file names may follow the new
+  vocabulary, with every link fixed. The copies in `docs/release-notes/` are history and stay. No
+  image shows the username or the home folder.
 
 ### 9. The cards, topics, agents, role data and configuration
 
@@ -306,8 +316,8 @@ Read `clients/web/DESIGN.md` first and keep it true.
   `first-turn.md`, `griller-offline.md`, `wakes-forge.md`, `watcher.md`, `watcher-board.md`,
   `seat.md`, `remote-login.md`, `verifier-scratch.md`, `allow-rules*.md` and any other naming
   `serve`, `webui`, `board <action>`, "surface server", "forge hub", "hub" or "writer" for these
-  functions, the `writer:` line, or `help writer`), `topics.json`, and the host rows
-  `references/hosts/claude-code.json`, `copilot.json`, `t3code.json` (`run-board`:
+  functions, the `writer:` line, `help writer`, "CR board" or `/chantier-board`), `topics.json`, and
+  the host rows `references/hosts/claude-code.json`, `copilot.json`, `t3code.json` (`run-board`:
   `$CHANTIER board --seat <id>`, `board --restart --seat <id>`; "The surface server starts `claude
   -p`..." becomes "The Chantier Board starts...").
 - Help topics (A28): `topics/writer.md` becomes `topics/planning-sync.md` and `topics/writer-off.md`
@@ -344,16 +354,16 @@ Read `clients/web/DESIGN.md` first and keep it true.
   `proofs/claude-code.md`, `proofs/copilot.md`, `proofs/t3code.md`, `demo/AGENTS.md`,
   `demo/README.md`): "surface server" becomes "Chantier Board", "web board" becomes "Chantier Web",
   "forge hub" becomes "forge reader", "writer"/"surface's writer" becomes "planning sync", "the CR
-  board" becomes "the CR pane", `chantier serve` becomes `chantier board`, `chantier webui` becomes
-  `chantier web`, "webUI" and "TUI" meaning the clients become "Chantier Web" and "Chantier Live",
-  the `writer:` line becomes the `planning sync:` line. "Surface" alone stays where it means the
-  planning surface.
-- The pages renamed (A20, A29): `docs/web-board.md` becomes `docs/chantier-web.md` (heading
+  board" becomes "Chantier Pane" and `/chantier-board` becomes `/chantier-pane`, `chantier serve`
+  becomes `chantier board`, `chantier webui` becomes `chantier web`, "webUI" and "TUI" meaning the
+  clients become "Chantier Web" and "Chantier Live", the `writer:` line becomes the `planning sync:`
+  line. "Surface" alone stays where it means the planning surface.
+- The pages renamed (A20): `docs/web-board.md` becomes `docs/chantier-web.md` (heading
   "Chantier Web"), the folder `docs/web-board/` becomes `docs/chantier-web/`, `docs/boards.md`
-  becomes `docs/views.md` (its sections: "The CR pane (Claude Code)", "Chantier Web", "Chantier
-  Live"). Every link to them is fixed (`README.md`, `CONTRIBUTING.md`, `docs/agents-and-models.md`,
-  `docs/planning-modes.md`, `docs/proofs/claude-code.md`, `docs/server-api.md`,
-  `docs/demo/README.md`, `.agents/guidelines/screenshots.guidelines.md`,
+  becomes `docs/views.md` (its sections: "Chantier Pane (Claude Code only, for now)", "Chantier
+  Web", "Chantier Live"). Every link to them is fixed (`README.md`, `CONTRIBUTING.md`,
+  `docs/agents-and-models.md`, `docs/planning-modes.md`, `docs/proofs/claude-code.md`,
+  `docs/server-api.md`, `docs/demo/README.md`, `.agents/guidelines/screenshots.guidelines.md`,
   `scripts/docs_screenshots.py`, `clients/web/js/views/help-topics.js`,
   `tests/test_board_web_menu.py`, `tests/test_card_homes.py`), anchors included
   (`docs/boards.md#the-live-terminal-view` and the like).
@@ -385,7 +395,7 @@ the result and checks it against the code at its head:
   Board with its two functions (the forge reader, the planning sync) and its clients (Chantier Web,
   Chantier Live, any API client), what it reads, what it edits, what it never does.
 - `docs/how-chantier-works.svg` (+ `-texts.md`) and `docs/batch-flow-server.svg`: the new names
-  only ("surface server", "web board", "live", "hub", "writer" replaced), no redesign.
+  only ("surface server", "web board", "live", "hub", "writer", "CR board" replaced), no redesign.
 - `docs/planning-modes.svg` keeps "surface" where it means the planning surface.
 - The check: each command, file name and function the diagrams and their `-texts.md` name exists at
   the CR's head under its new name; a fact that no longer holds there is fixed in the diagram in
@@ -397,16 +407,18 @@ the result and checks it against the code at its head:
   name of the server's command) and allows the six `board <action>` spellings: it is rewritten to
   forbid the removed names in every living text it reads (`chantier serve`, `$CHANTIER serve`,
   `serve --`, `chantier webui`, `$CHANTIER webui`, `board serve|webui|watch|live|login|logout`,
-  `help writer`, the `writer:` line, the phrases "surface server", "forge hub" and "CR board") in
-  the cards, agents, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `evals/README.md`,
-  `scenario/README.md`, `docs/**/*.md` outside `release-notes`, `config/` (`chantier.defaults.yml`),
-  `skills/chantier/roles.yaml`, and the web client's `js/` (the i18n files and the rest), read at the
-  head under test.
+  `help writer`, the `writer:` line, `/chantier-board`, the phrases "surface server", "forge hub",
+  "CR board" and "CR pane") in the cards, agents, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`,
+  `evals/README.md`, `scenario/README.md`, `docs/**/*.md` outside `release-notes`, `config/`
+  (`chantier.defaults.yml`), `skills/chantier/roles.yaml`, and the web client's `js/` (the i18n files
+  and the rest), read at the head under test.
 - `test_doc_pages.py` already fails a doc page that names an unregistered command: it catches a
   leftover `chantier serve` or `chantier webui` once they leave the parser.
 - A test asserts that `chantier serve`, `chantier webui` and `chantier board serve|webui|live|login|
   logout|watch` are refused (no alias, no fold), that `chantier board --help` shows the server's
   options, and that `help writer` is refused while `help planning-sync` prints.
+- `hooks/register.test.tsx`: the pane registers `/chantier-pane` with the title "Chantier Pane" and
+  the new id, and no `/chantier-board` command.
 - A test of the file migration: with only `hub.lock`, `writer.lock`, `writer.wake`, `server.json`
   (with its old keys `server`, `hub`, `writer`) and `server.json.lock` present and no process
   holding them, a Board start and a reader find the record, and afterwards the five new names exist,
@@ -442,17 +454,18 @@ the result and checks it against the code at its head:
 ## Out of scope
 
 - Renaming `chantier live`, `watch`, `login`, `logout`, the `board-griller` role or agent, the
-  journal line types, the clients' `User-Agent` words, `chantier sync now`, the `help sync` topic;
-  the CR pane's command and id until the user's answer (section 8).
+  journal line types, the clients' `User-Agent` words, `chantier sync now`, the `help sync` topic.
+- Making Chantier Pane work outside Claude Code.
 - Making the diagrams: done before the batch (A34); this CR places and checks them.
-- History: release notes, CR archives, eval results and reports, the frozen sandbox CRs; a journal
-  file already written is never rewritten.
+- History: release notes (their `board-mod-*.png` copies included), CR archives, eval results and
+  reports, the frozen sandbox CRs; a journal file already written is never rewritten.
 - The two P2 items `docs-sphinx-rtd` and `surface-getting-started`: not changed here; this CR lands
   first, and they are re-read against the new names when they are specified.
-- Any behaviour change of the Board, its clients or the isolated Griller beyond the names, the
-  removal of the `board` group, the migrations, the older-build guard and P10's replacement advice.
-- The release itself (the rename is a breaking change of the CLI and the API; the release notes are
-  the release's).
+- Any behaviour change of the Board, its clients, the pane or the isolated Griller beyond the names,
+  the removal of the `board` group, the migrations, the older-build guard and P10's replacement
+  advice.
+- The release itself (the rename is a breaking change of the CLI, the API and the pane's command;
+  the release notes are the release's).
 
 ## Evidence
 
@@ -460,11 +473,12 @@ the result and checks it against the code at its head:
   under test; `just mod` green (`hooks/` and `types/` changed).
 - The long gate `just scenario (ubuntu-latest)` green at the PR's head, and `chantier gate <cr>
   scenario` run locally on Windows before the PR is called ready to merge.
-- `git grep -i "surface server"`, `git grep -i "forge hub"`, `git grep -i "CR board"` and
+- `git grep -i "surface server"`, `git grep -i "forge hub"`, `git grep -i "CR board"`,
+  `git grep -i "CR pane"`, `git grep "chantier-board"` (outside the `board-griller` agent's file
+  name) and
   `git grep -E "chantier (serve|webui)|\\$CHANTIER (serve|webui)|board (serve|webui|watch|live|login|logout)\\b|help writer"`
   outside `docs/release-notes/`, `evals/results/`, the eval reports and the archives return nothing
-  (asserted by `test_command_names.py`), but for the pane's command and id pending the user's answer;
-  no package of the CLI is named `hub` or `writer`.
+  (asserted by `test_command_names.py`); no package of the CLI is named `hub` or `writer`.
 - On a surface holding only the old-named files, `chantier board --seat <id>` starts, Chantier Web
   opens with the same key, and the git folder holds `board.json` (new keys), `board.json.lock`,
   `board-forge.lock`, `board-sync.lock` and `board-sync.wake`.
@@ -477,11 +491,13 @@ the result and checks it against the code at its head:
   (`board --stop-idle --seatless` in its argv), the `sync-*@1` lines reach it, a Chief of Staff's
   `board --seat <id>` takes it over, and with no Board `seat` prints `planning sync: not running` and
   `--unpublished` writes pass (scenario and `test_watch_seatless.py`).
+- In Claude Code, `/chantier-pane` opens and closes the pane titled "Chantier Pane", and
+  `/chantier-board` is unknown.
 - Before and after screenshots of Chantier Web's header and tab, its planning sync page, Chantier
-  Live's header and the CR pane's title in the PR; the redone `docs/chantier-web/` screenshots and
-  the three placed diagrams rendered in the PR, with the check of section 11.
+  Live's header and Chantier Pane's title in the PR; the redone `docs/chantier-web/` and
+  `board-mod-*` screenshots and the three placed diagrams rendered in the PR, with the check of
+  section 11.
 
 ## Open questions for the Chief of Staff
 
-1. The CR pane's command and id (`COMMAND`, `PANE = 'cr-board'` in `hooks/register.tsx`): renamed
-   with the title and messages, or kept (A32, asked of the user)?
+None.
