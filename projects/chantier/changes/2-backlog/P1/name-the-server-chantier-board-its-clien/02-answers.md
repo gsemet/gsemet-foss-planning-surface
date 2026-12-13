@@ -1,6 +1,6 @@
 Short name: board-vocabulary
 Destination: docs, cards, CLI texts and the web client's title
-Spec critic: run twice (Fable); fixes applied; third pass pending
+Spec critic: run twice (Fable); fixes applied; third pass answered (A37 to A39)
 
 # Answers
 
@@ -137,6 +137,20 @@ A35. Decided by the Chief of Staff from A11: P10 names a user's own rule that na
 
 Q36. The Claude Code pane: how far does the rename go?
 A36. Everything, with the command: the command becomes `/chantier-pane` (no old name), and the title is "Chantier Pane" (not "CR pane"; this replaces A29's "CR pane" and A32's wording). The pane id follows. The pane works only in Claude Code for now (the user's words); the docs say so. Its screenshots are redone.
+
+## Round 14 (user, 2026-12-13, on the third critic pass)
+
+Q37. An older watcher still alive can only print lines it already has, and none says "restart the session": what is guaranteed?
+A37. No double is the requirement: the older watcher ends with one of its existing end lines (it names the board, not the session), quoted in the PR; the new `help board-restart` says what to do with that line.
+
+Q38. What does Chantier Pane do with a `STATUS.json` that still holds the old `services` keys right after the update?
+A38. It reads the new keys, else the old ones; the CLI's next write holds the new keys only. Nothing is rewritten on read (this corrects A33's "read once and replaced").
+
+Q39. Where does the Chief of Staff replace a rule naming `chantier serve` or `webui`? P10 reads three settings files.
+A39. In all three files (`~/.claude/settings.json`, `.claude/settings.json`, `.claude/settings.local.json`), on the one yes; AGENTS.md and the card permit it for the three. This widens A35.
+
+Q40. Is the grill enough?
+A40. Yes (user, 2026-12-13).
 
 ## Open
 
