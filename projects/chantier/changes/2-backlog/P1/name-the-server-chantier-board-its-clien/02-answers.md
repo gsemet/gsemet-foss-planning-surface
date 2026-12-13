@@ -1,6 +1,6 @@
 Short name: board-vocabulary
 Destination: docs, cards, CLI texts and the web client's title
-Spec critic: not run yet
+Spec critic: run twice (Fable); fixes applied; third pass pending
 
 # Answers
 
