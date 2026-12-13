@@ -1,0 +1,40 @@
+- [project] Rounds ran out on 9 CRs (CR-586 to round 7, CR-589, 591, 597, 599, 600, 601, 602, 605): the last round fixed only a docs sentence, a changelog line, a blank line in requirements/tiers/log.md or a baseline digest, each caught late by the Verifier or CI.
+  - evidence: events.jsonl, asks A-1, A-5, A-10, A-15, A-19, A-28, A-30, A-32, A-39, A-40 in changes/4-batch/events.jsonl
+  - home: the CR cards of the project (a docs and requirements-log self-check before the first hand-back)
+  - count: 10 asks
+- [project] The security job failed on fake secret literals and on `eval(` / `new Function(` strings in tests (CR-597 A-28, CR-605 A-39/A-40, CR-589 A-11 baseline digest): tests build canaries at run time only after a round is lost.
+  - evidence: asks A-11, A-28, A-39, A-40 in changes/4-batch/events.jsonl
+  - home: project test guideline (how to write secret canaries and dynamic-execution strings so the scan passes)
+  - count: 4 asks
+- [project] A Windows-only flake, test/build/test_review_skill.py::test_watch_prints_only_the_changed_file (also a flake noted on CR-602), turned a PR red once and needed a re-run.
+  - evidence: 3-done/611-release-the-work-of-batch-14/work/retro.md; ask A-34 text on CR-602
+  - home: the test itself: wait for the watcher to be ready before touching the file
+  - count: 2
+- [project] CR-602's 500 ms target is not met (875.1 ms at 500 kB, 4110.6 ms at 2 MB) and the perf-campaign figures of CR-603 and CR-604 are unmeasured (`just perf-campaign` needs a real VS Code window).
+  - evidence: asks A-35, A-36, A-37 in changes/4-batch/events.jsonl
+  - home: the performance CRs of the backlog
+  - count: 3 asks
+- [chantier] A Driver thread ended its turn while a worker or verifier ran, with no wake-up (CR-586, CR-606, CR-609, CR-610): the Foreman found it only from the host thread and sent a resume note.
+  - evidence: events.jsonl: Driver restarts of CR-586 (event 403) and CR-610 (event 1462)
+  - home: the host row that wakes a Driver when its worker ends
+  - count: 4
+- [chantier] The surface server, shared with another batch's sessions, died and was restarted five times; the watcher exited each time and the Foreman ran blind between heartbeats.
+  - evidence: the Foreman's session log
+  - home: one surface server per batch, or a supervisor that restarts it
+  - count: 5
+- [chantier] The CLI kept printing "restack owed", "take stack now" and "no ask yet" after the stack and its ask existed, and a one-PR ask was needed by hand because `judge --record` refused "in the stack".
+  - evidence: `next` outputs on 2026-12-12 after the stack of #700, #699, #702
+  - home: the `next` due lines and `judge --record`
+  - count: 3
+- [chantier] `order merged` on a release CR whose Driver had already published re-queued it and needed a new Release driver.
+  - evidence: events.jsonl, CR-611 after event 2546
+  - home: `order merged` on a release CR (refuse or accept `handback released`)
+  - count: 1
+- [chantier] A Foreman judged a PR ready from the heavy run alone, while the PR's own required checks were red (PR #704, static-windows).
+  - evidence: CR-611 hand-back lines in events.jsonl (events 2520 to 2546)
+  - home: the hand-back check (read the PR's required checks with gh before marking ready)
+  - count: 1
+- [chantier] A release Driver's hand-back used `--no-gate` with its own reason, not a quoted project rule.
+  - evidence: CR-611 hand-back line, events.jsonl
+  - home: the release card (cite the rule or ask)
+  - count: 1
