@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Name the server Chantier Board, its clients Chantier Web and Live",
+  "summary": "Specified: serve becomes chantier board, webui becomes chantier web, no alias; surface server renamed Chantier Board everywhere living; hub/writer locks renamed board-*.lock with migration; three diagrams redone. Six open questions, first the clash with the existing board group.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "6f47ff7146a865006a7b6ea6ccfbc422825cf7d31e98a3702a241dcb0f982343",
+    "02-answers.md": "ba030b9ab3fb6453d9824655a578c3384fa450ba92d3a69017ff4d6ec1b3f08d",
+    "03-change-spec.md": "b6bf08dd54ba13ba6b158a7d281f9524642ddf0f0f75b9c48f7874500fbab363",
+    "intake/request.md": "eefae245f773cd22c8f69fa0d9435b9eb36a776675d7e90c1c139bb62fe8be3f"
+  },
+  "summarized": "2026-12-12T23:59:28Z"
+}
