@@ -1,0 +1,2 @@
+- [project] `test_watch_prints_only_the_changed_file` flaked on static-windows (timing race, watch saw no change): make the test wait for the watcher to be ready before touching the file; file it as a fix if it recurs.
+- [chantier] The release driver was restarted several times by steering notes while waiting on pipelines: a typed pipeline wait on the heavy run would save the restarts.
