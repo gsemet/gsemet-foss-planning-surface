@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Name the server Chantier Board, its clients Chantier Web and Live",
-  "summary": "Specified: serve -> chantier board, webui -> chantier web, board group removed, no alias; forge hub -> forge reader, writer -> planning sync (sync: line); board-*.lock and board.json migrated; docs pages, screenshots, three diagrams redone. Four open questions.",
+  "summary": "Specified: serve -> chantier board, webui -> chantier web, board group removed; forge reader and planning sync renamed through code, API (server.stop -> board.stop, old-board fallback), journal sources; board-*.lock, board.json migrated; docs chantier-web.md, views.md. No open question.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6f47ff7146a865006a7b6ea6ccfbc422825cf7d31e98a3702a241dcb0f982343",
-    "02-answers.md": "a553c6aa6203318a957a5cafb30eed2ad6a3050861c70c9eb3a2e86f6af07611",
-    "03-change-spec.md": "445823c8cfe72c9df2818e2a11ea342f457539887fce3e048bf38ffeebef9501",
+    "02-answers.md": "68eeb34e87efd5af0628a0036c4f8c5b7fa7f8da03e2fa4dfca16e5bf575e2cf",
+    "03-change-spec.md": "ba8432fbd32d901274ae6a18466953951ab98460b227617253f2d3a5945eb301",
     "intake/request.md": "eefae245f773cd22c8f69fa0d9435b9eb36a776675d7e90c1c139bb62fe8be3f"
   },
-  "summarized": "2026-12-13T00:59:34Z"
+  "summarized": "2026-12-13T01:04:33Z"
 }

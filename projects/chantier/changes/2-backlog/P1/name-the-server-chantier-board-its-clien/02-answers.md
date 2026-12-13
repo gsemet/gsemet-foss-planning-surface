@@ -111,6 +111,11 @@ A28. Renamed `planning-sync` and `planning-sync-off` (`help sync` stays the chec
 Q29. Page names?
 A29. `docs/web-board.md` becomes `docs/chantier-web.md` with the screenshots folder `docs/chantier-web/`; `docs/boards.md` becomes `docs/views.md`. Claude Code's pane is called "the CR pane", so it is not mistaken for the Board (the server).
 
+## Round 11 (Chief of Staff's decision from A6 and A26, told to the user)
+
+Q30. The API op `server.stop`?
+A30. Renamed `board.stop`, from A6 ("everywhere") and A26 ("all of it"). One consequence the spec must keep: a board still running on the old build only knows `server.stop`, and the first `chantier board --restart` after the update has to stop it, so the new client sends `server.stop` to a board that refuses `board.stop` as unknown (the one place an old name is still spoken).
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
