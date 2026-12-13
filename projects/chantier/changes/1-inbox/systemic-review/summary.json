@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Systemic review: guided session tuning the team to its own objective",
+  "summary": "A dedicated, Griller-like session, run now and then, that measures several batches against the team's objective (precision, time, cost) set in chantier.yaml. Removals come first. It explains each lever in plain words and uses cheap explorers (Haiku, Luna) and an advisor.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "119dd47e9941c1caf68da32730a476619b10d48e261a76ffa9bcee7ab43afe2e",
+    "intake/request.md": "a59ec63f2a3313134742c19d7b3f9806345fe5866c59458ffbf913038c3da1be"
+  },
+  "summarized": "2026-12-13T10:34:55Z"
+}
