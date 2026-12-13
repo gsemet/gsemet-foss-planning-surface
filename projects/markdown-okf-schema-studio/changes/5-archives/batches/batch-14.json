@@ -2,16 +2,672 @@
   "schema": 1,
   "batch": "batch-14",
   "number": 14,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-12-10T10:04:29Z",
-  "closed": null,
+  "closed": "2026-12-13T09:49:53Z",
   "mode": "stack",
   "steering": "foreman",
   "host": "t3code",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 406.8633,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-587",
+      "title": "Review watcher: stream changes when the agent has a monitor tool",
+      "result": "merged",
+      "archive": "5-archives/261210-1424-587-adapt-review-watcher-to-available-monito",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/672",
+      "rounds": 1,
+      "cost_usd": 4.8757,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T14:24:19Z",
+      "shipped": "2026-12-10T12:37:04Z",
+      "version": null
+    },
+    {
+      "cr": "CR-593",
+      "title": "Keep the performance report and tools in the repository",
+      "result": "merged",
+      "archive": "5-archives/261211-1658-593-performance-report-and-tools",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/680",
+      "rounds": 3,
+      "cost_usd": 16.6652,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-589",
+        "CR-590",
+        "CR-591",
+        "CR-592"
+      ],
+      "kind": "change",
+      "ended": "2026-12-11T16:58:14Z",
+      "shipped": "2026-12-11T11:51:46Z",
+      "version": null
+    },
+    {
+      "cr": "CR-596",
+      "title": "Embeddable Studio 3/4: web host, createStudio and three modes",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-596-embed-host",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/686",
+      "rounds": 3,
+      "cost_usd": 22.2978,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-595"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:21Z",
+      "shipped": "2026-12-11T22:45:15Z",
+      "version": null
+    },
+    {
+      "cr": "CR-605",
+      "title": "Keep PlantUML and link-root settings out of a repository's hands",
+      "result": "merged",
+      "archive": "5-archives/261212-2341-605-deep-analysis-review",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/700",
+      "rounds": 5,
+      "cost_usd": 13.5031,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 1,
+      "after": [
+        "CR-604"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T23:41:48Z",
+      "shipped": "2026-12-12T19:24:10Z",
+      "version": null
+    },
+    {
+      "cr": "CR-585",
+      "title": "Flaky and Windows test failures",
+      "result": "merged",
+      "archive": "5-archives/261210-1323-585-flaky-and-windows-test-failures",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/673",
+      "rounds": 1,
+      "cost_usd": 8.2268,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T13:23:48Z",
+      "shipped": "2026-12-10T12:52:02Z",
+      "version": null
+    },
+    {
+      "cr": "CR-607",
+      "title": "Analyse the frontmatter once per edit and watch only what a render reads",
+      "result": "merged",
+      "archive": "5-archives/261212-2341-607-narrow-frontmatter-and-watch-work",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/699",
+      "rounds": 4,
+      "cost_usd": 17.9075,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-604"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T23:41:49Z",
+      "shipped": "2026-12-12T18:59:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-608",
+      "title": "keep a right margin in code blocks",
+      "result": "merged",
+      "archive": "5-archives/261211-1658-608-code-block-right-margin",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/682",
+      "rounds": 3,
+      "cost_usd": 14.2327,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T16:58:15Z",
+      "shipped": "2026-12-11T15:27:35Z",
+      "version": null
+    },
+    {
+      "cr": "CR-610",
+      "title": "Writing skill: always write radio groups with list markers",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-610-writing-skill-always-write-radio-groups",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/687",
+      "rounds": 1,
+      "cost_usd": 2.081,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 2,
+      "after": [
+        "CR-596"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:23Z",
+      "shipped": "2026-12-11T23:44:08Z",
+      "version": null
+    },
+    {
+      "cr": "CR-586",
+      "title": "Comment highlight: exact placement in the remaining cases",
+      "result": "merged",
+      "archive": "5-archives/261210-2142-586-comment-highlight-exact-remaining-cases",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/675",
+      "rounds": 7,
+      "cost_usd": 51.8275,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T21:42:40Z",
+      "shipped": "2026-12-10T15:51:36Z",
+      "version": null
+    },
+    {
+      "cr": "CR-594",
+      "title": "embed-core: core and session build for the browser",
+      "result": "merged",
+      "archive": "5-archives/261211-1857-594-embed-core",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/684",
+      "rounds": 2,
+      "cost_usd": 10.6579,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-593"
+      ],
+      "kind": "change",
+      "ended": "2026-12-11T18:57:22Z",
+      "shipped": "2026-12-11T16:55:19Z",
+      "version": null
+    },
+    {
+      "cr": "CR-597",
+      "title": "Embeddable Studio 4/4: package and sample application",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-597-make-the-studio-embeddable-in-a-web-appl",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/689",
+      "rounds": 4,
+      "cost_usd": 10.9373,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-596"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:24Z",
+      "shipped": "2026-12-12T00:38:46Z",
+      "version": null
+    },
+    {
+      "cr": "CR-609",
+      "title": "Make SECURITY.md exact and drop stray files from the VSIX",
+      "result": "merged",
+      "archive": "5-archives/261212-2341-609-security-md-follow-up",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/702",
+      "rounds": 2,
+      "cost_usd": 4.0524,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 3,
+      "after": [
+        "CR-605",
+        "CR-606",
+        "CR-607",
+        "CR-608"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T23:41:51Z",
+      "shipped": "2026-12-12T21:52:28Z",
+      "version": null
+    },
+    {
+      "cr": "CR-588",
+      "title": "Comment an exact passage inside a code block",
+      "result": "merged",
+      "archive": "5-archives/261210-1956-588-comments-on-a-passage-of-a-code-block",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/674",
+      "rounds": 3,
+      "cost_usd": 20.0571,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-10T19:56:48Z",
+      "shipped": "2026-12-10T14:42:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-595",
+      "title": "Embeddable Studio 2/4: a standalone, self-contained editor page",
+      "result": "merged",
+      "archive": "5-archives/261211-2056-595-embed-page",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/685",
+      "rounds": 2,
+      "cost_usd": 13.4897,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [
+        "CR-594"
+      ],
+      "kind": "change",
+      "ended": "2026-12-11T20:56:25Z",
+      "shipped": "2026-12-11T19:19:40Z",
+      "version": null
+    },
+    {
+      "cr": "CR-600",
+      "title": "Stop reloading a large page in full after a block commit",
+      "result": "merged",
+      "archive": "5-archives/261212-0713-600-stop-reloading-a-large-page-in-full-afte",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/691",
+      "rounds": 4,
+      "cost_usd": 7.6965,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [
+        "CR-597"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T07:13:26Z",
+      "shipped": "2026-12-12T02:56:29Z",
+      "version": null
+    },
+    {
+      "cr": "CR-612",
+      "title": "Validate frontmatter schemas under a strict CSP in the embed",
+      "result": "dropped",
+      "archive": null,
+      "to": "2-backlog/P1",
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": 1.1701,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 4,
+      "after": [
+        "CR-609"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T23:40:59Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-589",
+      "title": "Move or set the target of a comment on a code block",
+      "result": "merged",
+      "archive": "5-archives/261210-2235-589-move-a-code-comment-target",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/676",
+      "rounds": 5,
+      "cost_usd": 19.2493,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [
+        "CR-588"
+      ],
+      "kind": "change",
+      "ended": "2026-12-10T22:35:19Z",
+      "shipped": "2026-12-10T20:03:09Z",
+      "version": null
+    },
+    {
+      "cr": "CR-601",
+      "title": "Make a source editor keystroke cheap on large documents",
+      "result": "merged",
+      "archive": "5-archives/261212-0939-601-make-a-source-editor-keystroke-cheap-on",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/693",
+      "rounds": 4,
+      "cost_usd": 16.2438,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [
+        "CR-600"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T09:39:14Z",
+      "shipped": "2026-12-12T05:41:25Z",
+      "version": null
+    },
+    {
+      "cr": "CR-611",
+      "title": "Release the work of batch-14",
+      "result": "merged",
+      "archive": "5-archives/261213-0126-611-release-the-work-of-batch-14",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/704",
+      "rounds": 0,
+      "cost_usd": 2.9397,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 5,
+      "after": [
+        "CR-596",
+        "CR-597",
+        "CR-600",
+        "CR-601",
+        "CR-602",
+        "CR-603",
+        "CR-604",
+        "CR-605",
+        "CR-606",
+        "CR-607",
+        "CR-609",
+        "CR-610",
+        "CR-612"
+      ],
+      "kind": "release",
+      "ended": "2026-12-13T01:26:17Z",
+      "shipped": "2026-12-12T23:49:36Z",
+      "version": "https://github.com/gsemet/markdown-okf-schema-studio/releases/tag/v1.17.0"
+    },
+    {
+      "cr": "CR-590",
+      "title": "Comment one or several frames drawn on an image",
+      "result": "merged",
+      "archive": "5-archives/261211-0622-590-comments-on-frames-of-an-image",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/677",
+      "rounds": 3,
+      "cost_usd": 23.0774,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [
+        "CR-589"
+      ],
+      "kind": "change",
+      "ended": "2026-12-11T06:22:14Z",
+      "shipped": "2026-12-11T00:51:44Z",
+      "version": null
+    },
+    {
+      "cr": "CR-602",
+      "title": "Save a comment without rendering the whole document again",
+      "result": "merged",
+      "archive": "5-archives/261212-1511-602-save-a-comment-without-rendering-the-who",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/695",
+      "rounds": 4,
+      "cost_usd": 26.0168,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 6,
+      "after": [
+        "CR-601"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T15:11:58Z",
+      "shipped": "2026-12-12T11:48:48Z",
+      "version": null
+    },
+    {
+      "cr": "CR-591",
+      "title": "Move, resize and remove the frames of an image comment",
+      "result": "merged",
+      "archive": "5-archives/261211-0911-591-move-the-frames-of-an-image-comment",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/678",
+      "rounds": 4,
+      "cost_usd": 20.4199,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [
+        "CR-590"
+      ],
+      "kind": "change",
+      "ended": "2026-12-11T09:11:25Z",
+      "shipped": "2026-12-11T03:49:38Z",
+      "version": null
+    },
+    {
+      "cr": "CR-603",
+      "title": "Measure only the blocks near the viewport",
+      "result": "merged",
+      "archive": "5-archives/261212-1650-603-measure-only-the-blocks-near-the-viewpor",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/696",
+      "rounds": 2,
+      "cost_usd": 8.8552,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 7,
+      "after": [
+        "CR-602"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T16:50:10Z",
+      "shipped": "2026-12-12T15:58:26Z",
+      "version": null
+    },
+    {
+      "cr": "CR-592",
+      "title": "Performance analysis on very complex documents",
+      "result": "done",
+      "archive": "5-archives/261211-1038-592-performance-analysis",
+      "done": {
+        "words": "Oui, accepter (the user's answer to: accept the performance study, CR-593 then puts the report and tools into the repository)",
+        "findings": "04-study-report.md",
+        "commits": [],
+        "above": [],
+        "recorded_pr": null
+      },
+      "pr": null,
+      "rounds": 0,
+      "cost_usd": 5.0118,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [
+        "CR-589",
+        "CR-590",
+        "CR-591"
+      ],
+      "kind": "study",
+      "ended": "2026-12-11T10:38:06Z",
+      "shipped": null,
+      "version": null
+    },
+    {
+      "cr": "CR-604",
+      "title": "Keep edit-mode restyle small on a live update of a large document",
+      "result": "merged",
+      "archive": "5-archives/261212-1839-604-edit-mode-restyle-after-a-live-update",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/697",
+      "rounds": 3,
+      "cost_usd": 6.9578,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 8,
+      "after": [
+        "CR-603"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T18:39:30Z",
+      "shipped": "2026-12-12T17:17:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-606",
+      "title": "Bound the sizes read and written by the preview",
+      "result": "merged",
+      "archive": "5-archives/261212-1952-606-bound-preview-sizes",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/698",
+      "rounds": 3,
+      "cost_usd": 5.5738,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 10,
+      "after": [
+        "CR-604"
+      ],
+      "kind": "change",
+      "ended": "2026-12-12T19:52:58Z",
+      "shipped": "2026-12-12T18:32:43Z",
+      "version": null
+    },
+    {
+      "cr": "CR-598",
+      "title": "Fix doc sentences on how far the comment highlight widens",
+      "result": "merged",
+      "archive": "5-archives/261211-1309-598-fix-doc-sentences-on-how-far-the-comment",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/679",
+      "rounds": 2,
+      "cost_usd": 3.2522,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 14,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T13:09:30Z",
+      "shipped": "2026-12-11T11:46:33Z",
+      "version": null
+    },
+    {
+      "cr": "CR-599",
+      "title": "Fix the security evidence and check the VSIX entries against a list",
+      "result": "merged",
+      "archive": "5-archives/261211-1403-599-fix-security-docs-and-package-check",
+      "pr": "https://github.com/gsemet/markdown-okf-schema-studio/pull/681",
+      "rounds": 4,
+      "cost_usd": 10.3482,
+      "cost_unpriced": {
+        "unknown: agents not tied to a CR: may hold part of it": 1
+      },
+      "order": 15,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-12-11T14:03:35Z",
+      "shipped": "2026-12-11T12:11:55Z",
+      "version": null
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Foreman",
+      "usd": 30.9,
+      "calls": 1316,
+      "unpriced": {},
+      "wakes": 513,
+      "context_avg": 162852
+    },
+    "drivers": [
+      {
+        "type": "T3 Code task",
+        "usd": 375.9653,
+        "calls": 11876,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 30.9,
+        "calls": 1316,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 74.86,
+        "calls": 2416,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 301.1,
+        "calls": 9460,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 12749,
+        "usd": 378.99,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 417,
+        "usd": 24.35,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-fable-5-2",
+        "calls": 26,
+        "usd": 3.52,
+        "unpriced": 0
+      }
+    ],
+    "outside": {
+      "grill": {
+        "usd": 8.3207,
+        "calls": 252,
+        "unpriced": {}
+      },
+      "steering": {
+        "usd": 27.7408,
+        "calls": 1021,
+        "unpriced": {}
+      }
+    },
+    "shares": {
+      "orchestration": {
+        "pct": 24,
+        "floor": true,
+        "cause": "agents not tied to a CR may hold a Driver's spend"
+      },
+      "chief": {
+        "pct": 9,
+        "floor": false,
+        "cause": null
+      }
+    }
+  },
+  "report": "batch-14.md"
 }

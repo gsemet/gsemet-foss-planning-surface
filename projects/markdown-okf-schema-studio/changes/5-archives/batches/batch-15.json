@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "batch": "batch-15",
+  "number": 15,
+  "state": "running",
+  "opened": "2026-12-13T09:50:19Z",
+  "closed": null,
+  "mode": "stack",
+  "steering": "foreman",
+  "host": "t3code",
+  "budget_usd": null,
+  "cost_usd": null,
+  "cost_unpriced": {},
+  "crs": [],
+  "cost_receipt": null,
+  "report": null
+}
