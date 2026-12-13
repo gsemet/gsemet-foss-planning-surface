@@ -79,6 +79,14 @@ A20. All in this CR: screenshots redone with the "Chantier Web" header, pages re
 Q21. The other server files (`server.json`, `server.json.lock`, `writer.wake`)?
 A21. The user asked back "is the hub the agents' state?" Not answered yet; asked again after the explanation.
 
+## Round 8 (user, 2026-12-13)
+
+Q22. The other server files and the locks?
+A22. One file per lock: "if there are several locks, there must be several `board-xxx.lock`". Each lock keeps its own file, named `board-<function>.lock`; the server's identity file and its lock follow the same prefix. Old names are read and migrated (A12). Exact names to confirm below.
+
+Q23. The words "forge hub" and "writer" in the agents' texts (cards, help topics, AGENTS.md)?
+A23. Renamed in a clearer way (not kept, not removed). This replaces A7: the new names are used in the pages, the agents' texts and, as far as the rename reaches, the code. The clearer names are to confirm below.
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
