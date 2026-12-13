@@ -97,6 +97,20 @@ A25. `server.json` becomes `board.json`, `server.json.lock` becomes `board.json.
 
 Consequences recorded by the Chief of Staff, from A6 ("everywhere") and A23: the `writer:` word in printed lines (`seat`, `status`, P13, `sync`) becomes `sync:`; `started_by: [surface-server]` in `roles.yaml` and `roles_data.py` becomes `board`; the journal's `sync-*@1` lines keep their names (they already say sync).
 
+## Round 10 (user, 2026-12-13)
+
+Q26. How far does the rename go in the code (packages `hub/` and `writer/`, API names `writer.sync` and the `writer` field, keys `server`/`hub`/`writer` in the identity file, `source` values `hub` and `writer` in journal lines)?
+A26. All of it, the old values still read wherever they are already on disk.
+
+Q27. The new `writer:` line vs the launcher's `sync pending:`?
+A27. The line is `planning sync: ...` (not `sync:`), so it is not mistaken for uv's sync. This replaces the consequence recorded in Round 9.
+
+Q28. Help topics `writer` and `writer-off`?
+A28. Renamed `planning-sync` and `planning-sync-off` (`help sync` stays the checkout's sync).
+
+Q29. Page names?
+A29. `docs/web-board.md` becomes `docs/chantier-web.md` with the screenshots folder `docs/chantier-web/`; `docs/boards.md` becomes `docs/views.md`. Claude Code's pane is called "the CR pane", so it is not mistaken for the Board (the server).
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
