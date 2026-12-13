@@ -87,6 +87,16 @@ A22. One file per lock: "if there are several locks, there must be several `boar
 Q23. The words "forge hub" and "writer" in the agents' texts (cards, help topics, AGENTS.md)?
 A23. Renamed in a clearer way (not kept, not removed). This replaces A7: the new names are used in the pages, the agents' texts and, as far as the rename reaches, the code. The clearer names are to confirm below.
 
+## Round 9 (user, 2026-12-13)
+
+Q24. Names of the Board's two functions and their locks?
+A24. The forge hub becomes "the forge reader" (lock `board-forge.lock`); the writer becomes "the planning sync" (lock `board-sync.lock`). Chosen: "forge et sync".
+
+Q25. The other files?
+A25. `server.json` becomes `board.json`, `server.json.lock` becomes `board.json.lock`, `writer.wake` becomes `board-sync.wake`. Old names read and migrated.
+
+Consequences recorded by the Chief of Staff, from A6 ("everywhere") and A23: the `writer:` word in printed lines (`seat`, `status`, P13, `sync`) becomes `sync:`; `started_by: [surface-server]` in `roles.yaml` and `roles_data.py` becomes `board`; the journal's `sync-*@1` lines keep their names (they already say sync).
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
