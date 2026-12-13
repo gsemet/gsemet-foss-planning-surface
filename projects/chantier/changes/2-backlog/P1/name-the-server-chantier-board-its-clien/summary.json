@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Name the server Chantier Board, its clients Chantier Web and Live",
-  "summary": "Specified: serve -> chantier board, webui -> chantier web, board group removed; forge reader and planning sync renamed through code, API (server.stop -> board.stop, old-board fallback), journal sources; board-*.lock, board.json migrated; docs chantier-web.md, views.md. No open question.",
+  "summary": "Specified: serve -> chantier board, webui -> web, board group gone; forge reader, planning sync renamed in code, API (board.stop + fallback), STATUS.json; board-*.lock, board.json migrated; old builds never serve beside it; P10 replaces user rules. Open: CR pane command and id.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "6f47ff7146a865006a7b6ea6ccfbc422825cf7d31e98a3702a241dcb0f982343",
-    "02-answers.md": "68eeb34e87efd5af0628a0036c4f8c5b7fa7f8da03e2fa4dfca16e5bf575e2cf",
-    "03-change-spec.md": "ba8432fbd32d901274ae6a18466953951ab98460b227617253f2d3a5945eb301",
+    "02-answers.md": "1ce875a3cf467490e55d8b6b078a71570bf295e4f5321e182e0f25b9ee4375f5",
+    "03-change-spec.md": "20b28f89ca28e936f8dbc5e6a249011206c647272fa9733a8155f2b54f18d0ac",
     "intake/request.md": "eefae245f773cd22c8f69fa0d9435b9eb36a776675d7e90c1c139bb62fe8be3f"
   },
-  "summarized": "2026-12-13T01:04:33Z"
+  "summarized": "2026-12-13T01:16:25Z"
 }
