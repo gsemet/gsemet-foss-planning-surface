@@ -116,6 +116,23 @@ A29. `docs/web-board.md` becomes `docs/chantier-web.md` with the screenshots fol
 Q30. The API op `server.stop`?
 A30. Renamed `board.stop`, from A6 ("everywhere") and A26 ("all of it"). One consequence the spec must keep: a board still running on the old build only knows `server.stop`, and the first `chantier board --restart` after the update has to stop it, so the new client sends `server.stop` to a board that refuses `board.stop` as unknown (the one place an old name is still spoken).
 
+## Round 12 (user, 2026-12-13, on the spec critic's questions)
+
+Q31. A session of an older build still alive during the update (a watcher, a plugin copy) does not see the new locks: what must the new Board guarantee?
+A31. It prevents any double: an older build never serves the same surface, so never two Boards or two planning syncs; the old watchers end with a line telling the session to restart.
+
+Q32. The pane of Claude Code ("CR board" today, to become "the CR pane")?
+A32. The user asked: is that the French or the English name, and is "panneau CR" not the same as "CR board"? Answer: same pane, "CR pane" being the English text of the repository, "panneau CR" its French. Only the word changes, because "board" now means the server. How far the rename goes (title and messages only, or the command and the pane's id too): asked again.
+
+Q33. `STATUS.json`'s `services.server`, `.hub`, `.writer`, read by the Claude Code pane?
+A33. The code migrates on the first read: the new keys are the final state (written, and what the pane's text and the spec describe); the old keys are only read once and replaced.
+
+Q34. Who is the "Opus sub-agent" for the diagrams?
+A34. Before the batch, outside the CR: the Chief of Staff starts an Opus sub-agent for the redesign and the sync with the code, and the CR only places and checks the result (A9 and A16 read this way; the user's yes names Opus for it).
+
+Q35. The allow rules (A11), the spec critic noting that chantier's own rules are `chantier *` and name no command?
+A35. Decided by the Chief of Staff from A11: P10 names a user's own rule that names `chantier serve` or `webui`, with its replacement; the Chief of Staff replaces it on the user's yes; AGENTS.md, `allow-rules.md` and the Chief of Staff's card permit that one replacement.
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
