@@ -16,5 +16,9 @@ Short name: `systemic-review`
 14. systemic-review-Q14: **Precision may give way under the profile, explained.** 2026-12-13, the user: the profile decides. A lever that lowers quality is allowed when it is marked and explained: what the team risks letting through.
 15. systemic-review-Q15: **A critic judges the report against the profile.** 2026-12-13, the user: before the report is handed over, a critic on a strong model judges each lever against the team's profile and the overall effect (no sum of micro-gains that costs more than it saves), keeps or drops it, and the report says which.
 16. systemic-review-Q16: **Each review checks the one before.** 2026-12-13, the user: a review reads the previous report, sees which levers were applied, and measures whether they delivered what they promised.
+17. systemic-review-Q17: **A shared advisor role.** 2026-12-13, the user: chantier gets a read-only `advisor` role with a list of strong models (Fable, Astra, Neon, Opus). The systemic review uses it, and the Chief of Staff or a Griller may consult it on a hard question.
+18. systemic-review-Q18: **The explorer role is shared.** 2026-12-13, the user: the systemic review uses it, and the other roles (Driver, Chief of Staff, Griller) may use it to read in bulk without paying for a large model.
+19. systemic-review-Q19: **The profile also guides the retro.** 2026-12-13, the user: the retro critic judges each retro point against the team's profile too, and drops a point that works against the team's objective. The retro stays small but pulls the same way.
+20. systemic-review-Q20: **All three hosts from the first version.** 2026-12-13, the user: Claude Code, T3 Code and Copilot, like the other sessions.
 
 Being grilled; no intent written, no specification.
