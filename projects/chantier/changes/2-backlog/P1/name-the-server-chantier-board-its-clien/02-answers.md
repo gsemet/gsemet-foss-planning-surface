@@ -133,6 +133,11 @@ A34. Before the batch, outside the CR: the Chief of Staff starts an Opus sub-age
 Q35. The allow rules (A11), the spec critic noting that chantier's own rules are `chantier *` and name no command?
 A35. Decided by the Chief of Staff from A11: P10 names a user's own rule that names `chantier serve` or `webui`, with its replacement; the Chief of Staff replaces it on the user's yes; AGENTS.md, `allow-rules.md` and the Chief of Staff's card permit that one replacement.
 
+## Round 13 (user, 2026-12-13)
+
+Q36. The Claude Code pane: how far does the rename go?
+A36. Everything, with the command: the command becomes `/chantier-pane` (no old name), and the title is "Chantier Pane" (not "CR pane"; this replaces A29's "CR pane" and A32's wording). The pane id follows. The pane works only in Claude Code for now (the user's words); the docs say so. Its screenshots are redone.
+
 ## Open
 
 - The CR reaches: AGENTS.md, the cards, `help` topics, the CLI's own messages, the tests and the scenario (long gate). The spec lists them.
