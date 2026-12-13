@@ -4,5 +4,9 @@ Short name: `systemic-review`
 2. systemic-review-Q2: **Advisors and cheap explorers.** 2026-12-13, the user: the session has advisors and explorer subagents on very small models (GPT-5.6 Luna, Haiku). The user asked whether a role for such explorers exists. None does on Claude or T3 Code: the `investigator` and the `demo-explorer` use Luna only on Copilot, and no role uses Haiku.
 3. systemic-review-Q3: **Like a Griller, with teaching.** 2026-12-13, the user: the human decides, as in a grill, but the session teaches as it goes. Its users are not AI specialists; they focus on their features.
 4. systemic-review-Q4: **A per-team objective on three axes.** 2026-12-13, the user: precision, time, cost. Teams differ: one with unlimited tokens favours time, a constrained one favours cost.
+5. systemic-review-Q5: **Started on demand only.** 2026-12-13, the user: only the user starts a systemic review. Nothing proposes it: no drift line in the retro and no fixed cadence. The optional drift line of the request is dropped.
+6. systemic-review-Q6: **A named profile alone.** 2026-12-13, the user: a team states its objective as a named profile (for example economical, balanced, fast). No weights and no dollar budget.
+7. systemic-review-Q7: **A report only.** 2026-12-13, the user: the review ends with a report (diagnosis and recommendations). It files no CR and applies no setting; the user chooses what to do with it.
+8. systemic-review-Q8: **Everything is in scope; who acts depends on the project.** 2026-12-13, the user (in French): "tout et dans le projet Chantier il faut trouver des moyens d'optimiser Chantier en lui meme. dans le projet cible il ne pourra que proposer de lever des tickets sur chantier". Any lever may be proposed: the team's configuration, the project's AGENTS.md, chantier's cards and CLI, and the process. In chantier's own project, the review looks for ways to optimise chantier itself. In a target project, a change to chantier can only be proposed as a ticket to file on chantier.
 
-Not grilled yet; no intent written, no specification.
+Being grilled; no intent written, no specification.
