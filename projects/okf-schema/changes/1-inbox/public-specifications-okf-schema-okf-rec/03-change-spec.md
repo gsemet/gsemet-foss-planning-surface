@@ -8,27 +8,58 @@ Beside them, the Sphinx documentation (`docs/source/`) gains one section per spe
 human readers: why it exists, a short presentation, separate sections and concrete examples, in
 plain human language.
 
+The specifications describe the target: what each format should be, relative to OKF 0.3. Where the
+code does not do it yet, the code catches up in other CRs, and the specification names the gap.
+
 This is a documentation change. No command, schema, message, validation code or packaged file
 changes its behaviour.
 
-Code base: `main` at 867ad5b (0.19.0). `docs/spec/` does not exist there.
+**Names.** OKF-schema, OKF-KB and OKF-REC are the public names. The commands are `okf-schema`,
+`okfkb` (also `okf-schema kb`) and `okfreq` (also `okf-schema req`). Each document gives its name
+and its command once at the top, then uses the command name only for the command.
 
-**Names.** The request says OKF-schema, OKF-KB and OKF-REC. The commands are `okf-schema`, `okfkb`
-(also `okf-schema kb`) and `okfreq` (also `okf-schema req`). Each document gives its format's
-name and its command once at the top, then uses the command name only for the command.
+## Order: after `okf-03`
 
-**Working choices.** Text marked *(working choice, Qn)* is not decided by the request or the
-answers. It is the recommendation of question Qn at the end, written in so the text can be read
-whole. It must be confirmed before the CR is coded.
+This CR starts once the CR `okf-03` (folder `okf-0-3-compatibility-for-okf-schema-and`, same
+batch) is merged, and its branch starts from a `main` that holds it. `okf-03` moves the three
+tools to OKF 0.3.
+
+The code was read for this text at `main` 867ad5b (0.19.0), before `okf-03`. The coding agent
+therefore reads again, at its own base, every name, code number and message used below. In
+particular, `okf-03` may renumber the validation codes, so this text names the rules and gives
+today's numbers only as a help.
+
+What `okf-03` decided, and these specifications state as the rule:
+
+- a `.md` file with no frontmatter or no `type` gives a warning, not an error: it may live in the
+  bundle without being a concept. Frontmatter that cannot be parsed, and a duplicate source id,
+  stay errors;
+- a `log.md` below the bundle root is accepted;
+- a missing `resource`, `by` or `at` in the provenance and trust fields is a warning;
+- `superseded_by` is one path, used with `status: deprecated`. OKF-KB adds `replaced_by`, a list
+  of identifiers or paths, for a document replaced by several;
+- a `stale_after` that cannot be read is shown as malformed, never as fresh;
+- an unreadable date can only lower the trust tier. Incomplete provenance, and a path field that
+  names a missing file, are warned about only in a bundle that declares 0.3;
+- path fields do not become edges of the graph; only Markdown links do;
+- `lint` leaves unchanged values as written, and its messages say how to repair a file.
+
+If the merged `okf-03` differs from this list, its merged behaviour wins and the hand-back says
+where.
 
 ## Decisions (from the grill)
 
 | Answer | Decision | Where it applies |
 |---|---|---|
-| public-specs-Q1, Complete | The OKF-schema specification says what OKF-schema adds to OKF 0.2 (why, what, benefit) and points to OKF 0.2 for the rest. | Area 1 |
+| public-specs-Q1, Complete, as changed by Q5 | The OKF-schema specification says what OKF-schema adds to OKF 0.3 (why, what, benefit) and points to OKF 0.3 for the rest. | Area 1 |
 | public-specs-Q2, Language | English everywhere: the specifications and the human pages. | Areas 1 to 4 |
-| public-specs-Q4, Humanizer | The human pages are edited with `blader/humanizer` (MIT), installed as the user skill `~/.claude/skills/humanizer`. | Area 4 |
 | public-specs-Q3, Style source | The coding agent reads agent-plugins.org online and takes its structure and tone. | Area 4 |
+| public-specs-Q4, Humanizer | The human pages are edited with `blader/humanizer` (MIT), installed as the user skill `~/.claude/skills/humanizer`. | Area 4 |
+| public-specs-Q5, Version and order | Land after `okf-03`; write for OKF 0.3. | "Order", all areas |
+| public-specs-Q6, What is described | The ideal target; the code catches up. No table of deviations from today's code; the deviations that remain are listed as known gaps. | "Target and known gaps", areas 1 to 3 |
+| public-specs-Q7, Accepting test points to a test | Both tests meet on the same requirement path. No new marker. | Areas 3 and 4 |
+| public-specs-Q8, Names | `docs/spec/okf-schema.md`, `okf-kb.md`, `okf-rec.md`; a "Specifications" section in `docs/source/specifications/`; OKF-REC is the public name beside `okfreq`. | All areas |
+| Defaults, no question | No version number per specification yet: each names the okf-schema version it describes. No `01-intent.md`: the request and the answers are the source. | Areas 1 to 3 |
 
 From the request itself: OKF-KB and OKF-REC are both self-contained; the OKF-REC human section has
 a part on tracing in code; everything stays in this repository for now.
@@ -37,47 +68,78 @@ a part on tracing in code; everything stays in this repository for now.
 
 ### Common to the three specifications
 
-Files *(working choice, Q4)*: `docs/spec/okf-schema.md`, `docs/spec/okf-kb.md`,
-`docs/spec/okf-rec.md`.
+Files: `docs/spec/okf-schema.md`, `docs/spec/okf-kb.md`, `docs/spec/okf-rec.md`.
 
 Each one:
 
 - is plain Markdown that reads correctly on GitHub: no MyST directive, no Sphinx role;
-- opens with its name, its command, the OKF version it builds on and the `okf-schema` version it
-  describes;
+- opens with its name, its command, OKF 0.3 as its base, and the `okf-schema` version it
+  describes: the version that `pyproject.toml` holds at this CR's head;
 - defines how it uses MUST, SHOULD and MAY (RFC 2119), and its terms, before the first rule;
-- describes what the code does at the head of this CR, checked against the source and the JSON
-  Schemas rather than copied from the existing pages *(working choice, Q2)*;
 - states each rule so that an agent can act on it: the field or file, the accepted values, who
   writes it (author or tool), the command that checks it, and the code or message reported when it
   is broken;
 - gives at least one complete valid example and one invalid example for each document type or
   mechanism it defines, with the exact finding the invalid one causes;
-- ends with a conformance checklist, then the reasons for the main choices;
+- ends with a conformance checklist, the reasons for the main choices, then its known gaps;
 - is not added to the wheel or to the skills: the skills stay usable without `docs/`.
 
-An example that a test runs has an HTML comment just above its code fence, such as
-`<!-- example: finding-valid -->`. GitHub does not show it, and the tests find the block by it.
+An example that a test runs has an HTML comment just above its code fence: `<!-- valid: <name> -->`,
+`<!-- invalid: <name> -->` or `<!-- gap: <name> -->`. GitHub does not show it, and the tests find
+the block by it.
 
-### 1. `docs/spec/okf-schema.md`: what OKF-schema adds to OKF 0.2
+### Target and known gaps
 
-It links directly to the OKF 0.2 text. *(working choice, Q1)* The link is pinned to the upstream
-revision that the bundled copy `skills/okf-schema/references/okf-v0.2.md` matches, whitespace
-aside:
-`https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/62432a095456147ee71e70ac6e4dc0d2dea3ac30/okf/SPEC.md`.
-A link to `main` would change meaning when upstream moves.
+The body of each specification states the target only, as the rule. The target is, in order:
 
-It does not restate OKF 0.2; it names the section concerned. For each addition it gives three
+1. what the answers of this CR and of `okf-03` decided;
+2. what OKF 0.3 requires;
+3. the additions that OKF-schema, OKF-KB and OKF-REC make on purpose, as their schemas, guidelines
+   and reference pages define them.
+
+A rule is never invented to fill a hole. If these three do not settle a point, the specification
+does not state a rule for it and the hand-back names the point.
+
+The last section, "Known gaps", is a short list. Each entry says which rule is concerned, what the
+tool does instead at the described version, and what an agent should do until then. An empty list is
+written as "None". When a specification and the code disagree on something not listed there, the
+specification is right and the code has a defect.
+
+Gaps known today, to check again at this CR's base. One that is closed by then is left out:
+
+| Rule of the target | Tool at 867ad5b | Inbox item |
+|---|---|---|
+| `generated.by` is required in `generated`; `at` is not | E7 asks for `at` and nothing asks for `by`; the OKF-KB `Base.schema.yaml` does the same | `generated-required-by`, partly `okf-03` |
+| The list-of-mappings fields `sources`, `verified` and `parameters` may be block lists, as in the OKF examples | W7 warns on them, although `lint` leaves them as blocks | `spec-example-warnings` |
+| An index entry gives the `description` of its concept | an existing entry keeps its old text | `index-stale-descriptions` |
+| A new bundle teaches `generated`, not `timestamp` | the schema written by `okf-schema init` declares `timestamp` | `scaffold-teaches-timestamp` |
+| `Attested Computation` concepts follow OKF 0.3 section 10 | no check of their fields | left to a separate CR by `okf-03` |
+
+`okf-schema index` also drops hand-written sections of an index (inbox item
+`index-drops-authored-sections`). OKF 0.3 only requires the root frontmatter to be kept, so the
+specification does not promise more. It tells the agent that the body of an index is rewritten.
+
+A further gap found while writing is added to the list and reported in the hand-back, so that a CR
+can be filed. It is not fixed here.
+
+### 1. `docs/spec/okf-schema.md`: what OKF-schema adds to OKF 0.3
+
+It links directly to the OKF 0.3 text, at the same upstream commit as the bundled copy
+`skills/okf-schema/references/okf-v0.3.md` that `okf-03` adds *(to confirm, Q3)*. `okf-03` was
+specified on commit `527e81a`:
+`https://github.com/open-knowledge-format/open-knowledge-format/blob/<commit>/SPEC.md`.
+
+It does not restate OKF 0.3; it names the section concerned. For each addition it gives three
 things: why it exists, what it is, and what it brings. The additions to cover:
 
 1. **Schema selection.** `type` selects `_schema/<type>.schema.yaml`, `.json` or `.json5`. A
-   schema violation is E4; an unregistered type is W6, which fails only with `--strict`. Unknown
-   fields are accepted or refused by the schema's `additionalProperties`. Schema files that yield
-   no schema are I1 or W17.
-2. **Formatting by `okf-schema lint`.** Nested lists are flattened and block lists become inline;
-   comments, key order and quotes are kept. `--check` and `--diff`.
+   schema violation is an error (E4); an unregistered type is a warning (W6), which fails only with
+   `--strict`. Unknown fields are accepted unless the project's own schema refuses them through
+   `additionalProperties`. Schema files that yield no schema are reported (I1, W17).
+2. **Formatting by `okf-schema lint`.** Nested lists are flattened and lists of plain values become
+   inline; comments, key order, quotes and unchanged values are kept. `--check` and `--diff`.
 3. **Managed links.** Generated `links` and `backlinks`, `--no-links`, and the preference for
-   relative links.
+   relative links, where OKF 0.3 accepts both forms equally.
 4. **File references, `x-okf-link`.** The five `resolution` values (`document-relative`,
    `bundle-relative`, `project-relative`, `bundle-relative-stem`, `filename-stem`), the two
    `syntax` values (`plain`, `wikilink`), and the opt-in check: `--check-links`, `--project-root`,
@@ -86,22 +148,23 @@ things: why it exists, what it is, and what it brings. The additions to cover:
    `<!-- okf:links:start -->` and `<!-- okf:links:end -->`; `x-okf-status-projection` and the OKF
    `status` values `draft`, `stable` and `deprecated`.
 6. **Provenance, trust and staleness checks** on `generated`, `sources`, `verified` and
-   `stale_after`, and `okf-schema trust`.
-7. **Reserved files.** The checks on `index.md` and `log.md`.
-8. **Findings.** The full list of codes, E0 to E11, W0 to W18 and I1, each with its level and the
-   rule it reports. `docs/source/reference/validation-codes.md` stays the detailed reference.
-9. **Where OKF-schema is stricter than OKF 0.2, or differs from it.** One table: the OKF 0.2
-   section, what OKF says, what OKF-schema does, the code. It includes at least the known cases:
-   E7 asks for `generated.at`, while OKF 0.2 requires `by`; E6 refuses a nested `log.md` that OKF
-   0.2 allows; E3 and E5 refuse what OKF 0.2 does not; and W7 and W13 warn on the upstream
-   specification's own example. Each is re-checked against the code at the CR's head: a case fixed
-   by then is left out.
+   `stale_after`, and `okf-schema trust`: what OKF-schema reports, and how it shows the result.
+7. **Version declared by the bundle.** Which checks depend on `okf_version`, and how a bundle that
+   declares an older version, or none, is read.
+8. **Reserved files.** The checks on `index.md` and `log.md`.
+9. **Findings.** The full list of codes, each with its level and the rule it reports.
+   `docs/source/reference/validation-codes.md` stays the detailed reference.
+10. **Where OKF-schema is stricter than OKF 0.3, on purpose.** A list of design choices, each with
+    the OKF 0.3 section and the reason. This is not the known-gaps list: these rules are part of the
+    target. It includes the schema rules of point 1, the fact that path fields are not edges of the
+    graph (section 6.4; decided by `okf-03`), and the refusal of nested lists *(to confirm, Q1)*.
 
 ### 2. `docs/spec/okf-kb.md`: OKF-KB, self-contained
 
 A reader needs no other document, the OKF specification included, to write a valid OKF-KB
-document. The few OKF rules it relies on (frontmatter, `type`, `index.md`, `log.md`, `generated`,
-`sources`, `verified`, `status`, `stale_after`) are restated briefly. It covers:
+document. The few OKF 0.3 rules it relies on (frontmatter, `type`, `index.md`, `log.md`,
+`okf_version`, `generated`, `sources`, `verified`, `status`, `stale_after`, `superseded_by`) are
+restated briefly. It covers:
 
 - the bundle layout, and the seven layers with their nine types and folders:
 
@@ -121,18 +184,21 @@ document. The few OKF rules it relies on (frontmatter, `type`, `index.md`, `log.
   `src/okf_schema/data/kb/_schema/*.schema.yaml`, with a complete valid document;
 - the difference between `status` (OKF) and `kb_status` (internal to the knowledge base);
 - the rule that a Finding's claim and body never change: a correction is a new Finding with
-  `contradicts` or `supersedes`, and the old one receives only `kb_status`, `contradicted_by` or
-  `superseded_by`;
+  `contradicts` or `supersedes`, and the old one receives only lifecycle fields: `kb_status`,
+  `contradicted_by`, and the replacement fields below;
+- replacement: `superseded_by` holds one path, the most important replacement, with
+  `status: deprecated`; `replaced_by` holds the list when there are several. The text gives an
+  example of a document that moves from the old list form to these two fields;
 - `derived_from`, written by the author as bundle-relative paths without extension; `derives_to`,
-  generated by `okfkb update`; W14 when the graph is stale or invalid;
+  generated by `okfkb update`; the warning when the graph is stale or invalid (W14);
 - who may do what: a Principle needs human agreement, and promoting a Hypothesis to a Concept or
   a Structure is a human decision;
 - the order in which an agent reads the bundle, and the `okfkb` commands of the workflow.
 
 Where the packaged guideline
 (`src/okf_schema/data/kb/guidelines/knowledge-base.guidelines.md`) asks for more than the schemas
-enforce, the text says which is which. Example: the guideline lists `generated.at` among the
-required fields of a Finding; the Finding schema does not require `generated`.
+enforce, the text says which is which. Example at 867ad5b: the guideline lists `generated.at`
+among the fields of a Finding; the Finding schema does not require `generated`.
 
 ### 3. `docs/spec/okf-rec.md`: OKF-REC, self-contained
 
@@ -142,7 +208,7 @@ It covers:
 - the layout: `config.yml`, `guidelines/`, and `tiers/` with `_schema/`, `index.md`, `log.md`,
   `strs/` and `swrs/`; scopes with their source and test folders;
 - StRS and SwRS, their IDs and the rule that an ID is never reused, `derives_from`, `depends_on`,
-  `relates_to`, `superseded_by`;
+  `relates_to`, and `superseded_by` *(its form: Q2)*;
 - every frontmatter field with who writes it. The generated ones are `derived_by`, `supersedes`,
   `implemented_in_files`, `tested_in_files`, `accepted_in_files`, `default_owner_email`, `status`
   and `verified`;
@@ -165,8 +231,12 @@ It covers:
   A marker starts its line, after optional indentation and an optional comment opener (`#`, `//`,
   `/*`, `*` or `<!--`). A marker after code on the same line is not read. One marker names one
   ID. Prefixes and the ID pattern can be changed in `config.yml`;
+- how an accepting test and another test relate: no marker links a test to a test. Both name the
+  same path, `<StRS-ID>#S<n>`, one with `@accepts_req` and the other with `@tests_req`, and the
+  report shows them together under that path;
 - what each mistake produces: an unknown ID, a source marker on a StRS, an undeclared or missing
-  scenario fragment, `@accepts_req` on a SwRS, W003 and W004;
+  scenario fragment, `@accepts_req` on a SwRS, W003 (no declared scenarios) and W004 (no acceptance
+  test);
 - the fact that a marker is a link and does not prove that a test ran or passed. Reports say so
   with `execution_evidence: not_collected`;
 - the `okfreq` workflow: create, link, `update-coverage`, `lint`, validate, report, supersede,
@@ -174,8 +244,8 @@ It covers:
 
 ### 4. Human pages in the Sphinx sources
 
-One section per specification, in a new `docs/source/specifications/` folder *(working choice,
-Q4)*: `index.md`, `okf-schema.md`, `okf-kb.md` and `okf-rec.md`.
+A section titled "Specifications" in a new `docs/source/specifications/` folder: `index.md`,
+`okf-schema.md`, `okf-kb.md` and `okf-rec.md`.
 
 **Structure and tone.** The coding agent first reads agent-plugins.org online: the home page,
 `/specification`, and the guides `/plugin-authors/build-an-agent-plugin` and
@@ -192,6 +262,9 @@ Each page has, in this order:
 3. separate sections, one idea each, each with a concrete example;
 4. where to go next: the full specification, the tutorial, the command reference.
 
+The examples on these pages work with the tool as it is at this CR's head. A page that needs a rule
+from the known-gaps list says so in one sentence and links to the list.
+
 **OKF-REC: "Tracing in code".** This section follows one small feature from end to end, with the
 real file content at each step:
 
@@ -199,12 +272,9 @@ real file content at each step:
 - a source file that points to the software requirement (`@implements_req`);
 - a test that traces the software requirement, then one of its scenarios (`@tests_req`);
 - a test that traces the stakeholder path (`@tests_req <StRS-ID>#S1`);
-- an acceptance test that accepts the same path (`@accepts_req <StRS-ID>#S1`);
+- an acceptance test that accepts the same path (`@accepts_req <StRS-ID>#S1`), and how the two
+  tests meet on it;
 - what `okfreq` then reports, and what it reports when one link is missing.
-
-The request says "an accepting test points to a test". No marker links a test to another test
-today: `@accepts_req` names a stakeholder path. The page therefore shows how the two tests meet
-through the same path ID, and does not claim a direct link *(working choice, Q3)*.
 
 **Language.** English. Once the content is right, each page is edited with the `humanizer` skill.
 The edit keeps code blocks, commands, identifiers, field names, codes, numbers and quotations
@@ -220,8 +290,8 @@ link to it would fail the build (`sphinx-build -W`). The pages link to
 - `docs/source/index.md`: one card and one entry in the hidden table of contents for the new
   section.
 - `README.md`: one short link to each specification and to the human section.
-- `docs/source/reference/okf-schema-vs-spec.md`: a link to `docs/spec/okf-schema.md`. Its known
-  errors belong to another CR (see "Out of scope").
+- `docs/source/reference/okf-schema-vs-spec.md`: a link to `docs/spec/okf-schema.md`. Its content
+  belongs to `okf-03` and to the inbox item `vs-spec-page-gaps`.
 - `docs/source/explanation/project-feature-coverage.md`: one row for the public specifications and
   the tests that check them.
 - `requirements/`: no new requirement and no new marker, because no behaviour changes. The
@@ -235,18 +305,15 @@ link to it would fail the build (`sphinx-build -W`). The pages link to
   are run from there); packaging and CI (the wheel and sdist do not ship `docs/`, and the new tests
   run with the existing suite).
 
-A fault found in the code while writing is reported in the hand-back, not fixed here.
-
 ## Out of scope
 
 - Moving each specification to its own Git project, with a small website. The request puts it
   later.
+- A version number of its own for each specification.
 - Any change to the code, the JSON Schemas, the messages or the packaged guidelines, including a
-  new marker that would link a test to a test.
-- Correcting the deviations from OKF 0.2. Other CRs of this project's inbox own them:
-  `vs-spec-page-gaps`, `nested-log-md-e6`, `generated-required-by`, `spec-example-warnings`,
-  `scaffold-teaches-timestamp`, `stale-after-bare-date`, `index-drops-authored-sections`.
-- Compatibility with OKF 0.3: CR `okf-03` (see Q1).
+  new marker that would link a test to a test. Closing a known gap is the work of other CRs; each
+  one updates the specification with the code.
+- The move of the tools to OKF 0.3: CR `okf-03`.
 - Rewriting the existing tutorials and reference pages.
 - Translations.
 
@@ -256,32 +323,39 @@ New file `tests/test_public_specs.py`. Every test reads the real files of the re
 head under test, `docs/spec/*.md` and `docs/source/specifications/*.md`, never a copy of their
 text. Bundles are built in a temporary folder from the blocks read there.
 
-1. **Examples are true.** Each block marked `<!-- example: ... -->` is written into a temporary
-   bundle and run through the real commands or API. Valid examples give no error and no warning,
-   unless the text announces one. Each invalid example gives exactly the code or message the text
-   states. The test fails if a specification has no marked valid example or no marked invalid one.
-2. **OKF-schema is complete.** The codes listed in `docs/spec/okf-schema.md` are the same set as
+1. **Examples are true.** Each marked block is written into a temporary bundle that declares OKF
+   0.3 and is run through the real commands or API. A `valid` example gives no error and no
+   warning. An `invalid` example gives exactly the code or message the text states. The test fails
+   if a specification has no `valid` example or no `invalid` one.
+2. **Known gaps are real.** A gap that a command can show has a `gap` example, and the test checks
+   that the tool still does what the entry says. When the code catches up, this test fails, and the
+   CR that closes the gap removes the entry. A gap that no example can show says so in its entry.
+3. **OKF-schema is complete.** The codes listed in `docs/spec/okf-schema.md` are the same set as
    those in `docs/source/reference/validation-codes.md`. The `resolution` and `syntax` values
    listed are those the code accepts.
-3. **OKF-KB matches its schemas.** For each of the nine types, the required fields and the
+4. **OKF-KB matches its schemas.** For each of the nine types, the required fields and the
    `kb_status` values in `docs/spec/okf-kb.md` are those of
-   `src/okf_schema/data/kb/_schema/*.schema.yaml`.
-4. **OKF-REC matches the tool.** The documented markers, coverage modes, lifecycle values and
-   generated fields are those of a project created by `okfreq init`. The source, test and
-   acceptance files shown are scanned by `okfreq`, and the report holds the links the text
-   describes. The same is done for the human "Tracing in code" section.
-5. **Links hold.** Every relative link and anchor in `docs/spec/` resolves. Every link from the
+   `src/okf_schema/data/kb/_schema/*.schema.yaml`, except a difference listed as a known gap.
+5. **OKF-REC matches the tool.** The documented markers, coverage modes, lifecycle values and
+   generated fields are those of a project created by `okfreq init`, except a difference listed as a
+   known gap. The source, test and acceptance files shown are scanned by `okfreq`, and the report
+   holds the links the text describes, with the two tests under the same path. The same is done for
+   the human "Tracing in code" section.
+6. **Links hold.** Every relative link and anchor in `docs/spec/` resolves. Every link from the
    human pages to `docs/spec/` names a file that exists in the repository. Tests make no network
    call.
-6. **Self-contained.** `docs/spec/okf-kb.md` and `docs/spec/okf-rec.md` define every field and
+7. **The target is OKF 0.3.** Each specification names OKF 0.3 and the `okf-schema` version of
+   `pyproject.toml` at the CR's head. The version is checked once, by hand, and no test ties it to
+   later releases: a release does not change what the text describes.
+8. **Self-contained.** `docs/spec/okf-kb.md` and `docs/spec/okf-rec.md` define every field and
    command they use. This is a reading check: the reviewer, given only that file, writes one valid
    document of each type and traces one requirement, then validates the result with the CLI.
-7. **The documentation builds.** `sphinx-build -W -b html docs/source docs/_build/html` ends
+9. **The documentation builds.** `sphinx-build -W -b html docs/source docs/_build/html` ends
    without a warning, and the three pages are reachable from the home page.
-8. **Style.** The hand-back names the agent-plugins.org pages read and confirms the humanizer pass
-   on each human page. A comparison before and after that pass shows no change in code blocks,
-   commands or identifiers.
-9. **The project's gate.** `just preflight` passes, and the diffs it generates are reviewed.
+10. **Style.** The hand-back names the agent-plugins.org pages read and confirms the humanizer pass
+    on each human page. A comparison before and after that pass shows no change in code blocks,
+    commands or identifiers.
+11. **The project's gate.** `just preflight` passes, and the diffs it generates are reviewed.
 
 What is documented does not depend on the host, so there is no host matrix. The new tests must
 pass on the systems of the existing CI (Linux, macOS, Windows): they read files as UTF-8 and
@@ -289,28 +363,16 @@ compare paths in POSIX form.
 
 ## Questions for the Chief of Staff
 
-- **Q1. Which OKF version, and in what order with `okf-03`?** The answers of this CR say OKF 0.2.
-  The CR `okf-03` is sent to the same batch, batch-02, and its answers make OKF 0.3 the target
-  while 0.2 bundles stay readable. If `okf-03` lands first, a specification that says "adds to OKF
-  0.2" is out of date on the day it is published; if it lands second, it must update these files.
-  Recommendation: keep 0.2 as answered, land this CR first, and have `okf-03` update the
-  specifications. The other choice is to land after `okf-03` and write for 0.3, which changes
-  answer public-specs-Q1. In both cases, is a link pinned to an exact upstream revision right?
-- **Q2. Do the specifications describe today's behaviour, deviations included?** Several inbox CRs
-  will change rules that the OKF-schema specification must state. Recommendation: describe the code
-  at this CR's head, list the deviations in one table, and let each later CR update the
-  specification with the code. The other choice is to wait for those CRs. Related: when a
-  specification and the code disagree later, which one is right?
-- **Q3. What does "an accepting test points to a test" mean?** Today `@accepts_req` points to a
-  stakeholder path (`StRS-ID#S<n>`), and nothing links a test to a test. Recommendation: document
-  what exists, two tests meeting on the same path. If the user wants a direct link, it is a new
-  feature and needs its own CR.
-- **Q4. File names and place in the documentation.** Recommendation: `docs/spec/okf-schema.md`,
-  `okf-kb.md` and `okf-rec.md`, and a new top-level section "Specifications" in
-  `docs/source/specifications/`. Is that right, and is "OKF-REC" the public name, beside the
-  command `okfreq`?
-- **Q5. Does each specification have its own version number?** Recommendation: not yet; each names
-  the `okf-schema` version it describes, and gets its own number when it moves to its own project.
-- **Q6. Is an intent file missing?** The CR folder has no `01-intent.md`. This text relies on
-  `intake/request.md` and `02-answers.md` only. Is there an intent recorded elsewhere that should
-  be taken into account?
+- **Q1. Is the refusal of nested lists part of the target?** OKF-schema gives an error (E5) when a
+  frontmatter value is a list inside a list, and `lint` flattens it. OKF 0.3 says a consumer must
+  not reject unknown keys, and sets no such limit on their values. Recommendation: yes, keep it as a
+  deliberate, stated restriction, since the formatter is built on it. The other choice is to list it
+  as a known gap, which means the code must later accept nested lists.
+- **Q2. What form does `superseded_by` take in OKF-REC?** OKF 0.3 defines it as one path. `okfreq`
+  writes a list of requirement IDs. The answer okf-03-Q5 settles OKF-KB only (one path, plus
+  `replaced_by` for the list). Recommendation: the same pair of fields in OKF-REC; if `okf-03` does
+  not deliver it, the list is recorded as a known gap. The other choice is to keep the list of IDs
+  as a stated OKF-REC rule. `okf-03` needs the same answer.
+- **Q3. Is the link to OKF 0.3 pinned to an exact upstream commit?** Recommendation: yes, the commit
+  of the bundled copy, because a link to `main` would change meaning when upstream moves. The cost is
+  one link to update at each move to a new OKF version.

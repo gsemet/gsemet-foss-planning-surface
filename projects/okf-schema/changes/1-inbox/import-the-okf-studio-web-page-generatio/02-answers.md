@@ -16,3 +16,7 @@ Destination: running batch batch-02.
 11. studio-import-Q12: **Main paths citing no behaviour.** B: drawn on the map like the Studio (spec's open question 7); the writer says how piled circles are avoided.
 12. studio-import-Q13: **Implemented in / Tested by.** A: live markers (spec's open question 8).
 Q6 above (Mermaid embedded) answers the spec's open question 3.
+13. studio-import-Q15 (spec's open question 2): **Existing site folder.** C: overwrite everything in the `--html-site` folder, no warning.
+14. studio-import-Q16 (spec's open question 5): **Other requirement tiers.** A: a page like a behaviour's, listed under the tier's name; nothing goes missing silently.
+15. studio-import-Q17 (spec's open questions 3 and 4): **Defaults.** A: `generate-report` with no option writes no HTML; the example's HTML reports are not checked in under `examples/okfreq-examples/dist/`; `showcase.py` proves the options.
+Q14 (single-page content), the user: wants several options; the levels (SwRS, StRS, ...) and their links defined, ideally by a simple drawn SVG diagram; the goal is that a quality auditor understands at once what they see without knowing okfreq's details.
