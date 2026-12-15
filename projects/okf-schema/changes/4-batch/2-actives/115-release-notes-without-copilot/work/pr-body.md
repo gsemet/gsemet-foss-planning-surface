@@ -24,7 +24,7 @@ Releases no longer depend on Copilot. The release notes become a file written an
 - [x] I have run `just preflight` and all checks pass (at `4a2c616`)
 - [x] I have added tests that prove my fix is effective or my feature works (`tests/test_release_notes.py`)
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings (`just preflight` at `4a2c616`: pass)
 
 ## Blast radius
 
@@ -32,7 +32,7 @@ Grade: 3. It changes the release workflow and a check of `just preflight`. Rollb
 
 ## Action for the maintainer after the merge
 
-`COPILOT_GITHUB_TOKEN` is now unused. It is a repository secret of `gsemet/okf-schema`, and the workflows on `main` use it until this merge, so no session deleted it: delete it on GitHub after the merge.
+`COPILOT_GITHUB_TOKEN` is now unused. It is a repository secret of `gsemet/okf-schema`, and the workflows on `main` use it until this merge, so it was not deleted: delete it on GitHub after the merge.
 
 ## Product surfaces left unchanged
 
@@ -40,7 +40,7 @@ The runtime (`src/okf_schema/`), `docs/source/`, `skills/`, the scaffold data, `
 
 ## Known gaps
 
-- `publish.yml` is not exercised by this pull request: only the next real release shows one CI-started run ending green, with the version on PyPI and a GitHub release whose text is the committed file.
+- **UNVERIFIED:** `publish.yml` is not exercised by this pull request: only the next real release shows one CI-started run ending green, with the version on PyPI and a GitHub release whose text is the committed file.
 - If a macOS runner is not available on a version merge, `tag-release` is skipped until the failed job is rerun.
 
 ## Test plan
@@ -48,8 +48,4 @@ The runtime (`src/okf_schema/`), `docs/source/`, `skills/`, the scaffold data, `
 - [x] New or changed tests (`tests/test_release_notes.py`, 32 tests)
 - [x] Local gates at `4a2c616`: `just preflight` passes, with `release-notes: docs/releases-notes/2026-11-26-v0.19.0/release-notes.md ok` in its output
 - [x] Review: approved at `4a2c616` (carried from `5823bda`)
-- [ ] Verified: <!-- pending -->
-
-## Related Issues
-
-No related issue.
+- [x] Verified at `4a2c616`; the real run of `publish.yml` is **UNVERIFIED** (see Known gaps)
