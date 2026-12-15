@@ -19,10 +19,6 @@ On the Costs page, the receipt of a batch that is not closed carries a red "NOT 
 
 Grade: 1. Local to the Costs receipt's stamp; a plain `git revert` restores the red stamp.
 
-## Autonomous decisions
-
-None.
-
 <details>
 <summary>Details</summary>
 
@@ -41,7 +37,7 @@ A paused batch whose CRs have all ended no longer looks unfinished on the Costs 
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): a Node-rendered test of the stamp for each case (paused with every ended state, all cancelled, one `ready` CR, no CR, running, closed, French), and a check of the stamp stylesheet's colours; 5 of them fail on the base.
-- [x] Local gates at `0e1b3d7`: `just check-changed` (361 passed, release notes ok); the long gate `scenario` passed locally.
+- [x] Local gates at `0e1b3d7`: `just check-changed` (pass); the long gate `scenario` passed locally.
 - [x] Evidence: before at `03d375f`, after at `0e1b3d7` (screenshots above).
 - [x] Review: approved at `0e1b3d7` (carried from `817571b`: the rebases left the patch unchanged)
 - [x] Verified at `0e1b3d7`

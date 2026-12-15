@@ -15,3 +15,31 @@ PR description (as posted):
 - Wording: Deliverables: "" -> "Before (03d375f) and after (0e1b3d7) of the Costs page on a paused batch whose CRs have all ended, laptop and phone, and of the copied image"
 
 NOT VERIFIED
+
+---
+## Short description pass at 0e1b3d737cfd7a5d050358437414a321b40a8bad (PR body re-read from the forge)
+
+Head: 0e1b3d737cfd7a5d050358437414a321b40a8bad (PR headRefOid equal)
+
+- UNVERIFIED gap: gone from the body. Pass.
+- Images: the six user-attachments images downloaded and compared by sha256 with verifier/evidence (before-ended, after-ended: costs-open-pc, costs-open-phone, copy-pc): all six identical to mine (e.g. 3bc08848b1a5, 85b85546be23, 80355bb334f1, 45c7e96d4f8f, 9f7fd4f17654, 8bfee294bb9b); same views, already looked at: no username or home folder. Pass. The description's "copied image" shows laptop width only; fine.
+- Deliverables, Changes, Impacts: match the diff 03d375f..0e1b3d7 (8 files, as listed) and claims 1-5 above. Pass.
+- Review box: log has "r1 approved at 0e1b3d7 (carried from 817571b, rebases left the patch unchanged)". Pass.
+- CI box: gh pr checks 665: 8 jobs pass. Long gate: pass at 0e1b3d7. Pass.
+- FAILED: "`just check-changed` (361 passed, release notes ok)": the log shows only "before first push at 0e1b3d7: just check-changed: pass"; no record of the figure 361 or of "release notes ok" (only the body's own text). A stated fact with no proof.
+- Wording: Test plan: "`just check-changed` (361 passed, release notes ok)" -> "`just check-changed` (pass)"  [or record the output in the CR's notes]
+
+NOT VERIFIED
+
+---
+## Short description pass 2 at 0e1b3d737cfd7a5d050358437414a321b40a8bad (PR body re-read: `gh pr view 665`, headRefOid equal)
+
+Head: 0e1b3d737cfd7a5d050358437414a321b40a8bad
+
+- The earlier failure is fixed: the body now says "`just check-changed` (pass)"; the log has "before first push at 0e1b3d7: just check-changed: pass". Pass.
+- "5 of them fail on the base": claim 2 above (`5 failed, 26 passed` at 03d375f). Pass.
+- Review box: log "r1 approved at 0e1b3d7 (carried from 817571b ...)". Pass. CI box: 8 jobs pass at 0e1b3d7 (log note). Long gate: pass at 0e1b3d7 (log, gate result). Pass.
+- Evidence box: images identical to verifier/evidence (pass 1). Changes list matches the 8-file diff. Pass.
+- Wording: Autonomous decisions: "None." -> ""
+
+VERIFIED
