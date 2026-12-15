@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Demo driver: show the owner what a stack or a release delivers",
+  "summary": "Specified, with 7 open questions. A new Demo driver guides the owner, who clicks, through the running software: offered on a complete stack before its merge, and before a release on the parts not yet demonstrated. Local only.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "fae8e2c20a40686ba79a8f4b19979da67ef308728bf4695baa2f3dca4f4b9a1b",
+    "02-answers.md": "5e7608413bcd23eec6ad17ba0d9f7527a81b80624197b99d6654ff831830a088",
+    "03-change-spec.md": "73cccff2f481bcfdae25c458c6619118809fb1e49687f8393bbc0a0ac096a933",
+    "intake/request.md": "9b2f2b7b50a33442e6ce170f021cf6198d530a7c473623e08a0162bf53e1bce5"
+  },
+  "summarized": "2026-12-15T14:49:06Z"
+}

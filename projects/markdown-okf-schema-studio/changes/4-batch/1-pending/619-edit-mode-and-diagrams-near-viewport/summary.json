@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make edit mode and diagrams cost only what is near the viewport",
+  "summary": "Part C, runs after part A. Diagnoses the 14 to 32 s edit-mode toggle (its fix is a separate CR), builds edit handles only near the viewport, and profiles the slow compose box before changing diagrams. Folds in three inbox items. Critic's corrections and last decisions applied; no open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "67c7ddcf841b6ec7d68c0872431e94564eb4db253bb022de12fe7636e5293538",
+    "02-answers.md": "c64a7c967c291f1b627df62ac50db0182bd1ded8a4314d04a91554b651a02b5c",
+    "03-change-spec.md": "744b2fc69a2aa16e7519d97ea269479496d70e61c176b4b08b8ad2358447e811",
+    "intake/request.md": "07d914d02dd1bdeb477a8e7728b3df7ee4b3da473065ff43c8c0a189dca488d6"
+  },
+  "summarized": "2026-12-15T14:48:23Z"
+}
