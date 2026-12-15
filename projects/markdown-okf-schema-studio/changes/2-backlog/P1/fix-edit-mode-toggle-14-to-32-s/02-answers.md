@@ -18,3 +18,7 @@ Chief of Staff, routine, 2026-12-15:
 - Machine time for the campaign is the owner's to give: the Driver asks through the Chief of Staff.
 
 Batch: none yet. It waits in the P1 backlog until part C has merged and its profile is here.
+
+Owner, grill of 2026-12-15 (Q1, heavy cause):
+
+- If the cause named by part C's profile needs a large fix (beyond one layer or one module, a threshold to set in the specification), the Driver stops and hands the change request back to the Chief of Staff with the profile. It is then re-split or re-grilled. It is not fixed whatever the cost, and it is not cut into a minimal fix plus a follow-up on the Driver's own judgment.
