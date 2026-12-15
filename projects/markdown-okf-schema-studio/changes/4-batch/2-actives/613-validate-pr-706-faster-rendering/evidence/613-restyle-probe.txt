@@ -1,0 +1,5 @@
+perf-547 local, one launch each, same machine (Windows, VS Code stable), one at a time:
+abe058dd: restyled elements per comment creation: 62, 57, 58   (comment-create median ~378 ms)
+8f988a7e: restyled elements per comment creation: 1910, 2589, 1695 (comment-create median ~308 ms)
+Trace of head: UpdateLayoutTree 29.2 ms / 1449 elements, stack applyDelta (contentMorph.ts) removes and reinserts the changed chunk.
+Reverting firstClearance.ts at head: unchanged (1910, 2589, 1695): root custom properties are not the cause.
