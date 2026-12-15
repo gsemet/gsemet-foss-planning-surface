@@ -5,3 +5,9 @@ The whole Driver: its session, worktree, tests and gate run on one environment. 
 
 ## Q2 Who chooses the environment? (2026-12-15)
 The allocation is dynamic: the Foreman allocates an environment to each Driver according to the loads and the needs.
+
+## Q3 How does a remote Driver reach the planning folder? (2026-12-15)
+The user thought a copy of the planning folder on the other machine would be "a big brake" and asked what the Driver needs to write and whether the board could carry it. Finding: a Driver writes the CR's state through chantier commands (round, note, phase, ship, verdict, handback, lease, msg), which a logged-in client already runs on the board's server (`cli.run`); the rest is its `work/` folder files. So: no planning folder copy on the other machine; state commands go through the board.
+
+## Q4 Where does the remote Driver's `work/` folder live? (2026-12-15)
+On the other environment, local to the Driver (recommended option taken). Only what the commands carry (summary, PR link) reaches the board. The Driver's own workers (Verifier, Inspector) run there too. The Foreman does not read those files remotely.

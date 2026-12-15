@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Max active workers per surface, clear in the UI, fairly shared",
+  "summary": "Cap on the Drivers running at once across a surface's projects, beside per-project slots; UI says why slots stay empty; free slots shared fairly. In grill: Q1 answered (a worker = one Driver per slot).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "d4f31ad6e051bb6e01a812be68fc001edddcb32dc7fe073d149c6fa250ef9497",
+    "intake/request.md": "c6015ca4a6a2c31f108f35f21c33b914558a3e4d2a6d6eaec16fbc6060f66242"
+  },
+  "summarized": "2026-12-15T21:29:21Z"
+}

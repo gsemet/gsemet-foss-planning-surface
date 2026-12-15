@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Board: closed batches keep and show their times",
+  "summary": "Closed record keeps compact per-CR times; Timeline, Gantt, time cards draw them; older batches show partial times with an explicit reason.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "aad4fcccb1fcaec17681b486802e01dc081e8bf28909fb730b7d6d93d7234af1",
+    "intake/request.md": "21e4f03155b47d09957de48d835f85ae5809ba09abc54ab3745614cc19ec97af"
+  },
+  "summarized": "2026-12-15T21:28:33Z"
+}

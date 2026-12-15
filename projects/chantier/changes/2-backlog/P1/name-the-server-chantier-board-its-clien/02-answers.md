@@ -1,5 +1,5 @@
 Short name: board-vocabulary
-Destination: docs, cards, CLI texts and the web client's title
+Destination: running batch (batch-36)
 Spec critic: run twice (Fable); fixes applied; third pass answered (A37 to A39)
 
 # Answers
@@ -151,6 +151,11 @@ A39. In all three files (`~/.claude/settings.json`, `.claude/settings.json`, `.c
 
 Q40. Is the grill enough?
 A40. Yes (user, 2026-12-13).
+
+## Round 15 (user, 2026-12-15)
+
+Q41. Where does the CR go once specified?
+A41. Destination: the running batch (batch-36). The Chief of Staff starts the Opus sub-agent for the diagrams (A34) before running `order add`; the CR is not ordered before `work/diagrams/` holds them (section 11 of the spec).
 
 ## Open
 

@@ -1,3 +1,5 @@
 Short name: `verify-once`
 
 1. verify-once-Q1: **Filed from the batch-35 cost study.** 2026-12-13, the user, after the study (levers 1 "verify once", 2 "lighter prefix", 3 "Driver context discipline"): "je suis d'accord avec 1 et 2 et 3 aussi. prepare une ou 2 CR en P1." Two CRs, P1: levers 1 and the verifier half of 3 in `verify-once`; levers 2 and the Driver half of 3 in `lighter-context`. Not grilled yet; no specification.
+2. verify-once-Q2: **Destination.** 2026-12-15, the user, asked whether the CR goes alone or waits for the cache-warm Griller's measurement study (long commands and cache expiry, a different lever): alone, in the running batch (batch-36). Destination: running batch. The cache-warm Griller's thread was not found to hold an instruction to fold this CR into its study.
+3. verify-once-Q3: **Existing carry noted before grilling.** `topics/verifier-delta-matrix.md` and `ship` already carry a clean rebase whose patch-ids are unchanged (a `carry` event, no Verifier). Batch-35 still shows about 34 passes after a move; open: whether the patch-id criterion is too strict (a changed context around the patch) or the Drivers do not rely on it.

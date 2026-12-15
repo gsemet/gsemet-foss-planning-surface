@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "title": "Rewrite requirement texts, part 4: workspace, embed, delivery, checks",
+  "summary": "Part 4: rewords workspace, embed, delivery; adds the wording-check SwRS (under StRS-CORE-007) and an empty exception list; makes one-shall and description-length blocking. Spec written; 2 open questions (parts 2 and 3b not in the chain, SwRS parent).",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "03-change-spec.md": "744677b38daa0b98ab2f409684ba00b3c8cc227c56c7cd51ba1b12953b111f04"
+  },
+  "summarized": "2026-12-15T21:26:53Z"
+}
