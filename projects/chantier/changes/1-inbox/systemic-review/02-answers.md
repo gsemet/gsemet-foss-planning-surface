@@ -26,5 +26,6 @@ Short name: `systemic-review`
     - Shipped in the retro: a duty to maintain the project's AGENTS.md, its guidelines and its custom cards (keep them short, move rules into topic guidelines). The retro critic weighs each added constraint against the context it loads into every session.
     - This supersedes Q8 (a target project's scope), Q9 (the mention of chantier), Q11 (writing a profile into a project's `chantier.yaml`) and Q19 (the retro critic judging against a profile). Whether the three-axis profile survives, and where, is open; the user did not answer that question.
 22. systemic-review-Q22: **The report is kept in the planning folder.** 2026-12-13, the user: the systemic review's report is kept, dated, in a dedicated folder of the planning folder, where the next review finds it (Q16).
+23. systemic-review-Q23: **The three-axis profile is dropped.** 2026-12-15, the user: the team profile (precision, time, cost; economical, balanced, fast) is abandoned. Nothing of it is shipped in chantier: no `chantier.yaml` key, and the retro critic weighs each added constraint against the context it loads, with no profile. The special skill of chantier's own project may keep a profile of its own, outside the plugin. This supersedes Q4, Q6, Q14 and, with Q21, Q19.
 
-Grill stopped by the user at Q21; no intent written, no specification.
+Grill resumed 2026-12-15 after Q21; Q23 closes the open question. Next: restatement and destination.

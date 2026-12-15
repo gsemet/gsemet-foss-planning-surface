@@ -20,3 +20,5 @@ Chief of Staff's decisions on the spec-writer's three questions (the user was no
 - Q1: the Surface line is built and tested on prepared data in this CR; its real data comes with the surface-limit CR.
 - Q2: orange ("held back") is the surface-limit CR's flag; this CR draws what it is given.
 - Q3: `2/?` style figures are acceptable for batch-36's early stretch; later batches record their slots at opening.
+
+Overlap with CR-642 (surface limit), 2026-12-15, from its Griller and its answer Q12: CR-642 computes the surface's workers over time and takes the whole server part of this CR (the `open` event recording `slots`, the project series, `core/slot_series.py`). This CR keeps only the web client (two lines of boxes on the Timeline) and its docs, and is ordered after CR-642.

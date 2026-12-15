@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Surface slots: a cap on Drivers across a planning surface",
+  "summary": "surface.slots caps held slots across a surface; take and order qa refused when full or reserved; least served project gets a freed slot for 3m (no wake at lapse), woken by surface-slot@1; one sentence for status, next, board; serves CR 638's timeline.slots. Spec done.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "06db28dc4210648de0b50fd14278e17a7b6f9929377dbbcf9fa43021e0f5a744",
+    "02-answers.md": "b3ab8b85b1f3e3c62cdcadea1535aed1cc95c92fac0ef683e8cf227052afb89a",
+    "03-change-spec.md": "11d81ccfea5ccb3588ff2be0f8ebdac0a40680e4b01a69995628d0458c415fa2",
+    "intake/request.md": "c6015ca4a6a2c31f108f35f21c33b914558a3e4d2a6d6eaec16fbc6060f66242"
+  },
+  "summarized": "2026-12-15T22:18:56Z"
+}
