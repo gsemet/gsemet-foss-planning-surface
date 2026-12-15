@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Validate and integrate PR 706: faster rendering, less memory",
-  "summary": "Take the draft PR 706 (one commit, 41 files, made outside chantier) through the normal flow: heavy CI, equality proof of the incremental sanitizer, perf job with current maxima; merge on the owner's word. Grilled 2026-12-15, to specify.",
+  "title": "Validate PR 706: faster rendering, less memory",
+  "summary": "Take draft PR 706 as one PR through heavy CI; prove incremental sanitizing equals full, byte for byte, over an XSS and edit corpus; pass the perf job at its current maximums; measure 500k and 2m before and after. Specified 2026-12-15, 7 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "23df7dc8063bcf20f76f42cac033dfca91a9b499df2fe1e9c4ecb11478257e9c",
-    "02-answers.md": "ba14372dfe5293d4cf679e4222ea6ff3f08978843b0a6b723f33eb2fcf50aa9d",
+    "02-answers.md": "1b63077a38890436381f3ce3c38ffc5e7d15ebc1d0d7426ac62f5bd5e6ea5a0f",
+    "03-change-spec.md": "76a1bf8ae686753427f97fa6c191a8e7666bb650805e09b099a91c0a4eb06fcc",
     "intake/request.md": "26c17ca373ff56879bbad5beea0f56ccea65d7be7702940dbfbb7c140d899e91"
   },
-  "summarized": "2026-12-15T13:07:25Z"
+  "summarized": "2026-12-15T13:13:06Z"
 }
