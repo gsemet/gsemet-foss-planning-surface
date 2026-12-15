@@ -48,13 +48,15 @@ Read at `ad9405e4` (head of #706, before CR-613 and part A merge). The first tas
 
 Values are medians in milliseconds. `editModeLeave`, the toggle that leaves edit mode after three commits, is reported apart: no launch over 1000 ms. "Complete with every diagram" (`complete`: 2603 and 11122) has no limit: it is reported, with no target. `editModeLeave` and the option `--profile-commits` are added to the campaign by lot 0 of part A.
 
-**Measure.** `just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. Count about one hour for the baseline and up to one hour for each step that runs. The Driver asks for this time through the Chief of Staff, before each campaign. Reports are kept in `evidence/` (`summary.md`, `report.json`, `launches/`), with their commit. "Before" and "after" use the same machine, arguments, campaign code and three launches.
+**Measure.** `just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. The Driver asks for the machine time through the Chief of Staff, before each campaign. The request counts every run: 9 launches for the baseline (three documents, three launches each), 9 after each step that runs, 9 more for each run repeated after another round, the 5 launches of step 7.1 when they are needed, and one launch for each document over a limit with `--profile`. Reports are kept in `evidence/` (`summary.md`, `report.json`, `launches/`), with their commit. "Before" and "after" use the same machine, arguments, campaign code and three launches.
 
-**Baseline.** On the `main` that holds part A, before any change:
+**One command for the baseline and for every step.** It runs on the `main` that holds part A, before any change (the baseline), then on the commit of each step that runs:
 
 ```text
-just perf-campaign --document 500k,2m,diagrams --journey open,comment,type
+just perf-campaign --document 500k,2m,diagrams
 ```
+
+With no `--journey`, it measures every journey, so that the rule on slower journeys below has its figures. The "before" of a step is this command at the commit before it: the baseline for the first step that changes the code, the "after" of the previous step for the next one. The run at the last commit of the branch that changes `src/` is the final full run, compared with the baseline.
 
 **Whether a step runs.** Step 7.1 always runs. Step 7.2 runs when `editModeToggle` or `blockOpen` misses its target at 500 kB or at 2 MB. Step 6 runs when `buttonToBox` or `firstContent` misses its target on `2m` or on `diagrams`; the 2 MB targets apply to `diagrams`. A skipped step is reported with the figures that justify it.
 
@@ -89,7 +91,7 @@ Files: `src/page/features/editMode.ts` (`applyEditMode`, `openMappedEditor`), `t
 
 Counter, in Chromium: elements added or changed by a toggle and by a block open, in a document of 250 blocks and in one of 1,000 blocks: equal within 10 %.
 Keyboard, in Chromium: the list of handles reached by the Tab key across a document longer than three viewports equals the list recorded on the code before this step.
-Margins on `2m`: `editModeToggle` and `blockOpen`, at least **30 %** each. Command: `just perf-campaign --document 500k,2m --journey type`.
+Margins on `2m`: `editModeToggle` and `blockOpen`, at least **30 %** each. Command: the one of section 4, before and after.
 Last condition: no `editModeLeave` over 1000 ms in the "after" launches.
 
 ### Step 6. Diagrams
@@ -99,7 +101,7 @@ Last condition: no `editModeLeave` over 1000 ms in the "after" launches.
 File: `src/page/modules/diagramQueue.ts`. The only change is that the drawing of far diagrams pauses while the reader acts (pointer, key, open compose box or editor) and resumes after. `studio:flush-diagrams` and `beforeprint` still draw everything at once.
 
 Counter: no far diagram starts between a click on Comment and the compose box, and every diagram is drawn once the reader stops (`test/page/modules/diagramQueue.test.ts`).
-Margin: `buttonToBox` on `diagrams`, at least **30 %**. Command: `just perf-campaign --document diagrams --journey open,comment`.
+Margin: `buttonToBox` on `diagrams`, at least **30 %**. Command: the one of section 4, before and after.
 
 ## 6. Rules
 

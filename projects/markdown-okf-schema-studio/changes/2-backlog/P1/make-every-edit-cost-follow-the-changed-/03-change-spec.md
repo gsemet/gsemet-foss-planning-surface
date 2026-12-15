@@ -49,7 +49,7 @@ The study CR-592 (public copy: `docs/performance/2026-12-11-performance-analysis
 | Targets at 2 MB | Half the study's figure, or the limit when that is higher. |
 | Stop rule | Margins of 20 to 50 % by step. The before and after launches do not overlap. The Chief of Staff may adjust the margins once, after the baseline. |
 | Machine time | It is the owner's to give. The Driver asks for each campaign through the Chief of Staff and waits for the answer. |
-| Order with CR-101 (`restructure-requirements-pure-gfm-scope`) | CR-101 goes first if it is ready when CR-613 merges, otherwise after this part. Never both at once. |
+| Order with `restructure-requirements-pure-gfm-scope` (CR-101) | It goes first if it is ready when CR-613 merges, otherwise after this part. Never at the same time as this part. The same holds for the four parts of the requirement rewrite, which are chained after it: `rewrite-requirement-texts-under-the-new-` (part 1), `rewrite-requirement-texts-part-2-frontma`, `rewrite-requirement-texts-part-3-editing` and `rewrite-requirement-texts-part-4-workspa`. |
 | Limit for reply, resolve, reopen and delete | 500 ms, as for Save. |
 | Possible stale properties table in #706 | Passed to CR-613 by an order note. Lot 0 checks it again on the merged `main` (0.5). |
 
@@ -60,7 +60,7 @@ Read at `ad9405e4` (head of #706, on `abe058dd`). CR-613 may still change this c
 | Step of the request | Already done | Remains |
 | --- | --- | --- |
 | 1. Render cache on the host | #706: `src/core/render/incrementalRender.ts` caches the render of each section-sized chunk (`splitIntoRenderChunks`). | One footnote, `{ref}`, `{numref}`, `{eq}`, link definition, `(label)=`, `:name:`, `:label:` or table-of-contents marker anywhere sends the **whole** document to the full render. CR-613 may add numbered constructs and repeated headings to that list. |
-| 2. Patch planned from blocks, sanitizing per block | CR-601: no parse of the finished page. #706: `incrementalSanitize.ts` sanitizes per chunk, `contentPatchDelta.ts` sends only the changed chunks. | The host still builds and compares the whole page text before it plans the delta. The properties table refresh parses the whole recorded page. A thread-only change costs the next edit its delta. The baseline of incoming changes and the JAR PlantUML page stay whole. |
+| 2. Patch planned from blocks, sanitizing per block | CR-601: no parse of the finished page. #706: `incrementalSanitize.ts` sanitizes per chunk, `contentPatchDelta.ts` sends only the changed chunks. | The host still builds and compares the whole page text before it plans the delta. The properties table refresh parses the whole recorded page. A thread-only change costs the next edit its delta. The baseline of incoming changes stays whole. So does the page with diagrams of the PlantUML JAR engine, which this part leaves out (section 8). |
 | 3. Page patch per block, highlights in changed blocks only | #706: `contentMorph.applyDelta` replaces only the changed range. | Every block of a changed section is replaced, not only the changed one. After each patch, about twenty page features and the placement of every comment thread run over the whole document. |
 | 5. Measure only the blocks near the viewport | CR-603: `src/page/features/blockLayout.ts`. #706 batches the layout reads. | Nothing to write, in any part. Its campaign figures were never taken: lot 0 takes them. |
 
@@ -70,9 +70,21 @@ Step 4 is in part B, steps 6 and 7 are in part C.
 
 ### Measure
 
-`just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. Count about one hour for the baseline and up to one hour for each step that runs. The Driver asks for this time through the Chief of Staff, before each campaign.
+`just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. The Driver asks for the machine time through the Chief of Staff, before each campaign.
 
-Each report is kept in the CR's `evidence/` (`summary.md`, `report.json` and `launches/`), with its commit. "Before" and "after" use the same machine, the same arguments, three launches and the same campaign code.
+These are all the runs, with three launches for each document:
+
+| Run | Commit | Command | Launches |
+| --- | --- | --- | --- |
+| Baseline | lot 0, campaign additions only (0.1) | the command of 0.2 | 15 |
+| Step 1, before and after | the commit before step 1, then step 1 | the command of step 1 | 3 + 3 |
+| Step 2, before and after | the commit before step 2, then step 2 | the command of step 2 | 6 + 6 |
+| Step 3, before and after | the commit before step 3, then step 3 | the command of step 3 | 9 + 9 |
+| Final full run | the last commit of the branch that changes `src/` | the command of 0.2 | 15 |
+
+That is 66 launches when the three steps run. A skipped step has no run. A step measured again after another round adds its "after" run, and `--profile` adds one launch for each document that has a journey over its limit. The request to the owner counts all of them. This specification gives no duration: `report.json` holds the seconds and the wait of each launch, and the Driver estimates the next runs from the baseline's report.
+
+Each report is kept in the CR's `evidence/` (`summary.md`, `report.json` and `launches/`), with its commit. "Before" and "after" use the same machine, the same arguments, three launches and the same campaign code. The "before" of a step is its own command at the commit before it, never the baseline, whose arguments differ. The final full run is compared with the baseline: it fills the column "after" of the table below.
 
 ### Targets
 
@@ -80,7 +92,7 @@ The target is the limit at 500 kB. At 2 MB it is half the study's figure, or the
 
 | Journey (key in `report.json`) | Moved by | Limit | Study 500 kB | Study 2 MB | Target 500 kB | Target 2 MB |
 | --- | --- | --- | --- | --- | --- | --- |
-| Source keystroke to preview (`keyToPreview`) | steps 1 and 2 | 100 | 890 | 2983 | 100 | 1491 |
+| Source keystroke to preview (`keyToPreview`) | steps 1, 2 and 3 | 100 | 890 | 2983 | 100 | 1491 |
 | Block commit (`commitToRender`) | step 3 | 500 | 867 | 5102 | 500 | 2551 |
 | Save to highlight (`saveToHighlight`) | part B | 500 | 1605 | 5707 | 500 | 2853 |
 | Edit-mode toggle (`editModeToggle`) | part C | 100 | 176 | 695 | 100 | 347 |
@@ -97,7 +109,7 @@ The author's figures in #706 (for example 2 MB end to end, 1938 to 154 ms) come 
 
 ### Rule for running a step
 
-The journey of a step is the one its "Margin" line names. A step runs only when that journey misses its target, at 500 kB or at 2 MB, in the last measure. Otherwise it is skipped and the report gives the figures that justify it. Step 1 is judged on the document `references` alone. Lot 0 always runs and always ships, whatever happens to the steps: parts B and C need it.
+The journey of step 1 and of step 2 is `keyToPreview`. Step 3 has two, `keyToPreview` and `commitToRender`: it runs when either misses its target. A step runs only when a journey of its own misses its target, at 500 kB or at 2 MB, in the last measure. Otherwise it is skipped and the report gives the figures that justify it. Step 1 is judged on the document `references` alone. Lot 0 always runs and always ships, whatever happens to the steps: parts B and C need it.
 
 ### Stop rule
 
@@ -110,7 +122,9 @@ The Chief of Staff may adjust the margins once, after the baseline and before th
 
 A step that misses its margin after its rounds is **reported, not merged as done**: its commits leave the branch, and the report gives the figure, its profile (`--profile`) and the step that would move it. Where a step meets its margin but the journey still misses its target, the report states the figure and the step that moves it.
 
-A step also fails when another journey gets slower: its pooled median rises by more than 10 % and the launches do not overlap.
+When the steps that ran meet their margins and a target of this part is still missed, this part ships with its figures, and a follow-up change request is filed for the missed target.
+
+A step also fails when another journey gets slower: its pooled median rises by more than 10 % and the launches do not overlap. The command of each step therefore includes the journeys of the rows "must not get slower" that the step can affect. The final full run applies the same rule to every journey, against the baseline.
 
 ## 5. What changes
 
@@ -138,7 +152,7 @@ The report compares it with section 4, marks each of steps 1 to 3 "runs" or "ski
 **0.3 Equality of the final page.** One corpus, shared by two tests, in a new `test/page/editEqualityCorpus.ts`:
 
 - `test/page/editEqualityInChromium.test.ts`: the preview page as the VS Code panel shows it;
-- `test/host-web/editEqualityInChromium.test.ts`: the same through `createStudio`, with the helpers of `test/host-web/hostPage.ts`.
+- `test/host-web/editEqualityInChromium.test.ts`: the same through `createStudio`, with the helpers of `test/host-web/hostPage.ts` and `mode: "readwrite"`, the only mode with edit mode.
 
 Both are added to the `test:breakout` list of `package.json`, which CI already runs with `STUDIO_REQUIRE_CHROMIUM=1`. No CI job is added.
 
@@ -149,17 +163,23 @@ Each document is over 16,384 characters and 120 lines, so that the incremental p
 | Document | Holds |
 | --- | --- |
 | Blocks | Headings (repeated titles included), paragraphs, nested, task and radio lists, quotes, tables, code, admonitions, grids, tab sets, definition lists, aligned figures, raw HTML, runs of blank lines |
-| References | Footnotes, labels, `{ref}`, `{numref}`, `{eq}`, link definitions, a table of contents, numbered figures, tables and equations |
+| References | Footnotes, labels, `{ref}`, `{numref}`, `{eq}`, link definitions, a table of contents, numbered figures, tables and equations. One variant of the document for each construct, because a single construct that keeps the full render sends the whole document to it |
 | Included files | Two `{include}`, one with a heading; the edit is made above, below and in the included file |
 | Diagnostics | A missing image and an unknown directive, above and below the edit |
 | Math | Inline and display math, two styles |
-| Comments | Threads on a paragraph, in a table cell, in a list, resolved, orphaned, and two threads on a quote that occurs twice |
+| Comments | Threads stored in the Markdown of the document (`okf:comment-start` markers), so that both hosts read the same ones: on a paragraph, in a table cell, in a list, resolved, orphaned, and two threads on a quote that occurs twice |
 | Diagrams | Mermaid, PlantUML (built-in engine), Vega-Lite, draw.io |
-| Shipped files | `docs/how-we-test.md` (no reference construct) and `docs/user/review-comments.md` (reference constructs), read at the head under test |
+| Shipped files | `docs/how-we-test.md` (no reference construct) and `docs/user/review-comments.md` (footnote syntax inside code, which the detector counts as a footnote today), read at the head under test |
 
 Edits: replace a word; insert and delete a line; insert and delete a block; split and join a paragraph; add and remove a heading; change the frontmatter; add and remove one construct of "References"; each in the first, a middle and the last section. After each family, undo brings back the first page.
 
-Each case states whether the incremental path must be taken, and fails when it was not: a silent full render would make the comparison empty. The proof that the test can fail is kept in `evidence/`: one deliberate defect per step, with the red output, not committed.
+Each case states which path must be taken, incremental or full render, and fails when the other one was: a silent full render would make the comparison empty.
+
+- The cases of "References" are committed by lot 0 as "full render expected", which is what the code does then. The commit of step 1 changes the expectation, construct by construct, for those it moves to the incremental path.
+- The cases of "Shipped files" write no expectation by hand, because these files change: the test computes it from the detector, `splitIntoRenderChunks`, on the text under test (`undefined` means full render).
+- Every other case expects the incremental path.
+
+ The proof that the test can fail is kept in `evidence/`: one deliberate defect per step, with the red output, not committed.
 
 **0.4 Counters.** Time is too noisy for a unit test, so each step also has a count that must not grow with the document. The test makes the same one-word edit in a document of 250 blocks and in one of 1,000 blocks, and compares the counts. They are named in each step.
 
@@ -173,11 +193,11 @@ Files: `src/core/render/incrementalRender.ts`, `mystRenderer.ts`, and the cache 
 
 - `splitIntoRenderChunks` no longer returns `undefined` for a whole document because of one of these constructs, taken in this order: labels and references (`(label)=`, `:name:`, `:label:`, `{ref}`, `{numref}`, `{eq}`), link definitions, constructs numbered across the document and repeated headings (if CR-613 sent them to the full render), footnotes, table-of-contents markers.
 - What a chunk takes from the rest of the document (definitions, label targets, the counts before it) is computed once per render and passed to its render. Its digest is part of the cache key of the chunks that use it, and only of those.
-- A construct whose case in the "References" document is not equal keeps the full render. The pull request lists these constructs.
+- A construct whose case in the "References" document is not equal keeps the full render, and its case keeps "full render expected". The others change to "incremental path expected" in this step's commit. The pull request lists the constructs that keep the full render.
 - Unclosed constructs and the include budget keep the full render.
 
 Counter: the characters given to the chunk renderer for a one-word edit, at 250 and at 1,000 blocks: equal within 10 %.
-Margin: `keyToPreview` on `references`, at least **50 %**. Command: `just perf-campaign --document references --journey live,type`.
+Margin: `keyToPreview` on `references`, at least **50 %**. Command, before and after: `just perf-campaign --document references --journey open,type,live`.
 This step's target is the 500 kB target of section 4, applied to `references`.
 
 ### Step 2. The host handles only what changed
@@ -189,10 +209,15 @@ Files: `src/session/features/rendering.ts` (`updatePreview`), `src/session/webvi
 - `replacePropertiesTableEdits` finds the table from the description of the record (it is the first child of the content) instead of parsing the page. It parses only a page without a description. The record's `propertiesTableHtml` follows the new table.
 - After a thread-only change, the next edit gets a delta again: the record is brought to the new text instead of staying `outdated`.
 - The baseline of the incoming changes (`baselineDiff.ts`) goes through the chunks, and takes the content from the parts of the page instead of `extractMainContent`.
-- Not changed: the page with diagrams of the PlantUML JAR engine, which stays planned by parse. The report gives its figure.
+- Not changed: the page with diagrams of the PlantUML JAR engine, which stays planned by parse (section 8).
 
-Counters: page parses per keystroke and per frontmatter refresh are **0** (`src/core/preview/pageParseCounter.ts`, extended to the frontmatter parse it leaves out today). Characters posted to the page for a one-word edit, at 250 and at 1,000 blocks: equal within 10 %.
-Margin: `keyToPreview` on `2m`, at least **20 %**. Command: `just perf-campaign --document 500k,2m --journey live,type`.
+Counters: in a document rendered by chunks, page parses per keystroke and per frontmatter refresh are **0** (`src/core/preview/pageParseCounter.ts`, extended to the frontmatter parse it leaves out today).
+
+- `countPageParse` keeps its meaning: one parse of a whole page, or of the whole content. Its call in `rewriteSphinxHtmlChunks` (`incrementalSanitize.ts`) does not follow that meaning today: it counts 1 for each render, even when one chunk is parsed. It now counts 1 only when every chunk is parsed, as on the first render, and 0 when at least one comes from the cache.
+- A small document is not rendered by chunks and still costs one parse, in the sanitizer. The tests that expect 1 (E3 and R3 in `test/host/lifeReq.requirements.test.ts`) keep 1.
+
+Characters posted to the page for a one-word edit, at 250 and at 1,000 blocks: equal within 10 %.
+Margin: `keyToPreview` on `2m`, at least **20 %**. Command, before and after: `just perf-campaign --document 500k,2m --journey open,type,live`.
 
 ### Step 3. The page touches only the changed blocks
 
@@ -205,12 +230,12 @@ Files: `src/page/modules/contentMorph.ts`, `src/page/features/contentPatch.ts` (
 - When lines are added or removed, the line numbers of the blocks below are still shifted: this is one attribute write per block, with no layout read. It is the only work allowed to grow with the document.
 
 Counter, in Chromium, with edit mode on and 100 threads: elements added, removed or changed (`MutationObserver`) and elements whose geometry is read, for a one-word edit, at 250 and at 1,000 blocks: equal within 10 %. For an added line, the line and block attributes of kept blocks are left out of the count.
-Margin: `commitToRender` on `2m`, at least **20 %**. Command: `just perf-campaign --document 500k,2m,comments --journey live,type,comment`.
+Margin: `commitToRender` on `2m`, at least **20 %**. Command, before and after: `just perf-campaign --document 500k,2m,comments --journey open,scroll,select,comment,type,live`.
 
 ## 6. Rules
 
-- **Order.** This part starts on a `main` that holds CR-613. It never runs at the same time as CR-101, which renumbers about 1,260 files: see section 2.
-- **Requirements.** Read `requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md` first. The behaviour that changes is in `SwRS-MDOKFSTUDIO-LIFE-069` (content patch), `LIFE-119` (reading anchor and measured zone), `REVIEW-223` and `REVIEW-224` (elements restyled and changed by a comment), and `TABLE-127` (handles kept by a patch). Each is read against the new code and corrected where it differs. The equality of 0.3 gets one scenario in `LIFE-069`. New requirements are made with `okfreq new`, `proposed`. New files get `@implements_req` and `@tests_req` markers at the code concerned. Then `just requirements-update` and an entry in `requirements/tiers/log.md`. If CR-101 merged first, these identifiers are looked up in its renumbering.
+- **Order.** This part starts on a `main` that holds CR-613. It never runs at the same time as `restructure-requirements-pure-gfm-scope`, which renumbers about 1,260 files, nor as one of the four `rewrite-requirement-texts-*` items chained after it: see section 2.
+- **Requirements.** Read `requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md` first. The behaviour that changes is in `SwRS-MDOKFSTUDIO-LIFE-069` (content patch), `LIFE-119` (reading anchor and measured zone), `REVIEW-223` and `REVIEW-224` (elements restyled and changed by a comment), and `TABLE-127` (handles kept by a patch). Each is read against the new code and corrected where it differs. The equality of 0.3 gets one scenario in `LIFE-069`. New requirements are made with `okfreq new`, `proposed`. New files get `@implements_req` and `@tests_req` markers at the code concerned. Then `just requirements-update` and an entry in `requirements/tiers/log.md`. If `restructure-requirements-pure-gfm-scope` merged first, these identifiers are looked up in its renumbering.
 - **Tests.** Each counter test fails on the code before its step; the red output is kept in `evidence/`. No existing test is weakened.
 - **Security.** The equality tests of CR-613 between the incremental and the full sanitizer stay green, and gain the constructs of step 1. `just security-scan` is green.
 - **Limits.** No maximum of `PERF_KPIS` (`test/shared/perfKpi.ts`) is raised. No dependency is added. Files stay at 800 lines in `src/` and 1500 in `test/`.
@@ -223,8 +248,8 @@ Margin: `commitToRender` on `2m`, at least **20 %**. Command: `just perf-campaig
 | --- | --- | --- |
 | 1 | Baseline and choice of the steps | Report of 0.2 and its table "runs / skipped" |
 | 2 | Gain of each step | Before and after campaign reports, with the two conditions of the stop rule computed from `launches/*.json` |
-| 3 | Goal | The table of section 4 with a column "after", for 500 kB and 2 MB. Each missed target has its figure and the step or part that moves it |
-| 4 | Same page as a full render | The two `editEqualityInChromium` tests, green, with the red output of one deliberate defect per step |
+| 3 | Goal | The table of section 4 with a column "after" from the final full run, for 500 kB and 2 MB. Each missed target has its figure and the step or part that moves it; a missed target of this part also has its follow-up change request |
+| 4 | Same page as a full render | The two `editEqualityInChromium` tests, green, with the red output of one deliberate defect per step. The measured duration of each of the two in `test:breakout`, and of the `visual` job that runs them, from a CI run at the final head. The job's budget is half of its `timeout-minutes` of 15 (rule 11 of `ci.guidelines.md`). Above it, the e2e groups are shared out again between the four parts (`VISUAL_PARTS` in `test/visual/capture.py`) to lighten part 1; the timeout is not raised and no case is removed |
 | 5 | Cost follows the block | The counter tests, red before and green after |
 | 6 | Properties table | The test of 0.5, green, with its output on the merged `main` before any fix |
 | 7 | Nothing else moved | `just check`, `just requirements-lint`, `just security-scan`, `just preflight`. No visual reference image changed |
@@ -238,7 +263,7 @@ Each line is proven, not deduced from another.
 | --- | --- | --- |
 | Edit, edit mode off and on | `test/page/` equality test, heavy CI, campaign | `test/host-web/` equality test |
 | PlantUML, built-in engine (default) | equality test, campaign | `test/host-web/` equality test |
-| PlantUML, JAR engine | existing integration tests; figure reported | not available in this host |
+| PlantUML, JAR engine | existing integration tests stay green; no figure (section 8) | not available in this host |
 | Incremental updates off (`incrementalUpdates`) | existing tests stay green | existing tests stay green |
 
 **What cannot be proven before a run.** The campaign figures need the owner's machine, unlocked and idle: no CI job measures these documents. The campaign does not measure the web host, which gets the equality and the counters only. The heavy jobs run only on dispatch.
@@ -247,10 +272,10 @@ Each line is proven, not deduced from another.
 
 - Comment actions (part B), edit mode and diagrams (part C), beyond the measures and tests of lot 0.
 - A new CI job, or a change to the `perf` gate.
-- The incremental path for the PlantUML JAR engine.
+- The PlantUML JAR engine: a page with its diagrams is still parsed at each keystroke. The engine is off by default and the campaign cannot measure it, so no figure is promised.
 - Storage of the threads in the file.
 - `docs/performance/2026-12-11-performance-analysis.md`: it is a dated record and stays as it is.
-- The release and its notes, and the renumbering of the requirements (CR-101).
+- The release and its notes, and the renumbering of the requirements (`restructure-requirements-pure-gfm-scope`).
 
 ## 9. Inbox item folded in
 

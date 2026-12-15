@@ -43,13 +43,15 @@ Read at `ad9405e4` (head of #706, before CR-613 and part A merge). The first tas
 
 Values are medians in milliseconds. The journey `thread` is added to the campaign by lot 0 of part A.
 
-**Measure.** `just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. Count up to one hour for a campaign. The Driver asks for this time through the Chief of Staff, before each campaign. Reports are kept in `evidence/` (`summary.md`, `report.json`, `launches/`), with their commit. "Before" and "after" use the same machine, arguments, campaign code and three launches.
+**Measure.** `just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. The Driver asks for the machine time through the Chief of Staff, before each campaign. The request counts every run: 9 launches for "before" and 9 for "after" (three documents, three launches each), 9 more for each "after" run repeated after another round, and one launch for each document over a limit with `--profile`. Reports are kept in `evidence/` (`summary.md`, `report.json`, `launches/`), with their commit. "Before" and "after" use the same machine, arguments, campaign code and three launches.
 
-**Baseline.** On the `main` that holds part A, before any change:
+**Before and after.** The same command runs twice: on the `main` that holds part A, before any change (the baseline, which is the "before"), and on the last commit of the branch that changes `src/` (the "after", which is also the final full run):
 
 ```text
-just perf-campaign --document 500k,2m,comments --journey comment,thread
+just perf-campaign --document 500k,2m,comments
 ```
+
+With no `--journey`, it measures every journey, so that the rule on slower journeys below has its figures.
 
 **Whether the change runs.** Section 5 runs when `saveToHighlight` misses its target at 500 kB or at 2 MB in the baseline. Otherwise only the tests of section 5 that pass on the current code are added, and the report gives the figures that justify it. The code of reply, resolve, reopen and delete changes only if its own figure misses its limit.
 
