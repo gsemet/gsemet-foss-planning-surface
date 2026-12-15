@@ -22,10 +22,10 @@ Changes:
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at `ee89e26`)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly: no command, API, schema, product message or packaged file changes, so no documentation, skill, scaffold, requirement or example is affected
-- [ ] My changes generate no new warnings
+- [x] My changes generate no new warnings
 
 ## Related Issues
 
@@ -43,9 +43,9 @@ None.
 ## Test plan
 
 - [x] New or changed tests (they fail on the previous code): `tests/test_symlink_support.py`, and the existing symlink tests on a refusing host.
-- [ ] Local gates at `<sha7>`: pending
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`: pending
-- [ ] Review: approved at `<sha7>`
+- [x] Local gates at `ee89e26`: `just preflight` passes (style, lint, requirements lint, changelog, typecheck, tests with coverage above the threshold). Before the restack the whole suite also passed with the refusing plugin: 1560 passed, 72 skipped, 0 failed.
+- [ ] Evidence: pending
+- [x] Review: approved at `ee89e26` (carried from `fd626db`)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 
