@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Drag the start or the end of a comment on text",
+  "summary": "A reviewer who selected the wrong words for a comment drags the start or the end of its highlight in the preview: only the passage changes, in one undo step. Threads inside one text block only. Specified, no open question; runs after the requirements rework (part 3b included), CR-619 and CR-617.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "1b50229f325b9ae330d7ce07f84407da17af79fe0260235e0198d149ae2e6709",
+    "02-answers.md": "a9b8c14f8edffd278501efea90c149fe718c5995f84086162be1bb446a947211",
+    "03-change-spec.md": "b150cd1df84f0ed158775a7aaf310f3f627042081903212b0966d7eed614820b",
+    "intake/request.md": "c2c8bdcbf1b7ec9e6320a43e25ba764643c75fa8d46e40d5bb9fe38304e657c5"
+  },
+  "summarized": "2026-12-15T22:03:45Z"
+}

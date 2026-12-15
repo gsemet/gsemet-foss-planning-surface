@@ -8,3 +8,4 @@ Short name: `req-rewrite-3b`. Answers settled by the Chief of Staff (routine, 20
 
 Destination: running batch batch-15.
 Grilled enough: yes. Spec critic: no (same shape as part 3).
+- req-rewrite-3b-Q1 (CoS, 2026-12-15): the four requirements of the review skill (StRS-REVIEW-019 and SwRS-REVIEW-232, 233, 234) take the subject "Markdown OKF Studio"; the sentence names the skill, its watcher or its comment command later. StRS-REVIEW-019 is not among the four approved StRS, so this is still form only.

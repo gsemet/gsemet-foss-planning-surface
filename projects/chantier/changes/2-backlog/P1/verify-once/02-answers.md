@@ -17,3 +17,10 @@ Chief of Staff's decisions on the spec-writer's four questions (user not asked; 
 - Q13: a `NOT VERIFIED` on the single description check: the Driver fixes the text, then one short pass judges only the failed items.
 - Q14: "as run 12 did" means the frozen 5-CR eval must pass its whole audit, J6 included.
 Spec critic: runs (changes two roles' contracts and their cards, costly if wrong).
+
+Spec critic's findings, the user's answer "ok" to the four recommendations, 2026-12-15:
+- Q15: a move with the same added lines elsewhere in the file is clean only if the lines kept their place relative to the surrounding code; otherwise a delta pass runs.
+- Q16: `brief verifier` states the rule (a check that is not the verifier's own) and the way out before the work; `verdict` matches nothing and prints no message. This replaces the `verdict` message of Q12.
+- Q17: an image attached after the single description check gets a short verifier pass on that image alone.
+- Q18: a CR taken back for a new round has its description checked again once before the next ask, on what changed.
+The other findings (inconsistencies, files to list, Q11-Q14 and Q15-Q18 written into the decisions table and sections, the questions section removed, the 21/10/5 figures sourced or marked unreproduced) are applied by the spec-writer with no question.

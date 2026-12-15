@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Rewrite requirement texts, part 3b: review",
+  "summary": "Rewrites the 8 StRS and 76 SwRS of the review scope to the new guidelines, form only: third-person titles, one SHALL, cases as scenarios, splits with their markers. Four approved StRS go to the owner's review. Runs after part 3 (editing) and before part 4.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "35c2ec2370a1cb94db53c5d5118d70577a10078ac3daf8da1dc6facef963a19c",
+    "02-answers.md": "dc3f21544f43340086669c157baeac7aecc2ce7e9080cda132636c64dcb24291",
+    "03-change-spec.md": "283f05bb6df75b66cdd2b784f75bdc2c7295cdaf1ec62897f3d9bbb10b3bb208",
+    "intake/request.md": "f8843c05f74fb698e0ffd1b08ce6a0923e72cb088156d8e35f9ec9f26f66bf74"
+  },
+  "summarized": "2026-12-15T22:04:09Z"
+}
