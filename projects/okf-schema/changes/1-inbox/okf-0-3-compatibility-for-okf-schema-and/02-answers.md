@@ -11,3 +11,6 @@ Destination: running batch batch-02.
 6. okf-03-Q6 (spec's Q3): **Unparseable stale_after.** A: `stale: malformed` in `trust`, `[STALE?]` in `list`, a new API field.
 7. okf-03-Q7 (spec's Q4): **Incomplete provenance.** A: a warning only in bundles that declare 0.3; an unreadable date can only lower the trust tier.
 General word from the user: "no backward compatibility needed, you may renumber the codes; we are still experimental and may break with the past." This lifts the earlier constraint of reading 0.2 bundles without a blocking error wherever it costs complexity (okf-03-Q2 stays the target: OKF 0.3).
+9. okf-03-Q9 (spec's Q6): **New checks.** A: a warning when a file cited by a path field is missing, only in bundles that declare 0.3; the Attested Computation rules go in a separate CR.
+10. okf-03-Q10 (spec's Q7): **Moving existing bundles.** By hand, no new command. The skill may recommend updating the bundle's version declaration and may hold a migration guide. Beyond that, `lint` must give every piece of information an agent needs to fix things alone. Example: on `superseded_by` now being a single item, the message must say that to follow OKF 0.3 the list is replaced by one item, the most important, and the others go into `replaced_by`.
+11. okf-03-Q11 (spec's Q8): **Formatter.** B: in this CR, the formatter stops rewriting unchanged values.
