@@ -16,3 +16,7 @@ General word from the user: "no backward compatibility needed, you may renumber 
 11. okf-03-Q11 (spec's Q8): **Formatter.** B: in this CR, the formatter stops rewriting unchanged values.
 8. okf-03-Q8 (spec's Q5): **Graph.** B: no; path fields do not become graph edges; only Markdown links.
 12. okf-03-Q12 (from public-specs-Q10): **okfreq supersession.** okfreq requirements follow the same rule as OKF-KB: `superseded_by` is one path (with `status: deprecated`) and `replaced_by` holds the list of the others. Nested lists (E5) are a known gap the code closes: OKF 0.3 says unknown keys must not be rejected (public-specs-Q9); the okf-03 specification should say whether this CR closes it or leaves it.
+13. okf-03-Q13: **Annex in a knowledge base.** A: the warning is printed but `okfkb validate` does not fail on it.
+14. okf-03-Q14: **Annex under tiers/ in an okfreq bundle.** A: keep the error, so a requirement that loses its frontmatter does not silently drop out of coverage.
+Confirmed as the writer proposed (no objection from the user): the duplicate-source-id check is added as E8 (only the documentation described it); new warning codes W19 to W23, E2, E6, E7, E9 retired; `generated` without `at` is a warning in bundles that declare 0.3 only; `superseded_by` without `status: deprecated` is a warning in every bundle.
+The okfreq supersession decision is in answer 12 above (the same split as OKF-KB); it replaces the writer's open question Q12.
