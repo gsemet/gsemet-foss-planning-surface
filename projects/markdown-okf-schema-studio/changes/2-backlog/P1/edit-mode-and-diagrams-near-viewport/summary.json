@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make edit mode and diagrams cost only what is near the viewport",
+  "summary": "Part C, runs after make-every-edit-cost-follow-the-changed-. Explains the 14 to 32 s edit-mode toggle, builds edit handles only near the viewport, and pauses far diagrams while the reader acts, if the figures ask for it. Folds in three inbox items. Specified, awaits the critic.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "67c7ddcf841b6ec7d68c0872431e94564eb4db253bb022de12fe7636e5293538",
+    "02-answers.md": "a62ad3b021ed9d9128423063b000ae7af09aedf51eac555bfe19c4625daa9444",
+    "03-change-spec.md": "f0d743f81b9196b6949d6d4ec020cd9f8558458aca9de7a49d47f299afbda31c",
+    "intake/request.md": "07d914d02dd1bdeb477a8e7728b3df7ee4b3da473065ff43c8c0a189dca488d6"
+  },
+  "summarized": "2026-12-15T13:44:44Z"
+}
