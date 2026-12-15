@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Costs receipt: green READY TO CLOSE stamp when all CRs ended",
+  "summary": "Specified: on the Costs receipt, a paused batch with at least one CR and none open shows a green READY TO CLOSE stamp instead of the red NOT FINISHED; other unclosed batches keep the red one, a closed batch has none. Destination: batch-36.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "7a3cf9a1864d1463edf822ef78a4c7baf6d8fdbbc17cd3980e8c0571f1c0228e",
+    "02-answers.md": "924f3199ca2e60e346fe9bdd72b286f2bfa3c4bf7842be234bbf57edcb61a403",
+    "03-change-spec.md": "7d31198bc0608b6d335713caaa42beddc420d15f714c5b4498e73d6ae6674541",
+    "intake/request.md": "894e1dac67cb20d2bfae763ad8d7f2391cee251e357c03f1a158d1fb8c2a29b3"
+  },
+  "summarized": "2026-12-15T21:03:56Z"
+}

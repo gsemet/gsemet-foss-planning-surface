@@ -1,0 +1,271 @@
+=== run1
+Index: 4 updated, 2 created, 0 unchanged, 0 skipped
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\index.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md
+Linted 10 file(s).
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'd.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md
+  WARNING [W1] Missing recommended field 'description' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Fix: add 'description: <text>' to the frontmatter.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'sb.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+exit=0
+=== run2 (create nested indexes pickup)
+Index: 2 updated, 0 created, 4 unchanged, 0 skipped
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\index.md
+Linted 1 file(s).
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'd.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md
+  WARNING [W1] Missing recommended field 'description' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Fix: add 'description: <text>' to the frontmatter.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'sb.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+exit=0
+--- root index
+---
+okf_version: "0.3"
+links: []
+backlinks: []
+---
+
+# Bundle
+
+Own intro text before.
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [concepts](./concepts/) —
+- [hand](./hand/) —
+- [sc](./sc/) —
+- [sub](./sub/) — Intro one.
+
+<!-- okf:index:end -->
+--- concepts/index.md
+# concepts
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [A](a.md) — first  [note]
+- [C](c.md) — tmp  [note]
+- [deep](./deep/) — Deep one.
+- [Fold](fold.md) — Para one line.  [note]
+- [ML](ml.md) — Orders of the day.  [note]
+- [Nod](nod.md)  [note]
+
+<!-- okf:index:end -->
+=== change a->second, sub intro -> Intro two., hand edit in zone, own text outside
+--- root BEFORE rerun
+---
+okf_version: "0.3"
+links: []
+backlinks: []
+---
+
+# Bundle
+
+Own intro text before.
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [concepts](./concepts/) —
+- [hand](./hand/) —
+- [sc](./sc/) —
+- [sub](./sub/) — my hand sub
+
+<!-- okf:index:end -->
+
+## Mine
+
+* [A](./concepts/a.md) - mine outside
+--- concepts BEFORE rerun
+# concepts
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [A](a.md) — my own words  [note]
+- [C](c.md) — tmp  [note]
+- [deep](./deep/) — my hand deep
+- [Fold](fold.md) — Para one line.  [note]
+- [ML](ml.md) — Orders of the day.  [note]
+- [Nod](nod.md)  [note]
+
+<!-- okf:index:end -->
+
+## Mine
+
+* [A](a.md) - mine outside
+=== run3
+Index: 3 updated, 0 created, 3 unchanged, 0 skipped
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\index.md
+Linted 1 file(s).
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'd.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md
+  WARNING [W1] Missing recommended field 'description' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Fix: add 'description: <text>' to the frontmatter.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'sb.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+exit=0
+--- root AFTER
+---
+okf_version: "0.3"
+links: []
+backlinks: []
+---
+
+# Bundle
+
+Own intro text before.
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [concepts](./concepts/) —
+- [hand](./hand/) —
+- [sc](./sc/) —
+- [sub](./sub/) — my hand sub
+
+<!-- okf:index:end -->
+
+## Mine
+
+* [A](./concepts/a.md) - mine outside
+--- concepts AFTER
+# concepts
+
+<!-- okf:index:start -->
+<!-- Generated by okf-schema index; write your own text outside this block. -->
+
+- [A](a.md) — my own words  [note]
+- [C](c.md) — tmp  [note]
+- [deep](./deep/) — my hand deep
+- [Fold](fold.md) — Para one line.  [note]
+- [ML](ml.md) — Orders of the day.  [note]
+- [Nod](nod.md)  [note]
+
+<!-- okf:index:end -->
+
+## Mine
+
+* [A](a.md) - mine outside
+--- sc index after (bare schema -> intro)
+12:<!-- Generated by okf-schema index; write your own text outside this block. -->
+16:- [sc](./sc/) —
+=== run4
+Index: 1 updated, 0 created, 5 unchanged, 0 skipped
+Linted: C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\index.md
+Linted 1 file(s).
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\a.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\c.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'd.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\deep\d.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\fold.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\ml.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md
+  WARNING [W1] Missing recommended field 'description' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Fix: add 'description: <text>' to the frontmatter.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\concepts\nod.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\hand\h.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sc\s1.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+
+C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md
+  WARNING [W6] No schema found for type 'other' in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Fix: add 'other.schema.yaml' to the bundle's '_schema/' directory, or change 'type' in 'sb.md' to a type that has a schema.
+  WARNING [W3] No provenance timestamp in 'C:\Users\gaeta\AppData\Local\Temp\tmp.qOj6C9o6T0\bu\sub\sb.md'. Add 'generated.at: <ISO-8601-datetime>' to the frontmatter.
+exit=0
