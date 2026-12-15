@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Make comment actions not render the document",
-  "summary": "Part B, runs after make-every-edit-cost-follow-the-changed-. A comment saved under a conf.py with MyST extensions, or above a diagnostic, no longer renders the whole document. Limit 500 ms for every comment action; Save at least 40 % faster at 2 MB. Specified, awaits the critic.",
+  "summary": "Part B, after make-every-edit-cost-follow-the-changed-. A comment saved under a conf.py with MyST extensions, or above a diagnostic, no longer renders the whole document. Limit 500 ms for every comment action; Save at least 40 % faster at 2 MB. Critic fixes applied, one question open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "49b5c9d5995bd57ca3816d328d24673e343831787568a2fd26b870e8ab59000a",
-    "02-answers.md": "19455b55a10cf5821b9a180c849539aa553d55f96156eb3ea538df25401d891e",
-    "03-change-spec.md": "3cbdc103b9579a2d8b904ee4cfb6fdf27e5129411618e80e1b14203048f667bb",
+    "02-answers.md": "04617cfb806e92bc6b4362d9e126ee75b0417c2dc1eeecfa54d1e7a7d9a71807",
+    "03-change-spec.md": "d8c1352dbd7c88b8c1f63232142c12e657ea03410b14ae7e5fccaaf5e1a1c0ea",
     "intake/request.md": "71205e1fc125556a3d846cfe83e24c181439e8f70920c0491ea315147bdaffd0"
   },
-  "summarized": "2026-12-15T13:57:51Z"
+  "summarized": "2026-12-15T14:05:51Z"
 }
