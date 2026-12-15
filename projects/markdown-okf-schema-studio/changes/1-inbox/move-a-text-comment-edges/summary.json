@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Drag the start or the end of a comment on text",
+  "summary": "A reviewer corrects the passage of a comment on text by dragging a grip at either end: one block only, grips on hover or when open, one undo step. Stacks on CR-589; runs after the requirements rework and CR-619. Specified; six questions open, spec critic to come.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "1b50229f325b9ae330d7ce07f84407da17af79fe0260235e0198d149ae2e6709",
+    "02-answers.md": "7ecbe278aa9ae4ae9e98cf3eff2661b1d50d05655b8826b99acedd7fb922fd84",
+    "03-change-spec.md": "0c613b5e92eb0c63a75304857eac894cfd958c5c383bc8cf6a0be0007a4eb97e",
+    "intake/request.md": "c2c8bdcbf1b7ec9e6320a43e25ba764643c75fa8d46e40d5bb9fe38304e657c5"
+  },
+  "summarized": "2026-12-15T21:40:57Z"
+}
