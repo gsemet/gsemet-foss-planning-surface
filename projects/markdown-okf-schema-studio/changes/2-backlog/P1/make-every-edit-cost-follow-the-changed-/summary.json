@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make each edit cost only the block it changes",
+  "summary": "Specified, awaiting the critic. Runs in batch-15 after CR-613 (PR 706) and takes only what it leaves: references, host page record, page patch, comments, edit mode. Each step is measured before and after, with a stop rule. Proposed as three CRs; seven open questions.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e35e41fdecf304f2b09156495a0f1b14b9f2cc3e363bf817ebc0cba3fa03ab97",
+    "02-answers.md": "5f9380b54e83d1c6d96c3873920d619ae60bbaba6fcaf0b6721fe827b1d887d3",
+    "03-change-spec.md": "e0e2c99cfa312d8ea7667d400b7f2a21aef57431f6d916b5707ce249e5d6cb04",
+    "intake/request.md": "faa12e1cf206799f9d8758cc81b5296854f6f009aeecd5102a299d5577d94476"
+  },
+  "summarized": "2026-12-15T13:40:02Z"
+}

@@ -1,5 +1,6 @@
 source "$(dirname "$0")/lib.sh" "$1" step7
-REPO="C:/Users/gaeta/Projets/okf-schema.worktrees/batch-02-CR-106"
+: "${WORKTREE:?set WORKTREE to the CR-106 worktree path}"
+REPO="$WORKTREE"
 SHA=$([ "$VAR" = head ] && echo 69ac145 || echo 867ad5b)
 rm -rf "$RUN/s7"; mkdir -p "$RUN/s7"; cd "$RUN/s7"
 ( cd "$REPO" && git archive $SHA requirements examples src tests skills ) | tar -x 2>/dev/null

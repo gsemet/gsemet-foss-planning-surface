@@ -16,3 +16,12 @@ Grill of 2026-12-15 (owner's answers, all the recommended option):
 Destination: running batch batch-15, after CR-613 (order after).
 Grilled enough: yes (owner, 2026-12-15: "grille et on met dans le batch").
 Spec critic: yes, large performance change across host and page, overlapping #706.
+
+Decided by the Chief of Staff (routine gaps, 2026-12-15), answers to section 10 of the first specification:
+- Q1: three change requests: A (steps 1 to 3, the one that joins batch-15 after CR-613), B (comments), C (edit mode and diagrams). B and C are written as their own folders in the backlog (P1), each after A. The four inbox items are folded into the one whose step they belong to.
+- Q2: targets at 2 MB: half the study's figure, or the limit if that is higher.
+- Q3: stop-rule margins 20 to 50 % by step, before and after launches that do not overlap; adjusted once, after the baseline.
+- Q4: machine time for the campaign (about an hour for the baseline, up to an hour per step) is the owner's to give: the spec says the Driver asks through the Chief of Staff; nothing is decided here.
+- Q5: CR-101 goes first if it is ready when CR-613 merges, otherwise after part A; never both at once.
+- Q6: 500 ms for reply, resolve, reopen and delete, as for Save.
+- Q7: passed to CR-613 by an order note now; part A's lot 0 checks it again on the merged main.

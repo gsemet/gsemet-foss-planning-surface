@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Collapse the web board's sidebar to a strip of icons",
+  "summary": "Specified, with six open questions. A control collapses the sidebar to icons on a wide screen, and the browser remembers it for every project. The menu also moves to the bottom earlier than 760px; that threshold waits for the narrow-screen audit CR.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "73d4946784b5bb48eb9dcbaf4d36a3d09f5b8569742ead537005879def68d12d",
+    "02-answers.md": "267bd783af9193a6658cab42cc947c8f3287843e0efea45236cb408a18d1d3af",
+    "03-change-spec.md": "04bee0981759109ffadba8e81cbf02b3efe33ace3b6f9ae0f11621da65b62633",
+    "intake/request.md": "da0c77ffbcb6d074d811ed1e4ef5ae0e51f241b7da0ba7b0acb129787e6ae020"
+  },
+  "summarized": "2026-12-15T13:38:15Z"
+}

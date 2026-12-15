@@ -17,7 +17,10 @@ user name `<name>`.
 
 Reproduce: from `work/verifier/`, `bash <script> head` or `bash <script> base` (a script sources
 `lib.sh`, which needs the two environments and the scratch folder; they were deleted at the end).
-Each run writes `evidence/<variant>-<step>.log`.
+Each run writes `evidence/<variant>-<step>.log`. Steps 5a, 5b, 7 and 7b need `WORKTREE` set to the
+CR-106 worktree path. After the runs, `lib.sh` and these four scripts were edited to remove absolute home
+paths (they derive the work folder from their own place and read `WORKTREE`); the edited form was not
+re-run, since the scratch folder and environments were already deleted.
 
 | Pair | What it shows | Script | Before log | After log |
 |------|---------------|--------|------------|-----------|

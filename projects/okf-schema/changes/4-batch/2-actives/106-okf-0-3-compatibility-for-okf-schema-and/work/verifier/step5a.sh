@@ -1,5 +1,6 @@
 source "$(dirname "$0")/lib.sh" "$1" step5a
-SRC="C:/Users/gaeta/Projets/okf-schema.worktrees/batch-02-CR-106/examples/ai-llm-knowledge-base"
+: "${WORKTREE:?set WORKTREE to the CR-106 worktree path}"
+SRC="$WORKTREE/examples/ai-llm-knowledge-base"
 rm -rf "$RUN/s5a"; mkdir -p "$RUN/s5a"; cd "$RUN/s5a"
 cp -r "$SRC" ex
 git init -q .; git config user.email v@example.invalid; git config user.name v; git config core.autocrlf false; git config core.safecrlf false

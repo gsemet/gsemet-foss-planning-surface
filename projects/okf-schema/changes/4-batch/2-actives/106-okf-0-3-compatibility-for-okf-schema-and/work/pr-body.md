@@ -12,7 +12,7 @@ OKF, the Open Knowledge Format, is now at version 0.3 upstream. `okf-schema`, `o
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at the working tree reviewed; the SHA is given in the test plan)
+- [x] I have run `just preflight` and all checks pass (at `69ac145`)
 - [x] I have added tests that prove my fix is effective or my feature works
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings
@@ -37,14 +37,13 @@ Grade: 3. The change touches validation codes (E2, E5, E6, E7, E9 retired; W19 t
 ## Autonomous decisions
 
 - Where the specification left the choice, a new subclass of `FileNotFoundError` carries the refusal for links leaving the bundle, so other unreadable-bundle cases keep their exit code.
-- Writers touched by the formatter keep the line endings of the file, and the example schemas were synchronised with the shipped ones (four were behind).
+- Writers touched by the formatter keep the line endings of the file, and the example schemas were synchronised with the shipped ones (only `Base` was behind at the base; this change rewrote four more shipped schemas, so the examples follow).
 
 ## Known gaps
 
 - The Attested Computation rules, path fields as graph edges, a conversion command and the reader of the new report in `studio-import` are left out on purpose.
-- Remaining from the linked inbox items: whether W7 should exempt `sources` and `verified` written as block lists, W13 on a scope descriptor with a `/`, and three wording gaps in `okf-schema-vs-spec.md`.
+- Left open on purpose: whether W7 should exempt `sources` and `verified` written as block lists, W13 on a scope descriptor with a `/`, and three wording gaps in `okf-schema-vs-spec.md`.
 - A `.md` annex under `tiers/` of a requirements bundle stays an error on purpose.
-- **UNVERIFIED:** the end-to-end scenario with the package built from the head and installed in a fresh environment.
 
 <details>
 <summary>Details</summary>
@@ -69,10 +68,10 @@ Grade: 3. The change touches validation codes (E2, E5, E6, E7, E9 retired; W19 t
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `69ac145`: `just preflight` pass; `okfreq validate`, `okfreq lint`, `okfreq trace` pass (run on the reviewed tree)
-- [ ] Evidence: pending the verifier at `69ac145`
-- [x] Review: approved at `69ac145` (committed as 69ac145)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Evidence: the installed-package scenario and before/after logs, run at `69ac145`
+- [x] Review: approved on the working tree over `867ad5b`, committed as `69ac145`
+- [x] Verified at `69ac145`
+- [x] CI green at `69ac145` (preflight 3.10 to 3.13, Windows and macOS pass; the release job is skipped by design)
 
 </details>
 

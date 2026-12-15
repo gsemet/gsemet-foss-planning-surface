@@ -205,3 +205,9 @@ Verification state of the remaining observations (not faults): `okfreq supersede
 `versionchanged:: 0.20.0` while the package version reads 0.19.0 (a next-version marker).
 
 NOT VERIFIED
+
+## Description pass 2 (supersedes C15 above), judged at 69ac145d6d6826f996516c8cdefe63d8c60a01b3
+
+The three C15 faults (UNVERIFIED line, "four were behind", SHA placeholders and the Review SHA) are fixed in the posted body. The body as posted now matches C1 to C14; details and one new proof (changed tests fail on the base source) in `work/verify-description.md`. One Wording line there. C1 to C14 PASS and C15 PASS at this head.
+
+VERIFIED
