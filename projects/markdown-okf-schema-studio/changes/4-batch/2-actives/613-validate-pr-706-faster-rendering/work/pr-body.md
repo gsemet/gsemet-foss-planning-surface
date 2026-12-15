@@ -53,6 +53,8 @@ flowchart LR
 
 No visual change: the incremental output is compared with the whole output, and the full sanitizer of this head is byte-identical to the one of the base on 72 rendered corpus pages. The reader gets a faster preview on large documents; the size of the gain is not claimed here (see Known gaps).
 
+Performance gate, heavy run at `d1e5b13`: the `perf` job is within its maximums. `comment-create` median 191 ms (the base, run 49086722846: 310.3 ms), `comment-selection` 17.6 ms (base 17.55 ms), elements restyled at comment creation 44 (base 58). A first run of this branch at `8f988a7` showed 2086 restyled elements and 364.9 ms, because the chunk delta rebuilt the whole changed chunk; the delta fix above removes it.
+
 ## Autonomous decisions
 
 - Corpus differences were fixed by correcting the incremental path where a small fix restores equality (links, position-like text, the list end, the writer attribute) and by sending the construct to the whole-page path where it is simpler and rare (deep nesting, unbalanced raw HTML across a chunk end).
@@ -72,13 +74,13 @@ Grade: 2. It touches the shared render, the HTML sanitizer, the content patch pr
 
 ## Test plan
 
-- [x] New or changed tests (they fail on the previous code, except guards named in the notes), at `1daad9f`
+- [x] New or changed tests (they fail on the previous code, except guards named in the notes), at `d1e5b13`
 - [x] Requirements: `SwRS-MDOKFSTUDIO-TRUST-104` added, scenarios added to `LIFE-069` and `DIAG-009`, markers in code and tests, `just requirements-update` and `just requirements-lint` pass
 - [x] Changelog: the `perf:` line under `## Unreleased` names this change and carries no speed or memory figure
-- [x] Local gates at `1daad9f`: `just check` (17 steps), `just security-scan`
-- [x] Review: approved at `1daad9f`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Local gates at `d1e5b13`: `just check` (17 steps), `just security-scan`
+- [x] Review: approved at `d1e5b13`
+- [ ] Verified at `d1e5b13`
+- [x] CI green at `d1e5b13`
 
 ## Internal references
 
