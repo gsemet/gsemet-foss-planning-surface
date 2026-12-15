@@ -22,3 +22,11 @@ Wording: Test plan: "`just release-tests` passed (767)" -> "`just release-tests`
 Wording: Test plan: "[x] Verified at `374c89b`" -> unchecked until the verdict is recorded (box checked before verdict)
 
 NOT VERIFIED
+
+Second description pass at 374c89b67e1e8f5dda83704ebe1551186dc4fccf (gh pr view 707 --json body,headRefOid: head matches):
+11. Body matches `git diff --stat origin/main...HEAD` (AGENTS.md +2, CONTRIBUTING.md +37) and the diff text (section, AGENTS.md line, example lines, google_key pointer). PASS.
+12. Test plan "just release-tests passed" (no count): record note `before first push at 374c89b: just release-tests: pass`. "just preflight ... passed" and "security-scan passed, detect-secrets new 0": notes plus my run in claim 2. PASS.
+13. Review box: record `r1 approved at abe058dd, committed as 374c89b`. CI box: `gh pr checks 707`: static, static-windows, security, embed, viewer-graph pass; rest skipping. Verified box: valid with this verdict. Internal references only in their section. PASS.
+Wording: none.
+
+VERIFIED

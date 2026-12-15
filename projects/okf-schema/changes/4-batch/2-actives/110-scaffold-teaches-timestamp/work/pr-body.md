@@ -4,7 +4,7 @@
 
 - The scaffold `_base.schema.yaml` written by `init` drops `timestamp` and describes `generated`, `verified`, `status` (`draft`, `stable`, `deprecated`), `stale_after` and `sources`.
 - `new` writes a `generated` block with `at` set to the current UTC time and `by: ''`, and prints one warning on stderr (exit code 0, kept by `--quiet`) reminding the author to set `generated.by`.
-- Docs, the `okf-schema` skill, the requirement scenarios and the feature map are updated; `validate --strict` after `new` now needs `by` filled first.
+- Docs, the `okf-schema` skill, the requirement scenarios and the feature map are updated, and the public specification no longer lists the timestamp scaffold as a known gap; `validate --strict` after `new` now needs `by` filled first.
 
 Deliverables: tests for the schema, the written block, the warning, `--quiet`, a 0.2 bundle, an existing file and `format` round-trip; the installed-package acceptance test checks the schema and the block.
 
@@ -18,7 +18,7 @@ Deliverables: tests for the schema, the written block, the warning, `--quiet`, a
 
 ## Checklist
 
-- [x] I have run `just preflight` and all checks pass (at 776896a)
+- [x] I have run `just preflight` and all checks pass (at 2b33e52)
 - [x] I have added tests that prove my feature works
 - [x] I have updated the documentation accordingly
 - [ ] My changes generate no new warnings
