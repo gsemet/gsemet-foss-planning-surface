@@ -30,3 +30,12 @@ Destination: running batch batch-36.
 12. demo-driver-Q12: **Does the Demo driver replace `demo-explorer`?** A, yes: one demo role, which prepares the document and guides the demo; `demo-explorer` leaves the role lists and the agent files (user, 2026-12-15).
 13. demo-driver-Q13: **Models.** A, the CR driver's lists, medium effort (user, 2026-12-15).
 14. demo-driver-Q14: **A parallel batch's own demo?** A, no: its CRs are shown before the release by the end-of-batch demo (user, 2026-12-15).
+15. demo-driver-Q15: **Who says how to start a project's demo environment?** A line `demo:` in the `chantier` section of the project's `AGENTS.md`; missing, the project's docs, with the gap asked about and the line offered (user, 2026-12-15, "oui, toutes" to the recommendations of Q15 to Q22).
+16. demo-driver-Q16: **Which commit if the default branch moved?** Restack first, then show the top commit (user, 2026-12-15).
+17. demo-driver-Q17: **Data.** Made-up data, never a copy of the owner's real data (user, 2026-12-15).
+18. demo-driver-Q18: **What may the environment use without asking?** Only what the project's instructions name, on this machine; ask first for an install, a secret, a paid service or a shared server (user, 2026-12-15).
+19. demo-driver-Q19: **No screen, or the environment does not start?** A command the owner types counts as a step; anything else is explained and marked "not tried"; the merge ask does not wait (user, 2026-12-15).
+20. demo-driver-Q20: **A release CR still to come on top?** It does not hold the offer back; the demo covers the CRs under it (user, 2026-12-15).
+21. demo-driver-Q21: **Reach of the end-of-batch demo.** Everything since the last release, minus what was already shown (user, 2026-12-15).
+22. demo-driver-Q22: **What counts as demonstrated?** Only the CRs the owner was really shown; skipped or declined ones are offered once more at the batch's end, then only named at the close (user, 2026-12-15).
+Spec critic: runs (a new role's contract, two other cards, the merge ask), on Fable 5.2.
