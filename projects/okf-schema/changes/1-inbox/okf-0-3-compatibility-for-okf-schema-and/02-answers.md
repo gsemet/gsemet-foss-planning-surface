@@ -31,3 +31,4 @@ Fixes the writer applies without a question (critic points 5, 7, 8, 9): a list "
 22. okf-03-Q22: **Linked directory leaving the bundle, `_schema/` included.** A, in the user's words: "a bundle must be self-contained, with no external link." Always refused, `_schema/` too.
 24. okf-03-Q24: **Reach beyond the five commands.** A: every command that shares the same bundle walk (`stats`, the `graph` API, okfkb); okfreq reports the refusal from its OKF checks but still loads `tiers/` as today.
 23. okf-03-Q23: **Exit code of the refusal.** B: 2 everywhere (the user: "2 everywhere"), like `show` and `trust`; `validate` and `lint` change from 1 to 2 for this refusal.
+25. okf-03-Q25 (from public-specs): **Exit code of `okfreq validate` and `okfreq lint` for a link leaving the bundle.** A: 2, like every other command (the user: "Oui, 2"); okfreq's other errors stay at 1.
