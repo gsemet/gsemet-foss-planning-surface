@@ -71,11 +71,11 @@ Grade: 2. It touches the shared render, the HTML sanitizer, the content patch pr
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code), at `<sha7>`
-- [ ] Requirements: `SwRS-MDOKFSTUDIO-TRUST-104` added, scenarios added to `LIFE-069` and `DIAG-009`, markers in code and tests, `just requirements-update` and `just requirements-lint` pass
-- [ ] Changelog: the `perf:` line under `## Unreleased` names this change and carries no speed or memory figure
-- [ ] Local gates at `<sha7>`: `just check` (17 steps), `just security-scan`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code, except guards named in the notes), at `1daad9f`
+- [x] Requirements: `SwRS-MDOKFSTUDIO-TRUST-104` added, scenarios added to `LIFE-069` and `DIAG-009`, markers in code and tests, `just requirements-update` and `just requirements-lint` pass
+- [x] Changelog: the `perf:` line under `## Unreleased` names this change and carries no speed or memory figure
+- [x] Local gates at `1daad9f`: `just check` (17 steps), `just security-scan`
+- [x] Review: approved at `1daad9f`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

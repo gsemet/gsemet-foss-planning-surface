@@ -1,0 +1,6 @@
+docs: name the pull request in the changelog line of the speed-up
+
+The changelog line of the large-document speed-up points to the pull
+request that carries it.
+
+Assisted-by: Claude:Sonnet-5.5
