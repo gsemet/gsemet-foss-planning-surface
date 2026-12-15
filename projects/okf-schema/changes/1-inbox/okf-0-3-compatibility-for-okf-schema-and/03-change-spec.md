@@ -3,8 +3,7 @@
 The upstream Open Knowledge Format (OKF) specification is now at version 0.3.
 The three tools of this repository target 0.2. This change moves them to 0.3.
 
-Everything below is decided, or follows from a decision. Three details of the
-refusal of outside links are written with a default and asked at the end.
+Everything below is decided, or follows from a decision. No question is open.
 
 ## Goal
 
@@ -22,8 +21,8 @@ After this CR:
   version never causes a validation error; one the tools do not know gives one
   warning.
 - A Markdown file that is not a concept, such as an annex, may live in a bundle.
-- A bundle is self-contained: the commands that walk it refuse a link that leaves
-  it, as `show` and `trust` do today.
+- A bundle is self-contained: the commands that walk it refuse a link on disk that
+  leaves it, with exit code 2, as `show` and `trust` do today.
 - An agent that runs `lint` reads everything `validate` would report and `lint`
   did not fix, and how to fix it, without opening another document.
 - The formatter changes only the values that need it, and keeps nested lists.
@@ -70,6 +69,9 @@ numbers (§) below are those of that text. The CR stacks on no other CR. The CR
 | okf-03-Q19 What `lint` prints | A: every error, plus every warning `lint` did not fix: the same set as `validate`. | 1.8. |
 | okf-03-Q20 Unknown declared version | A: the 0.3 rules, plus one warning that the declared version is not known. | 1.1, 1.2. |
 | okf-03-Q21 JSON report version | A: okfreq's `format_version` becomes 3. `studio-import` lands after this CR and reads both `superseded_by` (one ID) and `replaced_by`. | 1.7, areas 2, 5 and 7. |
+| okf-03-Q22 Linked directory, `_schema/` included | A, in the user's words: "a bundle must be self-contained, with no external link." Always refused, `_schema/` too. | 1.3. |
+| okf-03-Q23 Exit code of the refusal | B: 2 everywhere, like `show` and `trust`. `validate` and `lint` change from 1 to 2 for this refusal. | 1.3, 1.8, areas 2, 3 and 6. |
+| okf-03-Q24 Reach beyond the five commands | A: every command that shares the same bundle walk (`stats`, the `graph` API, okfkb). okfreq reports the refusal from its OKF checks, but still loads `tiers/` as today. | 1.3, 6. |
 | Confirmed proposals | The duplicate source id check is added as E8. New codes W19 to W23; E2, E6, E7 and E9 are retired. `generated` with no `at` is a warning; Q18 settles its code: W3, not W22. `superseded_by` without `status: deprecated` is a warning in every bundle. | 1.2, 1.7. |
 | General word | "No backward compatibility needed, you may renumber the codes; we are still experimental and may break with the past." | The constraint of Q2 gives way wherever it costs complexity. Codes change in 1.2; old forms are not kept in 1.7. |
 
@@ -98,6 +100,15 @@ numbers (§) below are those of that text. The CR stacks on no other CR. The CR
   `lint` can write outside the bundle. Only `show` and `trust` refuse such a path:
   `_require_inside_bundle` (`src/okf_schema/api.py`) raises `FileNotFoundError`
   with `Concept path is outside the bundle: PATH (bundle: BUNDLE)`.
+- **Linked directories.** The walk uses `rglob`. Run on Python 3.15 on Windows, it
+  reads a linked file and enters a junction, but skips a symbolic link to a
+  directory without a word. `load_requirements` uses the same kind of pattern.
+- **Exit code of an unreadable bundle.** When the API raises `FileNotFoundError`,
+  `validate`, `lint` and the okfkb commands exit 1; `list`, `index`, `stats`,
+  `backlinks`, `show` and `trust` exit 2. `okfreq validate` and `okfreq lint` exit 1
+  on any error.
+- **Schemas.** The API function `validate_bundle` loads `_schema/` before it walks
+  the bundle, so a linked `_schema/` is read even when it leaves the bundle.
 - **Provenance date.** W3 warns, in every bundle, when a concept has neither
   `generated.at` nor the older `timestamp`. A `generated` with no `at` gives the
   error E7 and W3 together.
@@ -236,26 +247,42 @@ own path holds a dot name still works.
 `backlinks` and `lint` refuse a bundle that holds a link to the outside, as `show`
 and `trust` refuse such a path today:
 
-- The link is a Markdown file, or a directory, below the bundle root whose real
-  path is outside the bundle, links followed. A Windows junction counts. A
-  directory is refused whether or not it holds Markdown: looking would read
-  outside the bundle.
+- The link is any file or directory below the bundle root whose real path is
+  outside the bundle, links followed. A Windows junction counts. A directory is
+  refused whether or not it holds Markdown: looking would read outside the bundle.
+- The check looks for the links itself: it cannot rely on the files that the walk
+  yields, because the walk skips a symbolic link to a directory and every file that
+  is not Markdown.
+- There is no exception: `_schema/`, or a schema file in it, is refused like the
+  rest (okf-03-Q22). A project that shares schemas between bundles copies them into
+  each one, or names their directory with the option `--schema-db` of `validate`,
+  which is not a link and does not change.
+- This is about links on disk. URLs, Markdown links and path fields are not
+  concerned (1.4). The bundle root itself may still be reached through a link.
 - The command prints `Error: Concept path is outside the bundle: PATH (bundle:
   BUNDLE)`, where `PATH` is the link as seen from the bundle root. The API raises
   `FileNotFoundError` with the same text. The message also says what to do: copy
   the content into the bundle, or remove the link.
-- The whole bundle is checked before anything else. The command prints no other
-  result, writes no file, and reads nothing outside the bundle.
-- The exit code is the one each command already gives for a bundle it cannot read:
-  1 for `validate` and `lint`, 2 for `list`, `index` and `backlinks`.
+- The whole bundle is checked before anything else, the loading of `_schema/`
+  included. The command prints no other result, writes no file, and reads nothing
+  outside the bundle.
+- The exit code is 2 everywhere (okf-03-Q23), whatever the options, `--strict`,
+  `--check` and `--diff` included. So `validate`, `lint` and the okfkb commands go
+  from 1 to 2 for this refusal only. Their other exit codes do not change, the one
+  for a bundle that cannot be read for another reason included.
 - Dot names are left out first, so a link named `.venv`, or one below it, is not
   seen. A link whose target is inside the bundle keeps working.
-- The check is in the shared walk, so every other command that uses it refuses
-  too: `stats`, the `graph` API, `okfkb update`, `validate` and the okfkb
-  navigation commands, with their usual exit code for an unreadable bundle.
+- The check goes with the shared walk, so every other command and API function that
+  uses it refuses too (okf-03-Q24): `stats`, the API functions `graph_bundle`,
+  `search_bundle` and `format_bundle`, `okfkb update`, `okfkb validate`, the okfkb
+  navigation commands, and the same commands under `okf-schema kb`.
 - `okfreq validate` and `okfreq lint` run the OKF checks on `tiers/`: they report
-  the refusal as one of their errors, not as a traceback. The way okfreq itself
-  loads `tiers/` does not change.
+  the refusal as one of their errors, next to the others, not as a traceback, and
+  exit 2. `okfreq lint` then writes nothing, as with any error today.
+  `okfreq status` and `okfreq generate-report` count it among their errors, and
+  their exit code does not change. okfreq itself still loads `tiers/`, its
+  `_schema/` included, as today: the links it reads today, it still reads.
+- `show` and `trust` do not change: they check the path they are given.
 - `validate-md` takes the files it is given and does not change.
 
 #### 1.4 Path fields (§6.2)
@@ -438,7 +465,8 @@ prints the same. `okfreq lint` already prints the findings of its validation.
   change.
 - `--check` and `--diff` write nothing, so they print what `validate` reports on
   the files as they are. The exit codes do not change, whatever is printed:
-  `--check` fails on a pending change and on W5 or W18, as today.
+  `--check` fails on a pending change and on W5 or W18, as today. The one new exit
+  code is the 2 of a refused bundle (1.3), where no finding is printed.
 - W10 names OKF 0.3 and lists the `human:`, `team:` and `process:` forms next to
   `<producer>/<version>`.
 - W12 prints the source id. Today it prints the literal text `{ref_id}`, because
@@ -493,7 +521,8 @@ regression test.
   codes with their successor, W3 as the only code for a missing `generated.at`, W7,
   W10 to W13, W16, the trust tier and date rules, the version table of 1.1 with
   W24, the refusal of a link that leaves the bundle, the standalone scope list, and
-  the examples that use E1 and E2.
+  the examples that use E1 and E2. Its table of exit codes has only 0 and 1 today:
+  it gets 2 for this refusal.
 - `docs/source/reference/okf-schema-vs-spec.md`: target 0.3, current upstream
   address, the version policy, and the differences this CR creates or keeps on
   purpose, with their reason: path fields are not graph edges; the Attested
@@ -505,7 +534,8 @@ regression test.
 - `docs/source/reference/cli.md`, `api.md`, `kb-commands.md`: what `lint` and
   `update` print, `stale: malformed`, `[STALE?]`, `stale_malformed`, link
   rewriting, files that are not concepts, `lint` without flattening, the refusal of
-  a link that leaves the bundle with its message and exit codes.
+  a link that leaves the bundle, `_schema/` included, with its message and exit
+  code 2.
   `kb-commands.md` says today that `okfkb validate` equals
   `okf-schema validate --strict`: it now names the W19 exception, as does the help
   of the command.
@@ -518,7 +548,8 @@ regression test.
   `base.schema.yaml` gives the new types.
 - `docs/source/reference/okfreq-cli.md` and `okfreq-configuration.md`: what
   `supersede` writes, with the first replacement as the main one, what `graph` and
-  `generate-report` give, no more I2, and where an annex may live.
+  `generate-report` give, no more I2, where an annex may live, and the exit code 2
+  of `validate` and `lint` when a link leaves `tiers/`.
 - `docs/source/reference/okfreq-acceptance-paths.md`: "`format_version` is `2` in
   every mode" becomes 3.
 - `docs/source/how-to/validate-standalone-files.md`: codes, version wording, the
@@ -552,8 +583,9 @@ regression test.
 - `skills/okf-schema/SKILL.md`: target version, links to both files, the code
   table, trust and staleness rules, version policy and W24, the recommendation to
   move an older bundle to 0.3 with the guide, the full set of findings that `lint`
-  prints, the refusal of a link that leaves the bundle, and no more flattening of
-  nested lists (the linting summary, the `lint` row and example, the E5 row).
+  prints, the refusal of a link that leaves the bundle, `_schema/` included, with
+  exit code 2, and no more flattening of nested lists (the linting summary, the
+  `lint` row and example, the E5 row).
 - `skills/okfkb/SKILL.md`, `skills/okfkb/references/finding-quality.md`,
   `skills/okfkb-distill/SKILL.md`, `skills/okfkb-gardening/SKILL.md`,
   `skills/okfkb-record-findings/SKILL.md`: one path in `superseded_by`, the others
@@ -625,9 +657,12 @@ so their text can be edited.
   nested list keeps its structure; `lint` prints every error and every warning it
   did not fix.
 - `SwRS-OKFSCHEMA-CORE-010` (stay inside the bundle): the rule now also covers
-  `validate`, `list`, `index`, `backlinks` and `lint`, in the description and the
-  normative text. One new scenario: a bundle that holds a link to the outside is
-  refused by each of them, nothing outside is read and nothing is written. The
+  every command that walks a bundle (`validate`, `list`, `index`, `backlinks`,
+  `lint`, `stats`, the `graph` API and okfkb), in the description and the normative
+  text. One new scenario: a bundle that holds a link to the outside, `_schema/`
+  included, is refused by each of them with exit code 2, nothing outside is read and
+  nothing is written. The boundaries say that okfreq reports the refusal from its OKF
+  checks and still loads `tiers/` as before. The
   "Known issue" that says these commands follow such links is removed, and the
   verification notes name the new tests. Scenarios S1 to S3 stay.
 - `SwRS-OKFSCHEMA-CORE-004` (indexes and superseded links): the new link rewriting;
@@ -728,14 +763,25 @@ the only finding, `validate` exits 0 and `validate --strict` exits 1.
   its bytes under each of the three keys. Through `lint`, a block list that holds
   lists becomes inline and loads as the same value; a second run changes nothing.
 - **Contents:** a dot file, a dot directory, and a bundle under a dot directory.
-- **Links that leave the bundle:** a linked Markdown file, and a linked directory,
-  whose target is outside. For `validate`, `list`, `index`, `backlinks` and `lint`,
-  through the CLI and the API: the message, the exit code of 1.3, no other result,
-  every file inside and outside the bundle byte-identical, and the target never
-  opened. A link to a target inside the bundle works; one under a dot directory is
-  not seen. `okfreq validate` reports the refusal with no traceback. A test is
-  skipped only where the host cannot create the link; on Windows the directory case
-  uses a junction, which needs no right.
+- **Links that leave the bundle:** five cases whose target is outside: a linked
+  Markdown file, a linked file that is not Markdown, a linked directory with
+  Markdown, one without, and a linked `_schema/`. For `validate`, `list`, `index`,
+  `backlinks`, `lint`, `stats`, `okfkb update`, `okfkb validate` and each okfkb
+  navigation command, through the CLI, and for each API function of 1.3: the
+  message, exit code 2 on the CLI, no other result, every file inside and outside
+  the bundle byte-identical, and the target never opened. `validate --strict`,
+  `lint --check` and `lint --diff` give 2 as well. A bundle that cannot be read for
+  another reason keeps the exit code of today. A link to a target inside the bundle
+  works, and so does a bundle root reached through a link; a link under a dot
+  directory is not seen.
+- **Links that leave `tiers/`:** `okfreq validate`, with and without `--json`, and
+  `okfreq lint` report the refusal next to another error of the same bundle, with
+  no traceback and exit code 2, and `lint` writes nothing. A requirement whose
+  file is itself a link to the outside is still loaded by `okfreq trace`, as today.
+- **Skipped link tests:** a test of the two lines above is skipped only where the
+  host cannot create the link. On Windows the directory case uses a junction, which
+  needs no right, and a symbolic link to a directory is tested as well where the
+  host can create one.
 - **Paths:** `/` form, percent-encoded name, fragment, URL, scope descriptor. A
   path that leaves the bundle gives no finding, and a test proves the file system
   is not queried for it.
@@ -815,8 +861,9 @@ With the package built from the head and installed in a new environment:
    `okf-schema validate`: exit code 0. Add a `notes.md` with no frontmatter and a
    nested `log.md`: exit code 0, with one W19 and nothing about `log.md`. Declare
    `"v0.2"`: exit code 0, with one W24. Add a linked directory that points outside
-   the bundle and run `validate`, `list`, `index`, `backlinks` and `lint`: each one
-   refuses and names the link, and `git status` shows no change it made.
+   the bundle and run `validate`, `list`, `index`, `backlinks`, `lint` and `stats`:
+   each one refuses, names the link and exits 2, and `git status` shows no change it
+   made. Do the same with a linked `_schema/` in its place.
 3. On a concept with a `human:` event, run `okf-schema trust`: `human-reviewed`.
    Set `generated.at` to a later date: `unverified`. Set `stale_after: tomorrow`:
    `stale: malformed`.
@@ -849,23 +896,4 @@ With the package built from the head and installed in a new environment:
 
 ## Questions for the Chief of Staff
 
-Three details of okf-03-Q17 that the answer does not settle. The text above uses the
-recommended option of each.
-
-1. **A linked directory, `_schema/` included.** A project may share one `_schema/`
-   between bundles through a link. Is it refused too?
-   - A (recommended, written in 1.3): yes, every linked directory that leaves the
-     bundle is refused, with or without Markdown in it. A bundle is self-contained.
-   - B: yes, except `_schema/`, which stays readable through a link.
-2. **Exit code.** `show` and `trust` exit 2. `validate` and `lint` exit 1 today when
-   they cannot read a bundle; `list`, `index` and `backlinks` exit 2. Which code for
-   the refusal?
-   - A (recommended, written in 1.3): each command keeps its own code.
-   - B: 2 everywhere, as `show` and `trust`.
-3. **Commands the answer does not name.** The check sits in the walk that other
-   commands share. How far does it go?
-   - A (recommended, written in 1.3): `stats`, the `graph` API and the okfkb commands
-     refuse too, and okfreq reports the refusal found by its OKF checks; how okfreq
-     loads `tiers/` does not change.
-   - B: as A, and okfreq also refuses such a link when it loads `tiers/`.
-   - C: only the five commands named.
+None. okf-03-Q22, Q23 and Q24 settle the last three.
