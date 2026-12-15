@@ -77,7 +77,7 @@ The differences to close, each measured against Ajv 8.20.0 configured as at the 
 | Parameters | `params.missingProperty` on `required` |
 | `unevaluatedProperties`, `unevaluatedItems` | Ajv's number of errors (one per unevaluated property, each at the parent's path) and Ajv's message |
 | `$dynamicRef`, `$dynamicAnchor` | implemented; cfworker ignores them |
-| References | local `$ref`, `$defs`, `$id`, `$anchor`, and `definitions`; resolved when the validator is built, so a missing one throws at once even if no value reaches it: `can't resolve reference #/$defs/m from id #`. A schema that refers only to itself (`{$ref: "#"}`) throws the same way |
+| References | local `$ref`, `$defs`, `$id`, `$anchor`, and `definitions`; resolved when the validator is built, so a missing one throws at once even if no value reaches it: `can't resolve reference #/$defs/m from id #`. `$ref: "#"` works at any depth when the root has an `$id`, and throws `can't resolve reference # from id #` when it has none, as today; recursion through `#/$defs/<name>` works in both cases |
 | `multipleOf` | Ajv's float division: `0.3` is not a multiple of `0.1` (decided: parity is the bar) |
 | `pattern`, `patternProperties` | run only through `boundedRegExp(pattern, "u")` of `patternGuard.ts`, never an unbounded `RegExp`. A refused pattern or a value over 2048 characters counts as matching and is recorded for `takeUncheckedPatterns`, value by value; an invalid pattern throws when the validator is built |
 | Formats | `fullFormats` of `ajv-formats/dist/formats` (regular expressions and functions, no code generation). `int32`, `int64`, `float` and `double` apply to numbers, the others to strings; a value of another type passes |
@@ -225,7 +225,8 @@ first.
      number for `int32`, `int64`, `float`, `double`), and for each format limit. A format that
      accepts every value of its type has no failing value: the test names it;
    - the cases the first corpus missed: an unknown format, an unknown keyword, `x-okf-link`, a
-     `$schema` other than 2020-12, `$id`, `$anchor`, `definitions` with a `$ref` into it, and
+     `$schema` other than 2020-12, `$id` (with a recursive `$ref: "#"`, and the same schema without
+     `$id`), `$anchor`, `definitions` with a `$ref` into it, and
      `dependencies`;
    - every other row of the table of section 1, with several keywords failing at once on one value
      so that the order is tested;
