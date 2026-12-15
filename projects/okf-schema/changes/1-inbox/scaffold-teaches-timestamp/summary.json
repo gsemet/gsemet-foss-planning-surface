@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "init and new: write OKF 0.3 provenance, not timestamp",
-  "summary": "Specified, three questions open. The schema written by init declares generated, verified, status, stale_after and sources instead of timestamp. A concept made by new carries generated.at, and a warning reminds the author to fill generated.by.",
+  "summary": "Specified, no question open. The schema written by init declares generated, verified, status (three values), stale_after and sources instead of timestamp. A concept made by new carries generated.at and an empty by, and a warning on stderr reminds the author to fill it.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "e01aa2e9c107e820043108c5c989bddc3c53a982515b646519491293b5a97955",
-    "03-change-spec.md": "fc73a7c9de779a77f312b80fdc9dad60dbb0a0b34b56d6a85427d64aaaeea27d",
+    "02-answers.md": "c40fe8ce454d3beb415bf0a7f7a71140d2b2877a4525db7b85cdcf1a888189a4",
+    "03-change-spec.md": "c6b302bd2285b9852a8a9a83c4fcfb1d71e808ce50bc4285da0018e891f73b8a",
     "intake/request.md": "72442b45652adca2fd70c184d75ada0919dd5740f9e5f854003d4875e900a78c"
   },
-  "summarized": "2026-12-15T16:30:45Z"
+  "summarized": "2026-12-15T16:49:43Z"
 }

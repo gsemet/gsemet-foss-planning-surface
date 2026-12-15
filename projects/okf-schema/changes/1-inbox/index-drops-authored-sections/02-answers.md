@@ -13,3 +13,7 @@ Destination: running batch batch-02.
 8. index-keep-Q8: **One zone or several.** The user: "oui la zone centrale c est bien". One zone per `index.md`.
 9. index-keep-Q9: **An existing `index.md` without the comments, at the first `index`.** Not answered by the user; the Chief of Staff's stated default A applies unless the user objects: the text is left intact and the zone is added at the end.
 10. index-keep-Q10: **Links the user adds by hand outside the zone.** The user: "ignore les liens que je mets en plus, regénère tous les items". The zone lists every concept of the folder; hand-written links outside the zone are ignored by `index` (a concept may appear in both places).
+11. index-keep-Q11: **Indexes an earlier version wrote.** A: the zone replaces the list when the index holds only a title, an optional introduction and a list in the exact generated form; any other index keeps its text and gets the zone at the end. (This settles answer 9 for those indexes.)
+12. index-keep-Q12: **Incomplete, reversed or repeated comments.** A: the file is left untouched, counted as `skipped`, a warning is printed, the other files go on; exit codes do not change.
+13. index-keep-Q13: **Comment names.** A: `<!-- okf:index:start -->` and `<!-- okf:index:end -->`, like the existing `okf:links`.
+14. index-keep-Q14: **Warning for a dead hand-written link outside the zone.** A: kept: such links do not change what the zone lists, but an entry that reaches no concept still gives the warning (answers 3 and 7).
