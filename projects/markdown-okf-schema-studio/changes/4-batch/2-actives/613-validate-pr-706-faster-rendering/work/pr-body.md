@@ -41,9 +41,16 @@ flowchart LR
 - **Test harness**: the PlantUML dark-theme test raced the first drawing pass (the theme is applied after `goto`); it now waits for every diagram to carry the page's theme. No product change.
 - **Requirements**: new `SwRS-MDOKFSTUDIO-TRUST-104` (incremental sanitization equals full sanitization), scenarios S11 and S12 of `SwRS-MDOKFSTUDIO-LIFE-069` (the patch now carries a delta, and its fallback), scenario S8 of `SwRS-MDOKFSTUDIO-DIAG-009` (drawing order). Markers sit at the new code and tests. Requirement states are not changed.
 
-## Blast radius
+## Changes
 
-Grade: 2. It touches the shared render, the HTML sanitizer, the content patch protocol and morph, layout initialization and diagram scheduling. Every incremental path falls back to the whole-document path, no persisted format or public API changes, and a revert restores the previous pipeline.
+- `src/core/render/` : `fastMystToHtml.ts`, `incrementalRender.ts`, new `attributeShift.ts`; the splitter in `incrementalRender.ts` no longer cuts after a list or indented line.
+- `src/core/security/` : `incrementalSanitize.ts` (per-chunk navigation answers, sentinel for chunk-end balance, attribute-only shift), new `fragmentDepth.ts`, `html-sanitizer.ts`.
+- `src/core/preview/contentPatchDelta.ts`, `src/session/features/frontmatter.ts` (host record of the properties table), `src/page/modules/diagramQueue.ts`.
+- Tests: `test/core/security/incrementalSanitize{Corpus,Attacks,Key}.test.ts` and helpers, `test/core/render/{chunkedRenderEqualsWhole,fastMystToHtml,attributeShift}.test.ts`, `test/host/contentPatchDelta.test.ts`, `test/page/contentPatchDeltaInChromium.test.ts`, additions to `hostToPage.test.ts`, `linkEnrichment.test.ts`, `plantumlErrorPicture.test.ts`.
+
+## Impacts
+
+No visual change: the incremental output is compared with the whole output, and the full sanitizer of this head is byte-identical to the one of the base on 72 rendered corpus pages. The reader gets a faster preview on large documents; the size of the gain is not claimed here (see Known gaps).
 
 ## Autonomous decisions
 
@@ -58,30 +65,19 @@ Grade: 2. It touches the shared render, the HTML sanitizer, the content patch pr
 - An edit near the top of a long document shifts the chunk phase, so the host sends a full patch instead of a delta (a correct, slower path).
 - The blank-runs marker carries no `data-line`; a later change could restart block numbering. Unreachable today.
 
-<details>
-<summary>Details</summary>
+## Blast radius
 
-## Changes
-
-- `src/core/render/` : `fastMystToHtml.ts`, `incrementalRender.ts`, new `attributeShift.ts`; the splitter in `incrementalRender.ts` no longer cuts after a list or indented line.
-- `src/core/security/` : `incrementalSanitize.ts` (per-chunk navigation answers, sentinel for chunk-end balance, attribute-only shift), new `fragmentDepth.ts`, `html-sanitizer.ts`.
-- `src/core/preview/contentPatchDelta.ts`, `src/session/features/frontmatter.ts` (host record of the properties table), `src/page/modules/diagramQueue.ts`.
-- Tests: `test/core/security/incrementalSanitize{Corpus,Attacks,Key}.test.ts` and helpers, `test/core/render/{chunkedRenderEqualsWhole,fastMystToHtml,attributeShift}.test.ts`, `test/host/contentPatchDelta.test.ts`, `test/page/contentPatchDeltaInChromium.test.ts`, additions to `hostToPage.test.ts`, `linkEnrichment.test.ts`, `plantumlErrorPicture.test.ts`.
-
-## Impacts
-
-No visual change: the incremental output is compared with the whole output, and the full sanitizer of this head is byte-identical to the one of the base on 72 rendered corpus pages. The reader gets a faster preview on large documents; the size of the gain is not claimed here (see Known gaps).
+Grade: 2. It touches the shared render, the HTML sanitizer, the content patch protocol and morph, layout initialization and diagram scheduling. Every incremental path falls back to the whole-document path, no persisted format or public API changes, and a revert restores the previous pipeline.
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code) at `<sha7>`
-- [ ] Local gates at `<sha7>`: `just check` (17 steps), `just requirements-update`, `just requirements-lint`, `just security-scan`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] New or changed tests (they fail on the previous code), at `<sha7>`
+- [ ] Requirements: `SwRS-MDOKFSTUDIO-TRUST-104` added, scenarios added to `LIFE-069` and `DIAG-009`, markers in code and tests, `just requirements-update` and `just requirements-lint` pass
+- [ ] Changelog: the `perf:` line under `## Unreleased` names this change and carries no speed or memory figure
+- [ ] Local gates at `<sha7>`: `just check` (17 steps), `just security-scan`
 - [ ] Review: approved at `<sha7>`
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
-
-</details>
 
 ## Internal references
 

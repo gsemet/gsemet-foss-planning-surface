@@ -20,10 +20,10 @@ Also in this change: new requirement SwRS-OKFSCHEMA-OKFREQ-016 with real markers
 ## Checklist
 
 - [x] I have run `just preflight` and all checks pass
-  - `just preflight` passed as one command at `bdf7de3`. The last full test run before it: 1685 passed, 12 skipped, 96.09% coverage (gate 95%).
+  - `just preflight` passed as one command at `25fb912`: 1686 passed, 12 skipped (coverage gate 95% met).
 - [x] I have added tests that prove my feature works
 - [x] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [ ] My changes generate no new warnings (not claimed: not checked separately from the gate)
 
 ## Known gaps
 

@@ -1,0 +1,10 @@
+fix(render): keep the chunked preview identical to a full render
+
+Large documents rendered in chunks now show exactly the page a whole
+render shows: text that looks like a position is no longer rewritten,
+links that change are asked again, lists at a chunk end keep their
+lines and deeply nested or unbalanced HTML goes through the full page
+sanitizer. The properties table no longer comes back stale after a
+refresh.
+
+Assisted-by: Claude:Sonnet-5.5

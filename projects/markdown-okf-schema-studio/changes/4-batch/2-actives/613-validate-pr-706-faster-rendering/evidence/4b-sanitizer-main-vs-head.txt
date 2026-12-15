@@ -1,0 +1,1 @@
+old sanitizer (abe058dd) vs new full sanitizer: 72/72 byte-identical (page html and diagnostics)
