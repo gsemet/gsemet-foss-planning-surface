@@ -37,19 +37,16 @@ What changes:
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at 272e3a0, on Windows with Python 3.12)
 - [x] I have added tests that prove my fix is effective or my feature works: no behaviour change; the existing `fraction` and `past_fraction` cases still cover the removed workaround
 - [x] I have updated the documentation accordingly
 - [x] My changes generate no new warnings
 
 ## Known gaps
 
+- **UNVERIFIED:** CI did not run on this head (the base is not `main`), so Ubuntu, macOS and Python 3.13 are not proven; the local runs were on Windows with Python 3.12.
 - `.github/guidelines/python-module-documentation.guidelines.md` still says "Python 3.10+ typing": it is a checksummed copy from a shared registry and the typing style it asks for is still right on 3.12.
 - `CHANGELOG.md` is not edited; the breaking change is announced in the commit message.
-
-## Related Issues
-
-None.
 
 <details>
 <summary>Internal references</summary>
