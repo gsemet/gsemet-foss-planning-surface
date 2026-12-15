@@ -1,6 +1,6 @@
 # chore: declare the long gate in chantier.yaml
 
-Code described: `origin/main` ced5465. Decisions: `02-answers.md` (long-gate-yaml-Q1, Q2).
+Code described: `origin/main` ced5465. Decisions: `02-answers.md` (long-gate-yaml-Q1, Q2, Q3).
 Short name: `long-gate-yaml`. Destination: running batch batch-02.
 
 ## Goal
@@ -12,7 +12,7 @@ has it.
 
 It also ends a known nuisance: while the file is untracked there, a merged pull request that adds
 or changes the root `chantier.yaml` stops the fast-forward of the main checkout, because git
-refuses to overwrite an untracked file.
+refuses to overwrite an untracked file, even one with the same content.
 
 ## What changes
 
@@ -47,7 +47,7 @@ unaffected. Here all six are: the file configures how this repository is maintai
 lists of `pyproject.toml`. So no documentation, skill, scaffold, requirement, example or test
 changes.
 
-## At the merge: the local untracked copy (Q2)
+## At the merge: the local untracked copy (Q2, Q3)
 
 No pull request content; steps for the people and sessions around the merge.
 
@@ -62,9 +62,16 @@ If the copy is still there after the merge, the fast-forward is refused and repo
 (`main checkout: not fast-forwarded: untracked file in the way: chantier.yaml`). Nothing is
 overwritten, and the deletion is still the user's.
 
-**Consequence to know.** `chantier gate` reads the gate's command from the main checkout, not from
-the CR's worktree. From the deletion until the fast-forward, no long gate is named there, and a
-`chantier gate` started then is refused. The Chief of Staff's reminder can say so. See question 1.
+### No wait for another CR's long gate (Q3)
+
+`chantier gate` reads the gate's command from the main checkout, not from the CR's worktree. From
+the deletion until the fast-forward, no long gate is named there, so a `chantier gate` started then,
+for any CR, is refused (`gate <cr>: chantier.yaml names no long gate; ...`). A gate already running
+or queued read its command when it started and is not affected.
+
+The merge does not wait for this: the window is short. A gate refused in it is run again, the same
+command, after the fast-forward. The refusal is not a failure of that CR's code. Writing a
+`chantier.yaml` back to get around it would block the fast-forward again.
 
 ## Out of scope
 
@@ -99,7 +106,4 @@ Checks 7 and 8 cannot hold a hand-back: they depend on the user's deletion and m
 
 ## Questions for the Chief of Staff
 
-1. Between the user's deletion and the fast-forward, another CR of batch-02 cannot start its long
-   gate. Should the merge order wait until no other CR is about to run one? Recommended: no wait;
-   the window is short, and a refused gate is simply run again after the fast-forward. The answers
-   do not settle it, and the pull request is the same either way.
+None: the answers settle every point.
