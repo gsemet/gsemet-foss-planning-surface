@@ -10,7 +10,7 @@ against its schema, with the same rows, messages and badge as the VS Code extens
 Today it sees the red row "Schema validation failed to run: Evaluating a string as JavaScript
 violates ... 'unsafe-eval'", because Ajv builds each validator with `new Function`. The VS Code
 extension keeps its behaviour: the same results for every schema it accepts. The check that the
-embed package holds no `eval` also covers what the package's own bundle pulls from
+embed package holds no `eval` also covers what its host bundle and its render worker pull from
 `node_modules`, so this cannot come back unseen.
 
 **Base.** `main` after release 1.17.0. The answers ask for this CR to come after CR-597, CR-606
@@ -55,6 +55,10 @@ A difference is any of: valid or not; the ordered list of errors
 moment (compile or validation), with the same message. No case is removed from the corpus to make
 it pass.
 
+**The one accepted difference** (decided): Ajv prints the console warning `unknown format "x"
+ignored in schema at path ...` when it builds a validator; the interpreter prints nothing. The pull
+request says so.
+
 ## What changes
 
 ### 1. The interpreter (`src/core/frontmatter/`)
@@ -77,14 +81,14 @@ The differences to close, each measured against Ajv 8.20.0 configured as at the 
 | Parameters | `params.missingProperty` on `required` |
 | `unevaluatedProperties`, `unevaluatedItems` | Ajv's number of errors (one per unevaluated property, each at the parent's path) and Ajv's message |
 | `$dynamicRef`, `$dynamicAnchor` | implemented; cfworker ignores them |
-| References | local `$ref`, `$defs`, `$id`, `$anchor`, and `definitions`; resolved when the validator is built, so a missing one throws at once even if no value reaches it: `can't resolve reference #/$defs/m from id #`. `$ref: "#"` works at any depth when the root has an `$id`, and throws `can't resolve reference # from id #` when it has none, as today; recursion through `#/$defs/<name>` works in both cases |
+| References | local `$ref`, `$defs`, `$id`, `$anchor`, and `definitions`; resolved when the validator is built, so a missing one throws at once even if no value reaches it: `can't resolve reference #/$defs/m from id #`. `$ref: "#"` works at any depth when the root has an `$id`, and throws `can't resolve reference # from id #` when it has none, as today; recursion through `#/$defs/<name>` works in both cases. A `$ref` relative to an absolute-URI `$id` resolves against it (`item.json` under `https://e.org/s/root.json` finds the sub-schema whose `$id` is `item.json`); a missing one names the reference as written and the resolved base: `can't resolve reference item.json from id https://e.org/s/root.json`, and `... from id https://e.org/s/sub/x.json` under a nested `$id` of `sub/x.json`. A `$id` of `urn:x` throws `URN without nid cannot be serialized` |
 | `multipleOf` | Ajv's float division: `0.3` is not a multiple of `0.1` (decided: parity is the bar) |
 | `pattern`, `patternProperties` | run only through `boundedRegExp(pattern, "u")` of `patternGuard.ts`, never an unbounded `RegExp`. A refused pattern or a value over 2048 characters counts as matching and is recorded for `takeUncheckedPatterns`, value by value; an invalid pattern throws when the validator is built |
 | Formats | `fullFormats` of `ajv-formats/dist/formats` (regular expressions and functions, no code generation). `int32`, `int64`, `float` and `double` apply to numbers, the others to strings; a value of another type passes |
 | Format limits | `formatMinimum`, `formatMaximum`, `formatExclusiveMinimum`, `formatExclusiveMaximum`, with the `compare` function of the same table. Ajv's errors when the validator is built are kept: no `format` beside it, a format without `compare`, a limit that is not a string |
 | Ajv's own keywords | `nullable` (with `type`), and its error without `type`; `id` refused with `NOT SUPPORTED: keyword "id", use "$id" for schema ID`; `dependencies` applied; `x-okf-link` always passes |
 | `$async: true` | the result is not `true`, as `schemaValidator.holes.test.ts` asserts today |
-| Unknown keyword, unknown format | ignored, as with `strict: false` |
+| Unknown keyword, unknown format | ignored, as with `strict: false`; nothing is printed (the accepted difference of "Proof first") |
 | JavaScript values | Ajv's answers for `NaN` and infinity against `type: number`, for a `Date` object (YAML dates), for inherited names in `required` (`toString`) and for string length in code points |
 
 **Invalid schemas.** Before a schema is used, the interpreter validates it against the 2020-12
@@ -100,10 +104,12 @@ fails with the same message.
 (`core`, `applicator`, `unevaluated`, `validation`, `meta-data`, `format-annotation`, `content`)
 of the repository `json-schema-org/json-schema-spec`, at commit
 `add836e705c9a07434c467b6b90946ba45258a73` (tag `draft-bhutton-json-schema-01`). They are copied
-into a committed file of `src/core/frontmatter/` whose header names that source and the licence
-(that repository is under AFL or BSD; the project takes the BSD-3-Clause text,
-"Copyright (c) 2022 JSON Schema Specification Authors"). The key order is kept, since it sets the
-order of the errors. Nothing is read from `node_modules/ajv/`.
+into a committed file of `src/core/frontmatter/` whose header names that source and the licence.
+That commit has no licence file: its README only says "licensed under the AFL or BSD license". The
+project takes the BSD-3-Clause text of the `LICENSE` file of the same repository at commit
+`51326f80900357fe3069beb4f5f575db24c1b9a7` of `main` ("Copyright (c) 2022 JSON Schema
+Specification Authors"), and the header names both commits. The key order is kept, since it sets
+the order of the errors. Nothing is read from `node_modules/ajv/`.
 
 ### 2. `schemaValidator.ts` switched to the interpreter
 
@@ -143,7 +149,9 @@ another allowed module as its example (today `require("ajv/dist/runtime/equal")`
 - **VSIX** (decided: it gets its own file): a new `THIRD-PARTY-NOTICES.md` at the repository root
   holds the MIT text of `@cfworker/json-schema` ("Copyright (c) 2020 Jeremy Danyow", from
   `LICENSE.md` of the `cfworker/cfworker` repository, since the npm package ships none) and the
-  BSD-3-Clause text of the meta-schema. `scripts/package-content-allowlist.txt` gains
+  BSD-3-Clause text of the meta-schema: the `LICENSE` file of `json-schema-org/json-schema-spec` at
+  commit `51326f80900357fe3069beb4f5f575db24c1b9a7` of `main`, since the pinned meta-schema commit
+  carries only the README sentence. `scripts/package-content-allowlist.txt` gains
   `extension/THIRD-PARTY-NOTICES.md`; `.vscodeignore` does not exclude a root file of that name.
 - **Embed package**: `scripts/embed-package.mjs` already writes a `THIRD-PARTY-NOTICES.md` from
   the bundled npm packages. Derived code and the meta-schema are not npm packages, so
@@ -152,8 +160,13 @@ another allowed module as its example (today `require("ajv/dist/runtime/equal")`
 
 ### 5. The "no eval" check of the embed package covers `node_modules`
 
-- `buildChecks` in `scripts/embed-package.mjs` scans only the inputs under `src/` today
-  (`ownSources`). It scans every input of the package's own bundle, `node_modules/` included.
+- `buildChecks` in `scripts/embed-package.mjs` scans only the inputs under `src/` of the host
+  bundle today (`ownSources`). It scans the inputs under `src/` and `node_modules/` of two builds,
+  each from its own build's inputs: the host bundle (`webHostBundleOptions()`) and the render worker
+  (`src/host-memory/browserRenderWorker.ts`, built by `renderWorkerAsset` in
+  `scripts/embed-page-assets.mjs`). In the host bundle the worker is only a text module of
+  `out/embed/page/`, so the host's metafile does not name the worker's inputs: the worker's build
+  gives them to the package step.
 - Patterns: `eval(`, `new Function`, and `Function(` called without `new`.
 - An occurrence that never runs under the CSP (for example a `Function("return this")` fallback
   behind a `globalThis` test) is listed in a new committed file,
@@ -161,10 +174,11 @@ another allowed module as its example (today `require("ajv/dist/runtime/equal")`
   it never runs. An unlisted hit, a wrong count, or an entry that matches nothing fails the
   package build, one line each. Nothing on the validation path may be listed: not the interpreter,
   its formats or the code that calls it.
-- The printed line says what was scanned, for example `embed-package: 1234 inputs of the package
-  bundle scanned for eval and new Function (3 listed in scripts/embed-eval-allowlist.json)`.
-- The engine bundles (Mermaid, draw.io, Excalidraw, PlantUML, Vega, KaTeX) are not scanned: the
-  browser check of scenario 3 covers them.
+- The printed line says what was scanned, for example `embed-package: 1234 inputs of the host
+  bundle and 567 of the render worker scanned for eval and new Function (3 listed in
+  scripts/embed-eval-allowlist.json)`.
+- The page runtime and the engine bundles (Mermaid, draw.io, Excalidraw, PlantUML, Vega, KaTeX) are
+  not scanned: the browser check of scenario 3 covers them.
 
 ### 6. CR-597's scenario turned on (`test/embed/rendering.test.ts`)
 
@@ -182,6 +196,14 @@ another allowed module as its example (today `require("ajv/dist/runtime/equal")`
   JavaScript", becomes the working behaviour (the properties are validated under the policy and
   the badge counts the errors); the verification note on the `todo` test goes. The turned-on test
   carries `@tests_req SwRS-MDOKFSTUDIO-LIFE-215#S3`.
+- `SwRS-MDOKFSTUDIO-LIFE-215` also gains a scenario S4 (refusal), "The build refuses code that
+  evaluates a string": given an input under `src/` or `node_modules/` of the host bundle or of the
+  render worker that holds `eval(`, `new Function` or `Function(`, when the package build checks it,
+  then the build fails and names the input, unless `scripts/embed-eval-allowlist.json` lists it with
+  the right count and the reason it never runs; a wrong count or an entry that matches nothing also
+  fails. The normative sentence and the verification note name this check. `buildChecks` gains
+  `@implements_req SwRS-MDOKFSTUDIO-LIFE-215` beside its LIFE-214 marker, and the tests of
+  Evidence 4 carry `@tests_req SwRS-MDOKFSTUDIO-LIFE-215#S4`.
 - `SwRS-MDOKFSTUDIO-FMSCHEMA-084` and `-093` keep their text: the behaviour does not change. In
   the "Known issue" of `-023` and `-024`, "Ajv refuses" becomes "the validator refuses".
 - `just requirements-update`, and a dated entry in `requirements/tiers/log.md`.
@@ -198,7 +220,7 @@ another allowed module as its example (today `require("ajv/dist/runtime/equal")`
 - A change to the pattern bound: its limits, its means or its warning.
 - The Known issue of FMSCHEMA-023 and 024 itself (the `#/defs/s` fragment).
 - Notices in the VSIX for the other packages `extension.js` bundles.
-- A static eval scan of the engine bundles.
+- A static eval scan of the page runtime and the engine bundles.
 - Removing `ajv` from the production dependency tree.
 - Performance work beyond keeping the performance KPIs under their maximums.
 
@@ -226,8 +248,9 @@ first.
      accepts every value of its type has no failing value: the test names it;
    - the cases the first corpus missed: an unknown format, an unknown keyword, `x-okf-link`, a
      `$schema` other than 2020-12, `$id` (with a recursive `$ref: "#"`, and the same schema without
-     `$id`), `$anchor`, `definitions` with a `$ref` into it, and
-     `dependencies`;
+     `$id`), a `$id` of `urn:x`, an absolute-URI `$id` with a `$ref` relative to it, a missing
+     reference under such an `$id` (at the root and under a nested `$id`), `$anchor`, `definitions`
+     with a `$ref` into it, and `dependencies`;
    - every other row of the table of section 1, with several keywords failing at once on one value
      so that the order is tested;
    - the pattern bound: `^(a+)+$` against thirty `a` and `!`, a value of 2049 characters, and a
@@ -247,13 +270,16 @@ first.
 4. **Eval check** (`test/build/embedPackageChecks.test.ts`): on prepared inputs, because the
    shipped package cannot hold the refused cases, an unlisted `new Function` in a `node_modules/`
    input fails; listed with the right count it passes; a wrong count fails; an entry that matches
-   nothing fails. Paired with the shipped package: `npm run package:embed` passes at the head under
-   test and prints the inputs scanned. With the new check on the previous validator, it fails on
+   nothing fails. An unlisted hit among the render worker's inputs fails too. Paired with the
+   shipped package: `npm run package:embed` passes at the head under test and prints the inputs
+   scanned for each of the two builds. With the new check on the previous validator, it fails on
    `node_modules/ajv/`.
 5. **No Ajv in the bundles** (new test): `esbuild.mjs` writes no metafile for the extension
    bundle, so the test runs its own builds with `metafile: true, write: false`, from the options
-   the project ships: `extensionBundleOptions()` for the extension and the render worker, and
-   `webHostBundleOptions()` for the embed. No input is under `node_modules/ajv/`.
+   the project ships: `extensionBundleOptions()` for the extension and the render worker,
+   `webHostBundleOptions()` for the embed's host bundle, and the options of `renderWorkerAsset`
+   (exported for this) for the embed's browser render worker. No input is under
+   `node_modules/ajv/`.
    `builtPackage.test.ts` passes with the shorter `ALLOWED_PREFIXES`.
 6. **Notices**: the VSIX built by `just package` and the embed package, both at the head under
    test, hold the MIT text of cfworker and the BSD-3-Clause text of the meta-schema.
