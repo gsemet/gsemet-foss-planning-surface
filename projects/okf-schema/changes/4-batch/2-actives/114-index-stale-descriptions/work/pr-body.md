@@ -26,7 +26,7 @@ Grade: 2. Shared index code and its public behaviour change; text written by han
 
 ## Known gaps
 
-- The installed-product acceptance test is skipped on Windows hosts; it runs in CI only.
+- The installed-product acceptance test is skipped on Windows hosts and CI does not run on this stacked PR; it first runs once the stack reaches `main`.
 
 <details>
 <summary>Details</summary>
@@ -37,12 +37,12 @@ Before the first run of this version, move text written by hand in an index entr
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just preflight`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `5823bda`: `just preflight` pass (2017 passed, 14 skipped)
 - [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] Review: approved at `7bd09d3`
 - [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] No CI: no check listed at `5823bda` (CI runs on pull requests to `main` only; this PR is stacked)
 
 </details>
 

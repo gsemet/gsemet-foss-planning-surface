@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triage prototype</title>
+<style>
+:root{--bg:#fff;--line:#ececef;--card-line:#ebecef;--ink:#1a1c21;--ink2:#545862;--ink3:#868a94;--chip:#f2f3f5;--band:#f6f7f8;--accent:#1d5c63;--accent-tint:#e9f1f1;--accent-line:#d2e3e4;--grey:#a3a7af;--blue:#4a76d9;--green:#2f9e6b;--amber:#d08a1f;--red:#d14b5e;--violet:#8b6bd8;--amber-t:#fbf0de;--green-t:#e4f4ec;--blue-t:#e7eefb;--warn-ink:#8a5208}
+@media(prefers-color-scheme:dark){:root{--bg:#15171b;--line:#2a2d34;--card-line:#2a2d34;--ink:#eceef2;--ink2:#b0b4bd;--ink3:#8a8e98;--chip:#23262c;--band:#1c1e23;--accent:#7fb7bd;--accent-tint:#1d2f31;--accent-line:#2c4a4d;--amber-t:#33280f;--green-t:#12301f;--blue-t:#1a2540;--warn-ink:#e8b563}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 4px}p.n{color:var(--ink2);margin:0 0 12px;max-width:80ch}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--band)}
+.opt h3{margin:0 0 8px;font-size:13px}.opt h3 small{font-weight:400;color:var(--ink3)}
+.cols{display:flex;gap:10px}
+.col{width:200px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:220px}
+.col.wide{width:210px}
+.head{display:flex;align-items:center;gap:6px;font-weight:600}.head .c{color:var(--ink3);font-weight:400}
+.sub{color:var(--ink3);font-size:11.5px;margin:2px 0 8px}
+.lane{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px;background:var(--bg)}
+.lane.idle{background:var(--band)}
+.card{border:1px solid var(--card-line);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--bg)}
+.card .top{display:flex;gap:5px;align-items:center;margin-bottom:3px}
+.card .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .m{color:var(--ink3);font-size:11.5px;margin-top:3px}
+.tag{background:var(--chip);border-radius:6px;padding:1px 6px;font-size:11px;color:var(--ink2)}
+.tag.dest{background:var(--accent-tint);color:var(--accent);border:1px solid var(--accent-line)}
+.pri{background:var(--accent);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
+.drop{border:1px dashed var(--line);border-radius:8px;text-align:center;color:var(--ink3);padding:8px;font-size:11.5px}
+/* grill state marks */
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.g-grill{--g:var(--amber)}.g-spec{--g:var(--green)}.g-auto{--g:var(--blue)}.g-raw{--g:var(--grey)}
+.dot{background:var(--g,var(--grey))}
+.pill{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:1px 8px 1px 6px;font-size:11px;background:color-mix(in srgb,var(--g) 15%,transparent);color:var(--g);font-weight:600}
+.ico{color:var(--g);font-size:13px;line-height:1}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--ink3);font-size:11.5px}
+/* batch view */
+.banner{border:1px solid var(--accent-line);background:var(--amber-t);border-radius:10px;padding:10px 12px;color:var(--warn-ink)}
+.banner b{display:block;margin-bottom:2px}
+.kan{display:flex;gap:10px;margin-top:10px}.kan .col{width:150px;min-height:110px}
+.empty{color:var(--ink3);font-size:11.5px;text-align:center;padding:14px 4px}
+.legend{display:flex;gap:12px;color:var(--ink2);margin:6px 0 12px}
+</style></head><body>
+<h1>Triage and Batch view: prototype</h1>
+<p class="n">Rule shown: a card sits in the column of its folder (Inbox, P1-P4, Next batch = 3-ready, Current batch = 4-batch only). "In grill" is never a place: it is a coloured mark on the card. A CR marked for the running batch but still in the Inbox stays in the Inbox, with a destination chip. Same tokens as the board (teal accent, hairline cards).</p>
+<div class="legend"><span><span class="dot g-grill"></span> in grill</span><span><span class="dot g-spec"></span> specified</span><span><span class="dot g-auto"></span> automatable</span><span><span class="dot g-raw"></span> raw</span></div>
+
+<h2>1. The grill mark on a card: three options</h2>
+<div class="row">
+ <div class="opt"><h3>1a. Coloured dot, in the top row <small>(closest to today's marks)</small></h3>
+  <div class="card g-grill"><div class="top"><span class="dot"></span><span class="tag">Inbox</span><span class="tag">validate-p…</span></div><div class="t">Validate and integrate PR 706</div><div class="m">6 files · in grill</div></div>
+  <div class="card g-spec"><div class="top"><span class="dot"></span><span class="pri">P2</span></div><div class="t">Sidebar fold state</div><div class="m">specified</div></div></div>
+ <div class="opt"><h3>1b. Coloured pill with word</h3>
+  <div class="card g-grill"><div class="top"><span class="tag">Inbox</span><span class="tag">validate-p…</span></div><div class="t">Validate and integrate PR 706</div><div class="foot"><span>6 files</span><span class="pill"><span class="dot"></span>in grill</span></div></div>
+  <div class="card g-spec"><div class="top"><span class="pri">P2</span></div><div class="t">Sidebar fold state</div><div class="foot"><span>2 files</span><span class="pill"><span class="dot"></span>specified</span></div></div></div>
+ <div class="opt"><h3>1c. Icon (speech bubble) tinted by state, top right</h3>
+  <div class="card g-grill"><div class="top"><span class="tag">Inbox</span><span class="tag">validate-p…</span><span style="margin-left:auto" class="ico">💬</span></div><div class="t">Validate and integrate PR 706</div><div class="m">6 files</div></div>
+  <div class="card g-spec"><div class="top"><span class="pri">P2</span><span style="margin-left:auto" class="ico">✔</span></div><div class="t">Sidebar fold state</div><div class="m">2 files</div></div></div>
+</div>
+
+<h2>2. Triage right column: what it holds</h2>
+<p class="n">Only folders. "Current batch" lists the CRs the batch's record holds (4-batch). "Next batch" is 3-ready. The CR marked for the running batch stays where its folder is (here the Inbox) and carries a destination chip.</p>
+<div class="row">
+ <div class="opt"><h3>2a. Two lanes, renamed <small>(minimal change)</small></h3>
+  <div class="cols">
+   <div class="col wide"><div class="head"><span class="dot g-raw"></span>Inbox <span class="c">2</span></div><div class="sub">to triage</div>
+    <div class="card g-grill"><div class="top"><span class="dot"></span><span class="tag">Inbox</span><span class="tag dest">→ batch-15</span></div><div class="t">Validate and integrate PR 706</div><div class="m">6 files · in grill</div></div>
+    <div class="card g-raw"><div class="top"><span class="dot"></span><span class="tag">Inbox</span></div><div class="t">Another raw idea</div></div></div>
+   <div class="col wide"><div class="lane idle"><div class="head">Current batch <span class="c">0</span></div><div class="sub">batch-15 · paused · no CR in it</div><div class="drop">drop here</div></div>
+    <div class="lane"><div class="head">Next batch <span class="c">1</span></div><div class="sub">waits for the next batch</div>
+     <div class="card g-spec"><div class="top"><span class="dot"></span><span class="pri">P2</span></div><div class="t">Sidebar fold state</div><div class="m">specified</div></div></div></div>
+  </div></div>
+ <div class="opt"><h3>2b. Current batch shows its CRs by state <small>(when the batch has some)</small></h3>
+  <div class="cols"><div class="col wide"><div class="lane"><div class="head">Current batch <span class="c">2</span></div><div class="sub">batch-36 · running</div>
+    <div class="card g-spec"><div class="top"><span class="tag">CR-634</span><span class="tag">2-actives</span></div><div class="t">Narrow-screen audit</div><div class="m">driver working</div></div>
+    <div class="card"><div class="top"><span class="tag">CR-641</span><span class="tag">1-pending</span></div><div class="t">Sidebar fold state</div><div class="m">waiting for a slot</div></div></div></div></div></div>
+</div>
+
+<h2>3. Batch view, paused batch: how to say it</h2>
+<div class="row">
+ <div class="opt" style="width:430px"><h3>3a. Banner on top</h3>
+  <div class="banner"><b>batch-15 is paused</b>No CR is ready for now. The batch resumes when a CR is ordered into it.</div>
+  <div class="kan"><div class="col"><div class="head">Pending <span class="c">0</span></div></div><div class="col"><div class="head">Active <span class="c">0</span></div></div><div class="col"><div class="head">Done <span class="c">3</span></div></div></div></div>
+ <div class="opt" style="width:430px"><h3>3b. Banner with the reason (when CRs wait on the user)</h3>
+  <div class="banner"><b>batch-15 is paused</b>No CR is ready. 2 CRs wait for you: CR-702 (approval), CR-703 (answer).</div>
+  <div class="kan"><div class="col"><div class="head">Pending <span class="c">0</span></div></div><div class="col"><div class="head">Active <span class="c">2</span></div><div class="card" style="margin-top:6px"><div class="t">CR-702</div><div class="m">waits for you</div></div></div><div class="col"><div class="head">Done <span class="c">3</span></div></div></div></div>
+ <div class="opt" style="width:430px"><h3>3c. No banner: the empty columns say it</h3>
+  <div class="kan" style="margin-top:0"><div class="col"><div class="head">Pending <span class="c">0</span></div><div class="empty">batch paused:<br>no CR is ready</div></div><div class="col"><div class="head">Active <span class="c">0</span></div><div class="empty">batch paused</div></div><div class="col"><div class="head">Done <span class="c">3</span></div></div></div></div>
+</div>
+</body></html>
