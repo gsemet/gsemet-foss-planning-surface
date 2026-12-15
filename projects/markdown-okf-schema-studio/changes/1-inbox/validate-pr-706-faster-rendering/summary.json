@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Validate and integrate PR 706: faster rendering, less memory",
+  "summary": "Take the draft PR 706 (one commit, 41 files, made outside chantier) through the normal flow: heavy CI, equality proof of the incremental sanitizer, perf job with current maxima; merge on the owner's word. Grilled 2026-12-15, to specify.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "23df7dc8063bcf20f76f42cac033dfca91a9b499df2fe1e9c4ecb11478257e9c",
+    "02-answers.md": "ba14372dfe5293d4cf679e4222ea6ff3f08978843b0a6b723f33eb2fcf50aa9d",
+    "intake/request.md": "26c17ca373ff56879bbad5beea0f56ccea65d7be7702940dbfbb7c140d899e91"
+  },
+  "summarized": "2026-12-15T13:07:25Z"
+}

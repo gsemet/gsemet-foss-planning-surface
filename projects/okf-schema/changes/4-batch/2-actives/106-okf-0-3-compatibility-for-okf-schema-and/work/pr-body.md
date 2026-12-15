@@ -1,0 +1,62 @@
+## Summary
+
+OKF, the Open Knowledge Format, is now at version 0.3 upstream. `okf-schema`, `okfkb` and `okfreq` targeted 0.2. This change moves the three tools to 0.3 and keeps reading bundles that declare 0.2, 0.1 or no version: a declared version never causes an error, and an unknown one gives a single warning (W24).
+
+## Deliverables
+
+- New bundles from `okf-schema init`, `okfkb init` and `okfreq init` declare `okf_version: "0.3"`.
+- Validation follows the 0.3 rules in one shared rule set used by `validate` and `validate-md`: a file with no frontmatter or no `type` is a note (W19), not an error; nested lists and a nested `log.md` are accepted; a duplicate source id is an error (E8); missing `resource`, `by` or `at` are warnings (W20 to W22).
+- A `.md` file that is not a concept, such as an annex, may live in a bundle. `okfkb validate` prints W19 and does not fail on it.
+- A bundle is self-contained: commands that walk it refuse a link on disk that leaves it, with exit code 2 (`_schema/` included). Names that start with `.` are left out of the walk.
+- One path resolver for every path field, with `/` bundle-root paths, percent-decoding and fragments; a missing file is a W13 warning in bundles that declare 0.3.
+- The trust tier counts only current `verified` events. Dates accept a date alone as the start of the day in UTC. An unreadable `stale_after` shows as `stale: malformed` / `[STALE?]` / `stale_malformed`.
+- Supersession: `superseded_by` is one path with `status: deprecated`; `replaced_by` lists the other replacements. W23 explains the split with what the agent needs to choose the main replacement. `okfreq supersede OLD NEW [NEW...]` writes both fields (first `NEW` is the main one); the okfreq JSON report is `format_version` 3.
+- `okf-schema lint` and `okfkb update` print every error and every warning they did not fix, with the change to make.
+- Formatting rewrites only the keys that change, and nested lists keep their structure.
+- Documentation, the standalone skills (new `okf-v0.3.md` and `migrate-to-okf-0.3.md` references), scaffold schemas and guidelines, examples and this repository's requirements follow.
+
+## Blast radius
+
+Grade: 3. The change touches validation codes (E2, E5, E6, E7, E9 retired; W19 to W24 added), exit codes for links leaving a bundle (1 to 2), the supersession fields and the okfreq report format. Rollback is a revert of the PR; bundles written after it that use `replaced_by` would need their field removed by hand.
+
+## Autonomous decisions
+
+- Where the specification left the choice, a new subclass of `FileNotFoundError` carries the refusal for links leaving the bundle, so other unreadable-bundle cases keep their exit code.
+
+## Known gaps
+
+- The Attested Computation rules, path fields as graph edges, a conversion command and the reader of the new report in `studio-import` are left out on purpose.
+- **UNVERIFIED:** the end-to-end scenario with the package built from the head and installed in a fresh environment.
+
+<details>
+<summary>Details</summary>
+
+## Changes
+
+- `src/okf_schema/validator.py`, `_internal/` (version reader, path resolver, walk with the boundary check, shared YAML helper), `api.py`, `cli.py`, `formatter.py`, `projection.py`, `okfkb/`, `okfreq/`.
+- Schemas and guidelines under `src/okf_schema/data/`.
+- `docs/source/`, `skills/`, `examples/`, `requirements/`, `tests/`.
+
+## Human decisions
+
+- Target 0.3 and keep reading 0.2; okf-schema, okfkb and okfreq in one change; softened errors; `superseded_by` as one path plus `replaced_by`; links leaving a bundle are refused with exit code 2; the JSON report moves to version 3; no backward compatibility is kept where it costs complexity.
+
+## Impacts
+
+- Users of 0.2 bundles keep working and may see new warnings or a lower trust tier.
+- Projects that copied the `superseded_by` list schema get an error that names the file and the properties to write.
+
+## Test plan
+
+- [ ] New or changed tests (they fail on the previous code)
+- [ ] Local gates at `<sha7>`: `just preflight`, `okfreq validate`, `okfreq lint`, `okfreq trace`
+- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [ ] Review: approved at `<sha7>`
+- [ ] Verified at `<sha7>`
+- [ ] CI green at `<sha7>`
+
+</details>
+
+## Internal references
+
+CR-106, batch-02.
