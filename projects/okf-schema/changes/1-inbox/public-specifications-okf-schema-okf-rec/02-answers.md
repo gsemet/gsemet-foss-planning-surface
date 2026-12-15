@@ -16,3 +16,4 @@ Defaults, no question: no version number per specification yet (each names the o
 10. public-specs-Q10: **superseded_by in OKF-REC.** A: as OKF-KB: one path, plus `replaced_by` for the list (okfreq requirements follow the same rule; see okf-03).
 11. public-specs-Q11: **Link to OKF 0.3.** A: pinned to an exact upstream commit.
 12. public-specs-Q12: **Nested lists in lint.** A (same answer as okf-03-Q15): no flattening; `lint` keeps the list as written; the flattening is not a stated rule and not a known gap once okf-03 lands.
+13. public-specs: the okf-03 answers 17 to 21 apply (a symlink leaving the bundle is an error in `validate`, `list`, `index`, `backlinks`, `lint`; W3 stays and W22 reports no missing `at`; `lint` prints every finding `validate` prints, minus the ones it fixed; an unknown declared version gets the 0.3 rules plus one warning; the okfreq JSON report is `format_version` 3).
