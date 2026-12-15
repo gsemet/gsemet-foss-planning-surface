@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "title": "Demo driver: show the owner what a stack or a release delivers",
-  "summary": "Specified, with 7 open questions. A new Demo driver guides the owner, who clicks, through the running software: offered on a complete stack before its merge, and before a release on the parts not yet demonstrated. Local only.",
+  "title": "Demo driver: show the owner what a stack or a batch delivers",
+  "summary": "A Demo driver replaces demo-explorer: it prepares a visit and an environment on the top commit, and the Chief of Staff guides the owner, before a finished stack merges and near a batch's end. Answers 1 to 14 folded in; 8 questions open (Q15 to Q22).",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "fae8e2c20a40686ba79a8f4b19979da67ef308728bf4695baa2f3dca4f4b9a1b",
-    "02-answers.md": "5e7608413bcd23eec6ad17ba0d9f7527a81b80624197b99d6654ff831830a088",
-    "03-change-spec.md": "73cccff2f481bcfdae25c458c6619118809fb1e49687f8393bbc0a0ac096a933",
+    "02-answers.md": "96cab2148f5fb290973894321a3d9540fffb5cef676136a86349d644f9fcb519",
+    "03-change-spec.md": "d76759ba0bb08fbf46ca17f75d0f80b1ad4846f9c0908af926e0d86d89a3fad1",
     "intake/request.md": "9b2f2b7b50a33442e6ce170f021cf6198d530a7c473623e08a0162bf53e1bce5"
   },
-  "summarized": "2026-12-15T14:49:06Z"
+  "summarized": "2026-12-15T15:17:13Z"
 }
