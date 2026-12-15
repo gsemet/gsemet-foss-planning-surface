@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "docs: public specifications for OKF-schema, OKF-KB and OKF-REC",
+  "summary": "Three public specifications in docs/spec/ for agents, and a Specifications section for human readers in the Sphinx docs. Written for OKF 0.3, after okf-03. They describe the target and list known gaps; no code change. No open question.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "0026a336aa8ff255490e9c3876000f015013f38b4d68ff87cbf62b0b68c3a9d3",
+    "03-change-spec.md": "16f60753560d3e790267125e90fdcacf27f3aa154e443cd14cde7a53c6dab0e7",
+    "intake/request.md": "94942e29975095d14b181988317416baa4b62ceaab93aba9de14327a0e9ea9bc"
+  },
+  "summarized": "2026-12-15T11:13:08Z"
+}

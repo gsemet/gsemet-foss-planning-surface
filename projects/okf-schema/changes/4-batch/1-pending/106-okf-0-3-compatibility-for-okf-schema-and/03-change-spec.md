@@ -72,6 +72,7 @@ numbers (§) below are those of that text. The CR stacks on no other CR. The CR
 | okf-03-Q22 Linked directory, `_schema/` included | A, in the user's words: "a bundle must be self-contained, with no external link." Always refused, `_schema/` too. | 1.3. |
 | okf-03-Q23 Exit code of the refusal | B: 2 everywhere, like `show` and `trust`. `validate` and `lint` change from 1 to 2 for this refusal. | 1.3, 1.8, areas 2, 3 and 6. |
 | okf-03-Q24 Reach beyond the five commands | A: every command that shares the same bundle walk (`stats`, the `graph` API, okfkb). okfreq reports the refusal from its OKF checks, but still loads `tiers/` as today. | 1.3, 6. |
+| okf-03-Q25 Exit code in okfreq | A: `okfreq validate` and `okfreq lint` exit 2 for a link that leaves the bundle, like every other command ("Oui, 2"). Their other errors stay at 1. | 1.3, areas 2, 3 and 6. |
 | Confirmed proposals | The duplicate source id check is added as E8. New codes W19 to W23; E2, E6, E7 and E9 are retired. `generated` with no `at` is a warning; Q18 settles its code: W3, not W22. `superseded_by` without `status: deprecated` is a warning in every bundle. | 1.2, 1.7. |
 | General word | "No backward compatibility needed, you may renumber the codes; we are still experimental and may break with the past." | The constraint of Q2 gives way wherever it costs complexity. Codes change in 1.2; old forms are not kept in 1.7. |
 
@@ -277,9 +278,15 @@ and `trust` refuse such a path today:
   `search_bundle` and `format_bundle`, `okfkb update`, `okfkb validate`, the okfkb
   navigation commands, and the same commands under `okf-schema kb`.
 - `okfreq validate` and `okfreq lint` run the OKF checks on `tiers/`: they report
-  the refusal as one of their errors, next to the others, not as a traceback, and
-  exit 2. `okfreq lint` then writes nothing, as with any error today.
-  `okfreq status` and `okfreq generate-report` count it among their errors, and
+  the refusal as one of their errors, next to the others, not as a traceback.
+  `okfreq lint` then writes nothing, as with any error today. Their exit code
+  (okf-03-Q25):
+  - 2 when the refusal is reported, alone or with other errors, whatever the
+    options, `--json`, `--check` and `--diff` included;
+  - 1 for every other error, as today. This includes an error that stops okfreq
+    before its OKF checks run, such as a requirement that cannot be loaded: the
+    refusal is then not reported until that error is fixed.
+- `okfreq status` and `okfreq generate-report` count it among their errors, and
   their exit code does not change. okfreq itself still loads `tiers/`, its
   `_schema/` included, as today: the links it reads today, it still reads.
 - `show` and `trust` do not change: they check the path they are given.
@@ -548,8 +555,8 @@ regression test.
   `base.schema.yaml` gives the new types.
 - `docs/source/reference/okfreq-cli.md` and `okfreq-configuration.md`: what
   `supersede` writes, with the first replacement as the main one, what `graph` and
-  `generate-report` give, no more I2, where an annex may live, and the exit code 2
-  of `validate` and `lint` when a link leaves `tiers/`.
+  `generate-report` give, no more I2, where an annex may live, and the exit codes
+  of `validate` and `lint`: 2 when a link leaves `tiers/`, 1 for any other error.
 - `docs/source/reference/okfreq-acceptance-paths.md`: "`format_version` is `2` in
   every mode" becomes 3.
 - `docs/source/how-to/validate-standalone-files.md`: codes, version wording, the
@@ -594,7 +601,8 @@ regression test.
 - `skills/okfreq/SKILL.md`, `skills/okfreq/references/operations.md` and
   `skills/okfreq-gardening/SKILL.md`: the same split for requirements, what
   `okfreq supersede` writes (put the main replacement first), no more I2, and
-  annexes outside `tiers/`.
+  annexes outside `tiers/`. `operations.md` also gives the exit codes of `validate`
+  and `lint`: 2 when a link leaves `tiers/`, 1 for any other error.
 - `skills/README.md` and `skills/okfreq/references/operations.md`: version wording.
 - Both new references ship in the package and are reachable from `SKILL.md`.
 
@@ -671,8 +679,12 @@ so their text can be edited.
   bundles declare 0.3.
 - The okfkb requirements on schemas, findings and validation: `replaced_by`, and
   W19 printed without failing `okfkb validate`.
-- `SwRS-OKFSCHEMA-CORE-005`, `-009`, `SwRS-OKFSCHEMA-OKFREQ-014` and `-015`:
-  reviewed, and changed only where a statement is no longer true.
+- `SwRS-OKFSCHEMA-OKFREQ-014` (native OKF bundles): its scenario S2 gives `E6` as an
+  example of a reported error, so it takes one that still exists. One new scenario:
+  a link that leaves `tiers/` is reported by `okfreq validate` and `okfreq lint`
+  with exit code 2, while any other error gives 1.
+- `SwRS-OKFSCHEMA-CORE-005`, `-009` and `SwRS-OKFSCHEMA-OKFREQ-015`: reviewed, and
+  changed only where a statement is no longer true.
 - `SwRS-OKFSCHEMA-OKFREQ-012` (supersession): one path and `replaced_by`, the first
   replacement given to `supersede` being the main one. Its
   scenario S5, where the older single ID stays readable with I2, is replaced by the
@@ -775,8 +787,11 @@ the only finding, `validate` exits 0 and `validate --strict` exits 1.
   works, and so does a bundle root reached through a link; a link under a dot
   directory is not seen.
 - **Links that leave `tiers/`:** `okfreq validate`, with and without `--json`, and
-  `okfreq lint` report the refusal next to another error of the same bundle, with
-  no traceback and exit code 2, and `lint` writes nothing. A requirement whose
+  `okfreq lint`, with and without `--check` and `--diff`, report the refusal alone,
+  then next to another error of the same bundle, with no traceback and exit code 2,
+  and `lint` writes nothing. With the link removed, the other error gives exit
+  code 1. A requirement that cannot be loaded gives 1, with or without the link.
+  `status` and `generate-report` keep exit code 0. A requirement whose
   file is itself a link to the outside is still loaded by `okfreq trace`, as today.
 - **Skipped link tests:** a test of the two lines above is skipped only where the
   host cannot create the link. On Windows the directory case uses a junction, which
@@ -881,8 +896,10 @@ With the package built from the head and installed in a new environment:
 6. In the requirements bundle of step 1, create four requirements with `okfreq new`
    and run `okfreq supersede` on the first with the three others, then
    `okfreq lint` and `okfreq validate`: the first holds one path, to the first
-   replacement named, two IDs in `replaced_by` and `status: deprecated`, with no finding about supersession. Add
-   an annex under `tiers/`: `okfreq validate` fails and names it.
+   replacement named, two IDs in `replaced_by` and `status: deprecated`, with no
+   finding about supersession. Add a linked directory under `tiers/` that points
+   outside it: `okfreq validate` and `okfreq lint` name the link and exit 2. Replace
+   it by an annex with no frontmatter: `okfreq validate` names the annex and exits 1.
 7. Run `okf-schema validate` on the repository's own requirements and on each
    example: no new error compared with 0.19.0.
 
@@ -896,4 +913,4 @@ With the package built from the head and installed in a new environment:
 
 ## Questions for the Chief of Staff
 
-None. okf-03-Q22, Q23 and Q24 settle the last three.
+None. okf-03-Q22 to Q25 settle the last four.

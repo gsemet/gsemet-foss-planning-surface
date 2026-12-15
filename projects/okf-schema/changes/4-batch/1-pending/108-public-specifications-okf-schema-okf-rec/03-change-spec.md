@@ -49,7 +49,9 @@ What `okf-03` decided, and these specifications state as the rule:
     already does from `show` and `trust`, and from everything else that shares the same bundle walk:
     `okf-schema stats`, the `graph` API and the `okfkb` commands;
   - the exit code is 2 everywhere for this refusal, so `validate` and `lint` no longer give 1 for it;
-  - `okfreq` reports the refusal from its OKF checks, but still loads `tiers/` as before;
+  - `okfreq` reports the refusal from its OKF checks, but still loads `tiers/` as before.
+    `okfreq validate` and `okfreq lint` exit 2 for it, and stay at 1 for their other errors
+    (okf-03-Q25);
 - a declared version that is not known (`"v0.2"`, `"0.2.1"`, `"1.0"`, a typo) gets the 0.3 rules,
   plus one warning that the version is not known (okf-03-Q20);
 - the JSON report of `okfreq` has `format_version` 3. In it, `superseded_by` is one requirement ID
@@ -66,10 +68,6 @@ What `okf-03` decided, and these specifications state as the rule:
 - `lint` leaves unchanged values as written, and its messages say how to repair a file.
   `okf-schema lint` prints every error, and every warning it did not fix: the findings that
   `validate` prints, minus those it fixed (okf-03-Q19).
-
-Answers okf-03-Q22 to Q24 are more recent than the `okf-03` specification read for this text
-(2026-12-15, 11:03), which still gives exit code 1 for this refusal in `validate` and `lint`. Where
-that specification says otherwise, the answers win.
 
 If the merged `okf-03` differs from the list above, its merged behaviour wins and the hand-back says
 where. This does not apply to the answers of this CR: on nested lists and on replacement in
@@ -97,8 +95,9 @@ OKF-REC, the target stays as decided here, and a difference in the code is a kno
 | Answer 13: okf-03-Q20, unknown version | The 0.3 rules plus one warning. | Area 1, point 7 |
 | Answer 13: okf-03-Q21, JSON report | `format_version` is 3. | Area 3 |
 | Answer 14: okf-03-Q22, linked directory | A linked directory that leaves the bundle is always refused, `_schema/` too. | Area 1, point 8; area 2 |
-| Answer 14: okf-03-Q23, exit code | 2 everywhere for that refusal. | Area 1, point 8; area 2; question 1 for `okfreq` |
+| Answer 14: okf-03-Q23, exit code | 2 everywhere for that refusal. | Area 1, point 8; areas 2 and 3 |
 | Answer 14: okf-03-Q24, reach | Every command that shares the bundle walk. `okfreq` reports the refusal from its OKF checks and still loads `tiers/` as today. | Area 1, point 8; areas 2 and 3 |
+| okf-03-Q25, exit code of `okfreq` | `okfreq validate` and `okfreq lint` exit 2 for a link that leaves the bundle, like every other command. Their other errors stay at 1. | Area 3 |
 | Defaults, no question | No version number per specification yet: each names the okf-schema version it describes. No `01-intent.md`: the request and the answers are the source. | Areas 1 to 3 |
 
 From the request itself: OKF-KB and OKF-REC are both self-contained; the OKF-REC human section has
@@ -219,7 +218,7 @@ things: why it exists, what it is, and what it brings. The additions to cover:
    included; one whose target is inside is accepted. The text gives the commands that refuse
    (`validate`, `list`, `index`, `backlinks`, `lint`, `stats`, `show`, `trust`, and the `graph` API),
    the exit code 2, the message, and the repair: copy the content into the bundle, or remove the
-   link. A project that shares one `_schema/` between bundles through a link copies it into each, or
+   link. `show` and `trust` check only the path they are given; the others check the whole bundle. A project that shares one `_schema/` between bundles through a link copies it into each, or
    names its folder with `okf-schema validate --schema-db`. A name that starts with `.` is left out
    of the walk, so a link there is not seen. The text separates this from a path field or a URL that points outside the bundle, which is allowed
    and not checked on disk.
@@ -303,9 +302,13 @@ It covers:
   error;
 - the rule that the bundle is self-contained: no symbolic link under `tiers/` to a file or a
   directory outside it, `tiers/_schema/` included. `okfreq validate` and `okfreq lint` report it as
-  an error, from their OKF checks. The other commands still load `tiers/` as before, so a
-  requirement behind such a link can still count in coverage: the text tells the agent to remove
-  the link, not to rely on that;
+  an error, from their OKF checks, and exit 2, alone or beside other errors and whatever the
+  options. Any other error gives 1, including one that stops `okfreq` before its OKF checks run,
+  such as a requirement that cannot be loaded: the link is then reported only once that error is
+  fixed. `okfreq status` and `okfreq generate-report` count the refusal among their errors, with
+  their usual exit code. The other commands still load `tiers/` as before, so a requirement behind
+  such a link can still count in coverage: the text tells the agent to remove the link, not to
+  rely on that;
 - every frontmatter field with who writes it. The generated ones are `derived_by`, `supersedes`,
   `implemented_in_files`, `tested_in_files`, `accepted_in_files`, `default_owner_email`, `status`
   and `verified`;
@@ -438,10 +441,12 @@ text. Bundles are built in a temporary folder from the blocks read there.
    bundles built by the test:
    - three links that leave the bundle (a Markdown file, a directory, and `_schema/`) are each
      refused, with exit code 2 and the message the text states, by each command of point 8 and each
-     `okfkb` command that `docs/spec/okf-kb.md` names; the `graph` API raises its error. A link
-     that stays inside is accepted. On a requirements bundle, `okfreq validate` and `okfreq lint`
-     report the refusal, and a command that only loads `tiers/` still runs. Only these cases are
-     skipped, with a message, on a host that cannot create a symbolic link;
+     `okfkb` command that `docs/spec/okf-kb.md` names; `show` and `trust` are given a path that
+     goes through the link, and the `graph` API raises its error. A link that stays inside is
+     accepted. On a requirements bundle, `okfreq validate` and `okfreq lint` report the refusal and
+     exit 2, alone and beside another error; with the link removed, the other error gives 1. A
+     command that only loads `tiers/` still runs. Only these cases are skipped, with a message, on
+     a host that cannot create a symbolic link;
    - an `invalid` example with no `generated.at` gives W3 and not W22, and one with no
      `generated.by` gives W22 and not W3;
    - an `okf_version` of `"1.0"` gives the warning the text states, once, and the 0.3 rules apply;
@@ -481,10 +486,4 @@ compare paths in POSIX form.
 
 ## Questions for the Chief of Staff
 
-1. **Exit code of `okfreq` for a link that leaves the bundle.** okf-03-Q23 says "2 everywhere", and
-   okf-03-Q24 says `okfreq` reports the refusal from its OKF checks. Any error from those checks
-   makes `okfreq validate` and `okfreq lint` exit 1 today. Which code do they give for this one? The
-   answer belongs to `okf-03`; OKF-REC only states it. It does not block this CR: without an answer,
-   OKF-REC gives the code of the merged `okf-03`.
-   - A (recommended): 2, the plain reading of "everywhere".
-   - B: 1, like every other error `okfreq` reports.
+None. okf-03-Q25 settles the last one.
