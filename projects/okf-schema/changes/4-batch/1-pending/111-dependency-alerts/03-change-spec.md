@@ -1,6 +1,6 @@
 # chore(deps)!: drop Python 3.10 and 3.11, clear dependency alerts
 
-Code described: `origin/main` ced5465. Decisions: `02-answers.md` (dep-alerts-Q1 to Q4).
+Code described: `origin/main` 45aa6f7. Decisions: `02-answers.md` (dep-alerts-Q1 to Q5).
 Short name: `dep-alerts`. Destination: running batch batch-02.
 
 ## Goal
@@ -27,7 +27,8 @@ What users see:
 | Q1 | Update `soupsieve` and `urllib3` with `uv lock --upgrade-package`; preflight green; the 9 alerts close. | Section 2 |
 | Q2 | Only this fix: no new check. | Out of scope |
 | Q3 | Stop supporting Python 3.10 and 3.11; require 3.12 or later; one `soupsieve` version in the lock. | Sections 1 and 2 |
-| Q4 | One CR for both, naming every surface to change. | Sections 1 to 7 |
+| Q4 | One CR for both, naming every surface to change. | Sections 1 to 8 |
+| Q5 | Leave "Python 3.10+ typing" in the Python documentation guideline as it is. | Section 5, Out of scope |
 
 ## The alerts
 
@@ -51,7 +52,8 @@ Open alerts read on 2026-12-15, all on `uv.lock`. The target versions are `soups
 Sections 1 to 4 were tried on a disposable copy of ced5465 (Windows, Python 3.12.10, uv 0.13.6).
 With sections 1, 2 and the `datetime.UTC` rewrites of section 3, `just preflight` passed: 1584
 tests passed, 12 skipped, coverage 95.77%. After the fraction workaround was also removed, the two
-test files that cover it passed (218 tests).
+test files that cover it passed (218 tests). Since then `main` gained only `chantier.yaml` (CR 109),
+which touches nothing described here.
 
 ### 1. `pyproject.toml`
 
@@ -121,8 +123,10 @@ No branch setting needs a change: `main` requires no check by name.
 | `AGENTS.md`, lines 9, 130 and 172 | "3.10+" becomes "3.12+" |
 | `CONTRIBUTING.md`, line 55 | "3.10+" becomes "3.12+" |
 
-`.github/guidelines/python-module-documentation.guidelines.md` line 46 also says "Python 3.10+
-typing". It is not changed here: see question 1.
+Leave line 46 of `.github/guidelines/python-module-documentation.guidelines.md` as it is, although it
+says "Python 3.10+ typing" (Q5). The file is a copy from `gsemet/ai-guidelines-registry` whose
+checksum is in `guidelines.lock.json`, and the typing style it asks for is still right on Python
+3.12.
 
 ### 6. Agent skills (`skills/`)
 
@@ -167,7 +171,7 @@ most 79 characters:
 
 `cz changelog` was tried with a commit of this form: the text appears under "BREAKING CHANGE" of the
 unreleased version. Do not edit `CHANGELOG.md` by hand, and leave its preflight regeneration out of
-the CR, as the previous change (ced5465) did.
+the CR, as ced5465 did.
 
 The `!` calls for a major version at the next release. This adds nothing new: ced5465, already on
 `main`, is a breaking change too.
@@ -177,19 +181,20 @@ table of section 7.
 
 ## Beside the other CRs of the batch
 
-Changes 107, 108, 109 and 110 were specified while the project supported Python 3.10.
+Changes 107, 108 and 110, still open, were specified while the project supported Python 3.10. 106
+and 109 are merged.
 
 - 107, read at bdf7de3, adds no mention of Python 3.10 or 3.11, and ruff with the `py312` target
   reports the same 13 uses there as on `main`. 108 and 110 had no pushed code to read.
 - After each rebase, run check 2 again, since another CR may have added a mention of Python 3.10 or
   3.11, and `just style-check`, since new code may use `timezone.utc`. 110 is the likely one: it
   writes the current UTC time in new files.
-- The specification of 109 expects CI on Python 3.10 to 3.13. That holds while 109 merges before
-  this CR. If this CR is below it in the stack, its CI runs on 3.12 and 3.13 only.
+- A change stacked above this one has its CI on Python 3.12 and 3.13 only.
 
 ## Out of scope
 
 - A new check, audit step, recipe or Dependabot configuration (Q2).
+- The shared Python documentation guideline, here or in its registry (Q5).
 - Upgrading any other package.
 - Adding Python 3.14 or later to CI or to the classifiers.
 - Rewriting code with other Python 3.12 features: only what ruff reports, and the workaround of
@@ -208,8 +213,9 @@ Checks 1 to 8 hold the hand-back. They read the files at the pull request's head
    git grep -nE "3\.1[01]([^0-9]|$)|py31[01]" <head> -- . ':!uv.lock' ':!CHANGELOG.md' ':!.github/changes'
    ```
 
-   Each line printed is either the new text about 0.19.0 and older Pythons, the guideline of
-   question 1, or unrelated to Python versions. The hand-back lists them.
+   Each line printed is either the new text about 0.19.0 and older Pythons, the guideline line that
+   Q5 keeps, or unrelated to Python versions. The hand-back lists them.
+   `git diff <base> <head> -- .github/guidelines guidelines.lock.json` prints nothing.
 3. `uv lock --check` succeeds. `git show <head>:uv.lock` has `requires-python = ">=3.12"`, one
    `soupsieve` entry at 4.0.0 or later and one `urllib3` entry at 2.8.0 or later. Compared with the
    base, those two are the only new `name` and `version` pairs.
@@ -241,12 +247,4 @@ After the merge, once GitHub has read the new lock file:
 
 ## Questions for the Chief of Staff
 
-1. **Should the shared Python guideline also say 3.12?**
-   `.github/guidelines/python-module-documentation.guidelines.md` is a copy from
-   `gsemet/ai-guidelines-registry`, where it also says "Python 3.10+ typing".
-   `guidelines.lock.json` records its checksum, and `just update-guidelines` would overwrite a local
-   edit.
-   - **A (recommended, and what this specification assumes): leave it.** The typing style it asks
-     for is still right on Python 3.12.
-   - **B: change it in the registry**, then update the copy here. That is a change in another
-     repository, so a CR of its own.
+None.

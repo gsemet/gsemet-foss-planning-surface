@@ -1,6 +1,7 @@
 # test: skip symlink tests on hosts that refuse symbolic links
 
-Code described: `origin/main` ced5465. Decisions: `02-answers.md` (symlink-skip-Q1 to Q6).
+Code described: `origin/main` ced5465; the one commit after it, 45aa6f7, only adds `chantier.yaml`.
+Decisions: `02-answers.md` (symlink-skip-Q1 to Q7).
 Short name: `symlink-skip`. Destination: running batch batch-02.
 
 ## Goal
@@ -19,9 +20,10 @@ Everywhere else, the CI jobs included, the same tests keep running.
 | Q1 | Skip only when creating a symlink is refused, found by a probe at the start of the test session. Linux, macOS and Windows CI keep running the tests. | Sections 1 and 2 |
 | Q2 | The message gives the cause and both remedies: on Windows, enable Developer Mode or use an elevated session. | Section 1 |
 | Q3 | One shared helper, used by every test file that creates symlinks. | Sections 1 and 3 |
-| Q4 | Add `-rs` to pytest `addopts` in `pyproject.toml`, so `just test` and `just preflight` print the skip reasons, those of the other skips too. | Section 5 |
+| Q4 | Add a report option to pytest `addopts` in `pyproject.toml`, so `just test` and `just preflight` print the skip reasons, those of the other skips too. Q7 sets the option. | Section 5 |
 | Q5 | On Windows without the symlink privilege, the tests of `test_okf03_boundary.py` that use a junction keep running through the junction. | Section 3 |
 | Q6 | The okfreq defect seen with a junction under `tiers/` goes to a separate CR. This CR does not depend on it. | Out of scope |
+| Q7 | The option is `-rfEs`, not the `-rs` first chosen in Q4: it prints the skip reasons and keeps the `FAILED` and `ERROR` lines in the summary. | Section 5 |
 
 ## The situation today
 
@@ -126,13 +128,15 @@ system, with or without the privilege, and leave the cached result alone:
 
 ### 5. Printing the skip reasons: `pyproject.toml`
 
-Add `"-rs"` to the `addopts` list of `[tool.pytest.ini_options]`. `just test`, `just test-fast`,
+Add `"-rfEs"` to the `addopts` list of `[tool.pytest.ini_options]`. `just test`, `just test-fast`,
 `just preflight`, the CI jobs and a direct `pytest` run then end with a `SKIPPED` line for each
 place and reason, with the number of tests. The reasons of the other skips are printed too. The
 `justfile` does not change. Its recipe for the okfreq examples clears `addopts`, so its output stays
 the same.
 
-`-rs` also has an effect on failing runs: see question 1.
+The letters `f` and `E` are needed (Q7): `-r` replaces pytest's default report letters (`fE`) and
+does not add to them. With `-rs` alone, the summary would no longer list the `FAILED` and `ERROR`
+tests.
 
 ### The pull request's description
 
@@ -176,7 +180,7 @@ Checks at the head under test:
 
 1. **Refusing host, simulated.** Put this plugin in a folder outside the repository, set
    `PYTHONPATH` to that folder and `PYTEST_ADDOPTS` to `-p refuse_symlinks`, and run `just test`.
-   Do not pass `-rs`: the head's own `pyproject.toml` must supply it. Nothing fails, the coverage
+   Do not pass any `-r` option: the head's own `pyproject.toml` must supply it. Nothing fails, the coverage
    threshold holds, and the summary shows the message of section 1 in full. The directory-link tests
    of `tests/test_okf03_boundary.py` are `PASSED` when this runs on Windows (Q5).
 
@@ -203,8 +207,13 @@ Checks at the head under test:
    `tests/symlink_support.py` and, if it names them, `tests/test_symlink_support.py`.
 4. **Scope.** `git diff --name-only origin/main...<head>` lists only files under `tests/`
    and `pyproject.toml`, whose only change is the `addopts` entry of section 5.
-5. **Long gate.** `just preflight` passes.
-6. **CI.** All jobs are green: `preflight` (Linux, Python 3.10 to 3.13) and `cross-platform` (macOS
+5. **Failures still listed (Q7).** Put a test file in a folder outside the repository, with one test
+   that fails, one whose fixture raises and one that calls `pytest.skip("host refuses")`. Run
+   `uv run -- pytest -c pyproject.toml --no-cov <that file>` from the repository's root, with no `-r`
+   option. The summary has a `FAILED`, an `ERROR` and a `SKIPPED` line, the last with its reason.
+   This was tried on ced5465 with the option added to `pyproject.toml`.
+6. **Long gate.** `just preflight` passes.
+7. **CI.** All jobs are green: `preflight` (Linux, Python 3.10 to 3.13) and `cross-platform` (macOS
    and Windows). In each job's log, the tests marked `SKIPPED` are the same as in the latest `main`
    run, and the new message appears in none. This proves the symlink tests still run there.
 
@@ -213,10 +222,4 @@ turns off the user's Developer Mode to test it.
 
 ## Questions for the Chief of Staff
 
-1. **Should the option be `-rfEs` instead of `-rs`?** `-rs` replaces pytest's default report letters
-   (`fE`) and does not add to them. With `-rs`, the final summary lists the skips but no longer lists
-   the `FAILED` and `ERROR` tests; the tracebacks and the failure count remain. This was seen with
-   the locked pytest 9.1.1 and `-n 2`. `-rfEs` prints the skips and keeps the `FAILED` and `ERROR`
-   lines. Recommended: `-rfEs`, which does what Q4 asks without losing anything. As written, this
-   specification follows Q4 to the letter: `-rs`. A yes changes only the option's text in the Q4
-   row, section 5 and check 1.
+None.

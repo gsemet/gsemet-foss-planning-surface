@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "chore(deps)!: drop Python 3.10 and 3.11, clear dependency alerts",
+  "summary": "Require Python 3.12 or later, which allows one fixed soupsieve version, and update soupsieve and urllib3 in uv.lock so that all 9 alerts close. Also updates CI, code, docs, skills and the breaking-change note. The shared Python guideline stays as is.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "0c848158621d4cb3b397e92fa9d2eaa6d59f2ee288256d25b7c1f93eec58e4f6",
+    "03-change-spec.md": "7e2b4c6714993b2dbb7d234b8e6ca0a6434f390c6e2a04d7e2f7542190d1001a",
+    "intake/request.md": "6da3d780f8c3b435c0c37a42b6e46aa4717d1718dedc2df680a70b8a3946f9c2"
+  },
+  "summarized": "2026-12-15T17:03:25Z"
+}
