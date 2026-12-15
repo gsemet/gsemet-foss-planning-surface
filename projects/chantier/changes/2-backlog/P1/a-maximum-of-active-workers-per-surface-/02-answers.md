@@ -31,3 +31,14 @@ Answer (2026-12-15): only raising the limit. No per-CR exception, no exempt kind
 The user confirmed the full restatement (Q1 to Q9). Overlap named: CR 638 `timeline-show-project-slots-and-surface` (in 4-batch/1-pending) shows "Surface slots" and reads the limit this CR creates; it must land after this CR or read an absent limit as "no cap".
 
 Destination: running batch (batch-36)
+
+## Spec-writer's open questions (answered 2026-12-15)
+
+### Q10. When a reservation lapses, who tells the next project?
+Answer: no one, and no new reservation. After the lapse the slot is no longer reserved: the first `take` the Q3 ranking allows takes it. Nobody is woken; the next project sees it at its next `next`, `status` or heartbeat. The forge hub gets no new duty.
+
+### Q11. "Or has waited longest" (Q3)
+Answer: a tie-break only. The ranking is held slots over own slots, lowest first; on a tie, the project whose last `take` is the oldest (else whose batch started first) goes first.
+
+### Q12. CR 638's Surface line (workers of the surface over time)
+Answer: the computation goes in THIS CR, not in CR 638 or a later CR. This CR therefore also computes the surface's workers over time that CR 638's `timeline.slots.surface` needs (its `capped`, `held_back`), from the projects' events, and CR 638 only draws it. The spec must say so and name CR 638's own specification as the shape to deliver.
