@@ -39,3 +39,8 @@ Batch: none yet. It waits in the P1 backlog until part A has merged.
 10. Section 6 copies part A's order rule (never at the same time as CR-101 and the `rewrite-requirement-texts-*` items).
 11. Add: a follow-up change request is filed for each target of this part still missed.
 12. A launch whose `loadBefore` in `report.json` is 20 % or more does not count and is repeated.
+
+Decided by the Chief of Staff (2026-12-15), last questions:
+- Section 10: when step 6 runs only because `firstContent` misses its target (2003 ms against 2000), the Driver only reports the figure and files the follow-up change request; no `open` profile.
+- Point 1: the Driver's proposal of the change and its margin (20 to 50 %) is confirmed by the Chief of Staff, not by the owner, unless the change touches behaviour the owner can see.
+- Point 5: the `type` profile may be repeated up to 3 launches while the toggle stays at 1000 ms or less; after 3 launches the result is "seen, not explained" and the follow-up CR keeps the profile as its first step.

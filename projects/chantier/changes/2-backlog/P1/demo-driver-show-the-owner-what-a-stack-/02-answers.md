@@ -21,3 +21,5 @@ A5. P1, to be done next time. Not grilled yet.
 
 Q6. During the demo, who handles the software?
 A6. A: the user clicks and the agent guides (user, 2026-12-15).
+7. demo-driver-Q7: **Grilled enough?** Yes, after the restatement (user, 2026-12-15).
+Destination: running batch batch-36.

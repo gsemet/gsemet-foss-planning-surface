@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix the edit-mode toggle that can take 14 to 32 s",
+  "summary": "Split out of part C (edit-mode-and-diagrams-near-viewport); runs after it and after its profile. Fixes the cause that profile names, starting from its failing test, so that leaving edit mode takes 1 s or less at 2 MB. Closed if the delay is not reproduced. Short spec: the cause is not known yet.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "b3a75ff397b4d053229e7aa22b4e88fa6b794ba161e55fe3b436995d22e3c5b8",
+    "02-answers.md": "6e6c631a5ad529f489e6e77eb82cb57782a6667ffaaba54567387d4437f9d7d8",
+    "03-change-spec.md": "8e7627827f585563854ac66da1fa6bef2851403dd4886a519d380a608b3ae97c",
+    "intake/request.md": "887d9551a3adc5ab656526b6037e065c95461414cbcc44c61c9a5210c9bc9b2a"
+  },
+  "summarized": "2026-12-15T14:41:19Z"
+}
