@@ -26,10 +26,10 @@ No command, schema, message, validation code or packaged file changes.
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at d7b2872)
 - [x] I have added tests that prove my feature works
-- [ ] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
+- [x] I have updated the documentation accordingly
+- [x] My changes generate no new warnings (`sphinx-build -W` clean)
 
 ## Related Issues
 
