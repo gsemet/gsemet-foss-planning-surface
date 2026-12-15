@@ -28,6 +28,9 @@ On a large document, a writer turns edit mode on or off and opens a block withou
 | Chief of Staff, 2026-12-15 | Target at 2 MB: half the study's figure, or the limit when that is higher. |
 | Chief of Staff, 2026-12-15 | Stop rule: margins of 20 to 50 % by step, launches that do not overlap, margins adjusted once, after the baseline. |
 | Chief of Staff, 2026-12-15 | Machine time is the owner's to give: the Driver asks through the Chief of Staff. |
+| Chief of Staff, 2026-12-15 | When step 6 runs only because `firstContent` misses its target, the Driver only reports the figure and files the follow-up change request. `open` is not profiled. |
+| Chief of Staff, 2026-12-15 | The change and the margin (20 to 50 %) that the Driver proposes for step 6 are confirmed by the Chief of Staff, not by the owner, unless the change touches behaviour the owner can see. |
+| Chief of Staff, 2026-12-15 | The `type` profile of step 7.1 may be repeated, up to 3 launches, while the toggle stays at 1000 ms or less. After 3 launches the result is "seen, not explained", and the follow-up change request keeps the profile as its first step. |
 
 ## 3. What is done and what remains
 
@@ -52,7 +55,7 @@ Read at `ad9405e4` (head of #706, before CR-613 and part A merge). The first tas
 
 Values are medians in milliseconds. The last two rows are the document `diagrams`, which exists at 2 MB only; the others are `500k` and `2m`. `editModeLeave`, the toggle that leaves edit mode after three commits, is reported apart, with no target in this part: 1000 ms is the line step 7.1 uses to say that the long toggle came back. "Complete with every diagram" (`complete`: 2603 and 11122) has no limit and no target: it is reported, and step 6 must not raise it by more than 10 %. `editModeLeave` and the option `--profile-commits` are added to the campaign by lot 0 of part A.
 
-**Measure.** `just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. The Driver asks for the machine time through the Chief of Staff, before each campaign. The request counts every run: 9 launches for the baseline (three documents, three launches each), 9 after each step that changes the code, 9 more for each run repeated after another round, the 5 launches of step 7.1 when they are needed, 2 for each profile command of steps 7.1, 7.2 and 6, one launch for each document over a limit with `--profile`, and each launch repeated because of the load. Reports are kept in `evidence/` (`summary.md`, `report.json`, `launches/`), with their commit. "Before" and "after" use the same machine, arguments, campaign code and three launches.
+**Measure.** `just perf-campaign` opens real VS Code windows on the owner's Windows machine, unlocked and idle. It waits for a machine load under 20 % before each launch; `--no-quiet-wait` is never used. The Driver asks for the machine time through the Chief of Staff, before each campaign. The request counts every run: 9 launches for the baseline (three documents, three launches each), 9 after each step that changes the code, 9 more for each run repeated after another round, the 5 launches of step 7.1 when they are needed, 2 for each run of a profile command of steps 7.1 (up to three runs), 7.2 and 6, one launch for each document over a limit with `--profile`, and each launch repeated because of the load. Reports are kept in `evidence/` (`summary.md`, `report.json`, `launches/`), with their commit. "Before" and "after" use the same machine, arguments, campaign code and three launches.
 
 **Load.** After `--max-wait-minutes` (30) the campaign launches even on a busy machine. A launch whose `loadBefore` in `report.json` is 20 % or more does not count and is repeated, with the same arguments, its document alone and `--launches 1`. The medians and the stop rule are then computed from the `launches/*.json` of the launches that count.
 
@@ -64,7 +67,7 @@ just perf-campaign --document 500k,2m,diagrams
 
 With no `--journey`, it measures every journey, so that the rule on slower journeys below has its figures. The "before" of a step is this command at the commit before it: the baseline for the first step that changes the code, the "after" of the previous step for the next one. The run at the last commit of the branch that changes `src/` is the final full run, compared with the baseline.
 
-**Whether a step runs.** Step 7.1 always runs. Step 7.2 runs when `editModeToggle` or `blockOpen` misses its target at 500 kB or at 2 MB. Step 6 runs when `buttonToBox` or `firstContent` misses its target on `2m` or on `diagrams`, each with its own rows of the table. A skipped step is reported with the figures that justify it.
+**Whether a step runs.** Step 7.1 always runs. Step 7.2 runs when `editModeToggle` or `blockOpen` misses its target at 500 kB or at 2 MB. Step 6 runs when `buttonToBox` or `firstContent` misses its target on `2m` or on `diagrams`, each with its own rows of the table. When only `firstContent` misses its target, step 6 is limited to reporting the figure and filing the follow-up change request: no profile, of `comment` or of `open`, and no code change. A skipped step is reported with the figures that justify it.
 
 **Stop rule.** A step is done when both conditions hold on the document and journeys named in the step:
 
@@ -93,7 +96,8 @@ The toggles of 13.9 and 32.2 s were measured before CR-600, which removed a page
 
    The campaign profiles `type` only when the measured launch puts one of that journey's medians over its limit: `editModeToggle`, `blockOpen` or `keyToCharacter` over 100 ms, or `commitToRender` over 500 ms. `editModeLeave` does not count for this.
    - **The profiled launch leaves edit mode in more than 1000 ms** (last value of `editModeToggle` in `launches/profile-2m.json`): name, from the profile, the function that holds the time, and write a test that fails on the current code for that cause.
-   - **It stays at 1000 ms or less, or `type` is not profiled**: the point is reported as "seen, not explained", with every `editModeLeave` measured. No cause is named and no test is written from a profile that does not show the delay.
+   - **It stays at 1000 ms or less**: run the same command again, up to 3 profiled launches in all, and stop at the first one over 1000 ms.
+   - **The third profiled launch still stays at 1000 ms or less, or `type` is not profiled**: the point is reported as "seen, not explained", with every `editModeLeave` measured, and `fix-edit-mode-toggle-14-to-32-s` keeps the profile as its first step. No cause is named and no test is written from a profile that does not show the delay.
 
 This step ends there: the fix is not in this part. The profile, the name of the function, the test and its red output are kept in `evidence/`, and the Chief of Staff adds them to `fix-edit-mode-toggle-14-to-32-s`. The test is not committed on this branch, where it would keep `just check` red; the fix commits it.
 
@@ -124,6 +128,8 @@ Margin on `2m`: at least **30 %** for each of `editModeToggle` and `blockOpen` t
 
 #706 still draws every diagram in the end, so that an export, a print or a search is complete. This is the owner's decision (section 2), and this change keeps it. `studio:flush-diagrams` and `beforeprint` still draw everything at once.
 
+**When only `firstContent` misses its target** (the study has 2003 ms on `2m`, for 2000), the Driver reports the figure and files the follow-up change request. The rest of this step, which is for `buttonToBox`, does not run.
+
 **Profile first, before any change.** The campaign waits until every diagram is drawn before it clicks Comment. A pause in the drawing therefore cannot show in `buttonToBox` as it is measured today, and the cause of the slow compose box is not known. The step starts with this command on the baseline commit, which makes 2 launches:
 
 ```text
@@ -132,7 +138,7 @@ just perf-campaign --document diagrams --journey comment --launches 1 --profile
 
 `comment` is profiled when `buttonToBox` is over 100 ms or `saveToHighlight` over 500 ms. The Driver names, from the profile, the function that holds the time between the click and the compose box.
 
-**The change and its margin follow what the profile names.** The Driver reports the cause, the files to change and a margin for `buttonToBox` on `diagrams` (20 to 50 %, section 2). The Chief of Staff confirms them before any code is written. Command of the measure: the one of section 4, before and after.
+**The change and its margin follow what the profile names.** The Driver reports the cause, the files to change and a margin for `buttonToBox` on `diagrams` (20 to 50 %, section 2). The Chief of Staff confirms them before any code is written. The owner is asked only if the change touches behaviour they can see. Command of the measure: the one of section 4, before and after.
 
 If the change is a pause in the drawing of far diagrams (`src/page/modules/diagramQueue.ts`), it pauses while the reader uses the pointer or the keyboard and resumes after. An open editor or compose box alone does not hold the pause.
 
@@ -193,6 +199,6 @@ They are closed when this part ships, with a link to its pull request. If their 
 | `find-why-leaving-edit-mode-can-take-14-t` | 7.1 |
 | `draw-diagrams-when-they-come-near-the-vi` | 6, mostly done by #706 |
 
-## 10. Open question for the Chief of Staff
+## 10. Open questions
 
-Step 6 also runs when only `firstContent` misses its target (the study has 2003 ms on `2m`, for 2000). The profile decided for this step is of `comment`, which says nothing about the opening. Should the Driver then profile `open` on the document that missed, in the same way, or only report the figure and file the follow-up?
+None.
