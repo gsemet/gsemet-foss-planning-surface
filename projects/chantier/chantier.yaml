@@ -8,3 +8,7 @@ hosts:
         escalation: claude-opus-5-5
       debugger:
         escalation: claude-opus-5-5
+
+# The owner, 2026-12-15: the board always listens on the local network (remote access).
+board:
+  host: network
