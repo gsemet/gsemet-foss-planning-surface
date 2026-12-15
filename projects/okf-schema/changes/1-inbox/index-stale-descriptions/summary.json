@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "index: refresh every entry's description at each run",
-  "summary": "Specified, 4 open questions. okf-schema index rewrites each entry's description from the concept's frontmatter, and each subdirectory summary from its introduction, at every run; text edited by hand in an entry is overwritten. Best landed after index-drops-authored-sections.",
+  "summary": "Specified, 2 open questions. Waits for CR-113. In the marked zone of each index.md, okf-schema index rewrites every entry's description from the concept, and every subdirectory summary from its introduction, at each run. Text edited by hand there is overwritten; text outside the zone is untouched.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "529e26ab0e0ef78468c18300558a44b737564f5b7bc47aace3711cd1488b72f1",
-    "03-change-spec.md": "817f49cc9cc97963a6af463d90c18d102017ba8c534d0111206766ddef147a85",
+    "02-answers.md": "45de213d0df73507c44d44246068a4f4b1ad571144917b90e6f8634c5cfdb02e",
+    "03-change-spec.md": "ce91b4c0189eb643fcae13e3007e346cdec5b9ab4b782fc524d67fb1458eb808",
     "intake/request.md": "6c4b43c1c3d93033a40e194dcd61ed15b1ca4aa675a7fa2df6cdd91c4a1a38be"
   },
-  "summarized": "2026-12-15T16:30:31Z"
+  "summarized": "2026-12-15T17:41:31Z"
 }
