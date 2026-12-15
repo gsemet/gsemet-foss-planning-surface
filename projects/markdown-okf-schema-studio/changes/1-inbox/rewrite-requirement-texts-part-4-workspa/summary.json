@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Rewrite requirement texts, part 4: workspace, embed, delivery",
-  "summary": "Part 4 of 4: rewords workspace, embed, delivery requirements, adds the wording-check SwRS and exception list, makes one-shall and description-length blocking. Grill under way.",
+  "summary": "Part 4 of 4: rewords workspace, embed, delivery, adds the wording-check SwRS and an exception list, makes one-shall and description-length blocking. After part 3. Grill answered, awaiting final check.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "30418d10590320db7815eb0490153a2d07b126794d14aed6ff58dcc3a3924eac",
-    "02-answers.md": "9c9a12d29c1c1e4cad2ad90b91f99656f717cbcdc6fea9be38040a78b8d63d96",
+    "02-answers.md": "2961e5ff28eff129559b3ff6649802854a5884383213a641b6d30d7c229ae8aa",
     "intake/request.md": "f20f6d11da94cb71bcb872ffa97933d299e9cd4f5e2e9fa61626f7b3b5eb30b7"
   },
-  "summarized": "2026-12-15T21:11:54Z"
+  "summarized": "2026-12-15T21:17:20Z"
 }

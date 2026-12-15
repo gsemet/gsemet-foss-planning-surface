@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Rewrite requirement texts, part 2: frontmatter, preview, tables, trust",
+  "summary": "Part 2 of 4: reword four scopes' requirements to the new guidelines, split multi-behaviour SwRS. Grilled; destination batch-15, after part 1. Spec waits for a Chief of Staff.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "dcee255ff37e1ed3f9600db181cc26732f78ccd6dff8809a60f39540bb3bfe1c",
+    "02-answers.md": "331b50749ddf5f37e4e85ae1461f3431d48d8805cbb74829745c212ad6b05422",
+    "intake/request.md": "6308357bfb39a8da560da081f9d57129c69b6a187699084dffb7b3a2666f27a2"
+  },
+  "summarized": "2026-12-15T21:16:41Z"
+}

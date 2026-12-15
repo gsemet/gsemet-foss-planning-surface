@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Rewrite requirement texts, part 1: gfm, mdext, myst, diagrams",
+  "summary": "Spec adopted from the relay (part 1 of 4): rewrite the four syntax scopes to the new requirement guidelines, no behaviour change. After the restructure CR. Awaiting the owner's go for batch-15.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "4fd55b342fc48b50ab095dd42c2fb6390723331e2f88ddbb7f2deb2e0f8423af",
+    "02-answers.md": "9d343d3e3574441bdebde39681612f4cb415b3cdf1f3a62ec51ee5a8d5666419",
+    "03-change-spec.md": "f366ca221c964fdd60534bd96c0e91f440a5bd9d980a722b428025f2e39cb27d",
+    "intake/request.md": "e25fc47299db81cce9b15d8b570e6fb3d2eb1c9ff5a805666b8da6d82811ba87"
+  },
+  "summarized": "2026-12-15T21:16:15Z"
+}

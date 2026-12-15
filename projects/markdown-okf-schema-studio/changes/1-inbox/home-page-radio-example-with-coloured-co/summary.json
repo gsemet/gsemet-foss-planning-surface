@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Home page: radio example with coloured code, 3-row diagram",
+  "summary": "Home page example shows the radio requirement with coloured code and highlighted marker line; diagram redrawn in three rows. Grilled; after rewrite part 4, running batch. Spec to refresh.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "123be5cb4f0ca7256a0a00eadb9bd8fde7bad87c55315485b6694bfc80da847e",
+    "02-answers.md": "4771ac172ff350a111676b20d1e5997c6cc8756fceef8ae99602647c72264f16",
+    "intake/request.md": "4e20bc2219e806a6c139a101d03b0fd1d2b2c560b923d9825a267a9eec09eede"
+  },
+  "summarized": "2026-12-15T21:17:50Z"
+}
