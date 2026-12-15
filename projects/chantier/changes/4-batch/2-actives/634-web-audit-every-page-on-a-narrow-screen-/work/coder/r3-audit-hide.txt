@@ -1,1 +1,0 @@
-C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\python.exe: can't open file 'C:\\Users\\gaeta\\Projets\\chantier.worktrees\\batch-36-CR-634\\skills\\scripts\\web_narrow_audit.py': [Errno 2] No such file or directory
