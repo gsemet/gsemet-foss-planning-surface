@@ -15,7 +15,7 @@ Also in this change:
 - The documentation, the agent skills, the scaffolded knowledge-base guideline and `SwRS-OKFSCHEMA-CORE-004` describe the zone.
 - The public specification no longer lists "the body of an index is rewritten" as a known gap.
 
-Verified at 5c4ca03 by running the CLI on scratch bundles (hand-written indexes, CRLF and mixed endings, every warning row, a second run) and on copies of the two example bundles. The full test suite (`just preflight`) passes at 5c4ca03 on Windows.
+Verified at f9dc3e6 (carried from 5c4ca03) by running the CLI on scratch bundles (hand-written indexes, CRLF and mixed endings, every warning row, a second run) and on copies of the two example bundles. The full test suite (`just preflight`) passes at f9dc3e6 on Windows.
 
 ## Type of Change
 
