@@ -39,16 +39,31 @@ What `okf-03` decided, and these specifications state as the rule:
 - a list inside a list is accepted under every key, and neither `lint` nor `format` flattens it
   (public-specs-Q12, the same answer as okf-03-Q15);
 - a `log.md` below the bundle root is accepted;
-- a missing `resource`, `by` or `at` in the provenance and trust fields is a warning;
+- a missing `resource`, `by` or `at` in the provenance and trust fields is a warning. For
+  `generated`, W3 keeps reporting a missing `at`, in every bundle as today. W22 reports only a
+  missing `by` or an unreadable `at`, so a missing `at` is reported once (okf-03-Q18);
+- a symbolic link inside the bundle whose target is outside it is an error in
+  `okf-schema validate`, `list`, `index`, `backlinks` and `lint`, as it already is in `show` and
+  `trust` (okf-03-Q17);
+- a declared version that is not known (`"v0.2"`, `"0.2.1"`, `"1.0"`, a typo) gets the 0.3 rules,
+  plus one warning that the version is not known (okf-03-Q20);
+- the JSON report of `okfreq` has `format_version` 3. In it, `superseded_by` is one requirement ID
+  and `replaced_by` is the list of the others (okf-03-Q21);
 - `superseded_by` is one path, used with `status: deprecated`. OKF-KB and `okfreq` add
   `replaced_by`, a list, for a document or requirement replaced by several: `superseded_by` holds
   the most important replacement and `replaced_by` the others. When existing data is migrated, the
   migrating agent chooses the most important one (okf-03-Q16);
 - a `stale_after` that cannot be read is shown as malformed, never as fresh;
-- an unreadable date can only lower the trust tier. Incomplete provenance, and a path field that
-  names a missing file, are warned about only in a bundle that declares 0.3;
+- an unreadable date can only lower the trust tier. The W22 warnings, and those for a path field
+  that names a missing file, are given only in a bundle that gets the 0.3 rules. A missing file in
+  `sources[].resource` is reported in every bundle;
 - path fields do not become edges of the graph; only Markdown links do;
 - `lint` leaves unchanged values as written, and its messages say how to repair a file.
+  `okf-schema lint` prints every error, and every warning it did not fix: the findings that
+  `validate` prints, minus those it fixed (okf-03-Q19).
+
+Answers okf-03-Q17 to Q21 are more recent than the `okf-03` specification read for this text
+(2026-12-15, 10:52). Where that specification still says otherwise, the answers win.
 
 If the merged `okf-03` differs from the list above, its merged behaviour wins and the hand-back says
 where. This does not apply to the answers of this CR: on nested lists and on replacement in
@@ -70,6 +85,11 @@ OKF-REC, the target stays as decided here, and a difference in the code is a kno
 | public-specs-Q10, `superseded_by` in OKF-REC | As in OKF-KB: one path, plus `replaced_by` for the list. `okfreq` requirements follow the same rule (okf-03-Q12). | Area 3 |
 | public-specs-Q11, Link to OKF 0.3 | Pinned to an exact upstream commit. | Area 1 |
 | public-specs-Q12, Nested lists in `lint` | Same answer as okf-03-Q15: no flattening; `lint` keeps the list as written. The flattening is not a stated rule, and not a known gap once `okf-03` lands. | "Target and known gaps", area 1 |
+| Answer 13: okf-03-Q17, symbolic links | A link that leaves the bundle is an error in `validate`, `list`, `index`, `backlinks` and `lint`. | Area 1, point 8; area 2 |
+| Answer 13: okf-03-Q18, W3 and W22 | W3 stays; W22 reports no missing `at`. | Area 1, points 6 and 9 |
+| Answer 13: okf-03-Q19, output of `lint` | Every finding `validate` prints, minus the ones `lint` fixed. | Area 1, point 2 |
+| Answer 13: okf-03-Q20, unknown version | The 0.3 rules plus one warning. | Area 1, point 7 |
+| Answer 13: okf-03-Q21, JSON report | `format_version` is 3. | Area 3 |
 | Defaults, no question | No version number per specification yet: each names the okf-schema version it describes. No `01-intent.md`: the request and the answers are the source. | Areas 1 to 3 |
 
 From the request itself: OKF-KB and OKF-REC are both self-contained; the OKF-REC human section has
@@ -126,13 +146,16 @@ then is left out:
 | A new bundle teaches `generated`, not `timestamp` | the schema written by `okf-schema init` declares `timestamp` | `scaffold-teaches-timestamp` |
 | `Attested Computation` concepts follow OKF 0.3 section 10 | no check of their fields | left to a separate CR by `okf-03` |
 
-Three differences exist at 867ad5b that the specification of `okf-03` closes, so they are not
-expected in the list:
+These differences exist at 867ad5b and `okf-03` closes them, so they are not expected in the list:
 
 - a nested list is an error (E5), and `lint` and `format` flatten it. This is the gap of
   public-specs-Q9 and Q12;
 - in OKF-REC, `superseded_by` is a list of requirement IDs and `replaced_by` does not exist;
-- nothing reports a `generated` block with no `by`.
+- nothing reports a `generated` block with no `by`;
+- `validate`, `list`, `index`, `backlinks` and `lint` follow a symbolic link that leaves the bundle;
+- `okf-schema lint` prints only the files it changed and the `log.md` findings;
+- nothing reads the declared `okf_version`, so an unknown one gives no warning;
+- the JSON report of `okfreq` has `format_version` 2.
 
 The coding agent runs each of them at its base. One that is still there is listed as a known gap
 and named in the hand-back.
@@ -163,7 +186,8 @@ things: why it exists, what it is, and what it brings. The additions to cover:
    `additionalProperties`. Schema files that yield no schema are reported (I1, W17).
 2. **Formatting by `okf-schema lint`.** Lists of plain values become inline; comments, key order,
    quotes and unchanged values are kept. A list inside a list is kept as written. The text does not
-   mention flattening. `--check` and `--diff`.
+   mention flattening. `--check` and `--diff`. What the command prints: every finding that
+   `validate` prints, minus the ones it fixed, so an agent can repair a bundle from `lint` alone.
 3. **Managed links.** Generated `links` and `backlinks`, `--no-links`, and the preference for
    relative links, where OKF 0.3 accepts both forms equally.
 4. **File references, `x-okf-link`.** The five `resolution` values (`document-relative`,
@@ -174,10 +198,16 @@ things: why it exists, what it is, and what it brings. The additions to cover:
    `<!-- okf:links:start -->` and `<!-- okf:links:end -->`; `x-okf-status-projection` and the OKF
    `status` values `draft`, `stable` and `deprecated`.
 6. **Provenance, trust and staleness checks** on `generated`, `sources`, `verified` and
-   `stale_after`, and `okf-schema trust`: what OKF-schema reports, and how it shows the result.
+   `stale_after`, and `okf-schema trust`: what OKF-schema reports, and how it shows the result. A
+   missing `generated.at` is W3; a missing `generated.by` or an unreadable `generated.at` is W22.
 7. **Version declared by the bundle.** Which checks depend on `okf_version`, and how a bundle that
-   declares an older version, or none, is read.
-8. **Reserved files.** The checks on `index.md` and `log.md`.
+   declares an older version, or none, is read. An unknown version gets the 0.3 rules and one
+   warning.
+8. **Contents of the bundle.** The checks on the reserved files `index.md` and `log.md`. A bundle
+   is self-contained: a symbolic link whose target is outside it is an error in `validate`, `list`,
+   `index`, `backlinks`, `lint`, `show` and `trust`; one whose target is inside is accepted. The
+   text separates this from a path field or a URL that points outside the bundle, which is allowed
+   and not checked on disk.
 9. **Findings.** The full list of codes in force, each with its level and the rule it reports.
    Retired codes are left out. A code that exists only because of a known gap is marked so and links
    to the gap.
@@ -221,6 +251,9 @@ restated briefly. It covers:
   fields;
 - a `.md` file that is not a document of the knowledge base, such as an annex: it gives a warning,
   and `okfkb validate` does not fail on it;
+- the rule that a bundle is self-contained: no symbolic link to a file outside it. The text names
+  the `okf-schema` commands that refuse one. For an `okfkb` command, it states only what the
+  coding agent saw by running it at its base;
 - `derived_from`, written by the author as bundle-relative paths without extension; `derives_to`,
   generated by `okfkb update`; the warning when the graph is stale or invalid (W14);
 - who may do what: a Principle needs human agreement, and promoting a Hypothesis to a Concept or
@@ -279,7 +312,10 @@ It covers:
   scenario fragment, `@accepts_req` on a SwRS, W003 (no declared scenarios) and W004 (no acceptance
   test);
 - the fact that a marker is a link and does not prove that a test ran or passed. Reports say so
-  with `execution_evidence: not_collected`;
+  with `execution_evidence`, whose `status` is `not_collected`;
+- the JSON report of `okfreq generate-report`, for an agent that reads it: `report_format`,
+  `format_version` 3, `superseded_by` as one requirement ID and `replaced_by` as a list of IDs,
+  whereas the frontmatter holds a path in `superseded_by`;
 - the `okfreq` workflow: create, link, `update-coverage`, `lint`, validate, report, supersede,
   retire.
 
@@ -374,8 +410,17 @@ text. Bundles are built in a temporary folder from the blocks read there.
    Nested lists have a `valid` example instead: an unknown key that holds `[[1, 2], [3, 4]]`. It
    gives no finding, and `okf-schema lint` leaves that line unchanged.
 3. **OKF-schema is complete.** The codes listed in `docs/spec/okf-schema.md` are the same set as
-   the codes in force in `docs/source/reference/validation-codes.md`, retired ones excluded. The `resolution` and `syntax` values
-   listed are those the code accepts.
+   the codes in force in `docs/source/reference/validation-codes.md`, retired ones excluded. The
+   `resolution` and `syntax` values listed are those the code accepts. Four statements are run on
+   bundles built by the test:
+   - a symbolic link that leaves the bundle is an error in each of the seven commands of point 8,
+     and one that stays inside is not. Only this case is skipped, with a message, on a host that
+     cannot create a symbolic link;
+   - an `invalid` example with no `generated.at` gives W3 and not W22, and one with no
+     `generated.by` gives W22 and not W3;
+   - an `okf_version` of `"1.0"` gives the warning the text states, once, and the 0.3 rules apply;
+   - on a bundle with one finding `lint` fixes and one it does not, `lint` prints the second, and
+     the same findings as `validate` run after it.
 4. **OKF-KB matches its schemas.** For each of the nine types, the required fields and the
    `kb_status` values in `docs/spec/okf-kb.md` are those of
    `src/okf_schema/data/kb/_schema/*.schema.yaml`, except a difference listed as a known gap.
@@ -384,7 +429,8 @@ text. Bundles are built in a temporary folder from the blocks read there.
    known gap. The source, test and acceptance files shown are scanned by `okfreq`, and the report
    holds the links the text describes, with the two tests under the same path. The same is done for
    the human "Tracing in code" section. The replacement examples are compared with what
-   `okfreq supersede` writes for one and for several replacements.
+   `okfreq supersede` writes for one and for several replacements, and the report made from them
+   has the `format_version` and the two fields the text states.
 6. **Links hold.** Every relative link and anchor in `docs/spec/` resolves. Every link from the
    human pages to `docs/spec/` names a file that exists in the repository. `docs/spec/okf-schema.md`
    links to the OKF text, and every link to it, in the specifications and the human pages, holds the
@@ -409,4 +455,5 @@ compare paths in POSIX form.
 
 ## Questions for the Chief of Staff
 
-None open. public-specs-Q9 to Q12 answer the earlier ones.
+None open. public-specs-Q9 to Q12 answer the earlier ones, and answer 13 brings in okf-03-Q17 to
+Q21.
