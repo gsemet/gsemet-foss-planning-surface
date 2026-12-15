@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Target OKF 0.3 in okf-schema, okfkb and okfreq, still reading 0.2",
+  "summary": "Specification written: the three tools target OKF 0.3 (paths, current trust tier, UTC dates, new bundles) and still read 0.2 bundles without a blocking error. Eight open questions wait for an answer.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "e3caab06f4fa7b305188b173dfee78dba35ea9b10d4ff56e0aec643eca10cd4a",
+    "03-change-spec.md": "07d952e46610930eef5a7d1aaa0370fa025a6325b86f9f319796c8b674eddc1e",
+    "intake/request.md": "eedb4a6f578f746a5698459f9d370a4e3c0646b7d8a99af2c7b1e7e037295823"
+  },
+  "summarized": "2026-12-15T08:47:23Z"
+}
