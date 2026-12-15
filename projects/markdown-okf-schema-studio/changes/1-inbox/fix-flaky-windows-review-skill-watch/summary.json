@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Fix the flaky Windows test of the review skill watch",
+  "summary": "Specified. Prove on Windows that the test saves the second file before the watcher is ready, then wait for every file's state entry. Also fix watch.py, failing test first, if a writer's save at start is missed too. Done at 200 passes in a row alone and under load.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "47ec82af2e70ea4515e2d21b7c918b5db6120e16feaf5ed50e69c5e46c932a2b",
+    "02-answers.md": "f90c9cc0097c8b523ca0a0f83186decd5b64f01818018f15ddfe4d141d24137f",
+    "03-change-spec.md": "9b08879b41886185a520e599c5c01dca12af27ca74c7c7f7fd1053b4d560cc48",
+    "intake/request.md": "d6bbb56a1059c2a1cc7e2cbaca1e89ae0ef5831ff23f4356b426112614e9b68d"
+  },
+  "summarized": "2026-12-15T14:03:21Z"
+}

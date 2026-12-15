@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Test guideline: fake secrets the security scan accepts",
+  "summary": "Adds a section to CONTRIBUTING.md saying how a test builds a fake secret at run time, with one example from an existing test, so that just security-scan passes with no allow-list entry. Documentation only.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "a4880f13bbc6f51b73997185aa62cfac284d27e1f5026fbef54fca1184506095",
+    "02-answers.md": "539938bdfed1e662c350565cda9e5cffcda958c7f19baa46eaeccb4715ac46f9",
+    "03-change-spec.md": "d95e0a33429e3a42038866564f3e1b9866d1aeb75c72329551774c1eb5263212",
+    "intake/request.md": "3bca925dbabcfc845f87a8455aecf61af3d166de2a5af92ff30d310554541fbe"
+  },
+  "summarized": "2026-12-15T14:01:50Z"
+}

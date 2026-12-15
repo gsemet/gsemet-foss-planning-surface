@@ -8,3 +8,4 @@ Settled by the Chief of Staff (routine gaps, 2026-12-15); the owner gave the fac
 Destination: running batch batch-15.
 Grilled enough: yes (owner's factory mode, 2026-12-15).
 Spec critic: no, documentation of one rule.
+- `AGENTS.md` gets one line "When a test needs a fake secret" linking to the new section (Chief of Staff, 2026-12-15).
