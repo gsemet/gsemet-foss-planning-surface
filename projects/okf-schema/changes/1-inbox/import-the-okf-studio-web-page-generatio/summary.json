@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "okfreq generate-report: one-page and multi-page HTML reports",
-  "summary": "Port OKF Studio's requirements pages to Python in okfreq generate-report: --html-single writes one page an auditor can read without knowing okfreq, --html-site the complete site. No option, no HTML. Two questions are open: old files in the site folder, and retired requirements on the single page.",
+  "summary": "Port OKF Studio's requirements pages to Python in okfreq generate-report: --html-single writes one page an auditor can read without knowing okfreq, --html-site the complete site. No option, no HTML. One question is open: can a retired behaviour make a use case read as not tested.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "4a14a882a05b2f68a1e824cdeef85ee3db8b85e8cc0a2dcd2b39eff714ef09b8",
-    "03-change-spec.md": "0d0dad596ef094533cad0cfdf3b170a796ab699d819898597099553b21decef4",
+    "02-answers.md": "7c30a0955ddd9221bec4cb34916829cf1d15748d29a8efb34d0cbe41b10da099",
+    "03-change-spec.md": "a37b9c51b30b7dd987900accde2d3de390d634a3acb8d3bbd942be697e357cb6",
     "intake/request.md": "e7204a3581270067c91fcfd53bd01cd224ad483927f8137190b334dc05275352"
   },
-  "summarized": "2026-12-15T09:24:18Z"
+  "summarized": "2026-12-15T09:52:47Z"
 }

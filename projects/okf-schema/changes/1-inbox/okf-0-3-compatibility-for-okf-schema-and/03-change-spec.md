@@ -22,7 +22,7 @@ After this CR:
 - A Markdown file that is not a concept, such as an annex, may live in a bundle.
 - An agent that runs `lint` reads what is wrong, and how to fix it, without
   opening another document.
-- The formatter changes only the values that need it.
+- The formatter changes only the values that need it, and keeps nested lists.
 
 Code base: `main` at `867ad5b` (0.19.0). Upstream text: `SPEC.md` of
 `open-knowledge-format/open-knowledge-format` at commit `527e81a`. Section

@@ -135,11 +135,13 @@ and the date of the report, in this order:
    to end; one rule the software follows, small enough to test on its own; the files that implement
    the behaviours; the tests that check them.
 3. **The table per area**: the Studio's columns and total line, without links.
-4. **One line per active requirement**, grouped by area: ID, title, implemented, tested. Each use case is
-   followed by its behaviours, indented. A behaviour appears once, under its first active use case.
+4. **One line per active requirement**, grouped by area: ID, title, implemented, tested. Each use
+   case is followed by its behaviours, indented. A behaviour appears once, under its first active use case.
    When that use case is in another area, or when there is none, the behaviour is listed after the
    use cases of its own area, with the IDs it derives from. Requirements of another tier follow,
-   under the tier's name. Retired requirements: **(question 2)**.
+   under the tier's name. One sentence under the list gives the number of retired requirements, all
+   tiers together, and says that they are not listed or counted above (Q19). Numbers in
+   `retired_ids` are not part of it: those requirements no longer have a file.
 5. **How to read this page**, a panel of about five lines:
    - each line of the list is one requirement, and a use case is followed by its behaviours;
    - "implemented" means that a source file names the requirement in a marker;
@@ -149,8 +151,9 @@ and the date of the report, in this order:
 
 The states are words, never a colour alone: "yes" or "no", "exempt" for a requirement with a marker
 exemption, and `n/a` where `report(root)` computes none. A use case's implemented state is always
-`n/a`, since its behaviours are what is implemented; its tested state is the report's
-`stakeholder_test_coverage` status.
+`n/a`, since its behaviours are what is implemented; its tested state follows the rule of the
+project's coverage mode, as `stakeholder_test_coverage` does. Whether a retired behaviour can make it
+"no": **(question 1)**.
 
 The page leaves out scenarios, file lists, metro maps, use case diagrams, search, History and Play:
 they are in the site.
@@ -265,15 +268,19 @@ reader's browser draws them, with Mermaid's script shipped in the package:
   does in the Studio. The page shows the fence's text instead, with a line saying that the diagram
   could not be drawn. Without JavaScript the text is shown too.
 
-**Coverage modes.** The Studio uses the mode `linked-swrs-and-acceptance-paths`, the only one in
-which `report(root)` counts paths and scenarios. Other projects may use the default. Figures that a
-mode does not compute read `n/a`, not zero:
+**Coverage modes.** The Studio's project uses the mode `linked-swrs-and-validation-test`, this
+repository `linked-swrs-and-acceptance-paths`. As in the Studio, the path and scenario figures, the
+"missing" tags and the per-path Tested by and Accepted by do not depend on the mode: they come from
+the `scenarios:` a requirement declares and from the `scenario_markers` of `marker_scan(root)`.
+`report(root)` counts paths in the last mode only, so its path figures are not used. The figures read
+`n/a`, not zero, when no active requirement concerned declares a scenario. The mode decides only
+this:
 
-| `strs_test_coverage_mode` | Path and scenario figures, "missing" tags | Use case's tests |
+| `strs_test_coverage_mode` | A use case counts as tested when | Its test markers that name no path |
 |---|---|---|
-| absent or `linked-swrs` (default) | `n/a`, no tag | validation tests, if any |
-| `linked-swrs-and-validation-test` | `n/a`, no tag | validation tests |
-| `linked-swrs-and-acceptance-paths` | as in the Studio | Tested by and Accepted by, per path |
+| absent or `linked-swrs` (default) | it has behaviours and all are tested | listed under Tested by |
+| `linked-swrs-and-validation-test` | the same, and a test names the use case itself | listed under Tested by |
+| `linked-swrs-and-acceptance-paths` | its behaviours are all tested or exempt, and every path is accepted or waived | listed only when it declares no path, since they do not count otherwise |
 
 ### 6. Source links (Q10)
 
@@ -294,8 +301,9 @@ is pushed.
 - **Human documentation**: `docs/source/reference/okfreq-cli.md`, section "Generated coverage and
   reports", gains the two options: output, failures, limits, and the two forms the site reads in a
   StRS (the citing bullets of Main paths, and the `### Use case diagram` section).
-  It also says what an existing `DIR` becomes. `docs/source/tutorials/okfreq-traceability.md` shows
-  the options once where it runs `generate-report`. `README.md` mentions HTML where it names the
+  It also says that files already in `DIR` are overwritten without a warning, that the others stay,
+  and that the user empties the folder first for a clean site (Q18).
+  `docs/source/tutorials/okfreq-traceability.md` shows the options once where it runs `generate-report`. `README.md` mentions HTML where it names the
   generated reports, and so does the figure `docs/source/_static/okfreq-authored-generated.svg`.
 - **Agent skills**: `skills/okfreq/references/operations.md` and
   `skills/okfreq-gardening/SKILL.md`, where they run `generate-report`.
@@ -305,9 +313,9 @@ is pushed.
   edited.
 - **Requirements**: one new SwRS created with `okfreq new swrs` in scope `okfreq`, deriving from
   StRS-OKFSCHEMA-OKFREQ-001, or two if one `SHALL` cannot hold both reports. Numbered scenarios
-  cover the single page, the site, an existing site folder, another tier, uncited paths, hostile
-  text, the empty bundle and the unreadable bundle. Real markers in code and tests, an entry in
-  `requirements/tiers/log.md`, new test files added to `scopes.okfreq.test_dirs` in
+  cover the single page, the site, an existing site folder, retired requirements, another tier,
+  uncited paths, hostile text, the empty bundle and the unreadable bundle. Real markers in code and
+  tests, an entry in `requirements/tiers/log.md`, new test files added to `scopes.okfreq.test_dirs` in
   `requirements/config.yml`.
 - **Examples**: `examples/okfreq-examples/showcase.py` runs both options in its disposable project
   and checks the result. No HTML report is checked in under `examples/okfreq-examples/dist/`, and
@@ -326,6 +334,8 @@ is pushed.
 - CI workflow files: the HTML reports are not added to the uploaded artifact.
 - Rewriting this repository's main paths so that they cite behaviours.
 - A check of Mermaid fences in `okfreq validate`.
+- An option that empties the site folder, or a warning about old files in it.
+- A change to what `report(root)` counts.
 
 ## Evidence
 
@@ -345,8 +355,8 @@ example) reads that file at the head under test, not a copy.
 4. **Options**: each HTML option alone, both, and both with the JSON and Markdown options write
    exactly the files asked for; no option writes the three files of today and no HTML. A second run
    into the same `DIR`, after a requirement changed, replaces the pages without a message; a
-   foreign file and the page of a requirement that is gone end as question 1 is answered. The
-   tests of the existing options still pass.
+   foreign file and the page of a requirement that is gone are still there, byte for byte, and
+   nothing in the new site links to them. The tests of the existing options still pass.
 5. **Hostile text**: a title, a scenario and a diagram holding `<script>`, `</script>`, `&` and
    quotes are shown as text; a scope or ID that would leave `DIR` is refused.
 6. **Failures**: an unreadable requirement gives the message and a non-zero exit, and existing HTML
@@ -368,10 +378,14 @@ example) reads that file at the head under test, not a copy.
     browser dependency is added to the project. Screenshots show neither the user name nor the home
     folder.
 12. **Single page**: on this repository, the parts come in the order of section 3, every active
-    requirement has exactly one line, and the diagram's counts equal those of `report(root)`, of
-    `marker_scan(root)` for the files, and of the table's total line where it has the same figure.
-    On prepared bundles: an exempt behaviour, a behaviour without a use case,
-    and one whose use case is in another area. Once at delivery, pictures of the page at a wide and
+    requirement has exactly one line, and the diagram's counts equal those counted from the active
+    records of `report(root)`, from `marker_scan(root)` for the files, and those of the table's total
+    line where it has the same figure. On prepared bundles: an exempt behaviour, a behaviour without
+    a use case, one whose use case is in another area, and retired requirements. No shipped
+    requirement is retired, so a prepared bundle holds one of each retired lifecycle, one of them
+    without a marker exemption: none has a line, the sentence gives their number, and every figure
+    of both reports is the same as without them, except the use cases' tested state, which follows
+    the answer to question 1. Once at delivery, pictures of the page at a wide and
     a narrow width go with the delivery report, so that the user judges whether an auditor
     understands it at once.
 13. **Other tiers**: a prepared bundle with a tier between StRS and SwRS, and one with a tier below
@@ -386,19 +400,15 @@ Host: the content does not depend on it; paths in the pages are relative to the 
 repository, with `/`. The installed-product tests skip Windows, so checks 1 to 8, and the tests of
 checks 12 and 13, also run there, in the existing `cross-platform` CI job.
 
-## Questions for the Chief of Staff
+## Question for the Chief of Staff
 
-1. **Does "overwrite everything in the folder" (Q15) also delete?** The answer settles that there is
-   no warning. It does not say what happens to the files in `DIR` that the new site does not
-   generate: pages of requirements that are gone, and files that were never the site's.
-   Recommended: they stay. The command deletes nothing, so `--html-site .` or `--html-site docs/`
-   cannot cost the user a file. An old page is no longer linked from the site, but its address still
-   opens; the documentation says to delete the folder first for a clean site. The alternative is to
-   empty `DIR` before writing: no old page is left, but a wrong `DIR` loses everything in it,
-   without a warning.
-2. **Retired requirements on the single page.** Q14 asks for one line per requirement. The Studio
-   never counts retired requirements, and shows them only with History on, which this page does not
-   have.
-   Recommended: the list holds the active ones, and a sentence under it gives the number of retired
-   ones, so that an auditor knows they exist. The alternative is a last group, "Retired", with a
-   line for each and its replacement.
+1. **Can a retired behaviour make an active use case "not tested"?** Q19 says that coverage figures
+   count active requirements only. But `report(root)` decides a use case's tested state from all the
+   behaviours that derive from it, retired ones included, and the Studio shows that state. On the
+   Studio's own requirements, 2 of 102 active use cases count as tested; 7 would if retired
+   behaviours were ignored. This repository has no retired requirement, so nothing changes here.
+   Recommended: ignore them in both HTML reports, in the single page's tested state and in the
+   site's "StRS covered" figure. Otherwise an auditor can read "no" on a use case whose listed
+   behaviours all say "yes", with nothing on the page to explain it. The cost: the two HTML reports
+   can then differ from the JSON and Markdown reports, which do not change, and from the Studio's
+   figure. The alternative is to show the state of `report(root)` as it is.
