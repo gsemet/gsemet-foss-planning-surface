@@ -6,17 +6,18 @@ Short name: `first-pruning`
 
 ## Goal
 
-The unit tests of `src/core` lose the tests that prove nothing, and the code stays as well protected
-as before. The owner approves a plan before any test goes. At the end, the owner reads what was
-removed, what was kept, the time and the cost.
+One sub-folder of `src/core` loses the unit tests that kill no mutant, and its code stays as well
+protected as before. The owner approves a plan before any test goes. At the end, the owner reads what
+was removed, what was kept, the time and the cost.
 
 This is also the first real campaign of chantier's Pruning Driver. Its report says how the role did,
 so that chantier can keep what holds for any project.
 
 ## When it runs
 
-- Last in the batch, after CR-627 ("Rules of a test pruning campaign, in CONTRIBUTING.md") is merged.
-  The campaign follows those rules, so it cannot start without them.
+- Last in the batch, after CR-627 (`studio-rules-for-a-pruning-campaign-writ`, "Rules of a test
+  pruning campaign, in CONTRIBUTING.md") is merged. The campaign follows those rules, so it cannot
+  start without them.
 - The other condition is met: chantier v0.18.0, which ships the Pruning Driver, was published on
   2026-12-12.
 - The long runs use the owner's machine. The owner decides when they run.
@@ -38,20 +39,24 @@ it changes requirement IDs and markers in the tests.
 - about 5,900 mutants in 90 minutes, the longest run allowed in one hold;
 - about 7.4 hours for all of `src/core`.
 
-**Past scores.** CR-450 ran on a sample: 51 files, 70.0 % at first. Its figures are old and partial.
-They can help to choose where to look, never to judge a test or to serve as a starting figure.
+**Past results.** CR-450 ran on a sample: 51 files, 70.0 % at first. It found many more holes than
+useless tests, so a short list of removals is a normal result. Its figures are old and partial. They
+can help to choose where to look, never to judge a test or to serve as a starting figure.
 
 **Coverage.** No command measures the code coverage of `src/core`.
 
-**Three traps in the tool:**
+**Four traps in the tool:**
 
 1. *A second run can reuse old results.* Stryker keeps
    `out/reports/mutation/core/stryker-incremental.json` between runs, and our test runner gives it no
    test file or line. A test edited under the same name therefore counts as unchanged.
 2. *`just preflight` deletes the reports.* It starts with `just clean`, which removes `out/`.
 3. *The report judges only some tests.* When a run does not cover all of `src/core`, the report lists
-   a test as useless only if its file is named after a source file of the run. The others are counted,
-   not listed.
+   a test only if its file is named after a source file of the run. The others are counted, not
+   listed. The report calls such a run a "sample", even when it covers a whole sub-folder.
+4. *Timeouts name no test.* A mutant that times out counts as killed in the score, but the report does
+   not credit a test for it. A test listed as killing nothing can therefore still matter to the
+   score. The "mutants reached" column shows when a test reaches such a mutant.
 
 ## What happens
 
@@ -63,9 +68,8 @@ removal.
 
 The Driver then writes `pruning-plan.md` in its work folder, with:
 
-- the first sub-folder it proposes, and why. No sub-folder is named in advance. Under CR-627's rules,
-  a sub-folder below 80 % can only gain tests, so the plan says on which side of 80 % it expects the
-  proposed one to be;
+- the one sub-folder it proposes, and why. Nobody names it in advance. A sub-folder under 80 % can
+  only gain tests, so the plan says on which side of 80 % it expects the proposed one to be;
 - the exact commands, and the runs. A run longer than 90 minutes is cut into runs that fit;
 - the expected time, per run and in total, and the cost estimate. The total counts the run before, the
   runs after each lot and the Verifier's final run;
@@ -80,7 +84,10 @@ The Driver hands the plan back as a question and waits.
 ### 2. The owner says yes
 
 No long run and no removal starts before the owner's yes. It is recorded in `02-answers.md`, with any
-change the owner made. The yes covers that plan only: another sub-folder needs another yes.
+change the owner made.
+
+This is the only yes before the pull request. The owner is not asked again when the list of tests is
+known: the pull request shows every removal, and the owner reads it before the merge.
 
 If the owner declines the plan, the campaign ends with its report and no pull request.
 
@@ -98,17 +105,21 @@ are the "before" figures.
 
 ### 4. Remove, merge and add tests, lot by lot
 
-The rules are those of "Rules of a pruning campaign" in `CONTRIBUTING.md`. They win over the summary
-below if CR-627's merged text differs:
+The campaign follows "Rules of a pruning campaign" in `CONTRIBUTING.md`, and the owner's prudent rule:
+**only a test that kills no mutant is removed; no redundant test is removed.**
 
 | Subject | Rule |
 | --- | --- |
-| May be removed | A test the report lists as killing nothing, or as redundant |
-| Never removed | A test the report does not judge; a regression test; a boundary test |
-| `@tests_req` | Removed only if a test that stays carries the same SwRS, in the same commit, and `just requirements-update` shows no loss |
-| Near-duplicates | The merged test keeps the intent of every assertion |
+| May be removed | Only a test under "Tests that kill nothing" in the report of the whole sub-folder |
+| Redundant tests | All stay. A focused test stays even when a broad one kills the same mutants, because it shows where the code broke |
+| Never removed | A test under "Tests not judged", or one the report only counts; a regression test; a boundary test |
+| `@tests_req` | The test is removed only if a test that stays carries the same SwRS, in the same commit, and `just requirements-update` shows no loss |
+| Near-duplicates | May be merged, for example into a table with one row per input. The merged test keeps the intent of every assertion. A focused test is not merged into a broad one |
 | Sub-folder at 80 % or more | Score and coverage each fall by at most 1 point, never under 80 % without the owner's agreement |
 | Sub-folder under 80 % | No fall at all; the campaign only adds tests there |
+
+If the merged text of CR-627 still lets a redundant test go, the prudent rule wins and the Driver
+reports the difference. For anything else, the text in `CONTRIBUTING.md` wins over this table.
 
 **Holes.** The campaign adds the obvious tests for the mutants that survive. Each new test fails with
 its mutant and passes on the code. They follow the habit of CR-450: a `<module>.holes.test.ts` file
@@ -119,21 +130,22 @@ beside the module's tests. A serious hole (a design question, a wrong behaviour,
 starts. The Verifier reads the score and the coverage in the raw reports of the run made at that
 lot's head.
 
-### 5. Report
+### 5. Report, then stop
 
 `04-pruning-report.md`, in this change request's folder, has:
 
-- the figures of each touched sub-folder before and after: mutation score, coverage, number of tests,
-  run time;
+- the figures of the sub-folder before and after: mutation score, coverage, number of tests, run time;
 - each test removed or merged, with its reason;
 - each test added, with the mutant it kills;
 - the findings: where, what survives, why it matters, what to change;
 - the rule improvements proposed, and those the owner accepted;
-- **how the role did**: what it removed, the candidates it kept and why, the cost and time against the
-  plan, and what helped or got in the way. Each remark says whether it holds for any project or for
-  Studio only.
+- **how the role did**: what it removed, the tests that kill nothing but were kept and why, the number
+  of redundant tests left in place, the cost and time against the plan, and what helped or got in the
+  way. Each remark says whether it holds for any project or for Studio only.
 
-After the hand-back, the Chief of Staff offers each finding to the owner as an inbox item.
+The change request stops after this one sub-folder. The owner reads how the role did, and only then
+are the next sub-folders filed, as new change requests. The Chief of Staff also offers each finding to
+the owner as an inbox item.
 
 ## What the pull request changes
 
@@ -144,7 +156,8 @@ After the hand-back, the Chief of Staff offers each finding to the owner as an i
 | What the approved plan names, and nothing more | For example a coverage command, or an accepted rule improvement in `CONTRIBUTING.md` |
 
 Its commits are of type `test:`, with no scope. There is no `CHANGELOG.md` line, because nothing
-changes for a user. The description gives the before and after figures.
+changes for a user. The description gives the before and after figures, and lists every test removed or
+merged with its reason.
 
 ## Decisions
 
@@ -153,6 +166,10 @@ changes for a user. The description gives the before and after figures.
 | Q1 | The Driver measures first and proposes the first sub-folder, the duration and the cost | 1 |
 | Q1 | The owner says yes to the plan before any removal | 2 |
 | Q1 | No sub-folder is named in advance | 1 |
+| Q2 | The change request stops after the first sub-folder; the next ones are filed once the owner has read how the role did | 5 |
+| Q3 | No second yes on the list of tests; the pull request shows every removal before the merge | 2 |
+| Owner, rules Q3 | The prudent rule: only tests that kill no mutant are removed, no redundant test is | 4 |
+| Settled | "Measures first" is a short timing run on a sample; the whole sub-folder runs after the yes | 1, 3 |
 | Settled | `kind: pruning`; runs last in the batch, after CR-627 is merged | Title, "When it runs" |
 | Settled | The plan, which the owner approves, says how coverage is measured | 1 |
 | Settled | The owner decides when the long runs use the machine | "When it runs" |
@@ -163,11 +180,10 @@ changes for a user. The description gives the before and after figures.
 | Intent | Obvious tests are added; serious holes become findings | 4 |
 | Intent | The owner reads how the role did | 5 |
 
-Q1 says "measures first" and the intent says "yes before the long run". Both hold: the first measure
-is the short timing run, and the whole sub-folder runs after the yes.
-
 ## Out of scope
 
+- Any other sub-folder of `src/core`.
+- Removing a redundant test.
 - Any change to `src/`, a fix for a wrong behaviour found on the way included.
 - The tests of the other layers (`test/page`, `test/session` and so on), and the integration,
   acceptance and visual tests.
@@ -186,33 +202,35 @@ The checks read the files at the head under test, and the raw reports of the run
 3. **The limits hold.** Score and coverage, before and after, come from the same commands and respect
    the table of part 4. At the final head, the Verifier runs the measure itself, from an emptied
    `out/reports/mutation/`.
-4. **Each removal is justified.** Every test that the diff removes or merges is in the report with its
-   reason. A removed test is in the "before" list of tests that kill nothing or of redundant tests.
-5. **No requirement lost its test.** After `just requirements-update`, no SwRS goes from tested to not
+4. **Only tests that kill nothing were removed.** Every test the diff removes is in the `zeroKill` list
+   of the "before" `summary.json`, and is no killer in its `core/mutation.json`. The report gives its
+   reason.
+5. **Each merge keeps its assertions.** For each merge, the report names the old tests and the new one,
+   and a reading of the diff finds the intent of every old assertion in the new test.
+6. **No requirement lost its test.** After `just requirements-update`, no SwRS goes from tested to not
    tested. `just check-markers` passes.
-6. **Each added test earns its place.** The mutant the report names for it survived, or was not
+7. **Each added test earns its place.** The mutant the report names for it survived, or was not
    covered, in the "before" report. It is killed in the "after" report, and the new test is among its
    killers.
-7. **No product code changed.** `git diff --stat` against the base lists no file of `src/`, and only
-   the paths of "What the pull request changes".
-8. **The gates pass.** `just check` after each lot, `just preflight` at the final head, and the CI of
-   the pull request. On Windows, `just preflight` runs the static and security stages only.
-9. **The report is complete.** `04-pruning-report.md` has every part listed in section 5, "how the
-   role did" included.
+8. **Only one sub-folder changed, and no product code.** `git diff --stat` against the base lists no
+   file of `src/`, one sub-folder of `test/core/`, and otherwise only the paths of "What the pull
+   request changes".
+9. **The pull request shows every removal.** The tests listed in its description are those the diff
+   removes or merges.
+10. **The gates pass.** `just check` after each lot, `just preflight` at the final head, and the CI of
+    the pull request. On Windows, `just preflight` runs the static and security stages only.
+11. **The report is complete.** `04-pruning-report.md` has every part listed in section 5, "how the
+    role did" included.
 
-If the campaign ends with no pull request, only points 1 (the owner's answer) and 9 apply.
+If the campaign ends with no pull request, only points 1 (the owner's answer) and 11 apply.
 
 ## Questions for the Chief of Staff
 
-1. **Can a redundant test be removed?** Two owner answers differ. On 2026-11-22 the owner chose the
-   "prudent" rule, kept in the backlog item `mutation-testing-rest`: remove only tests that kill
-   nothing, and keep a focused test even when a broad one kills the same mutants, because it shows
-   where the code broke. CR-627's rules let a redundant test go. This specification follows CR-627,
-   the later text, but its answers do not mention the earlier rule. Recommended: ask the owner before
-   CR-627 starts, and propose the prudent rule.
-2. **One sub-folder, or several?** Q1 speaks of the "first sub-folder" and does not say whether this
-   change request stops there. Recommended: stop after the first, read how the role did, then file the
-   next ones.
-3. **Does the owner see the list of tests before they go?** The exact list exists only after the long
-   run, so after the yes to the plan. The specification asks for no second yes. Recommended: keep it
-   so, since the pull request shows every removal before the merge.
+1. **Does "kills no mutant" mean in the sub-folder, or in all of `src/core`?** The run of one
+   sub-folder does not show the mutants a test kills in the others. A test listed there as killing
+   nothing could still protect another sub-folder, and its removal would lower that score unseen. The
+   prudent rule of 2026-11-22 spoke of "the full run", planned on all of `src/core`; the intent of this
+   change request asks for the whole sub-folder. This specification follows the intent. Recommended:
+   keep the run on the sub-folder, and before a removal, also run the files of the other sub-folders
+   that the candidate tests reach. This costs far less than the 7.4 hours of a full run. CR-627's
+   specification raises the same point (its question 3), so one answer should serve both.

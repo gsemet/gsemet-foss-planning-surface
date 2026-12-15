@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Max active workers per surface, clear in the UI, fairly shared",
-  "summary": "Surface-wide cap on running Drivers beside per-project slots; least served project gets a freed slot, 3 min reservation; CLI says why a slot is held back, board repeats it. Grilled Q1-Q9; goes to batch-36; spec-writer next.",
+  "title": "Surface slots: a cap on Drivers across a planning surface",
+  "summary": "surface.slots in the surface root chantier.yaml caps held slots across projects; take and order qa refused when full or reserved; least served project gets a freed slot for surface.reservation (3m), woken by surface-slot@1; one sentence for status, next, board. Spec written, 3 open questions.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "06db28dc4210648de0b50fd14278e17a7b6f9929377dbbcf9fa43021e0f5a744",
     "02-answers.md": "3e1a3f6313a988fba341a5b97fe2c90d6f758d2f6cc99704ec2d0d76bb7cb665",
+    "03-change-spec.md": "31b895082136f15c363b1f33c3f2e70d7896dffa6db9de7bdffa51a3a2781324",
     "intake/request.md": "c6015ca4a6a2c31f108f35f21c33b914558a3e4d2a6d6eaec16fbc6060f66242"
   },
-  "summarized": "2026-12-15T21:54:21Z"
+  "summarized": "2026-12-15T22:00:19Z"
 }

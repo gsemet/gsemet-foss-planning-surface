@@ -16,3 +16,4 @@ Grilled enough: yes. Spec critic: no.
 - "Measures first" = a short timing run on a sample; the whole sub-folder runs after the owner's yes to the plan.
 - Owner's answer (rules Q3, 2026-12-15): the prudent rule of 2026-11-22: only tests that kill no mutant are removed; no redundant test is removed. This CR follows it.
 - Depends on CR-627 (`studio-rules-for-a-pruning-campaign-writ`).
+- first-pruning-campaign-Q4 (CoS, 2026-12-15): "kills no mutant" is judged in the sub-folder, and before any removal the Driver also runs the files of other sub-folders that the candidate tests reach; a final run on all of `src/core` (about 7.4 h) is decided after the first campaign.

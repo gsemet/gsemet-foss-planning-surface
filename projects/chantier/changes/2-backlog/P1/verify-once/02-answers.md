@@ -10,3 +10,10 @@ Short name: `verify-once`
 8. verify-once-Q8: **Verifier discipline.** 2026-12-15, the user: both. The verifier card says more plainly which checks it never runs (those owed to the Driver or CI) and that each image is opened once; and the CLI guards it: a verifier that runs a check owed to CI or the Driver is told so, with a way out (a single case when the CR changes what the check covers stays allowed, as the card says today).
 9. verify-once-Q9: **Proof of quality.** 2026-12-15, the user: the frozen 5-CR cost eval passes its audit and judge as run 12 did, with fewer worker sessions per CR and a lower cost; the next real batch tracks rounds per CR, red CI after a skipped pass and fixes after merge. No numeric target.
 10. verify-once-Q10: **Grilled enough.** 2026-12-15, the user, after the full restatement (Q2 destination, Q4 range-diff criterion, Q5 to Q6 description, Q7 delta pass, Q8 verifier discipline, Q9 proof): yes, final. Destination: running batch (batch-36).
+
+Chief of Staff's decisions on the spec-writer's four questions (user not asked; the writer's recommendations kept, one narrowed), 2026-12-15:
+- Q11: the inspector stops auditing `pr-body.md` on each round; it is checked once before ready-to-merge (Q5 read literally).
+- Q12: `brief verifier` lists the checks that are not the verifier's own, and `verdict` prints the message when `verify.md` cites one; the list is the rule in words only, no new key in `chantier.yaml`.
+- Q13: a `NOT VERIFIED` on the single description check: the Driver fixes the text, then one short pass judges only the failed items.
+- Q14: "as run 12 did" means the frozen 5-CR eval must pass its whole audit, J6 included.
+Spec critic: runs (changes two roles' contracts and their cards, costly if wrong).

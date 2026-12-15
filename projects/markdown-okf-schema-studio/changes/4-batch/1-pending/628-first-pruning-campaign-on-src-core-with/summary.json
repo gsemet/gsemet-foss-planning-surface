@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "First pruning campaign on src/core",
+  "summary": "Specified, for the end of the batch after CR-627. The Pruning Driver proposes one sub-folder, a time and a cost; after the owner's yes, only tests that kill no mutant go. Stops there with a report on how the role did. One open question: kills in other sub-folders.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "fac7f4623e5b75727c72f5efbdbf363cf28a566bee73b83bc350a344a8922809",
+    "02-answers.md": "176dc1d88d73ea4820dae5ceb2cd7a63913dd4f9a633f6baeca7b24ba9050cbd",
+    "03-change-spec.md": "7b95da6e46352c7c101df46682888b5591ace317fa226528db483774d7dbcd69",
+    "intake/request.md": "edb12a01bccda5591b92c4a888e4ed3e22d6a3781202b24b550604f6a03fe800"
+  },
+  "summarized": "2026-12-15T22:00:39Z"
+}

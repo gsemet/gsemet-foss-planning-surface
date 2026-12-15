@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "title": "Verify once: no re-check after a clean rebase, one description check",
-  "summary": "Verify once: no inspector/verifier after a move whose range-diff is empty; PR description checked once before ready-to-merge, no drifting figures; repeat passes judge the delta; verifier card and CLI guard against re-running CI checks and reopening images.",
+  "title": "Verify once: no re-check after a clean move, one description check",
+  "summary": "No inspector or verifier after a move that leaves the CR's own lines unchanged; the PR description checked once, before ready to merge, with no drifting count; repeat passes judge only the delta; the verifier's card and the CLI steer it off checks owed to CI or the Driver.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "d904cc93b00b3f1f9bf96ee70f9f806422838fdd6ed636bcd8b158b636b90372",
     "02-answers.md": "b897ad687dab521f365e649b068f306ab7fd612172ea3c40d37e87b3fcc8fd06",
+    "03-change-spec.md": "267d55d136c2a722901e09d1386eadca2c5ca89b09fae7614426bc796ecbb50f",
     "intake/request.md": "d48ce6411da1bf4301b3a6e6077434f8a5608228e25edb1819388695977fee06"
   },
-  "summarized": "2026-12-15T21:52:55Z"
+  "summarized": "2026-12-15T21:59:41Z"
 }
