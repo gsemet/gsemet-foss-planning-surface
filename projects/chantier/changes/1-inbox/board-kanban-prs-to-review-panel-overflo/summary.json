@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Board: PRs-to-review block fixed and capped; kanban zoom and compact",
+  "summary": "Draft PRs inside the PRs-to-review item, block capped in height at every width on every page, inner scroll. Batch kanban gains zoom and a compact-cards toggle (remembered per browser); pan checked. Grill nearly done.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "51120366db65dc7ac651607f9c45fe0418dca589d5066317772c3ddf2a637e38",
+    "02-answers.md": "13a03cc8e427e2013d041250824a13f3d249818a3f076fb25b59e284796f2827",
+    "intake/request.md": "1314c22f319e0a862a8db55978c40369807754dce0468378b7d3518c4243eca2"
+  },
+  "summarized": "2026-12-15T21:50:46Z"
+}
