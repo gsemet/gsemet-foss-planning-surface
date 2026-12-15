@@ -282,7 +282,7 @@ the existing CI.
    hand.
    Proposal: keep every such entry, with the warning, and let the user delete it. Nothing is lost, but
    each deleted or renamed concept leaves a line to remove. This also keeps the entry of a folder that
-   no longer holds concepts, which CR 102 drops. The alternative is to remove a line that has exactly
+   no longer holds concepts, which CR 57 drops. The alternative is to remove a line that has exactly
    the generated form (`- [title](x.md) — text  [type]`), at the risk of removing a description
    written by hand.
 4. **Does a link to a web page, or to an existing file that is not a concept (`README.md`), give the
@@ -290,6 +290,6 @@ the existing CI.
    Proposal: no warning for either, because the link works and the author meant it. Only a target that
    does not exist, or a folder without concepts, gives one.
 5. **What if the same concept is listed twice?** Today the entries are merged, and for two spellings
-   of one folder the later line wins (CR 102). Answer 2 says a filed entry stays where it is.
+   of one folder the later line wins (CR 57). Answer 2 says a filed entry stays where it is.
    Proposal: keep both when they are in different sections, each with its own description. Within one
    section, keep today's rule.
