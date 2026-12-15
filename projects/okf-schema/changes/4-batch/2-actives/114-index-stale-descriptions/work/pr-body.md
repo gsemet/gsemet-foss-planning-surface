@@ -39,16 +39,12 @@ Before the first run of this version, move text written by hand in an index entr
 
 - [x] New or changed tests (they fail on the previous code)
 - [x] Local gates at `5823bda`: `just preflight` pass (2017 passed, 14 skipped)
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
+- [x] Evidence: before at `f9dc3e6`, after at `5823bda`
 - [x] Review: approved at `7bd09d3`
-- [ ] Verified at `<sha7>`
+- [x] Verified at `5823bda`
 - [x] No CI: no check listed at `5823bda` (CI runs on pull requests to `main` only; this PR is stacked)
 
 </details>
-
-## Related Issues
-
-None.
 
 ## Internal references
 
