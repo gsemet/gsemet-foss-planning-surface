@@ -37,10 +37,10 @@ No visual change and no product behaviour change. No scanner, allow-list or reci
 ## Test plan
 
 - [x] No behaviour change: documents only; the example already runs in the unit tests
-- [x] Local gates at `374c89b`: `just preflight` (Windows: static and security stages) passed, `just security-scan` passed with detect-secrets new 0, `just release-tests` passed (767)
+- [x] Local gates at `374c89b`: `just preflight` (Windows: static and security stages) passed, `just security-scan` passed with detect-secrets new 0, `just release-tests` passed
 - [x] Review: approved at `374c89b` (carried from abe058d, same diff)
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Verified at `374c89b`
+- [x] CI green at `374c89b`: `static`, `static-windows`, `security`, `embed` and `viewer-graph` pass; the other jobs are skipped by scope
 
 </details>
 

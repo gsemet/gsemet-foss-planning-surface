@@ -70,3 +70,8 @@ Wording: Checklist: "- [ ] I have updated the documentation accordingly (No docu
 Other: `work/pr-body.md` equals the forge body except a trailing newline.
 
 VERIFIED
+
+## PR description re-read as posted (head e8c167e, body now updated)
+Claims match diff (1 file, 53 bytes, three lines), checks 1-6, Review note in log. Box "Verified at e8c167e" checked pending this verdict.
+Wording: Checklist: "- [ ] My changes generate no new warnings" -> "- [x] My changes generate no new warnings" (gate pass and CI green at e8c167e)
+Description verdict: VERIFIED
