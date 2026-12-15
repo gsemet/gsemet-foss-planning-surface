@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "docs: public specifications for OKF-schema, OKF-KB and OKF-REC",
+  "summary": "Specification written, six questions open (first: OKF 0.2 or 0.3, and the order with okf-03). Three Markdown specifications in docs/spec/ and one human section each in the Sphinx docs, checked by tests that run their examples. No behaviour change.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "25aca5873e6afc199d5d617989c2d130cf876615410427348a41a66327c771cf",
+    "03-change-spec.md": "96a34cbc7128df67c021a69f20a5f60adcad34a1be3cecd37ba8185635782187",
+    "intake/request.md": "94942e29975095d14b181988317416baa4b62ceaab93aba9de14327a0e9ea9bc"
+  },
+  "summarized": "2026-12-15T08:45:45Z"
+}
