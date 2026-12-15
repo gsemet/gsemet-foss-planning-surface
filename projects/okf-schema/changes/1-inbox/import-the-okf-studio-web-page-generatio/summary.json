@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "title": "okfreq report --html: the requirements web page in one file",
-  "summary": "Specification written: port OKF Studio's requirements viewer to Python as okfreq report --html, one self-contained HTML file, no Node. Eight questions are open, the main ones being the command beside generate-report and how to draw the Mermaid use case diagrams.",
+  "title": "okfreq generate-report: one-page and multi-page HTML reports",
+  "summary": "Port OKF Studio's requirements viewer to Python, no Node: generate-report gains --html-single FILE (one page, little detail) and --html-site DIR/ (complete site, Mermaid shipped). Five questions are open, the main ones being what the single page shows and what happens to a folder already in use.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "27e08f688fbf31dc84f40da4561e75896755221a43fd21bc2bd7931901ea375c",
-    "03-change-spec.md": "315811d2262b807345f81930f9de72bb23d53faadd8af3dd407ce7e57b6744d4",
+    "02-answers.md": "c82a4dbaf2dd6dae8b1de20b0ec8974c6f807c35cfb7bc26dbe934793bd67cfb",
+    "03-change-spec.md": "fca4d4a3de61f446d3c59403f28e1aa943a8315d3112dbba85d08a24cda7b34c",
     "intake/request.md": "e7204a3581270067c91fcfd53bd01cd224ad483927f8137190b334dc05275352"
   },
-  "summarized": "2026-12-15T08:44:45Z"
+  "summarized": "2026-12-15T09:06:26Z"
 }
