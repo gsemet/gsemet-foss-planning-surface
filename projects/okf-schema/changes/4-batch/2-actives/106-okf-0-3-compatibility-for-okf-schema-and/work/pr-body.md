@@ -67,10 +67,10 @@ Grade: 3. The change touches validation codes (E2, E5, E6, E7, E9 retired; W19 t
 
 ## Test plan
 
-- [ ] New or changed tests (they fail on the previous code)
-- [ ] Local gates at `<sha7>`: `just preflight`, `okfreq validate`, `okfreq lint`, `okfreq trace`
-- [ ] Evidence: before at `<sha7>`, after at `<sha7>`
-- [ ] Review: approved at `<sha7>`
+- [x] New or changed tests (they fail on the previous code)
+- [x] Local gates at `69ac145`: `just preflight` pass; `okfreq validate`, `okfreq lint`, `okfreq trace` pass (run on the reviewed tree)
+- [ ] Evidence: pending the verifier at `69ac145`
+- [x] Review: approved at `69ac145` (committed as 69ac145)
 - [ ] Verified at `<sha7>`
 - [ ] CI green at `<sha7>`
 

@@ -19,7 +19,9 @@ The code exists: pull request [#706](https://github.com/gsemet/markdown-okf-sche
 | CI at the head | `static`, `static-windows`, `security`, `visual` 1 to 4, `viewer-graph`, `embed`: green. `integration`, `acceptance`, `stress`, `perf`: **skipped, never run** |
 | Figures in its body | its author's own, **not verified** |
 
-## 2. Decisions of the grill (owner, 2026-12-15)
+## 2. Decisions (2026-12-15)
+
+### Owner, in the grill
 
 | Id | Decision |
 | --- | --- |
@@ -29,6 +31,20 @@ The code exists: pull request [#706](https://github.com/gsemet/markdown-okf-sche
 | pr-706-Q3 | Security proof of the incremental sanitizer: a test compares incremental and full sanitization byte for byte over a corpus (known XSS cases and mid-document edits), and `just security-scan` is green. |
 | pr-706-Q4 | The CI `perf` job passes with its current maximums and no regression. The before and after figures of the 500k-mix and 2m-mix benchmarks are taken for the release notes. No -90 % threshold is imposed. |
 | Critic | A spec critic reads this specification: the change touches security code and several areas. |
+
+### Chief of Staff, routine gaps
+
+| Subject | Decision | Where |
+| --- | --- | --- |
+| Large-document figures | `just perf-campaign --document 500k,2m`, on the owner's Windows machine, at a time the owner accepts. Before and after are both taken. | 5 |
+| "No regression" | The medians of the `perf` job are compared with those of the `perf` job of `main`, run `49086722846`. The Driver proposes the tolerance. | 5 |
+| What remains of the P1 item | The large-document figures settle it, because the heavy CI does not measure such documents. | 5, 7 |
+| Output equal to the one of `main` | Proven: the new writer against the stock `myst-to-html` writer in a permanent test, the full sanitizer against `main` once. Same corpus for both. | 4.1, 4.2 |
+| Changelog | It carries the measured large-document figures, or no figure if they are not taken before the merge. "Over 90%" goes away. | 4.6 |
+| A corpus case differs | The Driver chooses the fix: correct the incremental path, or send that construct to the full path. The pull request lists the affected constructs. | 4.1 |
+| The four related inbox items | They stay in place and are decided with the P1 item, after the measures. | 7 |
+| Text that looks like a position | A chunked render is compared with a full one for such text when its chunk moves. | 4.2 |
+| Requirements | The new source and test files get markers. Scenario S1 of `SwRS-MDOKFSTUDIO-LIFE-069` is read again against the code. The four requirements the pull request names are `proposed` and move only through the project's requirements flow. | 4.5 |
 
 ## 3. How the work runs
 
@@ -80,6 +96,10 @@ Suspected differences, found by **reading** the code. None was run; each becomes
 
 The same text shift exists in `shiftRenderedHtmlLines` (`src/core/render/incrementalRender.ts`), **before** both sanitizers. A case that compares only the sanitizers would not see it: both would receive the same altered text. Case 1 therefore also compares with a fresh render (4.2).
 
+**When a case differs**, the Driver chooses the fix: correct the incremental path, or send that construct to the full path, which is simpler but gives up the gain for such documents. Both restore equality. The body of the pull request lists the affected constructs and the choice made for each.
+
+**Full sanitizer against `main`, once.** #706 also rewrote the full path, so the test above compares new code with new code and would miss a change common to both. Over the same corpus, the same rendered HTML and context go through `rewriteSphinxHtml` at the head and through the one of `main` (`abe058dd`, or the base after a rebase). The outputs are equal byte for byte. The run and its output are kept in `evidence/`; no copy of the old sanitizer enters the repository. If a fix changes the full path afterwards, the comparison is run again.
+
 `just security-scan` is green at the head.
 
 ### 4.2 Incremental render and the new HTML writer
@@ -87,6 +107,10 @@ The same text shift exists in `shiftRenderedHtmlLines` (`src/core/render/increme
 Code: `src/core/render/incrementalRender.ts` (new), `fastMystToHtml.ts` (new, replaces the stock writer for every document, small ones included), and the edits of `mystEngine.ts`, `mystRenderer.ts`, `mystInlineTransforms.ts`, `mystGridToctree.ts`, `highlight.ts`, `renderPipeline.ts`, `mystTypes.ts`.
 
 **To add**: the documents of 4.1 also prove that a chunked render equals a full one. After each edit, the HTML from warm caches equals the HTML of the same text rendered whole, without splitting. If no entry point can render a long document whole, the Coder adds the smallest one a test can use.
+
+One case is mandatory: a paragraph and a code block that show text such as `data-line="5"`, in a chunk that moves because lines are inserted above it. The text the reader sees must not change.
+
+**To add, as a permanent test**: the new writer against the stock one, over the same corpus. For each document, the tree given to the writer goes through `createFastMystToHtml` and through `mystToHtml` of the `myst-to-html` package (1.8.1, still a dependency, with the project's `scripts/myst-patches.mjs` applied as in the product). The HTML is equal byte for byte. Each writer gets its own copy of the tree, because writing can change it. The corpus includes numbered headings, figures, tables, equations and code, and references to them, because the new writer reimplements their numbering.
 
 The existing cases stay: the constructs that force a full render (footnotes, references, link definitions, labels, table of contents markers, unclosed fences), and the refresh of a chunk whose included file changed.
 
@@ -116,10 +140,10 @@ A gap found here gets a test that fails without its fix.
 
 ### 4.5 Requirements
 
-The log entry of #706 says "no behaviour change" and names four requirements. All four are `proposed`, none is approved, so no owner agreement is needed to edit them.
+The log entry of #706 says "no behaviour change" and names four requirements. All four are `proposed`: `SwRS-MDOKFSTUDIO-CORE-001`, `SwRS-MDOKFSTUDIO-LIFE-069`, `SwRS-MDOKFSTUDIO-TRUST-059`, `SwRS-MDOKFSTUDIO-DIAG-009`. They move only through the project's requirements flow (`requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md`); this change sets none of them to approved.
 
-- None of the five new source files and none of the three new test files carries a requirement marker. Add `@implements_req` and `@tests_req` markers at the code and tests that carry each requirement, never as a list at the top of a file.
-- `SwRS-MDOKFSTUDIO-LIFE-069`, scenario S1, says that the patch holds "the inner HTML of the content container". This is no longer always true: describe the delta and the fallback.
+- None of the five new source files and none of the three new test files carries a requirement marker. The tests added by this change need them too. Add `@implements_req` and `@tests_req` markers at the code and tests that carry each requirement, never as a list at the top of a file.
+- `SwRS-MDOKFSTUDIO-LIFE-069`, scenario S1, says that the patch holds "the inner HTML of the content container". This is no longer always true. Read S1 again against the code at the final head, and describe the delta and the fallback.
 - `SwRS-MDOKFSTUDIO-DIAG-009` is compared with the new drawing order (near the viewport first) and corrected where it differs.
 - The equality of incremental and full sanitization is a guarantee that a test now proves. It gets a requirement in the `trust-security` scope: a scenario of an existing one, or a new one created `proposed`.
 - `just requirements-update`, then complete the entry in `requirements/tiers/log.md` and correct "no behaviour change" if a requirement changed.
@@ -127,7 +151,7 @@ The log entry of #706 says "no behaviour change" and names four requirements. Al
 ### 4.6 Changelog and pull request body
 
 - The `perf:` line under `## Unreleased` of `CHANGELOG.md` gets its change request reference, before the pull request: `(CR-<number> pr-706, PR #706)`.
-- The line says "over 90% faster", which nobody has verified. See question 5.
+- The line says "over 90% faster", which nobody has verified. Replace it with the figures measured with `just perf-campaign` (section 5), or with no figure if they are not taken before the merge.
 - The body follows `.github/PULL_REQUEST_TEMPLATE.md` and describes the pull request as it is at the end, for a reader outside the team. It separates the author's figures from those measured here.
 - Commits keep the true attribution of who wrote them (`Assisted-by:`).
 
@@ -138,9 +162,15 @@ Two different measures. One does not replace the other.
 | Measure | Command | Role |
 | --- | --- | --- |
 | CI `perf` job | `just ci-perf`, run by the heavy dispatch | **Gate.** Medians at or under the maximums of `PERF_KPIS` in `test/shared/perfKpi.ts`, which are not changed: `comment-selection` 40 ms, `comment-create` 1170 ms. No regression. |
-| 500k-mix and 2m-mix, before and after | see question 1 | **Figures for the release notes.** No threshold. Before = `abe058dd`, or the base after a rebase; after = the final head; same machine, same arguments. |
+| 500k-mix and 2m-mix, before and after | `just perf-campaign --document 500k,2m` | **Figures for the release notes**, and the measure that settles what remains of the P1 item. No threshold. Before = `abe058dd`, or the base after a rebase; after = the final head; same machine, same arguments. |
 
 The CI `perf` job measures one commented document only. It does **not** measure the 500k and 2m mixed documents, so a green job says nothing about the main claim of #706.
+
+**No regression in the `perf` job.** The maximums leave a wide margin, so a slower result can still pass. The two medians at the head are therefore compared with those of the `perf` job of `main`, run `49086722846`. Two CI runs never give the same figure: the Driver proposes the tolerance, with its reason, and reports both medians beside the reference.
+
+**Large documents.** The campaign opens real VS Code windows and drives them with real input. It runs on the owner's Windows machine, unlocked, with an idle screen, at a time the owner accepts: the Driver asks for that time through the Chief of Staff and never starts it unannounced. The benchmark behind the figures in the body of #706 (Node with headless Chromium) is not in the repository, so the two sets of figures are not comparable and are never mixed.
+
+If the campaign has not run before the merge, the changelog carries no figure, and the figures stay due for the release notes.
 
 The figures are kept in the change's `evidence/` folder with the commit, the machine and the command. They are reported as measured, also when they are lower than those of the pull request.
 
@@ -151,14 +181,16 @@ The figures are kept in the change's `evidence/` folder with the commit, the mac
 | 1 | Incremental sanitization equals full sanitization | The corpus test of 4.1 passes, with the incremental path really taken |
 | 2 | The corpus test can fail | With a deliberate defect in `shiftSanitizedChunkHtml` or in the cache (not committed), the test is red; the output is kept |
 | 3 | The security scan is clean | `security` job green (`just security-scan`) |
-| 4 | A chunked render equals a full render | The test of 4.2 passes |
+| 4 | A chunked render equals a full render | The test of 4.2 passes, the case of text such as `data-line="5"` in a moved chunk included |
+| 4a | The new writer gives the HTML of the stock writer | The permanent test of 4.2 passes |
+| 4b | The full sanitizer gives the HTML of the one of `main` | The single comparison of 4.1, its output in `evidence/`, with both commits named |
 | 5 | A delta gives the page of a full patch, and a refused delta recovers | The tests of 4.3 pass |
-| 6 | Each defect found is fixed | For each, a test that is red on `ad9405e4` and green at the head |
+| 6 | Each defect found is fixed | For each, a test that is red on `ad9405e4` and green at the head. The pull request lists the constructs whose corpus case differed, and the fix chosen |
 | 7 | No feature is lost in real VS Code | Heavy run at the head: `integration` 1 to 3 and every `acceptance` group green |
 | 8 | No flake is added | `stress` 1 and 2 read in the same run. They are advisory and do not turn `checks` red, so they are read one by one |
 | 9 | No visual change | `visual` 1 to 4 green, with no reference image changed |
-| 10 | Performance gate | `perf` job green, its medians compared with the reference of question 2. A red `perf` does not turn `checks` red either, so it is read by itself |
-| 11 | Figures for the release notes | Before and after reports of 500k-mix and 2m-mix in `evidence/` |
+| 10 | Performance gate | `perf` job green, its medians compared with run `49086722846` within the tolerance the Driver proposed. A red `perf` does not turn `checks` red either, so it is read by itself |
+| 11 | Figures for the release notes | `summary.md` and `report.json` of the before and after campaigns in `evidence/`; when they are not taken before the merge, a changelog line with no figure |
 | 12 | Project gates | `just check`, then `just preflight`. On Windows it runs only the static and security stages; CI runs the others |
 | 13 | Requirements | `just requirements-lint` green; each marker of 4.5 present |
 
@@ -169,17 +201,8 @@ No test is weakened, skipped or retried to turn a job green, and no `perf` maxim
 ## 7. Out of scope
 
 - Splitting #706 into several pull requests.
-- The seven steps of the P1 item `make-every-edit-cost-follow-the-changed-`, and any new optimisation. The item stays in the backlog, unchanged.
+- The seven steps of the P1 item `make-every-edit-cost-follow-the-changed-`, and any new optimisation. The item stays in the backlog, unchanged; what remains of it is decided on the large-document figures of section 5.
+- The four related inbox items `make-a-page-patch-cost-follow-the-change`, `draw-diagrams-when-they-come-near-the-vi`, `open-a-block-and-toggle-edit-mode-under-` and `find-why-leaving-edit-mode-can-take-14-t`. They stay in place and are decided with the P1 item, after the measures.
 - A performance threshold on the 500k and 2m documents, or a new CI performance job.
 - The renumbering of the requirements (CR-101).
 - The release itself and its notes. This change only supplies the figures.
-
-## 8. Open questions for the Chief of Staff
-
-1. **Which tool gives the 500k-mix and 2m-mix figures, and on which machine?** The benchmark behind the figures of #706 (Node plus headless Chromium) was not found in the repository. `just perf-campaign --document 500k,2m` exists, in real VS Code windows, proven on Windows only, and needs an unlocked and idle screen. Recommended: `just perf-campaign`, on the owner's machine, at a time the owner accepts. Its figures will not be comparable with those in the pull request body.
-2. **What is "no regression" in the `perf` job compared with?** The maximums leave a wide margin, so a slower result can still pass. Recommended: compare the two medians with the `perf` job of `main` run `49086722846`, and choose the tolerance, since two CI runs never give the same figure.
-3. **Which measure settles the P1 item (Q2)?** The answer says "measured in the heavy CI", but the heavy CI does not measure large mixed documents. Recommended: use the figures of question 1 as well.
-4. **Must the output also be proven equal to the one of `main`?** #706 also rewrote the full sanitizer and replaced the HTML writer for every document. The test of Q3 compares the new code with itself, so it would miss a change common to both paths. Existing tests and visual jobs cover part of this. Recommended: yes, over the same corpus: the new writer against the stock `myst-to-html` writer, still a dependency, in a permanent test; the full sanitizer against `main` once, with the output kept as evidence.
-5. **What replaces "over 90% faster" in the changelog?** Recommended: the figures measured under question 1, or no figure if they are not taken before the merge.
-6. **When a corpus case differs, which fix is preferred?** Correct the incremental path, or send that construct to the full path. Both restore equality; the second is simpler but gives up the gain for such documents. Recommended: leave the choice to the Driver, with the affected constructs listed in the pull request.
-7. **What happens to the four inbox items the request names?** `make-a-page-patch-cost-follow-the-change`, `draw-diagrams-when-they-come-near-the-vi`, `open-a-block-and-toggle-edit-mode-under-` and `find-why-leaving-edit-mode-can-take-14-t`. The grill settled only the P1 item. Recommended: leave them in place and decide them with it, after the measures.
