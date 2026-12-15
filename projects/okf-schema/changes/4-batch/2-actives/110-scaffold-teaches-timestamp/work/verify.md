@@ -1,4 +1,4 @@
-Head: 539bf7b71b853b967571a7236487a28df86c7c36
+Head: 776896a9a5afae8c8087eb248bd86107f119eeba
 
 Judged at 539bf7b71b853b967571a7236487a28df86c7c36 (worktree HEAD, `git status` clean; PR 81 headRefOid is the same).
 Host: Windows, Python via `uv run --project <worktree> okf-schema` (version 0.19.0). Probes ran in empty scratch folders
@@ -54,5 +54,14 @@ under `<work>/scratch/probe1` and `probe2` (paths below shortened to `<scratch>`
 Wording: Known gaps: "**UNVERIFIED:** CI and an independent verification of this head are not done yet; the installed-package acceptance tests are skipped on Windows and rely on CI." -> "**UNVERIFIED:** CI did not run on this head (the base is not `main`); the installed-package acceptance tests are skipped on Windows and were judged by reading."
 Wording: Related Issues: "None." -> "" (remove the empty section)
 Wording: docs/source/explanation/project-feature-coverage.md (feature map row): "the warning on stdout and stderr" -> "the warning on stderr and not on stdout"
+
+## Delta pass at 776896a9a5afae8c8087eb248bd86107f119eeba
+All claims above are carried from 539bf7b: the only change since is one phrase.
+- `git diff 539bf7b 776896a --stat` -> one file, `docs/source/explanation/project-feature-coverage.md`, 1 insertion, 1 deletion; the line changes "the warning on stdout and stderr" to "the warning on stderr and not on stdout" (my earlier Wording line). Worktree `git status` clean; `git rev-parse HEAD` = 776896a9a5afae8c8087eb248bd86107f119eeba = PR headRefOid. (776896a)
+- The phrase is true: `tests/test_cli_core.py` line 582/590 `test_new_warns_once_on_stderr_with_the_path` asserts `"Warning" not in result.stdout`. (776896a)
+- Long gate: `work/gates/20261215-182129.log`, first line `gate CR-110 branch ... head 776896a9a5afae8c8087eb248bd86107f119eeba`, last line `result: pass at 776896a9a5afae8c8087eb248bd86107f119eeba`; `handoff CR-110` shows `[x] long gate passed` at 776896a. (776896a)
+- CI: none on this base (carried from 539bf7b: ci.yml runs only for PRs on main), stated in the description's UNVERIFIED line.
+- PR body read from the forge (`gh pr view 81 --json body`) at 776896a: renders; "Related Issues: None" section gone and the UNVERIFIED line reworded as my Wording lines asked; preflight box says "(at 776896a)", proven by the gate log above; no internal reference, no image, no Review box, no STALE mark; claims match the diff; the gap stays listed. (776896a)
+- Wording lines above are applied (feature map phrase in the diff, both description lines in the posted body). Wording: 0 new.
 
 VERIFIED
