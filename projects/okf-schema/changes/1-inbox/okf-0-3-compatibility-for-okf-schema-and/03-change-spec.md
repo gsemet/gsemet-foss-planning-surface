@@ -3,7 +3,8 @@
 The upstream Open Knowledge Format (OKF) specification is now at version 0.3.
 The three tools of this repository target 0.2. This change moves them to 0.3.
 
-No point is open. Everything below is decided, or follows from a decision.
+Everything below is decided, or follows from a decision. Three details of the
+refusal of outside links are written with a default and asked at the end.
 
 ## Goal
 
@@ -17,16 +18,31 @@ After this CR:
   contents, supersession.
 - `okf-schema init`, `okfkb init` and `okfreq init` create bundles that declare
   `"0.3"`.
-- A bundle that declares 0.2 or 0.1, or no version, is still read. Its version
-  never causes an error.
+- A bundle that declares 0.2 or 0.1, or no version, is still read. A declared
+  version never causes a validation error; one the tools do not know gives one
+  warning.
 - A Markdown file that is not a concept, such as an annex, may live in a bundle.
-- An agent that runs `lint` reads what is wrong, and how to fix it, without
-  opening another document.
+- A bundle is self-contained: the commands that walk it refuse a link that leaves
+  it, as `show` and `trust` do today.
+- An agent that runs `lint` reads everything `validate` would report and `lint`
+  did not fix, and how to fix it, without opening another document.
 - The formatter changes only the values that need it, and keeps nested lists.
 
 Code base: `main` at `867ad5b` (0.19.0). Upstream text: `SPEC.md` of
 `open-knowledge-format/open-knowledge-format` at commit `527e81a`. Section
-numbers (§) below are those of that text. The CR stacks on no other CR.
+numbers (§) below are those of that text. The CR stacks on no other CR. The CR
+`studio-import` lands after this one and reads the new report of okfreq (1.7).
+
+### Inbox items this CR closes
+
+| Item | Closed | By |
+|------|--------|----|
+| `nested-log-md-e6` | yes | E6 is retired: `log.md` is accepted at any level (1.2). |
+| `stale-after-bare-date` | yes | A date alone means the start of that day in UTC (1.6). |
+| `generated-required-by` | yes | W22 reports a `generated` with no `by`. A missing `at` becomes a warning, W3 (1.2), and the shipped schema stops requiring it (area 4). |
+| `bundle-outside-symlinks` | yes | The walking commands refuse a link that leaves the bundle (1.3), and SwRS-OKFSCHEMA-CORE-010 covers them (area 6). |
+| `spec-example-warnings` | in part | Done here: the W12 message prints the source id (1.8). Remains: whether W7 should exempt `sources` and `verified` written as block lists, as the specification writes them; and W13 on a scope descriptor that holds a `/`, such as `dashboards/exec-revenue`. |
+| `vs-spec-page-gaps` | in part | Done here: the E5, E6 and E7 gaps vanish with the codes. Remains, in `okf-schema-vs-spec.md`: list E3 on a `log.md` with frontmatter as a stricter rule; quote "MUST NOT reject" (§4.1) where the page says "SHOULD NOT reject"; cite cross-linking as §6, not §5. |
 
 ## Decisions carried from `02-answers.md`
 
@@ -49,7 +65,12 @@ numbers (§) below are those of that text. The CR stacks on no other CR.
 | okf-03-Q14 Annex under `tiers/` | A: okfreq keeps its error, so a requirement that loses its frontmatter does not silently drop out of coverage. | 1.3. |
 | okf-03-Q15 Nested lists in `lint` and format | A: no flattening; the list keeps its structure under every key. | 1.9, areas 2, 3, 6 and 7. |
 | okf-03-Q16 Main replacement | "Let the agent decide at migration": when existing data is migrated, the migrating agent picks the main replacement, and the lint message gives it everything it needs to decide. `okfreq supersede OLD NEW [NEW...]` takes the first `NEW` as the main one by default, unless this specification finds a better reading. **It finds none:** the first `NEW` it is. | 1.7, 3. |
-| Confirmed proposals | The duplicate source id check is added as E8. New codes W19 to W23; E2, E6, E7 and E9 are retired. `generated` with no `at` is a warning in 0.3 bundles only. `superseded_by` without `status: deprecated` is a warning in every bundle. | 1.2, 1.7. |
+| okf-03-Q17 Link leaving the bundle | C: in `validate`, `list`, `index`, `backlinks` and `lint`, an error, like `show` and `trust` today. This CR closes `bundle-outside-symlinks` and updates SwRS-OKFSCHEMA-CORE-010. | 1.3, 6. |
+| okf-03-Q18 W3 beside W22 | A: W3 stays as it is. W22 reports only a missing `by` and an unreadable `at`, so a missing `at` is reported once. | 1.2. |
+| okf-03-Q19 What `lint` prints | A: every error, plus every warning `lint` did not fix: the same set as `validate`. | 1.8. |
+| okf-03-Q20 Unknown declared version | A: the 0.3 rules, plus one warning that the declared version is not known. | 1.1, 1.2. |
+| okf-03-Q21 JSON report version | A: okfreq's `format_version` becomes 3. `studio-import` lands after this CR and reads both `superseded_by` (one ID) and `replaced_by`. | 1.7, areas 2, 5 and 7. |
+| Confirmed proposals | The duplicate source id check is added as E8. New codes W19 to W23; E2, E6, E7 and E9 are retired. `generated` with no `at` is a warning; Q18 settles its code: W3, not W22. `superseded_by` without `status: deprecated` is a warning in every bundle. | 1.2, 1.7. |
 | General word | "No backward compatibility needed, you may renumber the codes; we are still experimental and may break with the past." | The constraint of Q2 gives way wherever it costs complexity. Codes change in 1.2; old forms are not kept in 1.7. |
 
 ## Current behavior (read in the code at `867ad5b`)
@@ -73,7 +94,13 @@ numbers (§) below are those of that text. The CR stacks on no other CR.
   day. A value it cannot parse gives "not stale", with warning W16.
 - **Bundle contents.** `collect_markdown_files` and `has_markdown_files`
   (`src/okf_schema/_internal/utils.py`) take every `*.md`, including names that
-  start with `.` and files reached through a link that leaves the bundle.
+  start with `.` and files reached through a link that leaves the bundle. So
+  `lint` can write outside the bundle. Only `show` and `trust` refuse such a path:
+  `_require_inside_bundle` (`src/okf_schema/api.py`) raises `FileNotFoundError`
+  with `Concept path is outside the bundle: PATH (bundle: BUNDLE)`.
+- **Provenance date.** W3 warns, in every bundle, when a concept has neither
+  `generated.at` nor the older `timestamp`. A `generated` with no `at` gives the
+  error E7 and W3 together.
 - **Supersession.** `superseded_by` is a list of IDs in the OKF-KB schemas
   `Finding`, `Experiment` and `Playbook`, and in okfreq requirements.
   `rewrite_superseded_links` (`src/okf_schema/api.py`, used by `okfkb update`)
@@ -82,8 +109,9 @@ numbers (§) below are those of that text. The CR stacks on no other CR.
 - **Supersession in okfreq.** `okfreq supersede OLD NEW [NEW...]` writes the list
   of IDs. `src/okf_schema/okfreq/core.py` reads it for the checks (required when
   superseded, forbidden otherwise, unknown ID, self, cycle), for `supersedes` (the
-  generated inverse), `graph`, `report` and `retire`. It also reads an older
-  single ID, with the information finding I2.
+  generated inverse), `graph`, `generate-report` and `retire`. It also reads an
+  older single ID, with the information finding I2. The JSON report has
+  `format_version` 2 and gives `superseded_by` as a list.
 - **Nested lists.** A list inside a list, under any key, gives the error E5 in
   `validate_concept` and `validate_markdown_files`. `okf-schema lint` and the API
   function `format_bundle` flatten it (`flatten_value` in
@@ -117,13 +145,14 @@ reads like the quoted value.
 | Declared version | Rules |
 |------------------|-------|
 | `"0.3"` | 0.3 |
-| Any other value that is not `"0.1"` or `"0.2"` | 0.3, best effort; never refused (§12) |
-| `"0.1"`, `"0.2"`, or none (no root `index.md`, no frontmatter, no key) | 0.3, with the three differences below |
+| Any other value, such as `"v0.2"`, `"0.2.1"`, `"1.0"` or a typo | 0.3, best effort, never refused (§12), plus the warning W24 |
+| `"0.1"`, `"0.2"`, or none (no root `index.md`, no frontmatter, no key, an empty value) | 0.3, with the three differences below |
 
 Below, "a 0.3 bundle" means the first two lines. The only differences for older
 bundles are:
 
-1. a path in `sources[].resource` is also tried from the bundle root (1.4, §12.1);
+1. a path in `sources[].resource` is also tried from the bundle root (1.4; §6.2
+   "Compatibility with v0.2" and §12.1);
 2. the other path fields are not checked (1.4);
 3. incomplete provenance gives no new warning (W22 and the unreadable dates of
    W21, see 1.2).
@@ -133,8 +162,15 @@ warnings, a lower trust tier or a different staleness; its version alone never
 gives an error. `okf-schema validate --strict` fails on warnings, and so does
 `okfkb validate` except for W19 (1.3), so such a bundle can start to fail there.
 
-`okf-schema validate-md` reads the version from `--bundle-root` when it is given.
-Without it, the files are treated as "none".
+**W24** is given once per bundle, on the root `index.md`. Its message gives the
+value found, the versions the tool knows (`"0.1"`, `"0.2"`, `"0.3"`), says that the
+0.3 rules were applied, and gives the line to write: `okf_version: "0.3"`, or the
+older version the bundle was written for. It is a warning like any other: it fails
+`validate --strict` and `okfkb validate`, and okfreq reports it with the other OKF
+findings of `okfreq validate`.
+
+`okf-schema validate-md` reads the version from `--bundle-root` when it is given,
+and gives W24 in the same way. Without it, the files are treated as "none".
 
 #### 1.2 Findings and codes
 
@@ -150,8 +186,10 @@ code. E2, E5, E6, E7 and E9 are retired and not reused.
 | E8, `sources` entry with no `resource` | **W20** | The entry is ignored. |
 | E8, duplicate source id (documented, not coded) | **E8** | Two `sources` entries of one file hold the same `id`: an error. |
 | E9, `verified` entry with no `by` or no `at` | **W21** | The event is ignored for the trust tier. In a 0.3 bundle, W21 also reports an `at` that cannot be read. |
-| E7, `generated` with no `at` | **W22** | In a 0.3 bundle only: `generated` with no `at`, with no `by`, or with an `at` that cannot be read. |
+| E7, `generated` with no `at` | **W3** | W3 does not change: in every bundle, it reports a concept with neither `generated.at` nor `timestamp`. It is now the only finding for a missing `at`. |
+| none | **W22** | In a 0.3 bundle only: `generated` with no `by`, or with an `at` that cannot be read. It never reports a missing `at`. |
 | none | **W23** | `superseded_by` is not used as OKF 0.3 defines it (1.7). |
+| none | **W24** | The declared version is not known (1.1). |
 
 null, `""` and `[]` count as an absent value in all these rules (§11.2).
 
@@ -160,7 +198,9 @@ The rules above live in one place, used by both `validate` and `validate-md`.
 A project's own JSON Schema can still require a key, or refuse a nested list, and
 give E4. The schemas we ship must not require `by` or `at` (area 4).
 
-#### 1.3 Files that are not concepts (§3.2)
+#### 1.3 Bundle contents (§3.2)
+
+**Files that are not concepts.**
 
 A `.md` file that is not reserved and has no frontmatter, or no `type`, is not a
 concept. It can be an annex, a `README.md` or an `AGENTS.md`.
@@ -187,15 +227,38 @@ What each strict command does with such a file:
   `id`. An annex of a requirements bundle goes outside `tiers/`. The message says
   both ways out: restore the requirement's frontmatter, or move the annex.
 
-`collect_markdown_files` and `has_markdown_files` also leave out (§3):
+**Dot names (§3.2, rule 4).** `collect_markdown_files` and `has_markdown_files`
+leave out any file or directory below the bundle root whose name starts with `.`.
+The test applies below the bundle root only, so a bundle kept in a folder whose
+own path holds a dot name still works.
 
-- any file or directory below the bundle root whose name starts with `.`;
-- any file whose real path is outside the bundle, symbolic links followed.
+**Links that leave the bundle (§3.2, rule 5).** `validate`, `list`, `index`,
+`backlinks` and `lint` refuse a bundle that holds a link to the outside, as `show`
+and `trust` refuse such a path today:
 
-The first test applies below the bundle root only, so a bundle kept in a folder
-whose own path holds a dot name still works.
+- The link is a Markdown file, or a directory, below the bundle root whose real
+  path is outside the bundle, links followed. A Windows junction counts. A
+  directory is refused whether or not it holds Markdown: looking would read
+  outside the bundle.
+- The command prints `Error: Concept path is outside the bundle: PATH (bundle:
+  BUNDLE)`, where `PATH` is the link as seen from the bundle root. The API raises
+  `FileNotFoundError` with the same text. The message also says what to do: copy
+  the content into the bundle, or remove the link.
+- The whole bundle is checked before anything else. The command prints no other
+  result, writes no file, and reads nothing outside the bundle.
+- The exit code is the one each command already gives for a bundle it cannot read:
+  1 for `validate` and `lint`, 2 for `list`, `index` and `backlinks`.
+- Dot names are left out first, so a link named `.venv`, or one below it, is not
+  seen. A link whose target is inside the bundle keeps working.
+- The check is in the shared walk, so every other command that uses it refuses
+  too: `stats`, the `graph` API, `okfkb update`, `validate` and the okfkb
+  navigation commands, with their usual exit code for an unreadable bundle.
+- `okfreq validate` and `okfreq lint` run the OKF checks on `tiers/`: they report
+  the refusal as one of their errors, not as a traceback. The way okfreq itself
+  loads `tiers/` does not change.
+- `validate-md` takes the files it is given and does not change.
 
-#### 1.4 Path fields (§6)
+#### 1.4 Path fields (§6.2)
 
 One resolver serves every path field:
 
@@ -203,8 +266,9 @@ One resolver serves every path field:
 - A value that starts with `/` resolves from the bundle root.
 - Any other path resolves from the directory of the file that holds it.
 - Percent-encoding is decoded and a `#fragment` is ignored.
-- A path that leaves the bundle, symbolic links followed, is external. The tool
-  never reads or tests it on disk and reports no missing file.
+- A path value that leaves the bundle, symbolic links followed, is external. The
+  tool never reads or tests it on disk and reports no missing file. This is about
+  a path written in a field; a link on disk that leaves the bundle is 1.3.
 
 W13 (a warning) reports a file that does not exist:
 
@@ -338,9 +402,12 @@ replaced_by: [SwRS-EXAMPLE-CORE-003]
   the bundle, the requirement itself, the same replacement twice, a cycle.
   `okfreq retire` refuses a requirement that either field names.
 - `supersedes`, the generated inverse, stays a list of IDs and covers both fields.
-- `okfreq graph` and `okfreq report` turn the path into the requirement's ID. They
-  give `superseded_by` as one ID and `replaced_by` as a list of IDs. The report
-  schema follows.
+- `okfreq graph` and `okfreq generate-report` turn the path into the requirement's
+  ID. They give `superseded_by` as one ID, `null` when there is none, and
+  `replaced_by` as a list of IDs.
+- The JSON report changes shape, so its `format_version` goes from 2 to 3, in every
+  coverage mode, and the report schema accepts 3 only. `studio-import` lands after
+  this CR and reads both fields.
 - The generated Links section shows both, under "Superseded by" and "Replaced by",
   and `--check-links` resolves the path. The `x-okf-link` resolutions that a
   projection accepts today (file stem, bundle-relative) do not cover a `/` path or
@@ -354,16 +421,24 @@ replaced_by: [SwRS-EXAMPLE-CORE-003]
 
 #### 1.8 What `lint` tells (okf-03-Q10)
 
-After its changes, `okf-schema lint` prints every finding about an OKF rule that
-it did not fix itself: E1, E3, E8, W5, W8 to W13, W16 and W18 to W23. They have
-the same code and text as in `validate`. `okfkb update` prints the same.
-`okfreq lint` already prints the findings of its validation.
+After its changes, `okf-schema lint` prints every error, and every warning it did
+not fix: the same set, with the same codes and text, as `okf-schema validate` run
+without options on the bundle it leaves. Schema errors (E4), broken links (W2),
+missing recommended fields (W1) and missing indexes (W4) are in it. `okfkb update`
+prints the same. `okfreq lint` already prints the findings of its validation.
 
-- Each of these messages names the file, the field, the value found, the rule, and
-  the exact change to make, with the YAML to write when there is one. An agent
-  needs neither the documentation nor the skill to act on it.
-- `--check` and `--diff` print them too. The exit codes do not change: `--check`
-  fails on a pending change and on W5 or W18, as today.
+- Each message names the file, the field, the value found, the rule, and the exact
+  change to make, with the YAML to write when there is one. Where a rule sets no
+  single change, as for a schema error or a broken link, it names the key or the
+  link and what the rule expects. An agent needs neither the documentation nor the
+  skill to act on it.
+- `lint` leaves `sources`, `verified` and `parameters` in block form (1.9), so it
+  can print W7 for one of them. W7 says today to run `lint`: for these keys its
+  text gives the inline form to write by hand instead. When W7 is given does not
+  change.
+- `--check` and `--diff` write nothing, so they print what `validate` reports on
+  the files as they are. The exit codes do not change, whatever is printed:
+  `--check` fails on a pending change and on W5 or W18, as today.
 - W10 names OKF 0.3 and lists the `human:`, `team:` and `process:` forms next to
   `<producer>/<version>`.
 - W12 prints the source id. Today it prints the literal text `{ref_id}`, because
@@ -415,18 +490,22 @@ regression test.
 ### 2. Human documentation
 
 - `docs/source/reference/validation-codes.md`: the new code table of 1.2, retired
-  codes with their successor, W10 to W13, W16, the trust tier and date rules, the
-  version table of 1.1, the standalone scope list, and the examples that use E1
-  and E2.
+  codes with their successor, W3 as the only code for a missing `generated.at`, W7,
+  W10 to W13, W16, the trust tier and date rules, the version table of 1.1 with
+  W24, the refusal of a link that leaves the bundle, the standalone scope list, and
+  the examples that use E1 and E2.
 - `docs/source/reference/okf-schema-vs-spec.md`: target 0.3, current upstream
-  address, the version policy, and each remaining difference with its reason:
-  path fields are not graph edges; the Attested Computation rules are not checked
-  yet; a duplicate source id is our own error; `replaced_by` is our extension. Any
-  text on flat lists (E5) goes, and so does "Flatten nested lists" in its list of
-  linter transformations.
+  address, the version policy, and the differences this CR creates or keeps on
+  purpose, with their reason: path fields are not graph edges; the Attested
+  Computation rules are not checked yet; a duplicate source id is our own error;
+  `replaced_by` is our extension; a link that leaves the bundle stops the command,
+  where the specification only says not to follow it. "Flatten nested lists" goes
+  from its list of linter transformations. The other gaps of this page stay with
+  `vs-spec-page-gaps` (see "Inbox items").
 - `docs/source/reference/cli.md`, `api.md`, `kb-commands.md`: what `lint` and
   `update` print, `stale: malformed`, `[STALE?]`, `stale_malformed`, link
-  rewriting, files that are not concepts, `lint` without flattening.
+  rewriting, files that are not concepts, `lint` without flattening, the refusal of
+  a link that leaves the bundle with its message and exit codes.
   `kb-commands.md` says today that `okfkb validate` equals
   `okf-schema validate --strict`: it now names the W19 exception, as does the help
   of the command.
@@ -438,8 +517,10 @@ regression test.
   field tables, and I2 goes. The text on copying property blocks into an existing
   `base.schema.yaml` gives the new types.
 - `docs/source/reference/okfreq-cli.md` and `okfreq-configuration.md`: what
-  `supersede` writes, with the first replacement as the main one, what `graph` and `report` give, no more I2, and where an
-  annex may live.
+  `supersede` writes, with the first replacement as the main one, what `graph` and
+  `generate-report` give, no more I2, and where an annex may live.
+- `docs/source/reference/okfreq-acceptance-paths.md`: "`format_version` is `2` in
+  every mode" becomes 3.
 - `docs/source/how-to/validate-standalone-files.md`: codes, version wording, the
   effect of `--bundle-root` on path fields.
 - `docs/source/how-to/lint-before-commit.md`: the line "Flattens nested lists"
@@ -469,9 +550,10 @@ regression test.
   `okfkb init --force`, which overwrites `index.md` and `log.md`, and says that
   `okfreq init --force` does not update the schemas.
 - `skills/okf-schema/SKILL.md`: target version, links to both files, the code
-  table, trust and staleness rules, version policy, the recommendation to move an
-  older bundle to 0.3 with the guide, and no more flattening of nested lists (the
-  linting summary, the `lint` row and example, the E5 row).
+  table, trust and staleness rules, version policy and W24, the recommendation to
+  move an older bundle to 0.3 with the guide, the full set of findings that `lint`
+  prints, the refusal of a link that leaves the bundle, and no more flattening of
+  nested lists (the linting summary, the `lint` row and example, the E5 row).
 - `skills/okfkb/SKILL.md`, `skills/okfkb/references/finding-quality.md`,
   `skills/okfkb-distill/SKILL.md`, `skills/okfkb-gardening/SKILL.md`,
   `skills/okfkb-record-findings/SKILL.md`: one path in `superseded_by`, the others
@@ -515,7 +597,9 @@ runs `init --force` itself, with the effects of today (see "Current behavior").
   moved to `"0.3"`, index texts about supersession refreshed.
 - `examples/okfreq-examples`: version moved to `"0.3"` and base schema refreshed,
   by its recipe. The supersession scenario of `showcase.py` and the `README.md`
-  show one path and `replaced_by`.
+  show one path and `replaced_by`, and its check of `format_version` expects 3. The
+  generated `dist/requirements-report.json` and `dist/requirements-report.schema.json`
+  follow.
 - `examples/ai-llm-knowledge-base` stays at 0.1, as a real case of an older bundle.
 - Generated outputs are refreshed with their recipes.
 
@@ -535,17 +619,24 @@ so their text can be edited.
   `generated.at`, an unreadable date, path resolution by declared version, the two
   cases of W23.
 - `SwRS-OKFSCHEMA-CORE-001` (validation): the version policy, with a 0.2 bundle and
-  an unknown version; files that are not concepts; nested lists accepted; the
-  remaining errors.
+  an unknown version that gives W24; files that are not concepts; nested lists
+  accepted; the remaining errors.
 - `SwRS-OKFSCHEMA-CORE-003` (formatting): unchanged values keep their bytes; a
-  nested list keeps its structure; `lint` prints what it cannot fix.
+  nested list keeps its structure; `lint` prints every error and every warning it
+  did not fix.
+- `SwRS-OKFSCHEMA-CORE-010` (stay inside the bundle): the rule now also covers
+  `validate`, `list`, `index`, `backlinks` and `lint`, in the description and the
+  normative text. One new scenario: a bundle that holds a link to the outside is
+  refused by each of them, nothing outside is read and nothing is written. The
+  "Known issue" that says these commands follow such links is removed, and the
+  verification notes name the new tests. Scenarios S1 to S3 stay.
 - `SwRS-OKFSCHEMA-CORE-004` (indexes and superseded links): the new link rewriting;
   files that are not concepts are not indexed.
 - `SwRS-OKFSCHEMA-CORE-002`, and the okfkb and okfreq requirements on `init`: new
   bundles declare 0.3.
 - The okfkb requirements on schemas, findings and validation: `replaced_by`, and
   W19 printed without failing `okfkb validate`.
-- `SwRS-OKFSCHEMA-CORE-005`, `-009`, `-010` and `SwRS-OKFSCHEMA-OKFREQ-014`:
+- `SwRS-OKFSCHEMA-CORE-005`, `-009`, `SwRS-OKFSCHEMA-OKFREQ-014` and `-015`:
   reviewed, and changed only where a statement is no longer true.
 - `SwRS-OKFSCHEMA-OKFREQ-012` (supersession): one path and `replaced_by`, the first
   replacement given to `supersede` being the main one. Its
@@ -553,7 +644,7 @@ so their text can be edited.
   error that gives the two fields to write.
 - `SwRS-OKFSCHEMA-OKFREQ-004` (graph and report), `-007` (every replacement in the
   `superseded_by` list) and `-011` (retire refuses a referenced requirement): both
-  fields.
+  fields. The report is version 3.
 - The okfreq requirement that covers loading `tiers/`: a `.md` with no frontmatter
   stays an error.
 - `requirements/tiers/log.md` gets one entry with the decisions. Titles, links and
@@ -565,7 +656,8 @@ Tests that pin `0.2` as the created version, the retired codes, or the old
 supersession form are updated, among them `tests/test_kb_scaffold.py`,
 `tests/test_skill_resources.py`, `tests/test_okf2_compliance.py`,
 `tests/test_validator.py`, `tests/test_api.py`, `tests/test_kb_cli.py`,
-`tests/test_okfreq.py` and `tests/test_examples.py`. The E5 cases of
+`tests/test_okfreq.py` and `tests/test_examples.py`.
+`tests/test_okfreq_acceptance_paths.py` expects `format_version` 3. The E5 cases of
 `tests/conftest.py`, `tests/test_edge_cases.py`, `tests/test_integration.py` and
 `tests/fixtures/bundle/invalid/e5-unflatten-list/` become cases of an accepted
 list. In `tests/test_formatter.py`, the tests of `flatten_value` go, and those that
@@ -582,6 +674,9 @@ expect a flattened list expect the same nesting instead. Bundles that declare
 - Converting users' bundles, or reading the old supersession forms, in okfkb and in
   okfreq.
 - Annexes under `tiers/` of a requirements bundle.
+- What remains of `spec-example-warnings` and `vs-spec-page-gaps` (see "Inbox
+  items").
+- The reader of the new report in `studio-import`.
 - Running a computation or an attester.
 - The items that §12.2 of the specification defers to a later version.
 - Commenting on a ticket, releasing, or publishing a new version.
@@ -596,19 +691,26 @@ Parametrized test. Each bundle holds one concept in `a/` with
 | Declared version | File exists at | Expected |
 |------------------|----------------|----------|
 | `"0.1"`, `"0.2"`, none | bundle root | no error, no W13 |
-| `"0.3"`, `"0.9"` (unknown) | bundle root | no error, one W13 that gives `/data/x.md` |
-| each of the five | directory of the concept | no error, no W13 |
-| each of the five | nowhere | no error, one W13 |
+| `"0.3"`, and the unknown `"1.0"`, `"v0.2"`, `"0.2.1"` | bundle root | no error, one W13 that gives `/data/x.md` |
+| each of the seven | directory of the concept | no error, no W13 |
+| each of the seven | nowhere | no error, one W13 |
 
-Two more cases run on the same five versions: a missing file in each other path
-field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and
-`"0.9"`, and nothing for the others.
+Two more cases run on the same seven versions: a missing file in each other path
+field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and the
+three unknown versions, and neither for the others.
+
+In every case, each unknown version gives exactly one W24, with its full text, and
+the other versions give none. The number `0.3`, not quoted, gives none. With W24 as
+the only finding, `validate` exits 0 and `validate --strict` exits 1.
 
 ### Other tests
 
 - **Codes:** one case per line of the table of 1.2, through `validate` and through
   `validate-md`, with the level and the exit code. A duplicate source id gives E8;
   the same id in two files does not.
+- **Provenance:** in a 0.2 and a 0.3 bundle, a `generated` with a `by` and no `at`
+  gives one W3 and no W22. In a 0.3 bundle, an `at` that cannot be read gives one
+  W22 and no W3.
 - **Not a concept:** a file with no frontmatter and one with no `type` give W19
   alone and exit code 0. They are absent from `list`, `search`, `graph`,
   `backlinks` and the indexes, and `lint` leaves their bytes unchanged. A concept
@@ -625,8 +727,15 @@ field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and
   `okf-schema lint --no-links` and `format_bundle`, an inline `[[a, b], c]` keeps
   its bytes under each of the three keys. Through `lint`, a block list that holds
   lists becomes inline and loads as the same value; a second run changes nothing.
-- **Contents:** a dot file, a dot directory, a bundle under a dot directory, and a
-  link that leaves the bundle (skipped only where the host cannot create one).
+- **Contents:** a dot file, a dot directory, and a bundle under a dot directory.
+- **Links that leave the bundle:** a linked Markdown file, and a linked directory,
+  whose target is outside. For `validate`, `list`, `index`, `backlinks` and `lint`,
+  through the CLI and the API: the message, the exit code of 1.3, no other result,
+  every file inside and outside the bundle byte-identical, and the target never
+  opened. A link to a target inside the bundle works; one under a dot directory is
+  not seen. `okfreq validate` reports the refusal with no traceback. A test is
+  skipped only where the host cannot create the link; on Windows the directory case
+  uses a junction, which needs no right.
 - **Paths:** `/` form, percent-encoded name, fragment, URL, scope descriptor. A
   path that leaves the bundle gives no finding, and a test proves the file system
   is not queried for it.
@@ -645,12 +754,20 @@ field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and
   the exact fields written, the first one in `superseded_by`; the same three in
   another order change the main one; a second call with one replacement removes
   `replaced_by`; the help and the output say which is the main one; a path in `/`
-  form and a relative one; each error of 1.7 on each field; `retire` refused for a requirement named by either field;
-  `supersedes`, the Links section, `graph` and `report` for three replacements; the
-  old list and the older single ID, with the full message; the result passes
-  `okf-schema validate` with no W23.
-- **Lint messages:** for each code listed in 1.8, a test reads the output of
-  `okf-schema lint` and checks the file, the field and the change to make.
+  form and a relative one; each error of 1.7 on each field; `retire` refused for a
+  requirement named by either field; `supersedes`, the Links section, `graph` and
+  `generate-report` for three replacements; the old list and the older single ID,
+  with the full message; the result passes `okf-schema validate` with no W23.
+- **Report version:** in each coverage mode, the JSON report has `format_version` 3
+  and validates against the schema written with it, for a requirement with no
+  replacement, with one and with three. The same report with 2 is refused.
+- **Lint output:** on a bundle that holds one case of every code `validate` can give
+  without options, `lint` prints the same errors and warnings as a `validate` run
+  just after it, and none that it fixed. `lint --check` prints the same as a
+  `validate` run just before it. The exit codes are those of 1.8.
+- **Lint messages:** for each of these codes, a test reads the output of
+  `okf-schema lint` and checks the file, the field and the change to make, or what
+  the rule expects. W7 on a block `sources` does not say to run `lint`.
 - **Choice of the main replacement:** on a list of three, the W23 text gives the
   title, description, state and fields of each item, and proposes none. Pasting
   the block of any of the three, the last one included, leaves no W23. An item
@@ -663,9 +780,12 @@ field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and
   --no-links` changes nothing.
 - **Index:** regeneration keeps `title`, `description`, `license` and an `x-` key.
 - **Worked example:** the `finance` bundle of Appendix A, used as a fixture and
-  read at a date from 2026-06-15 to 2026-12-31, gives: income-statement
+  read with a fixed clock, never the clock of the machine, gives: income-statement
   human-reviewed and fresh; revenue human-reviewed and fresh; profit
-  machine-confirmed and stale.
+  machine-confirmed and stale. The window goes from 2026-06-15T00:00Z up to, not
+  including, 2026-12-31T00:00Z. The test reads it at the first instant, at one in
+  the middle and one second before the end, and checks that the result is different
+  one second before the start and at 2026-12-31T00:00Z.
 
 ### Checks on shipped files
 
@@ -693,7 +813,10 @@ With the package built from the head and installed in a new environment:
    `okfkb validate` again: exit code 0, with W19 printed.
 2. On a bundle declaring 0.2 that 0.19.0 validates with no error, run
    `okf-schema validate`: exit code 0. Add a `notes.md` with no frontmatter and a
-   nested `log.md`: exit code 0, with one W19 and nothing about `log.md`.
+   nested `log.md`: exit code 0, with one W19 and nothing about `log.md`. Declare
+   `"v0.2"`: exit code 0, with one W24. Add a linked directory that points outside
+   the bundle and run `validate`, `list`, `index`, `backlinks` and `lint`: each one
+   refuses and names the link, and `git status` shows no change it made.
 3. On a concept with a `human:` event, run `okf-schema trust`: `human-reviewed`.
    Set `generated.at` to a later date: `unverified`. Set `stale_after: tomorrow`:
    `stale: malformed`.
@@ -701,10 +824,13 @@ With the package built from the head and installed in a new environment:
    Findings. Run `okf-schema lint`, pick one that is not the first, and apply the
    printed text with no other source. Run `okfkb update` and `okfkb validate`: exit
    code 0, and links to the old Finding point to the chosen one.
-5. In a committed copy of `requirements/`, add one Markdown link between two
-   concepts of an example and run `okf-schema lint` on that example; run
-   `okfreq update-coverage` on the requirements. `git diff` shows only the keys
-   that changed.
+5. Two separate copies, each committed in a repository of its own:
+   - (a) a copy of one example: add one Markdown link between two of its concepts
+     and run `okf-schema lint`;
+   - (b) a copy of this repository's `requirements/`, with the sources and tests it
+     scans: make one generated field out of date and run `okfreq update-coverage`.
+
+   In each, `git diff` shows only the keys that changed, and in (a) the added link.
 6. In the requirements bundle of step 1, create four requirements with `okfreq new`
    and run `okfreq supersede` on the first with the three others, then
    `okfreq lint` and `okfreq validate`: the first holds one path, to the first
@@ -723,5 +849,23 @@ With the package built from the head and installed in a new environment:
 
 ## Questions for the Chief of Staff
 
-None. okf-03-Q15 and Q16, open in the previous version, are answered and written
-above.
+Three details of okf-03-Q17 that the answer does not settle. The text above uses the
+recommended option of each.
+
+1. **A linked directory, `_schema/` included.** A project may share one `_schema/`
+   between bundles through a link. Is it refused too?
+   - A (recommended, written in 1.3): yes, every linked directory that leaves the
+     bundle is refused, with or without Markdown in it. A bundle is self-contained.
+   - B: yes, except `_schema/`, which stays readable through a link.
+2. **Exit code.** `show` and `trust` exit 2. `validate` and `lint` exit 1 today when
+   they cannot read a bundle; `list`, `index` and `backlinks` exit 2. Which code for
+   the refusal?
+   - A (recommended, written in 1.3): each command keeps its own code.
+   - B: 2 everywhere, as `show` and `trust`.
+3. **Commands the answer does not name.** The check sits in the walk that other
+   commands share. How far does it go?
+   - A (recommended, written in 1.3): `stats`, the `graph` API and the okfkb commands
+     refuse too, and okfreq reports the refusal found by its OKF checks; how okfreq
+     loads `tiers/` does not change.
+   - B: as A, and okfreq also refuses such a link when it loads `tiers/`.
+   - C: only the five commands named.

@@ -1,7 +1,8 @@
 # okfreq generate-report: one-page and multi-page HTML reports
 
-Short name: `studio-import`. Destination: running batch `batch-02`. The point marked **(question 1)**
-is open; the question is at the end.
+Short name: `studio-import`. Destination: running batch `batch-02`, after `okf-03`
+(`okf-0-3-compatibility-for-okf-schema-and`): this change starts from a `main` that contains it. No
+question is open.
 
 ## Goal
 
@@ -13,7 +14,8 @@ page is for a reader such as a quality auditor, who understands at once what the
 knowing `okfreq`. Any project that uses `okfreq` gets both from the installed Python package,
 without Node.
 
-Code read for this specification: okf-schema `main` at 867ad5b (0.19.0); OKF Studio at abe058dd.
+Code read for this specification: okf-schema `main` at 867ad5b (0.19.0), before `okf-03`; OKF Studio
+at abe058dd. What `okf-03` changes here is in "What exists today", from its specification.
 
 ## Decisions of the grill
 
@@ -37,6 +39,8 @@ Code read for this specification: okf-schema `main` at 867ad5b (0.19.0); OKF Stu
 | Q17 Defaults | `generate-report` with no option writes no HTML. The example's HTML reports are not checked in under `examples/okfreq-examples/dist/`; `showcase.py` proves the options. |
 | Q18 Folder contents | Files the new site does not generate stay; the command deletes nothing. The documentation tells the user to empty the folder first for a clean site. |
 | Q19 Retired requirements on the single page | Only active requirements are listed, with one sentence giving the number of retired ones. Coverage figures count the active ones only. |
+| Q20 Retired behaviours | Both HTML reports ignore retired behaviours when they decide a use case's state, so they may differ from the JSON and Markdown reports. |
+| Q21 After `okf-03` | `okf-03` moves the JSON report to `format_version` 3, with `superseded_by` as one ID and a new `replaced_by`. This change lands after it and reads both. |
 
 The answers have no Q7.
 
@@ -64,6 +68,15 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
 `dist/` beside the bundle. The data the Studio reads from its two files is already in memory:
 `report(root)` and `marker_scan(root)` in `src/okf_schema/okfreq/core.py`.
 
+`report(root)` decides a use case's tested state (`stakeholder_test_coverage`) from all the behaviours
+that derive from it, retired ones included.
+
+**After `okf-03`.** `report(root)` has `format_version` 3. For each requirement it gives
+`superseded_by`, the ID of the main replacement, and `replaced_by`, the list of the other
+replacements' IDs. Before, `superseded_by` was the list of them all. `supersedes`, the inverse, stays
+a list of IDs and covers both fields. A file that still holds a list in `superseded_by` is a
+validation error, and the list is no longer read.
+
 ## What changes
 
 ### 1. Command (`src/okf_schema/okfreq/cli.py`)
@@ -72,8 +85,8 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
   with each other and with the two existing options. When at least one output option is given, only
   what is asked for is written.
 - `Generated: …` also lists the single file and the site's `index.html`.
-- The existing options, their files, and `format_version` 2 do not change. With no option the
-  command writes the same three files as today, and no HTML (Q17).
+- The existing options and their files stay as `okf-03` leaves them, `format_version` 3 included.
+  With no option the command writes the same three files as before, and no HTML (Q17).
 - Both HTML reports are built whole in memory before either is written. A bundle that cannot be
   read gives the existing `RequirementError` message and a non-zero exit, and no HTML file is
   written or replaced.
@@ -96,6 +109,14 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
   from the project's configured lifecycle field. Every figure of both reports, percentages included,
   is counted from the active records of `report(root)`. Its `totals` and `scopes` are not used: they
   also count a retired requirement that has no marker exemption.
+- A use case's tested state is decided again for the two HTML reports, without its retired behaviours
+  (Q20). The rule is that of the project's coverage mode (table in section 5), applied to what the
+  `stakeholder_test_coverage` of its record holds once the retired behaviours are taken out of
+  `linked_swrs`. A use case whose behaviours are all retired has none left, so it is not tested. The
+  result is the one used everywhere in both reports: list, areas, figures. `report(root)` does not
+  change, so the JSON and Markdown reports keep their own state.
+- The replacements of a retired requirement are its `superseded_by` and its `replaced_by` together
+  (Q21), as `report(root)` gives them. The old list form gets no reading of its own here.
 - No new runtime dependency: no Node, no browser, no template engine.
 - Every text taken from a requirement, a path or the configuration is escaped, in HTML, in SVG and
   in the search data (a `</script>` in a title must not end a script).
@@ -146,14 +167,14 @@ and the date of the report, in this order:
    - each line of the list is one requirement, and a use case is followed by its behaviours;
    - "implemented" means that a source file names the requirement in a marker;
    - "tested" means that a test names it; it does not say that the test ran or passed;
-   - when a use case counts as tested, in plain words for the project's coverage mode;
+   - when a use case counts as tested, in plain words for the project's coverage mode, and that its
+     retired behaviours do not count;
    - what "exempt" and `n/a` mean.
 
 The states are words, never a colour alone: "yes" or "no", "exempt" for a requirement with a marker
 exemption, and `n/a` where `report(root)` computes none. A use case's implemented state is always
-`n/a`, since its behaviours are what is implemented; its tested state follows the rule of the
-project's coverage mode, as `stakeholder_test_coverage` does. Whether a retired behaviour can make it
-"no": **(question 1)**.
+`n/a`, since its behaviours are what is implemented. Its tested state is the one of section 2, so a
+retired behaviour, which the page does not list, never makes it "no" (Q20).
 
 The page leaves out scenarios, file lists, metro maps, use case diagrams, search, History and Play:
 they are in the site.
@@ -187,7 +208,9 @@ Structure, order, labels, figures, colours and fonts are those of the Studio at 
   and notes in source order) with Tested by and the "missing" tag, the exemption, Implemented in,
   Tested by, Known limits, Replaces, previous and next.
 - **Retired requirements** (`superseded`, `deprecated`, `archived`): never counted as active, shown
-  only with History on, with their replacements.
+  only with History on, with their replacements: "superseded by" names them all, the main one and
+  those of `replaced_by`, in ID order as in the Studio, each active one linked. "Replaces", on the
+  page of any of them, names the retired requirement.
 - **Search**: areas, use cases, behaviours and files; the Studio's ID rules (`block-14` finds
   BLOCK-014 and not BLOCK-140; a bare number matches the last part of an ID); ID matches first; 30
   results at most; arrows, Enter and Escape.
@@ -274,13 +297,20 @@ repository `linked-swrs-and-acceptance-paths`. As in the Studio, the path and sc
 the `scenarios:` a requirement declares and from the `scenario_markers` of `marker_scan(root)`.
 `report(root)` counts paths in the last mode only, so its path figures are not used. The figures read
 `n/a`, not zero, when no active requirement concerned declares a scenario. The mode decides only
-this:
+what follows, where "behaviours" are the active ones (Q20):
 
 | `strs_test_coverage_mode` | A use case counts as tested when | Its test markers that name no path |
 |---|---|---|
 | absent or `linked-swrs` (default) | it has behaviours and all are tested | listed under Tested by |
 | `linked-swrs-and-validation-test` | the same, and a test names the use case itself | listed under Tested by |
-| `linked-swrs-and-acceptance-paths` | its behaviours are all tested or exempt, and every path is accepted or waived | listed only when it declares no path, since they do not count otherwise |
+| `linked-swrs-and-acceptance-paths` | it has behaviours, all are tested or exempt, and every path is accepted or waived | listed only when it declares no path, since they do not count otherwise |
+
+**Retired behaviours and a use case's state (Q20).** The Studio shows the state of `report(root)`,
+which counts retired behaviours. The two HTML reports do not, so their "StRS covered" figure can be
+higher than the Studio's: on the Studio's own requirements at abe058dd, 7 of 102 active use cases
+instead of 2. Nothing changes for this repository, which has no retired requirement. The sentence
+under that figure says that retired behaviours do not count, beside the Studio's words on the
+coverage mode.
 
 ### 6. Source links (Q10)
 
@@ -302,11 +332,14 @@ is pushed.
   reports", gains the two options: output, failures, limits, and the two forms the site reads in a
   StRS (the citing bullets of Main paths, and the `### Use case diagram` section).
   It also says that files already in `DIR` are overwritten without a warning, that the others stay,
-  and that the user empties the folder first for a clean site (Q18).
-  `docs/source/tutorials/okfreq-traceability.md` shows the options once where it runs `generate-report`. `README.md` mentions HTML where it names the
-  generated reports, and so does the figure `docs/source/_static/okfreq-authored-generated.svg`.
+  and that the user empties the folder first for a clean site (Q18). It says why a use case can read
+  as tested in HTML and as missing in JSON and Markdown: HTML ignores retired behaviours (Q20).
+  `docs/source/tutorials/okfreq-traceability.md` shows the options once where it runs
+  `generate-report`. `README.md` mentions HTML where it names the generated reports, and so does the
+  figure `docs/source/_static/okfreq-authored-generated.svg`.
 - **Agent skills**: `skills/okfreq/references/operations.md` and
-  `skills/okfreq-gardening/SKILL.md`, where they run `generate-report`.
+  `skills/okfreq-gardening/SKILL.md`, where they run `generate-report`. The first also gives that
+  difference between the reports, so that an agent does not take it for a fault.
 - **Scaffold guidance**: the shipped
   `src/okf_schema/data/requirements/guidelines/requirements.guidelines.md` names the report options,
   so it gains the new ones. Then `just refresh-requirements-guideline`; the installed copy is never
@@ -335,7 +368,10 @@ is pushed.
 - Rewriting this repository's main paths so that they cite behaviours.
 - A check of Mermaid fences in `okfreq validate`.
 - An option that empties the site folder, or a warning about old files in it.
-- A change to what `report(root)` counts.
+- A change to what `report(root)` counts: the use case states of the JSON and Markdown reports stay as
+  they are (Q20).
+- The supersession format itself, `format_version` 3 and the migration of existing requirements: they
+  belong to `okf-03`.
 
 ## Evidence
 
@@ -353,7 +389,8 @@ example) reads that file at the head under test, not a copy.
    target and ends at a file, ids are unique in each page, nothing is loaded from the network, and
    no owner e-mail or absolute path appears. The single page refers to no other file.
 4. **Options**: each HTML option alone, both, and both with the JSON and Markdown options write
-   exactly the files asked for; no option writes the three files of today and no HTML. A second run
+   exactly the files asked for; no option writes the same three files as before and no HTML, with
+   `format_version` 3. A second run
    into the same `DIR`, after a requirement changed, replaces the pages without a message; a
    foreign file and the page of a requirement that is gone are still there, byte for byte, and
    nothing in the new site links to them. The tests of the existing options still pass.
@@ -367,13 +404,21 @@ example) reads that file at the head under test, not a copy.
 9. **Installed wheel**: `tests/test_acceptance_okfreq.py`, in the test of
    StRS-OKFSCHEMA-OKFREQ-001#S3, runs both options from the installed product on a project with a
    use case diagram. This proves that the stylesheet, the script, Mermaid and its licence ship.
-10. **Faithful to the Studio**, once at delivery: `--html-site` runs on the Studio's own
-    requirements at abe058dd, with the output written outside that repository. The figures, and the
-    text of the home page, one area, one use case with several paths and a diagram, and one
-    behaviour, are compared with the Studio's generated site. Each difference is listed, and is one
-    that this specification names.
-11. **In a browser**, once at delivery, opened from disk, on this repository's reports and the
-    Studio's, at a wide and a narrow width: navigation, Search, History, Play, maps with and without
+10. **Faithful to the Studio**, once at delivery, on a disposable clone of the Studio at abe058dd; its
+    repository is never written to.
+    - The Studio's 606 superseded requirements hold the old list in `superseded_by` (592 with one ID,
+      14 with several), which `okf-03` no longer reads. In the clone, and only there, they are put in
+      the new form first: one path, the other IDs in `replaced_by`, and the two properties in the
+      clone's base schema. Which one becomes the main one does not matter here, since both sites
+      name them all in ID order.
+    - The Studio's side of the comparison is its own generated site, built from the untouched
+      requirements with okf-schema 0.19.0, the version its lock file holds.
+    - The figures, and the text of the home page, one area, one use case with several paths and a
+      diagram, one behaviour, and one behaviour that replaces a retired one, are compared. Each
+      difference is listed, and is one that this specification names. "StRS covered" is one of them:
+      7 of 102, and 2 of 102 in the Studio (Q20).
+11. **In a browser**, once at delivery, opened from disk, on this repository's reports and those of
+    the clone of check 10, at a wide and a narrow width: navigation, Search, History, Play, maps with and without
     cited behaviours, a diagram, a diagram Mermaid refuses, and a reading without JavaScript. No
     browser dependency is added to the project. Screenshots show neither the user name nor the home
     folder.
@@ -384,31 +429,30 @@ example) reads that file at the head under test, not a copy.
     a use case, one whose use case is in another area, and retired requirements. No shipped
     requirement is retired, so a prepared bundle holds one of each retired lifecycle, one of them
     without a marker exemption: none has a line, the sentence gives their number, and every figure
-    of both reports is the same as without them, except the use cases' tested state, which follows
-    the answer to question 1. Once at delivery, pictures of the page at a wide and
-    a narrow width go with the delivery report, so that the user judges whether an auditor
-    understands it at once.
+    of both reports, the use cases' tested state included, is the same as without them; only the
+    counts of retired requirements differ. Once at delivery, pictures of the page at a wide and a
+    narrow width go with the delivery report, so that the user judges whether an auditor understands
+    it at once.
 13. **Other tiers**: a prepared bundle with a tier between StRS and SwRS, and one with a tier below
     SwRS, since no shipped requirement has another tier. Every active requirement has its page, is
     reached by links from the home page, and has its line in the single page; uncomputed states read
     `n/a`.
-14. `okfreq update-coverage --check`, `okfreq validate` and `okfreq lint --check` are clean on
+14. **Retired behaviours and replacements**, on prepared bundles, since no shipped requirement is
+    retired:
+    - in each coverage mode, a use case whose active behaviours meet the rule and which has an
+      untested retired one is tested in both HTML reports, while the JSON report of the same run
+      says `missing`; one whose behaviours are all retired is not tested;
+    - a requirement superseded by `okfreq supersede OLD NEW1 NEW2 NEW3`: the site names the three
+      replacements with their links, and the page of each one names the retired requirement under
+      "Replaces". The same with a single replacement and no `replaced_by`.
+15. `okfreq update-coverage --check`, `okfreq validate` and `okfreq lint --check` are clean on
     `requirements`, and `just preflight` passes with its 95% coverage threshold. The delivery report
     gives the size of the wheel before and after.
 
 Host: the content does not depend on it; paths in the pages are relative to the project or the
 repository, with `/`. The installed-product tests skip Windows, so checks 1 to 8, and the tests of
-checks 12 and 13, also run there, in the existing `cross-platform` CI job.
+checks 12 to 14, also run there, in the existing `cross-platform` CI job.
 
-## Question for the Chief of Staff
+## Questions for the Chief of Staff
 
-1. **Can a retired behaviour make an active use case "not tested"?** Q19 says that coverage figures
-   count active requirements only. But `report(root)` decides a use case's tested state from all the
-   behaviours that derive from it, retired ones included, and the Studio shows that state. On the
-   Studio's own requirements, 2 of 102 active use cases count as tested; 7 would if retired
-   behaviours were ignored. This repository has no retired requirement, so nothing changes here.
-   Recommended: ignore them in both HTML reports, in the single page's tested state and in the
-   site's "StRS covered" figure. Otherwise an auditor can read "no" on a use case whose listed
-   behaviours all say "yes", with nothing on the page to explain it. The cost: the two HTML reports
-   can then differ from the JSON and Markdown reports, which do not change, and from the Studio's
-   figure. The alternative is to show the state of `report(root)` as it is.
+None.
