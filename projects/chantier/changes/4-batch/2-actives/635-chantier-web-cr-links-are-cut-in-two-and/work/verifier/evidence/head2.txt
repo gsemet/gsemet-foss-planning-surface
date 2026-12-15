@@ -1,0 +1,50 @@
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gaeta\scoop\persist\uv\python\versions\cpython-3.15-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 167, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+pc HOME B CR-142 parents: ['A.x > list ws=nowrap', 'A.x > list ws=nowrap', 'A.x > list ws=nowrap', 'A.x > list ws=nowrap', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal']
+pc PANEL links: [['card card-clamp card-draft prc', '2-actives#17CR-149fixFix:', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)'], ['card card-clamp card-draft prc', '2-actives#16CR-1443Paymen', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)'], ['card card-clamp card-draft prc', '2-actives#15CR-1432Produc', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)'], ['card card-clamp card-draft prc', '2-actives#14CR-1421The ca', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)']]
+pc PANEL numbers: ['CR-142']
+pc OVERVIEW prlink: []
+pc copy text of first .nw: ['CR-144', 'CR-144']
+phone HOME B CR-142 parents: ['A.x > list ws=nowrap', 'A.x > list ws=nowrap', 'A.x > list ws=nowrap', 'A.x > list ws=nowrap', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal', 'SPAN. >  ws=normal']
+phone PANEL links: [['card card-clamp card-draft prc', '2-actives#17CR-149fixFix:', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)'], ['card card-clamp card-draft prc', '2-actives#16CR-1443Paymen', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)'], ['card card-clamp card-draft prc', '2-actives#15CR-1432Produc', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)'], ['card card-clamp card-draft prc', '2-actives#14CR-1421The ca', 'rgb(26, 28, 33)', 'rgb(255, 255, 255)']]
+phone PANEL numbers: ['CR-142']
+phone OVERVIEW prlink: []
+phone copy text of first .nw: ['CR-144', 'CR-144']
