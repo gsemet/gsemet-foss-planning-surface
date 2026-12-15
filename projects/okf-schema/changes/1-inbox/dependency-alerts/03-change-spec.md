@@ -1,144 +1,249 @@
-# chore(deps): update soupsieve and urllib3 in the lock file
+# chore(deps)!: drop Python 3.10 and 3.11, clear dependency alerts
 
-Code described: `origin/main` ced5465. Decisions: `02-answers.md` (dep-alerts-Q1, Q2).
+Code described: `origin/main` ced5465. Decisions: `02-answers.md` (dep-alerts-Q1 to Q4).
 Short name: `dep-alerts`. Destination: running batch batch-02.
-
-**Read first.** The update decided in Q1 closes 6 of the 9 alerts, not 9. The other 3, two of them
-high, stay open because no patched `soupsieve` runs on Python 3.10. Question 1 asks what to do
-about them; it needs an answer before this CR starts.
 
 ## Goal
 
-Clear the dependency alerts that GitHub reports on `main` by moving `soupsieve` and `urllib3` to
-newer versions in `uv.lock`.
+Close the 9 dependency alerts that GitHub reports on `main`. To do that, the project stops
+supporting Python 3.10 and 3.11, then updates `soupsieve` and `urllib3` in `uv.lock`.
 
-Users who install `okf-schema` are not affected by these alerts. Both packages come only from the
-`dev` group, through the documentation build:
+The two go together because the fixed `soupsieve` versions need Python 3.11.5 or later. While the
+project supports 3.10, the lock file must keep a vulnerable version for it, and 3 of the 9 alerts
+stay open.
 
-- `furo` → `beautifulsoup4` → `soupsieve`
-- `sphinx` → `requests` → `urllib3`
+What users see:
 
-GitHub labels all 9 alerts `runtime`. The dependency tree says otherwise: neither package appears
-in `uv tree --frozen --no-dev --universal`.
+- `okf-schema` needs Python 3.12 or later from the next release.
+- On Python 3.10 or 3.11, installers keep offering 0.19.0, the last release that supports them.
+- The alerts themselves never reached installed users. Both packages come only from the `dev`
+  group, for the documentation build (`furo` → `beautifulsoup4` → `soupsieve`, and `sphinx` →
+  `requests` → `urllib3`).
 
-## The alerts, and what the update does to each
+## Decisions
 
-Open alerts read on 2026-12-15. All are on `uv.lock`, which today holds `soupsieve` 2.8.4 and
-`urllib3` 2.7.0.
+| Answer | Decision | Where |
+|---|---|---|
+| Q1 | Update `soupsieve` and `urllib3` with `uv lock --upgrade-package`; preflight green; the 9 alerts close. | Section 2 |
+| Q2 | Only this fix: no new check. | Out of scope |
+| Q3 | Stop supporting Python 3.10 and 3.11; require 3.12 or later; one `soupsieve` version in the lock. | Sections 1 and 2 |
+| Q4 | One CR for both, naming every surface to change. | Sections 1 to 7 |
 
-| Alert | Package | Severity | Vulnerable versions | After the update |
-|---|---|---|---|---|
-| 1, GHSA-j934-xhv5-fg8f | soupsieve | moderate | < 2.9.0 | closes |
-| 2, GHSA-gjv8-xp57-g29c | soupsieve | moderate | < 2.9.0 | closes |
-| 3, GHSA-8988-9cw3-xx77 | urllib3 | high | >= 1.26.0, < 2.8.0 | closes |
-| 4, GHSA-vxq7-64xx-v4gw | urllib3 | high | >= 1.10.3, < 2.8.0 | closes |
-| 5, GHSA-gh4c-6fx4-qh6g | urllib3 | moderate | >= 2.6.2, < 2.8.0 | closes |
-| 7, GHSA-4j63-6c4x-wfg4 | soupsieve | moderate | <= 2.9.2 | closes |
-| 8, GHSA-mmhr-3c5m-f64f | soupsieve | high | < 4.0.0 | **stays open**, on 2.10 |
-| 9, GHSA-7g44-g9rc-x53w | soupsieve | moderate | >= 0.4, <= 2.10 | **stays open**, on 2.10 |
-| 10, GHSA-6655-6qjp-jx7x | soupsieve | high | <= 2.10 | **stays open**, on 2.10 |
+## The alerts
 
-Why three stay open: the project supports Python 3.10 (`requires-python = ">=3.10"`), and every
-`soupsieve` from 3.0.2 on requires Python 3.11.5 or later. The newest version for Python 3.10 is
-2.10. uv therefore locks two versions: 2.10 below Python 3.11.5, and 4.1.5 from 3.11.5 on. The
-2.10 entry keeps alerts 8, 9 and 10 open.
+Open alerts read on 2026-12-15, all on `uv.lock`. The target versions are `soupsieve` 4.1.5 and
+`urllib3` 2.8.1.
+
+| Alert | Package | Severity | Vulnerable versions |
+|---|---|---|---|
+| 1, GHSA-j934-xhv5-fg8f | soupsieve | moderate | < 2.9.0 |
+| 2, GHSA-gjv8-xp57-g29c | soupsieve | moderate | < 2.9.0 |
+| 3, GHSA-8988-9cw3-xx77 | urllib3 | high | >= 1.26.0, < 2.8.0 |
+| 4, GHSA-vxq7-64xx-v4gw | urllib3 | high | >= 1.10.3, < 2.8.0 |
+| 5, GHSA-gh4c-6fx4-qh6g | urllib3 | moderate | >= 2.6.2, < 2.8.0 |
+| 7, GHSA-4j63-6c4x-wfg4 | soupsieve | moderate | <= 2.9.2 |
+| 8, GHSA-mmhr-3c5m-f64f | soupsieve | high | < 4.0.0 |
+| 9, GHSA-7g44-g9rc-x53w | soupsieve | moderate | >= 0.4, <= 2.10 |
+| 10, GHSA-6655-6qjp-jx7x | soupsieve | high | <= 2.10 |
 
 ## What changes
 
-### `uv.lock`, and no other file (Q1)
+Sections 1 to 4 were tried on a disposable copy of ced5465 (Windows, Python 3.12.10, uv 0.13.6).
+With sections 1, 2 and the `datetime.UTC` rewrites of section 3, `just preflight` passed: 1584
+tests passed, 12 skipped, coverage 95.77%. After the fraction workaround was also removed, the two
+test files that cover it passed (218 tests).
 
-From the root of the CR's worktree:
+### 1. `pyproject.toml`
+
+- `requires-python = ">=3.12"`.
+- Remove the classifiers `Programming Language :: Python :: 3.10` and `:: 3.11`.
+- `[tool.ruff]`: `target-version = "py312"`.
+- `[tool.mypy]`: `python_version = "3.12"`.
+
+### 2. `uv.lock`
+
+After section 1, from the root of the CR's worktree:
 
 ```bash
 uv lock --upgrade-package soupsieve --upgrade-package urllib3
 ```
 
-Result of that command on a copy of ced5465, on 2026-12-15 with uv 0.13.6:
+Expected result:
 
-| Package | Before | After |
-|---|---|---|
-| `soupsieve`, Python below 3.11.5 | 2.8.4 | 2.10 |
-| `soupsieve`, Python 3.11.5 and later | 2.8.4 | 4.1.5 |
-| `urllib3` | 2.7.0 | 2.8.1 |
-
-- No other package changes version. uv also splits its Python 3.11 `resolution-markers` at 3.11.5
-  in several entries; that is expected.
-- The command takes the newest versions on the day it runs. Later ones are fine if `urllib3` is at
-  least 2.8.0 and `soupsieve` at least 2.10 below Python 3.11.5 and at least 4.0.0 above. The
+- `soupsieve` 2.8.4 becomes 4.1.5 and `urllib3` 2.7.0 becomes 2.8.1, one entry each. Newer versions
+  on the day are fine; `soupsieve` must be at least 4.0.0 and `urllib3` at least 2.8.0. The
   hand-back gives the versions obtained.
-- Do not edit `uv.lock` by hand, and do not use `just update`: that recipe deletes the lock file
-  and upgrades every package.
-- `just preflight` may rewrite generated files (`CHANGELOG.md`, examples, requirements). None of
-  that goes in this CR.
+- Entries that served only Python 3.10 or 3.11 disappear: `exceptiongroup`, `tomli`, and the older
+  duplicates of `docutils`, `markdown-it-py`, `myst-parser`, `rpds-py`, `sphinx`,
+  `sphinx-autodoc-typehints` and `sphinx-design`. Many wheel lines go too. This is expected.
+- No other package gets a new version.
 
-If the new versions make `just preflight` fail, stop and report it. Pinning another version or
-changing the documentation setup is not decided here.
+Do not edit `uv.lock` by hand, and do not use `just update`, which upgrades every package.
 
-### Prevention (Q2)
+### 3. Code and tests (`src/okf_schema/`, `tests/`)
 
-Only this fix. No new check, audit step, recipe or Dependabot configuration.
+With the `py312` target, ruff rule UP017 reports 13 uses of `timezone.utc`. Replace them with
+`datetime.UTC`, which `just style` does, in:
 
-### Commit and pull request description
+- `src/okf_schema/okfkb/finding.py`, `src/okf_schema/okfreq/core.py` and
+  `src/okf_schema/validator.py`;
+- `tests/test_okf03_rules.py` and `tests/test_okf2_compliance.py`.
 
-- The commit type is `chore(deps)`, as for the earlier `certifi` update, and the message follows
-  `.github/guidelines/git-commit-message.guidelines.md`.
-- The description says which alerts close, which stay open and why. It does not claim that all 9
-  close.
-- `AGENTS.md` asks for a review of the six product surfaces. All six are unaffected: the file
-  locks the development environment, no runtime dependency changes, and `uv.lock` is in neither
-  the wheel nor the sdist include lists of `pyproject.toml`. So no documentation, skill, scaffold,
-  requirement, example or test changes.
+**Run `just style` a second time.** The recipe formats before it fixes, so after one run
+`tests/test_okf2_compliance.py` is left badly formatted. Local preflight does not notice, but CI
+runs `just style-check` and would fail.
+
+In `_parse_instant` (`src/okf_schema/validator.py`), remove the workaround written for Python 3.10:
+the comment, the `_FRACTION_RE.sub(...)` line and the `_FRACTION_RE` constant. Python 3.12 reads any
+number of fractional digits by itself. On 660 date texts, with 0 to 10 digits and several offsets,
+results with and without the line were identical. The existing `fraction` and `past_fraction` test
+cases keep covering this. Leave the handling of `Z` and of offsets without a colon as it is.
+
+No command, message or output changes. The comment in `src/okf_schema/api.py` about "Python 3.12
+and older" is still true and stays.
+
+### 4. CI (`.github/workflows/ci.yml`)
+
+The `preflight` matrix becomes `["3.12", "3.13"]`. The `cross-platform` job already uses 3.12 and
+does not change, nor do `publish.yml`, `release-notes.yml` and `.readthedocs.yaml` (3.13).
+
+No branch setting needs a change: `main` requires no check by name.
+
+### 5. Human and contributor documentation
+
+| File | Change |
+|---|---|
+| `docs/source/installation.md` | State near the top that Python 3.12 or later is required, and that 0.19.0 is the last release for 3.10 and 3.11 |
+| `README.md`, installation section | State that Python 3.12 or later is required |
+| `docs/source/tutorials/okfkb-workflow.md`, line 53 | "Python 3.10+" becomes "Python 3.12+" |
+| `docs/source/tutorials/okfreq-traceability.md`, line 39 | The same |
+| `docs/source/how-to/validate-standalone-files.md`, lines 263 and 278 | `python-version: '3.12'` and `image: python:3.12`; with 3.10 these examples would install 0.19.0 |
+| `AGENTS.md`, lines 9, 130 and 172 | "3.10+" becomes "3.12+" |
+| `CONTRIBUTING.md`, line 55 | "3.10+" becomes "3.12+" |
+
+`.github/guidelines/python-module-documentation.guidelines.md` line 46 also says "Python 3.10+
+typing". It is not changed here: see question 1.
+
+### 6. Agent skills (`skills/`)
+
+Skills are used without this repository's documentation, so they must give the requirement
+themselves.
+
+- `okf-schema/SKILL.md`, `okfkb/SKILL.md` and `okfreq/SKILL.md`, section "Installation": state that
+  Python 3.12 or later is required.
+- `okfreq-setup/SKILL.md`, table "Fixed defaults", row "Install, Python project": add that
+  `okf-schema` needs Python 3.12 or later, and that in a project which still supports an older
+  Python, uv locks 0.19.0 for those versions beside the current release. A trial with a project on
+  `>=3.10` gave exactly that, so the requirements commands should run on 3.12 or later there.
+
+### 7. The other product surfaces
+
+`AGENTS.md` asks for a review of its six surfaces. The pull request gives this result:
+
+| Surface | Result |
+|---|---|
+| Human documentation | Changed, section 5 |
+| Standalone agent skills | Changed, section 6 |
+| Scaffold guidance, `src/okf_schema/data/` | Unaffected: nothing there names a Python version |
+| Own requirements, `requirements/` | Unaffected: no requirement states a Python version and no observable behavior changes. Past entries of `tiers/log.md` that name a Python version are history and stay |
+| Concrete examples, `examples/` | Unaffected: nothing there names a Python version |
+| Verification: tests, packaging, CI | Changed, sections 1 to 4; `justfile` does not change |
+
+`docs/source/explanation/project-feature-coverage.md` does not change: no feature is added or
+removed. The archives in `.github/changes/` are history and stay.
+
+### 8. Release notes: the commit message
+
+The release notes and `CHANGELOG.md` are built from the commits and the diff, so the breaking change
+must be announced in the commit that lands on `main`. It follows
+`.github/guidelines/git-commit-message.guidelines.md`, which asks for the `!`, a `BREAKING CHANGE:`
+section and migration steps. Subject: this specification's title. The section says, in lines of at
+most 79 characters:
+
+- Python 3.10 and 3.11 are no longer supported; Python 3.12 or later is required;
+- to migrate, install Python 3.12 or later, then reinstall, for example with
+  `uv tool install --python 3.12 --upgrade okf-schema`;
+- to stay on Python 3.10 or 3.11, pin `okf-schema==0.19.0`.
+
+`cz changelog` was tried with a commit of this form: the text appears under "BREAKING CHANGE" of the
+unreleased version. Do not edit `CHANGELOG.md` by hand, and leave its preflight regeneration out of
+the CR, as the previous change (ced5465) did.
+
+The `!` calls for a major version at the next release. This adds nothing new: ced5465, already on
+`main`, is a breaking change too.
+
+The pull request description lists the alerts expected to close after the merge, and the surface
+table of section 7.
+
+## Beside the other CRs of the batch
+
+Changes 107, 108 and 109 were specified while the project supported Python 3.10.
+
+- After each rebase, run check 2 again, since another CR may have added a mention of Python 3.10 or
+  3.11, and `just style-check`, since new code may use `timezone.utc`.
+- The specification of 109 expects CI on Python 3.10 to 3.13. Once this CR is below it in the stack,
+  CI runs on 3.12 and 3.13 only.
 
 ## Out of scope
 
-- `pyproject.toml`: no new constraint, marker or Python version, unless question 1 changes that.
-- Any other package in `uv.lock`.
-- Dismissing an alert on GitHub, unless question 1 asks for it.
-- A release: installed users get nothing from this change.
+- A new check, audit step, recipe or Dependabot configuration (Q2).
+- Upgrading any other package.
+- Adding Python 3.14 or later to CI or to the classifiers.
+- Rewriting code with other Python 3.12 features: only what ruff reports, and the workaround of
+  section 3.
+- Publishing a release.
 
 ## Evidence
 
-Checks 1 to 6 hold the hand-back. They read `uv.lock` at the pull request's head, `<head>`, in the
-CR's worktree.
+Checks 1 to 8 hold the hand-back. They read the files at the pull request's head, `<head>`.
 
-1. `git diff --name-status origin/main...<head>` prints one line: `M` and `uv.lock`.
-2. `uv lock --check` succeeds: the lock file matches `pyproject.toml`.
-3. `git show <head>:uv.lock` holds one `urllib3` entry and two `soupsieve` entries, at the minimum
-   versions given above. Compared with the base, no other `name` and `version` pair differs.
-4. `uv export --frozen --no-dev --no-emit-project --no-header` prints the same text at the base and
-   at `<head>`: the runtime dependencies are unchanged. Check that the base output is not empty.
-5. After `uv sync --all-groups`, the long gate `just preflight` passes. It ends with `just docs`,
-   the Sphinx build that uses both packages and treats warnings as errors.
-6. The pull request's CI is green. It covers both `soupsieve` versions:
+1. `git show <head>:pyproject.toml` has the four values of section 1, and
+   `git show <head>:.github/workflows/ci.yml` has the matrix `["3.12", "3.13"]`.
+2. No mention of the old versions is left by mistake:
 
-   | CI job | `soupsieve` installed |
-   |---|---|
-   | `preflight` on Python 3.10 | 2.10 |
-   | `preflight` on Python 3.11, 3.12 and 3.13 | 4.1.5 |
-   | `cross-platform` on macOS and Windows, Python 3.12 | 4.1.5 |
+   ```bash
+   git grep -nE "3\.1[01]([^0-9]|$)|py31[01]" <head> -- . ':!uv.lock' ':!CHANGELOG.md' ':!.github/changes'
+   ```
 
-   The versions are in each job's "Sync dependencies" log. One local run covers one Python version
-   only, so CI is what proves the other.
+   Each line printed is either the new text about 0.19.0 and older Pythons, the guideline of
+   question 1, or unrelated to Python versions. The hand-back lists them.
+3. `uv lock --check` succeeds. `git show <head>:uv.lock` has `requires-python = ">=3.12"`, one
+   `soupsieve` entry at 4.0.0 or later and one `urllib3` entry at 2.8.0 or later. Compared with the
+   base, those two are the only new `name` and `version` pairs.
+4. `just style-check` passes on a clean checkout of `<head>`, and `just preflight` passes after
+   `uv sync --all-groups`. Preflight ends with the documentation build, which uses both updated
+   packages and treats warnings as errors.
+5. `uv build --wheel`, then read the wheel's `METADATA`: `Requires-Python: >=3.12`, and no
+   classifier for 3.10 or 3.11.
+6. That wheel installs in a Python 3.12 environment, where `okf-schema --version` runs. In a
+   Python 3.11 environment `uv pip install <wheel>` refuses it, and the message names
+   `Python>=3.12`.
+7. `cz changelog --dry-run`, run on the CR's commit, shows the Python change under "BREAKING CHANGE".
+8. The pull request's CI is green, with exactly these preflight jobs:
+
+   | Job | System | Python |
+   |---|---|---|
+   | `preflight` | Ubuntu | 3.12 |
+   | `preflight` | Ubuntu | 3.13 |
+   | `cross-platform` | macOS | 3.12 |
+   | `cross-platform` | Windows | 3.12 |
+
+   Only CI proves Ubuntu, macOS and Python 3.13 when the local run is on another pair.
 
 After the merge, once GitHub has read the new lock file:
 
-7. `gh api "repos/gsemet/okf-schema/dependabot/alerts?state=open" --jq '.[].number'` no longer
-   lists 1, 2, 3, 4, 5 and 7. With the change as written, it still lists 8, 9 and 10.
-
-Check 7 cannot hold the hand-back: alerts are computed on the default branch.
+9. `gh api "repos/gsemet/okf-schema/dependabot/alerts?state=open" --jq '.[].number'` lists none of
+   1, 2, 3, 4, 5, 7, 8, 9 and 10. This cannot hold the hand-back, because GitHub computes alerts on
+   the default branch. An alert with another number is new and is reported, not fixed here.
 
 ## Questions for the Chief of Staff
 
-1. **What should happen to alerts 8, 9 and 10?** Q1 expected all 9 to close, and the agreed
-   command cannot do it while the documentation tools are locked for Python 3.10.
-   - **A (recommended): merge the update as written and leave the three alerts open.** They
-     concern only the documentation build on Python below 3.11.5, which processes this
-     repository's own pages. Nothing else changes.
-   - **B: A, then dismiss the three alerts on GitHub**, with that reason. The list is empty, but
-     someone has to do it by hand, with the user's yes.
-   - **C: install `furo` only from Python 3.11.5 on**, with a marker in the `dev` group of
-     `pyproject.toml`. Tested on a copy: `soupsieve` is then locked at 4.1.5 alone, outside the
-     vulnerable range of all 9 alerts. But `docs/source/conf.py` uses the `furo` theme, so
-     `just docs`, and with it `just preflight`, could no longer run as it is on Python 3.10. The
-     CI job for 3.10 would need a change too.
-   - **D: drop Python 3.10 support.** This affects users, so it would be a CR of its own.
+1. **Should the shared Python guideline also say 3.12?**
+   `.github/guidelines/python-module-documentation.guidelines.md` is a copy from
+   `gsemet/ai-guidelines-registry`, where it also says "Python 3.10+ typing".
+   `guidelines.lock.json` records its checksum, and `just update-guidelines` would overwrite a local
+   edit.
+   - **A (recommended, and what this specification assumes): leave it.** The typing style it asks
+     for is still right on Python 3.12.
+   - **B: change it in the registry**, then update the copy here. That is a change in another
+     repository, so a CR of its own.
