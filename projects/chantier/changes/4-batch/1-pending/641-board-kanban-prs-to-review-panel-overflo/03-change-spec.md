@@ -204,6 +204,8 @@ At the PR's head, on a fictional demo batch with several PRs to review and sever
 
 ## Questions for the Chief of Staff
 
+All five were answered by the user on 2026-12-15, each as the recommended reading below (see `02-answers.md`): none is open.
+
 1. **How tall may the block be?** Q2 fixes a cap, not its value. Recommended: 40 % of the window's
    height wherever the block is above or below a view. Beside a view (wide page), recommended: the
    view's height on the Kanban, Timeline and Gantt, as today, and the window's height on the Graph and

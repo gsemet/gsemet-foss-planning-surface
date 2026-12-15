@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "Explorer and advisor roles; retro keeps AGENTS.md and cards lean",
+  "summary": "Ship an explorer role (tiny model, shared) and an advisor role (strong models, read-only) on three hosts, plus a retro duty to keep AGENTS.md, guidelines and custom cards lean, the critic weighing constraints against loaded context. No profile, no systemic review shipped.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "c5fb49072173fc8972945f9dfb487f086ea8bb945b02bd0573d3dc01f60dca05",
+    "02-answers.md": "0db9864d5cc78e2da4ce8509370e3cdafc38aed51976aa24bcb65b4dc1e32a59",
+    "intake/request.md": "a59ec63f2a3313134742c19d7b3f9806345fe5866c59458ffbf913038c3da1be"
+  },
+  "summarized": "2026-12-15T22:20:46Z"
+}

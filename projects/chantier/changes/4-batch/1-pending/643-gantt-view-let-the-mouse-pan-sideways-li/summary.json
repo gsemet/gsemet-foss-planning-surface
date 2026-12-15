@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Gantt: mouse drag pans sideways like the Timeline",
+  "summary": "Specified: reproduce why a mouse drag does not pan the Gantt (shared pan code works on the running board), then fix so it drags wherever the Timeline does, with a test. Destination: batch-36. Overlap: CR-641 on pan.js.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "625e2d0f1dab0b1b29c58d995b3dfd55dba5d8fd3a32dac186c540d8d9c08c3b",
+    "02-answers.md": "278b6d5810e96fc72963601a1a9a5c5b0241c4e4bc79fea2aad357681e3bd7b6",
+    "03-change-spec.md": "4b88b48d72f024898cc20095db74acfdd0bc5d391cde49620b2d721492811529",
+    "intake/request.md": "c198d477195d5d7f1488675f60bfd136e30b23bd347a9ecfa8b9c25fd7cd20d0"
+  },
+  "summarized": "2026-12-15T22:21:34Z"
+}

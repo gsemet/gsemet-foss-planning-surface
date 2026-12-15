@@ -29,3 +29,5 @@ Short name: `systemic-review`
 23. systemic-review-Q23: **The three-axis profile is dropped.** 2026-12-15, the user: the team profile (precision, time, cost; economical, balanced, fast) is abandoned. Nothing of it is shipped in chantier: no `chantier.yaml` key, and the retro critic weighs each added constraint against the context it loads, with no profile. The special skill of chantier's own project may keep a profile of its own, outside the plugin. This supersedes Q4, Q6, Q14 and, with Q21, Q19.
 
 Grill resumed 2026-12-15 after Q21; Q23 closes the open question. Next: restatement and destination.
+
+Destination: back to the backlog (P2, the user's word 2026-12-15: "met la en P2 pour plus tard"). Not batch-36; the grill is closed on Q23 and 01-intent.md is written.

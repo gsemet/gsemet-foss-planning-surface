@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "title": "Board: PRs-to-review block fixed and capped; kanban zoom and compact",
-  "summary": "Draft PRs go inside the PRs-to-review item; the block is capped in height at every width and scrolls inside. The Batch kanban gains zoom and a compact-cards toggle, both remembered per browser; its pan is checked. Specified, 5 open questions.",
+  "summary": "Specified, all 5 questions answered: PR block capped (40 % of window; view height beside), drafts inside, Home/overview lists capped; kanban zoom 50-150 %, pinch, compact card with state icon, remembered. Ready for Coder.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "51120366db65dc7ac651607f9c45fe0418dca589d5066317772c3ddf2a637e38",
-    "02-answers.md": "07857be70a2d9401f44a1fea7405cb87368714efb85b0e7dcbaeeef9c7341239",
-    "03-change-spec.md": "a2bb5df8f662fc1ac68b7112c73773d40673e9034e37dc4ed54317dd4ea84752",
+    "02-answers.md": "54cc2d353e74a49b740e5c9bc3e633d643d24e1b9388c2d2302d4bc77e04b558",
+    "03-change-spec.md": "bc8f34965172114a7d25a4033686fdb72e79335aacbacac576b496a4a5501e08",
     "intake/request.md": "1314c22f319e0a862a8db55978c40369807754dce0468378b7d3518c4243eca2"
   },
-  "summarized": "2026-12-15T21:55:12Z"
+  "summarized": "2026-12-15T22:22:25Z"
 }
