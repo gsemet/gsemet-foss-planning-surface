@@ -61,3 +61,9 @@ Grilled with the user in French, 2026-12-15. Answers recorded in English.
 - To add later only if the use asks for it.
 
 Destination: running batch batch-36.
+
+Chief of Staff's decisions on the spec's four open questions (the user was not asked; the writer's proposals kept; the user may flip any of them), 2026-12-15. They replace the spec's "Questions for the Chief of Staff":
+- Q9: the menu entry is "Batches" (fr "Batchs").
+- Q10: the wheel, the keyboard and a finger scroll suspend a column's centring, as a drag does; the per-column "Recentre" button brings it back.
+- Q11: light screenshots only (the board has no dark theme).
+- Q12: the second open batch for the pictures lives in the capture script's own copy of the demo, for this page only; the published demo and the existing pictures do not change.

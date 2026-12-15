@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "title": "Web: Batches page, one graph column per running batch",
-  "summary": "Grilled; destination batch-36. New All-projects page under Notifications: one column per running or paused batch, graph only, centred on CRs in progress, vertical and horizontal mouse pan. Spec-writer to start.",
+  "summary": "New All-projects page under Notifications: one graph column per running or paused batch, centred on its CRs in progress, moved by mouse both ways. Specified; four questions open (name, what suspends centring, dark pictures, demo batch).",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
     "01-intent.md": "a296b6bd82391a5047855d429ba261a106fd3cce87adc46809027fa93c957b17",
     "02-answers.md": "3f17162f2261a4bebe9ce4c2688a99c52829b9d1edfecbe13a1ab7a15c634182",
+    "03-change-spec.md": "d2d2dbf6a12e3327fae15c3dc5278bcc2d6d5f474f2102dbbe5c95138eae89e2",
     "intake/request.md": "3916ea7d0349081db61805a8ae2b37483939e5a034198d5d9d056a3b7bbac424"
   },
-  "summarized": "2026-12-15T22:26:18Z"
+  "summarized": "2026-12-15T22:30:20Z"
 }
