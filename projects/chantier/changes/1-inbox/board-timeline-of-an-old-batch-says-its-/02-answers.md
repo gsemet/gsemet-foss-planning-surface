@@ -13,3 +13,10 @@ Answer: no. Old batches show what their record holds; no rewrite of published re
 ## Q4 Restatement and destination (2026-12-15)
 Restated and confirmed: (1) at close, the batch record keeps per CR its state periods, dated rounds and end (record change); (2) Timeline, Gantt and time cards of a closed batch draw them as live; (3) an old batch shows what its record holds (one bar per CR for batches 30-35, opened/closed only before, nothing before 17) with an explicit reason for what is missing, never a blank view; (4) no catch-up of batches 17-35. Out of scope: the Kanban tab and the PR panel. Overlap: `views/batch.js` (CR-634, kanban PR panel); `board/times.py` is this CR's alone.
 Destination: the running batch (batch-36).
+
+Q5 (schema): the batch record's `schema` does NOT go from 1 to 2. The times are added and the schema stays at 1, as was done for `shipped` and `ended`, so no running board turns read-only. User's answer "B, pas de changement de schéma", 2026-12-15. This replaces any reading of Q1 that names a schema bump.
+
+Q6 (detail kept): the closed Timeline leaves out the gates, the stack and QA drivers and the pauses; a line above the view says what is not kept. The Chief of Staff kept the spec-writer's recommendation; the user was told and did not object, 2026-12-15.
+
+Q7 (CR with an end but no start): draw the end mark alone, with "Start not recorded". Same status as Q6.
+Spec critic: runs (changes the closed batch record's format, costly if wrong).

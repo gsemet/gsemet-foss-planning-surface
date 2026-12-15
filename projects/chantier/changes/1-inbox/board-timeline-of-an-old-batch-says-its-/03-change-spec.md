@@ -24,10 +24,15 @@ From `02-answers.md`, all dated 2026-12-15:
 
 | # | Decision | Where |
 |---|---|---|
-| Q1 | At close, the record keeps a compact version per CR: its state periods, its dated rounds and its end, enough to draw the Timeline, Gantt and time cards almost as live. The record's `schema` changes. | Parts 1 and 2 |
+| Q1 | At close, the record keeps a compact version per CR: its state periods, its dated rounds and its end, enough to draw the Timeline, Gantt and time cards almost as live. | Parts 1 and 2 |
 | Q2 | An old closed batch draws what its record holds, with an explicit reason for what is missing. Never a blank view. | Part 3 |
 | Q3 | No catch-up of batches 17 to 35: no published record is rewritten, the forge is not read. | Part 3, Out of scope |
 | Q4 | The three points above confirmed. The Kanban tab and the PR panel are out of scope. Destination: batch-36. | Out of scope |
+| Q5 | The times are added to the record and its `schema` stays at 1, as was done for `shipped` and `ended`, so no running board turns read-only. | Part 1 |
+| Q6 | The closed Timeline leaves out the gates, the stack and QA drivers and the pauses; a line above the view says what is not kept. | Part 2 |
+| Q7 | A CR with an end but no start: the end mark alone, with "Start not recorded". | Part 3 |
+
+Q5 is the user's answer and replaces the `schema` change named in Q1. Q6 and Q7 are the Chief of Staff's choices; the user was told and did not object. Q7 is the exception to the "one bar per CR" of Q2 for batches 30 to 35.
 
 Q3 replaces the "rebuilt where possible" of `intake/request.md`.
 
@@ -56,7 +61,7 @@ Q3 replaces the "rebuilt where possible" of `intake/request.md`.
 
 **Writing.** `cr_entry` in `history.py` adds `times`. It already receives the events before `close` deletes them, so the order of `close` does not change.
 
-**Schema.** `SCHEMA` in `core/batch_records.py` goes from 1 to 2 (question 1). Records at 1 are read as before and are never rewritten. `open` writes the same number in a new batch's record. The `SCHEMA` of the STATUS files is a different one and does not change.
+**Schema.** `SCHEMA` in `core/batch_records.py` stays at 1 (Q5). A board still running an older build reads the new record, ignores `times` and stays writable. Published records are never rewritten.
 
 **Size.** On a 30-CR copy of batch-33 (1,679 events), the live times of all CRs take about 25 KB as indented JSON. Today's records go up to 38 KB.
 
@@ -80,7 +85,7 @@ Q3 replaces the "rebuilt where possible" of `intake/request.md`.
 - after a run, the dashed wait carries the result given by the next state: blocked, or ready for `draft`, `ready` and `findings`;
 - the lane ends with the badge of how the CR ended.
 
-The record does not keep the gate and review steps, the Investigator, an earlier Verifier run, the stack driver's and QA drivers' lanes, or the batch's pauses. A Driver restarted without a hand-back shows as one run, and a long pause is not folded. One line above the view says so: "Drawn from the batch's record: gates, the stack and QA drivers and pauses are not kept." (question 2)
+The record does not keep the gate and review steps, the Investigator, an earlier Verifier run, the stack driver's and QA drivers' lanes, or the batch's pauses. A Driver restarted without a hand-back shows as one run, and a long pause is not folded. One line above the view says so: "Drawn from the batch's record: gates, the stack and QA drivers and pauses are not kept." (Q6)
 
 **Time cards.** The same card as live: each round's stamped lines, the verifier and its verdict, the PR, the cost, and the stamp of how the CR ended.
 
@@ -101,7 +106,7 @@ The level is decided from the keys present, CR by CR, never from the batch's num
 | The record has | Timeline and Gantt | Reason shown above the view |
 |---|---|---|
 | `shipped` and `ended` | one bar per CR, from its PR's opening to its end, with the end mark | "This batch was closed before chantier kept its CRs' times. Each bar runs from the PR's opening to the CR's end; the work before the PR and the rounds' times are not recorded." |
-| `ended` only | the end mark alone, with no bar (question 3) | the same line; the mark's tooltip adds "Start not recorded" |
+| `ended` only | the end mark alone, with no bar (Q7) | the same line; the mark's tooltip adds "Start not recorded" |
 | only the batch's `opened` and `closed` | one bar for the whole batch, with both dates | "This batch's record keeps only when it opened and closed. Its CRs' times were not recorded." |
 | no time | no drawing | "This batch was closed before chantier recorded any time. The Graph tab shows its CRs." |
 
@@ -114,7 +119,7 @@ The level is decided from the keys present, CR by CR, never from the batch's num
 
 - `docs/web-board.md`: the Timeline, Gantt, Time cards and closed-batch paragraphs, which say that a closed batch shows only a note.
 - `docs/planning-folder.md`: what the batch record holds.
-- `docs/server-api.md`: the record's number and `times`, where it describes them.
+- `docs/server-api.md`: `times`, where it describes a closed batch's record.
 - `clients/web/DESIGN.md`: read first, then corrected in "The Batch Timeline", "The Batch Gantt" and "The Batch views" (closed batches).
 - The comments in `js/views/batch.js` that say a record keeps no events.
 
@@ -138,7 +143,7 @@ Tests, few and parametrized, reading the shipped files at the head under test:
 1. **Same times live and closed.** From one prepared batch, the `times` written by `close` equal the live board's values for each CR. Cases: merged after several rounds, blocked then resumed, dropped before its start, done with no PR, study with a PR.
 2. **Known and unknown.** A CR never taken has empty lists; a batch with no event has no `times` key.
 3. **Nothing private.** `times` has exactly the keys listed in part 1.
-4. **Schema.** A new record carries 2; a record at 1 is read with no "newer data" finding; a record at 3 still raises it. Closing a batch leaves the older records byte for byte the same.
+4. **Schema.** A record written with `times` carries `schema` 1 and is read with no "newer data" finding. Closing a batch leaves the older records byte for byte the same.
 5. **The views' input.** For each level of parts 2 and 3, and for a record that mixes levels, the model gives the expected lanes, bars, end instant and reason, and never an empty result.
 6. `tests/test_board_timeline_web.py` asserts today's note for a closed batch: that assertion is replaced. The live cases of the Timeline, Gantt and History tests pass unchanged.
 
@@ -154,8 +159,4 @@ Gates: `just check` green on Linux, macOS and Windows; `just scenario (ubuntu-la
 
 ## Questions for the Chief of Staff
 
-The specification is written with the recommended choice of each.
-
-1. **Does the record's number go to 2?** Recommended: yes, as Q1 names the `schema`. The cost: a board still running an older build becomes read-only, with its banner, once it reads a record at 2, until it is restarted. That happens at the first batch opened or closed with this change. The alternative is to add `times` and stay at 1, as was done for `shipped` and `ended`; an older board would then ignore the new key.
-2. **Is the Timeline complete enough without gates, the stack and QA drivers, and pauses?** Recommended: yes, as Q1 lists only periods, rounds and end. Keeping the live Timeline's full data would make it identical to live, for about 63 KB more on the same 30-CR copy of batch-33, against 25 KB for the compact version. It cannot be added later for batches closed in between.
-3. **How is an old CR with an end but no PR time drawn?** Q2 says one bar per CR for batches 30 to 35, but these 20 CRs have no start. Recommended: the end mark alone, with "Start not recorded". A bar from the batch's opening would show a duration nobody recorded.
+None. Q5, Q6 and Q7 answered the three of the first version.
