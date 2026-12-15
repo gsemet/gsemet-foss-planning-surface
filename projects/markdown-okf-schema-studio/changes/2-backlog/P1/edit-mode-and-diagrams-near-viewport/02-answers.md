@@ -24,3 +24,18 @@ Chief of Staff, routine gaps, 2026-12-15:
 - Machine time for the campaign is the owner's to give: the Driver asks through the Chief of Staff.
 
 Batch: none yet. It waits in the P1 backlog until part A has merged.
+
+## Spec critic corrections, decided by the Chief of Staff (routine, recommended), 2026-12-15
+
+1. Step 6: profile `comment` on `diagrams` first (as 7.1 does for the toggle); the change and its margin follow what the profile names. The campaign waits for all diagrams before clicking Comment, so the pause cannot show in `buttonToBox` as measured today.
+2. Blank-line blocks take room: they are placed for the whole page at the toggle; only handles that take no room (table and list handles, insert points) are built near the viewport.
+3. Step 7.2 names the cause of `blockOpen` from a `--profile` of `type` on the baseline before any change (the open path calls none of the four page-wide refreshes), or cites the code that does the page-wide work.
+4. Split: this CR delivers the diagnosis of the 14 to 32 s toggle and the failing test; the fix is its own CR, filed with the profile.
+5. Give the whole `--profile` command and its launch count, the condition that makes `type` profiled, and the outcome when the profile launch stays under 1000 ms.
+6. Outcome wording: "with edit mode off, no handle is visible, focusable or exported"; requirements: "every requirement marked in the six files of 7.2".
+7. Add a `diagrams` row to the targets table: `buttonToBox` 325 to 163, `firstContent` 1631 to 2000.
+8. The 30 % margin of step 7.2 applies to each journey that missed its target in the "before" run; the other falls under the 10 % rule.
+9. "Draw every diagram in the end" is the owner's decision recorded in section 2 (from #706); `complete` must not rise by more than 10 %; an open editor or compose box alone does not hold the pause.
+10. Section 6 copies part A's order rule (never at the same time as CR-101 and the `rewrite-requirement-texts-*` items).
+11. Add: a follow-up change request is filed for each target of this part still missed.
+12. A launch whose `loadBefore` in `report.json` is 20 % or more does not count and is repeated.

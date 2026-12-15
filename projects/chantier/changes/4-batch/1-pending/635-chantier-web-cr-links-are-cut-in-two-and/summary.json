@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Web board links take the theme colour, numbers stay whole",
+  "summary": "Specified, for batch-36. Every link of the web board, buttons and labels included, takes a theme colour, and no CR or PR number is cut in two; light theme only. Five questions are open for the Chief of Staff, the first on the colour of button and label links.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "ca825bf5a8beb09fa3539f34517588938a6c915769a8b6a3ba120c68b11bd567",
+    "02-answers.md": "dbbd81fc0c3c636ca3340740306713e83fba8c19c24b68b60f041aded5ffd173",
+    "03-change-spec.md": "aca8ad56f97359c7c373a5e323b1354c2fd7c2c4a15808e181f5101397b949b6",
+    "intake/request.md": "e9d1fa417ea63e374c9b23ee5b9d5865b943e55cee51b40673bf387f85a0c3bb"
+  },
+  "summarized": "2026-12-15T14:15:21Z"
+}

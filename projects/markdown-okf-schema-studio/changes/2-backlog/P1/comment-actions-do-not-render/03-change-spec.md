@@ -27,6 +27,8 @@ A reviewer who saves a comment, replies, resolves, reopens or deletes on a large
 | Chief of Staff, 2026-12-15 | Limit for reply, resolve, reopen and delete: 500 ms, as for Save. |
 | Chief of Staff, 2026-12-15 (after the spec critic) | Both remaining cases are done whatever the baseline says, one commit each. The stop rule judges the `conf.py` commit alone. |
 | Chief of Staff, 2026-12-15 (after the spec critic) | A move into the document and a retarget follow the create: applied in place under a `conf.py` with extensions. |
+| Chief of Staff, 2026-12-15 | Two campaign runs, none between the two commits. The stop rule credits the gain to the `conf.py` commit. |
+| Chief of Staff, 2026-12-15 | The changelog line goes in the unreleased section; the dated 1.17.0 section is not rewritten. The known issues of `REVIEW-257` are updated in the requirement. |
 
 ## 3. What is done and what remains
 
@@ -64,7 +66,7 @@ With no `--journey`, it measures every journey, so that the rule on slower journ
 
 The Chief of Staff may adjust the margin once, after the baseline and before the first round. The report then gives both values. If the margin is missed after the rounds, the `conf.py` commit is **reported, not merged as done**: the report gives the figure, its profile (`--profile`) and what would move it. If the margin is met but a target is still missed, the report says so with the figure.
 
-The "after" run holds both commits. CR-602 saw no render on the campaign documents with the `conf.py` hidden, so the diagnostics commit is not expected to move `saveToHighlight` there. That is not proven with the `conf.py` in place: see section 9.
+The "after" run holds both commits. CR-602 saw no render on the campaign documents with the `conf.py` hidden, so the diagnostics commit is not expected to move `saveToHighlight` there. That is not proven with the `conf.py` in place. The gain is credited to the `conf.py` commit all the same: there are two campaign runs, and no third one between the two commits.
 
 The change also fails when another journey gets slower: its pooled median rises by more than 10 % and the launches do not overlap.
 
@@ -95,10 +97,10 @@ These cases keep the render: a whole-list selection, a raw HTML table, the move 
 ## 6. Rules
 
 - **Order.** Never at the same time as CR-101 (`restructure-requirements-pure-gfm-scope`) and the `rewrite-requirement-texts-*` items, as for part A. `2-backlog/P2/comments-on-an-element-of-a-diagram` also changes `src/core/comments/inFilePlacement.ts`; the order between the two is left to the batch.
-- **Requirements.** Read `requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md` first. The behaviour that changes is in `SwRS-MDOKFSTUDIO-REVIEW-257` (thread-only changes). It is read against the new code and corrected where it differs, with `SwRS-MDOKFSTUDIO-MYST-078`, `SwRS-MDOKFSTUDIO-MYST-081` and `SwRS-MDOKFSTUDIO-REVIEW-226`; the two removed cases become scenarios. The known issues of `REVIEW-257` on `conf.py` and on diagnostics are removed or updated, and so is the `CHANGELOG.md` line of PR #695 that states them (section 1.17.0). New tests get `@tests_req` markers. Then `just requirements-update` and an entry in `requirements/tiers/log.md`. If CR-101 (`restructure-requirements-pure-gfm-scope`) merged first, the identifier is looked up in its renumbering.
+- **Requirements.** Read `requirements/guidelines/requirements.guidelines.md` and `project.guidelines.md` first. The behaviour that changes is in `SwRS-MDOKFSTUDIO-REVIEW-257` (thread-only changes). It is read against the new code and corrected where it differs, with `SwRS-MDOKFSTUDIO-MYST-078`, `SwRS-MDOKFSTUDIO-MYST-081` and `SwRS-MDOKFSTUDIO-REVIEW-226`; the two removed cases become scenarios. The known issues of `REVIEW-257` on `conf.py` and on diagnostics are updated in the requirement. New tests get `@tests_req` markers. Then `just requirements-update` and an entry in `requirements/tiers/log.md`. If CR-101 (`restructure-requirements-pure-gfm-scope`) merged first, the identifier is looked up in its renumbering.
 - **Tests.** The counter cases of the create and of the move with extensions on, and those with a diagnostic below, fail on the code before the change; the red output is kept in `evidence/`. The cases already applied in place (a retarget, a reply, a resolve, a reopen or a delete with extensions on) are green before and after, and the report names them. No existing test is weakened.
 - **Limits.** No maximum of `PERF_KPIS` (`test/shared/perfKpi.ts`) is raised. No dependency is added. Files stay at 800 lines in `src/` and 1500 in `test/`.
-- **Changelog.** One `perf:` line, with the before and after figures of `just perf-campaign`, never those of a test.
+- **Changelog.** One `perf:` line in the unreleased section of `CHANGELOG.md`. It says that the two known cases (a `conf.py` with extensions, a diagnostic below the line) no longer render, with the before and after figures of `just perf-campaign`, never those of a test. The dated 1.17.0 section, with its line of PR #695 on these cases, is not rewritten: a released section is history.
 - **Writing skill.** No rendered syntax changes, so `skills/` is not touched.
 
 ## 7. Evidence
@@ -136,6 +138,6 @@ Each line is proven, not deduced from another.
 
 No inbox item is folded into this part.
 
-## 9. Question for the Chief of Staff
+## 9. Questions for the Chief of Staff
 
-The stop rule judges the `conf.py` commit alone, but the two campaign runs hold both commits. Is the gain credited to the `conf.py` commit on the reading given in section 4, or is a third run made between the two commits (9 more launches of the owner's machine)? Until this is answered, only the two runs are planned.
+None.
