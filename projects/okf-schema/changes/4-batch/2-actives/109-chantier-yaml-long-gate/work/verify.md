@@ -49,7 +49,7 @@ All claims judged at e8c167eb5f8573e70b80a90865b68a5abda0bbe8, run in the CR's w
 - Renders: sections, a fenced yaml block, a list; no images.
 - Claims checked against the head:
   - Three-line file shown = check 2. "only path in the diff" = check 1. "53-byte" = check 3.
-  - "no code reads it": `grep -rn chantier.yaml` over the worktree (excluding .git, .venv) finds only nothing besides the new file itself; none read by okf-schema/okfkb/okfreq.
+  - "no code reads it": `grep -rn chantier.yaml` over the worktree (excluding .git, .venv) printed no match in any tracked or untracked source (the new file itself aside); nothing in okf-schema, okfkb or okfreq reads it.
   - "in neither the wheel nor the sdist include lists": pyproject.toml has sdist `include = ["src/okf_schema", "skills"]`, wheel `include = ["src/okf_schema"]` plus force-include of `skills`; no chantier.yaml.
   - "`just preflight` is the existing recipe AGENTS.md already requires": check 4 and AGENTS.md ("Before You Commit").
   - "the untracked copy in the main checkout": shown above.

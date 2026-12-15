@@ -33,13 +33,14 @@ Grade: 1. Local and isolated: one new 53-byte file that no runtime code reads. A
 ## Known gaps
 
 - Merging needs one manual step: the untracked `chantier.yaml` in the maintainer's main checkout must be deleted before the merge, or git refuses to fast-forward over it.
+- The long gate ran on Windows only; Linux and macOS are covered by CI alone.
 
 ## Checklist
 
-- [ ] I have run `just preflight` and all checks pass
+- [x] I have run `just preflight` and all checks pass (at `e8c167e`, on Windows)
 - [ ] I have added tests that prove my fix is effective or my feature works (No behaviour change: no test)
 - [ ] I have updated the documentation accordingly (No documentation affected)
 - [ ] My changes generate no new warnings
-- [ ] Review: approved at `<sha7>`
-- [ ] Verified at `<sha7>`
-- [ ] CI green at `<sha7>`
+- [x] Review: approved, committed as `e8c167e`
+- [x] Verified at `e8c167e`
+- [x] CI green at `e8c167e`
