@@ -10,3 +10,9 @@ Settled by the Chief of Staff (routine gaps, 2026-12-15):
 
 Destination: the batch, last, after CR-627 is merged; it needs the owner's machine time for long runs (the owner decides when).
 Grilled enough: yes. Spec critic: no.
+
+- first-pruning-campaign-Q2 (CoS): the CR stops after the first sub-folder; the owner reads how the role did, then the next sub-folders are filed.
+- first-pruning-campaign-Q3 (CoS): no second owner yes on the list of tests; the pull request shows every removal before the merge.
+- "Measures first" = a short timing run on a sample; the whole sub-folder runs after the owner's yes to the plan.
+- Owner's answer (rules Q3, 2026-12-15): the prudent rule of 2026-11-22: only tests that kill no mutant are removed; no redundant test is removed. This CR follows it.
+- Depends on CR-627 (`studio-rules-for-a-pruning-campaign-writ`).

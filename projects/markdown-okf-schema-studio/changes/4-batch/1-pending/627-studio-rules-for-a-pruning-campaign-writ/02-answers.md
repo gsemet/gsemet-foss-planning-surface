@@ -7,3 +7,6 @@ Grilled with the owner, 2026-12-15:
 
 Destination: the batch, after the requirements rework (the owner decides the place). The first-campaign CR waits for this one to be merged.
 Grilled enough: yes. Spec critic: no, documentation only.
+
+Owner's answer after the first-campaign spec, 2026-12-15:
+- studio-rules-for-a-pruning-campaign-Q3: the prudent rule of 2026-11-22 (backlog item `mutation-testing-rest`) wins: a test is removed only if it kills no mutant; a focused test is kept even when a broad one kills the same mutants; no redundant test is removed. Rewrite the rules (and the "judge a candidate" rule) to that.

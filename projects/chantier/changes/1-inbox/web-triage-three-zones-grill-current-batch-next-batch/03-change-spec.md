@@ -9,9 +9,8 @@ After this change:
 - a card is drawn where its folder is, and nowhere else;
 - "in grill" is a coloured dot on the card, not a place;
 - the last column holds **Current batch** (CRs of the open batch) over **Next batch** (`3-ready`);
+- any CR of the Inbox or the backlog can be marked for the open batch, however far its grill is, from the board and from the CLI;
 - a paused batch says so at the top of the Batch page, with the CRs that wait for the user.
-
-Where a point below carries "(question N)", the answers leave it open. The text states the recommended reading, and the question at the end decides it.
 
 ## Decisions
 
@@ -22,9 +21,14 @@ Where a point below carries "(question N)", the answers leave it open. The text 
 | Q3 | Mark: option 1a, a coloured round dot in the card's top row, its label in the tooltip and in the grey line. |
 | Q3 | Last column: option 2a, two renamed zones. A CR marked for the open batch but not ordered stays in its own column, with a chip "→ batch-N". |
 | Q3 | Paused batch: option 3b, a banner "batch-N is paused" that says no CR is ready and, when CRs wait for the user, names them and why. |
-| Q4 | A drop on "Current batch" only marks the CR, as today. The card stays in its column and the Chief of Staff runs `order add`. Moving the CR into `1-pending` from the board was declined. |
+| Q4 | A drop on "Current batch" only marks the CR, as today. The card stays in its column and the Chief of Staff runs `order add`. Moving the CR into `1-pending` from the board was declined. Who may be marked: replaced by Q7.3. |
 | Q5 | Option 4c: "Current batch" shows cards for the `1-pending` CRs only; its grey sub-line says how many CRs are marked and wait for the order. Small statistics below the cards. |
 | Q6 | Four counters in very small type: in development (`2-actives`), finished (`3-done` and merged), blocked, waiting for the user. |
+| Q7.1 | "Waiting for you", in the banner and the fourth counter: only CRs with an open `answer` or `approval` wait. A blocked CR with no such wait is not named in the banner; it stays in the "blocked" counter. |
+| Q7.2 | The banner drops "No CR is ready" when a CR is ready to merge or pending, or when every CR has ended. It then says only "batch-N is paused", plus the CRs that wait for the user. |
+| Q7.3, replaces part of Q4 | The refusal "the grill is not finished" is lifted, in the server and in the CLI's marking. A CR may be marked whatever its grill state. The Chief of Staff runs `order add` only once the specification is final. |
+| Q7.4 | Automatable is violet. The dot comes after the priority chip. The legend and the column counts use the same dot. |
+| Q7.5 | A marked card loses "waiting for its spec" and "spec written: joins soon". The chip and the grill dot replace them. |
 | Default | No open batch: the lane stays greyed, "no running batch", as today. |
 | Default | The banner shows only while the batch is paused; a running or closed batch has none. |
 | Default | Every new string is an i18n key in every language file; `DESIGN.md` is updated. |
@@ -34,7 +38,7 @@ The picks come from `work/prototype-triage.html` in this folder. It shows the lo
 
 ## What changes
 
-Paths are under `skills/chantier/scripts/cli/src/chantier/clients/web/` unless they say otherwise. Read `DESIGN.md` there first and keep it true.
+In sections 1 to 5, paths are under `skills/chantier/scripts/cli/src/chantier/clients/web/`. Read `DESIGN.md` there first and keep it true.
 
 ### 1. The grill dot on a Triage card
 
@@ -45,23 +49,25 @@ Every post-it carries a plain round dot of about 9px in its top row:
 | raw | grey, `--grey` |
 | in grill (a CR being specified included) | amber, `--amber` |
 | specified | green, `--green` |
-| automatable | violet, `--violet` (question 4) |
+| automatable | violet, `--violet` (blue already means "working") |
 
-- The dot comes first in what follows the priority chip, which stays first as `DESIGN.md` requires (question 4).
+- The dot comes right after the priority chip, which stays first as `DESIGN.md` requires.
 - The tooltip stays the existing `postit.<stage>` text. The stage word ("in grill") stays in the card's grey text, as today, so the colour never carries the meaning alone. The dot is hidden from screen readers.
-- The legend above the columns and the counts in the column heads use the same dot (question 4). Today their specified and automatable marks have no colour: `mark()` in `js/triage/postit.js` writes the classes `spec` and `auto`, while `css/views/triage.css` styles `.gs.specified` and `.gs.automatable`. The class names and the sheet must agree, and rules left without a user go.
+- The legend above the columns and the counts in the column heads use the same dot. Today their specified and automatable marks have no colour: `mark()` in `js/triage/postit.js` writes the classes `spec` and `auto`, while `css/views/triage.css` styles `.gs.specified` and `.gs.automatable`. The class names and the sheet must agree, and rules left without a user go.
 
 ### 2. A marked CR stays in its column
 
 - A CR marked for the open batch (`running_batch` on its item) is drawn in the Inbox or in its priority row, and counts there.
 - Its top row carries a chip "→ batch-N", N being the batch named by `running_batch`. The look is `--accent-tint` fill, `--accent` text and an `--accent-line` border. The chip is a variant in `css/components/chip.css`, with a tooltip saying that the CR joins this batch once the Chief of Staff orders it.
-- The words "waiting for its spec" and "spec written: joins soon" leave the card: the dot, the stage word and the chip replace them (question 5). Their keys `triage.state_specifying` and `triage.state_written`, and `markedWord`, are removed if nothing uses them.
+- The words "waiting for its spec" and "spec written: joins soon" leave the card: the chip and the grill dot (with its stage word, as on any card) replace them. Their keys `triage.state_specifying` and `triage.state_written`, and `markedWord`, are removed if nothing uses them.
 - In `js/model/triage.js`, `shownIn` no longer drops marked items and `columnOf` returns the folder's column. `runningItems` serves only to count the marked CRs.
 
-A drop must write exactly what it writes today:
+What a drop writes. Only the first row changes (section 6); the others must write exactly what they write today:
 
 | Dropped | On | Result |
 | --- | --- | --- |
+| an unmarked CR of the Inbox or a priority row, at any grill stage | "Current batch" | marked; the folder does not move |
+| a CR of `3-ready` | "Current batch" | a journal line only; the Chief of Staff's `order add` joins it |
 | a marked CR, or a group whose first CR is marked | its own column | sent; the server clears the mark |
 | a marked CR | "Current batch", for the same batch | nothing is written |
 | an unmarked CR | its own column | nothing is written |
@@ -98,36 +104,56 @@ The internal drop target keeps its name, `running-batch`: it belongs to the publ
 In `js/views/batch.js`, when the live batch's state is `paused`, a banner stands under the four figures and above the tabs, on every tab:
 
 - in bold, "batch-15 is paused";
-- then one of:
-  - "No CR is ready for now.";
-  - "No CR is ready. 2 CRs wait for you: CR-702 (approval), CR-703 (answer)." The singular form is "1 CR waits for you". A CR with two reasons is named once, with both.
+- then the text of this table. "Ready or ended" means that a CR of the batch is ready to merge (`toReview`) or pending (`stage` is `1-pending`), or that the batch has held CRs and none is open any more.
 
-The banner always says that no CR is ready, as answered (question 2 asks about two cases where that is false).
+| | No CR waits for the user | CRs wait for the user |
+| --- | --- | --- |
+| Otherwise | "No CR is ready for now." | "No CR is ready. 2 CRs wait for you: CR-702 (approval), CR-703 (answer)." |
+| Ready or ended | nothing more | "2 CRs wait for you: CR-702 (approval), CR-703 (answer)." |
 
+- The singular form is "1 CR waits for you". A CR with two reasons is named once, with both.
 - Look: `--state-waits-tint` fill, `--warn-ink` text, a hairline border, the prototype's 10px radius, all from existing tokens. It is markup with `role="status"`, has no button and cannot be dismissed. All its text wraps on a phone.
 - On the Kanban, Timeline and Gantt tabs the page fills the window (`.batch.fill`). The banner takes its own height and the view keeps the rest, with no second page scroll.
 - A running batch, a closed batch's record and a project with no batch have no banner.
-- A batch opened with no CR yet (`noCrYet`) shows the banner too, above its existing line "Paused, no CR yet: order add joins one.", which stays.
+- A batch opened with no CR yet (`noCrYet`) shows the banner too, with "No CR is ready for now.", above its existing line "Paused, no CR yet: order add joins one.", which stays.
 
 ### 5. One rule for "waiting for you"
 
-The banner's names and the fourth counter come from one function in `js/model/semantics.js`, so they always agree. It returns the open CRs of the batch that have an open wait of type `answer` or `approval` (`open_waits`), with the existing words `wait.answer` and `wait.approval` as reasons (question 1).
+The banner's names and the fourth counter come from one function in `js/model/semantics.js`, so they always agree. It returns the open CRs of the batch that have an open wait of type `answer` or `approval` (`open_waits`), with the existing words `wait.answer` and `wait.approval` as reasons. A blocked CR with no such wait is not in it: only the "blocked" counter shows it.
 
 The existing `waitingForYou`, which counts the blocked CRs for the Home page, keeps its result. The new function has a name that cannot be confused with it.
 
-### 6. Words, contract and docs
+### 6. Marking a CR at any grill stage: server and CLI
+
+Today a CR is marked only once `work/specifying` or `03-change-spec.md` exists. This condition goes in both places. Paths here are under `skills/chantier/scripts/cli/src/chantier/`.
+
+- **`board/write_api.py`**, `_to_running`: the check of `running_batch.grilled` and its refusal "the grill is not finished: finish it, then drop it here again" are removed. In a drop of several CRs or of a group, every member of the Inbox or the backlog is marked.
+- **`lifecycle/running_batch.py`**, `mark_running_batch` (`triage <folder> --running-batch`): the refusal "is not grilled: grill it first" is removed, and `grilled()` with it, since nothing else calls it. The function's docstring follows.
+- **`declare/intake.py`**: the help of `triage` and of `--running-batch` no longer says "a grilled" CR. The flag's help says that the CR can be at any stage of its grill, and still that it moves nothing and joins by `order add` once its specification is final.
+
+What stays:
+
+- The other refusals: a CR in `3-ready`, a path that is not an Inbox or backlog CR, no open batch, and an item on which a board Griller's run is working.
+- The mark file, the `board@1` line (action `running-batch`) and its sentence, the `running_batch` field, and how a mark is cleared.
+- A mark does not finish a grill and starts nothing. `order add` still refuses an Inbox or backlog CR with no specification, and the Chief of Staff runs it only once the specification is final. The cards already say so (`skills/chantier/references/topics/watcher-board.md` and `where-cr-goes.md`), so no card changes.
+- `status` already names a marked CR that has no specification, as "(no specification)" on its `running batch:` line.
+
+### 7. Words, contract and docs
+
+Client files are under the web client's folder; `docs/`, `README.md` and `scenario/` are at the repository's root.
 
 - **`js/i18n/en-write.js`, `fr-write.js`, `en-batch.js`, `fr-batch.js`**: the renamed lane, the sub-lines, the chip's tooltip, the statistics and the banner, with singular forms through `tn()`. The same keys in both languages.
 - **`DESIGN.md`**: the "One card, one column, one chip" entry and "The last column of Triage" (the lane's name, what it holds, marked CRs in their own column, the state words, the statistics), the dot and the destination chip, "A batch with no CR yet" (the banner) and the banner itself.
-- **`docs/web-board.md`**, at the repository's root: the Triage bullets that describe "Running batch", and the Batch page's paused banner.
-- **`README.md`**, "Running batch or next batch": its last sentence quotes the column's names. The section's title and the term "running batch" stay: they are chantier's word for the batch, used by the CLI and the cards.
+- **`docs/web-board.md`**: the Triage bullets that describe "Running batch", the words "a CR whose grill is not finished is refused", which go, and the Batch page's paused banner.
+- **`docs/server-api.md`**: the `backlog.move` row says that a CR is marked at any stage of its grill.
+- **`scenario/README.md`**: the paragraph on the board's running-batch lane (see the evidence).
+- **`README.md`**, "Running batch or next batch": its last sentence quotes the column's names, and the running-batch bullet says that a CR can be marked before its specification is started. The section's title and the term "running batch" stay: they are chantier's word for the batch, used by the CLI and the cards.
 - The images of `docs/web-board/` that show Triage are retaken with `just docs-screenshots`; unrelated images that differ by a few pixels are not committed.
 
 ## Out of scope
 
-- The server, its API, the journal, the CLI and the cards. The page already receives every field used here: `running_batch`, `stage`, `state`, `open_waits`.
-- What a drop writes, and who may be marked (question 3).
-- Ordering a CR into the batch from the board.
+- Any other change to the server, its API, the journal or the CLI than section 6, and any change to the cards. The page already receives every field used here: `running_batch`, `stage`, `state`, `open_waits`.
+- What `order add` accepts, and ordering a CR into the batch from the board.
 - The Home page, the Inbox page, `chantier live`, `status` and the STATUS files.
 - The other options of the prototype (1b, 1c, 2b, 3a, 3c, 4a, 4b), and the line "active CRs: see the Batch view" drawn in 4c: the statistics take its place.
 
@@ -136,8 +162,9 @@ The existing `waitingForYou`, which counts the blocked CRs for the Home page, ke
 These files are shared with the other web CRs: `js/triage/columns.js`, `js/model/triage.js`, `js/i18n/*`, `DESIGN.md`. A conflict there is expected and is not a dependency.
 
 - **CR-634** (narrow screens), merged: build on its page-width rules, not on window widths.
-- **CR-635** (link colours) and **CR-636** (READY TO CLOSE stamp on the Costs receipt), in progress in batch-36. CR-636 also speaks of a paused batch, on another page (question 2).
-- **CR-637** (renames the server and its clients), queued in batch-36: it touches `docs/web-board.md` and `README.md`.
+- **CR-635** (link colours) and **CR-636** (READY TO CLOSE stamp on the Costs receipt), in progress in batch-36. CR-636 also speaks of a paused batch whose CRs have all ended, on another page; the banner does not repeat its message.
+- **CR-637** (renames the server and its clients), queued in batch-36: it touches `docs/web-board.md`, `docs/server-api.md`, `README.md`, `DESIGN.md`, `scenario/README.md` and `scenario/run_scenario.py`.
+- **CR-638** (project slots on the Timeline), queued in batch-36: it touches `DESIGN.md`, `docs/web-board.md`, `js/i18n/en-batch.js` and `fr-batch.js`.
 - In the inbox: the collapsible sidebar, the Kanban's PR panel, the times of closed batches.
 
 ## Evidence
@@ -147,19 +174,14 @@ These files are shared with the other web CRs: `js/triage/columns.js`, `js/model
    - each stage gives its own dot and keeps its stage word;
    - with CRs in the three batch folders, only the `1-pending` ones have a card, and the sub-line and the four counters are right, with a blocked CR counted twice;
    - an empty paused batch reads "no CR in it"; no open batch gives the greyed lane with no statistics;
-   - the four rows of the drop table in section 2, for a post-it and for a group;
-   - the banner: paused with no one waiting, with one CR, with two CRs for different reasons, and with no CR yet; none for a running batch or a closed record;
+   - whether the client sends each drop of the table in section 2, for a post-it and for a group;
+   - the banner, the four cells of its table: no one waiting, one CR, two CRs for different reasons; a CR ready to merge, a pending CR, and every CR ended, each without "No CR is ready"; a batch with no CR yet; none for a running batch or a closed record;
+   - a blocked CR with no `answer` or `approval` wait: in the "blocked" counter, not in the banner nor the fourth counter;
    - one case of the lane and one of the banner in French.
-2. **`tests/test_board_running_lane.py`** (same folder) stays green. Its server cases are not edited. Only its last test, which reads the shipped files' keys and names, follows the keys this CR removes.
-3. **`tests/test_board_design.py`** and **`tests/test_board_phone.py`** stay green: the tokens, the sheets' ownership and the last column's scrolling.
-4. **In a real browser**, on a made-up planning folder with an open batch: dropping an Inbox CR on "Current batch" leaves its card in the Inbox with the chip and raises the marked count; dropping it back on the Inbox removes the chip.
-5. **Before and after captures**, laptop and phone, of Triage and of the Batch page of a paused batch, the banner with and without CRs waiting, on a fill tab and on the Graph tab. They follow `.agents/guidelines/screenshots.guidelines.md`: made-up data, fixed clock, no username or home folder. If `docs/demo/` has no paused batch, use a temporary copy, not committed.
-6. **The project's gates**: the PR's `check` jobs, and the long gate `scenario`, which applies because the web client ships in the CLI's package.
-
-## Questions for the Chief of Staff
-
-1. **Who is "waiting for you"?** The answers name "approval, answer..." and do not close the list. The board has two rules today: Home counts the blocked CRs, and the Inbox page lists questions, approvals, PRs ready to merge and blocked CRs. Recommended, and written above: open `answer` and `approval` waits only, because blocked has its own counter and a PR ready to merge would contradict "No CR is ready". The cost is that a blocked CR with no such wait is not named in the banner.
-2. **Does the banner say "No CR is ready" when that is false or beside the point?** Two cases: a CR of the paused batch is ready to merge or pending, and every CR of the batch has ended so only the close is left (CR-636's case). Written above: always, as answered. Recommended: drop the sentence in both cases and keep "batch-N is paused" with the CRs that wait for the user.
-3. **May a CR with answers but no specification started be marked?** Q4 says a CR in grill may be marked, "as today". Today the server accepts it only once its specification is being written or exists, and otherwise refuses with "the grill is not finished". Both stages show as "in grill". Written above, and recommended: keep today's rule. Accepting any CR in grill would change the server and the CLI.
-4. **Are these three details of the dot right?** The prototype draws automatable in blue and the dot before the priority chip, and it does not say whether the legend and the head counts change. Recommended, and written above: violet, the colour the board's sheet already gives automatable, since blue means "working"; the dot just after the chip, which `DESIGN.md` keeps first; and the same dot in the legend and the counts.
-5. **Do the words "waiting for its spec" and "spec written: joins soon" go?** The prototype's marked card does not show them, and no answer says so. Recommended, and written above: they go.
+2. **The server's marking**, in `test_board_running_lane.py` (same tests folder). The `not-grilled` case leaves `test_a_drop_that_marks_nothing`. `test_a_drop_with_an_open_batch_writes_the_mark` gains two cases, a raw CR (neither answers nor specification) and one with answers only: the drop answers 200, writes the mark and one `board@1` line, and moves nothing. The other server cases are not edited. The last test, which reads the shipped files, follows the keys this CR removes.
+3. **The CLI's marking**, in `test_running_batch.py`. The `ungrilled` case leaves `test_the_mark_is_refused_where_it_cannot_hold`, whose `ready` and `no-batch` cases stay. A CR with no specification is marked with exit code 0, `status` names it "(no specification)", and `order add` on it is still refused, with the mark kept.
+4. **The scenario**: `scenario/run_scenario.py` asserts today that a grilled CR whose spec-writer has not started is refused with 409. That step now expects 200, the mark and an unmoved folder, then clears the mark so that the later steps see the state they see today. `scenario/README.md` says the same, and the test it names is `test_a_drop_with_an_open_batch_writes_the_mark`.
+5. **`test_board_design.py`** and **`test_board_phone.py`** stay green: the tokens, the sheets' ownership and the last column's scrolling.
+6. **In a real browser**, on a made-up planning folder with an open batch: dropping an Inbox CR that has answers and no specification on "Current batch" leaves its card in the Inbox with the chip and raises the marked count; dropping it back on the Inbox removes the chip.
+7. **Before and after captures**, laptop and phone, of Triage and of the Batch page of a paused batch, the banner with and without CRs waiting, on a fill tab and on the Graph tab. They follow `.agents/guidelines/screenshots.guidelines.md`: made-up data, fixed clock, no username or home folder. If `docs/demo/` has no paused batch, use a temporary copy, not committed.
+8. **The project's gates**: the PR's `check` jobs, and the long gate `scenario`, which applies because the CR changes the CLI and the scenario (in the pipeline on ubuntu, and locally on Windows as `AGENTS.md` says).
