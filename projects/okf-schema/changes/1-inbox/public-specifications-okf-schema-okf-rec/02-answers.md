@@ -15,3 +15,4 @@ Defaults, no question: no version number per specification yet (each names the o
 9. public-specs-Q9: **Nested lists (E5).** B: a known gap that the code must close (OKF 0.3 says unknown keys must not be rejected); not a deliberate restriction of the target.
 10. public-specs-Q10: **superseded_by in OKF-REC.** A: as OKF-KB: one path, plus `replaced_by` for the list (okfreq requirements follow the same rule; see okf-03).
 11. public-specs-Q11: **Link to OKF 0.3.** A: pinned to an exact upstream commit.
+12. public-specs-Q12: **Nested lists in lint.** A (same answer as okf-03-Q15): no flattening; `lint` keeps the list as written; the flattening is not a stated rule and not a known gap once okf-03 lands.
