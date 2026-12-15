@@ -1,0 +1,211 @@
+######## SECTION 4 warning table (one entry per row, in tables/index.md outside zone)
+[concept anywhere] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[folder with concept at depth] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[web page] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[mailto] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[anchor same page] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[existing non-concept README] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[existing non-concept sub/index.md] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[missing file] expect_warn=True rc=0 warnings_for_tables=["Warning: tables/index.md: entry 'Gone' links 'gone.md', which reaches no concept; kept as written"] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[missing folder] expect_warn=True rc=0 warnings_for_tables=["Warning: tables/index.md: entry 'x' links '../nofolder/', which reaches no concept; kept as written"] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[existing folder without concept] expect_warn=True rc=0 warnings_for_tables=["Warning: tables/index.md: entry 'Hollow' links '../hollow/', which reaches no concept; kept as written"] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[existing folder with only a txt] expect_warn=True rc=0 warnings_for_tables=["Warning: tables/index.md: entry 'x' links '../emptyf/', which reaches no concept; kept as written"] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[anchor on concept] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[anchor on missing] expect_warn=True rc=0 warnings_for_tables=["Warning: tables/index.md: entry 'x' links 'gone2.md#sec', which reaches no concept; kept as written"] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[encoded name existing concept] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[encoded name missing] expect_warn=True rc=0 warnings_for_tables=["Warning: tables/index.md: entry 'x' links 'my%20missing.md', which reaches no concept; kept as written"] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[entry in fenced block (missing)] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[paragraph link (missing)] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[html comment link (missing)] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+[first link only: first ok second missing] expect_warn=False rc=0 warnings_for_tables=[] -> OK
+   sub summary: 1 updated, 2 created, 1 unchanged, 0 skipped
+
+######## exact warning, unchanged index, with --quiet
+== run1  (index )
+rc=0
+stdout='0 updated, 0 created, 1 unchanged, 0 skipped\r\n'
+stderr="Warning: index.md: entry 'Gone' links 'gone.md', which reaches no concept; kept as written\r\n"
+changed files: []
+== run2 (unchanged)  (index )
+rc=0
+stdout='0 updated, 0 created, 1 unchanged, 0 skipped\r\n'
+stderr="Warning: index.md: entry 'Gone' links 'gone.md', which reaches no concept; kept as written\r\n"
+changed files: []
+== quiet  (index --quiet)
+rc=0
+stdout=''
+stderr="Warning: index.md: entry 'Gone' links 'gone.md', which reaches no concept; kept as written\r\n"
+changed files: []
+
+######## SECTION 5 table
+
+[only-start] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr="Warning: index.md: skipped: '<!-- okf:index:start -->' has no end comment; add '<!-- okf:index:end -->' or remove the start\r\n"
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr="Warning: index.md: skipped: '<!-- okf:index:start -->' has no end comment; add '<!-- okf:index:end -->' or remove the start\r\n"
+  okfkb update: rc=0 stderr-warning-lines=["Warning: index.md: skipped: '<!-- okf:index:start -->' has no end comment; add '<!-- okf:index:end -->' or remove the start"] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[only-end] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr="Warning: index.md: skipped: '<!-- okf:index:end -->' has no start comment; add '<!-- okf:index:start -->' or remove the end\r\n"
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr="Warning: index.md: skipped: '<!-- okf:index:end -->' has no start comment; add '<!-- okf:index:start -->' or remove the end\r\n"
+  okfkb update: rc=0 stderr-warning-lines=["Warning: index.md: skipped: '<!-- okf:index:end -->' has no start comment; add '<!-- okf:index:start -->' or remove the end"] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[end-before-start] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: the okf:index end comment comes before the start; put them in order\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: the okf:index end comment comes before the start; put them in order\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: the okf:index end comment comes before the start; put them in order'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[start-twice] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[end-twice] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[two-zones] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: more than one okf:index start or end comment; keep one of each'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[unclosed-fence-no-comments] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: a fenced code block is never closed; close it'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[unclosed-fence-before-whole-zone] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: a fenced code block is never closed; close it'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[unclosed-fence-hides-only-end] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: a fenced code block is never closed; close it'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[unclosed-fence-with-start-only] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: a fenced code block is never closed; close it'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[unclosed-fence-only-end-inside] rc=0 summary='1 updated, 0 created, 0 unchanged, 1 skipped'
+  stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  index.md identical=True
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 1 unchanged, 1 skipped' identical=True
+  quiet: rc=0 stdout='' stderr='Warning: index.md: skipped: a fenced code block is never closed; close it\r\n'
+  okfkb update: rc=0 stderr-warning-lines=['Warning: index.md: skipped: a fenced code block is never closed; close it'] summary-line=['Index: 0 updated, 0 created, 1 unchanged, 1 skipped']
+
+[start-inline-not-alone] rc=0 summary='2 updated, 0 created, 0 unchanged, 0 skipped'
+  stderr=''
+  index.md identical=False
+  after= b'# T\n\ntext <!-- okf:index:start --> more\n\n<!-- okf:index:start -->\n<!-- Generated by okf-schema index; write your own text outside this block. -->\n\n- [A](a.md) \xe2\x80\x94 First.  [table]\n- [B](b.md) \xe2\x80\x94 x  [table]\n- [sub](./sub/) \xe2\x80\x94 Auto-generated index for concepts in `sub`.\n\n<!-- okf:index:end -->\n'
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 2 unchanged, 0 skipped' identical=True
+  quiet: rc=0 stdout='' stderr=''
+  okfkb update: rc=0 stderr-warning-lines=[] summary-line=['Index: 0 updated, 0 created, 2 unchanged, 0 skipped']
+
+[comments-only-in-fence-closed (no zone => added at end)] rc=0 summary='2 updated, 0 created, 0 unchanged, 0 skipped'
+  stderr=''
+  index.md identical=False
+  after= b'# T\n\n```\n<!-- okf:index:start -->\n<!-- okf:index:end -->\n```\n\n<!-- okf:index:start -->\n<!-- Generated by okf-schema index; write your own text outside this block. -->\n\n- [A](a.md) \xe2\x80\x94 First.  [table]\n- [B](b.md) \xe2\x80\x94 x  [table]\n- [sub](./sub/) \xe2\x80\x94 Auto-generated index for concepts in `sub`.\n\n<!-- okf:index:end -->\n'
+  sub/index.md changed (other index updated): True
+  run2: rc=0 summary='0 updated, 0 created, 2 unchanged, 0 skipped' identical=True
+  quiet: rc=0 stdout='' stderr=''
+  okfkb update: rc=0 stderr-warning-lines=[] summary-line=['Index: 0 updated, 0 created, 2 unchanged, 0 skipped']
+
+######## counter-case: unclosed fence AFTER a complete zone
+== run  (index )
+rc=0
+stdout='1 updated, 0 created, 0 unchanged, 0 skipped\r\n'
+stderr=''
+changed files: ['index.md']
+--- AFTER: index.md = b'# T\n\n<!-- okf:index:start -->\n<!-- Generated by okf-schema index; write your own text outside this block. -->\n\n- [A](a.md) \xe2\x80\x94 First.  [table]\n- [B](b.md) \xe2\x80\x94 x  [table]\n\n<!-- okf:index:end -->\n\n```\nopen forever\n'
+== again  (index )
+rc=0
+stdout='0 updated, 0 created, 1 unchanged, 0 skipped\r\n'
+stderr=''
+changed files: []
+
+######## folder with nothing left to list
+== sub folder, index with zone listing deleted concept  (index )
+rc=0
+stdout='1 updated, 1 created, 0 unchanged, 0 skipped\r\n'
+stderr=''
+changed files: ['index.md', 's/index.md']
+--- AFTER s: s/index.md = b'# s\n\n<!-- okf:index:start -->\n<!-- Generated by okf-schema index; write your own text outside this block. -->\n\nNo concepts or subdirectories found.\n\n<!-- okf:index:end -->\n'
+== again  (index )
+rc=0
+stdout='0 updated, 0 created, 2 unchanged, 0 skipped\r\n'
+stderr=''
+changed files: []
+== empty folder, index without comments is left alone  (index )
+rc=0
+stdout='0 updated, 1 created, 0 unchanged, 0 skipped\r\n'
+stderr=''
+changed files: ['index.md']
+--- s: s/index.md = b'# s\n\nmy text\n'
+== empty folder, only start inside unclosed fence (comment present) -> skipped warning  (index )
+rc=0
+stdout='0 updated, 1 created, 0 unchanged, 1 skipped\r\n'
+stderr='Warning: s/index.md: skipped: a fenced code block is never closed; close it\r\n'
+changed files: ['index.md']
+== empty folder, unclosed fence no comment -> left alone no warning  (index )
+rc=0
+stdout='0 updated, 1 created, 0 unchanged, 0 skipped\r\n'
+stderr=''
+changed files: ['index.md']
+== empty folder, only start -> skipped  (index )
+rc=0
+stdout='0 updated, 1 created, 0 unchanged, 1 skipped\r\n'
+stderr="Warning: s/index.md: skipped: '<!-- okf:index:start -->' has no end comment; add '<!-- okf:index:end -->' or remove the start\r\n"
+changed files: ['index.md']
