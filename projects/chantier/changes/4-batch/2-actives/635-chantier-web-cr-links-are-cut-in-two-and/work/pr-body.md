@@ -20,7 +20,7 @@ Home, recent activity: `CR-141` was split in two rows and is whole.
 
 ![Home activity after 38cb499](https://github.com/user-attachments/assets/9158e96b-89d3-47d6-9d59-7959dfeadc6b)
 
-Costs, the Per CR table: `CR-33` and `CR-34` were cut and blue, now whole and teal.
+Costs, the Per CR table: `CR-33` and `CR-34` were cut after the hyphen and are now whole (the rows are whole-row links and keep the text colour).
 
 ![Costs per CR before 4933875](https://github.com/user-attachments/assets/d815e9bf-0ae5-4845-ad98-98a232ea1c9e)
 
@@ -70,7 +70,7 @@ Download buttons and PR, issue and gate labels that are links turn teal.
 - [x] Local gates: the PR's CI is the pre-push gate; long gate `scenario` passed locally at 38cb499
 - [x] Evidence: before at 4933875, after at 38cb499
 - [x] Review: approved at 4933875 (round 2), committed as 38cb499
-- [ ] Verified at 38cb499
+- [x] Verified at 38cb499
 - [x] CI green at 38cb499
 
 </details>

@@ -7,7 +7,7 @@
 
 With no option the command writes the same three files as before and no HTML. Both HTML reports are built whole in memory before anything is written, so an unreadable bundle leaves existing HTML untouched. Files already in `DIR` are overwritten without a warning, and nothing is deleted. Both HTML reports ignore retired behaviours when deciding whether a use case is tested, so they can differ from the JSON and Markdown reports; the documentation says so.
 
-Also in this change: new requirement SwRS-OKFSCHEMA-OKFREQ-016 with real markers and tests, docs, both agent skills, the shipped requirements guideline, the `showcase.py` example, `just requirements-report`, `.gitignore` entries and the feature map.
+Also in this change: new requirement SwRS-OKFSCHEMA-OKFREQ-016 with real markers and tests, docs, both agent skills, the shipped requirements guideline, the regenerated unreleased section of `CHANGELOG.md`, the `showcase.py` example, `just requirements-report`, `.gitignore` entries and the feature map.
 
 ## Type of Change
 
@@ -32,9 +32,5 @@ None of these is a failure found; each is a check that was not run here and is l
 - **Left to the user on this PR:** the browser rendering of the site (Search, History, Play, metro maps, Mermaid diagrams, reading without JavaScript, wide and narrow widths) and the look of the single page (its diagram layout, including the link from Tests to Use cases, and the new label in `okfreq-authored-generated.svg`). The checks that read the files (links, ids, escaping, no private path) pass; nothing was drawn in a browser.
 - No screenshot: none was captured in the environment that built this change, so there is no before/after picture to show; the user looks at the pages on the PR.
 - **Left to the Linux/macOS CI:** `tests/test_acceptance_okfreq.py` (the installed wheel with both options) skips on Windows, where this change was built, so it was not run; it was only checked by hand on a disposable project.
-- The comparison with the Studio's own site was done on six pages by reading the text; the one difference it found that was not named (the order of the "Implemented in" and "Tested by" lists) is fixed: both lists are now sorted, with a test.
-- The wheel grows from 278,317 to 1,992,458 bytes, mostly `mermaid.min.js`.
-
-## Related Issues
-
-None.
+- The comparison with the site of the OKF Studio web application (the project this report was ported from) was done on six pages by reading the text; the one difference it found that was not named (the order of the "Implemented in" and "Tested by" lists) is fixed: both lists are now sorted, with a test.
+- The wheel grows from 278,317 bytes to about 2 MB (1,992,466 bytes when built from the pushed head on Windows; the exact size moves with the build), mostly `mermaid.min.js`.

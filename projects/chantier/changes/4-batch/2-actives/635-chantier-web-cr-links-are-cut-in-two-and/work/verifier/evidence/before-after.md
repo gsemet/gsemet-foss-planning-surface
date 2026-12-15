@@ -11,7 +11,7 @@ Every image was opened and looked at: no username, no home folder (the sidebar s
 | Dashboard Spending, All projects, 1400 | before/spending-all-pc.png | after/spending-all-pc.png | Most expensive CRs: the CR links go from default blue to teal, and each number stays on one line (CR-33, was cut after the hyphen). |
 | Dashboard Spending, All projects, 375 | before/spending-all-phone.png | after/spending-all-phone.png | Same list on a phone: teal links, numbers on one line. |
 | Home, All projects, 1400 | before/home-pc.png | after/home-pc.png | Recent activity: "CR-141" was split over two lines in the merged and PR opened rows, now whole. |
-| Costs, mobile-app, 1400 | before/costs-pc.png | after/costs-pc.png | Per CR table: CR-33 and CR-34 were cut after the hyphen and blue, now whole and teal. |
+| Costs, mobile-app, 1400 | before/costs-pc.png | after/costs-pc.png | Per CR table: CR-33 and CR-34 were cut after the hyphen, now whole (whole-row links, text colour unchanged). |
 | Notifications, shop-api, 1400 | before/inbox-pc.png | after/inbox-pc.png | The Open link of the approval card is teal instead of default colour; numbers unchanged. |
 | Notifications, shop-api, 375 | before/inbox-phone.png | after/inbox-phone.png | Same on a phone. |
 | Notifications, All projects, 1400 | before/inbox-all-pc.png | after/inbox-all-pc.png | Same, All projects. |

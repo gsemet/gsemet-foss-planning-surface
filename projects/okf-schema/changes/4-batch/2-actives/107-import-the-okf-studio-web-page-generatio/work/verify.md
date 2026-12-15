@@ -10,10 +10,10 @@ Host: Windows 11; Python 3.12 in the worktree `.venv`. No WSL, no docker. The fo
 The worktree was clean before and after my runs (`git status --short` empty). My throw-away files are in a
 temp folder outside `writes:` (see the verdict note); no file of mine is in the worktree.
 
-## Verdict: NOT VERIFIED
+## Verdict: VERIFIED (second pass at 25fb912, after the description was re-posted; see the last section)
 
-Two faults in the PR text, both for the Driver to fix in the description (no code fault found):
-the wheel size figure does not match my build at this head, and the regenerated CHANGELOG.md is delivered but not mentioned.
+First pass at this head was NOT VERIFIED for the PR text only (wheel size, CHANGELOG.md not named, a "None" section, "the Studio" undefined).
+The Driver applied those four lines and re-posted; the re-read is in "Re-verification of the description" below. No code fault was ever found at this head.
 The previous code fault (check 10, the file lists) is fixed and proven below.
 
 ## Declared gaps (by the user's decision; UNVERIFIED, not failures; the PR says so)
@@ -109,9 +109,25 @@ Wording: Description: "Also in this change: new requirement SwRS-OKFSCHEMA-OKFRE
 Wording: Related Issues: "None." -> remove the section (a "None" section)
 Wording: Known gaps: "The comparison with the Studio's own site was done on six pages ..." -> "The comparison with the site of the OKF Studio web application (the project this report was ported from) ..." ("the Studio" is not defined for a reader of this repository)
 
+## Re-verification of the description (PR 80, read again from the forge at 25fb912)
+
+Commands: `git rev-parse HEAD` -> 25fb9127fcaa0b85c4ada4754422ea17f73401f2; `git status --short` -> empty;
+`gh pr view 80 --json state,isDraft,statusCheckRollup,commits` -> OPEN, draft, 0 checks, last commit 25fb9127... (head did not move);
+`gh pr view 80 --json body`. Nothing else rerun; every proof above is kept at its SHA (25fb912) or carried as written.
+- Wheel size: now "278,317 bytes to about 2 MB (1,992,466 bytes in the Verifier's build at 25fb912; the exact size moves with the build)". 1,992,466 is my build at 25fb912 (twice, above);
+  278,317 is the base 69ac145 (above). The caveat that the figure moves with the build matches my clean-clone build (2,018,808). Proved.
+- CHANGELOG.md: named ("the regenerated unreleased section of `CHANGELOG.md`"); the diff is `CHANGELOG.md | 21 insertions(+)` (`git diff --stat 69ac145..25fb912 -- CHANGELOG.md`). Matches.
+- Related Issues section: gone (`grep -n Related` on the body -> nothing). The CR has no `issue:` line, so no ticket is missing.
+- "the Studio": the only use now reads "the site of the OKF Studio web application (the project this report was ported from)"; defined. No other internal reference (CR, batch, round) in the body (grep -> none).
+- Known gaps: both declared gaps present (browser and the SVG label left to the user; acceptance test left to the Linux/macOS CI), with the no-screenshot line; the fixed list order and the wheel growth are stated.
+- Checkboxes, test numbers (1686 passed, 12 skipped, 95% gate) match the gate log cited above; no Review box, no `STALE` mark; renders (plain Markdown).
+- Description vs diff: every delivered item is named (options, in-memory build, overwrite, retired-behaviour difference, SwRS-016, docs, skills, shipped guideline, CHANGELOG.md, showcase.py, justfile, .gitignore, feature map). No claim lacks proof.
+
+Wording: Description: "(1,992,466 bytes in the Verifier's build at 25fb912; the exact size moves with the build)" -> "(1,992,466 bytes when built from the pushed head on Windows; the exact size moves with the build)" (a chantier role named as the doer; wording of my own earlier suggestion, not a fault that fails the PR)
+
 ## Evidence files
 - `verifier/evidence/before-after.md` (from the previous pass: pairs, base SHA, how to reproduce, what was not captured).
 - `verifier/evidence/studio-compare/` (unified diffs and stripped texts, six pages, from the previous pass at bdf7de3).
 - No images.
 
-NOT VERIFIED
+VERIFIED

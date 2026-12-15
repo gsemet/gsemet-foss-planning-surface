@@ -40,26 +40,16 @@ Batch, Triage) x 1400 and 375 px x en and fr = 64 page loads, no load error.
 9. **Gates.** Long gate: `scenario` log 20261215-175523, `result: pass at 38cb499a3a45d420184ba5bb6ade1a3a2dc4573d`
    (handoff facts); `gh pr checks 663` at 38cb499: all 8 jobs pass (brief's notes).
 
-## Gaps (why NOT VERIFIED)
+## Re-check of the PR description at 38cb499 (PR 663 read from the forge)
 
-- Remaining numbers not wrapped in `.nw`, none cut in the probe: `.tag.cr` chips (already one line), the Inbox
-  `card-title` "CR-144 · title" (100 % of 24 uncovered), Home's `<b>CR-14x</b>` in the backlog block (a
-  `SPAN` with `white-space: normal`, 15 occurrences, on the phone too), the History PR number `#12` (no hyphen,
-  cannot break). The spec lists Home's backlog block (section 3); at least the 15 Home spans may still
-  break on a narrower cell. Not a measured failure.
-- The PR carries no before and after screenshots (spec evidence 6) and its description still says
-  `**UNVERIFIED:** computed colours..., line breaks..., and before/after screenshots`, with all Test plan boxes
-  unchecked and `<sha7>` placeholders. That description claim is out of date and a gap is left, so the PR is NOT VERIFIED
-  until the Driver replaces it with the proofs above and screenshots.
-- Description says `tests/test_board_design.py` changed; the diff (`git show --stat HEAD`) does not touch it.
+Code claims 1-9 above stand (no commit since; judged at 38cb499). Description checks:
+- Renders: sections, details fold, 8 images; `curl -sL` of each user-attachments URL: HTTP 200, image/png. PASS.
+- Images (looked at: after Home, Costs, History, before Costs): only `/home/demo/...` paths, no username or home folder. PASS.
+- Measured numbers (72 teal links, 44 cut before, 0 of 900 after): proofs in claims 1-4. PASS.
+- Known gaps match before-after.md "NOT CAPTURED" (Help topic, CR panel head) and claim 5 (synthetic elements). PASS.
+- Diff vs description: files listed match `git show --stat HEAD` (test_board_design.py no longer claimed). PASS.
+- Review box: "approved at 4933875 (round 2), committed as 38cb499" matches the brief's notes. Verified box left unchecked. PASS.
+- Costs caption re-read from the forge at 38cb499: "CR-33 and CR-34 were cut after the hyphen and are now whole (the rows are whole-row links and keep the text colour)." Matches the before and after images (cut, then whole, black both times). The earlier failure is fixed. PASS.
+- Re-read: no UNVERIFIED, STALE or `<sha7>` left; 8 images; Verified box unchecked.
 
-## Wording
-
-Wording: Deliverables: "- **UNVERIFIED:** computed colours in a browser, line breaks at 1400px and 375px, and before/after screenshots." -> "- Computed link colours and line breaks measured in a browser at 1400px and 375px, en and fr (before: 72 default-blue links and 44 cut numbers; after: 0 and 0)."
-Wording: Details/Changes: "`tests/test_board_links.py`, `tests/test_board_design.py`." -> "`tests/test_board_links.py`."
-Wording: Known gaps: "- Computed colours, line breaks and screenshots are not yet proven in a browser." -> "- The demo shows no panel-head label, All projects PR pill or download button as a link: their colour was checked on a synthetic element only."
-Wording: Test plan: "Local gates at `<sha7>`: None: the PR's CI is the pre-push gate" -> "Long gate `scenario` passed at 38cb499"
-Wording: Test plan: "Evidence: before at `<sha7>`, after at `<sha7>`" -> "Evidence: before at 4933875, after at 38cb499"
-Wording: Internal references: "CR-635, batch-36." -> (keep; only internal references live here)
-
-NOT VERIFIED
+VERIFIED
