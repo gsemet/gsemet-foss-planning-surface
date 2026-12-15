@@ -35,3 +35,7 @@ Batch: none yet. It waits in the P1 backlog until part A has merged.
 7. Section 5 "Files" adds the files of the third bullet (page, protocol, diagnostics, `pageDocument.ts`).
 8. Quote the repository's figures for CR-602 (3678.2 and 1520.1 ms), and name the Verifier's (4110.6 and 1577.7) as a second source.
 9. Section 6 copies part A's order rule (never at the same time as CR-101 and the `rewrite-requirement-texts-*` items) and names `2-backlog/P2/comments-on-an-element-of-a-diagram` as sharing `inFilePlacement.ts`, the order left to the batch.
+
+Decided by the Chief of Staff (2026-12-15), section 9 and a correction:
+- The stop rule credits the gain to the `conf.py` commit; the plan keeps two campaign runs, no third run between the commits (9 launches saved).
+- CHANGELOG: do not rewrite the dated 1.17.0 section (a released section is history). The coder adds a line in the unreleased section saying the two known cases (`conf.py` with extensions, a diagnostic below the line) no longer render; the known issues of REVIEW-257 are updated in the requirement.
