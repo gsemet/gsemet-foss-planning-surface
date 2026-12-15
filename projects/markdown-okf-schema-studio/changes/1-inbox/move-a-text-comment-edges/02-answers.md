@@ -8,3 +8,12 @@ Grilled with the owner, 2026-12-15:
 
 Destination: running batch batch-15, after the requirements rework and CR-619 (the owner decides the place).
 Grilled enough: yes. Spec critic: yes.
+
+Settled by the Chief of Staff (routine gaps, 2026-12-15), answering the spec-writer's questions:
+- "Selected" in Q1 means: hovered, open, or keyboard focus on its highlight.
+- A drag started from hover with the popover closed: a refusal opens the thread's popover with the alert.
+- Lists, quotes and notes are included when the passage stays inside one of their paragraphs or items.
+- Threads of a `.comments.json` file: no grips.
+- No valid place inside the line: refuse the drag with "The comment cannot be placed here." A thread whose markers stand on their own lines around one paragraph or heading gets grips too (it stays inside one block).
+- The move applies without a full render, like CR-617's other comment actions; this CR runs after CR-617 (both change `inFilePlacement.ts`, never in flight together).
+- Requirement ids are looked up in CR-620's mapping.

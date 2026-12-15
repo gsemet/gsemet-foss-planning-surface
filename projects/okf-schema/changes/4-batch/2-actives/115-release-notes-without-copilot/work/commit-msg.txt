@@ -1,0 +1,13 @@
+ci(release): publish from reviewed notes, without Copilot
+
+Maintainers write the release notes as a file in the version pull request
+and review them there. Once the pull request is merged, the tag, the build,
+the PyPI publication and the GitHub release follow automatically, and the
+GitHub release shows the reviewed file.
+
+A version bump without valid notes now fails `just preflight`, locally and
+in CI, before any tag is created. Recovery of a failed publication reads
+the notes committed at the tag.
+
+Assisted-by: Claude:Sonnet-5.5
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
