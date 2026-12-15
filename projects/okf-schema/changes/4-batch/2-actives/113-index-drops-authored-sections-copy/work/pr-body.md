@@ -32,4 +32,5 @@ None.
 
 - The installed-product acceptance test (`tests/test_acceptance_core.py`) is skipped on Windows; it runs on the POSIX CI jobs only.
 - `okfkb update --check` and `--diff` still write the indexes, as before. This change neither fixes nor relies on it.
+- The box "My changes generate no new warnings" is unchecked on purpose: the command now prints warnings for entries that reach no concept and for broken zone comments.
 - Refreshing a description already written in the zone is left to a separate change.
