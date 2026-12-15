@@ -1,9 +1,9 @@
 # index: refresh every entry's description at each run
 
-Decisions: `02-answers.md` (index-desc-Q1 to Q3). This CR starts from the result of CR-113
+Decisions: `02-answers.md` (index-desc-Q1 to Q5). This CR starts from the result of CR-113
 ("index: maintain one marked zone, leave the rest of the file alone", batch-02), which is specified
 but not coded yet. "Today" below describes `main` ced5465 (okf-schema 0.19.0 plus the OKF 0.3
-change). Two points are still open: they are marked "(open question N)" and listed at the end.
+change). No point is open.
 
 ## Goal
 
@@ -62,19 +62,30 @@ are not coded in parallel.
 
 Everything below concerns the entries inside the zone only.
 
-### 1. Concept entries (index-desc-Q1, Q3)
+### 1. Concept entries (index-desc-Q1, Q3, Q4)
 
 At every run, the description of a concept's entry is the `description` in its frontmatter. The text
 already in the zone is never read. The form stays `- [title](name.md) — description  [type]`.
 
 - A concept with no `description`, or an empty one, gets an entry without one:
-  `- [title](name.md)  [type]`. Text written there by hand, or left from a `description` since
-  removed, goes away. `validate` already reports the missing field (W1).
+  `- [title](name.md)  [type]` (settled with Q4). Text written there by hand, or left from a
+  `description` since removed, goes away. `validate` already reports the missing field (W1).
 - A `description` that ends with `[...]` is written whole, followed by the `[type]` tag.
-- A `description` of several lines is written on one line (open question 1). Today the first run
-  writes it on several lines, and the second run drops all but the first line. Once the frontmatter
-  is used at each run, the form on several lines would stay. It breaks the entry, and a line of the
-  description could even be read as the end comment of the zone.
+- A `description` of several lines is written whole on one line: line breaks are replaced by spaces
+  and nothing is cut, whatever its length (Q4). Line breaks in a row, with the blank lines and
+  indentation between them, give one space. For example, this `description` gives
+  `- [A](a.md) — Orders of the day. One row per order.  [table]`:
+
+  ```yaml
+  description: |
+    Orders of the day.
+
+    One row per order.
+  ```
+
+  Today the first run writes it on several lines, and the second run drops all but the first line.
+  Once the frontmatter is used at each run, the form on several lines would stay. It breaks the
+  entry, and a line of the description could even be read as the end comment of the zone.
 
 ### 2. Subdirectory entries (index-desc-Q2, Q3)
 
@@ -85,7 +96,7 @@ that applies:
    `<dir>` share one type with a schema. Unchanged;
 2. the introduction of `<dir>/index.md`;
 3. the generic sentence ``Auto-generated index for concepts in `<dir>`.``, when there is no
-   introduction.
+   introduction (settled with Q4).
 
 The step "summary already written in the parent index" disappears. This replaces the part of CR 57
 that kept such a summary. The other rules on an introduction stay: the whole text before the first
@@ -100,7 +111,25 @@ Two consequences:
   introduction is used. Today such a subdirectory gets an empty summary, `- [sc](./sc/) — `, even
   when its index has an introduction.
 
-### 3. What does not change
+### 3. Breaking change (index-desc-Q5)
+
+Version 0.19.0 documents that a subdirectory summary already written is "kept exactly as written".
+This CR ends that, so it is a breaking change for the release notes:
+
+- the commit subject carries `!`, and its body has a `BREAKING CHANGE:` section, as
+  `.github/guidelines/git-commit-message.guidelines.md` asks (rule 5). The changelog is generated
+  from it;
+- the section says that `okf-schema index` and `okfkb update` now overwrite text written by hand in
+  an index entry, and gives the migration steps. **Before** the first run of the new version, move
+  such text to one of these places:
+  1. the `description` of the concept, for a concept entry;
+  2. the introduction of `<dir>/index.md`, for a subdirectory entry. When the schema gives the
+     summary, change the schema `x-okf-summary` instead;
+  3. a section of the author's own, outside the zone, for words that belong to the index only;
+- the version number does not change because of this CR. The next release already holds a breaking
+  change (OKF 0.3, ced5465). This CR does not edit the version in `pyproject.toml`.
+
+### 4. What does not change
 
 - Everything outside the zone, byte for byte. A link the author adds there is ignored: its text is
   neither refreshed nor copied into the zone (index-desc-Q3).
@@ -131,23 +160,24 @@ Names are those of ced5465. CR-113 may rename or split the private functions; th
 follows its code.
 
 - **Runtime, `src/okf_schema/api.py`.**
-  - `_generate_index_content`: the concept entry uses `info.description`, and the subdirectory entry
+  - `_generate_index_content`: the concept entry uses `info.description`, put on one line here and
+    not in `get_concept_info`, whose other callers keep the text as stored. The subdirectory entry
     always calls `_get_subdir_description`, which already applies the order of section 2.
   - `_parse_existing_index`: stops returning `descriptions`. `_is_damaged_summary`,
     `_subdir_entry_key` and the `preserved_descriptions` argument are removed if nothing else uses
     them after CR-113.
-  - `index_bundle` docstring: the new order of sources, and its `versionchanged:: 0.20.0` note.
+  - `index_bundle` docstring: the new order of sources, and a `versionchanged` note with the label
+    that the other unreleased notes carry at this CR's base (`0.20.0` at ced5465).
 - **CLI help.** `index` in `src/okf_schema/cli.py` and `update` in `src/okf_schema/okfkb/cli.py`: one
   sentence saying that the descriptions in the zone come from the concepts and replace edited text.
 - **Human documentation.**
-  - `docs/source/reference/cli.md`, `## okf-schema index`: a paragraph on concept descriptions. In
-    "Subdirectory summaries", remove point 2 ("The summary already written") and the closing
-    "Limit" paragraph, which tells the user to delete the line by hand. Say that own words go
-    outside the zone.
+  - `docs/source/reference/cli.md`, `## okf-schema index`: a paragraph on concept descriptions,
+    including the one-line form and the concept without a description. In "Subdirectory summaries",
+    remove point 2 ("The summary already written") and the closing "Limit" paragraph, which tells
+    the user to delete the line by hand. Say that own words go outside the zone.
   - `docs/source/reference/kb-commands.md`, `## okfkb update`: the same rule in one sentence.
-  - `docs/source/how-to/migrate-existing-docs.md`, step 6: before the first run on an existing
-    bundle, move text written only in an index entry to the concept's `description` or to the
-    subdirectory's introduction.
+  - `docs/source/how-to/migrate-existing-docs.md`, step 6: the migration steps of section 3,
+    to follow before the first run on an existing bundle.
   - `docs/source/reference/validation-codes.md`, W2: "it repairs the line" stays true. Checked, not
     changed.
   - `README.md` and `docs/source/how-to/write-custom-schema.md`: what they say of the schema summary
@@ -175,17 +205,24 @@ follows its code.
 - **Examples.** On ced5465, a trial of the new rule on copies of `examples/ai-llm-knowledge-base` and
   `examples/okfkb-hw-knowledge-base` changed no index. The coding agent runs
   `just refresh-all-examples` and reviews the diff.
-- **Changelog.** Generated from the commits, not edited by hand. Open question 2 covers the commit
-  type.
-- **CR-108** (`docs/spec/okf-schema.md`, same batch) plans a known gap, "an existing entry keeps its
-  old text". This CR closes it. If the line is there at this CR's base, this CR removes it.
+- **Changelog.** Generated from the commits, not edited by hand. Section 3 gives what the commit says.
+- **Public specification, from CR-108** (same batch, still in work; read at its commit ed7ca1f). Its
+  "Known gaps" hold the behaviour that this CR ends, and its tests fail once a gap is no longer real.
+  If these are at this CR's base, this CR removes them in the same change:
+  - `docs/spec/okf-schema.md`, "Known gaps": the entry "`index` keeps the old description of a
+    concept", with its marker `<!-- gap: index-old-descriptions file=first.md -->` and its example.
+    The entries after it are renumbered;
+  - `tests/test_public_specs.py`: `_gap_index_old_descriptions` and its line in the table of checks;
+  - `docs/spec/okf-kb.md`, "Known gaps": "the index entries" in the list of gaps that also apply to a
+    KB bundle.
 
 ## Out of scope
 
 - The zone itself, the text outside it, its warnings and the skipped indexes: CR-113.
 - `okfreq lint` and its marked blocks in requirement indexes.
 - Filling a missing `description` in a concept from the text of an old entry.
-- The 120-character cut, and how a schema `x-okf-summary` or `description` is written.
+- The 120-character cut of subdirectory summaries, and how a schema `x-okf-summary` or `description`
+  is written in an entry. Q4 covers the `description` of a concept only.
 - `okfkb update --check` and `--diff`, which write the indexes although the documentation says they
   write nothing. Already reported to the Chief of Staff with CR-113. This CR neither fixes it nor
   relies on it.
@@ -209,8 +246,10 @@ CR-113 that this CR starts from.
    run, and a subdirectory whose introduction is missing or removed: the result of sections 1 and 2,
    also when the zone held text edited by hand.
 6. **Form of the description.** One that ends with `[draft]`, one with a link, and those of several
-   lines (`|`, `>` with two paragraphs, and one with a line equal to `<!-- okf:index:end -->`): one
-   entry on one line, and a second run reports `unchanged`.
+   lines: `|` with a blank line, `>` with two paragraphs, one longer than 120 characters, and one with
+   a line equal to `<!-- okf:index:end -->`. Each gives one entry on one line that holds the whole
+   text, with one space for each break, and a second run reports `unchanged`. The case with two
+   paragraphs fails at the base.
 7. **Schema.** The schema summary still comes before the introduction. A schema with neither
    `x-okf-summary` nor `description` gives the introduction.
 8. **CLI.** `okf-schema index` (`tests/test_cli_remaining.py`) and `okfkb update`
@@ -235,20 +274,16 @@ CR-113 that this CR starts from.
     lists every changed or removed test with its reason.
 12. The tests of CR-113 pass, except those that expect a description written in the zone to be kept.
     The hand-back names them.
-13. `just preflight` passes and its generated diffs are reviewed.
+13. **Breaking change.** The commit message has the `!` and the `BREAKING CHANGE:` section with the
+    migration steps of section 3, and the diff does not touch the version in `pyproject.toml`.
+14. **Public specification.** When CR-108 is in the base, `tests/test_public_specs.py` passes without
+    the gap `index-old-descriptions`, and no text in `docs/` says any more that an entry keeps its old
+    description.
+15. `just preflight` passes and its generated diffs are reviewed.
 
 The result does not depend on the host, so there is no host matrix. The tests run on the systems of
 the existing CI.
 
 ## Questions for the Chief of Staff
 
-1. **How is a description of several lines written in an entry?**
-   Proposal: whole, on one line, with line breaks replaced by spaces and no cut. The alternative is
-   the first line only, which is what a second run leaves today. Section 1 and test 6 hold with
-   either choice; only the expected text changes.
-2. **Is this a breaking change for the release notes?** Version 0.19.0 documents that a subdirectory
-   summary already written is "kept exactly as written", and this CR ends that.
-   Proposal: yes. The commit carries `!` and a `BREAKING CHANGE:` section that says to move such text
-   to the concept's `description`, to the subdirectory's introduction, or outside the zone before
-   running `index`. The next release already holds a breaking change (OKF 0.3, ced5465), so this does
-   not change its version number.
+None. Answers Q4 and Q5 settled the two questions of the previous version.

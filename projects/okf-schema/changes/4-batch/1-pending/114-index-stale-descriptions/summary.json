@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "title": "index: refresh every entry's description at each run",
+  "summary": "Specified. Waits for CR-113. In the marked zone of each index.md, okf-schema index rewrites every entry from the concept's description, on one line, and every subdirectory summary from its introduction, at each run. Text edited by hand there is overwritten: a breaking change with migration steps.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "02-answers.md": "f7abc44d5803c8fe0c81edb9f9af6cc1d3c41deef6cc644581d94c8fae20541a",
+    "03-change-spec.md": "7966f30b5e8cb252bebd95a22d62510112d3b649caa0fed11f87c775663d08c1",
+    "intake/request.md": "6c4b43c1c3d93033a40e194dcd61ed15b1ca4aa675a7fa2df6cdd91c4a1a38be"
+  },
+  "summarized": "2026-12-15T18:07:59Z"
+}
