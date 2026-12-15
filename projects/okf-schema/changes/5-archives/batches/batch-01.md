@@ -1,3 +1,33 @@
+# batch-01
+
+Opened 2026-11-25T17:15:41Z, closed 2026-12-15T08:38:37Z, stack, steered by direct (the Chief of Staff), no budget, final cost $87.18. [batch-01.json](batch-01.json)
+
+## Completion
+
+| CR | Subject | Result | PR | Rounds | Cost |
+| --- | --- | --- | --- | ---: | ---: |
+| [CR-101](../261125-2244-101-show-extensionless-names/) | show: resolve concept names without .md, stay inside the bundle | merged | https://github.com/gsemet/okf-schema/pull/68 | 2 | $11.05 |
+| [CR-102](../261126-0633-102-index-broken-root-links/) | index: no broken links in subdirectory summaries, W2 in index.md | merged | https://github.com/gsemet/okf-schema/pull/70 | 3 | $19.58 |
+| [CR-103](../261126-0633-103-show-as-stored/) | show: print the stored file; new trust command for the tier | merged | https://github.com/gsemet/okf-schema/pull/73 | 2 | $13.17 |
+| [CR-104](../261125-2308-104-trust-actor-forms/) | Trust tier: count the actor forms allowed by OKF 0.2 | merged | https://github.com/gsemet/okf-schema/pull/69 | 2 | $13.19 |
+| [CR-105](../261126-0701-105-release-0-19-0/) | Release 0.19.0 | merged | https://github.com/gsemet/okf-schema/pull/76 | 0 | $2.14 |
+
+## Cost
+
+- Total: $87.18, no budget
+- Chief of Staff, steering the batch $24.11 (28%), Drivers $27.35 (31%), workers $35.72 (41%)
+- Most: CR-102 $19.58, CR-104 $13.19, CR-103 $13.17
+- Chief of Staff, steering the batch: 90 wakes, context 180,119 tokens on average, 267,677 at its peak
+- Driver chantier:cr-driver with its workers: $53.66 (1633 calls)
+- Driver chantier:stack-driver with its workers: $7.27 (237 calls)
+- Driver chantier:release-driver with its workers: $2.14 (84 calls)
+- Chief of Staff, steering the batch (outside the budget): unknown (Chief of staff transcript not found: C:\Users\gaeta\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface\12c7835c-347b-43be-baa5-24723d8e703c.jsonl)
+- Chief of Staff, grill and specifications with the user (outside the budget): unknown (Chief of staff transcript not found: C:\Users\gaeta\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface\12c7835c-347b-43be-baa5-24723d8e703c.jsonl)
+- Chief of Staff, whole session: unknown (Chief of staff transcript not found: C:\Users\gaeta\.claude\projects\C--Users-gaeta-Projets-gsemet-foss-planning-surface\12c7835c-347b-43be-baa5-24723d8e703c.jsonl)
+- Not counted: compaction calls, which leave no record (about $0.12 each)
+
+## Retro
+
 ## 2026-11-26: CR-101, CR-102, CR-103, CR-104, CR-105 (critic: kept 15, dropped 20)
 
 - [project] `just preflight` leaves the tree dirty after a passed gate: it regenerates `CHANGELOG.md` (CR-101 and CR-104 spent round 2 on it, CR-104's verdict was refused and the user was asked (A-3), while CR-103's specification said not to edit the file) and on Windows it rewrites 14 files under `examples/okfreq-examples` with line endings only: make the gate check the changelog without writing it, generate it at release time, and fix the line endings in `.gitattributes` or in the generator.
@@ -15,3 +45,5 @@
 - [chantier] The watcher monitor ends every 30 minutes and each restart costs a steering turn, all night (steering row: 417 calls, 24% of the spend): use a watcher that persists, or one whose expiry does not wake the steering session.
 - [project] (release) `just bump-version` failed on the default Python 3.15 (librt 0.12.0 needs MSVC to build): pin the development Python version in the repository so uv does not pick one without wheels.
 - [project] (release) The docstrings of `show` and `show_bundle` date the concept lookup change to 0.18.2, a version that was never released: do not write a future version number in code, or have the version recipe fill it in.
+
+Release retro: ../261126-0701-105-release-0-19-0/work/retro.md

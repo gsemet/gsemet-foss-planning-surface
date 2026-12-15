@@ -2,16 +2,180 @@
   "schema": 1,
   "batch": "batch-01",
   "number": 1,
-  "state": "running",
+  "state": "closed",
   "opened": "2026-11-25T17:15:41Z",
-  "closed": null,
+  "closed": "2026-12-15T08:38:37Z",
   "mode": "stack",
   "steering": "direct",
   "host": "claude",
   "budget_usd": null,
-  "cost_usd": null,
+  "cost_usd": 87.1774,
   "cost_unpriced": {},
-  "crs": [],
-  "cost_receipt": null,
-  "report": null
+  "crs": [
+    {
+      "cr": "CR-101",
+      "title": "show: resolve concept names without .md, stay inside the bundle",
+      "result": "merged",
+      "archive": "5-archives/261125-2244-101-show-extensionless-names",
+      "pr": "https://github.com/gsemet/okf-schema/pull/68",
+      "rounds": 2,
+      "cost_usd": 11.0544,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-11-25T22:44:19Z",
+      "shipped": "2026-11-25T21:46:30Z",
+      "version": null
+    },
+    {
+      "cr": "CR-102",
+      "title": "index: no broken links in subdirectory summaries, W2 in index.md",
+      "result": "merged",
+      "archive": "5-archives/261126-0633-102-index-broken-root-links",
+      "pr": "https://github.com/gsemet/okf-schema/pull/70",
+      "rounds": 3,
+      "cost_usd": 19.5838,
+      "cost_unpriced": {},
+      "order": 1,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-11-26T06:33:05Z",
+      "shipped": "2026-11-25T22:03:42Z",
+      "version": null
+    },
+    {
+      "cr": "CR-103",
+      "title": "show: print the stored file; new trust command for the tier",
+      "result": "merged",
+      "archive": "5-archives/261126-0633-103-show-as-stored",
+      "pr": "https://github.com/gsemet/okf-schema/pull/73",
+      "rounds": 2,
+      "cost_usd": 13.1661,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [
+        "CR-101",
+        "CR-104"
+      ],
+      "kind": "change",
+      "ended": "2026-11-26T06:33:06Z",
+      "shipped": "2026-11-25T23:11:47Z",
+      "version": null
+    },
+    {
+      "cr": "CR-104",
+      "title": "Trust tier: count the actor forms allowed by OKF 0.2",
+      "result": "merged",
+      "archive": "5-archives/261125-2308-104-trust-actor-forms",
+      "pr": "https://github.com/gsemet/okf-schema/pull/69",
+      "rounds": 2,
+      "cost_usd": 13.1933,
+      "cost_unpriced": {},
+      "order": 2,
+      "after": [],
+      "kind": "change",
+      "ended": "2026-11-25T23:08:05Z",
+      "shipped": "2026-11-25T21:50:11Z",
+      "version": null
+    },
+    {
+      "cr": "CR-105",
+      "title": "Release 0.19.0",
+      "result": "merged",
+      "archive": "5-archives/261126-0701-105-release-0-19-0",
+      "pr": "https://github.com/gsemet/okf-schema/pull/76",
+      "rounds": 0,
+      "cost_usd": 2.1433,
+      "cost_unpriced": {},
+      "order": 3,
+      "after": [
+        "CR-102",
+        "CR-103"
+      ],
+      "kind": "release",
+      "ended": "2026-11-26T07:01:58Z",
+      "shipped": "2026-11-26T06:43:02Z",
+      "version": "https://github.com/gsemet/okf-schema/releases/tag/v0.19.0"
+    }
+  ],
+  "cost_receipt": {
+    "steering": {
+      "label": "Chief of Staff, steering the batch",
+      "usd": 24.11,
+      "calls": 480,
+      "unpriced": {},
+      "wakes": 90,
+      "context_avg": 180119
+    },
+    "drivers": [
+      {
+        "type": "chantier:cr-driver",
+        "usd": 53.6585,
+        "calls": 1633,
+        "unpriced": {}
+      },
+      {
+        "type": "chantier:stack-driver",
+        "usd": 7.2669,
+        "calls": 237,
+        "unpriced": {}
+      },
+      {
+        "type": "chantier:release-driver",
+        "usd": 2.1433,
+        "calls": 84,
+        "unpriced": {}
+      }
+    ],
+    "split": [
+      {
+        "part": "steering",
+        "usd": 24.11,
+        "calls": 480,
+        "unpriced": {}
+      },
+      {
+        "part": "drivers",
+        "usd": 27.35,
+        "calls": 894,
+        "unpriced": {}
+      },
+      {
+        "part": "workers",
+        "usd": 35.72,
+        "calls": 1060,
+        "unpriced": {}
+      }
+    ],
+    "models": [
+      {
+        "model": "claude-sonnet-5-5",
+        "calls": 2427,
+        "usd": 86.7,
+        "unpriced": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "calls": 7,
+        "usd": 0.48,
+        "unpriced": 0
+      }
+    ],
+    "outside": null,
+    "outside_unknown": "Chief of staff transcript not found: C:\\Users\\gaeta\\.claude\\projects\\C--Users-gaeta-Projets-gsemet-foss-planning-surface\\12c7835c-347b-43be-baa5-24723d8e703c.jsonl",
+    "shares": {
+      "orchestration": {
+        "pct": 59,
+        "floor": false,
+        "cause": null
+      },
+      "chief": {
+        "pct": null,
+        "floor": false,
+        "cause": "Chief of staff transcript not found: C:\\Users\\gaeta\\.claude\\projects\\C--Users-gaeta-Projets-gsemet-foss-planning-surface\\12c7835c-347b-43be-baa5-24723d8e703c.jsonl"
+      }
+    }
+  },
+  "report": "batch-01.md"
 }
