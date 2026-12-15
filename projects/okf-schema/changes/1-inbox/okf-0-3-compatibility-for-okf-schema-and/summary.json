@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "title": "Target OKF 0.3 in okf-schema, okfkb and okfreq, still reading 0.2",
-  "summary": "The three tools follow OKF 0.3 and still read older bundles. Annex files are allowed, trust and dates are stricter, a replacement is one path plus replaced_by, lint says how to fix each finding, and the formatter leaves unchanged values alone. Three questions are open.",
+  "summary": "The three tools follow OKF 0.3 and still read older bundles. Annexes and nested lists are accepted, trust and dates are stricter, a replacement is one path plus replaced_by, lint says how to fix each finding, the formatter keeps unchanged values. Two questions are open.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
-    "02-answers.md": "a801b2629bb302d11d99e2ebbaa2e0e1eb3611371507c46d5f8ded2de5f0747f",
-    "03-change-spec.md": "7de0e4015ebe9edc9e920eba6c97c194bee050aaaa4e8da28099bd792d748f6f",
+    "02-answers.md": "53338b424dee27d531932a929746beabdf70a40138ee90725b9c9da4335c46b7",
+    "03-change-spec.md": "1bf2f79037148842575776ab7a45cfbc22fbf5816c2b148633f9f580f3713b30",
     "intake/request.md": "eedb4a6f578f746a5698459f9d370a4e3c0646b7d8a99af2c7b1e7e037295823"
   },
-  "summarized": "2026-12-15T09:20:55Z"
+  "summarized": "2026-12-15T09:40:58Z"
 }
