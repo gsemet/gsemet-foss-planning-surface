@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+:root{--ink:#1a1c21;--cap:#8d919a;--line:#ececef;--acc:#1d5c63;--tint:#e9f1f1;--accl:#8fb6ba;--warn:#d08a1f;--warnt:#fbf1de;--warni:#8a5208}
+body{margin:0;font:13px/1.4 system-ui,sans-serif;color:var(--ink);background:transparent}
+.m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+h3{margin:0 0 2px;font-size:13px}
+.sub{color:var(--cap);font-size:12px;margin:0 0 10px}
+.cv{position:relative;width:640px;margin-left:84px;zoom:.8}
+.axis{height:18px;border-bottom:1px solid var(--line);position:relative;color:var(--cap);font-size:11px}
+.axis i{position:absolute;top:0;font-style:normal;transform:translateX(-50%)}
+.row{position:relative;height:26px;margin-top:6px}
+.hd{position:absolute;left:-76px;width:72px;font-size:11px;color:var(--cap);top:5px}
+.b{position:absolute;top:3px;height:20px;border-radius:5px;background:var(--tint);color:var(--acc);border:1px solid var(--accl);font-size:11px;line-height:18px;padding:0 6px;overflow:hidden;white-space:nowrap}
+/* variant A: boxes */
+.sl{position:relative;height:30px;margin-top:8px}
+.sb{position:absolute;top:0;height:26px;border-radius:6px;border:1px solid var(--accl);background:var(--tint);color:var(--acc);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box}
+.sb.full{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sb.idle{background:#f6f7f8;color:var(--cap);border-color:var(--line)}
+.sb.cap{background:var(--warnt);color:var(--warni);border-color:var(--warn)}
+.sb small{font-weight:500;font-size:10px}
+/* variant B: stepped bar */
+.st{position:relative;height:34px;margin-top:8px;border-bottom:1px solid var(--line)}
+.col{position:absolute;bottom:0;background:var(--accl);opacity:.9;border-radius:3px 3px 0 0}
+.col.cap{background:var(--warn)}
+.cl{position:absolute;top:-2px;font-size:11px;font-weight:600;color:var(--acc);padding-left:4px}
+.lim{position:absolute;left:0;right:0;border-top:1px dashed var(--cap)}
+.lg{display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--cap)}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--accl)}
+.lg .a::before{background:var(--acc)}.lg .b2::before{background:var(--tint)}.lg .c::before{background:var(--warnt);border-color:var(--warn)}.lg .d::before{background:#f6f7f8;border-color:var(--line)}
+</style></head><body>
+
+<div class="m">
+<h3>Two lines above the lead's lane</h3>
+<p class="sub"><b>Project</b>: slots used / the project's slots. <b>Surface</b>: workers running in the whole surface (all projects) / the surface limit. Orange = the surface is full, so the project cannot fill its own slots.</p>
+<div class="cv">
+ <div class="axis"><i style="left:0">09:00</i><i style="left:160px">11:00</i><i style="left:320px">13:00</i><i style="left:480px">15:00</i><i style="left:620px">17:00</i></div>
+ <div class="sl"><span class="hd" style="top:6px">Project slots</span>
+  <div class="sb idle" style="left:0;width:78px">0/4</div>
+  <div class="sb full" style="left:80px;width:158px">4/4</div>
+  <div class="sb" style="left:240px;width:78px">3/4</div>
+  <div class="sb" style="left:320px;width:158px">2/4 <small>held back</small></div>
+  <div class="sb" style="left:480px;width:158px">1/4</div>
+ </div>
+ <div class="sl" style="margin-top:4px"><span class="hd" style="top:6px">Surface slots</span>
+  <div class="sb" style="left:0;width:78px">2/6</div>
+  <div class="sb full" style="left:80px;width:158px">6/6</div>
+  <div class="sb" style="left:240px;width:78px">5/6</div>
+  <div class="sb cap" style="left:320px;width:158px">6/6 <small>full: 4 in other projects</small></div>
+  <div class="sb" style="left:480px;width:158px">3/6</div>
+ </div>
+ <div class="row"><span class="hd">Lead</span><div class="b" style="left:0;width:638px">Foreman · batch-36</div></div>
+ <div class="row"><span class="hd">CR-634</span><div class="b" style="left:80px;width:230px">Driver CR-634</div></div>
+ <div class="row"><span class="hd">CR-635</span><div class="b" style="left:80px;width:330px">Driver CR-635</div></div>
+ <div class="row"><span class="hd">CR-636</span><div class="b" style="left:160px;width:150px">Driver CR-636</div></div>
+</div>
+<div class="lg"><span class="d">none running</span><span class="b2">some free</span><span class="a">full</span><span class="c">surface limit reached</span></div>
+</div>
+</body></html>
