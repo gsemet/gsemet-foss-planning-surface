@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "title": "index: concept description changes never reach index entries",
-  "summary": "index keeps an old entry description over the concept's frontmatter description; split from issue 57",
+  "title": "index: refresh every entry's description at each run",
+  "summary": "Specified, 4 open questions. okf-schema index rewrites each entry's description from the concept's frontmatter, and each subdirectory summary from its introduction, at every run; text edited by hand in an entry is overwritten. Best landed after index-drops-authored-sections.",
   "origin": {
     "kind": "verbal"
   },
   "sources": {
+    "02-answers.md": "529e26ab0e0ef78468c18300558a44b737564f5b7bc47aace3711cd1488b72f1",
+    "03-change-spec.md": "817f49cc9cc97963a6af463d90c18d102017ba8c534d0111206766ddef147a85",
     "intake/request.md": "6c4b43c1c3d93033a40e194dcd61ed15b1ca4aa675a7fa2df6cdd91c4a1a38be"
   },
-  "summarized": "2026-11-25T18:58:21Z"
+  "summarized": "2026-12-15T16:30:31Z"
 }
