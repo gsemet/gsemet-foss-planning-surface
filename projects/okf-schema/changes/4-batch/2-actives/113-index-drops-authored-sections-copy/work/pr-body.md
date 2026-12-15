@@ -34,12 +34,10 @@ Verified at f9dc3e6 (carried from 5c4ca03) by running the CLI on scratch bundles
 
 ## Related Issues
 
-None.
-
 ## Known gaps
 
 - **UNVERIFIED:** the installed-product acceptance test (`tests/test_acceptance_core.py`) is skipped on Windows and runs on POSIX only. The same steps were run with the editable CLI and passed.
-- This PR is stacked on another branch, so the repository's CI does not run on it. The long gate ran on Windows only; Linux and macOS are covered once the stack reaches the default branch.
+- The forge lists no CI check on this PR at its head. The long gate ran on Windows only; Linux and macOS are not covered until CI runs.
 - `okfkb update --check` and `--diff` still write the indexes, as before. This change neither fixes nor relies on it.
 - The box "My changes generate no new warnings" is unchecked on purpose: the command now prints warnings for entries that reach no concept and for broken zone comments.
 - Refreshing a description already written in the zone is left to a separate change.

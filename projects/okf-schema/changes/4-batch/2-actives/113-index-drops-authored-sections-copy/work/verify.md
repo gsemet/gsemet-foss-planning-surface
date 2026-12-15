@@ -1,6 +1,6 @@
 # CR-113 verification (round 2 of 3)
 
-Head: 5c4ca03f16d172a1b3f6be5fdb8891596f899981
+Head: f9dc3e6dc8320fd6651c7e747aa8bbc04742c567
 
 Judged SHA of every claim below: 5c4ca03 (worktree clean at that SHA, `git status --short` empty before and after my runs).
 
@@ -102,4 +102,12 @@ Wording: Known gaps: "The installed-product acceptance test (`tests/test_accepta
 - No background task, probe app or port was started.
 
 ## Verdict
+VERIFIED
+
+## Description pass at f9dc3e6 (PR 87 as posted, base main, draft)
+Carried from 5c4ca03: every behaviour claim above. Reason: `git range-diff 5c4ca03...f9dc3e6` shows all 14 commits `=` (identical patches, clean rebase onto main).
+Gate: `work/gates/20261215-212459.log` first line `gate CR-113 branch ... head f9dc3e6dc8320fd6651c7e747aa8bbc04742c567`, last line `result: pass at f9dc3e6dc8320fd6651c7e747aa8bbc04742c567`.
+Forge: `gh pr checks 87 -R gsemet/okf-schema` -> `no checks reported on the 'chantier/batch-02/cr-113-...' branch`; `statusCheckRollup` empty. Matches the second Known gaps bullet.
+Description: renders; "Verified at f9dc3e6 (carried from 5c4ca03)" and "just preflight passes at f9dc3e6 on Windows" proved above; examples, spec gap and SwRS mention now present (earlier wording additions applied); UNVERIFIED POSIX acceptance gap listed; no STALE, no Review box, no issue line (Related Issues "None." left as the template's).
+Wording: Related Issues: "None." -> ""
 VERIFIED
