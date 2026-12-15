@@ -1,0 +1,3 @@
+# okfreq: bulk purge of retired requirements
+
+okfreq retire accepts drafts only. Add a bulk, logged purge of superseded/deprecated files that keeps their ids in retired_ids and writes the mapping, so a project can drop retired noise without hand deletion that the shared guideline forbids. Origin: request from the Griller of markdown-okf-schema-studio, from a study of a large real bundle (1,336 requirement files, 664 in force, 16 scopes, 58% retired); that project works around it with its own script. Not urgent. Audit: that project's .agents/changes/1-inbox/restructure-requirements-pure-gfm-scope-/work/audit-report.md.

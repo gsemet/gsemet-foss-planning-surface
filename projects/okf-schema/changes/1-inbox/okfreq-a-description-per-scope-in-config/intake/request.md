@@ -1,0 +1,3 @@
+# okfreq: a description per scope in config.yml
+
+Add a one-sentence description per scope in config.yml (what it holds / does not hold), carried into the reports and the site so readers and agents know where a requirement belongs. Origin: request from the Griller of markdown-okf-schema-studio, from a study of a large real bundle (1,336 requirement files, 664 in force, 16 scopes, 58% retired); that project works around it with its own script. Not urgent. Audit: that project's .agents/changes/1-inbox/restructure-requirements-pure-gfm-scope-/work/audit-report.md.

@@ -1,0 +1,3 @@
+# okfreq: configurable wording check per rule
+
+Add a configurable wording check, advisory or blocking per rule: exactly one SHALL in the description, a word limit, no code or numeric implementation detail in title or description, a title form (length, no imperative), an allowed subject name and a closed actor list, mandatory sections per tier in order, a kind on every scenario, no use case diagram in a SwRS. Origin: request from the Griller of markdown-okf-schema-studio, from a study of a large real bundle (1,336 requirement files, 664 in force, 16 scopes, 58% retired); that project works around it with its own script. Not urgent. Audit: that project's .agents/changes/1-inbox/restructure-requirements-pure-gfm-scope-/work/audit-report.md.

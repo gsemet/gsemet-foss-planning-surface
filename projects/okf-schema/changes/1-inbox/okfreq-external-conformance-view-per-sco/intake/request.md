@@ -1,0 +1,3 @@
+# okfreq: external-conformance view per scope
+
+Optional: a scope may declare the specification it follows (name, version), and the report lists its known deviations next to the requirements. Origin: request from the Griller of markdown-okf-schema-studio, from a study of a large real bundle (1,336 requirement files, 664 in force, 16 scopes, 58% retired); that project works around it with its own script. Not urgent. Audit: that project's .agents/changes/1-inbox/restructure-requirements-pure-gfm-scope-/work/audit-report.md.
