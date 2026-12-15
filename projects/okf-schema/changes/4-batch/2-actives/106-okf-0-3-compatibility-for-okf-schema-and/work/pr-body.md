@@ -1,6 +1,21 @@
-## Summary
+## Description
 
 OKF, the Open Knowledge Format, is now at version 0.3 upstream. `okf-schema`, `okfkb` and `okfreq` targeted 0.2. This change moves the three tools to 0.3 and keeps reading bundles that declare 0.2, 0.1 or no version: a declared version never causes an error, and an unknown one gives a single warning (W24).
+
+## Type of Change
+
+- [ ] Bug fix
+- [x] New feature
+- [x] Breaking change: validation codes E2, E5, E6, E7 and E9 are retired and W19 to W24 added; `superseded_by` is one path with `replaced_by` beside it; the okfreq JSON report is `format_version` 3; a link that leaves a bundle exits 2 instead of 1.
+- [x] Documentation update
+- [ ] Refactoring
+
+## Checklist
+
+- [x] I have run `just preflight` and all checks pass (at the working tree reviewed; the SHA is given in the test plan)
+- [x] I have added tests that prove my fix is effective or my feature works
+- [x] I have updated the documentation accordingly
+- [x] My changes generate no new warnings
 
 ## Deliverables
 
@@ -22,10 +37,13 @@ Grade: 3. The change touches validation codes (E2, E5, E6, E7, E9 retired; W19 t
 ## Autonomous decisions
 
 - Where the specification left the choice, a new subclass of `FileNotFoundError` carries the refusal for links leaving the bundle, so other unreadable-bundle cases keep their exit code.
+- Writers touched by the formatter keep the line endings of the file, and the example schemas were synchronised with the shipped ones (four were behind).
 
 ## Known gaps
 
 - The Attested Computation rules, path fields as graph edges, a conversion command and the reader of the new report in `studio-import` are left out on purpose.
+- Remaining from the linked inbox items: whether W7 should exempt `sources` and `verified` written as block lists, W13 on a scope descriptor with a `/`, and three wording gaps in `okf-schema-vs-spec.md`.
+- A `.md` annex under `tiers/` of a requirements bundle stays an error on purpose.
 - **UNVERIFIED:** the end-to-end scenario with the package built from the head and installed in a fresh environment.
 
 <details>
@@ -43,6 +61,7 @@ Grade: 3. The change touches validation codes (E2, E5, E6, E7, E9 retired; W19 t
 
 ## Impacts
 
+- The okfreq JSON report is `format_version` 3, and `okf-schema validate`, `lint` and the okfkb commands exit 2 instead of 1 when a link leaves the bundle; `okfreq validate` and `okfreq lint` exit 2 for a link that leaves `tiers/`.
 - Users of 0.2 bundles keep working and may see new warnings or a lower trust tier.
 - Projects that copied the `superseded_by` list schema get an error that names the file and the properties to write.
 

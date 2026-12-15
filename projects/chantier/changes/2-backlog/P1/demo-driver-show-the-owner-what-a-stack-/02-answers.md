@@ -18,3 +18,6 @@ A4. Not remote: it needs the project running locally (a UI or an integrated brow
 
 Q5. Priority?
 A5. P1, to be done next time. Not grilled yet.
+
+Q6. During the demo, who handles the software?
+A6. A: the user clicks and the agent guides (user, 2026-12-15).

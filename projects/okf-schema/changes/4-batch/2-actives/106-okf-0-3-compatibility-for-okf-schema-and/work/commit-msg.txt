@@ -1,0 +1,19 @@
+feat(okf)!: target OKF 0.3 and keep reading 0.2 bundles
+
+New bundles declare OKF 0.3, and bundles written for 0.2, 0.1 or no
+version still validate. A file that is not a concept, such as an annex,
+can live in a bundle, and lint now lists every finding it did not fix
+with the change to make. Superseded concepts name one replacement in
+superseded_by and the others in replaced_by, and unchanged frontmatter
+lines keep their exact bytes.
+
+BREAKING CHANGE: a link that leaves a bundle now stops validate, lint
+and the other commands with exit code 2 instead of 1; copy the content
+into the bundle or remove the link. Codes E2, E5, E6, E7 and E9 are
+retired for W19 to W24, so adapt scripts that match them. A
+superseded_by list must become one path in superseded_by plus the
+others in replaced_by (okf-schema lint explains how), and the okfreq
+JSON report is now format_version 3.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Assisted-by: Claude:Sonnet-5.5
