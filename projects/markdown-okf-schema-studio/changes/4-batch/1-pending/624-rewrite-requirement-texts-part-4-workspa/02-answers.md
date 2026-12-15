@@ -11,3 +11,5 @@ Short name: `req-rewrite-4`
 8. req-rewrite-4-Q4: **Exception list.** Owner: an entry exempts the requirement from both the blocking and the advisory output of the rule concerned (it no longer appears at all).
 9. req-rewrite-4-Q5: **Wrong-scope requirements.** Owner: no cap; the PR lists them all, the Chief of Staff decides on a follow-up CR.
 10. Grilled enough: yes (owner). Destination: running batch batch-15. (The relayed text says batch-01; the running batch of this surface is batch-15.)
+11. req-rewrite-4-Q6: **Parts 2 and 3b outside the chain.** Owner: add part 2 (CR-626) and part 3b (`rewrite-requirement-texts-part-3b-review`, still in the inbox) to this CR's `depends.json`, so the switch to blocking is the last link. Part 3b must be grilled and ordered first.
+12. req-rewrite-4-Q7: **Parent of the wording-check SwRS.** Owner: StRS-CORE-007 (as proposed by the spec-writer).
