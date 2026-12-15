@@ -37,7 +37,7 @@ flowchart LR
 | A list or an indented block at the end of a chunk got an end line one lower than the whole render | The splitter never cuts after a list item or an indented line |
 | The new writer wrote `data-footnote-ref=""` where the stock writer writes a bare attribute | Same bare attribute |
 | After a properties table refresh the host kept the old table, so a later patch could leave a wrong table on the page | The host record is updated with the new table |
-  The chunk delta rebuilt every top-level element of the changed chunk on the page (2086 restyled elements at comment creation against 58 on the base, and the state of those blocks lost); the page now matches the new chunk against the old one by key, keeps what did not change and inserts only the rest.
+- **Delta fix**: the chunk delta rebuilt every top-level element of the changed chunk on the page (2086 restyled elements at comment creation against 58 on the base, and the state of those blocks lost); the page now matches the new chunk against the old one by key, keeps what did not change and inserts only the rest.
 
 - **Test harness**: the PlantUML dark-theme test raced the first drawing pass (the theme is applied after `goto`); it now waits for every diagram to carry the page's theme. No product change.
 - **Requirements**: new `SwRS-MDOKFSTUDIO-TRUST-104` (incremental sanitization equals full sanitization), scenarios S11 and S12 of `SwRS-MDOKFSTUDIO-LIFE-069` (the patch now carries a delta, and its fallback), scenario S8 of `SwRS-MDOKFSTUDIO-DIAG-009` (drawing order). Markers sit at the new code and tests. Requirement states are not changed.
@@ -62,7 +62,7 @@ No visual change: the incremental output is compared with the whole output, and 
 ## Known gaps
 
 - **UNVERIFIED:** the author's figures of #706 (for example -90.8% host edit time on `500k-mix`) come from a benchmark that is not in the repository and are not reproduced here. The large-document campaign (`just perf-campaign --document 500k,2m`, before and after) has not run; the speed and memory claims are unmeasured until it does.
-- The heavy CI (integration, acceptance, stress, visual, perf) is read at the final head in Test plan; the `perf` medians and what they show are in Impacts.
+- The heavy CI (integration, acceptance, stress, visual, perf) is read at the final head in Test plan; the `perf` medians are in Impacts.
 - An edit near the top of a long document shifts the chunk phase, so the host sends a full patch instead of a delta (a correct, slower path).
 - The blank-runs marker carries no `data-line`; a later change could restart block numbering. Unreachable today.
 

@@ -1,0 +1,7 @@
+fix(render): keep unchanged blocks when a large document patch lands
+
+Editing or commenting in a large document no longer rebuilds every
+block of the changed section in the preview: blocks that did not change
+keep their drawn diagrams, scroll position and selection.
+
+Assisted-by: Claude:Sonnet-5.5
