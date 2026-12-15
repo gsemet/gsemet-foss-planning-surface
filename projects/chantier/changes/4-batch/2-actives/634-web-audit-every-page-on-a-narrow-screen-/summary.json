@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make every web board page work on a narrow screen",
+  "summary": "Specified, with two open questions. An audit of every page at 375, 600, 760, 900 and 1100px, one layout organisation for all pages, and the fixes, in one CR. It also gives the width at which the menu moves to the bottom, for the sidebar CR that follows it.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "f2a8123c6c5b483ea2f6ae0096fe27a7b53c98f2f8a237156993180fc7de80a5",
+    "02-answers.md": "10efb6f888b14b726da0b2ea78cd7c7c9b81c237ee9090792c7c38d19f5079c8",
+    "03-change-spec.md": "2c0e5b51cfaffcb610be2fc426e4b581fd3d77442314bacc75f5784102504271",
+    "intake/request.md": "1fee762cc940b564b71d953c40dfdc42ec2ec0bbbc1c9111f171efa99950eec9"
+  },
+  "summarized": "2026-12-15T13:58:11Z"
+}

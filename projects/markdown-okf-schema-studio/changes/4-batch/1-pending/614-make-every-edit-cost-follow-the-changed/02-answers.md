@@ -39,3 +39,7 @@ Decided by the Chief of Staff (routine gaps, 2026-12-15), answers to section 10 
 9. The corpus threads are stored in the Markdown; the web host test runs in `readwrite`.
 10. The evidence gives the measured duration of both `test:breakout` tests, and names what is done if the `visual` job's budget is exceeded.
 11. Name the items by folder; "never at once" with CR-101 also covers `rewrite-requirement-texts-*` (parts 1 to 4), which are chained after CR-101 anyway.
+
+Decided by the Chief of Staff (2026-12-15), last questions of round 3:
+- Step 3 of A, when it runs because `keyToPreview` missed its target: its margin is judged on whichever of `keyToPreview` and `commitToRender` missed its target.
+- B and C are read by the spec critic with A (it checked them for consistency with A); their own grill stays to do before they join a batch.

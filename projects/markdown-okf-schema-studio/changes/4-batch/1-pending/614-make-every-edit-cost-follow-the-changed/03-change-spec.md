@@ -175,11 +175,11 @@ Edits: replace a word; insert and delete a line; insert and delete a block; spli
 
 Each case states which path must be taken, incremental or full render, and fails when the other one was: a silent full render would make the comparison empty.
 
-- The cases of "References" are committed by lot 0 as "full render expected", which is what the code does then. The commit of step 1 changes the expectation, construct by construct, for those it moves to the incremental path.
+- The cases of "References", and the edits that add one of its constructs to another document, are committed by lot 0 as "full render expected", which is what the code does then. The commit of step 1 changes the expectation, construct by construct, for those it moves to the incremental path.
 - The cases of "Shipped files" write no expectation by hand, because these files change: the test computes it from the detector, `splitIntoRenderChunks`, on the text under test (`undefined` means full render).
-- Every other case expects the incremental path.
+- Every other case has its expected path written in the corpus.
 
- The proof that the test can fail is kept in `evidence/`: one deliberate defect per step, with the red output, not committed.
+The proof that the test can fail is kept in `evidence/`: one deliberate defect per step, with the red output, not committed.
 
 **0.4 Counters.** Time is too noisy for a unit test, so each step also has a count that must not grow with the document. The test makes the same one-word edit in a document of 250 blocks and in one of 1,000 blocks, and compares the counts. They are named in each step.
 

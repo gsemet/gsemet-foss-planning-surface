@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "title": "Make each edit cost only the block it changes",
+  "summary": "Part A of three, for batch-15 after CR-613 (PR 706): campaign baseline and equality tests, then one reference no longer renders the whole document, the host handles only what changed, the page touches only changed blocks. Each step is measured, with a stop rule. Critic's 11 corrections applied.",
+  "origin": {
+    "kind": "verbal"
+  },
+  "sources": {
+    "01-intent.md": "e35e41fdecf304f2b09156495a0f1b14b9f2cc3e363bf817ebc0cba3fa03ab97",
+    "02-answers.md": "ef4b2e0c51efaa880a80a6368c666108f3bce3c4f8b7311f003cc253c44a173d",
+    "03-change-spec.md": "877d5cb49bb2b2e7b2b56eff4f7f76deb9b2e93ddf860788136bb01a5ad6a0c3",
+    "intake/request.md": "faa12e1cf206799f9d8758cc81b5296854f6f009aeecd5102a299d5577d94476"
+  },
+  "summarized": "2026-12-15T13:57:47Z"
+}
