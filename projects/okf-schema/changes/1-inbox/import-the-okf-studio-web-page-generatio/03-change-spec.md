@@ -1,7 +1,7 @@
 # okfreq generate-report: one-page and multi-page HTML reports
 
-Short name: `studio-import`. Destination: running batch `batch-02`. Points marked **(question N)**
-are open; the questions are at the end.
+Short name: `studio-import`. Destination: running batch `batch-02`. The point marked **(question 1)**
+is open; the question is at the end.
 
 ## Goal
 
@@ -35,6 +35,8 @@ Code read for this specification: okf-schema `main` at 867ad5b (0.19.0); OKF Stu
 | Q15 Existing site folder | Overwrite everything in the `--html-site` folder, no warning. |
 | Q16 Other tiers | A page like a behaviour's, listed under the tier's name; nothing goes missing silently. |
 | Q17 Defaults | `generate-report` with no option writes no HTML. The example's HTML reports are not checked in under `examples/okfreq-examples/dist/`; `showcase.py` proves the options. |
+| Q18 Folder contents | Files the new site does not generate stay; the command deletes nothing. The documentation tells the user to empty the folder first for a clean site. |
+| Q19 Retired requirements on the single page | Only active requirements are listed, with one sentence giving the number of retired ones. Coverage figures count the active ones only. |
 
 The answers have no Q7.
 
@@ -78,8 +80,10 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
 - A `FILE` that is a folder, or a `DIR` that is a file, is an error that names the path. Missing
   parent folders are created.
 - A `DIR` that already has files is overwritten (Q15): no warning, no confirmation, no refusal.
-  Every generated file replaces the one at the same path. The files in `DIR` that the new site
-  does not generate: **(question 1)**.
+  Every generated file replaces the one at the same path. Every other file in `DIR` stays, and the
+  command deletes nothing (Q18). The page of a requirement that is gone or retired since the last
+  run therefore still opens at its old address, but no page or search result of the new site links
+  to it.
 - The help text and the docstring describe the options, with a `versionchanged` note.
 
 ### 2. Generator (`src/okf_schema/okfreq/`)
@@ -88,6 +92,10 @@ writes the JSON Schema, and `--output-summary-md`. With neither, it writes the t
   package files beside it. It has one write function per report, next to `write_json_report` and
   `write_markdown_report` in role, and writes through `_atomic_write`.
 - It works from `report(root)` and `marker_scan(root)`: no JSON file has to exist first.
+- Retired requirements are those whose lifecycle is `superseded`, `deprecated` or `archived`, read
+  from the project's configured lifecycle field. Every figure of both reports, percentages included,
+  is counted from the active records of `report(root)`. Its `totals` and `scopes` are not used: they
+  also count a retired requirement that has no marker exemption.
 - No new runtime dependency: no Node, no browser, no template engine.
 - Every text taken from a requirement, a path or the configuration is escaped, in HTML, in SVG and
   in the search data (a `</script>` in a title must not end a script).
@@ -127,7 +135,7 @@ and the date of the report, in this order:
    to end; one rule the software follows, small enough to test on its own; the files that implement
    the behaviours; the tests that check them.
 3. **The table per area**: the Studio's columns and total line, without links.
-4. **One line per requirement**, grouped by area: ID, title, implemented, tested. Each use case is
+4. **One line per active requirement**, grouped by area: ID, title, implemented, tested. Each use case is
    followed by its behaviours, indented. A behaviour appears once, under its first active use case.
    When that use case is in another area, or when there is none, the behaviour is listed after the
    use cases of its own area, with the IDs it derives from. Requirements of another tier follow,

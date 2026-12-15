@@ -3,8 +3,7 @@
 The upstream Open Knowledge Format (OKF) specification is now at version 0.3.
 The three tools of this repository target 0.2. This change moves them to 0.3.
 
-Two points are still open: okf-03-Q15 and Q16, at the end. They are named where
-they matter. Everything else below is decided, or follows from a decision.
+No point is open. Everything below is decided, or follows from a decision.
 
 ## Goal
 
@@ -45,9 +44,11 @@ numbers (§) below are those of that text. The CR stacks on no other CR.
 | okf-03-Q10 Moving existing bundles | By hand, no new command. The skill may recommend updating the declared version and may hold a migration guide. `lint` must give every piece of information an agent needs to fix things alone. | 1.8, 3. |
 | okf-03-Q11 Formatter | B: in this CR, the formatter stops rewriting unchanged values. | 1.9. |
 | okf-03-Q12 okfreq supersession | Requirements follow the same rule as OKF-KB: `superseded_by` is one path, with `status: deprecated`, and `replaced_by` holds the list of the others. | 1.7, areas 2 to 6. |
-| okf-03-Q12 Nested lists (E5) | A known gap that the code closes: OKF 0.3 says unknown keys must not be rejected. This specification has to say whether this CR closes it: **it does**, for validation. Whether `lint` and `format` still flatten is okf-03-Q15. | 1.2, 1.9. |
+| okf-03-Q12 Nested lists (E5) | A known gap that the code closes: OKF 0.3 says unknown keys must not be rejected. This specification has to say whether this CR closes it: **it does**, in validation and in the formatter. | 1.2, 1.9. |
 | okf-03-Q13 Annex in a knowledge base | A: the warning is printed, but `okfkb validate` does not fail on it. | 1.3. |
 | okf-03-Q14 Annex under `tiers/` | A: okfreq keeps its error, so a requirement that loses its frontmatter does not silently drop out of coverage. | 1.3. |
+| okf-03-Q15 Nested lists in `lint` and format | A: no flattening; the list keeps its structure under every key. | 1.9, areas 2, 3, 6 and 7. |
+| okf-03-Q16 Main replacement | "Let the agent decide at migration": when existing data is migrated, the migrating agent picks the main replacement, and the lint message gives it everything it needs to decide. `okfreq supersede OLD NEW [NEW...]` takes the first `NEW` as the main one by default, unless this specification finds a better reading. **It finds none:** the first `NEW` it is. | 1.7, 3. |
 | Confirmed proposals | The duplicate source id check is added as E8. New codes W19 to W23; E2, E6, E7 and E9 are retired. `generated` with no `at` is a warning in 0.3 bundles only. `superseded_by` without `status: deprecated` is a warning in every bundle. | 1.2, 1.7. |
 | General word | "No backward compatibility needed, you may renumber the codes; we are still experimental and may break with the past." | The constraint of Q2 gives way wherever it costs complexity. Codes change in 1.2; old forms are not kept in 1.7. |
 
@@ -84,8 +85,9 @@ numbers (§) below are those of that text. The CR stacks on no other CR.
   generated inverse), `graph`, `report` and `retire`. It also reads an older
   single ID, with the information finding I2.
 - **Nested lists.** A list inside a list, under any key, gives the error E5 in
-  `validate_concept` and `validate_markdown_files`. `lint` and `format` flatten
-  it (`flatten_value` in `src/okf_schema/formatter.py`).
+  `validate_concept` and `validate_markdown_files`. `okf-schema lint` and the API
+  function `format_bundle` flatten it (`flatten_value` in
+  `src/okf_schema/formatter.py`). There is no `okf-schema format` command.
 - **Strict knowledge base.** `okfkb validate` exits 1 on any warning
   (`src/okf_schema/okfkb/cli.py`).
 - **Files under `tiers/`.** `load_requirements` stops on a `.md` with no
@@ -95,6 +97,9 @@ numbers (§) below are those of that text. The CR stacks on no other CR.
 - **Formatter.** When one key changes, the whole frontmatter is loaded and written
   again by ruamel. `lint_frontmatter` does so whenever the frontmatter holds a
   list, even one already inline.
+- **`init --force`.** `okfkb init --force` overwrites the schemas, the root
+  `index.md` and `log.md`. `okfreq init --force` replaces only the installed
+  guideline; it never replaces an existing schema or index.
 - **Already compatible, to keep:** `index_bundle` keeps the root `index.md`
   frontmatter as written; unknown keys are accepted; `team:` actors are accepted
   and never count as human.
@@ -166,7 +171,7 @@ concept. It can be an annex, a `README.md` or an `AGENTS.md`.
 - It is left out of `list`, `search`, `graph`, `backlinks`, the generated
   indexes, the okfkb navigation commands, and the concept counts of `stats`,
   which keeps its count of files without frontmatter.
-- `lint`, `format` and `okfkb update` never write `links`, `backlinks` or
+- `okf-schema lint` and `okfkb update` never write `links`, `backlinks` or
   `derives_to` in it, and never list it in another file's `links` or `backlinks`.
 - A concept may link to it. The link is valid for W2.
 - A directory that holds only such files does not need an `index.md` (W4).
@@ -273,12 +278,31 @@ knowledge-base state and is written together with `status: deprecated`.
 **W23** (warning, every bundle) has two cases:
 
 - `superseded_by` is a list. The message says that OKF 0.3 takes a single path:
-  replace the list by one item, the most important, written as a path such as
-  `/findings/<name>.md`, and move the others to `replaced_by`. It prints the two
-  fields ready to paste, with the first item of the list as the proposed one and
-  the instruction to choose another if it is not the most important.
+  replace the list by one item, the most important, and move the others to
+  `replaced_by`. The agent that migrates picks the main one (okf-03-Q16); the tool
+  proposes none, and the message says that the order of the old list means nothing.
+  The message gives what the choice needs:
+  - the rule of choice: the main replacement is the one a reader who follows a
+    link to this document should land on, because links are rewritten to it;
+  - one block per item of the list, with the item's title, description and state
+    (`status`, and `kb_status` or the requirement lifecycle when there is one),
+    then the two fields to paste if this item is the main one: `superseded_by`
+    with its path in the `/` form, and `replaced_by` with the others as they were
+    written. With one item there is one block and no `replaced_by`.
+
+  An item is looked up as a path, as a path without `.md`, then as a file name
+  without `.md`, or as a requirement ID in okfreq. One that matches no file, or
+  several, is shown as such, and its block has no field to paste. `validate-md`
+  without `--bundle-root` looks nothing up: it prints the items and the form to
+  write.
 - `superseded_by` is set and `status` is not `deprecated`. The message says to add
   `status: deprecated`.
+
+**Schemas of existing projects.** A project's own copy of the schemas may still
+declare `superseded_by` as a list, and then refuses the new form with E4, or the
+equivalent okfreq error. When it does, the message of the first case, and that
+error, also name the schema file and give the `superseded_by` and `replaced_by`
+properties to put in it.
 
 **Link rewriting.** `rewrite_superseded_links`, so `okfkb update`, acts on a
 concept with `status: deprecated` and a `superseded_by` path. Links to it are
@@ -302,7 +326,12 @@ replaced_by: [SwRS-EXAMPLE-CORE-003]
   every other okfreq relation, and is absent when there is only one replacement.
 - `okfreq supersede OLD NEW [NEW...] --yes` keeps its arguments and writes both
   fields. The first `NEW` goes to `superseded_by`, in the `/` form, and the others
-  to `replaced_by` (okf-03-Q16). The command help and its output say which is which.
+  to `replaced_by`, in the order given. Any previous value of both fields is
+  replaced, so `replaced_by` goes when there is only one `NEW`. The command help
+  says that the first `NEW` is the main one, and the output names the main
+  replacement and the others. This is the default of okf-03-Q16: whoever runs the
+  command picks the main one by writing it first, so no option is added and
+  existing calls still work.
 - `superseded_by` is required when `req_lifecycle` is `superseded` and forbidden
   otherwise. `replaced_by` is allowed only beside `superseded_by`.
 - These stay errors, now over both fields: a target that is not a requirement of
@@ -319,9 +348,9 @@ replaced_by: [SwRS-EXAMPLE-CORE-003]
 - `status: deprecated` stays generated from the lifecycle. In a project that took
   `status` out of its generated fields, the second case of W23 asks for it.
 - A `superseded_by` that is a list, or an ID in place of a path, is an error, as a
-  malformed value is today. The message is the one of W23, with the two fields
-  ready to paste, and W23 is not given as well. The old list and the older single
-  ID are no longer read, and I2 is retired.
+  malformed value is today. The message is the one of the first case of W23, with
+  one block per replacement, and W23 is not given as well. The old list and the
+  older single ID are no longer read, and I2 is retired.
 
 #### 1.8 What `lint` tells (okf-03-Q10)
 
@@ -349,19 +378,24 @@ it changes are written again. Every other frontmatter line keeps its exact bytes
 quotes, spacing, line breaks of long texts, number and date forms, comments, key
 order.
 
-- This holds for `okf-schema format` and `lint`, `okfkb update`, `okfreq lint`,
-  `okfreq update-coverage`, and the okfreq commands that change one requirement.
+- This holds for `okf-schema lint`, the API function `format_bundle`,
+  `okfkb update`, `okfreq lint`, `okfreq update-coverage`, and the okfreq commands
+  that change one requirement.
 - One shared helper in `src/okf_schema/_internal/yaml.py` does it. It replaces the
   whole dump in `formatter.py` (four places), in `project_text`
   (`projection.py`), and in `_render_frontmatter` and `update_coverage`
   (`okfreq/core.py`).
 - The unit is the top-level key. When one entry of `sources` changes, the whole
   `sources` block may be written again.
-- What the formatter normalizes on purpose stays: a block list becomes inline,
-  `timestamp` becomes `generated.at`, and trailing spaces are removed. A list that
-  is already inline is not touched.
-- Flattening a nested list changes the data, and 1.2 now accepts such a list.
-  Whether `lint` and `format` still do it is okf-03-Q15.
+- What the formatter normalizes on purpose stays: `lint` makes a block list inline
+  (except `sources`, `verified` and `parameters`, as today), `timestamp` becomes
+  `generated.at`, and trailing spaces are removed. A list that is already inline
+  is not touched.
+- No command flattens a nested list any more, under any key, `tags` included
+  (okf-03-Q15). An inline `[[a, b], c]` keeps its bytes. A block list that holds
+  lists becomes inline with the same nesting. `flatten_value` is removed, and the
+  help and docstrings that announce the flattening change (`cli.py`, `formatter.py`).
+  `format_bundle` then only moves `timestamp`.
 - A second run changes nothing.
 
 Creating a new file, `config.yml` or a schema is not concerned.
@@ -369,8 +403,10 @@ Creating a new file, `config.yml` or a schema is not concerned.
 #### 1.10 New bundles
 
 `okf-schema init`, `okfkb init` and `okfreq init` write `okf_version: "0.3"` in
-the root `index.md`. They change no version in an index that already exists, and
-no command rewrites a declared version.
+the root `index.md`. No other command writes a declared version, and
+`okfreq init --force` keeps an existing index. `okfkb init --force` still
+overwrites the root `index.md` and `log.md`, as today, so it also resets the
+version; the migration guide does not use it.
 
 Regenerating an index keeps the root frontmatter as written, including `title`,
 `description`, `license` and extension keys (§8). This works today and gets a
@@ -385,30 +421,34 @@ regression test.
 - `docs/source/reference/okf-schema-vs-spec.md`: target 0.3, current upstream
   address, the version policy, and each remaining difference with its reason:
   path fields are not graph edges; the Attested Computation rules are not checked
-  yet; a duplicate source id is our own error; `replaced_by` is our extension. Its
-  section on flat lists (E5) goes, or keeps only what okf-03-Q15 leaves.
+  yet; a duplicate source id is our own error; `replaced_by` is our extension. Any
+  text on flat lists (E5) goes, and so does "Flatten nested lists" in its list of
+  linter transformations.
 - `docs/source/reference/cli.md`, `api.md`, `kb-commands.md`: what `lint` and
   `update` print, `stale: malformed`, `[STALE?]`, `stale_malformed`, link
-  rewriting, files that are not concepts. `kb-commands.md` says today that
-  `okfkb validate` equals `okf-schema validate --strict`: it now names the W19
-  exception, as does the help of the command.
+  rewriting, files that are not concepts, `lint` without flattening.
+  `kb-commands.md` says today that `okfkb validate` equals
+  `okf-schema validate --strict`: it now names the W19 exception, as does the help
+  of the command.
 - `docs/source/how-to/setup-okfkb.md` and `explanation/okfkb-choices.md`:
   `superseded_by` as one path, `replaced_by`, `status: deprecated`. The first also
   says that an annex does not fail `okfkb validate`.
 - `docs/source/reference/okfreq-frontmatter.md`: "plain OKF v0.2 bundle" becomes
   0.3; the supersession sections teach the split of 1.7, `replaced_by` joins the
-  field tables, and I2 goes.
+  field tables, and I2 goes. The text on copying property blocks into an existing
+  `base.schema.yaml` gives the new types.
 - `docs/source/reference/okfreq-cli.md` and `okfreq-configuration.md`: what
-  `supersede` writes, what `graph` and `report` give, no more I2, and where an
+  `supersede` writes, with the first replacement as the main one, what `graph` and `report` give, no more I2, and where an
   annex may live.
 - `docs/source/how-to/validate-standalone-files.md`: codes, version wording, the
   effect of `--bundle-root` on path fields.
-- `docs/source/how-to/lint-before-commit.md`: the text on nested lists
-  (okf-03-Q15).
+- `docs/source/how-to/lint-before-commit.md`: the line "Flattens nested lists"
+  goes; a nested list keeps its structure.
 - `docs/source/explanation/project-feature-coverage.md`: the rows that name 0.2,
   and the row on okfreq supersession.
 - `README.md` and `AGENTS.md`: the target version and the reference they point to.
-  `README.md` also: nested lists and the `okfkb validate` line.
+  `README.md` also: the three mentions of flattening nested lists go, and the
+  `okfkb validate` line changes.
 
 `CHANGELOG` is generated and is not edited by hand.
 
@@ -420,13 +460,18 @@ regression test.
 - `skills/okf-schema/references/migrate-to-okf-0.3.md`: new, the migration guide.
   Steps: run `lint` and fix its findings; write paths in the `/` form or from the
   file's directory; split a `superseded_by` list, in a knowledge base and in
-  requirements; verify again the content changed after its review; then set
-  `okf_version: "0.3"` and run `validate`. For a knowledge base and for
-  requirements, it also says how to bring in the new schemas (`okfkb init --force`,
-  `okfreq init --force`, then review the diff to keep the project's own edits).
+  requirements, where the agent picks the main replacement by the rule of 1.7 and
+  not by the order of the list; verify again the content changed after its review;
+  then set `okf_version: "0.3"` and run `validate`. For a knowledge base and for
+  requirements, it first says how to bring in the new schemas: run `okfkb init` or
+  `okfreq init` in an empty folder, then copy the changed properties into the
+  project's schemas, keeping the project's own edits. It warns against
+  `okfkb init --force`, which overwrites `index.md` and `log.md`, and says that
+  `okfreq init --force` does not update the schemas.
 - `skills/okf-schema/SKILL.md`: target version, links to both files, the code
-  table, trust and staleness rules, version policy, the text on nested lists, and
-  the recommendation to move an older bundle to 0.3 with the guide.
+  table, trust and staleness rules, version policy, the recommendation to move an
+  older bundle to 0.3 with the guide, and no more flattening of nested lists (the
+  linting summary, the `lint` row and example, the E5 row).
 - `skills/okfkb/SKILL.md`, `skills/okfkb/references/finding-quality.md`,
   `skills/okfkb-distill/SKILL.md`, `skills/okfkb-gardening/SKILL.md`,
   `skills/okfkb-record-findings/SKILL.md`: one path in `superseded_by`, the others
@@ -434,7 +479,8 @@ regression test.
   `skills/okfkb/SKILL.md` also says that an annex does not fail `okfkb validate`.
 - `skills/okfreq/SKILL.md`, `skills/okfreq/references/operations.md` and
   `skills/okfreq-gardening/SKILL.md`: the same split for requirements, what
-  `okfreq supersede` writes, no more I2, and annexes outside `tiers/`.
+  `okfreq supersede` writes (put the main replacement first), no more I2, and
+  annexes outside `tiers/`.
 - `skills/README.md` and `skills/okfreq/references/operations.md`: version wording.
 - Both new references ship in the package and are reachable from `SKILL.md`.
 
@@ -460,8 +506,8 @@ regression test.
   `src/okf_schema/okfreq/core.py`): `superseded_by` becomes a string, `replaced_by`
   is added as a list of IDs, and the description of `req_lifecycle` follows.
 
-An existing project's schemas and guidelines are not touched without its own
-`init --force`, as today.
+An existing project's schemas and guidelines are not touched unless the project
+runs `init --force` itself, with the effects of today (see "Current behavior").
 
 ### 5. Concrete examples
 
@@ -473,9 +519,10 @@ An existing project's schemas and guidelines are not touched without its own
 - `examples/ai-llm-knowledge-base` stays at 0.1, as a real case of an older bundle.
 - Generated outputs are refreshed with their recipes.
 
-This repository's `requirements/tiers/index.md` also moves to `"0.3"`, by hand, and
-its `_schema/base.schema.yaml` is refreshed. None of its requirements is superseded
-today, so none needs a migration.
+In this repository's `requirements/tiers/`, `index.md` moves to `"0.3"` and the two
+supersession properties of `_schema/base.schema.yaml` are updated. Both are done by
+hand, because `okfreq init --force` leaves these files as they are. None of the
+requirements is superseded today, so none needs a migration.
 
 ### 6. Requirements
 
@@ -490,8 +537,8 @@ so their text can be edited.
 - `SwRS-OKFSCHEMA-CORE-001` (validation): the version policy, with a 0.2 bundle and
   an unknown version; files that are not concepts; nested lists accepted; the
   remaining errors.
-- `SwRS-OKFSCHEMA-CORE-003` (formatting): unchanged values keep their bytes; `lint`
-  prints what it cannot fix.
+- `SwRS-OKFSCHEMA-CORE-003` (formatting): unchanged values keep their bytes; a
+  nested list keeps its structure; `lint` prints what it cannot fix.
 - `SwRS-OKFSCHEMA-CORE-004` (indexes and superseded links): the new link rewriting;
   files that are not concepts are not indexed.
 - `SwRS-OKFSCHEMA-CORE-002`, and the okfkb and okfreq requirements on `init`: new
@@ -500,7 +547,8 @@ so their text can be edited.
   W19 printed without failing `okfkb validate`.
 - `SwRS-OKFSCHEMA-CORE-005`, `-009`, `-010` and `SwRS-OKFSCHEMA-OKFREQ-014`:
   reviewed, and changed only where a statement is no longer true.
-- `SwRS-OKFSCHEMA-OKFREQ-012` (supersession): one path and `replaced_by`. Its
+- `SwRS-OKFSCHEMA-OKFREQ-012` (supersession): one path and `replaced_by`, the first
+  replacement given to `supersede` being the main one. Its
   scenario S5, where the older single ID stays readable with I2, is replaced by the
   error that gives the two fields to write.
 - `SwRS-OKFSCHEMA-OKFREQ-004` (graph and report), `-007` (every replacement in the
@@ -520,7 +568,8 @@ supersession form are updated, among them `tests/test_kb_scaffold.py`,
 `tests/test_okfreq.py` and `tests/test_examples.py`. The E5 cases of
 `tests/conftest.py`, `tests/test_edge_cases.py`, `tests/test_integration.py` and
 `tests/fixtures/bundle/invalid/e5-unflatten-list/` become cases of an accepted
-list; those of `tests/test_formatter.py` follow okf-03-Q15. Bundles that declare
+list. In `tests/test_formatter.py`, the tests of `flatten_value` go, and those that
+expect a flattened list expect the same nesting instead. Bundles that declare
 0.2 in other tests keep it: they prove that 0.2 is still read.
 
 ## Out of scope
@@ -572,7 +621,10 @@ field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and
   and both ways out. The same holds for a requirement whose frontmatter is removed.
 - **Nested lists:** a list in a list under `tags`, an unknown key and an `x-` key
   gives no finding, for a 0.2 and a 0.3 bundle, through `validate` and
-  `validate-md`; `list`, `show`, `stats`, `search` and `index` run on it.
+  `validate-md`; `list`, `show`, `stats`, `search` and `index` run on it. Through
+  `okf-schema lint --no-links` and `format_bundle`, an inline `[[a, b], c]` keeps
+  its bytes under each of the three keys. Through `lint`, a block list that holds
+  lists becomes inline and loads as the same value; a second run changes nothing.
 - **Contents:** a dot file, a dot directory, a bundle under a dot directory, and a
   link that leaves the bundle (skipped only where the host cannot create one).
 - **Paths:** `/` form, percent-encoded name, fragment, URL, scope descriptor. A
@@ -590,14 +642,21 @@ field, and a `generated` with no `by`. They give W13 and W22 for `"0.3"` and
   path in `/` form and one relative path; each deferred reason; a retired concept
   with no replacement.
 - **Supersession in okfreq:** `supersede` with one and with three replacements, and
-  the exact fields written; a path in `/` form and a relative one; each error of
-  1.7 on each field; `retire` refused for a requirement named by either field;
+  the exact fields written, the first one in `superseded_by`; the same three in
+  another order change the main one; a second call with one replacement removes
+  `replaced_by`; the help and the output say which is the main one; a path in `/`
+  form and a relative one; each error of 1.7 on each field; `retire` refused for a requirement named by either field;
   `supersedes`, the Links section, `graph` and `report` for three replacements; the
   old list and the older single ID, with the full message; the result passes
   `okf-schema validate` with no W23.
 - **Lint messages:** for each code listed in 1.8, a test reads the output of
-  `okf-schema lint` and checks the file, the field and the change to make. One test
-  follows the W23 text literally on a list of three and then gets no W23.
+  `okf-schema lint` and checks the file, the field and the change to make.
+- **Choice of the main replacement:** on a list of three, the W23 text gives the
+  title, description, state and fields of each item, and proposes none. Pasting
+  the block of any of the three, the last one included, leaves no W23. An item
+  that matches no file, and one that matches two, are shown as such. The same
+  test runs on the okfreq error. With a schema that still declares a list, the
+  text names the schema file, and applying its change removes the error.
 - **Formatter:** a frontmatter with mixed quotes, a folded text, an unquoted date,
   odd spacing and comments. After each command of 1.9 changes one key, every line
   outside that key is byte-identical. With every list already inline, `lint
@@ -639,17 +698,17 @@ With the package built from the head and installed in a new environment:
    Set `generated.at` to a later date: `unverified`. Set `stale_after: tomorrow`:
    `stale: malformed`.
 4. In the knowledge base of step 1, give a Finding a `superseded_by` list of three
-   Findings. Run `okf-schema lint` and apply the printed text with no other source.
-   Run `okfkb update` and `okfkb validate`: exit code 0, and links to the old
-   Finding point to the chosen one.
+   Findings. Run `okf-schema lint`, pick one that is not the first, and apply the
+   printed text with no other source. Run `okfkb update` and `okfkb validate`: exit
+   code 0, and links to the old Finding point to the chosen one.
 5. In a committed copy of `requirements/`, add one Markdown link between two
    concepts of an example and run `okf-schema lint` on that example; run
    `okfreq update-coverage` on the requirements. `git diff` shows only the keys
    that changed.
 6. In the requirements bundle of step 1, create four requirements with `okfreq new`
    and run `okfreq supersede` on the first with the three others, then
-   `okfreq lint` and `okfreq validate`: the first holds one path, two IDs in
-   `replaced_by` and `status: deprecated`, with no finding about supersession. Add
+   `okfreq lint` and `okfreq validate`: the first holds one path, to the first
+   replacement named, two IDs in `replaced_by` and `status: deprecated`, with no finding about supersession. Add
    an annex under `tiers/`: `okfreq validate` fails and names it.
 7. Run `okf-schema validate` on the repository's own requirements and on each
    example: no new error compared with 0.19.0.
@@ -664,27 +723,5 @@ With the package built from the head and installed in a new environment:
 
 ## Questions for the Chief of Staff
 
-None of these is decided. Each has a recommendation.
-
-**okf-03-Q15. Do `lint` and `format` still flatten a nested list?** Validation now
-accepts one (1.2), but today both commands rewrite `[[a, b], c]` as `[a, b, c]`,
-which loses the grouping its author wrote. The change `public-specs` asks the same
-question as public-specs-Q12, so one answer serves both.
-
-- *A, recommended:* no. A nested list keeps its structure under every key, and the
-  documentation, skill and tests listed above drop the flattening.
-- *B:* only `tags` is flattened, because OKF defines it as a plain list. Every
-  other key keeps its structure.
-- *C:* yes, as today, documented as a deliberate difference. The formatter then
-  still changes data that OKF 0.3 allows.
-
-**okf-03-Q16. Which replacement does `okfreq supersede OLD NEW [NEW...]` treat as
-the main one?** The answer to Q12 fixes the two fields, not how the command fills
-them.
-
-- *A, recommended, and written in 1.7:* the first `NEW`. The arguments do not
-  change, and the help and the output say so. The catch: an agent that ignores the
-  order picks the main replacement by accident.
-- *B:* with several replacements, the command requires an option that names the
-  main one, and refuses to run without it. Nothing is picked by accident, but
-  existing calls with several replacements stop working.
+None. okf-03-Q15 and Q16, open in the previous version, are answered and written
+above.

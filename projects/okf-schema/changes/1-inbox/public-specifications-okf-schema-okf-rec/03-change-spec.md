@@ -26,29 +26,29 @@ tools to OKF 0.3.
 
 The code was read for this text at `main` 867ad5b (0.19.0), before `okf-03`. The coding agent
 therefore reads again, at its own base, every name, code number and message used below. In
-particular, `okf-03` may renumber the validation codes, so this text names the rules and gives
-today's numbers only as a help.
+particular, `okf-03` retires some validation codes and adds others, so this text names the rules
+and gives numbers only as a help.
 
 What `okf-03` decided, and these specifications state as the rule:
 
 - a `.md` file with no frontmatter or no `type` gives a warning, not an error: it may live in the
-  bundle without being a concept. Frontmatter that cannot be parsed, and a duplicate source id,
-  stay errors;
+  bundle without being a concept. `okfkb validate` prints that warning and does not fail on it
+  (okf-03-Q13). Under `tiers/` of a requirements bundle it stays an error, so that a requirement
+  that loses its frontmatter does not silently drop out of coverage (okf-03-Q14). Frontmatter that
+  cannot be parsed, and a duplicate source id, stay errors;
+- a list inside a list is accepted under every key, and neither `lint` nor `format` flattens it
+  (public-specs-Q12, the same answer as okf-03-Q15);
 - a `log.md` below the bundle root is accepted;
 - a missing `resource`, `by` or `at` in the provenance and trust fields is a warning;
 - `superseded_by` is one path, used with `status: deprecated`. OKF-KB and `okfreq` add
   `replaced_by`, a list, for a document or requirement replaced by several: `superseded_by` holds
-  the most important replacement and `replaced_by` the others;
+  the most important replacement and `replaced_by` the others. When existing data is migrated, the
+  migrating agent chooses the most important one (okf-03-Q16);
 - a `stale_after` that cannot be read is shown as malformed, never as fresh;
 - an unreadable date can only lower the trust tier. Incomplete provenance, and a path field that
   names a missing file, are warned about only in a bundle that declares 0.3;
 - path fields do not become edges of the graph; only Markdown links do;
 - `lint` leaves unchanged values as written, and its messages say how to repair a file.
-
-Three points were still unsettled in the `okf-03` specification when this text was written: whether
-that CR closes the nested-list gap (E5), whether an annex makes `okfkb validate` fail (okf-03-Q13),
-and what `okfreq` does with an annex under `tiers/` (okf-03-Q14). The specifications state what the
-merged `okf-03` does on the last two. The first one only decides whether the gap is still listed.
 
 If the merged `okf-03` differs from the list above, its merged behaviour wins and the hand-back says
 where. This does not apply to the answers of this CR: on nested lists and on replacement in
@@ -69,6 +69,7 @@ OKF-REC, the target stays as decided here, and a difference in the code is a kno
 | public-specs-Q9, Nested lists (E5) | A known gap that the code must close, because OKF 0.3 says unknown keys must not be rejected. Not a deliberate restriction of the target. | "Target and known gaps", area 1 |
 | public-specs-Q10, `superseded_by` in OKF-REC | As in OKF-KB: one path, plus `replaced_by` for the list. `okfreq` requirements follow the same rule (okf-03-Q12). | Area 3 |
 | public-specs-Q11, Link to OKF 0.3 | Pinned to an exact upstream commit. | Area 1 |
+| public-specs-Q12, Nested lists in `lint` | Same answer as okf-03-Q15: no flattening; `lint` keeps the list as written. The flattening is not a stated rule, and not a known gap once `okf-03` lands. | "Target and known gaps", area 1 |
 | Defaults, no question | No version number per specification yet: each names the okf-schema version it describes. No `01-intent.md`: the request and the answers are the source. | Areas 1 to 3 |
 
 From the request itself: OKF-KB and OKF-REC are both self-contained; the OKF-REC human section has
@@ -115,17 +116,26 @@ tool does instead at the described version, and what an agent should do until th
 written as "None". When a specification and the code disagree on something not listed there, the
 specification is right and the code has a defect.
 
-Gaps known today, to check again at this CR's base. One that is closed by then is left out:
+Gaps expected to remain after `okf-03`, to check again at this CR's base. One that is closed by
+then is left out:
 
 | Rule of the target | Tool at 867ad5b | Inbox item |
 |---|---|---|
-| A frontmatter value may hold a list inside a list; it is never an error (OKF 0.3 sections 4.1 and 11.2) | E5, an error, on any nested list. Until then, an agent writes a flat list, or a list of mappings such as `[{row: [1, 2]}, {row: [3, 4]}]`, which E5 accepts | none yet, unless `okf-03` closes it |
-| In OKF-REC, `superseded_by` is one path and `replaced_by` holds the other replacements | `superseded_by` is a list of requirement IDs, written by `okfreq supersede`; `replaced_by` does not exist | `okf-03` (okf-03-Q12) |
-| `generated.by` is required in `generated`; `at` is not | E7 asks for `at` and nothing asks for `by`; the OKF-KB `Base.schema.yaml` does the same | `generated-required-by`, partly `okf-03` |
 | The list-of-mappings fields `sources`, `verified` and `parameters` may be block lists, as in the OKF examples | W7 warns on them, although `lint` leaves them as blocks | `spec-example-warnings` |
 | An index entry gives the `description` of its concept | an existing entry keeps its old text | `index-stale-descriptions` |
 | A new bundle teaches `generated`, not `timestamp` | the schema written by `okf-schema init` declares `timestamp` | `scaffold-teaches-timestamp` |
 | `Attested Computation` concepts follow OKF 0.3 section 10 | no check of their fields | left to a separate CR by `okf-03` |
+
+Three differences exist at 867ad5b that the specification of `okf-03` closes, so they are not
+expected in the list:
+
+- a nested list is an error (E5), and `lint` and `format` flatten it. This is the gap of
+  public-specs-Q9 and Q12;
+- in OKF-REC, `superseded_by` is a list of requirement IDs and `replaced_by` does not exist;
+- nothing reports a `generated` block with no `by`.
+
+The coding agent runs each of them at its base. One that is still there is listed as a known gap
+and named in the hand-back.
 
 `okf-schema index` also drops hand-written sections of an index (inbox item
 `index-drops-authored-sections`). OKF 0.3 only requires the root frontmatter to be kept, so the
@@ -152,8 +162,8 @@ things: why it exists, what it is, and what it brings. The additions to cover:
    `--strict`. Unknown fields are accepted unless the project's own schema refuses them through
    `additionalProperties`. Schema files that yield no schema are reported (I1, W17).
 2. **Formatting by `okf-schema lint`.** Lists of plain values become inline; comments, key order,
-   quotes and unchanged values are kept. `--check` and `--diff`. What the target says about the
-   flattening of nested lists is open *(public-specs-Q12)*.
+   quotes and unchanged values are kept. A list inside a list is kept as written. The text does not
+   mention flattening. `--check` and `--diff`.
 3. **Managed links.** Generated `links` and `backlinks`, `--no-links`, and the preference for
    relative links, where OKF 0.3 accepts both forms equally.
 4. **File references, `x-okf-link`.** The five `resolution` values (`document-relative`,
@@ -168,14 +178,15 @@ things: why it exists, what it is, and what it brings. The additions to cover:
 7. **Version declared by the bundle.** Which checks depend on `okf_version`, and how a bundle that
    declares an older version, or none, is read.
 8. **Reserved files.** The checks on `index.md` and `log.md`.
-9. **Findings.** The full list of codes, each with its level and the rule it reports. A code that
-   exists only because of a known gap, such as E5, is marked so and links to the gap.
+9. **Findings.** The full list of codes in force, each with its level and the rule it reports.
+   Retired codes are left out. A code that exists only because of a known gap is marked so and links
+   to the gap.
    `docs/source/reference/validation-codes.md` stays the detailed reference.
 10. **Where OKF-schema is stricter than OKF 0.3, on purpose.** A list of design choices, each with
     the OKF 0.3 section and the reason. This is not the known-gaps list: these rules are part of the
     target. It includes the schema rules of point 1 and the fact that path fields are not edges of
-    the graph (section 6.4; decided by `okf-03`). The refusal of nested lists is not in it: it is a
-    known gap.
+    the graph (section 6.4; decided by `okf-03`). Refusing or flattening nested lists is not in it:
+    the target does neither.
 
 ### 2. `docs/spec/okf-kb.md`: OKF-KB, self-contained
 
@@ -208,6 +219,8 @@ restated briefly. It covers:
   replace one, it holds the most important, and `replaced_by` lists the others, as identifiers or
   paths. The text gives an example of a document that moves from the old list form to these two
   fields;
+- a `.md` file that is not a document of the knowledge base, such as an annex: it gives a warning,
+  and `okfkb validate` does not fail on it;
 - `derived_from`, written by the author as bundle-relative paths without extension; `derives_to`,
   generated by `okfkb update`; the warning when the graph is stale or invalid (W14);
 - who may do what: a Principle needs human agreement, and promoting a Hypothesis to a Concept or
@@ -230,9 +243,13 @@ It covers:
   and `relates_to`;
 - replacement, by the same rule as OKF-KB: `superseded_by` holds one path to the requirement that
   replaces this one, with `status: deprecated`; when there are several, it holds the most
-  important, and `replaced_by` lists the others. In a requirement, `status` is generated from the
-  lifecycle value `superseded`. The text shows one requirement replaced by one, one replaced by
-  several, and the `okfreq supersede` command that writes it;
+  important, and `replaced_by` lists the others, by requirement ID. In a requirement, `status` is
+  generated from the lifecycle value `superseded`. The text shows one requirement replaced by one,
+  one replaced by several, and the `okfreq supersede OLD NEW [NEW...]` command that writes it. It
+  says which `NEW` the command takes as the most important: the first one by default
+  (okf-03-Q16);
+- where an annex may live: outside `tiers/`, because a `.md` without frontmatter under `tiers/` is an
+  error;
 - every frontmatter field with who writes it. The generated ones are `derived_by`, `supersedes`,
   `implemented_in_files`, `tested_in_files`, `accepted_in_files`, `default_owner_email`, `status`
   and `verified`;
@@ -354,10 +371,10 @@ text. Bundles are built in a temporary folder from the blocks read there.
 2. **Known gaps are real.** A gap that a command can show has a `gap` example, and the test checks
    that the tool still does what the entry says. When the code catches up, this test fails, and the
    CR that closes the gap removes the entry. A gap that no example can show says so in its entry.
-   If E5 still exists at this CR's base, its `gap` example is an unknown key that holds a nested
-   list, and the list of mappings the entry advises gives no E5.
+   Nested lists have a `valid` example instead: an unknown key that holds `[[1, 2], [3, 4]]`. It
+   gives no finding, and `okf-schema lint` leaves that line unchanged.
 3. **OKF-schema is complete.** The codes listed in `docs/spec/okf-schema.md` are the same set as
-   those in `docs/source/reference/validation-codes.md`. The `resolution` and `syntax` values
+   the codes in force in `docs/source/reference/validation-codes.md`, retired ones excluded. The `resolution` and `syntax` values
    listed are those the code accepts.
 4. **OKF-KB matches its schemas.** For each of the nine types, the required fields and the
    `kb_status` values in `docs/spec/okf-kb.md` are those of
@@ -392,17 +409,4 @@ compare paths in POSIX form.
 
 ## Questions for the Chief of Staff
 
-One question is open. The earlier ones are answered by public-specs-Q9 to Q11.
-
-- **public-specs-Q12. Does `lint` still flatten nested lists in the target?** public-specs-Q9 says
-  that a nested list must not be rejected. It does not say what the formatter does with one. Today
-  `okf-schema lint` and `format` turn `[[1, 2], [3, 4]]` into `[1, 2, 3, 4]`, which loses the
-  author's structure, and the `okf-03` specification (1.9) keeps this on purpose.
-  - *A, recommended:* no. The target says that `lint` keeps a nested list as written, and the
-    flattening joins the same known gap as E5. Accepting a value and then changing its meaning
-    would make the acceptance useless.
-  - *B:* yes. Flattening stays a stated formatting rule of OKF-schema, with a warning to the author
-    that a nested list does not survive `lint`.
-
-  Without an answer, the specification states no rule on it, and "Known gaps" says what `lint` does
-  today.
+None open. public-specs-Q9 to Q12 answer the earlier ones.
