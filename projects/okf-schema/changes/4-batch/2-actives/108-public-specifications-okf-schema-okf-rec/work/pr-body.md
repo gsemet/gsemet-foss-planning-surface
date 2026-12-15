@@ -1,0 +1,41 @@
+## Description
+
+Adds three public specifications, written for agents, in `docs/spec/`: OKF-schema (`okf-schema`), OKF-KB (`okfkb`) and OKF-REC (`okfreq`). Each states what the format should be relative to OKF 0.3, with valid and invalid examples, a conformance checklist, the reasons for the main choices and a list of known gaps between the specification and the tool at 0.19.0. `tests/test_public_specs.py` runs the examples and checks the specifications against the schemas, the validation codes and the CLI.
+
+No command, schema, message, validation code or packaged file changes.
+
+## Type of Change
+
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [x] Documentation update
+- [ ] Refactoring
+
+## Surfaces reviewed
+
+- Human documentation, navigation, README, requirements: work in progress in this PR (not in this revision yet).
+- Runtime, `skills/`, scaffold data, `examples/`, packaging, CI: not affected (documentation and tests only; `docs/` is not shipped in the wheel).
+
+## Known gaps
+
+- **UNVERIFIED:** the human pages, the Sphinx build, the humanizer pass and the requirements edits are not in this revision.
+- The specifications list the gaps they know of at 0.19.0 (W7 on block lists of mappings, W13 on scope resources, the `init` schema declaring `timestamp`, index entries that keep old descriptions, no check of `Attested Computation` fields, `index` rewriting authored sections).
+
+## Checklist
+
+- [ ] I have run `just preflight` and all checks pass
+- [x] I have added tests that prove my feature works
+- [ ] I have updated the documentation accordingly
+- [ ] My changes generate no new warnings
+
+## Related Issues
+
+None.
+
+<details>
+<summary>Internal references</summary>
+
+CR-108, batch-02.
+
+</details>
